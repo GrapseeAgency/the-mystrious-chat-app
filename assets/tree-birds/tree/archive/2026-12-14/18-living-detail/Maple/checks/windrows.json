@@ -1,0 +1,448 @@
+{
+  "master": "3ee144d5897d1fd6559889ad990ee1f6bfcffb47690cc66e2e05e1812cf19076",
+  "variants": 19,
+  "leaf_stations": 43051,
+  "fields": {
+    "Acer | Opposite pairs · pendant bough": {
+      "points": 64,
+      "long_lived": 9,
+      "at_grass": 53,
+      "mean_roll_mm": 16.4255,
+      "bottom_mm": [
+        0.28,
+        44.0
+      ],
+      "maximum_shift_m": 0.45763
+    },
+    "Acer | cohort stations 1": {
+      "points": 2369,
+      "long_lived": 376,
+      "at_grass": 1785,
+      "mean_roll_mm": 12.7251,
+      "bottom_mm": [
+        0.28,
+        44.0
+      ],
+      "maximum_shift_m": 0.65073
+    },
+    "Acer | cohort stations 2": {
+      "points": 4912,
+      "long_lived": 671,
+      "at_grass": 3391,
+      "mean_roll_mm": 13.005,
+      "bottom_mm": [
+        0.28,
+        44.0
+      ],
+      "maximum_shift_m": 0.57483
+    },
+    "Acer | cohort stations 3": {
+      "points": 9221,
+      "long_lived": 1201,
+      "at_grass": 6126,
+      "mean_roll_mm": 13.8208,
+      "bottom_mm": [
+        0.28,
+        44.0
+      ],
+      "maximum_shift_m": 0.59529
+    },
+    "Acer | cohort stations 4": {
+      "points": 15593,
+      "long_lived": 2004,
+      "at_grass": 10201,
+      "mean_roll_mm": 15.5569,
+      "bottom_mm": [
+        0.28,
+        44.0
+      ],
+      "maximum_shift_m": 0.65272
+    },
+    "Acer | renewal on source sockets": {
+      "points": 1838,
+      "long_lived": 326,
+      "at_grass": 1524,
+      "mean_roll_mm": 10.8411,
+      "bottom_mm": [
+        0.28,
+        44.0
+      ],
+      "maximum_shift_m": 0.65203
+    },
+    "Acer | sheltered lateral fans": {
+      "points": 3214,
+      "long_lived": 617,
+      "at_grass": 2727,
+      "mean_roll_mm": 17.6485,
+      "bottom_mm": [
+        0.28,
+        44.0
+      ],
+      "maximum_shift_m": 0.57475
+    },
+    "Acer | young leaf pairs · original node stations": {
+      "points": 5508,
+      "long_lived": 1279,
+      "at_grass": 5077,
+      "mean_roll_mm": 23.6087,
+      "bottom_mm": [
+        0.28,
+        44.0
+      ],
+      "maximum_shift_m": 0.63177
+    },
+    "Kaede | fine paired mounts": {
+      "points": 332,
+      "long_lived": 35,
+      "at_grass": 268,
+      "mean_roll_mm": 16.2964,
+      "bottom_mm": [
+        0.28,
+        44.0
+      ],
+      "maximum_shift_m": 0.32354
+    }
+  },
+  "scope": "Per-field expected positions, scale and prototype verified against actual instances at saved animation poses. No claim of continuous collision, cultivar rates or exact moisture simulation.",
+  "in_place_across_winter": 4282,
+  "station_set_sha256": "0dc65b600dca047b04209e91eb3b869f312926309b15fbdd77b78b28ff16acc5",
+  "max_position_change_mm": 0.0,
+  "frames": {
+    "1": {
+      "expected": 0,
+      "observed": 0,
+      "past_year": 0,
+      "resting": 0,
+      "raised_live_leaf_origins": 10,
+      "worst_pos_mm": 0.0,
+      "worst_chord_mm": 0.0,
+      "variant_mismatch": 0,
+      "not_matched": 0,
+      "missing": 0,
+      "duplicate": 0,
+      "lofted_above_10cm": 0
+    },
+    "100": {
+      "expected": 25,
+      "observed": 25,
+      "past_year": 0,
+      "resting": 14,
+      "raised_live_leaf_origins": 13,
+      "worst_pos_mm": 0.0,
+      "worst_chord_mm": 1.3661462933134416e-05,
+      "variant_mismatch": 0,
+      "not_matched": 0,
+      "missing": 0,
+      "duplicate": 0,
+      "lofted_above_10cm": 0
+    },
+    "118": {
+      "expected": 37,
+      "observed": 37,
+      "past_year": 0,
+      "resting": 23,
+      "raised_live_leaf_origins": 0,
+      "worst_pos_mm": 3.725290298461914e-06,
+      "worst_chord_mm": 1.80197928315029e-05,
+      "variant_mismatch": 0,
+      "not_matched": 0,
+      "missing": 0,
+      "duplicate": 0,
+      "lofted_above_10cm": 0
+    },
+    "128": {
+      "expected": 25,
+      "observed": 25,
+      "past_year": 0,
+      "resting": 15,
+      "raised_live_leaf_origins": 0,
+      "worst_pos_mm": 7.450580596923828e-06,
+      "worst_chord_mm": 1.80197928315029e-05,
+      "variant_mismatch": 0,
+      "not_matched": 0,
+      "missing": 0,
+      "duplicate": 0,
+      "lofted_above_10cm": 0
+    },
+    "146": {
+      "expected": 15,
+      "observed": 15,
+      "past_year": 15,
+      "resting": 15,
+      "raised_live_leaf_origins": 48,
+      "worst_pos_mm": 0.0,
+      "worst_chord_mm": 1.80197928315029e-05,
+      "variant_mismatch": 0,
+      "not_matched": 0,
+      "missing": 0,
+      "duplicate": 0,
+      "lofted_above_10cm": 0
+    },
+    "170": {
+      "expected": 15,
+      "observed": 15,
+      "past_year": 15,
+      "resting": 13,
+      "raised_live_leaf_origins": 78,
+      "worst_pos_mm": 0.0,
+      "worst_chord_mm": 1.80197928315029e-05,
+      "variant_mismatch": 0,
+      "not_matched": 0,
+      "missing": 0,
+      "duplicate": 0,
+      "lofted_above_10cm": 0
+    },
+    "494": {
+      "expected": 82,
+      "observed": 82,
+      "past_year": 82,
+      "resting": 65,
+      "raised_live_leaf_origins": 26,
+      "worst_pos_mm": 7.450580596923828e-06,
+      "worst_chord_mm": 2.075776450727318e-05,
+      "variant_mismatch": 0,
+      "not_matched": 0,
+      "missing": 0,
+      "duplicate": 0,
+      "lofted_above_10cm": 0
+    },
+    "837": {
+      "expected": 467,
+      "observed": 467,
+      "past_year": 0,
+      "resting": 240,
+      "raised_live_leaf_origins": 0,
+      "worst_pos_mm": 1.4901161193847656e-05,
+      "worst_chord_mm": 3.0924002497600966e-05,
+      "variant_mismatch": 0,
+      "not_matched": 0,
+      "missing": 0,
+      "duplicate": 0,
+      "lofted_above_10cm": 0
+    },
+    "1374": {
+      "expected": 3237,
+      "observed": 3237,
+      "past_year": 0,
+      "resting": 1733,
+      "raised_live_leaf_origins": 0,
+      "worst_pos_mm": 1.4901161193847656e-05,
+      "worst_chord_mm": 3.726546200788494e-05,
+      "variant_mismatch": 0,
+      "not_matched": 0,
+      "missing": 0,
+      "duplicate": 0,
+      "lofted_above_10cm": 0
+    },
+    "1735": {
+      "expected": 4674,
+      "observed": 4674,
+      "past_year": 0,
+      "resting": 2182,
+      "raised_live_leaf_origins": 0,
+      "worst_pos_mm": 1.4901161193847656e-05,
+      "worst_chord_mm": 5.4429383847254265e-05,
+      "variant_mismatch": 0,
+      "not_matched": 0,
+      "missing": 0,
+      "duplicate": 0,
+      "lofted_above_10cm": 0
+    },
+    "2189": {
+      "expected": 318,
+      "observed": 318,
+      "past_year": 318,
+      "resting": 48,
+      "raised_live_leaf_origins": 12290,
+      "worst_pos_mm": 7.450580596923828e-06,
+      "worst_chord_mm": 2.1334399170902518e-05,
+      "variant_mismatch": 0,
+      "not_matched": 0,
+      "missing": 0,
+      "duplicate": 0,
+      "lofted_above_10cm": 0
+    },
+    "2265": {
+      "expected": 7095,
+      "observed": 7095,
+      "past_year": 0,
+      "resting": 3703,
+      "raised_live_leaf_origins": 3961,
+      "worst_pos_mm": 1.4901161193847656e-05,
+      "worst_chord_mm": 3.4108711313707296e-05,
+      "variant_mismatch": 0,
+      "not_matched": 0,
+      "missing": 0,
+      "duplicate": 0,
+      "lofted_above_10cm": 0
+    },
+    "2447": {
+      "expected": 13562,
+      "observed": 13562,
+      "past_year": 0,
+      "resting": 6820,
+      "raised_live_leaf_origins": 5233,
+      "worst_pos_mm": 1.4901161193847656e-05,
+      "worst_chord_mm": 4.0104888257563864e-05,
+      "variant_mismatch": 0,
+      "not_matched": 0,
+      "missing": 0,
+      "duplicate": 0,
+      "lofted_above_10cm": 0
+    },
+    "2596": {
+      "expected": 0,
+      "observed": 0,
+      "past_year": 0,
+      "resting": 0,
+      "raised_live_leaf_origins": 33721,
+      "worst_pos_mm": 0.0,
+      "worst_chord_mm": 0.0,
+      "variant_mismatch": 0,
+      "not_matched": 0,
+      "missing": 0,
+      "duplicate": 0,
+      "lofted_above_10cm": 0
+    },
+    "2609": {
+      "expected": 1337,
+      "observed": 1337,
+      "past_year": 0,
+      "resting": 481,
+      "raised_live_leaf_origins": 31875,
+      "worst_pos_mm": 7.450580596923828e-06,
+      "worst_chord_mm": 2.1269603162066275e-05,
+      "variant_mismatch": 0,
+      "not_matched": 0,
+      "missing": 0,
+      "duplicate": 0,
+      "lofted_above_10cm": 0
+    },
+    "2618": {
+      "expected": 6852,
+      "observed": 6852,
+      "past_year": 0,
+      "resting": 3130,
+      "raised_live_leaf_origins": 24943,
+      "worst_pos_mm": 1.4901161193847656e-05,
+      "worst_chord_mm": 3.09085605859627e-05,
+      "variant_mismatch": 0,
+      "not_matched": 0,
+      "missing": 0,
+      "duplicate": 0,
+      "lofted_above_10cm": 0
+    },
+    "2628": {
+      "expected": 22577,
+      "observed": 22577,
+      "past_year": 0,
+      "resting": 11026,
+      "raised_live_leaf_origins": 7136,
+      "worst_pos_mm": 1.4901161193847656e-05,
+      "worst_chord_mm": 4.0104888257563864e-05,
+      "variant_mismatch": 0,
+      "not_matched": 0,
+      "missing": 0,
+      "duplicate": 0,
+      "lofted_above_10cm": 0
+    },
+    "2636": {
+      "expected": 25957,
+      "observed": 25957,
+      "past_year": 0,
+      "resting": 10496,
+      "raised_live_leaf_origins": 9,
+      "worst_pos_mm": 1.4901161193847656e-05,
+      "worst_chord_mm": 4.0104888257563864e-05,
+      "variant_mismatch": 0,
+      "not_matched": 0,
+      "missing": 0,
+      "duplicate": 0,
+      "lofted_above_10cm": 0
+    },
+    "2645": {
+      "expected": 14771,
+      "observed": 14771,
+      "past_year": 0,
+      "resting": 5155,
+      "raised_live_leaf_origins": 0,
+      "worst_pos_mm": 1.4901161193847656e-05,
+      "worst_chord_mm": 3.4108711313707296e-05,
+      "variant_mismatch": 0,
+      "not_matched": 0,
+      "missing": 0,
+      "duplicate": 0,
+      "lofted_above_10cm": 0
+    },
+    "2648.875": {
+      "expected": 10500,
+      "observed": 10500,
+      "past_year": 0,
+      "resting": 4810,
+      "raised_live_leaf_origins": 0,
+      "worst_pos_mm": 1.4901161193847656e-05,
+      "worst_chord_mm": 3.4108711313707296e-05,
+      "variant_mismatch": 0,
+      "not_matched": 0,
+      "missing": 0,
+      "duplicate": 0,
+      "lofted_above_10cm": 0
+    },
+    "2649.125": {
+      "expected": 10277,
+      "observed": 10277,
+      "past_year": 10277,
+      "resting": 4801,
+      "raised_live_leaf_origins": 0,
+      "worst_pos_mm": 1.4901161193847656e-05,
+      "worst_chord_mm": 3.4108711313707296e-05,
+      "variant_mismatch": 0,
+      "not_matched": 0,
+      "missing": 0,
+      "duplicate": 0,
+      "lofted_above_10cm": 0
+    },
+    "2669": {
+      "expected": 4689,
+      "observed": 4689,
+      "past_year": 4689,
+      "resting": 4282,
+      "raised_live_leaf_origins": 32057,
+      "worst_pos_mm": 1.4901161193847656e-05,
+      "worst_chord_mm": 3.4108711313707296e-05,
+      "variant_mismatch": 0,
+      "not_matched": 0,
+      "missing": 0,
+      "duplicate": 0,
+      "lofted_above_10cm": 0
+    },
+    "2704": {
+      "expected": 3081,
+      "observed": 3081,
+      "past_year": 3081,
+      "resting": 1521,
+      "raised_live_leaf_origins": 33670,
+      "worst_pos_mm": 1.4901161193847656e-05,
+      "worst_chord_mm": 2.840754931288103e-05,
+      "variant_mismatch": 0,
+      "not_matched": 0,
+      "missing": 0,
+      "duplicate": 0,
+      "lofted_above_10cm": 0
+    },
+    "2742": {
+      "expected": 219,
+      "observed": 219,
+      "past_year": 219,
+      "resting": 7,
+      "raised_live_leaf_origins": 33675,
+      "worst_pos_mm": 1.4901161193847656e-05,
+      "worst_chord_mm": 2.0165844834274527e-05,
+      "variant_mismatch": 0,
+      "not_matched": 0,
+      "missing": 0,
+      "duplicate": 0,
+      "lofted_above_10cm": 0
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "repository": "GrapseeAgency/the-mystrious-chat-app",
+  "main_commit": "f3a32da8d23fbfb709ea8f8320df9ddbe3ada219",
+  "source_directory": "assets/tree-birds/tree/archive/2026-12-14/17-close-up/Maple",
+  "manifest_sha256": "5094b9d3391b4763e5e480b32cb3ee1bb5baf59ab48ff6e1afcb5b30a093d228",
+  "checked_files": 146,
+  "file": "Maple-Side-Veins.blend",
+  "sha256": "227c525ad42aa8ae96c049576b40e746db4fb2c3ff112e9fd09fccc46602bd23",
+  "blob": "283f2643dceff286a065fb497963efa60340a00c",
+  "bytes": 103470731,
+  "controls": {
+    "Earlier-AG-2486.png": {
+      "original": "proof/Study-AG-2486.png",
+      "sha256": "34578b33fe97d9e5770189d9966f65fce4f62d3682c37d3a2334711ed22619b5",
+      "frame": 2486,
+      "camera": "AG"
+    },
+    "Earlier-AL-2486.png": {
+      "original": "proof/Study-AL-2486.png",
+      "sha256": "452c7036ba0f5bec6903eb875cfc51398175389e04c19570536436de60ecf449",
+      "frame": 2486,
+      "camera": "AL"
+    },
+    "Earlier-AN-2687.png": {
+      "original": "proof/Study-AN-2687.png",
+      "sha256": "4e812160669465804714a57156c86c91dcada31185ec681cd5a148a3d4f63bd2",
+      "frame": 2687,
+      "camera": "AN"
+    },
+    "Earlier-AN-2705.png": {
+      "original": "proof/Study-AN-2705.png",
+      "sha256": "e75989dacdce7a78b08c5f78e2675017ad1543a363dc919e63675208fc1d0921",
+      "frame": 2705,
+      "camera": "AN"
+    },
+    "Earlier-AN-2720.png": {
+      "original": "proof/Study-AN-2720.png",
+      "sha256": "60f520f2f16186f0003fa5b1853a8eaab6fa4c687e3713dad3e59d0b3e6c4f52",
+      "frame": 2720,
+      "camera": "AN"
+    },
+    "Earlier-AN-2772.png": {
+      "original": "proof/Study-AN-2772.png",
+      "sha256": "65d9d7e8c07dff7daecf5067b1558651a626bf3ab30fc4beb5907b5b4a2ddf4a",
+      "frame": 2772,
+      "camera": "AN"
+    },
+    "Earlier-AK-2720.png": {
+      "original": "proof/Study-AK-2720.png",
+      "sha256": "9240c5659230c8399dd0e2ab467d68c5f3ab7d13d3ad9fe5e2f114366a4e16c8",
+      "frame": 2720,
+      "camera": "AK"
+    },
+    "Earlier-AF-2726.png": {
+      "original": "proof/Study-AF-2726.png",
+      "sha256": "bb46ff1f87cbcee046a2cd2e7216709bba7df3ef44d6b173e0654641abed3f0c",
+      "frame": 2726,
+      "camera": "AF"
+    }
+  }
+}

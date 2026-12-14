@@ -1,0 +1,4685 @@
+{
+  "sha256": "3ee144d5897d1fd6559889ad990ee1f6bfcffb47690cc66e2e05e1812cf19076",
+  "base": "f3a32da8d23fbfb709ea8f8320df9ddbe3ada219",
+  "parent": "227c525ad42aa8ae96c049576b40e746db4fb2c3ff112e9fd09fccc46602bd23",
+  "modules": {
+    "maple.py": "942548989f0f2a7a5d4c5eaa9e4fba2fd71e23cf2991662b8457a2517b87facc",
+    "edge_pattern.py": "f29a431396be55326bc04b7ad5875e22b905e0035adbc18d6ecdc1346f854755",
+    "side_veins.py": "22ac5694f71398b2e84df995bb555dd68e696450802b37c9a3d8cbd48a842899",
+    "tissue_age.py": "d7680ab4c78a1c4c9bd6cd38771201a64fc0cc40ec46aa5e709e3b386828da75",
+    "new_views.py": "4c462be5e81592b80de307a79ee2bc6557565b0716c482715624a12f45dfdd37",
+    "first_green_utils.py": "4c3f5773a56b57b8485fd03d700829e277542e4909d3db7a1c7ea5d200cc4585"
+  },
+  "scope": "Reopened native master; point coordinates sampled after dependency-graph evaluation on temporary linked copies of the original templates with and without only the final modifier. Uses all 19 live and 19 litter variants. Shoot formula checked before wind and camera checked after it. No claim of collision-free foliage or a physical growth simulation.",
+  "margin": {
+    "templates": [
+      {
+        "leaf": "Leaf · seven lobes · 00",
+        "litter": "Windrow · 00",
+        "tips": [
+          19,
+          30,
+          40,
+          53,
+          65,
+          77,
+          86
+        ],
+        "sinuses": [
+          14,
+          24,
+          35,
+          47,
+          59,
+          71,
+          81,
+          91
+        ]
+      },
+      {
+        "leaf": "Leaf · seven lobes · 01",
+        "litter": "Windrow · 01",
+        "tips": [
+          19,
+          29,
+          39,
+          54,
+          66,
+          77,
+          85
+        ],
+        "sinuses": [
+          14,
+          24,
+          34,
+          45,
+          61,
+          72,
+          81,
+          91
+        ]
+      },
+      {
+        "leaf": "Leaf · seven lobes · 02",
+        "litter": "Windrow · 02",
+        "tips": [
+          19,
+          29,
+          40,
+          52,
+          65,
+          78,
+          86
+        ],
+        "sinuses": [
+          14,
+          24,
+          34,
+          46,
+          59,
+          71,
+          82,
+          91
+        ]
+      },
+      {
+        "leaf": "Leaf · seven lobes · 03",
+        "litter": "Windrow · 03",
+        "tips": [
+          19,
+          28,
+          40,
+          52,
+          66,
+          76,
+          84
+        ],
+        "sinuses": [
+          14,
+          23,
+          33,
+          45,
+          59,
+          71,
+          81,
+          91
+        ]
+      },
+      {
+        "leaf": "Leaf · seven lobes · 04",
+        "litter": "Windrow · 04",
+        "tips": [
+          19,
+          28,
+          39,
+          52,
+          64,
+          76,
+          86
+        ],
+        "sinuses": [
+          14,
+          23,
+          33,
+          45,
+          59,
+          71,
+          81,
+          91
+        ]
+      },
+      {
+        "leaf": "Leaf · seven lobes · 05",
+        "litter": "Windrow · 05",
+        "tips": [
+          20,
+          28,
+          40,
+          53,
+          65,
+          76,
+          85
+        ],
+        "sinuses": [
+          14,
+          24,
+          33,
+          47,
+          59,
+          71,
+          81,
+          91
+        ]
+      },
+      {
+        "leaf": "Leaf · seven lobes · 06",
+        "litter": "Windrow · 06",
+        "tips": [
+          19,
+          29,
+          39,
+          54,
+          66,
+          76,
+          86
+        ],
+        "sinuses": [
+          14,
+          24,
+          34,
+          45,
+          60,
+          71,
+          81,
+          91
+        ]
+      },
+      {
+        "leaf": "Leaf · seven lobes · 07",
+        "litter": "Windrow · 07",
+        "tips": [
+          19,
+          29,
+          41,
+          53,
+          66,
+          76,
+          85
+        ],
+        "sinuses": [
+          14,
+          23,
+          35,
+          47,
+          61,
+          71,
+          81,
+          91
+        ]
+      },
+      {
+        "leaf": "Leaf · seven lobes · 08",
+        "litter": "Windrow · 08",
+        "tips": [
+          19,
+          29,
+          40,
+          53,
+          65,
+          76,
+          85
+        ],
+        "sinuses": [
+          14,
+          24,
+          34,
+          46,
+          59,
+          71,
+          81,
+          91
+        ]
+      },
+      {
+        "leaf": "Leaf · seven lobes · 09",
+        "litter": "Windrow · 09",
+        "tips": [
+          19,
+          29,
+          40,
+          52,
+          66,
+          76,
+          85
+        ],
+        "sinuses": [
+          14,
+          24,
+          34,
+          45,
+          59,
+          71,
+          81,
+          91
+        ]
+      },
+      {
+        "leaf": "Leaf · seven lobes · 10",
+        "litter": "Windrow · 10",
+        "tips": [
+          20,
+          28,
+          39,
+          52,
+          64,
+          76,
+          86
+        ],
+        "sinuses": [
+          14,
+          24,
+          33,
+          45,
+          59,
+          71,
+          81,
+          91
+        ]
+      },
+      {
+        "leaf": "Leaf · seven lobes · 11",
+        "litter": "Windrow · 11",
+        "tips": [
+          21,
+          29,
+          40,
+          52,
+          66,
+          77,
+          85
+        ],
+        "sinuses": [
+          14,
+          25,
+          35,
+          46,
+          59,
+          71,
+          81,
+          91
+        ]
+      },
+      {
+        "leaf": "Leaf · seven lobes · 12",
+        "litter": "Windrow · 12",
+        "tips": [
+          20,
+          29,
+          39,
+          52,
+          66,
+          77,
+          84
+        ],
+        "sinuses": [
+          14,
+          24,
+          34,
+          45,
+          59,
+          72,
+          81,
+          91
+        ]
+      },
+      {
+        "leaf": "Leaf · seven lobes · 13",
+        "litter": "Windrow · 13",
+        "tips": [
+          19,
+          29,
+          41,
+          52,
+          65,
+          77,
+          85
+        ],
+        "sinuses": [
+          14,
+          24,
+          35,
+          46,
+          59,
+          71,
+          81,
+          91
+        ]
+      },
+      {
+        "leaf": "Leaf · seven lobes · 14",
+        "litter": "Windrow · 14",
+        "tips": [
+          20,
+          28,
+          39,
+          52,
+          65,
+          77,
+          85
+        ],
+        "sinuses": [
+          14,
+          23,
+          33,
+          45,
+          59,
+          71,
+          81,
+          91
+        ]
+      },
+      {
+        "leaf": "Leaf · seven lobes · 15",
+        "litter": "Windrow · 15",
+        "tips": [
+          19,
+          29,
+          40,
+          52,
+          66,
+          77,
+          86
+        ],
+        "sinuses": [
+          14,
+          23,
+          34,
+          46,
+          59,
+          72,
+          82,
+          91
+        ]
+      },
+      {
+        "leaf": "Leaf · seven lobes · 16",
+        "litter": "Windrow · 16",
+        "tips": [
+          19,
+          28,
+          40,
+          54,
+          66,
+          77,
+          85
+        ],
+        "sinuses": [
+          14,
+          23,
+          33,
+          47,
+          60,
+          72,
+          81,
+          91
+        ]
+      },
+      {
+        "leaf": "Leaf · seven lobes · 17",
+        "litter": "Windrow · 17",
+        "tips": [
+          20,
+          28,
+          40,
+          53,
+          65,
+          76,
+          85
+        ],
+        "sinuses": [
+          14,
+          24,
+          34,
+          47,
+          59,
+          71,
+          81,
+          91
+        ]
+      },
+      {
+        "leaf": "Leaf · seven lobes · 18",
+        "litter": "Windrow · 18",
+        "tips": [
+          19,
+          28,
+          39,
+          52,
+          65,
+          76,
+          84
+        ],
+        "sinuses": [
+          14,
+          23,
+          33,
+          45,
+          59,
+          71,
+          81,
+          91
+        ]
+      }
+    ],
+    "rays": 736,
+    "faces": 3773,
+    "points": 3869,
+    "teeth": 118,
+    "base": 3681,
+    "tuft": 3737
+  },
+  "whole_flower_count": 177,
+  "flower_forms": 10,
+  "fixed_filament_seats_per_form": 8,
+  "fixed_petal_and_sepal_bases_per_form": 10,
+  "wood_node": "Submillimetre rim",
+  "shoot": 16,
+  "ring": 6,
+  "vertex": 1968,
+  "dates": [
+    2471,
+    2479,
+    2486,
+    2492,
+    2497,
+    2518,
+    2561,
+    2596,
+    2606,
+    2645,
+    2657,
+    2666,
+    2671,
+    2687,
+    2693,
+    2705,
+    2720,
+    2772
+  ],
+  "flowers": {
+    "2471": {
+      "Maple floret 00 | pistillate": 0.0,
+      "Maple floret 00 | staminate": 0.0,
+      "Maple floret 01 | pistillate": 0.0,
+      "Maple floret 01 | staminate": 0.0,
+      "Maple floret 02 | pistillate": 0.0,
+      "Maple floret 02 | staminate": 0.0,
+      "Maple floret 03 | pistillate": 0.0,
+      "Maple floret 03 | staminate": 0.0,
+      "Maple floret 04 | pistillate": 0.0,
+      "Maple floret 04 | staminate": 0.0
+    },
+    "2479": {
+      "Maple floret 00 | pistillate": 0.09,
+      "Maple floret 00 | staminate": 0.09,
+      "Maple floret 01 | pistillate": 0.065398,
+      "Maple floret 01 | staminate": 0.065398,
+      "Maple floret 02 | pistillate": 0.040803,
+      "Maple floret 02 | staminate": 0.040803,
+      "Maple floret 03 | pistillate": 0.016201,
+      "Maple floret 03 | staminate": 0.016201,
+      "Maple floret 04 | pistillate": 0.0,
+      "Maple floret 04 | staminate": 0.0
+    },
+    "2486": {
+      "Maple floret 00 | pistillate": 0.88,
+      "Maple floret 00 | staminate": 0.88,
+      "Maple floret 01 | pistillate": 0.830796,
+      "Maple floret 01 | staminate": 0.830796,
+      "Maple floret 02 | pistillate": 0.730415,
+      "Maple floret 02 | staminate": 0.730415,
+      "Maple floret 03 | pistillate": 0.615605,
+      "Maple floret 03 | staminate": 0.615605,
+      "Maple floret 04 | pistillate": 0.500796,
+      "Maple floret 04 | staminate": 0.500796
+    },
+    "2492": {
+      "Maple floret 00 | pistillate": 0.912,
+      "Maple floret 00 | staminate": 0.912,
+      "Maple floret 01 | pistillate": 0.930041,
+      "Maple floret 01 | staminate": 0.930041,
+      "Maple floret 02 | pistillate": 0.948078,
+      "Maple floret 02 | staminate": 0.948078,
+      "Maple floret 03 | pistillate": 0.966119,
+      "Maple floret 03 | staminate": 0.966119,
+      "Maple floret 04 | pistillate": 0.984161,
+      "Maple floret 04 | staminate": 0.984161
+    },
+    "2497": {
+      "Maple floret 00 | pistillate": 0.738,
+      "Maple floret 00 | staminate": 0.738,
+      "Maple floret 01 | pistillate": 0.769163,
+      "Maple floret 01 | staminate": 0.769163,
+      "Maple floret 02 | pistillate": 0.800316,
+      "Maple floret 02 | staminate": 0.800316,
+      "Maple floret 03 | pistillate": 0.831478,
+      "Maple floret 03 | staminate": 0.831478,
+      "Maple floret 04 | pistillate": 0.862641,
+      "Maple floret 04 | staminate": 0.862641
+    },
+    "2518": {
+      "Maple floret 00 | pistillate": 0.255,
+      "Maple floret 00 | staminate": 0.255,
+      "Maple floret 01 | pistillate": 0.268941,
+      "Maple floret 01 | staminate": 0.268941,
+      "Maple floret 02 | pistillate": 0.282878,
+      "Maple floret 02 | staminate": 0.282878,
+      "Maple floret 03 | pistillate": 0.296819,
+      "Maple floret 03 | staminate": 0.296819,
+      "Maple floret 04 | pistillate": 0.31076,
+      "Maple floret 04 | staminate": 0.31076
+    },
+    "2561": {
+      "Maple floret 00 | pistillate": 0.0,
+      "Maple floret 00 | staminate": 0.0,
+      "Maple floret 01 | pistillate": 0.0,
+      "Maple floret 01 | staminate": 0.0,
+      "Maple floret 02 | pistillate": 0.0,
+      "Maple floret 02 | staminate": 0.0,
+      "Maple floret 03 | pistillate": 0.0,
+      "Maple floret 03 | staminate": 0.0,
+      "Maple floret 04 | pistillate": 0.0,
+      "Maple floret 04 | staminate": 0.0
+    },
+    "2596": {
+      "Maple floret 00 | pistillate": 0.0,
+      "Maple floret 00 | staminate": 0.0,
+      "Maple floret 01 | pistillate": 0.0,
+      "Maple floret 01 | staminate": 0.0,
+      "Maple floret 02 | pistillate": 0.0,
+      "Maple floret 02 | staminate": 0.0,
+      "Maple floret 03 | pistillate": 0.0,
+      "Maple floret 03 | staminate": 0.0,
+      "Maple floret 04 | pistillate": 0.0,
+      "Maple floret 04 | staminate": 0.0
+    },
+    "2606": {
+      "Maple floret 00 | pistillate": 0.0,
+      "Maple floret 00 | staminate": 0.0,
+      "Maple floret 01 | pistillate": 0.0,
+      "Maple floret 01 | staminate": 0.0,
+      "Maple floret 02 | pistillate": 0.0,
+      "Maple floret 02 | staminate": 0.0,
+      "Maple floret 03 | pistillate": 0.0,
+      "Maple floret 03 | staminate": 0.0,
+      "Maple floret 04 | pistillate": 0.0,
+      "Maple floret 04 | staminate": 0.0
+    },
+    "2645": {
+      "Maple floret 00 | pistillate": 0.0,
+      "Maple floret 00 | staminate": 0.0,
+      "Maple floret 01 | pistillate": 0.0,
+      "Maple floret 01 | staminate": 0.0,
+      "Maple floret 02 | pistillate": 0.0,
+      "Maple floret 02 | staminate": 0.0,
+      "Maple floret 03 | pistillate": 0.0,
+      "Maple floret 03 | staminate": 0.0,
+      "Maple floret 04 | pistillate": 0.0,
+      "Maple floret 04 | staminate": 0.0
+    },
+    "2657": {
+      "Maple floret 00 | pistillate": 0.03,
+      "Maple floret 00 | staminate": 0.03,
+      "Maple floret 01 | pistillate": 0.005398,
+      "Maple floret 01 | staminate": 0.005398,
+      "Maple floret 02 | pistillate": 0.0,
+      "Maple floret 02 | staminate": 0.0,
+      "Maple floret 03 | pistillate": 0.0,
+      "Maple floret 03 | staminate": 0.0,
+      "Maple floret 04 | pistillate": 0.0,
+      "Maple floret 04 | staminate": 0.0
+    },
+    "2666": {
+      "Maple floret 00 | pistillate": 0.88,
+      "Maple floret 00 | staminate": 0.88,
+      "Maple floret 01 | pistillate": 0.830796,
+      "Maple floret 01 | staminate": 0.830796,
+      "Maple floret 02 | pistillate": 0.730415,
+      "Maple floret 02 | staminate": 0.730415,
+      "Maple floret 03 | pistillate": 0.615605,
+      "Maple floret 03 | staminate": 0.615605,
+      "Maple floret 04 | pistillate": 0.500796,
+      "Maple floret 04 | staminate": 0.500796
+    },
+    "2671": {
+      "Maple floret 00 | pistillate": 0.934,
+      "Maple floret 00 | staminate": 0.934,
+      "Maple floret 01 | pistillate": 0.952042,
+      "Maple floret 01 | staminate": 0.952042,
+      "Maple floret 02 | pistillate": 0.970078,
+      "Maple floret 02 | staminate": 0.970078,
+      "Maple floret 03 | pistillate": 0.988119,
+      "Maple floret 03 | staminate": 0.988119,
+      "Maple floret 04 | pistillate": 0.983198,
+      "Maple floret 04 | staminate": 0.983198
+    },
+    "2687": {
+      "Maple floret 00 | pistillate": 0.442,
+      "Maple floret 00 | staminate": 0.442,
+      "Maple floret 01 | pistillate": 0.455941,
+      "Maple floret 01 | staminate": 0.455941,
+      "Maple floret 02 | pistillate": 0.469878,
+      "Maple floret 02 | staminate": 0.469878,
+      "Maple floret 03 | pistillate": 0.483819,
+      "Maple floret 03 | staminate": 0.483819,
+      "Maple floret 04 | pistillate": 0.49776,
+      "Maple floret 04 | staminate": 0.49776
+    },
+    "2693": {
+      "Maple floret 00 | pistillate": 0.34,
+      "Maple floret 00 | staminate": 0.34,
+      "Maple floret 01 | pistillate": 0.353941,
+      "Maple floret 01 | staminate": 0.353941,
+      "Maple floret 02 | pistillate": 0.367878,
+      "Maple floret 02 | staminate": 0.367878,
+      "Maple floret 03 | pistillate": 0.381819,
+      "Maple floret 03 | staminate": 0.381819,
+      "Maple floret 04 | pistillate": 0.39576,
+      "Maple floret 04 | staminate": 0.39576
+    },
+    "2705": {
+      "Maple floret 00 | pistillate": 0.136,
+      "Maple floret 00 | staminate": 0.136,
+      "Maple floret 01 | pistillate": 0.149941,
+      "Maple floret 01 | staminate": 0.149941,
+      "Maple floret 02 | pistillate": 0.163878,
+      "Maple floret 02 | staminate": 0.163878,
+      "Maple floret 03 | pistillate": 0.177819,
+      "Maple floret 03 | staminate": 0.177819,
+      "Maple floret 04 | pistillate": 0.19176,
+      "Maple floret 04 | staminate": 0.19176
+    },
+    "2720": {
+      "Maple floret 00 | pistillate": 0.0,
+      "Maple floret 00 | staminate": 0.0,
+      "Maple floret 01 | pistillate": 0.0,
+      "Maple floret 01 | staminate": 0.0,
+      "Maple floret 02 | pistillate": 0.0,
+      "Maple floret 02 | staminate": 0.0,
+      "Maple floret 03 | pistillate": 0.0,
+      "Maple floret 03 | staminate": 0.0,
+      "Maple floret 04 | pistillate": 0.0,
+      "Maple floret 04 | staminate": 0.0
+    },
+    "2772": {
+      "Maple floret 00 | pistillate": 0.0,
+      "Maple floret 00 | staminate": 0.0,
+      "Maple floret 01 | pistillate": 0.0,
+      "Maple floret 01 | staminate": 0.0,
+      "Maple floret 02 | pistillate": 0.0,
+      "Maple floret 02 | staminate": 0.0,
+      "Maple floret 03 | pistillate": 0.0,
+      "Maple floret 03 | staminate": 0.0,
+      "Maple floret 04 | pistillate": 0.0,
+      "Maple floret 04 | staminate": 0.0
+    }
+  },
+  "extension": {
+    "2657": {
+      "max_deviation_from_predicted_mm": 0.00044811,
+      "points": 25920,
+      "shoot_diameter_mm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "at_second_pair_mm": 0.0
+    },
+    "2666": {
+      "max_deviation_from_predicted_mm": 0.00045384,
+      "points": 25920,
+      "shoot_diameter_mm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "at_second_pair_mm": 0.0
+    },
+    "2671": {
+      "max_deviation_from_predicted_mm": 0.00045912,
+      "points": 25920,
+      "shoot_diameter_mm": [
+        0.02841,
+        0.028183,
+        0.027119,
+        0.031765,
+        0.025693,
+        0.02422,
+        0.027606,
+        0.022014,
+        0.021159,
+        0.018997,
+        0.020878,
+        0.016722,
+        0.014693,
+        0.012118,
+        0.012474
+      ],
+      "at_second_pair_mm": 0.027606
+    },
+    "2687": {
+      "max_deviation_from_predicted_mm": 0.00048498,
+      "points": 25920,
+      "shoot_diameter_mm": [
+        0.891327,
+        0.864445,
+        0.810685,
+        0.937367,
+        0.748533,
+        0.691403,
+        0.771024,
+        0.624052,
+        0.600476,
+        0.56307,
+        0.651966,
+        0.519907,
+        0.486367,
+        0.435888,
+        0.497036
+      ],
+      "at_second_pair_mm": 0.771024,
+      "vertex_to_lens_centre_at_focus_mm": 0.00056855
+    },
+    "2693": {
+      "max_deviation_from_predicted_mm": 0.00047558,
+      "points": 25920,
+      "shoot_diameter_mm": [
+        0.975945,
+        0.94405,
+        0.879989,
+        1.012112,
+        0.805026,
+        0.735966,
+        0.811992,
+        0.654787,
+        0.625989,
+        0.584068,
+        0.678104,
+        0.542944,
+        0.514951,
+        0.476482,
+        0.555132
+      ],
+      "at_second_pair_mm": 0.811992,
+      "vertex_to_lens_centre_at_focus_mm": 0.00044445
+    },
+    "2705": {
+      "max_deviation_from_predicted_mm": 0.00045836,
+      "points": 25920,
+      "shoot_diameter_mm": [
+        1.11867,
+        1.080367,
+        1.002148,
+        1.145665,
+        0.906906,
+        0.818937,
+        0.888927,
+        0.715262,
+        0.678139,
+        0.622224,
+        0.714172,
+        0.567854,
+        0.530889,
+        0.488357,
+        0.571319
+      ],
+      "at_second_pair_mm": 0.888927,
+      "vertex_to_lens_centre_at_focus_mm": 0.0003121
+    },
+    "2720": {
+      "max_deviation_from_predicted_mm": 0.00042416,
+      "points": 25920,
+      "shoot_diameter_mm": [
+        1.39895,
+        1.356121,
+        1.266629,
+        1.456018,
+        1.155413,
+        1.049918,
+        1.143673,
+        0.919145,
+        0.869987,
+        0.794775,
+        0.90586,
+        0.717441,
+        0.663969,
+        0.597221,
+        0.688872
+      ],
+      "at_second_pair_mm": 1.143673,
+      "vertex_to_lens_centre_at_focus_mm": 0.00042295
+    },
+    "2772": {
+      "max_deviation_from_predicted_mm": 0.0002559,
+      "points": 25920,
+      "shoot_diameter_mm": [
+        1.575412,
+        1.545227,
+        1.482932,
+        1.741706,
+        1.40135,
+        1.322766,
+        1.508519,
+        1.232565,
+        1.204522,
+        1.153538,
+        1.359373,
+        1.096059,
+        1.049624,
+        0.99289,
+        1.172474
+      ],
+      "at_second_pair_mm": 1.508519,
+      "vertex_to_lens_centre_at_focus_mm": 0.00031503
+    }
+  },
+  "leaf_and_litter": {
+    "2486": {
+      "Leaf · seven lobes · 00": {
+        "kind": "leaf",
+        "min_3d_area": 3.8780144761823127e-07,
+        "nonpositive_z_normals": 63,
+        "max_midline_error": 5.14e-08,
+        "max_point_error": 1.167e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.939246
+      },
+      "Windrow · 00": {
+        "kind": "litter",
+        "min_3d_area": 6.912122494777044e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.49e-08,
+        "max_point_error": 1.175e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.941657
+      },
+      "Leaf · seven lobes · 01": {
+        "kind": "leaf",
+        "min_3d_area": 4.525764335705995e-07,
+        "nonpositive_z_normals": 28,
+        "max_midline_error": 3.2e-08,
+        "max_point_error": 1.237e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 0.943243
+      },
+      "Windrow · 01": {
+        "kind": "litter",
+        "min_3d_area": 6.861513726821389e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.07e-08,
+        "max_point_error": 1.156e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 0.938654
+      },
+      "Leaf · seven lobes · 02": {
+        "kind": "leaf",
+        "min_3d_area": 4.861132288205445e-07,
+        "nonpositive_z_normals": 28,
+        "max_midline_error": 3.5e-08,
+        "max_point_error": 9.78e-08,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.006186
+      },
+      "Windrow · 02": {
+        "kind": "litter",
+        "min_3d_area": 7.722467925148461e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.61e-08,
+        "max_point_error": 1.062e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 0.993112
+      },
+      "Leaf · seven lobes · 03": {
+        "kind": "leaf",
+        "min_3d_area": 3.880051102671098e-07,
+        "nonpositive_z_normals": 45,
+        "max_midline_error": 4.46e-08,
+        "max_point_error": 1.024e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.08638
+      },
+      "Windrow · 03": {
+        "kind": "litter",
+        "min_3d_area": 7.648728332493485e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.9e-08,
+        "max_point_error": 1.11e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.109106
+      },
+      "Leaf · seven lobes · 04": {
+        "kind": "leaf",
+        "min_3d_area": 4.856409250016235e-07,
+        "nonpositive_z_normals": 72,
+        "max_midline_error": 4.01e-08,
+        "max_point_error": 9.88e-08,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 0.984923
+      },
+      "Windrow · 04": {
+        "kind": "litter",
+        "min_3d_area": 7.5367650144846e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.65e-08,
+        "max_point_error": 1.223e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.016455
+      },
+      "Leaf · seven lobes · 05": {
+        "kind": "leaf",
+        "min_3d_area": 5.73215044138824e-07,
+        "nonpositive_z_normals": 38,
+        "max_midline_error": 3.13e-08,
+        "max_point_error": 1.242e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.064648
+      },
+      "Windrow · 05": {
+        "kind": "litter",
+        "min_3d_area": 9.037807312698633e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 1.68e-08,
+        "max_point_error": 1.191e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.105281
+      },
+      "Leaf · seven lobes · 06": {
+        "kind": "leaf",
+        "min_3d_area": 3.58302280376332e-07,
+        "nonpositive_z_normals": 21,
+        "max_midline_error": 2.79e-08,
+        "max_point_error": 1.258e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 1.079596
+      },
+      "Windrow · 06": {
+        "kind": "litter",
+        "min_3d_area": 8.241256315353428e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 6.14e-08,
+        "max_point_error": 1.276e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 1.103238
+      },
+      "Leaf · seven lobes · 07": {
+        "kind": "leaf",
+        "min_3d_area": 4.2753307760088465e-07,
+        "nonpositive_z_normals": 41,
+        "max_midline_error": 3.33e-08,
+        "max_point_error": 1.192e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.026235
+      },
+      "Windrow · 07": {
+        "kind": "litter",
+        "min_3d_area": 7.208069206131726e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 8.24e-08,
+        "max_point_error": 9.96e-08,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.022679
+      },
+      "Leaf · seven lobes · 08": {
+        "kind": "leaf",
+        "min_3d_area": 4.563732779729259e-07,
+        "nonpositive_z_normals": 54,
+        "max_midline_error": 2.52e-08,
+        "max_point_error": 1.163e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 0.994326
+      },
+      "Windrow · 08": {
+        "kind": "litter",
+        "min_3d_area": 7.797752440810747e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.73e-08,
+        "max_point_error": 1.175e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.007995
+      },
+      "Leaf · seven lobes · 09": {
+        "kind": "leaf",
+        "min_3d_area": 4.652022964973978e-07,
+        "nonpositive_z_normals": 23,
+        "max_midline_error": 6.38e-08,
+        "max_point_error": 1.516e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.073749
+      },
+      "Windrow · 09": {
+        "kind": "litter",
+        "min_3d_area": 7.26850420493893e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.86e-08,
+        "max_point_error": 1.46e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.100418
+      },
+      "Leaf · seven lobes · 10": {
+        "kind": "leaf",
+        "min_3d_area": 6.066816595318896e-07,
+        "nonpositive_z_normals": 27,
+        "max_midline_error": 3.58e-08,
+        "max_point_error": 1.103e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.041624
+      },
+      "Windrow · 10": {
+        "kind": "litter",
+        "min_3d_area": 1.0059105360130164e-06,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.29e-08,
+        "max_point_error": 1.317e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.064594
+      },
+      "Leaf · seven lobes · 11": {
+        "kind": "leaf",
+        "min_3d_area": 5.394572248414798e-07,
+        "nonpositive_z_normals": 62,
+        "max_midline_error": 3.7e-08,
+        "max_point_error": 1.124e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.070246
+      },
+      "Windrow · 11": {
+        "kind": "litter",
+        "min_3d_area": 9.127452975909506e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 6.42e-08,
+        "max_point_error": 1.164e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.093067
+      },
+      "Leaf · seven lobes · 12": {
+        "kind": "leaf",
+        "min_3d_area": 5.552014686261484e-07,
+        "nonpositive_z_normals": 54,
+        "max_midline_error": 4.8e-08,
+        "max_point_error": 1.367e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.097081
+      },
+      "Windrow · 12": {
+        "kind": "litter",
+        "min_3d_area": 9.875674250454477e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.82e-08,
+        "max_point_error": 1.298e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.087154
+      },
+      "Leaf · seven lobes · 13": {
+        "kind": "leaf",
+        "min_3d_area": 3.906199391493297e-07,
+        "nonpositive_z_normals": 35,
+        "max_midline_error": 3.16e-08,
+        "max_point_error": 1.839e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.107471
+      },
+      "Windrow · 13": {
+        "kind": "litter",
+        "min_3d_area": 6.254164308139094e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.53e-08,
+        "max_point_error": 1.75e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.117197
+      },
+      "Leaf · seven lobes · 14": {
+        "kind": "leaf",
+        "min_3d_area": 5.965656453888168e-07,
+        "nonpositive_z_normals": 18,
+        "max_midline_error": 2.03e-08,
+        "max_point_error": 1.006e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.083922
+      },
+      "Windrow · 14": {
+        "kind": "litter",
+        "min_3d_area": 8.240535969459601e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.9e-08,
+        "max_point_error": 1.095e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.102171
+      },
+      "Leaf · seven lobes · 15": {
+        "kind": "leaf",
+        "min_3d_area": 4.328969392814204e-07,
+        "nonpositive_z_normals": 46,
+        "max_midline_error": 2.43e-08,
+        "max_point_error": 1.277e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.05373
+      },
+      "Windrow · 15": {
+        "kind": "litter",
+        "min_3d_area": 6.243922016806012e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.16e-08,
+        "max_point_error": 1.12e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.06479
+      },
+      "Leaf · seven lobes · 16": {
+        "kind": "leaf",
+        "min_3d_area": 3.9018590734167864e-07,
+        "nonpositive_z_normals": 38,
+        "max_midline_error": 3.16e-08,
+        "max_point_error": 1.147e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 0.982777
+      },
+      "Windrow · 16": {
+        "kind": "litter",
+        "min_3d_area": 7.010575708523525e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.22e-08,
+        "max_point_error": 1.208e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.009341
+      },
+      "Leaf · seven lobes · 17": {
+        "kind": "leaf",
+        "min_3d_area": 6.07319125535081e-07,
+        "nonpositive_z_normals": 19,
+        "max_midline_error": 3.3e-08,
+        "max_point_error": 1.028e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.935709
+      },
+      "Windrow · 17": {
+        "kind": "litter",
+        "min_3d_area": 8.518379771896556e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.44e-08,
+        "max_point_error": 1.024e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.979794
+      },
+      "Leaf · seven lobes · 18": {
+        "kind": "leaf",
+        "min_3d_area": 4.0427971252503203e-07,
+        "nonpositive_z_normals": 53,
+        "max_midline_error": 2.71e-08,
+        "max_point_error": 1.252e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.041288
+      },
+      "Windrow · 18": {
+        "kind": "litter",
+        "min_3d_area": 6.865507345845134e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.98e-08,
+        "max_point_error": 9.29e-08,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.035509
+      }
+    },
+    "2561": {
+      "Leaf · seven lobes · 00": {
+        "kind": "leaf",
+        "min_3d_area": 7.079913986908298e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.36e-08,
+        "max_point_error": 1.271e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.99409
+      },
+      "Windrow · 00": {
+        "kind": "litter",
+        "min_3d_area": 6.912122494777044e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.49e-08,
+        "max_point_error": 1.175e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.941657
+      },
+      "Leaf · seven lobes · 01": {
+        "kind": "leaf",
+        "min_3d_area": 7.069190194298904e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.43e-08,
+        "max_point_error": 1.14e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.015096
+      },
+      "Windrow · 01": {
+        "kind": "litter",
+        "min_3d_area": 6.861513726821389e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.07e-08,
+        "max_point_error": 1.156e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 0.938654
+      },
+      "Leaf · seven lobes · 02": {
+        "kind": "leaf",
+        "min_3d_area": 8.093306196868044e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 6.66e-08,
+        "max_point_error": 1.129e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.084114
+      },
+      "Windrow · 02": {
+        "kind": "litter",
+        "min_3d_area": 7.722467925148461e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.61e-08,
+        "max_point_error": 1.062e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 0.993112
+      },
+      "Leaf · seven lobes · 03": {
+        "kind": "leaf",
+        "min_3d_area": 8.067250462483125e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.16e-08,
+        "max_point_error": 1.087e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.14919
+      },
+      "Windrow · 03": {
+        "kind": "litter",
+        "min_3d_area": 7.648728332493485e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.9e-08,
+        "max_point_error": 1.11e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.109106
+      },
+      "Leaf · seven lobes · 04": {
+        "kind": "leaf",
+        "min_3d_area": 8.119421586390577e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 6.99e-08,
+        "max_point_error": 1.401e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.062623
+      },
+      "Windrow · 04": {
+        "kind": "litter",
+        "min_3d_area": 7.5367650144846e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.65e-08,
+        "max_point_error": 1.223e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.016455
+      },
+      "Leaf · seven lobes · 05": {
+        "kind": "leaf",
+        "min_3d_area": 9.571089509514443e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 1.65e-08,
+        "max_point_error": 1.31e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.138705
+      },
+      "Windrow · 05": {
+        "kind": "litter",
+        "min_3d_area": 9.037807312698633e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 1.68e-08,
+        "max_point_error": 1.191e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.105281
+      },
+      "Leaf · seven lobes · 06": {
+        "kind": "leaf",
+        "min_3d_area": 8.47705826522467e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.86e-08,
+        "max_point_error": 1.465e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 1.177664
+      },
+      "Windrow · 06": {
+        "kind": "litter",
+        "min_3d_area": 8.241256315353428e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 6.14e-08,
+        "max_point_error": 1.276e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 1.103238
+      },
+      "Leaf · seven lobes · 07": {
+        "kind": "leaf",
+        "min_3d_area": 7.545239694372965e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.95e-08,
+        "max_point_error": 1.055e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.116836
+      },
+      "Windrow · 07": {
+        "kind": "litter",
+        "min_3d_area": 7.208069206131726e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 8.24e-08,
+        "max_point_error": 9.96e-08,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.022679
+      },
+      "Leaf · seven lobes · 08": {
+        "kind": "leaf",
+        "min_3d_area": 7.934846549643381e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.99e-08,
+        "max_point_error": 1.209e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.072391
+      },
+      "Windrow · 08": {
+        "kind": "litter",
+        "min_3d_area": 7.797752440810747e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.73e-08,
+        "max_point_error": 1.175e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.007995
+      },
+      "Leaf · seven lobes · 09": {
+        "kind": "leaf",
+        "min_3d_area": 7.842923365654252e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 8.58e-08,
+        "max_point_error": 2.085e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.14452
+      },
+      "Windrow · 09": {
+        "kind": "litter",
+        "min_3d_area": 7.26850420493893e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.86e-08,
+        "max_point_error": 1.46e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.100418
+      },
+      "Leaf · seven lobes · 10": {
+        "kind": "leaf",
+        "min_3d_area": 1.0831861858624638e-06,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.83e-08,
+        "max_point_error": 1.321e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.099011
+      },
+      "Windrow · 10": {
+        "kind": "litter",
+        "min_3d_area": 1.0059105360130164e-06,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.29e-08,
+        "max_point_error": 1.317e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.064594
+      },
+      "Leaf · seven lobes · 11": {
+        "kind": "leaf",
+        "min_3d_area": 1.0839715848338251e-06,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.22e-08,
+        "max_point_error": 1.234e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.160422
+      },
+      "Windrow · 11": {
+        "kind": "litter",
+        "min_3d_area": 9.127452975909506e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 6.42e-08,
+        "max_point_error": 1.164e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.093067
+      },
+      "Leaf · seven lobes · 12": {
+        "kind": "leaf",
+        "min_3d_area": 1.061990935534432e-06,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.76e-08,
+        "max_point_error": 1.162e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.174542
+      },
+      "Windrow · 12": {
+        "kind": "litter",
+        "min_3d_area": 9.875674250454477e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.82e-08,
+        "max_point_error": 1.298e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.087154
+      },
+      "Leaf · seven lobes · 13": {
+        "kind": "leaf",
+        "min_3d_area": 7.263240933044337e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.71e-08,
+        "max_point_error": 1.569e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.174993
+      },
+      "Windrow · 13": {
+        "kind": "litter",
+        "min_3d_area": 6.254164308139094e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.53e-08,
+        "max_point_error": 1.75e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.117197
+      },
+      "Leaf · seven lobes · 14": {
+        "kind": "leaf",
+        "min_3d_area": 8.463546654590128e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.13e-08,
+        "max_point_error": 1.331e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.170984
+      },
+      "Windrow · 14": {
+        "kind": "litter",
+        "min_3d_area": 8.240535969459601e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.9e-08,
+        "max_point_error": 1.095e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.102171
+      },
+      "Leaf · seven lobes · 15": {
+        "kind": "leaf",
+        "min_3d_area": 7.600727255455297e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.83e-08,
+        "max_point_error": 1.21e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.137415
+      },
+      "Windrow · 15": {
+        "kind": "litter",
+        "min_3d_area": 6.243922016806012e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.16e-08,
+        "max_point_error": 1.12e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.06479
+      },
+      "Leaf · seven lobes · 16": {
+        "kind": "leaf",
+        "min_3d_area": 6.704337847786449e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.69e-08,
+        "max_point_error": 1.124e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.062069
+      },
+      "Windrow · 16": {
+        "kind": "litter",
+        "min_3d_area": 7.010575708523525e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.22e-08,
+        "max_point_error": 1.208e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.009341
+      },
+      "Leaf · seven lobes · 17": {
+        "kind": "leaf",
+        "min_3d_area": 8.087257376605655e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.69e-08,
+        "max_point_error": 1.115e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 1.039787
+      },
+      "Windrow · 17": {
+        "kind": "litter",
+        "min_3d_area": 8.518379771896556e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.44e-08,
+        "max_point_error": 1.024e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.979794
+      },
+      "Leaf · seven lobes · 18": {
+        "kind": "leaf",
+        "min_3d_area": 7.645118760759392e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.11e-08,
+        "max_point_error": 1.091e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.098724
+      },
+      "Windrow · 18": {
+        "kind": "litter",
+        "min_3d_area": 6.865507345845134e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.98e-08,
+        "max_point_error": 9.29e-08,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.035509
+      }
+    },
+    "2596": {
+      "Leaf · seven lobes · 00": {
+        "kind": "leaf",
+        "min_3d_area": 6.9535133486452e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.8e-08,
+        "max_point_error": 1.229e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.949434
+      },
+      "Windrow · 00": {
+        "kind": "litter",
+        "min_3d_area": 6.912122494777044e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.49e-08,
+        "max_point_error": 1.175e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.941657
+      },
+      "Leaf · seven lobes · 01": {
+        "kind": "leaf",
+        "min_3d_area": 7.14011078550057e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.96e-08,
+        "max_point_error": 1.439e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 0.961179
+      },
+      "Windrow · 01": {
+        "kind": "litter",
+        "min_3d_area": 6.861513726821389e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.07e-08,
+        "max_point_error": 1.156e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 0.938654
+      },
+      "Leaf · seven lobes · 02": {
+        "kind": "leaf",
+        "min_3d_area": 8.087709082269772e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.52e-08,
+        "max_point_error": 1.141e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.019914
+      },
+      "Windrow · 02": {
+        "kind": "litter",
+        "min_3d_area": 7.722467925148461e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.61e-08,
+        "max_point_error": 1.062e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 0.993112
+      },
+      "Leaf · seven lobes · 03": {
+        "kind": "leaf",
+        "min_3d_area": 8.178444166463812e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.52e-08,
+        "max_point_error": 1.163e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.11605
+      },
+      "Windrow · 03": {
+        "kind": "litter",
+        "min_3d_area": 7.648728332493485e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.9e-08,
+        "max_point_error": 1.11e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.109106
+      },
+      "Leaf · seven lobes · 04": {
+        "kind": "leaf",
+        "min_3d_area": 8.270187324581293e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.78e-08,
+        "max_point_error": 1.098e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.026378
+      },
+      "Windrow · 04": {
+        "kind": "litter",
+        "min_3d_area": 7.5367650144846e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.65e-08,
+        "max_point_error": 1.223e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.016455
+      },
+      "Leaf · seven lobes · 05": {
+        "kind": "leaf",
+        "min_3d_area": 9.508027095390936e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 1.78e-08,
+        "max_point_error": 1.2e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.094126
+      },
+      "Windrow · 05": {
+        "kind": "litter",
+        "min_3d_area": 9.037807312698633e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 1.68e-08,
+        "max_point_error": 1.191e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.105281
+      },
+      "Leaf · seven lobes · 06": {
+        "kind": "leaf",
+        "min_3d_area": 8.502488660636265e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.54e-08,
+        "max_point_error": 1.17e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 1.12794
+      },
+      "Windrow · 06": {
+        "kind": "litter",
+        "min_3d_area": 8.241256315353428e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 6.14e-08,
+        "max_point_error": 1.276e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 1.103238
+      },
+      "Leaf · seven lobes · 07": {
+        "kind": "leaf",
+        "min_3d_area": 7.548484159601562e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.82e-08,
+        "max_point_error": 1.121e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.048879
+      },
+      "Windrow · 07": {
+        "kind": "litter",
+        "min_3d_area": 7.208069206131726e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 8.24e-08,
+        "max_point_error": 9.96e-08,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.022679
+      },
+      "Leaf · seven lobes · 08": {
+        "kind": "leaf",
+        "min_3d_area": 7.926609255507012e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.82e-08,
+        "max_point_error": 1.14e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.025241
+      },
+      "Windrow · 08": {
+        "kind": "litter",
+        "min_3d_area": 7.797752440810747e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.73e-08,
+        "max_point_error": 1.175e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.007995
+      },
+      "Leaf · seven lobes · 09": {
+        "kind": "leaf",
+        "min_3d_area": 7.875095448616898e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.64e-08,
+        "max_point_error": 1.968e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.105018
+      },
+      "Windrow · 09": {
+        "kind": "litter",
+        "min_3d_area": 7.26850420493893e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.86e-08,
+        "max_point_error": 1.46e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.100418
+      },
+      "Leaf · seven lobes · 10": {
+        "kind": "leaf",
+        "min_3d_area": 1.0873295470952038e-06,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.12e-08,
+        "max_point_error": 1.28e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.059072
+      },
+      "Windrow · 10": {
+        "kind": "litter",
+        "min_3d_area": 1.0059105360130164e-06,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.29e-08,
+        "max_point_error": 1.317e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.064594
+      },
+      "Leaf · seven lobes · 11": {
+        "kind": "leaf",
+        "min_3d_area": 1.0504398914536828e-06,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.81e-08,
+        "max_point_error": 1.283e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.115058
+      },
+      "Windrow · 11": {
+        "kind": "litter",
+        "min_3d_area": 9.127452975909506e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 6.42e-08,
+        "max_point_error": 1.164e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.093067
+      },
+      "Leaf · seven lobes · 12": {
+        "kind": "leaf",
+        "min_3d_area": 1.038223542814383e-06,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.67e-08,
+        "max_point_error": 1.179e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.118381
+      },
+      "Windrow · 12": {
+        "kind": "litter",
+        "min_3d_area": 9.875674250454477e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.82e-08,
+        "max_point_error": 1.298e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.087154
+      },
+      "Leaf · seven lobes · 13": {
+        "kind": "leaf",
+        "min_3d_area": 6.806440087715495e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.05e-08,
+        "max_point_error": 1.601e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.119675
+      },
+      "Windrow · 13": {
+        "kind": "litter",
+        "min_3d_area": 6.254164308139094e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.53e-08,
+        "max_point_error": 1.75e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.117197
+      },
+      "Leaf · seven lobes · 14": {
+        "kind": "leaf",
+        "min_3d_area": 8.477760350221904e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 6.75e-08,
+        "max_point_error": 1.07e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.119465
+      },
+      "Windrow · 14": {
+        "kind": "litter",
+        "min_3d_area": 8.240535969459601e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.9e-08,
+        "max_point_error": 1.095e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.102171
+      },
+      "Leaf · seven lobes · 15": {
+        "kind": "leaf",
+        "min_3d_area": 7.25726995959774e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.97e-08,
+        "max_point_error": 9.93e-08,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.084899
+      },
+      "Windrow · 15": {
+        "kind": "litter",
+        "min_3d_area": 6.243922016806012e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.16e-08,
+        "max_point_error": 1.12e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.06479
+      },
+      "Leaf · seven lobes · 16": {
+        "kind": "leaf",
+        "min_3d_area": 6.837787072718194e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.43e-08,
+        "max_point_error": 1.109e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.029024
+      },
+      "Windrow · 16": {
+        "kind": "litter",
+        "min_3d_area": 7.010575708523525e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.22e-08,
+        "max_point_error": 1.208e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.009341
+      },
+      "Leaf · seven lobes · 17": {
+        "kind": "leaf",
+        "min_3d_area": 8.335681288647257e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.74e-08,
+        "max_point_error": 1.181e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.996005
+      },
+      "Windrow · 17": {
+        "kind": "litter",
+        "min_3d_area": 8.518379771896556e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.44e-08,
+        "max_point_error": 1.024e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.979794
+      },
+      "Leaf · seven lobes · 18": {
+        "kind": "leaf",
+        "min_3d_area": 7.228495850344056e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.64e-08,
+        "max_point_error": 1.048e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.048688
+      },
+      "Windrow · 18": {
+        "kind": "litter",
+        "min_3d_area": 6.865507345845134e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.98e-08,
+        "max_point_error": 9.29e-08,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.035509
+      }
+    },
+    "2606": {
+      "Leaf · seven lobes · 00": {
+        "kind": "leaf",
+        "min_3d_area": 6.938042606467401e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.21e-08,
+        "max_point_error": 1.082e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.941894
+      },
+      "Windrow · 00": {
+        "kind": "litter",
+        "min_3d_area": 6.912122494777044e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.49e-08,
+        "max_point_error": 1.175e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.941657
+      },
+      "Leaf · seven lobes · 01": {
+        "kind": "leaf",
+        "min_3d_area": 6.899335082791801e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.04e-08,
+        "max_point_error": 1.229e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 0.947017
+      },
+      "Windrow · 01": {
+        "kind": "litter",
+        "min_3d_area": 6.861513726821389e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.07e-08,
+        "max_point_error": 1.156e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 0.938654
+      },
+      "Leaf · seven lobes · 02": {
+        "kind": "leaf",
+        "min_3d_area": 7.949468782202744e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.73e-08,
+        "max_point_error": 1.093e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.003695
+      },
+      "Windrow · 02": {
+        "kind": "litter",
+        "min_3d_area": 7.722467925148461e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.61e-08,
+        "max_point_error": 1.062e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 0.993112
+      },
+      "Leaf · seven lobes · 03": {
+        "kind": "leaf",
+        "min_3d_area": 8.220510128501444e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.25e-08,
+        "max_point_error": 9.91e-08,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.1152
+      },
+      "Windrow · 03": {
+        "kind": "litter",
+        "min_3d_area": 7.648728332493485e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.9e-08,
+        "max_point_error": 1.11e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.109106
+      },
+      "Leaf · seven lobes · 04": {
+        "kind": "leaf",
+        "min_3d_area": 8.182406373743459e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.2e-08,
+        "max_point_error": 1.109e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.025172
+      },
+      "Windrow · 04": {
+        "kind": "litter",
+        "min_3d_area": 7.5367650144846e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.65e-08,
+        "max_point_error": 1.223e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.016455
+      },
+      "Leaf · seven lobes · 05": {
+        "kind": "leaf",
+        "min_3d_area": 9.381958803094893e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.97e-08,
+        "max_point_error": 1.043e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.094331
+      },
+      "Windrow · 05": {
+        "kind": "litter",
+        "min_3d_area": 9.037807312698633e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 1.68e-08,
+        "max_point_error": 1.191e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.105281
+      },
+      "Leaf · seven lobes · 06": {
+        "kind": "leaf",
+        "min_3d_area": 8.33121120969448e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 6.07e-08,
+        "max_point_error": 1.132e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 1.109047
+      },
+      "Windrow · 06": {
+        "kind": "litter",
+        "min_3d_area": 8.241256315353428e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 6.14e-08,
+        "max_point_error": 1.276e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 1.103238
+      },
+      "Leaf · seven lobes · 07": {
+        "kind": "leaf",
+        "min_3d_area": 7.35589507386787e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.89e-08,
+        "max_point_error": 1.108e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.029105
+      },
+      "Windrow · 07": {
+        "kind": "litter",
+        "min_3d_area": 7.208069206131726e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 8.24e-08,
+        "max_point_error": 9.96e-08,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.022679
+      },
+      "Leaf · seven lobes · 08": {
+        "kind": "leaf",
+        "min_3d_area": 7.869829322805298e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.3e-08,
+        "max_point_error": 1.18e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.013538
+      },
+      "Windrow · 08": {
+        "kind": "litter",
+        "min_3d_area": 7.797752440810747e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.73e-08,
+        "max_point_error": 1.175e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.007995
+      },
+      "Leaf · seven lobes · 09": {
+        "kind": "leaf",
+        "min_3d_area": 7.533814103604805e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.56e-08,
+        "max_point_error": 1.852e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.112475
+      },
+      "Windrow · 09": {
+        "kind": "litter",
+        "min_3d_area": 7.26850420493893e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.86e-08,
+        "max_point_error": 1.46e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.100418
+      },
+      "Leaf · seven lobes · 10": {
+        "kind": "leaf",
+        "min_3d_area": 1.0662557444403515e-06,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.36e-08,
+        "max_point_error": 1.191e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.06432
+      },
+      "Windrow · 10": {
+        "kind": "litter",
+        "min_3d_area": 1.0059105360130164e-06,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.29e-08,
+        "max_point_error": 1.317e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.064594
+      },
+      "Leaf · seven lobes · 11": {
+        "kind": "leaf",
+        "min_3d_area": 1.0087429882655989e-06,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 6.12e-08,
+        "max_point_error": 1.36e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.100364
+      },
+      "Windrow · 11": {
+        "kind": "litter",
+        "min_3d_area": 9.127452975909506e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 6.42e-08,
+        "max_point_error": 1.164e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.093067
+      },
+      "Leaf · seven lobes · 12": {
+        "kind": "leaf",
+        "min_3d_area": 1.0064339982217972e-06,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.23e-08,
+        "max_point_error": 1.339e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.09643
+      },
+      "Windrow · 12": {
+        "kind": "litter",
+        "min_3d_area": 9.875674250454477e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.82e-08,
+        "max_point_error": 1.298e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.087154
+      },
+      "Leaf · seven lobes · 13": {
+        "kind": "leaf",
+        "min_3d_area": 6.52098687684677e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.68e-08,
+        "max_point_error": 1.592e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.11132
+      },
+      "Windrow · 13": {
+        "kind": "litter",
+        "min_3d_area": 6.254164308139094e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.53e-08,
+        "max_point_error": 1.75e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.117197
+      },
+      "Leaf · seven lobes · 14": {
+        "kind": "leaf",
+        "min_3d_area": 8.385130703826426e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 1.86e-08,
+        "max_point_error": 1.25e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.109542
+      },
+      "Windrow · 14": {
+        "kind": "litter",
+        "min_3d_area": 8.240535969459601e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.9e-08,
+        "max_point_error": 1.095e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.102171
+      },
+      "Leaf · seven lobes · 15": {
+        "kind": "leaf",
+        "min_3d_area": 6.869722530290079e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.04e-08,
+        "max_point_error": 1.033e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.076636
+      },
+      "Windrow · 15": {
+        "kind": "litter",
+        "min_3d_area": 6.243922016806012e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.16e-08,
+        "max_point_error": 1.12e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.06479
+      },
+      "Leaf · seven lobes · 16": {
+        "kind": "leaf",
+        "min_3d_area": 6.965378912979743e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.5e-08,
+        "max_point_error": 1.206e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.0265
+      },
+      "Windrow · 16": {
+        "kind": "litter",
+        "min_3d_area": 7.010575708523525e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.22e-08,
+        "max_point_error": 1.208e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.009341
+      },
+      "Leaf · seven lobes · 17": {
+        "kind": "leaf",
+        "min_3d_area": 8.478400146082158e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.76e-08,
+        "max_point_error": 1.139e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.984773
+      },
+      "Windrow · 17": {
+        "kind": "litter",
+        "min_3d_area": 8.518379771896556e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.44e-08,
+        "max_point_error": 1.024e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.979794
+      },
+      "Leaf · seven lobes · 18": {
+        "kind": "leaf",
+        "min_3d_area": 7.079348780735439e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.95e-08,
+        "max_point_error": 1.081e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.03834
+      },
+      "Windrow · 18": {
+        "kind": "litter",
+        "min_3d_area": 6.865507345845134e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.98e-08,
+        "max_point_error": 9.29e-08,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.035509
+      }
+    },
+    "2645": {
+      "Leaf · seven lobes · 00": {
+        "kind": "leaf",
+        "min_3d_area": 6.263878334835956e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.32e-08,
+        "max_point_error": 1.226e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.939328
+      },
+      "Windrow · 00": {
+        "kind": "litter",
+        "min_3d_area": 6.912122494777044e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.49e-08,
+        "max_point_error": 1.175e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.941657
+      },
+      "Leaf · seven lobes · 01": {
+        "kind": "leaf",
+        "min_3d_area": 6.868243933187032e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.98e-08,
+        "max_point_error": 1.073e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 0.898981
+      },
+      "Windrow · 01": {
+        "kind": "litter",
+        "min_3d_area": 6.861513726821389e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.07e-08,
+        "max_point_error": 1.156e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 0.938654
+      },
+      "Leaf · seven lobes · 02": {
+        "kind": "leaf",
+        "min_3d_area": 7.601311565772791e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.58e-08,
+        "max_point_error": 1.044e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 0.957347
+      },
+      "Windrow · 02": {
+        "kind": "litter",
+        "min_3d_area": 7.722467925148461e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.61e-08,
+        "max_point_error": 1.062e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 0.993112
+      },
+      "Leaf · seven lobes · 03": {
+        "kind": "leaf",
+        "min_3d_area": 6.607256323752398e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.89e-08,
+        "max_point_error": 1.138e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.11214
+      },
+      "Windrow · 03": {
+        "kind": "litter",
+        "min_3d_area": 7.648728332493485e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.9e-08,
+        "max_point_error": 1.11e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.109106
+      },
+      "Leaf · seven lobes · 04": {
+        "kind": "leaf",
+        "min_3d_area": 6.885701693290254e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.61e-08,
+        "max_point_error": 1.088e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.011861
+      },
+      "Windrow · 04": {
+        "kind": "litter",
+        "min_3d_area": 7.5367650144846e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.65e-08,
+        "max_point_error": 1.223e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.016455
+      },
+      "Leaf · seven lobes · 05": {
+        "kind": "leaf",
+        "min_3d_area": 8.891395927126324e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.32e-08,
+        "max_point_error": 1.076e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.093777
+      },
+      "Windrow · 05": {
+        "kind": "litter",
+        "min_3d_area": 9.037807312698633e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 1.68e-08,
+        "max_point_error": 1.191e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.105281
+      },
+      "Leaf · seven lobes · 06": {
+        "kind": "leaf",
+        "min_3d_area": 7.61380093311782e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.96e-08,
+        "max_point_error": 1.028e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 1.054159
+      },
+      "Windrow · 06": {
+        "kind": "litter",
+        "min_3d_area": 8.241256315353428e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 6.14e-08,
+        "max_point_error": 1.276e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 1.103238
+      },
+      "Leaf · seven lobes · 07": {
+        "kind": "leaf",
+        "min_3d_area": 6.765618310377867e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.34e-08,
+        "max_point_error": 1.054e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 0.971309
+      },
+      "Windrow · 07": {
+        "kind": "litter",
+        "min_3d_area": 7.208069206131726e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 8.24e-08,
+        "max_point_error": 9.96e-08,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.022679
+      },
+      "Leaf · seven lobes · 08": {
+        "kind": "leaf",
+        "min_3d_area": 5.772904594493694e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.95e-08,
+        "max_point_error": 1.231e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 0.985034
+      },
+      "Windrow · 08": {
+        "kind": "litter",
+        "min_3d_area": 7.797752440810747e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.73e-08,
+        "max_point_error": 1.175e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.007995
+      },
+      "Leaf · seven lobes · 09": {
+        "kind": "leaf",
+        "min_3d_area": 6.90097174861727e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.22e-08,
+        "max_point_error": 1.247e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.088609
+      },
+      "Windrow · 09": {
+        "kind": "litter",
+        "min_3d_area": 7.26850420493893e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.86e-08,
+        "max_point_error": 1.46e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.100418
+      },
+      "Leaf · seven lobes · 10": {
+        "kind": "leaf",
+        "min_3d_area": 9.7454774308495e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.72e-08,
+        "max_point_error": 1.166e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.050632
+      },
+      "Windrow · 10": {
+        "kind": "litter",
+        "min_3d_area": 1.0059105360130164e-06,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.29e-08,
+        "max_point_error": 1.317e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.064594
+      },
+      "Leaf · seven lobes · 11": {
+        "kind": "leaf",
+        "min_3d_area": 7.549399386666828e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.29e-08,
+        "max_point_error": 1.074e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.0668
+      },
+      "Windrow · 11": {
+        "kind": "litter",
+        "min_3d_area": 9.127452975909506e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 6.42e-08,
+        "max_point_error": 1.164e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.093067
+      },
+      "Leaf · seven lobes · 12": {
+        "kind": "leaf",
+        "min_3d_area": 9.056472685419084e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.19e-08,
+        "max_point_error": 1.132e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.063119
+      },
+      "Windrow · 12": {
+        "kind": "litter",
+        "min_3d_area": 9.875674250454477e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.82e-08,
+        "max_point_error": 1.298e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.087154
+      },
+      "Leaf · seven lobes · 13": {
+        "kind": "leaf",
+        "min_3d_area": 5.681118455140994e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.79e-08,
+        "max_point_error": 1.266e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.115676
+      },
+      "Windrow · 13": {
+        "kind": "litter",
+        "min_3d_area": 6.254164308139094e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.53e-08,
+        "max_point_error": 1.75e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.117197
+      },
+      "Leaf · seven lobes · 14": {
+        "kind": "leaf",
+        "min_3d_area": 8.093402717982122e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.17e-08,
+        "max_point_error": 1.109e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.073106
+      },
+      "Windrow · 14": {
+        "kind": "litter",
+        "min_3d_area": 8.240535969459601e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.9e-08,
+        "max_point_error": 1.095e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.102171
+      },
+      "Leaf · seven lobes · 15": {
+        "kind": "leaf",
+        "min_3d_area": 5.527515360752954e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.67e-08,
+        "max_point_error": 9.92e-08,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.046985
+      },
+      "Windrow · 15": {
+        "kind": "litter",
+        "min_3d_area": 6.243922016806012e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.16e-08,
+        "max_point_error": 1.12e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.06479
+      },
+      "Leaf · seven lobes · 16": {
+        "kind": "leaf",
+        "min_3d_area": 6.835181807407261e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.69e-08,
+        "max_point_error": 1.082e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.003624
+      },
+      "Windrow · 16": {
+        "kind": "litter",
+        "min_3d_area": 7.010575708523525e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.22e-08,
+        "max_point_error": 1.208e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.009341
+      },
+      "Leaf · seven lobes · 17": {
+        "kind": "leaf",
+        "min_3d_area": 8.42806166636215e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.15e-08,
+        "max_point_error": 1.109e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.942224
+      },
+      "Windrow · 17": {
+        "kind": "litter",
+        "min_3d_area": 8.518379771896556e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.44e-08,
+        "max_point_error": 1.024e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.979794
+      },
+      "Leaf · seven lobes · 18": {
+        "kind": "leaf",
+        "min_3d_area": 6.033772788214215e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.27e-08,
+        "max_point_error": 1.011e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.015204
+      },
+      "Windrow · 18": {
+        "kind": "litter",
+        "min_3d_area": 6.865507345845134e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.98e-08,
+        "max_point_error": 9.29e-08,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.035509
+      }
+    },
+    "2657": {
+      "Leaf · seven lobes · 00": {
+        "kind": "leaf",
+        "min_3d_area": 1.0070809079338347e-07,
+        "nonpositive_z_normals": 1057,
+        "max_midline_error": 3.53e-08,
+        "max_point_error": 1.288e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.906532
+      },
+      "Windrow · 00": {
+        "kind": "litter",
+        "min_3d_area": 6.912122494777044e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.49e-08,
+        "max_point_error": 1.175e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.941657
+      },
+      "Leaf · seven lobes · 01": {
+        "kind": "leaf",
+        "min_3d_area": 2.4614011658324143e-07,
+        "nonpositive_z_normals": 988,
+        "max_midline_error": 2.39e-08,
+        "max_point_error": 1.056e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 0.918509
+      },
+      "Windrow · 01": {
+        "kind": "litter",
+        "min_3d_area": 6.861513726821389e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.07e-08,
+        "max_point_error": 1.156e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 0.938654
+      },
+      "Leaf · seven lobes · 02": {
+        "kind": "leaf",
+        "min_3d_area": 2.4397089252142526e-07,
+        "nonpositive_z_normals": 777,
+        "max_midline_error": 2.46e-08,
+        "max_point_error": 1.093e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 0.963273
+      },
+      "Windrow · 02": {
+        "kind": "litter",
+        "min_3d_area": 7.722467925148461e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.61e-08,
+        "max_point_error": 1.062e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 0.993112
+      },
+      "Leaf · seven lobes · 03": {
+        "kind": "leaf",
+        "min_3d_area": 9.717195600985638e-08,
+        "nonpositive_z_normals": 1332,
+        "max_midline_error": 1.93e-08,
+        "max_point_error": 1.037e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.05122
+      },
+      "Windrow · 03": {
+        "kind": "litter",
+        "min_3d_area": 7.648728332493485e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.9e-08,
+        "max_point_error": 1.11e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.109106
+      },
+      "Leaf · seven lobes · 04": {
+        "kind": "leaf",
+        "min_3d_area": 2.51542754239651e-07,
+        "nonpositive_z_normals": 1502,
+        "max_midline_error": 2.85e-08,
+        "max_point_error": 1.185e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 0.95107
+      },
+      "Windrow · 04": {
+        "kind": "litter",
+        "min_3d_area": 7.5367650144846e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.65e-08,
+        "max_point_error": 1.223e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.016455
+      },
+      "Leaf · seven lobes · 05": {
+        "kind": "leaf",
+        "min_3d_area": 2.6496203846000045e-07,
+        "nonpositive_z_normals": 1719,
+        "max_midline_error": 3.56e-08,
+        "max_point_error": 1.148e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.040228
+      },
+      "Windrow · 05": {
+        "kind": "litter",
+        "min_3d_area": 9.037807312698633e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 1.68e-08,
+        "max_point_error": 1.191e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.105281
+      },
+      "Leaf · seven lobes · 06": {
+        "kind": "leaf",
+        "min_3d_area": 1.7669222947410982e-07,
+        "nonpositive_z_normals": 1005,
+        "max_midline_error": 3.06e-08,
+        "max_point_error": 1.004e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 1.031748
+      },
+      "Windrow · 06": {
+        "kind": "litter",
+        "min_3d_area": 8.241256315353428e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 6.14e-08,
+        "max_point_error": 1.276e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 1.103238
+      },
+      "Leaf · seven lobes · 07": {
+        "kind": "leaf",
+        "min_3d_area": 1.4394116938518925e-07,
+        "nonpositive_z_normals": 1691,
+        "max_midline_error": 2.15e-08,
+        "max_point_error": 1.182e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 0.965912
+      },
+      "Windrow · 07": {
+        "kind": "litter",
+        "min_3d_area": 7.208069206131726e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 8.24e-08,
+        "max_point_error": 9.96e-08,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.022679
+      },
+      "Leaf · seven lobes · 08": {
+        "kind": "leaf",
+        "min_3d_area": 2.246355539313322e-07,
+        "nonpositive_z_normals": 906,
+        "max_midline_error": 2.06e-08,
+        "max_point_error": 1.053e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 0.953633
+      },
+      "Windrow · 08": {
+        "kind": "litter",
+        "min_3d_area": 7.797752440810747e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.73e-08,
+        "max_point_error": 1.175e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.007995
+      },
+      "Leaf · seven lobes · 09": {
+        "kind": "leaf",
+        "min_3d_area": 2.4480092477190873e-07,
+        "nonpositive_z_normals": 854,
+        "max_midline_error": 3.53e-08,
+        "max_point_error": 1.167e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.053586
+      },
+      "Windrow · 09": {
+        "kind": "litter",
+        "min_3d_area": 7.26850420493893e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.86e-08,
+        "max_point_error": 1.46e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.100418
+      },
+      "Leaf · seven lobes · 10": {
+        "kind": "leaf",
+        "min_3d_area": 4.490584559869875e-07,
+        "nonpositive_z_normals": 1000,
+        "max_midline_error": 3.5e-08,
+        "max_point_error": 1.13e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.017482
+      },
+      "Windrow · 10": {
+        "kind": "litter",
+        "min_3d_area": 1.0059105360130164e-06,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.29e-08,
+        "max_point_error": 1.317e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.064594
+      },
+      "Leaf · seven lobes · 11": {
+        "kind": "leaf",
+        "min_3d_area": 3.478986023128331e-07,
+        "nonpositive_z_normals": 1170,
+        "max_midline_error": 2.78e-08,
+        "max_point_error": 1.126e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.036901
+      },
+      "Windrow · 11": {
+        "kind": "litter",
+        "min_3d_area": 9.127452975909506e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 6.42e-08,
+        "max_point_error": 1.164e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.093067
+      },
+      "Leaf · seven lobes · 12": {
+        "kind": "leaf",
+        "min_3d_area": 3.695353114451367e-07,
+        "nonpositive_z_normals": 576,
+        "max_midline_error": 5.09e-08,
+        "max_point_error": 1.024e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.043492
+      },
+      "Windrow · 12": {
+        "kind": "litter",
+        "min_3d_area": 9.875674250454477e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.82e-08,
+        "max_point_error": 1.298e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.087154
+      },
+      "Leaf · seven lobes · 13": {
+        "kind": "leaf",
+        "min_3d_area": 2.1032602390443553e-07,
+        "nonpositive_z_normals": 618,
+        "max_midline_error": 1.91e-08,
+        "max_point_error": 1.376e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.064867
+      },
+      "Windrow · 13": {
+        "kind": "litter",
+        "min_3d_area": 6.254164308139094e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.53e-08,
+        "max_point_error": 1.75e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.117197
+      },
+      "Leaf · seven lobes · 14": {
+        "kind": "leaf",
+        "min_3d_area": 5.209627333144383e-07,
+        "nonpositive_z_normals": 1482,
+        "max_midline_error": 2.19e-08,
+        "max_point_error": 1.133e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.039231
+      },
+      "Windrow · 14": {
+        "kind": "litter",
+        "min_3d_area": 8.240535969459601e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.9e-08,
+        "max_point_error": 1.095e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.102171
+      },
+      "Leaf · seven lobes · 15": {
+        "kind": "leaf",
+        "min_3d_area": 2.3638337231212273e-07,
+        "nonpositive_z_normals": 1234,
+        "max_midline_error": 2.06e-08,
+        "max_point_error": 1.03e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.006958
+      },
+      "Windrow · 15": {
+        "kind": "litter",
+        "min_3d_area": 6.243922016806012e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.16e-08,
+        "max_point_error": 1.12e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.06479
+      },
+      "Leaf · seven lobes · 16": {
+        "kind": "leaf",
+        "min_3d_area": 1.5746287911423806e-07,
+        "nonpositive_z_normals": 1393,
+        "max_midline_error": 3.58e-08,
+        "max_point_error": 1.257e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 0.951578
+      },
+      "Windrow · 16": {
+        "kind": "litter",
+        "min_3d_area": 7.010575708523525e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.22e-08,
+        "max_point_error": 1.208e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.009341
+      },
+      "Leaf · seven lobes · 17": {
+        "kind": "leaf",
+        "min_3d_area": 3.8442255265804104e-07,
+        "nonpositive_z_normals": 1418,
+        "max_midline_error": 2.44e-08,
+        "max_point_error": 1e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.90359
+      },
+      "Windrow · 17": {
+        "kind": "litter",
+        "min_3d_area": 8.518379771896556e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.44e-08,
+        "max_point_error": 1.024e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.979794
+      },
+      "Leaf · seven lobes · 18": {
+        "kind": "leaf",
+        "min_3d_area": 1.918498997361884e-07,
+        "nonpositive_z_normals": 1135,
+        "max_midline_error": 2.24e-08,
+        "max_point_error": 1.047e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 0.986434
+      },
+      "Windrow · 18": {
+        "kind": "litter",
+        "min_3d_area": 6.865507345845134e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.98e-08,
+        "max_point_error": 9.29e-08,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.035509
+      }
+    },
+    "2666": {
+      "Leaf · seven lobes · 00": {
+        "kind": "leaf",
+        "min_3d_area": 3.8849444852576076e-07,
+        "nonpositive_z_normals": 63,
+        "max_midline_error": 5.52e-08,
+        "max_point_error": 1.166e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.942369
+      },
+      "Windrow · 00": {
+        "kind": "litter",
+        "min_3d_area": 6.912122494777044e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.49e-08,
+        "max_point_error": 1.175e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.941657
+      },
+      "Leaf · seven lobes · 01": {
+        "kind": "leaf",
+        "min_3d_area": 4.4039649432041884e-07,
+        "nonpositive_z_normals": 28,
+        "max_midline_error": 3.24e-08,
+        "max_point_error": 1.241e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 0.942954
+      },
+      "Windrow · 01": {
+        "kind": "litter",
+        "min_3d_area": 6.861513726821389e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.07e-08,
+        "max_point_error": 1.156e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 0.938654
+      },
+      "Leaf · seven lobes · 02": {
+        "kind": "leaf",
+        "min_3d_area": 4.854395584563421e-07,
+        "nonpositive_z_normals": 28,
+        "max_midline_error": 5.29e-08,
+        "max_point_error": 9.76e-08,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.00618
+      },
+      "Windrow · 02": {
+        "kind": "litter",
+        "min_3d_area": 7.722467925148461e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.61e-08,
+        "max_point_error": 1.062e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 0.993112
+      },
+      "Leaf · seven lobes · 03": {
+        "kind": "leaf",
+        "min_3d_area": 3.892837455145146e-07,
+        "nonpositive_z_normals": 45,
+        "max_midline_error": 3.77e-08,
+        "max_point_error": 1.032e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.087378
+      },
+      "Windrow · 03": {
+        "kind": "litter",
+        "min_3d_area": 7.648728332493485e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.9e-08,
+        "max_point_error": 1.11e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.109106
+      },
+      "Leaf · seven lobes · 04": {
+        "kind": "leaf",
+        "min_3d_area": 4.785496513494913e-07,
+        "nonpositive_z_normals": 72,
+        "max_midline_error": 2.41e-08,
+        "max_point_error": 9.85e-08,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 0.985138
+      },
+      "Windrow · 04": {
+        "kind": "litter",
+        "min_3d_area": 7.5367650144846e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.65e-08,
+        "max_point_error": 1.223e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.016455
+      },
+      "Leaf · seven lobes · 05": {
+        "kind": "leaf",
+        "min_3d_area": 5.833751402842264e-07,
+        "nonpositive_z_normals": 38,
+        "max_midline_error": 3e-08,
+        "max_point_error": 1.232e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.06681
+      },
+      "Windrow · 05": {
+        "kind": "litter",
+        "min_3d_area": 9.037807312698633e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 1.68e-08,
+        "max_point_error": 1.191e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.105281
+      },
+      "Leaf · seven lobes · 06": {
+        "kind": "leaf",
+        "min_3d_area": 3.5702180563757026e-07,
+        "nonpositive_z_normals": 20,
+        "max_midline_error": 4.99e-08,
+        "max_point_error": 1.258e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 1.079357
+      },
+      "Windrow · 06": {
+        "kind": "litter",
+        "min_3d_area": 8.241256315353428e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 6.14e-08,
+        "max_point_error": 1.276e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 1.103238
+      },
+      "Leaf · seven lobes · 07": {
+        "kind": "leaf",
+        "min_3d_area": 4.2711609056849276e-07,
+        "nonpositive_z_normals": 40,
+        "max_midline_error": 3.51e-08,
+        "max_point_error": 1.192e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.026555
+      },
+      "Windrow · 07": {
+        "kind": "litter",
+        "min_3d_area": 7.208069206131726e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 8.24e-08,
+        "max_point_error": 9.96e-08,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.022679
+      },
+      "Leaf · seven lobes · 08": {
+        "kind": "leaf",
+        "min_3d_area": 4.5612425697422656e-07,
+        "nonpositive_z_normals": 54,
+        "max_midline_error": 1.9e-08,
+        "max_point_error": 1.164e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 0.996107
+      },
+      "Windrow · 08": {
+        "kind": "litter",
+        "min_3d_area": 7.797752440810747e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.73e-08,
+        "max_point_error": 1.175e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.007995
+      },
+      "Leaf · seven lobes · 09": {
+        "kind": "leaf",
+        "min_3d_area": 4.4668925472137596e-07,
+        "nonpositive_z_normals": 22,
+        "max_midline_error": 4.15e-08,
+        "max_point_error": 1.517e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.087364
+      },
+      "Windrow · 09": {
+        "kind": "litter",
+        "min_3d_area": 7.26850420493893e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.86e-08,
+        "max_point_error": 1.46e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.100418
+      },
+      "Leaf · seven lobes · 10": {
+        "kind": "leaf",
+        "min_3d_area": 6.129282278354655e-07,
+        "nonpositive_z_normals": 27,
+        "max_midline_error": 3.99e-08,
+        "max_point_error": 1.126e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.046389
+      },
+      "Windrow · 10": {
+        "kind": "litter",
+        "min_3d_area": 1.0059105360130164e-06,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.29e-08,
+        "max_point_error": 1.317e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.064594
+      },
+      "Leaf · seven lobes · 11": {
+        "kind": "leaf",
+        "min_3d_area": 5.410393292657263e-07,
+        "nonpositive_z_normals": 61,
+        "max_midline_error": 4.72e-08,
+        "max_point_error": 1.125e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.067291
+      },
+      "Windrow · 11": {
+        "kind": "litter",
+        "min_3d_area": 9.127452975909506e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 6.42e-08,
+        "max_point_error": 1.164e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.093067
+      },
+      "Leaf · seven lobes · 12": {
+        "kind": "leaf",
+        "min_3d_area": 5.564692501683459e-07,
+        "nonpositive_z_normals": 54,
+        "max_midline_error": 3.35e-08,
+        "max_point_error": 1.367e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.094776
+      },
+      "Windrow · 12": {
+        "kind": "litter",
+        "min_3d_area": 9.875674250454477e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.82e-08,
+        "max_point_error": 1.298e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.087154
+      },
+      "Leaf · seven lobes · 13": {
+        "kind": "leaf",
+        "min_3d_area": 3.9698292569384436e-07,
+        "nonpositive_z_normals": 35,
+        "max_midline_error": 3.17e-08,
+        "max_point_error": 1.848e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.113397
+      },
+      "Windrow · 13": {
+        "kind": "litter",
+        "min_3d_area": 6.254164308139094e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.53e-08,
+        "max_point_error": 1.75e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.117197
+      },
+      "Leaf · seven lobes · 14": {
+        "kind": "leaf",
+        "min_3d_area": 6.113241361176015e-07,
+        "nonpositive_z_normals": 18,
+        "max_midline_error": 3.69e-08,
+        "max_point_error": 1.013e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.08807
+      },
+      "Windrow · 14": {
+        "kind": "litter",
+        "min_3d_area": 8.240535969459601e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.9e-08,
+        "max_point_error": 1.095e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.102171
+      },
+      "Leaf · seven lobes · 15": {
+        "kind": "leaf",
+        "min_3d_area": 4.380187177027178e-07,
+        "nonpositive_z_normals": 46,
+        "max_midline_error": 3.34e-08,
+        "max_point_error": 1.259e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.055588
+      },
+      "Windrow · 15": {
+        "kind": "litter",
+        "min_3d_area": 6.243922016806012e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.16e-08,
+        "max_point_error": 1.12e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.06479
+      },
+      "Leaf · seven lobes · 16": {
+        "kind": "leaf",
+        "min_3d_area": 3.89685514218265e-07,
+        "nonpositive_z_normals": 38,
+        "max_midline_error": 3.38e-08,
+        "max_point_error": 1.147e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 0.983098
+      },
+      "Windrow · 16": {
+        "kind": "litter",
+        "min_3d_area": 7.010575708523525e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.22e-08,
+        "max_point_error": 1.208e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.009341
+      },
+      "Leaf · seven lobes · 17": {
+        "kind": "leaf",
+        "min_3d_area": 6.023890294991743e-07,
+        "nonpositive_z_normals": 19,
+        "max_midline_error": 2.46e-08,
+        "max_point_error": 1.027e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.935048
+      },
+      "Windrow · 17": {
+        "kind": "litter",
+        "min_3d_area": 8.518379771896556e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.44e-08,
+        "max_point_error": 1.024e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.979794
+      },
+      "Leaf · seven lobes · 18": {
+        "kind": "leaf",
+        "min_3d_area": 4.133796622577564e-07,
+        "nonpositive_z_normals": 52,
+        "max_midline_error": 1.43e-08,
+        "max_point_error": 1.246e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.040926
+      },
+      "Windrow · 18": {
+        "kind": "litter",
+        "min_3d_area": 6.865507345845134e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.98e-08,
+        "max_point_error": 9.29e-08,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.035509
+      }
+    },
+    "2671": {
+      "Leaf · seven lobes · 00": {
+        "kind": "leaf",
+        "min_3d_area": 5.930382744034876e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.88e-08,
+        "max_point_error": 1.122e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.961646
+      },
+      "Windrow · 00": {
+        "kind": "litter",
+        "min_3d_area": 6.912122494777044e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.49e-08,
+        "max_point_error": 1.175e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.941657
+      },
+      "Leaf · seven lobes · 01": {
+        "kind": "leaf",
+        "min_3d_area": 5.890619043011904e-07,
+        "nonpositive_z_normals": 1,
+        "max_midline_error": 2.76e-08,
+        "max_point_error": 1.159e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 0.967761
+      },
+      "Windrow · 01": {
+        "kind": "litter",
+        "min_3d_area": 6.861513726821389e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.07e-08,
+        "max_point_error": 1.156e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 0.938654
+      },
+      "Leaf · seven lobes · 02": {
+        "kind": "leaf",
+        "min_3d_area": 6.525512948948246e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.78e-08,
+        "max_point_error": 1.149e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.035984
+      },
+      "Windrow · 02": {
+        "kind": "litter",
+        "min_3d_area": 7.722467925148461e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.61e-08,
+        "max_point_error": 1.062e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 0.993112
+      },
+      "Leaf · seven lobes · 03": {
+        "kind": "leaf",
+        "min_3d_area": 6.313799297848562e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.25e-08,
+        "max_point_error": 1.06e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.112101
+      },
+      "Windrow · 03": {
+        "kind": "litter",
+        "min_3d_area": 7.648728332493485e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.9e-08,
+        "max_point_error": 1.11e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.109106
+      },
+      "Leaf · seven lobes · 04": {
+        "kind": "leaf",
+        "min_3d_area": 6.549823838178885e-07,
+        "nonpositive_z_normals": 1,
+        "max_midline_error": 2.76e-08,
+        "max_point_error": 1.08e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.012071
+      },
+      "Windrow · 04": {
+        "kind": "litter",
+        "min_3d_area": 7.5367650144846e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.65e-08,
+        "max_point_error": 1.223e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.016455
+      },
+      "Leaf · seven lobes · 05": {
+        "kind": "leaf",
+        "min_3d_area": 7.890540438125058e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.95e-08,
+        "max_point_error": 1.217e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.08961
+      },
+      "Windrow · 05": {
+        "kind": "litter",
+        "min_3d_area": 9.037807312698633e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 1.68e-08,
+        "max_point_error": 1.191e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.105281
+      },
+      "Leaf · seven lobes · 06": {
+        "kind": "leaf",
+        "min_3d_area": 5.599187863345112e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.02e-08,
+        "max_point_error": 1.452e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 1.113904
+      },
+      "Windrow · 06": {
+        "kind": "litter",
+        "min_3d_area": 8.241256315353428e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 6.14e-08,
+        "max_point_error": 1.276e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 1.103238
+      },
+      "Leaf · seven lobes · 07": {
+        "kind": "leaf",
+        "min_3d_area": 5.966725177981973e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.71e-08,
+        "max_point_error": 1.262e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.066647
+      },
+      "Windrow · 07": {
+        "kind": "litter",
+        "min_3d_area": 7.208069206131726e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 8.24e-08,
+        "max_point_error": 9.96e-08,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.022679
+      },
+      "Leaf · seven lobes · 08": {
+        "kind": "leaf",
+        "min_3d_area": 6.183075092772156e-07,
+        "nonpositive_z_normals": 8,
+        "max_midline_error": 8.12e-08,
+        "max_point_error": 1.256e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.024454
+      },
+      "Windrow · 08": {
+        "kind": "litter",
+        "min_3d_area": 7.797752440810747e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.73e-08,
+        "max_point_error": 1.175e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.007995
+      },
+      "Leaf · seven lobes · 09": {
+        "kind": "leaf",
+        "min_3d_area": 6.307659331093612e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.9e-08,
+        "max_point_error": 1.423e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.105444
+      },
+      "Windrow · 09": {
+        "kind": "litter",
+        "min_3d_area": 7.26850420493893e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.86e-08,
+        "max_point_error": 1.46e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.100418
+      },
+      "Leaf · seven lobes · 10": {
+        "kind": "leaf",
+        "min_3d_area": 8.300859183278558e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.89e-08,
+        "max_point_error": 1.134e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.058822
+      },
+      "Windrow · 10": {
+        "kind": "litter",
+        "min_3d_area": 1.0059105360130164e-06,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.29e-08,
+        "max_point_error": 1.317e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.064594
+      },
+      "Leaf · seven lobes · 11": {
+        "kind": "leaf",
+        "min_3d_area": 7.810831835792099e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.1e-08,
+        "max_point_error": 1.435e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.100609
+      },
+      "Windrow · 11": {
+        "kind": "litter",
+        "min_3d_area": 9.127452975909506e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 6.42e-08,
+        "max_point_error": 1.164e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.093067
+      },
+      "Leaf · seven lobes · 12": {
+        "kind": "leaf",
+        "min_3d_area": 7.777487609828105e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.11e-08,
+        "max_point_error": 1.176e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.125581
+      },
+      "Windrow · 12": {
+        "kind": "litter",
+        "min_3d_area": 9.875674250454477e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.82e-08,
+        "max_point_error": 1.298e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.087154
+      },
+      "Leaf · seven lobes · 13": {
+        "kind": "leaf",
+        "min_3d_area": 5.268300465168854e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.73e-08,
+        "max_point_error": 1.547e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.141893
+      },
+      "Windrow · 13": {
+        "kind": "litter",
+        "min_3d_area": 6.254164308139094e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.53e-08,
+        "max_point_error": 1.75e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.117197
+      },
+      "Leaf · seven lobes · 14": {
+        "kind": "leaf",
+        "min_3d_area": 7.028399133758446e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.71e-08,
+        "max_point_error": 1.285e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.121824
+      },
+      "Windrow · 14": {
+        "kind": "litter",
+        "min_3d_area": 8.240535969459601e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.9e-08,
+        "max_point_error": 1.095e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.102171
+      },
+      "Leaf · seven lobes · 15": {
+        "kind": "leaf",
+        "min_3d_area": 5.566069334597109e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.82e-08,
+        "max_point_error": 1.452e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.090534
+      },
+      "Windrow · 15": {
+        "kind": "litter",
+        "min_3d_area": 6.243922016806012e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.16e-08,
+        "max_point_error": 1.12e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.06479
+      },
+      "Leaf · seven lobes · 16": {
+        "kind": "leaf",
+        "min_3d_area": 5.268771976423341e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.81e-08,
+        "max_point_error": 1.135e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.011608
+      },
+      "Windrow · 16": {
+        "kind": "litter",
+        "min_3d_area": 7.010575708523525e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.22e-08,
+        "max_point_error": 1.208e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.009341
+      },
+      "Leaf · seven lobes · 17": {
+        "kind": "leaf",
+        "min_3d_area": 7.405735564636711e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.57e-08,
+        "max_point_error": 1.063e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.969348
+      },
+      "Windrow · 17": {
+        "kind": "litter",
+        "min_3d_area": 8.518379771896556e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.44e-08,
+        "max_point_error": 1.024e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.979794
+      },
+      "Leaf · seven lobes · 18": {
+        "kind": "leaf",
+        "min_3d_area": 5.51879570017617e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.32e-08,
+        "max_point_error": 1.052e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.062309
+      },
+      "Windrow · 18": {
+        "kind": "litter",
+        "min_3d_area": 6.865507345845134e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.98e-08,
+        "max_point_error": 9.29e-08,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.035509
+      }
+    },
+    "2693": {
+      "Leaf · seven lobes · 00": {
+        "kind": "leaf",
+        "min_3d_area": 7.048050195141495e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.85e-08,
+        "max_point_error": 1.141e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.998858
+      },
+      "Windrow · 00": {
+        "kind": "litter",
+        "min_3d_area": 6.912122494777044e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.49e-08,
+        "max_point_error": 1.175e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.941657
+      },
+      "Leaf · seven lobes · 01": {
+        "kind": "leaf",
+        "min_3d_area": 7.141652106034407e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.04e-08,
+        "max_point_error": 1.15e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.017688
+      },
+      "Windrow · 01": {
+        "kind": "litter",
+        "min_3d_area": 6.861513726821389e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.07e-08,
+        "max_point_error": 1.156e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 0.938654
+      },
+      "Leaf · seven lobes · 02": {
+        "kind": "leaf",
+        "min_3d_area": 8.1958145042e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.11e-08,
+        "max_point_error": 1.086e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.096816
+      },
+      "Windrow · 02": {
+        "kind": "litter",
+        "min_3d_area": 7.722467925148461e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.61e-08,
+        "max_point_error": 1.062e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 0.993112
+      },
+      "Leaf · seven lobes · 03": {
+        "kind": "leaf",
+        "min_3d_area": 8.121315207169258e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.69e-08,
+        "max_point_error": 1.207e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.157942
+      },
+      "Windrow · 03": {
+        "kind": "litter",
+        "min_3d_area": 7.648728332493485e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.9e-08,
+        "max_point_error": 1.11e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.109106
+      },
+      "Leaf · seven lobes · 04": {
+        "kind": "leaf",
+        "min_3d_area": 8.233153347744024e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.06e-08,
+        "max_point_error": 1.159e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.073104
+      },
+      "Windrow · 04": {
+        "kind": "litter",
+        "min_3d_area": 7.5367650144846e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.65e-08,
+        "max_point_error": 1.223e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.016455
+      },
+      "Leaf · seven lobes · 05": {
+        "kind": "leaf",
+        "min_3d_area": 9.564990974520137e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.96e-08,
+        "max_point_error": 1.46e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.145801
+      },
+      "Windrow · 05": {
+        "kind": "litter",
+        "min_3d_area": 9.037807312698633e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 1.68e-08,
+        "max_point_error": 1.191e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.105281
+      },
+      "Leaf · seven lobes · 06": {
+        "kind": "leaf",
+        "min_3d_area": 8.49232500260055e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.25e-08,
+        "max_point_error": 1.178e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 1.171352
+      },
+      "Windrow · 06": {
+        "kind": "litter",
+        "min_3d_area": 8.241256315353428e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 6.14e-08,
+        "max_point_error": 1.276e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 1.103238
+      },
+      "Leaf · seven lobes · 07": {
+        "kind": "leaf",
+        "min_3d_area": 7.553666539646911e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.41e-08,
+        "max_point_error": 1.231e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.119966
+      },
+      "Windrow · 07": {
+        "kind": "litter",
+        "min_3d_area": 7.208069206131726e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 8.24e-08,
+        "max_point_error": 9.96e-08,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.022679
+      },
+      "Leaf · seven lobes · 08": {
+        "kind": "leaf",
+        "min_3d_area": 7.934199848477183e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.66e-08,
+        "max_point_error": 1.198e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.075447
+      },
+      "Windrow · 08": {
+        "kind": "litter",
+        "min_3d_area": 7.797752440810747e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.73e-08,
+        "max_point_error": 1.175e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.007995
+      },
+      "Leaf · seven lobes · 09": {
+        "kind": "leaf",
+        "min_3d_area": 7.891477409420563e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.2e-08,
+        "max_point_error": 1.616e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.144604
+      },
+      "Windrow · 09": {
+        "kind": "litter",
+        "min_3d_area": 7.26850420493893e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.86e-08,
+        "max_point_error": 1.46e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.100418
+      },
+      "Leaf · seven lobes · 10": {
+        "kind": "leaf",
+        "min_3d_area": 1.0836283568050877e-06,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.15e-08,
+        "max_point_error": 1.159e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.105238
+      },
+      "Windrow · 10": {
+        "kind": "litter",
+        "min_3d_area": 1.0059105360130164e-06,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.29e-08,
+        "max_point_error": 1.317e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.064594
+      },
+      "Leaf · seven lobes · 11": {
+        "kind": "leaf",
+        "min_3d_area": 1.0742482762322255e-06,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.54e-08,
+        "max_point_error": 1.235e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.170138
+      },
+      "Windrow · 11": {
+        "kind": "litter",
+        "min_3d_area": 9.127452975909506e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 6.42e-08,
+        "max_point_error": 1.164e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.093067
+      },
+      "Leaf · seven lobes · 12": {
+        "kind": "leaf",
+        "min_3d_area": 1.0543069148097926e-06,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 6.61e-08,
+        "max_point_error": 1.254e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.180871
+      },
+      "Windrow · 12": {
+        "kind": "litter",
+        "min_3d_area": 9.875674250454477e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.82e-08,
+        "max_point_error": 1.298e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.087154
+      },
+      "Leaf · seven lobes · 13": {
+        "kind": "leaf",
+        "min_3d_area": 7.057172372522393e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.95e-08,
+        "max_point_error": 1.847e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.17797
+      },
+      "Windrow · 13": {
+        "kind": "litter",
+        "min_3d_area": 6.254164308139094e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.53e-08,
+        "max_point_error": 1.75e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.117197
+      },
+      "Leaf · seven lobes · 14": {
+        "kind": "leaf",
+        "min_3d_area": 8.489182960816996e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.55e-08,
+        "max_point_error": 1.321e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.172148
+      },
+      "Windrow · 14": {
+        "kind": "litter",
+        "min_3d_area": 8.240535969459601e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.9e-08,
+        "max_point_error": 1.095e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.102171
+      },
+      "Leaf · seven lobes · 15": {
+        "kind": "leaf",
+        "min_3d_area": 7.464953444641195e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.07e-08,
+        "max_point_error": 1.063e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.150776
+      },
+      "Windrow · 15": {
+        "kind": "litter",
+        "min_3d_area": 6.243922016806012e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.16e-08,
+        "max_point_error": 1.12e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.06479
+      },
+      "Leaf · seven lobes · 16": {
+        "kind": "leaf",
+        "min_3d_area": 6.758988208356176e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.37e-08,
+        "max_point_error": 1.296e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.072278
+      },
+      "Windrow · 16": {
+        "kind": "litter",
+        "min_3d_area": 7.010575708523525e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.22e-08,
+        "max_point_error": 1.208e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.009341
+      },
+      "Leaf · seven lobes · 17": {
+        "kind": "leaf",
+        "min_3d_area": 8.187465728484137e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 8.73e-08,
+        "max_point_error": 1.102e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 1.044827
+      },
+      "Windrow · 17": {
+        "kind": "litter",
+        "min_3d_area": 8.518379771896556e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.44e-08,
+        "max_point_error": 1.024e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.979794
+      },
+      "Leaf · seven lobes · 18": {
+        "kind": "leaf",
+        "min_3d_area": 7.500790354534186e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 1.61e-08,
+        "max_point_error": 1.191e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.102755
+      },
+      "Windrow · 18": {
+        "kind": "litter",
+        "min_3d_area": 6.865507345845134e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.98e-08,
+        "max_point_error": 9.29e-08,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.035509
+      }
+    },
+    "2720": {
+      "Leaf · seven lobes · 00": {
+        "kind": "leaf",
+        "min_3d_area": 6.943835797972217e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.28e-08,
+        "max_point_error": 1.202e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.997834
+      },
+      "Windrow · 00": {
+        "kind": "litter",
+        "min_3d_area": 6.912122494777044e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.49e-08,
+        "max_point_error": 1.175e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.941657
+      },
+      "Leaf · seven lobes · 01": {
+        "kind": "leaf",
+        "min_3d_area": 7.13094120708539e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.15e-08,
+        "max_point_error": 1.107e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.021685
+      },
+      "Windrow · 01": {
+        "kind": "litter",
+        "min_3d_area": 6.861513726821389e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.07e-08,
+        "max_point_error": 1.156e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 0.938654
+      },
+      "Leaf · seven lobes · 02": {
+        "kind": "leaf",
+        "min_3d_area": 8.102221455969174e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.49e-08,
+        "max_point_error": 1.067e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.098488
+      },
+      "Windrow · 02": {
+        "kind": "litter",
+        "min_3d_area": 7.722467925148461e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.61e-08,
+        "max_point_error": 1.062e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 0.993112
+      },
+      "Leaf · seven lobes · 03": {
+        "kind": "leaf",
+        "min_3d_area": 7.996643758673354e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.16e-08,
+        "max_point_error": 1.264e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.158014
+      },
+      "Windrow · 03": {
+        "kind": "litter",
+        "min_3d_area": 7.648728332493485e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.9e-08,
+        "max_point_error": 1.11e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.109106
+      },
+      "Leaf · seven lobes · 04": {
+        "kind": "leaf",
+        "min_3d_area": 8.363718609019642e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.05e-08,
+        "max_point_error": 1.181e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.073014
+      },
+      "Windrow · 04": {
+        "kind": "litter",
+        "min_3d_area": 7.5367650144846e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.65e-08,
+        "max_point_error": 1.223e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.016455
+      },
+      "Leaf · seven lobes · 05": {
+        "kind": "leaf",
+        "min_3d_area": 9.5629577196862e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.06e-08,
+        "max_point_error": 1.519e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.147823
+      },
+      "Windrow · 05": {
+        "kind": "litter",
+        "min_3d_area": 9.037807312698633e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 1.68e-08,
+        "max_point_error": 1.191e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.105281
+      },
+      "Leaf · seven lobes · 06": {
+        "kind": "leaf",
+        "min_3d_area": 8.496491569655188e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 6.4e-08,
+        "max_point_error": 1.186e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 1.180626
+      },
+      "Windrow · 06": {
+        "kind": "litter",
+        "min_3d_area": 8.241256315353428e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 6.14e-08,
+        "max_point_error": 1.276e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 1.103238
+      },
+      "Leaf · seven lobes · 07": {
+        "kind": "leaf",
+        "min_3d_area": 7.543920447066818e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 7.04e-08,
+        "max_point_error": 1.027e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.124711
+      },
+      "Windrow · 07": {
+        "kind": "litter",
+        "min_3d_area": 7.208069206131726e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 8.24e-08,
+        "max_point_error": 9.96e-08,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.022679
+      },
+      "Leaf · seven lobes · 08": {
+        "kind": "leaf",
+        "min_3d_area": 7.898388172350446e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.94e-08,
+        "max_point_error": 1.005e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.073841
+      },
+      "Windrow · 08": {
+        "kind": "litter",
+        "min_3d_area": 7.797752440810747e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.73e-08,
+        "max_point_error": 1.175e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.007995
+      },
+      "Leaf · seven lobes · 09": {
+        "kind": "leaf",
+        "min_3d_area": 7.970971568436427e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 6.16e-08,
+        "max_point_error": 2.177e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.143311
+      },
+      "Windrow · 09": {
+        "kind": "litter",
+        "min_3d_area": 7.26850420493893e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.86e-08,
+        "max_point_error": 1.46e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.100418
+      },
+      "Leaf · seven lobes · 10": {
+        "kind": "leaf",
+        "min_3d_area": 1.0827004569368769e-06,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.36e-08,
+        "max_point_error": 1.16e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.108919
+      },
+      "Windrow · 10": {
+        "kind": "litter",
+        "min_3d_area": 1.0059105360130164e-06,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.29e-08,
+        "max_point_error": 1.317e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.064594
+      },
+      "Leaf · seven lobes · 11": {
+        "kind": "leaf",
+        "min_3d_area": 1.081833956199029e-06,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 7.36e-08,
+        "max_point_error": 1.051e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.17374
+      },
+      "Windrow · 11": {
+        "kind": "litter",
+        "min_3d_area": 9.127452975909506e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 6.42e-08,
+        "max_point_error": 1.164e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.093067
+      },
+      "Leaf · seven lobes · 12": {
+        "kind": "leaf",
+        "min_3d_area": 1.0595933574357162e-06,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.78e-08,
+        "max_point_error": 1.18e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.17908
+      },
+      "Windrow · 12": {
+        "kind": "litter",
+        "min_3d_area": 9.875674250454477e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.82e-08,
+        "max_point_error": 1.298e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.087154
+      },
+      "Leaf · seven lobes · 13": {
+        "kind": "leaf",
+        "min_3d_area": 7.069275471638646e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.11e-08,
+        "max_point_error": 1.93e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.176526
+      },
+      "Windrow · 13": {
+        "kind": "litter",
+        "min_3d_area": 6.254164308139094e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.53e-08,
+        "max_point_error": 1.75e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.117197
+      },
+      "Leaf · seven lobes · 14": {
+        "kind": "leaf",
+        "min_3d_area": 8.469016005302358e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.4e-08,
+        "max_point_error": 1.486e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.17615
+      },
+      "Windrow · 14": {
+        "kind": "litter",
+        "min_3d_area": 8.240535969459601e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.9e-08,
+        "max_point_error": 1.095e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.102171
+      },
+      "Leaf · seven lobes · 15": {
+        "kind": "leaf",
+        "min_3d_area": 7.577650410066016e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.91e-08,
+        "max_point_error": 1.312e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.148898
+      },
+      "Windrow · 15": {
+        "kind": "litter",
+        "min_3d_area": 6.243922016806012e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.16e-08,
+        "max_point_error": 1.12e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.06479
+      },
+      "Leaf · seven lobes · 16": {
+        "kind": "leaf",
+        "min_3d_area": 6.611347128336937e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.33e-08,
+        "max_point_error": 1.232e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.06856
+      },
+      "Windrow · 16": {
+        "kind": "litter",
+        "min_3d_area": 7.010575708523525e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.22e-08,
+        "max_point_error": 1.208e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.009341
+      },
+      "Leaf · seven lobes · 17": {
+        "kind": "leaf",
+        "min_3d_area": 8.104824503475692e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.58e-08,
+        "max_point_error": 1.102e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 1.044778
+      },
+      "Windrow · 17": {
+        "kind": "litter",
+        "min_3d_area": 8.518379771896556e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.44e-08,
+        "max_point_error": 1.024e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.979794
+      },
+      "Leaf · seven lobes · 18": {
+        "kind": "leaf",
+        "min_3d_area": 7.573456316938593e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.14e-08,
+        "max_point_error": 1.274e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.106287
+      },
+      "Windrow · 18": {
+        "kind": "litter",
+        "min_3d_area": 6.865507345845134e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.98e-08,
+        "max_point_error": 9.29e-08,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.035509
+      }
+    },
+    "2772": {
+      "Leaf · seven lobes · 00": {
+        "kind": "leaf",
+        "min_3d_area": 6.927091999238047e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 7.42e-08,
+        "max_point_error": 1.213e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.951184
+      },
+      "Windrow · 00": {
+        "kind": "litter",
+        "min_3d_area": 6.912122494777044e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.49e-08,
+        "max_point_error": 1.175e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.941657
+      },
+      "Leaf · seven lobes · 01": {
+        "kind": "leaf",
+        "min_3d_area": 7.151365069594556e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.74e-08,
+        "max_point_error": 1.008e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 0.96802
+      },
+      "Windrow · 01": {
+        "kind": "litter",
+        "min_3d_area": 6.861513726821389e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.07e-08,
+        "max_point_error": 1.156e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 0.938654
+      },
+      "Leaf · seven lobes · 02": {
+        "kind": "leaf",
+        "min_3d_area": 8.109107465541556e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.68e-08,
+        "max_point_error": 1.258e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.027425
+      },
+      "Windrow · 02": {
+        "kind": "litter",
+        "min_3d_area": 7.722467925148461e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.61e-08,
+        "max_point_error": 1.062e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 0.993112
+      },
+      "Leaf · seven lobes · 03": {
+        "kind": "leaf",
+        "min_3d_area": 8.028211955332894e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.8e-08,
+        "max_point_error": 1.012e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.118696
+      },
+      "Windrow · 03": {
+        "kind": "litter",
+        "min_3d_area": 7.648728332493485e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.9e-08,
+        "max_point_error": 1.11e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.109106
+      },
+      "Leaf · seven lobes · 04": {
+        "kind": "leaf",
+        "min_3d_area": 8.441529141390339e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.24e-08,
+        "max_point_error": 1.067e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.028134
+      },
+      "Windrow · 04": {
+        "kind": "litter",
+        "min_3d_area": 7.5367650144846e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.65e-08,
+        "max_point_error": 1.223e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.016455
+      },
+      "Leaf · seven lobes · 05": {
+        "kind": "leaf",
+        "min_3d_area": 9.544260307034733e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.58e-08,
+        "max_point_error": 1.419e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.099547
+      },
+      "Windrow · 05": {
+        "kind": "litter",
+        "min_3d_area": 9.037807312698633e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 1.68e-08,
+        "max_point_error": 1.191e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.105281
+      },
+      "Leaf · seven lobes · 06": {
+        "kind": "leaf",
+        "min_3d_area": 8.506418512877593e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.66e-08,
+        "max_point_error": 1.083e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 1.134901
+      },
+      "Windrow · 06": {
+        "kind": "litter",
+        "min_3d_area": 8.241256315353428e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 6.14e-08,
+        "max_point_error": 1.276e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 1.103238
+      },
+      "Leaf · seven lobes · 07": {
+        "kind": "leaf",
+        "min_3d_area": 7.579678332023928e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 7.08e-08,
+        "max_point_error": 1.149e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.057693
+      },
+      "Windrow · 07": {
+        "kind": "litter",
+        "min_3d_area": 7.208069206131726e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 8.24e-08,
+        "max_point_error": 9.96e-08,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.022679
+      },
+      "Leaf · seven lobes · 08": {
+        "kind": "leaf",
+        "min_3d_area": 7.919225818125288e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.68e-08,
+        "max_point_error": 1.17e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.026618
+      },
+      "Windrow · 08": {
+        "kind": "litter",
+        "min_3d_area": 7.797752440810747e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.73e-08,
+        "max_point_error": 1.175e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.007995
+      },
+      "Leaf · seven lobes · 09": {
+        "kind": "leaf",
+        "min_3d_area": 7.930501213318177e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.71e-08,
+        "max_point_error": 1.812e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.109659
+      },
+      "Windrow · 09": {
+        "kind": "litter",
+        "min_3d_area": 7.26850420493893e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.86e-08,
+        "max_point_error": 1.46e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.100418
+      },
+      "Leaf · seven lobes · 10": {
+        "kind": "leaf",
+        "min_3d_area": 1.0887628637286323e-06,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 7.22e-08,
+        "max_point_error": 1.227e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.06581
+      },
+      "Windrow · 10": {
+        "kind": "litter",
+        "min_3d_area": 1.0059105360130164e-06,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.29e-08,
+        "max_point_error": 1.317e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.064594
+      },
+      "Leaf · seven lobes · 11": {
+        "kind": "leaf",
+        "min_3d_area": 1.0623245281966546e-06,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.95e-08,
+        "max_point_error": 1.182e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.121632
+      },
+      "Windrow · 11": {
+        "kind": "litter",
+        "min_3d_area": 9.127452975909506e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 6.42e-08,
+        "max_point_error": 1.164e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.093067
+      },
+      "Leaf · seven lobes · 12": {
+        "kind": "leaf",
+        "min_3d_area": 1.0459862610733525e-06,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.5e-08,
+        "max_point_error": 1.083e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.115974
+      },
+      "Windrow · 12": {
+        "kind": "litter",
+        "min_3d_area": 9.875674250454477e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.82e-08,
+        "max_point_error": 1.298e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.087154
+      },
+      "Leaf · seven lobes · 13": {
+        "kind": "leaf",
+        "min_3d_area": 6.862125397977233e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.71e-08,
+        "max_point_error": 1.701e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.120375
+      },
+      "Windrow · 13": {
+        "kind": "litter",
+        "min_3d_area": 6.254164308139094e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.53e-08,
+        "max_point_error": 1.75e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.117197
+      },
+      "Leaf · seven lobes · 14": {
+        "kind": "leaf",
+        "min_3d_area": 8.488510326469058e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.43e-08,
+        "max_point_error": 1.019e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.126878
+      },
+      "Windrow · 14": {
+        "kind": "litter",
+        "min_3d_area": 8.240535969459601e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.9e-08,
+        "max_point_error": 1.095e-07,
+        "stalk_axis_error": 7.5e-09,
+        "tip_span": 1.102171
+      },
+      "Leaf · seven lobes · 15": {
+        "kind": "leaf",
+        "min_3d_area": 7.375413760676134e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.68e-08,
+        "max_point_error": 1.135e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.090452
+      },
+      "Windrow · 15": {
+        "kind": "litter",
+        "min_3d_area": 6.243922016806012e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 5.16e-08,
+        "max_point_error": 1.12e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.06479
+      },
+      "Leaf · seven lobes · 16": {
+        "kind": "leaf",
+        "min_3d_area": 6.657789308812212e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.74e-08,
+        "max_point_error": 1.076e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.028362
+      },
+      "Windrow · 16": {
+        "kind": "litter",
+        "min_3d_area": 7.010575708523525e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 3.22e-08,
+        "max_point_error": 1.208e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.009341
+      },
+      "Leaf · seven lobes · 17": {
+        "kind": "leaf",
+        "min_3d_area": 8.276478150665045e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 2.11e-08,
+        "max_point_error": 1.201e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.996064
+      },
+      "Windrow · 17": {
+        "kind": "litter",
+        "min_3d_area": 8.518379771896556e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.44e-08,
+        "max_point_error": 1.024e-07,
+        "stalk_axis_error": 1.4e-09,
+        "tip_span": 0.979794
+      },
+      "Leaf · seven lobes · 18": {
+        "kind": "leaf",
+        "min_3d_area": 7.38476292949258e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.36e-08,
+        "max_point_error": 1.16e-07,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.055005
+      },
+      "Windrow · 18": {
+        "kind": "litter",
+        "min_3d_area": 6.865507345845134e-07,
+        "nonpositive_z_normals": 0,
+        "max_midline_error": 4.98e-08,
+        "max_point_error": 9.29e-08,
+        "stalk_axis_error": 1.49e-08,
+        "tip_span": 1.035509
+      }
+    }
+  },
+  "checked_variants_each_date": 38,
+  "checked_leaf_vertices": 1617242,
+  "live_nonpositive_z_normals": 23392,
+  "inspected_3d_leaf_triangles": 2768832,
+  "observed_rib_intersections": 14630,
+  "max_primary_vein_error": 8.73e-08,
+  "max_point_error_in_template_units": 2.177e-07,
+  "max_stalk_axis_error_in_template_units": 1.49e-08,
+  "checked_shoot_vertices": 207360
+}

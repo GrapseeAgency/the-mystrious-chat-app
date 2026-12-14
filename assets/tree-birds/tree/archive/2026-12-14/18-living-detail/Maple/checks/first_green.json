@@ -1,0 +1,1147 @@
+{
+  "embedded_authoring_modules_sha256_without_final_whitespace": {
+    "first_green.py": "069239c056cb298c0d4b88c3767398c7efa411d03d2fea999c09cf82e9487a36",
+    "leader.py": "b6e0f2572f714ff35b577e1f141bbf2060a5257ce3b663a040b3c0a9b3e2478a",
+    "first_green_utils.py": "4c3f5773a56b57b8485fd03d700829e277542e4909d3db7a1c7ea5d200cc4585",
+    "scale_buds.py": "ab351a609c27bf6cf9ae0cee0e56f14626074ee2e2d9b269dad295964e12e214",
+    "valves.py": "c83b031bf702666d11cd6508427e744423e9421a2b9209be3ea2c5addda495c8",
+    "flowering.py": "f3f2dc42fb837ee0c1ec90f3bb2f90a50ec24463377b376572b720bbf8bd8f2a",
+    "cork.py": "13e8033fad5b426e1915d2b318024118ba3bef0380d2ea940eb3626e5e275a96",
+    "close_focus.py": "d376d68146ad8de062c797795ea1df9d7f02395b1ba4a3a72e303339db19b095"
+  },
+  "master": "3ee144d5897d1fd6559889ad990ee1f6bfcffb47690cc66e2e05e1812cf19076",
+  "shoots": 216,
+  "primary": 178,
+  "sockets": 1728,
+  "moving_branch": {
+    "line": 16,
+    "base": 55384,
+    "source_shoot": 401252,
+    "first_vertex": 1920,
+    "start": 2666.7935,
+    "duration": 47.0179,
+    "on_leader": true,
+    "span": 0.30826,
+    "tip": [
+      -0.595797,
+      2.606069,
+      3.746223
+    ],
+    "base_mm": 1.92018
+  },
+  "actual_length_and_sockets": {
+    "2652": {
+      "centres": 216,
+      "socket_count": 1728,
+      "parent_error_mm": 0.0020472,
+      "pair_error_mm": 0.0,
+      "live_over_10mm": 0,
+      "total_new_metres": 4e-05,
+      "observed_length_mm": 0.0,
+      "observed_basal_diameter_mm": 0.0,
+      "last_years_tip_mm": 0.96475,
+      "anchor": [
+        0.1893,
+        -0.02908,
+        -1.28959
+      ],
+      "tips": [
+        0.1893,
+        -0.02908,
+        -1.28959
+      ],
+      "upper_pair": [
+        0.0,
+        0.00516,
+        -0.33043
+      ],
+      "new_leaves": 0,
+      "new_leaf_origin_max_mm": 0.0
+    },
+    "2654": {
+      "centres": 216,
+      "socket_count": 1728,
+      "parent_error_mm": 0.0026926,
+      "pair_error_mm": 0.0006776,
+      "live_over_10mm": 0,
+      "total_new_metres": 0.01951,
+      "observed_length_mm": 0.0,
+      "observed_basal_diameter_mm": 0.0,
+      "last_years_tip_mm": 0.97815,
+      "anchor": [
+        0.1893,
+        -0.02908,
+        -1.2896
+      ],
+      "tips": [
+        0.1893,
+        -0.02908,
+        -1.2896
+      ],
+      "upper_pair": [
+        0.0,
+        0.00516,
+        -0.33043
+      ],
+      "new_leaves": 0,
+      "new_leaf_origin_max_mm": 0.0
+    },
+    "2657": {
+      "centres": 216,
+      "socket_count": 1728,
+      "parent_error_mm": 0.002041,
+      "pair_error_mm": 0.0014491,
+      "live_over_10mm": 6,
+      "total_new_metres": 0.20302,
+      "observed_length_mm": 0.0,
+      "observed_basal_diameter_mm": 0.0,
+      "last_years_tip_mm": 0.99287,
+      "anchor": [
+        0.1893,
+        -0.02908,
+        -1.28959
+      ],
+      "tips": [
+        0.1893,
+        -0.02908,
+        -1.28959
+      ],
+      "upper_pair": [
+        0.0,
+        0.00516,
+        -0.33043
+      ],
+      "new_leaves": 0,
+      "new_leaf_origin_max_mm": 0.0
+    },
+    "2659": {
+      "centres": 216,
+      "socket_count": 1728,
+      "parent_error_mm": 0.0027198,
+      "pair_error_mm": 0.0019634,
+      "live_over_10mm": 18,
+      "total_new_metres": 0.5222,
+      "observed_length_mm": 0.0,
+      "observed_basal_diameter_mm": 0.0,
+      "last_years_tip_mm": 1.00268,
+      "anchor": [
+        0.1893,
+        -0.02908,
+        -1.28959
+      ],
+      "tips": [
+        0.1893,
+        -0.02908,
+        -1.2896
+      ],
+      "upper_pair": [
+        -0.0,
+        0.00516,
+        -0.33043
+      ],
+      "new_leaves": 0,
+      "new_leaf_origin_max_mm": 0.0
+    },
+    "2661": {
+      "centres": 216,
+      "socket_count": 1728,
+      "parent_error_mm": 0.0028714,
+      "pair_error_mm": 0.0024118,
+      "live_over_10mm": 36,
+      "total_new_metres": 1.05477,
+      "observed_length_mm": 0.0,
+      "observed_basal_diameter_mm": 0.0,
+      "last_years_tip_mm": 1.01465,
+      "anchor": [
+        0.1893,
+        -0.02908,
+        -1.28959
+      ],
+      "tips": [
+        0.1893,
+        -0.02908,
+        -1.2896
+      ],
+      "upper_pair": [
+        0.0,
+        0.00516,
+        -0.33043
+      ],
+      "new_leaves": 0,
+      "new_leaf_origin_max_mm": 0.0
+    },
+    "2664": {
+      "centres": 216,
+      "socket_count": 1728,
+      "parent_error_mm": 0.0030283,
+      "pair_error_mm": 0.0022088,
+      "live_over_10mm": 74,
+      "total_new_metres": 2.39075,
+      "observed_length_mm": 0.0,
+      "observed_basal_diameter_mm": 0.0,
+      "last_years_tip_mm": 1.02266,
+      "anchor": [
+        0.1893,
+        -0.02908,
+        -1.28959
+      ],
+      "tips": [
+        0.1893,
+        -0.02908,
+        -1.2896
+      ],
+      "upper_pair": [
+        -0.0,
+        0.00516,
+        -0.33043
+      ],
+      "new_leaves": 22,
+      "new_leaf_origin_max_mm": 0.0
+    },
+    "2666": {
+      "centres": 216,
+      "socket_count": 1728,
+      "parent_error_mm": 0.0018415,
+      "pair_error_mm": 0.0023474,
+      "live_over_10mm": 96,
+      "total_new_metres": 3.70126,
+      "observed_length_mm": 0.0,
+      "observed_basal_diameter_mm": 0.0,
+      "last_years_tip_mm": 1.02793,
+      "anchor": [
+        0.1893,
+        -0.02908,
+        -1.28959
+      ],
+      "tips": [
+        0.1893,
+        -0.02908,
+        -1.2896
+      ],
+      "upper_pair": [
+        -0.0,
+        0.00516,
+        -0.33043
+      ],
+      "new_leaves": 67,
+      "new_leaf_origin_max_mm": 0.0
+    },
+    "2667": {
+      "centres": 216,
+      "socket_count": 1728,
+      "parent_error_mm": 0.0021091,
+      "pair_error_mm": 0.0028107,
+      "live_over_10mm": 105,
+      "total_new_metres": 4.49198,
+      "observed_length_mm": 0.0234,
+      "observed_basal_diameter_mm": 0.0,
+      "last_years_tip_mm": 1.02659,
+      "anchor": [
+        0.1893,
+        -0.02908,
+        -1.28959
+      ],
+      "tips": [
+        0.18928,
+        -0.02907,
+        -1.28959
+      ],
+      "upper_pair": [
+        0.0,
+        0.00516,
+        -0.33043
+      ],
+      "new_leaves": 107,
+      "new_leaf_origin_max_mm": 0.0
+    },
+    "2672": {
+      "centres": 216,
+      "socket_count": 1728,
+      "parent_error_mm": 0.0018167,
+      "pair_error_mm": 0.002727,
+      "live_over_10mm": 165,
+      "total_new_metres": 9.69951,
+      "observed_length_mm": 13.3543,
+      "observed_basal_diameter_mm": 0.06258,
+      "last_years_tip_mm": 1.07374,
+      "anchor": [
+        0.1893,
+        -0.02908,
+        -1.28959
+      ],
+      "tips": [
+        0.17653,
+        -0.02582,
+        -1.28903
+      ],
+      "upper_pair": [
+        -0.0,
+        0.00516,
+        -0.33045
+      ],
+      "new_leaves": 335,
+      "new_leaf_origin_max_mm": 0.0
+    },
+    "2674": {
+      "centres": 216,
+      "socket_count": 1728,
+      "parent_error_mm": 0.0015885,
+      "pair_error_mm": 0.0023339,
+      "live_over_10mm": 183,
+      "total_new_metres": 12.2547,
+      "observed_length_mm": 24.7197,
+      "observed_basal_diameter_mm": 0.19264,
+      "last_years_tip_mm": 1.101,
+      "anchor": [
+        0.1893,
+        -0.02908,
+        -1.2896
+      ],
+      "tips": [
+        0.16563,
+        -0.02316,
+        -1.28848
+      ],
+      "upper_pair": [
+        -0.0,
+        0.00518,
+        -0.33047
+      ],
+      "new_leaves": 462,
+      "new_leaf_origin_max_mm": 0.0
+    },
+    "2680": {
+      "centres": 216,
+      "socket_count": 1728,
+      "parent_error_mm": 0.0015231,
+      "pair_error_mm": 0.0022485,
+      "live_over_10mm": 206,
+      "total_new_metres": 20.86742,
+      "observed_length_mm": 74.4496,
+      "observed_basal_diameter_mm": 0.78661,
+      "last_years_tip_mm": 1.18853,
+      "anchor": [
+        0.1893,
+        -0.02908,
+        -1.2896
+      ],
+      "tips": [
+        0.1179,
+        -0.01215,
+        -1.28651
+      ],
+      "upper_pair": [
+        -1e-05,
+        0.00527,
+        -0.33062
+      ],
+      "new_leaves": 956,
+      "new_leaf_origin_max_mm": 0.0
+    },
+    "2684": {
+      "centres": 216,
+      "socket_count": 1728,
+      "parent_error_mm": 0.0012839,
+      "pair_error_mm": 0.0025652,
+      "live_over_10mm": 211,
+      "total_new_metres": 26.9565,
+      "observed_length_mm": 117.9048,
+      "observed_basal_diameter_mm": 0.84753,
+      "last_years_tip_mm": 1.26776,
+      "anchor": [
+        0.1893,
+        -0.02908,
+        -1.2896
+      ],
+      "tips": [
+        0.07622,
+        -0.00295,
+        -1.28559
+      ],
+      "upper_pair": [
+        -2e-05,
+        0.0053,
+        -0.33064
+      ],
+      "new_leaves": 1245,
+      "new_leaf_origin_max_mm": 0.0
+    },
+    "2693": {
+      "centres": 216,
+      "socket_count": 1728,
+      "parent_error_mm": 0.0012892,
+      "pair_error_mm": 0.0024447,
+      "live_over_10mm": 216,
+      "total_new_metres": 38.95509,
+      "observed_length_mm": 227.3812,
+      "observed_basal_diameter_mm": 0.97594,
+      "last_years_tip_mm": 1.38688,
+      "anchor": [
+        0.1893,
+        -0.02908,
+        -1.28959
+      ],
+      "tips": [
+        -0.03017,
+        0.01588,
+        -1.28792
+      ],
+      "upper_pair": [
+        -1e-05,
+        0.00533,
+        -0.33068
+      ],
+      "new_leaves": 1620,
+      "new_leaf_origin_max_mm": 0.0
+    },
+    "2704": {
+      "centres": 216,
+      "socket_count": 1728,
+      "parent_error_mm": 0.0011691,
+      "pair_error_mm": 0.0026831,
+      "live_over_10mm": 216,
+      "total_new_metres": 46.44899,
+      "observed_length_mm": 352.0842,
+      "observed_basal_diameter_mm": 1.10319,
+      "last_years_tip_mm": 1.44296,
+      "anchor": [
+        0.1893,
+        -0.02908,
+        -1.28959
+      ],
+      "tips": [
+        -0.15532,
+        0.01883,
+        -1.29124
+      ],
+      "upper_pair": [
+        -1e-05,
+        0.0053,
+        -0.33069
+      ],
+      "new_leaves": 1723,
+      "new_leaf_origin_max_mm": 0.0
+    },
+    "2718": {
+      "centres": 216,
+      "socket_count": 1728,
+      "parent_error_mm": 0.0016119,
+      "pair_error_mm": 0.0038212,
+      "live_over_10mm": 216,
+      "total_new_metres": 48.77757,
+      "observed_length_mm": 402.2267,
+      "observed_basal_diameter_mm": 1.36739,
+      "last_years_tip_mm": 1.59895,
+      "anchor": [
+        0.1893,
+        -0.02908,
+        -1.2896
+      ],
+      "tips": [
+        -0.2027,
+        0.03245,
+        -1.28982
+      ],
+      "upper_pair": [
+        -1e-05,
+        0.00532,
+        -0.33073
+      ],
+      "new_leaves": 1728,
+      "new_leaf_origin_max_mm": 0.0
+    },
+    "2727": {
+      "centres": 216,
+      "socket_count": 1728,
+      "parent_error_mm": 0.0009098,
+      "pair_error_mm": 0.0027599,
+      "live_over_10mm": 216,
+      "total_new_metres": 48.95422,
+      "observed_length_mm": 403.6385,
+      "observed_basal_diameter_mm": 1.51358,
+      "last_years_tip_mm": 1.68934,
+      "anchor": [
+        0.1893,
+        -0.02908,
+        -1.28959
+      ],
+      "tips": [
+        -0.20438,
+        0.03001,
+        -1.29471
+      ],
+      "upper_pair": [
+        -1e-05,
+        0.00535,
+        -0.33077
+      ],
+      "new_leaves": 1728,
+      "new_leaf_origin_max_mm": 0.0
+    },
+    "2755": {
+      "centres": 216,
+      "socket_count": 1728,
+      "parent_error_mm": 0.0011274,
+      "pair_error_mm": 0.0023917,
+      "live_over_10mm": 216,
+      "total_new_metres": 49.20651,
+      "observed_length_mm": 397.8704,
+      "observed_basal_diameter_mm": 1.69655,
+      "last_years_tip_mm": 1.89592,
+      "anchor": [
+        0.1893,
+        -0.02908,
+        -1.28959
+      ],
+      "tips": [
+        -0.19767,
+        0.03443,
+        -1.29161
+      ],
+      "upper_pair": [
+        -2e-05,
+        0.00544,
+        -0.33091
+      ],
+      "new_leaves": 1728,
+      "new_leaf_origin_max_mm": 0.0
+    },
+    "2772": {
+      "centres": 216,
+      "socket_count": 1728,
+      "parent_error_mm": 0.0014778,
+      "pair_error_mm": 0.0030481,
+      "live_over_10mm": 216,
+      "total_new_metres": 48.67394,
+      "observed_length_mm": 393.2504,
+      "observed_basal_diameter_mm": 1.57541,
+      "last_years_tip_mm": 1.7998,
+      "anchor": [
+        0.1893,
+        -0.02908,
+        -1.28959
+      ],
+      "tips": [
+        -0.19507,
+        0.02697,
+        -1.29008
+      ],
+      "upper_pair": [
+        -0.0,
+        0.00541,
+        -0.33097
+      ],
+      "new_leaves": 1728,
+      "new_leaf_origin_max_mm": 0.0
+    }
+  },
+  "tracked_bud": 8094,
+  "break_at": 2656.82342004776,
+  "opening": {
+    "2645": {
+      "lens_offset_xyz": [
+        -0.00133,
+        0.00053,
+        -0.03076
+      ],
+      "anchor_error_mm": 0.0,
+      "valves": [
+        [
+          "Valves | Lower 02",
+          0.915636
+        ],
+        [
+          "Valves | Outer 02",
+          0.915636
+        ]
+      ],
+      "opening_degrees": 0.0,
+      "leaf_scales_mm": []
+    },
+    "2650": {
+      "lens_offset_xyz": [
+        -0.00133,
+        0.00053,
+        -0.03076
+      ],
+      "anchor_error_mm": 0.0,
+      "valves": [
+        [
+          "Valves | Lower 02",
+          0.927396
+        ],
+        [
+          "Valves | Outer 02",
+          0.927396
+        ]
+      ],
+      "opening_degrees": 0.0,
+      "leaf_scales_mm": []
+    },
+    "2652": {
+      "lens_offset_xyz": [
+        -0.00133,
+        0.00053,
+        -0.03076
+      ],
+      "anchor_error_mm": 0.0,
+      "valves": [
+        [
+          "Valves | Lower 02",
+          1.017672
+        ],
+        [
+          "Valves | Outer 02",
+          1.017672
+        ]
+      ],
+      "opening_degrees": 0.0,
+      "leaf_scales_mm": []
+    },
+    "2654": {
+      "lens_offset_xyz": [
+        -0.00133,
+        0.00053,
+        -0.03076
+      ],
+      "anchor_error_mm": 0.0,
+      "valves": [
+        [
+          "Valves | Lower 02",
+          1.161463
+        ],
+        [
+          "Valves | Outer 02",
+          1.161463
+        ]
+      ],
+      "opening_degrees": 0.0,
+      "leaf_scales_mm": []
+    },
+    "2657": {
+      "lens_offset_xyz": [
+        -0.00136,
+        0.00055,
+        -0.0321
+      ],
+      "anchor_error_mm": 0.0,
+      "valves": [
+        [
+          "Valves | Lower 02",
+          1.383779
+        ],
+        [
+          "Valves | Outer 02",
+          1.383779
+        ]
+      ],
+      "opening_degrees": 1.9448090678058017,
+      "leaf_scales_mm": []
+    },
+    "2659": {
+      "lens_offset_xyz": [
+        -0.00211,
+        0.00085,
+        -0.04404
+      ],
+      "anchor_error_mm": 0.0,
+      "valves": [
+        [
+          "Valves | Lower 02",
+          1.473936
+        ],
+        [
+          "Valves | Outer 02",
+          1.473936
+        ]
+      ],
+      "opening_degrees": 22.837005574862555,
+      "leaf_scales_mm": [
+        [
+          "Leaf · seven lobes · 17",
+          [
+            0.11833,
+            0.58006,
+            0.31091
+          ]
+        ]
+      ]
+    },
+    "2661": {
+      "lens_offset_xyz": [
+        -0.00396,
+        0.00156,
+        -0.06709
+      ],
+      "anchor_error_mm": 0.0,
+      "valves": [
+        [
+          "Valves | Lower 02",
+          1.485619
+        ],
+        [
+          "Valves | Outer 02",
+          1.485619
+        ]
+      ],
+      "opening_degrees": 57.79874098318372,
+      "leaf_scales_mm": [
+        [
+          "Leaf · seven lobes · 17",
+          [
+            0.75526,
+            3.4936,
+            1.91203
+          ]
+        ]
+      ]
+    },
+    "2664": {
+      "lens_offset_xyz": [
+        -0.00835,
+        0.00265,
+        -0.11726
+      ],
+      "anchor_error_mm": 0.0,
+      "valves": [
+        [
+          "Valves | Lower 02",
+          1.478356
+        ],
+        [
+          "Valves | Outer 02",
+          1.478356
+        ]
+      ],
+      "opening_degrees": 112.37271060258347,
+      "leaf_scales_mm": [
+        [
+          "Leaf · seven lobes · 17",
+          [
+            4.81756,
+            13.62057,
+            9.33344
+          ]
+        ]
+      ]
+    },
+    "2666": {
+      "lens_offset_xyz": [
+        -0.0119,
+        0.00352,
+        -0.15645
+      ],
+      "anchor_error_mm": 0.0,
+      "valves": [
+        [
+          "Valves | Lower 02",
+          1.239426
+        ],
+        [
+          "Valves | Outer 02",
+          1.239426
+        ]
+      ],
+      "opening_degrees": 134.01027861013114,
+      "leaf_scales_mm": [
+        [
+          "Leaf · seven lobes · 17",
+          [
+            11.71667,
+            23.452,
+            19.13342
+          ]
+        ]
+      ]
+    },
+    "2667": {
+      "lens_offset_xyz": [
+        -0.01374,
+        0.00428,
+        -0.17621
+      ],
+      "anchor_error_mm": 0.0,
+      "valves": [
+        [
+          "Valves | Lower 02",
+          1.032159
+        ],
+        [
+          "Valves | Outer 02",
+          1.032159
+        ]
+      ],
+      "opening_degrees": 136.3639481377392,
+      "leaf_scales_mm": [
+        [
+          "Leaf · seven lobes · 17",
+          [
+            16.72315,
+            28.84287,
+            25.33331
+          ]
+        ]
+      ]
+    },
+    "2672": {
+      "lens_offset_xyz": [
+        -0.02077,
+        0.01017,
+        -0.26372
+      ],
+      "anchor_error_mm": 0.0,
+      "valves": [
+        [
+          "Valves | Lower 02",
+          0.033572
+        ],
+        [
+          "Valves | Outer 02",
+          0.033572
+        ]
+      ],
+      "opening_degrees": 136.3639481377392,
+      "leaf_scales_mm": [
+        [
+          "Leaf · seven lobes · 17",
+          [
+            49.44149,
+            52.99237,
+            52.99237
+          ]
+        ]
+      ]
+    },
+    "2674": {
+      "lens_offset_xyz": [
+        -0.02275,
+        0.01176,
+        -0.29028
+      ],
+      "anchor_error_mm": 0.0,
+      "valves": [],
+      "opening_degrees": null,
+      "leaf_scales_mm": [
+        [
+          "Leaf · seven lobes · 17",
+          [
+            58.21595,
+            58.45993,
+            58.45993
+          ]
+        ]
+      ]
+    },
+    "2680": {
+      "lens_offset_xyz": [
+        -0.02611,
+        0.01148,
+        -0.31804
+      ],
+      "anchor_error_mm": 0.0,
+      "valves": [],
+      "opening_degrees": null,
+      "leaf_scales_mm": [
+        [
+          "Leaf · seven lobes · 17",
+          [
+            61.21913,
+            61.21913,
+            61.21912
+          ]
+        ]
+      ]
+    },
+    "2684": {
+      "lens_offset_xyz": [
+        -0.02669,
+        0.01057,
+        -0.31991
+      ],
+      "anchor_error_mm": 0.0,
+      "valves": [],
+      "opening_degrees": null,
+      "leaf_scales_mm": [
+        [
+          "Leaf · seven lobes · 17",
+          [
+            61.21913,
+            61.21912,
+            61.21913
+          ]
+        ]
+      ]
+    },
+    "2693": {
+      "lens_offset_xyz": [
+        -0.02672,
+        0.01053,
+        -0.32
+      ],
+      "anchor_error_mm": 0.0,
+      "valves": [],
+      "opening_degrees": null,
+      "leaf_scales_mm": [
+        [
+          "Leaf · seven lobes · 17",
+          [
+            61.21913,
+            61.21913,
+            61.21912
+          ]
+        ]
+      ]
+    },
+    "2704": {
+      "lens_offset_xyz": [
+        -0.02672,
+        0.01053,
+        -0.32
+      ],
+      "anchor_error_mm": 0.0,
+      "valves": [],
+      "opening_degrees": null,
+      "leaf_scales_mm": [
+        [
+          "Leaf · seven lobes · 17",
+          [
+            61.21913,
+            61.21912,
+            61.21913
+          ]
+        ]
+      ]
+    },
+    "2718": {
+      "lens_offset_xyz": [
+        -0.02672,
+        0.01053,
+        -0.32
+      ],
+      "anchor_error_mm": 0.0,
+      "valves": [
+        [
+          "Valves | Lower 02",
+          0.122079
+        ],
+        [
+          "Valves | Outer 02",
+          0.122079
+        ]
+      ],
+      "opening_degrees": 0.0,
+      "leaf_scales_mm": [
+        [
+          "Leaf · seven lobes · 17",
+          [
+            61.21912,
+            61.21913,
+            61.21913
+          ]
+        ]
+      ]
+    },
+    "2727": {
+      "lens_offset_xyz": [
+        -0.02672,
+        0.01053,
+        -0.32
+      ],
+      "anchor_error_mm": 0.0,
+      "valves": [
+        [
+          "Valves | Lower 02",
+          0.256758
+        ],
+        [
+          "Valves | Outer 02",
+          0.256758
+        ]
+      ],
+      "opening_degrees": 0.0,
+      "leaf_scales_mm": [
+        [
+          "Leaf · seven lobes · 17",
+          [
+            61.21913,
+            61.21913,
+            61.21913
+          ]
+        ]
+      ]
+    },
+    "2755": {
+      "lens_offset_xyz": [
+        -0.02672,
+        0.01053,
+        -0.32
+      ],
+      "anchor_error_mm": 0.0,
+      "valves": [
+        [
+          "Valves | Lower 02",
+          0.743079
+        ],
+        [
+          "Valves | Outer 02",
+          0.743079
+        ]
+      ],
+      "opening_degrees": 0.0,
+      "leaf_scales_mm": [
+        [
+          "Leaf · seven lobes · 17",
+          [
+            61.21912,
+            61.21912,
+            61.21913
+          ]
+        ]
+      ]
+    },
+    "2772": {
+      "lens_offset_xyz": [
+        -0.02672,
+        0.01053,
+        -0.32
+      ],
+      "anchor_error_mm": 0.0,
+      "valves": [
+        [
+          "Valves | Lower 02",
+          0.90874
+        ],
+        [
+          "Valves | Outer 02",
+          0.90874
+        ]
+      ],
+      "opening_degrees": 0.0,
+      "leaf_scales_mm": [
+        [
+          "Leaf · seven lobes · 17",
+          [
+            61.21912,
+            61.21913,
+            61.21913
+          ]
+        ]
+      ]
+    }
+  },
+  "flowers": {
+    "2471": {
+      "above_two_percent_scale": 0,
+      "max_error_mm": 0.0,
+      "hero_scale": 0.003,
+      "hero_recurvature": 0.0,
+      "hero_in_lens": [
+        0.00038,
+        0.00015,
+        -0.03473
+      ]
+    },
+    "2478": {
+      "above_two_percent_scale": 177,
+      "max_error_mm": 0.0,
+      "hero_scale": 0.12622,
+      "hero_recurvature": 0.0,
+      "hero_in_lens": [
+        0.00038,
+        0.00015,
+        -0.03473
+      ]
+    },
+    "2482": {
+      "above_two_percent_scale": 177,
+      "max_error_mm": 0.0,
+      "hero_scale": 0.71637,
+      "hero_recurvature": 0.06696,
+      "hero_in_lens": [
+        0.00038,
+        0.00015,
+        -0.03473
+      ]
+    },
+    "2486": {
+      "above_two_percent_scale": 177,
+      "max_error_mm": 0.0,
+      "hero_scale": 0.86215,
+      "hero_recurvature": 0.2396,
+      "hero_in_lens": [
+        0.00038,
+        0.00015,
+        -0.03473
+      ]
+    },
+    "2492": {
+      "above_two_percent_scale": 177,
+      "max_error_mm": 0.0,
+      "hero_scale": 0.86207,
+      "hero_recurvature": 0.56488,
+      "hero_in_lens": [
+        0.00038,
+        0.00015,
+        -0.03473
+      ]
+    },
+    "2497": {
+      "above_two_percent_scale": 102,
+      "max_error_mm": 0.0,
+      "hero_scale": 0.58609,
+      "hero_recurvature": 0.9104,
+      "hero_in_lens": [
+        0.00038,
+        0.00015,
+        -0.03473
+      ]
+    },
+    "2506": {
+      "above_two_percent_scale": 0,
+      "max_error_mm": 0.0,
+      "hero_scale": 0.003,
+      "hero_recurvature": 0.9614,
+      "hero_in_lens": [
+        0.00038,
+        0.00015,
+        -0.03473
+      ]
+    },
+    "2563": {
+      "above_two_percent_scale": 0,
+      "max_error_mm": 0.0,
+      "hero_scale": 0.003,
+      "hero_recurvature": 0.0,
+      "hero_in_lens": [
+        0.00038,
+        0.00015,
+        -0.03473
+      ]
+    },
+    "2645": {
+      "above_two_percent_scale": 0,
+      "max_error_mm": 0.0,
+      "hero_scale": 0.003,
+      "hero_recurvature": 0.0,
+      "hero_in_lens": [
+        0.00038,
+        0.00015,
+        -0.03473
+      ]
+    },
+    "2666": {
+      "above_two_percent_scale": 177,
+      "max_error_mm": 0.0,
+      "hero_scale": 0.86215,
+      "hero_recurvature": 0.2396,
+      "hero_in_lens": [
+        0.00038,
+        0.00015,
+        -0.03473
+      ]
+    }
+  },
+  "calyx_count": 177,
+  "blade_templates": 19,
+  "scope": "Checks sampled centres and instance transforms after Blender evaluation, not all surface clearances. Diameter is twice the mean radial distance across eight points including wind deformation. The fifth flush is the last modelled."
+}

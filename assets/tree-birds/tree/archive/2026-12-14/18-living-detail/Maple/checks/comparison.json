@@ -1,0 +1,189 @@
+{
+  "matched_views": [
+    {
+      "earlier": "proof/Earlier-AN-2687.png",
+      "earlier_png_sha256": "4e812160669465804714a57156c86c91dcada31185ec681cd5a148a3d4f63bd2",
+      "current": "proof/Study-AN-2687.png",
+      "current_png_sha256": "cab11f4746b9d01cfa4c6005a1959434a72be6c1c1344b95197ff119a4a99d5b",
+      "changed_pixels_encoded": true,
+      "max_matrix_difference": 0.0,
+      "matched": {
+        "frame": true,
+        "camera": true,
+        "width": true,
+        "height": true,
+        "projection": true,
+        "focus": true,
+        "aperture": true,
+        "lens": true,
+        "sensor": true,
+        "samples": true,
+        "exposure": true
+      },
+      "frame": 2687,
+      "camera": "AN"
+    },
+    {
+      "earlier": "proof/Earlier-AN-2705.png",
+      "earlier_png_sha256": "e75989dacdce7a78b08c5f78e2675017ad1543a363dc919e63675208fc1d0921",
+      "current": "proof/Study-AN-2705.png",
+      "current_png_sha256": "a9ae668ae3dead3d70c17be8e176afac7a3793d3cabc1c63734c6d5ec5620efc",
+      "changed_pixels_encoded": true,
+      "max_matrix_difference": 0.0,
+      "matched": {
+        "frame": true,
+        "camera": true,
+        "width": true,
+        "height": true,
+        "projection": true,
+        "focus": true,
+        "aperture": true,
+        "lens": true,
+        "sensor": true,
+        "samples": true,
+        "exposure": true
+      },
+      "frame": 2705,
+      "camera": "AN"
+    },
+    {
+      "earlier": "proof/Earlier-AN-2720.png",
+      "earlier_png_sha256": "60f520f2f16186f0003fa5b1853a8eaab6fa4c687e3713dad3e59d0b3e6c4f52",
+      "current": "proof/Study-AN-2720.png",
+      "current_png_sha256": "fe5ad00fc17e3ed7458bd182c8111cdf5f1e81d09826167937ddd419b0064069",
+      "changed_pixels_encoded": true,
+      "max_matrix_difference": 0.0,
+      "matched": {
+        "frame": true,
+        "camera": true,
+        "width": true,
+        "height": true,
+        "projection": true,
+        "focus": true,
+        "aperture": true,
+        "lens": true,
+        "sensor": true,
+        "samples": true,
+        "exposure": true
+      },
+      "frame": 2720,
+      "camera": "AN"
+    },
+    {
+      "earlier": "proof/Earlier-AN-2772.png",
+      "earlier_png_sha256": "65d9d7e8c07dff7daecf5067b1558651a626bf3ab30fc4beb5907b5b4a2ddf4a",
+      "current": "proof/Study-AN-2772.png",
+      "current_png_sha256": "d859e28dcf940c8806b9acf2705da2ba49f73ebc4e1771ab1a6410566aeebd89",
+      "changed_pixels_encoded": true,
+      "max_matrix_difference": 0.0,
+      "matched": {
+        "frame": true,
+        "camera": true,
+        "width": true,
+        "height": true,
+        "projection": true,
+        "focus": true,
+        "aperture": true,
+        "lens": true,
+        "sensor": true,
+        "samples": true,
+        "exposure": true
+      },
+      "frame": 2772,
+      "camera": "AN"
+    },
+    {
+      "earlier": "proof/Earlier-AK-2720.png",
+      "earlier_png_sha256": "9240c5659230c8399dd0e2ab467d68c5f3ab7d13d3ad9fe5e2f114366a4e16c8",
+      "current": "proof/Study-AK-2720.png",
+      "current_png_sha256": "fda3606cb8d42f9eeb69dde5f0378f0816a533f254eab1ae6717e0653e970615",
+      "changed_pixels_encoded": true,
+      "max_matrix_difference": 0.0,
+      "matched": {
+        "frame": true,
+        "camera": true,
+        "width": true,
+        "height": true,
+        "projection": true,
+        "focus": true,
+        "aperture": true,
+        "lens": true,
+        "sensor": true,
+        "samples": true,
+        "exposure": true
+      },
+      "frame": 2720,
+      "camera": "AK"
+    },
+    {
+      "earlier": "proof/Earlier-AF-2726.png",
+      "earlier_png_sha256": "bb46ff1f87cbcee046a2cd2e7216709bba7df3ef44d6b173e0654641abed3f0c",
+      "current": "proof/Study-AF-2726.png",
+      "current_png_sha256": "2e6b403e2cbd9a2eca00b9c143a6fee232ffb66a1e22e2e1e445b3002cdb184f",
+      "changed_pixels_encoded": true,
+      "max_matrix_difference": 0.0,
+      "matched": {
+        "frame": true,
+        "camera": true,
+        "width": true,
+        "height": true,
+        "projection": true,
+        "focus": true,
+        "aperture": true,
+        "lens": true,
+        "sensor": true,
+        "samples": true,
+        "exposure": true
+      },
+      "frame": 2726,
+      "camera": "AF"
+    },
+    {
+      "earlier": "proof/Earlier-AG-2486.png",
+      "earlier_png_sha256": "34578b33fe97d9e5770189d9966f65fce4f62d3682c37d3a2334711ed22619b5",
+      "current": "proof/Study-AG-2486.png",
+      "current_png_sha256": "5d93a26d925b8a2f9d899dec126f7c4cb4ffb24e514fc4d64b506c5a46cf9972",
+      "changed_pixels_encoded": true,
+      "max_matrix_difference": 0.0,
+      "matched": {
+        "frame": true,
+        "camera": true,
+        "width": true,
+        "height": true,
+        "projection": true,
+        "focus": true,
+        "aperture": true,
+        "lens": true,
+        "sensor": true,
+        "samples": true,
+        "exposure": true
+      },
+      "frame": 2486,
+      "camera": "AG"
+    },
+    {
+      "earlier": "proof/Earlier-AL-2486.png",
+      "earlier_png_sha256": "452c7036ba0f5bec6903eb875cfc51398175389e04c19570536436de60ecf449",
+      "current": "proof/Study-AL-2486.png",
+      "current_png_sha256": "ec4cbf52f64a6187379185c48009a3ca5b90916bc1d8ff0c9d78347d26765b63",
+      "changed_pixels_encoded": true,
+      "max_matrix_difference": 0.0,
+      "matched": {
+        "frame": true,
+        "camera": true,
+        "width": true,
+        "height": true,
+        "projection": true,
+        "focus": true,
+        "aperture": true,
+        "lens": true,
+        "sensor": true,
+        "samples": true,
+        "exposure": true
+      },
+      "frame": 2486,
+      "camera": "AL"
+    }
+  ],
+  "method": "Used byte-identical published Side Veins stills and original sightlines on the left. Re-opened the new master and rendered each pose with those retained cameras on the right. Frame, lens, exposure and sample counts are in the sightlines reports."
+}

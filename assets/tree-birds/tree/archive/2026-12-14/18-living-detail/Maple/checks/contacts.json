@@ -1,0 +1,141 @@
+{
+  "master": "3ee144d5897d1fd6559889ad990ee1f6bfcffb47690cc66e2e05e1812cf19076",
+  "contacts": [
+    {
+      "station": 2582,
+      "variant": 1,
+      "source": "Acer | cohort stations 4",
+      "release": 2623.3944091796875,
+      "touch": 2632.9718503952026,
+      "span_mm": 41.86258465051651,
+      "origin_gap_mm": 0.01648004429947346,
+      "roll_radians": 0.0,
+      "max_chord_error_mm": 5.188260619737317e-06,
+      "skid_mm": 6.832780899678511,
+      "before": {
+        "frame": 2632.959350395203,
+        "origin": [
+          0.3684385120868683,
+          -0.705641508102417,
+          0.03689265251159668
+        ],
+        "target_error_mm": 0.001526264665140457,
+        "matches_in_quarter_mm": 1,
+        "object": "Leaf · seven lobes · 01"
+      },
+      "after": {
+        "frame": 2632.9843503952025,
+        "origin": [
+          0.3684391975402832,
+          -0.705641508102417,
+          0.03690911829471588
+        ],
+        "target_error_mm": 0.01495402289794702,
+        "matches_in_quarter_mm": 1,
+        "object": "Windrow · 01"
+      },
+      "stop": {
+        "frame": 2635.2218503952026,
+        "origin": [
+          0.37467020750045776,
+          -0.7054418921470642,
+          0.034112412482500076
+        ],
+        "target_error_mm": 0.0,
+        "matches_in_quarter_mm": 1,
+        "object": "Windrow · 01"
+      }
+    },
+    {
+      "station": 11973,
+      "variant": 17,
+      "source": "Acer | cohort stations 4",
+      "release": 2611.287368774414,
+      "touch": 2620.017622947693,
+      "span_mm": 74.76677745580673,
+      "origin_gap_mm": 0.027472370965251906,
+      "roll_radians": 0.0,
+      "max_chord_error_mm": 1.2729015758106144e-05,
+      "skid_mm": 23.51427186063147,
+      "before": {
+        "frame": 2620.005122947693,
+        "origin": [
+          -0.440759539604187,
+          -0.3356952667236328,
+          0.04797053337097168
+        ],
+        "target_error_mm": 0.0017908691391436595,
+        "matches_in_quarter_mm": 1,
+        "object": "Leaf · seven lobes · 17"
+      },
+      "after": {
+        "frame": 2620.0301229476927,
+        "origin": [
+          -0.44075822830200195,
+          -0.3356936275959015,
+          0.04799792543053627
+        ],
+        "target_error_mm": 0.025835175874029337,
+        "matches_in_quarter_mm": 1,
+        "object": "Windrow · 17"
+      },
+      "stop": {
+        "frame": 2622.267622947693,
+        "origin": [
+          -0.4224053919315338,
+          -0.324370414018631,
+          0.03862353414297104
+        ],
+        "target_error_mm": 0.0,
+        "matches_in_quarter_mm": 1,
+        "object": "Windrow · 17"
+      }
+    },
+    {
+      "station": 13082,
+      "variant": 0,
+      "source": "Acer | cohort stations 4",
+      "release": 2623.811782836914,
+      "touch": 2632.9075422286987,
+      "span_mm": 85.00000089406967,
+      "origin_gap_mm": 0.030884158337515514,
+      "roll_radians": 0.0,
+      "max_chord_error_mm": 1.2295305912290999e-05,
+      "skid_mm": 17.96283670886753,
+      "before": {
+        "frame": 2632.895042228699,
+        "origin": [
+          0.7552351951599121,
+          -0.20052605867385864,
+          0.06359410285949707
+        ],
+        "target_error_mm": 0.000998850299634233,
+        "matches_in_quarter_mm": 1,
+        "object": "Leaf · seven lobes · 00"
+      },
+      "after": {
+        "frame": 2632.9200422286985,
+        "origin": [
+          0.7552363872528076,
+          -0.20052534341812134,
+          0.06362495571374893
+        ],
+        "target_error_mm": 0.030013949800499456,
+        "matches_in_quarter_mm": 1,
+        "object": "Windrow · 00"
+      },
+      "stop": {
+        "frame": 2635.1575422286987,
+        "origin": [
+          0.7720273733139038,
+          -0.19514985382556915,
+          0.060185421258211136
+        ],
+        "target_error_mm": 0.0,
+        "matches_in_quarter_mm": 1,
+        "object": "Windrow · 00"
+      }
+    }
+  ],
+  "scope": "Three sampled petiole centres 0.0125 frames either side of the scheduled contact, plus their final points after a skid. Mesh folding is not constrained by this check."
+}

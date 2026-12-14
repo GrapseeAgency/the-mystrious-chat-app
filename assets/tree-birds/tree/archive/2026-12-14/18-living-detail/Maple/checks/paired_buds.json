@@ -1,0 +1,295 @@
+{
+  "sha256": "3ee144d5897d1fd6559889ad990ee1f6bfcffb47690cc66e2e05e1812cf19076",
+  "parent": "227c525ad42aa8ae96c049576b40e746db4fb2c3ff112e9fd09fccc46602bd23",
+  "commit": "f3a32da8d23fbfb709ea8f8320df9ddbe3ada219",
+  "modules": {
+    "paired_buds.py": "40b8086135b72536c143553525afb27539cf5a7915a59ca6d5cd7dfbad5cd833",
+    "bud_forms.py": "3b4fce7c547f1834488327ad0e16d08a44caf3cbe00c8e39aa15fffdeac4c123",
+    "bud_nodes.py": "2a6b5d13db49dd52cb9e013675116d1da5a8c6e8a280097e4b73657dcaa985d4",
+    "bud_joins.py": "e7d66716e863d57aedd944fd516adf06c43364ff9a7ade358a1405ed5a561954",
+    "bud_lenses.py": "9f053e37e9e03ea956a08ac3faebe9780f1c7c7bca663f6f76bda16cfaf282dd",
+    "first_green_utils.py": "4c3f5773a56b57b8485fd03d700829e277542e4909d3db7a1c7ea5d200cc4585",
+    "refocus.py": "dad70209118649ce481b93a38ac120d73ecc5e7d0e66a9c07ebf650a811d626b",
+    "tapered_joints.py": "ada20a0ebeb8fa9a3a535689d8bb504231d76cbbf32875df18036200c4532ca4"
+  },
+  "templates": {
+    "Opposite | Haunches around a pair": {
+      "vertices": 360,
+      "faces": 338
+    },
+    "Opposite | End of a shoot": {
+      "vertices": 336,
+      "faces": 314
+    },
+    "Opposite | Lateral scales": {
+      "vertices": 1418,
+      "faces": 878,
+      "scale_pairs": 5,
+      "edge_hairs": 90
+    },
+    "Opposite | Upper pair": {
+      "vertices": 1418,
+      "faces": 878,
+      "scale_pairs": 5,
+      "edge_hairs": 90
+    }
+  },
+  "frames": {
+    "2479": {
+      "camera_offset_mm": {
+        "AQ": 0.00010869895812197825,
+        "AR": 0.00019575483006276282,
+        "AS": 0.0004860051959381365
+      },
+      "peduncles": 15,
+      "peduncle_center_max_mm": 3.904116370926977e-05,
+      "peduncle_parent_max_mm": 0.0,
+      "visible_florets": 177,
+      "flower_origin_max_mm": 0.0
+    },
+    "2486": {
+      "camera_offset_mm": {
+        "AQ": 0.00019126942689948832,
+        "AR": 0.0001812457229239068,
+        "AS": 0.00011548700274616834
+      },
+      "peduncles": 15,
+      "peduncle_center_max_mm": 4.768371548703828e-05,
+      "peduncle_parent_max_mm": 0.0,
+      "visible_florets": 177,
+      "flower_origin_max_mm": 0.0
+    },
+    "2495": {
+      "camera_offset_mm": {
+        "AQ": 0.00014870464346606894,
+        "AR": 0.00024992278560545463,
+        "AS": 0.0003883885663229815
+      },
+      "peduncles": 15,
+      "peduncle_center_max_mm": 4.76837165468578e-05,
+      "peduncle_parent_max_mm": 0.0,
+      "visible_florets": 172,
+      "flower_origin_max_mm": 0.0
+    },
+    "2551": {
+      "camera_offset_mm": {},
+      "peduncles": 15,
+      "peduncle_center_max_mm": 4.768371501211932e-05,
+      "peduncle_parent_max_mm": 0.0,
+      "visible_florets": 0,
+      "flower_origin_max_mm": 0.0
+    },
+    "2645": {
+      "camera_offset_mm": {},
+      "peduncles": 0,
+      "peduncle_center_max_mm": 0.0,
+      "peduncle_parent_max_mm": 0.0,
+      "visible_florets": 0,
+      "flower_origin_max_mm": 0.0
+    },
+    "2666": {
+      "camera_offset_mm": {},
+      "peduncles": 15,
+      "peduncle_center_max_mm": 4.7683714526169566e-05,
+      "peduncle_parent_max_mm": 0.0,
+      "visible_florets": 177,
+      "flower_origin_max_mm": 0.0,
+      "instances": [
+        138,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        138,
+        0,
+        0,
+        0
+      ],
+      "new_leaves": 67,
+      "replaced_scale_instances": 604,
+      "node_offset_mm": 0.0005331201577973843,
+      "axial_error_degrees": 0.04423465961263638,
+      "dimension_error_mm": 7.053093975832245e-08,
+      "insertion_depth_min_mm": null,
+      "second_pair_diameter_mm": 0.0,
+      "second_pair_bud_lengths_mm": []
+    },
+    "2687": {
+      "camera_offset_mm": {
+        "AO": 0.0003277285880593165,
+        "AP": 0.0003367820010164981,
+        "AT": 0.00042193534938899995
+      },
+      "peduncles": 15,
+      "peduncle_center_max_mm": 4.7683716563216306e-05,
+      "peduncle_parent_max_mm": 0.0,
+      "visible_florets": 0,
+      "flower_origin_max_mm": 0.0,
+      "instances": [
+        626,
+        172,
+        117,
+        0
+      ],
+      "expected": [
+        626,
+        172,
+        117,
+        0
+      ],
+      "new_leaves": 1409,
+      "replaced_scale_instances": 2398,
+      "node_offset_mm": 0.0005331201577973843,
+      "axial_error_degrees": 0.01978234059262607,
+      "dimension_error_mm": 1.6715805280752283e-07,
+      "insertion_depth_min_mm": 0.0861046712302497,
+      "second_pair_diameter_mm": 0.771024140015273,
+      "second_pair_bud_lengths_mm": []
+    },
+    "2705": {
+      "camera_offset_mm": {
+        "AO": 0.0002466730961152596,
+        "AP": 0.0005535654317200068,
+        "AT": 0.0007218950433384043
+      },
+      "peduncles": 15,
+      "peduncle_center_max_mm": 4.768371690391756e-05,
+      "peduncle_parent_max_mm": 0.0,
+      "visible_florets": 0,
+      "flower_origin_max_mm": 0.0,
+      "instances": [
+        648,
+        216,
+        1083,
+        203
+      ],
+      "expected": [
+        648,
+        216,
+        1083,
+        203
+      ],
+      "new_leaves": 1724,
+      "replaced_scale_instances": 326,
+      "node_offset_mm": 0.0009610960205463925,
+      "axial_error_degrees": 0.027976454840372228,
+      "dimension_error_mm": 3.5214321909837754e-07,
+      "insertion_depth_min_mm": 0.03292756103693754,
+      "second_pair_diameter_mm": 0.8889266494516679,
+      "second_pair_bud_lengths_mm": [
+        0.076857
+      ]
+    },
+    "2720": {
+      "camera_offset_mm": {
+        "AO": 0.000287742642666987,
+        "AP": 0.0004754550253293039,
+        "AT": 0.00020527383668421964
+      },
+      "peduncles": 15,
+      "peduncle_center_max_mm": 4.768371693294045e-05,
+      "peduncle_parent_max_mm": 0.0,
+      "visible_florets": 0,
+      "flower_origin_max_mm": 0.0,
+      "instances": [
+        648,
+        216,
+        1293,
+        420
+      ],
+      "expected": [
+        648,
+        216,
+        1293,
+        420
+      ],
+      "new_leaves": 1728,
+      "replaced_scale_instances": 2,
+      "node_offset_mm": 0.0005462856051963172,
+      "axial_error_degrees": 0.01978234059262607,
+      "dimension_error_mm": 4.92462614307479e-07,
+      "insertion_depth_min_mm": 0.027132236265341773,
+      "second_pair_diameter_mm": 1.1436725170884328,
+      "second_pair_bud_lengths_mm": [
+        0.451894,
+        0.613282
+      ]
+    },
+    "2740": {
+      "camera_offset_mm": {
+        "AO": 8.830206119342245e-05,
+        "AP": 0.00046599010475197945,
+        "AT": 0.0006324460282627635
+      },
+      "peduncles": 15,
+      "peduncle_center_max_mm": 4.768371569896917e-05,
+      "peduncle_parent_max_mm": 0.0,
+      "visible_florets": 0,
+      "flower_origin_max_mm": 0.0,
+      "instances": [
+        648,
+        216,
+        1296,
+        432
+      ],
+      "expected": [
+        648,
+        216,
+        1296,
+        432
+      ],
+      "new_leaves": 1728,
+      "replaced_scale_instances": 0,
+      "node_offset_mm": 0.0005462856051963172,
+      "axial_error_degrees": 0.048456643664523236,
+      "dimension_error_mm": 5.646278566223684e-07,
+      "insertion_depth_min_mm": 0.03495121421604204,
+      "second_pair_diameter_mm": 1.3888953867375844,
+      "second_pair_bud_lengths_mm": [
+        1.384936,
+        1.608434
+      ]
+    },
+    "2772": {
+      "camera_offset_mm": {
+        "AO": 0.0001644741006251735,
+        "AP": 0.0005010947020200895,
+        "AT": 0.0006268979888997202
+      },
+      "peduncles": 15,
+      "peduncle_center_max_mm": 4.7683715767765774e-05,
+      "peduncle_parent_max_mm": 0.0,
+      "visible_florets": 0,
+      "flower_origin_max_mm": 0.0,
+      "instances": [
+        648,
+        216,
+        1296,
+        432
+      ],
+      "expected": [
+        648,
+        216,
+        1296,
+        432
+      ],
+      "new_leaves": 1728,
+      "replaced_scale_instances": 0,
+      "node_offset_mm": 0.0005462856051963172,
+      "axial_error_degrees": 0.027976454840372228,
+      "dimension_error_mm": 5.355933530883095e-07,
+      "insertion_depth_min_mm": 0.04161882483498974,
+      "second_pair_diameter_mm": 1.5085192078777119,
+      "second_pair_bud_lengths_mm": [
+        2.03894,
+        2.163359
+      ]
+    }
+  },
+  "sockets": 1728,
+  "receptacles": 177,
+  "sprays": 15,
+  "closed_guides": 17,
+  "scope": "The native object instances and old matrices are read after animation and wind. Offsets compare centres to computed positions, not a physical plant or a proof of all clearances. Insertion depth uses the live cylindrical radius at a ring, not a Boolean-union test."
+}
