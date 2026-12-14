@@ -1,0 +1,8 @@
+{
+  "master_sha256": "2d534348312d1efce375a54907426a453fbae97088604925e5ebb41cb0591225",
+  "compressed_bytes": 104306466,
+  "decoded_sha256": "fe977fb913bee9875dd76a61dc3c9820990dd0a99d14e27e2d3b4ef14ece4407",
+  "before": "a743cb5add1d8398c16f2bfc6e05e838f7b2739b60e8011ec3d909d331f43b99",
+  "repack_level": 18,
+  "source_sha256": "8894c3e2bee52ced989f1d35f4b135e53e8062f0b56ca966af08a5e54faa19a5"
+}
