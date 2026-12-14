@@ -1,0 +1,56 @@
+"""Compare superseding and input cages in two read-only opens. No sampling of evaluated modifiers."""
+import bpy,sys,numpy as np,json,hashlib
+from pathlib import Path
+d=Path(sys.argv[sys.argv.index('--')+1]).resolve()
+def digest(q):return hashlib.sha256(q).hexdigest()
+def axes(scene):
+ trees=sorted([a for a in scene.objects if 'V67 ID' in a],key=lambda a:a['V67 ID'])
+ assert len(trees)==1016
+ h=hashlib.sha256();n=0;verts=0
+ for o in trees:
+  h.update(json.dumps([o['V67 ID'],o['support'],o['first sampled age'],o['branch order']],ensure_ascii=False).encode('utf8'))
+  for k in o.data.shape_keys.key_blocks:
+   h.update(k.name.encode('UTF-8'));coords=np.empty(len(k.data)*3,dtype='<f4')
+   k.data.foreach_get('co',coords);h.update(coords.tobytes());n+=1;verts+=len(k.data)
+ aux=hashlib.sha256();used=[];roles=hashlib.sha256()
+ for ob in sorted(scene.objects,key=lambda a:a.name):
+  if ob.name.endswith(('Spur wood','Feather shoots','Nursery flush','Young tips','Spur casings','Bud • winter casing','Leaf • living calendar','Soft terminal leaves','Flower • before leaves','Side flowers','Early cups','Fruit set')):
+   used.append(ob.name);aux.update(ob.name.encode('utf8'))
+   if 'rest seasons' in ob.data.attributes:
+    v=ob.data.attributes['rest seasons'].data;rr=np.empty(len(v),dtype='<f4');v.foreach_get('value',rr);roles.update(ob.name.encode());roles.update(rr.tobytes())
+   for k in ob.data.shape_keys.key_blocks:
+    coords=np.empty(len(k.data)*3,dtype='<f4');k.data.foreach_get('co',coords);aux.update(coords.tobytes())
+ return dict(named_axes=len(trees),annual_controls=n,vertex_positions=verts,tagged_wood_SHA256=h.hexdigest(),carrier_names=used,carrier_positions_SHA256=aux.hexdigest(),bud_history_SHA256=roles.hexdigest())
+def read():
+ c=next(s for s in bpy.data.scenes if s.name.startswith("03"))
+ cups={}
+ for ob in c.objects:
+  if not ob.name.endswith("• nine tepals"):continue
+  h=hashlib.sha256();n=0
+  for k in ob.data.shape_keys.key_blocks:
+   v=np.empty(len(k.data)*3,dtype='<f4');k.data.foreach_get('co',v);h.update(k.name.encode());h.update(v.tobytes());n+=1
+  cups[ob.name]=[n,len(ob.data.vertices),h.hexdigest()]
+ assert len(cups)==16
+ front=next(sc for sc in bpy.data.scenes if sc.name.startswith('04'))
+ lens=next(o for o in front.objects if o.name.startswith('Mirror'))
+ caps=sorted([o for o in c.objects if o.type=='MESH' and 'Cup source' in o],key=lambda o:o.name)
+ h=hashlib.sha256();bytype={}
+ for ob in caps:
+  h.update(ob.name.encode());verts=np.empty(len(ob.data.vertices)*3,dtype='<f4');ob.data.vertices.foreach_get('co',verts);h.update(verts.tobytes())
+  faces=np.empty(len(ob.data.loops),dtype='<i4');ob.data.loops.foreach_get('vertex_index',faces);h.update(faces.tobytes())
+  family=ob.name.split()[0];bytype[family]=bytype.get(family,0)+1
+ assert len(caps)==176,bytype
+ retained=dict(counts=bytype,library_XYZ_loops_SHA256=h.hexdigest(),Mirror_basis=[list(x) for x in lens.matrix_basis],Mirror_ortho_scale=lens.data.ortho_scale)
+ return dict(inherited=retained,cup_shape_keys=cups,poses={s.name:axes(s)for s in bpy.data.scenes if s.name.startswith(('01','04'))},packed={x.name:digest(x.packed_file.data)for x in bpy.data.images if x.packed_file})
+old=digest(Path(bpy.data.filepath).read_bytes())
+assert old=='ea1d767cc315953d346a68600853d1778547c4e9d37617abfa7d16da0398327b'
+before=read()
+bpy.ops.wm.open_mainfile(filepath=str(d/'Magnolia-Circlet.blend'),load_ui=False,use_scripts=False)
+after=read();assert before==after
+new=digest(Path(bpy.data.filepath).read_bytes())
+proof=dict(input_SHA256=old,output_SHA256=new,matched=True,scope='Per-pose ordered axis ID, support, activation year and order, keyed names plus raw little-endian float32 XYZ for every tagged wood cage. Secondary hash covers the listed annual point carriers. Also verifies the 16 source flower sculpts, 176 individual cup/tepal/stamen parts, Mirror transform and scale, packed source images and rest-season bitfields of reproductive terminals. Not a comparison of surface shading, downstream modifiers or animation curves, which intentionally change.',unchanged=before)
+(d/'continuity.json').write_text(json.dumps(proof,indent=2,ensure_ascii=False)+'\n')
+print('Verified same source cages and packed maps',json.dumps(proof))
+
+
+

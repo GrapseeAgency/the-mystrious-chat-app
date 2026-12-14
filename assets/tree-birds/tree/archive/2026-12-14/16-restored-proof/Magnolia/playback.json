@@ -1,0 +1,914 @@
+{
+  "master_SHA256": "e658cf400605f18546de90fc144ef4a512cf9b5317e5294588203b9b1eb7e734",
+  "mp4_SHA256": "0985d49a19ebd4d2b75b9ebcbe11680008afd55c36f4046c66ddd7e3d0f69644",
+  "description": "Two summer inventories and five annual dates over 24 years per form; three matched-camera image comparisons. Each decoded H.264 frame checked against the declared native PNG on its hold interval, excluding captions. RGB differences are channel absolute values averaged over the picture, on 0\u2013255. Larger stills independently resized with Lanczos. These are fidelity checks, not botanical or photorealism scores.",
+  "records": {
+    "01": {
+      "ages": 24,
+      "calendar_samples": 120,
+      "observed_years_without_winter_blades": 24,
+      "width_mm_at_12cm": [
+        13.25,
+        22.11,
+        33.21,
+        49.65,
+        68.28,
+        90.74,
+        115.94,
+        145.58,
+        180.12,
+        221.41,
+        263.77,
+        307.55,
+        348.55,
+        391.45,
+        433.85,
+        474.11,
+        508.37,
+        543.48,
+        573.77,
+        603.67,
+        627.97,
+        656.24,
+        677.91,
+        692.68
+      ],
+      "permanent_arms": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    "04": {
+      "ages": 24,
+      "calendar_samples": 120,
+      "observed_years_without_winter_blades": 24,
+      "width_mm_at_12cm": [
+        13.14,
+        22.76,
+        34.89,
+        52.69,
+        73.13,
+        98.94,
+        128.61,
+        163.49,
+        204.4,
+        252.02,
+        305.07,
+        357.23,
+        410.14,
+        464.81,
+        516.97,
+        565.58,
+        611.05,
+        660.94,
+        699.08,
+        734.44,
+        766.67,
+        791.16,
+        815.05,
+        837.59
+      ],
+      "permanent_arms": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        4,
+        5,
+        7,
+        9,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ]
+    }
+  },
+  "matched_pairs": {
+    "NewLeaf": {
+      "baseline_pixels_SHA256": "3a58f0cc1516996f5c01ac371b0eea0e803f038349e728af6733c1cd1371c2cd",
+      "restored_pixels_SHA256": "8a48734d1ccc65e408ea33764edf74502c10e1ffc8f68d81a20cf2e53ab63d4c",
+      "pixels_over_8_in_weighted_absolute_RGB": 50090
+    },
+    "WinterNode": {
+      "baseline_pixels_SHA256": "3cca5fa5fae331741e8ef6e34c108269e9b1576099840e10d93fadf88f10c709",
+      "restored_pixels_SHA256": "09d4c7d5b9065f8b087f456e05e5db1f202a72d638f2c8f401e7bc36fee9ca8f",
+      "pixels_over_8_in_weighted_absolute_RGB": 57927
+    },
+    "Fork14": {
+      "baseline_pixels_SHA256": "d7780f06cecf7c868453206e68f5a6273409bf9f929a44545030f50453223a40",
+      "restored_pixels_SHA256": "bdc9b9677a5c1c70a8b170018658ee08e26a7e449322e1d3646066a7ea31f3a3",
+      "pixels_over_8_in_weighted_absolute_RGB": 11823
+    }
+  },
+  "native_pixel_hashes": 110,
+  "checked_playback_frames": 458,
+  "worst_mean_absolute_RGB_difference": 2.937,
+  "median_mean_absolute_RGB_difference": 1.8377,
+  "mapping": [
+    {
+      "index": 0,
+      "first_index": 0,
+      "length": 7,
+      "native_RGB_SHA256": "8986031e5e6bcb71493974d516dabd9bb946190ab61f59ed46dd573642400f63",
+      "maximum_mean_absolute_RGB_difference": 2.006
+    },
+    {
+      "index": 1,
+      "first_index": 7,
+      "length": 2,
+      "native_RGB_SHA256": "64c2543c19d3db7b0148050b9e11ffd14a4da23227462cbeda42ba80bde4c796",
+      "maximum_mean_absolute_RGB_difference": 2.1267
+    },
+    {
+      "index": 2,
+      "first_index": 9,
+      "length": 2,
+      "native_RGB_SHA256": "9ca5bf334e7f57c868964f6836dc135788a20c6be0689097ddbbd9107ca6e83c",
+      "maximum_mean_absolute_RGB_difference": 2.1835
+    },
+    {
+      "index": 3,
+      "first_index": 11,
+      "length": 2,
+      "native_RGB_SHA256": "b1fb20830bf795e174d3e0a60f3a6739781fe1673770cdc2b1de9e74c6e9482b",
+      "maximum_mean_absolute_RGB_difference": 2.1868
+    },
+    {
+      "index": 4,
+      "first_index": 13,
+      "length": 2,
+      "native_RGB_SHA256": "ef22354831dc71ed4624d9987c8e899dbf4de67b9089c27dc7c2747aa959ebf9",
+      "maximum_mean_absolute_RGB_difference": 2.2324
+    },
+    {
+      "index": 5,
+      "first_index": 15,
+      "length": 2,
+      "native_RGB_SHA256": "3e7642adf1c4984393689bd62849adb0771e30e38dbcdb7f9c8e2dd7326c6f58",
+      "maximum_mean_absolute_RGB_difference": 2.2302
+    },
+    {
+      "index": 6,
+      "first_index": 17,
+      "length": 2,
+      "native_RGB_SHA256": "5372903345921aeaafdd264fc7bf7b3572ff093167250993aa7501827dbbf80b",
+      "maximum_mean_absolute_RGB_difference": 2.5947
+    },
+    {
+      "index": 7,
+      "first_index": 19,
+      "length": 2,
+      "native_RGB_SHA256": "12e508a41c132e372e1bbafd493379f1eda4020c8ade43c767f75b7eb79b3b34",
+      "maximum_mean_absolute_RGB_difference": 2.2425
+    },
+    {
+      "index": 8,
+      "first_index": 21,
+      "length": 2,
+      "native_RGB_SHA256": "e1528a7aece0909c9bd26307c4319e422734dcd35844e2aaaa1775efd8f6cde0",
+      "maximum_mean_absolute_RGB_difference": 2.3698
+    },
+    {
+      "index": 9,
+      "first_index": 23,
+      "length": 2,
+      "native_RGB_SHA256": "c95b9545dacb37de3445d74ebc49872d21bce122953178b295f1692676b3b9b3",
+      "maximum_mean_absolute_RGB_difference": 2.2451
+    },
+    {
+      "index": 10,
+      "first_index": 25,
+      "length": 2,
+      "native_RGB_SHA256": "1e7d0f4b48f46888a92b3bd0f54f33a81e8ac56f2b2daeb40100f3e272f173dd",
+      "maximum_mean_absolute_RGB_difference": 2.3853
+    },
+    {
+      "index": 11,
+      "first_index": 27,
+      "length": 2,
+      "native_RGB_SHA256": "1c57e98985ec6178b08571cfd34cf225bd45f695de210e96d462d2f48a5102d1",
+      "maximum_mean_absolute_RGB_difference": 2.2591
+    },
+    {
+      "index": 12,
+      "first_index": 29,
+      "length": 2,
+      "native_RGB_SHA256": "2ae31e5302459b140f45e15087bbceb42c40c4c6753ad23cefab94dffef3bf6f",
+      "maximum_mean_absolute_RGB_difference": 2.4001
+    },
+    {
+      "index": 13,
+      "first_index": 31,
+      "length": 2,
+      "native_RGB_SHA256": "b164bca199a3b1caaf50e5fa465948e41e975a419c4fc273dbe621bb97aff279",
+      "maximum_mean_absolute_RGB_difference": 2.2355
+    },
+    {
+      "index": 14,
+      "first_index": 33,
+      "length": 2,
+      "native_RGB_SHA256": "ffb64f2d9f93069efd7fba8217806d1c4f4b9dfacb02b6230fbbe40581811378",
+      "maximum_mean_absolute_RGB_difference": 2.5073
+    },
+    {
+      "index": 15,
+      "first_index": 35,
+      "length": 7,
+      "native_RGB_SHA256": "dcca653ba8f0303bf12eefc6b67c5d5d9c01cb8d060a0f0f0d339bf42a769bb2",
+      "maximum_mean_absolute_RGB_difference": 2.4903
+    },
+    {
+      "index": 16,
+      "first_index": 42,
+      "length": 9,
+      "native_RGB_SHA256": "4076be61277bca46569683ea27dce31b6d401556a61a7a3e85870dbdffb0e819",
+      "maximum_mean_absolute_RGB_difference": 1.6844
+    },
+    {
+      "index": 17,
+      "first_index": 51,
+      "length": 9,
+      "native_RGB_SHA256": "6f80c224e7cc1f30ed9252cd19542c0d9c1d15984aa114b85652ae92c4d2b1df",
+      "maximum_mean_absolute_RGB_difference": 1.8485
+    },
+    {
+      "index": 18,
+      "first_index": 60,
+      "length": 8,
+      "native_RGB_SHA256": "8a48734d1ccc65e408ea33764edf74502c10e1ffc8f68d81a20cf2e53ab63d4c",
+      "maximum_mean_absolute_RGB_difference": 1.4706
+    },
+    {
+      "index": 19,
+      "first_index": 68,
+      "length": 2,
+      "native_RGB_SHA256": "9b839ae09b2d309841c599ff310d735b7187f9f83a0849fd7a6ad414761ac468",
+      "maximum_mean_absolute_RGB_difference": 1.5307
+    },
+    {
+      "index": 20,
+      "first_index": 70,
+      "length": 2,
+      "native_RGB_SHA256": "fc0e5bfba957991fcd0711b1a4d47a6abab70e7c5ba94ba6baf5a6b7faf6645e",
+      "maximum_mean_absolute_RGB_difference": 1.6346
+    },
+    {
+      "index": 21,
+      "first_index": 72,
+      "length": 2,
+      "native_RGB_SHA256": "3b1f4273e7098d7d557e364b51ccd2f92449fc64fe2ad2f861c88343c6e9c3de",
+      "maximum_mean_absolute_RGB_difference": 1.5372
+    },
+    {
+      "index": 22,
+      "first_index": 74,
+      "length": 8,
+      "native_RGB_SHA256": "2d390a074151f9d88fd96b78fe784440a034cc87c97d62bc208af54538923111",
+      "maximum_mean_absolute_RGB_difference": 1.4859
+    },
+    {
+      "index": 23,
+      "first_index": 82,
+      "length": 2,
+      "native_RGB_SHA256": "f092e8ef771559a69f09f0ff42d10ab7f09aaf7179b5ce51072f148fee2a8b8c",
+      "maximum_mean_absolute_RGB_difference": 1.5413
+    },
+    {
+      "index": 24,
+      "first_index": 84,
+      "length": 2,
+      "native_RGB_SHA256": "c1de69f73519b6af15ed87e436c14596225f8199297042cbe90bfe66d27cd452",
+      "maximum_mean_absolute_RGB_difference": 1.4802
+    },
+    {
+      "index": 25,
+      "first_index": 86,
+      "length": 2,
+      "native_RGB_SHA256": "a2a5f0cc419949dcd7a2482f42a5e4dee4af63060fe616d10fd95650d331c804",
+      "maximum_mean_absolute_RGB_difference": 1.4653
+    },
+    {
+      "index": 26,
+      "first_index": 88,
+      "length": 2,
+      "native_RGB_SHA256": "a135b18dd073e2c7d1b934753dd5b1c67e82a686b989c2b30df04c1877dbcd1e",
+      "maximum_mean_absolute_RGB_difference": 1.4943
+    },
+    {
+      "index": 27,
+      "first_index": 90,
+      "length": 2,
+      "native_RGB_SHA256": "1e188bc62f01bc838f938e56d11d1dbb4659cf3786a776f81b12e300dfb9a765",
+      "maximum_mean_absolute_RGB_difference": 1.4619
+    },
+    {
+      "index": 28,
+      "first_index": 92,
+      "length": 2,
+      "native_RGB_SHA256": "8c9374b5c6bc5dedbe3e628ea5b79a07fa17b9c9592391b6f8d20d92ea17f75d",
+      "maximum_mean_absolute_RGB_difference": 1.5011
+    },
+    {
+      "index": 29,
+      "first_index": 94,
+      "length": 2,
+      "native_RGB_SHA256": "ec6d89cef8ca50926e958a7573d1eea180f6f2b7d88bfc29d819bc743e9262b5",
+      "maximum_mean_absolute_RGB_difference": 1.4657
+    },
+    {
+      "index": 30,
+      "first_index": 96,
+      "length": 2,
+      "native_RGB_SHA256": "fd993ef3e54291c9b588ef98bfdcd89a5f16af6e9fb44e9f9dcbc372252fc213",
+      "maximum_mean_absolute_RGB_difference": 1.4956
+    },
+    {
+      "index": 31,
+      "first_index": 98,
+      "length": 2,
+      "native_RGB_SHA256": "7c06c8824dab716780470b7c46abbf06e85e23b0c29bb6b21c60b4fede28c5cc",
+      "maximum_mean_absolute_RGB_difference": 1.4942
+    },
+    {
+      "index": 32,
+      "first_index": 100,
+      "length": 2,
+      "native_RGB_SHA256": "e0b489db02efca82fe175cd1080e595636fc5d92b1ffa8b4a00b627eff8090cb",
+      "maximum_mean_absolute_RGB_difference": 1.5448
+    },
+    {
+      "index": 33,
+      "first_index": 102,
+      "length": 8,
+      "native_RGB_SHA256": "c9da5a924909d80ec0210dc72cb7f5c5699ef213baecb1541d3e36f9fddb62fb",
+      "maximum_mean_absolute_RGB_difference": 1.5153
+    },
+    {
+      "index": 34,
+      "first_index": 110,
+      "length": 2,
+      "native_RGB_SHA256": "b9921141e7b587cbda0e3243f8556358f320972436d8557e95ccc307f36bc6d0",
+      "maximum_mean_absolute_RGB_difference": 1.5507
+    },
+    {
+      "index": 35,
+      "first_index": 112,
+      "length": 2,
+      "native_RGB_SHA256": "1f38fdd960bf79788314447bc16b12b074f35062432f5592ed7f7d2a0864a808",
+      "maximum_mean_absolute_RGB_difference": 1.5604
+    },
+    {
+      "index": 36,
+      "first_index": 114,
+      "length": 2,
+      "native_RGB_SHA256": "083d3c862340c0d7ffd0a2098935aad6593cfe716dff8f02bd7bc1760fa88da8",
+      "maximum_mean_absolute_RGB_difference": 1.5194
+    },
+    {
+      "index": 37,
+      "first_index": 116,
+      "length": 8,
+      "native_RGB_SHA256": "09d4c7d5b9065f8b087f456e05e5db1f202a72d638f2c8f401e7bc36fee9ca8f",
+      "maximum_mean_absolute_RGB_difference": 1.5668
+    },
+    {
+      "index": 38,
+      "first_index": 124,
+      "length": 2,
+      "native_RGB_SHA256": "2d78fd1e40e4b6d549e849941ef8804f167994ff76536c4090e4d01874b4dc30",
+      "maximum_mean_absolute_RGB_difference": 1.5738
+    },
+    {
+      "index": 39,
+      "first_index": 126,
+      "length": 2,
+      "native_RGB_SHA256": "ba9b8cba0b68ab0c7deac02deec86281d706647ade47aacb8d3242c21b17a6b2",
+      "maximum_mean_absolute_RGB_difference": 1.5462
+    },
+    {
+      "index": 40,
+      "first_index": 128,
+      "length": 2,
+      "native_RGB_SHA256": "3fb759ef844707454345926928e1ff4dbe64661c59d9de0dad33301ef19e22f8",
+      "maximum_mean_absolute_RGB_difference": 1.5527
+    },
+    {
+      "index": 41,
+      "first_index": 130,
+      "length": 2,
+      "native_RGB_SHA256": "920a15aa5cc1a40f19239160191c72ed483bfbcac5a4345c28aba0e24f0b8e00",
+      "maximum_mean_absolute_RGB_difference": 1.5093
+    },
+    {
+      "index": 42,
+      "first_index": 132,
+      "length": 8,
+      "native_RGB_SHA256": "2eaf1a386fd7dd35be3e8c1e8fffb2e6984ec09cf3da8e50a36e0b0a157050f6",
+      "maximum_mean_absolute_RGB_difference": 1.492
+    },
+    {
+      "index": 43,
+      "first_index": 140,
+      "length": 8,
+      "native_RGB_SHA256": "fefbbdf1159a4b3efb8f4c74f5e05e54f9278e60a648a1e9185d9527a09b4196",
+      "maximum_mean_absolute_RGB_difference": 1.7149
+    },
+    {
+      "index": 44,
+      "first_index": 148,
+      "length": 10,
+      "native_RGB_SHA256": "6422ddf67494a1e44d689cb54595c46ca44ad2dc6e5a7def43b6045f557d3859",
+      "maximum_mean_absolute_RGB_difference": 2.0725
+    },
+    {
+      "index": 45,
+      "first_index": 158,
+      "length": 10,
+      "native_RGB_SHA256": "bde5543da5592004a2cdc9aa6a8ab7d65012ca0ff4a9f0a405ef7f321f5fbb30",
+      "maximum_mean_absolute_RGB_difference": 2.1681
+    },
+    {
+      "index": 46,
+      "first_index": 168,
+      "length": 10,
+      "native_RGB_SHA256": "43d8f58d86c32bac43c357b57af11db80f9730557c3f44c7d83d9a02f20d5e65",
+      "maximum_mean_absolute_RGB_difference": 2.2798
+    },
+    {
+      "index": 47,
+      "first_index": 178,
+      "length": 8,
+      "native_RGB_SHA256": "15ab50c0ac67abf91c04dcd09a106a04d72e021bcd373dd3275ea9e7ac97267b",
+      "maximum_mean_absolute_RGB_difference": 1.5028
+    },
+    {
+      "index": 48,
+      "first_index": 186,
+      "length": 4,
+      "native_RGB_SHA256": "df3f2abdba23b94f0beff05cc7846b4e042293d6ce3f7715571c858bfcb14775",
+      "maximum_mean_absolute_RGB_difference": 1.577
+    },
+    {
+      "index": 49,
+      "first_index": 190,
+      "length": 4,
+      "native_RGB_SHA256": "726379262cd96b22560dc667ab35859b5e6c5ffe971415ce4028081b50d0a3e7",
+      "maximum_mean_absolute_RGB_difference": 1.5939
+    },
+    {
+      "index": 50,
+      "first_index": 194,
+      "length": 4,
+      "native_RGB_SHA256": "b8ae32af8685a6f43faa7323fc986fd548a38cc58e71cce8e63c304bc7be0c4a",
+      "maximum_mean_absolute_RGB_difference": 1.6141
+    },
+    {
+      "index": 51,
+      "first_index": 198,
+      "length": 4,
+      "native_RGB_SHA256": "ef480e2a81ef126bc7b2357d78104819c00439944d6aed29ee9a9a599bf21a43",
+      "maximum_mean_absolute_RGB_difference": 1.6739
+    },
+    {
+      "index": 52,
+      "first_index": 202,
+      "length": 4,
+      "native_RGB_SHA256": "af52dbc33db86af2d92ec44f34451621087d1cf519fd90b9f558e5a73ab9e0ca",
+      "maximum_mean_absolute_RGB_difference": 1.5411
+    },
+    {
+      "index": 53,
+      "first_index": 206,
+      "length": 8,
+      "native_RGB_SHA256": "bdc9b9677a5c1c70a8b170018658ee08e26a7e449322e1d3646066a7ea31f3a3",
+      "maximum_mean_absolute_RGB_difference": 1.6291
+    },
+    {
+      "index": 54,
+      "first_index": 214,
+      "length": 4,
+      "native_RGB_SHA256": "c9db1cab919f8926b07a08f056fe29b551dac33597a7c0c5ca4e5edb76527f84",
+      "maximum_mean_absolute_RGB_difference": 1.6152
+    },
+    {
+      "index": 55,
+      "first_index": 218,
+      "length": 4,
+      "native_RGB_SHA256": "7dd7a740a59d071696ce25bd1fe7e7e18992f5580bf46e601fbf32c12f213e77",
+      "maximum_mean_absolute_RGB_difference": 1.6983
+    },
+    {
+      "index": 56,
+      "first_index": 222,
+      "length": 4,
+      "native_RGB_SHA256": "9fa5176dda46b96a4f822fe56c98afff7d62adeb8333d7ad8cad6de942306293",
+      "maximum_mean_absolute_RGB_difference": 1.6172
+    },
+    {
+      "index": 57,
+      "first_index": 226,
+      "length": 8,
+      "native_RGB_SHA256": "1d3a88697ec52a67e33768f5a0c02950c48d23d014784ddb647108d8cfb43e87",
+      "maximum_mean_absolute_RGB_difference": 1.6776
+    },
+    {
+      "index": 58,
+      "first_index": 234,
+      "length": 9,
+      "native_RGB_SHA256": "c3f3c31a2e0cc68845fd7a3b3ef7d6bef7a721ab5179f5fe74d8d28842e9ca03",
+      "maximum_mean_absolute_RGB_difference": 1.7284
+    },
+    {
+      "index": 59,
+      "first_index": 243,
+      "length": 4,
+      "native_RGB_SHA256": "0d6b353fa53f08313a7b4c5df4ed29aeba23499e657932df33aee9acf6a0961f",
+      "maximum_mean_absolute_RGB_difference": 1.8379
+    },
+    {
+      "index": 60,
+      "first_index": 247,
+      "length": 4,
+      "native_RGB_SHA256": "5ddea72efda7f380b0436abba4453e063d0f5434b8970af0f86718e14bd06dff",
+      "maximum_mean_absolute_RGB_difference": 1.8976
+    },
+    {
+      "index": 61,
+      "first_index": 251,
+      "length": 4,
+      "native_RGB_SHA256": "9586f560761600a88485a1da0bf03c55756c95dc00940fdf0bc5bcd5d61bbcf4",
+      "maximum_mean_absolute_RGB_difference": 1.8375
+    },
+    {
+      "index": 62,
+      "first_index": 255,
+      "length": 9,
+      "native_RGB_SHA256": "98c51deee5baec7f6a6655934bccda901aa7107c573cfaaf75c18a8a5e3dd22d",
+      "maximum_mean_absolute_RGB_difference": 1.7987
+    },
+    {
+      "index": 63,
+      "first_index": 264,
+      "length": 4,
+      "native_RGB_SHA256": "f2931daf5e9f4e4f1368da7a5954cf07270570c26814962f7adc52d3f568cc9d",
+      "maximum_mean_absolute_RGB_difference": 2.1317
+    },
+    {
+      "index": 64,
+      "first_index": 268,
+      "length": 4,
+      "native_RGB_SHA256": "a7b6b53d1c8c06135df89e99d45c381670fb4f4b36e676de22b562e690e72fb0",
+      "maximum_mean_absolute_RGB_difference": 2.2041
+    },
+    {
+      "index": 65,
+      "first_index": 272,
+      "length": 4,
+      "native_RGB_SHA256": "9b3af0a9b84b68155a915d545a349169c2fa8b01dcf2ef8b8d8cf004418cb4c0",
+      "maximum_mean_absolute_RGB_difference": 2.2687
+    },
+    {
+      "index": 66,
+      "first_index": 276,
+      "length": 9,
+      "native_RGB_SHA256": "0359b947fe6a51d14bc6ba48bb42b18291342a0b770db2622f2242041baaa4a9",
+      "maximum_mean_absolute_RGB_difference": 2.3447
+    },
+    {
+      "index": 67,
+      "first_index": 285,
+      "length": 9,
+      "native_RGB_SHA256": "79e8f1d7e05a45ab6e8ff0f83ebac594005ec4b273ff9bdef0eebf8f295f2f92",
+      "maximum_mean_absolute_RGB_difference": 1.5468
+    },
+    {
+      "index": 68,
+      "first_index": 294,
+      "length": 8,
+      "native_RGB_SHA256": "84086fd1c046df55d307543323cf5e38b2c6516355a9f77d609c00464053ef23",
+      "maximum_mean_absolute_RGB_difference": 1.6806
+    },
+    {
+      "index": 69,
+      "first_index": 302,
+      "length": 3,
+      "native_RGB_SHA256": "f21afcd4441c97a65151c09838961cc3466e1acf9fd7b79eacb9e836490901db",
+      "maximum_mean_absolute_RGB_difference": 1.8609
+    },
+    {
+      "index": 70,
+      "first_index": 305,
+      "length": 3,
+      "native_RGB_SHA256": "c163ce14c834e9172dc3382ad07303698320882ad71c76ba28123757e356452a",
+      "maximum_mean_absolute_RGB_difference": 1.8366
+    },
+    {
+      "index": 71,
+      "first_index": 308,
+      "length": 3,
+      "native_RGB_SHA256": "1286f155fa822addc099508ef72eb81f93cd2d6ca67f0c2458585e3599fa3c0f",
+      "maximum_mean_absolute_RGB_difference": 1.9604
+    },
+    {
+      "index": 72,
+      "first_index": 311,
+      "length": 3,
+      "native_RGB_SHA256": "79c8a77c6c7aaa99717ae23de76ed024a6ea24d41038c5250ef68f18fcac8865",
+      "maximum_mean_absolute_RGB_difference": 2.0237
+    },
+    {
+      "index": 73,
+      "first_index": 314,
+      "length": 3,
+      "native_RGB_SHA256": "b78957800482a612b056693ab160814faf4d7a8442931f5a697f262fc8227fe8",
+      "maximum_mean_absolute_RGB_difference": 2.0362
+    },
+    {
+      "index": 74,
+      "first_index": 317,
+      "length": 8,
+      "native_RGB_SHA256": "d51f16436121c5f1d968707869c9b61106172bb76868851e3f32ab129c65cf8f",
+      "maximum_mean_absolute_RGB_difference": 2.003
+    },
+    {
+      "index": 75,
+      "first_index": 325,
+      "length": 9,
+      "native_RGB_SHA256": "cefb7e1fa006574e62c85732e4cf45cdf044b31d52cd0003d4cca651380d736a",
+      "maximum_mean_absolute_RGB_difference": 1.7465
+    },
+    {
+      "index": 76,
+      "first_index": 334,
+      "length": 5,
+      "native_RGB_SHA256": "764765efa294bbb47cf315458c7f7a601254e7c8bca6a29b091eca3b555b73ad",
+      "maximum_mean_absolute_RGB_difference": 1.7065
+    },
+    {
+      "index": 77,
+      "first_index": 339,
+      "length": 2,
+      "native_RGB_SHA256": "5540c2c9e3da255ef2d89a65b77f51cd0115bad52c99bfd43b3448adced0e454",
+      "maximum_mean_absolute_RGB_difference": 1.9787
+    },
+    {
+      "index": 78,
+      "first_index": 341,
+      "length": 2,
+      "native_RGB_SHA256": "3a79c03499fef6d7f003906b07797c7c0d913a3899e4f9ebda2f922c16ffb094",
+      "maximum_mean_absolute_RGB_difference": 1.9532
+    },
+    {
+      "index": 79,
+      "first_index": 343,
+      "length": 2,
+      "native_RGB_SHA256": "5e61f6b52b91f1cee8fbe2ee438f4a673245662704d540c9712fd77e814a081a",
+      "maximum_mean_absolute_RGB_difference": 2.0381
+    },
+    {
+      "index": 80,
+      "first_index": 345,
+      "length": 5,
+      "native_RGB_SHA256": "b439c85308f5657e5ec6e6a004fbd5bde9f3c5c1ba8d592ea8b4eacf10eb052b",
+      "maximum_mean_absolute_RGB_difference": 1.8832
+    },
+    {
+      "index": 81,
+      "first_index": 350,
+      "length": 2,
+      "native_RGB_SHA256": "242fbcbd52baad75fef0519e21adc3dced3169f20ea9ee0ab9aee19f7419dc7b",
+      "maximum_mean_absolute_RGB_difference": 1.9855
+    },
+    {
+      "index": 82,
+      "first_index": 352,
+      "length": 2,
+      "native_RGB_SHA256": "2925a4e56740e98b2abc74dab2e6a937de18bb0d239885574e098dfbe3574056",
+      "maximum_mean_absolute_RGB_difference": 2.0818
+    },
+    {
+      "index": 83,
+      "first_index": 354,
+      "length": 2,
+      "native_RGB_SHA256": "4285b6179465004f0ae092afdcdcdad1c128e47c7da6558c0edc1e70383cf011",
+      "maximum_mean_absolute_RGB_difference": 1.9665
+    },
+    {
+      "index": 84,
+      "first_index": 356,
+      "length": 5,
+      "native_RGB_SHA256": "6aca0c518c61295cf7aa4bc061905f1e1baa7e95b2658d1d1356e9c80acb6f4f",
+      "maximum_mean_absolute_RGB_difference": 2.1577
+    },
+    {
+      "index": 85,
+      "first_index": 361,
+      "length": 2,
+      "native_RGB_SHA256": "62924e1c6e66b27261802774b2502890b0f60c8459e60e4d31a682b617303347",
+      "maximum_mean_absolute_RGB_difference": 2.0297
+    },
+    {
+      "index": 86,
+      "first_index": 363,
+      "length": 2,
+      "native_RGB_SHA256": "ab6e20cd7110cbc888e3a0706ddc4e76ed50ededfa86f726e4ae5f7841e0694e",
+      "maximum_mean_absolute_RGB_difference": 2.1247
+    },
+    {
+      "index": 87,
+      "first_index": 365,
+      "length": 2,
+      "native_RGB_SHA256": "567ebfa653abd7a37fd86d3c2e1b647c07ad66db55e89b49386ea1275fa84dd1",
+      "maximum_mean_absolute_RGB_difference": 2.056
+    },
+    {
+      "index": 88,
+      "first_index": 367,
+      "length": 5,
+      "native_RGB_SHA256": "af14c6ec5e5ab43413bcee68befaf368830f82ca4168b7435b1a7a487124a6d9",
+      "maximum_mean_absolute_RGB_difference": 2.1139
+    },
+    {
+      "index": 89,
+      "first_index": 372,
+      "length": 2,
+      "native_RGB_SHA256": "fc4e30f50c4a1f3c51ed90574710d0e033b434ba5edaa0a04e7c0bdfa62490b8",
+      "maximum_mean_absolute_RGB_difference": 2.2988
+    },
+    {
+      "index": 90,
+      "first_index": 374,
+      "length": 6,
+      "native_RGB_SHA256": "b70729215ebf2c63889cc9f8792489542069328285a26c10573323f0b8dedb25",
+      "maximum_mean_absolute_RGB_difference": 2.2471
+    },
+    {
+      "index": 91,
+      "first_index": 380,
+      "length": 6,
+      "native_RGB_SHA256": "24150d48407fbb793ed1174ef1d8490b45084290d3d9a2c779a72801d89d4a74",
+      "maximum_mean_absolute_RGB_difference": 2.8995
+    },
+    {
+      "index": 92,
+      "first_index": 386,
+      "length": 6,
+      "native_RGB_SHA256": "d88c56703df176dd7dfa9f8e71b675b543c32c2795f9ec140eccacfeeece7f9d",
+      "maximum_mean_absolute_RGB_difference": 2.4957
+    },
+    {
+      "index": 93,
+      "first_index": 392,
+      "length": 3,
+      "native_RGB_SHA256": "1e1b249434355210e38f5387876451b6740d5ed6f9e7889c3057884c9ba630e8",
+      "maximum_mean_absolute_RGB_difference": 1.9824
+    },
+    {
+      "index": 94,
+      "first_index": 395,
+      "length": 3,
+      "native_RGB_SHA256": "dd4b3ee93788106479f607bdcf1768092507221a9b92ccb48b79973b383d5de8",
+      "maximum_mean_absolute_RGB_difference": 1.8351
+    },
+    {
+      "index": 95,
+      "first_index": 398,
+      "length": 3,
+      "native_RGB_SHA256": "ea3b720297285f03b40d4eaf8d18687d8a244efd87bc1df8cfdb1637b4aa4289",
+      "maximum_mean_absolute_RGB_difference": 1.9278
+    },
+    {
+      "index": 96,
+      "first_index": 401,
+      "length": 3,
+      "native_RGB_SHA256": "91c758f740ab5dfb97b7be9f77418134a96c642279b6307c22dd7ba412499641",
+      "maximum_mean_absolute_RGB_difference": 2.222
+    },
+    {
+      "index": 97,
+      "first_index": 404,
+      "length": 3,
+      "native_RGB_SHA256": "39a90b10cc774581e6bb510ac89568274f3f51c15785f3e729e27c0d85c016ba",
+      "maximum_mean_absolute_RGB_difference": 2.1623
+    },
+    {
+      "index": 98,
+      "first_index": 407,
+      "length": 8,
+      "native_RGB_SHA256": "26000d8a72395fae5ddf9429e889254f44cefd17134955573a48909a8d74a6ad",
+      "maximum_mean_absolute_RGB_difference": 2.3325
+    },
+    {
+      "index": 99,
+      "first_index": 415,
+      "length": 3,
+      "native_RGB_SHA256": "ae68eb87413daf7138baa0c0fdb2038c031d566364f4fa2a4105ef36b1b11e2f",
+      "maximum_mean_absolute_RGB_difference": 2.3622
+    },
+    {
+      "index": 100,
+      "first_index": 418,
+      "length": 3,
+      "native_RGB_SHA256": "827e833a55d4258bb4e2e21677e97fc8264ec02d145d6df6ff6dd53dfe010651",
+      "maximum_mean_absolute_RGB_difference": 2.4336
+    },
+    {
+      "index": 101,
+      "first_index": 421,
+      "length": 3,
+      "native_RGB_SHA256": "65b4381b98dc5c3bf086ec0efdf72e806739d4d5bcc1c02a485c5caade8be1ee",
+      "maximum_mean_absolute_RGB_difference": 2.5237
+    },
+    {
+      "index": 102,
+      "first_index": 424,
+      "length": 3,
+      "native_RGB_SHA256": "e751b54ed06a2d7da3d462ce619f58111b98576b39982ca6f7c432c180f6e3a3",
+      "maximum_mean_absolute_RGB_difference": 2.5664
+    },
+    {
+      "index": 103,
+      "first_index": 427,
+      "length": 8,
+      "native_RGB_SHA256": "d11a05e093d9f0b4cfdb11b350a715aef24ae662cee2ec6132e925ad129bcfe8",
+      "maximum_mean_absolute_RGB_difference": 2.937
+    },
+    {
+      "index": 104,
+      "first_index": 435,
+      "length": 3,
+      "native_RGB_SHA256": "3d32b54c598312f174a333c96550134c51e1acafa1f782def03799d09f252837",
+      "maximum_mean_absolute_RGB_difference": 2.7226
+    },
+    {
+      "index": 105,
+      "first_index": 438,
+      "length": 3,
+      "native_RGB_SHA256": "2625c53f5140b51eb32a28b576f46327079f636cb3cdb8bdfae18e287e69d32a",
+      "maximum_mean_absolute_RGB_difference": 2.8255
+    },
+    {
+      "index": 106,
+      "first_index": 441,
+      "length": 3,
+      "native_RGB_SHA256": "682fea3ee6b8c2588c230bbf28d656fca818d02464a10525912f4cd3f7bf1390",
+      "maximum_mean_absolute_RGB_difference": 2.6233
+    },
+    {
+      "index": 107,
+      "first_index": 444,
+      "length": 3,
+      "native_RGB_SHA256": "9cd897cfdf680483f6e60e469c2fe47d222d40c0c6301c8e0658398f30926b51",
+      "maximum_mean_absolute_RGB_difference": 1.7908
+    },
+    {
+      "index": 108,
+      "first_index": 447,
+      "length": 3,
+      "native_RGB_SHA256": "5dcb2d8dfc0a57d45fb56da83fd49bfc64f6fb33b8ad432511d119ede34bfc9a",
+      "maximum_mean_absolute_RGB_difference": 1.7837
+    },
+    {
+      "index": 109,
+      "first_index": 450,
+      "length": 8,
+      "native_RGB_SHA256": "76004f8b91fdaea54b3f498b2d37be9a9586acd4cc54ce7fb87edbd327575ac7",
+      "maximum_mean_absolute_RGB_difference": 1.809
+    }
+  ]
+}

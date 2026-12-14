@@ -1,0 +1,59 @@
+{
+  "01": {
+    "outliers_retested": [
+      {
+        "frame": 1261,
+        "broad_mm": 0.27285754,
+        "nearest_upper_mm": 3.7357700749294962e-06,
+        "samples": 115
+      },
+      {
+        "frame": 1263,
+        "broad_mm": 0.13570549,
+        "nearest_upper_mm": 3.635677454066102e-06,
+        "samples": 129
+      },
+      {
+        "frame": 1660,
+        "broad_mm": 0.81518143,
+        "nearest_upper_mm": 7.5213421907229225e-06,
+        "samples": 385
+      },
+      {
+        "frame": 1671,
+        "broad_mm": 0.05129784,
+        "nearest_upper_mm": 7.216247791783557e-06,
+        "samples": 385
+      },
+      {
+        "frame": 1680,
+        "broad_mm": 0.03868932,
+        "nearest_upper_mm": 6.265482574084968e-06,
+        "samples": 385
+      }
+    ],
+    "tighter_samples": 1399,
+    "overall_upper_mm": 1.227e-05,
+    "original_measurements": 15437
+  },
+  "04": {
+    "outliers_retested": [
+      {
+        "frame": 1250,
+        "broad_mm": 0.1371965,
+        "nearest_upper_mm": 2.9334036458566325e-06,
+        "samples": 29
+      },
+      {
+        "frame": 1660,
+        "broad_mm": 0.30544112,
+        "nearest_upper_mm": 5.818427281994688e-06,
+        "samples": 428
+      }
+    ],
+    "tighter_samples": 457,
+    "overall_upper_mm": 1.027e-05,
+    "original_measurements": 17015
+  },
+  "SHA256": "e658cf400605f18546de90fc144ef4a512cf9b5317e5294588203b9b1eb7e734"
+}

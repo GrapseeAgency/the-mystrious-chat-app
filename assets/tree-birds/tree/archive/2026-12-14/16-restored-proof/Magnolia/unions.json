@@ -1,0 +1,1381 @@
+{
+  "01": {
+    "arm_dates": 82,
+    "max_rise_mm": 37.777163088321686,
+    "rise_error_mm": 0.00023208659159605627,
+    "max_contact_delta_mm": 0.001970804895351768,
+    "distance_samples": 1377,
+    "records": [
+      {
+        "arm": "trunk-lateSkirtLeft",
+        "year": 6,
+        "frame": 2969,
+        "max_rise_mm": 0.619381,
+        "rise_error_mm": 4.3e-05,
+        "moving_vertices": 25,
+        "parent_check_mm": 8.7e-06,
+        "diameter_mm": 13.164646
+      },
+      {
+        "arm": "trunk-0",
+        "year": 7,
+        "frame": 3334,
+        "max_rise_mm": 1.817073,
+        "rise_error_mm": 6.87e-05,
+        "moving_vertices": 51,
+        "parent_check_mm": 0.0019708,
+        "diameter_mm": 15.08831
+      },
+      {
+        "arm": "trunk-lateSkirtLeft",
+        "year": 7,
+        "frame": 3334,
+        "max_rise_mm": 2.970868,
+        "rise_error_mm": 4.45e-05,
+        "moving_vertices": 33,
+        "parent_check_mm": 0.0015821,
+        "diameter_mm": 24.627618
+      },
+      {
+        "arm": "trunk-0",
+        "year": 8,
+        "frame": 3699,
+        "max_rise_mm": 3.473781,
+        "rise_error_mm": 8.82e-05,
+        "moving_vertices": 73,
+        "parent_check_mm": 4.74e-05,
+        "diameter_mm": 28.790833
+      },
+      {
+        "arm": "trunk-lateBasal",
+        "year": 8,
+        "frame": 3699,
+        "max_rise_mm": 1.818176,
+        "rise_error_mm": 0.0001,
+        "moving_vertices": 31,
+        "parent_check_mm": 4.32e-05,
+        "diameter_mm": 15.28494
+      },
+      {
+        "arm": "trunk-lateSkirtLeft",
+        "year": 8,
+        "frame": 3699,
+        "max_rise_mm": 4.359889,
+        "rise_error_mm": 4.7e-05,
+        "moving_vertices": 65,
+        "parent_check_mm": 5e-06,
+        "diameter_mm": 36.813155
+      },
+      {
+        "arm": "trunk-0",
+        "year": 9,
+        "frame": 4064,
+        "max_rise_mm": 5.233489,
+        "rise_error_mm": 7.48e-05,
+        "moving_vertices": 123,
+        "parent_check_mm": 4.16e-05,
+        "diameter_mm": 43.357637
+      },
+      {
+        "arm": "trunk-1",
+        "year": 9,
+        "frame": 4064,
+        "max_rise_mm": 1.887237,
+        "rise_error_mm": 7.47e-05,
+        "moving_vertices": 33,
+        "parent_check_mm": 0.0006752,
+        "diameter_mm": 15.650893
+      },
+      {
+        "arm": "trunk-2",
+        "year": 9,
+        "frame": 4064,
+        "max_rise_mm": 1.842403,
+        "rise_error_mm": 9.03e-05,
+        "moving_vertices": 33,
+        "parent_check_mm": 3.27e-05,
+        "diameter_mm": 15.330859
+      },
+      {
+        "arm": "trunk-lateBasal",
+        "year": 9,
+        "frame": 4064,
+        "max_rise_mm": 3.525362,
+        "rise_error_mm": 0.0001148,
+        "moving_vertices": 33,
+        "parent_check_mm": 6.91e-05,
+        "diameter_mm": 29.220369
+      },
+      {
+        "arm": "trunk-lateSkirtLeft",
+        "year": 9,
+        "frame": 4064,
+        "max_rise_mm": 5.968803,
+        "rise_error_mm": 4.63e-05,
+        "moving_vertices": 65,
+        "parent_check_mm": 1.5e-05,
+        "diameter_mm": 49.493767
+      },
+      {
+        "arm": "trunk-0",
+        "year": 10,
+        "frame": 4429,
+        "max_rise_mm": 7.064988,
+        "rise_error_mm": 9.65e-05,
+        "moving_vertices": 144,
+        "parent_check_mm": 3.85e-05,
+        "diameter_mm": 58.515768
+      },
+      {
+        "arm": "trunk-1",
+        "year": 10,
+        "frame": 4429,
+        "max_rise_mm": 3.622877,
+        "rise_error_mm": 7.43e-05,
+        "moving_vertices": 51,
+        "parent_check_mm": 5.81e-05,
+        "diameter_mm": 30.016439
+      },
+      {
+        "arm": "trunk-2",
+        "year": 10,
+        "frame": 4429,
+        "max_rise_mm": 3.522717,
+        "rise_error_mm": 0.000103,
+        "moving_vertices": 48,
+        "parent_check_mm": 3.38e-05,
+        "diameter_mm": 29.324105
+      },
+      {
+        "arm": "trunk-3",
+        "year": 10,
+        "frame": 4429,
+        "max_rise_mm": 1.647196,
+        "rise_error_mm": 5.83e-05,
+        "moving_vertices": 54,
+        "parent_check_mm": 4.5e-05,
+        "diameter_mm": 13.642156
+      },
+      {
+        "arm": "trunk-lateBasal",
+        "year": 10,
+        "frame": 4429,
+        "max_rise_mm": 5.314214,
+        "rise_error_mm": 0.0001099,
+        "moving_vertices": 54,
+        "parent_check_mm": 6.03e-05,
+        "diameter_mm": 44.035196
+      },
+      {
+        "arm": "trunk-lateSkirtLeft",
+        "year": 10,
+        "frame": 4429,
+        "max_rise_mm": 7.545314,
+        "rise_error_mm": 4.71e-05,
+        "moving_vertices": 77,
+        "parent_check_mm": 1.27e-05,
+        "diameter_mm": 62.552936
+      },
+      {
+        "arm": "trunk-0",
+        "year": 11,
+        "frame": 4794,
+        "max_rise_mm": 8.946405,
+        "rise_error_mm": 0.0001107,
+        "moving_vertices": 161,
+        "parent_check_mm": 3.58e-05,
+        "diameter_mm": 74.125439
+      },
+      {
+        "arm": "trunk-1",
+        "year": 11,
+        "frame": 4794,
+        "max_rise_mm": 5.460422,
+        "rise_error_mm": 8.69e-05,
+        "moving_vertices": 65,
+        "parent_check_mm": 2.3e-05,
+        "diameter_mm": 45.288883
+      },
+      {
+        "arm": "trunk-2",
+        "year": 11,
+        "frame": 4794,
+        "max_rise_mm": 5.336946,
+        "rise_error_mm": 0.0001136,
+        "moving_vertices": 65,
+        "parent_check_mm": 3.03e-05,
+        "diameter_mm": 44.200733
+      },
+      {
+        "arm": "trunk-3",
+        "year": 11,
+        "frame": 4794,
+        "max_rise_mm": 3.088238,
+        "rise_error_mm": 8.28e-05,
+        "moving_vertices": 92,
+        "parent_check_mm": 2.89e-05,
+        "diameter_mm": 25.675241
+      },
+      {
+        "arm": "trunk-4",
+        "year": 11,
+        "frame": 4794,
+        "max_rise_mm": 0.137036,
+        "rise_error_mm": 0.0001076,
+        "moving_vertices": 9,
+        "parent_check_mm": 0.0002956,
+        "diameter_mm": 10.900522
+      },
+      {
+        "arm": "trunk-lateBasal",
+        "year": 11,
+        "frame": 4794,
+        "max_rise_mm": 7.17829,
+        "rise_error_mm": 0.0001101,
+        "moving_vertices": 65,
+        "parent_check_mm": 2.76e-05,
+        "diameter_mm": 59.450869
+      },
+      {
+        "arm": "trunk-lateSkirtLeft",
+        "year": 11,
+        "frame": 4794,
+        "max_rise_mm": 9.164795,
+        "rise_error_mm": 4.92e-05,
+        "moving_vertices": 97,
+        "parent_check_mm": 7.8e-06,
+        "diameter_mm": 75.917937
+      },
+      {
+        "arm": "trunk-0",
+        "year": 12,
+        "frame": 5159,
+        "max_rise_mm": 10.878693,
+        "rise_error_mm": 0.000104,
+        "moving_vertices": 175,
+        "parent_check_mm": 5.49e-05,
+        "diameter_mm": 90.099081
+      },
+      {
+        "arm": "trunk-1",
+        "year": 12,
+        "frame": 5159,
+        "max_rise_mm": 7.383417,
+        "rise_error_mm": 0.0001012,
+        "moving_vertices": 65,
+        "parent_check_mm": 5.31e-05,
+        "diameter_mm": 61.17982
+      },
+      {
+        "arm": "trunk-2",
+        "year": 12,
+        "frame": 5159,
+        "max_rise_mm": 7.206122,
+        "rise_error_mm": 0.0001104,
+        "moving_vertices": 76,
+        "parent_check_mm": 2.76e-05,
+        "diameter_mm": 59.67994
+      },
+      {
+        "arm": "trunk-3",
+        "year": 12,
+        "frame": 5159,
+        "max_rise_mm": 4.624658,
+        "rise_error_mm": 0.0001002,
+        "moving_vertices": 97,
+        "parent_check_mm": 6.22e-05,
+        "diameter_mm": 38.46816
+      },
+      {
+        "arm": "trunk-4",
+        "year": 12,
+        "frame": 5159,
+        "max_rise_mm": 2.374636,
+        "rise_error_mm": 0.0001726,
+        "moving_vertices": 32,
+        "parent_check_mm": 0.0002765,
+        "diameter_mm": 19.74668
+      },
+      {
+        "arm": "trunk-5",
+        "year": 12,
+        "frame": 5159,
+        "max_rise_mm": 0.08017,
+        "rise_error_mm": 1.41e-05,
+        "moving_vertices": 1,
+        "parent_check_mm": 5.17e-05,
+        "diameter_mm": 7.76322
+      },
+      {
+        "arm": "trunk-lateBasal",
+        "year": 12,
+        "frame": 5159,
+        "max_rise_mm": 9.092364,
+        "rise_error_mm": 0.000115,
+        "moving_vertices": 76,
+        "parent_check_mm": 5.4e-05,
+        "diameter_mm": 75.324416
+      },
+      {
+        "arm": "trunk-lateSkirtLeft",
+        "year": 12,
+        "frame": 5159,
+        "max_rise_mm": 10.811238,
+        "rise_error_mm": 8.81e-05,
+        "moving_vertices": 95,
+        "parent_check_mm": 2.27e-05,
+        "diameter_mm": 89.538105
+      },
+      {
+        "arm": "trunk-0",
+        "year": 14,
+        "frame": 5889,
+        "max_rise_mm": 14.835267,
+        "rise_error_mm": 0.0001047,
+        "moving_vertices": 193,
+        "parent_check_mm": 4.75e-05,
+        "diameter_mm": 122.909196
+      },
+      {
+        "arm": "trunk-1",
+        "year": 14,
+        "frame": 5889,
+        "max_rise_mm": 11.383481,
+        "rise_error_mm": 9.7e-05,
+        "moving_vertices": 97,
+        "parent_check_mm": 4.75e-05,
+        "diameter_mm": 94.279714
+      },
+      {
+        "arm": "trunk-2",
+        "year": 14,
+        "frame": 5889,
+        "max_rise_mm": 11.097056,
+        "rise_error_mm": 0.0001047,
+        "moving_vertices": 97,
+        "parent_check_mm": 4.05e-05,
+        "diameter_mm": 91.92203
+      },
+      {
+        "arm": "trunk-3",
+        "year": 14,
+        "frame": 5889,
+        "max_rise_mm": 7.893826,
+        "rise_error_mm": 0.0001009,
+        "moving_vertices": 129,
+        "parent_check_mm": 3.92e-05,
+        "diameter_mm": 65.480568
+      },
+      {
+        "arm": "trunk-4",
+        "year": 14,
+        "frame": 5889,
+        "max_rise_mm": 4.662066,
+        "rise_error_mm": 0.0001657,
+        "moving_vertices": 37,
+        "parent_check_mm": 0.0001811,
+        "diameter_mm": 38.935527
+      },
+      {
+        "arm": "trunk-5",
+        "year": 14,
+        "frame": 5889,
+        "max_rise_mm": 2.231569,
+        "rise_error_mm": 0.0002096,
+        "moving_vertices": 33,
+        "parent_check_mm": 9.68e-05,
+        "diameter_mm": 18.483911
+      },
+      {
+        "arm": "trunk-lateBasal",
+        "year": 14,
+        "frame": 5889,
+        "max_rise_mm": 13.045151,
+        "rise_error_mm": 0.0001099,
+        "moving_vertices": 97,
+        "parent_check_mm": 4.87e-05,
+        "diameter_mm": 108.113453
+      },
+      {
+        "arm": "trunk-lateSkirtLeft",
+        "year": 14,
+        "frame": 5889,
+        "max_rise_mm": 14.058526,
+        "rise_error_mm": 9.03e-05,
+        "moving_vertices": 127,
+        "parent_check_mm": 1.21e-05,
+        "diameter_mm": 117.399961
+      },
+      {
+        "arm": "trunk-lateCrownA",
+        "year": 14,
+        "frame": 5889,
+        "max_rise_mm": 1.424011,
+        "rise_error_mm": 0.0001655,
+        "moving_vertices": 23,
+        "parent_check_mm": 0.0001577,
+        "diameter_mm": 11.903077
+      },
+      {
+        "arm": "trunk-lateCrownB",
+        "year": 14,
+        "frame": 5889,
+        "max_rise_mm": 0.81929,
+        "rise_error_mm": 0.0001799,
+        "moving_vertices": 26,
+        "parent_check_mm": 0.0001289,
+        "diameter_mm": 6.821564
+      },
+      {
+        "arm": "trunk-0",
+        "year": 16,
+        "frame": 6619,
+        "max_rise_mm": 18.90794,
+        "rise_error_mm": 0.0001067,
+        "moving_vertices": 221,
+        "parent_check_mm": 5.52e-05,
+        "diameter_mm": 156.606793
+      },
+      {
+        "arm": "trunk-1",
+        "year": 16,
+        "frame": 6619,
+        "max_rise_mm": 15.532248,
+        "rise_error_mm": 0.0001026,
+        "moving_vertices": 125,
+        "parent_check_mm": 3.27e-05,
+        "diameter_mm": 128.642157
+      },
+      {
+        "arm": "trunk-2",
+        "year": 16,
+        "frame": 6619,
+        "max_rise_mm": 15.140746,
+        "rise_error_mm": 9.24e-05,
+        "moving_vertices": 126,
+        "parent_check_mm": 4.71e-05,
+        "diameter_mm": 125.393957
+      },
+      {
+        "arm": "trunk-3",
+        "year": 16,
+        "frame": 6619,
+        "max_rise_mm": 11.318573,
+        "rise_error_mm": 0.0001264,
+        "moving_vertices": 160,
+        "parent_check_mm": 5.29e-05,
+        "diameter_mm": 93.770012
+      },
+      {
+        "arm": "trunk-4",
+        "year": 16,
+        "frame": 6619,
+        "max_rise_mm": 7.089965,
+        "rise_error_mm": 0.0001965,
+        "moving_vertices": 65,
+        "parent_check_mm": 3.97e-05,
+        "diameter_mm": 59.305374
+      },
+      {
+        "arm": "trunk-5",
+        "year": 16,
+        "frame": 6619,
+        "max_rise_mm": 3.611029,
+        "rise_error_mm": 0.0002088,
+        "moving_vertices": 46,
+        "parent_check_mm": 8.15e-05,
+        "diameter_mm": 30.144081
+      },
+      {
+        "arm": "trunk-lateBasal",
+        "year": 16,
+        "frame": 6619,
+        "max_rise_mm": 17.139085,
+        "rise_error_mm": 0.0001108,
+        "moving_vertices": 118,
+        "parent_check_mm": 3.7e-05,
+        "diameter_mm": 141.944155
+      },
+      {
+        "arm": "trunk-lateSkirtLeft",
+        "year": 16,
+        "frame": 6619,
+        "max_rise_mm": 17.617319,
+        "rise_error_mm": 9.36e-05,
+        "moving_vertices": 144,
+        "parent_check_mm": 1.48e-05,
+        "diameter_mm": 145.914286
+      },
+      {
+        "arm": "trunk-lateCrownA",
+        "year": 16,
+        "frame": 6619,
+        "max_rise_mm": 2.625473,
+        "rise_error_mm": 0.0001824,
+        "moving_vertices": 45,
+        "parent_check_mm": 0.0001028,
+        "diameter_mm": 21.941638
+      },
+      {
+        "arm": "trunk-lateCrownB",
+        "year": 16,
+        "frame": 6619,
+        "max_rise_mm": 1.845743,
+        "rise_error_mm": 0.0002024,
+        "moving_vertices": 50,
+        "parent_check_mm": 7.04e-05,
+        "diameter_mm": 15.286222
+      },
+      {
+        "arm": "trunk-0",
+        "year": 19,
+        "frame": 7714,
+        "max_rise_mm": 25.150964,
+        "rise_error_mm": 9.17e-05,
+        "moving_vertices": 241,
+        "parent_check_mm": 3.73e-05,
+        "diameter_mm": 208.320126
+      },
+      {
+        "arm": "trunk-1",
+        "year": 19,
+        "frame": 7714,
+        "max_rise_mm": 21.937048,
+        "rise_error_mm": 8.86e-05,
+        "moving_vertices": 156,
+        "parent_check_mm": 2.97e-05,
+        "diameter_mm": 181.773111
+      },
+      {
+        "arm": "trunk-2",
+        "year": 19,
+        "frame": 7714,
+        "max_rise_mm": 21.343684,
+        "rise_error_mm": 9.11e-05,
+        "moving_vertices": 148,
+        "parent_check_mm": 4.48e-05,
+        "diameter_mm": 177.148074
+      },
+      {
+        "arm": "trunk-3",
+        "year": 19,
+        "frame": 7714,
+        "max_rise_mm": 16.632039,
+        "rise_error_mm": 0.0001179,
+        "moving_vertices": 179,
+        "parent_check_mm": 4.78e-05,
+        "diameter_mm": 137.745962
+      },
+      {
+        "arm": "trunk-4",
+        "year": 19,
+        "frame": 7714,
+        "max_rise_mm": 11.011762,
+        "rise_error_mm": 0.0002022,
+        "moving_vertices": 82,
+        "parent_check_mm": 4.98e-05,
+        "diameter_mm": 91.197491
+      },
+      {
+        "arm": "trunk-5",
+        "year": 19,
+        "frame": 7714,
+        "max_rise_mm": 5.862256,
+        "rise_error_mm": 0.0002068,
+        "moving_vertices": 68,
+        "parent_check_mm": 0.0001165,
+        "diameter_mm": 48.584633
+      },
+      {
+        "arm": "trunk-lateBasal",
+        "year": 19,
+        "frame": 7714,
+        "max_rise_mm": 23.353251,
+        "rise_error_mm": 0.0001089,
+        "moving_vertices": 149,
+        "parent_check_mm": 2.77e-05,
+        "diameter_mm": 194.035366
+      },
+      {
+        "arm": "trunk-lateSkirtLeft",
+        "year": 19,
+        "frame": 7714,
+        "max_rise_mm": 22.883918,
+        "rise_error_mm": 9.31e-05,
+        "moving_vertices": 172,
+        "parent_check_mm": 1.69e-05,
+        "diameter_mm": 189.553663
+      },
+      {
+        "arm": "trunk-lateCrownA",
+        "year": 19,
+        "frame": 7714,
+        "max_rise_mm": 4.536915,
+        "rise_error_mm": 0.000202,
+        "moving_vertices": 65,
+        "parent_check_mm": 0.0002616,
+        "diameter_mm": 38.06296
+      },
+      {
+        "arm": "trunk-lateCrownB",
+        "year": 19,
+        "frame": 7714,
+        "max_rise_mm": 3.530412,
+        "rise_error_mm": 0.0001966,
+        "moving_vertices": 85,
+        "parent_check_mm": 9.77e-05,
+        "diameter_mm": 29.250683
+      },
+      {
+        "arm": "trunk-0",
+        "year": 22,
+        "frame": 8809,
+        "max_rise_mm": 31.491917,
+        "rise_error_mm": 8.36e-05,
+        "moving_vertices": 257,
+        "parent_check_mm": 2.91e-05,
+        "diameter_mm": 260.838181
+      },
+      {
+        "arm": "trunk-1",
+        "year": 22,
+        "frame": 8809,
+        "max_rise_mm": 28.498545,
+        "rise_error_mm": 9.5e-05,
+        "moving_vertices": 174,
+        "parent_check_mm": 2.6e-05,
+        "diameter_mm": 236.020774
+      },
+      {
+        "arm": "trunk-2",
+        "year": 22,
+        "frame": 8809,
+        "max_rise_mm": 27.770443,
+        "rise_error_mm": 0.0001022,
+        "moving_vertices": 174,
+        "parent_check_mm": 3.7e-05,
+        "diameter_mm": 229.989991
+      },
+      {
+        "arm": "trunk-3",
+        "year": 22,
+        "frame": 8809,
+        "max_rise_mm": 22.072997,
+        "rise_error_mm": 0.0001327,
+        "moving_vertices": 193,
+        "parent_check_mm": 4.97e-05,
+        "diameter_mm": 182.804763
+      },
+      {
+        "arm": "trunk-4",
+        "year": 22,
+        "frame": 8809,
+        "max_rise_mm": 14.957184,
+        "rise_error_mm": 0.0002321,
+        "moving_vertices": 107,
+        "parent_check_mm": 7.84e-05,
+        "diameter_mm": 124.017529
+      },
+      {
+        "arm": "trunk-5",
+        "year": 22,
+        "frame": 8809,
+        "max_rise_mm": 8.167342,
+        "rise_error_mm": 0.0002101,
+        "moving_vertices": 85,
+        "parent_check_mm": 8.94e-05,
+        "diameter_mm": 67.666776
+      },
+      {
+        "arm": "trunk-lateBasal",
+        "year": 22,
+        "frame": 8809,
+        "max_rise_mm": 29.828578,
+        "rise_error_mm": 0.0001092,
+        "moving_vertices": 173,
+        "parent_check_mm": 3.83e-05,
+        "diameter_mm": 247.066766
+      },
+      {
+        "arm": "trunk-lateSkirtLeft",
+        "year": 22,
+        "frame": 8809,
+        "max_rise_mm": 28.210383,
+        "rise_error_mm": 9.57e-05,
+        "moving_vertices": 193,
+        "parent_check_mm": 3.33e-05,
+        "diameter_mm": 233.779863
+      },
+      {
+        "arm": "trunk-lateCrownA",
+        "year": 22,
+        "frame": 8809,
+        "max_rise_mm": 6.598288,
+        "rise_error_mm": 0.0001865,
+        "moving_vertices": 75,
+        "parent_check_mm": 0.0001267,
+        "diameter_mm": 54.866254
+      },
+      {
+        "arm": "trunk-lateCrownB",
+        "year": 22,
+        "frame": 8809,
+        "max_rise_mm": 5.297387,
+        "rise_error_mm": 0.0001877,
+        "moving_vertices": 99,
+        "parent_check_mm": 8.02e-05,
+        "diameter_mm": 43.951295
+      },
+      {
+        "arm": "trunk-0",
+        "year": 25,
+        "frame": 9904,
+        "max_rise_mm": 37.777163,
+        "rise_error_mm": 0.0001028,
+        "moving_vertices": 257,
+        "parent_check_mm": 4.95e-05,
+        "diameter_mm": 312.885225
+      },
+      {
+        "arm": "trunk-1",
+        "year": 25,
+        "frame": 9904,
+        "max_rise_mm": 34.995642,
+        "rise_error_mm": 0.0001012,
+        "moving_vertices": 187,
+        "parent_check_mm": 5.25e-05,
+        "diameter_mm": 289.947718
+      },
+      {
+        "arm": "trunk-2",
+        "year": 25,
+        "frame": 9904,
+        "max_rise_mm": 34.112893,
+        "rise_error_mm": 0.0001018,
+        "moving_vertices": 190,
+        "parent_check_mm": 3.42e-05,
+        "diameter_mm": 282.5194
+      },
+      {
+        "arm": "trunk-3",
+        "year": 25,
+        "frame": 9904,
+        "max_rise_mm": 27.486995,
+        "rise_error_mm": 0.0001327,
+        "moving_vertices": 207,
+        "parent_check_mm": 4.41e-05,
+        "diameter_mm": 227.683842
+      },
+      {
+        "arm": "trunk-4",
+        "year": 25,
+        "frame": 9904,
+        "max_rise_mm": 18.900855,
+        "rise_error_mm": 0.0001867,
+        "moving_vertices": 115,
+        "parent_check_mm": 5.59e-05,
+        "diameter_mm": 156.781599
+      },
+      {
+        "arm": "trunk-5",
+        "year": 25,
+        "frame": 9904,
+        "max_rise_mm": 10.476851,
+        "rise_error_mm": 0.0002095,
+        "moving_vertices": 103,
+        "parent_check_mm": 0.000162,
+        "diameter_mm": 86.768657
+      },
+      {
+        "arm": "trunk-lateBasal",
+        "year": 25,
+        "frame": 9904,
+        "max_rise_mm": 36.1754,
+        "rise_error_mm": 0.0001039,
+        "moving_vertices": 180,
+        "parent_check_mm": 4.29e-05,
+        "diameter_mm": 299.697459
+      },
+      {
+        "arm": "trunk-lateSkirtLeft",
+        "year": 25,
+        "frame": 9904,
+        "max_rise_mm": 33.479802,
+        "rise_error_mm": 0.0001019,
+        "moving_vertices": 210,
+        "parent_check_mm": 2.43e-05,
+        "diameter_mm": 277.555019
+      },
+      {
+        "arm": "trunk-lateCrownA",
+        "year": 25,
+        "frame": 9904,
+        "max_rise_mm": 8.631792,
+        "rise_error_mm": 0.0002278,
+        "moving_vertices": 80,
+        "parent_check_mm": 0.0001289,
+        "diameter_mm": 71.743369
+      },
+      {
+        "arm": "trunk-lateCrownB",
+        "year": 25,
+        "frame": 9904,
+        "max_rise_mm": 7.094886,
+        "rise_error_mm": 0.0002106,
+        "moving_vertices": 110,
+        "parent_check_mm": 0.0001624,
+        "diameter_mm": 58.778279
+      }
+    ]
+  },
+  "04": {
+    "arm_dates": 54,
+    "max_rise_mm": 40.96747934818268,
+    "rise_error_mm": 0.00044303835176548456,
+    "max_contact_delta_mm": 0.002308776228897259,
+    "distance_samples": 918,
+    "records": [
+      {
+        "arm": "trunk-lateSkirtLeft",
+        "year": 10,
+        "frame": 4429,
+        "max_rise_mm": 2.25883,
+        "rise_error_mm": 0.0001792,
+        "moving_vertices": 59,
+        "parent_check_mm": 3.6e-05,
+        "diameter_mm": 18.786656
+      },
+      {
+        "arm": "trunk-0",
+        "year": 11,
+        "frame": 4794,
+        "max_rise_mm": 2.401381,
+        "rise_error_mm": 0.0001697,
+        "moving_vertices": 33,
+        "parent_check_mm": 0.001976,
+        "diameter_mm": 19.939156
+      },
+      {
+        "arm": "trunk-lateSkirtLeft",
+        "year": 11,
+        "frame": 4794,
+        "max_rise_mm": 4.433067,
+        "rise_error_mm": 0.0001224,
+        "moving_vertices": 68,
+        "parent_check_mm": 0.0008081,
+        "diameter_mm": 36.80535
+      },
+      {
+        "arm": "trunk-0",
+        "year": 12,
+        "frame": 5159,
+        "max_rise_mm": 4.743556,
+        "rise_error_mm": 0.0001958,
+        "moving_vertices": 65,
+        "parent_check_mm": 7.47e-05,
+        "diameter_mm": 39.305389
+      },
+      {
+        "arm": "trunk-2",
+        "year": 12,
+        "frame": 5159,
+        "max_rise_mm": 2.562786,
+        "rise_error_mm": 0.0003989,
+        "moving_vertices": 33,
+        "parent_check_mm": 0.000417,
+        "diameter_mm": 21.26107
+      },
+      {
+        "arm": "trunk-lateBasal",
+        "year": 12,
+        "frame": 5159,
+        "max_rise_mm": 2.538992,
+        "rise_error_mm": 0.0001162,
+        "moving_vertices": 77,
+        "parent_check_mm": 0.0023088,
+        "diameter_mm": 21.23183
+      },
+      {
+        "arm": "trunk-lateSkirtLeft",
+        "year": 12,
+        "frame": 5159,
+        "max_rise_mm": 6.750862,
+        "rise_error_mm": 0.0001775,
+        "moving_vertices": 96,
+        "parent_check_mm": 0.0013574,
+        "diameter_mm": 55.961743
+      },
+      {
+        "arm": "trunk-0",
+        "year": 14,
+        "frame": 5889,
+        "max_rise_mm": 9.818229,
+        "rise_error_mm": 0.0002031,
+        "moving_vertices": 95,
+        "parent_check_mm": 6.54e-05,
+        "diameter_mm": 81.313714
+      },
+      {
+        "arm": "trunk-1",
+        "year": 14,
+        "frame": 5889,
+        "max_rise_mm": 5.455716,
+        "rise_error_mm": 0.0002147,
+        "moving_vertices": 114,
+        "parent_check_mm": 0.0001189,
+        "diameter_mm": 45.500975
+      },
+      {
+        "arm": "trunk-2",
+        "year": 14,
+        "frame": 5889,
+        "max_rise_mm": 7.770536,
+        "rise_error_mm": 0.000394,
+        "moving_vertices": 86,
+        "parent_check_mm": 0.0002865,
+        "diameter_mm": 64.40495
+      },
+      {
+        "arm": "trunk-3",
+        "year": 14,
+        "frame": 5889,
+        "max_rise_mm": 2.910588,
+        "rise_error_mm": 0.0003061,
+        "moving_vertices": 49,
+        "parent_check_mm": 0.0003473,
+        "diameter_mm": 24.119986
+      },
+      {
+        "arm": "trunk-4",
+        "year": 14,
+        "frame": 5889,
+        "max_rise_mm": 1.598239,
+        "rise_error_mm": 0.000282,
+        "moving_vertices": 39,
+        "parent_check_mm": 0.000174,
+        "diameter_mm": 17.660236
+      },
+      {
+        "arm": "trunk-lateBasal",
+        "year": 14,
+        "frame": 5889,
+        "max_rise_mm": 7.763098,
+        "rise_error_mm": 0.0001644,
+        "moving_vertices": 151,
+        "parent_check_mm": 7.14e-05,
+        "diameter_mm": 64.305417
+      },
+      {
+        "arm": "trunk-lateSkirtLeft",
+        "year": 14,
+        "frame": 5889,
+        "max_rise_mm": 11.641053,
+        "rise_error_mm": 0.000142,
+        "moving_vertices": 141,
+        "parent_check_mm": 3.48e-05,
+        "diameter_mm": 96.410848
+      },
+      {
+        "arm": "trunk-0",
+        "year": 16,
+        "frame": 6619,
+        "max_rise_mm": 15.18828,
+        "rise_error_mm": 0.0002151,
+        "moving_vertices": 123,
+        "parent_check_mm": 7.63e-05,
+        "diameter_mm": 125.907511
+      },
+      {
+        "arm": "trunk-1",
+        "year": 16,
+        "frame": 6619,
+        "max_rise_mm": 11.439681,
+        "rise_error_mm": 0.000135,
+        "moving_vertices": 180,
+        "parent_check_mm": 0.0001532,
+        "diameter_mm": 94.74346
+      },
+      {
+        "arm": "trunk-2",
+        "year": 16,
+        "frame": 6619,
+        "max_rise_mm": 13.441472,
+        "rise_error_mm": 0.000443,
+        "moving_vertices": 123,
+        "parent_check_mm": 0.0001979,
+        "diameter_mm": 111.329757
+      },
+      {
+        "arm": "trunk-3",
+        "year": 16,
+        "frame": 6619,
+        "max_rise_mm": 8.942948,
+        "rise_error_mm": 0.0002666,
+        "moving_vertices": 110,
+        "parent_check_mm": 0.0002501,
+        "diameter_mm": 74.163027
+      },
+      {
+        "arm": "trunk-4",
+        "year": 16,
+        "frame": 6619,
+        "max_rise_mm": 6.291978,
+        "rise_error_mm": 0.0003781,
+        "moving_vertices": 80,
+        "parent_check_mm": 0.0001895,
+        "diameter_mm": 52.176703
+      },
+      {
+        "arm": "trunk-5",
+        "year": 16,
+        "frame": 6619,
+        "max_rise_mm": 2.93142,
+        "rise_error_mm": 0.0003827,
+        "moving_vertices": 33,
+        "parent_check_mm": 0.0002616,
+        "diameter_mm": 24.278767
+      },
+      {
+        "arm": "trunk-lateBasal",
+        "year": 16,
+        "frame": 6619,
+        "max_rise_mm": 13.414587,
+        "rise_error_mm": 0.0002119,
+        "moving_vertices": 184,
+        "parent_check_mm": 6.36e-05,
+        "diameter_mm": 111.153543
+      },
+      {
+        "arm": "trunk-lateSkirtLeft",
+        "year": 16,
+        "frame": 6619,
+        "max_rise_mm": 16.75435,
+        "rise_error_mm": 0.000184,
+        "moving_vertices": 171,
+        "parent_check_mm": 2.7e-05,
+        "diameter_mm": 138.772279
+      },
+      {
+        "arm": "trunk-lateCrownA",
+        "year": 16,
+        "frame": 6619,
+        "max_rise_mm": 2.522643,
+        "rise_error_mm": 0.0003339,
+        "moving_vertices": 49,
+        "parent_check_mm": 0.0002414,
+        "diameter_mm": 20.893453
+      },
+      {
+        "arm": "trunk-lateCrownB",
+        "year": 16,
+        "frame": 6619,
+        "max_rise_mm": 1.301421,
+        "rise_error_mm": 0.00035,
+        "moving_vertices": 59,
+        "parent_check_mm": 0.0003039,
+        "diameter_mm": 10.788319
+      },
+      {
+        "arm": "trunk-0",
+        "year": 19,
+        "frame": 7714,
+        "max_rise_mm": 23.632286,
+        "rise_error_mm": 0.0002172,
+        "moving_vertices": 155,
+        "parent_check_mm": 8.89e-05,
+        "diameter_mm": 195.72632
+      },
+      {
+        "arm": "trunk-1",
+        "year": 19,
+        "frame": 7714,
+        "max_rise_mm": 19.963291,
+        "rise_error_mm": 0.0001575,
+        "moving_vertices": 193,
+        "parent_check_mm": 0.0002052,
+        "diameter_mm": 173.823744
+      },
+      {
+        "arm": "trunk-2",
+        "year": 19,
+        "frame": 7714,
+        "max_rise_mm": 22.378359,
+        "rise_error_mm": 0.0004127,
+        "moving_vertices": 158,
+        "parent_check_mm": 0.0001641,
+        "diameter_mm": 185.540721
+      },
+      {
+        "arm": "trunk-3",
+        "year": 19,
+        "frame": 7714,
+        "max_rise_mm": 18.918714,
+        "rise_error_mm": 0.0003689,
+        "moving_vertices": 194,
+        "parent_check_mm": 0.0002402,
+        "diameter_mm": 156.723469
+      },
+      {
+        "arm": "trunk-4",
+        "year": 19,
+        "frame": 7714,
+        "max_rise_mm": 13.137726,
+        "rise_error_mm": 0.0004148,
+        "moving_vertices": 128,
+        "parent_check_mm": 0.000258,
+        "diameter_mm": 109.121494
+      },
+      {
+        "arm": "trunk-5",
+        "year": 19,
+        "frame": 7714,
+        "max_rise_mm": 7.395584,
+        "rise_error_mm": 0.0003671,
+        "moving_vertices": 85,
+        "parent_check_mm": 0.0001921,
+        "diameter_mm": 61.580323
+      },
+      {
+        "arm": "trunk-lateBasal",
+        "year": 19,
+        "frame": 7714,
+        "max_rise_mm": 22.36007,
+        "rise_error_mm": 0.0001802,
+        "moving_vertices": 235,
+        "parent_check_mm": 4.97e-05,
+        "diameter_mm": 185.243502
+      },
+      {
+        "arm": "trunk-lateSkirtLeft",
+        "year": 19,
+        "frame": 7714,
+        "max_rise_mm": 24.705177,
+        "rise_error_mm": 0.0001753,
+        "moving_vertices": 215,
+        "parent_check_mm": 3.71e-05,
+        "diameter_mm": 204.623058
+      },
+      {
+        "arm": "trunk-lateCrownA",
+        "year": 19,
+        "frame": 7714,
+        "max_rise_mm": 6.295698,
+        "rise_error_mm": 0.0004267,
+        "moving_vertices": 93,
+        "parent_check_mm": 0.0001565,
+        "diameter_mm": 52.175399
+      },
+      {
+        "arm": "trunk-lateCrownB",
+        "year": 19,
+        "frame": 7714,
+        "max_rise_mm": 4.641116,
+        "rise_error_mm": 0.0004308,
+        "moving_vertices": 120,
+        "parent_check_mm": 0.0004358,
+        "diameter_mm": 38.437229
+      },
+      {
+        "arm": "trunk-0",
+        "year": 22,
+        "frame": 8809,
+        "max_rise_mm": 32.295398,
+        "rise_error_mm": 0.0002022,
+        "moving_vertices": 187,
+        "parent_check_mm": 0.0001115,
+        "diameter_mm": 267.576426
+      },
+      {
+        "arm": "trunk-1",
+        "year": 22,
+        "frame": 8809,
+        "max_rise_mm": 30.927537,
+        "rise_error_mm": 0.0001836,
+        "moving_vertices": 193,
+        "parent_check_mm": 0.0002056,
+        "diameter_mm": 256.249189
+      },
+      {
+        "arm": "trunk-2",
+        "year": 22,
+        "frame": 8809,
+        "max_rise_mm": 31.675711,
+        "rise_error_mm": 0.0003756,
+        "moving_vertices": 187,
+        "parent_check_mm": 0.0003343,
+        "diameter_mm": 262.333393
+      },
+      {
+        "arm": "trunk-3",
+        "year": 22,
+        "frame": 8809,
+        "max_rise_mm": 29.417761,
+        "rise_error_mm": 0.0003771,
+        "moving_vertices": 241,
+        "parent_check_mm": 0.0003518,
+        "diameter_mm": 243.634641
+      },
+      {
+        "arm": "trunk-4",
+        "year": 22,
+        "frame": 8809,
+        "max_rise_mm": 20.412991,
+        "rise_error_mm": 0.0003615,
+        "moving_vertices": 148,
+        "parent_check_mm": 0.0001937,
+        "diameter_mm": 169.0671
+      },
+      {
+        "arm": "trunk-5",
+        "year": 22,
+        "frame": 8809,
+        "max_rise_mm": 12.245916,
+        "rise_error_mm": 0.0004149,
+        "moving_vertices": 116,
+        "parent_check_mm": 0.0002025,
+        "diameter_mm": 101.424932
+      },
+      {
+        "arm": "trunk-lateBasal",
+        "year": 22,
+        "frame": 8809,
+        "max_rise_mm": 31.545077,
+        "rise_error_mm": 0.0001935,
+        "moving_vertices": 257,
+        "parent_check_mm": 6.78e-05,
+        "diameter_mm": 261.911035
+      },
+      {
+        "arm": "trunk-lateSkirtLeft",
+        "year": 22,
+        "frame": 8809,
+        "max_rise_mm": 32.854494,
+        "rise_error_mm": 0.0002016,
+        "moving_vertices": 241,
+        "parent_check_mm": 2.58e-05,
+        "diameter_mm": 272.095352
+      },
+      {
+        "arm": "trunk-lateCrownA",
+        "year": 22,
+        "frame": 8809,
+        "max_rise_mm": 10.334634,
+        "rise_error_mm": 0.0004371,
+        "moving_vertices": 116,
+        "parent_check_mm": 0.0002192,
+        "diameter_mm": 85.589759
+      },
+      {
+        "arm": "trunk-lateCrownB",
+        "year": 22,
+        "frame": 8809,
+        "max_rise_mm": 8.294632,
+        "rise_error_mm": 0.0004101,
+        "moving_vertices": 144,
+        "parent_check_mm": 0.0003264,
+        "diameter_mm": 68.694755
+      },
+      {
+        "arm": "trunk-0",
+        "year": 25,
+        "frame": 9904,
+        "max_rise_mm": 40.966772,
+        "rise_error_mm": 0.0002022,
+        "moving_vertices": 208,
+        "parent_check_mm": 8.39e-05,
+        "diameter_mm": 339.303821
+      },
+      {
+        "arm": "trunk-1",
+        "year": 25,
+        "frame": 9904,
+        "max_rise_mm": 40.937465,
+        "rise_error_mm": 0.0001847,
+        "moving_vertices": 193,
+        "parent_check_mm": 0.000141,
+        "diameter_mm": 339.037091
+      },
+      {
+        "arm": "trunk-2",
+        "year": 25,
+        "frame": 9904,
+        "max_rise_mm": 40.957812,
+        "rise_error_mm": 0.000397,
+        "moving_vertices": 194,
+        "parent_check_mm": 0.0001863,
+        "diameter_mm": 339.205861
+      },
+      {
+        "arm": "trunk-3",
+        "year": 25,
+        "frame": 9904,
+        "max_rise_mm": 40.002178,
+        "rise_error_mm": 0.0003899,
+        "moving_vertices": 256,
+        "parent_check_mm": 0.0001977,
+        "diameter_mm": 331.293046
+      },
+      {
+        "arm": "trunk-4",
+        "year": 25,
+        "frame": 9904,
+        "max_rise_mm": 27.709773,
+        "rise_error_mm": 0.0003623,
+        "moving_vertices": 178,
+        "parent_check_mm": 0.000309,
+        "diameter_mm": 229.527876
+      },
+      {
+        "arm": "trunk-5",
+        "year": 25,
+        "frame": 9904,
+        "max_rise_mm": 17.125031,
+        "rise_error_mm": 0.0004409,
+        "moving_vertices": 135,
+        "parent_check_mm": 0.0003094,
+        "diameter_mm": 141.826525
+      },
+      {
+        "arm": "trunk-lateBasal",
+        "year": 25,
+        "frame": 9904,
+        "max_rise_mm": 40.889323,
+        "rise_error_mm": 0.0002009,
+        "moving_vertices": 257,
+        "parent_check_mm": 8.5e-05,
+        "diameter_mm": 338.658154
+      },
+      {
+        "arm": "trunk-lateSkirtLeft",
+        "year": 25,
+        "frame": 9904,
+        "max_rise_mm": 40.967479,
+        "rise_error_mm": 0.0002053,
+        "moving_vertices": 257,
+        "parent_check_mm": 4.34e-05,
+        "diameter_mm": 339.298427
+      },
+      {
+        "arm": "trunk-lateCrownA",
+        "year": 25,
+        "frame": 9904,
+        "max_rise_mm": 14.423606,
+        "rise_error_mm": 0.0004372,
+        "moving_vertices": 124,
+        "parent_check_mm": 0.0001436,
+        "diameter_mm": 119.471833
+      },
+      {
+        "arm": "trunk-lateCrownB",
+        "year": 25,
+        "frame": 9904,
+        "max_rise_mm": 12.024438,
+        "rise_error_mm": 0.0004035,
+        "moving_vertices": 164,
+        "parent_check_mm": 0.0002994,
+        "diameter_mm": 99.592365
+      }
+    ]
+  },
+  "SHA256": "e658cf400605f18546de90fc144ef4a512cf9b5317e5294588203b9b1eb7e734"
+}

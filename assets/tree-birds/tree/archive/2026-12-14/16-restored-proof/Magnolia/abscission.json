@@ -1,0 +1,629 @@
+{
+  "SHA256": "e658cf400605f18546de90fc144ef4a512cf9b5317e5294588203b9b1eb7e734",
+  "scope": "18 measured dates of year 25 in each view. Flight classification is by Detach 0…1 and 1e-6 endpoint tolerance. All leaf origins were checked against the point stream entering the instancer. Fully saturated landings checked against the local rest-height attribute, not grass collision. Load is a separate same-frame read of the published tree with an in-memory switch disabled; no copy is saved. Colour is the attribute driving the shader, not a read of rendered pixels.",
+  "01": {
+    "samples": [
+      {
+        "day": 182,
+        "frame": 9721,
+        "total": 45624,
+        "attached": 45624,
+        "airborne": 0,
+        "landed": 0,
+        "attached_low_colour": 45624,
+        "attached_high_colour": 0,
+        "dried_on_ground": 0,
+        "saturated_landings": 0
+      },
+      {
+        "day": 258,
+        "frame": 9797,
+        "total": 45624,
+        "attached": 45624,
+        "airborne": 0,
+        "landed": 0,
+        "attached_low_colour": 39446,
+        "attached_high_colour": 105,
+        "dried_on_ground": 0,
+        "saturated_landings": 0
+      },
+      {
+        "day": 272,
+        "frame": 9811,
+        "total": 45624,
+        "attached": 45624,
+        "airborne": 0,
+        "landed": 0,
+        "attached_low_colour": 22858,
+        "attached_high_colour": 7934,
+        "dried_on_ground": 0,
+        "saturated_landings": 0
+      },
+      {
+        "day": 282,
+        "frame": 9821,
+        "total": 45602,
+        "attached": 42109,
+        "airborne": 548,
+        "landed": 2945,
+        "attached_low_colour": 10506,
+        "attached_high_colour": 16716,
+        "dried_on_ground": 908,
+        "saturated_landings": 2945
+      },
+      {
+        "day": 287,
+        "frame": 9826,
+        "total": 45365,
+        "attached": 37178,
+        "airborne": 1068,
+        "landed": 7119,
+        "attached_low_colour": 5416,
+        "attached_high_colour": 17952,
+        "dried_on_ground": 3671,
+        "saturated_landings": 7119
+      },
+      {
+        "day": 293,
+        "frame": 9832,
+        "total": 43753,
+        "attached": 29919,
+        "airborne": 654,
+        "landed": 13180,
+        "attached_low_colour": 1447,
+        "attached_high_colour": 18323,
+        "dried_on_ground": 8148,
+        "saturated_landings": 13180
+      },
+      {
+        "day": 297,
+        "frame": 9836,
+        "total": 41078,
+        "attached": 25211,
+        "airborne": 671,
+        "landed": 15196,
+        "attached_low_colour": 368,
+        "attached_high_colour": 18216,
+        "dried_on_ground": 10889,
+        "saturated_landings": 15196
+      },
+      {
+        "day": 300,
+        "frame": 9839,
+        "total": 38332,
+        "attached": 21114,
+        "airborne": 1040,
+        "landed": 16178,
+        "attached_low_colour": 41,
+        "attached_high_colour": 16979,
+        "dried_on_ground": 11881,
+        "saturated_landings": 16178
+      },
+      {
+        "day": 304,
+        "frame": 9843,
+        "total": 33859,
+        "attached": 16268,
+        "airborne": 490,
+        "landed": 17101,
+        "attached_low_colour": 0,
+        "attached_high_colour": 14728,
+        "dried_on_ground": 12205,
+        "saturated_landings": 17100
+      },
+      {
+        "day": 308,
+        "frame": 9847,
+        "total": 28875,
+        "attached": 11001,
+        "airborne": 1127,
+        "landed": 16747,
+        "attached_low_colour": 0,
+        "attached_high_colour": 10749,
+        "dried_on_ground": 12379,
+        "saturated_landings": 16746
+      },
+      {
+        "day": 312,
+        "frame": 9851,
+        "total": 23868,
+        "attached": 6511,
+        "airborne": 408,
+        "landed": 16949,
+        "attached_low_colour": 0,
+        "attached_high_colour": 6511,
+        "dried_on_ground": 12326,
+        "saturated_landings": 16949
+      },
+      {
+        "day": 318,
+        "frame": 9857,
+        "total": 16428,
+        "attached": 1800,
+        "airborne": 237,
+        "landed": 14391,
+        "attached_low_colour": 0,
+        "attached_high_colour": 1800,
+        "dried_on_ground": 11843,
+        "saturated_landings": 14391
+      },
+      {
+        "day": 323,
+        "frame": 9862,
+        "total": 10217,
+        "attached": 0,
+        "airborne": 0,
+        "landed": 10217,
+        "attached_low_colour": 0,
+        "attached_high_colour": 0,
+        "dried_on_ground": 8950,
+        "saturated_landings": 10217
+      },
+      {
+        "day": 328,
+        "frame": 9867,
+        "total": 5014,
+        "attached": 0,
+        "airborne": 0,
+        "landed": 5014,
+        "attached_low_colour": 0,
+        "attached_high_colour": 0,
+        "dried_on_ground": 5014,
+        "saturated_landings": 5014
+      },
+      {
+        "day": 335,
+        "frame": 9874,
+        "total": 904,
+        "attached": 0,
+        "airborne": 0,
+        "landed": 904,
+        "attached_low_colour": 0,
+        "attached_high_colour": 0,
+        "dried_on_ground": 904,
+        "saturated_landings": 904
+      },
+      {
+        "day": 343,
+        "frame": 9882,
+        "total": 7,
+        "attached": 0,
+        "airborne": 0,
+        "landed": 7,
+        "attached_low_colour": 0,
+        "attached_high_colour": 0,
+        "dried_on_ground": 7,
+        "saturated_landings": 7
+      },
+      {
+        "day": 355,
+        "frame": 9894,
+        "total": 0,
+        "attached": 0,
+        "airborne": 0,
+        "landed": 0,
+        "attached_low_colour": 0,
+        "attached_high_colour": 0,
+        "dried_on_ground": 0,
+        "saturated_landings": 0
+      },
+      {
+        "day": 365,
+        "frame": 9904,
+        "total": 0,
+        "attached": 0,
+        "airborne": 0,
+        "landed": 0,
+        "attached_low_colour": 0,
+        "attached_high_colour": 0,
+        "dried_on_ground": 0,
+        "saturated_landings": 0
+      }
+    ],
+    "flight_channels": [
+      {
+        "name": "Leaf • living calendar",
+        "enabled": 23643,
+        "max_flight_civil_proxy_days": 15.0,
+        "minimum_hold": 1.0
+      },
+      {
+        "name": "Field / Soft terminal leaves",
+        "enabled": 22865,
+        "max_flight_civil_proxy_days": 1.14,
+        "minimum_hold": 1.1600849628448486
+      }
+    ],
+    "compared_origins": 470174,
+    "largest_pivot_distance_mm": 0.0002662,
+    "largest_floor_height_error_mm": 0.0004768,
+    "branch_load": {
+      "collar": {
+        "vertices": 1229,
+        "max_lift_mm": 0.0,
+        "mean_lift_mm": 0.0,
+        "peak_xy_diff_mm": 0.0
+      },
+      "wood": {
+        "vertices": 87952,
+        "max_lift_mm": 165.0004,
+        "mean_lift_mm": 41.366,
+        "peak_xy_diff_mm": 0.2175
+      },
+      "main_blade_pivots": {
+        "vertices": 22759,
+        "max_lift_mm": 165.0009,
+        "mean_lift_mm": 52.6146,
+        "peak_xy_diff_mm": 0.0
+      }
+    },
+    "meadow": {
+      "n": 126828,
+      "height_mm_percentiles": [
+        25,
+        50,
+        95
+      ],
+      "measurements": [
+        {
+          "year": 2,
+          "day": 78,
+          "max_foot_error_mm": 0.0,
+          "near_under_40cm": [
+            17.115,
+            28.677,
+            84.655
+          ],
+          "middle_90_to_180cm": [
+            44.467,
+            71.561,
+            174.443
+          ],
+          "outside_6m": [
+            19.218,
+            33.469,
+            202.472
+          ]
+        },
+        {
+          "year": 2,
+          "day": 182,
+          "max_foot_error_mm": 0.0,
+          "near_under_40cm": [
+            25.629,
+            40.465,
+            107.279
+          ],
+          "middle_90_to_180cm": [
+            50.967,
+            81.816,
+            198.861
+          ],
+          "outside_6m": [
+            22.032,
+            38.253,
+            231.681
+          ]
+        },
+        {
+          "year": 14,
+          "day": 182,
+          "max_foot_error_mm": 0.0,
+          "near_under_40cm": [
+            25.047,
+            39.507,
+            99.537
+          ],
+          "middle_90_to_180cm": [
+            42.012,
+            67.454,
+            167.646
+          ],
+          "outside_6m": [
+            22.048,
+            38.283,
+            231.555
+          ]
+        },
+        {
+          "year": 25,
+          "day": 182,
+          "max_foot_error_mm": 0.0,
+          "near_under_40cm": [
+            24.689,
+            38.915,
+            97.963
+          ],
+          "middle_90_to_180cm": [
+            31.713,
+            51.043,
+            126.207
+          ],
+          "outside_6m": [
+            22.008,
+            38.246,
+            231.544
+          ]
+        },
+        {
+          "year": 25,
+          "day": 355,
+          "max_foot_error_mm": 0.0,
+          "near_under_40cm": [
+            16.944,
+            28.126,
+            83.721
+          ],
+          "middle_90_to_180cm": [
+            44.048,
+            70.804,
+            171.975
+          ],
+          "outside_6m": [
+            19.045,
+            33.089,
+            200.381
+          ]
+        }
+      ]
+    }
+  },
+  "04": {
+    "samples": [
+      {
+        "day": 182,
+        "frame": 9721,
+        "total": 29570,
+        "attached": 29570,
+        "airborne": 0,
+        "landed": 0,
+        "attached_low_colour": 29570,
+        "attached_high_colour": 0,
+        "dried_on_ground": 0,
+        "saturated_landings": 0
+      },
+      {
+        "day": 258,
+        "frame": 9797,
+        "total": 29570,
+        "attached": 29570,
+        "airborne": 0,
+        "landed": 0,
+        "attached_low_colour": 24348,
+        "attached_high_colour": 157,
+        "dried_on_ground": 0,
+        "saturated_landings": 0
+      },
+      {
+        "day": 272,
+        "frame": 9811,
+        "total": 29570,
+        "attached": 29570,
+        "airborne": 0,
+        "landed": 0,
+        "attached_low_colour": 13152,
+        "attached_high_colour": 6569,
+        "dried_on_ground": 0,
+        "saturated_landings": 0
+      },
+      {
+        "day": 282,
+        "frame": 9821,
+        "total": 27339,
+        "attached": 26306,
+        "airborne": 50,
+        "landed": 983,
+        "attached_low_colour": 5253,
+        "attached_high_colour": 11540,
+        "dried_on_ground": 0,
+        "saturated_landings": 983
+      },
+      {
+        "day": 287,
+        "frame": 9826,
+        "total": 24032,
+        "attached": 22584,
+        "airborne": 101,
+        "landed": 1347,
+        "attached_low_colour": 2353,
+        "attached_high_colour": 11880,
+        "dried_on_ground": 0,
+        "saturated_landings": 1347
+      },
+      {
+        "day": 293,
+        "frame": 9832,
+        "total": 19264,
+        "attached": 17704,
+        "airborne": 53,
+        "landed": 1507,
+        "attached_low_colour": 439,
+        "attached_high_colour": 11793,
+        "dried_on_ground": 0,
+        "saturated_landings": 1507
+      },
+      {
+        "day": 297,
+        "frame": 9836,
+        "total": 15692,
+        "attached": 14537,
+        "airborne": 90,
+        "landed": 1065,
+        "attached_low_colour": 66,
+        "attached_high_colour": 11382,
+        "dried_on_ground": 0,
+        "saturated_landings": 1065
+      },
+      {
+        "day": 300,
+        "frame": 9839,
+        "total": 13253,
+        "attached": 11911,
+        "airborne": 144,
+        "landed": 1198,
+        "attached_low_colour": 4,
+        "attached_high_colour": 10334,
+        "dried_on_ground": 0,
+        "saturated_landings": 1198
+      },
+      {
+        "day": 304,
+        "frame": 9843,
+        "total": 10172,
+        "attached": 8785,
+        "airborne": 49,
+        "landed": 1338,
+        "attached_low_colour": 0,
+        "attached_high_colour": 8369,
+        "dried_on_ground": 0,
+        "saturated_landings": 1338
+      },
+      {
+        "day": 308,
+        "frame": 9847,
+        "total": 6841,
+        "attached": 5462,
+        "airborne": 142,
+        "landed": 1237,
+        "attached_low_colour": 0,
+        "attached_high_colour": 5423,
+        "dried_on_ground": 0,
+        "saturated_landings": 1237
+      },
+      {
+        "day": 312,
+        "frame": 9851,
+        "total": 3919,
+        "attached": 2826,
+        "airborne": 24,
+        "landed": 1069,
+        "attached_low_colour": 0,
+        "attached_high_colour": 2826,
+        "dried_on_ground": 0,
+        "saturated_landings": 1069
+      },
+      {
+        "day": 318,
+        "frame": 9857,
+        "total": 812,
+        "attached": 480,
+        "airborne": 19,
+        "landed": 313,
+        "attached_low_colour": 0,
+        "attached_high_colour": 480,
+        "dried_on_ground": 0,
+        "saturated_landings": 313
+      },
+      {
+        "day": 323,
+        "frame": 9862,
+        "total": 47,
+        "attached": 0,
+        "airborne": 0,
+        "landed": 47,
+        "attached_low_colour": 0,
+        "attached_high_colour": 0,
+        "dried_on_ground": 0,
+        "saturated_landings": 47
+      },
+      {
+        "day": 328,
+        "frame": 9867,
+        "total": 0,
+        "attached": 0,
+        "airborne": 0,
+        "landed": 0,
+        "attached_low_colour": 0,
+        "attached_high_colour": 0,
+        "dried_on_ground": 0,
+        "saturated_landings": 0
+      },
+      {
+        "day": 335,
+        "frame": 9874,
+        "total": 0,
+        "attached": 0,
+        "airborne": 0,
+        "landed": 0,
+        "attached_low_colour": 0,
+        "attached_high_colour": 0,
+        "dried_on_ground": 0,
+        "saturated_landings": 0
+      },
+      {
+        "day": 343,
+        "frame": 9882,
+        "total": 0,
+        "attached": 0,
+        "airborne": 0,
+        "landed": 0,
+        "attached_low_colour": 0,
+        "attached_high_colour": 0,
+        "dried_on_ground": 0,
+        "saturated_landings": 0
+      },
+      {
+        "day": 355,
+        "frame": 9894,
+        "total": 0,
+        "attached": 0,
+        "airborne": 0,
+        "landed": 0,
+        "attached_low_colour": 0,
+        "attached_high_colour": 0,
+        "dried_on_ground": 0,
+        "saturated_landings": 0
+      },
+      {
+        "day": 365,
+        "frame": 9904,
+        "total": 0,
+        "attached": 0,
+        "airborne": 0,
+        "landed": 0,
+        "attached_low_colour": 0,
+        "attached_high_colour": 0,
+        "dried_on_ground": 0,
+        "saturated_landings": 0
+      }
+    ],
+    "flight_channels": [
+      {
+        "name": "P / Leaf • living calendar",
+        "enabled": 23643,
+        "max_flight_civil_proxy_days": 15.0,
+        "minimum_hold": 0.16006805002689362
+      },
+      {
+        "name": "Profile / Soft terminal leaves",
+        "enabled": 6811,
+        "max_flight_civil_proxy_days": 0.137,
+        "minimum_hold": 0.16009153425693512
+      }
+    ],
+    "compared_origins": 210081,
+    "largest_pivot_distance_mm": 0.0004137,
+    "largest_floor_height_error_mm": 0.0004768,
+    "branch_load": {
+      "collar": {
+        "vertices": 1035,
+        "max_lift_mm": 0.0,
+        "mean_lift_mm": 0.0,
+        "peak_xy_diff_mm": 0.0
+      },
+      "wood": {
+        "vertices": 87952,
+        "max_lift_mm": 165.0009,
+        "mean_lift_mm": 39.4697,
+        "peak_xy_diff_mm": 0.2421
+      },
+      "main_blade_pivots": {
+        "vertices": 22759,
+        "max_lift_mm": 165.0009,
+        "mean_lift_mm": 49.2314,
+        "peak_xy_diff_mm": 0.0
+      }
+    },
+    "meadow": null
+  }
+}
