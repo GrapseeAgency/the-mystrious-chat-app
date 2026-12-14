@@ -1,0 +1,98 @@
+{
+  "master": "3c61d12b805d1f6c6096646a0cb4fa745332efeb2d51c8565eb1813a2e8388d8",
+  "objects": 815,
+  "distinct_meshes": 717,
+  "mesh_keys": 2272,
+  "leaflets": 12333,
+  "protected_runner_meshes": 23,
+  "held_leaflets": 397,
+  "leaf_and_shape_identity": "0ee16dfd830b774db43dced39d1234f472d1aebc9e0e89f90dd56e471eb96530",
+  "shape_calendars": "4b460985f9b78a4298913c84dde8d0bf0df97c0b5844d127aa76c54240431500",
+  "shaft_rings": "d7f4149cacc361c355371c2bd3d6014c33caf9f3d6b89bbf6229ffe9c5d31dc8",
+  "blade_starts": "d3b578e81085ba1c2306ee7148cf79d3584dbb47f433680f24cc0920e57e8b6b",
+  "render_subdivision_objects": 77,
+  "two_level_objects": 24,
+  "key_quad_cells": 1095192,
+  "opposing_key_quads": 4,
+  "key_issues": [
+    [
+      "arm2.side2.shoot0__n0__leaf__9.002",
+      [
+        [
+          3,
+          9,
+          4,
+          1
+        ],
+        [
+          3,
+          9,
+          5,
+          1
+        ]
+      ]
+    ],
+    [
+      "arm5.side2__n4__leaf__9.002",
+      [
+        [
+          3,
+          12,
+          4,
+          2
+        ],
+        [
+          3,
+          12,
+          5,
+          2
+        ]
+      ]
+    ]
+  ],
+  "unfolding_quad_cells": 3007872,
+  "opposing_unfolding_quads": 0,
+  "tip_turn_degrees": {
+    "n": 11936,
+    "lowest": 0.15831475032922548,
+    "median": 1.1883734933340178,
+    "p95": 1.6963279645351785,
+    "maximum": 2.244954942138427
+  },
+  "width_ratio_91_to_42_percent_station": {
+    "n": 11936,
+    "lowest": 0.1824249701017558,
+    "median": 0.18635636382420828,
+    "p95": 0.1924247958495947,
+    "maximum": 0.19680141454167374
+  },
+  "heel_ratio_09_to_42_percent_station": {
+    "n": 11936,
+    "lowest": 0.45824979893926165,
+    "median": 0.4618420937609036,
+    "p95": 0.46399877936054834,
+    "maximum": 0.4669438760450137
+  },
+  "basal_pair_width_ratio_24_to_60": {
+    "n": 2776,
+    "lowest": 0.8548217162742462,
+    "median": 0.881665889446787,
+    "p95": 0.8876119908768163,
+    "maximum": 0.8923557956341427
+  },
+  "outer_pair_width_ratio_24_to_60": {
+    "n": 2082,
+    "lowest": 0.8577882982755399,
+    "median": 0.8817624552075611,
+    "p95": 0.8880156580467844,
+    "maximum": 0.8935341931199147
+  },
+  "distal_flex_relative_to_base_local_mm": {
+    "n": 11936,
+    "lowest": 0.07430202139833288,
+    "median": 2.7914206065762177,
+    "p95": 5.841887256829034,
+    "maximum": 10.368236446311716
+  },
+  "scope": "Named blade cages, excluding the 24 contact-critical Hikari runner leaves and their other linked mesh users from the shape statistics. Full-size control grid. Opposing cells means at least one choice of diagonal gives normals more than 90 degrees apart. All stored key tests include those runners. Interpolated samples cover nine points from the first folded-primordium key to the next key below 1% folded on each changed mesh, even if hidden. Not all possible blends, contact or biological measurements."
+}

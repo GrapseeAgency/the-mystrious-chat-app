@@ -1,0 +1,607 @@
+{
+  "master_sha256": "8bf00ea1ffe5670188f96399fdd74b74bb59239ec400c44d176b834b82f5b346",
+  "plane_z_m": 0.017999999225139618,
+  "version": "4.3.2",
+  "surfaces": {
+    "A \u00b7 root0": {
+      "frame_span": [
+        55,
+        527
+      ],
+      "tip_top": {
+        "observations": 473,
+        "above_grade": 0,
+        "highest_signed_mm": -3.278869021148656
+      },
+      "tip_bottom": {
+        "observations": 473,
+        "above_grade": 0,
+        "highest_signed_mm": -3.2790283139186616
+      },
+      "all_station_bottoms": {
+        "observations": 17028,
+        "above_grade": 0,
+        "highest_signed_mm": -3.182635127477799
+      }
+    },
+    "A \u00b7 root1": {
+      "frame_span": [
+        81,
+        527
+      ],
+      "tip_top": {
+        "observations": 447,
+        "above_grade": 0,
+        "highest_signed_mm": -3.2267295672676335
+      },
+      "tip_bottom": {
+        "observations": 447,
+        "above_grade": 0,
+        "highest_signed_mm": -3.2268470137534546
+      },
+      "all_station_bottoms": {
+        "observations": 16092,
+        "above_grade": 0,
+        "highest_signed_mm": -3.1681538340471995
+      }
+    },
+    "A \u00b7 root2": {
+      "frame_span": [
+        132,
+        527
+      ],
+      "tip_top": {
+        "observations": 396,
+        "above_grade": 0,
+        "highest_signed_mm": -3.23397171129625
+      },
+      "tip_bottom": {
+        "observations": 396,
+        "above_grade": 0,
+        "highest_signed_mm": -3.234089007852492
+      },
+      "all_station_bottoms": {
+        "observations": 14256,
+        "above_grade": 0,
+        "highest_signed_mm": -3.1564130587391994
+      }
+    },
+    "A \u00b7 root3": {
+      "frame_span": [
+        254,
+        527
+      ],
+      "tip_top": {
+        "observations": 274,
+        "above_grade": 0,
+        "highest_signed_mm": -3.137022351701194
+      },
+      "tip_bottom": {
+        "observations": 274,
+        "above_grade": 0,
+        "highest_signed_mm": -3.1371248662839246
+      },
+      "all_station_bottoms": {
+        "observations": 9864,
+        "above_grade": 0,
+        "highest_signed_mm": -3.097768260135551
+      }
+    },
+    "Root toe \u2022 00": {
+      "frame_span": [
+        265,
+        527
+      ],
+      "tip_top": {
+        "observations": 263,
+        "above_grade": 0,
+        "highest_signed_mm": -40.92036932706833
+      },
+      "tip_bottom": {
+        "observations": 263,
+        "above_grade": 0,
+        "highest_signed_mm": -41.13484174013138
+      }
+    },
+    "Root toe \u2022 01": {
+      "frame_span": [
+        275,
+        527
+      ],
+      "tip_top": {
+        "observations": 253,
+        "above_grade": 0,
+        "highest_signed_mm": -40.97979515790939
+      },
+      "tip_bottom": {
+        "observations": 253,
+        "above_grade": 0,
+        "highest_signed_mm": -41.07769578695297
+      }
+    },
+    "Root toe \u2022 02": {
+      "frame_span": [
+        285,
+        527
+      ],
+      "tip_top": {
+        "observations": 243,
+        "above_grade": 0,
+        "highest_signed_mm": -40.94228893518448
+      },
+      "tip_bottom": {
+        "observations": 243,
+        "above_grade": 0,
+        "highest_signed_mm": -41.116438806056976
+      }
+    },
+    "Root toe \u2022 03": {
+      "frame_span": [
+        295,
+        527
+      ],
+      "tip_top": {
+        "observations": 233,
+        "above_grade": 0,
+        "highest_signed_mm": -40.947817265987396
+      },
+      "tip_bottom": {
+        "observations": 233,
+        "above_grade": 0,
+        "highest_signed_mm": -41.10097140073776
+      }
+    },
+    "Root toe \u2022 04": {
+      "frame_span": [
+        305,
+        527
+      ],
+      "tip_top": {
+        "observations": 223,
+        "above_grade": 0,
+        "highest_signed_mm": -40.925391018390656
+      },
+      "tip_bottom": {
+        "observations": 223,
+        "above_grade": 0,
+        "highest_signed_mm": -41.126616299152374
+      }
+    }
+  },
+  "scope": "Local studio soil level. Sampled all active whole-frame control poses to 527 for the old root meshes, including their retained basis at 527. A positive tip_bottom means a complete terminal ring was hanging above the floor. A negative tip_top means it was entirely below grade. Not a collision or subframe test.",
+  "whole_tips_above_grade": 0,
+  "terminal_rings_checked": 2805,
+  "sprays": [
+    {
+      "name": "Cutting root \u2022 00",
+      "parent": "A \u00b7 stem",
+      "frame_range": [
+        1,
+        527
+      ],
+      "socket_checks": 527,
+      "max_error_mm": 3.2573232218335465e-06,
+      "fork_checks": 1054,
+      "max_fork_error_mm": 8.433468752109135e-06,
+      "highest_signed_mm": -67.66104325652122,
+      "initial_length_mm": 42.306328517888595,
+      "last_length_mm": 246.3089131361232
+    },
+    {
+      "name": "Cutting root \u2022 01",
+      "parent": "A \u00b7 stem",
+      "frame_range": [
+        1,
+        527
+      ],
+      "socket_checks": 527,
+      "max_error_mm": 3.0357237615724623e-06,
+      "fork_checks": 1054,
+      "max_fork_error_mm": 6.588029596428086e-06,
+      "highest_signed_mm": -64.86847996711731,
+      "initial_length_mm": 78.12812152920269,
+      "last_length_mm": 301.2164900182981
+    },
+    {
+      "name": "Cutting root \u2022 02",
+      "parent": "A \u00b7 stem",
+      "frame_range": [
+        1,
+        527
+      ],
+      "socket_checks": 527,
+      "max_error_mm": 2.7039322223244723e-06,
+      "fork_checks": 1054,
+      "max_fork_error_mm": 6.681815338460812e-06,
+      "highest_signed_mm": -68.42011213302612,
+      "initial_length_mm": 77.28119856670716,
+      "last_length_mm": 251.95233329805683
+    },
+    {
+      "name": "Cutting root \u2022 03",
+      "parent": "A \u00b7 stem",
+      "frame_range": [
+        1,
+        527
+      ],
+      "socket_checks": 527,
+      "max_error_mm": 2.63477144658977e-06,
+      "fork_checks": 1054,
+      "max_fork_error_mm": 8.749234617652763e-06,
+      "highest_signed_mm": -65.8208392560482,
+      "initial_length_mm": 69.01562852648095,
+      "last_length_mm": 329.74884598034504
+    },
+    {
+      "name": "Side root \u2022 04",
+      "parent": "A \u00b7 root0",
+      "frame_range": [
+        129,
+        527
+      ],
+      "socket_checks": 399,
+      "max_error_mm": 1.935211271003666e-06,
+      "fork_checks": 798,
+      "max_fork_error_mm": 4.178165273213661e-06,
+      "highest_signed_mm": -8.71416713401206,
+      "initial_length_mm": 1.6227515686397,
+      "last_length_mm": 156.0303990970834
+    },
+    {
+      "name": "Side root \u2022 05",
+      "parent": "A \u00b7 root0",
+      "frame_range": [
+        179,
+        527
+      ],
+      "socket_checks": 349,
+      "max_error_mm": 1.5965186266896908e-06,
+      "fork_checks": 698,
+      "max_fork_error_mm": 5.506302999743562e-06,
+      "highest_signed_mm": -9.49917144595673,
+      "initial_length_mm": 1.307584658971961,
+      "last_length_mm": 133.74283906423523
+    },
+    {
+      "name": "Side root \u2022 06",
+      "parent": "A \u00b7 root0",
+      "frame_range": [
+        210,
+        527
+      ],
+      "socket_checks": 318,
+      "max_error_mm": 4.128504106281173e-06,
+      "fork_checks": 636,
+      "max_fork_error_mm": 6.836795220096149e-06,
+      "highest_signed_mm": -16.935387824956198,
+      "initial_length_mm": 1.3453802334562697,
+      "last_length_mm": 170.9163544639753
+    },
+    {
+      "name": "Side root \u2022 07",
+      "parent": "A \u00b7 root0",
+      "frame_range": [
+        231,
+        527
+      ],
+      "socket_checks": 297,
+      "max_error_mm": 3.626815467671974e-06,
+      "fork_checks": 594,
+      "max_fork_error_mm": 7.065741538310641e-06,
+      "highest_signed_mm": -26.553153734900192,
+      "initial_length_mm": 1.538570345257049,
+      "last_length_mm": 153.7216071022389
+    },
+    {
+      "name": "Side root \u2022 08",
+      "parent": "A \u00b7 root0",
+      "frame_range": [
+        256,
+        527
+      ],
+      "socket_checks": 272,
+      "max_error_mm": 6.880716632091846e-06,
+      "fork_checks": 544,
+      "max_fork_error_mm": 8.977277493839575e-06,
+      "highest_signed_mm": -46.51018140188346,
+      "initial_length_mm": 1.330027738445151,
+      "last_length_mm": 167.34690672283125
+    },
+    {
+      "name": "Side root \u2022 09",
+      "parent": "A \u00b7 root1",
+      "frame_range": [
+        201,
+        527
+      ],
+      "socket_checks": 327,
+      "max_error_mm": 1.7790879450472723e-06,
+      "fork_checks": 654,
+      "max_fork_error_mm": 5.17967545812531e-06,
+      "highest_signed_mm": -7.866063103127783,
+      "initial_length_mm": 1.6755367160168007,
+      "last_length_mm": 179.81671097296612
+    },
+    {
+      "name": "Side root \u2022 10",
+      "parent": "A \u00b7 root1",
+      "frame_range": [
+        229,
+        527
+      ],
+      "socket_checks": 299,
+      "max_error_mm": 1.8797454266987056e-06,
+      "fork_checks": 598,
+      "max_fork_error_mm": 5.545928274726096e-06,
+      "highest_signed_mm": -9.008657911058204,
+      "initial_length_mm": 1.7677191508215169,
+      "last_length_mm": 192.69220099018182
+    },
+    {
+      "name": "Side root \u2022 11",
+      "parent": "A \u00b7 root1",
+      "frame_range": [
+        249,
+        527
+      ],
+      "socket_checks": 279,
+      "max_error_mm": 4.159720072044734e-06,
+      "fork_checks": 558,
+      "max_fork_error_mm": 8.499033703383728e-06,
+      "highest_signed_mm": -16.331359343785998,
+      "initial_length_mm": 1.5526526687620859,
+      "last_length_mm": 183.73458605625981
+    },
+    {
+      "name": "Side root \u2022 12",
+      "parent": "A \u00b7 root1",
+      "frame_range": [
+        269,
+        527
+      ],
+      "socket_checks": 259,
+      "max_error_mm": 3.228234292828236e-06,
+      "fork_checks": 518,
+      "max_fork_error_mm": 7.668788930085272e-06,
+      "highest_signed_mm": -27.087269675137637,
+      "initial_length_mm": 1.4776709882635148,
+      "last_length_mm": 163.06462997345199
+    },
+    {
+      "name": "Side root \u2022 13",
+      "parent": "A \u00b7 root1",
+      "frame_range": [
+        300,
+        527
+      ],
+      "socket_checks": 228,
+      "max_error_mm": 3.901473369493238e-06,
+      "fork_checks": 456,
+      "max_fork_error_mm": 8.427491871290542e-06,
+      "highest_signed_mm": -45.8618827007804,
+      "initial_length_mm": 1.42915432649245,
+      "last_length_mm": 131.49003293509438
+    },
+    {
+      "name": "Side root \u2022 14",
+      "parent": "A \u00b7 root2",
+      "frame_range": [
+        272,
+        527
+      ],
+      "socket_checks": 256,
+      "max_error_mm": 1.6393920341303834e-06,
+      "fork_checks": 512,
+      "max_fork_error_mm": 3.7471115434849125e-06,
+      "highest_signed_mm": -8.776681732728324,
+      "initial_length_mm": 1.326453643476592,
+      "last_length_mm": 161.7704518136464
+    },
+    {
+      "name": "Side root \u2022 15",
+      "parent": "A \u00b7 root2",
+      "frame_range": [
+        295,
+        527
+      ],
+      "socket_checks": 233,
+      "max_error_mm": 2.1382283367165653e-06,
+      "fork_checks": 466,
+      "max_fork_error_mm": 6.348248102060215e-06,
+      "highest_signed_mm": -9.583065139014357,
+      "initial_length_mm": 1.2548041731333097,
+      "last_length_mm": 163.51445267379452
+    },
+    {
+      "name": "Side root \u2022 16",
+      "parent": "A \u00b7 root2",
+      "frame_range": [
+        321,
+        527
+      ],
+      "socket_checks": 207,
+      "max_error_mm": 3.382132894404996e-06,
+      "fork_checks": 414,
+      "max_fork_error_mm": 4.808125988309598e-06,
+      "highest_signed_mm": -17.116637847606885,
+      "initial_length_mm": 1.7527811549113985,
+      "last_length_mm": 191.56458501179546
+    },
+    {
+      "name": "Side root \u2022 17",
+      "parent": "A \u00b7 root2",
+      "frame_range": [
+        342,
+        527
+      ],
+      "socket_checks": 186,
+      "max_error_mm": 3.223962514143261e-06,
+      "fork_checks": 372,
+      "max_fork_error_mm": 7.044921731225724e-06,
+      "highest_signed_mm": -27.607053470542375,
+      "initial_length_mm": 1.5381598671262662,
+      "last_length_mm": 171.42187723036463
+    },
+    {
+      "name": "Side root \u2022 18",
+      "parent": "A \u00b7 root2",
+      "frame_range": [
+        360,
+        527
+      ],
+      "socket_checks": 168,
+      "max_error_mm": 5.432212479849842e-06,
+      "fork_checks": 336,
+      "max_fork_error_mm": 1.2369584545991097e-05,
+      "highest_signed_mm": -45.989884886835824,
+      "initial_length_mm": 1.4783807197842955,
+      "last_length_mm": 159.23815764467824
+    },
+    {
+      "name": "Side root \u2022 19",
+      "parent": "A \u00b7 root3",
+      "frame_range": [
+        358,
+        527
+      ],
+      "socket_checks": 170,
+      "max_error_mm": 9.77165473340174e-07,
+      "fork_checks": 340,
+      "max_fork_error_mm": 4.353424403435888e-06,
+      "highest_signed_mm": -7.378177697252773,
+      "initial_length_mm": 1.8076289410550215,
+      "last_length_mm": 207.01108309348572
+    },
+    {
+      "name": "Side root \u2022 20",
+      "parent": "A \u00b7 root3",
+      "frame_range": [
+        379,
+        527
+      ],
+      "socket_checks": 149,
+      "max_error_mm": 1.6132467758969145e-06,
+      "fork_checks": 298,
+      "max_fork_error_mm": 3.088156208651065e-06,
+      "highest_signed_mm": -8.98860921848893,
+      "initial_length_mm": 1.0945418866284262,
+      "last_length_mm": 131.25766779686222
+    },
+    {
+      "name": "Side root \u2022 21",
+      "parent": "A \u00b7 root3",
+      "frame_range": [
+        406,
+        562
+      ],
+      "socket_checks": 157,
+      "max_error_mm": 1.717957767384573e-06,
+      "fork_checks": 314,
+      "max_fork_error_mm": 5.326706134884363e-06,
+      "highest_signed_mm": -16.613026265986264,
+      "initial_length_mm": 1.7811175042480116,
+      "last_length_mm": 202.95595027935462
+    },
+    {
+      "name": "Side root \u2022 22",
+      "parent": "A \u00b7 root3",
+      "frame_range": [
+        430,
+        592
+      ],
+      "socket_checks": 163,
+      "max_error_mm": 3.0686726878350653e-06,
+      "fork_checks": 326,
+      "max_fork_error_mm": 5.1026349376477245e-06,
+      "highest_signed_mm": -27.20421552658081,
+      "initial_length_mm": 1.3010722849369194,
+      "last_length_mm": 148.74922448800837
+    },
+    {
+      "name": "Side root \u2022 23",
+      "parent": "A \u00b7 root3",
+      "frame_range": [
+        446,
+        589
+      ],
+      "socket_checks": 144,
+      "max_error_mm": 3.6248346547771524e-06,
+      "fork_checks": 288,
+      "max_fork_error_mm": 4.289743195520055e-06,
+      "highest_signed_mm": -46.580713242292404,
+      "initial_length_mm": 1.1829673130509875,
+      "last_length_mm": 144.08589589957236
+    }
+  ],
+  "all_sockets": 6968,
+  "all_forks": 13936,
+  "inherited_grain_owners": [
+    1498,
+    753,
+    673,
+    701,
+    645
+  ],
+  "heel": {
+    "first_and_last_ring_points": 4114,
+    "largest_seating_fraction": 0.8241160122869943,
+    "four_early_roots_base_checks": 748,
+    "largest_base_diff_mm": 4.434002521343592e-07,
+    "basal_face_max_z_mm": -21.782608702778816
+  },
+  "collar_probe": {
+    "scope": "The same welded vertices at 527 against: the separate growth surfaces at 526 (including a step of growth), and again at 527 using their hidden, retained mesh controls. The closest triangle supplies a location and an interpolated station date. Near a seam either adjoining piece can win. This is not rendered colour error or a full surface comparison.",
+    "526": {
+      "one_way_distance_mm": {
+        "count": 4270,
+        "median": 0.015624651496182196,
+        "P99": 0.10984756743710032,
+        "maximum": 0.14090260083321482
+      },
+      "nearest_station_date_difference_frames": {
+        "count": 4270,
+        "median": 0.0,
+        "P99": 121.0,
+        "maximum": 121.00000000000001
+      },
+      "nearest_tone_difference": {
+        "count": 4270,
+        "median": 1.0972236739736907e-06,
+        "P99": 0.004893346380053947,
+        "maximum": 0.11877744201316087
+      },
+      "nearest_pith_xyz_distance_mm": {
+        "count": 4270,
+        "median": 0.0018558093220861736,
+        "P99": 103.09153177797369,
+        "maximum": 152.53925565578524
+      }
+    },
+    "527": {
+      "one_way_distance_mm": {
+        "count": 4270,
+        "median": 0.0,
+        "P99": 0.015843453766137928,
+        "maximum": 0.04681508653447963
+      },
+      "nearest_station_date_difference_frames": {
+        "count": 4270,
+        "median": 0.0,
+        "P99": 6.484070523870241e-05,
+        "maximum": 121.00000000000001
+      },
+      "nearest_tone_difference": {
+        "count": 4270,
+        "median": 0.0,
+        "P99": 0.00037751839358901823,
+        "maximum": 0.11878804767329132
+      },
+      "nearest_pith_xyz_distance_mm": {
+        "count": 4270,
+        "median": 0.0,
+        "P99": 0.0647970547763116,
+        "maximum": 152.54849918947443
+      }
+    }
+  }
+}

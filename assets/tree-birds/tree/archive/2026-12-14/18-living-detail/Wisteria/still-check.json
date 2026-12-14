@@ -1,0 +1,281 @@
+{
+  "master_sha256": "8bf00ea1ffe5670188f96399fdd74b74bb59239ec400c44d176b834b82f5b346",
+  "baseline_sha256": "3c61d12b805d1f6c6096646a0cb4fa745332efeb2d51c8565eb1813a2e8388d8",
+  "stills": {
+    "Kasaneiro-Lifting.png": {
+      "camera": "60 · One flower | high spring",
+      "frame": 696,
+      "samples": 8,
+      "size": [
+        978,
+        874
+      ],
+      "sha256": "9c9da38abbd0e823cf9fc06ef7a3d84c24d5083760dbe4a19689264d314d1b8d",
+      "master": "3c61d12b805d1f6c6096646a0cb4fa745332efeb2d51c8565eb1813a2e8388d8"
+    },
+    "Kasaneiro-Tired.png": {
+      "camera": "61 · From the side",
+      "frame": 741,
+      "samples": 8,
+      "size": [
+        949,
+        857
+      ],
+      "sha256": "824f4f8ed1cc8676e101cfbc1130681ca15ddd74b14095522e1bf916106f5af2",
+      "master": "3c61d12b805d1f6c6096646a0cb4fa745332efeb2d51c8565eb1813a2e8388d8"
+    },
+    "Kasaneiro-Release.png": {
+      "camera": "41 · Casting a standard | F752",
+      "frame": 752,
+      "samples": 8,
+      "size": [
+        824,
+        1155
+      ],
+      "sha256": "257f0095a67d75aa1492971d4c3bba7b6b85f83a0f716da71c72a1b272c132f4",
+      "master": "3c61d12b805d1f6c6096646a0cb4fa745332efeb2d51c8565eb1813a2e8388d8"
+    },
+    "Kasaneiro-Falling.png": {
+      "camera": "41 · Casting a standard | F752",
+      "frame": 755,
+      "samples": 8,
+      "size": [
+        824,
+        1155
+      ],
+      "sha256": "a219e091e26d20094696be34f9aa7715a2fdbc8c8174d02201617a6f46cd7e0c",
+      "master": "3c61d12b805d1f6c6096646a0cb4fa745332efeb2d51c8565eb1813a2e8388d8"
+    },
+    "Aoba-Cutting.png": {
+      "camera": "34 · Paired pinnae | F4",
+      "frame": 4,
+      "samples": 8,
+      "size": [
+        1061,
+        796
+      ],
+      "sha256": "7fdb4d27b3fdec0979a5aaeaf7305e7d73e3122e8df39c408cd941bb7c70aa13",
+      "master": "8bf00ea1ffe5670188f96399fdd74b74bb59239ec400c44d176b834b82f5b346"
+    },
+    "Aoba-Slender.png": {
+      "camera": "43 · The bole thickens",
+      "frame": 93,
+      "samples": 6,
+      "size": [
+        663,
+        883
+      ],
+      "sha256": "668dbb053e0dab6bb5963e93b33817591e9c3149b3d289ddd36aa9626f9555e0",
+      "master": "8bf00ea1ffe5670188f96399fdd74b74bb59239ec400c44d176b834b82f5b346"
+    },
+    "Aoba-First-Winter.png": {
+      "camera": "36 · Winter axil | F151",
+      "frame": 151,
+      "samples": 8,
+      "size": [
+        834,
+        783
+      ],
+      "sha256": "534ccfe000d27c93e3df658e59e78d0f85c28a4fb869da115992cde3328b8bbe",
+      "master": "8bf00ea1ffe5670188f96399fdd74b74bb59239ec400c44d176b834b82f5b346"
+    },
+    "Aoba-First-Return.png": {
+      "camera": "37 · Returning green | F186",
+      "frame": 186,
+      "samples": 8,
+      "size": [
+        948,
+        935
+      ],
+      "sha256": "7be3a39bca8fdb0a90af3aed49321b91fecb4a6517e65fb71e5886e0222ceb9a",
+      "master": "8bf00ea1ffe5670188f96399fdd74b74bb59239ec400c44d176b834b82f5b346"
+    },
+    "Aoba-Older.png": {
+      "camera": "43 · The bole thickens",
+      "frame": 527,
+      "samples": 6,
+      "size": [
+        663,
+        883
+      ],
+      "sha256": "5d72d883988d5c774ca3246e33909ec46cc3606c71e0f010f90affadd2508dda",
+      "master": "8bf00ea1ffe5670188f96399fdd74b74bb59239ec400c44d176b834b82f5b346"
+    },
+    "Aoba-Gold.png": {
+      "camera": "55 · One shoot in daylight",
+      "frame": 570,
+      "samples": 6,
+      "size": [
+        772,
+        565
+      ],
+      "sha256": "1aa410e6fe13c64856295468974712011ee8fd53afb89d025a94b6dac674c5e5",
+      "master": "8bf00ea1ffe5670188f96399fdd74b74bb59239ec400c44d176b834b82f5b346"
+    },
+    "Aoba-Bare.png": {
+      "camera": "55 · One shoot in daylight",
+      "frame": 624,
+      "samples": 6,
+      "size": [
+        772,
+        565
+      ],
+      "sha256": "37273a268922446a44810a2fbf9f4fde793128b72073e63f1cae5f9c5559798c",
+      "master": "8bf00ea1ffe5670188f96399fdd74b74bb59239ec400c44d176b834b82f5b346"
+    },
+    "Aoba-Opening.png": {
+      "camera": "64 · From a closed bud",
+      "frame": 686,
+      "samples": 8,
+      "size": [
+        925,
+        826
+      ],
+      "sha256": "ebb639fef5e5e07616d4bfb2dd0b181557c479ec514558a1e59cd5a929307064",
+      "master": "8bf00ea1ffe5670188f96399fdd74b74bb59239ec400c44d176b834b82f5b346"
+    },
+    "Aoba-Lifting.png": {
+      "camera": "60 · One flower | high spring",
+      "frame": 696,
+      "samples": 8,
+      "size": [
+        978,
+        874
+      ],
+      "sha256": "3a266400a89ec2905fe90185f97e78d3c6a916dcf2b73c4187b1ee728d956b43",
+      "master": "8bf00ea1ffe5670188f96399fdd74b74bb59239ec400c44d176b834b82f5b346"
+    },
+    "Aoba-Tired.png": {
+      "camera": "61 · From the side",
+      "frame": 741,
+      "samples": 8,
+      "size": [
+        949,
+        857
+      ],
+      "sha256": "330684de2736f198140738205f5d2078753cd9c574e08cd6d57e565f7c878285",
+      "master": "8bf00ea1ffe5670188f96399fdd74b74bb59239ec400c44d176b834b82f5b346"
+    },
+    "Aoba-Release.png": {
+      "camera": "41 · Casting a standard | F752",
+      "frame": 752,
+      "samples": 8,
+      "size": [
+        824,
+        1155
+      ],
+      "sha256": "defc7ee1f24b8e117e80a999e0cf8bc3866685898d9666c5b8ebe71560a676d3",
+      "master": "8bf00ea1ffe5670188f96399fdd74b74bb59239ec400c44d176b834b82f5b346"
+    },
+    "Aoba-Falling.png": {
+      "camera": "41 · Casting a standard | F752",
+      "frame": 755,
+      "samples": 8,
+      "size": [
+        824,
+        1155
+      ],
+      "sha256": "7d6686e4b242cb15387d751edf7bfc4fde4eabb75e5fc6d8f9ea1744a9a1e408",
+      "master": "8bf00ea1ffe5670188f96399fdd74b74bb59239ec400c44d176b834b82f5b346"
+    },
+    "Aoba-Pinna.png": {
+      "camera": "66 · Into the foliage",
+      "frame": 755,
+      "samples": 8,
+      "size": [
+        985,
+        830
+      ],
+      "sha256": "644ac514965dc9ab31c4e7ba7bda6ec99d8e67cbb4a758299b4e8ab3ce04eb1b",
+      "master": "8bf00ea1ffe5670188f96399fdd74b74bb59239ec400c44d176b834b82f5b346"
+    },
+    "Aoba-Taper.png": {
+      "camera": "69 · Taper in a breeze",
+      "frame": 755,
+      "samples": 8,
+      "size": [
+        985,
+        830
+      ],
+      "sha256": "1e53b5ca1cea809e376db3e364111f9f9bcdc2ea59b6693cde81dc2d7a0556e4",
+      "master": "8bf00ea1ffe5670188f96399fdd74b74bb59239ec400c44d176b834b82f5b346"
+    },
+    "Aoba-Freed.png": {
+      "camera": "67 · The spent flower",
+      "frame": 754,
+      "samples": 8,
+      "size": [
+        896,
+        755
+      ],
+      "sha256": "6c0eaff37fbc32350ab7df642ecad0c7b6125ab2c9cb6529eabe44c281a3bf61",
+      "master": "8bf00ea1ffe5670188f96399fdd74b74bb59239ec400c44d176b834b82f5b346"
+    },
+    "Aoba-Carried.png": {
+      "camera": "67 · The spent flower",
+      "frame": 765,
+      "samples": 8,
+      "size": [
+        896,
+        755
+      ],
+      "sha256": "880c9b7aece78833b94989ccf14f12b6f13fc89e5fef30c6368401df25eef504",
+      "master": "8bf00ea1ffe5670188f96399fdd74b74bb59239ec400c44d176b834b82f5b346"
+    },
+    "Aoba-Descent.png": {
+      "camera": "67 · The spent flower",
+      "frame": 780,
+      "samples": 8,
+      "size": [
+        896,
+        755
+      ],
+      "sha256": "605b45acd6a4490404a69ef612193049927e6996a962e7db9fc717f32edefb87",
+      "master": "8bf00ea1ffe5670188f96399fdd74b74bb59239ec400c44d176b834b82f5b346"
+    },
+    "Aoba-Rest.png": {
+      "camera": "68 · Touchdown",
+      "frame": 785,
+      "samples": 8,
+      "size": [
+        985,
+        830
+      ],
+      "sha256": "d1a5a760f26cebd3c18d7139dfb172b78533501fb11345694fd827afd9af7fb6",
+      "master": "8bf00ea1ffe5670188f96399fdd74b74bb59239ec400c44d176b834b82f5b346"
+    },
+    "Aoba-Second-Spring.png": {
+      "camera": "64 · From a closed bud",
+      "frame": 1064,
+      "samples": 8,
+      "size": [
+        936,
+        836
+      ],
+      "sha256": "a03a25c52f54b4597581ace06ed61f6fc667c3f201123e4f958300ce5aea3920",
+      "master": "8bf00ea1ffe5670188f96399fdd74b74bb59239ec400c44d176b834b82f5b346"
+    },
+    "Aoba-Adult.png": {
+      "camera": "20 · Wisteria | full specimen",
+      "frame": 726,
+      "samples": 8,
+      "size": [
+        721,
+        1284
+      ],
+      "sha256": "b1e2562c9ac121caafcdf21daef351e788eaa704694e9c143fbc43e153fad3d9",
+      "master": "8bf00ea1ffe5670188f96399fdd74b74bb59239ec400c44d176b834b82f5b346"
+    },
+    "Aoba-Profile.png": {
+      "camera": "21 · Wisteria | Anuxeve profile",
+      "frame": 726,
+      "samples": 8,
+      "size": [
+        752,
+        1483
+      ],
+      "sha256": "857244c8f507283b29846eedede89d14320411a5944e82b0a07e6373ef7d6422",
+      "master": "8bf00ea1ffe5670188f96399fdd74b74bb59239ec400c44d176b834b82f5b346"
+    }
+  }
+}

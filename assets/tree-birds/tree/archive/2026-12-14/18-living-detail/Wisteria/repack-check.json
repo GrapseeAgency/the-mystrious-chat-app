@@ -1,0 +1,10 @@
+{
+  "master_sha256": "8bf00ea1ffe5670188f96399fdd74b74bb59239ec400c44d176b834b82f5b346",
+  "compressed_bytes": 104651125,
+  "decoded_sha256": "3a959d3fdc3bf96af88d6ab79e56d764c5db0f4d35f874a95f63d0de5740580e",
+  "before": "5df9e89c2acc23d5837f9365f90a097f483c2c889b77fe7e6fcd7fdb8d7e495d",
+  "repack_level": 19,
+  "window_log": 25,
+  "blocks_per_group": 16,
+  "source_sha256": "3c61d12b805d1f6c6096646a0cb4fa745332efeb2d51c8565eb1813a2e8388d8"
+}

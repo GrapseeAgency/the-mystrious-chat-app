@@ -1,0 +1,7744 @@
+{
+ "master_sha256": "3c61d12b805d1f6c6096646a0cb4fa745332efeb2d51c8565eb1813a2e8388d8",
+ "examined": 1728,
+ "not_confirmed": 1485,
+ "scope": "Render-level subdivision in a disposable evaluation of the same editable file. Visible attached and falling controls from the eight camera sprays, at the listed frames. Checks for the stalk surface entering the calyx body (not the teeth or petals). Any stalk without a strict triangle intersection lists an upper bound on the nearest surface distance in world mm, sampled at evaluated vertices in both directions. Zero is also used for contacts within 0.5 nm. Poses after a release can differ between the two versions. Not a test of every frame, inter-flower collisions or exact renderer tessellation.",
+ "samples": [
+  {
+   "frame": 684,
+   "examined": 304,
+   "air_control": 0,
+   "referenced_names": [
+    "A · arm2.side0.shoot0__n5__raceme__9__fl0",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl1",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl10",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl11",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl12",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl13",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl14",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl15",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl2",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl3",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl4",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl5",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl6",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl7",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl8",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl9",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl0",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl1",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl10",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl11",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl12",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl13",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl14",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl2",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl3",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl4",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl5",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl6",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl7",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl8",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl9",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl0",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl1",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl10",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl11",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl12",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl13",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl14",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl15",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl16",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl2",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl3",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl4",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl5",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl6",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl7",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl8",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl9",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl0",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl1",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl10",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl11",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl12",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl13",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl14",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl15",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl16",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl17",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl18",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl19",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl2",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl20",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl21",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl3",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl4",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl5",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl6",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl7",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl8",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl9",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl0",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl1",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl10",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl11",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl12",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl13",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl14",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl15",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl16",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl17",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl18",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl19",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl2",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl20",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl21",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl3",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl4",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl5",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl6",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl7",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl8",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl9",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl0",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl1",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl10",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl11",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl12",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl13",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl14",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl15",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl16",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl17",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl18",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl19",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl2",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl3",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl4",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl5",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl6",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl7",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl8",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl9",
+    "A · arm5.side2__n4__raceme__9__fl0",
+    "A · arm5.side2__n4__raceme__9__fl1",
+    "A · arm5.side2__n4__raceme__9__fl10",
+    "A · arm5.side2__n4__raceme__9__fl11",
+    "A · arm5.side2__n4__raceme__9__fl12",
+    "A · arm5.side2__n4__raceme__9__fl13",
+    "A · arm5.side2__n4__raceme__9__fl14",
+    "A · arm5.side2__n4__raceme__9__fl15",
+    "A · arm5.side2__n4__raceme__9__fl16",
+    "A · arm5.side2__n4__raceme__9__fl17",
+    "A · arm5.side2__n4__raceme__9__fl18",
+    "A · arm5.side2__n4__raceme__9__fl19",
+    "A · arm5.side2__n4__raceme__9__fl2",
+    "A · arm5.side2__n4__raceme__9__fl20",
+    "A · arm5.side2__n4__raceme__9__fl3",
+    "A · arm5.side2__n4__raceme__9__fl4",
+    "A · arm5.side2__n4__raceme__9__fl5",
+    "A · arm5.side2__n4__raceme__9__fl6",
+    "A · arm5.side2__n4__raceme__9__fl7",
+    "A · arm5.side2__n4__raceme__9__fl8",
+    "A · arm5.side2__n4__raceme__9__fl9",
+    "A · arm5.side2__n5__raceme__9__fl0",
+    "A · arm5.side2__n5__raceme__9__fl1",
+    "A · arm5.side2__n5__raceme__9__fl10",
+    "A · arm5.side2__n5__raceme__9__fl11",
+    "A · arm5.side2__n5__raceme__9__fl12",
+    "A · arm5.side2__n5__raceme__9__fl13",
+    "A · arm5.side2__n5__raceme__9__fl14",
+    "A · arm5.side2__n5__raceme__9__fl15",
+    "A · arm5.side2__n5__raceme__9__fl16",
+    "A · arm5.side2__n5__raceme__9__fl17",
+    "A · arm5.side2__n5__raceme__9__fl18",
+    "A · arm5.side2__n5__raceme__9__fl2",
+    "A · arm5.side2__n5__raceme__9__fl3",
+    "A · arm5.side2__n5__raceme__9__fl4",
+    "A · arm5.side2__n5__raceme__9__fl5",
+    "A · arm5.side2__n5__raceme__9__fl6",
+    "A · arm5.side2__n5__raceme__9__fl7",
+    "A · arm5.side2__n5__raceme__9__fl8",
+    "A · arm5.side2__n5__raceme__9__fl9",
+    "K • 000.00",
+    "K • 000.01",
+    "K • 000.02",
+    "K • 000.03",
+    "K • 000.04",
+    "K • 000.05",
+    "K • 000.06",
+    "K • 000.07",
+    "K • 000.08",
+    "K • 000.09",
+    "K • 000.10",
+    "K • 000.11",
+    "K • 000.12",
+    "K • 000.13",
+    "K • 000.14",
+    "K • 000.15",
+    "K • 000.16",
+    "K • 000.17",
+    "K • 000.18",
+    "K • 001.00",
+    "K • 001.01",
+    "K • 001.02",
+    "K • 001.03",
+    "K • 001.04",
+    "K • 001.05",
+    "K • 001.06",
+    "K • 001.07",
+    "K • 001.08",
+    "K • 001.09",
+    "K • 001.10",
+    "K • 001.11",
+    "K • 001.12",
+    "K • 001.13",
+    "K • 001.14",
+    "K • 001.15",
+    "K • 001.16",
+    "K • 001.17",
+    "K • 001.18",
+    "K • 001.19",
+    "K • 001.20",
+    "K • 002.00",
+    "K • 002.01",
+    "K • 002.02",
+    "K • 002.03",
+    "K • 002.04",
+    "K • 002.05",
+    "K • 002.06",
+    "K • 002.07",
+    "K • 002.08",
+    "K • 002.09",
+    "K • 002.10",
+    "K • 002.11",
+    "K • 002.12",
+    "K • 002.13",
+    "K • 002.14",
+    "K • 003.00",
+    "K • 003.01",
+    "K • 003.02",
+    "K • 003.03",
+    "K • 003.04",
+    "K • 003.05",
+    "K • 003.06",
+    "K • 003.07",
+    "K • 003.08",
+    "K • 003.09",
+    "K • 003.10",
+    "K • 003.11",
+    "K • 003.12",
+    "K • 003.13",
+    "K • 003.14",
+    "K • 003.15",
+    "K • 003.16",
+    "K • 003.17",
+    "K • 003.18",
+    "K • 003.19",
+    "K • 003.20",
+    "K • 003.21",
+    "K • 004.00",
+    "K • 004.01",
+    "K • 004.02",
+    "K • 004.03",
+    "K • 004.04",
+    "K • 004.05",
+    "K • 004.06",
+    "K • 004.07",
+    "K • 004.08",
+    "K • 004.09",
+    "K • 004.10",
+    "K • 004.11",
+    "K • 004.12",
+    "K • 004.13",
+    "K • 004.14",
+    "K • 004.15",
+    "K • 005.00",
+    "K • 005.01",
+    "K • 005.02",
+    "K • 005.03",
+    "K • 005.04",
+    "K • 005.05",
+    "K • 005.06",
+    "K • 005.07",
+    "K • 005.08",
+    "K • 005.09",
+    "K • 005.10",
+    "K • 005.11",
+    "K • 005.12",
+    "K • 005.13",
+    "K • 005.14",
+    "K • 005.15",
+    "K • 005.16",
+    "K • 005.17",
+    "K • 005.18",
+    "K • 005.19",
+    "K • 006.00",
+    "K • 006.01",
+    "K • 006.02",
+    "K • 006.03",
+    "K • 006.04",
+    "K • 006.05",
+    "K • 006.06",
+    "K • 006.07",
+    "K • 006.08",
+    "K • 006.09",
+    "K • 006.10",
+    "K • 006.11",
+    "K • 006.12",
+    "K • 006.13",
+    "K • 006.14",
+    "K • 006.15",
+    "K • 006.16",
+    "K • 007.00",
+    "K • 007.01",
+    "K • 007.02",
+    "K • 007.03",
+    "K • 007.04",
+    "K • 007.05",
+    "K • 007.06",
+    "K • 007.07",
+    "K • 007.08",
+    "K • 007.09",
+    "K • 007.10",
+    "K • 007.11",
+    "K • 007.12",
+    "K • 007.13",
+    "K • 007.14",
+    "K • 007.15",
+    "K • 007.16",
+    "K • 007.17",
+    "K • 007.18",
+    "K • 007.19",
+    "K • 007.20",
+    "K • 007.21"
+   ],
+   "no_proper_cut": [
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl0",
+     1.293921
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl1",
+     1.187232
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl10",
+     0.001498
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl2",
+     0.876233
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl3",
+     0.699879
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl4",
+     0.537916
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl5",
+     0.23914
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl6",
+     0.170471
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl7",
+     0.153112
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl8",
+     0.111299
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl9",
+     0.050827
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl0",
+     0.758423
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl1",
+     0.85603
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl2",
+     0.418051
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl3",
+     0.260037
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl4",
+     0.149383
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl5",
+     0.025218
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl6",
+     0.011603
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl0",
+     0.439249
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl1",
+     0.322191
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl2",
+     0.266339
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl3",
+     0.19812
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl4",
+     0.205
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl5",
+     0.026533
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl0",
+     0.620581
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl1",
+     0.63661
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl2",
+     0.663205
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl3",
+     0.537257
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl4",
+     0.515247
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl5",
+     0.555222
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl6",
+     0.379
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl7",
+     0.33829
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl0",
+     0.765582
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl1",
+     0.656707
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl2",
+     0.507902
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl3",
+     0.259468
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl4",
+     0.221135
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl5",
+     0.092217
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl6",
+     0.029273
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl7",
+     0.048823
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl8",
+     0.026233
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl0",
+     0.731081
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl1",
+     0.943406
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl11",
+     0.001051
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl2",
+     0.694821
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl3",
+     0.442509
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl4",
+     0.297157
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl5",
+     0.140794
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl6",
+     0.014087
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl7",
+     0.05322
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl8",
+     0.050644
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl9",
+     0.053284
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl0",
+     0.406781
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl1",
+     0.404561
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl2",
+     0.365667
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl3",
+     0.245752
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl4",
+     0.074249
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl5",
+     0.081759
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl8",
+     0.000555
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl0",
+     0.585682
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl1",
+     0.507436
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl2",
+     0.529359
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl3",
+     0.464045
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl4",
+     0.264557
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl5",
+     0.209172
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl6",
+     0.046798
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl9",
+     0.000587
+    ],
+    [
+     "K • 000.00",
+     0.807717
+    ],
+    [
+     "K • 000.01",
+     0.506869
+    ],
+    [
+     "K • 000.02",
+     0.636148
+    ],
+    [
+     "K • 000.03",
+     0.4362
+    ],
+    [
+     "K • 000.04",
+     0.26399
+    ],
+    [
+     "K • 000.05",
+     0.245464
+    ],
+    [
+     "K • 000.06",
+     0.120091
+    ],
+    [
+     "K • 000.07",
+     0.059597
+    ],
+    [
+     "K • 000.08",
+     0.014069
+    ],
+    [
+     "K • 000.09",
+     0.061576
+    ],
+    [
+     "K • 000.10",
+     0.010531
+    ],
+    [
+     "K • 000.11",
+     0.035493
+    ],
+    [
+     "K • 000.13",
+     0.026753
+    ],
+    [
+     "K • 000.14",
+     0.025402
+    ],
+    [
+     "K • 000.15",
+     0.041613
+    ],
+    [
+     "K • 000.16",
+     0.076049
+    ],
+    [
+     "K • 001.00",
+     0.668005
+    ],
+    [
+     "K • 001.01",
+     0.562278
+    ],
+    [
+     "K • 001.02",
+     0.509568
+    ],
+    [
+     "K • 001.03",
+     0.120967
+    ],
+    [
+     "K • 001.04",
+     0.149148
+    ],
+    [
+     "K • 001.05",
+     0.132781
+    ],
+    [
+     "K • 001.06",
+     0.103384
+    ],
+    [
+     "K • 001.07",
+     0.089306
+    ],
+    [
+     "K • 001.08",
+     0.007101
+    ],
+    [
+     "K • 001.11",
+     0.037294
+    ],
+    [
+     "K • 001.12",
+     0.034145
+    ],
+    [
+     "K • 001.16",
+     0.00107
+    ],
+    [
+     "K • 001.17",
+     0.012444
+    ],
+    [
+     "K • 001.20",
+     0.0142
+    ],
+    [
+     "K • 002.00",
+     1.179306
+    ],
+    [
+     "K • 002.01",
+     0.401382
+    ],
+    [
+     "K • 002.02",
+     0.905864
+    ],
+    [
+     "K • 002.03",
+     0.309557
+    ],
+    [
+     "K • 002.04",
+     0.219063
+    ],
+    [
+     "K • 002.05",
+     0.139515
+    ],
+    [
+     "K • 002.06",
+     0.132742
+    ],
+    [
+     "K • 002.07",
+     0.085042
+    ],
+    [
+     "K • 002.08",
+     0.153876
+    ],
+    [
+     "K • 002.09",
+     0.082738
+    ],
+    [
+     "K • 002.10",
+     0.196864
+    ],
+    [
+     "K • 002.11",
+     0.154907
+    ],
+    [
+     "K • 002.12",
+     0.074657
+    ],
+    [
+     "K • 002.13",
+     0.166703
+    ],
+    [
+     "K • 002.14",
+     0.056919
+    ],
+    [
+     "K • 003.00",
+     0.839679
+    ],
+    [
+     "K • 003.01",
+     0.528604
+    ],
+    [
+     "K • 003.02",
+     0.693433
+    ],
+    [
+     "K • 003.03",
+     0.665699
+    ],
+    [
+     "K • 003.04",
+     0.471477
+    ],
+    [
+     "K • 003.05",
+     0.678085
+    ],
+    [
+     "K • 003.06",
+     0.492669
+    ],
+    [
+     "K • 003.07",
+     0.303498
+    ],
+    [
+     "K • 003.08",
+     0.1299
+    ],
+    [
+     "K • 003.09",
+     0.078914
+    ],
+    [
+     "K • 003.10",
+     0.025184
+    ],
+    [
+     "K • 003.11",
+     0.000449
+    ],
+    [
+     "K • 003.12",
+     0.030911
+    ],
+    [
+     "K • 003.13",
+     0.061201
+    ],
+    [
+     "K • 003.15",
+     0.045797
+    ],
+    [
+     "K • 003.17",
+     0.015308
+    ],
+    [
+     "K • 003.18",
+     0.02208
+    ],
+    [
+     "K • 003.19",
+     0.017687
+    ],
+    [
+     "K • 003.21",
+     0.040279
+    ],
+    [
+     "K • 004.00",
+     1.260659
+    ],
+    [
+     "K • 004.01",
+     1.061218
+    ],
+    [
+     "K • 004.02",
+     1.134978
+    ],
+    [
+     "K • 004.03",
+     0.69906
+    ],
+    [
+     "K • 004.04",
+     0.589999
+    ],
+    [
+     "K • 004.05",
+     0.329437
+    ],
+    [
+     "K • 004.06",
+     0.173678
+    ],
+    [
+     "K • 004.07",
+     0.254728
+    ],
+    [
+     "K • 004.08",
+     0.231307
+    ],
+    [
+     "K • 004.09",
+     0.175345
+    ],
+    [
+     "K • 004.10",
+     0.147703
+    ],
+    [
+     "K • 004.11",
+     0.107703
+    ],
+    [
+     "K • 004.12",
+     0.147626
+    ],
+    [
+     "K • 004.13",
+     0.111791
+    ],
+    [
+     "K • 004.14",
+     0.196582
+    ],
+    [
+     "K • 004.15",
+     0.074774
+    ],
+    [
+     "K • 005.00",
+     1.103445
+    ],
+    [
+     "K • 005.01",
+     0.883228
+    ],
+    [
+     "K • 005.02",
+     0.61961
+    ],
+    [
+     "K • 005.03",
+     0.580724
+    ],
+    [
+     "K • 005.04",
+     0.30621
+    ],
+    [
+     "K • 005.05",
+     0.159027
+    ],
+    [
+     "K • 005.06",
+     0.127339
+    ],
+    [
+     "K • 005.07",
+     0.164156
+    ],
+    [
+     "K • 005.08",
+     0.084869
+    ],
+    [
+     "K • 005.09",
+     0.091064
+    ],
+    [
+     "K • 005.10",
+     0.073022
+    ],
+    [
+     "K • 005.11",
+     0.109065
+    ],
+    [
+     "K • 005.12",
+     0.058414
+    ],
+    [
+     "K • 005.13",
+     0.060779
+    ],
+    [
+     "K • 005.14",
+     0.036253
+    ],
+    [
+     "K • 005.15",
+     0.127011
+    ],
+    [
+     "K • 005.16",
+     0.064789
+    ],
+    [
+     "K • 005.17",
+     0.078547
+    ],
+    [
+     "K • 005.18",
+     0.020626
+    ],
+    [
+     "K • 005.19",
+     0.034108
+    ],
+    [
+     "K • 006.00",
+     0.421154
+    ],
+    [
+     "K • 006.01",
+     0.523656
+    ],
+    [
+     "K • 006.02",
+     0.550407
+    ],
+    [
+     "K • 006.03",
+     0.257046
+    ],
+    [
+     "K • 006.04",
+     0.202906
+    ],
+    [
+     "K • 006.05",
+     0.070619
+    ],
+    [
+     "K • 006.09",
+     0.0114
+    ],
+    [
+     "K • 007.00",
+     0.944534
+    ],
+    [
+     "K • 007.01",
+     0.532663
+    ],
+    [
+     "K • 007.02",
+     0.519893
+    ],
+    [
+     "K • 007.03",
+     0.311017
+    ],
+    [
+     "K • 007.04",
+     0.189306
+    ],
+    [
+     "K • 007.05",
+     0.319839
+    ],
+    [
+     "K • 007.06",
+     0.095219
+    ],
+    [
+     "K • 007.07",
+     0.072281
+    ],
+    [
+     "K • 007.08",
+     0.071341
+    ],
+    [
+     "K • 007.09",
+     0.096032
+    ],
+    [
+     "K • 007.10",
+     0.018771
+    ],
+    [
+     "K • 007.11",
+     0.005669
+    ],
+    [
+     "K • 007.12",
+     0.069465
+    ],
+    [
+     "K • 007.13",
+     0.057501
+    ],
+    [
+     "K • 007.14",
+     0.028775
+    ],
+    [
+     "K • 007.15",
+     0.069317
+    ],
+    [
+     "K • 007.16",
+     0.050132
+    ],
+    [
+     "K • 007.17",
+     0.047268
+    ],
+    [
+     "K • 007.18",
+     0.043126
+    ],
+    [
+     "K • 007.19",
+     0.018928
+    ],
+    [
+     "K • 007.21",
+     0.023467
+    ]
+   ]
+  },
+  {
+   "frame": 705,
+   "examined": 304,
+   "air_control": 0,
+   "referenced_names": [
+    "A · arm2.side0.shoot0__n5__raceme__9__fl0",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl1",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl10",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl11",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl12",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl13",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl14",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl15",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl2",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl3",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl4",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl5",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl6",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl7",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl8",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl9",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl0",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl1",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl10",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl11",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl12",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl13",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl14",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl2",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl3",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl4",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl5",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl6",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl7",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl8",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl9",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl0",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl1",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl10",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl11",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl12",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl13",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl14",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl15",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl16",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl2",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl3",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl4",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl5",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl6",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl7",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl8",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl9",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl0",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl1",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl10",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl11",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl12",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl13",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl14",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl15",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl16",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl17",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl18",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl19",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl2",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl20",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl21",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl3",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl4",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl5",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl6",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl7",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl8",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl9",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl0",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl1",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl10",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl11",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl12",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl13",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl14",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl15",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl16",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl17",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl18",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl19",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl2",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl20",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl21",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl3",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl4",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl5",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl6",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl7",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl8",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl9",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl0",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl1",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl10",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl11",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl12",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl13",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl14",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl15",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl16",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl17",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl18",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl19",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl2",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl3",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl4",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl5",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl6",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl7",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl8",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl9",
+    "A · arm5.side2__n4__raceme__9__fl0",
+    "A · arm5.side2__n4__raceme__9__fl1",
+    "A · arm5.side2__n4__raceme__9__fl10",
+    "A · arm5.side2__n4__raceme__9__fl11",
+    "A · arm5.side2__n4__raceme__9__fl12",
+    "A · arm5.side2__n4__raceme__9__fl13",
+    "A · arm5.side2__n4__raceme__9__fl14",
+    "A · arm5.side2__n4__raceme__9__fl15",
+    "A · arm5.side2__n4__raceme__9__fl16",
+    "A · arm5.side2__n4__raceme__9__fl17",
+    "A · arm5.side2__n4__raceme__9__fl18",
+    "A · arm5.side2__n4__raceme__9__fl19",
+    "A · arm5.side2__n4__raceme__9__fl2",
+    "A · arm5.side2__n4__raceme__9__fl20",
+    "A · arm5.side2__n4__raceme__9__fl3",
+    "A · arm5.side2__n4__raceme__9__fl4",
+    "A · arm5.side2__n4__raceme__9__fl5",
+    "A · arm5.side2__n4__raceme__9__fl6",
+    "A · arm5.side2__n4__raceme__9__fl7",
+    "A · arm5.side2__n4__raceme__9__fl8",
+    "A · arm5.side2__n4__raceme__9__fl9",
+    "A · arm5.side2__n5__raceme__9__fl0",
+    "A · arm5.side2__n5__raceme__9__fl1",
+    "A · arm5.side2__n5__raceme__9__fl10",
+    "A · arm5.side2__n5__raceme__9__fl11",
+    "A · arm5.side2__n5__raceme__9__fl12",
+    "A · arm5.side2__n5__raceme__9__fl13",
+    "A · arm5.side2__n5__raceme__9__fl14",
+    "A · arm5.side2__n5__raceme__9__fl15",
+    "A · arm5.side2__n5__raceme__9__fl16",
+    "A · arm5.side2__n5__raceme__9__fl17",
+    "A · arm5.side2__n5__raceme__9__fl18",
+    "A · arm5.side2__n5__raceme__9__fl2",
+    "A · arm5.side2__n5__raceme__9__fl3",
+    "A · arm5.side2__n5__raceme__9__fl4",
+    "A · arm5.side2__n5__raceme__9__fl5",
+    "A · arm5.side2__n5__raceme__9__fl6",
+    "A · arm5.side2__n5__raceme__9__fl7",
+    "A · arm5.side2__n5__raceme__9__fl8",
+    "A · arm5.side2__n5__raceme__9__fl9",
+    "K • 000.00",
+    "K • 000.01",
+    "K • 000.02",
+    "K • 000.03",
+    "K • 000.04",
+    "K • 000.05",
+    "K • 000.06",
+    "K • 000.07",
+    "K • 000.08",
+    "K • 000.09",
+    "K • 000.10",
+    "K • 000.11",
+    "K • 000.12",
+    "K • 000.13",
+    "K • 000.14",
+    "K • 000.15",
+    "K • 000.16",
+    "K • 000.17",
+    "K • 000.18",
+    "K • 001.00",
+    "K • 001.01",
+    "K • 001.02",
+    "K • 001.03",
+    "K • 001.04",
+    "K • 001.05",
+    "K • 001.06",
+    "K • 001.07",
+    "K • 001.08",
+    "K • 001.09",
+    "K • 001.10",
+    "K • 001.11",
+    "K • 001.12",
+    "K • 001.13",
+    "K • 001.14",
+    "K • 001.15",
+    "K • 001.16",
+    "K • 001.17",
+    "K • 001.18",
+    "K • 001.19",
+    "K • 001.20",
+    "K • 002.00",
+    "K • 002.01",
+    "K • 002.02",
+    "K • 002.03",
+    "K • 002.04",
+    "K • 002.05",
+    "K • 002.06",
+    "K • 002.07",
+    "K • 002.08",
+    "K • 002.09",
+    "K • 002.10",
+    "K • 002.11",
+    "K • 002.12",
+    "K • 002.13",
+    "K • 002.14",
+    "K • 003.00",
+    "K • 003.01",
+    "K • 003.02",
+    "K • 003.03",
+    "K • 003.04",
+    "K • 003.05",
+    "K • 003.06",
+    "K • 003.07",
+    "K • 003.08",
+    "K • 003.09",
+    "K • 003.10",
+    "K • 003.11",
+    "K • 003.12",
+    "K • 003.13",
+    "K • 003.14",
+    "K • 003.15",
+    "K • 003.16",
+    "K • 003.17",
+    "K • 003.18",
+    "K • 003.19",
+    "K • 003.20",
+    "K • 003.21",
+    "K • 004.00",
+    "K • 004.01",
+    "K • 004.02",
+    "K • 004.03",
+    "K • 004.04",
+    "K • 004.05",
+    "K • 004.06",
+    "K • 004.07",
+    "K • 004.08",
+    "K • 004.09",
+    "K • 004.10",
+    "K • 004.11",
+    "K • 004.12",
+    "K • 004.13",
+    "K • 004.14",
+    "K • 004.15",
+    "K • 005.00",
+    "K • 005.01",
+    "K • 005.02",
+    "K • 005.03",
+    "K • 005.04",
+    "K • 005.05",
+    "K • 005.06",
+    "K • 005.07",
+    "K • 005.08",
+    "K • 005.09",
+    "K • 005.10",
+    "K • 005.11",
+    "K • 005.12",
+    "K • 005.13",
+    "K • 005.14",
+    "K • 005.15",
+    "K • 005.16",
+    "K • 005.17",
+    "K • 005.18",
+    "K • 005.19",
+    "K • 006.00",
+    "K • 006.01",
+    "K • 006.02",
+    "K • 006.03",
+    "K • 006.04",
+    "K • 006.05",
+    "K • 006.06",
+    "K • 006.07",
+    "K • 006.08",
+    "K • 006.09",
+    "K • 006.10",
+    "K • 006.11",
+    "K • 006.12",
+    "K • 006.13",
+    "K • 006.14",
+    "K • 006.15",
+    "K • 006.16",
+    "K • 007.00",
+    "K • 007.01",
+    "K • 007.02",
+    "K • 007.03",
+    "K • 007.04",
+    "K • 007.05",
+    "K • 007.06",
+    "K • 007.07",
+    "K • 007.08",
+    "K • 007.09",
+    "K • 007.10",
+    "K • 007.11",
+    "K • 007.12",
+    "K • 007.13",
+    "K • 007.14",
+    "K • 007.15",
+    "K • 007.16",
+    "K • 007.17",
+    "K • 007.18",
+    "K • 007.19",
+    "K • 007.20",
+    "K • 007.21"
+   ],
+   "no_proper_cut": [
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl0",
+     1.490128
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl1",
+     1.36727
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl10",
+     0.267785
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl11",
+     0.052056
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl2",
+     1.024631
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl3",
+     1.035639
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl4",
+     1.235038
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl5",
+     0.971708
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl6",
+     1.048677
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl7",
+     1.008519
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl8",
+     0.837342
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl9",
+     0.553011
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl0",
+     0.976469
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl1",
+     1.210076
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl2",
+     0.873712
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl3",
+     0.822049
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl4",
+     0.852714
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl5",
+     0.635699
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl6",
+     0.558877
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl7",
+     0.413731
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl8",
+     0.168591
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl9",
+     0.048285
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl0",
+     0.512147
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl1",
+     0.37566
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl10",
+     0.08405
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl2",
+     0.310539
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl3",
+     0.298305
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl4",
+     0.408603
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl5",
+     0.286554
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl6",
+     0.168052
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl7",
+     0.206025
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl8",
+     0.266318
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl9",
+     0.088013
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl0",
+     0.711988
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl1",
+     0.730379
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl10",
+     0.390005
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl11",
+     0.2768
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl12",
+     0.267026
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl13",
+     0.154124
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl14",
+     0.174393
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl15",
+     0.078262
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl2",
+     0.760889
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl3",
+     0.61639
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl4",
+     0.592472
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl5",
+     0.647664
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl6",
+     0.541701
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl7",
+     0.62575
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl8",
+     0.291079
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl9",
+     0.328891
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl0",
+     1.07187
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl1",
+     0.987927
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl10",
+     0.355576
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl11",
+     0.232951
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl12",
+     0.151044
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl13",
+     0.006695
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl2",
+     1.004159
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl3",
+     0.765667
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl4",
+     0.880911
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl5",
+     0.672578
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl6",
+     0.593162
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl7",
+     0.680942
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl8",
+     0.620822
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl9",
+     0.449365
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl0",
+     0.979632
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl1",
+     1.284027
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl10",
+     0.388356
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl11",
+     0.297162
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl12",
+     0.165088
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl13",
+     0.008476
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl2",
+     1.12299
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl3",
+     1.015257
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl4",
+     0.978688
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl5",
+     0.862392
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl6",
+     0.593871
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl7",
+     0.710973
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl8",
+     0.703159
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl9",
+     0.724513
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl0",
+     0.57256
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl1",
+     0.634457
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl10",
+     0.302606
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl11",
+     0.11764
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl12",
+     0.086388
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl2",
+     0.69888
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl3",
+     0.66354
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl4",
+     0.472509
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl5",
+     0.628869
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl6",
+     0.44446
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl7",
+     0.432391
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl8",
+     0.491358
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl9",
+     0.354822
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl0",
+     0.700634
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl1",
+     0.607028
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl10",
+     0.345117
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl11",
+     0.203003
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl12",
+     0.086683
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl2",
+     0.643669
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl3",
+     0.650156
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl4",
+     0.592341
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl5",
+     0.650423
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl6",
+     0.470659
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl7",
+     0.439043
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl8",
+     0.364475
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl9",
+     0.491057
+    ],
+    [
+     "K • 000.00",
+     0.966241
+    ],
+    [
+     "K • 000.01",
+     0.618582
+    ],
+    [
+     "K • 000.02",
+     0.80304
+    ],
+    [
+     "K • 000.03",
+     0.676423
+    ],
+    [
+     "K • 000.04",
+     0.6755
+    ],
+    [
+     "K • 000.05",
+     0.731589
+    ],
+    [
+     "K • 000.06",
+     0.600909
+    ],
+    [
+     "K • 000.07",
+     0.547322
+    ],
+    [
+     "K • 000.08",
+     0.427049
+    ],
+    [
+     "K • 000.09",
+     0.485948
+    ],
+    [
+     "K • 000.10",
+     0.326392
+    ],
+    [
+     "K • 000.11",
+     0.271929
+    ],
+    [
+     "K • 000.12",
+     0.001858
+    ],
+    [
+     "K • 000.13",
+     0.072012
+    ],
+    [
+     "K • 000.14",
+     0.042971
+    ],
+    [
+     "K • 000.15",
+     0.066119
+    ],
+    [
+     "K • 000.16",
+     0.118272
+    ],
+    [
+     "K • 001.00",
+     0.937704
+    ],
+    [
+     "K • 001.01",
+     0.915403
+    ],
+    [
+     "K • 001.02",
+     0.938249
+    ],
+    [
+     "K • 001.03",
+     0.563514
+    ],
+    [
+     "K • 001.04",
+     0.605154
+    ],
+    [
+     "K • 001.05",
+     0.775226
+    ],
+    [
+     "K • 001.06",
+     0.710496
+    ],
+    [
+     "K • 001.07",
+     0.694953
+    ],
+    [
+     "K • 001.08",
+     0.431936
+    ],
+    [
+     "K • 001.09",
+     0.320164
+    ],
+    [
+     "K • 001.10",
+     0.239004
+    ],
+    [
+     "K • 001.11",
+     0.303385
+    ],
+    [
+     "K • 001.12",
+     0.182475
+    ],
+    [
+     "K • 001.14",
+     0.010122
+    ],
+    [
+     "K • 001.16",
+     0.001941
+    ],
+    [
+     "K • 001.17",
+     0.021795
+    ],
+    [
+     "K • 001.20",
+     0.023499
+    ],
+    [
+     "K • 002.00",
+     1.577538
+    ],
+    [
+     "K • 002.01",
+     0.730902
+    ],
+    [
+     "K • 002.02",
+     1.709599
+    ],
+    [
+     "K • 002.03",
+     1.090486
+    ],
+    [
+     "K • 002.04",
+     1.013268
+    ],
+    [
+     "K • 002.05",
+     0.788581
+    ],
+    [
+     "K • 002.06",
+     0.742992
+    ],
+    [
+     "K • 002.07",
+     0.53619
+    ],
+    [
+     "K • 002.08",
+     0.389383
+    ],
+    [
+     "K • 002.09",
+     0.157131
+    ],
+    [
+     "K • 002.10",
+     0.341865
+    ],
+    [
+     "K • 002.11",
+     0.258476
+    ],
+    [
+     "K • 002.12",
+     0.121636
+    ],
+    [
+     "K • 002.13",
+     0.262952
+    ],
+    [
+     "K • 002.14",
+     0.087173
+    ],
+    [
+     "K • 003.00",
+     0.963356
+    ],
+    [
+     "K • 003.01",
+     0.606463
+    ],
+    [
+     "K • 003.02",
+     0.795573
+    ],
+    [
+     "K • 003.03",
+     0.763753
+    ],
+    [
+     "K • 003.04",
+     0.54248
+    ],
+    [
+     "K • 003.05",
+     0.853538
+    ],
+    [
+     "K • 003.06",
+     0.742676
+    ],
+    [
+     "K • 003.07",
+     0.626746
+    ],
+    [
+     "K • 003.08",
+     0.537247
+    ],
+    [
+     "K • 003.09",
+     0.441183
+    ],
+    [
+     "K • 003.10",
+     0.408974
+    ],
+    [
+     "K • 003.11",
+     0.412957
+    ],
+    [
+     "K • 003.12",
+     0.395124
+    ],
+    [
+     "K • 003.13",
+     0.421416
+    ],
+    [
+     "K • 003.14",
+     0.294407
+    ],
+    [
+     "K • 003.15",
+     0.267306
+    ],
+    [
+     "K • 003.16",
+     0.093298
+    ],
+    [
+     "K • 003.17",
+     0.059962
+    ],
+    [
+     "K • 003.18",
+     0.037875
+    ],
+    [
+     "K • 003.19",
+     0.027635
+    ],
+    [
+     "K • 003.21",
+     0.058886
+    ],
+    [
+     "K • 004.00",
+     1.451818
+    ],
+    [
+     "K • 004.01",
+     1.222639
+    ],
+    [
+     "K • 004.02",
+     1.422834
+    ],
+    [
+     "K • 004.03",
+     1.2517
+    ],
+    [
+     "K • 004.04",
+     1.387745
+    ],
+    [
+     "K • 004.05",
+     1.187865
+    ],
+    [
+     "K • 004.06",
+     0.847364
+    ],
+    [
+     "K • 004.07",
+     1.037355
+    ],
+    [
+     "K • 004.08",
+     0.899309
+    ],
+    [
+     "K • 004.09",
+     0.572502
+    ],
+    [
+     "K • 004.10",
+     0.39137
+    ],
+    [
+     "K • 004.11",
+     0.210653
+    ],
+    [
+     "K • 004.12",
+     0.225554
+    ],
+    [
+     "K • 004.13",
+     0.165751
+    ],
+    [
+     "K • 004.14",
+     0.282824
+    ],
+    [
+     "K • 004.15",
+     0.105236
+    ],
+    [
+     "K • 005.00",
+     1.472627
+    ],
+    [
+     "K • 005.01",
+     1.310827
+    ],
+    [
+     "K • 005.02",
+     1.096611
+    ],
+    [
+     "K • 005.03",
+     1.287976
+    ],
+    [
+     "K • 005.04",
+     1.092027
+    ],
+    [
+     "K • 005.05",
+     0.890825
+    ],
+    [
+     "K • 005.06",
+     0.849549
+    ],
+    [
+     "K • 005.07",
+     0.935212
+    ],
+    [
+     "K • 005.08",
+     0.659249
+    ],
+    [
+     "K • 005.09",
+     0.755301
+    ],
+    [
+     "K • 005.10",
+     0.518545
+    ],
+    [
+     "K • 005.11",
+     0.436945
+    ],
+    [
+     "K • 005.12",
+     0.180766
+    ],
+    [
+     "K • 005.13",
+     0.128664
+    ],
+    [
+     "K • 005.14",
+     0.067133
+    ],
+    [
+     "K • 005.15",
+     0.225019
+    ],
+    [
+     "K • 005.16",
+     0.110986
+    ],
+    [
+     "K • 005.17",
+     0.132429
+    ],
+    [
+     "K • 005.18",
+     0.034229
+    ],
+    [
+     "K • 005.19",
+     0.055029
+    ],
+    [
+     "K • 006.00",
+     0.491049
+    ],
+    [
+     "K • 006.01",
+     0.610562
+    ],
+    [
+     "K • 006.02",
+     0.685822
+    ],
+    [
+     "K • 006.03",
+     0.433647
+    ],
+    [
+     "K • 006.04",
+     0.431656
+    ],
+    [
+     "K • 006.05",
+     0.410775
+    ],
+    [
+     "K • 006.06",
+     0.266736
+    ],
+    [
+     "K • 006.07",
+     0.212089
+    ],
+    [
+     "K • 006.08",
+     0.208953
+    ],
+    [
+     "K • 006.09",
+     0.330892
+    ],
+    [
+     "K • 006.10",
+     0.128042
+    ],
+    [
+     "K • 006.12",
+     0.003133
+    ],
+    [
+     "K • 007.00",
+     1.348422
+    ],
+    [
+     "K • 007.01",
+     0.909257
+    ],
+    [
+     "K • 007.02",
+     1.031486
+    ],
+    [
+     "K • 007.03",
+     0.876728
+    ],
+    [
+     "K • 007.04",
+     0.879013
+    ],
+    [
+     "K • 007.05",
+     1.155305
+    ],
+    [
+     "K • 007.06",
+     0.728681
+    ],
+    [
+     "K • 007.07",
+     0.6806
+    ],
+    [
+     "K • 007.08",
+     0.724299
+    ],
+    [
+     "K • 007.09",
+     0.656796
+    ],
+    [
+     "K • 007.10",
+     0.405264
+    ],
+    [
+     "K • 007.11",
+     0.242424
+    ],
+    [
+     "K • 007.12",
+     0.303984
+    ],
+    [
+     "K • 007.13",
+     0.165528
+    ],
+    [
+     "K • 007.14",
+     0.069758
+    ],
+    [
+     "K • 007.15",
+     0.124057
+    ],
+    [
+     "K • 007.16",
+     0.087092
+    ],
+    [
+     "K • 007.17",
+     0.080469
+    ],
+    [
+     "K • 007.18",
+     0.071581
+    ],
+    [
+     "K • 007.19",
+     0.03049
+    ],
+    [
+     "K • 007.21",
+     0.036557
+    ]
+   ]
+  },
+  {
+   "frame": 726,
+   "examined": 304,
+   "air_control": 0,
+   "referenced_names": [
+    "A · arm2.side0.shoot0__n5__raceme__9__fl0",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl1",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl10",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl11",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl12",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl13",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl14",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl15",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl2",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl3",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl4",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl5",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl6",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl7",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl8",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl9",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl0",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl1",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl10",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl11",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl12",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl13",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl14",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl2",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl3",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl4",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl5",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl6",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl7",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl8",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl9",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl0",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl1",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl10",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl11",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl12",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl13",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl14",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl15",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl16",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl2",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl3",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl4",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl5",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl6",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl7",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl8",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl9",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl0",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl1",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl10",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl11",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl12",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl13",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl14",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl15",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl16",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl17",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl18",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl19",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl2",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl20",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl21",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl3",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl4",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl5",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl6",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl7",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl8",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl9",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl0",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl1",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl10",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl11",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl12",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl13",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl14",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl15",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl16",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl17",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl18",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl19",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl2",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl20",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl21",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl3",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl4",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl5",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl6",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl7",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl8",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl9",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl0",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl1",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl10",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl11",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl12",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl13",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl14",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl15",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl16",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl17",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl18",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl19",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl2",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl3",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl4",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl5",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl6",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl7",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl8",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl9",
+    "A · arm5.side2__n4__raceme__9__fl0",
+    "A · arm5.side2__n4__raceme__9__fl1",
+    "A · arm5.side2__n4__raceme__9__fl10",
+    "A · arm5.side2__n4__raceme__9__fl11",
+    "A · arm5.side2__n4__raceme__9__fl12",
+    "A · arm5.side2__n4__raceme__9__fl13",
+    "A · arm5.side2__n4__raceme__9__fl14",
+    "A · arm5.side2__n4__raceme__9__fl15",
+    "A · arm5.side2__n4__raceme__9__fl16",
+    "A · arm5.side2__n4__raceme__9__fl17",
+    "A · arm5.side2__n4__raceme__9__fl18",
+    "A · arm5.side2__n4__raceme__9__fl19",
+    "A · arm5.side2__n4__raceme__9__fl2",
+    "A · arm5.side2__n4__raceme__9__fl20",
+    "A · arm5.side2__n4__raceme__9__fl3",
+    "A · arm5.side2__n4__raceme__9__fl4",
+    "A · arm5.side2__n4__raceme__9__fl5",
+    "A · arm5.side2__n4__raceme__9__fl6",
+    "A · arm5.side2__n4__raceme__9__fl7",
+    "A · arm5.side2__n4__raceme__9__fl8",
+    "A · arm5.side2__n4__raceme__9__fl9",
+    "A · arm5.side2__n5__raceme__9__fl0",
+    "A · arm5.side2__n5__raceme__9__fl1",
+    "A · arm5.side2__n5__raceme__9__fl10",
+    "A · arm5.side2__n5__raceme__9__fl11",
+    "A · arm5.side2__n5__raceme__9__fl12",
+    "A · arm5.side2__n5__raceme__9__fl13",
+    "A · arm5.side2__n5__raceme__9__fl14",
+    "A · arm5.side2__n5__raceme__9__fl15",
+    "A · arm5.side2__n5__raceme__9__fl16",
+    "A · arm5.side2__n5__raceme__9__fl17",
+    "A · arm5.side2__n5__raceme__9__fl18",
+    "A · arm5.side2__n5__raceme__9__fl2",
+    "A · arm5.side2__n5__raceme__9__fl3",
+    "A · arm5.side2__n5__raceme__9__fl4",
+    "A · arm5.side2__n5__raceme__9__fl5",
+    "A · arm5.side2__n5__raceme__9__fl6",
+    "A · arm5.side2__n5__raceme__9__fl7",
+    "A · arm5.side2__n5__raceme__9__fl8",
+    "A · arm5.side2__n5__raceme__9__fl9",
+    "K • 000.00",
+    "K • 000.01",
+    "K • 000.02",
+    "K • 000.03",
+    "K • 000.04",
+    "K • 000.05",
+    "K • 000.06",
+    "K • 000.07",
+    "K • 000.08",
+    "K • 000.09",
+    "K • 000.10",
+    "K • 000.11",
+    "K • 000.12",
+    "K • 000.13",
+    "K • 000.14",
+    "K • 000.15",
+    "K • 000.16",
+    "K • 000.17",
+    "K • 000.18",
+    "K • 001.00",
+    "K • 001.01",
+    "K • 001.02",
+    "K • 001.03",
+    "K • 001.04",
+    "K • 001.05",
+    "K • 001.06",
+    "K • 001.07",
+    "K • 001.08",
+    "K • 001.09",
+    "K • 001.10",
+    "K • 001.11",
+    "K • 001.12",
+    "K • 001.13",
+    "K • 001.14",
+    "K • 001.15",
+    "K • 001.16",
+    "K • 001.17",
+    "K • 001.18",
+    "K • 001.19",
+    "K • 001.20",
+    "K • 002.00",
+    "K • 002.01",
+    "K • 002.02",
+    "K • 002.03",
+    "K • 002.04",
+    "K • 002.05",
+    "K • 002.06",
+    "K • 002.07",
+    "K • 002.08",
+    "K • 002.09",
+    "K • 002.10",
+    "K • 002.11",
+    "K • 002.12",
+    "K • 002.13",
+    "K • 002.14",
+    "K • 003.00",
+    "K • 003.01",
+    "K • 003.02",
+    "K • 003.03",
+    "K • 003.04",
+    "K • 003.05",
+    "K • 003.06",
+    "K • 003.07",
+    "K • 003.08",
+    "K • 003.09",
+    "K • 003.10",
+    "K • 003.11",
+    "K • 003.12",
+    "K • 003.13",
+    "K • 003.14",
+    "K • 003.15",
+    "K • 003.16",
+    "K • 003.17",
+    "K • 003.18",
+    "K • 003.19",
+    "K • 003.20",
+    "K • 003.21",
+    "K • 004.00",
+    "K • 004.01",
+    "K • 004.02",
+    "K • 004.03",
+    "K • 004.04",
+    "K • 004.05",
+    "K • 004.06",
+    "K • 004.07",
+    "K • 004.08",
+    "K • 004.09",
+    "K • 004.10",
+    "K • 004.11",
+    "K • 004.12",
+    "K • 004.13",
+    "K • 004.14",
+    "K • 004.15",
+    "K • 005.00",
+    "K • 005.01",
+    "K • 005.02",
+    "K • 005.03",
+    "K • 005.04",
+    "K • 005.05",
+    "K • 005.06",
+    "K • 005.07",
+    "K • 005.08",
+    "K • 005.09",
+    "K • 005.10",
+    "K • 005.11",
+    "K • 005.12",
+    "K • 005.13",
+    "K • 005.14",
+    "K • 005.15",
+    "K • 005.16",
+    "K • 005.17",
+    "K • 005.18",
+    "K • 005.19",
+    "K • 006.00",
+    "K • 006.01",
+    "K • 006.02",
+    "K • 006.03",
+    "K • 006.04",
+    "K • 006.05",
+    "K • 006.06",
+    "K • 006.07",
+    "K • 006.08",
+    "K • 006.09",
+    "K • 006.10",
+    "K • 006.11",
+    "K • 006.12",
+    "K • 006.13",
+    "K • 006.14",
+    "K • 006.15",
+    "K • 006.16",
+    "K • 007.00",
+    "K • 007.01",
+    "K • 007.02",
+    "K • 007.03",
+    "K • 007.04",
+    "K • 007.05",
+    "K • 007.06",
+    "K • 007.07",
+    "K • 007.08",
+    "K • 007.09",
+    "K • 007.10",
+    "K • 007.11",
+    "K • 007.12",
+    "K • 007.13",
+    "K • 007.14",
+    "K • 007.15",
+    "K • 007.16",
+    "K • 007.17",
+    "K • 007.18",
+    "K • 007.19",
+    "K • 007.20",
+    "K • 007.21"
+   ],
+   "no_proper_cut": [
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl0",
+     1.490128
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl1",
+     1.36727
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl10",
+     0.577194
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl11",
+     0.51882
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl12",
+     0.4583
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl13",
+     0.438576
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl14",
+     0.357633
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl15",
+     0.145026
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl2",
+     1.024632
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl3",
+     1.03564
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl4",
+     1.235036
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl5",
+     0.971707
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl6",
+     1.048677
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl7",
+     1.008518
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl8",
+     0.892557
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl9",
+     0.730658
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl0",
+     0.97664
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl1",
+     1.210291
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl10",
+     0.357666
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl11",
+     0.446931
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl12",
+     0.299579
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl13",
+     0.113566
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl2",
+     0.873868
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl3",
+     0.822193
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl4",
+     0.852866
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl5",
+     0.635813
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl6",
+     0.581852
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl7",
+     0.502702
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl8",
+     0.468531
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl9",
+     0.472324
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl0",
+     0.512147
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl1",
+     0.375661
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl10",
+     0.113005
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl11",
+     0.108443
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl12",
+     0.121625
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl13",
+     0.101076
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl14",
+     0.057537
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl2",
+     0.31054
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl3",
+     0.298304
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl4",
+     0.408603
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl5",
+     0.286554
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl6",
+     0.168052
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl7",
+     0.206025
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl8",
+     0.266318
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl9",
+     0.095574
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl0",
+     0.711986
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl1",
+     0.730377
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl10",
+     0.390005
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl11",
+     0.276801
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl12",
+     0.26925
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl13",
+     0.154332
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl14",
+     0.191951
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl15",
+     0.154497
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl16",
+     0.081417
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl17",
+     0.075296
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl18",
+     0.086933
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl19",
+     0.100189
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl2",
+     0.76089
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl20",
+     0.010131
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl21",
+     0.032734
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl3",
+     0.616391
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl4",
+     0.592473
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl5",
+     0.647665
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl6",
+     0.541701
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl7",
+     0.625752
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl8",
+     0.29108
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl9",
+     0.328891
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl0",
+     1.073728
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl1",
+     0.98964
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl10",
+     0.464356
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl11",
+     0.412505
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl12",
+     0.397129
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl13",
+     0.337127
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl14",
+     0.383679
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl15",
+     0.304164
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl16",
+     0.279291
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl17",
+     0.271451
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl18",
+     0.119075
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl19",
+     0.125933
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl2",
+     1.0059
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl20",
+     0.030862
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl3",
+     0.766995
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl4",
+     0.882441
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl5",
+     0.673747
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl6",
+     0.59419
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl7",
+     0.682122
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl8",
+     0.621911
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl9",
+     0.45698
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl0",
+     0.98425
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl1",
+     1.290074
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl10",
+     0.478426
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl11",
+     0.529667
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl12",
+     0.48855
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl13",
+     0.370446
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl14",
+     0.245413
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl15",
+     0.447726
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl16",
+     0.15273
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl17",
+     0.198446
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl18",
+     0.055371
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl2",
+     1.128284
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl3",
+     1.020044
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl4",
+     0.983304
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl5",
+     0.866454
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl6",
+     0.596671
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl7",
+     0.714324
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl8",
+     0.706472
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl9",
+     0.741279
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl0",
+     0.580388
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl1",
+     0.643131
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl10",
+     0.400407
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl11",
+     0.287612
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl12",
+     0.31182
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl13",
+     0.236371
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl14",
+     0.237174
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl15",
+     0.163649
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl16",
+     0.211848
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl17",
+     0.230232
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl18",
+     0.069247
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl19",
+     0.018733
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl2",
+     0.708436
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl3",
+     0.672613
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl4",
+     0.47897
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl5",
+     0.637467
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl6",
+     0.450537
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl7",
+     0.438303
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl8",
+     0.498074
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl9",
+     0.395934
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl0",
+     0.700631
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl1",
+     0.607029
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl10",
+     0.393458
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl11",
+     0.323307
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl12",
+     0.299721
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl13",
+     0.247328
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl14",
+     0.205222
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl15",
+     0.118672
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl16",
+     0.125748
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl17",
+     0.112003
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl2",
+     0.643669
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl3",
+     0.650158
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl4",
+     0.592341
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl5",
+     0.650423
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl6",
+     0.47066
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl7",
+     0.439042
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl8",
+     0.364473
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl9",
+     0.494718
+    ],
+    [
+     "K • 000.00",
+     0.966242
+    ],
+    [
+     "K • 000.01",
+     0.618581
+    ],
+    [
+     "K • 000.02",
+     0.803039
+    ],
+    [
+     "K • 000.03",
+     0.676423
+    ],
+    [
+     "K • 000.04",
+     0.675498
+    ],
+    [
+     "K • 000.05",
+     0.731589
+    ],
+    [
+     "K • 000.06",
+     0.600909
+    ],
+    [
+     "K • 000.07",
+     0.547321
+    ],
+    [
+     "K • 000.08",
+     0.427047
+    ],
+    [
+     "K • 000.09",
+     0.493798
+    ],
+    [
+     "K • 000.10",
+     0.407215
+    ],
+    [
+     "K • 000.11",
+     0.421395
+    ],
+    [
+     "K • 000.12",
+     0.196603
+    ],
+    [
+     "K • 000.13",
+     0.390726
+    ],
+    [
+     "K • 000.14",
+     0.282158
+    ],
+    [
+     "K • 000.15",
+     0.345385
+    ],
+    [
+     "K • 000.16",
+     0.405511
+    ],
+    [
+     "K • 000.17",
+     0.128511
+    ],
+    [
+     "K • 000.18",
+     0.07602
+    ],
+    [
+     "K • 001.00",
+     0.950526
+    ],
+    [
+     "K • 001.01",
+     0.927921
+    ],
+    [
+     "K • 001.02",
+     0.951077
+    ],
+    [
+     "K • 001.03",
+     0.571218
+    ],
+    [
+     "K • 001.04",
+     0.613427
+    ],
+    [
+     "K • 001.05",
+     0.785825
+    ],
+    [
+     "K • 001.06",
+     0.720209
+    ],
+    [
+     "K • 001.07",
+     0.704453
+    ],
+    [
+     "K • 001.08",
+     0.454231
+    ],
+    [
+     "K • 001.09",
+     0.388648
+    ],
+    [
+     "K • 001.10",
+     0.371177
+    ],
+    [
+     "K • 001.11",
+     0.515571
+    ],
+    [
+     "K • 001.12",
+     0.465322
+    ],
+    [
+     "K • 001.13",
+     0.294968
+    ],
+    [
+     "K • 001.14",
+     0.373481
+    ],
+    [
+     "K • 001.15",
+     0.31689
+    ],
+    [
+     "K • 001.16",
+     0.302704
+    ],
+    [
+     "K • 001.17",
+     0.235833
+    ],
+    [
+     "K • 001.18",
+     0.112003
+    ],
+    [
+     "K • 001.19",
+     0.09187
+    ],
+    [
+     "K • 001.20",
+     0.079188
+    ],
+    [
+     "K • 002.00",
+     1.577815
+    ],
+    [
+     "K • 002.01",
+     0.73103
+    ],
+    [
+     "K • 002.02",
+     1.7099
+    ],
+    [
+     "K • 002.03",
+     1.09068
+    ],
+    [
+     "K • 002.04",
+     1.013445
+    ],
+    [
+     "K • 002.05",
+     0.78872
+    ],
+    [
+     "K • 002.06",
+     0.773328
+    ],
+    [
+     "K • 002.07",
+     0.702369
+    ],
+    [
+     "K • 002.08",
+     0.80901
+    ],
+    [
+     "K • 002.09",
+     0.720396
+    ],
+    [
+     "K • 002.10",
+     0.845187
+    ],
+    [
+     "K • 002.11",
+     0.73202
+    ],
+    [
+     "K • 002.12",
+     0.427949
+    ],
+    [
+     "K • 002.13",
+     0.478718
+    ],
+    [
+     "K • 002.14",
+     0.147534
+    ],
+    [
+     "K • 003.00",
+     0.963356
+    ],
+    [
+     "K • 003.01",
+     0.606465
+    ],
+    [
+     "K • 003.02",
+     0.795571
+    ],
+    [
+     "K • 003.03",
+     0.763754
+    ],
+    [
+     "K • 003.04",
+     0.54248
+    ],
+    [
+     "K • 003.05",
+     0.853537
+    ],
+    [
+     "K • 003.06",
+     0.742675
+    ],
+    [
+     "K • 003.07",
+     0.626748
+    ],
+    [
+     "K • 003.08",
+     0.537247
+    ],
+    [
+     "K • 003.09",
+     0.441183
+    ],
+    [
+     "K • 003.10",
+     0.408974
+    ],
+    [
+     "K • 003.11",
+     0.412958
+    ],
+    [
+     "K • 003.12",
+     0.396986
+    ],
+    [
+     "K • 003.13",
+     0.438449
+    ],
+    [
+     "K • 003.14",
+     0.35859
+    ],
+    [
+     "K • 003.15",
+     0.410118
+    ],
+    [
+     "K • 003.16",
+     0.297933
+    ],
+    [
+     "K • 003.17",
+     0.221819
+    ],
+    [
+     "K • 003.18",
+     0.279584
+    ],
+    [
+     "K • 003.19",
+     0.237059
+    ],
+    [
+     "K • 003.20",
+     0.104733
+    ],
+    [
+     "K • 003.21",
+     0.200473
+    ],
+    [
+     "K • 004.00",
+     1.451819
+    ],
+    [
+     "K • 004.01",
+     1.222642
+    ],
+    [
+     "K • 004.02",
+     1.422834
+    ],
+    [
+     "K • 004.03",
+     1.251701
+    ],
+    [
+     "K • 004.04",
+     1.387742
+    ],
+    [
+     "K • 004.05",
+     1.187867
+    ],
+    [
+     "K • 004.06",
+     0.847367
+    ],
+    [
+     "K • 004.07",
+     1.05709
+    ],
+    [
+     "K • 004.08",
+     0.95619
+    ],
+    [
+     "K • 004.09",
+     0.817417
+    ],
+    [
+     "K • 004.10",
+     0.82487
+    ],
+    [
+     "K • 004.11",
+     0.633033
+    ],
+    [
+     "K • 004.12",
+     0.661399
+    ],
+    [
+     "K • 004.13",
+     0.519589
+    ],
+    [
+     "K • 004.14",
+     0.590189
+    ],
+    [
+     "K • 004.15",
+     0.265707
+    ],
+    [
+     "K • 005.00",
+     1.479568
+    ],
+    [
+     "K • 005.01",
+     1.317003
+    ],
+    [
+     "K • 005.02",
+     1.101782
+    ],
+    [
+     "K • 005.03",
+     1.294047
+    ],
+    [
+     "K • 005.04",
+     1.097174
+    ],
+    [
+     "K • 005.05",
+     0.895021
+    ],
+    [
+     "K • 005.06",
+     0.853549
+    ],
+    [
+     "K • 005.07",
+     0.93962
+    ],
+    [
+     "K • 005.08",
+     0.663445
+    ],
+    [
+     "K • 005.09",
+     0.784374
+    ],
+    [
+     "K • 005.10",
+     0.683072
+    ],
+    [
+     "K • 005.11",
+     0.745509
+    ],
+    [
+     "K • 005.12",
+     0.555737
+    ],
+    [
+     "K • 005.13",
+     0.595083
+    ],
+    [
+     "K • 005.14",
+     0.45535
+    ],
+    [
+     "K • 005.15",
+     0.638067
+    ],
+    [
+     "K • 005.16",
+     0.403187
+    ],
+    [
+     "K • 005.17",
+     0.482765
+    ],
+    [
+     "K • 005.18",
+     0.214461
+    ],
+    [
+     "K • 005.19",
+     0.144227
+    ],
+    [
+     "K • 006.00",
+     0.491046
+    ],
+    [
+     "K • 006.01",
+     0.610561
+    ],
+    [
+     "K • 006.02",
+     0.68582
+    ],
+    [
+     "K • 006.03",
+     0.433648
+    ],
+    [
+     "K • 006.04",
+     0.431654
+    ],
+    [
+     "K • 006.05",
+     0.410774
+    ],
+    [
+     "K • 006.06",
+     0.266735
+    ],
+    [
+     "K • 006.07",
+     0.212089
+    ],
+    [
+     "K • 006.08",
+     0.209632
+    ],
+    [
+     "K • 006.09",
+     0.357552
+    ],
+    [
+     "K • 006.10",
+     0.218964
+    ],
+    [
+     "K • 006.11",
+     0.142214
+    ],
+    [
+     "K • 006.12",
+     0.170696
+    ],
+    [
+     "K • 006.13",
+     0.127468
+    ],
+    [
+     "K • 006.14",
+     0.192989
+    ],
+    [
+     "K • 006.15",
+     0.150109
+    ],
+    [
+     "K • 007.00",
+     1.350762
+    ],
+    [
+     "K • 007.01",
+     0.910836
+    ],
+    [
+     "K • 007.02",
+     1.033276
+    ],
+    [
+     "K • 007.03",
+     0.878248
+    ],
+    [
+     "K • 007.04",
+     0.880538
+    ],
+    [
+     "K • 007.05",
+     1.157304
+    ],
+    [
+     "K • 007.06",
+     0.729945
+    ],
+    [
+     "K • 007.07",
+     0.681782
+    ],
+    [
+     "K • 007.08",
+     0.727093
+    ],
+    [
+     "K • 007.09",
+     0.686275
+    ],
+    [
+     "K • 007.10",
+     0.526219
+    ],
+    [
+     "K • 007.11",
+     0.449527
+    ],
+    [
+     "K • 007.12",
+     0.670205
+    ],
+    [
+     "K • 007.13",
+     0.580588
+    ],
+    [
+     "K • 007.14",
+     0.452004
+    ],
+    [
+     "K • 007.15",
+     0.488632
+    ],
+    [
+     "K • 007.16",
+     0.462574
+    ],
+    [
+     "K • 007.17",
+     0.436979
+    ],
+    [
+     "K • 007.18",
+     0.355659
+    ],
+    [
+     "K • 007.19",
+     0.176912
+    ],
+    [
+     "K • 007.20",
+     0.024911
+    ],
+    [
+     "K • 007.21",
+     0.084816
+    ]
+   ]
+  },
+  {
+   "frame": 741,
+   "examined": 302,
+   "air_control": 0,
+   "referenced_names": [
+    "A · arm2.side0.shoot0__n5__raceme__9__fl0",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl1",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl10",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl11",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl12",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl13",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl14",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl15",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl2",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl3",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl4",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl5",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl6",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl7",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl8",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl9",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl0",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl1",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl10",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl11",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl12",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl13",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl14",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl2",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl3",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl4",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl5",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl6",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl7",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl8",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl9",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl0",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl1",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl10",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl11",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl12",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl13",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl14",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl15",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl16",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl2",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl3",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl4",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl5",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl6",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl7",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl8",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl9",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl1",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl10",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl11",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl12",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl13",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl14",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl15",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl16",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl17",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl18",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl19",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl2",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl20",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl21",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl3",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl4",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl5",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl6",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl7",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl8",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl9",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl0",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl1",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl10",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl11",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl12",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl13",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl14",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl15",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl16",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl17",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl18",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl19",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl2",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl20",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl21",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl3",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl4",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl5",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl6",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl7",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl8",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl9",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl0",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl1",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl10",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl11",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl12",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl13",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl14",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl15",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl16",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl17",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl18",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl19",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl2",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl3",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl4",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl5",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl6",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl7",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl8",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl9",
+    "A · arm5.side2__n4__raceme__9__fl0",
+    "A · arm5.side2__n4__raceme__9__fl1",
+    "A · arm5.side2__n4__raceme__9__fl10",
+    "A · arm5.side2__n4__raceme__9__fl11",
+    "A · arm5.side2__n4__raceme__9__fl12",
+    "A · arm5.side2__n4__raceme__9__fl13",
+    "A · arm5.side2__n4__raceme__9__fl14",
+    "A · arm5.side2__n4__raceme__9__fl15",
+    "A · arm5.side2__n4__raceme__9__fl16",
+    "A · arm5.side2__n4__raceme__9__fl17",
+    "A · arm5.side2__n4__raceme__9__fl18",
+    "A · arm5.side2__n4__raceme__9__fl19",
+    "A · arm5.side2__n4__raceme__9__fl2",
+    "A · arm5.side2__n4__raceme__9__fl20",
+    "A · arm5.side2__n4__raceme__9__fl3",
+    "A · arm5.side2__n4__raceme__9__fl4",
+    "A · arm5.side2__n4__raceme__9__fl5",
+    "A · arm5.side2__n4__raceme__9__fl6",
+    "A · arm5.side2__n4__raceme__9__fl7",
+    "A · arm5.side2__n4__raceme__9__fl8",
+    "A · arm5.side2__n4__raceme__9__fl9",
+    "A · arm5.side2__n5__raceme__9__fl0",
+    "A · arm5.side2__n5__raceme__9__fl1",
+    "A · arm5.side2__n5__raceme__9__fl10",
+    "A · arm5.side2__n5__raceme__9__fl11",
+    "A · arm5.side2__n5__raceme__9__fl12",
+    "A · arm5.side2__n5__raceme__9__fl13",
+    "A · arm5.side2__n5__raceme__9__fl14",
+    "A · arm5.side2__n5__raceme__9__fl15",
+    "A · arm5.side2__n5__raceme__9__fl16",
+    "A · arm5.side2__n5__raceme__9__fl17",
+    "A · arm5.side2__n5__raceme__9__fl18",
+    "A · arm5.side2__n5__raceme__9__fl2",
+    "A · arm5.side2__n5__raceme__9__fl3",
+    "A · arm5.side2__n5__raceme__9__fl4",
+    "A · arm5.side2__n5__raceme__9__fl5",
+    "A · arm5.side2__n5__raceme__9__fl6",
+    "A · arm5.side2__n5__raceme__9__fl7",
+    "A · arm5.side2__n5__raceme__9__fl8",
+    "A · arm5.side2__n5__raceme__9__fl9",
+    "K • 000.00",
+    "K • 000.01",
+    "K • 000.02",
+    "K • 000.03",
+    "K • 000.04",
+    "K • 000.05",
+    "K • 000.06",
+    "K • 000.07",
+    "K • 000.08",
+    "K • 000.09",
+    "K • 000.10",
+    "K • 000.11",
+    "K • 000.12",
+    "K • 000.13",
+    "K • 000.14",
+    "K • 000.15",
+    "K • 000.16",
+    "K • 000.17",
+    "K • 000.18",
+    "K • 001.00",
+    "K • 001.01",
+    "K • 001.02",
+    "K • 001.03",
+    "K • 001.04",
+    "K • 001.05",
+    "K • 001.06",
+    "K • 001.07",
+    "K • 001.08",
+    "K • 001.09",
+    "K • 001.10",
+    "K • 001.11",
+    "K • 001.12",
+    "K • 001.13",
+    "K • 001.14",
+    "K • 001.15",
+    "K • 001.16",
+    "K • 001.17",
+    "K • 001.18",
+    "K • 001.19",
+    "K • 001.20",
+    "K • 002.00",
+    "K • 002.01",
+    "K • 002.02",
+    "K • 002.03",
+    "K • 002.04",
+    "K • 002.05",
+    "K • 002.06",
+    "K • 002.07",
+    "K • 002.08",
+    "K • 002.09",
+    "K • 002.10",
+    "K • 002.11",
+    "K • 002.12",
+    "K • 002.13",
+    "K • 002.14",
+    "K • 003.01",
+    "K • 003.02",
+    "K • 003.03",
+    "K • 003.04",
+    "K • 003.05",
+    "K • 003.06",
+    "K • 003.07",
+    "K • 003.08",
+    "K • 003.09",
+    "K • 003.10",
+    "K • 003.11",
+    "K • 003.12",
+    "K • 003.13",
+    "K • 003.14",
+    "K • 003.15",
+    "K • 003.16",
+    "K • 003.17",
+    "K • 003.18",
+    "K • 003.19",
+    "K • 003.20",
+    "K • 003.21",
+    "K • 004.00",
+    "K • 004.01",
+    "K • 004.02",
+    "K • 004.03",
+    "K • 004.04",
+    "K • 004.05",
+    "K • 004.06",
+    "K • 004.07",
+    "K • 004.08",
+    "K • 004.09",
+    "K • 004.10",
+    "K • 004.11",
+    "K • 004.12",
+    "K • 004.13",
+    "K • 004.14",
+    "K • 004.15",
+    "K • 005.00",
+    "K • 005.01",
+    "K • 005.02",
+    "K • 005.03",
+    "K • 005.04",
+    "K • 005.05",
+    "K • 005.06",
+    "K • 005.07",
+    "K • 005.08",
+    "K • 005.09",
+    "K • 005.10",
+    "K • 005.11",
+    "K • 005.12",
+    "K • 005.13",
+    "K • 005.14",
+    "K • 005.15",
+    "K • 005.16",
+    "K • 005.17",
+    "K • 005.18",
+    "K • 005.19",
+    "K • 006.00",
+    "K • 006.01",
+    "K • 006.02",
+    "K • 006.03",
+    "K • 006.04",
+    "K • 006.05",
+    "K • 006.06",
+    "K • 006.07",
+    "K • 006.08",
+    "K • 006.09",
+    "K • 006.10",
+    "K • 006.11",
+    "K • 006.12",
+    "K • 006.13",
+    "K • 006.14",
+    "K • 006.15",
+    "K • 006.16",
+    "K • 007.00",
+    "K • 007.01",
+    "K • 007.02",
+    "K • 007.03",
+    "K • 007.04",
+    "K • 007.05",
+    "K • 007.06",
+    "K • 007.07",
+    "K • 007.08",
+    "K • 007.09",
+    "K • 007.10",
+    "K • 007.11",
+    "K • 007.12",
+    "K • 007.13",
+    "K • 007.14",
+    "K • 007.15",
+    "K • 007.16",
+    "K • 007.17",
+    "K • 007.18",
+    "K • 007.19",
+    "K • 007.20",
+    "K • 007.21"
+   ],
+   "no_proper_cut": [
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl0",
+     0.291587
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl1",
+     1.244618
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl10",
+     0.577195
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl11",
+     0.518821
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl12",
+     0.458303
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl13",
+     0.438576
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl14",
+     0.370021
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl15",
+     0.26363
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl2",
+     1.024631
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl3",
+     1.035639
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl4",
+     1.235036
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl5",
+     0.971707
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl6",
+     1.048679
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl7",
+     1.008516
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl8",
+     0.892555
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl9",
+     0.730658
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl0",
+     0.976643
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl1",
+     1.210291
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl10",
+     0.357667
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl11",
+     0.446931
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl12",
+     0.329804
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl13",
+     0.219486
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl14",
+     0.169875
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl2",
+     0.873869
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl3",
+     0.822194
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl4",
+     0.852862
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl5",
+     0.635812
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl6",
+     0.581851
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl7",
+     0.502702
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl8",
+     0.468533
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl9",
+     0.472323
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl0",
+     0.010788
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl1",
+     0.052575
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl10",
+     0.113004
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl11",
+     0.108442
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl12",
+     0.121624
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl13",
+     0.101076
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl14",
+     0.057537
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl2",
+     0.115934
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl3",
+     0.282622
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl4",
+     0.254675
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl5",
+     0.286554
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl6",
+     0.168053
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl7",
+     0.206024
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl8",
+     0.266319
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl9",
+     0.095574
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl1",
+     0.031908
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl10",
+     0.390004
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl11",
+     0.2768
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl12",
+     0.269251
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl13",
+     0.154334
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl14",
+     0.19195
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl15",
+     0.154499
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl16",
+     0.081417
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl17",
+     0.075296
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl18",
+     0.086933
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl19",
+     0.100189
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl2",
+     0.548958
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl20",
+     0.01013
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl21",
+     0.032734
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl3",
+     0.378223
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl4",
+     0.512026
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl5",
+     0.466522
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl6",
+     0.446192
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl7",
+     0.625751
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl8",
+     0.291079
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl9",
+     0.328889
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl0",
+     1.07373
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl1",
+     0.989637
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl10",
+     0.464358
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl11",
+     0.412503
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl12",
+     0.397127
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl13",
+     0.337127
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl14",
+     0.383679
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl15",
+     0.304165
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl16",
+     0.279289
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl17",
+     0.271454
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl18",
+     0.143369
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl19",
+     0.207162
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl2",
+     1.0059
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl20",
+     0.215937
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl21",
+     0.097422
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl3",
+     0.766993
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl4",
+     0.882439
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl5",
+     0.673746
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl6",
+     0.594191
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl7",
+     0.682121
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl8",
+     0.621911
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl9",
+     0.456978
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl0",
+     0.98425
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl1",
+     1.290079
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl10",
+     0.478428
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl11",
+     0.529668
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl12",
+     0.488551
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl13",
+     0.370444
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl14",
+     0.245411
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl15",
+     0.447726
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl16",
+     0.15273
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl17",
+     0.255595
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl18",
+     0.124046
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl19",
+     0.134206
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl2",
+     1.128283
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl3",
+     1.020048
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl4",
+     0.983303
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl5",
+     0.866459
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl6",
+     0.59667
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl7",
+     0.714324
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl8",
+     0.706473
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl9",
+     0.741278
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl0",
+     0.580388
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl1",
+     0.643131
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl10",
+     0.400407
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl11",
+     0.287612
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl12",
+     0.31182
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl13",
+     0.23637
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl14",
+     0.237173
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl15",
+     0.16365
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl16",
+     0.211848
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl17",
+     0.254418
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl18",
+     0.139432
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl19",
+     0.103185
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl2",
+     0.708437
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl20",
+     0.009523
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl3",
+     0.672613
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl4",
+     0.478971
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl5",
+     0.637469
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl6",
+     0.450537
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl7",
+     0.438303
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl8",
+     0.498075
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl9",
+     0.395932
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl0",
+     0.700633
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl1",
+     0.607029
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl10",
+     0.393458
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl11",
+     0.323309
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl12",
+     0.299721
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl13",
+     0.247328
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl14",
+     0.205221
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl15",
+     0.118673
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl16",
+     0.125748
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl17",
+     0.118382
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl2",
+     0.643669
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl3",
+     0.650156
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl4",
+     0.592341
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl5",
+     0.650422
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl6",
+     0.470659
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl7",
+     0.439041
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl8",
+     0.364475
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl9",
+     0.49472
+    ],
+    [
+     "K • 000.00",
+     0.966245
+    ],
+    [
+     "K • 000.01",
+     0.618579
+    ],
+    [
+     "K • 000.02",
+     0.803042
+    ],
+    [
+     "K • 000.03",
+     0.676423
+    ],
+    [
+     "K • 000.04",
+     0.675499
+    ],
+    [
+     "K • 000.05",
+     0.731589
+    ],
+    [
+     "K • 000.06",
+     0.600909
+    ],
+    [
+     "K • 000.07",
+     0.547319
+    ],
+    [
+     "K • 000.08",
+     0.427049
+    ],
+    [
+     "K • 000.09",
+     0.493798
+    ],
+    [
+     "K • 000.10",
+     0.407218
+    ],
+    [
+     "K • 000.11",
+     0.421397
+    ],
+    [
+     "K • 000.12",
+     0.196604
+    ],
+    [
+     "K • 000.13",
+     0.390727
+    ],
+    [
+     "K • 000.14",
+     0.282158
+    ],
+    [
+     "K • 000.15",
+     0.345387
+    ],
+    [
+     "K • 000.16",
+     0.405511
+    ],
+    [
+     "K • 000.17",
+     0.149816
+    ],
+    [
+     "K • 000.18",
+     0.154231
+    ],
+    [
+     "K • 001.00",
+     0.950525
+    ],
+    [
+     "K • 001.01",
+     0.927918
+    ],
+    [
+     "K • 001.02",
+     0.951075
+    ],
+    [
+     "K • 001.03",
+     0.571218
+    ],
+    [
+     "K • 001.04",
+     0.613427
+    ],
+    [
+     "K • 001.05",
+     0.785826
+    ],
+    [
+     "K • 001.06",
+     0.720209
+    ],
+    [
+     "K • 001.07",
+     0.704452
+    ],
+    [
+     "K • 001.08",
+     0.454231
+    ],
+    [
+     "K • 001.09",
+     0.388649
+    ],
+    [
+     "K • 001.10",
+     0.371178
+    ],
+    [
+     "K • 001.11",
+     0.51557
+    ],
+    [
+     "K • 001.12",
+     0.465324
+    ],
+    [
+     "K • 001.13",
+     0.294967
+    ],
+    [
+     "K • 001.14",
+     0.37348
+    ],
+    [
+     "K • 001.15",
+     0.316892
+    ],
+    [
+     "K • 001.16",
+     0.305079
+    ],
+    [
+     "K • 001.17",
+     0.257897
+    ],
+    [
+     "K • 001.18",
+     0.178027
+    ],
+    [
+     "K • 001.19",
+     0.169244
+    ],
+    [
+     "K • 001.20",
+     0.195361
+    ],
+    [
+     "K • 002.00",
+     1.577819
+    ],
+    [
+     "K • 002.01",
+     0.731031
+    ],
+    [
+     "K • 002.02",
+     1.709901
+    ],
+    [
+     "K • 002.03",
+     1.09068
+    ],
+    [
+     "K • 002.04",
+     1.013445
+    ],
+    [
+     "K • 002.05",
+     0.788722
+    ],
+    [
+     "K • 002.06",
+     0.773328
+    ],
+    [
+     "K • 002.07",
+     0.702371
+    ],
+    [
+     "K • 002.08",
+     0.809011
+    ],
+    [
+     "K • 002.09",
+     0.720395
+    ],
+    [
+     "K • 002.10",
+     0.845188
+    ],
+    [
+     "K • 002.11",
+     0.732418
+    ],
+    [
+     "K • 002.12",
+     0.468712
+    ],
+    [
+     "K • 002.13",
+     0.622051
+    ],
+    [
+     "K • 002.14",
+     0.368744
+    ],
+    [
+     "K • 003.01",
+     0.026495
+    ],
+    [
+     "K • 003.02",
+     0.573979
+    ],
+    [
+     "K • 003.03",
+     0.468646
+    ],
+    [
+     "K • 003.04",
+     0.468822
+    ],
+    [
+     "K • 003.05",
+     0.614816
+    ],
+    [
+     "K • 003.06",
+     0.611733
+    ],
+    [
+     "K • 003.07",
+     0.626747
+    ],
+    [
+     "K • 003.08",
+     0.537248
+    ],
+    [
+     "K • 003.09",
+     0.441182
+    ],
+    [
+     "K • 003.10",
+     0.408974
+    ],
+    [
+     "K • 003.11",
+     0.412959
+    ],
+    [
+     "K • 003.12",
+     0.396987
+    ],
+    [
+     "K • 003.13",
+     0.438449
+    ],
+    [
+     "K • 003.14",
+     0.358589
+    ],
+    [
+     "K • 003.15",
+     0.410117
+    ],
+    [
+     "K • 003.16",
+     0.297934
+    ],
+    [
+     "K • 003.17",
+     0.22182
+    ],
+    [
+     "K • 003.18",
+     0.279584
+    ],
+    [
+     "K • 003.19",
+     0.237058
+    ],
+    [
+     "K • 003.20",
+     0.104844
+    ],
+    [
+     "K • 003.21",
+     0.203657
+    ],
+    [
+     "K • 004.00",
+     0.284088
+    ],
+    [
+     "K • 004.01",
+     1.112966
+    ],
+    [
+     "K • 004.02",
+     1.422835
+    ],
+    [
+     "K • 004.03",
+     1.251699
+    ],
+    [
+     "K • 004.04",
+     1.387744
+    ],
+    [
+     "K • 004.05",
+     1.187867
+    ],
+    [
+     "K • 004.06",
+     0.847366
+    ],
+    [
+     "K • 004.07",
+     1.057091
+    ],
+    [
+     "K • 004.08",
+     0.956192
+    ],
+    [
+     "K • 004.09",
+     0.817416
+    ],
+    [
+     "K • 004.10",
+     0.824867
+    ],
+    [
+     "K • 004.11",
+     0.633035
+    ],
+    [
+     "K • 004.12",
+     0.661398
+    ],
+    [
+     "K • 004.13",
+     0.522166
+    ],
+    [
+     "K • 004.14",
+     0.627352
+    ],
+    [
+     "K • 004.15",
+     0.378531
+    ],
+    [
+     "K • 005.00",
+     1.479568
+    ],
+    [
+     "K • 005.01",
+     1.317003
+    ],
+    [
+     "K • 005.02",
+     1.101781
+    ],
+    [
+     "K • 005.03",
+     1.294046
+    ],
+    [
+     "K • 005.04",
+     1.097175
+    ],
+    [
+     "K • 005.05",
+     0.895018
+    ],
+    [
+     "K • 005.06",
+     0.853548
+    ],
+    [
+     "K • 005.07",
+     0.939624
+    ],
+    [
+     "K • 005.08",
+     0.663443
+    ],
+    [
+     "K • 005.09",
+     0.784377
+    ],
+    [
+     "K • 005.10",
+     0.683072
+    ],
+    [
+     "K • 005.11",
+     0.745506
+    ],
+    [
+     "K • 005.12",
+     0.555736
+    ],
+    [
+     "K • 005.13",
+     0.595085
+    ],
+    [
+     "K • 005.14",
+     0.455351
+    ],
+    [
+     "K • 005.15",
+     0.638069
+    ],
+    [
+     "K • 005.16",
+     0.411891
+    ],
+    [
+     "K • 005.17",
+     0.538569
+    ],
+    [
+     "K • 005.18",
+     0.286484
+    ],
+    [
+     "K • 005.19",
+     0.285093
+    ],
+    [
+     "K • 006.00",
+     0.010344
+    ],
+    [
+     "K • 006.01",
+     0.08545
+    ],
+    [
+     "K • 006.02",
+     0.256039
+    ],
+    [
+     "K • 006.03",
+     0.410848
+    ],
+    [
+     "K • 006.04",
+     0.269044
+    ],
+    [
+     "K • 006.05",
+     0.410775
+    ],
+    [
+     "K • 006.06",
+     0.266736
+    ],
+    [
+     "K • 006.07",
+     0.212089
+    ],
+    [
+     "K • 006.08",
+     0.209632
+    ],
+    [
+     "K • 006.09",
+     0.357552
+    ],
+    [
+     "K • 006.10",
+     0.218964
+    ],
+    [
+     "K • 006.11",
+     0.142214
+    ],
+    [
+     "K • 006.12",
+     0.170696
+    ],
+    [
+     "K • 006.13",
+     0.127467
+    ],
+    [
+     "K • 006.14",
+     0.192988
+    ],
+    [
+     "K • 006.15",
+     0.157357
+    ],
+    [
+     "K • 006.16",
+     0.015614
+    ],
+    [
+     "K • 007.00",
+     1.350762
+    ],
+    [
+     "K • 007.01",
+     0.910836
+    ],
+    [
+     "K • 007.02",
+     1.033275
+    ],
+    [
+     "K • 007.03",
+     0.878249
+    ],
+    [
+     "K • 007.04",
+     0.880536
+    ],
+    [
+     "K • 007.05",
+     1.157308
+    ],
+    [
+     "K • 007.06",
+     0.729944
+    ],
+    [
+     "K • 007.07",
+     0.681781
+    ],
+    [
+     "K • 007.08",
+     0.72709
+    ],
+    [
+     "K • 007.09",
+     0.686276
+    ],
+    [
+     "K • 007.10",
+     0.526219
+    ],
+    [
+     "K • 007.11",
+     0.449527
+    ],
+    [
+     "K • 007.12",
+     0.670205
+    ],
+    [
+     "K • 007.13",
+     0.580589
+    ],
+    [
+     "K • 007.14",
+     0.452003
+    ],
+    [
+     "K • 007.15",
+     0.488634
+    ],
+    [
+     "K • 007.16",
+     0.462573
+    ],
+    [
+     "K • 007.17",
+     0.44048
+    ],
+    [
+     "K • 007.18",
+     0.38388
+    ],
+    [
+     "K • 007.19",
+     0.306547
+    ],
+    [
+     "K • 007.20",
+     0.158854
+    ],
+    [
+     "K • 007.21",
+     0.308334
+    ]
+   ]
+  },
+  {
+   "frame": 753,
+   "examined": 210,
+   "air_control": 0,
+   "referenced_names": [
+    "A · arm2.side0.shoot0__n5__raceme__9__fl10",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl11",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl12",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl13",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl14",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl15",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl7",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl9",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl10",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl11",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl12",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl13",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl14",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl2",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl3",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl4",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl5",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl6",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl7",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl8",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl9",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl10",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl11",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl12",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl13",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl14",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl15",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl16",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl15",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl16",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl17",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl18",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl19",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl20",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl21",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl10",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl11",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl12",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl13",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl14",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl15",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl16",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl17",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl18",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl19",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl2",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl20",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl21",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl4",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl5",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl6",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl7",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl8",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl9",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl10",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl11",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl12",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl13",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl14",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl15",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl16",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl17",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl18",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl19",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl2",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl3",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl4",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl5",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl6",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl7",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl8",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl9",
+    "A · arm5.side2__n4__raceme__9__fl0",
+    "A · arm5.side2__n4__raceme__9__fl1",
+    "A · arm5.side2__n4__raceme__9__fl10",
+    "A · arm5.side2__n4__raceme__9__fl11",
+    "A · arm5.side2__n4__raceme__9__fl12",
+    "A · arm5.side2__n4__raceme__9__fl13",
+    "A · arm5.side2__n4__raceme__9__fl14",
+    "A · arm5.side2__n4__raceme__9__fl15",
+    "A · arm5.side2__n4__raceme__9__fl16",
+    "A · arm5.side2__n4__raceme__9__fl17",
+    "A · arm5.side2__n4__raceme__9__fl18",
+    "A · arm5.side2__n4__raceme__9__fl19",
+    "A · arm5.side2__n4__raceme__9__fl2",
+    "A · arm5.side2__n4__raceme__9__fl20",
+    "A · arm5.side2__n4__raceme__9__fl3",
+    "A · arm5.side2__n4__raceme__9__fl4",
+    "A · arm5.side2__n4__raceme__9__fl5",
+    "A · arm5.side2__n4__raceme__9__fl6",
+    "A · arm5.side2__n4__raceme__9__fl7",
+    "A · arm5.side2__n4__raceme__9__fl8",
+    "A · arm5.side2__n4__raceme__9__fl9",
+    "A · arm5.side2__n5__raceme__9__fl10",
+    "A · arm5.side2__n5__raceme__9__fl11",
+    "A · arm5.side2__n5__raceme__9__fl12",
+    "A · arm5.side2__n5__raceme__9__fl13",
+    "A · arm5.side2__n5__raceme__9__fl14",
+    "A · arm5.side2__n5__raceme__9__fl15",
+    "A · arm5.side2__n5__raceme__9__fl16",
+    "A · arm5.side2__n5__raceme__9__fl17",
+    "A · arm5.side2__n5__raceme__9__fl18",
+    "A · arm5.side2__n5__raceme__9__fl7",
+    "A · arm5.side2__n5__raceme__9__fl8",
+    "A · arm5.side2__n5__raceme__9__fl9",
+    "K • 000.07",
+    "K • 000.08",
+    "K • 000.09",
+    "K • 000.10",
+    "K • 000.11",
+    "K • 000.12",
+    "K • 000.13",
+    "K • 000.14",
+    "K • 000.15",
+    "K • 000.16",
+    "K • 000.17",
+    "K • 000.18",
+    "K • 001.00",
+    "K • 001.01",
+    "K • 001.02",
+    "K • 001.03",
+    "K • 001.04",
+    "K • 001.05",
+    "K • 001.06",
+    "K • 001.07",
+    "K • 001.08",
+    "K • 001.09",
+    "K • 001.10",
+    "K • 001.11",
+    "K • 001.12",
+    "K • 001.13",
+    "K • 001.14",
+    "K • 001.15",
+    "K • 001.16",
+    "K • 001.17",
+    "K • 001.18",
+    "K • 001.19",
+    "K • 001.20",
+    "K • 002.02",
+    "K • 002.03",
+    "K • 002.04",
+    "K • 002.05",
+    "K • 002.06",
+    "K • 002.07",
+    "K • 002.08",
+    "K • 002.09",
+    "K • 002.10",
+    "K • 002.11",
+    "K • 002.12",
+    "K • 002.13",
+    "K • 002.14",
+    "K • 003.15",
+    "K • 003.16",
+    "K • 003.17",
+    "K • 003.18",
+    "K • 003.19",
+    "K • 003.20",
+    "K • 003.21",
+    "K • 004.07",
+    "K • 004.09",
+    "K • 004.10",
+    "K • 004.11",
+    "K • 004.12",
+    "K • 004.13",
+    "K • 004.14",
+    "K • 004.15",
+    "K • 005.02",
+    "K • 005.03",
+    "K • 005.04",
+    "K • 005.05",
+    "K • 005.06",
+    "K • 005.07",
+    "K • 005.08",
+    "K • 005.09",
+    "K • 005.10",
+    "K • 005.11",
+    "K • 005.12",
+    "K • 005.13",
+    "K • 005.14",
+    "K • 005.15",
+    "K • 005.16",
+    "K • 005.17",
+    "K • 005.18",
+    "K • 005.19",
+    "K • 006.10",
+    "K • 006.11",
+    "K • 006.12",
+    "K • 006.13",
+    "K • 006.14",
+    "K • 006.15",
+    "K • 006.16",
+    "K • 007.02",
+    "K • 007.04",
+    "K • 007.05",
+    "K • 007.06",
+    "K • 007.07",
+    "K • 007.08",
+    "K • 007.09",
+    "K • 007.10",
+    "K • 007.11",
+    "K • 007.12",
+    "K • 007.13",
+    "K • 007.14",
+    "K • 007.15",
+    "K • 007.16",
+    "K • 007.17",
+    "K • 007.18",
+    "K • 007.19",
+    "K • 007.20",
+    "K • 007.21"
+   ],
+   "no_proper_cut": [
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl10",
+     0.529862
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl11",
+     0.322975
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl12",
+     0.458301
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl13",
+     0.438576
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl14",
+     0.37002
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl15",
+     0.263634
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl7",
+     0.032205
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl9",
+     0.374325
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl10",
+     0.357666
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl11",
+     0.44693
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl12",
+     0.329802
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl13",
+     0.219487
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl14",
+     0.169874
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl2",
+     0.402154
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl3",
+     0.617506
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl4",
+     0.839416
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl5",
+     0.635813
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl6",
+     0.581852
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl7",
+     0.502702
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl8",
+     0.468531
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl9",
+     0.472322
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl10",
+     0.049381
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl11",
+     0.000868
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl12",
+     0.067564
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl13",
+     0.101073
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl14",
+     0.043277
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl15",
+     0.014129
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl16",
+     0.004817
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl17",
+     0.070431
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl18",
+     0.005525
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl19",
+     0.100188
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl20",
+     0.01013
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl21",
+     0.032734
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl10",
+     0.45841
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl11",
+     0.412504
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl12",
+     0.397127
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl13",
+     0.337128
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl14",
+     0.383679
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl15",
+     0.304165
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl16",
+     0.279292
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl17",
+     0.271453
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl18",
+     0.14337
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl19",
+     0.207162
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl2",
+     0.008046
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl20",
+     0.215936
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl21",
+     0.097422
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl4",
+     0.07041
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl5",
+     0.428441
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl6",
+     0.044054
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl7",
+     0.018302
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl8",
+     0.621909
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl9",
+     0.195735
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl10",
+     0.478427
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl11",
+     0.529667
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl12",
+     0.488549
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl13",
+     0.370445
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl14",
+     0.245411
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl15",
+     0.447724
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl16",
+     0.15273
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl17",
+     0.255595
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl18",
+     0.124046
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl19",
+     0.134208
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl2",
+     0.010134
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl3",
+     0.688374
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl4",
+     0.026633
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl5",
+     0.864267
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl6",
+     0.051427
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl7",
+     0.714324
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl8",
+     0.538681
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl9",
+     0.678345
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl0",
+     0.004705
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl1",
+     0.010098
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl10",
+     0.400406
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl11",
+     0.287612
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl12",
+     0.31182
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl13",
+     0.236371
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl14",
+     0.237174
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl15",
+     0.163649
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl16",
+     0.211848
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl17",
+     0.254416
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl18",
+     0.13943
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl19",
+     0.103186
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl2",
+     0.343197
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl20",
+     0.009524
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl3",
+     0.562369
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl4",
+     0.312189
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl5",
+     0.637469
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl6",
+     0.450539
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl7",
+     0.438303
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl8",
+     0.498075
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl9",
+     0.395932
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl10",
+     0.25706
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl11",
+     0.287911
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl12",
+     0.299722
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl13",
+     0.247327
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl14",
+     0.205221
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl15",
+     0.118672
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl16",
+     0.125748
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl17",
+     0.118383
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl7",
+     0.400593
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl8",
+     0.364436
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl9",
+     0.13082
+    ],
+    [
+     "K • 000.07",
+     0.499392
+    ],
+    [
+     "K • 000.08",
+     0.427004
+    ],
+    [
+     "K • 000.09",
+     0.130577
+    ],
+    [
+     "K • 000.10",
+     0.266049
+    ],
+    [
+     "K • 000.11",
+     0.37526
+    ],
+    [
+     "K • 000.12",
+     0.196601
+    ],
+    [
+     "K • 000.13",
+     0.390726
+    ],
+    [
+     "K • 000.14",
+     0.282157
+    ],
+    [
+     "K • 000.15",
+     0.345388
+    ],
+    [
+     "K • 000.16",
+     0.405513
+    ],
+    [
+     "K • 000.17",
+     0.149815
+    ],
+    [
+     "K • 000.18",
+     0.154232
+    ],
+    [
+     "K • 001.00",
+     0.007706
+    ],
+    [
+     "K • 001.01",
+     0.014569
+    ],
+    [
+     "K • 001.02",
+     0.460741
+    ],
+    [
+     "K • 001.03",
+     0.477594
+    ],
+    [
+     "K • 001.04",
+     0.399828
+    ],
+    [
+     "K • 001.05",
+     0.785828
+    ],
+    [
+     "K • 001.06",
+     0.720209
+    ],
+    [
+     "K • 001.07",
+     0.704452
+    ],
+    [
+     "K • 001.08",
+     0.454232
+    ],
+    [
+     "K • 001.09",
+     0.38865
+    ],
+    [
+     "K • 001.10",
+     0.371175
+    ],
+    [
+     "K • 001.11",
+     0.515571
+    ],
+    [
+     "K • 001.12",
+     0.465325
+    ],
+    [
+     "K • 001.13",
+     0.294966
+    ],
+    [
+     "K • 001.14",
+     0.373479
+    ],
+    [
+     "K • 001.15",
+     0.316891
+    ],
+    [
+     "K • 001.16",
+     0.305082
+    ],
+    [
+     "K • 001.17",
+     0.257896
+    ],
+    [
+     "K • 001.18",
+     0.178028
+    ],
+    [
+     "K • 001.19",
+     0.169245
+    ],
+    [
+     "K • 001.20",
+     0.195361
+    ],
+    [
+     "K • 002.02",
+     0.786896
+    ],
+    [
+     "K • 002.03",
+     0.819152
+    ],
+    [
+     "K • 002.04",
+     0.997463
+    ],
+    [
+     "K • 002.05",
+     0.788724
+    ],
+    [
+     "K • 002.06",
+     0.773328
+    ],
+    [
+     "K • 002.07",
+     0.702369
+    ],
+    [
+     "K • 002.08",
+     0.809009
+    ],
+    [
+     "K • 002.09",
+     0.720397
+    ],
+    [
+     "K • 002.10",
+     0.845186
+    ],
+    [
+     "K • 002.11",
+     0.732418
+    ],
+    [
+     "K • 002.12",
+     0.468715
+    ],
+    [
+     "K • 002.13",
+     0.622052
+    ],
+    [
+     "K • 002.14",
+     0.368747
+    ],
+    [
+     "K • 003.15",
+     0.037505
+    ],
+    [
+     "K • 003.16",
+     0.01763
+    ],
+    [
+     "K • 003.17",
+     0.207488
+    ],
+    [
+     "K • 003.18",
+     0.017769
+    ],
+    [
+     "K • 003.19",
+     0.237058
+    ],
+    [
+     "K • 003.20",
+     0.104845
+    ],
+    [
+     "K • 003.21",
+     0.203657
+    ],
+    [
+     "K • 004.07",
+     0.033757
+    ],
+    [
+     "K • 004.09",
+     0.418772
+    ],
+    [
+     "K • 004.10",
+     0.757226
+    ],
+    [
+     "K • 004.11",
+     0.394074
+    ],
+    [
+     "K • 004.12",
+     0.6614
+    ],
+    [
+     "K • 004.13",
+     0.522166
+    ],
+    [
+     "K • 004.14",
+     0.62735
+    ],
+    [
+     "K • 004.15",
+     0.378528
+    ],
+    [
+     "K • 005.02",
+     0.009896
+    ],
+    [
+     "K • 005.03",
+     0.873285
+    ],
+    [
+     "K • 005.04",
+     0.029717
+    ],
+    [
+     "K • 005.05",
+     0.89276
+    ],
+    [
+     "K • 005.06",
+     0.073569
+    ],
+    [
+     "K • 005.07",
+     0.939622
+    ],
+    [
+     "K • 005.08",
+     0.505875
+    ],
+    [
+     "K • 005.09",
+     0.717781
+    ],
+    [
+     "K • 005.10",
+     0.683072
+    ],
+    [
+     "K • 005.11",
+     0.745508
+    ],
+    [
+     "K • 005.12",
+     0.555739
+    ],
+    [
+     "K • 005.13",
+     0.595085
+    ],
+    [
+     "K • 005.14",
+     0.45535
+    ],
+    [
+     "K • 005.15",
+     0.638069
+    ],
+    [
+     "K • 005.16",
+     0.411894
+    ],
+    [
+     "K • 005.17",
+     0.53857
+    ],
+    [
+     "K • 005.18",
+     0.286484
+    ],
+    [
+     "K • 005.19",
+     0.285091
+    ],
+    [
+     "K • 006.10",
+     0.095682
+    ],
+    [
+     "K • 006.11",
+     0.001138
+    ],
+    [
+     "K • 006.12",
+     0.094824
+    ],
+    [
+     "K • 006.13",
+     0.127464
+    ],
+    [
+     "K • 006.14",
+     0.145157
+    ],
+    [
+     "K • 006.15",
+     0.14447
+    ],
+    [
+     "K • 006.16",
+     0.015614
+    ],
+    [
+     "K • 007.02",
+     0.008266
+    ],
+    [
+     "K • 007.04",
+     0.070258
+    ],
+    [
+     "K • 007.05",
+     0.73594
+    ],
+    [
+     "K • 007.06",
+     0.054119
+    ],
+    [
+     "K • 007.07",
+     0.018293
+    ],
+    [
+     "K • 007.08",
+     0.727093
+    ],
+    [
+     "K • 007.09",
+     0.293948
+    ],
+    [
+     "K • 007.10",
+     0.51948
+    ],
+    [
+     "K • 007.11",
+     0.449525
+    ],
+    [
+     "K • 007.12",
+     0.670205
+    ],
+    [
+     "K • 007.13",
+     0.580589
+    ],
+    [
+     "K • 007.14",
+     0.452004
+    ],
+    [
+     "K • 007.15",
+     0.488637
+    ],
+    [
+     "K • 007.16",
+     0.462575
+    ],
+    [
+     "K • 007.17",
+     0.440481
+    ],
+    [
+     "K • 007.18",
+     0.383877
+    ],
+    [
+     "K • 007.19",
+     0.306547
+    ],
+    [
+     "K • 007.20",
+     0.158854
+    ],
+    [
+     "K • 007.21",
+     0.308334
+    ]
+   ]
+  },
+  {
+   "frame": 778,
+   "examined": 0,
+   "air_control": 0,
+   "referenced_names": [],
+   "no_proper_cut": []
+  },
+  {
+   "frame": 785,
+   "examined": 0,
+   "air_control": 0,
+   "referenced_names": [],
+   "no_proper_cut": []
+  },
+  {
+   "frame": 1064,
+   "examined": 304,
+   "air_control": 0,
+   "referenced_names": [
+    "A · arm2.side0.shoot0__n5__raceme__9__fl0",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl1",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl10",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl11",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl12",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl13",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl14",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl15",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl2",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl3",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl4",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl5",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl6",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl7",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl8",
+    "A · arm2.side0.shoot0__n5__raceme__9__fl9",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl0",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl1",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl10",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl11",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl12",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl13",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl14",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl2",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl3",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl4",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl5",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl6",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl7",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl8",
+    "A · arm2.side0.shoot0__n6__raceme__9__fl9",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl0",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl1",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl10",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl11",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl12",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl13",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl14",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl15",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl16",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl2",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl3",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl4",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl5",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl6",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl7",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl8",
+    "A · arm2.side2.shoot0__n5__raceme__9__fl9",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl0",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl1",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl10",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl11",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl12",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl13",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl14",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl15",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl16",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl17",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl18",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl19",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl2",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl20",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl21",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl3",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl4",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl5",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl6",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl7",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl8",
+    "A · arm2.side2.shoot0__n6__raceme__9__fl9",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl0",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl1",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl10",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl11",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl12",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl13",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl14",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl15",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl16",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl17",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl18",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl19",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl2",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl20",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl21",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl3",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl4",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl5",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl6",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl7",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl8",
+    "A · arm3.side2.shoot0__n4__raceme__9__fl9",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl0",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl1",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl10",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl11",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl12",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl13",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl14",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl15",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl16",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl17",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl18",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl19",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl2",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl3",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl4",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl5",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl6",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl7",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl8",
+    "A · arm3.side2.shoot0__n6__raceme__9__fl9",
+    "A · arm5.side2__n4__raceme__9__fl0",
+    "A · arm5.side2__n4__raceme__9__fl1",
+    "A · arm5.side2__n4__raceme__9__fl10",
+    "A · arm5.side2__n4__raceme__9__fl11",
+    "A · arm5.side2__n4__raceme__9__fl12",
+    "A · arm5.side2__n4__raceme__9__fl13",
+    "A · arm5.side2__n4__raceme__9__fl14",
+    "A · arm5.side2__n4__raceme__9__fl15",
+    "A · arm5.side2__n4__raceme__9__fl16",
+    "A · arm5.side2__n4__raceme__9__fl17",
+    "A · arm5.side2__n4__raceme__9__fl18",
+    "A · arm5.side2__n4__raceme__9__fl19",
+    "A · arm5.side2__n4__raceme__9__fl2",
+    "A · arm5.side2__n4__raceme__9__fl20",
+    "A · arm5.side2__n4__raceme__9__fl3",
+    "A · arm5.side2__n4__raceme__9__fl4",
+    "A · arm5.side2__n4__raceme__9__fl5",
+    "A · arm5.side2__n4__raceme__9__fl6",
+    "A · arm5.side2__n4__raceme__9__fl7",
+    "A · arm5.side2__n4__raceme__9__fl8",
+    "A · arm5.side2__n4__raceme__9__fl9",
+    "A · arm5.side2__n5__raceme__9__fl0",
+    "A · arm5.side2__n5__raceme__9__fl1",
+    "A · arm5.side2__n5__raceme__9__fl10",
+    "A · arm5.side2__n5__raceme__9__fl11",
+    "A · arm5.side2__n5__raceme__9__fl12",
+    "A · arm5.side2__n5__raceme__9__fl13",
+    "A · arm5.side2__n5__raceme__9__fl14",
+    "A · arm5.side2__n5__raceme__9__fl15",
+    "A · arm5.side2__n5__raceme__9__fl16",
+    "A · arm5.side2__n5__raceme__9__fl17",
+    "A · arm5.side2__n5__raceme__9__fl18",
+    "A · arm5.side2__n5__raceme__9__fl2",
+    "A · arm5.side2__n5__raceme__9__fl3",
+    "A · arm5.side2__n5__raceme__9__fl4",
+    "A · arm5.side2__n5__raceme__9__fl5",
+    "A · arm5.side2__n5__raceme__9__fl6",
+    "A · arm5.side2__n5__raceme__9__fl7",
+    "A · arm5.side2__n5__raceme__9__fl8",
+    "A · arm5.side2__n5__raceme__9__fl9",
+    "K • 000.00",
+    "K • 000.01",
+    "K • 000.02",
+    "K • 000.03",
+    "K • 000.04",
+    "K • 000.05",
+    "K • 000.06",
+    "K • 000.07",
+    "K • 000.08",
+    "K • 000.09",
+    "K • 000.10",
+    "K • 000.11",
+    "K • 000.12",
+    "K • 000.13",
+    "K • 000.14",
+    "K • 000.15",
+    "K • 000.16",
+    "K • 000.17",
+    "K • 000.18",
+    "K • 001.00",
+    "K • 001.01",
+    "K • 001.02",
+    "K • 001.03",
+    "K • 001.04",
+    "K • 001.05",
+    "K • 001.06",
+    "K • 001.07",
+    "K • 001.08",
+    "K • 001.09",
+    "K • 001.10",
+    "K • 001.11",
+    "K • 001.12",
+    "K • 001.13",
+    "K • 001.14",
+    "K • 001.15",
+    "K • 001.16",
+    "K • 001.17",
+    "K • 001.18",
+    "K • 001.19",
+    "K • 001.20",
+    "K • 002.00",
+    "K • 002.01",
+    "K • 002.02",
+    "K • 002.03",
+    "K • 002.04",
+    "K • 002.05",
+    "K • 002.06",
+    "K • 002.07",
+    "K • 002.08",
+    "K • 002.09",
+    "K • 002.10",
+    "K • 002.11",
+    "K • 002.12",
+    "K • 002.13",
+    "K • 002.14",
+    "K • 003.00",
+    "K • 003.01",
+    "K • 003.02",
+    "K • 003.03",
+    "K • 003.04",
+    "K • 003.05",
+    "K • 003.06",
+    "K • 003.07",
+    "K • 003.08",
+    "K • 003.09",
+    "K • 003.10",
+    "K • 003.11",
+    "K • 003.12",
+    "K • 003.13",
+    "K • 003.14",
+    "K • 003.15",
+    "K • 003.16",
+    "K • 003.17",
+    "K • 003.18",
+    "K • 003.19",
+    "K • 003.20",
+    "K • 003.21",
+    "K • 004.00",
+    "K • 004.01",
+    "K • 004.02",
+    "K • 004.03",
+    "K • 004.04",
+    "K • 004.05",
+    "K • 004.06",
+    "K • 004.07",
+    "K • 004.08",
+    "K • 004.09",
+    "K • 004.10",
+    "K • 004.11",
+    "K • 004.12",
+    "K • 004.13",
+    "K • 004.14",
+    "K • 004.15",
+    "K • 005.00",
+    "K • 005.01",
+    "K • 005.02",
+    "K • 005.03",
+    "K • 005.04",
+    "K • 005.05",
+    "K • 005.06",
+    "K • 005.07",
+    "K • 005.08",
+    "K • 005.09",
+    "K • 005.10",
+    "K • 005.11",
+    "K • 005.12",
+    "K • 005.13",
+    "K • 005.14",
+    "K • 005.15",
+    "K • 005.16",
+    "K • 005.17",
+    "K • 005.18",
+    "K • 005.19",
+    "K • 006.00",
+    "K • 006.01",
+    "K • 006.02",
+    "K • 006.03",
+    "K • 006.04",
+    "K • 006.05",
+    "K • 006.06",
+    "K • 006.07",
+    "K • 006.08",
+    "K • 006.09",
+    "K • 006.10",
+    "K • 006.11",
+    "K • 006.12",
+    "K • 006.13",
+    "K • 006.14",
+    "K • 006.15",
+    "K • 006.16",
+    "K • 007.00",
+    "K • 007.01",
+    "K • 007.02",
+    "K • 007.03",
+    "K • 007.04",
+    "K • 007.05",
+    "K • 007.06",
+    "K • 007.07",
+    "K • 007.08",
+    "K • 007.09",
+    "K • 007.10",
+    "K • 007.11",
+    "K • 007.12",
+    "K • 007.13",
+    "K • 007.14",
+    "K • 007.15",
+    "K • 007.16",
+    "K • 007.17",
+    "K • 007.18",
+    "K • 007.19",
+    "K • 007.20",
+    "K • 007.21"
+   ],
+   "no_proper_cut": [
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl0",
+     1.490127
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl1",
+     1.367268
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl10",
+     0.205212
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl11",
+     0.018373
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl2",
+     1.024631
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl3",
+     1.03564
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl4",
+     1.235037
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl5",
+     0.971705
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl6",
+     1.048679
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl7",
+     1.008518
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl8",
+     0.787385
+    ],
+    [
+     "A · arm2.side0.shoot0__n5__raceme__9__fl9",
+     0.489396
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl0",
+     0.976641
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl1",
+     1.210291
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl2",
+     0.873867
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl3",
+     0.822194
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl4",
+     0.852866
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl5",
+     0.635813
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl6",
+     0.581853
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl7",
+     0.494949
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl8",
+     0.298242
+    ],
+    [
+     "A · arm2.side0.shoot0__n6__raceme__9__fl9",
+     0.146514
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl0",
+     0.512148
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl1",
+     0.375661
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl10",
+     0.113005
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl11",
+     0.057908
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl12",
+     0.004838
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl2",
+     0.310537
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl3",
+     0.298304
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl4",
+     0.408604
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl5",
+     0.286555
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl6",
+     0.168052
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl7",
+     0.206024
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl8",
+     0.266319
+    ],
+    [
+     "A · arm2.side2.shoot0__n5__raceme__9__fl9",
+     0.095574
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl0",
+     0.711988
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl1",
+     0.730378
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl10",
+     0.390003
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl11",
+     0.2768
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl12",
+     0.269251
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl13",
+     0.15433
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl14",
+     0.191823
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl15",
+     0.119715
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl2",
+     0.760889
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl3",
+     0.616391
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl4",
+     0.592472
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl5",
+     0.647663
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl6",
+     0.541701
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl7",
+     0.625751
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl8",
+     0.291079
+    ],
+    [
+     "A · arm2.side2.shoot0__n6__raceme__9__fl9",
+     0.32889
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl0",
+     1.073727
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl1",
+     0.98964
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl10",
+     0.430125
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl11",
+     0.324458
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl12",
+     0.269063
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl13",
+     0.101506
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl14",
+     0.044495
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl2",
+     1.005901
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl3",
+     0.766992
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl4",
+     0.882441
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl5",
+     0.673744
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl6",
+     0.594192
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl7",
+     0.682122
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl8",
+     0.621909
+    ],
+    [
+     "A · arm3.side2.shoot0__n4__raceme__9__fl9",
+     0.456979
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl0",
+     0.982638
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl1",
+     1.287967
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl10",
+     0.422829
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl11",
+     0.342523
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl12",
+     0.214643
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl13",
+     0.033543
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl2",
+     1.126439
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl3",
+     1.018377
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl4",
+     0.981693
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl5",
+     0.865037
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl6",
+     0.595694
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl7",
+     0.713154
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl8",
+     0.705315
+    ],
+    [
+     "A · arm3.side2.shoot0__n6__raceme__9__fl9",
+     0.739327
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl0",
+     0.568937
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl1",
+     0.630443
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl10",
+     0.268241
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl11",
+     0.087
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl12",
+     0.053794
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl2",
+     0.69446
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl3",
+     0.659342
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl4",
+     0.469521
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl5",
+     0.624891
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl6",
+     0.44165
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl7",
+     0.429655
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl8",
+     0.486238
+    ],
+    [
+     "A · arm5.side2__n4__raceme__9__fl9",
+     0.330332
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl0",
+     0.700634
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl1",
+     0.607029
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl10",
+     0.37158
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl11",
+     0.241673
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl12",
+     0.121039
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl2",
+     0.643669
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl3",
+     0.650158
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl4",
+     0.592339
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl5",
+     0.650422
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl6",
+     0.470661
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl7",
+     0.439042
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl8",
+     0.364476
+    ],
+    [
+     "A · arm5.side2__n5__raceme__9__fl9",
+     0.494718
+    ],
+    [
+     "K • 000.00",
+     0.966242
+    ],
+    [
+     "K • 000.01",
+     0.618583
+    ],
+    [
+     "K • 000.02",
+     0.80304
+    ],
+    [
+     "K • 000.03",
+     0.676423
+    ],
+    [
+     "K • 000.04",
+     0.675499
+    ],
+    [
+     "K • 000.05",
+     0.731589
+    ],
+    [
+     "K • 000.06",
+     0.600909
+    ],
+    [
+     "K • 000.07",
+     0.547322
+    ],
+    [
+     "K • 000.08",
+     0.42705
+    ],
+    [
+     "K • 000.09",
+     0.493645
+    ],
+    [
+     "K • 000.10",
+     0.358158
+    ],
+    [
+     "K • 000.11",
+     0.311994
+    ],
+    [
+     "K • 000.12",
+     0.024697
+    ],
+    [
+     "K • 000.13",
+     0.091422
+    ],
+    [
+     "K • 000.14",
+     0.048593
+    ],
+    [
+     "K • 000.15",
+     0.067401
+    ],
+    [
+     "K • 000.16",
+     0.120302
+    ],
+    [
+     "K • 001.00",
+     0.931772
+    ],
+    [
+     "K • 001.01",
+     0.909612
+    ],
+    [
+     "K • 001.02",
+     0.932311
+    ],
+    [
+     "K • 001.03",
+     0.55995
+    ],
+    [
+     "K • 001.04",
+     0.601324
+    ],
+    [
+     "K • 001.05",
+     0.770322
+    ],
+    [
+     "K • 001.06",
+     0.705997
+    ],
+    [
+     "K • 001.07",
+     0.690556
+    ],
+    [
+     "K • 001.08",
+     0.412999
+    ],
+    [
+     "K • 001.09",
+     0.293424
+    ],
+    [
+     "K • 001.10",
+     0.208449
+    ],
+    [
+     "K • 001.11",
+     0.261973
+    ],
+    [
+     "K • 001.12",
+     0.151616
+    ],
+    [
+     "K • 001.14",
+     0.000387
+    ],
+    [
+     "K • 001.16",
+     0.002012
+    ],
+    [
+     "K • 001.17",
+     0.021784
+    ],
+    [
+     "K • 001.20",
+     0.023734
+    ],
+    [
+     "K • 002.00",
+     1.577815
+    ],
+    [
+     "K • 002.01",
+     0.731031
+    ],
+    [
+     "K • 002.02",
+     1.709902
+    ],
+    [
+     "K • 002.03",
+     1.090682
+    ],
+    [
+     "K • 002.04",
+     1.013443
+    ],
+    [
+     "K • 002.05",
+     0.788721
+    ],
+    [
+     "K • 002.06",
+     0.773328
+    ],
+    [
+     "K • 002.07",
+     0.668914
+    ],
+    [
+     "K • 002.08",
+     0.534361
+    ],
+    [
+     "K • 002.09",
+     0.236908
+    ],
+    [
+     "K • 002.10",
+     0.380295
+    ],
+    [
+     "K • 002.11",
+     0.271764
+    ],
+    [
+     "K • 002.12",
+     0.127462
+    ],
+    [
+     "K • 002.13",
+     0.274148
+    ],
+    [
+     "K • 002.14",
+     0.091189
+    ],
+    [
+     "K • 003.00",
+     0.963358
+    ],
+    [
+     "K • 003.01",
+     0.606463
+    ],
+    [
+     "K • 003.02",
+     0.795571
+    ],
+    [
+     "K • 003.03",
+     0.763753
+    ],
+    [
+     "K • 003.04",
+     0.542481
+    ],
+    [
+     "K • 003.05",
+     0.853537
+    ],
+    [
+     "K • 003.06",
+     0.742675
+    ],
+    [
+     "K • 003.07",
+     0.626747
+    ],
+    [
+     "K • 003.08",
+     0.537246
+    ],
+    [
+     "K • 003.09",
+     0.441183
+    ],
+    [
+     "K • 003.10",
+     0.408974
+    ],
+    [
+     "K • 003.11",
+     0.412959
+    ],
+    [
+     "K • 003.12",
+     0.396986
+    ],
+    [
+     "K • 003.13",
+     0.438113
+    ],
+    [
+     "K • 003.14",
+     0.333823
+    ],
+    [
+     "K • 003.15",
+     0.32141
+    ],
+    [
+     "K • 003.16",
+     0.155151
+    ],
+    [
+     "K • 003.17",
+     0.088349
+    ],
+    [
+     "K • 003.18",
+     0.054358
+    ],
+    [
+     "K • 003.19",
+     0.036214
+    ],
+    [
+     "K • 003.21",
+     0.060563
+    ],
+    [
+     "K • 004.00",
+     1.451814
+    ],
+    [
+     "K • 004.01",
+     1.222643
+    ],
+    [
+     "K • 004.02",
+     1.422835
+    ],
+    [
+     "K • 004.03",
+     1.251701
+    ],
+    [
+     "K • 004.04",
+     1.387744
+    ],
+    [
+     "K • 004.05",
+     1.187862
+    ],
+    [
+     "K • 004.06",
+     0.847364
+    ],
+    [
+     "K • 004.07",
+     1.005531
+    ],
+    [
+     "K • 004.08",
+     0.840709
+    ],
+    [
+     "K • 004.09",
+     0.517075
+    ],
+    [
+     "K • 004.10",
+     0.335941
+    ],
+    [
+     "K • 004.11",
+     0.186868
+    ],
+    [
+     "K • 004.12",
+     0.221011
+    ],
+    [
+     "K • 004.13",
+     0.162887
+    ],
+    [
+     "K • 004.14",
+     0.278781
+    ],
+    [
+     "K • 004.15",
+     0.104381
+    ],
+    [
+     "K • 005.00",
+     1.477146
+    ],
+    [
+     "K • 005.01",
+     1.314845
+    ],
+    [
+     "K • 005.02",
+     1.099977
+    ],
+    [
+     "K • 005.03",
+     1.291929
+    ],
+    [
+     "K • 005.04",
+     1.09538
+    ],
+    [
+     "K • 005.05",
+     0.893554
+    ],
+    [
+     "K • 005.06",
+     0.852153
+    ],
+    [
+     "K • 005.07",
+     0.938086
+    ],
+    [
+     "K • 005.08",
+     0.662359
+    ],
+    [
+     "K • 005.09",
+     0.777973
+    ],
+    [
+     "K • 005.10",
+     0.567346
+    ],
+    [
+     "K • 005.11",
+     0.493587
+    ],
+    [
+     "K • 005.12",
+     0.212165
+    ],
+    [
+     "K • 005.13",
+     0.149543
+    ],
+    [
+     "K • 005.14",
+     0.07211
+    ],
+    [
+     "K • 005.15",
+     0.229638
+    ],
+    [
+     "K • 005.16",
+     0.113179
+    ],
+    [
+     "K • 005.17",
+     0.135187
+    ],
+    [
+     "K • 005.18",
+     0.035264
+    ],
+    [
+     "K • 005.19",
+     0.056523
+    ],
+    [
+     "K • 006.00",
+     0.491047
+    ],
+    [
+     "K • 006.01",
+     0.610562
+    ],
+    [
+     "K • 006.02",
+     0.685821
+    ],
+    [
+     "K • 006.03",
+     0.433648
+    ],
+    [
+     "K • 006.04",
+     0.431657
+    ],
+    [
+     "K • 006.05",
+     0.410775
+    ],
+    [
+     "K • 006.06",
+     0.266736
+    ],
+    [
+     "K • 006.07",
+     0.21209
+    ],
+    [
+     "K • 006.08",
+     0.209631
+    ],
+    [
+     "K • 006.09",
+     0.357541
+    ],
+    [
+     "K • 006.10",
+     0.197363
+    ],
+    [
+     "K • 006.11",
+     0.057867
+    ],
+    [
+     "K • 006.12",
+     0.046492
+    ],
+    [
+     "K • 007.00",
+     1.35076
+    ],
+    [
+     "K • 007.01",
+     0.910841
+    ],
+    [
+     "K • 007.02",
+     1.033273
+    ],
+    [
+     "K • 007.03",
+     0.878252
+    ],
+    [
+     "K • 007.04",
+     0.880536
+    ],
+    [
+     "K • 007.05",
+     1.157309
+    ],
+    [
+     "K • 007.06",
+     0.729945
+    ],
+    [
+     "K • 007.07",
+     0.681782
+    ],
+    [
+     "K • 007.08",
+     0.727092
+    ],
+    [
+     "K • 007.09",
+     0.686276
+    ],
+    [
+     "K • 007.10",
+     0.495641
+    ],
+    [
+     "K • 007.11",
+     0.33074
+    ],
+    [
+     "K • 007.12",
+     0.411427
+    ],
+    [
+     "K • 007.13",
+     0.255078
+    ],
+    [
+     "K • 007.14",
+     0.110332
+    ],
+    [
+     "K • 007.15",
+     0.138436
+    ],
+    [
+     "K • 007.16",
+     0.091192
+    ],
+    [
+     "K • 007.17",
+     0.083995
+    ],
+    [
+     "K • 007.18",
+     0.074685
+    ],
+    [
+     "K • 007.19",
+     0.031885
+    ],
+    [
+     "K • 007.21",
+     0.038307
+    ]
+   ]
+  }
+ ]
+}
