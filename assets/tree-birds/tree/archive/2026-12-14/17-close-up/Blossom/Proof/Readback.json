@@ -1,0 +1,1513 @@
+{
+  "studio": "Yoshino-After-the-Leaf.blend",
+  "parent": "Yoshino-Winter-Wood.blend",
+  "studio_sha256": "fdf77f2fbc4a30765718b948d57d3ba65b4cd4e16ffbe5daeb51798aa0e8a9bd",
+  "parent_sha256": "572c12b00d0a7be4b3b674aa2de702605cdf340ed20ce19ea16f342f6e535815",
+  "revision": "7d86b5246d840a8dcbb67797738ef160a0c6ca60",
+  "timeline": [
+    1,
+    1702,
+    24
+  ],
+  "retained": {
+    "objects": 1558,
+    "positions": 10237308,
+    "key_times": 174834,
+    "sha256": "527acbd4ca0db6111839ed011ff999a9ad4f6f453f0d7162f08f0066cae1bed5"
+  },
+  "schedule": {
+    "variation": 151.43099975585938,
+    "first_release": 1489.6610503712736,
+    "last_release": 1552.98208917828,
+    "last_landing": 1565.7895927861714,
+    "focus_release": 1528.463937916303,
+    "focus_placement": 1541.9100305218938,
+    "closure_old": 1547.0,
+    "hidden_old": 1561.0,
+    "release_after_old_fade": 65,
+    "land_after_old_fade": 209,
+    "land_after_old_hide": 5,
+    "last_slot": 3010,
+    "flight_ease": "SMOOTHSTEP"
+  },
+  "summer_visibility": {},
+  "pivot_frames": [
+    1528.49869,
+    1528.6198,
+    1528.68472,
+    1528.7324,
+    1528.78852,
+    1528.99756,
+    1529.24374,
+    1530.10394
+  ],
+  "finishing_summer_extension": 1,
+  "summer_offset_from_mature": 0.02441830730305372,
+  "stages": [
+    {
+      "frame": 1382,
+      "exposed": 0,
+      "resting": 0,
+      "active_leaves": 0,
+      "main_branch_mm": 0.0,
+      "next_branch_mm": 0.0,
+      "focus": {
+        "shown": false,
+        "position": [
+          1.42237592,
+          -2.25247955,
+          6.24993849
+        ],
+        "scale": 0.0,
+        "travel": 0.0,
+        "gap_mm": 0.0,
+        "exposed": 0.0,
+        "scar_strength": 0.0
+      },
+      "late": {
+        "shown": false,
+        "position": [
+          0.81091094,
+          1.81049752,
+          5.96049643
+        ],
+        "scale": 0.0,
+        "travel": 0.0
+      },
+      "leaves": 599,
+      "flowers": 71867,
+      "petals": 464
+    },
+    {
+      "frame": 1403,
+      "exposed": 0,
+      "resting": 0,
+      "active_leaves": 562,
+      "main_branch_mm": 40.4248,
+      "next_branch_mm": 0.0,
+      "focus": {
+        "shown": false,
+        "position": [
+          1.41401374,
+          -2.37355113,
+          6.20648241
+        ],
+        "scale": 0.0,
+        "travel": 0.0,
+        "gap_mm": 0.0,
+        "exposed": 0.0,
+        "scar_strength": 0.0
+      },
+      "late": {
+        "shown": false,
+        "position": [
+          0.77653819,
+          1.77442622,
+          5.8990078
+        ],
+        "scale": 0.0,
+        "travel": 0.0
+      },
+      "leaves": 44610,
+      "flowers": 61191,
+      "petals": 13587
+    },
+    {
+      "frame": 1456,
+      "exposed": 0,
+      "resting": 0,
+      "active_leaves": 1957,
+      "main_branch_mm": 193.5125,
+      "next_branch_mm": 0.0012,
+      "focus": {
+        "shown": true,
+        "position": [
+          1.41881275,
+          -2.27037668,
+          6.21362734
+        ],
+        "scale": 0.9752712,
+        "travel": 0.0,
+        "gap_mm": 0.000421,
+        "exposed": 0.0,
+        "scar_strength": 0.0,
+        "closest_matching_leaf_mm": 0.0
+      },
+      "late": {
+        "shown": true,
+        "position": [
+          0.94918585,
+          1.86002398,
+          5.81166792
+        ],
+        "scale": 1.0388765,
+        "travel": 0.0
+      },
+      "node_ndc": [
+        0.2687002420425415,
+        0.6735852956771851,
+        0.07823365926742554
+      ],
+      "leaves": 46450,
+      "flowers": 0,
+      "petals": 2356
+    },
+    {
+      "frame": 1495,
+      "exposed": 49,
+      "resting": 5,
+      "active_leaves": 1957,
+      "main_branch_mm": 196.0118,
+      "next_branch_mm": 0.0006,
+      "focus": {
+        "shown": true,
+        "position": [
+          1.3149091,
+          -2.35264659,
+          6.17928028
+        ],
+        "scale": 0.9752712,
+        "travel": 0.0,
+        "gap_mm": 0.001884,
+        "exposed": 0.0,
+        "scar_strength": 0.0
+      },
+      "late": {
+        "shown": true,
+        "position": [
+          0.88842666,
+          1.81539929,
+          5.82745075
+        ],
+        "scale": 1.0388765,
+        "travel": 0.0
+      },
+      "node_ndc": [
+        0.2687027156352997,
+        0.6735600829124451,
+        0.07823371887207031
+      ]
+    },
+    {
+      "frame": 1508,
+      "exposed": 476,
+      "resting": 262,
+      "active_leaves": 1957,
+      "main_branch_mm": 192.1799,
+      "next_branch_mm": 0.0007,
+      "focus": {
+        "shown": true,
+        "position": [
+          1.34283209,
+          -2.32311058,
+          6.21080208
+        ],
+        "scale": 0.9752712,
+        "travel": 0.0,
+        "gap_mm": 0.00315,
+        "exposed": 0.0,
+        "scar_strength": 0.0
+      },
+      "late": {
+        "shown": true,
+        "position": [
+          0.83744156,
+          1.83640349,
+          5.91205311
+        ],
+        "scale": 1.0388765,
+        "travel": 0.0
+      },
+      "node_ndc": [
+        0.26497024297714233,
+        0.6763637661933899,
+        0.07701259851455688
+      ]
+    },
+    {
+      "frame": 1518,
+      "exposed": 869,
+      "resting": 664,
+      "active_leaves": 1957,
+      "main_branch_mm": 189.8013,
+      "next_branch_mm": 0.0017,
+      "focus": {
+        "shown": true,
+        "position": [
+          1.41677177,
+          -2.25906515,
+          6.27659416
+        ],
+        "scale": 0.9752712,
+        "travel": 0.0,
+        "gap_mm": 0.001132,
+        "exposed": 0.0,
+        "scar_strength": 0.0
+      },
+      "late": {
+        "shown": true,
+        "position": [
+          0.90907198,
+          1.84608555,
+          5.84818459
+        ],
+        "scale": 1.0388765,
+        "travel": 0.0
+      },
+      "node_ndc": [
+        0.25752243399620056,
+        0.6814478039741516,
+        0.06508117914199829
+      ]
+    },
+    {
+      "frame": 1524,
+      "exposed": 1089,
+      "resting": 893,
+      "active_leaves": 1940,
+      "main_branch_mm": 191.381,
+      "next_branch_mm": 0.0005,
+      "focus": {
+        "shown": true,
+        "position": [
+          1.45682216,
+          -2.20501304,
+          6.34116125
+        ],
+        "scale": 0.9752712,
+        "travel": 0.0,
+        "gap_mm": 0.000879,
+        "exposed": 0.0,
+        "scar_strength": 0.0
+      },
+      "late": {
+        "shown": true,
+        "position": [
+          0.9483636,
+          1.82144928,
+          5.81753826
+        ],
+        "scale": 1.0388765,
+        "travel": 0.0
+      },
+      "node_ndc": [
+        0.26784583926200867,
+        0.6723423600196838,
+        0.049976229667663574
+      ]
+    },
+    {
+      "frame": 1528,
+      "exposed": 1231,
+      "resting": 1042,
+      "active_leaves": 1877,
+      "main_branch_mm": 194.2117,
+      "next_branch_mm": 0.0014,
+      "focus": {
+        "shown": true,
+        "position": [
+          1.46563745,
+          -2.21620798,
+          6.34302473
+        ],
+        "scale": 0.9752712,
+        "travel": 0.0,
+        "gap_mm": 0.000342,
+        "exposed": 0.0,
+        "scar_strength": 0.0,
+        "closest_matching_leaf_mm": 0.0
+      },
+      "late": {
+        "shown": true,
+        "position": [
+          0.9258458,
+          1.80567813,
+          5.84308052
+        ],
+        "scale": 1.0388765,
+        "travel": 0.0
+      },
+      "node_ndc": [
+        0.27456575632095337,
+        0.666711151599884,
+        0.04508686065673828
+      ],
+      "leaves": 44276,
+      "flowers": 0,
+      "petals": 0
+    },
+    {
+      "frame": 1528.49869,
+      "exposed": 1252,
+      "resting": 1059,
+      "active_leaves": 1869,
+      "main_branch_mm": 194.5073,
+      "next_branch_mm": 0.0011,
+      "focus": {
+        "shown": true,
+        "position": [
+          1.46606553,
+          -2.22050595,
+          6.3403883
+        ],
+        "scale": 0.9752712,
+        "travel": 2e-05,
+        "gap_mm": 0.002952,
+        "exposed": 0.0,
+        "scar_strength": 0.0
+      },
+      "late": {
+        "shown": true,
+        "position": [
+          0.92175692,
+          1.80446327,
+          5.84689474
+        ],
+        "scale": 1.0388765,
+        "travel": 0.0
+      },
+      "node_ndc": [
+        0.27456244826316833,
+        0.6667184829711914,
+        0.04508697986602783
+      ]
+    },
+    {
+      "frame": 1528.6198,
+      "exposed": 1256,
+      "resting": 1062,
+      "active_leaves": 1868,
+      "main_branch_mm": 194.5808,
+      "next_branch_mm": 0.0021,
+      "focus": {
+        "shown": true,
+        "position": [
+          1.4670018,
+          -2.22134018,
+          6.33939362
+        ],
+        "scale": 0.9752712,
+        "travel": 0.0003997,
+        "gap_mm": 0.932322,
+        "exposed": 0.1559243,
+        "scar_strength": 0.1559243
+      },
+      "late": {
+        "shown": true,
+        "position": [
+          0.92076385,
+          1.80416811,
+          5.84781933
+        ],
+        "scale": 1.0388765,
+        "travel": 0.0
+      },
+      "node_ndc": [
+        0.27455946803092957,
+        0.6667256355285645,
+        0.04508715867996216
+      ]
+    },
+    {
+      "frame": 1528.68472,
+      "exposed": 1258,
+      "resting": 1063,
+      "active_leaves": 1865,
+      "main_branch_mm": 194.6188,
+      "next_branch_mm": 0.0007,
+      "focus": {
+        "shown": true,
+        "position": [
+          1.46871328,
+          -2.22148061,
+          6.33822203
+        ],
+        "scale": 0.9752712,
+        "travel": 0.0007998,
+        "gap_mm": 2.829807,
+        "exposed": 0.7404481,
+        "scar_strength": 0.7404481
+      },
+      "late": {
+        "shown": true,
+        "position": [
+          0.92023128,
+          1.80401051,
+          5.84831762
+        ],
+        "scale": 1.0388765,
+        "travel": 0.0
+      },
+      "node_ndc": [
+        0.2745639681816101,
+        0.6667459011077881,
+        0.04508727788925171
+      ]
+    },
+    {
+      "frame": 1528.7324,
+      "exposed": 1262,
+      "resting": 1067,
+      "active_leaves": 1863,
+      "main_branch_mm": 194.647,
+      "next_branch_mm": 0.0013,
+      "focus": {
+        "shown": true,
+        "position": [
+          1.46992528,
+          -2.22158742,
+          6.33707857
+        ],
+        "scale": 0.9752712,
+        "travel": 0.0011801,
+        "gap_mm": 4.31182,
+        "exposed": 1.0,
+        "scar_strength": 1.0
+      },
+      "late": {
+        "shown": true,
+        "position": [
+          0.9198401,
+          1.80389369,
+          5.84868145
+        ],
+        "scale": 1.0388765,
+        "travel": 0.0
+      },
+      "node_ndc": [
+        0.27456381916999817,
+        0.666747510433197,
+        0.04508686065673828
+      ]
+    },
+    {
+      "frame": 1528.78852,
+      "exposed": 1265,
+      "resting": 1068,
+      "active_leaves": 1862,
+      "main_branch_mm": 194.6808,
+      "next_branch_mm": 0.0014,
+      "focus": {
+        "shown": true,
+        "position": [
+          1.4700408,
+          -2.22202229,
+          6.3355341
+        ],
+        "scale": 0.9752712,
+        "travel": 0.0017206,
+        "gap_mm": 5.091229,
+        "exposed": 1.0,
+        "scar_strength": 1.0
+      },
+      "late": {
+        "shown": true,
+        "position": [
+          0.91937965,
+          1.80375719,
+          5.8491106
+        ],
+        "scale": 1.0388765,
+        "travel": 0.0
+      },
+      "node_ndc": [
+        0.2745721936225891,
+        0.666691243648529,
+        0.04508697986602783
+      ]
+    },
+    {
+      "frame": 1528.99756,
+      "exposed": 1275,
+      "resting": 1080,
+      "active_leaves": 1860,
+      "main_branch_mm": 194.8067,
+      "next_branch_mm": 0.0006,
+      "focus": {
+        "shown": true,
+        "position": [
+          1.46796608,
+          -2.22385836,
+          6.31415319
+        ],
+        "scale": 0.9752712,
+        "travel": 0.0046,
+        "gap_mm": 23.664351,
+        "exposed": 1.0,
+        "scar_strength": 1.0
+      },
+      "late": {
+        "shown": true,
+        "position": [
+          0.91766572,
+          1.80324805,
+          5.85070896
+        ],
+        "scale": 1.0388765,
+        "travel": 0.0
+      },
+      "node_ndc": [
+        0.27454933524131775,
+        0.6667183041572571,
+        0.045086681842803955
+      ]
+    },
+    {
+      "frame": 1529,
+      "exposed": 1275,
+      "resting": 1080,
+      "active_leaves": 1860,
+      "main_branch_mm": 194.8076,
+      "next_branch_mm": 0.0004,
+      "focus": {
+        "shown": true,
+        "position": [
+          1.46791816,
+          -2.22388124,
+          6.31371737
+        ],
+        "scale": 0.9752712,
+        "travel": 0.0046414,
+        "gap_mm": 24.083391,
+        "exposed": 1.0,
+        "scar_strength": 1.0
+      },
+      "late": {
+        "shown": true,
+        "position": [
+          0.91764551,
+          1.80324221,
+          5.85072756
+        ],
+        "scale": 1.0388765,
+        "travel": 0.0
+      },
+      "node_ndc": [
+        0.2745722234249115,
+        0.6666718125343323,
+        0.04508697986602783
+      ]
+    },
+    {
+      "frame": 1529.24374,
+      "exposed": 1288,
+      "resting": 1085,
+      "active_leaves": 1855,
+      "main_branch_mm": 194.9158,
+      "next_branch_mm": 0.0008,
+      "focus": {
+        "shown": true,
+        "position": [
+          1.46370006,
+          -2.22661281,
+          6.27480316
+        ],
+        "scale": 0.9752712,
+        "travel": 0.009701,
+        "gap_mm": 61.23404,
+        "exposed": 1.0,
+        "scar_strength": 1.0
+      },
+      "late": {
+        "shown": true,
+        "position": [
+          0.91525573,
+          1.80292046,
+          5.85285997
+        ],
+        "scale": 1.0388765,
+        "travel": 0.0
+      },
+      "node_ndc": [
+        0.27457699179649353,
+        0.666647732257843,
+        0.04508715867996216
+      ]
+    },
+    {
+      "frame": 1530.10394,
+      "exposed": 1329,
+      "resting": 1129,
+      "active_leaves": 1833,
+      "main_branch_mm": 195.3015,
+      "next_branch_mm": 0.0015,
+      "focus": {
+        "shown": true,
+        "position": [
+          1.45227385,
+          -2.23510861,
+          6.07148504
+        ],
+        "scale": 0.9752712,
+        "travel": 0.040997,
+        "gap_mm": 258.626042,
+        "exposed": 1.0,
+        "scar_strength": 1.0
+      },
+      "late": {
+        "shown": true,
+        "position": [
+          0.90682298,
+          1.80178392,
+          5.86038828
+        ],
+        "scale": 1.0388765,
+        "travel": 0.0
+      },
+      "node_ndc": [
+        0.2748619318008423,
+        0.6663370728492737,
+        0.044017791748046875
+      ]
+    },
+    {
+      "frame": 1533,
+      "exposed": 1437,
+      "resting": 1227,
+      "active_leaves": 1732,
+      "main_branch_mm": 196.0167,
+      "next_branch_mm": 0.0018,
+      "focus": {
+        "shown": true,
+        "position": [
+          1.41435027,
+          -2.22062469,
+          4.63697863
+        ],
+        "scale": 0.9752712,
+        "travel": 0.264633,
+        "gap_mm": 1669.75463,
+        "exposed": 1.0,
+        "scar_strength": 0.9904321,
+        "closest_matching_leaf_mm": 0.0
+      },
+      "late": {
+        "shown": true,
+        "position": [
+          0.88283533,
+          1.80173743,
+          5.87909269
+        ],
+        "scale": 1.0388765,
+        "travel": 0.0
+      },
+      "node_ndc": [
+        0.2924322783946991,
+        0.6510275602340698,
+        0.033448636531829834
+      ],
+      "leaves": 40765,
+      "flowers": 0,
+      "petals": 0
+    },
+    {
+      "frame": 1540,
+      "exposed": 1700,
+      "resting": 1487,
+      "active_leaves": 1410,
+      "main_branch_mm": 193.6568,
+      "next_branch_mm": 0.001,
+      "focus": {
+        "shown": true,
+        "position": [
+          1.18603313,
+          -2.15257859,
+          0.36961985
+        ],
+        "scale": 0.9752712,
+        "travel": 0.9451964,
+        "gap_mm": 5905.926865,
+        "exposed": 1.0,
+        "scar_strength": 0.8736072
+      },
+      "late": {
+        "shown": true,
+        "position": [
+          0.88326287,
+          1.82564473,
+          5.86222982
+        ],
+        "scale": 1.0388765,
+        "travel": 0.0
+      },
+      "node_ndc": [
+        0.3496007025241852,
+        0.6065489649772644,
+        0.030227482318878174
+      ]
+    },
+    {
+      "frame": 1542,
+      "exposed": 1771,
+      "resting": 1571,
+      "active_leaves": 1309,
+      "main_branch_mm": 192.7968,
+      "next_branch_mm": 0.0003,
+      "focus": {
+        "shown": true,
+        "position": [
+          1.18694818,
+          -2.13422489,
+          0.03093672
+        ],
+        "scale": 0.9752712,
+        "travel": 1.0,
+        "gap_mm": 6245.887043,
+        "exposed": 1.0,
+        "scar_strength": 0.873,
+        "closest_matching_leaf_mm": 0.0
+      },
+      "late": {
+        "shown": true,
+        "position": [
+          0.89293838,
+          1.83443975,
+          5.85280561
+        ],
+        "scale": 1.0388765,
+        "travel": 0.0
+      },
+      "node_ndc": [
+        0.3545006215572357,
+        0.6027312278747559,
+        0.029980123043060303
+      ],
+      "leaves": 31555,
+      "flowers": 0,
+      "petals": 0
+    },
+    {
+      "frame": 1545,
+      "exposed": 1865,
+      "resting": 1680,
+      "active_leaves": 1190,
+      "main_branch_mm": 191.8081,
+      "next_branch_mm": 0.0009,
+      "focus": {
+        "shown": true,
+        "position": [
+          1.18694818,
+          -2.13422489,
+          0.03093672
+        ],
+        "scale": 0.9752712,
+        "travel": 1.0,
+        "gap_mm": 6256.450079,
+        "exposed": 1.0,
+        "scar_strength": 0.873
+      },
+      "late": {
+        "shown": true,
+        "position": [
+          0.90634799,
+          1.84643197,
+          5.84673357
+        ],
+        "scale": 1.0388765,
+        "travel": 0.0
+      },
+      "node_ndc": [
+        0.35657209157943726,
+        0.6011916399002075,
+        0.029877781867980957
+      ]
+    },
+    {
+      "frame": 1549,
+      "exposed": 1923,
+      "resting": 1818,
+      "active_leaves": 1002,
+      "main_branch_mm": 192.0633,
+      "next_branch_mm": 0.0009,
+      "focus": {
+        "shown": true,
+        "position": [
+          1.18694818,
+          -2.13422489,
+          0.03093672
+        ],
+        "scale": 0.9212475,
+        "travel": 1.0,
+        "gap_mm": 6272.480815,
+        "exposed": 1.0,
+        "scar_strength": 0.873
+      },
+      "late": {
+        "shown": true,
+        "position": [
+          0.91245127,
+          1.85315633,
+          5.86179829
+        ],
+        "scale": 1.0388765,
+        "travel": 0.000215
+      },
+      "node_ndc": [
+        0.35660427808761597,
+        0.6011450290679932,
+        0.02987593412399292
+      ]
+    },
+    {
+      "frame": 1553,
+      "exposed": 1956,
+      "resting": 1888,
+      "active_leaves": 840,
+      "main_branch_mm": 193.8337,
+      "next_branch_mm": 0.0021,
+      "focus": {
+        "shown": true,
+        "position": [
+          1.18694818,
+          -2.13422489,
+          0.03093672
+        ],
+        "scale": 0.3204871,
+        "travel": 1.0,
+        "gap_mm": 6282.101322,
+        "exposed": 1.0,
+        "scar_strength": 0.873
+      },
+      "late": {
+        "shown": true,
+        "position": [
+          0.85158265,
+          1.77104616,
+          5.01657867
+        ],
+        "scale": 1.0388765,
+        "travel": 0.1503412
+      },
+      "node_ndc": [
+        0.3565971553325653,
+        0.6011144518852234,
+        0.029876291751861572
+      ]
+    },
+    {
+      "frame": 1557,
+      "exposed": 1957,
+      "resting": 1939,
+      "active_leaves": 649,
+      "main_branch_mm": 197.3981,
+      "next_branch_mm": 0.0007,
+      "focus": {
+        "shown": false,
+        "position": [
+          1.18694818,
+          -2.13422489,
+          0.03093672
+        ],
+        "scale": 0.0,
+        "travel": 1.0,
+        "gap_mm": 6279.491323,
+        "exposed": 1.0,
+        "scar_strength": 0.873
+      },
+      "late": {
+        "shown": true,
+        "position": [
+          0.722054,
+          1.5939641,
+          3.14581013
+        ],
+        "scale": 1.0388765,
+        "travel": 0.4714091
+      },
+      "node_ndc": [
+        0.35659775137901306,
+        0.6011924147605896,
+        0.029876410961151123
+      ]
+    },
+    {
+      "frame": 1561,
+      "exposed": 1957,
+      "resting": 1952,
+      "active_leaves": 38,
+      "main_branch_mm": 200.53,
+      "next_branch_mm": 0.0021,
+      "focus": {
+        "shown": false,
+        "position": [
+          1.18694818,
+          -2.13422489,
+          0.03093672
+        ],
+        "scale": 0.0,
+        "travel": 1.0,
+        "gap_mm": 6267.574223,
+        "exposed": 1.0,
+        "scar_strength": 0.873
+      },
+      "late": {
+        "shown": true,
+        "position": [
+          0.67161214,
+          1.47836995,
+          1.17257738
+        ],
+        "scale": 1.0388765,
+        "travel": 0.8052471
+      },
+      "node_ndc": [
+        0.3565889596939087,
+        0.601190447807312,
+        0.029876410961151123
+      ]
+    },
+    {
+      "frame": 1564,
+      "exposed": 1957,
+      "resting": 1955,
+      "active_leaves": 13,
+      "main_branch_mm": 201.3328,
+      "next_branch_mm": 0.0004,
+      "focus": {
+        "shown": false,
+        "position": [
+          1.18694818,
+          -2.13422489,
+          0.03093672
+        ],
+        "scale": 0.0,
+        "travel": 1.0,
+        "gap_mm": 6261.510728,
+        "exposed": 1.0,
+        "scar_strength": 0.873
+      },
+      "late": {
+        "shown": true,
+        "position": [
+          0.66786456,
+          1.43423462,
+          0.208673
+        ],
+        "scale": 1.0388765,
+        "travel": 0.9688535
+      },
+      "node_ndc": [
+        0.3566027879714966,
+        0.6011753678321838,
+        0.029876232147216797
+      ]
+    },
+    {
+      "frame": 1566,
+      "exposed": 1957,
+      "resting": 1957,
+      "active_leaves": 5,
+      "main_branch_mm": 201.2759,
+      "next_branch_mm": 0.0001,
+      "focus": {
+        "shown": false,
+        "position": [
+          1.18694818,
+          -2.13422489,
+          0.03093672
+        ],
+        "scale": 0.0,
+        "travel": 1.0,
+        "gap_mm": 6258.797096,
+        "exposed": 1.0,
+        "scar_strength": 0.873
+      },
+      "late": {
+        "shown": true,
+        "position": [
+          0.65951419,
+          1.41889,
+          0.02532196
+        ],
+        "scale": 1.0388724,
+        "travel": 1.0
+      },
+      "node_ndc": [
+        0.3565813899040222,
+        0.6011230945587158,
+        0.02987605333328247
+      ]
+    },
+    {
+      "frame": 1567,
+      "exposed": 1957,
+      "resting": 1957,
+      "active_leaves": 0,
+      "main_branch_mm": 201.1759,
+      "next_branch_mm": 0.0005,
+      "focus": {
+        "shown": false,
+        "position": [
+          1.18694818,
+          -2.13422489,
+          0.03093672
+        ],
+        "scale": 0.0,
+        "travel": 1.0,
+        "gap_mm": 6258.005899,
+        "exposed": 1.0,
+        "scar_strength": 0.872944
+      },
+      "late": {
+        "shown": false,
+        "position": [
+          0.65951419,
+          1.41889,
+          0.02532196
+        ],
+        "scale": 0.0,
+        "travel": 1.0
+      },
+      "node_ndc": [
+        0.35660281777381897,
+        0.6011949777603149,
+        0.029876232147216797
+      ],
+      "leaves": 0,
+      "flowers": 0,
+      "petals": 0
+    },
+    {
+      "frame": 1623,
+      "exposed": 1957,
+      "resting": null,
+      "active_leaves": 0,
+      "main_branch_mm": 198.15,
+      "next_branch_mm": 0.0006,
+      "focus": {
+        "shown": false,
+        "position": [
+          1.41326785,
+          -2.31823683,
+          6.2361083
+        ],
+        "scale": 0.0,
+        "travel": 0.0,
+        "gap_mm": 0.001273,
+        "exposed": 1.0,
+        "scar_strength": 0.7427359
+      },
+      "late": {
+        "shown": false,
+        "position": [
+          0.86817223,
+          1.8332864,
+          5.87907934
+        ],
+        "scale": 0.0,
+        "travel": 0.0
+      },
+      "leaves": 599,
+      "flowers": 72404,
+      "petals": 464
+    },
+    {
+      "frame": 1702,
+      "exposed": 1957,
+      "resting": null,
+      "active_leaves": 0,
+      "main_branch_mm": 199.7795,
+      "next_branch_mm": 179.2373,
+      "focus": {
+        "shown": false,
+        "position": [
+          1.48814297,
+          -2.29587483,
+          6.29058266
+        ],
+        "scale": 0.0,
+        "travel": 0.0,
+        "gap_mm": 0.002639,
+        "exposed": 1.0,
+        "scar_strength": 0.546
+      },
+      "late": {
+        "shown": false,
+        "position": [
+          1.01251471,
+          1.91327286,
+          5.8573103
+        ],
+        "scale": 0.0,
+        "travel": 0.0
+      },
+      "leaves": 48883,
+      "flowers": 0,
+      "petals": 315
+    }
+  ],
+  "worst_mark_transfer_error": 0.0,
+  "phase_tests": 58710,
+  "worst_phase_error": 0.0,
+  "worst_exposure_error": 1.1920928955078125e-07,
+  "stalk_tests": 15192,
+  "worst_attached_mm": 0.00548524677134089,
+  "worst_attached_or_flying_scale_error": 4.673137010691164e-08,
+  "against_winter_wood": [
+    {
+      "frame": 1456,
+      "old_active": 1957,
+      "new_active": 1957,
+      "pith_mm": 0.0,
+      "retained_positions": 6347,
+      "max_delta_outside_release_mm": 0.0,
+      "old_last": {
+        "shown": true,
+        "position": [
+          0.94918585,
+          1.86002398,
+          5.81166792
+        ],
+        "scale": 1.0388765,
+        "travel": 0.0
+      },
+      "new_last": {
+        "shown": true,
+        "position": [
+          0.94918585,
+          1.86002398,
+          5.81166792
+        ],
+        "scale": 1.0388765,
+        "travel": 0.0
+      }
+    },
+    {
+      "frame": 1518,
+      "old_active": 1957,
+      "new_active": 1957,
+      "pith_mm": 0.0,
+      "retained_positions": 6312,
+      "max_delta_outside_release_mm": 0.0,
+      "old_last": {
+        "shown": true,
+        "position": [
+          0.90907198,
+          1.84608555,
+          5.84818459
+        ],
+        "scale": 1.0388765,
+        "travel": 0.0
+      },
+      "new_last": {
+        "shown": true,
+        "position": [
+          0.90907198,
+          1.84608555,
+          5.84818459
+        ],
+        "scale": 1.0388765,
+        "travel": 0.0
+      }
+    },
+    {
+      "frame": 1528,
+      "old_active": 1877,
+      "new_active": 1877,
+      "pith_mm": 0.0,
+      "retained_positions": 6314,
+      "max_delta_outside_release_mm": 0.0,
+      "old_last": {
+        "shown": true,
+        "position": [
+          0.9258458,
+          1.80567813,
+          5.84308052
+        ],
+        "scale": 1.0388765,
+        "travel": 0.0
+      },
+      "new_last": {
+        "shown": true,
+        "position": [
+          0.9258458,
+          1.80567813,
+          5.84308052
+        ],
+        "scale": 1.0388765,
+        "travel": 0.0
+      }
+    },
+    {
+      "frame": 1533,
+      "old_active": 1732,
+      "new_active": 1732,
+      "pith_mm": 0.0,
+      "retained_positions": 6326,
+      "max_delta_outside_release_mm": 0.0,
+      "old_last": {
+        "shown": true,
+        "position": [
+          0.88283533,
+          1.80173743,
+          5.87909269
+        ],
+        "scale": 1.0388765,
+        "travel": 0.0
+      },
+      "new_last": {
+        "shown": true,
+        "position": [
+          0.88283533,
+          1.80173743,
+          5.87909269
+        ],
+        "scale": 1.0388765,
+        "travel": 0.0
+      }
+    },
+    {
+      "frame": 1542,
+      "old_active": 1309,
+      "new_active": 1309,
+      "pith_mm": 0.0,
+      "retained_positions": 6310,
+      "max_delta_outside_release_mm": 0.0,
+      "old_last": {
+        "shown": true,
+        "position": [
+          0.89293838,
+          1.83443975,
+          5.85280561
+        ],
+        "scale": 1.0388765,
+        "travel": 0.0
+      },
+      "new_last": {
+        "shown": true,
+        "position": [
+          0.89293838,
+          1.83443975,
+          5.85280561
+        ],
+        "scale": 1.0388765,
+        "travel": 0.0
+      }
+    },
+    {
+      "frame": 1549,
+      "old_active": 1002,
+      "new_active": 1002,
+      "pith_mm": 0.0,
+      "retained_positions": 6335,
+      "max_delta_outside_release_mm": 0.0,
+      "old_last": {
+        "shown": true,
+        "position": [
+          0.91267258,
+          1.85305595,
+          5.86036301
+        ],
+        "scale": 0.9813294,
+        "travel": 0.000215
+      },
+      "new_last": {
+        "shown": true,
+        "position": [
+          0.91245127,
+          1.85315633,
+          5.86179829
+        ],
+        "scale": 1.0388765,
+        "travel": 0.000215
+      }
+    },
+    {
+      "frame": 1553,
+      "old_active": 840,
+      "new_active": 840,
+      "pith_mm": 0.0,
+      "retained_positions": 6345,
+      "max_delta_outside_release_mm": 0.0,
+      "old_last": {
+        "shown": true,
+        "position": [
+          0.85158265,
+          1.77104616,
+          5.01657867
+        ],
+        "scale": 0.6299893,
+        "travel": 0.1503412
+      },
+      "new_last": {
+        "shown": true,
+        "position": [
+          0.85158265,
+          1.77104616,
+          5.01657867
+        ],
+        "scale": 1.0388765,
+        "travel": 0.1503412
+      }
+    },
+    {
+      "frame": 1557,
+      "old_active": 649,
+      "new_active": 649,
+      "pith_mm": 0.0,
+      "retained_positions": 6347,
+      "max_delta_outside_release_mm": 0.0,
+      "old_last": {
+        "shown": true,
+        "position": [
+          0.722054,
+          1.5939641,
+          3.14581013
+        ],
+        "scale": 0.205958,
+        "travel": 0.4714091
+      },
+      "new_last": {
+        "shown": true,
+        "position": [
+          0.722054,
+          1.5939641,
+          3.14581013
+        ],
+        "scale": 1.0388765,
+        "travel": 0.4714091
+      }
+    },
+    {
+      "frame": 1561,
+      "old_active": 0,
+      "new_active": 38,
+      "pith_mm": 0.0,
+      "retained_positions": 6347,
+      "max_delta_outside_release_mm": 0.0,
+      "old_last": {
+        "shown": false,
+        "position": [
+          0.67161214,
+          1.47836995,
+          1.17257738
+        ],
+        "scale": 0.0,
+        "travel": 0.8052471
+      },
+      "new_last": {
+        "shown": true,
+        "position": [
+          0.67161214,
+          1.47836995,
+          1.17257738
+        ],
+        "scale": 1.0388765,
+        "travel": 0.8052471
+      }
+    },
+    {
+      "frame": 1564,
+      "old_active": 0,
+      "new_active": 13,
+      "pith_mm": 0.0,
+      "retained_positions": 6347,
+      "max_delta_outside_release_mm": 0.0,
+      "old_last": {
+        "shown": false,
+        "position": [
+          0.66786456,
+          1.43423462,
+          0.208673
+        ],
+        "scale": 0.0,
+        "travel": 0.9688535
+      },
+      "new_last": {
+        "shown": true,
+        "position": [
+          0.66786456,
+          1.43423462,
+          0.208673
+        ],
+        "scale": 1.0388765,
+        "travel": 0.9688535
+      }
+    },
+    {
+      "frame": 1566,
+      "old_active": 0,
+      "new_active": 5,
+      "pith_mm": 0.0,
+      "retained_positions": 6347,
+      "max_delta_outside_release_mm": 0.0,
+      "old_last": {
+        "shown": false,
+        "position": [
+          0.65951419,
+          1.41889,
+          0.02532196
+        ],
+        "scale": 0.0,
+        "travel": 1.0
+      },
+      "new_last": {
+        "shown": true,
+        "position": [
+          0.65951419,
+          1.41889,
+          0.02532196
+        ],
+        "scale": 1.0388724,
+        "travel": 1.0
+      }
+    },
+    {
+      "frame": 1567,
+      "old_active": 0,
+      "new_active": 0,
+      "pith_mm": 0.0,
+      "retained_positions": 6347,
+      "max_delta_outside_release_mm": 0.0,
+      "old_last": {
+        "shown": false,
+        "position": [
+          0.65951419,
+          1.41889,
+          0.02532196
+        ],
+        "scale": 0.0,
+        "travel": 1.0
+      },
+      "new_last": {
+        "shown": false,
+        "position": [
+          0.65951419,
+          1.41889,
+          0.02532196
+        ],
+        "scale": 0.0,
+        "travel": 1.0
+      }
+    },
+    {
+      "frame": 1702,
+      "old_active": 0,
+      "new_active": 0,
+      "pith_mm": 0.0,
+      "retained_positions": 6347,
+      "max_delta_outside_release_mm": 0.0,
+      "old_last": {
+        "shown": false,
+        "position": [
+          1.01251471,
+          1.91327286,
+          5.8573103
+        ],
+        "scale": 0.0,
+        "travel": 0.0
+      },
+      "new_last": {
+        "shown": false,
+        "position": [
+          1.01251471,
+          1.91327286,
+          5.8573103
+        ],
+        "scale": 0.0,
+        "travel": 0.0
+      }
+    }
+  ],
+  "scope": "Studio reopening. A temporary copy reads pre-instancing transforms and scale from the live native graph. The original emitted leaf is also sampled at marked dates. Distances are attachment-to-pith, not collision clearance or real-world timings. The scar calendar covers the 1,957 first-season leaves on renewal shoots, not every earlier leaf in the orchard."
+}

@@ -1,0 +1,1015 @@
+{
+  "inputs": {
+    "Yoshino-After-the-Leaf.blend": "fdf77f2fbc4a30765718b948d57d3ba65b4cd4e16ffbe5daeb51798aa0e8a9bd"
+  },
+  "frames": [
+    {
+      "order": 0,
+      "file": "stalk-1456.png",
+      "frame": 1456,
+      "actual": 1456.0,
+      "kind": "stalk",
+      "camera": "Yoshino | a petiole parts",
+      "width": 704,
+      "height": 528,
+      "samples": 8,
+      "matrix": [
+        [
+          0.9110240340232849,
+          0.08731531351804733,
+          0.4030028283596039,
+          1.455637812614441
+        ],
+        [
+          0.4123533070087433,
+          -0.1929081827402115,
+          -0.8903657793998718,
+          -2.336832284927368
+        ],
+        [
+          -2.3501755208599207e-08,
+          0.9773241281509399,
+          -0.21174873411655426,
+          6.193681716918945
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 106.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.0002099999983329326,
+        "clip_end": 1000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.07655555754899979,
+        "aperture_fstop": 123.0,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "sha256": "0ebf9fa116871286d3e84f3fcdfa4a8f24bb9b981eeb7a8d7b1c6d53c0ed1c8e"
+    },
+    {
+      "order": 1,
+      "file": "stalk-1508.png",
+      "frame": 1508,
+      "actual": 1508.0,
+      "kind": "stalk",
+      "camera": "Yoshino | a petiole parts",
+      "width": 704,
+      "height": 528,
+      "samples": 8,
+      "matrix": [
+        [
+          0.9110240340232849,
+          0.08731531351804733,
+          0.4030028283596039,
+          1.379167079925537
+        ],
+        [
+          0.4123533070087433,
+          -0.1929081827402115,
+          -0.8903657793998718,
+          -2.3884758949279785
+        ],
+        [
+          -2.3501755208599207e-08,
+          0.9773241281509399,
+          -0.21174873411655426,
+          6.1911115646362305
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 106.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.0002099999983329326,
+        "clip_end": 1000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.07533429563045502,
+        "aperture_fstop": 123.0,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "sha256": "12cba1c886ff9ce5e696df1b62b4867e39ad750e7556e0a5f8eb92c321def321"
+    },
+    {
+      "order": 2,
+      "file": "stalk-1528.png",
+      "frame": 1528,
+      "actual": 1528.0,
+      "kind": "stalk",
+      "camera": "Yoshino | a petiole parts",
+      "width": 704,
+      "height": 528,
+      "samples": 8,
+      "matrix": [
+        [
+          0.9110240340232849,
+          0.08731531351804733,
+          0.4030028283596039,
+          1.4867855310440063
+        ],
+        [
+          0.4123533070087433,
+          -0.1929081827402115,
+          -0.8903657793998718,
+          -2.25455904006958
+        ],
+        [
+          -2.3501755208599207e-08,
+          0.9773241281509399,
+          -0.21174873411655426,
+          6.331606864929199
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 106.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.0002099999983329326,
+        "clip_end": 1000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.04378977790474892,
+        "aperture_fstop": 123.0,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "sha256": "eca848f39c0ea58b448b46a1bd9908f570bd9804317d931bd507958d4efabed5"
+    },
+    {
+      "order": 3,
+      "file": "stalk-1528.68472.png",
+      "frame": 1528.68472,
+      "actual": 1528.6846923828125,
+      "kind": "stalk",
+      "camera": "Yoshino | a petiole parts",
+      "width": 704,
+      "height": 528,
+      "samples": 8,
+      "matrix": [
+        [
+          0.9110240340232849,
+          0.08731531351804733,
+          0.4030028283596039,
+          1.4873700141906738
+        ],
+        [
+          0.4123533070087433,
+          -0.1929081827402115,
+          -0.8903657793998718,
+          -2.2604618072509766
+        ],
+        [
+          -2.3501755208599207e-08,
+          0.9773241281509399,
+          -0.21174873411655426,
+          6.327988624572754
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 106.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.0002099999983329326,
+        "clip_end": 1000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.04378977790474892,
+        "aperture_fstop": 123.0,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "sha256": "1d4924e794f3ee66a975b1cd15d331dd11c5c5f7651ec2baab73f62a9415eabe"
+    },
+    {
+      "order": 4,
+      "file": "stalk-1528.78852.png",
+      "frame": 1528.78852,
+      "actual": 1528.78857421875,
+      "kind": "stalk",
+      "camera": "Yoshino | a petiole parts",
+      "width": 704,
+      "height": 528,
+      "samples": 8,
+      "matrix": [
+        [
+          0.9110240340232849,
+          0.08731531351804733,
+          0.4030028283596039,
+          1.4874588251113892
+        ],
+        [
+          0.4123533070087433,
+          -0.1929081827402115,
+          -0.8903657793998718,
+          -2.261357545852661
+        ],
+        [
+          -2.3501755208599207e-08,
+          0.9773241281509399,
+          -0.21174873411655426,
+          6.327438831329346
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 106.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.0002099999983329326,
+        "clip_end": 1000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.04378977790474892,
+        "aperture_fstop": 123.0,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "sha256": "6a95285c6c56ad7d3b08154eab2222856e4c9be4dd430156f9ae7da53c8c2790"
+    },
+    {
+      "order": 5,
+      "file": "stalk-1529.24374.png",
+      "frame": 1529.24374,
+      "actual": 1529.2437744140625,
+      "kind": "stalk",
+      "camera": "Yoshino | a petiole parts",
+      "width": 704,
+      "height": 528,
+      "samples": 8,
+      "matrix": [
+        [
+          0.9110240340232849,
+          0.08731531351804733,
+          0.4030028283596039,
+          1.4876385927200317
+        ],
+        [
+          0.4123533070087433,
+          -0.1929081827402115,
+          -0.8903657793998718,
+          -2.265740156173706
+        ],
+        [
+          -2.3501755208599207e-08,
+          0.9773241281509399,
+          -0.21174873411655426,
+          6.324550628662109
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 106.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.0002099999983329326,
+        "clip_end": 1000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.04378977790474892,
+        "aperture_fstop": 123.0,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "sha256": "86048724af93c9b0ff8a25220fac77aff1f6b65e05be29db995daf22ed244526"
+    },
+    {
+      "order": 6,
+      "file": "stalk-1533.png",
+      "frame": 1533,
+      "actual": 1533.0,
+      "kind": "stalk",
+      "camera": "Yoshino | a petiole parts",
+      "width": 704,
+      "height": 528,
+      "samples": 8,
+      "matrix": [
+        [
+          0.9110240340232849,
+          0.08731531351804733,
+          0.4030028283596039,
+          1.4819833040237427
+        ],
+        [
+          0.4123533070087433,
+          -0.1929081827402115,
+          -0.8903657793998718,
+          -2.2971482276916504
+        ],
+        [
+          -2.3501755208599207e-08,
+          0.9773241281509399,
+          -0.21174873411655426,
+          6.296889781951904
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 106.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.0002099999983329326,
+        "clip_end": 1000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.03230644389986992,
+        "aperture_fstop": 123.0,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "sha256": "c54349a50260b2a0780263be7b316ef7561312523a91216eaacc811574eaa388"
+    },
+    {
+      "order": 7,
+      "file": "stalk-1567.png",
+      "frame": 1567,
+      "actual": 1567.0,
+      "kind": "stalk",
+      "camera": "Yoshino | a petiole parts",
+      "width": 704,
+      "height": 528,
+      "samples": 8,
+      "matrix": [
+        [
+          0.9110240340232849,
+          0.08731531351804733,
+          0.4030028283596039,
+          1.4455537796020508
+        ],
+        [
+          0.4123533070087433,
+          -0.1929081827402115,
+          -0.8903657793998718,
+          -2.3465189933776855
+        ],
+        [
+          -2.3501755208599207e-08,
+          0.9773241281509399,
+          -0.21174873411655426,
+          6.2742743492126465
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 106.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.0002099999983329326,
+        "clip_end": 1000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.02886144444346428,
+        "aperture_fstop": 123.0,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "sha256": "69663633f341c51e966d5fedd42064f3f32b642bc8d1b05e8add97b3d1455e7c"
+    },
+    {
+      "order": 8,
+      "file": "trace-1528.png",
+      "frame": 1528,
+      "actual": 1528.0,
+      "kind": "trace",
+      "camera": "Yoshino | trace below a petiole",
+      "width": 704,
+      "height": 528,
+      "samples": 8,
+      "matrix": [
+        [
+          0.8387486338615417,
+          0.31354543566703796,
+          0.4451853036880493,
+          1.4803131818771362
+        ],
+        [
+          0.544518768787384,
+          -0.48296910524368286,
+          -0.68574059009552,
+          -2.236475706100464
+        ],
+        [
+          -9.93306912278058e-08,
+          0.8175757527351379,
+          -0.575821042060852,
+          6.3252692222595215
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 106.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.0002099999983329326,
+        "clip_end": 1000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.02914999984204769,
+        "aperture_fstop": 157.0,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "sha256": "11094212c5be2eb266d903d269b9416e6ed097e80a1dd6b2fbeaee0033004f04"
+    },
+    {
+      "order": 9,
+      "file": "trace-1533.png",
+      "frame": 1533,
+      "actual": 1533.0,
+      "kind": "trace",
+      "camera": "Yoshino | trace below a petiole",
+      "width": 704,
+      "height": 528,
+      "samples": 8,
+      "matrix": [
+        [
+          0.8387486338615417,
+          0.31354543566703796,
+          0.4451853036880493,
+          1.4811432361602783
+        ],
+        [
+          0.544518768787384,
+          -0.48296910524368286,
+          -0.68574059009552,
+          -2.2888548374176025
+        ],
+        [
+          -9.93306912278058e-08,
+          0.8175757527351379,
+          -0.575821042060852,
+          6.287474632263184
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 106.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.0002099999983329326,
+        "clip_end": 1000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.02914999984204769,
+        "aperture_fstop": 157.0,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "sha256": "7a830bc910e8615e99846c8481b72453600303c709bda4e8ad7579e977f31f8d"
+    },
+    {
+      "order": 10,
+      "file": "trace-1567.png",
+      "frame": 1567,
+      "actual": 1567.0,
+      "kind": "trace",
+      "camera": "Yoshino | trace below a petiole",
+      "width": 704,
+      "height": 528,
+      "samples": 8,
+      "matrix": [
+        [
+          0.8387486338615417,
+          0.31354543566703796,
+          0.4451853036880493,
+          1.4469307661056519
+        ],
+        [
+          0.544518768787384,
+          -0.48296910524368286,
+          -0.68574059009552,
+          -2.3409345149993896
+        ],
+        [
+          -9.93306912278058e-08,
+          0.8175757527351379,
+          -0.575821042060852,
+          6.263597011566162
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 106.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.0002099999983329326,
+        "clip_end": 1000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.02914999984204769,
+        "aperture_fstop": 157.0,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "sha256": "5d8172b540aa6ddd698e7ffd568d811e3f23a980b59f9f6046c456d6d8aae397"
+    },
+    {
+      "order": 11,
+      "file": "trace-1623.png",
+      "frame": 1623,
+      "actual": 1623.0,
+      "kind": "trace",
+      "camera": "Yoshino | trace below a petiole",
+      "width": 704,
+      "height": 528,
+      "samples": 8,
+      "matrix": [
+        [
+          0.8387486338615417,
+          0.31354543566703796,
+          0.4451853036880493,
+          1.427943468093872
+        ],
+        [
+          0.544518768787384,
+          -0.48296910524368286,
+          -0.68574059009552,
+          -2.3385045528411865
+        ],
+        [
+          -9.93306912278058e-08,
+          0.8175757527351379,
+          -0.575821042060852,
+          6.218353748321533
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 106.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.0002099999983329326,
+        "clip_end": 1000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.02914999984204769,
+        "aperture_fstop": 157.0,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "sha256": "8ff5c28ef1eb927759c2a60e68cf2c51ae3d73c3a70d4b1c7c7b4855dba33507"
+    },
+    {
+      "order": 12,
+      "file": "honey-1456.png",
+      "frame": 1456,
+      "actual": 1456.0,
+      "kind": "honey",
+      "camera": "Yoshino | nectary on the blade",
+      "width": 704,
+      "height": 528,
+      "samples": 8,
+      "matrix": [
+        [
+          0.730255663394928,
+          -0.39827871322631836,
+          0.5550682544708252,
+          1.45053231716156
+        ],
+        [
+          0.6831739544868469,
+          0.4257264733314514,
+          -0.5933213829994202,
+          -2.2875092029571533
+        ],
+        [
+          4.0069000561970824e-08,
+          0.8124845027923584,
+          0.5829828381538391,
+          6.223944187164307
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 106.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.0002099999983329326,
+        "clip_end": 1000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.03327222168445587,
+        "aperture_fstop": 156.0,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "sha256": "98fcf4ac26440a50ecf482fe9a1ea0bcd39a737d74f2b3c0885c7a1da1c3218f"
+    },
+    {
+      "order": 13,
+      "file": "honey-1522.png",
+      "frame": 1522,
+      "actual": 1522.0,
+      "kind": "honey",
+      "camera": "Yoshino | nectary on the blade",
+      "width": 704,
+      "height": 528,
+      "samples": 8,
+      "matrix": [
+        [
+          0.730255663394928,
+          -0.39827871322631836,
+          0.5550682544708252,
+          1.4787558317184448
+        ],
+        [
+          0.6831739544868469,
+          0.4257264733314514,
+          -0.5933213829994202,
+          -2.2325098514556885
+        ],
+        [
+          4.0069000561970824e-08,
+          0.8124845027923584,
+          0.5829828381538391,
+          6.336111545562744
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 106.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.0002099999983329326,
+        "clip_end": 1000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.03327222168445587,
+        "aperture_fstop": 156.0,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "sha256": "3086d54d23637741bf4235a832059365d83c022e106e6ed45aa183ffdd5b03be"
+    },
+    {
+      "order": 14,
+      "file": "fibre-1456.png",
+      "frame": 1456,
+      "actual": 1456.0,
+      "kind": "fibre",
+      "camera": "Yoshino | the underside",
+      "width": 704,
+      "height": 528,
+      "samples": 8,
+      "matrix": [
+        [
+          -0.6661137342453003,
+          -0.6394615769386292,
+          -0.38390278816223145,
+          1.418338656425476
+        ],
+        [
+          -0.745850145816803,
+          0.571098804473877,
+          0.3428610861301422,
+          -2.2531890869140625
+        ],
+        [
+          -8.742277657347586e-08,
+          0.5147184133529663,
+          -0.8573592901229858,
+          6.168319225311279
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 106.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.0002099999983329326,
+        "clip_end": 1000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.04063333198428154,
+        "aperture_fstop": 151.0,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "sha256": "4543d9a3df98b4df24f1d593f007ffbfbe8809f66cc598eb9263bf274d03350b"
+    },
+    {
+      "order": 15,
+      "file": "fibre-1522.png",
+      "frame": 1522,
+      "actual": 1522.0,
+      "kind": "fibre",
+      "camera": "Yoshino | the underside",
+      "width": 704,
+      "height": 528,
+      "samples": 8,
+      "matrix": [
+        [
+          -0.6661137342453003,
+          -0.6394615769386292,
+          -0.38390278816223145,
+          1.4465621709823608
+        ],
+        [
+          -0.745850145816803,
+          0.571098804473877,
+          0.3428610861301422,
+          -2.1981897354125977
+        ],
+        [
+          -8.742277657347586e-08,
+          0.5147184133529663,
+          -0.8573592901229858,
+          6.280486583709717
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 106.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.0002099999983329326,
+        "clip_end": 1000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.04063333198428154,
+        "aperture_fstop": 151.0,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "sha256": "6b6af0d99dabc853b00c0ae440c078cd5dfb78e5949542dcf0734b0bf40eab5b"
+    },
+    {
+      "order": 16,
+      "file": "rest-1541.png",
+      "frame": 1541,
+      "actual": 1541.0,
+      "kind": "rest",
+      "camera": "Yoshino | settling on grass",
+      "width": 640,
+      "height": 480,
+      "samples": 7,
+      "matrix": [
+        [
+          0.5950250625610352,
+          -0.636528491973877,
+          0.4906899929046631,
+          1.4954124689102173
+        ],
+        [
+          0.8037071824073792,
+          0.47125422954559326,
+          -0.36328262090682983,
+          -2.396843194961548
+        ],
+        [
+          1.3758038264199968e-08,
+          0.6105332970619202,
+          0.7919905781745911,
+          0.599586009979248
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 86.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.012000000104308128,
+        "clip_end": 1000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.7179999947547913,
+        "aperture_fstop": 26.0,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "sha256": "4b7105215546df258c116830af405c0e06dc4abd25494992cb6d830bb8e25bae"
+    },
+    {
+      "order": 17,
+      "file": "rest-1542.png",
+      "frame": 1542,
+      "actual": 1542.0,
+      "kind": "rest",
+      "camera": "Yoshino | settling on grass",
+      "width": 640,
+      "height": 480,
+      "samples": 7,
+      "matrix": [
+        [
+          0.5950250625610352,
+          -0.636528491973877,
+          0.4906899929046631,
+          1.4954124689102173
+        ],
+        [
+          0.8037071824073792,
+          0.47125422954559326,
+          -0.36328262090682983,
+          -2.396843194961548
+        ],
+        [
+          1.3758038264199968e-08,
+          0.6105332970619202,
+          0.7919905781745911,
+          0.599586009979248
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 86.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.012000000104308128,
+        "clip_end": 1000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.7179999947547913,
+        "aperture_fstop": 26.0,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "sha256": "9f211566d32b4ab99a4bd2dad7f80544f26fe232f74542bd4637c93e8b3a3e61"
+    }
+  ]
+}

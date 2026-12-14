@@ -1,0 +1,55 @@
+{
+  "inputs": {
+    "Yoshino-After-the-Leaf-Profile.blend": "625017029c23dceeed3c2d8c57841843417d93900d64909a8daac9dcea760703"
+  },
+  "frames": [
+    {
+      "order": 0,
+      "file": "profile-0489.png",
+      "frame": 489,
+      "actual": 489.0,
+      "kind": "profile",
+      "camera": "Profile | 390 \u00d7 844",
+      "width": 390,
+      "height": 844,
+      "samples": 5,
+      "sha256": "125f59a6fef6244e9585e2aa2f2332e5628d08cc8c8e1de800801cdbeade9073"
+    },
+    {
+      "order": 1,
+      "file": "profile-1382.png",
+      "frame": 1382,
+      "actual": 1382.0,
+      "kind": "profile",
+      "camera": "Profile | 390 \u00d7 844",
+      "width": 390,
+      "height": 844,
+      "samples": 5,
+      "sha256": "ad3ea776102e615cb83e3d9d4174446d1005acea279ac1b4b2dfa39da66e7232"
+    },
+    {
+      "order": 2,
+      "file": "profile-1528.png",
+      "frame": 1528,
+      "actual": 1528.0,
+      "kind": "profile",
+      "camera": "Profile | 390 \u00d7 844",
+      "width": 390,
+      "height": 844,
+      "samples": 5,
+      "sha256": "ea1406f65baa85e4a35ed2ef707af379ee76afd2d0c409c46fbd4dc9f3214236"
+    },
+    {
+      "order": 3,
+      "file": "profile-1702.png",
+      "frame": 1702,
+      "actual": 1702.0,
+      "kind": "profile",
+      "camera": "Profile | 390 \u00d7 844",
+      "width": 390,
+      "height": 844,
+      "samples": 5,
+      "sha256": "0fb69e59a935130e31ac66b7b00a28daa07b720b97d199d3bb8dd8b8feab359b"
+    }
+  ]
+}
