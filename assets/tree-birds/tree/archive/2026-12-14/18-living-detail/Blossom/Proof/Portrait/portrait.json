@@ -1,0 +1,55 @@
+{
+  "inputs": {
+    "Yoshino-Petals-in-Flight-Profile.blend": "b5611447e24d1fd9ceeb3ebcda178f654b4d0105a19e93e7099083d021f95f01"
+  },
+  "frames": [
+    {
+      "order": 0,
+      "file": "profile-0489.png",
+      "frame": 489,
+      "actual": 489.0,
+      "kind": "profile",
+      "camera": "Profile | 390 \u00d7 844",
+      "width": 390,
+      "height": 844,
+      "samples": 5,
+      "sha256": "c620c4bb4bc326155326d7e08f0e4187475c1e2d4d0b8d7a69f0f6deaa0b945b"
+    },
+    {
+      "order": 1,
+      "file": "profile-1382.png",
+      "frame": 1382,
+      "actual": 1382.0,
+      "kind": "profile",
+      "camera": "Profile | 390 \u00d7 844",
+      "width": 390,
+      "height": 844,
+      "samples": 5,
+      "sha256": "cb4fbfcf04ccf8ed71ba28e8ce7241f91c8a4486fad6f61afde0acc9984ba483"
+    },
+    {
+      "order": 2,
+      "file": "profile-1528.png",
+      "frame": 1528,
+      "actual": 1528.0,
+      "kind": "profile",
+      "camera": "Profile | 390 \u00d7 844",
+      "width": 390,
+      "height": 844,
+      "samples": 5,
+      "sha256": "256e6fec7644ffad99cf3bffd86ae2443e1a5977965c7f2875de2e1be9b609dd"
+    },
+    {
+      "order": 3,
+      "file": "profile-1702.png",
+      "frame": 1702,
+      "actual": 1702.0,
+      "kind": "profile",
+      "camera": "Profile | 390 \u00d7 844",
+      "width": 390,
+      "height": 844,
+      "samples": 5,
+      "sha256": "85a190686b4d113ac39bc02de2684a0509661a5fbb81f2ee942c6062df23f580"
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "sha256": {
+    "Yoshino-Petals-in-Flight-Profile.blend": "b5611447e24d1fd9ceeb3ebcda178f654b4d0105a19e93e7099083d021f95f01",
+    "Yoshino-After-the-Leaf-Profile.blend": "625017029c23dceeed3c2d8c57841843417d93900d64909a8daac9dcea760703",
+    "Yoshino-Petals-in-Flight.blend": "d196e55f3da62a79576517cd543061691313d0d0a2b71f723aa77bd04458ccb8"
+  },
+  "flight": {
+    "control_points": 25659,
+    "age_points": 176767,
+    "lit_heads": 62,
+    "checked_stations": [
+      450,
+      464,
+      513
+    ],
+    "petals": 45,
+    "pedicels": 9,
+    "common_stalks": 3,
+    "digest": "e5ccb3db434e582c89eeb6e6a43698005a3bdb820c9574420180db7e05fff900"
+  },
+  "leaf_joint": {
+    "sockets": 1957,
+    "footprint": {
+      "total": 1957,
+      "reached": 1945,
+      "unclamped": 1723,
+      "apices": 282,
+      "outward": 827,
+      "third_lean_mm": 1.1529350452474618,
+      "third_radius_mm": 1.7368295686346233
+    },
+    "signal_links": 93936,
+    "original_leaf_points": 111610,
+    "active_leaf_points": 212155,
+    "rounded_stations": 21,
+    "profile_sides": 15,
+    "rib_sections": 8,
+    "nectaries": 44,
+    "nectary_rings_each": 13,
+    "hairs": 459,
+    "hair_attachments": 2295,
+    "hair_anchor_error_mm": 5.463898040901741e-06,
+    "basal_seat_mm": 8.010038946909668e-09,
+    "unfolded_zero_offset_mm": 8.26139434566641e-05,
+    "inherited_folded_zero_offset_mm": 0.403005622682575,
+    "distal_centroid_offset_mm": 0.0017268219962406413,
+    "distal_centroid_change_mm": 3.116511573506758e-07,
+    "largest_offset_over_smaller_end_radius": 0.01782252411934362,
+    "min_detail_face_area_mm2": 0.00017373255611907723,
+    "digest": "853ff590ceb6dba8cef6ba488947efa5d34e4433702d8f3ea6f0640a0da1a61d"
+  },
+  "winter_controls": {
+    "advancing_tip_positions": 1620,
+    "keys": 40,
+    "positions": 241440,
+    "new_control_sha256": "32ebddd3f782470ab470b3ecfc05ffcecd67708fd99899972e91f55548259807",
+    "map": {
+      "rings": 4727,
+      "leaf_positions": 3973,
+      "first_year_leaf_positions": 1957,
+      "two_year_seats": 564,
+      "shape_controls": 75
+    }
+  },
+  "unchanged_layout": {
+    "ground_mesh_and_placement_sha256": "a76e64d595391a8cc048c07df43528f201058e6ba335ba00c6eff11b6a7e823e",
+    "size": [
+      780,
+      1688,
+      50
+    ],
+    "verge_source": "741ae7d4d8f336740bfbd1ce8442fc59bf507e190b59c1630452d63d73ac9476",
+    "ground_position": [
+      0.0,
+      0.0,
+      0.02288658730685711
+    ],
+    "ground_scale": [
+      0.49170616269111633,
+      0.49170616269111633,
+      0.49170616269111633
+    ],
+    "labels": 20,
+    "native_camera": "Profile | 390 \u00d7 844",
+    "camera_position": [
+      14.635178565979004,
+      -7.745254039764404,
+      7.690479278564453
+    ],
+    "camera_angle": [
+      1.2915436029434204,
+      4.923992946714861e-08,
+      1.1519170999526978
+    ],
+    "ortho_scale": 6.639999866485596,
+    "external_libraries": 0
+  },
+  "shared_geometry": {
+    "objects": 1557,
+    "keys": 10313,
+    "positions": 8511468,
+    "shape_action_station_sha256": "c3c2cd05a6aefd3b271fff089b38fe66f64d9f5954dc25bdc1bae54c54b95564",
+    "petal_leaf_and_lattice": "eba24b74f1f24f65bad1f79fe9634d0a8cdf402b7f3396da3d0170ecee19aefe",
+    "autumn_socket_sha256": "59f24a72cbfeb9add1822149e9b60376e0b8c220207117d6a23d95eb9de9b1fd",
+    "autumn_reference_slots": 50840
+  },
+  "leaf_archive": {
+    "objects": 1557,
+    "keys": 10313,
+    "positions": 8511468,
+    "shape_action_station_sha256": "c3c2cd05a6aefd3b271fff089b38fe66f64d9f5954dc25bdc1bae54c54b95564",
+    "petal_leaf_and_lattice": "9cb48327ae0874cf7e4045d02f9c60f1a79da73f0a9af6829d5a27db8ff6fe19",
+    "autumn_socket_sha256": "59f24a72cbfeb9add1822149e9b60376e0b8c220207117d6a23d95eb9de9b1fd",
+    "autumn_reference_slots": 50840
+  },
+  "collars": {
+    "total_keys": 306,
+    "positions": 1725840,
+    "seat_mesh_sha256": "3978b25c9db803147663871989e981fd3f967fa4320421b3b4116dfaae303bd6"
+  },
+  "working_blades": {
+    "source_blades": 22,
+    "keyed_positions": 212155,
+    "leaf_control_sha256": "e9750e5b1e49eef12e7d8e1c9882e8e7f3772a0b10e4371e8d0ec3d3cbe2c456"
+  },
+  "working_flowers": {
+    "templates": 21,
+    "heads": 62,
+    "keyed_positions": 1305643,
+    "flower_surface_sha256": "2c9e31f7b28a196a881d95f96f70984865a6f839edca80b59a23035674915701"
+  },
+  "scope": "Both masters compared with the exact previous profile. Same framework, pose values, leaf and flower control surfaces and original calendar. New flower materials and the selected sockets are tested separately. No device or web runtime implied."
+}

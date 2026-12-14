@@ -1,0 +1,6030 @@
+{
+  "codec_name": "h264",
+  "width": 448,
+  "height": 336,
+  "sample_aspect_ratio": "1:1",
+  "pix_fmt": "yuv420p",
+  "r_frame_rate": "10/1",
+  "duration": "8.800000",
+  "nb_frames": "88",
+  "native_frames": [
+    1359.0,
+    1362.0,
+    1365.0,
+    1368.0,
+    1371.0,
+    1374.0,
+    1377.0,
+    1380.0,
+    1383.0,
+    1386.0,
+    1389,
+    1391,
+    1392,
+    1393.0,
+    1393.18958,
+    1393.37917,
+    1393.56875,
+    1393.75833,
+    1393.94792,
+    1394.1375,
+    1394.32708,
+    1394.51667,
+    1394.70625,
+    1394.89583,
+    1395.08542,
+    1395.275,
+    1395.46458,
+    1395.65417,
+    1395.84375,
+    1396.03333,
+    1396.22292,
+    1396.4125,
+    1396.60208,
+    1396.79167,
+    1396.98125,
+    1397.17083,
+    1397.36042,
+    1397.55,
+    1398.5,
+    1400,
+    1401,
+    1403,
+    1406,
+    1393.1151,
+    1393.22231,
+    1393.32952,
+    1393.43673,
+    1393.54394,
+    1393.65116,
+    1393.75837,
+    1393.86558,
+    1393.97279,
+    1394.08,
+    1394.3,
+    1394.65833,
+    1395.01667,
+    1395.375,
+    1395.73333,
+    1396.09167,
+    1396.45,
+    1397.0,
+    1397.95238,
+    1398.90476,
+    1399.85714,
+    1400.80952,
+    1401.7619,
+    1402.71429,
+    1403.66667,
+    1404.61905,
+    1405.57143,
+    1406.52381,
+    1407.47619,
+    1408.42857,
+    1409.38095,
+    1410.33333,
+    1411.28571,
+    1412.2381,
+    1413.19048,
+    1414.14286,
+    1415.09524,
+    1416.04762,
+    1417.0,
+    1417.8,
+    1418.4,
+    1418.9,
+    1419.12,
+    1419.6,
+    1420.2
+  ],
+  "engine": "Blender 4.3.2 Cycles",
+  "decoded_yuv420p_md5": [
+    "6d11912df19e93a897b648f2ef22a4a4",
+    "dc68252c184f295bd68db54206c675a1",
+    "b6d4c8dd43f6a7c25aa6d7e898e8489d",
+    "0a0bebe207475bf15420a9f95e2ad710",
+    "08a1537b39a0cd24447fd6b5b76beba6",
+    "ca98f5975a7f4ef9c4cee0c33de5d7b8",
+    "4526126d61e6ed56dbb44ec47e05b002",
+    "b72dd1f1e720bb6f2382a63223bb0275",
+    "68e50ffbf0bbf2e7c57df340e9a89531",
+    "3e018d2f3d07801780c197efce5bcbb0",
+    "6f174a6488aead7547a1a4905b3bcb9e",
+    "c8644253b559abf41e812eccd8d95fdd",
+    "fca0dc437402cd3571b19b5fc506c1ce",
+    "0031beee1ec29277e9e8e365ecd81499",
+    "7c04a9444e2eeaa7fe90e7cc1bcbf951",
+    "391aa6f36dc504f726666887695985c5",
+    "885a8e34e2e0c6881edbe73cc475d98b",
+    "ce91484d6c5b612972753baff978a859",
+    "68282234f5f6a4953e6095cd14086941",
+    "a2730bfdab8612d06e2ed82b9ad43c98",
+    "4bd5e529e9236555d7fbf65e776f943e",
+    "20fb67c84843a148bac12de45ef1825f",
+    "21ecc52517ae04f71c94f3921d3db8b5",
+    "d7c16eec9fb6821c0b6a8add13c560bf",
+    "97559de2d16349b915e83ebdb5f07e2a",
+    "a343e7e53bfa5434576456724a5a0953",
+    "f682964ab31ad930a73857fceba875cf",
+    "effe03eadbc591168290e6bc610e4de0",
+    "56807c905a8eddb576cf1617b212e0ba",
+    "8346e9b8a7369d1b08e86d3bea9a58a2",
+    "ca8344e512a1d73bc00bc0396ca94093",
+    "fb547a0111b2e1aa38f4c49be1573834",
+    "56871396af85702c76af749d35271ba9",
+    "0559b46cb9cd307814d237e3baf43988",
+    "49a740c163cfa783c4b30e79ee29e937",
+    "c27b541df0cf15cfd2680fc9a04d3140",
+    "e7b69182974d9f32ef3d9773558958e0",
+    "801045f31b3df86f395095afab0e1c7a",
+    "5895e954e820c348b82deb22999f44a4",
+    "d9fbd3fe7c4a21cc7e05f0930a959bcd",
+    "a2dfb146ac9706c5a752263af87f24b1",
+    "67b180ea9ce1ef990d438370f3848343",
+    "cb20e7e2b2dea873afd07d2cc18a163d",
+    "e676465735bf13d3c51f6a28eecee7ff",
+    "bc56b7f872be0a2656abcdeec00b5b5a",
+    "66a40a0e7e5f8d85d445f01dbf113b3d",
+    "06d8f2fece37ddb5fd0a9ab9d615a342",
+    "e383c9f267931ead8fbbad537fa77df1",
+    "77e323326252163b8080f50164b9b928",
+    "3ccd03d5df6e3c897eb386da8c8300a9",
+    "e320ddcefcd7223323fbacbd18c41b63",
+    "ab2d03a28d034fd68025235994322564",
+    "1ad8019f8114823fce69e97d289afff5",
+    "5d198bfc48d6ffb568adb1b61614f2f3",
+    "eb1f0e5662f2f1e02666943d2d82f5c7",
+    "27f3efe2ac809df7cd476691c23fbf97",
+    "b0efcccc59625b2a4ca5bbbbc2b64bbf",
+    "bcd2ddce672c57d0281a5f159e02b1d1",
+    "ae0786e563ae68316439100fcc8826fe",
+    "130ca10625c79ef2e269f6e901a43686",
+    "fbf4d73385ab4a0cd56b0dd2282bb539",
+    "750949a9b80a66383c893a63f85696a7",
+    "db3a7f7357501cecdb158c242af9cb90",
+    "f52567cd990fcc8d5d8e1a3172c9d132",
+    "446caca70c4254e6b2219f8ca4a021d6",
+    "c169da455e3b8eaf949bea77798fab92",
+    "036aaa803e80a40f6bbedabec6523e21",
+    "eaceeac2e0ee977097436713173eebb7",
+    "eb3a9542e7cd9bdb983c72ca725cdc46",
+    "12047059942d149e022b90ce57fd2aef",
+    "948182ed158394bf669c767f2f4ce975",
+    "735eb75eff81f8567459d8d15cb0a23a",
+    "66f50a128d671c1df33da3cb453e4eae",
+    "5b0fdeee76828862b110bf53e0f73a42",
+    "f40f99ab8860ec7fa31a8d9ce3ff0906",
+    "aa5eb7142b4a86fde7cdeac0b3ceaee1",
+    "883b41019694c437e5095a998491dc87",
+    "8c7866fe5c9d500206e593bd112531b3",
+    "f3b5f6caca942d8f5879bb62e2fac992",
+    "e8e28302a37a0789f72deffc4897fb66",
+    "b1544adfdb8002bda516aeb19b2886df",
+    "6216d46edb3799fb0f8365191f979318",
+    "3011b55d45df2e9d97b388aa6d95da3a",
+    "de792178bba60f1ca5bdbfeea3c54cf8",
+    "bd80969f24fb57ebe82175bad2ce725c",
+    "2a77b42ecb23e9ecc15601fb7946d5bf",
+    "c0486a35e4190dc7d60ad9f46e8e046f",
+    "257fa2800279d5d6c3a4a31548a322c6"
+  ],
+  "distinct_decoded_frames": 88,
+  "decoded_frames": 88,
+  "source_frame_count": 88,
+  "source": {
+    "inputs": {
+      "Yoshino-Petals-in-Flight.blend": "d196e55f3da62a79576517cd543061691313d0d0a2b71f723aa77bd04458ccb8"
+    },
+    "frames": [
+      {
+        "order": 0,
+        "file": "pose-000.png",
+        "frame": 1359.0,
+        "actual": 1359.0,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -2.063917875289917
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.5888092517852783
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.879720687866211
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "545b637480e7c837825acd9e2b416d51c5b8acb651fe24078a6b97972550cfb2"
+      },
+      {
+        "order": 1,
+        "file": "pose-001.png",
+        "frame": 1362.0,
+        "actual": 1362.0,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -2.0553267002105713
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.579371929168701
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.885453701019287
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "2904e8796c068d8befc73e53d540065ae45c6d5a40f9b57d3f059bcf87fd1fca"
+      },
+      {
+        "order": 2,
+        "file": "pose-002.png",
+        "frame": 1365.0,
+        "actual": 1365.0,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -2.0431885719299316
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.5715835094451904
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.89063024520874
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "f4686a95f5e2a42ed03cbf2520c8fd7d3cc55ed2d24b0106558d3182323abcca"
+      },
+      {
+        "order": 3,
+        "file": "pose-003.png",
+        "frame": 1368.0,
+        "actual": 1368.0,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -2.0311243534088135
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.5676097869873047
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.891624927520752
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "ca71b10c030b279eb5224555ae2d7c85c84a39f0d0d3367d4147360bb8e79a0c"
+      },
+      {
+        "order": 4,
+        "file": "pose-004.png",
+        "frame": 1371.0,
+        "actual": 1371.0,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -2.024506092071533
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.569016218185425
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.887752532958984
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "06f188a427aa636f43514f65fff3a21107f1f092868f251bc377e8d58902ca85"
+      },
+      {
+        "order": 5,
+        "file": "pose-005.png",
+        "frame": 1374.0,
+        "actual": 1374.0,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -2.0303728580474854
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.578150987625122
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.874444007873535
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "66d04f85ee0c6e88c83f90e5a4d57e2592fb42d5747cd1e59ca4c27a8de613d4"
+      },
+      {
+        "order": 6,
+        "file": "pose-006.png",
+        "frame": 1377.0,
+        "actual": 1377.0,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -2.0435264110565186
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.591017723083496
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.855841159820557
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "66cc7d9155272666162113f510fb22616c4015fdbbec7136b34c1a3198226ab4"
+      },
+      {
+        "order": 7,
+        "file": "pose-007.png",
+        "frame": 1380.0,
+        "actual": 1380.0,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -2.056774854660034
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.6038382053375244
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.836313247680664
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "e2fb5a3f98b8d232b880640ce9f636e382dce767d8efec0f7d436ea52a8697fa"
+      },
+      {
+        "order": 8,
+        "file": "pose-008.png",
+        "frame": 1383.0,
+        "actual": 1383.0,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -2.056279420852661
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.6099421977996826
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.824606418609619
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "8b21bc150cade7e8265dd465147ead4b4abb5f88d72c03dda835651fee73c0b0"
+      },
+      {
+        "order": 9,
+        "file": "pose-009.png",
+        "frame": 1386.0,
+        "actual": 1386.0,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -2.0361058712005615
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.6069817543029785
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.827024936676025
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "1ac1171bee5f47da31bcaaffeb4bb451267372fd4a197d5296c0f4d5c67025f1"
+      },
+      {
+        "order": 10,
+        "file": "pose-010.png",
+        "frame": 1389,
+        "actual": 1389.0,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -2.0031704902648926
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.5987071990966797
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.84243106842041
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "5e30f07864b9bced3136b783f9e49cb8a82a20df131183f94e46e210624ec051"
+      },
+      {
+        "order": 11,
+        "file": "pose-011.png",
+        "frame": 1391,
+        "actual": 1391.0,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -1.9838628768920898
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.595165967941284
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.856838226318359
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "e48f113b8d61339bab329a9ffe73c31d37d05fb9cd0c4975ca7bd6cf43e7e21c"
+      },
+      {
+        "order": 12,
+        "file": "pose-012.png",
+        "frame": 1392,
+        "actual": 1392.0,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -1.9792265892028809
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.595900297164917
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.863805770874023
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "58d7a0fcc40a1ebb722733c2b2f68c75f0ea710681600abe172f3e983ec7bc27"
+      },
+      {
+        "order": 13,
+        "file": "pose-013.png",
+        "frame": 1393.0,
+        "actual": 1393.0,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -1.9745869636535645
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.59661865234375
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.870761394500732
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "6c15ff9ce30ab4c3e1906caa074cfa9dbadfccedb32b9038aac48f64d7129743"
+      },
+      {
+        "order": 14,
+        "file": "pose-014.png",
+        "frame": 1393.18958,
+        "actual": 1393.1895751953125,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -1.9753000736236572
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.5974769592285156
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.871617317199707
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "fb25c6bb029bc83624a4acf0e4c5bdabadad16cc9d7a72b60a374d7f46d597a7"
+      },
+      {
+        "order": 15,
+        "file": "pose-015.png",
+        "frame": 1393.37917,
+        "actual": 1393.379150390625,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -1.9760127067565918
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.5983340740203857
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.872474193572998
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "3cef4228773389cc4aaa6faa72301e79726d2486ab194eba89eb0069a634cea1"
+      },
+      {
+        "order": 16,
+        "file": "pose-016.png",
+        "frame": 1393.56875,
+        "actual": 1393.5687255859375,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -1.9767258167266846
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.599191904067993
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.873331069946289
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "2d6f80e6a02a610adcc1d2c41d8a0ff976fd44074e44c5ef23a0a8943c71c61c"
+      },
+      {
+        "order": 17,
+        "file": "pose-017.png",
+        "frame": 1393.75833,
+        "actual": 1393.75830078125,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -1.9774389266967773
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.6000490188598633
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.8741865158081055
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "72b98909071767bd02fe9c60dcbb4677ef88be5da03fb8d57cfbac31faffe1ed"
+      },
+      {
+        "order": 18,
+        "file": "pose-018.png",
+        "frame": 1393.94792,
+        "actual": 1393.9478759765625,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -1.9781520366668701
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.6009061336517334
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.875041961669922
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "d8436cca62b1e6bbcddf19aeaab820cc3a5dd2d3f33cce9676c850338985e623"
+      },
+      {
+        "order": 19,
+        "file": "pose-019.png",
+        "frame": 1394.1375,
+        "actual": 1394.137451171875,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -1.9788646697998047
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.601761817932129
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.875898361206055
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "246b2f5c7eba105079d9ef409dc54bdd1fde12434a3ffdc9755c4326a87cb77d"
+      },
+      {
+        "order": 20,
+        "file": "pose-020.png",
+        "frame": 1394.32708,
+        "actual": 1394.3270263671875,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -1.9795775413513184
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.60261869430542
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.876753807067871
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "5444e1d7cee456998b65d5513303bb739f52e4e638aec8e66bac905ad1d889b5"
+      },
+      {
+        "order": 21,
+        "file": "pose-021.png",
+        "frame": 1394.51667,
+        "actual": 1394.5167236328125,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -1.9802908897399902
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.60347580909729
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.877610206604004
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "fe2737b53730160a33daf983bfd54d2c3a10c20b7b1130a647790c5f73ec3226"
+      },
+      {
+        "order": 22,
+        "file": "pose-022.png",
+        "frame": 1394.70625,
+        "actual": 1394.706298828125,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -1.981004238128662
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.6043312549591064
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.87846565246582
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "072d20b2b94cb12d6284057e39ed7656f00959bfb7c1e89f3abc362ded2ec2a9"
+      },
+      {
+        "order": 23,
+        "file": "pose-023.png",
+        "frame": 1394.89583,
+        "actual": 1394.8958740234375,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -1.9817168712615967
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.605186939239502
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.879322052001953
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "d11754e320468d6dfd54ae27e2c6ef14cacc2c20305ebd41bd0d01ccaabaf610"
+      },
+      {
+        "order": 24,
+        "file": "pose-024.png",
+        "frame": 1395.08542,
+        "actual": 1395.08544921875,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -1.9830455780029297
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.6062498092651367
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.879927158355713
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "c45ece6afe80043215d96c4eb9b586c0c49bd27379005aed277f572ed884b32c"
+      },
+      {
+        "order": 25,
+        "file": "pose-025.png",
+        "frame": 1395.275,
+        "actual": 1395.2750244140625,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -1.985123634338379
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.6075663566589355
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.880225658416748
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "5585e0108bb29c0bf90cdf5020d639f707fab8a7067383c863a10c5aa8191f9f"
+      },
+      {
+        "order": 26,
+        "file": "pose-026.png",
+        "frame": 1395.46458,
+        "actual": 1395.464599609375,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -1.9872019290924072
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.608882427215576
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.8805251121521
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "2fc87c56061c01594bc76c345294a83beb31787db180b591de3ac26fc8d6e0c8"
+      },
+      {
+        "order": 27,
+        "file": "pose-027.png",
+        "frame": 1395.65417,
+        "actual": 1395.6541748046875,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -1.9892802238464355
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.6101977825164795
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.880823612213135
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "9b7cc2b548c9e889b2f37d829c18c75819844572a9a03aadb5aca0faec2ef475"
+      },
+      {
+        "order": 28,
+        "file": "pose-028.png",
+        "frame": 1395.84375,
+        "actual": 1395.84375,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -1.991358757019043
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.6115143299102783
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.881123065948486
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "781f2ab9d0e24dbb62bd5bbdb71800f19d71a488ff1e63361b21686064dbc576"
+      },
+      {
+        "order": 29,
+        "file": "pose-029.png",
+        "frame": 1396.03333,
+        "actual": 1396.0333251953125,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -1.993485689163208
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.6128642559051514
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.881402492523193
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "e1d4290419363f9c021b394fee360be582a1166eda57e93e534dfad9e5f8f0c8"
+      },
+      {
+        "order": 30,
+        "file": "pose-030.png",
+        "frame": 1396.22292,
+        "actual": 1396.222900390625,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -1.9958419799804688
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.614386796951294
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.881580829620361
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "4e93da8edecb5384f08b76efe3787c15ca52afd420a7e88315762335a4e4e54d"
+      },
+      {
+        "order": 31,
+        "file": "pose-031.png",
+        "frame": 1396.4125,
+        "actual": 1396.4124755859375,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -1.9981977939605713
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.6159088611602783
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.8817596435546875
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "dc97c864616d8398d63b73452992be983ecfd09df761a8fc1eab0f3538af01be"
+      },
+      {
+        "order": 32,
+        "file": "pose-032.png",
+        "frame": 1396.60208,
+        "actual": 1396.60205078125,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -2.000553607940674
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.617429494857788
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.881938457489014
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "8e1aa281339f2bc003db2a2b0d79f3a5ef31c1509b3da7215681c54ae6882939"
+      },
+      {
+        "order": 33,
+        "file": "pose-033.png",
+        "frame": 1396.79167,
+        "actual": 1396.7916259765625,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -2.002910852432251
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.618950605392456
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.882115840911865
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "4c0cdd9fb0c421db74112c6307e75b3619e74754eea7a34b152406458629eb7e"
+      },
+      {
+        "order": 34,
+        "file": "pose-034.png",
+        "frame": 1396.98125,
+        "actual": 1396.981201171875,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -2.0052664279937744
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.620471954345703
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.882296085357666
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "0ad29f15dc169ce7c3b7576e5f48c075290aa03c175d0fc0223f23e90e406264"
+      },
+      {
+        "order": 35,
+        "file": "pose-035.png",
+        "frame": 1397.17083,
+        "actual": 1397.1707763671875,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -2.008525848388672
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.6222498416900635
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.881877422332764
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "82ea66177fa60896b8602a9c52e3ebabcde94b8cd31de4acacf31220e75194f0"
+      },
+      {
+        "order": 36,
+        "file": "pose-036.png",
+        "frame": 1397.36042,
+        "actual": 1397.3604736328125,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -2.0118870735168457
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.624054431915283
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.881393909454346
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "3b6c744064e7ed144e465054a943dd67affb373d4a05cabf740b3c59c9e0e357"
+      },
+      {
+        "order": 37,
+        "file": "pose-037.png",
+        "frame": 1397.55,
+        "actual": 1397.550048828125,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -2.0152459144592285
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.6258585453033447
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.880911350250244
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "3f79e8f049a40ccb7db871cdfacbc33cc01ea3f038fb5143c1d6d193bc526728"
+      },
+      {
+        "order": 38,
+        "file": "pose-038.png",
+        "frame": 1398.5,
+        "actual": 1398.5,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -2.0320794582366943
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.6349024772644043
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.8784918785095215
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "8bef58a91e2032c8daf3f5309dfcd121baf8ce3507cd93c93fe8c1daa9680ce8"
+      },
+      {
+        "order": 39,
+        "file": "pose-039.png",
+        "frame": 1400,
+        "actual": 1400.0,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -2.0615532398223877
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.6491782665252686
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.871188163757324
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "fed41f9276ac5ac62afc0e761908033d001bc734bb86df6446bdf5942e5b02a2"
+      },
+      {
+        "order": 40,
+        "file": "pose-040.png",
+        "frame": 1401,
+        "actual": 1401.0,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -2.0821712017059326
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.658681869506836
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.865159511566162
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "a99ec6700e08892ca58965c77c89e9ff213d484e6482771eb866f4c567dd7dfa"
+      },
+      {
+        "order": 41,
+        "file": "pose-041.png",
+        "frame": 1403,
+        "actual": 1403.0,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -2.120816946029663
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.6729519367218018
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.849759101867676
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "4b88e15f25022e1ccfe55e4eb2d19ca19b2ed140ef6227de52cbb93ac71934f6"
+      },
+      {
+        "order": 42,
+        "file": "pose-042.png",
+        "frame": 1406,
+        "actual": 1406.0,
+        "kind": "face",
+        "camera": "Yoshino | last white petals",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.2813449800014496,
+            -0.3127742111682892,
+            -0.9072030186653137,
+            -2.153141975402832
+          ],
+          [
+            -0.9596067070960999,
+            -0.0917016863822937,
+            -0.2659808397293091,
+            -2.677737236022949
+          ],
+          [
+            -1.0132078642755005e-07,
+            0.9453904628753662,
+            -0.3259400427341461,
+            4.827020168304443
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1410111039876938,
+          "aperture_fstop": 88.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "sha256": "d1ff3f9a1462baaf99d8c39db6e2e7f6271783e928e43f2cac9dcb0e71340f52"
+      },
+      {
+        "order": 43,
+        "file": "pose-043.png",
+        "frame": 1393.1151,
+        "actual": 1393.1151123046875,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6145152449607849,
+            0.35005831718444824,
+            -0.706986665725708,
+            -1.9508063793182373
+          ],
+          [
+            -0.7889049053192139,
+            0.27267691493034363,
+            -0.5507052540779114,
+            -2.6521787643432617
+          ],
+          [
+            -9.743857276589551e-09,
+            0.8961620926856995,
+            0.44372686743736267,
+            4.983725070953369
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.14972221851348877,
+          "aperture_fstop": 59.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.4800755416886642,
+            0.4707424217408787
+          ],
+          "range_uv": [
+            [
+              0.38949939014582946,
+              0.3120180157069055
+            ],
+            [
+              0.6118923351062018,
+              0.5917863261381796
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "a95f0d471ddece87f69ca216e5047d5c69d4cb5bb07e79959768b182896374cf"
+      },
+      {
+        "order": 44,
+        "file": "pose-044.png",
+        "frame": 1393.22231,
+        "actual": 1393.2222900390625,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6145152449607849,
+            0.35005831718444824,
+            -0.706986665725708,
+            -1.949977159500122
+          ],
+          [
+            -0.7889049053192139,
+            0.27267691493034363,
+            -0.5507052540779114,
+            -2.6539201736450195
+          ],
+          [
+            -9.743857276589551e-09,
+            0.8961620926856995,
+            0.44372686743736267,
+            4.982093811035156
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.14972221851348877,
+          "aperture_fstop": 59.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.4797771707676128,
+            0.4774601417300352
+          ],
+          "range_uv": [
+            [
+              0.38870597276651736,
+              0.317830828333824
+            ],
+            [
+              0.6123643615000403,
+              0.5991444009528231
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "b28e908139cb29e986551e247f6cf620cf8b5315df70947b301459817d6970a4"
+      },
+      {
+        "order": 45,
+        "file": "pose-045.png",
+        "frame": 1393.32952,
+        "actual": 1393.3294677734375,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6145152449607849,
+            0.35005831718444824,
+            -0.706986665725708,
+            -1.9494202136993408
+          ],
+          [
+            -0.7889049053192139,
+            0.27267691493034363,
+            -0.5507052540779114,
+            -2.6559605598449707
+          ],
+          [
+            -9.743857276589551e-09,
+            0.8961620926856995,
+            0.44372686743736267,
+            4.98038911819458
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.15018337965011597,
+          "aperture_fstop": 59.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.4906524786318436,
+            0.4728613707393
+          ],
+          "range_uv": [
+            [
+              0.3993206917430306,
+              0.3131562427977438
+            ],
+            [
+              0.6236576937629547,
+              0.5946272309991082
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "63a77c41f09c819cdc43da149980a7330d51c71de364b140300b579c3ce11223"
+      },
+      {
+        "order": 46,
+        "file": "pose-046.png",
+        "frame": 1393.43673,
+        "actual": 1393.436767578125,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6145152449607849,
+            0.35005831718444824,
+            -0.706986665725708,
+            -1.9513046741485596
+          ],
+          [
+            -0.7889049053192139,
+            0.27267691493034363,
+            -0.5507052540779114,
+            -2.6596343517303467
+          ],
+          [
+            -9.743857276589551e-09,
+            0.8961620926856995,
+            0.44372686743736267,
+            4.979958534240723
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.15402625501155853,
+          "aperture_fstop": 59.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.4856377522193685,
+            0.48612124351006497
+          ],
+          "range_uv": [
+            [
+              0.39603335511636617,
+              0.3290760768336329
+            ],
+            [
+              0.616138454271493,
+              0.6056822107956821
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "cceb5c23c56c60da01fb9bd6db73294a506487b9cd09eacfc9a915ee3505a460"
+      },
+      {
+        "order": 47,
+        "file": "pose-047.png",
+        "frame": 1393.54394,
+        "actual": 1393.5439453125,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6145152449607849,
+            0.35005831718444824,
+            -0.706986665725708,
+            -1.956107497215271
+          ],
+          [
+            -0.7889049053192139,
+            0.27267691493034363,
+            -0.5507052540779114,
+            -2.6657536029815674
+          ],
+          [
+            -9.743857276589551e-09,
+            0.8961620926856995,
+            0.44372686743736267,
+            4.980830669403076
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.16214869916439056,
+          "aperture_fstop": 59.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.48974657358203616,
+            0.4893489193343849
+          ],
+          "range_uv": [
+            [
+              0.4040179568475097,
+              0.33896722771928195
+            ],
+            [
+              0.6145754862314885,
+              0.6036336199498655
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "f0ad054bc3c5daad600651849c040d40d909a87d8bde807a74399aeca6072c35"
+      },
+      {
+        "order": 48,
+        "file": "pose-048.png",
+        "frame": 1393.65116,
+        "actual": 1393.651123046875,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6145152449607849,
+            0.35005831718444824,
+            -0.706986665725708,
+            -1.962994933128357
+          ],
+          [
+            -0.7889049053192139,
+            0.27267691493034363,
+            -0.5507052540779114,
+            -2.6740550994873047
+          ],
+          [
+            -9.743857276589551e-09,
+            0.8961620926856995,
+            0.44372686743736267,
+            4.982304096221924
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.17355599999427795,
+          "aperture_fstop": 59.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.49359201653805695,
+            0.49243971574617884
+          ],
+          "range_uv": [
+            [
+              0.41306065147383964,
+              0.3501630903713078
+            ],
+            [
+              0.610871578054297,
+              0.6001639645951705
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "4fc386debc97ceb86eff788c8cb9fd56568c8767b34d8efe4e6f52cf8f1f050b"
+      },
+      {
+        "order": 49,
+        "file": "pose-049.png",
+        "frame": 1393.75837,
+        "actual": 1393.7584228515625,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6145152449607849,
+            0.35005831718444824,
+            -0.706986665725708,
+            -1.9709250926971436
+          ],
+          [
+            -0.7889049053192139,
+            0.27267691493034363,
+            -0.5507052540779114,
+            -2.6833949089050293
+          ],
+          [
+            -9.743857276589551e-09,
+            0.8961620926856995,
+            0.44372686743736267,
+            4.983877182006836
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.18660719692707062,
+          "aperture_fstop": 59.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.4964459244455474,
+            0.4954348166000061
+          ],
+          "range_uv": [
+            [
+              0.4217465945092092,
+              0.36007751597600546
+            ],
+            [
+              0.6054374124571661,
+              0.5971062248210269
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "49a244c167889c420d7eb65c169eeaba2a0f78167797c1a5001188ce37fbaf8f"
+      },
+      {
+        "order": 50,
+        "file": "pose-050.png",
+        "frame": 1393.86558,
+        "actual": 1393.8656005859375,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6145152449607849,
+            0.35005831718444824,
+            -0.706986665725708,
+            -1.9786726236343384
+          ],
+          [
+            -0.7889049053192139,
+            0.27267691493034363,
+            -0.5507052540779114,
+            -2.6924147605895996
+          ],
+          [
+            -9.743857276589551e-09,
+            0.8961620926856995,
+            0.44372686743736267,
+            4.984930992126465
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1993710845708847,
+          "aperture_fstop": 59.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.4985319028563112,
+            0.49843866169881046
+          ],
+          "range_uv": [
+            [
+              0.4301374276097008,
+              0.367066298801629
+            ],
+            [
+              0.5988745726310548,
+              0.5956463683582395
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "f5f6132e67e707974f4679c86707ba8f304362ce19537233163e32a7a249b126"
+      },
+      {
+        "order": 51,
+        "file": "pose-051.png",
+        "frame": 1393.97279,
+        "actual": 1393.9727783203125,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6145152449607849,
+            0.35005831718444824,
+            -0.706986665725708,
+            -1.9848123788833618
+          ],
+          [
+            -0.7889049053192139,
+            0.27267691493034363,
+            -0.5507052540779114,
+            -2.699549913406372
+          ],
+          [
+            -9.743857276589551e-09,
+            0.8961620926856995,
+            0.44372686743736267,
+            4.984787464141846
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.20960235595703125,
+          "aperture_fstop": 59.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.5008342855622812,
+            0.5001834883249343
+          ],
+          "range_uv": [
+            [
+              0.43940754169279495,
+              0.3697220384652143
+            ],
+            [
+              0.591993676538795,
+              0.5949030057581619
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "bfe6629c6d5b7ab3020e530403a354983b5ca276dfd0fa7aa922fbba8888aa1c"
+      },
+      {
+        "order": 52,
+        "file": "pose-052.png",
+        "frame": 1394.08,
+        "actual": 1394.0799560546875,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6145152449607849,
+            0.35005831718444824,
+            -0.706986665725708,
+            -1.9883075952529907
+          ],
+          [
+            -0.7889049053192139,
+            0.27267691493034363,
+            -0.5507052540779114,
+            -2.7036709785461426
+          ],
+          [
+            -9.743857276589551e-09,
+            0.8961620926856995,
+            0.44372686743736267,
+            4.982989311218262
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.2156686931848526,
+          "aperture_fstop": 59.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.5028488337491122,
+            0.5007738852981036
+          ],
+          "range_uv": [
+            [
+              0.4491894275873012,
+              0.36840717648455296
+            ],
+            [
+              0.5837500767701259,
+              0.594900638697803
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "90df72ac564abbebbf8dadaa42bbd5e431ba0f9f3845b656f5f64d86dd03766c"
+      },
+      {
+        "order": 53,
+        "file": "pose-053.png",
+        "frame": 1394.3,
+        "actual": 1394.300048828125,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6145152449607849,
+            0.35005831718444824,
+            -0.706986665725708,
+            -1.9888856410980225
+          ],
+          [
+            -0.7889049053192139,
+            0.27267691493034363,
+            -0.5507052540779114,
+            -2.7046725749969482
+          ],
+          [
+            -9.743857276589551e-09,
+            0.8961620926856995,
+            0.44372686743736267,
+            4.974864959716797
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.2177777737379074,
+          "aperture_fstop": 59.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.5018084253745574,
+            0.5041901963331747
+          ],
+          "range_uv": [
+            [
+              0.46347963400903675,
+              0.36229052545985185
+            ],
+            [
+              0.5581827860427744,
+              0.6028736663633626
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "3f8e05a52db62ab43449475420d96620479509897ba4e2aeeec8609b4e5cb235"
+      },
+      {
+        "order": 54,
+        "file": "pose-054.png",
+        "frame": 1394.65833,
+        "actual": 1394.6583251953125,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6145152449607849,
+            0.35005831718444824,
+            -0.706986665725708,
+            -1.9875096082687378
+          ],
+          [
+            -0.7889049053192139,
+            0.27267691493034363,
+            -0.5507052540779114,
+            -2.7035133838653564
+          ],
+          [
+            -9.743857276589551e-09,
+            0.8961620926856995,
+            0.44372686743736267,
+            4.956660747528076
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.2177777737379074,
+          "aperture_fstop": 59.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.5010041384840274,
+            0.5018500499147878
+          ],
+          "range_uv": [
+            [
+              0.47244058720390414,
+              0.34619521366468875
+            ],
+            [
+              0.5338663883365318,
+              0.6156879234672135
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "c6bb26bed574a3adaadf3c1f9677e997d056d24342f5c8f08f9a556d0e75e1dd"
+      },
+      {
+        "order": 55,
+        "file": "pose-055.png",
+        "frame": 1395.01667,
+        "actual": 1395.0167236328125,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6145152449607849,
+            0.35005831718444824,
+            -0.706986665725708,
+            -1.9864802360534668
+          ],
+          [
+            -0.7889049053192139,
+            0.27267691493034363,
+            -0.5507052540779114,
+            -2.7008776664733887
+          ],
+          [
+            -9.743857276589551e-09,
+            0.8961620926856995,
+            0.44372686743736267,
+            4.934588432312012
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.2177777737379074,
+          "aperture_fstop": 59.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.5004044180153809,
+            0.501104765971458
+          ],
+          "range_uv": [
+            [
+              0.4640212409395057,
+              0.35321626961749714
+            ],
+            [
+              0.5324767245362342,
+              0.6157213573966265
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "91fba185cfd45d7d3a23f2281a5648cb6e901be3fd7e468fd256c98696fd7b53"
+      },
+      {
+        "order": 56,
+        "file": "pose-056.png",
+        "frame": 1395.375,
+        "actual": 1395.375,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6145152449607849,
+            0.35005831718444824,
+            -0.706986665725708,
+            -1.985918641090393
+          ],
+          [
+            -0.7889049053192139,
+            0.27267691493034363,
+            -0.5507052540779114,
+            -2.696504592895508
+          ],
+          [
+            -9.743857276589551e-09,
+            0.8961620926856995,
+            0.44372686743736267,
+            4.908941268920898
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.2177777737379074,
+          "aperture_fstop": 59.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.500283224040442,
+            0.5009587797278824
+          ],
+          "range_uv": [
+            [
+              0.45059941899599015,
+              0.3475914473151782
+            ],
+            [
+              0.544539047011461,
+              0.6160521386472642
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "ec74e9b7a2fd75b137cedbcf2ee6ff890cdcdbc5f9c52764f62b3814555017e1"
+      },
+      {
+        "order": 57,
+        "file": "pose-057.png",
+        "frame": 1395.73333,
+        "actual": 1395.7332763671875,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6145152449607849,
+            0.35005831718444824,
+            -0.706986665725708,
+            -1.9856377840042114
+          ],
+          [
+            -0.7889049053192139,
+            0.27267691493034363,
+            -0.5507052540779114,
+            -2.6906561851501465
+          ],
+          [
+            -9.743857276589551e-09,
+            0.8961620926856995,
+            0.44372686743736267,
+            4.879330158233643
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.2177777737379074,
+          "aperture_fstop": 59.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.5003669946814273,
+            0.5014085467052007
+          ],
+          "range_uv": [
+            [
+              0.437992293603227,
+              0.35914123410588317
+            ],
+            [
+              0.557300420987946,
+              0.6067192423761535
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "fd6bb8efc75007d48c0e6ac8fbacfe4bbe88364bf1da041aae3b2b16d3a3c3dd"
+      },
+      {
+        "order": 58,
+        "file": "pose-058.png",
+        "frame": 1396.09167,
+        "actual": 1396.0916748046875,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6145152449607849,
+            0.35005831718444824,
+            -0.706986665725708,
+            -1.9853976964950562
+          ],
+          [
+            -0.7889049053192139,
+            0.27267691493034363,
+            -0.5507052540779114,
+            -2.683650493621826
+          ],
+          [
+            -9.743857276589551e-09,
+            0.8961620926856995,
+            0.44372686743736267,
+            4.845418930053711
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.2177777737379074,
+          "aperture_fstop": 59.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.5002989473627241,
+            0.5017882165298093
+          ],
+          "range_uv": [
+            [
+              0.4258289367322218,
+              0.37670792903742906
+            ],
+            [
+              0.5716702359350976,
+              0.5949551973452967
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "1d3f39907bdc2e6fc3d4b83156a3505ee4a7d2fcd825e8ed2ebd3e6262365d30"
+      },
+      {
+        "order": 59,
+        "file": "pose-059.png",
+        "frame": 1396.45,
+        "actual": 1396.449951171875,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6145152449607849,
+            0.35005831718444824,
+            -0.706986665725708,
+            -1.984925389289856
+          ],
+          [
+            -0.7889049053192139,
+            0.27267691493034363,
+            -0.5507052540779114,
+            -2.6758201122283936
+          ],
+          [
+            -9.743857276589551e-09,
+            0.8961620926856995,
+            0.44372686743736267,
+            4.80680513381958
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.2177777737379074,
+          "aperture_fstop": 59.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.5000706748142428,
+            0.5021018496195565
+          ],
+          "range_uv": [
+            [
+              0.41494723484647034,
+              0.4000201620873376
+            ],
+            [
+              0.5888564182731548,
+              0.5813828965825397
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "9907c3e23de62444b310fd3403e783f677c37ec6e39979ed3dd02237025d99f4"
+      },
+      {
+        "order": 60,
+        "file": "pose-060.png",
+        "frame": 1397.0,
+        "actual": 1397.0,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6145152449607849,
+            0.35005831718444824,
+            -0.706986665725708,
+            -1.9830405712127686
+          ],
+          [
+            -0.7889049053192139,
+            0.27267691493034363,
+            -0.5507052540779114,
+            -2.6630971431732178
+          ],
+          [
+            -9.743857276589551e-09,
+            0.8961620926856995,
+            0.44372686743736267,
+            4.737438201904297
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.2177777737379074,
+          "aperture_fstop": 59.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.49971937792400056,
+            0.5008347697142388
+          ],
+          "range_uv": [
+            [
+              0.41254919826476744,
+              0.4260702686390193
+            ],
+            [
+              0.6025801043341402,
+              0.5523779244970934
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "c900678965ac7a524701f17ba01268c81a70af27a8a3a319db3c72d7a4a8c3cc"
+      },
+      {
+        "order": 61,
+        "file": "pose-061.png",
+        "frame": 1397.95238,
+        "actual": 1397.952392578125,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6145152449607849,
+            0.35005831718444824,
+            -0.706986665725708,
+            -1.9744113683700562
+          ],
+          [
+            -0.7889049053192139,
+            0.27267691493034363,
+            -0.5507052540779114,
+            -2.640932559967041
+          ],
+          [
+            -9.743857276589551e-09,
+            0.8961620926856995,
+            0.44372686743736267,
+            4.587525844573975
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.2177777737379074,
+          "aperture_fstop": 59.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.5003025139264377,
+            0.5005977508480878
+          ],
+          "range_uv": [
+            [
+              0.43561623363702473,
+              0.39516242460740303
+            ],
+            [
+              0.5653158873309935,
+              0.5992896065904192
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "b07b494a2f5c2e13d9d96dc6f7003fa6313b797a100684d4f96b19675e51328c"
+      },
+      {
+        "order": 62,
+        "file": "pose-062.png",
+        "frame": 1398.90476,
+        "actual": 1398.90478515625,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6145152449607849,
+            0.35005831718444824,
+            -0.706986665725708,
+            -1.9589648246765137
+          ],
+          [
+            -0.7889049053192139,
+            0.27267691493034363,
+            -0.5507052540779114,
+            -2.6167049407958984
+          ],
+          [
+            -9.743857276589551e-09,
+            0.8961620926856995,
+            0.44372686743736267,
+            4.4098334312438965
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.2177777737379074,
+          "aperture_fstop": 59.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.5004251008733814,
+            0.5004237611106723
+          ],
+          "range_uv": [
+            [
+              0.38760119480849964,
+              0.4403870045644396
+            ],
+            [
+              0.5831363115716102,
+              0.5346655033994129
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "1a5eca6108b13836a86f79679a67167dc14ec3e9df1469dbd51fb6f3a78fab13"
+      },
+      {
+        "order": 63,
+        "file": "pose-063.png",
+        "frame": 1399.85714,
+        "actual": 1399.857177734375,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6145152449607849,
+            0.35005831718444824,
+            -0.706986665725708,
+            -1.934040904045105
+          ],
+          [
+            -0.7889049053192139,
+            0.27267691493034363,
+            -0.5507052540779114,
+            -2.5962367057800293
+          ],
+          [
+            -9.743857276589551e-09,
+            0.8961620926856995,
+            0.44372686743736267,
+            4.213303089141846
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.2177777737379074,
+          "aperture_fstop": 59.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.4998057970727647,
+            0.500722623046487
+          ],
+          "range_uv": [
+            [
+              0.4138116567238543,
+              0.3833366350830954
+            ],
+            [
+              0.5594067357889115,
+              0.5824266008017899
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "2d3c840e1bb33638c25e96e7a7ebadd186b0a83fbea227fcdd17771d73ebdc5a"
+      },
+      {
+        "order": 64,
+        "file": "pose-064.png",
+        "frame": 1400.80952,
+        "actual": 1400.8095703125,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6145152449607849,
+            0.35005831718444824,
+            -0.706986665725708,
+            -1.8982906341552734
+          ],
+          [
+            -0.7889049053192139,
+            0.27267691493034363,
+            -0.5507052540779114,
+            -2.584317922592163
+          ],
+          [
+            -9.743857276589551e-09,
+            0.8961620926856995,
+            0.44372686743736267,
+            4.0047078132629395
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.2177777737379074,
+          "aperture_fstop": 59.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.49983196442474626,
+            0.5007972549138082
+          ],
+          "range_uv": [
+            [
+              0.4623098635220237,
+              0.3433315782999561
+            ],
+            [
+              0.5619703614227509,
+              0.6167255285320213
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "ab8cdacace8219d54b5140433bbdba10f40d9908033b7c789d1adc3c2f62deb1"
+      },
+      {
+        "order": 65,
+        "file": "pose-065.png",
+        "frame": 1401.7619,
+        "actual": 1401.7618408203125,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6145152449607849,
+            0.35005831718444824,
+            -0.706986665725708,
+            -1.8528388738632202
+          ],
+          [
+            -0.7889049053192139,
+            0.27267691493034363,
+            -0.5507052540779114,
+            -2.580406904220581
+          ],
+          [
+            -9.743857276589551e-09,
+            0.8961620926856995,
+            0.44372686743736267,
+            3.783446788787842
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.2177777737379074,
+          "aperture_fstop": 59.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.49975152114661997,
+            0.501338361715977
+          ],
+          "range_uv": [
+            [
+              0.41281372746617645,
+              0.3729765963855325
+            ],
+            [
+              0.6059223206229076,
+              0.5948557959734472
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "c920cdf8bd620850b78ca80847489ff59da506236f5f466d2b2a1bb40581cbfb"
+      },
+      {
+        "order": 66,
+        "file": "pose-066.png",
+        "frame": 1402.71429,
+        "actual": 1402.7142333984375,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6145152449607849,
+            0.35005831718444824,
+            -0.706986665725708,
+            -1.8011870384216309
+          ],
+          [
+            -0.7889049053192139,
+            0.27267691493034363,
+            -0.5507052540779114,
+            -2.577995777130127
+          ],
+          [
+            -9.743857276589551e-09,
+            0.8961620926856995,
+            0.44372686743736267,
+            3.543172597885132
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.2177777737379074,
+          "aperture_fstop": 59.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.4992838814861213,
+            0.500899601366225
+          ],
+          "range_uv": [
+            [
+              0.43474969917495637,
+              0.376658468432008
+            ],
+            [
+              0.5873015202861798,
+              0.6219661352407589
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "f69a636552cbeba2cc9cee3df8ac4e1b85e3e1320b9216beb82e10016181c9f8"
+      },
+      {
+        "order": 67,
+        "file": "pose-067.png",
+        "frame": 1403.66667,
+        "actual": 1403.6666259765625,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6145152449607849,
+            0.35005831718444824,
+            -0.706986665725708,
+            -1.7486649751663208
+          ],
+          [
+            -0.7889049053192139,
+            0.27267691493034363,
+            -0.5507052540779114,
+            -2.5675466060638428
+          ],
+          [
+            -9.743857276589551e-09,
+            0.8961620926856995,
+            0.44372686743736267,
+            3.2812957763671875
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.2177777737379074,
+          "aperture_fstop": 59.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.5000347203863055,
+            0.4997286007417659
+          ],
+          "range_uv": [
+            [
+              0.45865082160176496,
+              0.39865985597656284
+            ],
+            [
+              0.5594463988754086,
+              0.6429189556780768
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "7a0c433fe82a203ba918b5d8117fddbf3d3f859e1daa73c6b53b3ff8de44beb4"
+      },
+      {
+        "order": 68,
+        "file": "pose-068.png",
+        "frame": 1404.61905,
+        "actual": 1404.6190185546875,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6145152449607849,
+            0.35005831718444824,
+            -0.706986665725708,
+            -1.7009838819503784
+          ],
+          [
+            -0.7889049053192139,
+            0.27267691493034363,
+            -0.5507052540779114,
+            -2.5418477058410645
+          ],
+          [
+            -9.743857276589551e-09,
+            0.8961620926856995,
+            0.44372686743736267,
+            3.005479574203491
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.2177777737379074,
+          "aperture_fstop": 59.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.5005295597402434,
+            0.4991184039545567
+          ],
+          "range_uv": [
+            [
+              0.43334732313795543,
+              0.40372969518511237
+            ],
+            [
+              0.5532864041833402,
+              0.6375753218591128
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "81d4d31bb2c077a7b55388fc33a551dcc3a394a58dba35e2413618ca7d15e800"
+      },
+      {
+        "order": 69,
+        "file": "pose-069.png",
+        "frame": 1405.57143,
+        "actual": 1405.5714111328125,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6145152449607849,
+            0.35005831718444824,
+            -0.706986665725708,
+            -1.6628588438034058
+          ],
+          [
+            -0.7889049053192139,
+            0.27267691493034363,
+            -0.5507052540779114,
+            -2.5003178119659424
+          ],
+          [
+            -9.743857276589551e-09,
+            0.8961620926856995,
+            0.44372686743736267,
+            2.730241298675537
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.2177777737379074,
+          "aperture_fstop": 59.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.5012103695204657,
+            0.4998186241819357
+          ],
+          "range_uv": [
+            [
+              0.393763151677367,
+              0.3777676766717448
+            ],
+            [
+              0.5860824003485868,
+              0.6301591520155866
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "e4f42e7b26ad01ee0df599cad91d892b9d1ac4506726cc2cf4c45d93fa7eb7f8"
+      },
+      {
+        "order": 70,
+        "file": "pose-070.png",
+        "frame": 1406.52381,
+        "actual": 1406.5238037109375,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6145152449607849,
+            0.35005831718444824,
+            -0.706986665725708,
+            -1.6365927457809448
+          ],
+          [
+            -0.7889049053192139,
+            0.27267691493034363,
+            -0.5507052540779114,
+            -2.450180768966675
+          ],
+          [
+            -9.743857276589551e-09,
+            0.8961620926856995,
+            0.44372686743736267,
+            2.465761661529541
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.2177777737379074,
+          "aperture_fstop": 59.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.4998478353944086,
+            0.49969861150795436
+          ],
+          "range_uv": [
+            [
+              0.41152307043514447,
+              0.3751976731329207
+            ],
+            [
+              0.5604853352405036,
+              0.6335066545615604
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "dfba3d475f7d056a8968fcae3b75123675a9196d87fa38811d0831a8e25c2d81"
+      },
+      {
+        "order": 71,
+        "file": "pose-071.png",
+        "frame": 1407.47619,
+        "actual": 1407.4761962890625,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6145152449607849,
+            0.35005831718444824,
+            -0.706986665725708,
+            -1.621681571006775
+          ],
+          [
+            -0.7889049053192139,
+            0.27267691493034363,
+            -0.5507052540779114,
+            -2.4028546810150146
+          ],
+          [
+            -9.743857276589551e-09,
+            0.8961620926856995,
+            0.44372686743736267,
+            2.2105519771575928
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.2177777737379074,
+          "aperture_fstop": 59.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.5002121798111813,
+            0.5001991515872848
+          ],
+          "range_uv": [
+            [
+              0.41070079317495384,
+              0.42139269673290686
+            ],
+            [
+              0.5765686437442415,
+              0.6034594822313913
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "ff8279bdd214ea015bbf241c904e8ceebb8ccf84819c0f4ceb74d6c1007519bb"
+      },
+      {
+        "order": 72,
+        "file": "pose-072.png",
+        "frame": 1408.42857,
+        "actual": 1408.4285888671875,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6145152449607849,
+            0.35005831718444824,
+            -0.706986665725708,
+            -1.6148970127105713
+          ],
+          [
+            -0.7889049053192139,
+            0.27267691493034363,
+            -0.5507052540779114,
+            -2.3683583736419678
+          ],
+          [
+            -9.743857276589551e-09,
+            0.8961620926856995,
+            0.44372686743736267,
+            1.9555855989456177
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.2177777737379074,
+          "aperture_fstop": 59.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.49985874958861504,
+            0.5005595261914929
+          ],
+          "range_uv": [
+            [
+              0.39413116965667605,
+              0.4039185633012515
+            ],
+            [
+              0.5828602833611629,
+              0.6384236999674426
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "cb46b195453f1867866036aab4045c5209ff9fd55fe7b24974f9fad8a817d4c4"
+      },
+      {
+        "order": 73,
+        "file": "pose-073.png",
+        "frame": 1409.38095,
+        "actual": 1409.3809814453125,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6145152449607849,
+            0.35005831718444824,
+            -0.706986665725708,
+            -1.6113187074661255
+          ],
+          [
+            -0.7889049053192139,
+            0.27267691493034363,
+            -0.5507052540779114,
+            -2.350254774093628
+          ],
+          [
+            -9.743857276589551e-09,
+            0.8961620926856995,
+            0.44372686743736267,
+            1.695953130722046
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.2177777737379074,
+          "aperture_fstop": 59.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.49969853673961784,
+            0.4998289532613271
+          ],
+          "range_uv": [
+            [
+              0.4270734541680575,
+              0.38584367857674895
+            ],
+            [
+              0.5532010089146834,
+              0.6560777648253133
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "29989d94721dfff846b46d0ca405c82957b0191c714859c0e9146e5b44ceeaef"
+      },
+      {
+        "order": 74,
+        "file": "pose-074.png",
+        "frame": 1410.33333,
+        "actual": 1410.3333740234375,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6145033836364746,
+            0.36640238761901855,
+            -0.698666512966156,
+            -1.6039676666259766
+          ],
+          [
+            -0.7889142036437988,
+            0.2853991687297821,
+            -0.5442073941230774,
+            -2.343125343322754
+          ],
+          [
+            -4.534835440495044e-08,
+            0.8856052160263062,
+            0.4644388258457184,
+            1.4423497915267944
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.2177777737379074,
+          "aperture_fstop": 57.16691589355469,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.5001526245426141,
+            0.4993042078091601
+          ],
+          "range_uv": [
+            [
+              0.4523101808084124,
+              0.3955032711621932
+            ],
+            [
+              0.5606396794610424,
+              0.648171779545215
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "21e9d62f1458aae6b664d0d03cefb33e8f2436cefe534ec6e6e1e98a3cedd0df"
+      },
+      {
+        "order": 75,
+        "file": "pose-075.png",
+        "frame": 1411.28571,
+        "actual": 1411.2857666015625,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6144453287124634,
+            0.43781113624572754,
+            -0.6563370823860168,
+            -1.583333134651184
+          ],
+          [
+            -0.7889593839645386,
+            0.34096935391426086,
+            -0.5111584663391113,
+            -2.333662509918213
+          ],
+          [
+            -4.805626474535529e-08,
+            0.8319022059440613,
+            0.5549222230911255,
+            1.2184855937957764
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.2177974134683609,
+          "aperture_fstop": 49.19145965576172,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.49915857818553494,
+            0.4990103217988829
+          ],
+          "range_uv": [
+            [
+              0.4418735603715027,
+              0.3921164028377261
+            ],
+            [
+              0.5734614322923777,
+              0.630430251187572
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "9d9879605bde855037239b0718a87a195101c97de4a384b1d750e2800441b628"
+      },
+      {
+        "order": 76,
+        "file": "pose-076.png",
+        "frame": 1412.2381,
+        "actual": 1412.2381591796875,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6143449544906616,
+            0.5323111414909363,
+            -0.582430362701416,
+            -1.5510143041610718
+          ],
+          [
+            -0.7890375256538391,
+            0.41445767879486084,
+            -0.4534805119037628,
+            -2.3159608840942383
+          ],
+          [
+            5.93624882583299e-09,
+            0.7381528615951538,
+            0.6746334433555603,
+            1.028235673904419
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.22249510884284973,
+          "aperture_fstop": 38.27580261230469,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.5007446116481761,
+            0.49927033717885033
+          ],
+          "range_uv": [
+            [
+              0.4317406349796904,
+              0.39354992051225557
+            ],
+            [
+              0.5512953195119257,
+              0.6357650493818637
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "6afdbf72995d0cffa9efccb080d850b52917e22d25647a18c8133a8c21ba5322"
+      },
+      {
+        "order": 77,
+        "file": "pose-077.png",
+        "frame": 1413.19048,
+        "actual": 1413.1904296875,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.614208459854126,
+            0.6162219047546387,
+            -0.4929691553115845,
+            -1.5103893280029297
+          ],
+          [
+            -0.7891438603401184,
+            0.4796193838119507,
+            -0.3836890161037445,
+            -2.288248062133789
+          ],
+          [
+            -1.860507126139055e-08,
+            0.6246886253356934,
+            0.7808739542961121,
+            0.8649181127548218
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.23226617276668549,
+          "aperture_fstop": 27.36351203918457,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.5006265806072877,
+            0.49907436864894184
+          ],
+          "range_uv": [
+            [
+              0.41604135432260325,
+              0.42357238831480215
+            ],
+            [
+              0.5605734151503474,
+              0.6039719228133411
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "90728a2bf60cdf1b0b3b6760901f08dbfd46fab52332a5d0670ac6287d9ef886"
+      },
+      {
+        "order": 78,
+        "file": "pose-078.png",
+        "frame": 1414.14286,
+        "actual": 1414.142822265625,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6140519976615906,
+            0.673325777053833,
+            -0.4117918908596039,
+            -1.4668344259262085
+          ],
+          [
+            -0.7892655730247498,
+            0.5238502621650696,
+            -0.320375919342041,
+            -2.2546567916870117
+          ],
+          [
+            -7.394725543008462e-08,
+            0.5217406749725342,
+            0.8531041741371155,
+            0.7166198492050171
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.24256077408790588,
+          "aperture_fstop": 18.355112075805664,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.5004628773831656,
+            0.49949792888744526
+          ],
+          "range_uv": [
+            [
+              0.42635969511887983,
+              0.4184941420027582
+            ],
+            [
+              0.5533151975620856,
+              0.6097380542256726
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "aa5bb3f27f0bf058728421cb9989d23318b5623d7bbe9486736c240784bb83b8"
+      },
+      {
+        "order": 79,
+        "file": "pose-079.png",
+        "frame": 1415.09524,
+        "actual": 1415.09521484375,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6139075756072998,
+            0.7053320407867432,
+            -0.3544350564479828,
+            -1.4276398420333862
+          ],
+          [
+            -0.7893778681755066,
+            0.5485442280769348,
+            -0.2756478488445282,
+            -2.223531723022461
+          ],
+          [
+            5.2626774049713276e-08,
+            0.44900551438331604,
+            0.8935289978981018,
+            0.5796571373939514
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.25072047114372253,
+          "aperture_fstop": 12.145853996276855,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.5005767694091686,
+            0.5002459452491667
+          ],
+          "range_uv": [
+            [
+              0.4174300955541821,
+              0.4062339558316507
+            ],
+            [
+              0.559822678972568,
+              0.5980878112921422
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "a6e76887f726b5811cff640e357c246f90a52b2e5f989491afd64807747c65f4"
+      },
+      {
+        "order": 80,
+        "file": "pose-080.png",
+        "frame": 1416.04762,
+        "actual": 1416.047607421875,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6138099431991577,
+            0.7203733921051025,
+            -0.32295429706573486,
+            -1.3978630304336548
+          ],
+          [
+            -0.7894538044929504,
+            0.5600990653038025,
+            -0.25110095739364624,
+            -2.2012317180633545
+          ],
+          [
+            -4.7243887024706055e-08,
+            0.409085750579834,
+            0.9124959111213684,
+            0.4594360291957855
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.2557772099971771,
+          "aperture_fstop": 8.726521492004395,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.500272633091514,
+            0.5006873945561429
+          ],
+          "range_uv": [
+            [
+              0.4143494784204171,
+              0.3844467466885031
+            ],
+            [
+              0.5706162392312836,
+              0.5850481674980788
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "55190f2efb737dfc2ca87c8789a055e5397b5ce4ddcdafb464834f960cf23216"
+      },
+      {
+        "order": 81,
+        "file": "pose-081.png",
+        "frame": 1417.0,
+        "actual": 1417.0,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6137689352035522,
+            0.7255600094795227,
+            -0.31120795011520386,
+            -1.3790901899337769
+          ],
+          [
+            -0.7894856929779053,
+            0.5640711784362793,
+            -0.2419421672821045,
+            -2.189100503921509
+          ],
+          [
+            -1.1432634039465484e-07,
+            0.39419081807136536,
+            0.919028639793396,
+            0.36453503370285034
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.2580568194389343,
+          "aperture_fstop": 7.442301273345947,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.4999070209439299,
+            0.5005660192199514
+          ],
+          "range_uv": [
+            [
+              0.4161239111050247,
+              0.37039470164497784
+            ],
+            [
+              0.573391041581085,
+              0.5985581722836087
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "e80ca1e2df627e56380d67d961740bab89666110cdcff882730521b00d80737c"
+      },
+      {
+        "order": 82,
+        "file": "pose-082.png",
+        "frame": 1417.8,
+        "actual": 1417.800048828125,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6137642860412598,
+            0.726119339466095,
+            -0.3099098801612854,
+            -1.370886206626892
+          ],
+          [
+            -0.7894893288612366,
+            0.5644991397857666,
+            -0.24093009531497955,
+            -2.1847362518310547
+          ],
+          [
+            -1.4782776247557194e-07,
+            0.39254480600357056,
+            0.9197328686714172,
+            0.3093731701374054
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.2585791051387787,
+          "aperture_fstop": 7.300000190734863,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.49984491554373783,
+            0.5000359510901102
+          ],
+          "range_uv": [
+            [
+              0.4210798558812592,
+              0.3756371201990774
+            ],
+            [
+              0.5815559061849782,
+              0.5953591054755398
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "473880bcdffa8d1075ff3e7bd6ea90e7b9a3fd465715d7bfd5c4d217c4e2a339"
+      },
+      {
+        "order": 83,
+        "file": "pose-083.png",
+        "frame": 1418.4,
+        "actual": 1418.4000244140625,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6137642860412598,
+            0.726119339466095,
+            -0.3099098801612854,
+            -1.36786687374115
+          ],
+          [
+            -0.7894893288612366,
+            0.5644991397857666,
+            -0.24093009531497955,
+            -2.183206558227539
+          ],
+          [
+            -1.4782776247557194e-07,
+            0.39254480600357056,
+            0.9197328686714172,
+            0.2841919958591461
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.25861111283302307,
+          "aperture_fstop": 7.300000190734863,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.49987259661656913,
+            0.4999734643287268
+          ],
+          "range_uv": [
+            [
+              0.4221648398069031,
+              0.37394959082848184
+            ],
+            [
+              0.5873318572470565,
+              0.5941145454336634
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "f885a1b699efb81e9df10bc9ef53815220db3d58e44a504253b24f899af9b824"
+      },
+      {
+        "order": 84,
+        "file": "pose-084.png",
+        "frame": 1418.9,
+        "actual": 1418.9000244140625,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6137642860412598,
+            0.726119339466095,
+            -0.3099098801612854,
+            -1.366886854171753
+          ],
+          [
+            -0.7894893288612366,
+            0.5644991397857666,
+            -0.24093009531497955,
+            -2.182638645172119
+          ],
+          [
+            -1.4782776247557194e-07,
+            0.39254480600357056,
+            0.9197328686714172,
+            0.2744521200656891
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.25861111283302307,
+          "aperture_fstop": 7.300000190734863,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.4998763325413704,
+            0.4999304692987662
+          ],
+          "range_uv": [
+            [
+              0.42304948218995314,
+              0.37341860670871496
+            ],
+            [
+              0.5884248746455569,
+              0.593659695373568
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "0d442cd1e9f02e3ffd95bbe3a056e28fa9f871c06c2af70cf7319fee776b7da6"
+      },
+      {
+        "order": 85,
+        "file": "pose-085.png",
+        "frame": 1419.12,
+        "actual": 1419.1199951171875,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6137642860412598,
+            0.726119339466095,
+            -0.3099098801612854,
+            -1.3667999505996704
+          ],
+          [
+            -0.7894893288612366,
+            0.5644991397857666,
+            -0.24093009531497955,
+            -2.1825783252716064
+          ],
+          [
+            -1.4782776247557194e-07,
+            0.39254480600357056,
+            0.9197328686714172,
+            0.27346351742744446
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.25861111283302307,
+          "aperture_fstop": 7.300000190734863,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.49987176025076857,
+            0.5001004542327793
+          ],
+          "range_uv": [
+            [
+              0.423111597246848,
+              0.3735296925577237
+            ],
+            [
+              0.5884962208592597,
+              0.5938152569538621
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "21e184a62081bfb5a23f2c7e6b3c0fc1cdda38fe104a4d58e5d3625d425c6e70"
+      },
+      {
+        "order": 86,
+        "file": "pose-086.png",
+        "frame": 1419.6,
+        "actual": 1419.5999755859375,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6137642860412598,
+            0.726119339466095,
+            -0.3099098801612854,
+            -1.3667991161346436
+          ],
+          [
+            -0.7894893288612366,
+            0.5644991397857666,
+            -0.24093009531497955,
+            -2.182577610015869
+          ],
+          [
+            -1.4782776247557194e-07,
+            0.39254480600357056,
+            0.9197328686714172,
+            0.27345314621925354
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.25861111283302307,
+          "aperture_fstop": 7.300000190734863,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.49987175642033643,
+            0.500144696723308
+          ],
+          "range_uv": [
+            [
+              0.4231086151815505,
+              0.37356952419716083
+            ],
+            [
+              0.5884996421064883,
+              0.5938627524973047
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "c3e4e29267e46594a6ec6afff57c4974cbebfbd805cd86f063c8ad91ad5a2dcb"
+      },
+      {
+        "order": 87,
+        "file": "pose-087.png",
+        "frame": 1420.2,
+        "actual": 1420.199951171875,
+        "kind": "air",
+        "camera": "Yoshino | one petal in the breeze",
+        "width": 448,
+        "height": 336,
+        "samples": 5,
+        "matrix": [
+          [
+            0.6137642860412598,
+            0.726119339466095,
+            -0.3099098801612854,
+            -1.3667991161346436
+          ],
+          [
+            -0.7894893288612366,
+            0.5644991397857666,
+            -0.24093009531497955,
+            -2.182577610015869
+          ],
+          [
+            -1.4782776247557194e-07,
+            0.39254480600357056,
+            0.9197328686714172,
+            0.27345314621925354
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 98.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.0003499999875202775,
+          "clip_end": 1000.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.25861111283302307,
+          "aperture_fstop": 7.300000190734863,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "serial": 450105,
+          "sampled_vertices": 289,
+          "centre_uv": [
+            0.49987175642033643,
+            0.500144696723308
+          ],
+          "range_uv": [
+            [
+              0.4231086151815505,
+              0.37356952419716083
+            ],
+            [
+              0.5884996421064883,
+              0.5938627524973047
+            ]
+          ],
+          "visible_field_fraction": 1.0,
+          "scope": "Projected vertices in frame before occlusion, not a count of exposed pixels."
+        },
+        "sha256": "211bd507d0d55da569913b0db4f562fe6314d8b141129770732bfe087e3f8e99"
+      }
+    ]
+  },
+  "mp4_sha256": "a0e31a8ae2a698a98664a20eada49882405232770142de589af9c8b07246f050"
+}
