@@ -1676,7 +1676,13 @@ private fun MirrorPipChat(
     var revision by remember(convo.id,viewerId,epoch) { mutableStateOf(0L) }
     var sending by remember(convo.id,viewerId,epoch) { mutableStateOf(false) }
     var sendError by remember(convo.id,viewerId,epoch) { mutableStateOf<String?>(null) }
+    var treatmentNeedsFullRoom by remember(convo.id,viewerId,epoch) { mutableStateOf(false) }
     LaunchedEffect(convo.id,viewerId,epoch) {
+        val account = repository.pushRegistrationScope()
+        val canUsePlain = account != null && account.epoch == epoch && account.owner == viewerId &&
+            repository.savedComposerTreatment(account, convo.id).map { it == null }.getOrDefault(false)
+        if (!owns()) return@LaunchedEffect
+        if (!canUsePlain) { treatmentNeedsFullRoom = true; return@LaunchedEffect }
         val captured = revision
         val local = try { target.observeDraft(convo.id).first() }
             catch (cancelled: CancellationException) { throw cancelled }
@@ -1784,6 +1790,11 @@ private fun MirrorPipChat(
                     MirrorLucideIcon("LLock", tint = MirrorArt.Accent2, modifier = Modifier.size(14.dp))
                     Text("Only admins can post", color = MirrorArt.Dim, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 }
+            } else if (treatmentNeedsFullRoom) {
+                Text("Open full chat to review the saved draft", color = MirrorArt.Accent2, fontSize = 12.sp,
+                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
+                        .clickable { if (owns()) onOpen() }
+                        .padding(vertical = 13.dp, horizontal = 8.dp))
             } else {
             BasicTextField(
                 value = draft,
@@ -1814,14 +1825,22 @@ private fun MirrorPipChat(
                         if (!owns()) return@clickable
                         val text = draft.trim()
                         val captured = revision
-                        val token = target.captureDraftToken(convo.id)
+                        val token = target.captureDraftToken(convo.id) ?: run {
+                            sendError = "The chat session needs to be reopened. Nothing was sent."
+                            return@clickable
+                        }
                         sending = true
                         sendScope.launch {
                             try {
                                 val result = target.sendMessage(convo.id,text,draftToken=token)
                                 if (!owns()) return@launch
                                 result.onSuccess { if (revision == captured) draft = ""; sendError = null }
-                                    .onFailure { sendError = it.message ?: "Message was not confirmed. Your text is retained." }
+                                    .onFailure {
+                                        if (it.message?.startsWith("Review the saved interactive draft") == true) {
+                                            treatmentNeedsFullRoom = true
+                                            sendError = null
+                                        } else sendError = it.message ?: "Message was not confirmed. Your text is retained."
+                                    }
                             } finally { sending = false }
                         }
                     }

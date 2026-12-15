@@ -27,6 +27,7 @@ struct PipPaneHostView: View {
     @State private var dragOffset: CGSize = .zero
     @State private var paneDraft = ""
     @State private var paneJournal: PulseDraftJournal?
+    @State private var treatmentNeedsFullRoom = false
     @State private var paneRoom: String?
     @State private var paneEpoch: UUID?
     @State private var paneRevision: UInt64 = 0
@@ -114,7 +115,19 @@ struct PipPaneHostView: View {
                         .foregroundStyle(PulseTheme.textSecondary)
                 }
                 Spacer(minLength: 0)
-                PipPaneComposer(
+                if treatmentNeedsFullRoom {
+                    Button {
+                        PulseHaptics.tap()
+                        onOpenRoom(pane.conversationId)
+                    } label: {
+                        Label("Open full chat to resume the interactive draft", systemImage: "arrow.up.right")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(PulseTheme.textPrimary)
+                } else {
+                    PipPaneComposer(
                     draft: Binding(get: {
                         paneRoom == pane.conversationId && paneEpoch == session.sessionGeneration ? paneDraft : ""
                     },set: { text in
@@ -128,7 +141,8 @@ struct PipPaneHostView: View {
                         }
                     }),
                     onSend: { sendFromPane(pane.conversationId) },
-                )
+                    )
+                }
             }
             .padding(12)
             .frame(maxHeight: .infinity, alignment: .top)
@@ -218,7 +232,17 @@ struct PipPaneHostView: View {
     }
 
     private func restorePaneDraft() {
-        guard let room = pip.conversationId, let store = session.store, session.ready else {
+        treatmentNeedsFullRoom = false
+        guard let room = pip.conversationId, let store = session.store, let owner = session.viewer?.id, session.ready else {
+            paneDraft = ""; paneRoom = nil; paneJournal = nil; paneEpoch = nil; return
+        }
+        do {
+            if try store.savedComposerTreatment(owner: owner, room: room) != nil {
+                treatmentNeedsFullRoom = true
+                paneDraft = ""; paneRoom = nil; paneJournal = nil; paneEpoch = nil; return
+            }
+        } catch {
+            treatmentNeedsFullRoom = true
             paneDraft = ""; paneRoom = nil; paneJournal = nil; paneEpoch = nil; return
         }
         let journal = PulseDraftJournal(store: store,conversationId: room)
@@ -237,6 +261,10 @@ struct PipPaneHostView: View {
         guard paneRoom == conversationId, paneEpoch == session.sessionGeneration, session.ready,
               let store = session.store, let viewer = session.viewer, let journal = paneJournal else { return }
         do {
+            if try store.savedComposerTreatment(owner: viewer.id, room: conversationId) != nil {
+                treatmentNeedsFullRoom = true
+                return
+            }
             _ = try PulseTextDelivery.enqueue(store: store,viewer: viewer,conversationId: conversationId,
                 content: paneDraft,draftJournal: journal)
             paneDraft = ""; paneRevision &+= 1

@@ -7,7 +7,10 @@ enum PulseTextDelivery {
     static func enqueue(store: PulseStore, viewer: PulseViewer, conversationId: String,
                         content: String, effect: String? = nil, replyTo: WireChatMessage? = nil,
                         topicId: String? = nil, anon: Bool = false, parentId: String? = nil, draftJournal: PulseDraftJournal? = nil,
-                        exactReply: Bool = false) throws -> WireChatMessage {
+                        exactReply: Bool = false, reviewedTreatmentID: UUID? = nil) throws -> WireChatMessage {
+        guard reviewedTreatmentID == nil || draftJournal != nil else {
+            throw PulseAPIClient.Failure(kind: .validation, message: "Open the original saved draft before sending.")
+        }
         let text = try validatedContent(content, allowEmpty: false)
         guard !text.isEmpty, !conversationId.isEmpty else {
             throw PulseAPIClient.Failure(kind: .validation, message: "Type a message first; effects ride a text message.")
@@ -33,7 +36,7 @@ enum PulseTextDelivery {
         var message = TempMessages.make(conversationId: conversationId, viewer: viewer, clientId: id,
                                        content: text, parentId: parentId, replyTo: replyTo, anon: anon, anonAlias: alias, topicId: parentId == nil ? topicId : nil)
         message.payload = payload
-        let consumption = try draftJournal?.prepareSend()
+        let consumption = try draftJournal?.prepareSend(reviewedTreatmentID: reviewedTreatmentID)
         let consumed = try store.enqueueMessage(message, clientId: id, envelope: PulseOutboxForward(
             kind: "text", replyToId: replyTo?.id, parentId: parentId, topicId: parentId == nil ? topicId : nil, payload: payload, anon: anon),
             consumingDraft: consumption, validatingReply: exactReply ? replyTo : nil)

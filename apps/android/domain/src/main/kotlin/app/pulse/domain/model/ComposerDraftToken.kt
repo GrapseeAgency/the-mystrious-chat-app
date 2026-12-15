@@ -1,10 +1,19 @@
 package app.pulse.domain.model
 
 /** The send may consume only this account, room, thread and local draft revision. */
-data class ComposerDraftToken(val conversationId: String, val ownerId: String, val revision: Long, val parentId: String? = null) {
+data class ComposerDraftToken(
+    val conversationId: String, val ownerId: String, val revision: Long, val parentId: String? = null,
+    val reviewedTreatmentId: String? = null, val localGateway: String? = null,
+) {
     val storageKey: String get() = threadDraftKey(conversationId, parentId)
     fun owns(room: String, owner: String?, parent: String?): Boolean =
         conversationId == room && ownerId == owner && parentId == parent
+}
+
+/** Local choice only, never sent or a second copy of a draft body. */
+data class ComposerTreatment(val effect: String, val id: String) {
+    fun valid() = effect in setOf("explosive", "magic", "soundword", "whisperline") &&
+        id.matches(Regex("[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}"))
 }
 
 private const val THREAD_DRAFT_PREFIX = "thread-draft:v1|"

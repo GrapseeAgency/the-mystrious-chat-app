@@ -561,6 +561,7 @@ private struct RoomContent: View {
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     @State private var composerFocused = false
     @State private var removeEffectReview: ArmedInteraction?
+    @State private var checkTreatmentOnReturn = false
     @State private var maskRevealTarget: WireNativeMaskSession?
     @State private var maskEndTarget: WireNativeMaskSession?
     @StateObject private var deliveryMotion=RoomDeliveryMotionState()
@@ -2715,7 +2716,13 @@ private struct RoomContent: View {
         if let editing = viewModel.editingTarget {
             editBar(editing)
         }
-        if let armed = viewModel.armedInteraction { armedInteractionBar(armed) }
+        if let problem = viewModel.treatmentReadError {
+            HStack(alignment: .top) {
+                Text(problem).font(.caption)
+                Button("Check saved choice") { viewModel.checkInteractionDraft(session: session, reclaim: true) }.font(.caption)
+            }.padding(.horizontal, 8)
+        }
+        if let armed = viewModel.armedInteraction, viewModel.treatmentReady { armedInteractionBar(armed) }
         if let reply = viewModel.replyTarget {
             replyBar(reply)
         }
@@ -2727,13 +2734,19 @@ private struct RoomContent: View {
     private func armedInteractionBar(_ armed: ArmedInteraction) -> some View {
         HStack {
             VStack(alignment: .leading, spacing: 3) {
-                Label(armed.title + " · next message", systemImage: armed.symbol).font(.caption.weight(.semibold))
-                Text(armed.recipientHint).font(.caption2).foregroundStyle(.secondary)
+                Label(armed.title + (viewModel.treatmentNeedsReview ? " · saved draft" : " · next message"), systemImage: armed.symbol)
+                    .font(.caption.weight(.semibold))
+                Text(viewModel.treatmentNeedsReview ? "Choose how to send your next message." : armed.recipientHint)
+                    .font(.caption2).foregroundStyle(.secondary)
+                if viewModel.treatmentNeedsReview {
+                    Button("Resume \(armed.title)") { viewModel.armInteraction(armed) }.font(.caption).frame(minHeight: 44)
+                }
             }
             Spacer(minLength: 4)
-            Button("Remove") {
-                if viewModel.draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { viewModel.cancelInteraction() }
-                else { removeEffectReview = armed }
+            Button(viewModel.treatmentNeedsReview ? "Review plain text" : "Remove") {
+                if viewModel.draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !viewModel.treatmentNeedsReview {
+                    viewModel.cancelInteraction()
+                } else { removeEffectReview = armed }
             }.font(.caption).frame(minHeight: 44)
         }.padding(.horizontal, 8)
             .alert("Use plain text instead?", isPresented: Binding(
@@ -2749,7 +2762,16 @@ private struct RoomContent: View {
             } message: { reviewed in
                 Text("If you send this draft after removing \(reviewed.title), it will arrive as an ordinary message. Nothing sends now.")
             }
-            .onChange(of: scenePhase) { _, phase in if phase != .active { removeEffectReview = nil } }
+            .onChange(of: scenePhase) { _, phase in
+                if phase != .active { removeEffectReview = nil }
+                if phase == .background {
+                    viewModel.requireTreatmentReviewAfterBackground()
+                    checkTreatmentOnReturn = true
+                } else if phase == .active, checkTreatmentOnReturn {
+                    checkTreatmentOnReturn = false
+                    viewModel.checkInteractionDraft(session: session)
+                }
+            }
     }
 
     @ViewBuilder
@@ -4765,16 +4787,98 @@ final class RoomViewModel: ObservableObject {
         }
     }
     @Published private(set) var armedInteraction: ArmedInteraction?
+    @Published private(set) var treatmentNeedsReview = false
+    @Published private(set) var treatmentReady = false
+    @Published private(set) var treatmentReadError: String?
+    private var savedTreatment: PulseComposerTreatment?
+    private var canSendReviewedDraft: Bool { treatmentReady && !treatmentNeedsReview }
+
+    private func treatmentStore(_ session: PulseSession, active: Bool) -> (owner: String, store: PulseStore)? {
+        guard acceptsAttachmentSession(session, conversationId: conversationId),
+              draftTreatmentGateway == session.api.baseURL,
+              let viewer = session.viewer, let store = session.store, store.composerOwner == viewer.id,
+              !active || (session.isForeground && session.activeRoomId == conversationId) else { return nil }
+        return (viewer.id, store)
+    }
+
+    func requireTreatmentReviewAfterBackground() {
+        if savedTreatment != nil { treatmentNeedsReview = true }
+    }
+
+    func checkInteractionDraft(session: PulseSession, reclaim: Bool = false) {
+        do {
+            guard let scope = treatmentStore(session, active: false),
+                  draftJournalStore == nil || draftJournalStore == ObjectIdentifier(scope.store) else { throw CocoaError(.userCancelled) }
+            if draftJournal == nil || (reclaim && draftJournal?.isCurrentOwner != true) {
+                let journal = PulseDraftJournal(store: scope.store, conversationId: conversationId)
+                draftJournal = journal
+                draftJournalStore = ObjectIdentifier(scope.store)
+                if let restored = journal.snapshot, editingTarget == nil {
+                    hydratingDraft = true
+                    draft = restored
+                    hydratingDraft = false
+                }
+            }
+            guard draftJournal?.isCurrentOwner == true else { throw CocoaError(.userCancelled) }
+            let refreshed = try scope.store.savedComposerTreatment(owner: scope.owner, room: conversationId)
+            let previous = armedInteraction
+            savedTreatment = refreshed
+            // Even if a second window removed its marker, this screen may still hold the body.
+            armedInteraction = refreshed.flatMap { ArmedInteraction(rawValue: $0.effect) }
+                ?? (draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : previous)
+            treatmentNeedsReview = armedInteraction != nil
+            treatmentReady = true
+            treatmentReadError = nil
+        } catch {
+            treatmentReady = false
+            treatmentReadError = "The saved interactive choice couldn’t be checked. Your draft is kept."
+        }
+    }
+
+    private func localDraftMayBeScheduled(_ session: PulseSession) -> Bool {
+        guard let scope = treatmentStore(session, active: false) else { return false }
+        do { return try scope.store.savedComposerTreatment(owner: scope.owner, room: conversationId) == nil }
+        catch { return false }
+    }
+
+    private func replaceTreatment(_ treatment: PulseComposerTreatment?, session: PulseSession) -> Bool {
+        guard !scheduling, treatmentReady, draftJournal?.isCurrentOwner == true,
+              let scope = treatmentStore(session, active: true) else {
+            errorText = "Check the saved draft treatment before sending."
+            return false
+        }
+        do {
+            try scope.store.changeComposerTreatment(owner: scope.owner, room: conversationId,
+                expected: savedTreatment, replacement: treatment)
+            savedTreatment = treatment
+            treatmentNeedsReview = false
+            treatmentReadError = nil
+            errorText = nil
+            return true
+        } catch {
+            treatmentReady = false
+            treatmentReadError = "The saved choice changed. Check it again before sending."
+            return false
+        }
+    }
 
     func armInteraction(_ effect: ArmedInteraction) {
         guard !maskTransmissionHeld, editingTarget == nil, staged == nil, !dmBlocked,
-              effect != .whisperline || (!isGroupRoom && !isNotebookRoom) else { return }
+              effect != .whisperline || (!isGroupRoom && !isNotebookRoom) else {
+            errorText = "Finish the current chat action before preparing this effect."
+            return
+        }
         guard !anonOn else { errorText = "Turn off Incognito before choosing interactive text."; return }
-        armedInteraction = effect
-        errorText = nil
+        guard let session else { return }
+        let choice = savedTreatment.flatMap { $0.effect == effect.rawValue ? $0 : nil }
+            ?? PulseComposerTreatment(effect: effect.rawValue, id: UUID())
+        if replaceTreatment(choice, session: session) { armedInteraction = effect }
     }
 
-    func cancelInteraction() { armedInteraction = nil }
+    func cancelInteraction() {
+        guard let session else { return }
+        if replaceTreatment(nil, session: session) { armedInteraction = nil }
+    }
 
     @Published private(set) var ownedMasks: [WireNativeMaskSession] = []
     @Published private(set) var maskControlReady = false
@@ -5187,7 +5291,8 @@ final class RoomViewModel: ObservableObject {
     private var lastTypingSentAt: TimeInterval?
     private var incomingEffectHistory = PulseIncomingAlertHistory()
     private var draftSaveTask: Task<Void, Never>?
-    private let draftJournal: PulseDraftJournal?
+    private var draftJournal: PulseDraftJournal?
+    private var draftJournalStore: ObjectIdentifier?
     private var flashClearTask: Task<Void, Never>?
     private var initialJumpMessageId: String?
     /// Member read watermarks (id → lastReadAt) - group-aware "Seen".
@@ -5210,6 +5315,7 @@ final class RoomViewModel: ObservableObject {
     @Published private(set) var voiceLoadingId: String?
     @Published private(set) var voicePlaybackDisplay: VoicePlaybackManager.PlaybackState?
     private let initialSignedRoomScope: PulseProfileSignedScope?
+    private let draftTreatmentGateway: URL
 
     var canSend: Bool {
         if staged != nil { return true }
@@ -5289,14 +5395,18 @@ final class RoomViewModel: ObservableObject {
             && staged == nil
             && !isRecording
             && !maskTransmissionHeld
+            && canSendReviewedDraft
+            && armedInteraction == nil
     }
 
     init(conversation: WireConversationSummary, session: PulseSession, initialJumpMessageId: String? = nil, beginAutomaticWork: Bool = true, readVisitID: UUID = UUID()) {
         self.readVisitID = readVisitID
         self.conversationId = conversation.id
         self.readSessionGeneration = session.sessionGeneration
+        self.draftTreatmentGateway = session.api.baseURL
         self.initialSignedRoomScope = PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id, subject: conversation.id)
         self.draftJournal = session.store.map { PulseDraftJournal(store: $0, conversationId: conversation.id) }
+        self.draftJournalStore = session.store.map { ObjectIdentifier($0) }
         self.session = session
         self.isGroupRoom = conversation.isGroup
         self.isNotebookRoom = conversation.isSelf == true
@@ -5327,6 +5437,7 @@ final class RoomViewModel: ObservableObject {
             }
         }
         partnerLastReadAt = memberWatermarks.values.max()
+        checkInteractionDraft(session: session)
         if beginAutomaticWork {
             observe(session: session)
             seedLocalState(conversation: conversation, session: session)
@@ -6543,6 +6654,10 @@ final class RoomViewModel: ObservableObject {
         guard maskControlReady, !maskBusy, session.isForeground, let owner = session.viewer?.id, let store = session.store,
               maskContextCurrent(session, owner: owner) else { return }
         if let avatar {
+            guard armedInteraction == nil && !treatmentNeedsReview else {
+                errorText = "Send or remove the prepared effect before wearing a group mask."
+                return
+            }
             guard maskTransportAvailable, mask == nil,
                   (pendingMaskStart != nil || (maskAudienceEligible && activeOwnedMask == nil && !maskUnconfirmed)),
                   ["hare", "heron", "moth", "fox"].contains(avatar) else { return }
@@ -6618,7 +6733,7 @@ final class RoomViewModel: ObservableObject {
                 self.maskUnconfirmed = false
                 self.pendingMaskStart = nil
                 self.anonOn = false
-                self.armedInteraction = nil
+                if self.savedTreatment == nil && !self.treatmentNeedsReview { self.armedInteraction = nil }
                 let activeAfter = self.activeOwnedMask?.id
                 let sealed = attempt != nil && receipt.endedAt == nil && receipt.revealedAt == nil &&
                     list.transportAvailable && list.audienceEligible && activeAfter == receipt.id && activeBefore != activeAfter
@@ -6654,6 +6769,12 @@ final class RoomViewModel: ObservableObject {
     }
 
     func send(session: PulseSession, maskPermitted: Bool) {
+        guard canSendReviewedDraft, let draftJournal, draftJournal.isCurrentOwner,
+              let scope = treatmentStore(session, active: true), draftJournalStore == ObjectIdentifier(scope.store) else {
+            if draftJournal?.isCurrentOwner != true { checkInteractionDraft(session: session) }
+            errorText = "Review the saved draft treatment before sending. Nothing was queued."
+            return
+        }
         if maskTransmissionHeld {
             guard maskTransportAvailable, maskAudienceEligible, maskPermitted else {
                 errorText = "Masked sending is unavailable in this group. Your draft is kept."
@@ -6703,7 +6824,10 @@ final class RoomViewModel: ObservableObject {
             session.emitTyping(conversationId: conversationId, recipients: [], isTyping: false)
             session.outbox?.reloadPending()
             session.flushOutbox()
-        } catch { errorText = "Message was not queued. Your draft is kept. " + Self.describe(error) }
+        } catch {
+            checkInteractionDraft(session: session)
+            errorText = "Message was not queued. Your draft is kept. " + Self.describe(error)
+        }
     }
 
     // ── REM-B F-MS-22 - slash commands ─────────────────────
@@ -6712,7 +6836,7 @@ final class RoomViewModel: ObservableObject {
     /// draft was consumed (sheet opened / error shown / effect sent) - FALSE
     /// when the plain send path should proceed (text transform applied).
     func interpretSlashDraft(session: PulseSession) -> Bool {
-        guard !maskTransmissionHeld, armedInteraction == nil else { return false }
+        guard canSendReviewedDraft, !maskTransmissionHeld, armedInteraction == nil else { return false }
         let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
         guard text.hasPrefix("/") else { return false }
         switch PulseRemediationLogic.applySlash(text) {
@@ -6742,6 +6866,14 @@ final class RoomViewModel: ObservableObject {
             requestRecap(session: session)
             return true
         case .effect(let name, let content):
+            if let interactive = ArmedInteraction(rawValue: name) {
+                armInteraction(interactive)
+                if armedInteraction == interactive && !treatmentNeedsReview {
+                    draft = content
+                    scheduleDraftSave(session: session)
+                }
+                return true // One explicit Send after review, not now.
+            }
             // R3-A item 8 - the web send path can never fire an effect with
             // an empty body (its send button is disabled on empty input), so
             // the machine mirrors that honestly instead of POSTing "".
@@ -6759,7 +6891,7 @@ final class RoomViewModel: ObservableObject {
     /// particle burst). An empty draft surfaces the honest toast instead of
     /// a silent no-op; reply/edit/staged state blocks like the plain send.
     func sendEffect(effect: String, session: PulseSession) {
-        guard armedInteraction == nil else {
+        guard canSendReviewedDraft, armedInteraction == nil else {
             errorText = "Send the prepared message or remove its effect first. The draft is unchanged."
             return
         }
@@ -6842,7 +6974,14 @@ final class RoomViewModel: ObservableObject {
     private func sendWithEffect(effect: String, content: String, session: PulseSession) {
         guard !maskTransmissionHeld else { errorText = "End the mask before sending anything other than plain group text."; return }
         guard effect != "whisperline" || (!isGroupRoom && !isNotebookRoom && !dmBlocked) else { return }
+        guard canSendReviewedDraft else { errorText = "Review the saved draft treatment first. Nothing was queued."; return }
+        let treatment = savedTreatment
         if ArmedInteraction(rawValue: effect) != nil {
+            guard treatment?.effect == effect else {
+                checkInteractionDraft(session: session)
+                errorText = "Confirm the saved treatment before sending. Your draft is kept."
+                return
+            }
             guard !dmBlocked, session.sessionGeneration == readSessionGeneration,
                   session.activeRoomId == conversationId,
                   effect != "whisperline" || session.isForeground else {
@@ -6851,16 +6990,18 @@ final class RoomViewModel: ObservableObject {
             }
         }
         guard let viewer = session.viewer, let store = session.store, session.ready,
+              let draftJournal, draftJournal.isCurrentOwner, draftJournalStore == ObjectIdentifier(store),
               editingTarget == nil, staged == nil else {
             errorText = "Message was not queued. Your draft is kept until the account store is ready."
             return
         }
         do {
             let message = try PulseTextDelivery.enqueue(store: store, viewer: viewer, conversationId: conversationId,
-                content: content, effect: effect, replyTo: replyTarget, topicId: activeTopicId, anon: isGroupRoom && anonOn, draftJournal: draftJournal)
+                content: content, effect: effect, replyTo: replyTarget, topicId: activeTopicId, anon: isGroupRoom && anonOn,
+                draftJournal: draftJournal, reviewedTreatmentID: treatment?.id)
             upsert(message)
             draft = ""; replyTarget = nil
-            armedInteraction = nil
+            savedTreatment = nil; armedInteraction = nil; treatmentNeedsReview = false
             if isGroupRoom { anonOn = false }
             typingStopTask?.cancel(); typingStopTask = nil; lastTypingSentAt = nil
             scheduleDraftSave(session: session)
@@ -6868,6 +7009,7 @@ final class RoomViewModel: ObservableObject {
             session.outbox?.reloadPending()
             session.flushOutbox()
         } catch {
+            checkInteractionDraft(session: session)
             errorText = "Message was not queued. Your draft is kept. " + Self.describe(error)
         }
     }
@@ -6993,6 +7135,10 @@ final class RoomViewModel: ObservableObject {
     func scheduleDraft(for date: Date, session: PulseSession) async -> Bool {
         guard session.sessionGeneration == readSessionGeneration, !Task.isCancelled else { return false }
         guard !scheduling else { session.toasts.show("Scheduling is still in progress"); return false }
+        guard canSendReviewedDraft, armedInteraction == nil, localDraftMayBeScheduled(session) else {
+            session.toasts.show("Send or remove the prepared treatment before scheduling plain text.")
+            return false
+        }
         guard !anonOn, replyTarget == nil, activeTopicId == nil, editingTarget == nil else {
             session.toasts.show("Scheduling supports plain named messages only. Turn off anonymous mode and clear the reply or topic first.")
             return false
@@ -7013,7 +7159,8 @@ final class RoomViewModel: ObservableObject {
         do {
             let item = try await session.scheduleMessage(conversationId: conversationId, content: body, scheduledAtIso: iso)
             guard !Task.isCancelled, session.sessionGeneration == epoch else { return false }
-            if draftEditRevision == revision, let draftReceipt, draftJournal?.matches(draftReceipt) == true {
+            if draftEditRevision == revision, let draftReceipt, draftJournal?.matches(draftReceipt) == true,
+               localDraftMayBeScheduled(session) {
                 draft = ""
                 scheduleDraftSave(session: session)
             }

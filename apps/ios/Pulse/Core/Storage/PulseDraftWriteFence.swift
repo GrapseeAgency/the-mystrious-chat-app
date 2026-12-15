@@ -81,9 +81,17 @@ struct PulseDraftConsumption {
     let conversationId: String
     let revision: UInt64
     var parentId: String? = nil
+    var reviewedTreatmentID: UUID? = nil
     var storageKey: String { PulseThreadDraft.key(conversationId, parentId: parentId) }
 }
 
+
+/// A local review token, never a message body and never a wire payload.
+struct PulseComposerTreatment: Codable, Equatable {
+    let effect: String
+    let id: UUID
+    var valid: Bool { ["explosive", "magic", "soundword", "whisperline"].contains(effect) }
+}
 
 /// Separate local namespace in the existing draft table. Lengths avoid delimiter collisions.
 enum PulseThreadDraft {

@@ -2413,6 +2413,14 @@ struct MirrorRoomView: View {
     @State private var oneTimeTask: Task<Void, Never>?
     @State private var draftText = ""
     @State private var draftJournal: PulseDraftJournal?
+    @State private var draftTreatmentStore: ObjectIdentifier?
+    @State private var draftTreatmentGateway: URL?
+    @State private var savedTreatment: PulseComposerTreatment?
+    @State private var treatmentReady = false
+    @State private var treatmentNeedsReview = false
+    @State private var treatmentIssue: String?
+    private struct PlainTreatmentReview { let marker: PulseComposerTreatment? }
+    @State private var plainTreatmentReview: PlainTreatmentReview?
     private var draft: String {
         get { draftText }
         nonmutating set {
@@ -2776,17 +2784,41 @@ struct MirrorRoomView: View {
 
             }
 
-            // R102 - armed pills (web 4974): the armed effect and the armed
-            // incognito ride above the composer until the send spends them.
-            if armedEffect != nil || anonNext {
+            if let treatmentIssue, !recording {
+                PulseRecoveryNotice(message: treatmentIssue, actionLabel: "Check saved choice", pinnedDark: true,
+                    onAction: { checkMirrorTreatment(reclaim: true) })
+                    .padding(.horizontal, 12).padding(.bottom, 6)
+            }
+            if treatmentReady, treatmentNeedsReview, let name = armedEffect.flatMap(ArmedInteraction.init(rawValue:)) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                        ? "\(name.title) was saved for the next message."
+                        : "Your draft was prepared as \(name.title).")
+                        .font(.subheadline.weight(.semibold))
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 12) { mirrorTreatmentReviewActions(name) }
+                        VStack(alignment: .leading, spacing: 2) { mirrorTreatmentReviewActions(name) }
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 12).padding(.vertical, 8)
+                .foregroundStyle(MirrorArt.text)
+                .background(MirrorArt.glass7, in: RoundedRectangle(cornerRadius: 12))
+                .padding(.horizontal, 12).padding(.bottom, 6)
+            }
+            // The chosen treatment is separate from opening the tray and sending.
+            if (armedEffect != nil && !treatmentNeedsReview) || anonNext {
                 HStack(spacing: 6) {
-                    if let effect = armedEffect {
+                    if let effect = armedEffect, !treatmentNeedsReview {
                         armedPill(
                             icon: "sparkles",
                             label: (ArmedInteraction(rawValue: effect)?.title ?? effect.capitalized) + " · next message",
                             tint: Color(red: 0xC4/255.0, green: 0xB5/255.0, blue: 0xFD/255.0),
                             wash: Color(red: 0x8B/255.0, green: 0x5C/255.0, blue: 0xF6/255.0)
-                        ) { armedEffect = nil }
+                        ) {
+                            if ArmedInteraction(rawValue: effect) != nil { reviewPlainMirrorDraft() }
+                            else { armedEffect = nil }
+                        }
                     }
                     if anonNext {
                         armedPill(
@@ -2883,7 +2915,8 @@ struct MirrorRoomView: View {
                             .rotationEffect(.degrees(hasSendPayload ? 0 : (trayOpen ? 45 : 0)))
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel(hasSendPayload ? "Send message" : (trayOpen ? "Close more actions" : "More message actions"))
+                    .accessibilityLabel(hasSendPayload ? (treatmentNeedsReview ? "Review message treatment before sending" : "Send message")
+                        : (trayOpen ? "Close more actions" : "More message actions"))
                 }
                 .padding(.horizontal, 12).padding(.vertical, 12)
             }
@@ -2897,6 +2930,22 @@ struct MirrorRoomView: View {
             if size != roomCanvasSize { roomCanvasSize = size }
         }
         .background(PulseReadPresentationAnchor(session: session, owner: readVisitID))
+        .confirmationDialog("Send this draft as plain text?", isPresented: Binding(
+            get: { plainTreatmentReview != nil }, set: { if !$0 { plainTreatmentReview = nil } }),
+            titleVisibility: .visible, presenting: plainTreatmentReview) { reviewed in
+            Button("Use plain text") {
+                guard savedTreatment == reviewed.marker else {
+                    plainTreatmentReview = nil
+                    checkMirrorTreatment()
+                    return
+                }
+                if replaceMirrorTreatment(nil) { armedEffect = nil }
+                plainTreatmentReview = nil
+            }
+            Button("Keep treatment", role: .cancel) { plainTreatmentReview = nil }
+        } message: { _ in
+            Text("The effect will be removed. Your text will stay here until you send it yourself.")
+        }
         .background {
             if let settings = session.prefs {
                 PulseRoomPrivacyBinding(settings: settings, evidence: privacyEvidence, session: session, room: row.id)
@@ -2948,8 +2997,8 @@ struct MirrorRoomView: View {
                 messages: messages,
                 memberRows: memberRows,
                 draftText: draft,
-                schedulingSupported: !anonNext && armedEffect == nil && selectedTopicId == nil,
-                namedObjectsSupported: !anonNext && armedEffect == nil,
+                schedulingSupported: mirrorMayUsePlainDraft && !anonNext && selectedTopicId == nil,
+                namedObjectsSupported: mirrorMayUsePlainDraft && !anonNext,
                 richReview: richReview,
                 locationReview: locationReview,
                 searchScope: searchRoomScope,
@@ -2972,7 +3021,9 @@ struct MirrorRoomView: View {
                 },
                 captureScheduledDraft: { draftJournal?.captureReceipt() },
                 onScheduled: { body, receipt in
-                    if generation == session.sessionGeneration, let receipt, draftJournal?.matches(receipt) == true,
+                    if generation == session.sessionGeneration, mirrorMayUsePlainDraft,
+                       currentMirrorDraftHasNoTreatment(),
+                       let receipt, draftJournal?.matches(receipt) == true,
                        draft.trimmingCharacters(in: .whitespacesAndNewlines) == body { draft = "" }
                 },
                 onCreated: { message in
@@ -3109,6 +3160,8 @@ struct MirrorRoomView: View {
         .onChange(of: session.isForeground) { _, active in
             if !active {
                 maskReview=nil
+                plainTreatmentReview = nil
+                if savedTreatment != nil { treatmentNeedsReview = true }
                 clearOneTimePresentation(); cancelMirrorQuoteOpen()
                 if activeSheet == .search || activeSheet == .pinned { activeSheet = nil }
             }
@@ -3179,14 +3232,19 @@ struct MirrorRoomView: View {
             restoreMirrorAttachment()
             if !cameraOpen && cameraBytes != nil { finishMirrorCamera() }
             scheduleReadMembersRefresh()
-            if draftJournal == nil, let store = session.store {
-                let journal = PulseDraftJournal(store: store, conversationId: row.id)
-                draftJournal = journal
-                draft = journal.snapshot ?? row.draft ?? ""
-            }
+            restoreMirrorDraftJournal()
+            checkMirrorTreatment()
             updateReadBoundary()
         }
+        .task(id: "composer-treatment|\(session.sessionGeneration)|\(session.api.baseURL)|\(session.ready)|\(scenePhase)|\(session.isForeground)") {
+            guard scenePhase == .active, session.isForeground,
+                  session.ownsRoomReadVisit(conversationId: row.id, entryID: readVisitID) else { return }
+            restoreMirrorDraftJournal()
+            checkMirrorTreatment()
+        }
         .onDisappear {
+            plainTreatmentReview = nil
+            if savedTreatment != nil { treatmentNeedsReview = true }
             // A presented full-screen cover owns the bytes and is dismissed by
             // its own foreground/expiry fences. Cancel any unresolved request.
             if oneTimeTarget == nil { clearOneTimePresentation() }
@@ -3303,6 +3361,7 @@ struct MirrorRoomView: View {
         activeSheet = nil; threadPresentation = nil; quoteDestination = nil; pendingRoomFocus = nil
         cameraOpen = false; docPickerOpen = false; photoPickerOpen = false
         replyReview = nil; draftJournal = nil; draftText = ""
+        savedTreatment = nil; armedEffect = nil; plainTreatmentReview = nil; treatmentReady = false
         onBack()
     }
 
@@ -3505,7 +3564,7 @@ struct MirrorRoomView: View {
     // Do not reparent a typed/staged send, armed anonymous choice, reply or topic into another composer.
     private var mirrorMaskCanLeaveComposer: Bool {
         !recording && voiceJournalId==nil && voiceRoomScope==nil && draftText.isEmpty &&
-        localAttachment==nil && localAttachmentCaption.isEmpty && !anonNext && armedEffect==nil &&
+        localAttachment==nil && localAttachmentCaption.isEmpty && !anonNext && mirrorMayUsePlainDraft &&
         replyReview==nil && selectedTopicId==nil && activeSheet==nil && !trayOpen && !topicCreateInFlight &&
         !docPickerOpen && !photoPickerOpen && !cameraOpen && fileReview==nil && photoReview==nil && cameraReview==nil &&
         roomOperations.pending.isEmpty && topicOperations.pending.isEmpty &&
@@ -3989,8 +4048,105 @@ struct MirrorRoomView: View {
         return roomOperations.accepts(ticket) && session.ownsSignedRoomRead(api, generation: generation, store: store)
     }
 
-    // Keep the send affordance while an effect is armed, but require text:
-    // the server rejects empty text even when an effect payload is present.
+    private var mirrorMayUsePlainDraft: Bool {
+        treatmentReady && !treatmentNeedsReview && savedTreatment == nil && armedEffect == nil
+    }
+
+    private func restoreMirrorDraftJournal(reclaim: Bool = false) {
+        guard session.ready, !dmRetired, session.isForeground,
+              session.ownsRoomReadVisit(conversationId: row.id, entryID: readVisitID),
+              let owner = session.viewer?.id, let store = session.store, store.composerOwner == owner else { return }
+        if draftJournal == nil || (reclaim && draftJournal?.isCurrentOwner != true) {
+            let firstVisit = draftJournal == nil
+            let journal = PulseDraftJournal(store: store, conversationId: row.id)
+            draftJournal = journal
+            draftTreatmentStore = ObjectIdentifier(store)
+            draftTreatmentGateway = session.api.baseURL
+            draftText = journal.snapshot ?? (firstVisit ? (row.draft ?? "") : draftText)
+        }
+    }
+
+    private func treatmentDestination() -> (owner: String, store: PulseStore)? {
+        guard !dmRetired, scenePhase == .active, session.ready, session.isForeground,
+              session.ownsRoomReadVisit(conversationId: row.id, entryID: readVisitID),
+              draftJournal?.isCurrentOwner == true, draftTreatmentGateway == session.api.baseURL,
+              let owner = session.viewer?.id, let store = session.store, store.composerOwner == owner,
+              draftTreatmentStore == ObjectIdentifier(store) else { return nil }
+        return (owner, store)
+    }
+
+    private func checkMirrorTreatment(reclaim: Bool = false) {
+        if reclaim { restoreMirrorDraftJournal(reclaim: true) }
+        guard let scope = treatmentDestination() else {
+            treatmentReady = false
+            if session.ready, session.isForeground, scenePhase == .active, !dmRetired {
+                treatmentIssue = "The full chat couldn’t check the saved choice. Your draft is kept."
+            }
+            return
+        }
+        do {
+            let checked = try scope.store.savedComposerTreatment(owner: scope.owner, room: row.id)
+            let previousWasInteractive = armedEffect.flatMap(ArmedInteraction.init(rawValue:)) != nil
+            savedTreatment = checked
+            if let checked { armedEffect = checked.effect }
+            else if previousWasInteractive && draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { armedEffect = nil }
+            treatmentNeedsReview = armedEffect.flatMap(ArmedInteraction.init(rawValue:)) != nil
+            if treatmentNeedsReview { anonNext = false }
+            treatmentReady = true
+            treatmentIssue = nil
+        } catch {
+            treatmentReady = false
+            treatmentIssue = "The saved choice couldn’t be checked. Nothing was sent."
+        }
+    }
+
+    private func replaceMirrorTreatment(_ replacement: PulseComposerTreatment?) -> Bool {
+        guard treatmentReady, let scope = treatmentDestination() else {
+            checkMirrorTreatment()
+            return false
+        }
+        do {
+            try scope.store.changeComposerTreatment(owner: scope.owner, room: row.id,
+                expected: savedTreatment, replacement: replacement)
+            savedTreatment = replacement
+            treatmentNeedsReview = false
+            treatmentIssue = nil
+            return true
+        } catch {
+            treatmentReady = false
+            treatmentIssue = "The saved choice changed. Check it again before sending."
+            return false
+        }
+    }
+
+    private func currentMirrorDraftHasNoTreatment() -> Bool {
+        guard let scope = treatmentDestination() else { return false }
+        do { return try scope.store.savedComposerTreatment(owner: scope.owner, room: row.id) == nil }
+        catch { return false }
+    }
+
+    private func reviewPlainMirrorDraft() {
+        if draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, !treatmentNeedsReview {
+            if replaceMirrorTreatment(nil) { armedEffect = nil }
+        } else { plainTreatmentReview = PlainTreatmentReview(marker: savedTreatment) }
+    }
+
+    @ViewBuilder private func mirrorTreatmentReviewActions(_ effect: ArmedInteraction) -> some View {
+        Button("Resume \(effect.title)") {
+            let exactChoice = savedTreatment.flatMap { $0.effect == effect.rawValue ? $0 : nil }
+                ?? PulseComposerTreatment(effect: effect.rawValue, id: UUID())
+            if replaceMirrorTreatment(exactChoice) { composerFocused = true }
+        }
+        .buttonStyle(.plain)
+        .font(.subheadline.weight(.semibold))
+        .padding(.vertical, 10)
+        Button("Review plain text") { reviewPlainMirrorDraft() }
+            .buttonStyle(.plain)
+            .font(.subheadline)
+            .padding(.vertical, 10)
+    }
+
+    // The server requires text even if a treatment was already prepared.
     private var hasSendPayload: Bool {
         localAttachment != nil || !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || armedEffect != nil
     }
@@ -4003,10 +4159,15 @@ struct MirrorRoomView: View {
             session.toasts.show("Type a message first; the armed effect is kept.")
             return
         }
-        guard let viewer = session.viewer, let store = session.store, session.ready else {
-            session.toasts.show("The account store is not ready. Your draft is kept.")
+        guard treatmentReady, !treatmentNeedsReview, let scope = treatmentDestination(),
+              let viewer = session.viewer, let draftJournal else {
+            session.toasts.show("Review the saved choice before sending. Your draft is kept.")
+            if !treatmentNeedsReview { checkMirrorTreatment() }
             return
         }
+        let store = scope.store
+        let interaction = armedEffect.flatMap(ArmedInteraction.init(rawValue:))
+        if let interaction, savedTreatment?.effect != interaction.rawValue { checkMirrorTreatment(); return }
         guard armedEffect != "whisperline" || row.isDirectChat else {
             session.toasts.show("Whisperline is only for private chats.")
             return
@@ -4028,13 +4189,15 @@ struct MirrorRoomView: View {
             } else { source = nil }
             let message = try PulseTextDelivery.enqueue(store: store, viewer: viewer, conversationId: row.id,
                 content: text, effect: armedEffect, replyTo: source, topicId: review == nil ? selectedTopicId : review?.topic,
-                anon: row.isGroup && anonNext, draftJournal: draftJournal, exactReply: review != nil)
+                anon: row.isGroup && anonNext, draftJournal: draftJournal, exactReply: review != nil,
+                reviewedTreatmentID: savedTreatment?.id)
             acceptCarrier(message)
             if replyReview?.id == review?.id { replyReview = nil }
-            draft = ""; armedEffect = nil; anonNext = false
+            draftText = ""; armedEffect = nil; savedTreatment = nil; treatmentNeedsReview = false; anonNext = false
             session.outbox?.reloadPending()
             session.flushOutbox()
         } catch {
+            checkMirrorTreatment()
             session.toasts.show("Message was not queued. Your draft and effect are kept.")
         }
     }
@@ -4363,6 +4526,9 @@ struct MirrorRoomView: View {
                     session.toasts.show("Finish the current action and turn off Incognito first.")
                     return
                 }
+                let choice = savedTreatment.flatMap { $0.effect == effect.rawValue ? $0 : nil }
+                    ?? PulseComposerTreatment(effect: effect.rawValue, id: UUID())
+                guard replaceMirrorTreatment(choice) else { closeTray(); return }
                 armedEffect = effect.rawValue
                 closeTray()
                 composerFocused = true
@@ -4381,6 +4547,11 @@ struct MirrorRoomView: View {
                     help: anonNext ? "Armed - next send is anonymous" : "Next send hides your name",
                     tone: anonNext ? MirrorTrayTone.amber : MirrorTrayTone.zinc
                 ) {
+                    guard anonNext || mirrorMayUsePlainDraft else {
+                        closeTray()
+                        session.toasts.show("Review the current message treatment before using Incognito.")
+                        return
+                    }
                     anonNext.toggle()
                     if anonNext { closeTray() }
                 }
@@ -4394,6 +4565,11 @@ struct MirrorRoomView: View {
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: compact ? 1 : 2), spacing: 6) {
             ForEach(["confetti", "lasers", "echo", "sparkles"], id: \.self) { name in
                 Button {
+                    guard treatmentReady, !treatmentNeedsReview, savedTreatment == nil, !anonNext else {
+                        closeTray()
+                        session.toasts.show("Review the current treatment before choosing a different effect.")
+                        return
+                    }
                     armedEffect = name
                     closeTray()
                     session.toasts.show("\(name) effect armed - type a message and send")
@@ -4459,7 +4635,7 @@ struct MirrorRoomView: View {
     }
 
     private func beginMirrorRich(_ kind: MirrorRoomSheet) {
-        guard !anonNext, armedEffect == nil, !recording, localAttachment == nil,
+        guard !anonNext, mirrorMayUsePlainDraft, !recording, localAttachment == nil,
               let scope = ReviewedRoomMediaScope(session: session, room: row.id, visit: readVisitID,
                                                  topic: replyReview == nil ? selectedTopicId : replyReview?.topic,
                                                  reply: replyReview?.reply) else {

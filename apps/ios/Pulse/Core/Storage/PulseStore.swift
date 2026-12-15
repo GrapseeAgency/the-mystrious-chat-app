@@ -531,6 +531,46 @@ public final class PulseStore: Sendable {
         }
     }
 
+    private static func composerTreatmentKey(owner: String, room: String) -> String {
+        "composer-treatment:v1|\(owner.utf8.count)|\(owner)\(room)"
+    }
+
+    private static func composerTreatment(_ db: Database, key: String) throws -> PulseComposerTreatment? {
+        guard let raw = try String.fetchOne(db, sql: "SELECT json FROM wave7Cache WHERE key = ?", arguments: [key]) else { return nil }
+        let marker = try JSONDecoder().decode(PulseComposerTreatment.self, from: Data(raw.utf8))
+        guard marker.valid else { throw CocoaError(.fileReadCorruptFile) }
+        return marker
+    }
+
+    func savedComposerTreatment(owner: String, room: String) throws -> PulseComposerTreatment? {
+        guard composerOwner == owner, !room.isEmpty else { throw CocoaError(.userCancelled) }
+        return try dbQueue.read { db in
+            guard try !Self.dmRetired(db, room) else { throw CocoaError(.userCancelled) }
+            return try Self.composerTreatment(db, key: Self.composerTreatmentKey(owner: owner, room: room))
+        }
+    }
+
+    func changeComposerTreatment(owner: String, room: String, expected: PulseComposerTreatment?,
+                                 replacement: PulseComposerTreatment?) throws {
+        guard composerOwner == owner, !room.isEmpty, expected?.valid != false, replacement?.valid != false else {
+            throw CocoaError(.userCancelled)
+        }
+        let key = Self.composerTreatmentKey(owner: owner, room: room)
+        try dbQueue.write { db in
+            guard try !Self.dmRetired(db, room), try Self.composerTreatment(db, key: key) == expected else {
+                throw PulseAPIClient.Failure(kind: .validation,
+                    message: "The interactive draft changed. Check its saved choice before sending.")
+            }
+            if let replacement {
+                let value = String(decoding: try JSONEncoder().encode(replacement), as: UTF8.self)
+                try db.execute(sql: "INSERT OR REPLACE INTO wave7Cache (key,json,updatedAt) VALUES (?,?,?)",
+                    arguments: [key, value, Int64(Date().timeIntervalSince1970 * 1000)])
+            } else {
+                try db.execute(sql: "DELETE FROM wave7Cache WHERE key = ?", arguments: [key])
+            }
+        }
+    }
+
     private static func pendingMaskStartPrefix(owner: String) -> String {
         "mask-start:v1|\(owner.utf8.count)|\(owner)"
     }
@@ -720,6 +760,8 @@ public final class PulseStore: Sendable {
         try dbQueue.write{db in
             try db.execute(sql:"INSERT OR REPLACE INTO wave7Cache(key,json,updatedAt) VALUES(?,?,?)",
                 arguments:[Self.retiredDmKey(room),at,Int64(Date().timeIntervalSince1970*1000)])
+            try db.execute(sql: "DELETE FROM wave7Cache WHERE key = ?",
+                arguments: [Self.composerTreatmentKey(owner: receipt.viewerId, room: room)])
             // Classify legacy edits while their cached message still identifies the room.
             let editPrefix = "composer-local-edit:v1|\(receipt.viewerId)|"
             let detachedPrefix = "composer-detached:v1|\(receipt.viewerId)|"
@@ -1108,6 +1150,18 @@ public final class PulseStore: Sendable {
         let commit: (Bool) throws -> Void = { consume in
             try self.dbQueue.write { db in
                 try Self.requireResolvedMaskStart(db, owner: message.senderId, room: message.conversationId)
+                let treatmentKey = Self.composerTreatmentKey(owner: message.senderId, room: message.conversationId)
+                let marker: PulseComposerTreatment?
+                if let token, token.parentId == nil { marker = try Self.composerTreatment(db, key: treatmentKey) }
+                else { marker = nil }
+                if marker != nil || token?.reviewedTreatmentID != nil {
+                    guard consume, let marker, token?.reviewedTreatmentID == marker.id,
+                          envelope.kind == "text", envelope.anon != true,
+                          WireChatMessage.receiptBoundEffect(envelope.payload) == marker.effect else {
+                        throw PulseAPIClient.Failure(kind: .validation,
+                            message: "Review the saved interactive treatment first. Nothing was queued.")
+                    }
+                }
                 if envelope.kind == "location", try Self.dmRetired(db, message.conversationId) { throw CocoaError(.userCancelled) }
                 if let quoted {
                     guard quoted.id == envelope.replyToId, quoted.conversationId == message.conversationId,
@@ -1222,7 +1276,12 @@ public final class PulseStore: Sendable {
                         arguments: [clientId, message.conversationId,
                             reviewedThreadAttachmentRevision == nil ? "queued" : "thread-queued", Date().timeIntervalSince1970])
                 }
-                if consume, let token { try self.writeDraftSnapshot(db, room: token.storageKey, text: "") }
+                if consume, let token {
+                    try self.writeDraftSnapshot(db, room: token.storageKey, text: "")
+                    if marker != nil {
+                        try db.execute(sql: "DELETE FROM wave7Cache WHERE key = ?", arguments: [treatmentKey])
+                    }
+                }
             }
         }
         if let token {
@@ -3657,6 +3716,11 @@ extension PulseStore {
             let previous = try Self.scheduledCommand(db,key: command.key) ?? Self.scheduledCommand(db,key: command.heldKey)
             guard previous == nil || previous!.sameInstructions(command) else { throw CocoaError(.coderInvalidValue) }
             if command.kind == "create" {
+                if previous == nil, try Self.composerTreatment(db,
+                    key: Self.composerTreatmentKey(owner: command.owner, room: command.conversationId)) != nil {
+                    throw PulseAPIClient.Failure(kind: .validation,
+                        message: "Remove the prepared treatment before scheduling plain text.")
+                }
                 try Self.requireResolvedMaskStart(db, owner: command.owner, room: command.conversationId)
                 let prior = try String.fetchOne(db,sql: "SELECT json FROM wave7Cache WHERE key=?",arguments: [command.headKey])
                 guard prior == nil || prior == command.clientId else {

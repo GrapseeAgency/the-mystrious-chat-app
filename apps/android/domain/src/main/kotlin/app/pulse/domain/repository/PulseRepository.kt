@@ -855,6 +855,16 @@ interface PulseRepository {
     /** Reserve no work: snapshot the current composer revision before launching Send. */
     fun captureDraftToken(conversationId: String): app.pulse.domain.model.ComposerDraftToken? = null
 
+    suspend fun savedComposerTreatment(scope: app.pulse.domain.push.PushRegistrationScope,
+        room: String): Result<app.pulse.domain.model.ComposerTreatment?> =
+        Result.failure(UnsupportedOperationException("Composer treatment recovery unavailable"))
+
+    /** Compare against the exact review; a different window may have changed the choice. */
+    suspend fun changeComposerTreatment(scope: app.pulse.domain.push.PushRegistrationScope, room: String,
+        expected: app.pulse.domain.model.ComposerTreatment?,
+        replacement: app.pulse.domain.model.ComposerTreatment?,
+    ): Result<Unit> = Result.failure(UnsupportedOperationException("Composer treatment recovery unavailable"))
+
     /** FIFO snapshot (≤50 oldest) the drain policy walks. */
     suspend fun outboxPending(): List<OutboxEntry>
 

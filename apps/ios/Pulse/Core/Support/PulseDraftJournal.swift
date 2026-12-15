@@ -116,9 +116,11 @@ final class PulseDraftJournal {
         }
     }
 
-    func prepareSend() throws -> PulseDraftConsumption {
-        guard isCurrentOwner else { throw CocoaError(.userCancelled) }
-        return store.captureDraftConsumption(conversationId: conversationId, parentId: parentId)
+    func prepareSend(reviewedTreatmentID: UUID? = nil) throws -> PulseDraftConsumption {
+        guard isCurrentOwner, reviewedTreatmentID == nil || parentId == nil else { throw CocoaError(.userCancelled) }
+        var token = store.captureDraftConsumption(conversationId: conversationId, parentId: parentId)
+        token.reviewedTreatmentID = reviewedTreatmentID
+        return token
     }
 
     /// HTTP acknowledgements may clear only the exact draft snapshot submitted.

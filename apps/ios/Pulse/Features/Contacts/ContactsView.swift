@@ -1139,6 +1139,7 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
  @State private var pendingSend:String?
  @State private var leaveReview:GlobalMembershipIntent?
  @State private var pendingMembership:GlobalMembershipIntent?
+ @State private var restoredMembershipCheck:GlobalMembershipIntent?
  @State private var membershipReady=false
  @State private var membershipError:String?
  @State private var membershipRetry=0
@@ -1389,6 +1390,7 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
   .onChange(of:scenePhase){_,phase in
    if phase != .active {
     page=nil;pageDeadline=nil;pageError=nil;intent=nil;recoveryCheck=nil;removeId=nil;cancelReview=nil;leaveReview=nil;membershipWork=nil
+    restoredMembershipCheck=nil; trackingReady=false
    }
   }
   .task(id:pageDeadline) {
@@ -1401,11 +1403,21 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
   }
   .task(id:membershipWork){await reconcileMembership(membershipWork)}
   .task(id:"\(opened):\(membershipRetry):\(scenePhase)"){
-   membershipReady=false;pendingMembership=nil
+   membershipReady=false;pendingMembership=nil;restoredMembershipCheck=nil
    guard opened,owns(session.api) else{return}
    membershipError=nil
-   do{pendingMembership=try membershipJournal.pending();membershipReady=true}
-   catch{membershipError="Couldn’t load membership recovery."}
+   do {
+    let saved=try membershipJournal.pending()
+    pendingMembership=saved;membershipReady=true
+    restoredMembershipCheck=saved
+   } catch { membershipError="Couldn’t load membership recovery." }
+  }
+  .task(id:"\(opened):\(scenePhase):\(restoredMembershipCheck?.operationId ?? ""):\(membershipReady):\(trackingReady):\(busy)") {
+   // One signed observation of this restored operation; never resend it here.
+   guard opened, owns(session.api), membershipReady, trackingReady, !busy,
+         let saved=restoredMembershipCheck, pendingMembership==saved else { return }
+   restoredMembershipCheck=nil
+   membershipWork=MembershipWork(intent:saved,send:false)
   }
   .task(id:"\(opened):\(trackingRevision):\(scenePhase)"){
    let api=session.api

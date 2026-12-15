@@ -30,10 +30,12 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
  var sendKey by remember(bound,boundary){mutableStateOf<String?>(null)}
  var pendingSend by remember(bound,boundary){mutableStateOf<String?>(null)}
  var pendingMembership by remember(bound,boundary){mutableStateOf<GlobalMembershipIntent?>(null)}
+ var restoredMembershipCheck by remember(bound,boundary){mutableStateOf<GlobalMembershipIntent?>(null)}
  var membershipReady by remember(bound,boundary){mutableStateOf(false)}
  var membershipError by remember(bound,boundary){mutableStateOf<String?>(null)}
  var membershipRetry by remember(bound,boundary){mutableStateOf(0)}
  var trackingReady by remember(bound,boundary){mutableStateOf(false)}
+ var autoCheckedPublicSend by remember(bound,boundary){mutableStateOf<String?>(null)}
  var trackingError by remember(bound,boundary){mutableStateOf<String?>(null)}
  var trackingRevision by remember(bound,boundary){mutableIntStateOf(0)}
  var leaveReview by remember(bound,boundary){mutableStateOf<GlobalMembershipIntent?>(null)}
@@ -59,18 +61,21 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
   }
  }
  LaunchedEffect(bound,boundary,open,membershipRetry,lifecycle){
-  membershipReady=false;pendingMembership=null
+  membershipReady=false;pendingMembership=null;restoredMembershipCheck=null
   if(!open||!foreground()||!current())return@LaunchedEffect
   membershipError=null
   try {
    val saved=bound.pendingGlobalMembership(boundary)
    currentCoroutineContext().ensureActive()
-   if(open&&foreground()&&current()){pendingMembership=saved;membershipReady=true}
+   if(open&&foreground()&&current()){
+    pendingMembership=saved;membershipReady=true
+    restoredMembershipCheck=saved
+   }
   }catch(cancelled:CancellationException){throw cancelled}
   catch(_:Exception){if(open&&foreground()&&current()) membershipError="Couldn’t load membership recovery."}
  }
  LaunchedEffect(bound,boundary,open,trackingRevision,lifecycle){
-  trackingReady=false
+  trackingReady=false;autoCheckedPublicSend=null
   if(!open||!foreground()||!current())return@LaunchedEffect
   trackingError=null
   try{
@@ -281,8 +286,21 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
   }
  }
  val restored = pendingSend?.takeUnless { hasExactDraft(it) }
- LaunchedEffect(open, restored, trackingReady, lifecycle) {
-    if (open && trackingReady && foreground() && restored != null) resolvePending(restored)
+ LaunchedEffect(open, restored, trackingReady, lifecycle, busy) {
+    if (open && trackingReady && foreground() && current() && !busy &&
+        restored != null && restored != autoCheckedPublicSend) {
+     autoCheckedPublicSend = restored
+     resolvePending(restored)
+    }
+ }
+ // Check the other recovered request only after the public-send receipt had
+ // its one chance. This is read-only even if the membership change is still unclear.
+ LaunchedEffect(bound,boundary,open,lifecycle,restoredMembershipCheck,membershipReady,trackingReady,busy,restored,autoCheckedPublicSend) {
+  val saved=restoredMembershipCheck ?: return@LaunchedEffect
+  if(!open||!foreground()||!current()||!membershipReady||!trackingReady||busy||pendingMembership!=saved||
+      (restored!=null&&restored!=autoCheckedPublicSend))return@LaunchedEffect
+  restoredMembershipCheck=null
+  membershipAction(saved,send=false)
  }
  Column(Modifier.fillMaxWidth().padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
   OutlinedButton(onClick={open=!open;if(!open){latest();actionError=null;notice=null;confirmedPost=null}},enabled=!busy,modifier=Modifier.fillMaxWidth()){Text(if(open)"Close Global Chat" else "Global Chat")}

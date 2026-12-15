@@ -3191,7 +3191,8 @@ class PulseRepositoryImpl constructor(
             // the server will store (web optimistic-mask parity).
             anonAlias = anonAliasPreview.takeIf { anon },
         )
-        persistComposerSend(draftToken) {
+        val wireTreatment = if (kind == "text" && !anon) app.pulse.protocol.PulseWave7Logic.receiptBoundEffect(payload) else null
+        persistComposerSend(draftToken, wireTreatment) {
             requireConversationOwner(owner, epoch)
             if (parentId != null) {
                 check(!threadIsDenied(parentId) && app.pulse.domain.sync.threadRootAvailable(
@@ -3476,8 +3477,49 @@ class PulseRepositoryImpl constructor(
         }
     }
 
+    private fun composerTreatmentKey(owner: String, gateway: String, room: String) =
+        "composer-treatment:v1|${owner.length}:$owner|${gateway.length}:$gateway|$room"
+
+    private fun decodeComposerTreatment(raw: String): app.pulse.domain.model.ComposerTreatment {
+        val choice = app.pulse.domain.model.ComposerTreatment(raw.substringBefore('|'), raw.substringAfter('|', ""))
+        check(choice.valid()) { "Interactive draft choice could not be read." }
+        return choice
+    }
+
+    override suspend fun savedComposerTreatment(scope: app.pulse.domain.push.PushRegistrationScope, room: String):
+        Result<app.pulse.domain.model.ComposerTreatment?> = try {
+        check(pushRegistrationScope() == scope && room.isNotBlank() && !dmRetired(room)) { "The composer is no longer available." }
+        val raw = wave7Dao.get(composerTreatmentKey(scope.owner, scope.gateway, room))?.json
+        check(pushRegistrationScope() == scope) { "The composer account changed." }
+        Result.success(raw?.let(::decodeComposerTreatment))
+    } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+    catch (failure: Exception) { Result.failure(failure) }
+
+    override suspend fun changeComposerTreatment(scope: app.pulse.domain.push.PushRegistrationScope, room: String,
+        expected: app.pulse.domain.model.ComposerTreatment?,
+        replacement: app.pulse.domain.model.ComposerTreatment?,
+    ): Result<Unit> = try {
+        require(room.isNotBlank() && (expected?.valid() != false) && (replacement?.valid() != false))
+        database.withTransaction {
+            check(pushRegistrationScope() == scope && !dmRetired(room)) { "The review no longer belongs to this chat." }
+            val key = composerTreatmentKey(scope.owner, scope.gateway, room)
+            val row = wave7Dao.get(key)
+            check(row?.json?.let(::decodeComposerTreatment) == expected) { "Another composer changed this effect. Review the saved choice." }
+            if (replacement != null) {
+                wave7Dao.upsert(app.pulse.data.local.Wave7CacheEntity(key, "${replacement.effect}|${replacement.id}", System.currentTimeMillis()))
+            } else if (row != null) {
+                wave7Dao.acknowledgeReadIntent(key, row.json)
+            }
+            check(pushRegistrationScope() == scope) { "The composer account changed." }
+        }
+        Result.success(Unit)
+    } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+    catch (failure: Exception) { Result.failure(failure) }
+
     /** Queue + explicit draft clear commit together; late journal writes share this lock. */
-    private suspend fun persistComposerSend(token: app.pulse.domain.model.ComposerDraftToken?, write: suspend () -> Unit) {
+    private suspend fun persistComposerSend(
+        token: app.pulse.domain.model.ComposerDraftToken?, wireTreatment: String? = null, write: suspend () -> Unit,
+    ) {
         draftMutex.withLock {
             // Cancellation after SQLite commit must not skip the in-memory fence:
             // old journal tasks intentionally outlive the composing UI.
@@ -3485,8 +3527,26 @@ class PulseRepositoryImpl constructor(
                 val counter = token?.let { draftVersions[it.storageKey] }
                 val consume = token != null && counter?.get() == token.revision
                 database.withTransaction {
+                    // A known interactive draft must not silently become text or a masked send
+                    // after a reconnect, stale composer, or second window changed its choice.
+                    val root = token?.takeIf { it.parentId == null }
+                    val treatment = root?.let {
+                        val gateway = api.recoveryGateway()
+                        check(it.localGateway == null || it.localGateway == gateway) { "The composer gateway changed. Nothing was queued." }
+                        if (gateway.isBlank()) null else wave7Dao.get(composerTreatmentKey(it.ownerId, gateway, it.conversationId))
+                    }
+                    if (treatment != null || token?.reviewedTreatmentId != null) {
+                        val choice = treatment?.json?.let(::decodeComposerTreatment)
+                        check(consume && root != null && choice != null &&
+                            root.reviewedTreatmentId == choice.id && wireTreatment == choice.effect) {
+                            "Review the saved interactive draft before sending. Nothing was queued."
+                        }
+                    }
                     write()
-                    if (consume) persistDraftWithMirror(checkNotNull(token).storageKey, "")
+                    if (consume) {
+                        persistDraftWithMirror(checkNotNull(token).storageKey, "")
+                        if (treatment != null) wave7Dao.acknowledgeReadIntent(treatment.key, treatment.json)
+                    }
                 }
                 if (consume) {
                     val consumed = checkNotNull(token)
@@ -3504,7 +3564,8 @@ class PulseRepositoryImpl constructor(
     override fun captureDraftToken(conversationId: String): app.pulse.domain.model.ComposerDraftToken? {
         val owner = viewerId ?: return null
         val counter = draftVersions.getOrPut(conversationId) { java.util.concurrent.atomic.AtomicLong() }
-        return app.pulse.domain.model.ComposerDraftToken(conversationId, owner, counter.get())
+        return app.pulse.domain.model.ComposerDraftToken(conversationId, owner, counter.get(),
+            localGateway = api.recoveryGateway().takeIf { it.isNotBlank() })
     }
 
     private suspend fun sendPersistedNowOrQueue(
@@ -6678,12 +6739,15 @@ class PulseRepositoryImpl constructor(
         return try {
             requireConversationOwner(owner, epoch)
             requireResolvedMaskStart(owner, conversationId)
+            val key = composerTreatmentKey(owner, api.recoveryGateway(), conversationId)
+            check(wave7Dao.get(key) == null) { "Remove the prepared treatment before scheduling plain text. Nothing was queued." }
             val intent = scheduledCreationIntent(owner, conversationId, content, scheduledAtIso)
             val id = prefsLocalStore.beginRoomCreation(intent)
             requireConversationOwner(owner, epoch)
             val command = app.pulse.protocol.ScheduledCommandDto(owner,id,"create",conversationId,content.trim(),java.time.Instant.parse(scheduledAtIso).toString())
             database.withTransaction {
                 requireConversationOwner(owner, epoch)
+                check(wave7Dao.get(key) == null) { "Remove the prepared treatment before scheduling plain text. Nothing was queued." }
                 scheduledJournal.stage(command)
             }
             flushScheduledIntent(binding, owner, epoch)
@@ -11038,6 +11102,7 @@ class PulseRepositoryImpl constructor(
                 if(dmRetired(room))return@withTransaction false
                 wave7Dao.upsert(app.pulse.data.local.Wave7CacheEntity(retiredDmKey(room),requireNotNull(receipt.deletedAt),System.currentTimeMillis()))
                 // Remove cached rows and pending sends from the retired room.
+                wave7Dao.delete(composerTreatmentKey(owner, api.recoveryGateway(), room))
                 savedDao.deleteForRetiredDm(room)
                 database.attachmentDraftDao().deleteForRetiredDm(room)
                 attachmentConsumptionDao.deleteForRetiredDm(room)

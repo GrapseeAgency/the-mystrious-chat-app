@@ -669,7 +669,15 @@ internal fun MirrorRoom(
     var redPacketOpen by remember { mutableStateOf(false) }
     var trayEffectsOpen by remember { mutableStateOf(false) }
     var expressionMenuOpen by remember(groupId, viewerId) { mutableStateOf(false) }
-    var pendingEffect by remember(groupId, viewerId) { mutableStateOf<MirrorMessageEffect?>(null) }
+    var pendingEffect by remember(groupId, viewerId, mediaSession) { mutableStateOf<MirrorMessageEffect?>(null) }
+    val treatmentScope = repository.pushRegistrationScope()?.takeIf { it.owner == viewerId && it.epoch == mediaSession }
+    var savedTreatment by remember(repository, groupId, treatmentScope) { mutableStateOf<app.pulse.domain.model.ComposerTreatment?>(null) }
+    var treatmentLoaded by remember(repository, groupId, treatmentScope) { mutableStateOf(false) }
+    var needsTreatmentReview by remember(repository, groupId, treatmentScope) { mutableStateOf(false) }
+    var treatmentBusy by remember(repository, groupId, treatmentScope) { mutableStateOf(false) }
+    var treatmentError by remember(repository, groupId, treatmentScope) { mutableStateOf<String?>(null) }
+    var treatmentReload by remember(repository, groupId, treatmentScope) { mutableStateOf(0) }
+    var treatmentWasBackgrounded by remember(repository, groupId, treatmentScope) { mutableStateOf(false) }
     var removeEffectReview by remember(groupId, viewerId, mediaSession) { mutableStateOf<MirrorMessageEffect?>(null) }
     var anonNext by remember(groupId) { mutableStateOf(false) }
     var slashHelpOpen by remember { mutableStateOf(false) }
@@ -1464,12 +1472,118 @@ internal fun MirrorRoom(
     // R74 - armed effects ride kind:"text" + payload {effect} (web L1646);
     // incognito arms anon + the deterministic alias preview (web L1672).
     var sending by remember(groupId) { mutableStateOf(false) }
+    fun ownsTreatment(scope: app.pulse.domain.push.PushRegistrationScope): Boolean =
+        roomActionsLive.get() && repository.pushRegistrationScope() == scope
+
+    LaunchedEffect(foreground) {
+        if (!foreground.isAtLeast(Lifecycle.State.STARTED)) {
+            treatmentWasBackgrounded = true
+            if (savedTreatment != null) needsTreatmentReview = true
+        } else if (foreground.isAtLeast(Lifecycle.State.RESUMED) && treatmentWasBackgrounded) {
+            treatmentWasBackgrounded = false
+            treatmentReload += 1
+        }
+    }
+
+    LaunchedEffect(repository, groupId, treatmentScope, treatmentReload) {
+        treatmentLoaded = false
+        val scope = treatmentScope
+        if (scope == null) {
+            treatmentError = "The interactive draft can’t be reviewed until this account is ready."
+            return@LaunchedEffect
+        }
+        val result = repository.savedComposerTreatment(scope, groupId)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if (!ownsTreatment(scope)) return@LaunchedEffect
+        result.fold(onSuccess = { entry ->
+            val previous = pendingEffect?.takeIf { it.interactiveTitle != null }
+            savedTreatment = entry
+            // If another window consumed/replaced the old protection while this body is
+            // still on screen, never silently fall back to a plain send here.
+            val surviving = MirrorMessageEffect.parse(entry?.effect)
+                ?: previous?.takeIf { draftValue.text.isNotBlank() }
+            if (surviving != null || previous != null) pendingEffect = surviving
+            needsTreatmentReview = surviving != null
+            treatmentLoaded = true
+            treatmentError = null
+        }, onFailure = {
+            treatmentError = "The saved interactive choice couldn’t be checked. Your draft is kept."
+        })
+    }
+
+    fun prepareTreatment(next: MirrorMessageEffect?, after: () -> Unit = {}) {
+        val scope = treatmentScope
+        if (scope == null || !treatmentLoaded || treatmentBusy || sending || !ownsTreatment(scope)) {
+            sendError = "Wait for the saved draft choice to be checked. Nothing was sent."
+            return
+        }
+        if (next != null && next.interactiveTitle == null && (savedTreatment != null || needsTreatmentReview)) {
+            sendError = "Remove or resume the saved interactive treatment first. Your draft is kept."
+            return
+        }
+        if (next?.interactiveTitle != null && (maskHoldsComposer() || anonNext || editing != null ||
+                pendingPhoto != null || pendingDocument != null || captionFor != null ||
+                next == MirrorMessageEffect.WHISPERLINE && (isGroup || isNotebook))) {
+            sendError = "Finish the current chat action before preparing this effect."
+            return
+        }
+        val expected = savedTreatment
+        val prepared = next?.takeIf { it.interactiveTitle != null }
+        val target = prepared?.let { wanted ->
+            expected?.takeIf { it.effect == wanted.wire }
+                ?: app.pulse.domain.model.ComposerTreatment(wanted.wire, java.util.UUID.randomUUID().toString())
+        }
+        if (expected == null && target == null && !needsTreatmentReview) {
+            pendingEffect = next; needsTreatmentReview = false; sendError = null
+            after()
+            return
+        }
+        val root = foreground
+        if (!root.isAtLeast(Lifecycle.State.RESUMED)) return
+        treatmentBusy = true
+        historyScope.launch {
+            try {
+                val result = repository.changeComposerTreatment(scope, groupId, expected, target)
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                if (!ownsTreatment(scope)) return@launch
+                result.fold(onSuccess = {
+                    savedTreatment = target; pendingEffect = next
+                    // Returning from the background during a disk write requires review again.
+                    needsTreatmentReview = target != null && !readerLifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+                    sendError = null
+                    if (!needsTreatmentReview) after()
+                }, onFailure = {
+                    treatmentError = "The saved choice changed. Check it again before sending."
+                    treatmentLoaded = false
+                })
+            } finally { if (ownsTreatment(scope)) treatmentBusy = false }
+        }
+    }
+
     fun sendNow() {
         val rawText = draftValue.text.trim()
         val submittedRevision = composerDraft.revision
         val sendTopicId = activeTopicId
         if (broadcastLocked || sending) return
         if (rawText.isEmpty()) return
+        if (editing == null && (!treatmentLoaded || treatmentBusy || needsTreatmentReview)) {
+            sendError = "Review the saved draft treatment before sending. Nothing was queued."
+            return
+        }
+        if (editing == null && pendingEffect == null && !maskHoldsComposer()) {
+            val parts = rawText.split(Regex("\\s+"), limit = 3)
+            if (parts.firstOrNull()?.equals("/effects", ignoreCase = true) == true) {
+                val effect = MirrorMessageEffect.parse(parts.getOrNull(1)?.lowercase())
+                if (effect == null || effect == MirrorMessageEffect.EMOJI_BURST) {
+                    sendError = "Choose an effect, for example /effects magic [message]. Nothing was sent."
+                } else {
+                    prepareTreatment(effect) {
+                        if (composerDraft.revision == submittedRevision) draftValue = TextFieldValue(parts.getOrNull(2).orEmpty())
+                    }
+                }
+                return
+            }
+        }
         val actionRepository = repository.boundToCurrentAccount()
         val actionEpoch = actionRepository.attachmentSessionKey()
         if (actionEpoch == null || actionEpoch != repository.attachmentSessionKey()) {
@@ -1489,7 +1603,10 @@ internal fun MirrorRoom(
                 return
             }
             if (slowModeUntil > System.currentTimeMillis()) return
-            val token = maskRepository.captureDraftToken(groupId)
+            val token = maskRepository.captureDraftToken(groupId) ?: run {
+                sendError = "Reopen the original chat to send this saved draft. Nothing was queued."
+                return
+            }
             stopTyping()
             sending = true
             historyScope.launch {
@@ -1584,7 +1701,17 @@ internal fun MirrorRoom(
             sendError = "Turn off Incognito before sending an effect. Your draft is kept."
             return
         }
-        val draftToken = actionRepository.captureDraftToken(groupId)
+        val selectedTreatment = if (isLiteralNote) savedTreatment else null
+        if (isLiteralNote && selectedTreatment?.effect != pendingEffect?.wire) {
+            needsTreatmentReview = true
+            sendError = "Confirm the saved treatment before sending. Your draft is kept."
+            return
+        }
+        val token = actionRepository.captureDraftToken(groupId) ?: run {
+            sendError = "Reopen the original chat to send this saved draft. Nothing was queued."
+            return
+        }
+        val draftToken = if (selectedTreatment != null) token.copy(reviewedTreatmentId = selectedTreatment.id) else token
         val replyTarget = replyTo
         // R74 - web consumes the armed effect at submit time (chat-room L3137:
         // "const armedEffect = pendingEffect; if (!== null) setPendingEffect(null)")
@@ -1647,8 +1774,19 @@ internal fun MirrorRoom(
                     // armed across sends until dismissed; the chip shows it).
                     // R24-b - incognito IS one-shot (web L1751): disarm on success.
                     if (anonTarget) anonNext = false
-                    if (isLiteralNote && pendingEffect == effectTarget && ownsSubmittedDraft) pendingEffect = null
+                    if (selectedTreatment != null && savedTreatment == selectedTreatment) {
+                        savedTreatment = null
+                        // Text entered after the previous note entered the outbox
+                        // needs an explicit new choice, not a quiet plain-text send.
+                        needsTreatmentReview = !ownsSubmittedDraft && draftValue.text.isNotBlank()
+                        if (!needsTreatmentReview) pendingEffect = null
+                    }
                 }.onFailure { failure ->
+                    if (selectedTreatment != null || failure.message?.startsWith("Review the saved interactive draft") == true) {
+                        // The persistent queue may own the original now; don't make any
+                        // surviving text plain when the network result is inconclusive.
+                        treatmentReload += 1
+                    }
                     val api = failure as? PulseApiException
                     if (api?.retryAfter != null) {
                         slowModeUntil = System.currentTimeMillis() + api.retryAfter!! * 1000L
@@ -1724,7 +1862,9 @@ internal fun MirrorRoom(
         } else { pollOpen = true }
     }
     fun openSchedule() {
-        if (anonNext || replyTo != null || editing != null || activeTopicId != null || pendingEffect != null) {
+        if (!treatmentLoaded || treatmentBusy || needsTreatmentReview || savedTreatment != null) {
+            sendError = "Send or remove the prepared treatment before scheduling plain text."
+        } else if (anonNext || replyTo != null || editing != null || activeTopicId != null || pendingEffect != null) {
             sendError = "Scheduling supports plain named messages only. Clear anonymous mode, reply, edit or topic first."
         } else { scheduleOpen = true }
     }
@@ -1797,16 +1937,14 @@ internal fun MirrorRoom(
                 if (effect == null || effect == MirrorMessageEffect.WHISPERLINE) {
                     sendError = "Usage: /effects confetti|lasers|echo|sparkles|explosive|magic|soundword|emoji_burst [text]"
                 } else {
-                    val rest = draftValue.text.replace(Regex("^/\\S*\\s*"), "").trim()
-                    draftValue = TextFieldValue("")
-                    if (rest.isNotEmpty()) {
-                        // content present - send immediately with the payload
-                        pendingEffect = effect
-                        draftValue = TextFieldValue(rest)
-                        sendNow()
-                    } else {
-                        pendingEffect = effect
-                        sendError = "${effect.wire} effect armed - type a message and send"
+                    val previewed = draftValue.text
+                    val revision = composerDraft.revision
+                    val rest = previewed.replace(Regex("^/\\S+\\s*"), "")
+                        .replaceFirst(Regex("^" + Regex.escape(effectWord) + "(?:\\s+|$)", RegexOption.IGNORE_CASE), "").trim()
+                    prepareTreatment(effect) {
+                        if (composerDraft.revision == revision && draftValue.text == previewed) {
+                            draftValue = TextFieldValue(rest)
+                        }
                     }
                 }
             }
@@ -1833,6 +1971,11 @@ internal fun MirrorRoom(
             return
         }
         if (avatar != null) {
+            if (savedTreatment != null || needsTreatmentReview) {
+                sendError = "Send or remove the prepared effect before wearing a group mask."
+                maskOpen = false
+                return
+            }
             if (!maskTransportAvailable || isBroadcast) return
             val pending = maskStart
             if ((pending != null && pending.first != avatar) ||
@@ -1880,7 +2023,7 @@ internal fun MirrorRoom(
                 maskArchiveError = null
                 maskStart = null
                 maskUnconfirmed = false
-                pendingEffect = null
+                if (savedTreatment == null && !needsTreatmentReview) pendingEffect = null
                 anonNext = false
                 sendError = null
                 val activeAfter = currentMask()?.presentation?.id
@@ -2904,7 +3047,7 @@ internal fun MirrorRoom(
                 ownsMaskContext() && !maskBusy && !maskUnconfirmed }
             val chipsVisible = maskCue != null || visibleMaskNotice != null || pendingOutbox > 0 || slowModeSecondsLeft > 0 ||
                 scheduledCount > 0 || activeTopicId != null || replyTo != null ||
-                editing != null || pendingEffect != null || sendError != null || maskSessions != null
+                editing != null || pendingEffect != null || sendError != null || maskSessions != null || !treatmentLoaded || treatmentBusy
             AnimatedVisibility(
                 visible = chipsVisible && !broadcastLocked,
                 enter = expandVertically(MirrorMotion.snappy()) + fadeIn(),
@@ -2972,8 +3115,26 @@ internal fun MirrorRoom(
                     }
                     // R74 - armed effect chip (web toast L5213 + the armed state):
                     // the next send carries payload {effect}.
-                    pendingEffect?.let { armed ->
-                        MirrorComposerBar(
+                    treatmentError?.let { problem ->
+                        Text(problem, color = BotanicalChrome.text, fontSize = 12.sp)
+                        androidx.compose.material3.TextButton(enabled = !treatmentBusy, onClick = { treatmentReload += 1 }) {
+                            Text("Check saved choice")
+                        }
+                    }
+                    if (treatmentBusy) Text("Saving your effect choice…", color = BotanicalChrome.muted, fontSize = 12.sp)
+                    pendingEffect?.takeIf { treatmentLoaded }?.let { armed ->
+                        if (needsTreatmentReview) {
+                            val treatmentName = armed.interactiveTitle ?: armed.wire
+                            Text(if (draftValue.text.isBlank()) "Saved choice · $treatmentName" else "Draft treatment · $treatmentName",
+                                color = BotanicalChrome.text, fontSize = 12.sp)
+                            Text("Choose how to send this draft. Nothing here has been sent.", color = BotanicalChrome.muted, fontSize = 12.sp)
+                            androidx.compose.material3.TextButton(enabled = !treatmentBusy, onClick = { prepareTreatment(armed) }) {
+                                Text("Resume ${armed.interactiveTitle ?: "effect"}")
+                            }
+                            androidx.compose.material3.TextButton(enabled = !treatmentBusy, onClick = { removeEffectReview = armed }) {
+                                Text("Review plain text")
+                            }
+                        } else MirrorComposerBar(
                             glyph = "LSparkles",
                             tint = MirrorArt.Accent2,
                             text = when (armed) {
@@ -2986,7 +3147,7 @@ internal fun MirrorRoom(
                             },
                             onCancel = {
                                 if (armed.interactiveTitle != null && draftValue.text.isNotBlank()) removeEffectReview = armed
-                                else pendingEffect = null
+                                else prepareTreatment(null)
                             },
                         )
                     }
@@ -3270,10 +3431,9 @@ internal fun MirrorRoom(
                             )
                             if (!isGroup && !isNotebook) add(
                                 MirrorTrayTileSpec("LMessageCircle", "Whisperline", "A note for this private chat", TrayToneViolet) {
-                                    pendingEffect = MirrorMessageEffect.WHISPERLINE
-                                    trayOpen = false
-                                    trayEffectsOpen = false
-                                    sendError = null
+                                    prepareTreatment(MirrorMessageEffect.WHISPERLINE) {
+                                        trayOpen = false; trayEffectsOpen = false
+                                    }
                                 },
                             )
                             add(
@@ -3333,10 +3493,7 @@ internal fun MirrorRoom(
                                 MirrorMessageEffect.MAGIC -> "They swipe, shake, blow, or tap to reveal"
                                 else -> "Apply to the next message"
                             }, TrayToneViolet) {
-                                pendingEffect = effect
-                                trayOpen = false
-                                trayEffectsOpen = false
-                                sendError = null
+                                prepareTreatment(effect) { trayOpen = false; trayEffectsOpen = false }
                             }
                         })
                         app.pulse.ui.media.ExplosiveEmojiPicker(BotanicalChrome.text, !sending) { emoji ->
@@ -3568,8 +3725,7 @@ internal fun MirrorRoom(
                                         expressionMenuOpen = false
                                         trayOpen = false
                                         trayEffectsOpen = false
-                                        pendingEffect = MirrorMessageEffect.MAGIC
-                                        sendError = null
+                                        prepareTreatment(MirrorMessageEffect.MAGIC)
                                     },
                                 )
                                 androidx.compose.material3.DropdownMenuItem(
@@ -3699,7 +3855,7 @@ internal fun MirrorRoom(
             confirmButton = { androidx.compose.material3.TextButton(onClick = {
                 removeEffectReview = null
                 if (mediaSession != null && roomActionsLive.get() && repository.attachmentSessionKey() == mediaSession && !sending && pendingEffect == reviewed) {
-                    pendingEffect = null
+                    prepareTreatment(null)
                 }
             }) { Text("Use plain text") } },
         )
@@ -6452,7 +6608,11 @@ private fun MirrorOwnedScheduleComposerSheet(
                 val item = owned.scheduleMessage(conversationId, text, instant.toString()).getOrThrow()
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
                 if (repository.attachmentSessionKey() != epoch) return@launch
-                onConsumedDraft(text)
+                val context = repository.pushRegistrationScope()
+                if (context != null && context.epoch == epoch &&
+                    repository.savedComposerTreatment(context, conversationId).map { it == null }.getOrDefault(false)) {
+                    onConsumedDraft(text)
+                }
                 owned.acknowledgeScheduledCreation(item).getOrThrow()
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
                 if (repository.attachmentSessionKey() != epoch) return@launch
