@@ -1,0 +1,39 @@
+{
+  "editable": "040983f04a3ecd8ccc7fbdb573403c2a3648868d41e832914bc5247f161ab707",
+  "previous_file": "a84839750832c0a838dcc5e4fa55c8f53611d936df642a0f48c89ee3ed0e79b2",
+  "silk_report": "f6b91ff8228914fbc4a9df601170f1176a117cfa2353fa798ebcdd1f1a42fa94",
+  "new_report": "ca44d26c76a89c2ca57b18a74f928ca2b31e21d64167de53dc4caaf92056bf1a",
+  "matched_report_fields": [
+    "Blender",
+    "packed",
+    "scenes",
+    "method",
+    "01",
+    "04",
+    "calendar_note"
+  ],
+  "omitted": [
+    "fileSHA256"
+  ],
+  "description": "Parsed reports agree except the native-file hash. The parent report predates the published path cleanup. Source cage and packed texture checks use the actual published parent. Live contact denotes mesh intersection anywhere on the leaf and bearer. For the initially embedded lateral only, parity at its heel is tested by four outgoing rays.",
+  "01": {
+    "first_season_dates": 66,
+    "terminal_direct": 95,
+    "terminal_reopened": 17,
+    "live_contacts": 221,
+    "side_joins": 55,
+    "surface_intersections": 54,
+    "dormant_seats": 8,
+    "inherited_calendar_samples": 120
+  },
+  "04": {
+    "first_season_dates": 66,
+    "terminal_direct": 95,
+    "terminal_reopened": 17,
+    "live_contacts": 221,
+    "side_joins": 55,
+    "surface_intersections": 54,
+    "dormant_seats": 8,
+    "inherited_calendar_samples": 120
+  }
+}

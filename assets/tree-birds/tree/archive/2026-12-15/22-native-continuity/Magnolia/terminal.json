@@ -1,0 +1,1147 @@
+{
+  "method": "Retain the original wood and replace no geometry. The terminal bud sits farther down over the taper of the youngest shoot. The authored tissue diameter and timing are visual targets. The position, scale and orientation of one bud per pose return to the existing path after the soft growth front has reached the old leader tip.",
+  "01": [
+    {
+      "frame": 962,
+      "old_intersections": 190,
+      "new_intersections": 432,
+      "travel_mm": 4.1002770145714145
+    },
+    {
+      "frame": 963,
+      "old_intersections": 188,
+      "new_intersections": 364,
+      "travel_mm": 3.5100012814322366
+    },
+    {
+      "frame": 964,
+      "old_intersections": 190,
+      "new_intersections": 310,
+      "travel_mm": 3.4793390824936514
+    },
+    {
+      "frame": 965,
+      "old_intersections": 187,
+      "new_intersections": 287,
+      "travel_mm": 3.490418899947704
+    },
+    {
+      "frame": 966,
+      "old_intersections": 185,
+      "new_intersections": 261,
+      "travel_mm": 3.815245798699282
+    },
+    {
+      "frame": 967,
+      "old_intersections": 185,
+      "new_intersections": 454,
+      "travel_mm": 3.4967236934800274
+    },
+    {
+      "frame": 968,
+      "old_intersections": 185,
+      "new_intersections": 372,
+      "travel_mm": 3.4293851143780993
+    },
+    {
+      "frame": 969,
+      "old_intersections": 187,
+      "new_intersections": 384,
+      "travel_mm": 3.4000680747158523
+    },
+    {
+      "frame": 970,
+      "old_intersections": 186,
+      "new_intersections": 282,
+      "travel_mm": 3.4702317316032754
+    },
+    {
+      "frame": 971,
+      "old_intersections": 186,
+      "new_intersections": 420,
+      "travel_mm": 3.4921351134506526
+    },
+    {
+      "frame": 972,
+      "old_intersections": 186,
+      "new_intersections": 367,
+      "travel_mm": 3.4479111619897918
+    },
+    {
+      "frame": 973,
+      "old_intersections": 181,
+      "new_intersections": 427,
+      "travel_mm": 3.4079980966410623
+    },
+    {
+      "frame": 974,
+      "old_intersections": 181,
+      "new_intersections": 443,
+      "travel_mm": 3.436276801626432
+    },
+    {
+      "frame": 975,
+      "old_intersections": 178,
+      "new_intersections": 428,
+      "travel_mm": 4.027504811179473
+    },
+    {
+      "frame": 976,
+      "old_intersections": 176,
+      "new_intersections": 439,
+      "travel_mm": 5.23341067958485
+    },
+    {
+      "frame": 977,
+      "old_intersections": 170,
+      "new_intersections": 335,
+      "travel_mm": 3.5842669756729753
+    },
+    {
+      "frame": 978,
+      "old_intersections": 166,
+      "new_intersections": 412,
+      "travel_mm": 3.443851744583204
+    },
+    {
+      "frame": 979,
+      "old_intersections": 158,
+      "new_intersections": 425,
+      "travel_mm": 3.414838004627731
+    },
+    {
+      "frame": 980,
+      "old_intersections": 152,
+      "new_intersections": 404,
+      "travel_mm": 3.404652241031278
+    },
+    {
+      "frame": 981,
+      "old_intersections": 142,
+      "new_intersections": 454,
+      "travel_mm": 3.40087565867418
+    },
+    {
+      "frame": 982,
+      "old_intersections": 130,
+      "new_intersections": 372,
+      "travel_mm": 3.401385625499138
+    },
+    {
+      "frame": 983,
+      "old_intersections": 108,
+      "new_intersections": 387,
+      "travel_mm": 3.4201184460989515
+    },
+    {
+      "frame": 984,
+      "old_intersections": 86,
+      "new_intersections": 402,
+      "travel_mm": 3.461142129493319
+    },
+    {
+      "frame": 985,
+      "old_intersections": 68,
+      "new_intersections": 427,
+      "travel_mm": 3.4169895613007006
+    },
+    {
+      "frame": 986,
+      "old_intersections": 46,
+      "new_intersections": 374,
+      "travel_mm": 3.4021063768677107
+    },
+    {
+      "frame": 987,
+      "old_intersections": 0,
+      "new_intersections": 380,
+      "travel_mm": 3.4015546647131805
+    },
+    {
+      "frame": 988,
+      "old_intersections": 0,
+      "new_intersections": 313,
+      "travel_mm": 3.401515155762602
+    },
+    {
+      "frame": 989,
+      "old_intersections": 0,
+      "new_intersections": 355,
+      "travel_mm": 3.422355082587547
+    },
+    {
+      "frame": 990,
+      "old_intersections": 0,
+      "new_intersections": 366,
+      "travel_mm": 3.454564041740167
+    },
+    {
+      "frame": 991,
+      "old_intersections": 0,
+      "new_intersections": 425,
+      "travel_mm": 3.423953082607629
+    },
+    {
+      "frame": 992,
+      "old_intersections": 0,
+      "new_intersections": 338,
+      "travel_mm": 3.4091607410944844
+    },
+    {
+      "frame": 993,
+      "old_intersections": 0,
+      "new_intersections": 535,
+      "travel_mm": 3.8148951926143804
+    },
+    {
+      "frame": 994,
+      "old_intersections": 0,
+      "new_intersections": 298,
+      "travel_mm": 4.681479810654825
+    },
+    {
+      "frame": 995,
+      "old_intersections": 0,
+      "new_intersections": 253,
+      "travel_mm": 3.4894126860776904
+    },
+    {
+      "frame": 996,
+      "old_intersections": 0,
+      "new_intersections": 327,
+      "travel_mm": 3.463511033451642
+    },
+    {
+      "frame": 997,
+      "old_intersections": 0,
+      "new_intersections": 438,
+      "travel_mm": 3.4332131863168214
+    },
+    {
+      "frame": 998,
+      "old_intersections": 0,
+      "new_intersections": 340,
+      "travel_mm": 3.4228874372688503
+    },
+    {
+      "frame": 999,
+      "old_intersections": 0,
+      "new_intersections": 624,
+      "travel_mm": 4.63652433622994
+    },
+    {
+      "frame": 1000,
+      "old_intersections": 0,
+      "new_intersections": 566,
+      "travel_mm": 7.03613484664781
+    },
+    {
+      "frame": 1001,
+      "old_intersections": 0,
+      "new_intersections": 452,
+      "travel_mm": 4.078673174708443
+    },
+    {
+      "frame": 1002,
+      "old_intersections": 0,
+      "new_intersections": 348,
+      "travel_mm": 3.4689059034214615
+    },
+    {
+      "frame": 1003,
+      "old_intersections": 0,
+      "new_intersections": 444,
+      "travel_mm": 3.489510063784615
+    },
+    {
+      "frame": 1004,
+      "old_intersections": 0,
+      "new_intersections": 342,
+      "travel_mm": 3.495598496947301
+    },
+    {
+      "frame": 1005,
+      "old_intersections": 116,
+      "new_intersections": 344,
+      "travel_mm": 4.108808688848786
+    },
+    {
+      "frame": 1006,
+      "old_intersections": 0,
+      "new_intersections": 495,
+      "travel_mm": 5.8102391124786505
+    },
+    {
+      "frame": 1007,
+      "old_intersections": 0,
+      "new_intersections": 374,
+      "travel_mm": 4.213014965598977
+    },
+    {
+      "frame": 1008,
+      "old_intersections": 0,
+      "new_intersections": 445,
+      "travel_mm": 3.5591198832982682
+    },
+    {
+      "frame": 1009,
+      "old_intersections": 0,
+      "new_intersections": 437,
+      "travel_mm": 3.5667233699000866
+    },
+    {
+      "frame": 1010,
+      "old_intersections": 0,
+      "new_intersections": 415,
+      "travel_mm": 3.52267468618337
+    },
+    {
+      "frame": 1011,
+      "old_intersections": 0,
+      "new_intersections": 374,
+      "travel_mm": 3.414318345529986
+    },
+    {
+      "frame": 1012,
+      "old_intersections": 0,
+      "new_intersections": 338,
+      "travel_mm": 3.2593254766828355
+    },
+    {
+      "frame": 1013,
+      "old_intersections": 0,
+      "new_intersections": 336,
+      "travel_mm": 3.0285247274852667
+    },
+    {
+      "frame": 1014,
+      "old_intersections": 0,
+      "new_intersections": 338,
+      "travel_mm": 2.7805915452697927
+    },
+    {
+      "frame": 1015,
+      "old_intersections": 0,
+      "new_intersections": 352,
+      "travel_mm": 2.8782684105577983
+    },
+    {
+      "frame": 1016,
+      "old_intersections": 0,
+      "new_intersections": 496,
+      "travel_mm": 3.3333782010182866
+    },
+    {
+      "frame": 1017,
+      "old_intersections": 0,
+      "new_intersections": 226,
+      "travel_mm": 3.2713652942063685
+    },
+    {
+      "frame": 1018,
+      "old_intersections": 0,
+      "new_intersections": 224,
+      "travel_mm": 3.4848338717498715
+    },
+    {
+      "frame": 1019,
+      "old_intersections": 0,
+      "new_intersections": 112,
+      "travel_mm": 1.0284822610060065
+    },
+    {
+      "frame": 1020,
+      "old_intersections": 0,
+      "new_intersections": 560,
+      "travel_mm": 2.5342933577058395
+    },
+    {
+      "frame": 1021,
+      "old_intersections": 0,
+      "new_intersections": 340,
+      "travel_mm": 2.5805836600014365
+    },
+    {
+      "frame": 1022,
+      "old_intersections": 0,
+      "new_intersections": 342,
+      "travel_mm": 2.688556186578978
+    },
+    {
+      "frame": 1023,
+      "old_intersections": 0,
+      "new_intersections": 340,
+      "travel_mm": 2.721423991344852
+    },
+    {
+      "frame": 1024,
+      "old_intersections": 0,
+      "new_intersections": 344,
+      "travel_mm": 2.7553491686550307
+    },
+    {
+      "frame": 1025,
+      "old_intersections": 0,
+      "new_intersections": 350,
+      "travel_mm": 2.7980153008949915
+    },
+    {
+      "frame": 1026,
+      "old_intersections": 0,
+      "new_intersections": 352,
+      "travel_mm": 2.8460068722163694
+    },
+    {
+      "frame": 1027,
+      "old_intersections": 0,
+      "new_intersections": 494,
+      "travel_mm": 4.592527320510539
+    },
+    {
+      "frame": 1028,
+      "old_intersections": 0,
+      "new_intersections": 586,
+      "travel_mm": 7.698842940672081
+    },
+    {
+      "frame": 1029,
+      "old_intersections": 0,
+      "new_intersections": 474,
+      "travel_mm": 5.107947656066072
+    },
+    {
+      "frame": 1030,
+      "old_intersections": 0,
+      "new_intersections": 158,
+      "travel_mm": 3.1602293500141347
+    },
+    {
+      "frame": 1031,
+      "old_intersections": 0,
+      "new_intersections": 117,
+      "travel_mm": 3.008130052793499
+    },
+    {
+      "frame": 1032,
+      "old_intersections": 0,
+      "new_intersections": 114,
+      "travel_mm": 2.892320459336586
+    },
+    {
+      "frame": 1033,
+      "old_intersections": 0,
+      "new_intersections": 118,
+      "travel_mm": 2.5292294138163607
+    },
+    {
+      "frame": 1034,
+      "old_intersections": 0,
+      "new_intersections": 209,
+      "travel_mm": 2.1682882743901852
+    },
+    {
+      "frame": 1035,
+      "old_intersections": 0,
+      "new_intersections": 223,
+      "travel_mm": 2.4643536223250786
+    },
+    {
+      "frame": 1036,
+      "old_intersections": 0,
+      "new_intersections": 183,
+      "travel_mm": 3.144918466412453
+    },
+    {
+      "frame": 1037,
+      "old_intersections": 0,
+      "new_intersections": 278,
+      "travel_mm": 1.6313541225416714
+    },
+    {
+      "frame": 1038,
+      "old_intersections": 109,
+      "new_intersections": 269,
+      "travel_mm": 0.5518288790857905
+    },
+    {
+      "frame": 1039,
+      "old_intersections": 219,
+      "new_intersections": 215,
+      "travel_mm": 0.38967752186975085
+    },
+    {
+      "frame": 1040,
+      "old_intersections": 234,
+      "new_intersections": 209,
+      "travel_mm": 0.3376511436450208
+    },
+    {
+      "frame": 1041,
+      "old_intersections": 228,
+      "new_intersections": 245,
+      "travel_mm": 0.4964547777087478
+    },
+    {
+      "frame": 1042,
+      "old_intersections": 325,
+      "new_intersections": 209,
+      "travel_mm": 0.7018500939594634
+    },
+    {
+      "frame": 1043,
+      "old_intersections": 271,
+      "new_intersections": 185,
+      "travel_mm": 0.7831564705216979
+    },
+    {
+      "frame": 1044,
+      "old_intersections": 209,
+      "new_intersections": 176,
+      "travel_mm": 0.8602702627069386
+    },
+    {
+      "frame": 1045,
+      "old_intersections": 116,
+      "new_intersections": 186,
+      "travel_mm": 0.8227467891875173
+    },
+    {
+      "frame": 1046,
+      "old_intersections": 111,
+      "new_intersections": 167,
+      "travel_mm": 0.7820539131657177
+    },
+    {
+      "frame": 1047,
+      "old_intersections": 105,
+      "new_intersections": 144,
+      "travel_mm": 0.6962386715289325
+    },
+    {
+      "frame": 1048,
+      "old_intersections": 96,
+      "new_intersections": 130,
+      "travel_mm": 0.6143424337873868
+    },
+    {
+      "frame": 1049,
+      "old_intersections": 90,
+      "new_intersections": 126,
+      "travel_mm": 0.5244330073854445
+    },
+    {
+      "frame": 1050,
+      "old_intersections": 82,
+      "new_intersections": 82,
+      "travel_mm": 0.0
+    },
+    {
+      "frame": 1051,
+      "old_intersections": 77,
+      "new_intersections": 77,
+      "travel_mm": 0.0
+    },
+    {
+      "frame": 1052,
+      "old_intersections": 70,
+      "new_intersections": 70,
+      "travel_mm": 0.0
+    },
+    {
+      "frame": 1053,
+      "old_intersections": 64,
+      "new_intersections": 64,
+      "travel_mm": 0.0
+    },
+    {
+      "frame": 1054,
+      "old_intersections": 57,
+      "new_intersections": 57,
+      "travel_mm": 0.0
+    },
+    {
+      "frame": 1055,
+      "old_intersections": 55,
+      "new_intersections": 55,
+      "travel_mm": 0.0
+    },
+    {
+      "frame": 1056,
+      "old_intersections": 57,
+      "new_intersections": 57,
+      "travel_mm": 0.0
+    }
+  ],
+  "04": [
+    {
+      "frame": 962,
+      "old_intersections": 184,
+      "new_intersections": 292,
+      "travel_mm": 3.495136938726968
+    },
+    {
+      "frame": 963,
+      "old_intersections": 186,
+      "new_intersections": 247,
+      "travel_mm": 3.442025008256192
+    },
+    {
+      "frame": 964,
+      "old_intersections": 189,
+      "new_intersections": 276,
+      "travel_mm": 3.450909141001751
+    },
+    {
+      "frame": 965,
+      "old_intersections": 191,
+      "new_intersections": 296,
+      "travel_mm": 3.487198679828969
+    },
+    {
+      "frame": 966,
+      "old_intersections": 191,
+      "new_intersections": 356,
+      "travel_mm": 3.5003042126526647
+    },
+    {
+      "frame": 967,
+      "old_intersections": 193,
+      "new_intersections": 315,
+      "travel_mm": 3.6401447665799296
+    },
+    {
+      "frame": 968,
+      "old_intersections": 193,
+      "new_intersections": 371,
+      "travel_mm": 4.614693216305252
+    },
+    {
+      "frame": 969,
+      "old_intersections": 189,
+      "new_intersections": 222,
+      "travel_mm": 3.6357939271409694
+    },
+    {
+      "frame": 970,
+      "old_intersections": 184,
+      "new_intersections": 245,
+      "travel_mm": 3.4042655887152224
+    },
+    {
+      "frame": 971,
+      "old_intersections": 188,
+      "new_intersections": 256,
+      "travel_mm": 3.442845111821685
+    },
+    {
+      "frame": 972,
+      "old_intersections": 178,
+      "new_intersections": 359,
+      "travel_mm": 3.4899820308402663
+    },
+    {
+      "frame": 973,
+      "old_intersections": 180,
+      "new_intersections": 381,
+      "travel_mm": 3.424450534887065
+    },
+    {
+      "frame": 974,
+      "old_intersections": 182,
+      "new_intersections": 405,
+      "travel_mm": 3.4016210867448238
+    },
+    {
+      "frame": 975,
+      "old_intersections": 174,
+      "new_intersections": 248,
+      "travel_mm": 3.4007222632371414
+    },
+    {
+      "frame": 976,
+      "old_intersections": 170,
+      "new_intersections": 224,
+      "travel_mm": 3.4007199108469215
+    },
+    {
+      "frame": 977,
+      "old_intersections": 160,
+      "new_intersections": 239,
+      "travel_mm": 3.4288308618755203
+    },
+    {
+      "frame": 978,
+      "old_intersections": 156,
+      "new_intersections": 232,
+      "travel_mm": 3.4687716846943175
+    },
+    {
+      "frame": 979,
+      "old_intersections": 148,
+      "new_intersections": 322,
+      "travel_mm": 3.4184465723931576
+    },
+    {
+      "frame": 980,
+      "old_intersections": 144,
+      "new_intersections": 342,
+      "travel_mm": 3.4023823941531233
+    },
+    {
+      "frame": 981,
+      "old_intersections": 134,
+      "new_intersections": 458,
+      "travel_mm": 3.958683808219501
+    },
+    {
+      "frame": 982,
+      "old_intersections": 122,
+      "new_intersections": 523,
+      "travel_mm": 5.139389027326433
+    },
+    {
+      "frame": 983,
+      "old_intersections": 108,
+      "new_intersections": 590,
+      "travel_mm": 3.8475970055384177
+    },
+    {
+      "frame": 984,
+      "old_intersections": 94,
+      "new_intersections": 222,
+      "travel_mm": 3.4004160777449552
+    },
+    {
+      "frame": 985,
+      "old_intersections": 62,
+      "new_intersections": 241,
+      "travel_mm": 3.4177348059243076
+    },
+    {
+      "frame": 986,
+      "old_intersections": 32,
+      "new_intersections": 235,
+      "travel_mm": 3.4451163308581747
+    },
+    {
+      "frame": 987,
+      "old_intersections": 0,
+      "new_intersections": 271,
+      "travel_mm": 3.4133479676064202
+    },
+    {
+      "frame": 988,
+      "old_intersections": 0,
+      "new_intersections": 364,
+      "travel_mm": 3.4034922305949586
+    },
+    {
+      "frame": 989,
+      "old_intersections": 114,
+      "new_intersections": 531,
+      "travel_mm": 3.8982580325677185
+    },
+    {
+      "frame": 990,
+      "old_intersections": 112,
+      "new_intersections": 538,
+      "travel_mm": 5.183573862534683
+    },
+    {
+      "frame": 991,
+      "old_intersections": 172,
+      "new_intersections": 493,
+      "travel_mm": 4.05645905782782
+    },
+    {
+      "frame": 992,
+      "old_intersections": 0,
+      "new_intersections": 331,
+      "travel_mm": 3.4069269339941366
+    },
+    {
+      "frame": 993,
+      "old_intersections": 0,
+      "new_intersections": 244,
+      "travel_mm": 3.404560627821379
+    },
+    {
+      "frame": 994,
+      "old_intersections": 0,
+      "new_intersections": 231,
+      "travel_mm": 3.40541349893795
+    },
+    {
+      "frame": 995,
+      "old_intersections": 0,
+      "new_intersections": 231,
+      "travel_mm": 3.4198891147889667
+    },
+    {
+      "frame": 996,
+      "old_intersections": 0,
+      "new_intersections": 239,
+      "travel_mm": 3.437159464170428
+    },
+    {
+      "frame": 997,
+      "old_intersections": 0,
+      "new_intersections": 390,
+      "travel_mm": 3.4187201184416156
+    },
+    {
+      "frame": 998,
+      "old_intersections": 0,
+      "new_intersections": 343,
+      "travel_mm": 3.417175497714184
+    },
+    {
+      "frame": 999,
+      "old_intersections": 0,
+      "new_intersections": 538,
+      "travel_mm": 5.283415145057748
+    },
+    {
+      "frame": 1000,
+      "old_intersections": 0,
+      "new_intersections": 491,
+      "travel_mm": 8.700714336613421
+    },
+    {
+      "frame": 1001,
+      "old_intersections": 0,
+      "new_intersections": 569,
+      "travel_mm": 5.3455472273091775
+    },
+    {
+      "frame": 1002,
+      "old_intersections": 0,
+      "new_intersections": 385,
+      "travel_mm": 3.4406381168756703
+    },
+    {
+      "frame": 1003,
+      "old_intersections": 0,
+      "new_intersections": 357,
+      "travel_mm": 3.4559948320963008
+    },
+    {
+      "frame": 1004,
+      "old_intersections": 0,
+      "new_intersections": 298,
+      "travel_mm": 3.477309424978637
+    },
+    {
+      "frame": 1005,
+      "old_intersections": 0,
+      "new_intersections": 331,
+      "travel_mm": 3.4975479017146465
+    },
+    {
+      "frame": 1006,
+      "old_intersections": 0,
+      "new_intersections": 370,
+      "travel_mm": 3.51157347084945
+    },
+    {
+      "frame": 1007,
+      "old_intersections": 0,
+      "new_intersections": 344,
+      "travel_mm": 3.5225561563850207
+    },
+    {
+      "frame": 1008,
+      "old_intersections": 0,
+      "new_intersections": 338,
+      "travel_mm": 3.541316168174582
+    },
+    {
+      "frame": 1009,
+      "old_intersections": 0,
+      "new_intersections": 338,
+      "travel_mm": 3.903542623820873
+    },
+    {
+      "frame": 1010,
+      "old_intersections": 0,
+      "new_intersections": 584,
+      "travel_mm": 4.786996991439438
+    },
+    {
+      "frame": 1011,
+      "old_intersections": 0,
+      "new_intersections": 338,
+      "travel_mm": 3.838232587931071
+    },
+    {
+      "frame": 1012,
+      "old_intersections": 0,
+      "new_intersections": 255,
+      "travel_mm": 3.2121073228307253
+    },
+    {
+      "frame": 1013,
+      "old_intersections": 0,
+      "new_intersections": 288,
+      "travel_mm": 2.997640398703853
+    },
+    {
+      "frame": 1014,
+      "old_intersections": 0,
+      "new_intersections": 342,
+      "travel_mm": 2.7562094520995557
+    },
+    {
+      "frame": 1015,
+      "old_intersections": 0,
+      "new_intersections": 336,
+      "travel_mm": 2.491819194143245
+    },
+    {
+      "frame": 1016,
+      "old_intersections": 0,
+      "new_intersections": 336,
+      "travel_mm": 2.207072537099207
+    },
+    {
+      "frame": 1017,
+      "old_intersections": 0,
+      "new_intersections": 336,
+      "travel_mm": 1.9132216090521303
+    },
+    {
+      "frame": 1018,
+      "old_intersections": 0,
+      "new_intersections": 338,
+      "travel_mm": 1.613486503663541
+    },
+    {
+      "frame": 1019,
+      "old_intersections": 0,
+      "new_intersections": 112,
+      "travel_mm": 1.3188158597878612
+    },
+    {
+      "frame": 1020,
+      "old_intersections": 0,
+      "new_intersections": 336,
+      "travel_mm": 2.4704100441155004
+    },
+    {
+      "frame": 1021,
+      "old_intersections": 0,
+      "new_intersections": 336,
+      "travel_mm": 2.5395536864521335
+    },
+    {
+      "frame": 1022,
+      "old_intersections": 0,
+      "new_intersections": 336,
+      "travel_mm": 2.609765049659985
+    },
+    {
+      "frame": 1023,
+      "old_intersections": 0,
+      "new_intersections": 338,
+      "travel_mm": 2.636896268807066
+    },
+    {
+      "frame": 1024,
+      "old_intersections": 0,
+      "new_intersections": 340,
+      "travel_mm": 2.674936014977092
+    },
+    {
+      "frame": 1025,
+      "old_intersections": 0,
+      "new_intersections": 342,
+      "travel_mm": 3.4197271003965577
+    },
+    {
+      "frame": 1026,
+      "old_intersections": 0,
+      "new_intersections": 340,
+      "travel_mm": 4.974196153601878
+    },
+    {
+      "frame": 1027,
+      "old_intersections": 0,
+      "new_intersections": 409,
+      "travel_mm": 4.294675048715795
+    },
+    {
+      "frame": 1028,
+      "old_intersections": 0,
+      "new_intersections": 182,
+      "travel_mm": 3.451245318404263
+    },
+    {
+      "frame": 1029,
+      "old_intersections": 0,
+      "new_intersections": 195,
+      "travel_mm": 3.080943786585938
+    },
+    {
+      "frame": 1030,
+      "old_intersections": 0,
+      "new_intersections": 344,
+      "travel_mm": 3.049012450367081
+    },
+    {
+      "frame": 1031,
+      "old_intersections": 0,
+      "new_intersections": 356,
+      "travel_mm": 2.9255893452455535
+    },
+    {
+      "frame": 1032,
+      "old_intersections": 0,
+      "new_intersections": 388,
+      "travel_mm": 2.802803676119979
+    },
+    {
+      "frame": 1033,
+      "old_intersections": 0,
+      "new_intersections": 351,
+      "travel_mm": 2.4227054081367987
+    },
+    {
+      "frame": 1034,
+      "old_intersections": 0,
+      "new_intersections": 394,
+      "travel_mm": 2.0432932705851674
+    },
+    {
+      "frame": 1035,
+      "old_intersections": 0,
+      "new_intersections": 191,
+      "travel_mm": 1.5812186270384705
+    },
+    {
+      "frame": 1036,
+      "old_intersections": 108,
+      "new_intersections": 179,
+      "travel_mm": 1.1232578345314703
+    },
+    {
+      "frame": 1037,
+      "old_intersections": 123,
+      "new_intersections": 190,
+      "travel_mm": 0.9057392929402187
+    },
+    {
+      "frame": 1038,
+      "old_intersections": 135,
+      "new_intersections": 206,
+      "travel_mm": 0.6755456045702811
+    },
+    {
+      "frame": 1039,
+      "old_intersections": 153,
+      "new_intersections": 196,
+      "travel_mm": 0.34538874338911985
+    },
+    {
+      "frame": 1040,
+      "old_intersections": 240,
+      "new_intersections": 158,
+      "travel_mm": 0.5270983989370246
+    },
+    {
+      "frame": 1041,
+      "old_intersections": 234,
+      "new_intersections": 160,
+      "travel_mm": 0.6589612967627552
+    },
+    {
+      "frame": 1042,
+      "old_intersections": 188,
+      "new_intersections": 147,
+      "travel_mm": 0.8312026899441253
+    },
+    {
+      "frame": 1043,
+      "old_intersections": 191,
+      "new_intersections": 118,
+      "travel_mm": 0.8921474336590233
+    },
+    {
+      "frame": 1044,
+      "old_intersections": 200,
+      "new_intersections": 107,
+      "travel_mm": 0.9484348935600975
+    },
+    {
+      "frame": 1045,
+      "old_intersections": 183,
+      "new_intersections": 135,
+      "travel_mm": 0.9082172144415219
+    },
+    {
+      "frame": 1046,
+      "old_intersections": 165,
+      "new_intersections": 104,
+      "travel_mm": 0.8889970186149437
+    },
+    {
+      "frame": 1047,
+      "old_intersections": 144,
+      "new_intersections": 118,
+      "travel_mm": 0.7651789888194509
+    },
+    {
+      "frame": 1048,
+      "old_intersections": 109,
+      "new_intersections": 118,
+      "travel_mm": 0.6340409978064333
+    },
+    {
+      "frame": 1049,
+      "old_intersections": 168,
+      "new_intersections": 116,
+      "travel_mm": 0.5087584106901799
+    },
+    {
+      "frame": 1050,
+      "old_intersections": 150,
+      "new_intersections": 150,
+      "travel_mm": 0.0
+    },
+    {
+      "frame": 1051,
+      "old_intersections": 95,
+      "new_intersections": 95,
+      "travel_mm": 0.0
+    },
+    {
+      "frame": 1052,
+      "old_intersections": 86,
+      "new_intersections": 86,
+      "travel_mm": 0.0
+    },
+    {
+      "frame": 1053,
+      "old_intersections": 84,
+      "new_intersections": 84,
+      "travel_mm": 0.0
+    },
+    {
+      "frame": 1054,
+      "old_intersections": 69,
+      "new_intersections": 69,
+      "travel_mm": 0.0
+    },
+    {
+      "frame": 1055,
+      "old_intersections": 71,
+      "new_intersections": 71,
+      "travel_mm": 0.0
+    },
+    {
+      "frame": 1056,
+      "old_intersections": 68,
+      "new_intersections": 68,
+      "travel_mm": 0.0
+    }
+  ]
+}

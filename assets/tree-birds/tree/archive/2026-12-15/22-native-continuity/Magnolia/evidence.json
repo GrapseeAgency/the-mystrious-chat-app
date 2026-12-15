@@ -1,0 +1,523 @@
+{
+  "film_sha256": "983305a20b20fb5316f39d331ee1c71350627c817e7f66bed63d665e1e592c9a",
+  "native_poses": 57,
+  "decoded_frames": 323,
+  "seconds": 26.916667,
+  "method": "The 560 px square above the caption is compared for every frame to the named native PNG, resized with Lanczos. Samples are held for readability; this is not a continuous or real-time movie. Phone extents read from the raw RGBA at 16/255 alpha. They include any dropped material. The UI composites are illustrative, not on-device.",
+  "max_hold_frame_MAE": 2.673947811126709,
+  "raw_phones": {
+    "1070-Trained": {
+      "min_yx": [
+        907,
+        299
+      ],
+      "max_yx": [
+        1418,
+        589
+      ],
+      "pixels": 15243,
+      "left": 0,
+      "right": 0,
+      "top": 0
+    },
+    "1326-Trained": {
+      "min_yx": [
+        835,
+        293
+      ],
+      "max_yx": [
+        1397,
+        647
+      ],
+      "pixels": 39601,
+      "left": 0,
+      "right": 0,
+      "top": 0
+    },
+    "3516-Trained": {
+      "min_yx": [
+        158,
+        277
+      ],
+      "max_yx": [
+        1371,
+        678
+      ],
+      "pixels": 124918,
+      "left": 0,
+      "right": 0,
+      "top": 0
+    },
+    "9617-Trained": {
+      "min_yx": [
+        299,
+        20
+      ],
+      "max_yx": [
+        1439,
+        744
+      ],
+      "pixels": 198667,
+      "left": 0,
+      "right": 0,
+      "top": 0
+    },
+    "9721-Trained": {
+      "min_yx": [
+        309,
+        23
+      ],
+      "max_yx": [
+        1378,
+        738
+      ],
+      "pixels": 205354,
+      "left": 0,
+      "right": 0,
+      "top": 0
+    },
+    "9826-Trained": {
+      "min_yx": [
+        308,
+        34
+      ],
+      "max_yx": [
+        1444,
+        744
+      ],
+      "pixels": 232231,
+      "left": 0,
+      "right": 0,
+      "top": 0
+    },
+    "989-Trained": {
+      "min_yx": [
+        942,
+        366
+      ],
+      "max_yx": [
+        1473,
+        576
+      ],
+      "pixels": 8912,
+      "left": 0,
+      "right": 0,
+      "top": 0
+    },
+    "9904-Trained": {
+      "min_yx": [
+        308,
+        25
+      ],
+      "max_yx": [
+        1378,
+        735
+      ],
+      "pixels": 146474,
+      "left": 0,
+      "right": 0,
+      "top": 0
+    }
+  },
+  "shots": [
+    {
+      "source": "First-962.png",
+      "frame": 962,
+      "hold": 8,
+      "digest": "f7a1faa2fc93929184d3dc690a4cb3e004b6b9155c0d66760acdd1b6f9e8147b",
+      "worst_mean_abs_error": 1.4628337621688843
+    },
+    {
+      "source": "First-970.png",
+      "frame": 970,
+      "hold": 3,
+      "digest": "e29a524a73a7c6fd39cbfdb520b787898633958cdbddbf2f44410e1316134ab3",
+      "worst_mean_abs_error": 1.5557239055633545
+    },
+    {
+      "source": "First-978.png",
+      "frame": 978,
+      "hold": 3,
+      "digest": "91294b49e3949238bee9fbf6564e61eef0d1f612b9fd5044388928fc6e5dbb18",
+      "worst_mean_abs_error": 1.659591794013977
+    },
+    {
+      "source": "First-986.png",
+      "frame": 986,
+      "hold": 3,
+      "digest": "e523337ef8a89d4a7933131b97644e6b7ada361a20e572ad179e1ecb4e8767ee",
+      "worst_mean_abs_error": 1.7992687225341797
+    },
+    {
+      "source": "First-994.png",
+      "frame": 994,
+      "hold": 3,
+      "digest": "8e59bb30fbdc9aceee2f28436c3e4b64e8d4487e2b28c94fbd666eafaef4899f",
+      "worst_mean_abs_error": 1.7835044860839844
+    },
+    {
+      "source": "First-1006.png",
+      "frame": 1006,
+      "hold": 6,
+      "digest": "a1f3275c95d4561c57bf8e23b759d5538dbd993302eb337ebef2194a0a573040",
+      "worst_mean_abs_error": 1.7254188060760498
+    },
+    {
+      "source": "First-1018.png",
+      "frame": 1018,
+      "hold": 3,
+      "digest": "9fcab347b28d12fcedd18c33388c718b6cdb4f72f6920ba0f9ddb37d342d19c1",
+      "worst_mean_abs_error": 1.9258195161819458
+    },
+    {
+      "source": "First-1026.png",
+      "frame": 1026,
+      "hold": 3,
+      "digest": "14019a5032151ce62e87d4bbeec618af2e94289a7ecc95f26eb2799b4463e1d4",
+      "worst_mean_abs_error": 1.9449149370193481
+    },
+    {
+      "source": "First-1034.png",
+      "frame": 1034,
+      "hold": 3,
+      "digest": "94533f74e9b9e0dc6d2c27bf506c4f729ba2c5cabe47abebce4d9058a108b427",
+      "worst_mean_abs_error": 1.8172491788864136
+    },
+    {
+      "source": "First-1042.png",
+      "frame": 1042,
+      "hold": 3,
+      "digest": "174edf6ebd9afbca69e5eaa1fe4defc7bf32acc6429f2b4727a4b58f91842fbe",
+      "worst_mean_abs_error": 1.848780870437622
+    },
+    {
+      "source": "First-1050.png",
+      "frame": 1050,
+      "hold": 3,
+      "digest": "b3d0ae42606722eacb78c5f11ab68e57547240ca06daf025ca9acdae65e56b26",
+      "worst_mean_abs_error": 1.857460618019104
+    },
+    {
+      "source": "First-1058.png",
+      "frame": 1058,
+      "hold": 3,
+      "digest": "272d32a1496f1845f8d126221ee035166362b6422f3c7ad0e04e7b1ef84345ba",
+      "worst_mean_abs_error": 1.9242942333221436
+    },
+    {
+      "source": "First-1066.png",
+      "frame": 1066,
+      "hold": 3,
+      "digest": "34a54ba49199bd37c33836b5327596978f056678bfc83cc24b8568765d2ef64e",
+      "worst_mean_abs_error": 1.73160719871521
+    },
+    {
+      "source": "First-1070.png",
+      "frame": 1070,
+      "hold": 12,
+      "digest": "c6fc0609e9a310f4454fd5e5854e1dea806c35244d3ea5ab683e25f9cc5bf273",
+      "worst_mean_abs_error": 1.7132482528686523
+    },
+    {
+      "source": "First-1078.png",
+      "frame": 1078,
+      "hold": 3,
+      "digest": "f5d66cc6dcaa6a98ed20a6eda056b27298b5260990a487fe0b1dc32128e17e70",
+      "worst_mean_abs_error": 1.7988594770431519
+    },
+    {
+      "source": "First-1084.png",
+      "frame": 1084,
+      "hold": 6,
+      "digest": "5a285a5ab20ef7f5d7ba9efa1d097edefd46c343966f90b173116d6043731273",
+      "worst_mean_abs_error": 1.7233290672302246
+    },
+    {
+      "source": "First-1087.png",
+      "frame": 1087,
+      "hold": 3,
+      "digest": "c0aa8cff00e6e89b2574861283ac637d6a22934144c7b678587f890942e672b5",
+      "worst_mean_abs_error": 1.7918410301208496
+    },
+    {
+      "source": "First-1091.png",
+      "frame": 1091,
+      "hold": 3,
+      "digest": "2ac63fd95ac2f487b16a3eb38380639f6c7ce7e0ad769885a7fed94d2f53457a",
+      "worst_mean_abs_error": 1.8202009201049805
+    },
+    {
+      "source": "First-1095.png",
+      "frame": 1095,
+      "hold": 3,
+      "digest": "0bab1cacd0c8ab01bee67a7947fb59e02cfc66832f7182b4370b8174ce39be8d",
+      "worst_mean_abs_error": 1.8070992231369019
+    },
+    {
+      "source": "First-1099.png",
+      "frame": 1099,
+      "hold": 3,
+      "digest": "0d34720c48258197c7ceef3ab9bd698be1cfd45f2efd282da626db969a4853ff",
+      "worst_mean_abs_error": 1.8049871921539307
+    },
+    {
+      "source": "First-1103.png",
+      "frame": 1103,
+      "hold": 3,
+      "digest": "d21a4020e04a0f2609c91de296309922b46cb96fd53b62e4099945d6c3b21fbe",
+      "worst_mean_abs_error": 1.7795960903167725
+    },
+    {
+      "source": "First-1107.png",
+      "frame": 1107,
+      "hold": 3,
+      "digest": "d9d1136648af429817dc413878e0859a3bcc132afee6661c4300f70069a475ba",
+      "worst_mean_abs_error": 1.7901796102523804
+    },
+    {
+      "source": "First-1111.png",
+      "frame": 1111,
+      "hold": 3,
+      "digest": "ea034a18a3b9ec3e37b1c312b428b0e4d9f2040481c0c87c1a92bf6231f114c7",
+      "worst_mean_abs_error": 1.8133440017700195
+    },
+    {
+      "source": "First-1115.png",
+      "frame": 1115,
+      "hold": 3,
+      "digest": "55c92ab27bd9b53098350b948f681a285b4d4b2da5d1d393c0e3cb610dbcd028",
+      "worst_mean_abs_error": 1.7870174646377563
+    },
+    {
+      "source": "First-1122.png",
+      "frame": 1122,
+      "hold": 6,
+      "digest": "58a160e4219c7f98de62587549b01144f602b9d52426941202a7e2febc0c34f1",
+      "worst_mean_abs_error": 1.587265133857727
+    },
+    {
+      "source": "First-1128.png",
+      "frame": 1128,
+      "hold": 3,
+      "digest": "3730a7d9d4963ca29124c8e6406ccf5d853a7cba6653f4b51affdcabf40a5fba",
+      "worst_mean_abs_error": 1.7895514965057373
+    },
+    {
+      "source": "First-1136.png",
+      "frame": 1136,
+      "hold": 3,
+      "digest": "e811da5b4953da285dcc79d2ef2153f253392f4cdac0d3e0308271fc125d5d09",
+      "worst_mean_abs_error": 1.679268717765808
+    },
+    {
+      "source": "First-1144.png",
+      "frame": 1144,
+      "hold": 9,
+      "digest": "3afef0ed4c5075580776b5b3a3522392a2285bce4dc2cf3d8c95af7c12bd3d50",
+      "worst_mean_abs_error": 1.4803433418273926
+    },
+    {
+      "source": "Years-1145.png",
+      "frame": 1145,
+      "hold": 5,
+      "digest": "512048e79feb3d87da6ca9522ae1951613a28b3fb0faa134584db368b5c0d843",
+      "worst_mean_abs_error": 1.7797363996505737
+    },
+    {
+      "source": "Years-1267.png",
+      "frame": 1267,
+      "hold": 3,
+      "digest": "c2a1a3994c3c1c8d8eb3e497dacb8190b4fbbb1cae3405a2e24b0c7e85919447",
+      "worst_mean_abs_error": 2.095309257507324
+    },
+    {
+      "source": "Years-1282.png",
+      "frame": 1282,
+      "hold": 3,
+      "digest": "a1585d4a03224b394a15b004c65da9e95f6a49fa74fa76841badc3cd938501bf",
+      "worst_mean_abs_error": 2.266334056854248
+    },
+    {
+      "source": "Years-1294.png",
+      "frame": 1294,
+      "hold": 3,
+      "digest": "4ac6a0521480faa05a0093c77b70efd699b09f95f7fa2529fb9e4ac8f0cea996",
+      "worst_mean_abs_error": 2.0735204219818115
+    },
+    {
+      "source": "Years-1304.png",
+      "frame": 1304,
+      "hold": 3,
+      "digest": "425ca45ac1843d45d54252de7a54467508fc63deea4123cc0511497e87bf6039",
+      "worst_mean_abs_error": 2.10115647315979
+    },
+    {
+      "source": "Years-1326.png",
+      "frame": 1326,
+      "hold": 10,
+      "digest": "f4b0a674ec3e4a9203d7b869a2b5a44ac03e738d58b0ee458a6443acb7ac9c8e",
+      "worst_mean_abs_error": 2.1683311462402344
+    },
+    {
+      "source": "Sprig-1285.png",
+      "frame": 1285,
+      "hold": 12,
+      "digest": "3480c29aa7dcef3bcca877b25fab5861f89b806a972f527814600d6fd7c6edd7",
+      "worst_mean_abs_error": 1.3660459518432617
+    },
+    {
+      "source": "Underside-1319.png",
+      "frame": 1319,
+      "hold": 12,
+      "digest": "8b2f3783104f26cff06d50d3d8bf76974d583567f764ecee57672d3eb66360d5",
+      "worst_mean_abs_error": 1.5598416328430176
+    },
+    {
+      "source": "Underside-1434.png",
+      "frame": 1434,
+      "hold": 12,
+      "digest": "49fdfff9258cdde2daa79316ff70e1d34edc7afd9c4b42d86bade83dd075ce64",
+      "worst_mean_abs_error": 1.7944281101226807
+    },
+    {
+      "source": "Years-1691.png",
+      "frame": 1691,
+      "hold": 7,
+      "digest": "16cdec476e1d556f730a808aae5b0c977eed142f506d806fbdc90fb503fcd8c6",
+      "worst_mean_abs_error": 2.012138605117798
+    },
+    {
+      "source": "Years-2056.png",
+      "frame": 2056,
+      "hold": 7,
+      "digest": "a24969f016efa555856b90e88f1aa9676309598d92379b482db6d96a7d368f61",
+      "worst_mean_abs_error": 2.0880908966064453
+    },
+    {
+      "source": "Years-3151.png",
+      "frame": 3151,
+      "hold": 7,
+      "digest": "e7b80dbb861976d6230ffeda19acc6d32ecac43efd7fb4209e0e7c64afcd44fe",
+      "worst_mean_abs_error": 1.9723979234695435
+    },
+    {
+      "source": "Years-4246.png",
+      "frame": 4246,
+      "hold": 7,
+      "digest": "e1d669182ed2145252123f689c100ab7d7e2e659f6dc13a58fb9dbf44cd1bf57",
+      "worst_mean_abs_error": 1.9795557260513306
+    },
+    {
+      "source": "Years-4976.png",
+      "frame": 4976,
+      "hold": 7,
+      "digest": "c93cd72dd3ee94d35c48e294efccc748f1845daf33d737e03f4da85d9249ebc3",
+      "worst_mean_abs_error": 1.8965604305267334
+    },
+    {
+      "source": "Years-6436.png",
+      "frame": 6436,
+      "hold": 7,
+      "digest": "a90f640018b8558384288426ef58298b6ad4b4443cd0fcb1c8298f8027799b85",
+      "worst_mean_abs_error": 2.0422565937042236
+    },
+    {
+      "source": "Years-7166.png",
+      "frame": 7166,
+      "hold": 7,
+      "digest": "c6a0b4ed6097b8c1369ae6a4caf0a66a82f0f85a37c36d39cc481290c95b3b80",
+      "worst_mean_abs_error": 2.0682196617126465
+    },
+    {
+      "source": "Years-9356.png",
+      "frame": 9356,
+      "hold": 7,
+      "digest": "1944d247036ca04f04976aa6aa10b8d07811e71f60bb13cd407966d8753eb5dd",
+      "worst_mean_abs_error": 2.036557197570801
+    },
+    {
+      "source": "Silk-458.png",
+      "frame": 458,
+      "hold": 12,
+      "digest": "133e98e066291203a687bfd925296dd160e1d05a96463b7ee886e96bc40348b0",
+      "worst_mean_abs_error": 1.4593175649642944
+    },
+    {
+      "source": "April-472.png",
+      "frame": 472,
+      "hold": 3,
+      "digest": "90944ebd047b0802667fb2c5c419300a24f77ed3c7a4dd3d9a4644bf6dae2607",
+      "worst_mean_abs_error": 1.617424488067627
+    },
+    {
+      "source": "April-478.png",
+      "frame": 478,
+      "hold": 3,
+      "digest": "1514288f21c274b99bc9605e2b0b602eeb321a57bd40b20b2658f00d9507dc76",
+      "worst_mean_abs_error": 1.7634119987487793
+    },
+    {
+      "source": "April-482.png",
+      "frame": 482,
+      "hold": 10,
+      "digest": "54c867093336e9529b026b762cc2f7c07f30f9ca25a8c32dc3aa35cdb091623e",
+      "worst_mean_abs_error": 1.7151626348495483
+    },
+    {
+      "source": "April-485.png",
+      "frame": 485,
+      "hold": 3,
+      "digest": "04675e4cd637c52c906f8ba1d0cbedb2f384e80ae2302aeaf817ff0fae13b238",
+      "worst_mean_abs_error": 1.8113690614700317
+    },
+    {
+      "source": "April-487.png",
+      "frame": 487,
+      "hold": 3,
+      "digest": "b24626cc89a2bf82e263612bd0f2d694560097a0afd9930953149142a743f65e",
+      "worst_mean_abs_error": 1.8307833671569824
+    },
+    {
+      "source": "April-489.png",
+      "frame": 489,
+      "hold": 3,
+      "digest": "ae6215dd6df5653bba146857d0c74043f4f41a6a12bf7b39b4a7a76c3c6635d3",
+      "worst_mean_abs_error": 1.9096970558166504
+    },
+    {
+      "source": "April-491.png",
+      "frame": 491,
+      "hold": 6,
+      "digest": "2b8dbae0950b7a2fc3ff6f5662af3538d2ad41f455ac192115a0e7b9cfd06582",
+      "worst_mean_abs_error": 1.920884370803833
+    },
+    {
+      "source": "Years-9617.png",
+      "frame": 9617,
+      "hold": 12,
+      "digest": "4ac8c06785b642b391e87ebee30a33b6c855d61f6f7d13321dd422aa735022b0",
+      "worst_mean_abs_error": 1.9852019548416138
+    },
+    {
+      "source": "Years-9721.png",
+      "frame": 9721,
+      "hold": 12,
+      "digest": "1a86cffc1b64dc527fde83e6fac95423ce53970fcf10c656d8067f9a754feb86",
+      "worst_mean_abs_error": 2.0671980381011963
+    },
+    {
+      "source": "Years-9826.png",
+      "frame": 9826,
+      "hold": 12,
+      "digest": "2c4bb08db7d06f7a21fa89f8009c123e8cf522efbccc34bcd1f37b473a6a3a84",
+      "worst_mean_abs_error": 2.673947811126709
+    },
+    {
+      "source": "Years-9904.png",
+      "frame": 9904,
+      "hold": 12,
+      "digest": "da475d569aade6a17d81e743ad8916ace9868cc9d0daf6580b9f022afa29fd3e",
+      "worst_mean_abs_error": 1.5737457275390625
+    }
+  ]
+}

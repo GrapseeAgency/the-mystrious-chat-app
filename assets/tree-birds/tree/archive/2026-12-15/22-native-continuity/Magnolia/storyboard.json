@@ -1,0 +1,539 @@
+{
+  "shoot": [
+    {
+      "camera": "First Wood",
+      "at": 962,
+      "caption": "Year 1   /   first extension",
+      "name": "First-962",
+      "hold": 8,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "First Wood",
+      "at": 970,
+      "caption": "Year 1   /   first extension",
+      "name": "First-970",
+      "hold": 3,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "First Wood",
+      "at": 978,
+      "caption": "Year 1   /   first extension",
+      "name": "First-978",
+      "hold": 3,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "First Wood",
+      "at": 986,
+      "caption": "Year 1   /   first extension",
+      "name": "First-986",
+      "hold": 3,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "First Wood",
+      "at": 994,
+      "caption": "Year 1   /   first extension",
+      "name": "First-994",
+      "hold": 3,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "First Wood",
+      "at": 1006,
+      "caption": "Year 1   /   first extension",
+      "name": "First-1006",
+      "hold": 6,
+      "width": 560,
+      "samples": 4
+    }
+  ],
+  "lateral": [
+    {
+      "camera": "First Wood",
+      "at": 1018,
+      "caption": "The first side shoot",
+      "name": "First-1018",
+      "hold": 3,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "First Wood",
+      "at": 1026,
+      "caption": "The first side shoot",
+      "name": "First-1026",
+      "hold": 3,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "First Wood",
+      "at": 1034,
+      "caption": "The first side shoot",
+      "name": "First-1034",
+      "hold": 3,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "First Wood",
+      "at": 1042,
+      "caption": "The first side shoot",
+      "name": "First-1042",
+      "hold": 3,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "First Wood",
+      "at": 1050,
+      "caption": "The first side shoot",
+      "name": "First-1050",
+      "hold": 3,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "First Wood",
+      "at": 1058,
+      "caption": "The first side shoot",
+      "name": "First-1058",
+      "hold": 3,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "First Wood",
+      "at": 1066,
+      "caption": "The first side shoot",
+      "name": "First-1066",
+      "hold": 3,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "First Wood",
+      "at": 1070,
+      "caption": "The first side shoot",
+      "name": "First-1070",
+      "hold": 12,
+      "width": 560,
+      "samples": 4
+    }
+  ],
+  "release": [
+    {
+      "camera": "First Wood",
+      "at": 1078,
+      "caption": "The first autumn",
+      "name": "First-1078",
+      "hold": 3,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "First Wood",
+      "at": 1084,
+      "caption": "The first autumn",
+      "name": "First-1084",
+      "hold": 6,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "First Wood",
+      "at": 1087,
+      "caption": "The first autumn",
+      "name": "First-1087",
+      "hold": 3,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "First Wood",
+      "at": 1091,
+      "caption": "The first autumn",
+      "name": "First-1091",
+      "hold": 3,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "First Wood",
+      "at": 1095,
+      "caption": "The first autumn",
+      "name": "First-1095",
+      "hold": 3,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "First Wood",
+      "at": 1099,
+      "caption": "The first autumn",
+      "name": "First-1099",
+      "hold": 3,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "First Wood",
+      "at": 1103,
+      "caption": "The first autumn",
+      "name": "First-1103",
+      "hold": 3,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "First Wood",
+      "at": 1107,
+      "caption": "The first autumn",
+      "name": "First-1107",
+      "hold": 3,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "First Wood",
+      "at": 1111,
+      "caption": "The first autumn",
+      "name": "First-1111",
+      "hold": 3,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "First Wood",
+      "at": 1115,
+      "caption": "The first autumn",
+      "name": "First-1115",
+      "hold": 3,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "First Wood",
+      "at": 1122,
+      "caption": "The first autumn",
+      "name": "First-1122",
+      "hold": 6,
+      "width": 560,
+      "samples": 4
+    }
+  ],
+  "rest": [
+    {
+      "camera": "First Wood",
+      "at": 1128,
+      "caption": "Winter   /   two growing tips",
+      "name": "First-1128",
+      "hold": 3,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "First Wood",
+      "at": 1136,
+      "caption": "Winter   /   two growing tips",
+      "name": "First-1136",
+      "hold": 3,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "First Wood",
+      "at": 1144,
+      "caption": "Winter   /   two growing tips",
+      "name": "First-1144",
+      "hold": 9,
+      "width": 560,
+      "samples": 4
+    }
+  ],
+  "restore": [
+    {
+      "camera": "Years",
+      "at": 1145,
+      "caption": "Year 2   /   return of the leaves",
+      "name": "Years-1145",
+      "hold": 5,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "Years",
+      "at": 1267,
+      "caption": "Year 2   /   return of the leaves",
+      "name": "Years-1267",
+      "hold": 3,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "Years",
+      "at": 1282,
+      "caption": "Year 2   /   return of the leaves",
+      "name": "Years-1282",
+      "hold": 3,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "Years",
+      "at": 1294,
+      "caption": "Year 2   /   return of the leaves",
+      "name": "Years-1294",
+      "hold": 3,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "Years",
+      "at": 1304,
+      "caption": "Year 2   /   return of the leaves",
+      "name": "Years-1304",
+      "hold": 3,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "Years",
+      "at": 1326,
+      "caption": "Year 2   /   return of the leaves",
+      "name": "Years-1326",
+      "hold": 10,
+      "width": 560,
+      "samples": 4
+    }
+  ],
+  "node": [
+    {
+      "camera": "Sprig",
+      "at": 1285,
+      "caption": "A leaf opens at its own node",
+      "name": "Sprig-1285",
+      "hold": 12,
+      "width": 800,
+      "samples": 6
+    }
+  ],
+  "tongue": [
+    {
+      "camera": "Underside",
+      "at": 1319,
+      "caption": "Fine veins beneath the leaf",
+      "name": "Underside-1319",
+      "hold": 12,
+      "width": 800,
+      "samples": 6
+    },
+    {
+      "camera": "Underside",
+      "at": 1434,
+      "caption": "Fine veins beneath the leaf",
+      "name": "Underside-1434",
+      "hold": 12,
+      "width": 800,
+      "samples": 6
+    }
+  ],
+  "third": [
+    {
+      "camera": "Years",
+      "at": 1691,
+      "caption": "Summer   /   year 3",
+      "name": "Years-1691",
+      "hold": 7,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "Years",
+      "at": 2056,
+      "caption": "Summer   /   year 4",
+      "name": "Years-2056",
+      "hold": 7,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "Years",
+      "at": 3151,
+      "caption": "Summer   /   year 7",
+      "name": "Years-3151",
+      "hold": 7,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "Years",
+      "at": 4246,
+      "caption": "Summer   /   year 10",
+      "name": "Years-4246",
+      "hold": 7,
+      "width": 560,
+      "samples": 4
+    }
+  ],
+  "maturing": [
+    {
+      "camera": "Years",
+      "at": 4976,
+      "caption": "Summer   /   year 12",
+      "name": "Years-4976",
+      "hold": 7,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "Years",
+      "at": 6436,
+      "caption": "Summer   /   year 16",
+      "name": "Years-6436",
+      "hold": 7,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "Years",
+      "at": 7166,
+      "caption": "Summer   /   year 18",
+      "name": "Years-7166",
+      "hold": 7,
+      "width": 560,
+      "samples": 4
+    },
+    {
+      "camera": "Years",
+      "at": 9356,
+      "caption": "Summer   /   year 24",
+      "name": "Years-9356",
+      "hold": 7,
+      "width": 560,
+      "samples": 4
+    }
+  ],
+  "bud": [
+    {
+      "camera": "Silk",
+      "at": 458,
+      "caption": "The winter coat of a flower bud",
+      "name": "Silk-458",
+      "hold": 12,
+      "width": 752,
+      "samples": 6
+    }
+  ],
+  "flower": [
+    {
+      "camera": "April",
+      "at": 472,
+      "caption": "A flower before the leaves",
+      "name": "April-472",
+      "hold": 3,
+      "width": 676,
+      "samples": 5
+    },
+    {
+      "camera": "April",
+      "at": 478,
+      "caption": "A flower before the leaves",
+      "name": "April-478",
+      "hold": 3,
+      "width": 676,
+      "samples": 5
+    },
+    {
+      "camera": "April",
+      "at": 482,
+      "caption": "A flower before the leaves",
+      "name": "April-482",
+      "hold": 10,
+      "width": 676,
+      "samples": 5
+    },
+    {
+      "camera": "April",
+      "at": 485,
+      "caption": "A flower before the leaves",
+      "name": "April-485",
+      "hold": 3,
+      "width": 676,
+      "samples": 5
+    },
+    {
+      "camera": "April",
+      "at": 487,
+      "caption": "A flower before the leaves",
+      "name": "April-487",
+      "hold": 3,
+      "width": 676,
+      "samples": 5
+    },
+    {
+      "camera": "April",
+      "at": 489,
+      "caption": "A flower before the leaves",
+      "name": "April-489",
+      "hold": 3,
+      "width": 676,
+      "samples": 5
+    },
+    {
+      "camera": "April",
+      "at": 491,
+      "caption": "A flower before the leaves",
+      "name": "April-491",
+      "hold": 6,
+      "width": 676,
+      "samples": 5
+    }
+  ],
+  "adult": [
+    {
+      "camera": "Years",
+      "at": 9617,
+      "caption": "Year 25   /   spring",
+      "name": "Years-9617",
+      "hold": 12,
+      "width": 784,
+      "samples": 6
+    },
+    {
+      "camera": "Years",
+      "at": 9721,
+      "caption": "Year 25   /   midsummer",
+      "name": "Years-9721",
+      "hold": 12,
+      "width": 784,
+      "samples": 6
+    },
+    {
+      "camera": "Years",
+      "at": 9826,
+      "caption": "Year 25   /   autumn",
+      "name": "Years-9826",
+      "hold": 12,
+      "width": 784,
+      "samples": 6
+    },
+    {
+      "camera": "Years",
+      "at": 9904,
+      "caption": "Year 25   /   winter",
+      "name": "Years-9904",
+      "hold": 12,
+      "width": 784,
+      "samples": 6
+    }
+  ]
+}
