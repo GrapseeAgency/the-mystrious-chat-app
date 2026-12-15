@@ -1,0 +1,106 @@
+{
+  "source": "Yoshino-Cork-Lines-Profile.blend",
+  "source_sha256": "1321fe991f9d44ded4760fb358ddb98baee1cf27c8a269d99e9e10dcc58446bb",
+  "output": "Yoshino-Rootflare-Profile.blend",
+  "base": "a07ab638ae0033548570f8ad7b4151ed712b773f",
+  "target": "TRUNK",
+  "shoulders": [
+    {
+      "id": "Collar tongue 00",
+      "eligible": 32,
+      "moved": 32,
+      "maximum_design_delta_mm": 76.6617,
+      "outward": [
+        0.9966555473865867,
+        0.0817173167911387
+      ],
+      "mature_terminal_vertices_fixed": 24,
+      "young_tip_method": "Vertical approach to soil only",
+      "original_curve": "Foundation / Collar growth"
+    },
+    {
+      "id": "Collar tongue 01",
+      "eligible": 32,
+      "moved": 32,
+      "maximum_design_delta_mm": 76.997,
+      "outward": [
+        0.08377494975079816,
+        0.9964847002308923
+      ],
+      "mature_terminal_vertices_fixed": 24,
+      "young_tip_method": "Vertical approach to soil only",
+      "original_curve": "Foundation / Collar growth"
+    },
+    {
+      "id": "Collar tongue 02",
+      "eligible": 32,
+      "moved": 32,
+      "maximum_design_delta_mm": 76.6713,
+      "outward": [
+        -0.8173822632712976,
+        0.5760956827554701
+      ],
+      "mature_terminal_vertices_fixed": 24,
+      "young_tip_method": "Vertical approach to soil only",
+      "original_curve": "Foundation / Collar growth"
+    },
+    {
+      "id": "Collar tongue 03",
+      "eligible": 32,
+      "moved": 32,
+      "maximum_design_delta_mm": 77.2637,
+      "outward": [
+        -0.9971756817572652,
+        -0.07510432552079309
+      ],
+      "mature_terminal_vertices_fixed": 24,
+      "young_tip_method": "Vertical approach to soil only",
+      "original_curve": "Foundation / Collar growth"
+    },
+    {
+      "id": "Collar tongue 04",
+      "eligible": 32,
+      "moved": 32,
+      "maximum_design_delta_mm": 76.8425,
+      "outward": [
+        -0.06641453384902839,
+        -0.9977921174741843
+      ],
+      "mature_terminal_vertices_fixed": 24,
+      "young_tip_method": "Vertical approach to soil only",
+      "original_curve": "Foundation / Collar growth"
+    },
+    {
+      "id": "Collar tongue 05",
+      "eligible": 32,
+      "moved": 32,
+      "maximum_design_delta_mm": 76.6634,
+      "outward": [
+        0.7469184832975712,
+        -0.6649156181865907
+      ],
+      "mature_terminal_vertices_fixed": 24,
+      "young_tip_method": "Vertical approach to soil only",
+      "original_curve": "Foundation / Collar growth"
+    }
+  ],
+  "attached_to_main": 264,
+  "original_creases_softened": 22,
+  "tissue_chart": "Original cork chart still carried by mesh",
+  "touched_stem_vertices": 165,
+  "nondestructive": true,
+  "juvenile_preservation_frames": [
+    1,
+    127
+  ],
+  "activation_window": [
+    204,
+    337
+  ],
+  "early_root_soil_plane_m": 0.0,
+  "early_tip_transition": [
+    127,
+    210
+  ],
+  "mode": "SampleIndex moves original geometry before existing subdivision and bark, no change to the saved cage positions or growth controller."
+}

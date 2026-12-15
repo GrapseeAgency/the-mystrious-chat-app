@@ -1,0 +1,22 @@
+{
+  "model": "Yoshino-Rootflare.blend",
+  "sha256": "29b6d8b7a804c20baf5c41376d668a670bff006f6057a3f961d1a7adb25e58bc",
+  "tests": [
+    {
+      "frame": 173,
+      "shoulder": "Collar tongue 04",
+      "vertices": 242,
+      "fully_inside": 242,
+      "votes": [
+        237,
+        238,
+        233
+      ],
+      "min_solid_depth_mm": 1.489872,
+      "max_solid_depth_mm": 7.848014,
+      "surface_pairs": 0,
+      "reason": "Fully embedded rather than detached; its faces do not cross the exterior triangles."
+    }
+  ],
+  "scope": "Majority ray parity in three skew directions, with at least two of three inside votes per vertex and positive exterior clearance at every tested vertex."
+}
