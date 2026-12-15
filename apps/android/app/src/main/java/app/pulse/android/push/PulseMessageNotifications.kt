@@ -1,12 +1,19 @@
 package app.pulse.android.push
 
+import android.app.Notification
 import android.app.NotificationManager
+import android.app.PendingIntent
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
+import androidx.annotation.RequiresApi
+import app.pulse.core.link.PulseDeepLink
 import app.pulse.domain.repository.PulseRepository
 import app.pulse.domain.sync.MessageNotificationIdentity
 import app.pulse.domain.sync.MessageNotificationTarget
 import app.pulse.domain.sync.NotificationGateway
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 
@@ -14,6 +21,41 @@ import kotlinx.coroutines.ensureActive
  * an empty cache, watermark, manual reminder, or an unrelated notification. */
 object PulseMessageNotifications {
     private const val SUMMARY_TAG_PREFIX = "pulse-group-"
+    const val GROUP_TAP_EXTRA = "pulse.messageNotificationGroup"
+    private const val GROUP_QUERY = "notificationGroup"
+
+    /** Group taps choose an exact live child, instead of copying one child's intent. */
+    fun groupTap(context: Context, owner: String, room: String, origin: String, gateway: String): PendingIntent {
+        require(NotificationGateway.key(origin) == gateway)
+        val uri = Uri.parse(PulseDeepLink.roomUri(room)).buildUpon()
+            .appendQueryParameter(GROUP_QUERY, "1")
+            .appendQueryParameter("notificationGateway", gateway)
+            .appendQueryParameter("notificationOwner", owner)
+            .build()
+        val launch = Intent(context, app.pulse.android.MainActivity::class.java).apply {
+            action = Intent.ACTION_VIEW
+            data = uri
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            putExtra("recipientUserId", owner)
+            putExtra("origin", origin)
+            putExtra("pulse.messageNotification", true)
+            putExtra(GROUP_TAP_EXTRA, true)
+        }
+        // The URI (including owner/gateway) distinguishes this from every exact child.
+        return checkNotNull(PendingIntent.getActivity(context, 0, launch,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
+    }
+
+    fun groupTapGateway(intent: Intent): String? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M || intent.action != Intent.ACTION_VIEW ||
+            !intent.getBooleanExtra("pulse.messageNotification", false)) return null
+        val owner = intent.getStringExtra("recipientUserId")?.takeIf { it.isNotBlank() } ?: return null
+        val gateway = NotificationGateway.key(intent.getStringExtra("origin")) ?: return null
+        val uri = intent.data?.takeIf { it.isHierarchical } ?: return null
+        return gateway.takeIf { uri.getQueryParameter(GROUP_QUERY) == "1" &&
+            uri.getQueryParameter("notificationGateway") == gateway &&
+            uri.getQueryParameter("notificationOwner") == owner }
+    }
     fun summaryTag(owner: String, room: String, gatewayKey: String? = null): String =
         (gatewayKey?.let { "pulse-group-v3/$it/" } ?: "pulse-group-v2/") +
             android.net.Uri.encode(owner) + "/" + android.net.Uri.encode(room)
@@ -24,8 +66,14 @@ object PulseMessageNotifications {
         if (Build.VERSION.SDK_INT < 23) return true
         val remaining = runCatching { manager.activeNotifications.toList() }.getOrElse { return false }
         val children = remaining.mapNotNull { MessageNotificationIdentity.parse(it.tag) }
-        if (children.none { it.ownerId == owner && it.conversationId == room && it.gatewayKey == gatewayKey }) {
-            manager.cancel(summaryTag(owner, room, gatewayKey), 0)
+        val group = summaryTag(owner, room, gatewayKey)
+        val anyGroupedChild = remaining.any {
+            it.notification.group == group && (it.notification.flags and Notification.FLAG_GROUP_SUMMARY) == 0
+        }
+        // Cancelling a group summary can also withdraw grouped children. A
+        // child with an unknown/malformed tag is not evidence an alert is gone.
+        if (!anyGroupedChild && children.none { it.ownerId == owner && it.conversationId == room && it.gatewayKey == gatewayKey }) {
+            manager.cancel(group, 0)
         }
         // Older releases grouped by conversation only. Do not remove a legacy
         // summary if any account still has a child for that conversation.
@@ -59,6 +107,66 @@ object PulseMessageNotifications {
 
     @Synchronized
     fun postGrouped(action: () -> Unit) = action()
+
+    private data class DeliveredGroupChild(val identity: MessageNotificationIdentity, val tag: String, val postedAt: Long)
+
+    @RequiresApi(Build.VERSION_CODES.M)
+    private fun groupChildren(manager: NotificationManager, owner: String, room: String, gateway: String):
+        List<DeliveredGroupChild> {
+        val group = summaryTag(owner, room, gateway)
+        return manager.activeNotifications.mapNotNull { alert ->
+            if (alert.id != 0 || alert.notification.group != group || alert.notification.contentIntent == null ||
+                (alert.notification.flags and Notification.FLAG_GROUP_SUMMARY) != 0) return@mapNotNull null
+            val tag = alert.tag ?: return@mapNotNull null
+            val identity = MessageNotificationIdentity.parse(tag) ?: return@mapNotNull null
+            if (identity.ownerId != owner || identity.conversationId != room || identity.gatewayKey != gateway) {
+                return@mapNotNull null
+            }
+            DeliveredGroupChild(identity, tag, alert.postTime)
+        }.sortedWith(compareByDescending<DeliveredGroupChild> { it.postedAt }.thenBy { it.tag })
+    }
+
+    /** Rank only alerts already delivered for this signed scope, never cached history.
+     * The server decides unread/expiry; provider envelope TTL is not message expiry. */
+    suspend fun newestUnreadGroupChild(context: Context, proofs: PulseRepository, owner: String, room: String,
+                                       gateway: String, isCurrent: () -> Boolean): String? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return null
+        val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        fun requireCurrent() {
+            if (!isCurrent()) throw CancellationException("Grouped notification scope changed")
+        }
+        requireCurrent()
+        val snapshot = synchronized(this) { groupChildren(manager, owner, room, gateway) }
+            .distinctBy { it.identity.messageId }
+        for (batch in snapshot.chunked(32)) {
+            currentCoroutineContext().ensureActive()
+            requireCurrent()
+            val unread = proofs.notificationMessagesUnread(batch.map { MessageNotificationTarget(room, it.identity.messageId) })
+                .getOrThrow()
+            check(unread.size == batch.size) { "Missing notification read proof" }
+            currentCoroutineContext().ensureActive()
+            requireCurrent()
+            val exact = synchronized(this) {
+                requireCurrent()
+                // Dismissal, retraction or a newer posting can win during the read.
+                val current = groupChildren(manager, owner, room, gateway).toSet()
+                requireCurrent()
+                var firstUnread: String? = null
+                for ((child, mayOpen) in batch.zip(unread)) {
+                    if (child !in current) continue
+                    if (!mayOpen) manager.cancel(child.tag, 0)
+                    else if (firstUnread == null) firstUnread = child.identity.messageId
+                }
+                firstUnread
+            }
+            if (exact != null) return exact
+        }
+        requireCurrent()
+        // If a new/unverified child appeared, this leaves the summary and all
+        // of its children alone; that child can be checked on a later tap.
+        clearEmptySummary(manager, owner, room, gateway)
+        return null
+    }
 
     suspend fun reconcile(context: Context, repository: PulseRepository, isCurrent: suspend () -> Boolean): Boolean {
         if (Build.VERSION.SDK_INT < 23) return true // No supported active-notification query on API 21/22.

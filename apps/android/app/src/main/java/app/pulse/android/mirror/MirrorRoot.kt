@@ -121,6 +121,7 @@ internal fun MirrorRoot(
     onConsumeNativeAlert:()->Unit={},
     onConsumePendingRoom: () -> Unit = {},
     pendingMessageNotification: Boolean = false,
+    pendingGroupedNotificationGateway: String? = null,
     /** R76 - the jump half of pulse://room/<id>?jump=<mid> reminder links. */
     pendingJumpMessageId: String? = null,
     onConsumePendingJumpMessage: () -> Unit = {},
@@ -448,7 +449,7 @@ internal fun MirrorRoot(
     }
 
     fun openById(conversationId: String, jumpId: String? = null, callAlert:app.pulse.domain.model.NativeCallAlert?=null,
-        messageNotification:Boolean=false) {
+        messageNotification: Boolean = false, groupedNotificationGateway: String? = null) {
         if (conversationId.isBlank()) return
         roomOpenRequest = null
         pendingJump = null
@@ -456,7 +457,8 @@ internal fun MirrorRoot(
         // list emission that may belong to the preceding account activation.
         roomOpenSequence++
         roomOpenRequest = MirrorRoomOpenRequest(conversationId, roomOpenSequence, jumpId, tab, openRoom?.id,
-            viewerId, repository.boundToCurrentAccount(), callAlert=callAlert, messageNotification=messageNotification)
+            viewerId, repository.boundToCurrentAccount(), callAlert=callAlert, messageNotification=messageNotification,
+            groupedNotificationGateway=groupedNotificationGateway)
     }
 
     fun openPersonalChat(peerId: String) {
@@ -479,11 +481,13 @@ internal fun MirrorRoot(
         openById(alert.roomId,callAlert=alert)
         onConsumeNativeAlert()
     }
-    LaunchedEffect(pendingRoomId, pendingJumpMessageId, viewerId, pendingMessageNotification, callAlertForeground) {
+    LaunchedEffect(pendingRoomId, pendingJumpMessageId, viewerId, pendingMessageNotification,
+        pendingGroupedNotificationGateway, callAlertForeground) {
         val id = pendingRoomId ?: return@LaunchedEffect
         if (viewerId.isNullOrBlank()) return@LaunchedEffect
         if (pendingMessageNotification && !callAlertForeground) return@LaunchedEffect
-        openById(id, pendingJumpMessageId, messageNotification = pendingMessageNotification)
+        openById(id, pendingJumpMessageId, messageNotification = pendingMessageNotification,
+            groupedNotificationGateway = pendingGroupedNotificationGateway)
         onConsumePendingRoom()
         onConsumePendingJumpMessage()
     }
@@ -541,9 +545,12 @@ internal fun MirrorRoot(
             callAlertLifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) &&
             alert.validFor(viewerId,app.pulse.core.PulseEndpoints.gatewayHttpUrl))
         val messageProofApi = if (request.messageNotification) api.boundMessageNotificationProofs() else null
+        val groupedGateway = request.groupedNotificationGateway
         fun currentMessage() = !request.messageNotification || (messageProofApi != null &&
             messageProofApi.attachmentSessionKey() == request.ownerEpoch && allowNativeAlertNavigation &&
-            callAlertLifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
+            callAlertLifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
+            (groupedGateway == null || app.pulse.domain.sync.NotificationGateway.key(
+                repository.pushRegistrationScope()?.gateway) == groupedGateway))
         if(!currentAlert() || !currentMessage()){roomOpenRequest=null;return@LaunchedEffect}
         val callReadDeadline = android.os.SystemClock.elapsedRealtime() + 6_000
         fun currentRequest() = ownsOwner() && currentAlert() &&
@@ -576,7 +583,7 @@ internal fun MirrorRoot(
             }
         }
         try {
-            if (request.messageNotification) {
+            if (request.messageNotification && groupedGateway == null) {
                 val messageId = requireNotNull(request.jumpId)
                 val unread = requireNotNull(messageProofApi).notificationMessageUnread(request.id, messageId).getOrThrow()
                 currentCoroutineContext().ensureActive()
@@ -607,10 +614,21 @@ internal fun MirrorRoot(
                     "This call is no longer ringing.", android.widget.Toast.LENGTH_SHORT).show()
                 return@LaunchedEffect
             }
+            val targetJump = if (groupedGateway != null) {
+                val exact = app.pulse.android.push.PulseMessageNotifications.newestUnreadGroupChild(
+                    navigationContext, requireNotNull(messageProofApi), requireNotNull(owner), request.id, groupedGateway,
+                    isCurrent = { currentMessage() && currentRequest() })
+                if (exact == null) {
+                    if (currentMessage() && currentRequest()) android.widget.Toast.makeText(navigationContext,
+                        "Couldn't find an unread message in this alert group.", android.widget.Toast.LENGTH_SHORT).show()
+                    return@LaunchedEffect
+                }
+                exact
+            } else request.jumpId
             currentCoroutineContext().ensureActive()
             if (currentAlert() && currentMessage() && (admittedUntil==null||admittedUntil>System.currentTimeMillis()) &&
                 request.stillCurrent(roomOpenRequest, viewerId, repository, tab, openRoom?.id)) {
-                pendingJump = request.jumpId?.let { MirrorRoomJump(conversation.id, it) }
+                pendingJump = targetJump?.let { MirrorRoomJump(conversation.id, it) }
                 if (request.previousRoomId != conversation.id) roomVisitSequence = request.ticket
                 openRoom = conversation
             }
@@ -620,7 +638,8 @@ internal fun MirrorRoot(
             if (roomOpenRequest == request && ownsOwner() && currentAlert() && currentMessage()) {
                 android.widget.Toast.makeText(navigationContext,
                     when {
-                        request.messageNotification -> "Couldn't confirm this notification. Reconnect and tap it again."
+                        groupedGateway != null -> "Couldn't check unread alerts. Reconnect and try the group again."
+                        request.messageNotification -> "Couldn't confirm this notification. Reconnect and open the chat from Chats."
                         alert != null -> "Couldn't confirm this call alert."
                         else -> "Couldn't open this chat. Reconnect and try again."
                     },

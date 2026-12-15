@@ -226,6 +226,7 @@ data class ExternalLinkRequest(
     val nativeAlert:app.pulse.domain.model.NativeCallAlert?=null,
     val ticket: String = java.util.UUID.randomUUID().toString(),
     val messageNotification: Boolean = false,
+    val groupedNotificationGateway: String? = null,
 )
 
 /** R10-a - extras + actions shared with res/xml/shortcuts.xml. */
@@ -492,18 +493,25 @@ class MainActivity : FragmentActivity() {
             deepLinks.value=ExternalLinkRequest(app.pulse.core.link.PulseDeepLink.Room(alert.roomId),alert.recipient,alert.origin,alert)
             return
         }
-        val link = app.pulse.core.link.PulseDeepLink.parse(intent?.dataString)
-            ?: runCatching {
+        val uriLink = app.pulse.core.link.PulseDeepLink.parse(intent?.dataString)
+        val link = uriLink ?: runCatching {
                 app.pulse.core.link.PulseDeepLink.notificationRoom(
                     intent?.getStringExtra("kind"),
                     intent?.getStringExtra("conversationId"),
                     intent?.getStringExtra("messageId"),
                 )
             }.getOrNull()
+        val groupedGateway = if (intent != null && intent.getBooleanExtra(
+                app.pulse.android.push.PulseMessageNotifications.GROUP_TAP_EXTRA, false)) {
+            if (uriLink !is app.pulse.core.link.PulseDeepLink.Room || uriLink.jumpMessageId != null) return
+            app.pulse.android.push.PulseMessageNotifications.groupTapGateway(intent) ?: return
+        } else null
         if (link != null) deepLinks.value = ExternalLinkRequest(
             link, intent?.getStringExtra("recipientUserId"), intent?.getStringExtra("origin"),
             messageNotification = link is app.pulse.core.link.PulseDeepLink.Room &&
-                (intent?.getBooleanExtra("pulse.messageNotification", false) == true || intent?.getStringExtra("kind") == "message"),
+                (groupedGateway != null || intent?.getBooleanExtra("pulse.messageNotification", false) == true ||
+                    intent?.getStringExtra("kind") == "message"),
+            groupedNotificationGateway = groupedGateway,
         )
         when (intent?.action) {
             ShareInActivity.ACTION_SHARE_IN -> {
@@ -621,6 +629,7 @@ fun PulseRoot(
     var pendingNativeAlert by remember(viewerId,storedBase,accountEpoch){mutableStateOf<app.pulse.domain.model.NativeCallAlert?>(null)}
     var pendingJumpMessageId by remember(viewerId, storedBase, accountEpoch) { mutableStateOf<String?>(null) }
     var pendingMessageNotification by remember(viewerId, storedBase, accountEpoch) { mutableStateOf(false) }
+    var pendingGroupedNotificationGateway by remember(viewerId, storedBase, accountEpoch) { mutableStateOf<String?>(null) }
     var pendingUserId by remember(viewerId, storedBase, accountEpoch) { mutableStateOf<String?>(null) }
     var pendingInvite by remember(viewerId, storedBase, accountEpoch) { mutableStateOf<String?>(null) }
     var pendingTab by remember(viewerId, storedBase, accountEpoch) { mutableStateOf<app.pulse.android.mirror.MirrorTab?>(null) }
@@ -643,6 +652,8 @@ fun PulseRoot(
         val native=request.nativeAlert
         if(native!=null){
             pendingRoomId=null;pendingJumpMessageId=null;pendingNativeAlert=native
+            pendingMessageNotification = false
+            pendingGroupedNotificationGateway = null
             onConsumeDeepLink()
             return@LaunchedEffect
         }
@@ -653,6 +664,7 @@ fun PulseRoot(
                 pendingRoomId = link.conversationId
                 pendingJumpMessageId = link.jumpMessageId
                 pendingMessageNotification = request.messageNotification
+                pendingGroupedNotificationGateway = request.groupedNotificationGateway
             }
             is app.pulse.core.link.PulseDeepLink.User -> pendingUserId = link.userId
             is app.pulse.core.link.PulseDeepLink.Invite -> pendingInvite = link.code
@@ -887,8 +899,13 @@ fun PulseRoot(
                     pendingNativeAlert = pendingNativeAlert,
                     allowNativeAlertNavigation = !appLocked,
                     onConsumeNativeAlert = { pendingNativeAlert=null },
-                    onConsumePendingRoom = { pendingRoomId = null; pendingMessageNotification = false },
+                    onConsumePendingRoom = {
+                        pendingRoomId = null
+                        pendingMessageNotification = false
+                        pendingGroupedNotificationGateway = null
+                    },
                     pendingMessageNotification = pendingMessageNotification,
+                    pendingGroupedNotificationGateway = pendingGroupedNotificationGateway,
                     pendingJumpMessageId = pendingJumpMessageId,
                     onConsumePendingJumpMessage = { pendingJumpMessageId = null },
                     pendingUserId = pendingUserId,

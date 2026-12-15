@@ -158,8 +158,10 @@ class PulseMessagingService : FirebaseMessagingService() {
                 val identity = app.pulse.domain.sync.MessageNotificationIdentity(recipient, conversationId, messageId, gateway)
                 runCatching {
                     val nm = getSystemService(NOTIFICATION_SERVICE) as android.app.NotificationManager
-                    nm.cancel(identity.tag, 0)
-                    PulseMessageNotifications.clearEmptySummary(nm, recipient, conversationId, gateway)
+                    PulseMessageNotifications.postGrouped {
+                        nm.cancel(identity.tag, 0)
+                        PulseMessageNotifications.clearEmptySummary(nm, recipient, conversationId, gateway)
+                    }
                 }
             }
             return
@@ -382,7 +384,11 @@ class PulseMessagingService : FirebaseMessagingService() {
         // + read-reconcile still address the exact row) but joins a
         // pulse-<conversationId> group with a per-conversation summary, so a
         // busy room stacks under ONE tray entry instead of N.
-        val groupKey = identity?.let { PulseMessageNotifications.summaryTag(it.ownerId, it.conversationId, it.gatewayKey) }
+        val signedGroup = identity?.gatewayKey != null
+        // API 21–22 cannot enumerate delivered children to resolve a signed group.
+        // Keep new signed alerts individually actionable on those versions.
+        val groupKey = identity?.takeUnless { signedGroup && android.os.Build.VERSION.SDK_INT < 23 }
+            ?.let { PulseMessageNotifications.summaryTag(it.ownerId, it.conversationId, it.gatewayKey) }
         val notification = NotificationCompat.Builder(this, channel)
             .setSmallIcon(app.pulse.android.R.drawable.ic_stat_pulse_message)
             .setContentTitle(title)
@@ -445,21 +451,26 @@ class PulseMessagingService : FirebaseMessagingService() {
                 if (identity != null) nm.notify(identity.tag, 0, built)
                 else nm.notify((conversationId ?: "pulse").hashCode().and(0x3FFFFFFF), built)
                 if (groupKey != null) {
-                // R77 - the per-conversation summary the children collapse
-                // under. Same channel, same deep link, GROUP_ALERT_CHILDREN so
-                // only the newest child dings (web renotify cadence).
-                val summary = NotificationCompat.Builder(this, channel)
-                    .setSmallIcon(app.pulse.android.R.drawable.ic_stat_pulse_message)
-                    .setContentTitle(title)
-                    .setContentText(body)
-                    .setPriority(NotificationCompat.PRIORITY_DEFAULT)
-                    .setContentIntent(contentPi)
-                    .setAutoCancel(true)
-                    .setGroup(groupKey)
-                    .setGroupSummary(true)
-                    .setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_CHILDREN)
-                    .setSilent(attention.requiresSilence)
-                    .build()
+                    val summaryPi = if (signedGroup) {
+                        val scoped = requireNotNull(identity)
+                        PulseMessageNotifications.groupTap(this, scoped.ownerId, scoped.conversationId,
+                            requireNotNull(origin), requireNotNull(scoped.gatewayKey))
+                    } else contentPi
+                    // A signed summary has no child's preview or stale jump.
+                    // Do not auto-cancel siblings while awaiting signed proof.
+                    val summary = NotificationCompat.Builder(this, channel)
+                        .setSmallIcon(app.pulse.android.R.drawable.ic_stat_pulse_message)
+                        .setContentTitle(if (signedGroup) "Unread chat messages" else title)
+                        .setContentText(if (signedGroup) "Open the latest unread alert in this chat" else body)
+                        .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+                        .setContentIntent(summaryPi)
+                        .setAutoCancel(!signedGroup)
+                        .setOnlyAlertOnce(signedGroup)
+                        .setGroup(groupKey)
+                        .setGroupSummary(true)
+                        .setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_CHILDREN)
+                        .setSilent(signedGroup || attention.requiresSilence)
+                        .build()
                     nm.notify(groupKey, 0, summary)
                 }
             }
