@@ -1,0 +1,6400 @@
+{
+  "master_sha256": "c31d468afcd42dbfe55fc70ba56ba14fbe9a19e8fab102890eb8c56e60a2299a",
+  "modified_objects": 566,
+  "sampled_objects": 18,
+  "frame_dates": [
+    125,
+    430,
+    492,
+    525,
+    539,
+    560,
+    575,
+    595,
+    673,
+    706,
+    726,
+    774,
+    815,
+    828,
+    855,
+    886,
+    900,
+    915,
+    927,
+    945,
+    978,
+    1020,
+    1055,
+    1084
+  ],
+  "visible_leaf_poses": 318,
+  "labelled_stations": {
+    "stalk_vertices": 135371,
+    "pinned_blade_stations": 65472,
+    "freed_edge_stations": 65472
+  },
+  "poses": [
+    {
+      "o": "A \u00b7 arm0.side2__n0__leaf__9",
+      "frame": 430,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.06914163532201201,
+        0.4555773630272597,
+        1.3502920046448708
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side2__n0__leaf__9",
+      "frame": 430,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.12509016960393637,
+        0.6873485690448433,
+        1.7099452670663595
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side0.shoot1__n2__leaf__9",
+      "frame": 492,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.023762300770613365,
+        0.4990622401237488,
+        1.4081316767260432
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side1.shoot1__n4__leaf__9",
+      "frame": 492,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.057756849855650216,
+        0.45796776248607785,
+        1.1884808773174882
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side2__n0__leaf__9",
+      "frame": 492,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08054424688452855,
+        0.5997263069730252,
+        1.7023951513692737
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side0.shoot1__n2__leaf__9",
+      "frame": 492,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08087517926469445,
+        0.5167663912288845,
+        1.5049021458253264
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side1.shoot1__n4__leaf__9",
+      "frame": 492,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.054450483730761334,
+        0.4130165762035176,
+        0.8715512230992317
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side2__n0__leaf__9",
+      "frame": 492,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.1250422646990046,
+        0.6999059405643493,
+        1.7072312766686082
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1.shoot0__n3__leaf__9",
+      "frame": 492,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.06728675361955538,
+        0.3520069585647434,
+        1.2603953946381807
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1__n6__leaf__9",
+      "frame": 492,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.0457879104942549,
+        0.6706762942485511,
+        1.8169708782806993
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side0.shoot0__n2__leaf__9",
+      "frame": 492,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07197697414085269,
+        0.6573227874469012,
+        1.82578363455832
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side1.shoot0__n2__leaf__9",
+      "frame": 492,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08947504102252424,
+        0.6764681311324239,
+        2.02620099298656
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side0.shoot1__n0__leaf__9",
+      "frame": 492,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.1584463898325339,
+        0.3841501602437347,
+        0.69221924059093
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side2__n3__leaf__9",
+      "frame": 492,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.09255397890228778,
+        0.5578653363045305,
+        1.7142195720225573
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n2__leaf__9",
+      "frame": 492,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.10362698958488181,
+        0.332788797095418,
+        0.5816247430630028
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5__n2__leaf__9",
+      "frame": 492,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.0811537029221654,
+        0.7028827385511249,
+        1.7941176192834973
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side0.shoot1__n2__leaf__9",
+      "frame": 525,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.023937564037623815,
+        0.4990724555682391,
+        1.4080469263717532
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side1.shoot1__n4__leaf__9",
+      "frame": 525,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.052080838941037655,
+        0.45946179307065904,
+        1.1937214294448495
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side2__n0__leaf__9",
+      "frame": 525,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08144161984091625,
+        0.6000240973662585,
+        1.7025660490617156
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side0.shoot1__n2__leaf__9",
+      "frame": 525,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07870855915825814,
+        0.5208616494201124,
+        1.504470594227314
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side1.shoot1__n4__leaf__9",
+      "frame": 525,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07958269270602614,
+        0.511686404934153,
+        1.062731142155826
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side2__n0__leaf__9",
+      "frame": 525,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.1250659697689116,
+        0.6892509118188173,
+        1.7092161579057574
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.bridge.spur__n5__leaf__9",
+      "frame": 525,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.06969457899685949,
+        0.6724110280629247,
+        1.9305333262309432
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1.shoot0__n3__leaf__9",
+      "frame": 525,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.13545855472330004,
+        0.4540264926617965,
+        1.595059991814196
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1__n6__leaf__9",
+      "frame": 525,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.043334788642823696,
+        0.6646942638326436,
+        1.8148123053833842
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side0.shoot0__n2__leaf__9",
+      "frame": 525,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.0679172808304429,
+        0.6581009656656533,
+        1.8243766389787197
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side1.shoot0__n2__leaf__9",
+      "frame": 525,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.0681039527989924,
+        0.6866107869427651,
+        2.0253919064998627
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side2.shoot1__n2__leaf__9",
+      "frame": 525,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.11426581477280706,
+        0.38001763459760696,
+        0.8219561423175037
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side0.shoot1__n0__leaf__9",
+      "frame": 525,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07960099901538342,
+        0.7230850169435143,
+        2.09212489426136
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side1.shoot0__n4__leaf__9",
+      "frame": 525,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.05464176865643822,
+        0.5979694542475045,
+        1.7681301105767488
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side2__n3__leaf__9",
+      "frame": 525,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.09141123155131936,
+        0.5576410330832005,
+        1.714418176561594
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n2__leaf__9",
+      "frame": 525,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.13184854469727725,
+        0.6399333360604942,
+        1.6576999332755804
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n6__leaf__9",
+      "frame": 525,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08718440949451178,
+        0.6234502070583403,
+        1.7142905853688717
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5__n2__leaf__9",
+      "frame": 525,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07815549906808883,
+        0.7021689380053431,
+        1.7935571959242225
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side0.shoot1__n2__leaf__9",
+      "frame": 539,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.030297091143438593,
+        0.5071148043498397,
+        1.4091264456510544
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side1.shoot1__n4__leaf__9",
+      "frame": 539,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.0608354494033847,
+        0.47425458615180105,
+        1.1931505287066102
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side2__n0__leaf__9",
+      "frame": 539,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.0741596522857435,
+        0.6095880235079676,
+        1.7085622530430555
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side0.shoot1__n2__leaf__9",
+      "frame": 539,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08025358692975715,
+        0.5202257016208023,
+        1.5058640856295824
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side1.shoot1__n4__leaf__9",
+      "frame": 539,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07871885463828221,
+        0.510611484060064,
+        1.0623803827911615
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side2__n0__leaf__9",
+      "frame": 539,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.1250556524610147,
+        0.7048285042401403,
+        1.7058728262782097
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.bridge.spur__n5__leaf__9",
+      "frame": 539,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08154862734954804,
+        0.6997908058110625,
+        1.9758949056267738
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1.shoot0__n3__leaf__9",
+      "frame": 539,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.10023404320236295,
+        0.46745648432988673,
+        1.5955003909766674
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1__n6__leaf__9",
+      "frame": 539,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.046507262595696375,
+        0.6750239408574998,
+        1.8257644260302186
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side0.shoot0__n2__leaf__9",
+      "frame": 539,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08319170592585579,
+        0.6597652682103217,
+        1.8272505840286613
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side1.shoot0__n2__leaf__9",
+      "frame": 539,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.031795141694601625,
+        0.6934237317182124,
+        2.023541834205389
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side2.shoot1__n2__leaf__9",
+      "frame": 539,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.14438852667808533,
+        0.7206234731711447,
+        1.9266644958406687
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side0.shoot1__n0__leaf__9",
+      "frame": 539,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.09552407573210075,
+        0.7261374848894775,
+        2.095926785841584
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side1.shoot0__n4__leaf__9",
+      "frame": 539,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.0550411241420079,
+        0.6224196113180369,
+        1.8221742939203978
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side2__n3__leaf__9",
+      "frame": 539,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.1324134791502729,
+        0.5641563038807362,
+        1.7099421238526702
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n2__leaf__9",
+      "frame": 539,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.13030879199504852,
+        0.6512582767754793,
+        1.6542740631848574
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n6__leaf__9",
+      "frame": 539,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.098390482889954,
+        0.6350207841023803,
+        1.7128876643255353
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5__n2__leaf__9",
+      "frame": 539,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.12007727491436526,
+        0.7123693649191409,
+        1.7993971705436707
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side0.shoot1__n2__leaf__9",
+      "frame": 560,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.024703540475456975,
+        0.49908668734133244,
+        1.4078854583203793
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side1.shoot1__n4__leaf__9",
+      "frame": 560,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.0615757962805219,
+        0.4824910720344633,
+        1.19296764023602
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side2__n0__leaf__9",
+      "frame": 560,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.0954272472881712,
+        0.6026647752150893,
+        1.7048729350790381
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side0.shoot1__n2__leaf__9",
+      "frame": 560,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07997927605174482,
+        0.5154911777935922,
+        1.505030319094658
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side1.shoot1__n4__leaf__9",
+      "frame": 560,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07692779036005959,
+        0.5074101500213146,
+        1.0616518557071686
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side2__n0__leaf__9",
+      "frame": 560,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.12507512292359024,
+        0.7070247374940664,
+        1.7049835296347737
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.bridge.spur__n5__leaf__9",
+      "frame": 560,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.05991786747472361,
+        0.6940479215700179,
+        1.979784807190299
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1.shoot0__n3__leaf__9",
+      "frame": 560,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.1343528419965878,
+        0.4546081181615591,
+        1.5950696542859077
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1__n6__leaf__9",
+      "frame": 560,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.04793050538864918,
+        0.671433808747679,
+        1.8179684411734343
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side0.shoot0__n2__leaf__9",
+      "frame": 560,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07302522863028571,
+        0.6573484861291945,
+        1.8259607022628188
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side2.shoot1__n2__leaf__9",
+      "frame": 560,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.06416517862817273,
+        0.708294624928385,
+        2.064694417640567
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side0.shoot1__n0__leaf__9",
+      "frame": 560,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.09485513146501034,
+        0.7270291680470109,
+        2.0956480875611305
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side1.shoot0__n4__leaf__9",
+      "frame": 560,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.047649496991652995,
+        0.6254927720874548,
+        1.8216228345409036
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side2__n3__leaf__9",
+      "frame": 560,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.13204095012042671,
+        0.5640966992359608,
+        1.7100055702030659
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n2__leaf__9",
+      "frame": 560,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.13208303425926715,
+        0.6400414276868105,
+        1.6581423114985228
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n6__leaf__9",
+      "frame": 560,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08396834891755134,
+        0.6179586634971201,
+        1.7151576466858387
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5__n2__leaf__9",
+      "frame": 560,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07997155626071617,
+        0.7024556107353419,
+        1.7939035315066576
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side0.shoot1__n2__leaf__9",
+      "frame": 575,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.023779290131642483,
+        0.4990610177628696,
+        1.4081160770729184
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side1.shoot1__n4__leaf__9",
+      "frame": 575,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.044275966502027586,
+        0.460062685306184,
+        1.1938567040488124
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side2__n0__leaf__9",
+      "frame": 575,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.0624577296548523,
+        0.5906764999963343,
+        1.6999741783365607
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side0.shoot1__n2__leaf__9",
+      "frame": 575,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08056557271629572,
+        0.5163587047718465,
+        1.5049361390993
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side2__n0__leaf__9",
+      "frame": 575,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.125189806567505,
+        0.6805120792705566,
+        1.7120793927460909
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.bridge.spur__n5__leaf__9",
+      "frame": 575,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.06679161742795259,
+        0.6956071010790765,
+        1.978918444365263
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1.shoot0__n3__leaf__9",
+      "frame": 575,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.13501252396963537,
+        0.4543251125141978,
+        1.5949102817103267
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side0.shoot0__n2__leaf__9",
+      "frame": 575,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.02866984323190991,
+        0.6599639018531889,
+        1.8204193329438567
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side2.shoot1__n2__leaf__9",
+      "frame": 575,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.09987624071072787,
+        0.7048178813420236,
+        2.0622301381081343
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side0.shoot1__n0__leaf__9",
+      "frame": 575,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.06846364703960717,
+        0.7208220195025206,
+        2.0907267462462187
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side1.shoot0__n4__leaf__9",
+      "frame": 575,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.04561008245218545,
+        0.6238191854208708,
+        1.8213449511677027
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side2__n3__leaf__9",
+      "frame": 575,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08678950689500198,
+        0.5565544124692678,
+        1.7153240041807294
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n6__leaf__9",
+      "frame": 575,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.09760996181285009,
+        0.6344467692542821,
+        1.713263220153749
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5__n2__leaf__9",
+      "frame": 575,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.06825108721386641,
+        0.6998265162110329,
+        1.789371483027935
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side0.shoot1__n2__leaf__9",
+      "frame": 595,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.09467230847803876,
+        0.5200813757255673,
+        1.5070118242874742
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side2__n0__leaf__9",
+      "frame": 595,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.12514827540144324,
+        0.7127071439754218,
+        1.7033391632139683
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1.shoot0__n3__leaf__9",
+      "frame": 595,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.0942703481996432,
+        0.47302598250098526,
+        1.5956279821693897
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side0.shoot0__n2__leaf__9",
+      "frame": 595,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.11674516281345859,
+        0.6739085365552455,
+        1.8301414093002677
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side0.shoot1__n0__leaf__9",
+      "frame": 595,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.1002193457679823,
+        0.7365260680671781,
+        2.1016818936914206
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side1.shoot0__n4__leaf__9",
+      "frame": 595,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.05966329263173975,
+        0.6317259394563735,
+        1.8239622004330158
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n6__leaf__9",
+      "frame": 595,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.10438017488922924,
+        0.6356339727062732,
+        1.7130287596955895
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side0.shoot1__n2__leaf__9",
+      "frame": 673,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07090881263138726,
+        0.2711368433665484,
+        0.5557358381338418
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side1.shoot1__n4__leaf__9",
+      "frame": 673,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07334494148381054,
+        0.2632783289300278,
+        0.4900139174424112
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side2__n0__leaf__9",
+      "frame": 673,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.0352256975020282,
+        0.3494686825433746,
+        0.9794358629733324
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side0.shoot1__n2__leaf__9",
+      "frame": 673,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.0791684869909659,
+        0.27268803387414664,
+        0.5798899801447988
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side1.shoot1__n4__leaf__9",
+      "frame": 673,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.1405943330610171,
+        0.3181070351274684,
+        0.48293289728462696
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side2__n0__leaf__9",
+      "frame": 673,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.10892259888350964,
+        0.36780635127797723,
+        0.7038211333565414
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.bridge.spur__n5__leaf__9",
+      "frame": 673,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.05466445509227924,
+        0.3896307898685336,
+        0.8793624583631754
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1.shoot0__n3__leaf__9",
+      "frame": 673,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.06560252222698182,
+        0.24423428112640977,
+        0.45267355744726956
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1__n6__leaf__9",
+      "frame": 673,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.026583516955724917,
+        0.41279288416262716,
+        1.0352658573538065
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side1.shoot0__n2__leaf__9",
+      "frame": 673,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.10747786291176453,
+        0.35679558641277254,
+        0.6625652895309031
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side2.shoot1__n2__leaf__9",
+      "frame": 673,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.15476149565074593,
+        0.37153466837480664,
+        0.6414329982362688
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side0.shoot1__n0__leaf__9",
+      "frame": 673,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.1510435831733048,
+        0.38919148209970444,
+        0.7168930605985224
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side1.shoot0__n4__leaf__9",
+      "frame": 673,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.12001062714261934,
+        0.35564084828365594,
+        0.7988128927536309
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side2__n3__leaf__9",
+      "frame": 673,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.10173139889957383,
+        0.30963364406488836,
+        0.6788956234231591
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n2__leaf__9",
+      "frame": 673,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.1038373084156774,
+        0.35404262598603964,
+        0.8410782902501523
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n6__leaf__9",
+      "frame": 673,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.06705743726342916,
+        0.34521396446507424,
+        0.7091657025739551
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5__n2__leaf__9",
+      "frame": 673,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.13424314965959638,
+        0.35449025745037943,
+        0.656452844850719
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side0.shoot1__n2__leaf__9",
+      "frame": 706,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.03295037822681479,
+        0.38952719478402287,
+        1.0676102247089148
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side1.shoot1__n4__leaf__9",
+      "frame": 706,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.06600949564017355,
+        0.36584898771252483,
+        0.9185470407828689
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side2__n0__leaf__9",
+      "frame": 706,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.04491191066335887,
+        0.474242668133229,
+        1.3515498721972108
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side0.shoot1__n2__leaf__9",
+      "frame": 706,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.04053581869811751,
+        0.3643205127445981,
+        1.087263342924416
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side1.shoot1__n4__leaf__9",
+      "frame": 706,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.036702036595670506,
+        0.3821152204181999,
+        0.8081235573627055
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side2__n0__leaf__9",
+      "frame": 706,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.0798352193669416,
+        0.5141473666299134,
+        1.1328979162499309
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.bridge.spur__n5__leaf__9",
+      "frame": 706,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07494349119951949,
+        0.5506123416125774,
+        1.4903933042660356
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1.shoot0__n3__leaf__9",
+      "frame": 706,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.04469382110983133,
+        0.32608707260806113,
+        1.094578648917377
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1__n6__leaf__9",
+      "frame": 706,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.030156887078192085,
+        0.5459839885588735,
+        1.4912799233570695
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side0.shoot0__n2__leaf__9",
+      "frame": 706,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.02205176861025393,
+        0.4803594929398969,
+        1.2037676060572267
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side1.shoot0__n2__leaf__9",
+      "frame": 706,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.04617870945367031,
+        0.5237096338532865,
+        1.5904420288279653
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side2.shoot1__n2__leaf__9",
+      "frame": 706,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.09810367919271812,
+        0.5076836969237775,
+        1.4803410740569234
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side0.shoot1__n0__leaf__9",
+      "frame": 706,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.06614545418415219,
+        0.5225593922659755,
+        1.4811822911724448
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side1.shoot0__n4__leaf__9",
+      "frame": 706,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.05936058732913807,
+        0.46854438551235944,
+        1.3695943634957075
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side2__n3__leaf__9",
+      "frame": 706,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07179286330938339,
+        0.42451071203686297,
+        1.2997868470847607
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n2__leaf__9",
+      "frame": 706,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.09809488983592018,
+        0.5161312874406576,
+        1.315923174843192
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n6__leaf__9",
+      "frame": 706,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07025426748441532,
+        0.4577940417220816,
+        1.2463312596082687
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5__n2__leaf__9",
+      "frame": 706,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.0952670379774645,
+        0.5436979117803276,
+        1.3580321101471782
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side0.shoot1__n2__leaf__9",
+      "frame": 726,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.028208292860654183,
+        0.4618251696228981,
+        1.33324577473104
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side1.shoot1__n4__leaf__9",
+      "frame": 726,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.04649179390980862,
+        0.4406226216815412,
+        1.1444499250501394
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side2__n0__leaf__9",
+      "frame": 726,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.04654842268791981,
+        0.5404414550866932,
+        1.593595719896257
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side0.shoot1__n2__leaf__9",
+      "frame": 726,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.06370981282088906,
+        0.44378414168022573,
+        1.3067490654066205
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side1.shoot1__n4__leaf__9",
+      "frame": 726,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08371614967472851,
+        0.49543866771273315,
+        1.0360325686633587
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side2__n0__leaf__9",
+      "frame": 726,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.05814288306282833,
+        0.576848367927596,
+        1.395712373778224
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.bridge.spur__n5__leaf__9",
+      "frame": 726,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.06639206549152732,
+        0.6350130715873092,
+        1.8448259215801954
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1.shoot0__n3__leaf__9",
+      "frame": 726,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.09359416435472667,
+        0.39195829594973475,
+        1.4042946277186275
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1__n6__leaf__9",
+      "frame": 726,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.06546881922986358,
+        0.6430128996726125,
+        1.7821247456595302
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side0.shoot0__n2__leaf__9",
+      "frame": 726,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.03735801510629244,
+        0.5678648012690246,
+        1.5882606385275722
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side1.shoot0__n2__leaf__9",
+      "frame": 726,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.10045473027275875,
+        0.6684857944492251,
+        2.0146744791418314
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side2.shoot1__n2__leaf__9",
+      "frame": 726,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.049333510105498135,
+        0.6587697134818882,
+        1.952750375494361
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side0.shoot1__n0__leaf__9",
+      "frame": 726,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07048854604363441,
+        0.6355795485433191,
+        1.8550165696069598
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side1.shoot0__n4__leaf__9",
+      "frame": 726,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.042440769902896136,
+        0.5440222739707679,
+        1.6478392062708735
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side2__n3__leaf__9",
+      "frame": 726,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08042848639888689,
+        0.520923756994307,
+        1.6332848463207483
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n2__leaf__9",
+      "frame": 726,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.1310194202233106,
+        0.6240017537493259,
+        1.6231590416282415
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n6__leaf__9",
+      "frame": 726,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.06194123125169426,
+        0.5382731324061751,
+        1.5136771835386753
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5__n2__leaf__9",
+      "frame": 726,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07017544703558087,
+        0.6640897190663964,
+        1.7113093053922057
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side0.shoot1__n2__leaf__9",
+      "frame": 774,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.02574141399236396,
+        0.5045270081609488,
+        1.408529351465404
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side1.shoot1__n4__leaf__9",
+      "frame": 774,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.06088256850489415,
+        0.4715878894785419,
+        1.1930426117032766
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side2__n0__leaf__9",
+      "frame": 774,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08474918286083266,
+        0.6010252691339701,
+        1.7029979499056935
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side0.shoot1__n2__leaf__9",
+      "frame": 774,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08620832522865385,
+        0.5188430950511247,
+        1.5064232284203172
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side1.shoot1__n4__leaf__9",
+      "frame": 774,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07726376497885212,
+        0.509066681843251,
+        1.061615883372724
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side2__n0__leaf__9",
+      "frame": 774,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.12506646453402936,
+        0.7099723734427243,
+        1.7046215943992138
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.bridge.spur__n5__leaf__9",
+      "frame": 774,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07998068758752197,
+        0.6957059085834771,
+        1.9770956132560968
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1.shoot0__n3__leaf__9",
+      "frame": 774,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.13786613999400288,
+        0.45373399916570634,
+        1.5949547523632646
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1__n6__leaf__9",
+      "frame": 774,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.043522439227672294,
+        0.6599677726626396,
+        1.8131445394828916
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side0.shoot0__n2__leaf__9",
+      "frame": 774,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08045377762755379,
+        0.6591113924514502,
+        1.8268669955432415
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side1.shoot0__n2__leaf__9",
+      "frame": 774,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.056173797929659486,
+        0.6861287110950798,
+        2.024441258981824
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side2.shoot1__n2__leaf__9",
+      "frame": 774,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.1374679704895243,
+        0.7168299925979227,
+        1.9410832319408655
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side0.shoot1__n0__leaf__9",
+      "frame": 774,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.09827573376242071,
+        0.7241349667310715,
+        2.096748910844326
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side1.shoot0__n4__leaf__9",
+      "frame": 774,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.06351336924126372,
+        0.6309642922133207,
+        1.82425940874964
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side2__n3__leaf__9",
+      "frame": 774,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.12032728409394622,
+        0.5620795709546655,
+        1.7108473693951964
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n2__leaf__9",
+      "frame": 774,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.1310199440922588,
+        0.6508364749606699,
+        1.655666041187942
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n6__leaf__9",
+      "frame": 774,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.0863560926518403,
+        0.6294296472333372,
+        1.713906996883452
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5__n2__leaf__9",
+      "frame": 774,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07088412530720234,
+        0.7015106675680727,
+        1.7915612552314997
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side0.shoot1__n2__leaf__9",
+      "frame": 815,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.02621186649776064,
+        0.503306946484372,
+        1.4072738122195005
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side1.shoot1__n4__leaf__9",
+      "frame": 815,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.061206286773085594,
+        0.4666525492211804,
+        1.1919733369722962
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side2__n0__leaf__9",
+      "frame": 815,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.0915148266358301,
+        0.60206966008991,
+        1.7027516150847077
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side0.shoot1__n2__leaf__9",
+      "frame": 815,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.079511730291415,
+        0.5204063490964472,
+        1.5050654765218496
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side1.shoot1__n4__leaf__9",
+      "frame": 815,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07897579052951187,
+        0.5103316798340529,
+        1.0611318284645677
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side2__n0__leaf__9",
+      "frame": 815,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.1247700274689123,
+        0.6928527436684817,
+        1.7069850582629442
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.bridge.spur__n5__leaf__9",
+      "frame": 815,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07614717469550669,
+        0.6946288340259343,
+        1.9758290145546198
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1.shoot0__n3__leaf__9",
+      "frame": 815,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.1225903833983466,
+        0.4584956186590716,
+        1.5941731398925185
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1__n6__leaf__9",
+      "frame": 815,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.04948182322550565,
+        0.6696626369375736,
+        1.8156940350309014
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side0.shoot0__n2__leaf__9",
+      "frame": 815,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.06923625187482685,
+        0.6599248736165464,
+        1.8240881618112326
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side1.shoot0__n2__leaf__9",
+      "frame": 815,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.051419250667095184,
+        0.6862167792860419,
+        2.0212840754538774
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side2.shoot1__n2__leaf__9",
+      "frame": 815,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.11615300172707066,
+        0.7100115471985191,
+        2.0592352375388145
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side0.shoot1__n0__leaf__9",
+      "frame": 815,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.09677255729911849,
+        0.7240323757287115,
+        2.0951523911207914
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side1.shoot0__n4__leaf__9",
+      "frame": 815,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.057074998039752245,
+        0.6217334303073585,
+        1.8209893023595214
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side2__n3__leaf__9",
+      "frame": 815,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.11709812679328024,
+        0.561010412639007,
+        1.7095654038712382
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n2__leaf__9",
+      "frame": 815,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.13080117059871554,
+        0.6500511663034558,
+        1.653646701015532
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n6__leaf__9",
+      "frame": 815,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08634888217784464,
+        0.6308747688308358,
+        1.71291281003505
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5__n2__leaf__9",
+      "frame": 815,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08813419844955206,
+        0.7025031081866473,
+        1.7933649942278862
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side0.shoot1__n2__leaf__9",
+      "frame": 828,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.027737527489080094,
+        0.49729610327631235,
+        1.4052260667085648
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side1.shoot1__n4__leaf__9",
+      "frame": 828,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.06150605622678995,
+        0.46006517368368804,
+        1.191508024930954
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side2__n0__leaf__9",
+      "frame": 828,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.05192008757148869,
+        0.5893033812753856,
+        1.6965374816209078
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side0.shoot1__n2__leaf__9",
+      "frame": 828,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08135432290146127,
+        0.5170156655367464,
+        1.5036655822768807
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side1.shoot1__n4__leaf__9",
+      "frame": 828,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07941501826280728,
+        0.5112094804644585,
+        1.0605615098029375
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side2__n0__leaf__9",
+      "frame": 828,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.12458354467526078,
+        0.6979423051234335,
+        1.7056168289855123
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.bridge.spur__n5__leaf__9",
+      "frame": 828,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.06577071326319128,
+        0.6946762441657484,
+        1.975962659344077
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1.shoot0__n3__leaf__9",
+      "frame": 828,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.13651626068167388,
+        0.4546972340904176,
+        1.5932555543258786
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1__n6__leaf__9",
+      "frame": 828,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.05084643271402456,
+        0.6547012890223414,
+        1.8054689280688763
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side0.shoot0__n2__leaf__9",
+      "frame": 828,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07242416177177802,
+        0.6567762757185847,
+        1.8241052748635411
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side1.shoot0__n2__leaf__9",
+      "frame": 828,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.09977181616704911,
+        0.6707966385874897,
+        2.0213176030665636
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side2.shoot1__n2__leaf__9",
+      "frame": 828,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.0760443217586726,
+        0.7085233519319445,
+        2.060432219877839
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side0.shoot1__n0__leaf__9",
+      "frame": 828,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.06413547816919163,
+        0.7193437195383012,
+        2.088116481900215
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side1.shoot0__n4__leaf__9",
+      "frame": 828,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.058799527323571965,
+        0.6212692824192345,
+        1.82028254494071
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side2__n3__leaf__9",
+      "frame": 828,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.0981943667284213,
+        0.5577985430136323,
+        1.710581942461431
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n2__leaf__9",
+      "frame": 828,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.1319419388892129,
+        0.6385909509845078,
+        1.6549192368984222
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n6__leaf__9",
+      "frame": 828,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08332953439094126,
+        0.61720737721771,
+        1.7135515809059143
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5__n2__leaf__9",
+      "frame": 828,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.06862437294330448,
+        0.6991703703533858,
+        1.7861149972304702
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side0.shoot1__n2__leaf__9",
+      "frame": 855,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.02499366928532254,
+        0.49672884051688015,
+        1.402866211719811
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side1.shoot1__n4__leaf__9",
+      "frame": 855,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.055952816182980314,
+        0.4573953337967396,
+        1.1892212787643075
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side2__n0__leaf__9",
+      "frame": 855,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.0970107430475764,
+        0.6006687181070447,
+        1.6998678911477327
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side0.shoot1__n2__leaf__9",
+      "frame": 855,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07975260814419016,
+        0.5145748727954924,
+        1.5023051528260112
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side1.shoot1__n4__leaf__9",
+      "frame": 855,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08046456059673801,
+        0.5082921124994755,
+        1.0586358839645982
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side2__n0__leaf__9",
+      "frame": 855,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.12397281534504145,
+        0.6906658527441323,
+        1.7043385887518525
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.bridge.spur__n5__leaf__9",
+      "frame": 855,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08057388913584873,
+        0.6972555711399764,
+        1.969227334484458
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1.shoot0__n3__leaf__9",
+      "frame": 855,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.10049052070826292,
+        0.46569253026973456,
+        1.5916925622150302
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1__n6__leaf__9",
+      "frame": 855,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.059157220675842836,
+        0.6693817267660052,
+        1.8132415134459734
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side0.shoot0__n2__leaf__9",
+      "frame": 855,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07418046880047768,
+        0.6557282176800072,
+        1.8221153877675533
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side1.shoot0__n2__leaf__9",
+      "frame": 855,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.04844567592954263,
+        0.6838930130470544,
+        2.013772027567029
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side2.shoot1__n2__leaf__9",
+      "frame": 855,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.11214585538255051,
+        0.7070411229506135,
+        2.054378157481551
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side0.shoot1__n0__leaf__9",
+      "frame": 855,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.054397831263486296,
+        0.7169192540459335,
+        2.084114355966449
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side1.shoot0__n4__leaf__9",
+      "frame": 855,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.038308080547722057,
+        0.6181299686431885,
+        1.815988216549158
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side2__n3__leaf__9",
+      "frame": 855,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.09506416972726583,
+        0.5560074059758335,
+        1.7077194061130285
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n2__leaf__9",
+      "frame": 855,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.12933897960465401,
+        0.648406392429024,
+        1.6463870415464044
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n6__leaf__9",
+      "frame": 855,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.09541337931295857,
+        0.633536750683561,
+        1.7095028888434172
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5__n2__leaf__9",
+      "frame": 855,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.10868030949495733,
+        0.7067068945616484,
+        1.791680813767016
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side0.shoot1__n2__leaf__9",
+      "frame": 886,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.024132832550094463,
+        0.49462393508292735,
+        1.3982155360281467
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side1.shoot1__n4__leaf__9",
+      "frame": 886,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.06228948041098192,
+        0.4572683683363721,
+        1.184686436317861
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side2__n0__leaf__9",
+      "frame": 886,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.06044574183761142,
+        0.5869563319720328,
+        1.6894327709451318
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side0.shoot1__n2__leaf__9",
+      "frame": 886,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.0787197204772383,
+        0.5123622831888497,
+        1.4994023367762566
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side1.shoot1__n4__leaf__9",
+      "frame": 886,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07965373515617102,
+        0.5063056305516511,
+        1.054002670571208
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side2__n0__leaf__9",
+      "frame": 886,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.12274962500669062,
+        0.7016838935669512,
+        1.6974712489172816
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.bridge.spur__n5__leaf__9",
+      "frame": 886,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07203396671684459,
+        0.68944416125305,
+        1.9647579174488783
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1.shoot0__n3__leaf__9",
+      "frame": 886,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.14016694331075996,
+        0.4529691213974729,
+        1.5870884526520967
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1__n6__leaf__9",
+      "frame": 886,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.04806803190149367,
+        0.6518634909298271,
+        1.7935149371623993
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side0.shoot0__n2__leaf__9",
+      "frame": 886,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07692524377489462,
+        0.654423754895106,
+        1.8181154737249017
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side1.shoot0__n2__leaf__9",
+      "frame": 886,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08893544872989878,
+        0.667048676405102,
+        2.0052276086062193
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side2.shoot1__n2__leaf__9",
+      "frame": 886,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.09097473957808688,
+        0.7016971067059785,
+        2.048384863883257
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side0.shoot1__n0__leaf__9",
+      "frame": 886,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08814593456918374,
+        0.7198201201390475,
+        2.083578845486045
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side1.shoot0__n4__leaf__9",
+      "frame": 886,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.06160019984235987,
+        0.6177603208925575,
+        1.8131477991119027
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side2__n3__leaf__9",
+      "frame": 886,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.1013164728647098,
+        0.5549480556510389,
+        1.70087197329849
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n2__leaf__9",
+      "frame": 886,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.130428874399513,
+        0.6362324929796159,
+        1.642768969759345
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n6__leaf__9",
+      "frame": 886,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08539836562704295,
+        0.6203368538990617,
+        1.7062643310055137
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5__n2__leaf__9",
+      "frame": 886,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.06828740879427642,
+        0.6950384704396129,
+        1.777353696525097
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side0.shoot1__n2__leaf__9",
+      "frame": 900,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.024850485715433024,
+        0.49667723942548037,
+        1.3953933957964182
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side1.shoot1__n4__leaf__9",
+      "frame": 900,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.0426067053922452,
+        0.45507916365750134,
+        1.1823930544778705
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side2__n0__leaf__9",
+      "frame": 900,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.0575462581764441,
+        0.585560715990141,
+        1.6859492752701044
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side0.shoot1__n2__leaf__9",
+      "frame": 900,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07598988304380327,
+        0.5177367420401424,
+        1.496751792728901
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side1.shoot1__n4__leaf__9",
+      "frame": 900,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08121180144371465,
+        0.5047062586527318,
+        1.0519898496568203
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side2__n0__leaf__9",
+      "frame": 900,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.12225290993228555,
+        0.6727771542500705,
+        1.7011066665872931
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.bridge.spur__n5__leaf__9",
+      "frame": 900,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.05525875894818455,
+        0.6860746943857521,
+        1.9628072623163462
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1.shoot0__n3__leaf__9",
+      "frame": 900,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.12299083755351603,
+        0.45026250882074237,
+        1.5845129964873195
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1__n6__leaf__9",
+      "frame": 900,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.06994108844082803,
+        0.6436319090425968,
+        1.7804376548156142
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side0.shoot0__n2__leaf__9",
+      "frame": 900,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.033925800380529836,
+        0.6539799505844712,
+        1.8102792091667652
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side2.shoot1__n2__leaf__9",
+      "frame": 900,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.05066828816779889,
+        0.7033554429654032,
+        2.047511748969555
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side0.shoot1__n0__leaf__9",
+      "frame": 900,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.09247169509762898,
+        0.7181417022366077,
+        2.081785583868623
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side1.shoot0__n4__leaf__9",
+      "frame": 900,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.035077955544693395,
+        0.6157627503853291,
+        1.8078861758112907
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side2__n3__leaf__9",
+      "frame": 900,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.0826581017463468,
+        0.549626158317551,
+        1.700161723420024
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n2__leaf__9",
+      "frame": 900,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.13068389671389014,
+        0.6313285557553172,
+        1.639427850022912
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n6__leaf__9",
+      "frame": 900,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08517649257555604,
+        0.6180967902764678,
+        1.703753019683063
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5__n2__leaf__9",
+      "frame": 900,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.0726916259736754,
+        0.6901759188622236,
+        1.771052135154605
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side0.shoot1__n2__leaf__9",
+      "frame": 915,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.03239447687519714,
+        0.4990900633856654,
+        1.392246107570827
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side1.shoot1__n4__leaf__9",
+      "frame": 915,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.04976821946911514,
+        0.4518245696090162,
+        1.1761992936953902
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side2__n0__leaf__9",
+      "frame": 915,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.09688080899650231,
+        0.5958245019428432,
+        1.6871035331860185
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side0.shoot1__n2__leaf__9",
+      "frame": 915,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08214315312216058,
+        0.5156398692633957,
+        1.4964102301746607
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side2__n0__leaf__9",
+      "frame": 915,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.1210173504659906,
+        0.6972154951654375,
+        1.6913628205657005
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.bridge.spur__n5__leaf__9",
+      "frame": 915,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08472290937788785,
+        0.6940682942513376,
+        1.9509297562763095
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1.shoot0__n3__leaf__9",
+      "frame": 915,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.09470502118347213,
+        0.46671307063661516,
+        1.5819068066775799
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side0.shoot0__n2__leaf__9",
+      "frame": 915,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.10842962365131825,
+        0.6679773505311459,
+        1.8148724921047688
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side2.shoot1__n2__leaf__9",
+      "frame": 915,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.16920741472858936,
+        0.7115197367966175,
+        1.9060018239542842
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side0.shoot1__n0__leaf__9",
+      "frame": 915,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.09932690591085702,
+        0.7162211113609374,
+        2.0805078092962503
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side1.shoot0__n4__leaf__9",
+      "frame": 915,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.061943217588122934,
+        0.6160959310363978,
+        1.8061394803225994
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side2__n3__leaf__9",
+      "frame": 915,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08755311864661053,
+        0.5484374123625457,
+        1.6939766937866807
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n6__leaf__9",
+      "frame": 915,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.09036570554599166,
+        0.6317173829302192,
+        1.698903157375753
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5__n2__leaf__9",
+      "frame": 915,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.10557938367128372,
+        0.6978542369324714,
+        1.7750487895682454
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side0.shoot1__n2__leaf__9",
+      "frame": 927,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08816659828880802,
+        0.5147164629306644,
+        1.4946317533031106
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side2__n0__leaf__9",
+      "frame": 927,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.12008847261313349,
+        0.6993899878580123,
+        1.6871136613190174
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1.shoot0__n3__leaf__9",
+      "frame": 927,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.12491815141402185,
+        0.45394289190880954,
+        1.5784346032887697
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side0.shoot0__n2__leaf__9",
+      "frame": 927,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08037843508645892,
+        0.6530315731652081,
+        1.809011329896748
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side0.shoot1__n0__leaf__9",
+      "frame": 927,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.09767022856976837,
+        0.7260039856191725,
+        2.0830431021749973
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side1.shoot0__n4__leaf__9",
+      "frame": 927,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.06220054638106376,
+        0.6246652628760785,
+        1.8040550639852881
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n6__leaf__9",
+      "frame": 927,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08850024460116401,
+        0.6238662172108889,
+        1.6965887043625116
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side0.shoot1__n2__leaf__9",
+      "frame": 945,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.0757845991756767,
+        0.5140132852829993,
+        1.48810597602278
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side2__n0__leaf__9",
+      "frame": 945,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.11857871140819043,
+        0.6790070328861475,
+        1.6841929173097014
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side0.shoot0__n2__leaf__9",
+      "frame": 945,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.06333674537017941,
+        0.6498144357465208,
+        1.7917384393513203
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side0.shoot1__n0__leaf__9",
+      "frame": 945,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.062178209191188216,
+        0.698845338774845,
+        2.0387093536555767
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side0.shoot1__n2__leaf__9",
+      "frame": 1020,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08700455509824678,
+        0.27053902158513665,
+        0.43190826545469463
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side2__n0__leaf__9",
+      "frame": 1020,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08300127956317738,
+        0.32474710315000266,
+        0.8101938292384148
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.bridge.spur__n5__leaf__9",
+      "frame": 1020,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.13575296907220036,
+        0.3837168915197253,
+        0.7418179302476346
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1__n6__leaf__9",
+      "frame": 1020,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.1230105699505657,
+        0.3747050213860348,
+        0.7869465043768287
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side1.shoot0__n4__leaf__9",
+      "frame": 1020,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08467716543236747,
+        0.32918984652496874,
+        0.6343930144794285
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n2__leaf__9",
+      "frame": 1020,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.10574539919616655,
+        0.33949057979043573,
+        0.5683591589331627
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n6__leaf__9",
+      "frame": 1020,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.13067324471194297,
+        0.35171878698747605,
+        0.5283683422021568
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side0.shoot1__n2__leaf__9",
+      "frame": 1055,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.05764252637163736,
+        0.3286516439402476,
+        0.9693946922197938
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side1.shoot1__n4__leaf__9",
+      "frame": 1055,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.052564260840881616,
+        0.3035537956748158,
+        0.7900487980805337
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side2__n0__leaf__9",
+      "frame": 1055,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07684113370487466,
+        0.41574417264200747,
+        1.267059938982129
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side0.shoot1__n2__leaf__9",
+      "frame": 1055,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.0455987174063921,
+        0.32073372858576477,
+        1.0012933053076267
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side1.shoot1__n4__leaf__9",
+      "frame": 1055,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.06579543696716428,
+        0.3415804385440424,
+        0.6789436447434127
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side2__n0__leaf__9",
+      "frame": 1055,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07967898272909224,
+        0.4530696023721248,
+        0.997331109829247
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.bridge.spur__n5__leaf__9",
+      "frame": 1055,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.01712741141091101,
+        0.473369233077392,
+        1.334051019512117
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1.shoot0__n3__leaf__9",
+      "frame": 1055,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.047970330342650414,
+        0.2824608818627894,
+        0.7500871433876455
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1__n6__leaf__9",
+      "frame": 1055,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.04935751712764613,
+        0.478078582091257,
+        1.3386800419539213
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side0.shoot0__n2__leaf__9",
+      "frame": 1055,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.09037449490278959,
+        0.4021646600449458,
+        0.9927691426128149
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side1.shoot0__n2__leaf__9",
+      "frame": 1055,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.05472437624121085,
+        0.44125813292339444,
+        1.2967577204108238
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side2.shoot1__n2__leaf__9",
+      "frame": 1055,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.06000388748361729,
+        0.4252804792486131,
+        1.2526459759101272
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side0.shoot1__n0__leaf__9",
+      "frame": 1055,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08110559429042041,
+        0.42332737939432263,
+        1.2647827388718724
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side1.shoot0__n4__leaf__9",
+      "frame": 1055,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.032619922421872616,
+        0.4075391771038994,
+        1.255979761481285
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side2__n3__leaf__9",
+      "frame": 1055,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.05619122748612426,
+        0.3464651817921549,
+        1.1039625387638807
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n2__leaf__9",
+      "frame": 1055,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07474936137441546,
+        0.43703700066544116,
+        1.1554408119991422
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n6__leaf__9",
+      "frame": 1055,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.054310708947014064,
+        0.39161879976745695,
+        1.1172827798873186
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5__n2__leaf__9",
+      "frame": 1055,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.0998227478703484,
+        0.4411683476064354,
+        1.2099668383598328
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side0.shoot1__n2__leaf__9",
+      "frame": 1084,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.05250045796856284,
+        0.5019473901484162,
+        1.3599523808807135
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side1.shoot1__n4__leaf__9",
+      "frame": 1084,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.05977380715194158,
+        0.4578063526423648,
+        1.1170729994773865
+      ]
+    },
+    {
+      "o": "A \u00b7 arm0.side2__n0__leaf__9",
+      "frame": 1084,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.05976957254461013,
+        0.5732718855142593,
+        1.6207501757889986
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side0.shoot1__n2__leaf__9",
+      "frame": 1084,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.05765696914750151,
+        0.45514704834204167,
+        1.33143225684762
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side1.shoot1__n4__leaf__9",
+      "frame": 1084,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.08205833728425205,
+        0.494797044666484,
+        1.0329249780625105
+      ]
+    },
+    {
+      "o": "A \u00b7 arm1.side2__n0__leaf__9",
+      "frame": 1084,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.04638375685317442,
+        0.5984050803817809,
+        1.3551778392866254
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.bridge.spur__n5__leaf__9",
+      "frame": 1084,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07184243440860882,
+        0.6441540317609906,
+        1.8229284323751926
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1.shoot0__n3__leaf__9",
+      "frame": 1084,
+      "stalk": 375,
+      "blade_vertices": [
+        600,
+        2025
+      ],
+      "faces": [
+        777,
+        2037
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.06319747626548633,
+        0.41117891669273376,
+        1.4131105272099376
+      ]
+    },
+    {
+      "o": "A \u00b7 arm2.side1__n6__leaf__9",
+      "frame": 1084,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.03631037907325663,
+        0.6573909195140004,
+        1.7829517601057887
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side0.shoot0__n2__leaf__9",
+      "frame": 1084,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.0856549886520952,
+        0.5831983871757984,
+        1.5970810782164335
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side1.shoot0__n2__leaf__9",
+      "frame": 1084,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.03322463089716621,
+        0.681521138176322,
+        1.9982613157480955
+      ]
+    },
+    {
+      "o": "A \u00b7 arm3.side2.shoot1__n2__leaf__9",
+      "frame": 1084,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.17571778153069317,
+        0.6784142460674047,
+        1.9432797562330961
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side0.shoot1__n0__leaf__9",
+      "frame": 1084,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.07691484643146396,
+        0.6366670422721654,
+        1.860357355326414
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side1.shoot0__n4__leaf__9",
+      "frame": 1084,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.059121746744494885,
+        0.5695861764252186,
+        1.6598536167293787
+      ]
+    },
+    {
+      "o": "A \u00b7 arm4.side2__n3__leaf__9",
+      "frame": 1084,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.12165609223302454,
+        0.520506378961727,
+        1.579762320034206
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n2__leaf__9",
+      "frame": 1084,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.12448703637346625,
+        0.6229460996109992,
+        1.5770446043461561
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5.side1__n6__leaf__9",
+      "frame": 1084,
+      "stalk": 422,
+      "blade_vertices": [
+        680,
+        2295
+      ],
+      "faces": [
+        878,
+        2306
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.05690407851943746,
+        0.5509564070962369,
+        1.4957512030377984
+      ]
+    },
+    {
+      "o": "A \u00b7 arm5__n2__leaf__9",
+      "frame": 1084,
+      "stalk": 469,
+      "blade_vertices": [
+        760,
+        2565
+      ],
+      "faces": [
+        979,
+        2575
+      ],
+      "largest_stalk_change_mm": 0.0,
+      "largest_pinned_change_mm": 0.0,
+      "edge_motion_mm": [
+        0.1265640021301806,
+        0.6952672556508332,
+        1.7542990390211344
+      ]
+    }
+  ],
+  "scope": "Temporarily enables the published render modifier in viewport for numeric readback. Local closest vertex checks on original stalk and held lamina stations, only where a leaf is visible. Edge motion is to the nearest subdivision vertex, not a collision distance. Base and animation identity are tested separately."
+}

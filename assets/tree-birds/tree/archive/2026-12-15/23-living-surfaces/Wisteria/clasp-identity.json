@@ -1,0 +1,35 @@
+{
+  "master_sha256": "c31d468afcd42dbfe55fc70ba56ba14fbe9a19e8fab102890eb8c56e60a2299a",
+  "counts": {
+    "garden objects": 8749,
+    "structure curves": 8710,
+    "structure keys": 60307,
+    "structure basis vertices": 174668,
+    "structure": 884,
+    "structure shapes": 3874,
+    "leaves curves": 14000,
+    "leaves keys": 275095,
+    "leaves basis vertices": 909052,
+    "leaves shapes": 2566,
+    "leaves": 815,
+    "flowers curves": 78193,
+    "flowers keys": 912610,
+    "flowers basis vertices": 1052049,
+    "flowers shapes": 14918,
+    "flowers": 6937,
+    "nodes curves": 505,
+    "nodes keys": 34996,
+    "nodes": 101,
+    "archive": 3103,
+    "archive basis vertices": 324080
+  },
+  "hashes": {
+    "identities": "d3a1363230ce92fb387c432d78ca8ff57fee01b896858c60496f998df6ce34cb",
+    "structure": "a86d0ec2a7511211f782e4b4d9c9fb233e76e55623944ecd2ff61eee8757a96e",
+    "leaves": "07b0df642be35d49a67b778b948308a140ffd23f80c359f26d98b913ef5e4160",
+    "flowers": "70f3725d1d1d46f43b1088369ba3c447856676714b13676ebaf450fbebbd8f08",
+    "nodes": "390be9ecd5c2b6017e7d7a7eda7fab58cb41919558640ba658ff2ca96d57b608",
+    "archive": "a88f33038302991e58d027767e4e54b5952ce4d5a9f5a2b28218a0c6bc640a95"
+  },
+  "scope": "Names and parent identities; active meshes except 101 previously changed bud surfaces, stored shape coordinates and mesh loop vertex indices, transform curves on mesh objects and morph curves (control points, handles and interpolation). For the 101 nodes, donor names and location and visibility curves only. Also checks names, mesh vertices, shape curves and loop indices in the hidden original 3,103-object collection. The original pod cages remain; new seed objects and template fields are measured separately. Not a universal byte comparison of all datablocks, properties, constraints, colours, shading or optical output."
+}

@@ -1,0 +1,1723 @@
+{
+  "master_sha256": "c31d468afcd42dbfe55fc70ba56ba14fbe9a19e8fab102890eb8c56e60a2299a",
+  "prior_sha256": "bd7b08f4c2648afdd4a71cb6226a8d8e893d3162859243cbcb4b5511216d4c09",
+  "same_curve_and_geometry_signatures": {
+    "identities": "d3a1363230ce92fb387c432d78ca8ff57fee01b896858c60496f998df6ce34cb",
+    "structure": "a86d0ec2a7511211f782e4b4d9c9fb233e76e55623944ecd2ff61eee8757a96e",
+    "leaves": "07b0df642be35d49a67b778b948308a140ffd23f80c359f26d98b913ef5e4160",
+    "flowers": "70f3725d1d1d46f43b1088369ba3c447856676714b13676ebaf450fbebbd8f08",
+    "nodes": "390be9ecd5c2b6017e7d7a7eda7fab58cb41919558640ba658ff2ca96d57b608",
+    "archive": "a88f33038302991e58d027767e4e54b5952ce4d5a9f5a2b28218a0c6bc640a95"
+  },
+  "sampled_landmarks": 155,
+  "gauges": 527,
+  "phone_reference_new_overlays": [],
+  "records": [
+    {
+      "frame": 1,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 2,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 4,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 5,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 6,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 7,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 8,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 9,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 12,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 15,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 16,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 17,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 19,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 21,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 26,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 27,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 31,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 34,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 38,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 42,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 44,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 50,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 53,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 63,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 65,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 69,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 72,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 77,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 88,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 93,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 99,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 104,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 107,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 110,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 116,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 117,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 119,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 121,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 123,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 125,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 127,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 130,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 132,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 135,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 137,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 140,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 142,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 146,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 149,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 150,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 151,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 152,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 155,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 162,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 163,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 170,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 177,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 178,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 185,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 186,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 190,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 192,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 195,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 201,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 211,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 221,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 225,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 230,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 233,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 239,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 243,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 245,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 252,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 257,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 262,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 265,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 269,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 273,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 275,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 280,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 284,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 286,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 291,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 295,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 301,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 309,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 316,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 318,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 327,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 334,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 341,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 350,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 352,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 356,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 360,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 370,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 372,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 379,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 384,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 392,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 397,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 399,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 410,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 425,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 433,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 440,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 456,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 471,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 489,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 504,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 518,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 524,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 525,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 526,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 527,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 528,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 539,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 560,
+      "prior_overlays": 49,
+      "current_overlays": 49,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 575,
+      "prior_overlays": 41,
+      "current_overlays": 41,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 590,
+      "prior_overlays": 51,
+      "current_overlays": 51,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 599,
+      "prior_overlays": 51,
+      "current_overlays": 51,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 624,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 644,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 661,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 676,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 685,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 691,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 704,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 715,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 726,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 735,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 744,
+      "prior_overlays": 3,
+      "current_overlays": 3,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 747,
+      "prior_overlays": 9,
+      "current_overlays": 9,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 752,
+      "prior_overlays": 27,
+      "current_overlays": 27,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 758,
+      "prior_overlays": 65,
+      "current_overlays": 65,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 765,
+      "prior_overlays": 89,
+      "current_overlays": 89,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 774,
+      "prior_overlays": 87,
+      "current_overlays": 87,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 786,
+      "prior_overlays": 12,
+      "current_overlays": 12,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 801,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 832,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 886,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 904,
+      "prior_overlays": 61,
+      "current_overlays": 61,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 911,
+      "prior_overlays": 54,
+      "current_overlays": 54,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 920,
+      "prior_overlays": 44,
+      "current_overlays": 44,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 927,
+      "prior_overlays": 57,
+      "current_overlays": 57,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 934,
+      "prior_overlays": 47,
+      "current_overlays": 47,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 942,
+      "prior_overlays": 65,
+      "current_overlays": 65,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 950,
+      "prior_overlays": 38,
+      "current_overlays": 38,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 961,
+      "prior_overlays": 32,
+      "current_overlays": 32,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 978,
+      "prior_overlays": 23,
+      "current_overlays": 23,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 1003,
+      "prior_overlays": 11,
+      "current_overlays": 11,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 1018,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 1045,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 1084,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 1092,
+      "prior_overlays": 0,
+      "current_overlays": 0,
+      "inset_changes_px": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "scope": "Inherited control meshes and curves; render-only blade rounding and the own local valve motion are checked separately. The UI is an offline Blender mockup, not a native app."
+}

@@ -1,0 +1,250 @@
+{
+  "master_sha256": "c31d468afcd42dbfe55fc70ba56ba14fbe9a19e8fab102890eb8c56e60a2299a",
+  "stills": {
+    "Clasp-Cutting": {
+      "sha256": "3ed62af528ffd1728582df43d645e35de23252be082b19aa4ad5bf992fb87f56",
+      "date": 4,
+      "camera": "34 \u00b7 Paired pinnae | F4",
+      "samples": 6,
+      "size": [
+        913,
+        685
+      ]
+    },
+    "Clasp-Slender": {
+      "sha256": "8a5b5f8800fe73ebf889ad9291716df9b8655c81948d28f37d43192f351407a0",
+      "date": 93,
+      "camera": "43 \u00b7 The bole thickens",
+      "samples": 6,
+      "size": [
+        627,
+        835
+      ]
+    },
+    "Clasp-Hardening": {
+      "sha256": "6736814ee629ae8a1377c0978d24c1bd274880b1eee6f2774f87462a983fb01d",
+      "date": 620,
+      "camera": "72 \u00b7 Winter on the lower cane",
+      "samples": 7,
+      "size": [
+        828,
+        745
+      ]
+    },
+    "Clasp-Flowers": {
+      "sha256": "335b1da5d57a8be2d7ff3f379a6c2dff81f9bbcd53836463b16f28e811a40f82",
+      "date": 706,
+      "camera": "64 \u00b7 From a closed bud",
+      "samples": 6,
+      "size": [
+        766,
+        684
+      ]
+    },
+    "Clasp-Again": {
+      "sha256": "18e5cb9455594b362d71eb73911c97628296f0608ea99177914adf3cd34fb92a",
+      "date": 1050,
+      "camera": "75 \u00b7 A returning leaflet",
+      "samples": 7,
+      "size": [
+        1010,
+        849
+      ]
+    },
+    "Clasp-First-Seam": {
+      "sha256": "6eb352c9be7f6e4e641aded6b2f9a7a32726b0c81a8e27dad5222850b210a860",
+      "date": 946,
+      "camera": "77 \u00b7 Through the seam",
+      "samples": 7,
+      "size": [
+        843,
+        728
+      ]
+    },
+    "Clasp-On-Valve": {
+      "sha256": "aee3dcc98c6aaf9d3fe1a1754bba3dd8fbe24875a8923840a760648ecbb46549",
+      "date": 947,
+      "camera": "77 \u00b7 Through the seam",
+      "samples": 7,
+      "size": [
+        843,
+        728
+      ]
+    },
+    "Clasp-Cast": {
+      "sha256": "c3d4a095ff0cc328dc14ffdfb7b28dd6cee5dcb0f159c5c968def8f27c39a87d",
+      "date": 951,
+      "camera": "76 \u00b7 From flower to fruit",
+      "samples": 7,
+      "size": [
+        843,
+        728
+      ]
+    },
+    "Clasp-Flight": {
+      "sha256": "9d9da7badaa33e0650fe032953a2a79dc31c8d5319ca0ecc406a11d50884db03",
+      "date": 956,
+      "camera": "78 \u00b7 One seed",
+      "samples": 7,
+      "size": [
+        843,
+        728
+      ]
+    },
+    "Clasp-Rest": {
+      "sha256": "cfe306a890c46f540ddcb90a13c47bee5ef791193cf5fd3f7226f859cef1f3a8",
+      "date": 978,
+      "camera": "79 \u00b7 The testa",
+      "samples": 7,
+      "size": [
+        843,
+        728
+      ]
+    },
+    "Clasp-Profile": {
+      "sha256": "4b02c19fa8b9dae103883c07bfeba58295fd05ad0fba4b8593cc3f0cfc6e9e27",
+      "date": 726,
+      "camera": "21 \u00b7 Wisteria | Anuxeve profile",
+      "samples": 7,
+      "size": [
+        661,
+        1305
+      ]
+    },
+    "Clasp-Autumn-Profile": {
+      "sha256": "aa5387f1dea80b3ee514bee6198589aa7251aa3f3931b0297377e38635e8913b",
+      "date": 886,
+      "camera": "21 \u00b7 Wisteria | Anuxeve profile",
+      "samples": 6,
+      "size": [
+        661,
+        1305
+      ]
+    },
+    "Clasp-Winter-Profile": {
+      "sha256": "0652fc4af7dd8e9dc51ac853c74a8ed212550f2105d0d45aafaf520276401aea",
+      "date": 978,
+      "camera": "21 \u00b7 Wisteria | Anuxeve profile",
+      "samples": 6,
+      "size": [
+        661,
+        1305
+      ]
+    },
+    "Clasp-Whole-Cutting": {
+      "sha256": "2374b3708a80a735aea40720b875c5aa59b393bb0e00cc956916ea8695a00bcb",
+      "date": 4,
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "samples": 5,
+      "size": [
+        499,
+        887
+      ]
+    },
+    "Clasp-Whole-Cane": {
+      "sha256": "085b6d70f6e97ce230b582487f13f0d6ac467b12fd572dded34f83b33bda271c",
+      "date": 93,
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "samples": 5,
+      "size": [
+        499,
+        887
+      ]
+    },
+    "Clasp-Whole-Trained": {
+      "sha256": "f36ac5da5fe375ae5697307aeed05d94ab176512b1221dc80af38746be8deb25",
+      "date": 392,
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "samples": 5,
+      "size": [
+        499,
+        887
+      ]
+    },
+    "Clasp-Whole-Summer": {
+      "sha256": "f94e5b416c8d15aceb6b311c840b2bc91119ec4e3a26d4af36e5500b4af350c5",
+      "date": 832,
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "samples": 5,
+      "size": [
+        499,
+        887
+      ]
+    },
+    "Clasp-Whole-Autumn": {
+      "sha256": "1aa6218a2a5758258034eaba4e4170c15685289cbcddfb1e7007a99ad4c24a78",
+      "date": 886,
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "samples": 5,
+      "size": [
+        499,
+        887
+      ]
+    },
+    "Clasp-Whole-Winter": {
+      "sha256": "df8506295d82247c5fa7efbc84da46f2b4bd20e6fb6be930a2f3906fb2a3f447",
+      "date": 978,
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "samples": 5,
+      "size": [
+        499,
+        887
+      ]
+    },
+    "Clasp-Blade": {
+      "sha256": "3f34b9c6ed99f8c85207de14862570baec8486b2b5d85306d22a8ca485725b7a",
+      "date": 820,
+      "camera": "81 \u00b7 One leaf loses its green",
+      "samples": 7,
+      "size": [
+        800,
+        704
+      ]
+    },
+    "Clasp-Margin": {
+      "sha256": "836d1473d39b186007b2ca2d5fcd3800da879330930dc1033a4666c75cf4f5bb",
+      "date": 902,
+      "camera": "81 \u00b7 One leaf loses its green",
+      "samples": 7,
+      "size": [
+        800,
+        704
+      ]
+    },
+    "Grain-On-Valve-Control": {
+      "sha256": "7d08e3d5fe531ed5327f16ae59cb612b3b45ed0915d97a486530ee8cffea4b50",
+      "date": 947,
+      "camera": "77 \u00b7 Through the seam",
+      "samples": 7,
+      "size": [
+        843,
+        728
+      ]
+    },
+    "Grain-Margin-Control": {
+      "sha256": "ec1f039c2fe42d6032612027db2be96d0115881123947714aa847741ab995df6",
+      "date": 902,
+      "camera": "81 \u00b7 One leaf loses its green",
+      "samples": 7,
+      "size": [
+        800,
+        704
+      ]
+    }
+  },
+  "paired_controls": [
+    {
+      "before": "Grain-On-Valve-Control",
+      "after": "Clasp-On-Valve",
+      "mean_abs_rgb_8bit_difference": 2.8002967771651046,
+      "pixels_differing_8plus": 18298
+    },
+    {
+      "before": "Grain-Margin-Control",
+      "after": "Clasp-Margin",
+      "mean_abs_rgb_8bit_difference": 0.5610973011363637,
+      "pixels_differing_8plus": 19035
+    }
+  ],
+  "scope": "Native PNGs. Controls use the unchanged original scene and optics, or only the appended local new lens in the leaf study. Same lens, date, image dimensions, Cycles samples. Differences can include normal rendering variance."
+}
