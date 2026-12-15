@@ -1,0 +1,187 @@
+{
+  "matched_macro": {
+    "Winter-Bud": {
+      "pixels_changed_over_4_255": 3678,
+      "mean_MAE_255": 0.23355989158153534,
+      "seat_roi_xyxy": [
+        225,
+        332,
+        395,
+        502
+      ],
+      "seat_roi_changed_over_4_255": 1958,
+      "seat_roi_mean_MAE_255": 1.370484471321106
+    },
+    "Bearing-Cup": {
+      "pixels_changed_over_4_255": 1981,
+      "mean_MAE_255": 0.12033570557832718,
+      "seat_roi_xyxy": [
+        220,
+        371,
+        390,
+        541
+      ],
+      "seat_roi_changed_over_4_255": 1178,
+      "seat_roi_mean_MAE_255": 0.6489850282669067
+    },
+    "Spent-Cup": {
+      "pixels_changed_over_4_255": 2016,
+      "mean_MAE_255": 0.11628662049770355,
+      "seat_roi_xyxy": [
+        262,
+        414,
+        445,
+        598
+      ],
+      "seat_roi_changed_over_4_255": 1392,
+      "seat_roi_mean_MAE_255": 0.8117228746414185
+    }
+  },
+  "credited_early_plate_checks": {
+    "Pioneer": "The independently rendered young model is active; all amended survey stock is hidden from the renderer.",
+    "Year2": "No selected twig received thickness at this sample.",
+    "Early-Flower": "No selected twig received thickness at this sample.",
+    "Phone-Begin": "The independently rendered young model is active; all amended survey stock is hidden from the renderer.",
+    "Phone-Form": "No selected twig received thickness at this sample."
+  },
+  "portrait_edges": {
+    "Phone-Begin": {
+      "left_px": 366,
+      "right_px": 176,
+      "top_px": 943,
+      "alpha_threshold": 16,
+      "source": "Exact unaffected prior plate"
+    },
+    "Phone-Bloom": {
+      "left_px": 19,
+      "right_px": 7,
+      "top_px": 300,
+      "alpha_threshold": 16,
+      "source": "New"
+    },
+    "Phone-Form": {
+      "left_px": 278,
+      "right_px": 74,
+      "top_px": 158,
+      "alpha_threshold": 16,
+      "source": "Exact unaffected prior plate"
+    },
+    "Phone-Winter": {
+      "left_px": 25,
+      "right_px": 16,
+      "top_px": 308,
+      "alpha_threshold": 16,
+      "source": "New"
+    }
+  },
+  "video": {
+    "video_SHA256": "4c1e37c6194ee42bdf4fcc22745c913563ebed566306060cfefc76d6a3d20b8e",
+    "width": 540,
+    "height": 624,
+    "frames": 261,
+    "seconds": 21.75,
+    "unique_native_images": 12,
+    "newly_rendered": 9,
+    "reused_exact_unchanged": 3,
+    "shots": [
+      {
+        "image": "Pioneer",
+        "caption": "The first shoot emerges",
+        "hold": 24,
+        "source": "Ivory Rims",
+        "source_SHA256": "118ca0f32a567e84bc14672a2c34744f71b558365f459d6d9088fbd1c6c5cba5",
+        "max_MAE": 1.4999394416809082
+      },
+      {
+        "image": "Year2",
+        "caption": "The same young tree",
+        "hold": 18,
+        "source": "Ivory Rims",
+        "source_SHA256": "c89fe51ac9313a45d907687c99eef83859bd04621f03277003252691b0e5f208",
+        "max_MAE": 1.898342490196228
+      },
+      {
+        "image": "Early-Flower",
+        "caption": "A small tree begins to bloom",
+        "hold": 20,
+        "source": "Ivory Rims",
+        "source_SHA256": "2f4234698c839ea90038daff4fa10bc324a5772aa1f67b8a317b7a627cb4f888",
+        "max_MAE": 1.6162254810333252
+      },
+      {
+        "image": "Winter-Bud",
+        "caption": "The old branch carries a winter bud",
+        "hold": 22,
+        "source": "Bearing Wood",
+        "source_SHA256": "a8ce22f9e713d922701ea36071866af5dc1485bd0f4767060c41f26be69f600f",
+        "max_MAE": 1.4001359939575195
+      },
+      {
+        "image": "Opening-Cup",
+        "caption": "The same tip opens",
+        "hold": 19,
+        "source": "Bearing Wood",
+        "source_SHA256": "90bd4dcfdc64a0a15702551874c721e0c615690decd3b9b9d2ba6d798bd7ea7f",
+        "max_MAE": 1.516334056854248
+      },
+      {
+        "image": "Bearing-Cup",
+        "caption": "Flower on living wood",
+        "hold": 27,
+        "source": "Bearing Wood",
+        "source_SHA256": "fa77a7e7ba7f9777a970aec89e82f7952a67e18ae75b8a0b542272e04783c2dc",
+        "max_MAE": 1.6476908922195435
+      },
+      {
+        "image": "Bloom",
+        "caption": "A mature flowering crown",
+        "hold": 25,
+        "source": "Bearing Wood",
+        "source_SHA256": "13c2b14bf3c9198a316924c88d33f3cdd41058d2349f2610037f1ae97f38308d",
+        "max_MAE": 1.9143747091293335
+      },
+      {
+        "image": "Spent-Cup",
+        "caption": "Later, the same cup sheds",
+        "hold": 20,
+        "source": "Bearing Wood",
+        "source_SHA256": "a294ff185da13096b5cfd35d771f467229776a77ffeac9aa05fe640d941eda2c",
+        "max_MAE": 1.6236145496368408
+      },
+      {
+        "image": "Flower-Fruit",
+        "caption": "The same shoot after bloom",
+        "hold": 19,
+        "source": "Bearing Wood",
+        "source_SHA256": "588c4b1f0c6f02ffcf7814d3a2280fe9418b85d5fcc3781cb1be86efb22a1543",
+        "max_MAE": 1.5104492902755737
+      },
+      {
+        "image": "Summer",
+        "caption": "Full leaves",
+        "hold": 20,
+        "source": "Bearing Wood",
+        "source_SHA256": "277963ffa6425dcc6cd3074459327c35ac20b346c36e09396e52bb1c5db6ad4d",
+        "max_MAE": 1.998952865600586
+      },
+      {
+        "image": "Autumn",
+        "caption": "Ochre foliage and leaf fall",
+        "hold": 19,
+        "source": "Bearing Wood",
+        "source_SHA256": "ae29ceda9210fd84f2a888ddaf46023883c197726e1bbf9888c45ae155dacacd",
+        "max_MAE": 2.625765800476074
+      },
+      {
+        "image": "Winter",
+        "caption": "Rest and the next spring\u2019s buds",
+        "hold": 28,
+        "source": "Bearing Wood",
+        "source_SHA256": "cb8c9a0240aa4af17d5335cbaf21a8ff5ad6c43449f6f88707bfab999726233e",
+        "max_MAE": 1.4259088039398193
+      }
+    ]
+  },
+  "saved_SHA256": "6551ffd62ea81d69d672016b1f989e5f124e9d9e10d03d967360b48f4f0fdfb5",
+  "mode": "Selected held native views plus clearly credited unchanged underage Ivory Rims views; no live app or physical simulation."
+}

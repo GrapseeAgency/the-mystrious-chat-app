@@ -1,0 +1,74 @@
+[
+  {
+    "image": "Pioneer",
+    "caption": "The first shoot emerges",
+    "hold": 24,
+    "source": "Ivory Rims"
+  },
+  {
+    "image": "Year2",
+    "caption": "The same young tree",
+    "hold": 18,
+    "source": "Ivory Rims"
+  },
+  {
+    "image": "Early-Flower",
+    "caption": "A small tree begins to bloom",
+    "hold": 20,
+    "source": "Ivory Rims"
+  },
+  {
+    "image": "Winter-Bud",
+    "caption": "The old branch carries a winter bud",
+    "hold": 22,
+    "source": "Bearing Wood"
+  },
+  {
+    "image": "Opening-Cup",
+    "caption": "The same tip opens",
+    "hold": 19,
+    "source": "Bearing Wood"
+  },
+  {
+    "image": "Bearing-Cup",
+    "caption": "Flower on living wood",
+    "hold": 27,
+    "source": "Bearing Wood"
+  },
+  {
+    "image": "Bloom",
+    "caption": "A mature flowering crown",
+    "hold": 25,
+    "source": "Bearing Wood"
+  },
+  {
+    "image": "Spent-Cup",
+    "caption": "Later, the same cup sheds",
+    "hold": 20,
+    "source": "Bearing Wood"
+  },
+  {
+    "image": "Flower-Fruit",
+    "caption": "The same shoot after bloom",
+    "hold": 19,
+    "source": "Bearing Wood"
+  },
+  {
+    "image": "Summer",
+    "caption": "Full leaves",
+    "hold": 20,
+    "source": "Bearing Wood"
+  },
+  {
+    "image": "Autumn",
+    "caption": "Ochre foliage and leaf fall",
+    "hold": 19,
+    "source": "Bearing Wood"
+  },
+  {
+    "image": "Winter",
+    "caption": "Rest and the next spring’s buds",
+    "hold": 28,
+    "source": "Bearing Wood"
+  }
+]

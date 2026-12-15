@@ -1,0 +1,111 @@
+{
+  "input_master_SHA256": "6bee3f551cb7571cb361d754d0aafa58e9bc808371ec8717d41220f5dbe077fe",
+  "scene": "01 • Magnolia | Orchard",
+  "source_cage": "Native mature Year 25 raw rings",
+  "chain": [
+    {
+      "axis": "trunk-1-late1-3-2",
+      "order": 4,
+      "vertices": 54,
+      "raw_ring_mean_radii_mm": [
+        1.2435,
+        1.2435,
+        1.2435,
+        1.2435,
+        1.2435,
+        1.2436,
+        1.2435,
+        1.2435,
+        1.2435
+      ],
+      "parent": "trunk-1-late1-3",
+      "parent_axis_segment": 7,
+      "fraction": 0.5085315108299255,
+      "first_ring_center_distance_to_parent_axis_mm": 0.0002384185791015625,
+      "interpolated_parent_mean_radius_mm": 1.417930383101576
+    },
+    {
+      "axis": "trunk-1-late1-3",
+      "order": 3,
+      "vertices": 72,
+      "raw_ring_mean_radii_mm": [
+        4.4161,
+        3.7066,
+        3.3682,
+        3.164,
+        2.6814,
+        2.2843,
+        1.8448,
+        1.3303,
+        1.5026
+      ],
+      "parent": "trunk-1-late1",
+      "parent_axis_segment": 7,
+      "fraction": 0.5907569527626038,
+      "first_ring_center_distance_to_parent_axis_mm": 1.3625872088596225,
+      "interpolated_parent_mean_radius_mm": 5.045352650502821
+    },
+    {
+      "axis": "trunk-1-late1",
+      "order": 2,
+      "vertices": 99,
+      "raw_ring_mean_radii_mm": [
+        31.8626,
+        27.1084,
+        25.3408,
+        23.3148,
+        18.5156,
+        14.4868,
+        10.9746,
+        7.4206,
+        3.3999
+      ],
+      "parent": "trunk-1",
+      "parent_axis_segment": 6,
+      "fraction": 0.34867164492607117,
+      "first_ring_center_distance_to_parent_axis_mm": 6.49514002725482,
+      "interpolated_parent_mean_radius_mm": 39.08153576770124
+    },
+    {
+      "axis": "trunk-1",
+      "order": 1,
+      "vertices": 144,
+      "raw_ring_mean_radii_mm": [
+        144.9738,
+        113.7452,
+        100.1214,
+        100.9733,
+        86.5457,
+        63.8577,
+        43.4188,
+        30.9794,
+        10.3594
+      ],
+      "parent": "trunk",
+      "parent_axis_segment": 6,
+      "fraction": 0.7895270586013794,
+      "first_ring_center_distance_to_parent_axis_mm": 4.5722611248493195,
+      "interpolated_parent_mean_radius_mm": 200.59492531154888
+    },
+    {
+      "axis": "trunk",
+      "order": 0,
+      "vertices": 336,
+      "raw_ring_mean_radii_mm": [
+        387.3416,
+        338.2175,
+        314.9303,
+        289.1627,
+        250.4204,
+        234.6472,
+        214.4458,
+        196.9025,
+        142.4768,
+        98.5039,
+        58.4812,
+        24.8516
+      ]
+    }
+  ],
+  "scope": "Same inherited axes, not estimates from the image. The newly thickened localized shoulder is only on the third order parent of the nearest smaller twig."
+}

@@ -1,0 +1,50 @@
+{
+  "Pioneer": {
+    "source_commit": "322418a11ef27629c7730e46c0b30118d3ed78bb",
+    "source_archive": "assets/tree-birds/tree/archive/2026-12-15/24-flower-architecture/Magnolia",
+    "source_master_SHA256": "6bee3f551cb7571cb361d754d0aafa58e9bc808371ec8717d41220f5dbe077fe",
+    "exact_reference_SHA256": "118ca0f32a567e84bc14672a2c34744f71b558365f459d6d9088fbd1c6c5cba5",
+    "frame": 978,
+    "scope": "Original unchanged early stage from the pinned archive."
+  },
+  "Year2": {
+    "source_commit": "322418a11ef27629c7730e46c0b30118d3ed78bb",
+    "source_archive": "assets/tree-birds/tree/archive/2026-12-15/24-flower-architecture/Magnolia",
+    "source_master_SHA256": "6bee3f551cb7571cb361d754d0aafa58e9bc808371ec8717d41220f5dbe077fe",
+    "exact_reference_SHA256": "c89fe51ac9313a45d907687c99eef83859bd04621f03277003252691b0e5f208",
+    "frame": 1326,
+    "scope": "Original unchanged early stage from the pinned archive."
+  },
+  "Early-Flower": {
+    "source_commit": "322418a11ef27629c7730e46c0b30118d3ed78bb",
+    "source_archive": "assets/tree-birds/tree/archive/2026-12-15/24-flower-architecture/Magnolia",
+    "source_master_SHA256": "6bee3f551cb7571cb361d754d0aafa58e9bc808371ec8717d41220f5dbe077fe",
+    "exact_reference_SHA256": "2f4234698c839ea90038daff4fa10bc324a5772aa1f67b8a317b7a627cb4f888",
+    "frame": 2682,
+    "scope": "Original unchanged early stage from the pinned archive."
+  },
+  "Phone-Begin": {
+    "source_commit": "322418a11ef27629c7730e46c0b30118d3ed78bb",
+    "source_archive": "assets/tree-birds/tree/archive/2026-12-15/24-flower-architecture/Magnolia",
+    "source_master_SHA256": "6bee3f551cb7571cb361d754d0aafa58e9bc808371ec8717d41220f5dbe077fe",
+    "exact_reference_SHA256": "24ddb3a3e9f7024126db6e5cb78bb22bacda757c8b53fd94616bebd8e7dec8ee",
+    "frame": 989,
+    "scope": "Original unchanged early stage from the pinned archive."
+  },
+  "Phone-Form": {
+    "source_commit": "322418a11ef27629c7730e46c0b30118d3ed78bb",
+    "source_archive": "assets/tree-birds/tree/archive/2026-12-15/24-flower-architecture/Magnolia",
+    "source_master_SHA256": "6bee3f551cb7571cb361d754d0aafa58e9bc808371ec8717d41220f5dbe077fe",
+    "exact_reference_SHA256": "15c7ad432b313727c9ff1b02a4bb602da0933c5790711b163992b9f30bd0ea99",
+    "frame": 3516,
+    "scope": "Original unchanged early stage from the pinned archive."
+  },
+  "Verge-Front": {
+    "source_commit": "322418a11ef27629c7730e46c0b30118d3ed78bb",
+    "source_archive": "assets/tree-birds/tree/archive/2026-12-15/24-flower-architecture/Magnolia",
+    "source_master_SHA256": "6bee3f551cb7571cb361d754d0aafa58e9bc808371ec8717d41220f5dbe077fe",
+    "exact_reference_SHA256": "17760f309e28961a006dab7cf025970c35f5d3c008ae379e7f84dffc39ecffa2",
+    "frame": null,
+    "scope": "The inherited approved Verge foreground, not part of the branch refinement."
+  }
+}

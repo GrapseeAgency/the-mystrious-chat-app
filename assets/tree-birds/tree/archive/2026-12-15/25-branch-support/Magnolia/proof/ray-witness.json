@@ -1,0 +1,220 @@
+{
+  "input_master_SHA256": "6bee3f551cb7571cb361d754d0aafa58e9bc808371ec8717d41220f5dbe077fe",
+  "scene": "01 • Magnolia | Orchard",
+  "frame": 481,
+  "reference_resolution": [
+    640,
+    640
+  ],
+  "camera": "April • nine to none",
+  "axis": "trunk-1-late1-3-2",
+  "parent": "trunk-1-late1-3",
+  "twig_station": 558,
+  "first_flower_year": 22.076080322265625,
+  "rays": [
+    {
+      "pixel_row": 452,
+      "hits": [
+        {
+          "x": 303,
+          "name": "trunk-1-late1-3-2",
+          "id": "trunk-1-late1-3-2",
+          "face": 42,
+          "pos": [
+            2.531074285507202,
+            -3.980855703353882,
+            7.030712127685547
+          ]
+        },
+        {
+          "x": 305,
+          "name": "trunk-1-late1-3-2",
+          "id": "trunk-1-late1-3-2",
+          "face": 43,
+          "pos": [
+            2.531956195831299,
+            -3.9795475006103516,
+            7.03052282333374
+          ]
+        }
+      ]
+    },
+    {
+      "pixel_row": 483,
+      "hits": [
+        {
+          "x": 315,
+          "name": "trunk-1-late1-3-2",
+          "id": "trunk-1-late1-3-2",
+          "face": 42,
+          "pos": [
+            2.5305747985839844,
+            -3.966731309890747,
+            7.006002426147461
+          ]
+        },
+        {
+          "x": 317,
+          "name": "trunk-1-late1-3-2",
+          "id": "trunk-1-late1-3-2",
+          "face": 43,
+          "pos": [
+            2.531292200088501,
+            -3.9650955200195312,
+            7.005650043487549
+          ]
+        }
+      ]
+    },
+    {
+      "pixel_row": 502,
+      "hits": [
+        {
+          "x": 321,
+          "name": "trunk-1-late1-3-2",
+          "id": "trunk-1-late1-3-2",
+          "face": 47,
+          "pos": [
+            2.529592990875244,
+            -3.958176612854004,
+            6.990509033203125
+          ]
+        },
+        {
+          "x": 323,
+          "name": "trunk-1-late1-3-2",
+          "id": "trunk-1-late1-3-2",
+          "face": 43,
+          "pos": [
+            2.5308005809783936,
+            -3.9572980403900146,
+            6.990538597106934
+          ]
+        }
+      ]
+    },
+    {
+      "pixel_row": 523,
+      "hits": [
+        {
+          "x": 330,
+          "name": "trunk-1-late1-3-2",
+          "id": "trunk-1-late1-3-2",
+          "face": 42,
+          "pos": [
+            2.5298664569854736,
+            -3.947831153869629,
+            6.97287130355835
+          ]
+        },
+        {
+          "x": 332,
+          "name": "trunk-1-late1-3-2",
+          "id": "trunk-1-late1-3-2",
+          "face": 43,
+          "pos": [
+            2.530339002609253,
+            -3.946176528930664,
+            6.972249984741211
+          ]
+        }
+      ]
+    },
+    {
+      "pixel_row": 541,
+      "hits": [
+        {
+          "x": 336,
+          "name": "trunk-1-late1-3-2",
+          "id": "trunk-1-late1-3-2",
+          "face": 42,
+          "pos": [
+            2.528947353363037,
+            -3.9389724731445312,
+            6.956634998321533
+          ]
+        },
+        {
+          "x": 338,
+          "name": "trunk-1-late1-3-2",
+          "id": "trunk-1-late1-3-2",
+          "face": 43,
+          "pos": [
+            2.5298221111297607,
+            -3.9383468627929688,
+            6.956556797027588
+          ]
+        }
+      ]
+    },
+    {
+      "pixel_row": 560,
+      "hits": [
+        {
+          "x": 342,
+          "name": "trunk-1-late1-3-2",
+          "id": "trunk-1-late1-3-2",
+          "face": 47,
+          "pos": [
+            2.5274956226348877,
+            -3.929034948348999,
+            6.939510822296143
+          ]
+        },
+        {
+          "x": 344,
+          "name": "trunk-1-late1-3-2",
+          "id": "trunk-1-late1-3-2",
+          "face": 42,
+          "pos": [
+            2.5288777351379395,
+            -3.929231643676758,
+            6.939891338348389
+          ]
+        },
+        {
+          "x": 346,
+          "name": "trunk-1-late1-3-2",
+          "id": "trunk-1-late1-3-2",
+          "face": 43,
+          "pos": [
+            2.5294039249420166,
+            -3.9270904064178467,
+            6.939243316650391
+          ]
+        }
+      ]
+    },
+    {
+      "pixel_row": 576,
+      "hits": [
+        {
+          "x": 349,
+          "name": "trunk-1-late1-3-2",
+          "id": "trunk-1-late1-3-2",
+          "face": 42,
+          "pos": [
+            2.5279300212860107,
+            -3.921170949935913,
+            6.925009727478027
+          ]
+        },
+        {
+          "x": 351,
+          "name": "trunk-1-late1-3-2",
+          "id": "trunk-1-late1-3-2",
+          "face": 43,
+          "pos": [
+            2.5289604663848877,
+            -3.920262336730957,
+            6.925053596496582
+          ]
+        }
+      ]
+    }
+  ],
+  "last_internode_mm": 167.71707925851655,
+  "old_control_cage_tip_radius_mm": 1.243512253286202,
+  "source_tip_to_bud_origin_mm": 1.9498044857755303,
+  "scope": "Native camera rays identify the original painted wire-like portion as a real, fourth-order branch, not a photograph overlay. Paired annual controls match the same original anatomically terminal bud by close proximity. Positions in this ray witness are evaluated in the old survey; the station distances are from its original Year-25 cages."
+}
