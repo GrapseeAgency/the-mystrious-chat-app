@@ -1,12 +1,25 @@
 import AVFoundation
 import SwiftUI
 
+private struct SoundWordRequest: Equatable {
+    let at: Int
+    let sequence: Bool
+    var from: Double = 0
+}
+
+private struct SoundWordFailure: Equatable {
+    let reason: String
+    let exact: SoundWordRequest
+    var retryLabel: String { exact.sequence ? "Retry all words" : "Retry this word" }
+}
+
 /// User-triggered only. Never replace the app's audio session category during calls or recording.
 @MainActor
 private final class SoundWordPlayer: NSObject, ObservableObject, AVAudioPlayerDelegate {
     private static weak var active: SoundWordPlayer?
     @Published private(set) var index: Int?
-    @Published private(set) var failure: String?
+    @Published private(set) var failure: SoundWordFailure?
+    private var request: SoundWordRequest?
     private var audio: AVAudioPlayer?
     private var next: (() -> Void)?
     private var output: PulseProfilePlaybackLease?
@@ -18,14 +31,21 @@ private final class SoundWordPlayer: NSObject, ObservableObject, AVAudioPlayerDe
         audio = nil
         index = nil
         next = nil
+        request = nil
+        failure = nil
         output?.finish()
         output = nil
     }
 
+    private func fail(_ reason: String) {
+        let exact = request
+        stop()
+        if let exact { failure = SoundWordFailure(reason: reason, exact: exact) }
+    }
+
     func interrupt(_ reason: String) {
         guard output != nil else { return }
-        stop()
-        failure = reason
+        fail(reason)
     }
 
     func playhead(for word: Int) -> Double? {
@@ -33,15 +53,16 @@ private final class SoundWordPlayer: NSObject, ObservableObject, AVAudioPlayerDe
         return min(1, max(0, audio.currentTime / audio.duration))
     }
 
-    func play(_ score: [SoundWordScore.Cue], at i: Int, sequence: Bool, expiry: Date?, from: Double = 0) {
+    func play(_ score: [SoundWordScore.Cue], exact: SoundWordRequest, expiry: Date?) {
+        guard score.indices.contains(exact.at), (expiry ?? .distantFuture) > Date() else { return }
         Self.active?.stop()
-        guard score.indices.contains(i), (expiry ?? .distantFuture) > Date() else { return }
+        request = exact
         failure = nil
         guard let lease = PulseProfilePlaybackLease.begin(onLoss: { [weak self] in self?.interrupt("Playback interrupted") })
-        else { failure = "Audio is in use"; return }
+        else { fail("Audio is in use"); return }
         output = lease
         Self.active = self
-        playCue(score, at: i, sequence: sequence, expiry: expiry, from: from)
+        playCue(score, at: exact.at, sequence: exact.sequence, expiry: expiry, from: exact.from)
     }
 
     private func playCue(_ score: [SoundWordScore.Cue], at i: Int, sequence: Bool, expiry: Date?, from: Double = 0) {
@@ -54,11 +75,11 @@ private final class SoundWordPlayer: NSObject, ObservableObject, AVAudioPlayerDe
         audio?.stop()
         audio = nil
         guard let url = Bundle.main.url(forResource: "soundword_" + score[i].clip, withExtension: "wav"),
-              let player = try? AVAudioPlayer(contentsOf: url) else { stop(); failure = "Sound unavailable"; return }
+              let player = try? AVAudioPlayer(contentsOf: url) else { fail("Sound unavailable"); return }
         audio = player
         player.delegate = self
         player.currentTime = min(0.95, max(0, from)) * player.duration
-        guard player.play() else { stop(); failure = "Sound unavailable"; return }
+        guard player.play() else { fail("Sound unavailable"); return }
         index = i
         if sequence && i + 1 < score.count {
             next = { [weak self] in self?.playCue(score, at: i + 1, sequence: true, expiry: expiry) }
@@ -69,18 +90,15 @@ private final class SoundWordPlayer: NSObject, ObservableObject, AVAudioPlayerDe
         Task { @MainActor [weak self] in
             guard let self, self.audio === player else { return }
             if flag, let resume = self.next { resume() }
-            else {
-                self.stop()
-                if !flag { self.failure = "Sound unavailable" }
-            }
+            else if flag { self.stop() }
+            else { self.fail("Sound unavailable") }
         }
     }
 
     nonisolated func audioPlayerDecodeErrorDidOccur(_ player: AVAudioPlayer, error: Error?) {
         Task { @MainActor [weak self] in
             guard let self, self.audio === player else { return }
-            self.stop()
-            self.failure = "Sound unavailable"
+            self.fail("Sound unavailable")
         }
     }
 }
@@ -145,13 +163,17 @@ struct SoundWordBubble: View {
                         return .handled
                     })
                 inkPanel
+                let retry = player.failure
+                let playing = player.index != nil
                 Button {
-                    if player.index != nil { player.stop() }
-                    else if canPlay { seek = 0; player.play(score, at: 0, sequence: true, expiry: expiry) }
+                    if playing { player.stop() }
+                    else if player.failure == retry, player.index == nil {
+                        present(retry?.exact ?? SoundWordRequest(at: 0, sequence: true))
+                    }
                 } label: {
-                    Label(player.failure.map { $0 + " · Tap to retry" } ??
-                            (player.index == nil ? "Play every word" : "Stop playback"),
-                          systemImage: player.index == nil ? "play.fill" : "stop.fill")
+                    Label(retry.map { $0.reason + " · " + $0.retryLabel } ??
+                            (playing ? "Stop playback" : "Play every word"),
+                          systemImage: playing ? "stop.fill" : "play.fill")
                     .font(.caption.weight(.semibold))
                     .frame(minHeight: 44)
                     .contentShape(Rectangle())
@@ -250,15 +272,20 @@ struct SoundWordBubble: View {
 
     private func selectStart(_ point: Double, word: Int) {
         guard canPlay, score.indices.contains(word), point.isFinite else { return }
-        if player.index != nil { player.stop() }
+        if player.index != nil || player.failure != nil { player.stop() }
         chosen = word
         seek = min(0.95, max(0, point))
     }
 
     private func playWord(_ index: Int, from: Double = 0) {
-        guard canPlay, score.indices.contains(index) else { return }
-        chosen = index; seek = from
-        player.play(score, at: index, sequence: false, expiry: expiry, from: from)
+        present(SoundWordRequest(at: index, sequence: false, from: from))
+    }
+
+    private func present(_ exact: SoundWordRequest) {
+        guard canPlay, score.indices.contains(exact.at) else { return }
+        chosen = exact.at
+        seek = exact.from
+        player.play(score, exact: exact, expiry: expiry)
     }
 
     private func cueTitle(_ clip: String) -> String {

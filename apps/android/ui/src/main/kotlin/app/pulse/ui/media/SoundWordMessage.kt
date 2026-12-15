@@ -63,6 +63,12 @@ import app.pulse.protocol.SoundWord
 import java.util.UUID
 import kotlinx.coroutines.delay
 
+private data class WordPlaybackRequest(val at: Int, val sequence: Boolean, val from: Float = 0f)
+
+private data class WordPlaybackFailure(val reason: String, val exact: WordPlaybackRequest) {
+    val retryLabel: String get() = if (exact.sequence) "Retry all words" else "Retry this word"
+}
+
 /** Main-thread playback. A single explicit score owns audio focus and releases
  * it on stop, interruption or teardown. Word-to-word playback never reacquires focus. */
 private class WordPlayer(private val app: Context, private val score: List<SoundWord.Cue>, private val expiresAtMs: Long?) {
@@ -72,8 +78,9 @@ private class WordPlayer(private val app: Context, private val score: List<Sound
         private set
     var preparing by mutableStateOf(false)
         private set
-    var failure by mutableStateOf<String?>(null)
+    var failure by mutableStateOf<WordPlaybackFailure?>(null)
         private set
+    private var request: WordPlaybackRequest? = null
     private var player: MediaPlayer? = null
     private var releaseFocus: (() -> Unit)? = null
     private var focusVersion = 0L
@@ -90,6 +97,8 @@ private class WordPlayer(private val app: Context, private val score: List<Sound
         player = null
         index = -1
         preparing = false
+        request = null
+        failure = null
         val relinquish = releaseFocus
         releaseFocus = null
         val listener = routeListener
@@ -105,6 +114,12 @@ private class WordPlayer(private val app: Context, private val score: List<Sound
         }
     }
 
+    private fun fail(reason: String) {
+        val exact = request
+        stop()
+        if (exact != null) failure = WordPlaybackFailure(reason, exact)
+    }
+
     fun playhead(at: Int): Float? {
         val source = player ?: return null
         if (active !== this || index != at || preparing) return null
@@ -114,20 +129,21 @@ private class WordPlayer(private val app: Context, private val score: List<Sound
         }.getOrNull()
     }
 
-    fun play(at: Int, sequence: Boolean, startAt: Float = 0f) {
-        if (at !in score.indices) return
+    fun play(exact: WordPlaybackRequest) {
+        if (exact.at !in score.indices || expiresAtMs?.let { it <= System.currentTimeMillis() } == true) return
         active?.stop()
+        request = exact
         failure = null
         val manager = app.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
-        val request = ++focusVersion
+        val version = ++focusVersion
         val token = UUID.randomUUID().toString()
         fun interrupt(reason: String) {
-            if (outputTicket == token && focusVersion == request) { stop(); failure = reason }
+            if (outputTicket == token && focusVersion == version) fail(reason)
         }
         if (!AudioOwnership.shared.acquirePlayback(token) {
                 if (Looper.myLooper() == main.looper) interrupt("Playback interrupted")
                 else main.post { interrupt("Playback interrupted") }
-            }) { failure = "Audio is in use"; return }
+            }) { fail("Audio is in use"); return }
         outputTicket = token
         val route = object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) {
@@ -139,7 +155,7 @@ private class WordPlayer(private val app: Context, private val score: List<Sound
                 ContextCompat.RECEIVER_NOT_EXPORTED)
             routeListener = route
         } catch (_: RuntimeException) {
-            stop(); failure = "Audio output unavailable"; return
+            fail("Audio output unavailable"); return
         }
         val listener = AudioManager.OnAudioFocusChangeListener { change ->
             if (change < 0) interrupt("Playback interrupted")
@@ -147,10 +163,10 @@ private class WordPlayer(private val app: Context, private val score: List<Sound
         val acquired = try {
             manager?.let { requestSoundWordFocus(it, attributes, listener) }
         } catch (_: RuntimeException) { null }
-        if (acquired == null) { stop(); failure = "Audio is in use"; return }
+        if (acquired == null) { fail("Audio is in use"); return }
         releaseFocus = acquired
         active = this
-        playCue(at, sequence, startAt)
+        playCue(exact.at, exact.sequence, exact.from)
     }
 
     private fun playCue(at: Int, sequence: Boolean, startAt: Float = 0f) {
@@ -174,7 +190,7 @@ private class WordPlayer(private val app: Context, private val score: List<Sound
                 try {
                     source.setOnSeekCompleteListener(null)
                     source.start(); index = at; preparing = false
-                } catch (_: IllegalStateException) { stop(); failure = "Sound unavailable" }
+                } catch (_: IllegalStateException) { fail("Sound unavailable") }
             }
             next.setOnPreparedListener {
                 if (player === it && active === this) {
@@ -184,7 +200,7 @@ private class WordPlayer(private val app: Context, private val score: List<Sound
                             it.setOnSeekCompleteListener { current -> startPrepared(current) }
                             it.seekTo(position)
                         } else startPrepared(it)
-                    } catch (_: IllegalStateException) { stop(); failure = "Sound unavailable" }
+                    } catch (_: IllegalStateException) { fail("Sound unavailable") }
                 }
             }
             next.setOnCompletionListener {
@@ -194,11 +210,11 @@ private class WordPlayer(private val app: Context, private val score: List<Sound
                 }
             }
             next.setOnErrorListener { instance, _, _ ->
-                if (player === instance) { stop(); failure = "Sound unavailable" }
+                if (player === instance) fail("Sound unavailable")
                 true
             }
             next.prepareAsync()
-        } catch (_: Exception) { stop(); failure = "Sound unavailable" }
+        } catch (_: Exception) { fail("Sound unavailable") }
     }
 }
 
@@ -270,12 +286,14 @@ fun SoundWordMessage(body: String, color: Color, expiresAtMs: Long?) {
     if (expired || score.isEmpty()) { Text("SoundWord unavailable", color = color); return }
     fun canPlay() = window.isWindowFocused && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
         (expiresAtMs == null || expiresAtMs > System.currentTimeMillis())
-    fun playWord(i: Int, from: Float = 0f) {
-        if (i in score.indices && canPlay()) {
-            chosen = i; seek = from
-            player.play(i, false, from)
+    fun present(exact: WordPlaybackRequest) {
+        if (exact.at in score.indices && canPlay()) {
+            chosen = exact.at
+            seek = exact.from
+            player.play(exact)
         }
     }
+    fun playWord(i: Int, from: Float = 0f) = present(WordPlaybackRequest(i, false, from))
     fun browse(i: Int) {
         if (i in score.indices && canPlay()) { player.stop(); chosen = i; seek = 0f }
     }
@@ -308,7 +326,7 @@ fun SoundWordMessage(body: String, color: Color, expiresAtMs: Long?) {
                 fontSize = 10.sp, letterSpacing = 1.2.sp, fontWeight = FontWeight.SemiBold)
             SoundWordInk(cue.clip, if (playing) playhead else null, seek, color, Modifier.fillMaxWidth().height(46.dp)) { target ->
                 if (!canPlay()) false else {
-                    if (player.index >= 0 || player.preparing) player.stop()
+                    if (player.index >= 0 || player.preparing || player.failure != null) player.stop()
                     chosen = selected
                     seek = target.coerceIn(0f, .95f)
                     true
@@ -335,15 +353,19 @@ fun SoundWordMessage(body: String, color: Color, expiresAtMs: Long?) {
                 Text(if (playing) "Replay this word" else if (seek > .01f) "Play from this point" else "Play selected word", color = color)
             }
         }
+        val retry = player.failure
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier
-            .clickable(role = Role.Button, onClickLabel = if (engaged) "Stop SoundWord" else "Play every word") {
-                if (engaged) player.stop() else if (canPlay()) { seek = 0f; player.play(0, true) }
+            .clickable(role = Role.Button, onClickLabel = if (engaged) "Stop SoundWord" else retry?.retryLabel ?: "Play every word") {
+                if (engaged) player.stop()
+                else if (player.failure == retry && !player.preparing && player.index < 0) {
+                    present(retry?.exact ?: WordPlaybackRequest(0, true))
+                }
             }.heightIn(min = 48.dp).padding(end = 6.dp)) {
             Icon(if (engaged) Icons.Filled.Stop else Icons.Filled.PlayArrow,
                 contentDescription = null, tint = color, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
             Text(when {
-                player.failure != null -> player.failure + " · Tap to retry"
+                retry != null -> retry.reason + " · " + retry.retryLabel
                 playing -> "Stop playback"
                 player.preparing -> "Preparing audio · Tap to stop"
                 else -> "Play every word"
