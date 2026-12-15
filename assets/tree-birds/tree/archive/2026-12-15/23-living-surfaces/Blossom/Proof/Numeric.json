@@ -1,0 +1,2352 @@
+{
+  "input": {
+    "Yoshino-Cork-Lines.blend": "060c434bdef60e8256958695790fba829eb94ef2af6c24fcc01b2e2a9b8b54a5",
+    "Yoshino-A-Bud-Becomes-a-Branch.blend": "0c28777b77ce7cc123edaa40ef6eb5c75c00479914f81e9699af3e9b482097c4"
+  },
+  "pose_range": [
+    1,
+    1702
+  ],
+  "preservation": {
+    "objects": 2163,
+    "mesh_vertices": 3127858,
+    "shape_keys": 11795,
+    "original_attrs": 18436,
+    "mesh_sha256": "8bfab344f4965d7823fb0b4ec445c87a2248753a70ed3cfec7999f52575d844a",
+    "shape_sha256": "29571ec7a523635cde5be17035564ceed96c82bea3989b6ef3b2eda0bbe847b7",
+    "attr_sha256": "00d972e62b95800470f488978f0e30a3497bfe684dbb1907ff841df5bb2eaf70",
+    "tags": 1509,
+    "steady_charts": {
+      "TRUNK / yd_cork_chart": "47fa107ec36ced46d1d40969372908ac101a3dd40267bf333b91103b797b319f",
+      "TRUNK / yd_cork_tissue": "9be7a9e4eebbcc05486101690d351278e934919b97e47e5205ab02f711862bf7",
+      "B01 / yd_cork_chart": "29bf8ea729197eeba3709d9f2d5727aa999e11b96b3062f359f0ced4574bb2e2",
+      "B01 / yd_cork_tissue": "f0f7c84fe62d7d9085d05e9209a82ddcf8b277c841c475c61c0bf7bde052031d",
+      "B04 / yd_cork_chart": "4f7e631a14ada62e3d4093ee78c81d0d5266932dadfc7bfe63fbde0db9a77746",
+      "B04 / yd_cork_tissue": "e43ce229b50dbf2969dcd6dab2fbe614306db60d83a8be25cdc527eac5fea8e7",
+      "B07 / yd_cork_chart": "19c9b34b0df857e4bf418211c1de159429e124d6acaec0ca2d0ec52702db999c",
+      "B07 / yd_cork_tissue": "63e4f7194af0e4f7d77d00d47d25a7093266b51aac2d9dd35d4147c8254bd377",
+      "B07.4.3.S2 / yd_cork_chart": "da7406db177256765020d2ed7eb9689e0746f67178103c880a4f6d48db24a7dc",
+      "B07.4.3.S2 / yd_cork_tissue": "7250958f045358ce23891271f8941751c767c67c7959c04d73e57571106de70f",
+      "Collar tongue 00 / yd_cork_chart": "e4573c567ce44de4252d9577cbc4521cd30367d65e66513082e8867743a5bccc",
+      "Collar tongue 00 / yd_cork_tissue": "c79ae137182ba3401c3e77d168a9cb79c85fda743579d8832eee01ff1046e034",
+      "Collar tongue 03 / yd_cork_chart": "cb86d3909c4a0d672d91f237a4f9cfdd78286a11eb25d34ca90677e78b75324a",
+      "Collar tongue 03 / yd_cork_tissue": "2dd785f69af492039c86fd71342b7ad169915f5ca8b64f7ffe3c03abcce64ab4",
+      "B01.1 / yd_cork_chart": "7390f571f293812dabcc83c029d07dee564d4da6f07114084cf86f76b3f7844d",
+      "B01.1 / yd_cork_tissue": "99ba2a14156e4e76b75247a430fe4aca33b0386144daa22afdf2c48a98492183"
+    },
+    "layout": [
+      960,
+      720,
+      100,
+      "Yoshino | from a single bud"
+    ],
+    "frames": [
+      {
+        "frame": 1,
+        "vertices": 130475,
+        "digest": "44c3133e29f0dee305d3f7b06d6540d92e302ef8c74432047f6d0937ea6f5ecd",
+        "active_field_instances": {
+          "06 • Whip and scaffold foliage": 9,
+          "Nurse wood | alternating serrate blades": 4
+        },
+        "camera": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            0.06558346003293991
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.059178225696086884
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.5791981816291809
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "tissue": [
+          {
+            "axis": "TRUNK",
+            "max_reference_radius_mm": 197.101806640625,
+            "earliest_season": 0.3749999701976776,
+            "latest_season": 5.463294506072998
+          },
+          {
+            "axis": "B01",
+            "max_reference_radius_mm": 76.00007629394531,
+            "earliest_season": 3.619727611541748,
+            "latest_season": 4.692310810089111
+          },
+          {
+            "axis": "B04",
+            "max_reference_radius_mm": 76.00011444091797,
+            "earliest_season": 4.692307472229004,
+            "latest_season": 6.481089115142822
+          },
+          {
+            "axis": "B07",
+            "max_reference_radius_mm": 47.00003433227539,
+            "earliest_season": 6.337915420532227,
+            "latest_season": 7.352297782897949
+          },
+          {
+            "axis": "B07.4.3.S2",
+            "max_reference_radius_mm": 0.40862971544265747,
+            "earliest_season": 8.692307472229004,
+            "latest_season": 9.374103546142578
+          },
+          {
+            "axis": "Collar tongue 00",
+            "max_reference_radius_mm": 74.17571258544922,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "Collar tongue 03",
+            "max_reference_radius_mm": 74.17570495605469,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "B01.1",
+            "max_reference_radius_mm": 9.857775688171387,
+            "earliest_season": 5.463294506072998,
+            "latest_season": 6.337915420532227
+          }
+        ]
+      },
+      {
+        "frame": 22,
+        "vertices": 130475,
+        "digest": "0c974963b562dd097cb996561d343fd7e982ae470a70a3e2f1e7fb42dedac196",
+        "active_field_instances": {
+          "06 • Whip and scaffold foliage": 16,
+          "Nurse wood | alternating serrate blades": 19
+        },
+        "camera": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.006633100565522909
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.005102993920445442
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7746352553367615
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "tissue": [
+          {
+            "axis": "TRUNK",
+            "max_reference_radius_mm": 197.101806640625,
+            "earliest_season": 0.3749999701976776,
+            "latest_season": 5.463294506072998
+          },
+          {
+            "axis": "B01",
+            "max_reference_radius_mm": 76.00007629394531,
+            "earliest_season": 3.619727611541748,
+            "latest_season": 4.692310810089111
+          },
+          {
+            "axis": "B04",
+            "max_reference_radius_mm": 76.00011444091797,
+            "earliest_season": 4.692307472229004,
+            "latest_season": 6.481089115142822
+          },
+          {
+            "axis": "B07",
+            "max_reference_radius_mm": 47.00003433227539,
+            "earliest_season": 6.337915420532227,
+            "latest_season": 7.352297782897949
+          },
+          {
+            "axis": "B07.4.3.S2",
+            "max_reference_radius_mm": 0.40862971544265747,
+            "earliest_season": 8.692307472229004,
+            "latest_season": 9.374103546142578
+          },
+          {
+            "axis": "Collar tongue 00",
+            "max_reference_radius_mm": 74.17571258544922,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "Collar tongue 03",
+            "max_reference_radius_mm": 74.17570495605469,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "B01.1",
+            "max_reference_radius_mm": 9.857775688171387,
+            "earliest_season": 5.463294506072998,
+            "latest_season": 6.337915420532227
+          }
+        ]
+      },
+      {
+        "frame": 81,
+        "vertices": 138671,
+        "digest": "2f4792f1984371c24386f126460fa767243bcf846fcbfbbe6b4e3b302100e984",
+        "active_field_instances": {},
+        "camera": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.0030168553348630667
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.00331936776638031
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7786069512367249
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "tissue": [
+          {
+            "axis": "TRUNK",
+            "max_reference_radius_mm": 197.101806640625,
+            "earliest_season": 0.3749999701976776,
+            "latest_season": 5.463294506072998
+          },
+          {
+            "axis": "B01",
+            "max_reference_radius_mm": 76.00007629394531,
+            "earliest_season": 3.619727611541748,
+            "latest_season": 4.692310810089111
+          },
+          {
+            "axis": "B04",
+            "max_reference_radius_mm": 76.00011444091797,
+            "earliest_season": 4.692307472229004,
+            "latest_season": 6.481089115142822
+          },
+          {
+            "axis": "B07",
+            "max_reference_radius_mm": 47.00003433227539,
+            "earliest_season": 6.337915420532227,
+            "latest_season": 7.352297782897949
+          },
+          {
+            "axis": "B07.4.3.S2",
+            "max_reference_radius_mm": 0.40862971544265747,
+            "earliest_season": 8.692307472229004,
+            "latest_season": 9.374103546142578
+          },
+          {
+            "axis": "Collar tongue 00",
+            "max_reference_radius_mm": 74.17571258544922,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "Collar tongue 03",
+            "max_reference_radius_mm": 74.17570495605469,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "B01.1",
+            "max_reference_radius_mm": 9.857775688171387,
+            "earliest_season": 5.463294506072998,
+            "latest_season": 6.337915420532227
+          }
+        ]
+      },
+      {
+        "frame": 127,
+        "vertices": 141403,
+        "digest": "4650b788c818bc093fab15ec6fe9bb89a4324d050db6978efdfc65dacbd2685d",
+        "active_field_instances": {
+          "06 • Whip and scaffold foliage": 17,
+          "Nurse wood | alternating serrate blades": 61
+        },
+        "camera": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            0.011957172304391861
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.0056273844093084335
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7762508392333984
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "tissue": [
+          {
+            "axis": "TRUNK",
+            "max_reference_radius_mm": 197.101806640625,
+            "earliest_season": 0.3749999701976776,
+            "latest_season": 5.463294506072998
+          },
+          {
+            "axis": "B01",
+            "max_reference_radius_mm": 76.00007629394531,
+            "earliest_season": 3.619727611541748,
+            "latest_season": 4.692310810089111
+          },
+          {
+            "axis": "B04",
+            "max_reference_radius_mm": 76.00011444091797,
+            "earliest_season": 4.692307472229004,
+            "latest_season": 6.481089115142822
+          },
+          {
+            "axis": "B07",
+            "max_reference_radius_mm": 47.00003433227539,
+            "earliest_season": 6.337915420532227,
+            "latest_season": 7.352297782897949
+          },
+          {
+            "axis": "B07.4.3.S2",
+            "max_reference_radius_mm": 0.40862971544265747,
+            "earliest_season": 8.692307472229004,
+            "latest_season": 9.374103546142578
+          },
+          {
+            "axis": "Collar tongue 00",
+            "max_reference_radius_mm": 74.17571258544922,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "Collar tongue 03",
+            "max_reference_radius_mm": 74.17570495605469,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "B01.1",
+            "max_reference_radius_mm": 9.857775688171387,
+            "earliest_season": 5.463294506072998,
+            "latest_season": 6.337915420532227
+          }
+        ]
+      },
+      {
+        "frame": 173,
+        "vertices": 136289,
+        "digest": "f50d9a2cf7cd757dbe28391ffb046949c9887238dcdc628149a248ff51714da6",
+        "active_field_instances": {},
+        "camera": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.0017523732967674732
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.0008074380457401276
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7771790623664856
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "tissue": [
+          {
+            "axis": "TRUNK",
+            "max_reference_radius_mm": 197.101806640625,
+            "earliest_season": 0.3749999701976776,
+            "latest_season": 5.463294506072998
+          },
+          {
+            "axis": "B01",
+            "max_reference_radius_mm": 76.00007629394531,
+            "earliest_season": 3.619727611541748,
+            "latest_season": 4.692310810089111
+          },
+          {
+            "axis": "B04",
+            "max_reference_radius_mm": 76.00011444091797,
+            "earliest_season": 4.692307472229004,
+            "latest_season": 6.481089115142822
+          },
+          {
+            "axis": "B07",
+            "max_reference_radius_mm": 47.00003433227539,
+            "earliest_season": 6.337915420532227,
+            "latest_season": 7.352297782897949
+          },
+          {
+            "axis": "B07.4.3.S2",
+            "max_reference_radius_mm": 0.40862971544265747,
+            "earliest_season": 8.692307472229004,
+            "latest_season": 9.374103546142578
+          },
+          {
+            "axis": "Collar tongue 00",
+            "max_reference_radius_mm": 74.17571258544922,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "Collar tongue 03",
+            "max_reference_radius_mm": 74.17570495605469,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "B01.1",
+            "max_reference_radius_mm": 9.857775688171387,
+            "earliest_season": 5.463294506072998,
+            "latest_season": 6.337915420532227
+          }
+        ]
+      },
+      {
+        "frame": 203,
+        "vertices": 136289,
+        "digest": "9e152db2308a29449b738821c31af3ac694fe969e066ef65d4fe4878cc0b7d3b",
+        "active_field_instances": {
+          "06 • Whip and scaffold foliage": 13,
+          "Nurse wood | alternating serrate blades": 63
+        },
+        "camera": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.009291598573327065
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.002194451168179512
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.778001606464386
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "tissue": [
+          {
+            "axis": "TRUNK",
+            "max_reference_radius_mm": 197.101806640625,
+            "earliest_season": 0.3749999701976776,
+            "latest_season": 5.463294506072998
+          },
+          {
+            "axis": "B01",
+            "max_reference_radius_mm": 76.00007629394531,
+            "earliest_season": 3.619727611541748,
+            "latest_season": 4.692310810089111
+          },
+          {
+            "axis": "B04",
+            "max_reference_radius_mm": 76.00011444091797,
+            "earliest_season": 4.692307472229004,
+            "latest_season": 6.481089115142822
+          },
+          {
+            "axis": "B07",
+            "max_reference_radius_mm": 47.00003433227539,
+            "earliest_season": 6.337915420532227,
+            "latest_season": 7.352297782897949
+          },
+          {
+            "axis": "B07.4.3.S2",
+            "max_reference_radius_mm": 0.40862971544265747,
+            "earliest_season": 8.692307472229004,
+            "latest_season": 9.374103546142578
+          },
+          {
+            "axis": "Collar tongue 00",
+            "max_reference_radius_mm": 74.17571258544922,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "Collar tongue 03",
+            "max_reference_radius_mm": 74.17570495605469,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "B01.1",
+            "max_reference_radius_mm": 9.857775688171387,
+            "earliest_season": 5.463294506072998,
+            "latest_season": 6.337915420532227
+          }
+        ]
+      },
+      {
+        "frame": 234,
+        "vertices": 147789,
+        "digest": "b236be30eb7adb9151b42d1d44c0cb620a26e184d47d91e0207606e83a6d003f",
+        "active_field_instances": {
+          "06 • Whip and scaffold foliage": 18,
+          "Nurse wood | alternating serrate blades": 185
+        },
+        "camera": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.0028669098392128944
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.0014284588396549225
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.77678382396698
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "tissue": [
+          {
+            "axis": "TRUNK",
+            "max_reference_radius_mm": 197.101806640625,
+            "earliest_season": 0.3749999701976776,
+            "latest_season": 5.463294506072998
+          },
+          {
+            "axis": "B01",
+            "max_reference_radius_mm": 76.00007629394531,
+            "earliest_season": 3.619727611541748,
+            "latest_season": 4.692310810089111
+          },
+          {
+            "axis": "B04",
+            "max_reference_radius_mm": 76.00011444091797,
+            "earliest_season": 4.692307472229004,
+            "latest_season": 6.481089115142822
+          },
+          {
+            "axis": "B07",
+            "max_reference_radius_mm": 47.00003433227539,
+            "earliest_season": 6.337915420532227,
+            "latest_season": 7.352297782897949
+          },
+          {
+            "axis": "B07.4.3.S2",
+            "max_reference_radius_mm": 0.40862971544265747,
+            "earliest_season": 8.692307472229004,
+            "latest_season": 9.374103546142578
+          },
+          {
+            "axis": "Collar tongue 00",
+            "max_reference_radius_mm": 74.17571258544922,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "Collar tongue 03",
+            "max_reference_radius_mm": 74.17570495605469,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "B01.1",
+            "max_reference_radius_mm": 9.857775688171387,
+            "earliest_season": 5.463294506072998,
+            "latest_season": 6.337915420532227
+          }
+        ]
+      },
+      {
+        "frame": 337,
+        "vertices": 145185,
+        "digest": "7010fca676f8613673169a8254edd3d84602dbed969951080d1a6e0ec1769396",
+        "active_field_instances": {
+          "06 • Whip and scaffold foliage": 23,
+          "Nurse wood | alternating serrate blades": 297
+        },
+        "camera": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            0.012385299429297447
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.007911758497357368
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7750005722045898
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "tissue": [
+          {
+            "axis": "TRUNK",
+            "max_reference_radius_mm": 197.101806640625,
+            "earliest_season": 0.3749999701976776,
+            "latest_season": 5.463294506072998
+          },
+          {
+            "axis": "B01",
+            "max_reference_radius_mm": 76.00007629394531,
+            "earliest_season": 3.619727611541748,
+            "latest_season": 4.692310810089111
+          },
+          {
+            "axis": "B04",
+            "max_reference_radius_mm": 76.00011444091797,
+            "earliest_season": 4.692307472229004,
+            "latest_season": 6.481089115142822
+          },
+          {
+            "axis": "B07",
+            "max_reference_radius_mm": 47.00003433227539,
+            "earliest_season": 6.337915420532227,
+            "latest_season": 7.352297782897949
+          },
+          {
+            "axis": "B07.4.3.S2",
+            "max_reference_radius_mm": 0.40862971544265747,
+            "earliest_season": 8.692307472229004,
+            "latest_season": 9.374103546142578
+          },
+          {
+            "axis": "Collar tongue 00",
+            "max_reference_radius_mm": 74.17571258544922,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "Collar tongue 03",
+            "max_reference_radius_mm": 74.17570495605469,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "B01.1",
+            "max_reference_radius_mm": 9.857775688171387,
+            "earliest_season": 5.463294506072998,
+            "latest_season": 6.337915420532227
+          }
+        ]
+      },
+      {
+        "frame": 489,
+        "vertices": 168249,
+        "digest": "0f34603c1c031a3ce0d7bf8592d576b119a2b091015bf671adec5283e0ef09de",
+        "active_field_instances": {},
+        "camera": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.11769810318946838
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.08265988528728485
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.10940037667751312
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "tissue": [
+          {
+            "axis": "TRUNK",
+            "max_reference_radius_mm": 197.101806640625,
+            "earliest_season": 0.3749999701976776,
+            "latest_season": 5.463294506072998
+          },
+          {
+            "axis": "B01",
+            "max_reference_radius_mm": 76.00007629394531,
+            "earliest_season": 3.619727611541748,
+            "latest_season": 4.692310810089111
+          },
+          {
+            "axis": "B04",
+            "max_reference_radius_mm": 76.00011444091797,
+            "earliest_season": 4.692307472229004,
+            "latest_season": 6.481089115142822
+          },
+          {
+            "axis": "B07",
+            "max_reference_radius_mm": 47.00003433227539,
+            "earliest_season": 6.337915420532227,
+            "latest_season": 7.352297782897949
+          },
+          {
+            "axis": "B07.4.3.S2",
+            "max_reference_radius_mm": 0.40862971544265747,
+            "earliest_season": 8.692307472229004,
+            "latest_season": 9.374103546142578
+          },
+          {
+            "axis": "Collar tongue 00",
+            "max_reference_radius_mm": 74.17571258544922,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "Collar tongue 03",
+            "max_reference_radius_mm": 74.17570495605469,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "B01.1",
+            "max_reference_radius_mm": 9.857775688171387,
+            "earliest_season": 5.463294506072998,
+            "latest_season": 6.337915420532227
+          }
+        ]
+      },
+      {
+        "frame": 510,
+        "vertices": 169995,
+        "digest": "986da80ff8b4821fdb7895a7bba214ac9f18c143081a25b7f87c43c3d68ff4c6",
+        "active_field_instances": {},
+        "camera": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.04501312971115112
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.030438104644417763
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.07504187524318695
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "tissue": [
+          {
+            "axis": "TRUNK",
+            "max_reference_radius_mm": 197.101806640625,
+            "earliest_season": 0.3749999701976776,
+            "latest_season": 5.463294506072998
+          },
+          {
+            "axis": "B01",
+            "max_reference_radius_mm": 76.00007629394531,
+            "earliest_season": 3.619727611541748,
+            "latest_season": 4.692310810089111
+          },
+          {
+            "axis": "B04",
+            "max_reference_radius_mm": 76.00011444091797,
+            "earliest_season": 4.692307472229004,
+            "latest_season": 6.481089115142822
+          },
+          {
+            "axis": "B07",
+            "max_reference_radius_mm": 47.00003433227539,
+            "earliest_season": 6.337915420532227,
+            "latest_season": 7.352297782897949
+          },
+          {
+            "axis": "B07.4.3.S2",
+            "max_reference_radius_mm": 0.40862971544265747,
+            "earliest_season": 8.692307472229004,
+            "latest_season": 9.374103546142578
+          },
+          {
+            "axis": "Collar tongue 00",
+            "max_reference_radius_mm": 74.17571258544922,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "Collar tongue 03",
+            "max_reference_radius_mm": 74.17570495605469,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "B01.1",
+            "max_reference_radius_mm": 9.857775688171387,
+            "earliest_season": 5.463294506072998,
+            "latest_season": 6.337915420532227
+          }
+        ]
+      },
+      {
+        "frame": 547,
+        "vertices": 163673,
+        "digest": "135432abed601c87d4f67623b8a1382dcdd70f94724e7f96bf155de91a163100",
+        "active_field_instances": {
+          "06 • Whip and scaffold foliage": 83,
+          "Nurse wood | alternating serrate blades": 273
+        },
+        "camera": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.045229196548461914
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.03034026362001896
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.07505189627408981
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "tissue": [
+          {
+            "axis": "TRUNK",
+            "max_reference_radius_mm": 197.101806640625,
+            "earliest_season": 0.3749999701976776,
+            "latest_season": 5.463294506072998
+          },
+          {
+            "axis": "B01",
+            "max_reference_radius_mm": 76.00007629394531,
+            "earliest_season": 3.619727611541748,
+            "latest_season": 4.692310810089111
+          },
+          {
+            "axis": "B04",
+            "max_reference_radius_mm": 76.00011444091797,
+            "earliest_season": 4.692307472229004,
+            "latest_season": 6.481089115142822
+          },
+          {
+            "axis": "B07",
+            "max_reference_radius_mm": 47.00003433227539,
+            "earliest_season": 6.337915420532227,
+            "latest_season": 7.352297782897949
+          },
+          {
+            "axis": "B07.4.3.S2",
+            "max_reference_radius_mm": 0.40862971544265747,
+            "earliest_season": 8.692307472229004,
+            "latest_season": 9.374103546142578
+          },
+          {
+            "axis": "Collar tongue 00",
+            "max_reference_radius_mm": 74.17571258544922,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "Collar tongue 03",
+            "max_reference_radius_mm": 74.17570495605469,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "B01.1",
+            "max_reference_radius_mm": 9.857775688171387,
+            "earliest_season": 5.463294506072998,
+            "latest_season": 6.337915420532227
+          }
+        ]
+      },
+      {
+        "frame": 736,
+        "vertices": 145155,
+        "digest": "13f561a6d55b35864f5d44f66e2a38224fa4521f812f0b6405b0b8ca826a97ca",
+        "active_field_instances": {
+          "06 • Whip and scaffold foliage": 636,
+          "03 • Axillary clusters": 12,
+          "04 • Leaf fans": 329,
+          "Nurse wood | alternating serrate blades": 446
+        },
+        "camera": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.04545086622238159
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.03019273839890957
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.07510144263505936
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "tissue": [
+          {
+            "axis": "TRUNK",
+            "max_reference_radius_mm": 197.101806640625,
+            "earliest_season": 0.3749999701976776,
+            "latest_season": 5.463294506072998
+          },
+          {
+            "axis": "B01",
+            "max_reference_radius_mm": 76.00007629394531,
+            "earliest_season": 3.619727611541748,
+            "latest_season": 4.692310810089111
+          },
+          {
+            "axis": "B04",
+            "max_reference_radius_mm": 76.00011444091797,
+            "earliest_season": 4.692307472229004,
+            "latest_season": 6.481089115142822
+          },
+          {
+            "axis": "B07",
+            "max_reference_radius_mm": 47.00003433227539,
+            "earliest_season": 6.337915420532227,
+            "latest_season": 7.352297782897949
+          },
+          {
+            "axis": "B07.4.3.S2",
+            "max_reference_radius_mm": 0.40862971544265747,
+            "earliest_season": 8.692307472229004,
+            "latest_season": 9.374103546142578
+          },
+          {
+            "axis": "Collar tongue 00",
+            "max_reference_radius_mm": 74.17571258544922,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "Collar tongue 03",
+            "max_reference_radius_mm": 74.17570495605469,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "B01.1",
+            "max_reference_radius_mm": 9.857775688171387,
+            "earliest_season": 5.463294506072998,
+            "latest_season": 6.337915420532227
+          }
+        ]
+      },
+      {
+        "frame": 862,
+        "vertices": 141915,
+        "digest": "24110f52332d830a80a02f56a46172617f90eb1fd0eb5f99c3afd8b5dbb5c805",
+        "active_field_instances": {
+          "06 • Whip and scaffold foliage": 10,
+          "04 • Leaf fans": 4701,
+          "Nurse wood | alternating serrate blades": 483
+        },
+        "camera": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.04566269367933273
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.030045868828892708
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.07514575868844986
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "tissue": [
+          {
+            "axis": "TRUNK",
+            "max_reference_radius_mm": 197.101806640625,
+            "earliest_season": 0.3749999701976776,
+            "latest_season": 5.463294506072998
+          },
+          {
+            "axis": "B01",
+            "max_reference_radius_mm": 76.00007629394531,
+            "earliest_season": 3.619727611541748,
+            "latest_season": 4.692310810089111
+          },
+          {
+            "axis": "B04",
+            "max_reference_radius_mm": 76.00011444091797,
+            "earliest_season": 4.692307472229004,
+            "latest_season": 6.481089115142822
+          },
+          {
+            "axis": "B07",
+            "max_reference_radius_mm": 47.00003433227539,
+            "earliest_season": 6.337915420532227,
+            "latest_season": 7.352297782897949
+          },
+          {
+            "axis": "B07.4.3.S2",
+            "max_reference_radius_mm": 0.40862971544265747,
+            "earliest_season": 8.692307472229004,
+            "latest_season": 9.374103546142578
+          },
+          {
+            "axis": "Collar tongue 00",
+            "max_reference_radius_mm": 74.17571258544922,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "Collar tongue 03",
+            "max_reference_radius_mm": 74.17570495605469,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "B01.1",
+            "max_reference_radius_mm": 9.857775688171387,
+            "earliest_season": 5.463294506072998,
+            "latest_season": 6.337915420532227
+          }
+        ]
+      },
+      {
+        "frame": 1072,
+        "vertices": 130475,
+        "digest": "7d1416eb69753e34131ebf16e387a00bb6553939dd57f0e0d4b562ea93357083",
+        "active_field_instances": {
+          "03 • Axillary clusters": 606,
+          "04 • Leaf fans": 15535,
+          "Fan | clustered flowers": 35,
+          "Fan | alternate blades": 1376
+        },
+        "camera": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.046006396412849426
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.029767150059342384
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.07525543123483658
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "tissue": [
+          {
+            "axis": "TRUNK",
+            "max_reference_radius_mm": 197.101806640625,
+            "earliest_season": 0.3749999701976776,
+            "latest_season": 5.463294506072998
+          },
+          {
+            "axis": "B01",
+            "max_reference_radius_mm": 76.00007629394531,
+            "earliest_season": 3.619727611541748,
+            "latest_season": 4.692310810089111
+          },
+          {
+            "axis": "B04",
+            "max_reference_radius_mm": 76.00011444091797,
+            "earliest_season": 4.692307472229004,
+            "latest_season": 6.481089115142822
+          },
+          {
+            "axis": "B07",
+            "max_reference_radius_mm": 47.00003433227539,
+            "earliest_season": 6.337915420532227,
+            "latest_season": 7.352297782897949
+          },
+          {
+            "axis": "B07.4.3.S2",
+            "max_reference_radius_mm": 0.40862971544265747,
+            "earliest_season": 8.692307472229004,
+            "latest_season": 9.374103546142578
+          },
+          {
+            "axis": "Collar tongue 00",
+            "max_reference_radius_mm": 74.17571258544922,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "Collar tongue 03",
+            "max_reference_radius_mm": 74.17570495605469,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "B01.1",
+            "max_reference_radius_mm": 9.857775688171387,
+            "earliest_season": 5.463294506072998,
+            "latest_season": 6.337915420532227
+          }
+        ]
+      },
+      {
+        "frame": 1177,
+        "vertices": 130475,
+        "digest": "e783c40b7deb59e2c2d431cba793ac8aee7a4388ef79e8097752497b10de4695",
+        "active_field_instances": {
+          "03 • Axillary clusters": 852,
+          "04 • Leaf fans": 22356,
+          "Fan | clustered flowers": 195,
+          "Fan | alternate blades": 6645
+        },
+        "camera": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.046031124889850616
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.029769418761134148
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.07524693012237549
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "tissue": [
+          {
+            "axis": "TRUNK",
+            "max_reference_radius_mm": 197.101806640625,
+            "earliest_season": 0.3749999701976776,
+            "latest_season": 5.463294506072998
+          },
+          {
+            "axis": "B01",
+            "max_reference_radius_mm": 76.00007629394531,
+            "earliest_season": 3.619727611541748,
+            "latest_season": 4.692310810089111
+          },
+          {
+            "axis": "B04",
+            "max_reference_radius_mm": 76.00011444091797,
+            "earliest_season": 4.692307472229004,
+            "latest_season": 6.481089115142822
+          },
+          {
+            "axis": "B07",
+            "max_reference_radius_mm": 47.00003433227539,
+            "earliest_season": 6.337915420532227,
+            "latest_season": 7.352297782897949
+          },
+          {
+            "axis": "B07.4.3.S2",
+            "max_reference_radius_mm": 0.40862971544265747,
+            "earliest_season": 8.692307472229004,
+            "latest_season": 9.374103546142578
+          },
+          {
+            "axis": "Collar tongue 00",
+            "max_reference_radius_mm": 74.17571258544922,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "Collar tongue 03",
+            "max_reference_radius_mm": 74.17570495605469,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "B01.1",
+            "max_reference_radius_mm": 9.857775688171387,
+            "earliest_season": 5.463294506072998,
+            "latest_season": 6.337915420532227
+          }
+        ]
+      },
+      {
+        "frame": 1282,
+        "vertices": 130475,
+        "digest": "d582ec0d6555abc3c70b456ccc71d7e8106e935c022e6fcdb7562b9e1a4ddf2c",
+        "active_field_instances": {
+          "03 • Axillary clusters": 1251,
+          "04 • Leaf fans": 32713,
+          "Fan | clustered flowers": 270,
+          "Fan | alternate blades": 8972
+        },
+        "camera": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.045977890491485596
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.02978297881782055
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.07525462657213211
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "tissue": [
+          {
+            "axis": "TRUNK",
+            "max_reference_radius_mm": 197.101806640625,
+            "earliest_season": 0.3749999701976776,
+            "latest_season": 5.463294506072998
+          },
+          {
+            "axis": "B01",
+            "max_reference_radius_mm": 76.00007629394531,
+            "earliest_season": 3.619727611541748,
+            "latest_season": 4.692310810089111
+          },
+          {
+            "axis": "B04",
+            "max_reference_radius_mm": 76.00011444091797,
+            "earliest_season": 4.692307472229004,
+            "latest_season": 6.481089115142822
+          },
+          {
+            "axis": "B07",
+            "max_reference_radius_mm": 47.00003433227539,
+            "earliest_season": 6.337915420532227,
+            "latest_season": 7.352297782897949
+          },
+          {
+            "axis": "B07.4.3.S2",
+            "max_reference_radius_mm": 0.40862971544265747,
+            "earliest_season": 8.692307472229004,
+            "latest_season": 9.374103546142578
+          },
+          {
+            "axis": "Collar tongue 00",
+            "max_reference_radius_mm": 74.17571258544922,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "Collar tongue 03",
+            "max_reference_radius_mm": 74.17570495605469,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "B01.1",
+            "max_reference_radius_mm": 9.857775688171387,
+            "earliest_season": 5.463294506072998,
+            "latest_season": 6.337915420532227
+          }
+        ]
+      },
+      {
+        "frame": 1327,
+        "vertices": 130475,
+        "digest": "1dfe45a2f074e6b9d7485a8d7e9542c191a433e2a87116b5ee95c05e7ea01515",
+        "active_field_instances": {},
+        "camera": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.04602754861116409
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.029751909896731377
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.0752580314874649
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "tissue": [
+          {
+            "axis": "TRUNK",
+            "max_reference_radius_mm": 197.101806640625,
+            "earliest_season": 0.3749999701976776,
+            "latest_season": 5.463294506072998
+          },
+          {
+            "axis": "B01",
+            "max_reference_radius_mm": 76.00007629394531,
+            "earliest_season": 3.619727611541748,
+            "latest_season": 4.692310810089111
+          },
+          {
+            "axis": "B04",
+            "max_reference_radius_mm": 76.00011444091797,
+            "earliest_season": 4.692307472229004,
+            "latest_season": 6.481089115142822
+          },
+          {
+            "axis": "B07",
+            "max_reference_radius_mm": 47.00003433227539,
+            "earliest_season": 6.337915420532227,
+            "latest_season": 7.352297782897949
+          },
+          {
+            "axis": "B07.4.3.S2",
+            "max_reference_radius_mm": 0.40862971544265747,
+            "earliest_season": 8.692307472229004,
+            "latest_season": 9.374103546142578
+          },
+          {
+            "axis": "Collar tongue 00",
+            "max_reference_radius_mm": 74.17571258544922,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "Collar tongue 03",
+            "max_reference_radius_mm": 74.17570495605469,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "B01.1",
+            "max_reference_radius_mm": 9.857775688171387,
+            "earliest_season": 5.463294506072998,
+            "latest_season": 6.337915420532227
+          }
+        ]
+      },
+      {
+        "frame": 1382,
+        "vertices": 226265,
+        "digest": "721b2cd65841718e08a28c0b60416e0f01c8c23de9d9ea035aa66aa5471d0b19",
+        "active_field_instances": {
+          "03 • Axillary clusters": 19824,
+          "04 • Leaf fans": 352,
+          "Renewal | wood retained over winter": 3,
+          "Fan | clustered flowers": 4483,
+          "Fan | alternate blades": 226
+        },
+        "camera": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.04598125070333481
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.02978803776204586
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.07525074481964111
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "tissue": [
+          {
+            "axis": "TRUNK",
+            "max_reference_radius_mm": 197.101806640625,
+            "earliest_season": 0.3749999701976776,
+            "latest_season": 5.463294506072998
+          },
+          {
+            "axis": "B01",
+            "max_reference_radius_mm": 76.00007629394531,
+            "earliest_season": 3.619727611541748,
+            "latest_season": 4.692310810089111
+          },
+          {
+            "axis": "B04",
+            "max_reference_radius_mm": 76.00011444091797,
+            "earliest_season": 4.692307472229004,
+            "latest_season": 6.481089115142822
+          },
+          {
+            "axis": "B07",
+            "max_reference_radius_mm": 47.00003433227539,
+            "earliest_season": 6.337915420532227,
+            "latest_season": 7.352297782897949
+          },
+          {
+            "axis": "B07.4.3.S2",
+            "max_reference_radius_mm": 0.40862971544265747,
+            "earliest_season": 8.692307472229004,
+            "latest_season": 9.374103546142578
+          },
+          {
+            "axis": "Collar tongue 00",
+            "max_reference_radius_mm": 74.17571258544922,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "Collar tongue 03",
+            "max_reference_radius_mm": 74.17570495605469,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "B01.1",
+            "max_reference_radius_mm": 9.857775688171387,
+            "earliest_season": 5.463294506072998,
+            "latest_season": 6.337915420532227
+          }
+        ]
+      },
+      {
+        "frame": 1397,
+        "vertices": 226265,
+        "digest": "62501b0530ae0a20b8a3ddcbca7283a9db106f30cb49c99e3a4a720a52fc539b",
+        "active_field_instances": {
+          "03 • Axillary clusters": 20094,
+          "04 • Leaf fans": 28229,
+          "Renewal | wood retained over winter": 216,
+          "Fan | clustered flowers": 4545,
+          "Fan | alternate blades": 7646
+        },
+        "camera": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.04597705602645874
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.029774485155940056
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.07525978237390518
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "tissue": [
+          {
+            "axis": "TRUNK",
+            "max_reference_radius_mm": 197.101806640625,
+            "earliest_season": 0.3749999701976776,
+            "latest_season": 5.463294506072998
+          },
+          {
+            "axis": "B01",
+            "max_reference_radius_mm": 76.00007629394531,
+            "earliest_season": 3.619727611541748,
+            "latest_season": 4.692310810089111
+          },
+          {
+            "axis": "B04",
+            "max_reference_radius_mm": 76.00011444091797,
+            "earliest_season": 4.692307472229004,
+            "latest_season": 6.481089115142822
+          },
+          {
+            "axis": "B07",
+            "max_reference_radius_mm": 47.00003433227539,
+            "earliest_season": 6.337915420532227,
+            "latest_season": 7.352297782897949
+          },
+          {
+            "axis": "B07.4.3.S2",
+            "max_reference_radius_mm": 0.40862971544265747,
+            "earliest_season": 8.692307472229004,
+            "latest_season": 9.374103546142578
+          },
+          {
+            "axis": "Collar tongue 00",
+            "max_reference_radius_mm": 74.17571258544922,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "Collar tongue 03",
+            "max_reference_radius_mm": 74.17570495605469,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "B01.1",
+            "max_reference_radius_mm": 9.857775688171387,
+            "earliest_season": 5.463294506072998,
+            "latest_season": 6.337915420532227
+          }
+        ]
+      },
+      {
+        "frame": 1456,
+        "vertices": 130475,
+        "digest": "c42eb03d4431bcd90e502986b6edfe3970cfb5c7bfeefbf5d10f65c76b193fd2",
+        "active_field_instances": {
+          "03 • Axillary clusters": 1367,
+          "04 • Leaf fans": 35521,
+          "Renewal | wood retained over winter": 150,
+          "Fan | clustered flowers": 272,
+          "Fan | alternate blades": 8972
+        },
+        "camera": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.045990951359272
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.0297760721296072
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.07525479793548584
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "tissue": [
+          {
+            "axis": "TRUNK",
+            "max_reference_radius_mm": 197.101806640625,
+            "earliest_season": 0.3749999701976776,
+            "latest_season": 5.463294506072998
+          },
+          {
+            "axis": "B01",
+            "max_reference_radius_mm": 76.00007629394531,
+            "earliest_season": 3.619727611541748,
+            "latest_season": 4.692310810089111
+          },
+          {
+            "axis": "B04",
+            "max_reference_radius_mm": 76.00011444091797,
+            "earliest_season": 4.692307472229004,
+            "latest_season": 6.481089115142822
+          },
+          {
+            "axis": "B07",
+            "max_reference_radius_mm": 47.00003433227539,
+            "earliest_season": 6.337915420532227,
+            "latest_season": 7.352297782897949
+          },
+          {
+            "axis": "B07.4.3.S2",
+            "max_reference_radius_mm": 0.40862971544265747,
+            "earliest_season": 8.692307472229004,
+            "latest_season": 9.374103546142578
+          },
+          {
+            "axis": "Collar tongue 00",
+            "max_reference_radius_mm": 74.17571258544922,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "Collar tongue 03",
+            "max_reference_radius_mm": 74.17570495605469,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "B01.1",
+            "max_reference_radius_mm": 9.857775688171387,
+            "earliest_season": 5.463294506072998,
+            "latest_season": 6.337915420532227
+          }
+        ]
+      },
+      {
+        "frame": 1498,
+        "vertices": 130475,
+        "digest": "e20c50a6fee56855383af074543367763b5b47e16f846ba62ffa4ecffd9f0fad",
+        "active_field_instances": {
+          "04 • Leaf fans": 35521,
+          "Fan | alternate blades": 8972
+        },
+        "camera": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.046049997210502625
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.029764695093035698
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.07524413615465164
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "tissue": [
+          {
+            "axis": "TRUNK",
+            "max_reference_radius_mm": 197.101806640625,
+            "earliest_season": 0.3749999701976776,
+            "latest_season": 5.463294506072998
+          },
+          {
+            "axis": "B01",
+            "max_reference_radius_mm": 76.00007629394531,
+            "earliest_season": 3.619727611541748,
+            "latest_season": 4.692310810089111
+          },
+          {
+            "axis": "B04",
+            "max_reference_radius_mm": 76.00011444091797,
+            "earliest_season": 4.692307472229004,
+            "latest_season": 6.481089115142822
+          },
+          {
+            "axis": "B07",
+            "max_reference_radius_mm": 47.00003433227539,
+            "earliest_season": 6.337915420532227,
+            "latest_season": 7.352297782897949
+          },
+          {
+            "axis": "B07.4.3.S2",
+            "max_reference_radius_mm": 0.40862971544265747,
+            "earliest_season": 8.692307472229004,
+            "latest_season": 9.374103546142578
+          },
+          {
+            "axis": "Collar tongue 00",
+            "max_reference_radius_mm": 74.17571258544922,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "Collar tongue 03",
+            "max_reference_radius_mm": 74.17570495605469,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "B01.1",
+            "max_reference_radius_mm": 9.857775688171387,
+            "earliest_season": 5.463294506072998,
+            "latest_season": 6.337915420532227
+          }
+        ]
+      },
+      {
+        "frame": 1522,
+        "vertices": 130475,
+        "digest": "b26e2cdba12b9fbbd7bf2574aa2c25810b6840d1c53ee364995330fe9471d276",
+        "active_field_instances": {
+          "04 • Leaf fans": 35337,
+          "Fan | alternate blades": 8891
+        },
+        "camera": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.04599526524543762
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.02977144531905651
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.07525621354579926
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "tissue": [
+          {
+            "axis": "TRUNK",
+            "max_reference_radius_mm": 197.101806640625,
+            "earliest_season": 0.3749999701976776,
+            "latest_season": 5.463294506072998
+          },
+          {
+            "axis": "B01",
+            "max_reference_radius_mm": 76.00007629394531,
+            "earliest_season": 3.619727611541748,
+            "latest_season": 4.692310810089111
+          },
+          {
+            "axis": "B04",
+            "max_reference_radius_mm": 76.00011444091797,
+            "earliest_season": 4.692307472229004,
+            "latest_season": 6.481089115142822
+          },
+          {
+            "axis": "B07",
+            "max_reference_radius_mm": 47.00003433227539,
+            "earliest_season": 6.337915420532227,
+            "latest_season": 7.352297782897949
+          },
+          {
+            "axis": "B07.4.3.S2",
+            "max_reference_radius_mm": 0.40862971544265747,
+            "earliest_season": 8.692307472229004,
+            "latest_season": 9.374103546142578
+          },
+          {
+            "axis": "Collar tongue 00",
+            "max_reference_radius_mm": 74.17571258544922,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "Collar tongue 03",
+            "max_reference_radius_mm": 74.17570495605469,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "B01.1",
+            "max_reference_radius_mm": 9.857775688171387,
+            "earliest_season": 5.463294506072998,
+            "latest_season": 6.337915420532227
+          }
+        ]
+      },
+      {
+        "frame": 1545,
+        "vertices": 130475,
+        "digest": "c09c26aa964a44854b649030bbf22f9b944d011154f84e43120566edc59f3071",
+        "active_field_instances": {
+          "04 • Leaf fans": 21869,
+          "Fan | alternate blades": 5301
+        },
+        "camera": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.04598803073167801
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.029788920655846596
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.07524824142456055
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "tissue": [
+          {
+            "axis": "TRUNK",
+            "max_reference_radius_mm": 197.101806640625,
+            "earliest_season": 0.3749999701976776,
+            "latest_season": 5.463294506072998
+          },
+          {
+            "axis": "B01",
+            "max_reference_radius_mm": 76.00007629394531,
+            "earliest_season": 3.619727611541748,
+            "latest_season": 4.692310810089111
+          },
+          {
+            "axis": "B04",
+            "max_reference_radius_mm": 76.00011444091797,
+            "earliest_season": 4.692307472229004,
+            "latest_season": 6.481089115142822
+          },
+          {
+            "axis": "B07",
+            "max_reference_radius_mm": 47.00003433227539,
+            "earliest_season": 6.337915420532227,
+            "latest_season": 7.352297782897949
+          },
+          {
+            "axis": "B07.4.3.S2",
+            "max_reference_radius_mm": 0.40862971544265747,
+            "earliest_season": 8.692307472229004,
+            "latest_season": 9.374103546142578
+          },
+          {
+            "axis": "Collar tongue 00",
+            "max_reference_radius_mm": 74.17571258544922,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "Collar tongue 03",
+            "max_reference_radius_mm": 74.17570495605469,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "B01.1",
+            "max_reference_radius_mm": 9.857775688171387,
+            "earliest_season": 5.463294506072998,
+            "latest_season": 6.337915420532227
+          }
+        ]
+      },
+      {
+        "frame": 1567,
+        "vertices": 130475,
+        "digest": "284df4441997909306db37159bb67f26f366770e4e51c95f2c402afcbf874952",
+        "active_field_instances": {},
+        "camera": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.04601210355758667
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.029780900105834007
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.07524585723876953
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "tissue": [
+          {
+            "axis": "TRUNK",
+            "max_reference_radius_mm": 197.101806640625,
+            "earliest_season": 0.3749999701976776,
+            "latest_season": 5.463294506072998
+          },
+          {
+            "axis": "B01",
+            "max_reference_radius_mm": 76.00007629394531,
+            "earliest_season": 3.619727611541748,
+            "latest_season": 4.692310810089111
+          },
+          {
+            "axis": "B04",
+            "max_reference_radius_mm": 76.00011444091797,
+            "earliest_season": 4.692307472229004,
+            "latest_season": 6.481089115142822
+          },
+          {
+            "axis": "B07",
+            "max_reference_radius_mm": 47.00003433227539,
+            "earliest_season": 6.337915420532227,
+            "latest_season": 7.352297782897949
+          },
+          {
+            "axis": "B07.4.3.S2",
+            "max_reference_radius_mm": 0.40862971544265747,
+            "earliest_season": 8.692307472229004,
+            "latest_season": 9.374103546142578
+          },
+          {
+            "axis": "Collar tongue 00",
+            "max_reference_radius_mm": 74.17571258544922,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "Collar tongue 03",
+            "max_reference_radius_mm": 74.17570495605469,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "B01.1",
+            "max_reference_radius_mm": 9.857775688171387,
+            "earliest_season": 5.463294506072998,
+            "latest_season": 6.337915420532227
+          }
+        ]
+      },
+      {
+        "frame": 1623,
+        "vertices": 226265,
+        "digest": "3c8d637433a61a25d92c5704674e584110ae6705d525f581a8d7aaee403f47d4",
+        "active_field_instances": {
+          "03 • Axillary clusters": 19824,
+          "04 • Leaf fans": 352,
+          "Renewal | wood retained over winter": 1,
+          "Fan | clustered flowers": 4483,
+          "Fan | alternate blades": 226
+        },
+        "camera": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.046011894941329956
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.029784539714455605
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.07524380087852478
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "tissue": [
+          {
+            "axis": "TRUNK",
+            "max_reference_radius_mm": 197.101806640625,
+            "earliest_season": 0.3749999701976776,
+            "latest_season": 5.463294506072998
+          },
+          {
+            "axis": "B01",
+            "max_reference_radius_mm": 76.00007629394531,
+            "earliest_season": 3.619727611541748,
+            "latest_season": 4.692310810089111
+          },
+          {
+            "axis": "B04",
+            "max_reference_radius_mm": 76.00011444091797,
+            "earliest_season": 4.692307472229004,
+            "latest_season": 6.481089115142822
+          },
+          {
+            "axis": "B07",
+            "max_reference_radius_mm": 47.00003433227539,
+            "earliest_season": 6.337915420532227,
+            "latest_season": 7.352297782897949
+          },
+          {
+            "axis": "B07.4.3.S2",
+            "max_reference_radius_mm": 0.40862971544265747,
+            "earliest_season": 8.692307472229004,
+            "latest_season": 9.374103546142578
+          },
+          {
+            "axis": "Collar tongue 00",
+            "max_reference_radius_mm": 74.17571258544922,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "Collar tongue 03",
+            "max_reference_radius_mm": 74.17570495605469,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "B01.1",
+            "max_reference_radius_mm": 9.857775688171387,
+            "earliest_season": 5.463294506072998,
+            "latest_season": 6.337915420532227
+          }
+        ]
+      },
+      {
+        "frame": 1646,
+        "vertices": 226265,
+        "digest": "3e670ad3fa97e015bac2b54a558f7afe37a7e11ae41629cccdb9710f40f79bb9",
+        "active_field_instances": {
+          "03 • Axillary clusters": 16091,
+          "04 • Leaf fans": 35488,
+          "Renewal | wood retained over winter": 282,
+          "Fan | clustered flowers": 3467,
+          "Fan | alternate blades": 8936
+        },
+        "camera": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.04600977897644043
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.029768558219075203
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.07525824010372162
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "tissue": [
+          {
+            "axis": "TRUNK",
+            "max_reference_radius_mm": 197.101806640625,
+            "earliest_season": 0.3749999701976776,
+            "latest_season": 5.463294506072998
+          },
+          {
+            "axis": "B01",
+            "max_reference_radius_mm": 76.00007629394531,
+            "earliest_season": 3.619727611541748,
+            "latest_season": 4.692310810089111
+          },
+          {
+            "axis": "B04",
+            "max_reference_radius_mm": 76.00011444091797,
+            "earliest_season": 4.692307472229004,
+            "latest_season": 6.481089115142822
+          },
+          {
+            "axis": "B07",
+            "max_reference_radius_mm": 47.00003433227539,
+            "earliest_season": 6.337915420532227,
+            "latest_season": 7.352297782897949
+          },
+          {
+            "axis": "B07.4.3.S2",
+            "max_reference_radius_mm": 0.40862971544265747,
+            "earliest_season": 8.692307472229004,
+            "latest_season": 9.374103546142578
+          },
+          {
+            "axis": "Collar tongue 00",
+            "max_reference_radius_mm": 74.17571258544922,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "Collar tongue 03",
+            "max_reference_radius_mm": 74.17570495605469,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "B01.1",
+            "max_reference_radius_mm": 9.857775688171387,
+            "earliest_season": 5.463294506072998,
+            "latest_season": 6.337915420532227
+          }
+        ]
+      },
+      {
+        "frame": 1702,
+        "vertices": 130475,
+        "digest": "abd79a7281759af947dba245a874583417f796dc3a3a5cf408118169f54b3be4",
+        "active_field_instances": {
+          "03 • Axillary clusters": 1367,
+          "04 • Leaf fans": 35521,
+          "Renewal | wood retained over winter": 67,
+          "Fan | clustered flowers": 272,
+          "Fan | alternate blades": 8972
+        },
+        "camera": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.046017616987228394
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.029835084453225136
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.07525214552879333
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "tissue": [
+          {
+            "axis": "TRUNK",
+            "max_reference_radius_mm": 197.101806640625,
+            "earliest_season": 0.3749999701976776,
+            "latest_season": 5.463294506072998
+          },
+          {
+            "axis": "B01",
+            "max_reference_radius_mm": 76.00007629394531,
+            "earliest_season": 3.619727611541748,
+            "latest_season": 4.692310810089111
+          },
+          {
+            "axis": "B04",
+            "max_reference_radius_mm": 76.00011444091797,
+            "earliest_season": 4.692307472229004,
+            "latest_season": 6.481089115142822
+          },
+          {
+            "axis": "B07",
+            "max_reference_radius_mm": 47.00003433227539,
+            "earliest_season": 6.337915420532227,
+            "latest_season": 7.352297782897949
+          },
+          {
+            "axis": "B07.4.3.S2",
+            "max_reference_radius_mm": 0.40862971544265747,
+            "earliest_season": 8.692307472229004,
+            "latest_season": 9.374103546142578
+          },
+          {
+            "axis": "Collar tongue 00",
+            "max_reference_radius_mm": 74.17571258544922,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "Collar tongue 03",
+            "max_reference_radius_mm": 74.17570495605469,
+            "earliest_season": 0.375,
+            "latest_season": 0.375
+          },
+          {
+            "axis": "B01.1",
+            "max_reference_radius_mm": 9.857775688171387,
+            "earliest_season": 5.463294506072998,
+            "latest_season": 6.337915420532227
+          }
+        ]
+      }
+    ]
+  },
+  "rows": 27,
+  "scope": "All original mesh controls, shape positions and supported attribute values matched exactly. Exact evaluated vertex and transform samples for 19 camera-independent organ fields plus selected leaf and flower instance counts and the native starting camera. Cork chart values at tracked wood control positions were identical across all 27 dates."
+}

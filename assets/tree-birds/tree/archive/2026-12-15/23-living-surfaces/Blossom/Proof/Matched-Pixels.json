@@ -1,0 +1,75 @@
+{
+  "pairs": [
+    {
+      "frame": 1,
+      "view": "bole",
+      "width": 712,
+      "height": 534,
+      "mean_max_channel_delta": 0.0007,
+      "exact_matches": 379936,
+      "pixels_changed_by_at_least_12": 0,
+      "source_file": "bole-0001.png"
+    },
+    {
+      "frame": 547,
+      "view": "bole",
+      "width": 712,
+      "height": 534,
+      "mean_max_channel_delta": 7.5049,
+      "exact_matches": 102161,
+      "pixels_changed_by_at_least_12": 108467,
+      "source_file": "bole-0547.png"
+    },
+    {
+      "frame": 1327,
+      "view": "bole",
+      "width": 712,
+      "height": 534,
+      "mean_max_channel_delta": 7.9748,
+      "exact_matches": 125383,
+      "pixels_changed_by_at_least_12": 114346,
+      "source_file": "bole-1327.png"
+    },
+    {
+      "frame": 1567,
+      "view": "bole",
+      "width": 712,
+      "height": 534,
+      "mean_max_channel_delta": 7.9126,
+      "exact_matches": 123280,
+      "pixels_changed_by_at_least_12": 112725,
+      "source_file": "bole-1567.png"
+    },
+    {
+      "frame": 1702,
+      "view": "bole",
+      "width": 712,
+      "height": 534,
+      "mean_max_channel_delta": 8.278,
+      "exact_matches": 119292,
+      "pixels_changed_by_at_least_12": 116666,
+      "source_file": "bole-1702.png"
+    },
+    {
+      "frame": 1567,
+      "view": "heel",
+      "width": 712,
+      "height": 534,
+      "mean_max_channel_delta": 4.7492,
+      "exact_matches": 197204,
+      "pixels_changed_by_at_least_12": 68590,
+      "source_file": "heel-1567.png"
+    },
+    {
+      "frame": 1382,
+      "view": "junction",
+      "width": 712,
+      "height": 534,
+      "mean_max_channel_delta": 6.5164,
+      "exact_matches": 175088,
+      "pixels_changed_by_at_least_12": 94524,
+      "source_file": "junction-1382.png"
+    }
+  ],
+  "scope": "Whole-image RGB channel differences of matched native renders. Denoising may propagate faint changes beyond bark edges. The checks establish a visible change with an unchanged camera, not photometric realism."
+}
