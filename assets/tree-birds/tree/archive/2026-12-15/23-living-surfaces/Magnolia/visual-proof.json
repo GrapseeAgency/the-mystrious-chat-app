@@ -1,0 +1,329 @@
+{
+  "matched_native_before_after": {
+    "Bark-First": {
+      "max": 70.0,
+      "mean": 1.018139123916626,
+      "pixels_over_4": 23082
+    },
+    "Bark-Year2": {
+      "max": 92.0,
+      "mean": 1.2246836423873901,
+      "pixels_over_4": 27024
+    },
+    "Silver-Fork": {
+      "max": 83.0,
+      "mean": 18.49749755859375,
+      "pixels_over_4": 459644
+    },
+    "Soft": {
+      "max": 64.0,
+      "mean": 0.36373329162597656,
+      "pixels_over_4": 12722
+    },
+    "Young-Fork": {
+      "max": 104.0,
+      "mean": 6.974406719207764,
+      "pixels_over_4": 107303
+    }
+  },
+  "phone_clearance": {
+    "Phone-Autumn": {
+      "alpha_threshold": 16,
+      "extent_yx": [
+        [
+          308,
+          33
+        ],
+        [
+          1444,
+          744
+        ]
+      ],
+      "edge_clear": true,
+      "margin_pixels": {
+        "left": 33,
+        "right": 7,
+        "top": 308
+      }
+    },
+    "Phone-Begin": {
+      "alpha_threshold": 16,
+      "extent_yx": [
+        [
+          943,
+          366
+        ],
+        [
+          1473,
+          575
+        ]
+      ],
+      "edge_clear": true,
+      "margin_pixels": {
+        "left": 366,
+        "right": 176,
+        "top": 943
+      }
+    },
+    "Phone-Bloom": {
+      "alpha_threshold": 16,
+      "extent_yx": [
+        [
+          300,
+          19
+        ],
+        [
+          1439,
+          744
+        ]
+      ],
+      "edge_clear": true,
+      "margin_pixels": {
+        "left": 19,
+        "right": 7,
+        "top": 300
+      }
+    },
+    "Phone-Form": {
+      "alpha_threshold": 16,
+      "extent_yx": [
+        [
+          158,
+          278
+        ],
+        [
+          1370,
+          677
+        ]
+      ],
+      "edge_clear": true,
+      "margin_pixels": {
+        "left": 278,
+        "right": 74,
+        "top": 158
+      }
+    },
+    "Phone-Summer": {
+      "alpha_threshold": 16,
+      "extent_yx": [
+        [
+          310,
+          24
+        ],
+        [
+          1378,
+          738
+        ]
+      ],
+      "edge_clear": true,
+      "margin_pixels": {
+        "left": 24,
+        "right": 13,
+        "top": 310
+      }
+    },
+    "Phone-Winter": {
+      "alpha_threshold": 16,
+      "extent_yx": [
+        [
+          308,
+          25
+        ],
+        [
+          1378,
+          735
+        ]
+      ],
+      "edge_clear": true,
+      "margin_pixels": {
+        "left": 25,
+        "right": 16,
+        "top": 308
+      }
+    },
+    "Phone-Young": {
+      "alpha_threshold": 16,
+      "extent_yx": [
+        [
+          835,
+          293
+        ],
+        [
+          1397,
+          647
+        ]
+      ],
+      "edge_clear": true,
+      "margin_pixels": {
+        "left": 293,
+        "right": 104,
+        "top": 835
+      }
+    }
+  },
+  "film": {
+    "film_SHA256": "0c7206c6ed78b41af1f8394f4762cc853d18791076a90fd764d497c09dac2f2e",
+    "distinct_new_native_poses": 22,
+    "decoded_frames": 407,
+    "seconds": 33.916667,
+    "shots": [
+      {
+        "image": "Pioneer",
+        "caption": "A shoot breaks the surface",
+        "hold": 22,
+        "digest": "118ca0f32a567e84bc14672a2c34744f71b558365f459d6d9088fbd1c6c5cba5",
+        "worst_mean_pixel_error": 1.4935863018035889
+      },
+      {
+        "image": "Soft",
+        "caption": "Young, soft green bark",
+        "hold": 16,
+        "digest": "90493e4ed9018b0227eaeb798439f43f28e517b3087ddc78d4e98036c4748476",
+        "worst_mean_pixel_error": 1.3356739282608032
+      },
+      {
+        "image": "Sapling",
+        "caption": "The same shoot in summer",
+        "hold": 17,
+        "digest": "0e4d5b1c9be6d2b8de0a70cb1beaa62a7d7bcfbc484ff340bfb522e22e45e01c",
+        "worst_mean_pixel_error": 1.6215827465057373
+      },
+      {
+        "image": "Bark-First",
+        "caption": "The first winter, now with cork",
+        "hold": 22,
+        "digest": "3b554970da47123d44751cdd42c5fdfde7116c19972cb33b1c3bdf2afe6817e7",
+        "worst_mean_pixel_error": 1.352687120437622
+      },
+      {
+        "image": "Bark-Year2",
+        "caption": "The same first wood at the handoff",
+        "hold": 18,
+        "digest": "124a880521ca47b7a17b55153fdc2ec1d1949a0c2a3add0dcf2df81bf5a85366",
+        "worst_mean_pixel_error": 1.3885937929153442
+      },
+      {
+        "image": "Sheath",
+        "caption": "The next leaf begins to unfold",
+        "hold": 20,
+        "digest": "8dfeac258ced82dd6c53b0f8608f554c444a77a61f7e32f6addc7c6c2a76af30",
+        "worst_mean_pixel_error": 1.3865656852722168
+      },
+      {
+        "image": "Below",
+        "caption": "New veins beneath a blade",
+        "hold": 15,
+        "digest": "72f861d8d5e5458361bd184642ef333f3747a493425ac925c5fcb67c12c38fdc",
+        "worst_mean_pixel_error": 1.482237458229065
+      },
+      {
+        "image": "Year2",
+        "caption": "Two summers",
+        "hold": 14,
+        "digest": "c89fe51ac9313a45d907687c99eef83859bd04621f03277003252691b0e5f208",
+        "worst_mean_pixel_error": 1.8953880071640015
+      },
+      {
+        "image": "Year4",
+        "caption": "A stronger leader",
+        "hold": 12,
+        "digest": "08b5ccc9f8fc505a8716811c2a286c72f37c351de813e91420a49cd5ca1a4a64",
+        "worst_mean_pixel_error": 2.0091922283172607
+      },
+      {
+        "image": "Young-Fork",
+        "caption": "One young fork, approximately year seven",
+        "hold": 22,
+        "digest": "fc29471f7b33d19a7241936f231ef8231de779b1b6070e3e1f8d9905e3615421",
+        "worst_mean_pixel_error": 1.3187159299850464
+      },
+      {
+        "image": "Year7",
+        "caption": "Low arms start to spread",
+        "hold": 14,
+        "digest": "d2f9427b6a9af975c9672f89b238297665cd4e69be75624e0de828a1c45987bb",
+        "worst_mean_pixel_error": 1.7584247589111328
+      },
+      {
+        "image": "Year12",
+        "caption": "Twelve summers",
+        "hold": 12,
+        "digest": "d894fab9f69b6f94923cbb760bb848fb4f2447a259f18c016649ba7648e0c041",
+        "worst_mean_pixel_error": 1.7507355213165283
+      },
+      {
+        "image": "Crown-Fork",
+        "caption": "A broader shoulder on the same fork",
+        "hold": 17,
+        "digest": "48ea6f450af94b1dbb159646338c16d33deec2eab28ed1f799d5753bc73a63df",
+        "worst_mean_pixel_error": 1.1953816413879395
+      },
+      {
+        "image": "Year16",
+        "caption": "The clearing fills slowly",
+        "hold": 12,
+        "digest": "04a0d4ce5355814e63a3295b265ea9ca42944d345bab6f38f1515147d0cecc50",
+        "worst_mean_pixel_error": 1.7628412246704102
+      },
+      {
+        "image": "Year23",
+        "caption": "The same permanent wood",
+        "hold": 14,
+        "digest": "3edd0a40c4992fa3cd665a82452c58fbebc28808343b223ad51065ca03ac15ae",
+        "worst_mean_pixel_error": 2.037687063217163
+      },
+      {
+        "image": "Silver-Fork",
+        "caption": "The old fork we first saw in year seven",
+        "hold": 24,
+        "digest": "8852882901025edb49c0d128b912db50fef187c9bdf14458655d663879b43e26",
+        "worst_mean_pixel_error": 1.165009617805481
+      },
+      {
+        "image": "Silver-Collar",
+        "caption": "Mottled silver gray, still mostly smooth",
+        "hold": 22,
+        "digest": "8e4f6cef076f9c5b400abf56a75b8312b69bca95e1c3a43b8da51b67ce1a63b0",
+        "worst_mean_pixel_error": 1.235738754272461
+      },
+      {
+        "image": "Opening-Cup",
+        "caption": "Flower before leaf",
+        "hold": 22,
+        "digest": "1f406b4889ebb0939bac2018fd9d7b267f37ca024657332cab5a6311551d0d71",
+        "worst_mean_pixel_error": 1.5900893211364746
+      },
+      {
+        "image": "Bloom",
+        "caption": "Spring \u00b7 year twenty-five",
+        "hold": 22,
+        "digest": "01798da0d95aa9b21e2ae5698bafc2f38490cc0df02892d7d4a9a0d96ba37c49",
+        "worst_mean_pixel_error": 1.9266836643218994
+      },
+      {
+        "image": "Summer",
+        "caption": "Summer \u00b7 green canopy",
+        "hold": 20,
+        "digest": "391f173f6008a912c6f4e266fb645a00350357966fb4e560a50c70a4a2732495",
+        "worst_mean_pixel_error": 2.0439701080322266
+      },
+      {
+        "image": "Autumn",
+        "caption": "Autumn \u00b7 falling ochre leaves",
+        "hold": 22,
+        "digest": "e53d52bf553f5cb4ef79fb03b254a9e009273c8558376ea1004571153e7963ce",
+        "worst_mean_pixel_error": 2.6025094985961914
+      },
+      {
+        "image": "Winter",
+        "caption": "Winter \u00b7 buds for next spring",
+        "hold": 28,
+        "digest": "557a02e495bcb046315e56a0f2a38ed12569dd9f6e76adff0a42f2471d9ee015",
+        "worst_mean_pixel_error": 1.4278295040130615
+      }
+    ]
+  },
+  "media_master_SHA256": "332181b54d6203581fdbb0b96a1bdc2736e8d9962c9aff400789bfc35cab1b25",
+  "native_image_source_count": 29,
+  "baseline_pinned_SHA256": "040983f04a3ecd8ccc7fbdb573403c2a3648868d41e832914bc5247f161ab707"
+}

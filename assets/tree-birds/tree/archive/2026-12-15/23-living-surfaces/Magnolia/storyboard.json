@@ -1,0 +1,112 @@
+[
+  {
+    "image": "Pioneer",
+    "caption": "A shoot breaks the surface",
+    "hold": 22
+  },
+  {
+    "image": "Soft",
+    "caption": "Young, soft green bark",
+    "hold": 16
+  },
+  {
+    "image": "Sapling",
+    "caption": "The same shoot in summer",
+    "hold": 17
+  },
+  {
+    "image": "Bark-First",
+    "caption": "The first winter, now with cork",
+    "hold": 22
+  },
+  {
+    "image": "Bark-Year2",
+    "caption": "The same first wood at the handoff",
+    "hold": 18
+  },
+  {
+    "image": "Sheath",
+    "caption": "The next leaf begins to unfold",
+    "hold": 20
+  },
+  {
+    "image": "Below",
+    "caption": "New veins beneath a blade",
+    "hold": 15
+  },
+  {
+    "image": "Year2",
+    "caption": "Two summers",
+    "hold": 14
+  },
+  {
+    "image": "Year4",
+    "caption": "A stronger leader",
+    "hold": 12
+  },
+  {
+    "image": "Young-Fork",
+    "caption": "One young fork, approximately year seven",
+    "hold": 22
+  },
+  {
+    "image": "Year7",
+    "caption": "Low arms start to spread",
+    "hold": 14
+  },
+  {
+    "image": "Year12",
+    "caption": "Twelve summers",
+    "hold": 12
+  },
+  {
+    "image": "Crown-Fork",
+    "caption": "A broader shoulder on the same fork",
+    "hold": 17
+  },
+  {
+    "image": "Year16",
+    "caption": "The clearing fills slowly",
+    "hold": 12
+  },
+  {
+    "image": "Year23",
+    "caption": "The same permanent wood",
+    "hold": 14
+  },
+  {
+    "image": "Silver-Fork",
+    "caption": "The old fork we first saw in year seven",
+    "hold": 24
+  },
+  {
+    "image": "Silver-Collar",
+    "caption": "Mottled silver gray, still mostly smooth",
+    "hold": 22
+  },
+  {
+    "image": "Opening-Cup",
+    "caption": "Flower before leaf",
+    "hold": 22
+  },
+  {
+    "image": "Bloom",
+    "caption": "Spring · year twenty-five",
+    "hold": 22
+  },
+  {
+    "image": "Summer",
+    "caption": "Summer · green canopy",
+    "hold": 20
+  },
+  {
+    "image": "Autumn",
+    "caption": "Autumn · falling ochre leaves",
+    "hold": 22
+  },
+  {
+    "image": "Winter",
+    "caption": "Winter · buds for next spring",
+    "hold": 28
+  }
+]
