@@ -1,0 +1,153 @@
+{
+  "input": "5a0fa9bf6ef389ee4bd4d2323db2114c53cbaf6e935ce3870b04fba9f6e8e312",
+  "output": "1fd5ed381a6de44e85daee92501c40a713a2417e9f9219351f25b70c9572cc49",
+  "vein_contacts": {
+    "contacts_before": 1452,
+    "contacts_after": 4032,
+    "entered": 2580,
+    "lost": 0,
+    "stalk_contact": 112,
+    "midrib_sheet": 112,
+    "samples": 4032
+  },
+  "groups": {
+    "1285": {
+      "contacts_before": 196,
+      "contacts_after": 576,
+      "entered": 380,
+      "lost": 0,
+      "stalk_contact": 16,
+      "midrib_sheet": 16,
+      "samples": 576
+    },
+    "1294": {
+      "contacts_before": 207,
+      "contacts_after": 576,
+      "entered": 369,
+      "lost": 0,
+      "stalk_contact": 16,
+      "midrib_sheet": 16,
+      "samples": 576
+    },
+    "1319": {
+      "contacts_before": 210,
+      "contacts_after": 576,
+      "entered": 366,
+      "lost": 0,
+      "stalk_contact": 16,
+      "midrib_sheet": 16,
+      "samples": 576
+    },
+    "1434": {
+      "contacts_before": 207,
+      "contacts_after": 576,
+      "entered": 369,
+      "lost": 0,
+      "stalk_contact": 16,
+      "midrib_sheet": 16,
+      "samples": 576
+    },
+    "1457": {
+      "contacts_before": 213,
+      "contacts_after": 576,
+      "entered": 363,
+      "lost": 0,
+      "stalk_contact": 16,
+      "midrib_sheet": 16,
+      "samples": 576
+    },
+    "9721": {
+      "contacts_before": 210,
+      "contacts_after": 576,
+      "entered": 366,
+      "lost": 0,
+      "stalk_contact": 16,
+      "midrib_sheet": 16,
+      "samples": 576
+    },
+    "9830": {
+      "contacts_before": 209,
+      "contacts_after": 576,
+      "entered": 367,
+      "lost": 0,
+      "stalk_contact": 16,
+      "midrib_sheet": 16,
+      "samples": 576
+    }
+  },
+  "nursery": {
+    "01": {
+      "shared_blades": 412,
+      "dates": [
+        1275,
+        1280,
+        1285,
+        1294,
+        1298,
+        1306,
+        1319,
+        1326,
+        1341,
+        1360,
+        1390,
+        1424,
+        1434,
+        1439,
+        1441,
+        1442,
+        1443,
+        1444,
+        1445,
+        1446,
+        1447,
+        1448,
+        1449,
+        1450,
+        1452,
+        1455,
+        1459
+      ],
+      "before": 0,
+      "after": 0,
+      "max_matrix_element_change": 0,
+      "max_tip_reach_change_mm": 0
+    },
+    "04": {
+      "shared_blades": 436,
+      "dates": [
+        1275,
+        1280,
+        1285,
+        1294,
+        1298,
+        1306,
+        1319,
+        1326,
+        1341,
+        1360,
+        1390,
+        1424,
+        1434,
+        1439,
+        1441,
+        1442,
+        1443,
+        1444,
+        1445,
+        1446,
+        1447,
+        1448,
+        1449,
+        1450,
+        1452,
+        1455,
+        1459
+      ],
+      "before": 0,
+      "after": 0,
+      "max_matrix_element_change": 0,
+      "max_tip_reach_change_mm": 0
+    }
+  },
+  "scope": "Same leaf station ID, same input carrier, same donor and same dates per form. Blade skin vs live trunk and temporary shoots. Other leaves, veins, support materials, ground and flowers are not part of this crossing check. Vein contact numbers count donor/side/date pairs with a nonempty triangle overlap with the central tube, not visible vascular conduits or a manifold union."
+}

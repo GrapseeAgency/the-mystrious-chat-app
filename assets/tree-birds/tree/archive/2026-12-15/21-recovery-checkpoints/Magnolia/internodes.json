@@ -1,0 +1,4072 @@
+{
+  "01": {
+    "cap_hits": 111,
+    "trunk_only": 0,
+    "cap_scope": "Native evaluated petiole times the associated collar, including its stipule ring. If no BVH triangle contact is found, separately test the same petiole against native trunk geometry. This is a sampled, two-sided surface contact check, not a weld or an exhaustive clearance test. The point sample distance recorded on a miss is only an upper bound.",
+    "anchor_error_max_mm": 7.075286872609994e-06,
+    "seat_depth_mm": 0.34,
+    "samples_at_node02": [
+      {
+        "frame": 1269.0,
+        "actual_depth_mm": 0.34000092452792174,
+        "anchor_error_mm": 1.722898531523237e-06,
+        "base_to_axis_mm": 0.9483632653828303
+      },
+      {
+        "frame": 1274.0,
+        "actual_depth_mm": 0.3400009397904959,
+        "anchor_error_mm": 1.7882813376874312e-06,
+        "base_to_axis_mm": 1.0179876015317544
+      },
+      {
+        "frame": 1279.0,
+        "actual_depth_mm": 0.34000100496021074,
+        "anchor_error_mm": 1.792715286313352e-06,
+        "base_to_axis_mm": 1.0674614540966358
+      },
+      {
+        "frame": 1285.0,
+        "actual_depth_mm": 0.340001011810042,
+        "anchor_error_mm": 1.8224262255680015e-06,
+        "base_to_axis_mm": 1.1277365630658212
+      },
+      {
+        "frame": 1294.0,
+        "actual_depth_mm": 0.3400009963961634,
+        "anchor_error_mm": 1.8311373699539415e-06,
+        "base_to_axis_mm": 1.2196389112147372
+      },
+      {
+        "frame": 1308.0,
+        "actual_depth_mm": 0.3399993183759811,
+        "anchor_error_mm": 2.246888810885858e-06,
+        "base_to_axis_mm": 1.35833970430513
+      },
+      {
+        "frame": 1326.0,
+        "actual_depth_mm": 0.339999301930271,
+        "anchor_error_mm": 2.303335780080593e-06,
+        "base_to_axis_mm": 1.4421052640577234
+      },
+      {
+        "frame": 1345.0,
+        "actual_depth_mm": 0.3400009014653356,
+        "anchor_error_mm": 1.9291946741014064e-06,
+        "base_to_axis_mm": 1.4426743511243556
+      },
+      {
+        "frame": 1366.0,
+        "actual_depth_mm": 0.34000079617911444,
+        "anchor_error_mm": 1.849237287278464e-06,
+        "base_to_axis_mm": 1.4455248040983004
+      },
+      {
+        "frame": 1376.0,
+        "actual_depth_mm": 0.34000104787676366,
+        "anchor_error_mm": 1.92184514599212e-06,
+        "base_to_axis_mm": 1.4440520988630487
+      },
+      {
+        "frame": 1397.0,
+        "actual_depth_mm": 0.34000095411424436,
+        "anchor_error_mm": 1.9492002642544843e-06,
+        "base_to_axis_mm": 1.4474737031000584
+      },
+      {
+        "frame": 1410.0,
+        "actual_depth_mm": 0.3400008896519163,
+        "anchor_error_mm": 1.8989506353263545e-06,
+        "base_to_axis_mm": 1.4443582255663139
+      },
+      {
+        "frame": 1424.0,
+        "actual_depth_mm": 0.34000100168142755,
+        "anchor_error_mm": 1.9347995101629393e-06,
+        "base_to_axis_mm": 1.4444542823833026
+      },
+      {
+        "frame": 1426.0,
+        "actual_depth_mm": 0.3400009824582313,
+        "anchor_error_mm": 1.954137322665052e-06,
+        "base_to_axis_mm": 1.4450904956645831
+      },
+      {
+        "frame": 1449.0,
+        "actual_depth_mm": 0.3400010113346884,
+        "anchor_error_mm": 1.9543092869694085e-06,
+        "base_to_axis_mm": 1.4420347608430246
+      },
+      {
+        "frame": 1462.0,
+        "actual_depth_mm": 0.34000101644751335,
+        "anchor_error_mm": 1.932591407569447e-06,
+        "base_to_axis_mm": 1.1582487245169237
+      },
+      {
+        "frame": 1464.3197021484375,
+        "actual_depth_mm": 0.34000105974271533,
+        "anchor_error_mm": 1.9060006959428954e-06,
+        "base_to_axis_mm": 1.1038314368011668
+      },
+      {
+        "frame": 1465.0697021484375,
+        "actual_depth_mm": 0.3399992983408197,
+        "anchor_error_mm": 2.2462545531418515e-06,
+        "base_to_axis_mm": 1.0961957703331977
+      },
+      {
+        "frame": 1465.2797021484375,
+        "actual_depth_mm": 0.33999930171616244,
+        "anchor_error_mm": 2.24155615114829e-06,
+        "base_to_axis_mm": 1.0947446592083012
+      }
+    ],
+    "observations": [
+      {
+        "frame": 1250,
+        "cap_contacts": [],
+        "vertices": 1219,
+        "stations": [
+          0
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 2.35e-06
+      },
+      {
+        "frame": 1261,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 215,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.23606703402222343
+          }
+        ],
+        "vertices": 4809,
+        "stations": [
+          0,
+          1,
+          2
+        ],
+        "active_petiole_checks": 1,
+        "max_sample_surface_error_mm": 0.26211841,
+        "seal_02": 0.0,
+        "strength_02": 0.40673828125
+      },
+      {
+        "frame": 1263,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 226,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.27279211732492725
+          }
+        ],
+        "vertices": 5385,
+        "stations": [
+          0,
+          1,
+          2
+        ],
+        "active_petiole_checks": 1,
+        "max_sample_surface_error_mm": 0.11674179,
+        "seal_02": 0.0,
+        "strength_02": 0.59326171875
+      },
+      {
+        "frame": 1269,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 213,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3464026750966931
+          },
+          {
+            "site": 1,
+            "donor": "Blade 10 • lamina and veins",
+            "seat_triangle_contacts": 235,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3026954075860233
+          },
+          {
+            "site": 2,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 199,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.24445171391533138
+          }
+        ],
+        "vertices": 6604,
+        "stations": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "active_petiole_checks": 3,
+        "max_sample_surface_error_mm": 5.08e-06,
+        "seal_02": 0.0,
+        "strength_02": 0.98876953125
+      },
+      {
+        "frame": 1274,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 223,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3523364275116106
+          },
+          {
+            "site": 1,
+            "donor": "Blade 10 • lamina and veins",
+            "seat_triangle_contacts": 222,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.37654522602423507
+          },
+          {
+            "site": 2,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 221,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.34404316131181356
+          }
+        ],
+        "vertices": 8399,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "active_petiole_checks": 3,
+        "max_sample_surface_error_mm": 1.126e-05,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1279,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 216,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3523364368611895
+          },
+          {
+            "site": 1,
+            "donor": "Blade 10 • lamina and veins",
+            "seat_triangle_contacts": 225,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.39095930840432785
+          },
+          {
+            "site": 2,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 207,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.396102252846531
+          },
+          {
+            "site": 3,
+            "donor": "Blade 12 • lamina and veins",
+            "seat_triangle_contacts": 231,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.2813179400240566
+          }
+        ],
+        "vertices": 10194,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "active_petiole_checks": 4,
+        "max_sample_surface_error_mm": 6.43e-06,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1285,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 204,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.35233644396031183
+          },
+          {
+            "site": 1,
+            "donor": "Blade 10 • lamina and veins",
+            "seat_triangle_contacts": 209,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.39095929657802314
+          },
+          {
+            "site": 2,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 202,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3978225186489839
+          },
+          {
+            "site": 3,
+            "donor": "Blade 12 • lamina and veins",
+            "seat_triangle_contacts": 219,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.41058942334418136
+          }
+        ],
+        "vertices": 13208,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "active_petiole_checks": 4,
+        "max_sample_surface_error_mm": 1.131e-05,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1294,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 202,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3523364415829649
+          },
+          {
+            "site": 1,
+            "donor": "Blade 10 • lamina and veins",
+            "seat_triangle_contacts": 197,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3909593193294385
+          },
+          {
+            "site": 2,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 207,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3978225078086232
+          },
+          {
+            "site": 3,
+            "donor": "Blade 12 • lamina and veins",
+            "seat_triangle_contacts": 201,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4385342831855001
+          },
+          {
+            "site": 4,
+            "donor": "Blade 03 • lamina and veins",
+            "seat_triangle_contacts": 190,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.29245683945293255
+          },
+          {
+            "site": 5,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 225,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3013132946273379
+          }
+        ],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 6,
+        "max_sample_surface_error_mm": 1.364e-05,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1308,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 194,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3523364557694965
+          },
+          {
+            "site": 1,
+            "donor": "Blade 10 • lamina and veins",
+            "seat_triangle_contacts": 176,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.390959285850111
+          },
+          {
+            "site": 2,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 182,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3978225174068989
+          },
+          {
+            "site": 3,
+            "donor": "Blade 12 • lamina and veins",
+            "seat_triangle_contacts": 200,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.438534229172574
+          },
+          {
+            "site": 4,
+            "donor": "Blade 03 • lamina and veins",
+            "seat_triangle_contacts": 203,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3036520196273768
+          },
+          {
+            "site": 5,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 201,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3628302468460466
+          },
+          {
+            "site": 6,
+            "donor": "Blade 11 • lamina and veins",
+            "seat_triangle_contacts": 181,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.5377941284418304
+          },
+          {
+            "site": 7,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 228,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.20109593114567179
+          },
+          {
+            "site": 8,
+            "donor": "Blade 09 • lamina and veins",
+            "seat_triangle_contacts": 229,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.2151946111639745
+          }
+        ],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 9,
+        "max_sample_surface_error_mm": 1.127e-05,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1326,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 200,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.35233644476048
+          },
+          {
+            "site": 1,
+            "donor": "Blade 10 • lamina and veins",
+            "seat_triangle_contacts": 187,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.39095930642603033
+          },
+          {
+            "site": 2,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 190,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3978224915618273
+          },
+          {
+            "site": 3,
+            "donor": "Blade 12 • lamina and veins",
+            "seat_triangle_contacts": 194,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4385342470440113
+          },
+          {
+            "site": 4,
+            "donor": "Blade 03 • lamina and veins",
+            "seat_triangle_contacts": 181,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.30365204713217997
+          },
+          {
+            "site": 5,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 201,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.36283024166343714
+          },
+          {
+            "site": 6,
+            "donor": "Blade 11 • lamina and veins",
+            "seat_triangle_contacts": 186,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.5377941374811779
+          },
+          {
+            "site": 7,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 216,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.20179575271357852
+          },
+          {
+            "site": 8,
+            "donor": "Blade 09 • lamina and veins",
+            "seat_triangle_contacts": 191,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.2261067940006642
+          }
+        ],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 9,
+        "max_sample_surface_error_mm": 7.33e-06,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1345,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 212,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.35233644862963004
+          },
+          {
+            "site": 1,
+            "donor": "Blade 10 • lamina and veins",
+            "seat_triangle_contacts": 194,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.39095931520351523
+          },
+          {
+            "site": 2,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 206,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3978225042792294
+          },
+          {
+            "site": 3,
+            "donor": "Blade 12 • lamina and veins",
+            "seat_triangle_contacts": 193,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4385342578911651
+          },
+          {
+            "site": 4,
+            "donor": "Blade 03 • lamina and veins",
+            "seat_triangle_contacts": 182,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.30365202212462605
+          },
+          {
+            "site": 5,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 209,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3628302647983614
+          },
+          {
+            "site": 6,
+            "donor": "Blade 11 • lamina and veins",
+            "seat_triangle_contacts": 198,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.5377941414054263
+          },
+          {
+            "site": 7,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 210,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.20179575247711154
+          },
+          {
+            "site": 8,
+            "donor": "Blade 09 • lamina and veins",
+            "seat_triangle_contacts": 200,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.22610677537691046
+          }
+        ],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 9,
+        "max_sample_surface_error_mm": 7.29e-06,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1366,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 193,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3523364277381986
+          },
+          {
+            "site": 1,
+            "donor": "Blade 10 • lamina and veins",
+            "seat_triangle_contacts": 214,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3909592948844502
+          },
+          {
+            "site": 2,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 201,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3978225182314268
+          },
+          {
+            "site": 3,
+            "donor": "Blade 12 • lamina and veins",
+            "seat_triangle_contacts": 197,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.43853422754116633
+          },
+          {
+            "site": 4,
+            "donor": "Blade 03 • lamina and veins",
+            "seat_triangle_contacts": 181,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3036520258972794
+          },
+          {
+            "site": 5,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 205,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.36283026360557785
+          },
+          {
+            "site": 6,
+            "donor": "Blade 11 • lamina and veins",
+            "seat_triangle_contacts": 200,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.5377941309800774
+          },
+          {
+            "site": 7,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 183,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.20179575051808468
+          },
+          {
+            "site": 8,
+            "donor": "Blade 09 • lamina and veins",
+            "seat_triangle_contacts": 222,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.22610679388478278
+          }
+        ],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 9,
+        "max_sample_surface_error_mm": 8.98e-06,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1376,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 194,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3523364437149273
+          },
+          {
+            "site": 1,
+            "donor": "Blade 10 • lamina and veins",
+            "seat_triangle_contacts": 174,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3909593169220766
+          },
+          {
+            "site": 2,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 190,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.39782250128159385
+          },
+          {
+            "site": 3,
+            "donor": "Blade 12 • lamina and veins",
+            "seat_triangle_contacts": 194,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.43853425839329435
+          },
+          {
+            "site": 4,
+            "donor": "Blade 03 • lamina and veins",
+            "seat_triangle_contacts": 182,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.303652020878461
+          },
+          {
+            "site": 5,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 198,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.36283027300321774
+          },
+          {
+            "site": 6,
+            "donor": "Blade 11 • lamina and veins",
+            "seat_triangle_contacts": 188,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.5377941365354865
+          },
+          {
+            "site": 7,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 187,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.20179575655991266
+          },
+          {
+            "site": 8,
+            "donor": "Blade 09 • lamina and veins",
+            "seat_triangle_contacts": 183,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.22610679223645364
+          }
+        ],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 9,
+        "max_sample_surface_error_mm": 1.057e-05,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1397,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 202,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3523364403389938
+          },
+          {
+            "site": 1,
+            "donor": "Blade 10 • lamina and veins",
+            "seat_triangle_contacts": 195,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3909593140927546
+          },
+          {
+            "site": 2,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 194,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.39782252328573436
+          },
+          {
+            "site": 3,
+            "donor": "Blade 12 • lamina and veins",
+            "seat_triangle_contacts": 196,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4385342697768366
+          },
+          {
+            "site": 4,
+            "donor": "Blade 03 • lamina and veins",
+            "seat_triangle_contacts": 179,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.30365204255690964
+          },
+          {
+            "site": 5,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 204,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.36283024551686194
+          },
+          {
+            "site": 6,
+            "donor": "Blade 11 • lamina and veins",
+            "seat_triangle_contacts": 199,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.5377941006457505
+          },
+          {
+            "site": 7,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 214,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.20179575031114305
+          },
+          {
+            "site": 8,
+            "donor": "Blade 09 • lamina and veins",
+            "seat_triangle_contacts": 197,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.2261067803026619
+          }
+        ],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 9,
+        "max_sample_surface_error_mm": 6.59e-06,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1410,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 210,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3523364437580715
+          },
+          {
+            "site": 1,
+            "donor": "Blade 10 • lamina and veins",
+            "seat_triangle_contacts": 174,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.39095929727270173
+          },
+          {
+            "site": 2,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 205,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.39782251059069457
+          },
+          {
+            "site": 3,
+            "donor": "Blade 12 • lamina and veins",
+            "seat_triangle_contacts": 193,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4385342651538613
+          },
+          {
+            "site": 4,
+            "donor": "Blade 03 • lamina and veins",
+            "seat_triangle_contacts": 185,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.30365203379411937
+          },
+          {
+            "site": 5,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 213,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3628302778613053
+          },
+          {
+            "site": 6,
+            "donor": "Blade 11 • lamina and veins",
+            "seat_triangle_contacts": 192,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.5377941084667754
+          },
+          {
+            "site": 7,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 220,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.20179575176616843
+          },
+          {
+            "site": 8,
+            "donor": "Blade 09 • lamina and veins",
+            "seat_triangle_contacts": 191,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.22610678618352287
+          }
+        ],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 9,
+        "max_sample_surface_error_mm": 1.232e-05,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1424,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 211,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3523364543906276
+          },
+          {
+            "site": 1,
+            "donor": "Blade 10 • lamina and veins",
+            "seat_triangle_contacts": 180,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.39095928564486354
+          },
+          {
+            "site": 2,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 201,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.39782250175872363
+          },
+          {
+            "site": 3,
+            "donor": "Blade 12 • lamina and veins",
+            "seat_triangle_contacts": 197,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.43853428880881434
+          },
+          {
+            "site": 5,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 211,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3628302669289669
+          },
+          {
+            "site": 6,
+            "donor": "Blade 11 • lamina and veins",
+            "seat_triangle_contacts": 194,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.5377941361593064
+          },
+          {
+            "site": 7,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 187,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.20179575731196134
+          },
+          {
+            "site": 8,
+            "donor": "Blade 09 • lamina and veins",
+            "seat_triangle_contacts": 201,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.22610676864735174
+          }
+        ],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 8,
+        "max_sample_surface_error_mm": 1.018e-05,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1426,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 209,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.35233642152330424
+          },
+          {
+            "site": 1,
+            "donor": "Blade 10 • lamina and veins",
+            "seat_triangle_contacts": 174,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.390959291378175
+          },
+          {
+            "site": 2,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 201,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.39782252626460446
+          },
+          {
+            "site": 3,
+            "donor": "Blade 12 • lamina and veins",
+            "seat_triangle_contacts": 199,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.43853425056128903
+          },
+          {
+            "site": 5,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 211,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.36283024037972067
+          },
+          {
+            "site": 6,
+            "donor": "Blade 11 • lamina and veins",
+            "seat_triangle_contacts": 194,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.5377941412391849
+          },
+          {
+            "site": 7,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 187,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.2017957449092829
+          },
+          {
+            "site": 8,
+            "donor": "Blade 09 • lamina and veins",
+            "seat_triangle_contacts": 195,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.22610679264294473
+          }
+        ],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 8,
+        "max_sample_surface_error_mm": 1.098e-05,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1449,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 194,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.35233643266131676
+          },
+          {
+            "site": 2,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 190,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.39782250731480623
+          },
+          {
+            "site": 3,
+            "donor": "Blade 12 • lamina and veins",
+            "seat_triangle_contacts": 195,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.43853427532386957
+          },
+          {
+            "site": 5,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 193,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3628302472137682
+          },
+          {
+            "site": 6,
+            "donor": "Blade 11 • lamina and veins",
+            "seat_triangle_contacts": 181,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.5377941358320585
+          }
+        ],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 5,
+        "max_sample_surface_error_mm": 6.39e-06,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1462,
+        "cap_contacts": [
+          {
+            "site": 2,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 199,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.39782251410932085
+          },
+          {
+            "site": 5,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 208,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3628302542045581
+          }
+        ],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 2,
+        "max_sample_surface_error_mm": 9.74e-06,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1464.319702,
+        "cap_contacts": [
+          {
+            "site": 2,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 197,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3978225166671152
+          }
+        ],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 1,
+        "max_sample_surface_error_mm": 9.74e-06,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1465.069702,
+        "cap_contacts": [
+          {
+            "site": 2,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 197,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.39782250244611084
+          }
+        ],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 1,
+        "max_sample_surface_error_mm": 7.87e-06,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1465.279702,
+        "cap_contacts": [
+          {
+            "site": 2,
+            "donor": "Blade 15 • lamina and veins",
+            "seat_triangle_contacts": 198,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.39782252007198055
+          }
+        ],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 1,
+        "max_sample_surface_error_mm": 9.49e-06,
+        "seal_02": 0.020997658371925354,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1465.319702,
+        "cap_contacts": [],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 9.71e-06,
+        "seal_02": 0.04018205404281616,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1465.459702,
+        "cap_contacts": [],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 1.028e-05,
+        "seal_02": 0.14667834341526031,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1465.599702,
+        "cap_contacts": [],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 1.006e-05,
+        "seal_02": 0.29838675260543823,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1466.169702,
+        "cap_contacts": [],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 8.14e-06,
+        "seal_02": 0.9418470859527588,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1466.719702,
+        "cap_contacts": [],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 9.95e-06,
+        "seal_02": 1.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1467.419702,
+        "cap_contacts": [],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 8.86e-06,
+        "seal_02": 1.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1468.719702,
+        "cap_contacts": [],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 1.22e-05,
+        "seal_02": 1.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1470.519702,
+        "cap_contacts": [],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 8.38e-06,
+        "seal_02": 1.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1473.319702,
+        "cap_contacts": [],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 9.08e-06,
+        "seal_02": 1.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1477,
+        "cap_contacts": [],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 7.75e-06,
+        "seal_02": 1.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1477.319702,
+        "cap_contacts": [],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 1.058e-05,
+        "seal_02": 1.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1482,
+        "cap_contacts": [],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 6.99e-06,
+        "seal_02": 1.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1482.319702,
+        "cap_contacts": [],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 8.14e-06,
+        "seal_02": 1.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1509,
+        "cap_contacts": [],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 1.035e-05,
+        "seal_02": 1.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1531,
+        "cap_contacts": [],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 7.23e-06,
+        "seal_02": 1.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1575,
+        "cap_contacts": [],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 1.034e-05,
+        "seal_02": 1.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1588,
+        "cap_contacts": [],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 8.61e-06,
+        "seal_02": 1.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1604,
+        "cap_contacts": [],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 8.87e-06,
+        "seal_02": 1.0,
+        "strength_02": 0.9313920140266418
+      },
+      {
+        "frame": 1620,
+        "cap_contacts": [],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 8.49e-06,
+        "seal_02": 1.0,
+        "strength_02": 0.7583360075950623
+      },
+      {
+        "frame": 1630,
+        "cap_contacts": [],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 9.61e-06,
+        "seal_02": 1.0,
+        "strength_02": 0.6189759969711304
+      },
+      {
+        "frame": 1644,
+        "cap_contacts": [],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 8.76e-06,
+        "seal_02": 1.0,
+        "strength_02": 0.41043198108673096
+      },
+      {
+        "frame": 1655,
+        "cap_contacts": [],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 6.72e-06,
+        "seal_02": 1.0,
+        "strength_02": 0.25482600927352905
+      },
+      {
+        "frame": 1660,
+        "cap_contacts": [],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 0.80897846,
+        "seal_02": 1.0,
+        "strength_02": 0.19129598140716553
+      },
+      {
+        "frame": 1671,
+        "cap_contacts": [],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 0.06788462,
+        "seal_02": 1.0,
+        "strength_02": 0.07687395811080933
+      },
+      {
+        "frame": 1680,
+        "cap_contacts": [],
+        "vertices": 16155,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 0.05137074,
+        "seal_02": 1.0,
+        "strength_02": 0.018176019191741943
+      }
+    ],
+    "live": 111,
+    "nearest_blade_observations": 111,
+    "nearest_nursery_blade_to_socket_mm_P50_P95_P100": [
+      1.019946561263824,
+      1.9887442692380026,
+      1.9902672152325678
+    ],
+    "nearest_nursery_blade_to_skin_mm_P50_P95_P100": [
+      0.3399994659010593,
+      0.34000264874210046,
+      0.3400032120187809
+    ],
+    "bark_samples": 16592,
+    "bark_error_mm": 0.808978457454916,
+    "original_socket_delta_mm": 6.875276866830947,
+    "lens_alignment_mm": 7.763008022373433e-05,
+    "relief_error_mm": 4.163420561625674e-06
+  },
+  "04": {
+    "cap_hits": 126,
+    "trunk_only": 0,
+    "cap_scope": "Native evaluated petiole times the associated collar, including its stipule ring. If no BVH triangle contact is found, separately test the same petiole against native trunk geometry. This is a sampled, two-sided surface contact check, not a weld or an exhaustive clearance test. The point sample distance recorded on a miss is only an upper bound.",
+    "anchor_error_max_mm": 6.380623128212313e-06,
+    "seat_depth_mm": 0.34,
+    "samples_at_node02": [
+      {
+        "frame": 1269.0,
+        "actual_depth_mm": 0.3400014416088525,
+        "anchor_error_mm": 1.6858838006628881e-06,
+        "base_to_axis_mm": 1.0183916304987226
+      },
+      {
+        "frame": 1274.0,
+        "actual_depth_mm": 0.340001456794636,
+        "anchor_error_mm": 1.6653421405858134e-06,
+        "base_to_axis_mm": 1.1026056062886795
+      },
+      {
+        "frame": 1279.0,
+        "actual_depth_mm": 0.33999975039014496,
+        "anchor_error_mm": 3.556141987476491e-07,
+        "base_to_axis_mm": 1.141985408374109
+      },
+      {
+        "frame": 1285.0,
+        "actual_depth_mm": 0.3399997569338661,
+        "anchor_error_mm": 3.275397650228253e-07,
+        "base_to_axis_mm": 1.2099202149933581
+      },
+      {
+        "frame": 1294.0,
+        "actual_depth_mm": 0.3400015134927449,
+        "anchor_error_mm": 1.7068332219206188e-06,
+        "base_to_axis_mm": 1.309888734672709
+      },
+      {
+        "frame": 1308.0,
+        "actual_depth_mm": 0.33999983750723484,
+        "anchor_error_mm": 2.237173549013065e-07,
+        "base_to_axis_mm": 1.4681472285525123
+      },
+      {
+        "frame": 1326.0,
+        "actual_depth_mm": 0.33999982129620054,
+        "anchor_error_mm": 2.0114250980975279e-07,
+        "base_to_axis_mm": 1.555054418954899
+      },
+      {
+        "frame": 1345.0,
+        "actual_depth_mm": 0.3400014184937094,
+        "anchor_error_mm": 1.5463420612673879e-06,
+        "base_to_axis_mm": 1.5546166230235199
+      },
+      {
+        "frame": 1366.0,
+        "actual_depth_mm": 0.34000131153570223,
+        "anchor_error_mm": 1.4632020022377752e-06,
+        "base_to_axis_mm": 1.5710946031843231
+      },
+      {
+        "frame": 1376.0,
+        "actual_depth_mm": 0.33999979427580274,
+        "anchor_error_mm": 2.3372874957293693e-07,
+        "base_to_axis_mm": 1.5575002676953473
+      },
+      {
+        "frame": 1397.0,
+        "actual_depth_mm": 0.3400014725728397,
+        "anchor_error_mm": 1.5981799768379547e-06,
+        "base_to_axis_mm": 1.5730825778922186
+      },
+      {
+        "frame": 1410.0,
+        "actual_depth_mm": 0.340001406334913,
+        "anchor_error_mm": 1.5458703171152754e-06,
+        "base_to_axis_mm": 1.5674367674558811
+      },
+      {
+        "frame": 1424.0,
+        "actual_depth_mm": 0.34000151887589314,
+        "anchor_error_mm": 1.6583646691756597e-06,
+        "base_to_axis_mm": 1.5611600281280507
+      },
+      {
+        "frame": 1426.0,
+        "actual_depth_mm": 0.3400014994898712,
+        "anchor_error_mm": 1.627120305808731e-06,
+        "base_to_axis_mm": 1.5700531428821665
+      },
+      {
+        "frame": 1449.0,
+        "actual_depth_mm": 0.34000152854621585,
+        "anchor_error_mm": 1.664405547531794e-06,
+        "base_to_axis_mm": 1.4503448009737527
+      },
+      {
+        "frame": 1456.748291015625,
+        "actual_depth_mm": 0.34000148879888864,
+        "anchor_error_mm": 1.6272528628844957e-06,
+        "base_to_axis_mm": 1.2326086395334628
+      },
+      {
+        "frame": 1457.498291015625,
+        "actual_depth_mm": 0.3400014879212372,
+        "anchor_error_mm": 1.623251363312918e-06,
+        "base_to_axis_mm": 1.227783195667489
+      },
+      {
+        "frame": 1457.708291015625,
+        "actual_depth_mm": 0.34000148810372127,
+        "anchor_error_mm": 1.6227261413979626e-06,
+        "base_to_axis_mm": 1.2271146354381868
+      }
+    ],
+    "observations": [
+      {
+        "frame": 1250,
+        "cap_contacts": [],
+        "vertices": 1219,
+        "stations": [
+          0
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 0.03908028
+      },
+      {
+        "frame": 1261,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 215,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3005513088066395
+          }
+        ],
+        "vertices": 4809,
+        "stations": [
+          0,
+          1,
+          2
+        ],
+        "active_petiole_checks": 1,
+        "max_sample_surface_error_mm": 2.53e-06,
+        "seal_02": 0.0,
+        "strength_02": 0.40673828125
+      },
+      {
+        "frame": 1263,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 225,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3546792285821265
+          }
+        ],
+        "vertices": 5385,
+        "stations": [
+          0,
+          1,
+          2
+        ],
+        "active_petiole_checks": 1,
+        "max_sample_surface_error_mm": 3.21e-06,
+        "seal_02": 0.0,
+        "strength_02": 0.59326171875
+      },
+      {
+        "frame": 1269,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 216,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.45038624824467055
+          },
+          {
+            "site": 1,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 226,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.37653910425573284
+          },
+          {
+            "site": 2,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 229,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.27624260491466684
+          }
+        ],
+        "vertices": 6604,
+        "stations": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "active_petiole_checks": 3,
+        "max_sample_surface_error_mm": 5.9e-06,
+        "seal_02": 0.0,
+        "strength_02": 0.98876953125
+      },
+      {
+        "frame": 1274,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 200,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4581012679176974
+          },
+          {
+            "site": 1,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 218,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4684048572233141
+          },
+          {
+            "site": 2,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 232,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4090500172042533
+          }
+        ],
+        "vertices": 8399,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "active_petiole_checks": 3,
+        "max_sample_surface_error_mm": 6.43e-06,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1279,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 194,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.458101259542294
+          },
+          {
+            "site": 1,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 211,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.486335332604044
+          },
+          {
+            "site": 2,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 201,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.47094573354706337
+          },
+          {
+            "site": 3,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 239,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3369211814578271
+          }
+        ],
+        "vertices": 10194,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "active_petiole_checks": 4,
+        "max_sample_surface_error_mm": 8.66e-06,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1285,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 192,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.45810122984819956
+          },
+          {
+            "site": 1,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 200,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4863353185666763
+          },
+          {
+            "site": 2,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 204,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4729910027206679
+          },
+          {
+            "site": 3,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 212,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4708198786613991
+          }
+        ],
+        "vertices": 13208,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "active_petiole_checks": 4,
+        "max_sample_surface_error_mm": 7.59e-06,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1294,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 190,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4581012342970774
+          },
+          {
+            "site": 1,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 188,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4863353245414953
+          },
+          {
+            "site": 2,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 194,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4729910184434689
+          },
+          {
+            "site": 3,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 208,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.502863984436437
+          },
+          {
+            "site": 4,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 205,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4153358587910106
+          },
+          {
+            "site": 5,
+            "donor": "Blade 12 • lamina and veins",
+            "seat_triangle_contacts": 234,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.3880574863854606
+          }
+        ],
+        "vertices": 17374,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 6,
+        "max_sample_surface_error_mm": 8.22e-06,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1308,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 174,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.45810124641267375
+          },
+          {
+            "site": 1,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 186,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.48633534631751135
+          },
+          {
+            "site": 2,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 190,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4729909943516363
+          },
+          {
+            "site": 3,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 194,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.5028640119435391
+          },
+          {
+            "site": 4,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 208,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4312348313266537
+          },
+          {
+            "site": 5,
+            "donor": "Blade 12 • lamina and veins",
+            "seat_triangle_contacts": 214,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4672844180953332
+          },
+          {
+            "site": 6,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 192,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.44605536180033667
+          },
+          {
+            "site": 7,
+            "donor": "Blade 03 • lamina and veins",
+            "seat_triangle_contacts": 190,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.14834412821544754
+          },
+          {
+            "site": 8,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 177,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.14641849123801642
+          },
+          {
+            "site": 9,
+            "donor": "Blade 00 • lamina and veins",
+            "seat_triangle_contacts": 160,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.13017311598459644
+          }
+        ],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 10,
+        "max_sample_surface_error_mm": 7.12e-06,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1326,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 188,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.45810122652879065
+          },
+          {
+            "site": 1,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 188,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4863352943947356
+          },
+          {
+            "site": 2,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 194,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.472990961624118
+          },
+          {
+            "site": 3,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 202,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.5028639895558912
+          },
+          {
+            "site": 4,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 214,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.43123484775153287
+          },
+          {
+            "site": 5,
+            "donor": "Blade 12 • lamina and veins",
+            "seat_triangle_contacts": 209,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.46728440842571883
+          },
+          {
+            "site": 6,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 210,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4460553679695645
+          },
+          {
+            "site": 7,
+            "donor": "Blade 03 • lamina and veins",
+            "seat_triangle_contacts": 174,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.14890090146534446
+          },
+          {
+            "site": 8,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 190,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.15445953308050553
+          },
+          {
+            "site": 9,
+            "donor": "Blade 00 • lamina and veins",
+            "seat_triangle_contacts": 199,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.145380518151213
+          }
+        ],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 10,
+        "max_sample_surface_error_mm": 6.62e-06,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1345,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 200,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.45810124837229643
+          },
+          {
+            "site": 1,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 202,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.48633533956746644
+          },
+          {
+            "site": 2,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 202,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.472990997253876
+          },
+          {
+            "site": 3,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 205,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.5028639994327242
+          },
+          {
+            "site": 4,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 211,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4312348409493237
+          },
+          {
+            "site": 5,
+            "donor": "Blade 12 • lamina and veins",
+            "seat_triangle_contacts": 213,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.46728440332370497
+          },
+          {
+            "site": 6,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 208,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.44605535741812186
+          },
+          {
+            "site": 7,
+            "donor": "Blade 03 • lamina and veins",
+            "seat_triangle_contacts": 181,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.14890089853680663
+          },
+          {
+            "site": 8,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 193,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.1544595326981364
+          },
+          {
+            "site": 9,
+            "donor": "Blade 00 • lamina and veins",
+            "seat_triangle_contacts": 201,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.1453805231868032
+          }
+        ],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 10,
+        "max_sample_surface_error_mm": 8.71e-06,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1366,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 196,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4581012207982488
+          },
+          {
+            "site": 1,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 191,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4863353157375171
+          },
+          {
+            "site": 2,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 194,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.47299098270000733
+          },
+          {
+            "site": 3,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 210,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.5028639940669494
+          },
+          {
+            "site": 4,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 199,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4312348223239164
+          },
+          {
+            "site": 5,
+            "donor": "Blade 12 • lamina and veins",
+            "seat_triangle_contacts": 213,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4672843867887557
+          },
+          {
+            "site": 6,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 218,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4460553471440149
+          },
+          {
+            "site": 7,
+            "donor": "Blade 03 • lamina and veins",
+            "seat_triangle_contacts": 184,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.1489009059152801
+          },
+          {
+            "site": 8,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 193,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.15445953056513664
+          },
+          {
+            "site": 9,
+            "donor": "Blade 00 • lamina and veins",
+            "seat_triangle_contacts": 200,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.14538051904677765
+          }
+        ],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 10,
+        "max_sample_surface_error_mm": 1.042e-05,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1376,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 180,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4581012336421233
+          },
+          {
+            "site": 1,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 192,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.48633534639237475
+          },
+          {
+            "site": 2,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 190,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4729909922815611
+          },
+          {
+            "site": 3,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 192,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.5028639826196075
+          },
+          {
+            "site": 4,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 214,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.43123482933314594
+          },
+          {
+            "site": 5,
+            "donor": "Blade 12 • lamina and veins",
+            "seat_triangle_contacts": 211,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.46728438700804675
+          },
+          {
+            "site": 6,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 217,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.44605535835191235
+          },
+          {
+            "site": 7,
+            "donor": "Blade 03 • lamina and veins",
+            "seat_triangle_contacts": 172,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.1489008998751636
+          },
+          {
+            "site": 8,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 194,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.15445953616179783
+          },
+          {
+            "site": 9,
+            "donor": "Blade 00 • lamina and veins",
+            "seat_triangle_contacts": 206,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.14538052114702965
+          }
+        ],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 10,
+        "max_sample_surface_error_mm": 7.19e-06,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1397,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 190,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.45810123350089194
+          },
+          {
+            "site": 1,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 191,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.48633531959556014
+          },
+          {
+            "site": 2,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 197,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.47299100535365696
+          },
+          {
+            "site": 3,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 208,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.5028639683010643
+          },
+          {
+            "site": 4,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 199,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4312348605306425
+          },
+          {
+            "site": 5,
+            "donor": "Blade 12 • lamina and veins",
+            "seat_triangle_contacts": 216,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.467284383497241
+          },
+          {
+            "site": 6,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 217,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.44605539163591296
+          },
+          {
+            "site": 7,
+            "donor": "Blade 03 • lamina and veins",
+            "seat_triangle_contacts": 179,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.14890090261168454
+          },
+          {
+            "site": 8,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 196,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.15445952506917102
+          },
+          {
+            "site": 9,
+            "donor": "Blade 00 • lamina and veins",
+            "seat_triangle_contacts": 201,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.14538051465114757
+          }
+        ],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 10,
+        "max_sample_surface_error_mm": 8.17e-06,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1410,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 202,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4581012296414076
+          },
+          {
+            "site": 1,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 199,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.48633530733814456
+          },
+          {
+            "site": 2,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 205,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4729909782863409
+          },
+          {
+            "site": 3,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 199,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.5028639744876738
+          },
+          {
+            "site": 4,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 206,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.43123483745773566
+          },
+          {
+            "site": 5,
+            "donor": "Blade 12 • lamina and veins",
+            "seat_triangle_contacts": 208,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4672844476790076
+          },
+          {
+            "site": 6,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 215,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.44605536987195193
+          },
+          {
+            "site": 7,
+            "donor": "Blade 03 • lamina and veins",
+            "seat_triangle_contacts": 178,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.1489009030593944
+          },
+          {
+            "site": 8,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 197,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.15445953811991037
+          },
+          {
+            "site": 9,
+            "donor": "Blade 00 • lamina and veins",
+            "seat_triangle_contacts": 201,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.14538051782570585
+          }
+        ],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 10,
+        "max_sample_surface_error_mm": 9.99e-06,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1424,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 192,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4581012579017646
+          },
+          {
+            "site": 1,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 191,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4863353061336915
+          },
+          {
+            "site": 2,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 188,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4729909704011853
+          },
+          {
+            "site": 3,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 199,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.5028640176202392
+          },
+          {
+            "site": 4,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 200,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.43123484169473925
+          },
+          {
+            "site": 5,
+            "donor": "Blade 12 • lamina and veins",
+            "seat_triangle_contacts": 207,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.467284402504008
+          },
+          {
+            "site": 6,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 215,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4460553501050094
+          },
+          {
+            "site": 7,
+            "donor": "Blade 03 • lamina and veins",
+            "seat_triangle_contacts": 185,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.1489008969681461
+          },
+          {
+            "site": 8,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 198,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.15445953040421537
+          }
+        ],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 9,
+        "max_sample_surface_error_mm": 8.77e-06,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1426,
+        "cap_contacts": [
+          {
+            "site": 0,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 190,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4581012366970042
+          },
+          {
+            "site": 1,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 190,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.48633533280548
+          },
+          {
+            "site": 2,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 194,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4729909931703429
+          },
+          {
+            "site": 3,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 201,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.5028639704868298
+          },
+          {
+            "site": 4,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 208,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4312348449141547
+          },
+          {
+            "site": 5,
+            "donor": "Blade 12 • lamina and veins",
+            "seat_triangle_contacts": 212,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4672844268209182
+          },
+          {
+            "site": 6,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 215,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4460553595185485
+          },
+          {
+            "site": 7,
+            "donor": "Blade 03 • lamina and veins",
+            "seat_triangle_contacts": 191,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.14890090516325138
+          },
+          {
+            "site": 8,
+            "donor": "Blade 06 • lamina and veins",
+            "seat_triangle_contacts": 197,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.15445953754924477
+          }
+        ],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 9,
+        "max_sample_surface_error_mm": 9.87e-06,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1449,
+        "cap_contacts": [
+          {
+            "site": 1,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 202,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.48633532645817246
+          },
+          {
+            "site": 2,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 201,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4729910069847415
+          },
+          {
+            "site": 3,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 207,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.5028639841341208
+          },
+          {
+            "site": 4,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 200,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.43123483936089546
+          },
+          {
+            "site": 5,
+            "donor": "Blade 12 • lamina and veins",
+            "seat_triangle_contacts": 219,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.46728440623092016
+          },
+          {
+            "site": 6,
+            "donor": "Blade 14 • lamina and veins",
+            "seat_triangle_contacts": 213,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.446055345902128
+          }
+        ],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 6,
+        "max_sample_surface_error_mm": 8.42e-06,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1456.748291,
+        "cap_contacts": [
+          {
+            "site": 2,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 196,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.47299099482453355
+          },
+          {
+            "site": 4,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 197,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.43123485204151835
+          }
+        ],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 2,
+        "max_sample_surface_error_mm": 6.69e-06,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1457.498291,
+        "cap_contacts": [
+          {
+            "site": 2,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 198,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4729910106972602
+          },
+          {
+            "site": 4,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 200,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4312348288756832
+          }
+        ],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 2,
+        "max_sample_surface_error_mm": 9.77e-06,
+        "seal_02": 0.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1457.708291,
+        "cap_contacts": [
+          {
+            "site": 2,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 198,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4729910004572286
+          },
+          {
+            "site": 4,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 202,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.431234855843161
+          }
+        ],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 2,
+        "max_sample_surface_error_mm": 7.95e-06,
+        "seal_02": 0.020997658371925354,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1457.748291,
+        "cap_contacts": [
+          {
+            "site": 4,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 202,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4312348297259647
+          }
+        ],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 1,
+        "max_sample_surface_error_mm": 8.23e-06,
+        "seal_02": 0.04018205404281616,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1457.888291,
+        "cap_contacts": [
+          {
+            "site": 4,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 201,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4312348306568297
+          }
+        ],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 1,
+        "max_sample_surface_error_mm": 9.55e-06,
+        "seal_02": 0.14667834341526031,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1458.028291,
+        "cap_contacts": [
+          {
+            "site": 4,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 204,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.43123485844123793
+          }
+        ],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 1,
+        "max_sample_surface_error_mm": 6.96e-06,
+        "seal_02": 0.29838675260543823,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1458.598291,
+        "cap_contacts": [
+          {
+            "site": 4,
+            "donor": "Blade 13 • lamina and veins",
+            "seat_triangle_contacts": 202,
+            "trunk_test_on_miss": null,
+            "closest_heel_sample_mm": 0.0,
+            "closest_cap_vertex_to_pivot_mm": 0.4312348287886484
+          }
+        ],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 1,
+        "max_sample_surface_error_mm": 7.69e-06,
+        "seal_02": 0.9418470859527588,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1459.148291,
+        "cap_contacts": [],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 8.17e-06,
+        "seal_02": 1.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1459.848291,
+        "cap_contacts": [],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 7.88e-06,
+        "seal_02": 1.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1461.148291,
+        "cap_contacts": [],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 8.17e-06,
+        "seal_02": 1.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1462,
+        "cap_contacts": [],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 6.94e-06,
+        "seal_02": 1.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1462.948291,
+        "cap_contacts": [],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 7.58e-06,
+        "seal_02": 1.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1465.748291,
+        "cap_contacts": [],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 9.84e-06,
+        "seal_02": 1.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1469.748291,
+        "cap_contacts": [],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 7.78e-06,
+        "seal_02": 1.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1474.748291,
+        "cap_contacts": [],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 8.25e-06,
+        "seal_02": 1.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1477,
+        "cap_contacts": [],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 8.52e-06,
+        "seal_02": 1.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1482,
+        "cap_contacts": [],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 9.84e-06,
+        "seal_02": 1.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1509,
+        "cap_contacts": [],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 8.39e-06,
+        "seal_02": 1.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1531,
+        "cap_contacts": [],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 9.97e-06,
+        "seal_02": 1.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1575,
+        "cap_contacts": [],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 9.49e-06,
+        "seal_02": 1.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1588,
+        "cap_contacts": [],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 8.13e-06,
+        "seal_02": 1.0,
+        "strength_02": 1.0
+      },
+      {
+        "frame": 1604,
+        "cap_contacts": [],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 8.75e-06,
+        "seal_02": 1.0,
+        "strength_02": 0.9313920140266418
+      },
+      {
+        "frame": 1620,
+        "cap_contacts": [],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 7.63e-06,
+        "seal_02": 1.0,
+        "strength_02": 0.7583360075950623
+      },
+      {
+        "frame": 1630,
+        "cap_contacts": [],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 5.12e-06,
+        "seal_02": 1.0,
+        "strength_02": 0.6189759969711304
+      },
+      {
+        "frame": 1644,
+        "cap_contacts": [],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 6.89e-06,
+        "seal_02": 1.0,
+        "strength_02": 0.41043198108673096
+      },
+      {
+        "frame": 1655,
+        "cap_contacts": [],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 3.95e-06,
+        "seal_02": 1.0,
+        "strength_02": 0.25482600927352905
+      },
+      {
+        "frame": 1660,
+        "cap_contacts": [],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 0.29663746,
+        "seal_02": 1.0,
+        "strength_02": 0.19129598140716553
+      },
+      {
+        "frame": 1671,
+        "cap_contacts": [],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 3.16e-06,
+        "seal_02": 1.0,
+        "strength_02": 0.07687395811080933
+      },
+      {
+        "frame": 1680,
+        "cap_contacts": [],
+        "vertices": 17950,
+        "stations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "active_petiole_checks": 0,
+        "max_sample_surface_error_mm": 3.91e-06,
+        "seal_02": 1.0,
+        "strength_02": 0.018176019191741943
+      }
+    ],
+    "live": 126,
+    "nearest_blade_observations": 126,
+    "nearest_nursery_blade_to_socket_mm_P50_P95_P100": [
+      1.0233449159056494,
+      1.5549449699720541,
+      1.5730825778922186
+    ],
+    "nearest_nursery_blade_to_skin_mm_P50_P95_P100": [
+      0.33999990444916695,
+      0.34000148805810027,
+      0.3400048070732578
+    ],
+    "bark_samples": 18299,
+    "bark_error_mm": 0.2966374564858291,
+    "original_socket_delta_mm": 8.016824874466069,
+    "lens_alignment_mm": 0,
+    "relief_error_mm": 4.160740817070624e-06
+  },
+  "SHA256": "1fd5ed381a6de44e85daee92501c40a713a2417e9f9219351f25b70c9572cc49"
+}

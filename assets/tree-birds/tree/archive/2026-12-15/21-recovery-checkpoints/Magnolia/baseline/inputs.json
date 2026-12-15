@@ -1,0 +1,61 @@
+{
+  "Back": {
+    "camera": "Lightwell",
+    "frame": 1319,
+    "width": 920,
+    "height": 920,
+    "samples": 8,
+    "raw_pixels_SHA256": "a28fb30dfc37b643b7b453ea2c45ec0e90a55a47e0eedfd88174843adb887215",
+    "file_SHA256": "1b9d1e652a73869f05ca14bff9cc40c7241899fa703c1602489f1fce9426b2e3"
+  },
+  "Under": {
+    "camera": "Underside",
+    "frame": 1319,
+    "width": 840,
+    "height": 840,
+    "samples": 6,
+    "raw_pixels_SHA256": "1d6a9b6f8a950b414f13b285f7f914d167757e10cd946d58398a60b7dcaa8053",
+    "file_SHA256": "f30149809d708bb2f024498d26fdb155257b80c7b01f52e5f939cd3217a3a30b"
+  },
+  "Network": {
+    "camera": "Network",
+    "frame": 1319,
+    "width": 840,
+    "height": 840,
+    "samples": 6,
+    "raw_pixels_SHA256": "f2d4d6a8534daee6aadbb4eeb831bb8ee6117739acb5b68e80c27d11f5492645",
+    "file_SHA256": "31d4e78610b58f8ecd2b452b5c55fa9b9c4a7523dbf2940f8a93c279c4b3e133"
+  },
+  "AutumnUnder": {
+    "camera": "Underside",
+    "frame": 1434,
+    "width": 840,
+    "height": 840,
+    "samples": 6,
+    "raw_pixels_SHA256": "48f7d8ad790a526172f2bfb3a0303df0edd552eb83869a5667f4b1358cbd01ee",
+    "file_SHA256": "b5ec62cc2a6108a6c5be3a4ab3082037beecf3fde33b853b9c9d59b9da9eb716"
+  },
+  "Loupe": {
+    "camera": "Loupe / lower surface",
+    "samples": 6,
+    "width": 640,
+    "frame": 1319,
+    "file_SHA256": "39636a2925a9467f258e57e88f33ba3ad3b1157b5dbf465e41d82fd7b1849f1b"
+  },
+  "Bower": {
+    "camera": "Bower",
+    "width": 768,
+    "height": 768,
+    "samples": 6,
+    "frame": 9721,
+    "file_SHA256": "fd1eba024d72bed647f8fbdf5cd943c1f17f2053218dc759e68504101fa0d52f"
+  },
+  "Ripple": {
+    "camera": "Ripple",
+    "width": 768,
+    "height": 768,
+    "samples": 6,
+    "frame": 9721,
+    "file_SHA256": "97846bd118dd7e74127e5d87702b5bc1818e34d24b1817baa3fcab4d5bbfb1f1"
+  }
+}

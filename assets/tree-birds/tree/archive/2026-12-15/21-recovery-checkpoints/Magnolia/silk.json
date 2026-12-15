@@ -1,0 +1,1956 @@
+{
+  "input_SHA256": "5a0fa9bf6ef389ee4bd4d2323db2114c53cbaf6e935ce3870b04fba9f6e8e312",
+  "commit": "4f372f8914c75181a2326bf12fa5aa86d859424a",
+  "source": "Magnolia-Unfurl.blend",
+  "focus": "From the petiole into the ribs of the same leaf, in light and shade.",
+  "courses": {
+    "Blade 00 • lamina and veins": [
+      {
+        "source_pair": 163,
+        "ring": 115,
+        "offset_mm": -0.97,
+        "hook_mm": 3.25745
+      },
+      {
+        "source_pair": 173,
+        "ring": 115,
+        "offset_mm": 0.40203,
+        "hook_mm": 1.96174
+      },
+      {
+        "source_pair": 183,
+        "ring": 119,
+        "offset_mm": -1.13718,
+        "hook_mm": 2.60586
+      },
+      {
+        "source_pair": 193,
+        "ring": 119,
+        "offset_mm": 0.52167,
+        "hook_mm": 2.73146
+      },
+      {
+        "source_pair": 203,
+        "ring": 123,
+        "offset_mm": -1.18734,
+        "hook_mm": 1.85917
+      },
+      {
+        "source_pair": 213,
+        "ring": 123,
+        "offset_mm": 0.49315,
+        "hook_mm": 3.31817
+      },
+      {
+        "source_pair": 223,
+        "ring": 127,
+        "offset_mm": -1.08537,
+        "hook_mm": 1.54004
+      },
+      {
+        "source_pair": 233,
+        "ring": 127,
+        "offset_mm": 0.33643,
+        "hook_mm": 3.3112
+      },
+      {
+        "source_pair": 243,
+        "ring": 131,
+        "offset_mm": -0.90265,
+        "hook_mm": 1.87184
+      },
+      {
+        "source_pair": 253,
+        "ring": 131,
+        "offset_mm": 0.16121,
+        "hook_mm": 2.71542
+      },
+      {
+        "source_pair": 263,
+        "ring": 135,
+        "offset_mm": -0.76706,
+        "hook_mm": 2.62233
+      },
+      {
+        "source_pair": 273,
+        "ring": 135,
+        "offset_mm": 0.09014,
+        "hook_mm": 1.94786
+      },
+      {
+        "source_pair": 283,
+        "ring": 139,
+        "offset_mm": -0.77353,
+        "hook_mm": 3.2662
+      },
+      {
+        "source_pair": 293,
+        "ring": 139,
+        "offset_mm": 0.17296,
+        "hook_mm": 1.54577
+      },
+      {
+        "source_pair": 303,
+        "ring": 143,
+        "offset_mm": -0.91752,
+        "hook_mm": 3.35276
+      },
+      {
+        "source_pair": 313,
+        "ring": 143,
+        "offset_mm": 0.3517,
+        "hook_mm": 1.79061
+      },
+      {
+        "source_pair": 323,
+        "ring": 147,
+        "offset_mm": -1.09824,
+        "hook_mm": 2.82142
+      },
+      {
+        "source_pair": 333,
+        "ring": 147,
+        "offset_mm": 0.50126,
+        "hook_mm": 2.51099
+      }
+    ],
+    "Blade 01 • lamina and veins": [
+      {
+        "source_pair": 163,
+        "ring": 115,
+        "offset_mm": -0.75102,
+        "hook_mm": 2.88686
+      },
+      {
+        "source_pair": 173,
+        "ring": 115,
+        "offset_mm": 0.10226,
+        "hook_mm": 1.7436
+      },
+      {
+        "source_pair": 183,
+        "ring": 119,
+        "offset_mm": -0.8116,
+        "hook_mm": 3.37272
+      },
+      {
+        "source_pair": 193,
+        "ring": 119,
+        "offset_mm": 0.22999,
+        "hook_mm": 1.55652
+      },
+      {
+        "source_pair": 203,
+        "ring": 123,
+        "offset_mm": -0.98305,
+        "hook_mm": 3.22671
+      },
+      {
+        "source_pair": 213,
+        "ring": 123,
+        "offset_mm": 0.41372,
+        "hook_mm": 2.00884
+      },
+      {
+        "source_pair": 223,
+        "ring": 127,
+        "offset_mm": -1.14537,
+        "hook_mm": 2.55103
+      },
+      {
+        "source_pair": 233,
+        "ring": 127,
+        "offset_mm": 0.52486,
+        "hook_mm": 2.78396
+      },
+      {
+        "source_pair": 243,
+        "ring": 131,
+        "offset_mm": -1.18494,
+        "hook_mm": 1.81864
+      },
+      {
+        "source_pair": 253,
+        "ring": 131,
+        "offset_mm": 0.4856,
+        "hook_mm": 3.33931
+      },
+      {
+        "source_pair": 263,
+        "ring": 135,
+        "offset_mm": -1.07405,
+        "hook_mm": 1.54217
+      },
+      {
+        "source_pair": 273,
+        "ring": 135,
+        "offset_mm": 0.32343,
+        "hook_mm": 3.28618
+      },
+      {
+        "source_pair": 283,
+        "ring": 139,
+        "offset_mm": -0.89034,
+        "hook_mm": 1.91515
+      },
+      {
+        "source_pair": 293,
+        "ring": 139,
+        "offset_mm": 0.15186,
+        "hook_mm": 2.66176
+      },
+      {
+        "source_pair": 303,
+        "ring": 143,
+        "offset_mm": -0.76238,
+        "hook_mm": 2.6765
+      },
+      {
+        "source_pair": 313,
+        "ring": 143,
+        "offset_mm": 0.09098,
+        "hook_mm": 1.90311
+      },
+      {
+        "source_pair": 323,
+        "ring": 147,
+        "offset_mm": -0.77975,
+        "hook_mm": 3.29331
+      },
+      {
+        "source_pair": 333,
+        "ring": 147,
+        "offset_mm": 0.18341,
+        "hook_mm": 1.54126
+      }
+    ],
+    "Blade 02 • lamina and veins": [
+      {
+        "source_pair": 163,
+        "ring": 115,
+        "offset_mm": -1.01207,
+        "hook_mm": 1.60246
+      },
+      {
+        "source_pair": 173,
+        "ring": 115,
+        "offset_mm": 0.25788,
+        "hook_mm": 3.11781
+      },
+      {
+        "source_pair": 183,
+        "ring": 119,
+        "offset_mm": -0.83325,
+        "hook_mm": 2.16072
+      },
+      {
+        "source_pair": 193,
+        "ring": 119,
+        "offset_mm": 0.1137,
+        "hook_mm": 2.38403
+      },
+      {
+        "source_pair": 203,
+        "ring": 123,
+        "offset_mm": -0.75015,
+        "hook_mm": 2.93546
+      },
+      {
+        "source_pair": 213,
+        "ring": 123,
+        "offset_mm": 0.10692,
+        "hook_mm": 1.71042
+      },
+      {
+        "source_pair": 223,
+        "ring": 127,
+        "offset_mm": -0.82094,
+        "hook_mm": 3.3844
+      },
+      {
+        "source_pair": 233,
+        "ring": 127,
+        "offset_mm": 0.24229,
+        "hook_mm": 1.56849
+      },
+      {
+        "source_pair": 243,
+        "ring": 131,
+        "offset_mm": -0.99606,
+        "hook_mm": 3.19329
+      },
+      {
+        "source_pair": 253,
+        "ring": 131,
+        "offset_mm": 0.42505,
+        "hook_mm": 2.05758
+      },
+      {
+        "source_pair": 263,
+        "ring": 135,
+        "offset_mm": -1.15295,
+        "hook_mm": 2.49592
+      },
+      {
+        "source_pair": 273,
+        "ring": 135,
+        "offset_mm": 0.52728,
+        "hook_mm": 2.83535
+      },
+      {
+        "source_pair": 283,
+        "ring": 139,
+        "offset_mm": -1.18177,
+        "hook_mm": 1.7804
+      },
+      {
+        "source_pair": 293,
+        "ring": 139,
+        "offset_mm": 0.47742,
+        "hook_mm": 3.35739
+      },
+      {
+        "source_pair": 303,
+        "ring": 143,
+        "offset_mm": -1.06237,
+        "hook_mm": 1.54757
+      },
+      {
+        "source_pair": 313,
+        "ring": 143,
+        "offset_mm": 0.31037,
+        "hook_mm": 3.25829
+      },
+      {
+        "source_pair": 323,
+        "ring": 147,
+        "offset_mm": -0.87831,
+        "hook_mm": 1.96041
+      },
+      {
+        "source_pair": 333,
+        "ring": 147,
+        "offset_mm": 0.14306,
+        "hook_mm": 2.60743
+      }
+    ],
+    "Blade 03 • lamina and veins": [
+      {
+        "source_pair": 163,
+        "ring": 115,
+        "offset_mm": -1.1809,
+        "hook_mm": 2.2198
+      },
+      {
+        "source_pair": 173,
+        "ring": 115,
+        "offset_mm": 0.52776,
+        "hook_mm": 3.07195
+      },
+      {
+        "source_pair": 183,
+        "ring": 119,
+        "offset_mm": -1.15467,
+        "hook_mm": 1.6267
+      },
+      {
+        "source_pair": 193,
+        "ring": 119,
+        "offset_mm": 0.42772,
+        "hook_mm": 3.39999
+      },
+      {
+        "source_pair": 203,
+        "ring": 123,
+        "offset_mm": -0.99918,
+        "hook_mm": 1.62387
+      },
+      {
+        "source_pair": 213,
+        "ring": 123,
+        "offset_mm": 0.24529,
+        "hook_mm": 3.07708
+      },
+      {
+        "source_pair": 223,
+        "ring": 127,
+        "offset_mm": -0.82326,
+        "hook_mm": 2.2133
+      },
+      {
+        "source_pair": 233,
+        "ring": 127,
+        "offset_mm": 0.10815,
+        "hook_mm": 2.32923
+      },
+      {
+        "source_pair": 243,
+        "ring": 131,
+        "offset_mm": -0.75006,
+        "hook_mm": 2.98241
+      },
+      {
+        "source_pair": 253,
+        "ring": 131,
+        "offset_mm": 0.1123,
+        "hook_mm": 1.67992
+      },
+      {
+        "source_pair": 263,
+        "ring": 135,
+        "offset_mm": -0.8308,
+        "hook_mm": 3.39285
+      },
+      {
+        "source_pair": 273,
+        "ring": 135,
+        "offset_mm": 0.25483,
+        "hook_mm": 1.58363
+      },
+      {
+        "source_pair": 283,
+        "ring": 139,
+        "offset_mm": -1.00898,
+        "hook_mm": 3.15733
+      },
+      {
+        "source_pair": 293,
+        "ring": 139,
+        "offset_mm": 0.43598,
+        "hook_mm": 2.10776
+      },
+      {
+        "source_pair": 303,
+        "ring": 143,
+        "offset_mm": -1.15987,
+        "hook_mm": 2.44071
+      },
+      {
+        "source_pair": 313,
+        "ring": 143,
+        "offset_mm": 0.52895,
+        "hook_mm": 2.88545
+      },
+      {
+        "source_pair": 323,
+        "ring": 147,
+        "offset_mm": -1.17787,
+        "hook_mm": 1.74459
+      },
+      {
+        "source_pair": 333,
+        "ring": 147,
+        "offset_mm": 0.46866,
+        "hook_mm": 3.37234
+      }
+    ],
+    "Blade 04 • lamina and veins": [
+      {
+        "source_pair": 163,
+        "ring": 115,
+        "offset_mm": -0.88741,
+        "hook_mm": 3.3856
+      },
+      {
+        "source_pair": 173,
+        "ring": 115,
+        "offset_mm": 0.32029,
+        "hook_mm": 1.70655
+      },
+      {
+        "source_pair": 183,
+        "ring": 119,
+        "offset_mm": -1.07127,
+        "hook_mm": 2.94129
+      },
+      {
+        "source_pair": 193,
+        "ring": 119,
+        "offset_mm": 0.48369,
+        "hook_mm": 2.37731
+      },
+      {
+        "source_pair": 203,
+        "ring": 123,
+        "offset_mm": -1.18424,
+        "hook_mm": 2.16709
+      },
+      {
+        "source_pair": 213,
+        "ring": 123,
+        "offset_mm": 0.52551,
+        "hook_mm": 3.11295
+      },
+      {
+        "source_pair": 223,
+        "ring": 127,
+        "offset_mm": -1.14725,
+        "hook_mm": 1.60492
+      },
+      {
+        "source_pair": 233,
+        "ring": 127,
+        "offset_mm": 0.41649,
+        "hook_mm": 3.39856
+      },
+      {
+        "source_pair": 243,
+        "ring": 131,
+        "offset_mm": -0.98619,
+        "hook_mm": 1.64827
+      },
+      {
+        "source_pair": 253,
+        "ring": 131,
+        "offset_mm": 0.23293,
+        "hook_mm": 3.03421
+      },
+      {
+        "source_pair": 263,
+        "ring": 135,
+        "offset_mm": -0.8138,
+        "hook_mm": 2.26679
+      },
+      {
+        "source_pair": 273,
+        "ring": 135,
+        "offset_mm": 0.10331,
+        "hook_mm": 2.27494
+      },
+      {
+        "source_pair": 283,
+        "ring": 139,
+        "offset_mm": -0.75074,
+        "hook_mm": 3.02756
+      },
+      {
+        "source_pair": 293,
+        "ring": 139,
+        "offset_mm": 0.11837,
+        "hook_mm": 1.6522
+      },
+      {
+        "source_pair": 303,
+        "ring": 143,
+        "offset_mm": -0.84115,
+        "hook_mm": 3.39805
+      },
+      {
+        "source_pair": 313,
+        "ring": 143,
+        "offset_mm": 0.26756,
+        "hook_mm": 1.60189
+      },
+      {
+        "source_pair": 323,
+        "ring": 147,
+        "offset_mm": -1.02176,
+        "hook_mm": 3.11895
+      },
+      {
+        "source_pair": 333,
+        "ring": 147,
+        "offset_mm": 0.44646,
+        "hook_mm": 2.15922
+      }
+    ],
+    "Blade 05 • lamina and veins": [
+      {
+        "source_pair": 163,
+        "ring": 115,
+        "offset_mm": -0.77496,
+        "hook_mm": 2.5443
+      },
+      {
+        "source_pair": 173,
+        "ring": 115,
+        "offset_mm": 0.09027,
+        "hook_mm": 2.01472
+      },
+      {
+        "source_pair": 183,
+        "ring": 119,
+        "offset_mm": -0.76587,
+        "hook_mm": 3.22276
+      },
+      {
+        "source_pair": 193,
+        "ring": 119,
+        "offset_mm": 0.15891,
+        "hook_mm": 1.55781
+      },
+      {
+        "source_pair": 203,
+        "ring": 123,
+        "offset_mm": -0.89966,
+        "hook_mm": 3.37432
+      },
+      {
+        "source_pair": 213,
+        "ring": 123,
+        "offset_mm": 0.33331,
+        "hook_mm": 1.7394
+      },
+      {
+        "source_pair": 223,
+        "ring": 127,
+        "offset_mm": -1.08268,
+        "hook_mm": 2.89289
+      },
+      {
+        "source_pair": 233,
+        "ring": 127,
+        "offset_mm": 0.49139,
+        "hook_mm": 2.43238
+      },
+      {
+        "source_pair": 243,
+        "ring": 131,
+        "offset_mm": -1.18683,
+        "hook_mm": 2.11545
+      },
+      {
+        "source_pair": 253,
+        "ring": 131,
+        "offset_mm": 0.52251,
+        "hook_mm": 3.15169
+      },
+      {
+        "source_pair": 263,
+        "ring": 135,
+        "offset_mm": -1.13921,
+        "hook_mm": 1.58619
+      },
+      {
+        "source_pair": 273,
+        "ring": 135,
+        "offset_mm": 0.40488,
+        "hook_mm": 3.39385
+      },
+      {
+        "source_pair": 283,
+        "ring": 139,
+        "offset_mm": -0.97314,
+        "hook_mm": 1.67555
+      },
+      {
+        "source_pair": 293,
+        "ring": 139,
+        "offset_mm": 0.22084,
+        "hook_mm": 2.98935
+      },
+      {
+        "source_pair": 303,
+        "ring": 143,
+        "offset_mm": -0.80488,
+        "hook_mm": 2.321
+      },
+      {
+        "source_pair": 313,
+        "ring": 143,
+        "offset_mm": 0.09921,
+        "hook_mm": 2.22132
+      },
+      {
+        "source_pair": 323,
+        "ring": 147,
+        "offset_mm": -0.75219,
+        "hook_mm": 3.07074
+      },
+      {
+        "source_pair": 333,
+        "ring": 147,
+        "offset_mm": 0.12512,
+        "hook_mm": 1.62737
+      }
+    ],
+    "Blade 06 • lamina and veins": [
+      {
+        "source_pair": 163,
+        "ring": 115,
+        "offset_mm": -1.09005,
+        "hook_mm": 1.54012
+      },
+      {
+        "source_pair": 173,
+        "ring": 115,
+        "offset_mm": 0.34193,
+        "hook_mm": 3.32092
+      },
+      {
+        "source_pair": 183,
+        "ring": 119,
+        "offset_mm": -0.90794,
+        "hook_mm": 1.8541
+      },
+      {
+        "source_pair": 193,
+        "ring": 119,
+        "offset_mm": 0.16534,
+        "hook_mm": 2.73793
+      },
+      {
+        "source_pair": 203,
+        "ring": 123,
+        "offset_mm": -0.76927,
+        "hook_mm": 2.59918
+      },
+      {
+        "source_pair": 213,
+        "ring": 123,
+        "offset_mm": 0.09001,
+        "hook_mm": 1.9674
+      },
+      {
+        "source_pair": 223,
+        "ring": 127,
+        "offset_mm": -0.7711,
+        "hook_mm": 3.25384
+      },
+      {
+        "source_pair": 233,
+        "ring": 127,
+        "offset_mm": 0.16867,
+        "hook_mm": 1.54867
+      },
+      {
+        "source_pair": 243,
+        "ring": 131,
+        "offset_mm": -0.91215,
+        "hook_mm": 3.35985
+      },
+      {
+        "source_pair": 253,
+        "ring": 131,
+        "offset_mm": 0.34625,
+        "hook_mm": 1.77483
+      },
+      {
+        "source_pair": 263,
+        "ring": 135,
+        "offset_mm": -1.0937,
+        "hook_mm": 2.84299
+      },
+      {
+        "source_pair": 273,
+        "ring": 135,
+        "offset_mm": 0.49846,
+        "hook_mm": 2.48758
+      },
+      {
+        "source_pair": 283,
+        "ring": 139,
+        "offset_mm": -1.18866,
+        "hook_mm": 2.06506
+      },
+      {
+        "source_pair": 293,
+        "ring": 139,
+        "offset_mm": 0.51876,
+        "hook_mm": 3.18803
+      },
+      {
+        "source_pair": 303,
+        "ring": 143,
+        "offset_mm": -1.13057,
+        "hook_mm": 1.57057
+      },
+      {
+        "source_pair": 313,
+        "ring": 143,
+        "offset_mm": 0.39293,
+        "hook_mm": 3.38588
+      },
+      {
+        "source_pair": 323,
+        "ring": 147,
+        "offset_mm": -0.96009,
+        "hook_mm": 1.70564
+      },
+      {
+        "source_pair": 333,
+        "ring": 147,
+        "offset_mm": 0.20906,
+        "hook_mm": 2.94265
+      }
+    ],
+    "Blade 07 • lamina and veins": [
+      {
+        "source_pair": 163,
+        "ring": 115,
+        "offset_mm": -1.14197,
+        "hook_mm": 2.57434
+      },
+      {
+        "source_pair": 173,
+        "ring": 115,
+        "offset_mm": 0.5236,
+        "hook_mm": 2.76181
+      },
+      {
+        "source_pair": 183,
+        "ring": 119,
+        "offset_mm": -1.18605,
+        "hook_mm": 1.83556
+      },
+      {
+        "source_pair": 193,
+        "ring": 119,
+        "offset_mm": 0.48888,
+        "hook_mm": 3.33071
+      },
+      {
+        "source_pair": 203,
+        "ring": 123,
+        "offset_mm": -1.0789,
+        "hook_mm": 1.54087
+      },
+      {
+        "source_pair": 213,
+        "ring": 123,
+        "offset_mm": 0.32895,
+        "hook_mm": 3.29715
+      },
+      {
+        "source_pair": 223,
+        "ring": 127,
+        "offset_mm": -0.89553,
+        "hook_mm": 1.89653
+      },
+      {
+        "source_pair": 233,
+        "ring": 127,
+        "offset_mm": 0.15576,
+        "hook_mm": 2.68462
+      },
+      {
+        "source_pair": 243,
+        "ring": 131,
+        "offset_mm": -0.76428,
+        "hook_mm": 2.6536
+      },
+      {
+        "source_pair": 253,
+        "ring": 131,
+        "offset_mm": 0.09053,
+        "hook_mm": 1.92186
+      },
+      {
+        "source_pair": 263,
+        "ring": 135,
+        "offset_mm": -0.77703,
+        "hook_mm": 3.28216
+      },
+      {
+        "source_pair": 273,
+        "ring": 135,
+        "offset_mm": 0.17892,
+        "hook_mm": 1.54278
+      },
+      {
+        "source_pair": 283,
+        "ring": 139,
+        "offset_mm": -0.92485,
+        "hook_mm": 3.34224
+      },
+      {
+        "source_pair": 293,
+        "ring": 139,
+        "offset_mm": 0.35906,
+        "hook_mm": 1.81271
+      },
+      {
+        "source_pair": 303,
+        "ring": 143,
+        "offset_mm": -1.10427,
+        "hook_mm": 2.79179
+      },
+      {
+        "source_pair": 313,
+        "ring": 143,
+        "offset_mm": 0.50486,
+        "hook_mm": 2.54272
+      },
+      {
+        "source_pair": 323,
+        "ring": 147,
+        "offset_mm": -1.18971,
+        "hook_mm": 2.0161
+      },
+      {
+        "source_pair": 333,
+        "ring": 147,
+        "offset_mm": 0.51427,
+        "hook_mm": 3.22183
+      }
+    ],
+    "Blade 08 • lamina and veins": [
+      {
+        "source_pair": 163,
+        "ring": 115,
+        "offset_mm": -0.81691,
+        "hook_mm": 3.37983
+      },
+      {
+        "source_pair": 173,
+        "ring": 115,
+        "offset_mm": 0.23704,
+        "hook_mm": 1.56302
+      },
+      {
+        "source_pair": 183,
+        "ring": 119,
+        "offset_mm": -0.99055,
+        "hook_mm": 3.20779
+      },
+      {
+        "source_pair": 193,
+        "ring": 119,
+        "offset_mm": 0.4203,
+        "hook_mm": 2.03672
+      },
+      {
+        "source_pair": 203,
+        "ring": 123,
+        "offset_mm": -1.14981,
+        "hook_mm": 2.51932
+      },
+      {
+        "source_pair": 213,
+        "ring": 123,
+        "offset_mm": 0.52635,
+        "hook_mm": 2.81369
+      },
+      {
+        "source_pair": 223,
+        "ring": 127,
+        "offset_mm": -1.18321,
+        "hook_mm": 1.79633
+      },
+      {
+        "source_pair": 233,
+        "ring": 127,
+        "offset_mm": 0.48097,
+        "hook_mm": 3.3501
+      },
+      {
+        "source_pair": 243,
+        "ring": 131,
+        "offset_mm": -1.06737,
+        "hook_mm": 1.54488
+      },
+      {
+        "source_pair": 253,
+        "ring": 131,
+        "offset_mm": 0.31591,
+        "hook_mm": 3.27047
+      },
+      {
+        "source_pair": 263,
+        "ring": 135,
+        "offset_mm": -0.88338,
+        "hook_mm": 1.94098
+      },
+      {
+        "source_pair": 273,
+        "ring": 135,
+        "offset_mm": 0.14672,
+        "hook_mm": 2.63055
+      },
+      {
+        "source_pair": 283,
+        "ring": 139,
+        "offset_mm": -0.76002,
+        "hook_mm": 2.70737
+      },
+      {
+        "source_pair": 293,
+        "ring": 139,
+        "offset_mm": 0.09182,
+        "hook_mm": 1.87825
+      },
+      {
+        "source_pair": 303,
+        "ring": 143,
+        "offset_mm": -0.78364,
+        "hook_mm": 3.30761
+      },
+      {
+        "source_pair": 313,
+        "ring": 143,
+        "offset_mm": 0.18963,
+        "hook_mm": 1.54015
+      },
+      {
+        "source_pair": 323,
+        "ring": 147,
+        "offset_mm": -0.9377,
+        "hook_mm": 3.32156
+      },
+      {
+        "source_pair": 333,
+        "ring": 147,
+        "offset_mm": 0.3717,
+        "hook_mm": 1.85291
+      }
+    ],
+    "Blade 09 • lamina and veins": [
+      {
+        "source_pair": 163,
+        "ring": 115,
+        "offset_mm": -0.82744,
+        "hook_mm": 2.19088
+      },
+      {
+        "source_pair": 173,
+        "ring": 115,
+        "offset_mm": 0.11042,
+        "hook_mm": 2.35243
+      },
+      {
+        "source_pair": 183,
+        "ring": 119,
+        "offset_mm": -0.75,
+        "hook_mm": 2.9627
+      },
+      {
+        "source_pair": 193,
+        "ring": 119,
+        "offset_mm": 0.10993,
+        "hook_mm": 1.69252
+      },
+      {
+        "source_pair": 203,
+        "ring": 123,
+        "offset_mm": -0.82655,
+        "hook_mm": 3.38966
+      },
+      {
+        "source_pair": 213,
+        "ring": 123,
+        "offset_mm": 0.24948,
+        "hook_mm": 1.57682
+      },
+      {
+        "source_pair": 223,
+        "ring": 127,
+        "offset_mm": -1.00351,
+        "hook_mm": 3.17289
+      },
+      {
+        "source_pair": 233,
+        "ring": 127,
+        "offset_mm": 0.4314,
+        "hook_mm": 2.08631
+      },
+      {
+        "source_pair": 243,
+        "ring": 131,
+        "offset_mm": -1.15701,
+        "hook_mm": 2.46413
+      },
+      {
+        "source_pair": 253,
+        "ring": 131,
+        "offset_mm": 0.52834,
+        "hook_mm": 2.86436
+      },
+      {
+        "source_pair": 263,
+        "ring": 135,
+        "offset_mm": -1.17961,
+        "hook_mm": 1.75947
+      },
+      {
+        "source_pair": 273,
+        "ring": 135,
+        "offset_mm": 0.47245,
+        "hook_mm": 3.36638
+      },
+      {
+        "source_pair": 283,
+        "ring": 139,
+        "offset_mm": -1.05549,
+        "hook_mm": 1.55216
+      },
+      {
+        "source_pair": 293,
+        "ring": 139,
+        "offset_mm": 0.30286,
+        "hook_mm": 3.24097
+      },
+      {
+        "source_pair": 303,
+        "ring": 143,
+        "offset_mm": -0.87153,
+        "hook_mm": 1.9873
+      },
+      {
+        "source_pair": 313,
+        "ring": 143,
+        "offset_mm": 0.13826,
+        "hook_mm": 2.57591
+      },
+      {
+        "source_pair": 323,
+        "ring": 147,
+        "offset_mm": -0.75649,
+        "hook_mm": 2.76031
+      },
+      {
+        "source_pair": 333,
+        "ring": 147,
+        "offset_mm": 0.09388,
+        "hook_mm": 1.83672
+      }
+    ],
+    "Blade 10 • lamina and veins": [
+      {
+        "source_pair": 163,
+        "ring": 115,
+        "offset_mm": -1.15048,
+        "hook_mm": 1.61379
+      },
+      {
+        "source_pair": 173,
+        "ring": 115,
+        "offset_mm": 0.4213,
+        "hook_mm": 3.39957
+      },
+      {
+        "source_pair": 183,
+        "ring": 119,
+        "offset_mm": -0.99171,
+        "hook_mm": 1.63756
+      },
+      {
+        "source_pair": 193,
+        "ring": 119,
+        "offset_mm": 0.23814,
+        "hook_mm": 3.05265
+      },
+      {
+        "source_pair": 203,
+        "ring": 123,
+        "offset_mm": -0.81775,
+        "hook_mm": 2.24401
+      },
+      {
+        "source_pair": 213,
+        "ring": 123,
+        "offset_mm": 0.10528,
+        "hook_mm": 2.2979
+      },
+      {
+        "source_pair": 223,
+        "ring": 127,
+        "offset_mm": -0.75035,
+        "hook_mm": 3.00864
+      },
+      {
+        "source_pair": 233,
+        "ring": 127,
+        "offset_mm": 0.11571,
+        "hook_mm": 1.66361
+      },
+      {
+        "source_pair": 243,
+        "ring": 131,
+        "offset_mm": -0.8367,
+        "hook_mm": 3.39625
+      },
+      {
+        "source_pair": 253,
+        "ring": 131,
+        "offset_mm": 0.26214,
+        "hook_mm": 1.59377
+      },
+      {
+        "source_pair": 263,
+        "ring": 135,
+        "offset_mm": -1.01636,
+        "hook_mm": 3.13552
+      },
+      {
+        "source_pair": 273,
+        "ring": 135,
+        "offset_mm": 0.44207,
+        "hook_mm": 2.13725
+      },
+      {
+        "source_pair": 283,
+        "ring": 139,
+        "offset_mm": -1.16356,
+        "hook_mm": 2.40896
+      },
+      {
+        "source_pair": 293,
+        "ring": 139,
+        "offset_mm": 0.52955,
+        "hook_mm": 2.91364
+      },
+      {
+        "source_pair": 303,
+        "ring": 143,
+        "offset_mm": -1.17528,
+        "hook_mm": 1.72512
+      },
+      {
+        "source_pair": 313,
+        "ring": 143,
+        "offset_mm": 0.46336,
+        "hook_mm": 3.3795
+      },
+      {
+        "source_pair": 323,
+        "ring": 147,
+        "offset_mm": -1.04331,
+        "hook_mm": 1.56267
+      },
+      {
+        "source_pair": 333,
+        "ring": 147,
+        "offset_mm": 0.28982,
+        "hook_mm": 3.20875
+      }
+    ],
+    "Blade 11 • lamina and veins": [
+      {
+        "source_pair": 163,
+        "ring": 115,
+        "offset_mm": -1.07789,
+        "hook_mm": 2.91361
+      },
+      {
+        "source_pair": 173,
+        "ring": 115,
+        "offset_mm": 0.4882,
+        "hook_mm": 2.40899
+      },
+      {
+        "source_pair": 183,
+        "ring": 119,
+        "offset_mm": -1.18583,
+        "hook_mm": 2.13722
+      },
+      {
+        "source_pair": 193,
+        "ring": 119,
+        "offset_mm": 0.52387,
+        "hook_mm": 3.13554
+      },
+      {
+        "source_pair": 203,
+        "ring": 123,
+        "offset_mm": -1.1427,
+        "hook_mm": 1.59376
+      },
+      {
+        "source_pair": 213,
+        "ring": 123,
+        "offset_mm": 0.40985,
+        "hook_mm": 3.39624
+      },
+      {
+        "source_pair": 223,
+        "ring": 127,
+        "offset_mm": -0.97868,
+        "hook_mm": 1.66363
+      },
+      {
+        "source_pair": 233,
+        "ring": 127,
+        "offset_mm": 0.22593,
+        "hook_mm": 3.00861
+      },
+      {
+        "source_pair": 243,
+        "ring": 131,
+        "offset_mm": -0.80859,
+        "hook_mm": 2.29793
+      },
+      {
+        "source_pair": 253,
+        "ring": 131,
+        "offset_mm": 0.10086,
+        "hook_mm": 2.24397
+      },
+      {
+        "source_pair": 263,
+        "ring": 135,
+        "offset_mm": -0.75148,
+        "hook_mm": 3.05267
+      },
+      {
+        "source_pair": 273,
+        "ring": 135,
+        "offset_mm": 0.12218,
+        "hook_mm": 1.63754
+      },
+      {
+        "source_pair": 283,
+        "ring": 139,
+        "offset_mm": -0.84732,
+        "hook_mm": 3.39957
+      },
+      {
+        "source_pair": 293,
+        "ring": 139,
+        "offset_mm": 0.27497,
+        "hook_mm": 1.6138
+      },
+      {
+        "source_pair": 303,
+        "ring": 143,
+        "offset_mm": -1.02903,
+        "hook_mm": 3.0958
+      },
+      {
+        "source_pair": 313,
+        "ring": 143,
+        "offset_mm": 0.45228,
+        "hook_mm": 2.18937
+      },
+      {
+        "source_pair": 323,
+        "ring": 147,
+        "offset_mm": -1.16942,
+        "hook_mm": 2.354
+      },
+      {
+        "source_pair": 333,
+        "ring": 147,
+        "offset_mm": 0.53,
+        "hook_mm": 2.96136
+      }
+    ],
+    "Blade 12 • lamina and veins": [
+      {
+        "source_pair": 163,
+        "ring": 115,
+        "offset_mm": -0.76879,
+        "hook_mm": 3.24099
+      },
+      {
+        "source_pair": 173,
+        "ring": 115,
+        "offset_mm": 0.16446,
+        "hook_mm": 1.55215
+      },
+      {
+        "source_pair": 183,
+        "ring": 119,
+        "offset_mm": -0.90683,
+        "hook_mm": 3.36637
+      },
+      {
+        "source_pair": 193,
+        "ring": 119,
+        "offset_mm": 0.34077,
+        "hook_mm": 1.7595
+      },
+      {
+        "source_pair": 203,
+        "ring": 123,
+        "offset_mm": -1.08908,
+        "hook_mm": 2.86433
+      },
+      {
+        "source_pair": 213,
+        "ring": 123,
+        "offset_mm": 0.49554,
+        "hook_mm": 2.46416
+      },
+      {
+        "source_pair": 223,
+        "ring": 127,
+        "offset_mm": -1.18798,
+        "hook_mm": 2.08627
+      },
+      {
+        "source_pair": 233,
+        "ring": 127,
+        "offset_mm": 0.52044,
+        "hook_mm": 3.17291
+      },
+      {
+        "source_pair": 243,
+        "ring": 131,
+        "offset_mm": -1.1343,
+        "hook_mm": 1.57681
+      },
+      {
+        "source_pair": 253,
+        "ring": 131,
+        "offset_mm": 0.39804,
+        "hook_mm": 3.38965
+      },
+      {
+        "source_pair": 263,
+        "ring": 135,
+        "offset_mm": -0.96562,
+        "hook_mm": 1.69254
+      },
+      {
+        "source_pair": 273,
+        "ring": 135,
+        "offset_mm": 0.21401,
+        "hook_mm": 2.96267
+      },
+      {
+        "source_pair": 283,
+        "ring": 139,
+        "offset_mm": -0.80001,
+        "hook_mm": 2.35246
+      },
+      {
+        "source_pair": 293,
+        "ring": 139,
+        "offset_mm": 0.09718,
+        "hook_mm": 2.19084
+      },
+      {
+        "source_pair": 303,
+        "ring": 143,
+        "offset_mm": -0.75338,
+        "hook_mm": 3.09466
+      },
+      {
+        "source_pair": 313,
+        "ring": 143,
+        "offset_mm": 0.12931,
+        "hook_mm": 1.61441
+      },
+      {
+        "source_pair": 323,
+        "ring": 147,
+        "offset_mm": -0.85838,
+        "hook_mm": 3.39961
+      },
+      {
+        "source_pair": 333,
+        "ring": 147,
+        "offset_mm": 0.28792,
+        "hook_mm": 1.63686
+      }
+    ],
+    "Blade 13 • lamina and veins": [
+      {
+        "source_pair": 163,
+        "ring": 115,
+        "offset_mm": -0.90076,
+        "hook_mm": 1.87827
+      },
+      {
+        "source_pair": 173,
+        "ring": 115,
+        "offset_mm": 0.15976,
+        "hook_mm": 2.70734
+      },
+      {
+        "source_pair": 183,
+        "ring": 119,
+        "offset_mm": -0.76631,
+        "hook_mm": 2.63058
+      },
+      {
+        "source_pair": 193,
+        "ring": 119,
+        "offset_mm": 0.09021,
+        "hook_mm": 1.94095
+      },
+      {
+        "source_pair": 203,
+        "ring": 123,
+        "offset_mm": -0.77443,
+        "hook_mm": 3.27049
+      },
+      {
+        "source_pair": 213,
+        "ring": 123,
+        "offset_mm": 0.17451,
+        "hook_mm": 1.54488
+      },
+      {
+        "source_pair": 223,
+        "ring": 127,
+        "offset_mm": -0.91944,
+        "hook_mm": 3.35009
+      },
+      {
+        "source_pair": 233,
+        "ring": 127,
+        "offset_mm": 0.35364,
+        "hook_mm": 1.79635
+      },
+      {
+        "source_pair": 243,
+        "ring": 131,
+        "offset_mm": -1.09984,
+        "hook_mm": 2.81366
+      },
+      {
+        "source_pair": 253,
+        "ring": 131,
+        "offset_mm": 0.50223,
+        "hook_mm": 2.51935
+      },
+      {
+        "source_pair": 263,
+        "ring": 135,
+        "offset_mm": -1.18936,
+        "hook_mm": 2.03668
+      },
+      {
+        "source_pair": 273,
+        "ring": 135,
+        "offset_mm": 0.51626,
+        "hook_mm": 3.20781
+      },
+      {
+        "source_pair": 283,
+        "ring": 139,
+        "offset_mm": -1.12533,
+        "hook_mm": 1.56301
+      },
+      {
+        "source_pair": 293,
+        "ring": 139,
+        "offset_mm": 0.38592,
+        "hook_mm": 3.37983
+      },
+      {
+        "source_pair": 303,
+        "ring": 143,
+        "offset_mm": -0.95258,
+        "hook_mm": 1.7242
+      },
+      {
+        "source_pair": 313,
+        "ring": 143,
+        "offset_mm": 0.20244,
+        "hook_mm": 2.915
+      },
+      {
+        "source_pair": 323,
+        "ring": 147,
+        "offset_mm": -0.79202,
+        "hook_mm": 2.40741
+      },
+      {
+        "source_pair": 333,
+        "ring": 147,
+        "offset_mm": 0.09424,
+        "hook_mm": 2.1387
+      }
+    ],
+    "Blade 14 • lamina and veins": [
+      {
+        "source_pair": 163,
+        "ring": 115,
+        "offset_mm": -1.18451,
+        "hook_mm": 1.81269
+      },
+      {
+        "source_pair": 173,
+        "ring": 115,
+        "offset_mm": 0.4844,
+        "hook_mm": 3.34225
+      },
+      {
+        "source_pair": 183,
+        "ring": 119,
+        "offset_mm": -1.07231,
+        "hook_mm": 1.54278
+      },
+      {
+        "source_pair": 193,
+        "ring": 119,
+        "offset_mm": 0.32145,
+        "hook_mm": 3.28214
+      },
+      {
+        "source_pair": 203,
+        "ring": 123,
+        "offset_mm": -0.8885,
+        "hook_mm": 1.92189
+      },
+      {
+        "source_pair": 213,
+        "ring": 123,
+        "offset_mm": 0.15049,
+        "hook_mm": 2.65356
+      },
+      {
+        "source_pair": 223,
+        "ring": 127,
+        "offset_mm": -0.76174,
+        "hook_mm": 2.68465
+      },
+      {
+        "source_pair": 233,
+        "ring": 127,
+        "offset_mm": 0.09118,
+        "hook_mm": 1.8965
+      },
+      {
+        "source_pair": 243,
+        "ring": 131,
+        "offset_mm": -0.78075,
+        "hook_mm": 3.29717
+      },
+      {
+        "source_pair": 253,
+        "ring": 131,
+        "offset_mm": 0.18503,
+        "hook_mm": 1.54086
+      },
+      {
+        "source_pair": 263,
+        "ring": 135,
+        "offset_mm": -0.93223,
+        "hook_mm": 3.3307
+      },
+      {
+        "source_pair": 273,
+        "ring": 135,
+        "offset_mm": 0.36636,
+        "hook_mm": 1.83559
+      },
+      {
+        "source_pair": 283,
+        "ring": 139,
+        "offset_mm": -1.11015,
+        "hook_mm": 2.76178
+      },
+      {
+        "source_pair": 293,
+        "ring": 139,
+        "offset_mm": 0.50824,
+        "hook_mm": 2.57437
+      },
+      {
+        "source_pair": 303,
+        "ring": 143,
+        "offset_mm": -1.18997,
+        "hook_mm": 1.98862
+      },
+      {
+        "source_pair": 313,
+        "ring": 143,
+        "offset_mm": 0.51136,
+        "hook_mm": 3.2401
+      },
+      {
+        "source_pair": 323,
+        "ring": 147,
+        "offset_mm": -1.11582,
+        "hook_mm": 1.55241
+      },
+      {
+        "source_pair": 333,
+        "ring": 147,
+        "offset_mm": 0.37353,
+        "hook_mm": 3.36679
+      }
+    ],
+    "Blade 15 • lamina and veins": [
+      {
+        "source_pair": 163,
+        "ring": 115,
+        "offset_mm": -0.99803,
+        "hook_mm": 3.188
+      },
+      {
+        "source_pair": 173,
+        "ring": 115,
+        "offset_mm": 0.42674,
+        "hook_mm": 2.06509
+      },
+      {
+        "source_pair": 183,
+        "ring": 119,
+        "offset_mm": -1.15404,
+        "hook_mm": 2.48755
+      },
+      {
+        "source_pair": 193,
+        "ring": 119,
+        "offset_mm": 0.52759,
+        "hook_mm": 2.84303
+      },
+      {
+        "source_pair": 203,
+        "ring": 123,
+        "offset_mm": -1.18123,
+        "hook_mm": 1.77481
+      },
+      {
+        "source_pair": 213,
+        "ring": 123,
+        "offset_mm": 0.47613,
+        "hook_mm": 3.35986
+      },
+      {
+        "source_pair": 223,
+        "ring": 127,
+        "offset_mm": -1.06057,
+        "hook_mm": 1.54868
+      },
+      {
+        "source_pair": 233,
+        "ring": 127,
+        "offset_mm": 0.30839,
+        "hook_mm": 3.25382
+      },
+      {
+        "source_pair": 243,
+        "ring": 131,
+        "offset_mm": -0.87651,
+        "hook_mm": 1.96743
+      },
+      {
+        "source_pair": 253,
+        "ring": 131,
+        "offset_mm": 0.14178,
+        "hook_mm": 2.59914
+      },
+      {
+        "source_pair": 263,
+        "ring": 135,
+        "offset_mm": -0.7579,
+        "hook_mm": 2.73797
+      },
+      {
+        "source_pair": 273,
+        "ring": 135,
+        "offset_mm": 0.09291,
+        "hook_mm": 1.85407
+      },
+      {
+        "source_pair": 283,
+        "ring": 139,
+        "offset_mm": -0.78774,
+        "hook_mm": 3.32093
+      },
+      {
+        "source_pair": 293,
+        "ring": 139,
+        "offset_mm": 0.196,
+        "hook_mm": 1.54012
+      },
+      {
+        "source_pair": 303,
+        "ring": 143,
+        "offset_mm": -0.94516,
+        "hook_mm": 3.30828
+      },
+      {
+        "source_pair": 313,
+        "ring": 143,
+        "offset_mm": 0.37888,
+        "hook_mm": 1.87705
+      },
+      {
+        "source_pair": 323,
+        "ring": 147,
+        "offset_mm": -1.11997,
+        "hook_mm": 2.70887
+      },
+      {
+        "source_pair": 333,
+        "ring": 147,
+        "offset_mm": 0.51355,
+        "hook_mm": 2.62902
+      }
+    ]
+  },
+  "change": {
+    "window": [
+      0.07,
+      0.35,
+      0.7,
+      0.994
+    ],
+    "delay": 0.167,
+    "scope": "Autumn attribute is per leaf. Change in the field guiding the front, not a change to the event date. No change to the blade attachment, leaf count or wood."
+  },
+  "down": {
+    "existing_fibres": 1954,
+    "retained_original_profile": [
+      848
+    ],
+    "changed_anchor_ids": 0,
+    "changed_base_offsets": 0,
+    "median_tip_before_um": 530.12,
+    "median_tip_after_um": 372.84
+  },
+  "cameras": {
+    "Yoke • two flanks of a single midrib": {
+      "centre": [
+        -0.009318472809691156,
+        -0.12605713704827803,
+        0.4344098150049832
+      ],
+      "view": [
+        0.7872354493045527,
+        -0.17648211640586875,
+        -0.5908590440597187
+      ],
+      "width_mm": 26.3,
+      "frame": 1319
+    },
+    "Bridle • into the petiole": {
+      "centre": [
+        -0.03481377584988907,
+        -0.08971229807890725,
+        0.3979404369400299
+      ],
+      "view": [
+        0.6911561463425115,
+        0.08323266461600884,
+        -0.7178965837179391
+      ],
+      "width_mm": 41.5,
+      "frame": 1319
+    },
+    "Jade • blade from the sunward side": {
+      "centre": [
+        -0.01482998213141589,
+        -0.11888648317126699,
+        0.4285318944210631
+      ],
+      "view": [
+        -0.6517191178360093,
+        0.31571453987485104,
+        0.6896278132142474
+      ],
+      "width_mm": 59.5,
+      "frame": 1319
+    },
+    "Fleece • fibres under the same lens": {
+      "centre": [
+        -0.03365247400116918,
+        -0.08871643518136646,
+        0.3978304954504559
+      ],
+      "width_mm": 5.2,
+      "frame": 1319
+    }
+  },
+  "root_preview_mm": [
+    [
+      0.8982,
+      0.40513
+    ],
+    [
+      0.98518,
+      0.43718
+    ],
+    [
+      0.95067,
+      0.34112
+    ],
+    [
+      0.81425,
+      0.18963
+    ],
+    [
+      0.66839,
+      0.09215
+    ],
+    [
+      0.62547,
+      0.10477
+    ],
+    [
+      0.70433,
+      0.23091
+    ],
+    [
+      0.85627,
+      0.37648
+    ],
+    [
+      0.97183,
+      0.44253
+    ]
+  ],
+  "station06_preview": {
+    "upper_count": 18,
+    "lower_count": 18,
+    "missing_upper": [],
+    "missing_lower": [],
+    "petiole_midrib": true,
+    "midrib_skin": true,
+    "lateral_reach_p0_50_100_mm": [
+      35.49048,
+      55.690178,
+      70.852651
+    ],
+    "first_row_to_ring_mm": [
+      0.110859,
+      0.642396,
+      1.18516
+    ],
+    "first_vertex_to_tube_mm": [
+      0.146586,
+      0.329465,
+      0.426496
+    ],
+    "skin_SHA256": "7a4c38f001c2e9c9f3d5cd87fc1fe44983e3bb5378e1d5c7eabebd4e3c6a99d9",
+    "midrib_SHA256": "2b404d43c933a56aa589ffb32751b6dc1175f9c2366db900ce3d6dddb430f498",
+    "petiole_SHA256": "2bc09862cb2f023ced1c4cae58ebda5a0a446d83c12d772fecd7f4016007fb78"
+  },
+  "pitch": {
+    "fitted": 249,
+    "sha256": "cf9ed212a50bc9ef8921fb883f8fd4da907926995ad97e553db03be527b09f23",
+    "exposure": "Scene 01 • orchard. Local XYZ additions acting only during the living phase. The subject blade itself is unchanged. The mature training portrait is not the orchard crown."
+  },
+  "mature": {
+    "annual_frame": 9721,
+    "source": "Blade 11",
+    "carrier": "Leaf • living calendar",
+    "aim": [
+      -3.098189301991991,
+      -4.635782622822238,
+      7.475460542333225
+    ],
+    "direction": [
+      -0.3085845493288367,
+      -0.14418841581533895,
+      -0.9402049120591648
+    ],
+    "transform": [
+      [
+        -0.5623260736465454,
+        0.6786850094795227,
+        -0.0683070495724678,
+        -3.042886734008789
+      ],
+      [
+        -0.5683697462081909,
+        -0.5151476263999939,
+        -0.4393957853317261,
+        -4.5646653175354
+      ],
+      [
+        -0.3771406412124634,
+        -0.23558321595191956,
+        0.7640388607978821,
+        7.500517845153809
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "point_count": 45624,
+    "candidate_count": 1463,
+    "midsummer_persistent_id": 10577,
+    "neighbour_score_m": 0.19914584706742222,
+    "scope": "Selected using the midsummer positions of leaf centres and bases. This is a different leaf on adult wood, sharing the mesh donor. We do not assume that persistent id is stable across dates."
+  }
+}

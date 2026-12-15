@@ -1,0 +1,3152 @@
+{
+  "edition": "Silk",
+  "sha256": "1fd5ed381a6de44e85daee92501c40a713a2417e9f9219351f25b70c9572cc49",
+  "scope": "Every donor evaluated on the specified dates. Native surface triangle intersections on deformed meshes before instance scaling. Each side counts independently. These samples do not establish a closed manifold or prove the conductivity of real tissue. Ring-based distances are not gap sizes.",
+  "summary": {
+    "samples": 112,
+    "observations": 4032,
+    "contacts": 4032,
+    "upper": 2016,
+    "lower": 2016,
+    "stalk_contacts": 112,
+    "tube_contacts": 112
+  },
+  "samples": [
+    {
+      "frame": 1285,
+      "donor": 0,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        30.174275,
+        46.852506,
+        57.083468
+      ],
+      "first_row_to_ring_mm": [
+        0.083261,
+        0.650192,
+        1.188621
+      ],
+      "first_vertex_to_tube_mm": [
+        0.145571,
+        0.311019,
+        0.425197
+      ],
+      "skin_SHA256": "32c7af687aa964fb13e10adbcb45b962dac37303ba4bcd0f8c0eccd8e381b976",
+      "midrib_SHA256": "5bee0d6da9da4c766d7c0a4156ba445f85a5ae1ecc9ac44ee6cb4355f20317a8",
+      "petiole_SHA256": "e2af9b6f777b673ee529f8b77e64b0fcf54c2218353b30e0045ad5f31ceba8d5"
+    },
+    {
+      "frame": 1285,
+      "donor": 1,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        29.098214,
+        52.909063,
+        65.499096
+      ],
+      "first_row_to_ring_mm": [
+        0.09536,
+        0.637142,
+        1.177039
+      ],
+      "first_vertex_to_tube_mm": [
+        0.147943,
+        0.348315,
+        0.414761
+      ],
+      "skin_SHA256": "f281249d81c57d5e75376dffdb1628139cde2475f6d24261f3e77f930d05ef79",
+      "midrib_SHA256": "6348a3f6bd2ea9b6c65e79213988c93cce0afc3fcd6748b610b4ff8a1be0b692",
+      "petiole_SHA256": "e88de94bf8df44b50ec3987be0078229225df219c8fee9939ec8226c9d2389ad"
+    },
+    {
+      "frame": 1285,
+      "donor": 2,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        30.642473,
+        44.735198,
+        53.331712
+      ],
+      "first_row_to_ring_mm": [
+        0.111906,
+        0.639381,
+        1.181824
+      ],
+      "first_vertex_to_tube_mm": [
+        0.140963,
+        0.306308,
+        0.423061
+      ],
+      "skin_SHA256": "76f9453a7d3e0ac15fb1c690ba0a46fa8a4c9114c32c97a3eef0889babb6d254",
+      "midrib_SHA256": "12858623854b243ce5b7d15057c547ea9b7cfcf2fd5c1e7693376b9316232078",
+      "petiole_SHA256": "53cbea7e40e83f898c70476737f561fe7029a88d66acf2876435eb6d07202a91"
+    },
+    {
+      "frame": 1285,
+      "donor": 3,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        30.26284,
+        49.771004,
+        66.028202
+      ],
+      "first_row_to_ring_mm": [
+        0.111967,
+        0.639968,
+        1.180672
+      ],
+      "first_vertex_to_tube_mm": [
+        0.133746,
+        0.310502,
+        0.437501
+      ],
+      "skin_SHA256": "129bd24f34c87b920f61f3b68568ba89f5c0c285676aece815838db1443e76eb",
+      "midrib_SHA256": "38577f739603face2731d8b417c65fcd300fa6d1e6800b36a1873c61c2a1dc19",
+      "petiole_SHA256": "a047c0efdc19112ddc49b2571eb0e73b14a8b438df4ef1a1b3a261472353ba7f"
+    },
+    {
+      "frame": 1285,
+      "donor": 4,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        30.014919,
+        44.403645,
+        55.373196
+      ],
+      "first_row_to_ring_mm": [
+        0.107866,
+        0.633123,
+        1.186302
+      ],
+      "first_vertex_to_tube_mm": [
+        0.11141,
+        0.306432,
+        0.421691
+      ],
+      "skin_SHA256": "565586eb4976ce41fc407af7c2a103a2783a02ba417dc89d8b7de0a92d6fa312",
+      "midrib_SHA256": "5a0755bb6984420b48f1f431c311dce9ea91b41cc5cf7103ffc5398566e0829b",
+      "petiole_SHA256": "c72ec245f6196a0ff8cf45e971e386ccc93ab614657594f5dd0f977c29b7fa7c"
+    },
+    {
+      "frame": 1285,
+      "donor": 5,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.315072,
+        45.461068,
+        50.899939
+      ],
+      "first_row_to_ring_mm": [
+        0.097258,
+        0.640549,
+        1.182686
+      ],
+      "first_vertex_to_tube_mm": [
+        0.110313,
+        0.269776,
+        0.401463
+      ],
+      "skin_SHA256": "d93dffdbdb057e532e58529009ab6391774efc72da33a89e97aa49ee1920488e",
+      "midrib_SHA256": "5097ea220e090c9361a62b6783bcbc9a263472fc9500c2064b9f98e661b0cfa2",
+      "petiole_SHA256": "9bf699743350d50b4762d550f97e38552c7c6996c67ebfa7522a45223ec8600b"
+    },
+    {
+      "frame": 1285,
+      "donor": 6,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        28.94152,
+        44.844487,
+        52.32864
+      ],
+      "first_row_to_ring_mm": [
+        0.0945,
+        0.641612,
+        1.196815
+      ],
+      "first_vertex_to_tube_mm": [
+        0.138931,
+        0.307611,
+        0.410471
+      ],
+      "skin_SHA256": "e7bdeb2df188b2b92c796f3d75fef795fced5e4ba0e7ce0986686cca551c2cfd",
+      "midrib_SHA256": "071fe36b59f539a99a2fc9adec6e108089eaf1929b3f8ef3d03eb4f610cc365f",
+      "petiole_SHA256": "5b3ec705fc91fd02b02fe9a43c69a0f178af874d2f174e1ebfe619e41d8f5a6b"
+    },
+    {
+      "frame": 1285,
+      "donor": 7,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        28.220942,
+        44.082811,
+        51.794569
+      ],
+      "first_row_to_ring_mm": [
+        0.096499,
+        0.64423,
+        1.190624
+      ],
+      "first_vertex_to_tube_mm": [
+        0.119153,
+        0.284125,
+        0.405841
+      ],
+      "skin_SHA256": "256de27c3179393887e0fd73c7e47b3e81e96598288bc99ebb1266ff6de0a3f4",
+      "midrib_SHA256": "cd39fa513d50226504a9895e27b1b40b086e219585b464692cfcf5e32de98aa4",
+      "petiole_SHA256": "bc4dab7062bac116a34d83336d64d6dcee0654f5615c88061d7568b27e84c014"
+    },
+    {
+      "frame": 1285,
+      "donor": 8,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        27.33198,
+        40.943996,
+        53.604979
+      ],
+      "first_row_to_ring_mm": [
+        0.096794,
+        0.64625,
+        1.181888
+      ],
+      "first_vertex_to_tube_mm": [
+        0.130921,
+        0.255038,
+        0.407649
+      ],
+      "skin_SHA256": "ce28e979390f24009779f3536305f83f29bf039cab3731e549c483bf24c96552",
+      "midrib_SHA256": "3935be5f49f017461d53e45a19f2a95d0b4f949ec841f9965acc3b54143c4af8",
+      "petiole_SHA256": "a74d93e58aa76c3dbd2ba79b8d3e8ed041f58aa49883f6ea9e3fcdd22ef03113"
+    },
+    {
+      "frame": 1285,
+      "donor": 9,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        27.803339,
+        42.844732,
+        52.600843
+      ],
+      "first_row_to_ring_mm": [
+        0.097175,
+        0.638242,
+        1.179256
+      ],
+      "first_vertex_to_tube_mm": [
+        0.128457,
+        0.266039,
+        0.406165
+      ],
+      "skin_SHA256": "f817947c243936ced5d5c3d99a58b9f790200ff580f6ce74b63b9513dfdd5702",
+      "midrib_SHA256": "82f8891273fb063471f6a06b1e475f1e5b1f501bc0244e557b867775355107eb",
+      "petiole_SHA256": "0f3a7949dfbc3fc046fa4f39f66ec3386785dce3f67c2eb2e4bbb8d15ad1a524"
+    },
+    {
+      "frame": 1285,
+      "donor": 10,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        24.949927,
+        42.284821,
+        51.906553
+      ],
+      "first_row_to_ring_mm": [
+        0.108104,
+        0.641827,
+        1.17597
+      ],
+      "first_vertex_to_tube_mm": [
+        0.12809,
+        0.272425,
+        0.391632
+      ],
+      "skin_SHA256": "b4a565057f027de423dc35d16b63ceb8ac3016d4d6954d73e8ced1d752e78df2",
+      "midrib_SHA256": "f20144d4245600c3eaec047c5b4936efa5eb515c587a09f49ef98b32bcab56f8",
+      "petiole_SHA256": "127b8fac8dbdc795564c077efbf3effa81aa78909971773ba08166f6cb49eab3"
+    },
+    {
+      "frame": 1285,
+      "donor": 11,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        28.2742,
+        44.067263,
+        56.705717
+      ],
+      "first_row_to_ring_mm": [
+        0.106554,
+        0.643301,
+        1.186015
+      ],
+      "first_vertex_to_tube_mm": [
+        0.127103,
+        0.256741,
+        0.393954
+      ],
+      "skin_SHA256": "f7ba8dca45cdb7a261cb4f42a1e486e299270095b7346625e74df586f2a231e8",
+      "midrib_SHA256": "36129ce58437cc77e362ffa551769d829b1236ce6f227b1bb56001d59631d21a",
+      "petiole_SHA256": "a8b404df813e3cb5c4d35ade1959eb0177242b4ced1ed62a6b7124796f2b11fd"
+    },
+    {
+      "frame": 1285,
+      "donor": 12,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        28.506355,
+        40.380828,
+        48.206801
+      ],
+      "first_row_to_ring_mm": [
+        0.099088,
+        0.63692,
+        1.190527
+      ],
+      "first_vertex_to_tube_mm": [
+        0.11469,
+        0.247965,
+        0.399436
+      ],
+      "skin_SHA256": "eec63cec705a8a202651eab5bdb4a343d7dd7b9a6feba3abe292ab5352caa25f",
+      "midrib_SHA256": "b77da4347a78c52c1ba1e35946993f467a31e7b5f34dc8051c496413915084fc",
+      "petiole_SHA256": "701d7270574fcec57d966de168db323d70b1e91b65c3b00a5b7e26ba0edd8005"
+    },
+    {
+      "frame": 1285,
+      "donor": 13,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        28.637584,
+        42.77706,
+        54.328374
+      ],
+      "first_row_to_ring_mm": [
+        0.092972,
+        0.643716,
+        1.188943
+      ],
+      "first_vertex_to_tube_mm": [
+        0.121647,
+        0.219655,
+        0.389159
+      ],
+      "skin_SHA256": "3cf2c01ba5f50cd7bd8450ade6b292c4f8275d54847f8415c69279083b3bbf67",
+      "midrib_SHA256": "0d173b4d4bdc481774325ef7be59825782597576c87d8239e6b0ef987afe46e2",
+      "petiole_SHA256": "9a3881ce2133eb876f4ca03eec06c492500d7143ad10e70f0b94ab508b2fc952"
+    },
+    {
+      "frame": 1285,
+      "donor": 14,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        28.8996,
+        38.017692,
+        48.771776
+      ],
+      "first_row_to_ring_mm": [
+        0.093769,
+        0.638318,
+        1.190678
+      ],
+      "first_vertex_to_tube_mm": [
+        0.109191,
+        0.247684,
+        0.381926
+      ],
+      "skin_SHA256": "72dc9e19fbe00c925474a5d3086a797c9f87cb5c77d55a1705e9566784489b66",
+      "midrib_SHA256": "5fa1e95f680b3a243bf2b9358b987c441bf48a97c43ad2a836421a0533153a19",
+      "petiole_SHA256": "afc996c369f5b308b85f31e4f6ed5f125df92275a67e2c3528522779cf1a8568"
+    },
+    {
+      "frame": 1285,
+      "donor": 15,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        25.550712,
+        36.637672,
+        44.039965
+      ],
+      "first_row_to_ring_mm": [
+        0.095441,
+        0.643664,
+        1.183346
+      ],
+      "first_vertex_to_tube_mm": [
+        0.117732,
+        0.224785,
+        0.374308
+      ],
+      "skin_SHA256": "48a17095236461bf9ec25cd290760ea863762f018de9d2e30af5cdce697e8d86",
+      "midrib_SHA256": "3ad30d110a2e9c9a074a3837153ec47cdcb4587c8fd847c2352534aa79e5dd42",
+      "petiole_SHA256": "a3b8c4bb9382c5ff454d66e0bbd8d4242a75d9ce3eb5a52ef308d7499a7ba78b"
+    },
+    {
+      "frame": 1294,
+      "donor": 0,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        31.212369,
+        48.366565,
+        58.954769
+      ],
+      "first_row_to_ring_mm": [
+        0.081511,
+        0.650309,
+        1.188716
+      ],
+      "first_vertex_to_tube_mm": [
+        0.144169,
+        0.31825,
+        0.430393
+      ],
+      "skin_SHA256": "6e3b0a77ac5dee792232fbe52b6b11554db28c02213eb19f05d9c5f14abe9c39",
+      "midrib_SHA256": "c924389db2b1c33d33c143ff67e725ae625e8e4068fc8fe352f3953c1822f211",
+      "petiole_SHA256": "0b399148dbdd436cebaa3a89e6f87629ee54f3009b3efdb73cb2834d760a104f"
+    },
+    {
+      "frame": 1294,
+      "donor": 1,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        30.234269,
+        55.390193,
+        68.718291
+      ],
+      "first_row_to_ring_mm": [
+        0.095128,
+        0.637763,
+        1.179221
+      ],
+      "first_vertex_to_tube_mm": [
+        0.152638,
+        0.367108,
+        0.422075
+      ],
+      "skin_SHA256": "d7bc45d3df6318e58de82b78dce833034848e875ff035d6eca2c8bc4ae90eec1",
+      "midrib_SHA256": "71401e6b369199e04bb460c679a772cb5f1169632def31a981bf14532e792ab2",
+      "petiole_SHA256": "904c6b6b430615c2c9875b3a75a3415b6fc3578a82803a57c5c1e2536867b9d9"
+    },
+    {
+      "frame": 1294,
+      "donor": 2,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.003191,
+        46.657587,
+        57.149653
+      ],
+      "first_row_to_ring_mm": [
+        0.112134,
+        0.639481,
+        1.18189
+      ],
+      "first_vertex_to_tube_mm": [
+        0.145259,
+        0.324265,
+        0.433222
+      ],
+      "skin_SHA256": "75fa58cc70de6d6b332d3df7675dcb4bf964caef1c3703b31538bb3e80508162",
+      "midrib_SHA256": "32a94c65d9e208fa9887f4e7d71ed667fac62dfd7c6e845b57d24a1c18a88de8",
+      "petiole_SHA256": "b0fc4f159ae847c03ef60d422fcf7418efb4b19193714b4d21f43673f96b52ed"
+    },
+    {
+      "frame": 1294,
+      "donor": 3,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.090916,
+        53.960783,
+        71.646062
+      ],
+      "first_row_to_ring_mm": [
+        0.118301,
+        0.637135,
+        1.180587
+      ],
+      "first_vertex_to_tube_mm": [
+        0.135915,
+        0.353772,
+        0.451181
+      ],
+      "skin_SHA256": "d38e837f0f1f26e173b2ccca34456a7028f781d519debaf74de6fad59b7fedf6",
+      "midrib_SHA256": "99d79ad465ad87797bf7093cbf134078cca5ace61b4673bda0c3ba80a81dc770",
+      "petiole_SHA256": "5800847ad97642ebc78c95e70216de33e0413fd3758c3bb14b05e77c44f554c2"
+    },
+    {
+      "frame": 1294,
+      "donor": 4,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.635981,
+        47.52693,
+        60.845127
+      ],
+      "first_row_to_ring_mm": [
+        0.112359,
+        0.637521,
+        1.186769
+      ],
+      "first_vertex_to_tube_mm": [
+        0.148585,
+        0.321415,
+        0.443181
+      ],
+      "skin_SHA256": "abf900257eb2a84084422b306bd48ee60b2d0d6f41a8468af69b9f606e74e0aa",
+      "midrib_SHA256": "75dded7455297493ba7823eb85a277f00789f5e6f51c1672e773cbf5c3391ab1",
+      "petiole_SHA256": "a3ca96bb0dd5dc5606ddcc089466037f32e534cefc640bf57d25db9400cc1c9a"
+    },
+    {
+      "frame": 1294,
+      "donor": 5,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        35.216219,
+        51.621736,
+        59.060181
+      ],
+      "first_row_to_ring_mm": [
+        0.097878,
+        0.639074,
+        1.185194
+      ],
+      "first_vertex_to_tube_mm": [
+        0.117608,
+        0.330159,
+        0.419093
+      ],
+      "skin_SHA256": "b16ede282b86662393d2da0a32eadf7b186b7919b6616311dbf3468daf1bc1fa",
+      "midrib_SHA256": "8439da1bae6096b174383e764baf349fc4aa691ad80e6a68f382b636b22a4ccd",
+      "petiole_SHA256": "aacd8695f30381501d43ac6497e84260c37d28859749491952db5b91f436c4d5"
+    },
+    {
+      "frame": 1294,
+      "donor": 6,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.796381,
+        50.779802,
+        62.474728
+      ],
+      "first_row_to_ring_mm": [
+        0.096147,
+        0.644716,
+        1.189405
+      ],
+      "first_vertex_to_tube_mm": [
+        0.150296,
+        0.345255,
+        0.431655
+      ],
+      "skin_SHA256": "0593993cc61c8e512eb544517454cedb0a2764f800484e2ad00c05247da60502",
+      "midrib_SHA256": "f15b9f2872d3e7c44f4309f81a51fc6c1b8fe85e66b9000f3c1e9da69d398d75",
+      "petiole_SHA256": "ca0c3f891aa4bb4bcf94c97b4cb937f2421cadb239e39114f9f51670000a61de"
+    },
+    {
+      "frame": 1294,
+      "donor": 7,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        33.386246,
+        50.554617,
+        62.149206
+      ],
+      "first_row_to_ring_mm": [
+        0.096803,
+        0.644528,
+        1.19066
+      ],
+      "first_vertex_to_tube_mm": [
+        0.125604,
+        0.359259,
+        0.435376
+      ],
+      "skin_SHA256": "d93c7b5557378751c2a3a7f63c99f5c62625299da6c95bc5e11e442f313744be",
+      "midrib_SHA256": "87221443d2a129bf862a9cec50f7287eda0cd016816046ee91941becddc6033f",
+      "petiole_SHA256": "7cfaa20a3d1d0e1d0d6837d2f0d4cfd13a3dcf63d28a20cab18d9e5713a965a6"
+    },
+    {
+      "frame": 1294,
+      "donor": 8,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.131864,
+        48.117399,
+        62.281219
+      ],
+      "first_row_to_ring_mm": [
+        0.097464,
+        0.646311,
+        1.17959
+      ],
+      "first_vertex_to_tube_mm": [
+        0.15067,
+        0.29375,
+        0.440783
+      ],
+      "skin_SHA256": "51c302865c5b463e16660dd20ec8190fbcbe3dc72999111c91ae61a61b45b9f0",
+      "midrib_SHA256": "a481d5213f9375bae1c5f38bda8a803de795586cfca6ffbb047739d1d5c326ff",
+      "petiole_SHA256": "d543f658bd6317ce3d4632935651669bf3c561d5a29c1e52ea168a5b55da0404"
+    },
+    {
+      "frame": 1294,
+      "donor": 9,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        33.21603,
+        51.129187,
+        61.911383
+      ],
+      "first_row_to_ring_mm": [
+        0.09834,
+        0.63869,
+        1.179137
+      ],
+      "first_vertex_to_tube_mm": [
+        0.157597,
+        0.296672,
+        0.437505
+      ],
+      "skin_SHA256": "44fd6821c21525ad7a745aabb516372c20c2bf61b7caa87414f451ae32d58a11",
+      "midrib_SHA256": "b48857903eebee4f9614a31b14f32d9fa07c339bd92dab539b24bf6d62343eea",
+      "petiole_SHA256": "ff3b8182d052bc6dfc2cf152bbe29bb297b027e435bcae13f86c41e26f807ffe"
+    },
+    {
+      "frame": 1294,
+      "donor": 10,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        28.076919,
+        48.898765,
+        59.997544
+      ],
+      "first_row_to_ring_mm": [
+        0.108126,
+        0.643368,
+        1.176168
+      ],
+      "first_vertex_to_tube_mm": [
+        0.134046,
+        0.333922,
+        0.417383
+      ],
+      "skin_SHA256": "561d2337d0630718beed3d9d3af6e0723844b6468dcf31e0bb7eb8243b8cb0ad",
+      "midrib_SHA256": "35631f119ccb36ae90bc7bf2ad7bcaa3dba8c24fd4fd8bde2a9f3b01a2e23fa5",
+      "petiole_SHA256": "7a639f483beb4bdb1f4b6798dd9225c9525ee057d598a25736f1d4c6f206f2fa"
+    },
+    {
+      "frame": 1294,
+      "donor": 11,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        33.832689,
+        53.240425,
+        67.600601
+      ],
+      "first_row_to_ring_mm": [
+        0.110012,
+        0.641257,
+        1.185321
+      ],
+      "first_vertex_to_tube_mm": [
+        0.147385,
+        0.313061,
+        0.419996
+      ],
+      "skin_SHA256": "d1c2ff86292835334bebeed5ffdc11445fa3fb92b88c3801c9de05100312708b",
+      "midrib_SHA256": "56392db4c88e3636640913e6580039300650c93d8e6522d9b57b0038b6034a45",
+      "petiole_SHA256": "a993787c4f2f1728ab274b3ea1a65992f0a02f1488edf24080a94050d2a51e69"
+    },
+    {
+      "frame": 1294,
+      "donor": 12,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.6501,
+        47.740125,
+        57.110289
+      ],
+      "first_row_to_ring_mm": [
+        0.101969,
+        0.63566,
+        1.192543
+      ],
+      "first_vertex_to_tube_mm": [
+        0.12904,
+        0.335917,
+        0.424844
+      ],
+      "skin_SHA256": "a0d4ac05ba00b9714934884e2634dd7298808e90c91cb1c043f19ba1ef060e1d",
+      "midrib_SHA256": "709844442daf82dbdbfc40d94985bf2e8c58652d6237a626093eded227855e3c",
+      "petiole_SHA256": "ce5ff0ebc56e4485474febe9921e180702e81c53512c58c694d4f4377511bcdf"
+    },
+    {
+      "frame": 1294,
+      "donor": 13,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        33.462972,
+        49.208987,
+        62.292046
+      ],
+      "first_row_to_ring_mm": [
+        0.092335,
+        0.645858,
+        1.185926
+      ],
+      "first_vertex_to_tube_mm": [
+        0.134262,
+        0.284376,
+        0.424717
+      ],
+      "skin_SHA256": "c56438d5346fd459e8811646ced0699348edeb351ffa412401bc82a41b0a2e0c",
+      "midrib_SHA256": "ca4114197cb70177401886dbf38d194ce6260c2d8b1da7c2c3415a078a16e25d",
+      "petiole_SHA256": "488a33bbca9d837de0b79f653f035ff486fe76bcffb5c9a47e0753d157775384"
+    },
+    {
+      "frame": 1294,
+      "donor": 14,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        34.398667,
+        44.353178,
+        58.518512
+      ],
+      "first_row_to_ring_mm": [
+        0.090826,
+        0.640715,
+        1.18975
+      ],
+      "first_vertex_to_tube_mm": [
+        0.122328,
+        0.344104,
+        0.41688
+      ],
+      "skin_SHA256": "44ba6bea4d583b8cf7cd522817104a605b1cc963eede8ceedfc91d4445a3d3b9",
+      "midrib_SHA256": "c488badcf18cd91041e5fca7b124b77fc737fa9077e6e10fdaff99927802b10b",
+      "petiole_SHA256": "a10d1a74c27a17e2d8fc2e91c4ca943179730a8a0159e7d03787eadd83489800"
+    },
+    {
+      "frame": 1294,
+      "donor": 15,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        29.169058,
+        40.995654,
+        50.973763
+      ],
+      "first_row_to_ring_mm": [
+        0.093592,
+        0.645137,
+        1.184019
+      ],
+      "first_vertex_to_tube_mm": [
+        0.123865,
+        0.291992,
+        0.406855
+      ],
+      "skin_SHA256": "46006b2d7a42d37ef27826774b52f0b6bd32102468640c27d8c9d369feaa22e9",
+      "midrib_SHA256": "c22633ea80a99901dde71b465c54defdd6fc5f5effc79be732705f4cd563be7c",
+      "petiole_SHA256": "be271342f6b7fea57ed17fffa8be6577d99725e862cfbe8ff4868a6a447e879f"
+    },
+    {
+      "frame": 1319,
+      "donor": 0,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        31.212369,
+        48.366565,
+        58.954769
+      ],
+      "first_row_to_ring_mm": [
+        0.081511,
+        0.650309,
+        1.188716
+      ],
+      "first_vertex_to_tube_mm": [
+        0.144169,
+        0.31825,
+        0.430393
+      ],
+      "skin_SHA256": "6e3b0a77ac5dee792232fbe52b6b11554db28c02213eb19f05d9c5f14abe9c39",
+      "midrib_SHA256": "c924389db2b1c33d33c143ff67e725ae625e8e4068fc8fe352f3953c1822f211",
+      "petiole_SHA256": "0b399148dbdd436cebaa3a89e6f87629ee54f3009b3efdb73cb2834d760a104f"
+    },
+    {
+      "frame": 1319,
+      "donor": 1,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        30.234269,
+        55.390193,
+        68.718291
+      ],
+      "first_row_to_ring_mm": [
+        0.095128,
+        0.637763,
+        1.179221
+      ],
+      "first_vertex_to_tube_mm": [
+        0.152638,
+        0.367108,
+        0.422075
+      ],
+      "skin_SHA256": "d7bc45d3df6318e58de82b78dce833034848e875ff035d6eca2c8bc4ae90eec1",
+      "midrib_SHA256": "71401e6b369199e04bb460c679a772cb5f1169632def31a981bf14532e792ab2",
+      "petiole_SHA256": "904c6b6b430615c2c9875b3a75a3415b6fc3578a82803a57c5c1e2536867b9d9"
+    },
+    {
+      "frame": 1319,
+      "donor": 2,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.003191,
+        46.657587,
+        57.149653
+      ],
+      "first_row_to_ring_mm": [
+        0.112134,
+        0.639481,
+        1.18189
+      ],
+      "first_vertex_to_tube_mm": [
+        0.145259,
+        0.324265,
+        0.433222
+      ],
+      "skin_SHA256": "75fa58cc70de6d6b332d3df7675dcb4bf964caef1c3703b31538bb3e80508162",
+      "midrib_SHA256": "32a94c65d9e208fa9887f4e7d71ed667fac62dfd7c6e845b57d24a1c18a88de8",
+      "petiole_SHA256": "b0fc4f159ae847c03ef60d422fcf7418efb4b19193714b4d21f43673f96b52ed"
+    },
+    {
+      "frame": 1319,
+      "donor": 3,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.090916,
+        53.960783,
+        71.646062
+      ],
+      "first_row_to_ring_mm": [
+        0.118301,
+        0.637135,
+        1.180587
+      ],
+      "first_vertex_to_tube_mm": [
+        0.135915,
+        0.353772,
+        0.451181
+      ],
+      "skin_SHA256": "d38e837f0f1f26e173b2ccca34456a7028f781d519debaf74de6fad59b7fedf6",
+      "midrib_SHA256": "99d79ad465ad87797bf7093cbf134078cca5ace61b4673bda0c3ba80a81dc770",
+      "petiole_SHA256": "5800847ad97642ebc78c95e70216de33e0413fd3758c3bb14b05e77c44f554c2"
+    },
+    {
+      "frame": 1319,
+      "donor": 4,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.635981,
+        47.52693,
+        60.845127
+      ],
+      "first_row_to_ring_mm": [
+        0.112359,
+        0.637521,
+        1.186769
+      ],
+      "first_vertex_to_tube_mm": [
+        0.148585,
+        0.321415,
+        0.443181
+      ],
+      "skin_SHA256": "abf900257eb2a84084422b306bd48ee60b2d0d6f41a8468af69b9f606e74e0aa",
+      "midrib_SHA256": "75dded7455297493ba7823eb85a277f00789f5e6f51c1672e773cbf5c3391ab1",
+      "petiole_SHA256": "a3ca96bb0dd5dc5606ddcc089466037f32e534cefc640bf57d25db9400cc1c9a"
+    },
+    {
+      "frame": 1319,
+      "donor": 5,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        35.216219,
+        51.621736,
+        59.060181
+      ],
+      "first_row_to_ring_mm": [
+        0.097878,
+        0.639074,
+        1.185194
+      ],
+      "first_vertex_to_tube_mm": [
+        0.117608,
+        0.330159,
+        0.419093
+      ],
+      "skin_SHA256": "b16ede282b86662393d2da0a32eadf7b186b7919b6616311dbf3468daf1bc1fa",
+      "midrib_SHA256": "8439da1bae6096b174383e764baf349fc4aa691ad80e6a68f382b636b22a4ccd",
+      "petiole_SHA256": "aacd8695f30381501d43ac6497e84260c37d28859749491952db5b91f436c4d5"
+    },
+    {
+      "frame": 1319,
+      "donor": 6,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.796381,
+        50.779802,
+        62.474728
+      ],
+      "first_row_to_ring_mm": [
+        0.096147,
+        0.644716,
+        1.189405
+      ],
+      "first_vertex_to_tube_mm": [
+        0.150296,
+        0.345255,
+        0.431655
+      ],
+      "skin_SHA256": "0593993cc61c8e512eb544517454cedb0a2764f800484e2ad00c05247da60502",
+      "midrib_SHA256": "f15b9f2872d3e7c44f4309f81a51fc6c1b8fe85e66b9000f3c1e9da69d398d75",
+      "petiole_SHA256": "ca0c3f891aa4bb4bcf94c97b4cb937f2421cadb239e39114f9f51670000a61de"
+    },
+    {
+      "frame": 1319,
+      "donor": 7,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        33.386246,
+        50.554617,
+        62.149206
+      ],
+      "first_row_to_ring_mm": [
+        0.096803,
+        0.644528,
+        1.19066
+      ],
+      "first_vertex_to_tube_mm": [
+        0.125604,
+        0.359259,
+        0.435376
+      ],
+      "skin_SHA256": "d93c7b5557378751c2a3a7f63c99f5c62625299da6c95bc5e11e442f313744be",
+      "midrib_SHA256": "87221443d2a129bf862a9cec50f7287eda0cd016816046ee91941becddc6033f",
+      "petiole_SHA256": "7cfaa20a3d1d0e1d0d6837d2f0d4cfd13a3dcf63d28a20cab18d9e5713a965a6"
+    },
+    {
+      "frame": 1319,
+      "donor": 8,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.131864,
+        48.117399,
+        62.281219
+      ],
+      "first_row_to_ring_mm": [
+        0.097464,
+        0.646311,
+        1.17959
+      ],
+      "first_vertex_to_tube_mm": [
+        0.15067,
+        0.29375,
+        0.440783
+      ],
+      "skin_SHA256": "51c302865c5b463e16660dd20ec8190fbcbe3dc72999111c91ae61a61b45b9f0",
+      "midrib_SHA256": "a481d5213f9375bae1c5f38bda8a803de795586cfca6ffbb047739d1d5c326ff",
+      "petiole_SHA256": "d543f658bd6317ce3d4632935651669bf3c561d5a29c1e52ea168a5b55da0404"
+    },
+    {
+      "frame": 1319,
+      "donor": 9,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        33.716979,
+        51.831088,
+        62.726254
+      ],
+      "first_row_to_ring_mm": [
+        0.098393,
+        0.638642,
+        1.179124
+      ],
+      "first_vertex_to_tube_mm": [
+        0.158836,
+        0.29875,
+        0.439663
+      ],
+      "skin_SHA256": "f8b10d06ae1ef76c747d7abb29979c8334b83504fb0924d672d1eb96102c0b91",
+      "midrib_SHA256": "bd09744bf4b0a4b60bbf434d63f7b369e5e81edbbc74c6b57ab4ff44ea9b4662",
+      "petiole_SHA256": "ee3b4615b59e30b72bf4c1c6c99c7caea54bc33e5801aafe4d19fd39d084364f"
+    },
+    {
+      "frame": 1319,
+      "donor": 10,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        28.73186,
+        50.10761,
+        61.624846
+      ],
+      "first_row_to_ring_mm": [
+        0.107947,
+        0.643696,
+        1.176191
+      ],
+      "first_vertex_to_tube_mm": [
+        0.135254,
+        0.34801,
+        0.421632
+      ],
+      "skin_SHA256": "de31681ade0975519a123615440168c3d0d70bfc60a52e0c5ef467f1ce05a1b1",
+      "midrib_SHA256": "6658dd33df62914058057a3b0308a3d28eae99b2e4f5a2a125cb199d7dc9ea77",
+      "petiole_SHA256": "bc206d2f15184d881d05b25ef407949c7380a43ea76e746ca23763f25bb5801d"
+    },
+    {
+      "frame": 1319,
+      "donor": 11,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        35.49048,
+        55.690178,
+        70.852651
+      ],
+      "first_row_to_ring_mm": [
+        0.110859,
+        0.642396,
+        1.18516
+      ],
+      "first_vertex_to_tube_mm": [
+        0.146586,
+        0.329465,
+        0.426496
+      ],
+      "skin_SHA256": "7a4c38f001c2e9c9f3d5cd87fc1fe44983e3bb5378e1d5c7eabebd4e3c6a99d9",
+      "midrib_SHA256": "2b404d43c933a56aa589ffb32751b6dc1175f9c2366db900ce3d6dddb430f498",
+      "petiole_SHA256": "2bc09862cb2f023ced1c4cae58ebda5a0a446d83c12d772fecd7f4016007fb78"
+    },
+    {
+      "frame": 1319,
+      "donor": 12,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        34.058455,
+        50.989556,
+        60.692566
+      ],
+      "first_row_to_ring_mm": [
+        0.102058,
+        0.635234,
+        1.193418
+      ],
+      "first_vertex_to_tube_mm": [
+        0.133887,
+        0.350418,
+        0.433449
+      ],
+      "skin_SHA256": "4cb5d3c77360242d39b262309e8eb613831c879f531492ddea1fec5024788f9e",
+      "midrib_SHA256": "e8f5902389794abab061d14642ef348760a20c80aa74ddf9fa5cef504917fd43",
+      "petiole_SHA256": "803a4db5d3a49b77b9cb2fef91928d90fd5634a576060fd38c0ab5f5a57a4c52"
+    },
+    {
+      "frame": 1319,
+      "donor": 13,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        34.534143,
+        54.456475,
+        66.798438
+      ],
+      "first_row_to_ring_mm": [
+        0.091939,
+        0.645952,
+        1.186405
+      ],
+      "first_vertex_to_tube_mm": [
+        0.139151,
+        0.304661,
+        0.44135
+      ],
+      "skin_SHA256": "2c8fb0682b7edf15de72d5e6097c870fa9dee3053b2b861930b76c3ace2c7f44",
+      "midrib_SHA256": "27d142c96e799f781d8a4ad9996e214b0c45527b8330963204165e3a85613246",
+      "petiole_SHA256": "10f7dc9da6d6bc0c60771178e03a0748732b165bcabc29dbfc64b76374fff880"
+    },
+    {
+      "frame": 1319,
+      "donor": 14,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        36.94057,
+        49.123268,
+        64.981429
+      ],
+      "first_row_to_ring_mm": [
+        0.087951,
+        0.637789,
+        1.189879
+      ],
+      "first_vertex_to_tube_mm": [
+        0.127396,
+        0.360825,
+        0.433052
+      ],
+      "skin_SHA256": "690327d8fbe2f28be4b5c6dad0df679b41e41c870197936ee2dda7d70fc4c5cc",
+      "midrib_SHA256": "0d27a71915ce0581534263e05a0f36c7c13f99f30a8e24033df300120fa91fbb",
+      "petiole_SHA256": "c85dd28c7d9a878ec0a3dfabcda1bbc071822bba4f6d7e553ebb2b9865419b95"
+    },
+    {
+      "frame": 1319,
+      "donor": 15,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.531784,
+        45.38543,
+        56.92852
+      ],
+      "first_row_to_ring_mm": [
+        0.098448,
+        0.642222,
+        1.18199
+      ],
+      "first_vertex_to_tube_mm": [
+        0.1307,
+        0.32615,
+        0.425479
+      ],
+      "skin_SHA256": "77f3c9fc03d12750255a49de18e6679c9914f962763e23b8f6d50ccceb7951a4",
+      "midrib_SHA256": "917bbc1a3c6f22d10dd4b3fce767c785f1920bf477d3cfeaa034f66082be7d14",
+      "petiole_SHA256": "406ce471fcc323fbb618802a8efbe95a5f6056da13ce719764c23c0ff38c8fa2"
+    },
+    {
+      "frame": 1434,
+      "donor": 0,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        33.908893,
+        46.862296,
+        59.765759
+      ],
+      "first_row_to_ring_mm": [
+        0.095095,
+        0.645388,
+        1.187555
+      ],
+      "first_vertex_to_tube_mm": [
+        0.113031,
+        0.31067,
+        0.427826
+      ],
+      "skin_SHA256": "ff67ad6f763887bb004519a1d7d91c9d8888a4e89698dbed8f799e5561a6f527",
+      "midrib_SHA256": "e211676066a5dc0c9ae733617b0dec7f0912002c21d2602c9f1ab9c7db40fff0",
+      "petiole_SHA256": "7979a2d112441c211d025b950652abbb2971b3a33617b42b698918325ef1e058"
+    },
+    {
+      "frame": 1434,
+      "donor": 1,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        31.488594,
+        52.520353,
+        66.617576
+      ],
+      "first_row_to_ring_mm": [
+        0.096746,
+        0.639143,
+        1.185764
+      ],
+      "first_vertex_to_tube_mm": [
+        0.094398,
+        0.336204,
+        0.417611
+      ],
+      "skin_SHA256": "cd64de69c5748a70ffd330f41787a95546a75ad16a2d91a7236ebc2ac740ffad",
+      "midrib_SHA256": "1d943a7d57701b20714ecca9fe64a6fc277081a07a1cc61516f98190f4e5f21c",
+      "petiole_SHA256": "9b74a11c8f6cb07bab8cb40101faf847c0b656932f1f469f4d9a56102d48bf41"
+    },
+    {
+      "frame": 1434,
+      "donor": 2,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        33.221468,
+        45.653888,
+        55.084758
+      ],
+      "first_row_to_ring_mm": [
+        0.11164,
+        0.642001,
+        1.177776
+      ],
+      "first_vertex_to_tube_mm": [
+        0.122622,
+        0.319872,
+        0.431172
+      ],
+      "skin_SHA256": "de651701d9b8d905dc20ec85522f5ee29a749e5031648bad5c08b7139d501476",
+      "midrib_SHA256": "e668e5a34fd069428d460446e71eb3affe0e366a6b4d82b35e75417cbc33dd1e",
+      "petiole_SHA256": "b653eafd2f48319d8debf27f47ddadaed23d1f7e4c6784f47d366b1a7b4d54ff"
+    },
+    {
+      "frame": 1434,
+      "donor": 3,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        34.43425,
+        52.419788,
+        71.20263
+      ],
+      "first_row_to_ring_mm": [
+        0.110583,
+        0.642959,
+        1.18083
+      ],
+      "first_vertex_to_tube_mm": [
+        0.11772,
+        0.339096,
+        0.439695
+      ],
+      "skin_SHA256": "cbc9d209c4b62ea037e2e7bc227f92b9d862dcaf67a3eb209387961a4dcf8a40",
+      "midrib_SHA256": "f70889f04e678141429e08a39771b302d7f6e66e7e07c60f8dec6f241d8273cd",
+      "petiole_SHA256": "91fa561c14f8b968e9cad357e08c9d895eba2d7befaf72423ef542836f514937"
+    },
+    {
+      "frame": 1434,
+      "donor": 4,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        34.827133,
+        45.24545,
+        57.893083
+      ],
+      "first_row_to_ring_mm": [
+        0.107291,
+        0.638979,
+        1.184698
+      ],
+      "first_vertex_to_tube_mm": [
+        0.1153,
+        0.308475,
+        0.431756
+      ],
+      "skin_SHA256": "b76162d7faba3650f9e04c0ebca6f460a4759eaff54d53241400c07168b7dd49",
+      "midrib_SHA256": "744c423ae5a6a00e95e30da63f287e0d3f4cd3f5700e3fe946fdcdb7c05f9f00",
+      "petiole_SHA256": "04f7b7406c027a84509508b80358ace566489845b0aaed194ddfd3b4462780a0"
+    },
+    {
+      "frame": 1434,
+      "donor": 5,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        35.811418,
+        49.860728,
+        54.656219
+      ],
+      "first_row_to_ring_mm": [
+        0.096927,
+        0.638686,
+        1.186173
+      ],
+      "first_vertex_to_tube_mm": [
+        0.105491,
+        0.328043,
+        0.416162
+      ],
+      "skin_SHA256": "de26a141b9ceaf3c608f4ddfd193d3a9a999523131b2cffcf3cbe8e1327f2f03",
+      "midrib_SHA256": "cfddd3002e9a7bd364a1ab333b77dd5dba131c4da7d598251fb0ebc261df050f",
+      "petiole_SHA256": "69c35fc9ab8cc52bad8ee55a786ba11ffc066911a9198f6c75181140f1fd9faa"
+    },
+    {
+      "frame": 1434,
+      "donor": 6,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        35.05353,
+        49.730638,
+        56.64922
+      ],
+      "first_row_to_ring_mm": [
+        0.098564,
+        0.642675,
+        1.189152
+      ],
+      "first_vertex_to_tube_mm": [
+        0.129726,
+        0.330054,
+        0.42798
+      ],
+      "skin_SHA256": "3b5d64251caca69c05bb3f5e3ff3dd109ade067ba75e8afe1c97d1c9efebc194",
+      "midrib_SHA256": "2e23610fd6532b3048273b13b1bcce5d8a19d52a4c42c2d3e67fb7f7cc9d8978",
+      "petiole_SHA256": "3dcb71b264e4c0afc22b9a4693d4e967940c0db3fb0b8a6cd6a368d2df69228a"
+    },
+    {
+      "frame": 1434,
+      "donor": 7,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.352261,
+        48.462598,
+        57.604788
+      ],
+      "first_row_to_ring_mm": [
+        0.095362,
+        0.644474,
+        1.190708
+      ],
+      "first_vertex_to_tube_mm": [
+        0.117368,
+        0.333542,
+        0.433458
+      ],
+      "skin_SHA256": "ef56d031c63378ebf943596131fe04a311e3b71b2c8c7cda450936a02a92d700",
+      "midrib_SHA256": "63a9163f305ee10cfcca5ce7203e50a390809b8abbd3265c31cf01516905111f",
+      "petiole_SHA256": "12bb5574fe8bff0b0c7e9fce75bd2c4db82c331e984a890ae3bb13dabde276ad"
+    },
+    {
+      "frame": 1434,
+      "donor": 8,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.851337,
+        45.779649,
+        61.591603
+      ],
+      "first_row_to_ring_mm": [
+        0.097074,
+        0.6508,
+        1.184082
+      ],
+      "first_vertex_to_tube_mm": [
+        0.141065,
+        0.288381,
+        0.435621
+      ],
+      "skin_SHA256": "1272294544ad4e2ceed77da527ac8bcf64a22c8fe7d73be6d69c8ea9bfdd7f56",
+      "midrib_SHA256": "55ff3961672057b4610f20968bb4e8c77836df88de1b141e80e39b7ac4ac94be",
+      "petiole_SHA256": "84362505085d866515e832db5798eb5113b5f822de6613e542976dffc5b2ba97"
+    },
+    {
+      "frame": 1434,
+      "donor": 9,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        33.692071,
+        49.723516,
+        62.205142
+      ],
+      "first_row_to_ring_mm": [
+        0.097689,
+        0.639526,
+        1.179223
+      ],
+      "first_vertex_to_tube_mm": [
+        0.148649,
+        0.292726,
+        0.437394
+      ],
+      "skin_SHA256": "20319b63f49889ec2386ead68047d510dd227d43c28d1db7e597f4498708df14",
+      "midrib_SHA256": "856fb9f91005d24090af140ef63420fec73d3d88ca1e2136b498e9b1dff7e211",
+      "petiole_SHA256": "5ba58c961abd3b3dc1065cc3323f8b89f08a98c0b816ec53da3273cd5d59f26e"
+    },
+    {
+      "frame": 1434,
+      "donor": 10,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        29.363614,
+        49.056216,
+        61.134546
+      ],
+      "first_row_to_ring_mm": [
+        0.109033,
+        0.643045,
+        1.175885
+      ],
+      "first_vertex_to_tube_mm": [
+        0.121561,
+        0.34695,
+        0.419992
+      ],
+      "skin_SHA256": "02fb9b3cbd247682bc15230445bae92213e2618041eaf137b098197e203da448",
+      "midrib_SHA256": "e74d4453f0d460b0ac98bca3bd20ceae37d6eef0469b3673ec86cf00540be5b0",
+      "petiole_SHA256": "53c36145138a47f11621f386a38c302da860456c1920646aef96243afa9b6aac"
+    },
+    {
+      "frame": 1434,
+      "donor": 11,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        35.250064,
+        55.084332,
+        70.150047
+      ],
+      "first_row_to_ring_mm": [
+        0.110085,
+        0.642201,
+        1.185185
+      ],
+      "first_vertex_to_tube_mm": [
+        0.143867,
+        0.320282,
+        0.425754
+      ],
+      "skin_SHA256": "54c3840994194871ed3facc2ea0fdbed3eed3eb6c2645684e0fc4efe1dbd804a",
+      "midrib_SHA256": "162885bbc78044d36faad08bd6b08e8319f2d93ba81c01dc92c85c6b930fa525",
+      "petiole_SHA256": "6acd5f22b2fd1564d4cbcf5709f4f7febe687e5e5c5dd38973f53a159f3be98e"
+    },
+    {
+      "frame": 1434,
+      "donor": 12,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        33.971836,
+        50.590736,
+        60.371078
+      ],
+      "first_row_to_ring_mm": [
+        0.101888,
+        0.637951,
+        1.188013
+      ],
+      "first_vertex_to_tube_mm": [
+        0.132912,
+        0.349049,
+        0.433212
+      ],
+      "skin_SHA256": "023a43d11334927af6583424234424732d7087e724ea146813015d0fdcbca08a",
+      "midrib_SHA256": "89713e99ba2f41e36b6fe15a87b2f29729692a16e27db18a89367c9b4bc5c9e4",
+      "petiole_SHA256": "ffbae2de9d5a505d119b8d5193536606935cfe908ad1dcf7274a524fd1c78ada"
+    },
+    {
+      "frame": 1434,
+      "donor": 13,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        34.534143,
+        54.456475,
+        66.798438
+      ],
+      "first_row_to_ring_mm": [
+        0.091939,
+        0.645952,
+        1.186405
+      ],
+      "first_vertex_to_tube_mm": [
+        0.139151,
+        0.304661,
+        0.44135
+      ],
+      "skin_SHA256": "2c8fb0682b7edf15de72d5e6097c870fa9dee3053b2b861930b76c3ace2c7f44",
+      "midrib_SHA256": "27d142c96e799f781d8a4ad9996e214b0c45527b8330963204165e3a85613246",
+      "petiole_SHA256": "10f7dc9da6d6bc0c60771178e03a0748732b165bcabc29dbfc64b76374fff880"
+    },
+    {
+      "frame": 1434,
+      "donor": 14,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        36.94057,
+        49.123268,
+        64.981429
+      ],
+      "first_row_to_ring_mm": [
+        0.087951,
+        0.637789,
+        1.189879
+      ],
+      "first_vertex_to_tube_mm": [
+        0.127396,
+        0.360825,
+        0.433052
+      ],
+      "skin_SHA256": "690327d8fbe2f28be4b5c6dad0df679b41e41c870197936ee2dda7d70fc4c5cc",
+      "midrib_SHA256": "0d27a71915ce0581534263e05a0f36c7c13f99f30a8e24033df300120fa91fbb",
+      "petiole_SHA256": "c85dd28c7d9a878ec0a3dfabcda1bbc071822bba4f6d7e553ebb2b9865419b95"
+    },
+    {
+      "frame": 1434,
+      "donor": 15,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.531784,
+        45.38543,
+        56.92852
+      ],
+      "first_row_to_ring_mm": [
+        0.098448,
+        0.642222,
+        1.18199
+      ],
+      "first_vertex_to_tube_mm": [
+        0.1307,
+        0.32615,
+        0.425479
+      ],
+      "skin_SHA256": "77f3c9fc03d12750255a49de18e6679c9914f962763e23b8f6d50ccceb7951a4",
+      "midrib_SHA256": "917bbc1a3c6f22d10dd4b3fce767c785f1920bf477d3cfeaa034f66082be7d14",
+      "petiole_SHA256": "406ce471fcc323fbb618802a8efbe95a5f6056da13ce719764c23c0ff38c8fa2"
+    },
+    {
+      "frame": 1457,
+      "donor": 0,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        33.858736,
+        47.590745,
+        59.179395
+      ],
+      "first_row_to_ring_mm": [
+        0.095457,
+        0.646302,
+        1.187558
+      ],
+      "first_vertex_to_tube_mm": [
+        0.133234,
+        0.310947,
+        0.428456
+      ],
+      "skin_SHA256": "2a3606ed9f340c88982704273366b55370e161dc9e9b8c3d7d83c8cebc1644c4",
+      "midrib_SHA256": "ed2b451f429522aa2aa64b3bccb310e9e1045a5feab97bea6a001c74bb917682",
+      "petiole_SHA256": "e526c794664f38ab3d640e10fb03fcf172c1cc11096ecfd12ba824a76c70e421"
+    },
+    {
+      "frame": 1457,
+      "donor": 1,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        30.910428,
+        53.614303,
+        67.049619
+      ],
+      "first_row_to_ring_mm": [
+        0.0925,
+        0.638935,
+        1.183963
+      ],
+      "first_vertex_to_tube_mm": [
+        0.11585,
+        0.329978,
+        0.418808
+      ],
+      "skin_SHA256": "eea3b06fd15dd98006e07b160937c7a3ec81965ff11f1c3e5c8f16278a837619",
+      "midrib_SHA256": "5608d9e7a0263c7a7d7359e6b2ea766203e7d8047bbb2e9b95e6deac86fb9c6f",
+      "petiole_SHA256": "30d260eefb1651a894c9c0f41a9d08c3cadd0217ba4dc1560054020f10951c05"
+    },
+    {
+      "frame": 1457,
+      "donor": 2,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        33.415378,
+        45.984064,
+        54.663773
+      ],
+      "first_row_to_ring_mm": [
+        0.111694,
+        0.639972,
+        1.18224
+      ],
+      "first_vertex_to_tube_mm": [
+        0.13489,
+        0.321138,
+        0.431548
+      ],
+      "skin_SHA256": "b87e1400327309b1c3c9b6a791ba01ae7e6617b55556972bf36b38fd0f56679c",
+      "midrib_SHA256": "a192142f2223ae0ef4c0897d6419414a7d1c16e103ebfc4219dbcd628925b392",
+      "petiole_SHA256": "20db9928afc2803485ab478c5b6387e11108f092a7f101fb5a8cf05b869e7883"
+    },
+    {
+      "frame": 1457,
+      "donor": 3,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        33.562946,
+        52.447419,
+        70.890121
+      ],
+      "first_row_to_ring_mm": [
+        0.110282,
+        0.639956,
+        1.180775
+      ],
+      "first_vertex_to_tube_mm": [
+        0.127874,
+        0.340392,
+        0.443421
+      ],
+      "skin_SHA256": "5626854270aadc68bd36f08d77bbb4b9a3f751bf5967053bb6124731ded99988",
+      "midrib_SHA256": "617faf3a5f310c5347ea5bf050a9e50661d381a4b2097b87d79c7e0e0224be9b",
+      "petiole_SHA256": "fc540c7490e0b90b0a64fdd8a1043b2b1c63c75546e5b6a5230323c61974d90f"
+    },
+    {
+      "frame": 1457,
+      "donor": 4,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        34.84186,
+        45.492008,
+        58.238692
+      ],
+      "first_row_to_ring_mm": [
+        0.107575,
+        0.6391,
+        1.184447
+      ],
+      "first_vertex_to_tube_mm": [
+        0.121307,
+        0.310178,
+        0.433578
+      ],
+      "skin_SHA256": "95b9e7ae33510235ece0dbad1d2a8b83461edf8354e2de96e419f8ed470997a0",
+      "midrib_SHA256": "d092ccb8955ada444131022b4de833289d3486ddebfd557a813937b6bffebf7a",
+      "petiole_SHA256": "36ee26724b04ae71ed6d575eeae199928ebe5ce92b84d38b9caf9f1c07e0ac9f"
+    },
+    {
+      "frame": 1457,
+      "donor": 5,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        35.802841,
+        49.801455,
+        54.620663
+      ],
+      "first_row_to_ring_mm": [
+        0.096921,
+        0.638703,
+        1.18615
+      ],
+      "first_vertex_to_tube_mm": [
+        0.105411,
+        0.328011,
+        0.416126
+      ],
+      "skin_SHA256": "78d6485d80bcd0963add1373c485ebb660376aac505de5a09ba53efd1363df53",
+      "midrib_SHA256": "afb90bbae796ee8ad9593f2d8950a6af86c80fb328c381e2a9e31ddd09bb88bb",
+      "petiole_SHA256": "d57734b45dacc18e3f637a74c1043f96ba0767a7421d1eac973fdf747cd8dedb"
+    },
+    {
+      "frame": 1457,
+      "donor": 6,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        35.404083,
+        49.663392,
+        56.06127
+      ],
+      "first_row_to_ring_mm": [
+        0.09892,
+        0.642396,
+        1.189085
+      ],
+      "first_vertex_to_tube_mm": [
+        0.127384,
+        0.327706,
+        0.427296
+      ],
+      "skin_SHA256": "e9eda7ffa699e06b9148ddbc4a267976d34f685df033653cb36653cca98b81cf",
+      "midrib_SHA256": "dc3d432d719274a4f9e741fb8b87a29ac57193388b4ace13ccea9f25dcc811dd",
+      "petiole_SHA256": "e6d256d456cea5a4be836598903690a264697db118f3212e144838fe9683de61"
+    },
+    {
+      "frame": 1457,
+      "donor": 7,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        31.946385,
+        48.938248,
+        56.320294
+      ],
+      "first_row_to_ring_mm": [
+        0.094491,
+        0.644414,
+        1.190689
+      ],
+      "first_vertex_to_tube_mm": [
+        0.113563,
+        0.320972,
+        0.430163
+      ],
+      "skin_SHA256": "70b4335af7ffd11d49f258d48cb7b9705604cf2d1a70d37ef0b71373ca727add",
+      "midrib_SHA256": "41db9f57c88c5dbe7007055c74c0ffe58488b7e1aa586b60d38c449805cb6e29",
+      "petiole_SHA256": "5bfa061962785e6e8ed686014a0d679441c08d18e0a8cdf6a96d210ff8eab41d"
+    },
+    {
+      "frame": 1457,
+      "donor": 8,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.930451,
+        45.217048,
+        61.281359
+      ],
+      "first_row_to_ring_mm": [
+        0.096136,
+        0.646332,
+        1.183325
+      ],
+      "first_vertex_to_tube_mm": [
+        0.133624,
+        0.289904,
+        0.43423
+      ],
+      "skin_SHA256": "134bd5e775da666ae0af49a30bf02b3ea4f09e276d99aadb37f8307a1dd3bdac",
+      "midrib_SHA256": "c41a5fe7595c51c27dcd2419e9365eb85096053dbfdd1bf1babe001665f67e46",
+      "petiole_SHA256": "33bda6e6e222105ae6da2b8ff39e69c0b5d34dc433ee27154b1d8836460d3cc9"
+    },
+    {
+      "frame": 1457,
+      "donor": 9,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        33.814143,
+        47.638784,
+        61.871929
+      ],
+      "first_row_to_ring_mm": [
+        0.097016,
+        0.640879,
+        1.177051
+      ],
+      "first_vertex_to_tube_mm": [
+        0.1439,
+        0.289471,
+        0.434518
+      ],
+      "skin_SHA256": "379bfe030dd238cadb148c1a76752ab5b1a04c543348b90d9ac5a88e8830d44b",
+      "midrib_SHA256": "65b927d92d208911978176113c5f7d031de32e7b90b10e6fc46c53c4f5b69ba0",
+      "petiole_SHA256": "796d857c8ceb090bbe457b5ed9959336ed054c87240bc0c68612592f35d5684c"
+    },
+    {
+      "frame": 1457,
+      "donor": 10,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        31.585118,
+        47.537202,
+        60.760448
+      ],
+      "first_row_to_ring_mm": [
+        0.108606,
+        0.641206,
+        1.174393
+      ],
+      "first_vertex_to_tube_mm": [
+        0.104943,
+        0.346361,
+        0.416517
+      ],
+      "skin_SHA256": "9aad7c088fd170ed4a5bb5e5312a191c98861b9a2962cfa889222929805eb523",
+      "midrib_SHA256": "f9fcd4d257b1d64a74aa7a78880ba75874f67dc80f9d176584c8dd360934c8c0",
+      "petiole_SHA256": "35a7854c40f6fdf59d43c3f59696d93aa974f18daf8988ce440bef9af5f85a06"
+    },
+    {
+      "frame": 1457,
+      "donor": 11,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        33.819619,
+        51.008927,
+        67.582956
+      ],
+      "first_row_to_ring_mm": [
+        0.104446,
+        0.641342,
+        1.185074
+      ],
+      "first_vertex_to_tube_mm": [
+        0.12054,
+        0.316732,
+        0.422463
+      ],
+      "skin_SHA256": "fbb6da509cd3e65941dcc9b4fc8fe1bf82ce4d765866b83c71ede9aa6a1c7a08",
+      "midrib_SHA256": "ce8a3082361edb8631d92a2cb06bbddd714c7f274faab98341a94c6049719a1c",
+      "petiole_SHA256": "037ecc16828ca2177ca8d0a6c01a153965136227aa3d4dd22b8218851b409e09"
+    },
+    {
+      "frame": 1457,
+      "donor": 12,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        33.140748,
+        47.017889,
+        57.482436
+      ],
+      "first_row_to_ring_mm": [
+        0.101982,
+        0.637863,
+        1.188127
+      ],
+      "first_vertex_to_tube_mm": [
+        0.122394,
+        0.347593,
+        0.431023
+      ],
+      "skin_SHA256": "b77123e4aea822537b9b51ccbe84bbc15be63f480c11a61fc4c75aa415a7a856",
+      "midrib_SHA256": "0ff3158cd452c8aae4e1f7b61b54ddf7694287562006936a5e0a587a157585e3",
+      "petiole_SHA256": "74118abcea2a2253a03fd038d6a377e369f8fbbeda740bd14979f6024b9611af"
+    },
+    {
+      "frame": 1457,
+      "donor": 13,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        34.375079,
+        50.57822,
+        64.861055
+      ],
+      "first_row_to_ring_mm": [
+        0.091128,
+        0.644738,
+        1.18906
+      ],
+      "first_vertex_to_tube_mm": [
+        0.113883,
+        0.283961,
+        0.431185
+      ],
+      "skin_SHA256": "64c355f257d2e05a86022bfd21e581e36c4ed436650ed8ea599c267062acd8ca",
+      "midrib_SHA256": "0fb5460a13755d0c352a0fff5b2e489e92b910e553dcaf3f112c152e46429af7",
+      "petiole_SHA256": "8c78cf5c0925e80534446e48a8d18973b4fec22cdb8aa955f77e529913e76bb5"
+    },
+    {
+      "frame": 1457,
+      "donor": 14,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        35.744363,
+        47.35209,
+        60.628522
+      ],
+      "first_row_to_ring_mm": [
+        0.101931,
+        0.634538,
+        1.18951
+      ],
+      "first_vertex_to_tube_mm": [
+        0.111917,
+        0.328369,
+        0.427043
+      ],
+      "skin_SHA256": "846976f1563257013053310c23a02ff48fb952ae6ada51e647a7c1f9de666ad0",
+      "midrib_SHA256": "d837ad66b946dd7377bc7a1f9e75d253b20f11bfaf5615039c060134dd4e5d0f",
+      "petiole_SHA256": "a6db62c9ac19035610abf75acba43bbb958eef2ed9b7f15d0496f8c2e659e036"
+    },
+    {
+      "frame": 1457,
+      "donor": 15,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        33.635298,
+        42.772409,
+        54.794329
+      ],
+      "first_row_to_ring_mm": [
+        0.096883,
+        0.642929,
+        1.181478
+      ],
+      "first_vertex_to_tube_mm": [
+        0.109617,
+        0.292383,
+        0.419721
+      ],
+      "skin_SHA256": "91e0b8198b13bb551bf88f09195d866f5f55b4badd6aefef09eb50f497fc98cf",
+      "midrib_SHA256": "7bfc6934dd3080d4c85c5848ed1b9c520e647fe4aad89aaf11c6ea9872a2447a",
+      "petiole_SHA256": "aebfa96754f89cd06766e1ebf90fc6becfe2d0de67263cdfc5a7cd1f34ed3462"
+    },
+    {
+      "frame": 9721,
+      "donor": 0,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        31.212369,
+        48.366565,
+        58.954769
+      ],
+      "first_row_to_ring_mm": [
+        0.081511,
+        0.650309,
+        1.188716
+      ],
+      "first_vertex_to_tube_mm": [
+        0.144169,
+        0.31825,
+        0.430393
+      ],
+      "skin_SHA256": "6e3b0a77ac5dee792232fbe52b6b11554db28c02213eb19f05d9c5f14abe9c39",
+      "midrib_SHA256": "c924389db2b1c33d33c143ff67e725ae625e8e4068fc8fe352f3953c1822f211",
+      "petiole_SHA256": "0b399148dbdd436cebaa3a89e6f87629ee54f3009b3efdb73cb2834d760a104f"
+    },
+    {
+      "frame": 9721,
+      "donor": 1,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        30.234269,
+        55.390193,
+        68.718291
+      ],
+      "first_row_to_ring_mm": [
+        0.095128,
+        0.637763,
+        1.179221
+      ],
+      "first_vertex_to_tube_mm": [
+        0.152638,
+        0.367108,
+        0.422075
+      ],
+      "skin_SHA256": "d7bc45d3df6318e58de82b78dce833034848e875ff035d6eca2c8bc4ae90eec1",
+      "midrib_SHA256": "71401e6b369199e04bb460c679a772cb5f1169632def31a981bf14532e792ab2",
+      "petiole_SHA256": "904c6b6b430615c2c9875b3a75a3415b6fc3578a82803a57c5c1e2536867b9d9"
+    },
+    {
+      "frame": 9721,
+      "donor": 2,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.003191,
+        46.657587,
+        57.149653
+      ],
+      "first_row_to_ring_mm": [
+        0.112134,
+        0.639481,
+        1.18189
+      ],
+      "first_vertex_to_tube_mm": [
+        0.145259,
+        0.324265,
+        0.433222
+      ],
+      "skin_SHA256": "75fa58cc70de6d6b332d3df7675dcb4bf964caef1c3703b31538bb3e80508162",
+      "midrib_SHA256": "32a94c65d9e208fa9887f4e7d71ed667fac62dfd7c6e845b57d24a1c18a88de8",
+      "petiole_SHA256": "b0fc4f159ae847c03ef60d422fcf7418efb4b19193714b4d21f43673f96b52ed"
+    },
+    {
+      "frame": 9721,
+      "donor": 3,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.090916,
+        53.960783,
+        71.646062
+      ],
+      "first_row_to_ring_mm": [
+        0.118301,
+        0.637135,
+        1.180587
+      ],
+      "first_vertex_to_tube_mm": [
+        0.135915,
+        0.353772,
+        0.451181
+      ],
+      "skin_SHA256": "d38e837f0f1f26e173b2ccca34456a7028f781d519debaf74de6fad59b7fedf6",
+      "midrib_SHA256": "99d79ad465ad87797bf7093cbf134078cca5ace61b4673bda0c3ba80a81dc770",
+      "petiole_SHA256": "5800847ad97642ebc78c95e70216de33e0413fd3758c3bb14b05e77c44f554c2"
+    },
+    {
+      "frame": 9721,
+      "donor": 4,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.635981,
+        47.52693,
+        60.845127
+      ],
+      "first_row_to_ring_mm": [
+        0.112359,
+        0.637521,
+        1.186769
+      ],
+      "first_vertex_to_tube_mm": [
+        0.148585,
+        0.321415,
+        0.443181
+      ],
+      "skin_SHA256": "abf900257eb2a84084422b306bd48ee60b2d0d6f41a8468af69b9f606e74e0aa",
+      "midrib_SHA256": "75dded7455297493ba7823eb85a277f00789f5e6f51c1672e773cbf5c3391ab1",
+      "petiole_SHA256": "a3ca96bb0dd5dc5606ddcc089466037f32e534cefc640bf57d25db9400cc1c9a"
+    },
+    {
+      "frame": 9721,
+      "donor": 5,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        35.216219,
+        51.621736,
+        59.060181
+      ],
+      "first_row_to_ring_mm": [
+        0.097878,
+        0.639074,
+        1.185194
+      ],
+      "first_vertex_to_tube_mm": [
+        0.117608,
+        0.330159,
+        0.419093
+      ],
+      "skin_SHA256": "b16ede282b86662393d2da0a32eadf7b186b7919b6616311dbf3468daf1bc1fa",
+      "midrib_SHA256": "8439da1bae6096b174383e764baf349fc4aa691ad80e6a68f382b636b22a4ccd",
+      "petiole_SHA256": "aacd8695f30381501d43ac6497e84260c37d28859749491952db5b91f436c4d5"
+    },
+    {
+      "frame": 9721,
+      "donor": 6,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.796381,
+        50.779802,
+        62.474728
+      ],
+      "first_row_to_ring_mm": [
+        0.096147,
+        0.644716,
+        1.189405
+      ],
+      "first_vertex_to_tube_mm": [
+        0.150296,
+        0.345255,
+        0.431655
+      ],
+      "skin_SHA256": "0593993cc61c8e512eb544517454cedb0a2764f800484e2ad00c05247da60502",
+      "midrib_SHA256": "f15b9f2872d3e7c44f4309f81a51fc6c1b8fe85e66b9000f3c1e9da69d398d75",
+      "petiole_SHA256": "ca0c3f891aa4bb4bcf94c97b4cb937f2421cadb239e39114f9f51670000a61de"
+    },
+    {
+      "frame": 9721,
+      "donor": 7,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        33.386246,
+        50.554617,
+        62.149206
+      ],
+      "first_row_to_ring_mm": [
+        0.096803,
+        0.644528,
+        1.19066
+      ],
+      "first_vertex_to_tube_mm": [
+        0.125604,
+        0.359259,
+        0.435376
+      ],
+      "skin_SHA256": "d93c7b5557378751c2a3a7f63c99f5c62625299da6c95bc5e11e442f313744be",
+      "midrib_SHA256": "87221443d2a129bf862a9cec50f7287eda0cd016816046ee91941becddc6033f",
+      "petiole_SHA256": "7cfaa20a3d1d0e1d0d6837d2f0d4cfd13a3dcf63d28a20cab18d9e5713a965a6"
+    },
+    {
+      "frame": 9721,
+      "donor": 8,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.131864,
+        48.117399,
+        62.281219
+      ],
+      "first_row_to_ring_mm": [
+        0.097464,
+        0.646311,
+        1.17959
+      ],
+      "first_vertex_to_tube_mm": [
+        0.15067,
+        0.29375,
+        0.440783
+      ],
+      "skin_SHA256": "51c302865c5b463e16660dd20ec8190fbcbe3dc72999111c91ae61a61b45b9f0",
+      "midrib_SHA256": "a481d5213f9375bae1c5f38bda8a803de795586cfca6ffbb047739d1d5c326ff",
+      "petiole_SHA256": "d543f658bd6317ce3d4632935651669bf3c561d5a29c1e52ea168a5b55da0404"
+    },
+    {
+      "frame": 9721,
+      "donor": 9,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        33.716979,
+        51.831088,
+        62.726254
+      ],
+      "first_row_to_ring_mm": [
+        0.098393,
+        0.638642,
+        1.179124
+      ],
+      "first_vertex_to_tube_mm": [
+        0.158836,
+        0.29875,
+        0.439663
+      ],
+      "skin_SHA256": "f8b10d06ae1ef76c747d7abb29979c8334b83504fb0924d672d1eb96102c0b91",
+      "midrib_SHA256": "bd09744bf4b0a4b60bbf434d63f7b369e5e81edbbc74c6b57ab4ff44ea9b4662",
+      "petiole_SHA256": "ee3b4615b59e30b72bf4c1c6c99c7caea54bc33e5801aafe4d19fd39d084364f"
+    },
+    {
+      "frame": 9721,
+      "donor": 10,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        28.73186,
+        50.10761,
+        61.624846
+      ],
+      "first_row_to_ring_mm": [
+        0.107947,
+        0.643696,
+        1.176191
+      ],
+      "first_vertex_to_tube_mm": [
+        0.135254,
+        0.34801,
+        0.421632
+      ],
+      "skin_SHA256": "de31681ade0975519a123615440168c3d0d70bfc60a52e0c5ef467f1ce05a1b1",
+      "midrib_SHA256": "6658dd33df62914058057a3b0308a3d28eae99b2e4f5a2a125cb199d7dc9ea77",
+      "petiole_SHA256": "bc206d2f15184d881d05b25ef407949c7380a43ea76e746ca23763f25bb5801d"
+    },
+    {
+      "frame": 9721,
+      "donor": 11,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        35.49048,
+        55.690178,
+        70.852651
+      ],
+      "first_row_to_ring_mm": [
+        0.110859,
+        0.642396,
+        1.18516
+      ],
+      "first_vertex_to_tube_mm": [
+        0.146586,
+        0.329465,
+        0.426496
+      ],
+      "skin_SHA256": "7a4c38f001c2e9c9f3d5cd87fc1fe44983e3bb5378e1d5c7eabebd4e3c6a99d9",
+      "midrib_SHA256": "2b404d43c933a56aa589ffb32751b6dc1175f9c2366db900ce3d6dddb430f498",
+      "petiole_SHA256": "2bc09862cb2f023ced1c4cae58ebda5a0a446d83c12d772fecd7f4016007fb78"
+    },
+    {
+      "frame": 9721,
+      "donor": 12,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        34.058455,
+        50.989556,
+        60.692566
+      ],
+      "first_row_to_ring_mm": [
+        0.102058,
+        0.635234,
+        1.193418
+      ],
+      "first_vertex_to_tube_mm": [
+        0.133887,
+        0.350418,
+        0.433449
+      ],
+      "skin_SHA256": "4cb5d3c77360242d39b262309e8eb613831c879f531492ddea1fec5024788f9e",
+      "midrib_SHA256": "e8f5902389794abab061d14642ef348760a20c80aa74ddf9fa5cef504917fd43",
+      "petiole_SHA256": "803a4db5d3a49b77b9cb2fef91928d90fd5634a576060fd38c0ab5f5a57a4c52"
+    },
+    {
+      "frame": 9721,
+      "donor": 13,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        34.534143,
+        54.456475,
+        66.798438
+      ],
+      "first_row_to_ring_mm": [
+        0.091939,
+        0.645952,
+        1.186405
+      ],
+      "first_vertex_to_tube_mm": [
+        0.139151,
+        0.304661,
+        0.44135
+      ],
+      "skin_SHA256": "2c8fb0682b7edf15de72d5e6097c870fa9dee3053b2b861930b76c3ace2c7f44",
+      "midrib_SHA256": "27d142c96e799f781d8a4ad9996e214b0c45527b8330963204165e3a85613246",
+      "petiole_SHA256": "10f7dc9da6d6bc0c60771178e03a0748732b165bcabc29dbfc64b76374fff880"
+    },
+    {
+      "frame": 9721,
+      "donor": 14,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        36.94057,
+        49.123268,
+        64.981429
+      ],
+      "first_row_to_ring_mm": [
+        0.087951,
+        0.637789,
+        1.189879
+      ],
+      "first_vertex_to_tube_mm": [
+        0.127396,
+        0.360825,
+        0.433052
+      ],
+      "skin_SHA256": "690327d8fbe2f28be4b5c6dad0df679b41e41c870197936ee2dda7d70fc4c5cc",
+      "midrib_SHA256": "0d27a71915ce0581534263e05a0f36c7c13f99f30a8e24033df300120fa91fbb",
+      "petiole_SHA256": "c85dd28c7d9a878ec0a3dfabcda1bbc071822bba4f6d7e553ebb2b9865419b95"
+    },
+    {
+      "frame": 9721,
+      "donor": 15,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.531784,
+        45.38543,
+        56.92852
+      ],
+      "first_row_to_ring_mm": [
+        0.098448,
+        0.642222,
+        1.18199
+      ],
+      "first_vertex_to_tube_mm": [
+        0.1307,
+        0.32615,
+        0.425479
+      ],
+      "skin_SHA256": "77f3c9fc03d12750255a49de18e6679c9914f962763e23b8f6d50ccceb7951a4",
+      "midrib_SHA256": "917bbc1a3c6f22d10dd4b3fce767c785f1920bf477d3cfeaa034f66082be7d14",
+      "petiole_SHA256": "406ce471fcc323fbb618802a8efbe95a5f6056da13ce719764c23c0ff38c8fa2"
+    },
+    {
+      "frame": 9830,
+      "donor": 0,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        33.923499,
+        46.892051,
+        59.734919
+      ],
+      "first_row_to_ring_mm": [
+        0.095137,
+        0.645396,
+        1.187551
+      ],
+      "first_vertex_to_tube_mm": [
+        0.113901,
+        0.310672,
+        0.427863
+      ],
+      "skin_SHA256": "f2c1ec891df4b68be11bcad5d2abac41f14c54964e05a934710497a036c50bd4",
+      "midrib_SHA256": "cad46b1bbcf8ebac66f5fa9ca167d5fd1b7f8a22818e93009ee40f943e64d86d",
+      "petiole_SHA256": "d6222d97e304616a5da8a68a388dad2bf330e1b5966ecb69303a3fd942105d39"
+    },
+    {
+      "frame": 9830,
+      "donor": 1,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        31.459909,
+        52.571829,
+        66.634735
+      ],
+      "first_row_to_ring_mm": [
+        0.096778,
+        0.639129,
+        1.185764
+      ],
+      "first_vertex_to_tube_mm": [
+        0.095347,
+        0.33609,
+        0.417662
+      ],
+      "skin_SHA256": "9e498eb3f4decbde6566e9d8391409c4534e8bb23723ab7c403275444b5f58d9",
+      "midrib_SHA256": "08c5b6cb3052068fb75ce50b69d638f45c387bfe8e6731157f530143ab581224",
+      "petiole_SHA256": "6fe88532432b34dc01ab6e5d91875fa0d80fd6ceed3a36dffe5e03f85e0aaa17"
+    },
+    {
+      "frame": 9830,
+      "donor": 2,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        33.22988,
+        45.66609,
+        55.063791
+      ],
+      "first_row_to_ring_mm": [
+        0.111648,
+        0.641942,
+        1.177385
+      ],
+      "first_vertex_to_tube_mm": [
+        0.123155,
+        0.319549,
+        0.431185
+      ],
+      "skin_SHA256": "3b2fb004e6d870d3a53e4f3405aa4e9b6aac8609bd41c8293016a78adfec295a",
+      "midrib_SHA256": "ab553ebeb4fe00b1119817c59dac26a49fabd9439e08bf2624f5df52e0679afc",
+      "petiole_SHA256": "4e980fbd57ddb22c9515d221a7a7946ffa110497f20ccfe2773317ad664fe1bc"
+    },
+    {
+      "frame": 9830,
+      "donor": 3,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        34.557665,
+        52.41125,
+        71.260195
+      ],
+      "first_row_to_ring_mm": [
+        0.110458,
+        0.640884,
+        1.180835
+      ],
+      "first_vertex_to_tube_mm": [
+        0.116433,
+        0.34057,
+        0.43923
+      ],
+      "skin_SHA256": "ca00356155af503efacb99a63c7c4e7dd394235c67c28e1586dee8e22dbc619f",
+      "midrib_SHA256": "56814c4214f45bf0729169c86398bb741f39611bbc5e9a4c54169e538b55d165",
+      "petiole_SHA256": "22f1752494c44eff65c1502bf5b5227303f43963317e0cf75f297fdc9a3d63cb"
+    },
+    {
+      "frame": 9830,
+      "donor": 4,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        34.823498,
+        45.153018,
+        57.760528
+      ],
+      "first_row_to_ring_mm": [
+        0.108199,
+        0.638923,
+        1.184774
+      ],
+      "first_vertex_to_tube_mm": [
+        0.114946,
+        0.307743,
+        0.431055
+      ],
+      "skin_SHA256": "b28a83699e32f0ae006d414b32e632ffe02e86c9d03537b33e9fb6cccbff48b3",
+      "midrib_SHA256": "e2964ba948bd8f11d05f2bd79f65a7fd67229abc1469a909b97d04458e12b944",
+      "petiole_SHA256": "455836d929ae66280788be48360c76002f020338a46be1c553a7c383a62ca824"
+    },
+    {
+      "frame": 9830,
+      "donor": 5,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        35.766832,
+        49.552357,
+        54.558866
+      ],
+      "first_row_to_ring_mm": [
+        0.096878,
+        0.638691,
+        1.18614
+      ],
+      "first_vertex_to_tube_mm": [
+        0.105038,
+        0.32789,
+        0.415975
+      ],
+      "skin_SHA256": "49e80251b7afff48da2a91017801be5078c637411252c01403ded0b527980be8",
+      "midrib_SHA256": "cb314a76612b80d6e165b2c082faff8b59ea81fc0f7676fb00a026d7cbbee269",
+      "petiole_SHA256": "f518e66f1da225956dcb70713a9bd376a0bab3f00329d5134bd729b60e9c8921"
+    },
+    {
+      "frame": 9830,
+      "donor": 6,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        35.195215,
+        49.702899,
+        56.433694
+      ],
+      "first_row_to_ring_mm": [
+        0.099142,
+        0.642331,
+        1.189134
+      ],
+      "first_vertex_to_tube_mm": [
+        0.128899,
+        0.329263,
+        0.427749
+      ],
+      "skin_SHA256": "9407a7a16d1b9c91b220a210725832b037559bd10f94080240f43aa06c7053d9",
+      "midrib_SHA256": "96ed956ad235780d37dd2e516ac54972cfafa7f09a29bef0834c8ae1451f8a12",
+      "petiole_SHA256": "a3022d0f61fbcd4170d9cf26c984c0cdd345daaee2a09e7b99fffb50f4b26f63"
+    },
+    {
+      "frame": 9830,
+      "donor": 7,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.279603,
+        48.349906,
+        57.279114
+      ],
+      "first_row_to_ring_mm": [
+        0.095219,
+        0.644465,
+        1.190695
+      ],
+      "first_vertex_to_tube_mm": [
+        0.116702,
+        0.333188,
+        0.433219
+      ],
+      "skin_SHA256": "4a05a31a534fd9943942a07adaa0e17f28894ccc637e0ab73d9ceef45275412e",
+      "midrib_SHA256": "b41ccb0d4e24acc337c06aa42a5ae430f57fc9474216c21fb07cb7b2e837c0bb",
+      "petiole_SHA256": "733f3b59ad32a266ce8cbee086c89d9e7b969b42e9c3a817166cc38c96ba239a"
+    },
+    {
+      "frame": 9830,
+      "donor": 8,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.856386,
+        45.708335,
+        61.545615
+      ],
+      "first_row_to_ring_mm": [
+        0.096949,
+        0.645218,
+        1.184075
+      ],
+      "first_vertex_to_tube_mm": [
+        0.140192,
+        0.287904,
+        0.435503
+      ],
+      "skin_SHA256": "1fb152542afd35720abe104770e9a4c26081aef06e1793467e9e9a7c0433a614",
+      "midrib_SHA256": "5c1833fe9fdaeabb7c5c2723ae4fb4dcd7c82c92517a6658e576b1e7cbb77f54",
+      "petiole_SHA256": "e5a23eb8570940c3fcb409a79d7d40a4758f415a331a6a1538b9b9bb111c6faa"
+    },
+    {
+      "frame": 9830,
+      "donor": 9,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        33.696643,
+        49.510398,
+        62.163667
+      ],
+      "first_row_to_ring_mm": [
+        0.098128,
+        0.639414,
+        1.179221
+      ],
+      "first_vertex_to_tube_mm": [
+        0.148099,
+        0.29182,
+        0.437139
+      ],
+      "skin_SHA256": "5ac6c8ff4ffe06a1ae8f0a87260f975be4f20789a05e69f29d8d6fd49a8ae95e",
+      "midrib_SHA256": "81ad7fc061fbfe20d1244664c62057f6b0c50fc21b24a191ae4073ee6b1a01b1",
+      "petiole_SHA256": "4c3c626078495066d68c2a5317dde5c6df85adfa373f125883cddec8353564f2"
+    },
+    {
+      "frame": 9830,
+      "donor": 10,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        29.488084,
+        48.840648,
+        61.076848
+      ],
+      "first_row_to_ring_mm": [
+        0.109116,
+        0.642946,
+        1.175826
+      ],
+      "first_vertex_to_tube_mm": [
+        0.12032,
+        0.34691,
+        0.419745
+      ],
+      "skin_SHA256": "6a7e9879110ee227e55af5c9f6c8d18342b8cafbe090c2c17b4f499da526b968",
+      "midrib_SHA256": "51804579ad5e4eac6c0ba02d312ceded6ad2a054aeb62aa227438828eaf36ed5",
+      "petiole_SHA256": "2666b6e32f84805c200850fc6f69815c79cc563921b86c6a68f9ab5eb7e007a8"
+    },
+    {
+      "frame": 9830,
+      "donor": 11,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        35.125326,
+        54.831634,
+        69.988842
+      ],
+      "first_row_to_ring_mm": [
+        0.10988,
+        0.642137,
+        1.185168
+      ],
+      "first_vertex_to_tube_mm": [
+        0.143599,
+        0.31871,
+        0.425575
+      ],
+      "skin_SHA256": "e84f81a8cae80b9483c046f146a1124d12697d1f8d7324f77a2e766b98384a7b",
+      "midrib_SHA256": "78c160fe7268b1a7b73f133d3bb86c9b31ef035f8b6c650b57b3c2c08a538242",
+      "petiole_SHA256": "0ef192e500b78d357f675f63ba78ea80640927ef9c448a9dec717188d82e94cc"
+    },
+    {
+      "frame": 9830,
+      "donor": 12,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        33.92883,
+        50.393016,
+        60.213151
+      ],
+      "first_row_to_ring_mm": [
+        0.101882,
+        0.637958,
+        1.188027
+      ],
+      "first_vertex_to_tube_mm": [
+        0.132418,
+        0.348422,
+        0.433094
+      ],
+      "skin_SHA256": "8f55678d83a1d8fb39136f77ded9567e77758316e88437e40896f2a261ae28b5",
+      "midrib_SHA256": "330c6e90f119717002f66c840e9e1b9065269bfbe31a67c69ab1eafbf459ecfc",
+      "petiole_SHA256": "e2f86fe2d7bef1a99f63ad1efb73af2fbbe7dbf835c0ca35e40a722676af9bdd"
+    },
+    {
+      "frame": 9830,
+      "donor": 13,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        34.526429,
+        54.252218,
+        66.698792
+      ],
+      "first_row_to_ring_mm": [
+        0.091898,
+        0.647399,
+        1.183534
+      ],
+      "first_vertex_to_tube_mm": [
+        0.138046,
+        0.304006,
+        0.44099
+      ],
+      "skin_SHA256": "77698fe2bdfec7b1370280063fd2324ef51dbfa730c8d50659c4fefb337a89c7",
+      "midrib_SHA256": "efab65a0ab36096a5b9e2e668518b92f1f9d52a8836e7c1fd532b357767c3f6a",
+      "petiole_SHA256": "6e35830d2c1a40345ed498cb6ea10147638be094a270a22f9db75ed592638e8c"
+    },
+    {
+      "frame": 9830,
+      "donor": 14,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        36.94057,
+        49.123268,
+        64.981429
+      ],
+      "first_row_to_ring_mm": [
+        0.087951,
+        0.637789,
+        1.189879
+      ],
+      "first_vertex_to_tube_mm": [
+        0.127396,
+        0.360825,
+        0.433052
+      ],
+      "skin_SHA256": "690327d8fbe2f28be4b5c6dad0df679b41e41c870197936ee2dda7d70fc4c5cc",
+      "midrib_SHA256": "0d27a71915ce0581534263e05a0f36c7c13f99f30a8e24033df300120fa91fbb",
+      "petiole_SHA256": "c85dd28c7d9a878ec0a3dfabcda1bbc071822bba4f6d7e553ebb2b9865419b95"
+    },
+    {
+      "frame": 9830,
+      "donor": 15,
+      "upper_count": 18,
+      "lower_count": 18,
+      "missing_upper": [],
+      "missing_lower": [],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.531784,
+        45.38543,
+        56.92852
+      ],
+      "first_row_to_ring_mm": [
+        0.098448,
+        0.642222,
+        1.18199
+      ],
+      "first_vertex_to_tube_mm": [
+        0.1307,
+        0.32615,
+        0.425479
+      ],
+      "skin_SHA256": "77f3c9fc03d12750255a49de18e6679c9914f962763e23b8f6d50ccceb7951a4",
+      "midrib_SHA256": "917bbc1a3c6f22d10dd4b3fce767c785f1920bf477d3cfeaa034f66082be7d14",
+      "petiole_SHA256": "406ce471fcc323fbb618802a8efbe95a5f6056da13ce719764c23c0ff38c8fa2"
+    }
+  ]
+}

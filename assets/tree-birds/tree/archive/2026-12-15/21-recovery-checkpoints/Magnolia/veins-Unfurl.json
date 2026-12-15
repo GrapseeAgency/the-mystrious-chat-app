@@ -1,0 +1,5956 @@
+{
+  "edition": "Unfurl",
+  "sha256": "5a0fa9bf6ef389ee4bd4d2323db2114c53cbaf6e935ce3870b04fba9f6e8e312",
+  "scope": "Every donor evaluated on the specified dates. Native surface triangle intersections on deformed meshes before instance scaling. Each side counts independently. These samples do not establish a closed manifold or prove the conductivity of real tissue. Ring-based distances are not gap sizes.",
+  "summary": {
+    "samples": 112,
+    "observations": 4032,
+    "contacts": 1452,
+    "upper": 720,
+    "lower": 732,
+    "stalk_contacts": 112,
+    "tube_contacts": 112
+  },
+  "samples": [
+    {
+      "frame": 1285,
+      "donor": 0,
+      "upper_count": 6,
+      "lower_count": 5,
+      "missing_upper": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        28.682626,
+        44.208174,
+        53.806374
+      ],
+      "first_row_to_ring_mm": [
+        0.5081,
+        2.252364,
+        2.720299
+      ],
+      "first_vertex_to_tube_mm": [
+        0.037728,
+        1.373863,
+        1.984826
+      ],
+      "skin_SHA256": "32c7af687aa964fb13e10adbcb45b962dac37303ba4bcd0f8c0eccd8e381b976",
+      "midrib_SHA256": "5bee0d6da9da4c766d7c0a4156ba445f85a5ae1ecc9ac44ee6cb4355f20317a8",
+      "petiole_SHA256": "e2af9b6f777b673ee529f8b77e64b0fcf54c2218353b30e0045ad5f31ceba8d5"
+    },
+    {
+      "frame": 1285,
+      "donor": 1,
+      "upper_count": 5,
+      "lower_count": 5,
+      "missing_upper": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        27.522396,
+        50.023533,
+        60.996343
+      ],
+      "first_row_to_ring_mm": [
+        0.894074,
+        2.319689,
+        3.525545
+      ],
+      "first_vertex_to_tube_mm": [
+        0.163793,
+        1.625191,
+        2.35553
+      ],
+      "skin_SHA256": "f281249d81c57d5e75376dffdb1628139cde2475f6d24261f3e77f930d05ef79",
+      "midrib_SHA256": "6348a3f6bd2ea9b6c65e79213988c93cce0afc3fcd6748b610b4ff8a1be0b692",
+      "petiole_SHA256": "e88de94bf8df44b50ec3987be0078229225df219c8fee9939ec8226c9d2389ad"
+    },
+    {
+      "frame": 1285,
+      "donor": 2,
+      "upper_count": 6,
+      "lower_count": 6,
+      "missing_upper": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        26.96393,
+        40.687275,
+        48.933244
+      ],
+      "first_row_to_ring_mm": [
+        0.635967,
+        2.058511,
+        3.228553
+      ],
+      "first_vertex_to_tube_mm": [
+        0.1037,
+        1.220702,
+        1.775645
+      ],
+      "skin_SHA256": "76f9453a7d3e0ac15fb1c690ba0a46fa8a4c9114c32c97a3eef0889babb6d254",
+      "midrib_SHA256": "12858623854b243ce5b7d15057c547ea9b7cfcf2fd5c1e7693376b9316232078",
+      "petiole_SHA256": "53cbea7e40e83f898c70476737f561fe7029a88d66acf2876435eb6d07202a91"
+    },
+    {
+      "frame": 1285,
+      "donor": 3,
+      "upper_count": 6,
+      "lower_count": 6,
+      "missing_upper": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        26.293662,
+        47.096314,
+        60.72579
+      ],
+      "first_row_to_ring_mm": [
+        1.424575,
+        2.230569,
+        3.557743
+      ],
+      "first_vertex_to_tube_mm": [
+        0.197897,
+        1.526947,
+        2.020787
+      ],
+      "skin_SHA256": "129bd24f34c87b920f61f3b68568ba89f5c0c285676aece815838db1443e76eb",
+      "midrib_SHA256": "38577f739603face2731d8b417c65fcd300fa6d1e6800b36a1873c61c2a1dc19",
+      "petiole_SHA256": "a047c0efdc19112ddc49b2571eb0e73b14a8b438df4ef1a1b3a261472353ba7f"
+    },
+    {
+      "frame": 1285,
+      "donor": 4,
+      "upper_count": 7,
+      "lower_count": 7,
+      "missing_upper": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        25.316163,
+        40.538381,
+        51.676366
+      ],
+      "first_row_to_ring_mm": [
+        0.531651,
+        1.972768,
+        3.418826
+      ],
+      "first_vertex_to_tube_mm": [
+        0.026409,
+        1.21718,
+        1.677181
+      ],
+      "skin_SHA256": "565586eb4976ce41fc407af7c2a103a2783a02ba417dc89d8b7de0a92d6fa312",
+      "midrib_SHA256": "5a0755bb6984420b48f1f431c311dce9ea91b41cc5cf7103ffc5398566e0829b",
+      "petiole_SHA256": "c72ec245f6196a0ff8cf45e971e386ccc93ab614657594f5dd0f977c29b7fa7c"
+    },
+    {
+      "frame": 1285,
+      "donor": 5,
+      "upper_count": 7,
+      "lower_count": 6,
+      "missing_upper": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "missing_lower": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        26.895431,
+        42.981111,
+        48.343873
+      ],
+      "first_row_to_ring_mm": [
+        1.093888,
+        2.060912,
+        3.009964
+      ],
+      "first_vertex_to_tube_mm": [
+        0.131448,
+        1.186855,
+        1.741412
+      ],
+      "skin_SHA256": "d93dffdbdb057e532e58529009ab6391774efc72da33a89e97aa49ee1920488e",
+      "midrib_SHA256": "5097ea220e090c9361a62b6783bcbc9a263472fc9500c2064b9f98e661b0cfa2",
+      "petiole_SHA256": "9bf699743350d50b4762d550f97e38552c7c6996c67ebfa7522a45223ec8600b"
+    },
+    {
+      "frame": 1285,
+      "donor": 6,
+      "upper_count": 7,
+      "lower_count": 7,
+      "missing_upper": [
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        26.100063,
+        41.546586,
+        49.733152
+      ],
+      "first_row_to_ring_mm": [
+        0.616368,
+        1.892494,
+        3.291582
+      ],
+      "first_vertex_to_tube_mm": [
+        0.061128,
+        1.233581,
+        1.837363
+      ],
+      "skin_SHA256": "e7bdeb2df188b2b92c796f3d75fef795fced5e4ba0e7ce0986686cca551c2cfd",
+      "midrib_SHA256": "071fe36b59f539a99a2fc9adec6e108089eaf1929b3f8ef3d03eb4f610cc365f",
+      "petiole_SHA256": "5b3ec705fc91fd02b02fe9a43c69a0f178af874d2f174e1ebfe619e41d8f5a6b"
+    },
+    {
+      "frame": 1285,
+      "donor": 7,
+      "upper_count": 8,
+      "lower_count": 8,
+      "missing_upper": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        17
+      ],
+      "missing_lower": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        26.905313,
+        41.008858,
+        49.222981
+      ],
+      "first_row_to_ring_mm": [
+        0.661623,
+        1.873161,
+        3.417462
+      ],
+      "first_vertex_to_tube_mm": [
+        0.080125,
+        1.250075,
+        1.725539
+      ],
+      "skin_SHA256": "256de27c3179393887e0fd73c7e47b3e81e96598288bc99ebb1266ff6de0a3f4",
+      "midrib_SHA256": "cd39fa513d50226504a9895e27b1b40b086e219585b464692cfcf5e32de98aa4",
+      "petiole_SHA256": "bc4dab7062bac116a34d83336d64d6dcee0654f5615c88061d7568b27e84c014"
+    },
+    {
+      "frame": 1285,
+      "donor": 8,
+      "upper_count": 5,
+      "lower_count": 7,
+      "missing_upper": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        25.034513,
+        37.825194,
+        49.936278
+      ],
+      "first_row_to_ring_mm": [
+        0.542052,
+        2.156222,
+        2.978941
+      ],
+      "first_vertex_to_tube_mm": [
+        0.081837,
+        1.159536,
+        1.642859
+      ],
+      "skin_SHA256": "ce28e979390f24009779f3536305f83f29bf039cab3731e549c483bf24c96552",
+      "midrib_SHA256": "3935be5f49f017461d53e45a19f2a95d0b4f949ec841f9965acc3b54143c4af8",
+      "petiole_SHA256": "a74d93e58aa76c3dbd2ba79b8d3e8ed041f58aa49883f6ea9e3fcdd22ef03113"
+    },
+    {
+      "frame": 1285,
+      "donor": 9,
+      "upper_count": 5,
+      "lower_count": 5,
+      "missing_upper": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        26.347088,
+        40.678207,
+        50.094574
+      ],
+      "first_row_to_ring_mm": [
+        1.106124,
+        1.7836,
+        3.160589
+      ],
+      "first_vertex_to_tube_mm": [
+        0.171573,
+        1.264872,
+        1.669475
+      ],
+      "skin_SHA256": "f817947c243936ced5d5c3d99a58b9f790200ff580f6ce74b63b9513dfdd5702",
+      "midrib_SHA256": "82f8891273fb063471f6a06b1e475f1e5b1f501bc0244e557b867775355107eb",
+      "petiole_SHA256": "0f3a7949dfbc3fc046fa4f39f66ec3386785dce3f67c2eb2e4bbb8d15ad1a524"
+    },
+    {
+      "frame": 1285,
+      "donor": 10,
+      "upper_count": 7,
+      "lower_count": 7,
+      "missing_upper": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        17
+      ],
+      "missing_lower": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        23.518465,
+        39.672457,
+        49.298771
+      ],
+      "first_row_to_ring_mm": [
+        0.582931,
+        1.825504,
+        3.199804
+      ],
+      "first_vertex_to_tube_mm": [
+        0.044796,
+        1.189239,
+        1.726188
+      ],
+      "skin_SHA256": "b4a565057f027de423dc35d16b63ceb8ac3016d4d6954d73e8ced1d752e78df2",
+      "midrib_SHA256": "f20144d4245600c3eaec047c5b4936efa5eb515c587a09f49ef98b32bcab56f8",
+      "petiole_SHA256": "127b8fac8dbdc795564c077efbf3effa81aa78909971773ba08166f6cb49eab3"
+    },
+    {
+      "frame": 1285,
+      "donor": 11,
+      "upper_count": 5,
+      "lower_count": 4,
+      "missing_upper": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        26.338877,
+        41.401728,
+        53.459416
+      ],
+      "first_row_to_ring_mm": [
+        1.005331,
+        2.003098,
+        3.31235
+      ],
+      "first_vertex_to_tube_mm": [
+        0.177412,
+        1.372914,
+        1.863711
+      ],
+      "skin_SHA256": "f7ba8dca45cdb7a261cb4f42a1e486e299270095b7346625e74df586f2a231e8",
+      "midrib_SHA256": "36129ce58437cc77e362ffa551769d829b1236ce6f227b1bb56001d59631d21a",
+      "petiole_SHA256": "a8b404df813e3cb5c4d35ade1959eb0177242b4ced1ed62a6b7124796f2b11fd"
+    },
+    {
+      "frame": 1285,
+      "donor": 12,
+      "upper_count": 5,
+      "lower_count": 5,
+      "missing_upper": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        24.943174,
+        37.511659,
+        45.258476
+      ],
+      "first_row_to_ring_mm": [
+        0.484734,
+        1.682103,
+        2.499095
+      ],
+      "first_vertex_to_tube_mm": [
+        0.065364,
+        1.126592,
+        1.589645
+      ],
+      "skin_SHA256": "eec63cec705a8a202651eab5bdb4a343d7dd7b9a6feba3abe292ab5352caa25f",
+      "midrib_SHA256": "b77da4347a78c52c1ba1e35946993f467a31e7b5f34dc8051c496413915084fc",
+      "petiole_SHA256": "701d7270574fcec57d966de168db323d70b1e91b65c3b00a5b7e26ba0edd8005"
+    },
+    {
+      "frame": 1285,
+      "donor": 13,
+      "upper_count": 5,
+      "lower_count": 5,
+      "missing_upper": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "missing_lower": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        24.849929,
+        38.720227,
+        49.843112
+      ],
+      "first_row_to_ring_mm": [
+        1.040722,
+        2.047106,
+        3.120799
+      ],
+      "first_vertex_to_tube_mm": [
+        0.11816,
+        1.251315,
+        1.674741
+      ],
+      "skin_SHA256": "3cf2c01ba5f50cd7bd8450ade6b292c4f8275d54847f8415c69279083b3bbf67",
+      "midrib_SHA256": "0d173b4d4bdc481774325ef7be59825782597576c87d8239e6b0ef987afe46e2",
+      "petiole_SHA256": "9a3881ce2133eb876f4ca03eec06c492500d7143ad10e70f0b94ab508b2fc952"
+    },
+    {
+      "frame": 1285,
+      "donor": 14,
+      "upper_count": 7,
+      "lower_count": 7,
+      "missing_upper": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "missing_lower": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        25.170266,
+        36.149411,
+        43.580698
+      ],
+      "first_row_to_ring_mm": [
+        0.929982,
+        1.554367,
+        2.817304
+      ],
+      "first_vertex_to_tube_mm": [
+        0.08199,
+        1.062562,
+        1.381851
+      ],
+      "skin_SHA256": "72dc9e19fbe00c925474a5d3086a797c9f87cb5c77d55a1705e9566784489b66",
+      "midrib_SHA256": "5fa1e95f680b3a243bf2b9358b987c441bf48a97c43ad2a836421a0533153a19",
+      "petiole_SHA256": "afc996c369f5b308b85f31e4f6ed5f125df92275a67e2c3528522779cf1a8568"
+    },
+    {
+      "frame": 1285,
+      "donor": 15,
+      "upper_count": 7,
+      "lower_count": 8,
+      "missing_upper": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "missing_lower": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        22.599692,
+        33.516018,
+        40.070413
+      ],
+      "first_row_to_ring_mm": [
+        0.774263,
+        1.625217,
+        2.995199
+      ],
+      "first_vertex_to_tube_mm": [
+        0.082053,
+        0.878571,
+        1.36587
+      ],
+      "skin_SHA256": "48a17095236461bf9ec25cd290760ea863762f018de9d2e30af5cdce697e8d86",
+      "midrib_SHA256": "3ad30d110a2e9c9a074a3837153ec47cdcb4587c8fd847c2352534aa79e5dd42",
+      "petiole_SHA256": "a3b8c4bb9382c5ff454d66e0bbd8d4242a75d9ce3eb5a52ef308d7499a7ba78b"
+    },
+    {
+      "frame": 1294,
+      "donor": 0,
+      "upper_count": 6,
+      "lower_count": 6,
+      "missing_upper": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        29.657649,
+        46.005182,
+        56.01916
+      ],
+      "first_row_to_ring_mm": [
+        0.517387,
+        2.299583,
+        2.728716
+      ],
+      "first_vertex_to_tube_mm": [
+        0.039261,
+        1.424643,
+        2.071796
+      ],
+      "skin_SHA256": "6e3b0a77ac5dee792232fbe52b6b11554db28c02213eb19f05d9c5f14abe9c39",
+      "midrib_SHA256": "c924389db2b1c33d33c143ff67e725ae625e8e4068fc8fe352f3953c1822f211",
+      "petiole_SHA256": "0b399148dbdd436cebaa3a89e6f87629ee54f3009b3efdb73cb2834d760a104f"
+    },
+    {
+      "frame": 1294,
+      "donor": 1,
+      "upper_count": 5,
+      "lower_count": 5,
+      "missing_upper": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        28.591969,
+        52.482252,
+        64.159741
+      ],
+      "first_row_to_ring_mm": [
+        0.908604,
+        2.45401,
+        3.615542
+      ],
+      "first_vertex_to_tube_mm": [
+        0.168739,
+        1.741334,
+        2.501452
+      ],
+      "skin_SHA256": "d7bc45d3df6318e58de82b78dce833034848e875ff035d6eca2c8bc4ae90eec1",
+      "midrib_SHA256": "71401e6b369199e04bb460c679a772cb5f1169632def31a981bf14532e792ab2",
+      "petiole_SHA256": "904c6b6b430615c2c9875b3a75a3415b6fc3578a82803a57c5c1e2536867b9d9"
+    },
+    {
+      "frame": 1294,
+      "donor": 2,
+      "upper_count": 6,
+      "lower_count": 6,
+      "missing_upper": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        28.813331,
+        43.087877,
+        52.690719
+      ],
+      "first_row_to_ring_mm": [
+        0.655264,
+        2.169174,
+        3.280224
+      ],
+      "first_vertex_to_tube_mm": [
+        0.111907,
+        1.31536,
+        1.917316
+      ],
+      "skin_SHA256": "75fa58cc70de6d6b332d3df7675dcb4bf964caef1c3703b31538bb3e80508162",
+      "midrib_SHA256": "32a94c65d9e208fa9887f4e7d71ed667fac62dfd7c6e845b57d24a1c18a88de8",
+      "petiole_SHA256": "b0fc4f159ae847c03ef60d422fcf7418efb4b19193714b4d21f43673f96b52ed"
+    },
+    {
+      "frame": 1294,
+      "donor": 3,
+      "upper_count": 6,
+      "lower_count": 6,
+      "missing_upper": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        28.043552,
+        50.891852,
+        66.36775
+      ],
+      "first_row_to_ring_mm": [
+        1.465152,
+        2.472094,
+        3.705115
+      ],
+      "first_vertex_to_tube_mm": [
+        0.212768,
+        1.684027,
+        2.247861
+      ],
+      "skin_SHA256": "d38e837f0f1f26e173b2ccca34456a7028f781d519debaf74de6fad59b7fedf6",
+      "midrib_SHA256": "99d79ad465ad87797bf7093cbf134078cca5ace61b4673bda0c3ba80a81dc770",
+      "petiole_SHA256": "5800847ad97642ebc78c95e70216de33e0413fd3758c3bb14b05e77c44f554c2"
+    },
+    {
+      "frame": 1294,
+      "donor": 4,
+      "upper_count": 7,
+      "lower_count": 7,
+      "missing_upper": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        27.849034,
+        44.209564,
+        56.313167
+      ],
+      "first_row_to_ring_mm": [
+        0.551332,
+        2.182946,
+        3.529563
+      ],
+      "first_vertex_to_tube_mm": [
+        0.024072,
+        1.368513,
+        1.869648
+      ],
+      "skin_SHA256": "abf900257eb2a84084422b306bd48ee60b2d0d6f41a8468af69b9f606e74e0aa",
+      "midrib_SHA256": "75dded7455297493ba7823eb85a277f00789f5e6f51c1672e773cbf5c3391ab1",
+      "petiole_SHA256": "a3ca96bb0dd5dc5606ddcc089466037f32e534cefc640bf57d25db9400cc1c9a"
+    },
+    {
+      "frame": 1294,
+      "donor": 5,
+      "upper_count": 7,
+      "lower_count": 7,
+      "missing_upper": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "missing_lower": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        29.626202,
+        47.915659,
+        56.371717
+      ],
+      "first_row_to_ring_mm": [
+        1.171128,
+        2.276813,
+        3.099377
+      ],
+      "first_vertex_to_tube_mm": [
+        0.148594,
+        1.350847,
+        1.972166
+      ],
+      "skin_SHA256": "b16ede282b86662393d2da0a32eadf7b186b7919b6616311dbf3468daf1bc1fa",
+      "midrib_SHA256": "8439da1bae6096b174383e764baf349fc4aa691ad80e6a68f382b636b22a4ccd",
+      "petiole_SHA256": "aacd8695f30381501d43ac6497e84260c37d28859749491952db5b91f436c4d5"
+    },
+    {
+      "frame": 1294,
+      "donor": 6,
+      "upper_count": 10,
+      "lower_count": 10,
+      "missing_upper": [
+        6,
+        8,
+        9,
+        10,
+        12,
+        14,
+        15,
+        16
+      ],
+      "missing_lower": [
+        6,
+        8,
+        9,
+        10,
+        12,
+        14,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        29.924839,
+        48.132414,
+        59.578247
+      ],
+      "first_row_to_ring_mm": [
+        0.647998,
+        2.128946,
+        3.55034
+      ],
+      "first_vertex_to_tube_mm": [
+        0.064095,
+        1.393442,
+        2.068718
+      ],
+      "skin_SHA256": "0593993cc61c8e512eb544517454cedb0a2764f800484e2ad00c05247da60502",
+      "midrib_SHA256": "f15b9f2872d3e7c44f4309f81a51fc6c1b8fe85e66b9000f3c1e9da69d398d75",
+      "petiole_SHA256": "ca0c3f891aa4bb4bcf94c97b4cb937f2421cadb239e39114f9f51670000a61de"
+    },
+    {
+      "frame": 1294,
+      "donor": 7,
+      "upper_count": 8,
+      "lower_count": 8,
+      "missing_upper": [
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17
+      ],
+      "missing_lower": [
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        31.59359,
+        47.923365,
+        58.163593
+      ],
+      "first_row_to_ring_mm": [
+        0.695181,
+        2.071584,
+        3.664503
+      ],
+      "first_vertex_to_tube_mm": [
+        0.082376,
+        1.493898,
+        2.093676
+      ],
+      "skin_SHA256": "d93c7b5557378751c2a3a7f63c99f5c62625299da6c95bc5e11e442f313744be",
+      "midrib_SHA256": "87221443d2a129bf862a9cec50f7287eda0cd016816046ee91941becddc6033f",
+      "petiole_SHA256": "7cfaa20a3d1d0e1d0d6837d2f0d4cfd13a3dcf63d28a20cab18d9e5713a965a6"
+    },
+    {
+      "frame": 1294,
+      "donor": 8,
+      "upper_count": 5,
+      "lower_count": 6,
+      "missing_upper": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        27.914274,
+        44.945627,
+        58.491597
+      ],
+      "first_row_to_ring_mm": [
+        0.594612,
+        2.4193,
+        3.066516
+      ],
+      "first_vertex_to_tube_mm": [
+        0.10194,
+        1.435722,
+        2.005828
+      ],
+      "skin_SHA256": "51c302865c5b463e16660dd20ec8190fbcbe3dc72999111c91ae61a61b45b9f0",
+      "midrib_SHA256": "a481d5213f9375bae1c5f38bda8a803de795586cfca6ffbb047739d1d5c326ff",
+      "petiole_SHA256": "d543f658bd6317ce3d4632935651669bf3c561d5a29c1e52ea168a5b55da0404"
+    },
+    {
+      "frame": 1294,
+      "donor": 9,
+      "upper_count": 5,
+      "lower_count": 6,
+      "missing_upper": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        31.391937,
+        48.27485,
+        59.523719
+      ],
+      "first_row_to_ring_mm": [
+        1.192702,
+        2.227202,
+        3.217185
+      ],
+      "first_vertex_to_tube_mm": [
+        0.196082,
+        1.574372,
+        2.087835
+      ],
+      "skin_SHA256": "44fd6821c21525ad7a745aabb516372c20c2bf61b7caa87414f451ae32d58a11",
+      "midrib_SHA256": "b48857903eebee4f9614a31b14f32d9fa07c339bd92dab539b24bf6d62343eea",
+      "petiole_SHA256": "ff3b8182d052bc6dfc2cf152bbe29bb297b027e435bcae13f86c41e26f807ffe"
+    },
+    {
+      "frame": 1294,
+      "donor": 10,
+      "upper_count": 6,
+      "lower_count": 6,
+      "missing_upper": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17
+      ],
+      "missing_lower": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        26.305295,
+        46.008923,
+        57.1473
+      ],
+      "first_row_to_ring_mm": [
+        0.621174,
+        2.172984,
+        3.311007
+      ],
+      "first_vertex_to_tube_mm": [
+        0.058556,
+        1.451565,
+        2.076246
+      ],
+      "skin_SHA256": "561d2337d0630718beed3d9d3af6e0723844b6468dcf31e0bb7eb8243b8cb0ad",
+      "midrib_SHA256": "35631f119ccb36ae90bc7bf2ad7bcaa3dba8c24fd4fd8bde2a9f3b01a2e23fa5",
+      "petiole_SHA256": "7a639f483beb4bdb1f4b6798dd9225c9525ee057d598a25736f1d4c6f206f2fa"
+    },
+    {
+      "frame": 1294,
+      "donor": 11,
+      "upper_count": 5,
+      "lower_count": 5,
+      "missing_upper": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        30.815757,
+        49.363978,
+        64.058032
+      ],
+      "first_row_to_ring_mm": [
+        1.052266,
+        2.461978,
+        3.656155
+      ],
+      "first_vertex_to_tube_mm": [
+        0.197869,
+        1.678505,
+        2.373591
+      ],
+      "skin_SHA256": "d1c2ff86292835334bebeed5ffdc11445fa3fb92b88c3801c9de05100312708b",
+      "midrib_SHA256": "56392db4c88e3636640913e6580039300650c93d8e6522d9b57b0038b6034a45",
+      "petiole_SHA256": "a993787c4f2f1728ab274b3ea1a65992f0a02f1488edf24080a94050d2a51e69"
+    },
+    {
+      "frame": 1294,
+      "donor": 12,
+      "upper_count": 5,
+      "lower_count": 6,
+      "missing_upper": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        29.065471,
+        44.436287,
+        54.104076
+      ],
+      "first_row_to_ring_mm": [
+        0.531763,
+        2.022309,
+        2.811011
+      ],
+      "first_vertex_to_tube_mm": [
+        0.071714,
+        1.386206,
+        1.961379
+      ],
+      "skin_SHA256": "a0d4ac05ba00b9714934884e2634dd7298808e90c91cb1c043f19ba1ef060e1d",
+      "midrib_SHA256": "709844442daf82dbdbfc40d94985bf2e8c58652d6237a626093eded227855e3c",
+      "petiole_SHA256": "ce5ff0ebc56e4485474febe9921e180702e81c53512c58c694d4f4377511bcdf"
+    },
+    {
+      "frame": 1294,
+      "donor": 13,
+      "upper_count": 5,
+      "lower_count": 5,
+      "missing_upper": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        31.079149,
+        45.380292,
+        57.593067
+      ],
+      "first_row_to_ring_mm": [
+        1.153577,
+        2.379462,
+        3.30115
+      ],
+      "first_vertex_to_tube_mm": [
+        0.146019,
+        1.5236,
+        2.110763
+      ],
+      "skin_SHA256": "c56438d5346fd459e8811646ced0699348edeb351ffa412401bc82a41b0a2e0c",
+      "midrib_SHA256": "ca4114197cb70177401886dbf38d194ce6260c2d8b1da7c2c3415a078a16e25d",
+      "petiole_SHA256": "488a33bbca9d837de0b79f653f035ff486fe76bcffb5c9a47e0753d157775384"
+    },
+    {
+      "frame": 1294,
+      "donor": 14,
+      "upper_count": 8,
+      "lower_count": 8,
+      "missing_upper": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "missing_lower": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        30.403195,
+        42.107209,
+        53.69008
+      ],
+      "first_row_to_ring_mm": [
+        1.192076,
+        1.878084,
+        3.024886
+      ],
+      "first_vertex_to_tube_mm": [
+        0.116243,
+        1.382626,
+        1.80491
+      ],
+      "skin_SHA256": "44ba6bea4d583b8cf7cd522817104a605b1cc963eede8ceedfc91d4445a3d3b9",
+      "midrib_SHA256": "c488badcf18cd91041e5fca7b124b77fc737fa9077e6e10fdaff99927802b10b",
+      "petiole_SHA256": "a10d1a74c27a17e2d8fc2e91c4ca943179730a8a0159e7d03787eadd83489800"
+    },
+    {
+      "frame": 1294,
+      "donor": 15,
+      "upper_count": 8,
+      "lower_count": 8,
+      "missing_upper": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "missing_lower": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        25.913174,
+        38.296458,
+        47.040439
+      ],
+      "first_row_to_ring_mm": [
+        1.091631,
+        1.840024,
+        3.240601
+      ],
+      "first_vertex_to_tube_mm": [
+        0.094484,
+        1.143036,
+        1.568401
+      ],
+      "skin_SHA256": "46006b2d7a42d37ef27826774b52f0b6bd32102468640c27d8c9d369feaa22e9",
+      "midrib_SHA256": "c22633ea80a99901dde71b465c54defdd6fc5f5effc79be732705f4cd563be7c",
+      "petiole_SHA256": "be271342f6b7fea57ed17fffa8be6577d99725e862cfbe8ff4868a6a447e879f"
+    },
+    {
+      "frame": 1319,
+      "donor": 0,
+      "upper_count": 6,
+      "lower_count": 6,
+      "missing_upper": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        29.657649,
+        46.005182,
+        56.01916
+      ],
+      "first_row_to_ring_mm": [
+        0.517387,
+        2.299583,
+        2.728716
+      ],
+      "first_vertex_to_tube_mm": [
+        0.039261,
+        1.424643,
+        2.071796
+      ],
+      "skin_SHA256": "6e3b0a77ac5dee792232fbe52b6b11554db28c02213eb19f05d9c5f14abe9c39",
+      "midrib_SHA256": "c924389db2b1c33d33c143ff67e725ae625e8e4068fc8fe352f3953c1822f211",
+      "petiole_SHA256": "0b399148dbdd436cebaa3a89e6f87629ee54f3009b3efdb73cb2834d760a104f"
+    },
+    {
+      "frame": 1319,
+      "donor": 1,
+      "upper_count": 5,
+      "lower_count": 5,
+      "missing_upper": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        28.591969,
+        52.482252,
+        64.159741
+      ],
+      "first_row_to_ring_mm": [
+        0.908604,
+        2.45401,
+        3.615542
+      ],
+      "first_vertex_to_tube_mm": [
+        0.168739,
+        1.741334,
+        2.501452
+      ],
+      "skin_SHA256": "d7bc45d3df6318e58de82b78dce833034848e875ff035d6eca2c8bc4ae90eec1",
+      "midrib_SHA256": "71401e6b369199e04bb460c679a772cb5f1169632def31a981bf14532e792ab2",
+      "petiole_SHA256": "904c6b6b430615c2c9875b3a75a3415b6fc3578a82803a57c5c1e2536867b9d9"
+    },
+    {
+      "frame": 1319,
+      "donor": 2,
+      "upper_count": 6,
+      "lower_count": 6,
+      "missing_upper": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        28.813331,
+        43.087877,
+        52.690719
+      ],
+      "first_row_to_ring_mm": [
+        0.655264,
+        2.169174,
+        3.280224
+      ],
+      "first_vertex_to_tube_mm": [
+        0.111907,
+        1.31536,
+        1.917316
+      ],
+      "skin_SHA256": "75fa58cc70de6d6b332d3df7675dcb4bf964caef1c3703b31538bb3e80508162",
+      "midrib_SHA256": "32a94c65d9e208fa9887f4e7d71ed667fac62dfd7c6e845b57d24a1c18a88de8",
+      "petiole_SHA256": "b0fc4f159ae847c03ef60d422fcf7418efb4b19193714b4d21f43673f96b52ed"
+    },
+    {
+      "frame": 1319,
+      "donor": 3,
+      "upper_count": 6,
+      "lower_count": 6,
+      "missing_upper": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        28.043552,
+        50.891852,
+        66.36775
+      ],
+      "first_row_to_ring_mm": [
+        1.465152,
+        2.472094,
+        3.705115
+      ],
+      "first_vertex_to_tube_mm": [
+        0.212768,
+        1.684027,
+        2.247861
+      ],
+      "skin_SHA256": "d38e837f0f1f26e173b2ccca34456a7028f781d519debaf74de6fad59b7fedf6",
+      "midrib_SHA256": "99d79ad465ad87797bf7093cbf134078cca5ace61b4673bda0c3ba80a81dc770",
+      "petiole_SHA256": "5800847ad97642ebc78c95e70216de33e0413fd3758c3bb14b05e77c44f554c2"
+    },
+    {
+      "frame": 1319,
+      "donor": 4,
+      "upper_count": 7,
+      "lower_count": 7,
+      "missing_upper": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        27.849034,
+        44.209564,
+        56.313167
+      ],
+      "first_row_to_ring_mm": [
+        0.551332,
+        2.182946,
+        3.529563
+      ],
+      "first_vertex_to_tube_mm": [
+        0.024072,
+        1.368513,
+        1.869648
+      ],
+      "skin_SHA256": "abf900257eb2a84084422b306bd48ee60b2d0d6f41a8468af69b9f606e74e0aa",
+      "midrib_SHA256": "75dded7455297493ba7823eb85a277f00789f5e6f51c1672e773cbf5c3391ab1",
+      "petiole_SHA256": "a3ca96bb0dd5dc5606ddcc089466037f32e534cefc640bf57d25db9400cc1c9a"
+    },
+    {
+      "frame": 1319,
+      "donor": 5,
+      "upper_count": 7,
+      "lower_count": 7,
+      "missing_upper": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "missing_lower": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        29.626202,
+        47.915659,
+        56.371717
+      ],
+      "first_row_to_ring_mm": [
+        1.171128,
+        2.276813,
+        3.099377
+      ],
+      "first_vertex_to_tube_mm": [
+        0.148594,
+        1.350847,
+        1.972166
+      ],
+      "skin_SHA256": "b16ede282b86662393d2da0a32eadf7b186b7919b6616311dbf3468daf1bc1fa",
+      "midrib_SHA256": "8439da1bae6096b174383e764baf349fc4aa691ad80e6a68f382b636b22a4ccd",
+      "petiole_SHA256": "aacd8695f30381501d43ac6497e84260c37d28859749491952db5b91f436c4d5"
+    },
+    {
+      "frame": 1319,
+      "donor": 6,
+      "upper_count": 10,
+      "lower_count": 10,
+      "missing_upper": [
+        6,
+        8,
+        9,
+        10,
+        12,
+        14,
+        15,
+        16
+      ],
+      "missing_lower": [
+        6,
+        8,
+        9,
+        10,
+        12,
+        14,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        29.924839,
+        48.132414,
+        59.578247
+      ],
+      "first_row_to_ring_mm": [
+        0.647998,
+        2.128946,
+        3.55034
+      ],
+      "first_vertex_to_tube_mm": [
+        0.064095,
+        1.393442,
+        2.068718
+      ],
+      "skin_SHA256": "0593993cc61c8e512eb544517454cedb0a2764f800484e2ad00c05247da60502",
+      "midrib_SHA256": "f15b9f2872d3e7c44f4309f81a51fc6c1b8fe85e66b9000f3c1e9da69d398d75",
+      "petiole_SHA256": "ca0c3f891aa4bb4bcf94c97b4cb937f2421cadb239e39114f9f51670000a61de"
+    },
+    {
+      "frame": 1319,
+      "donor": 7,
+      "upper_count": 8,
+      "lower_count": 8,
+      "missing_upper": [
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17
+      ],
+      "missing_lower": [
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        31.59359,
+        47.923365,
+        58.163593
+      ],
+      "first_row_to_ring_mm": [
+        0.695181,
+        2.071584,
+        3.664503
+      ],
+      "first_vertex_to_tube_mm": [
+        0.082376,
+        1.493898,
+        2.093676
+      ],
+      "skin_SHA256": "d93c7b5557378751c2a3a7f63c99f5c62625299da6c95bc5e11e442f313744be",
+      "midrib_SHA256": "87221443d2a129bf862a9cec50f7287eda0cd016816046ee91941becddc6033f",
+      "petiole_SHA256": "7cfaa20a3d1d0e1d0d6837d2f0d4cfd13a3dcf63d28a20cab18d9e5713a965a6"
+    },
+    {
+      "frame": 1319,
+      "donor": 8,
+      "upper_count": 5,
+      "lower_count": 6,
+      "missing_upper": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        27.914274,
+        44.945627,
+        58.491597
+      ],
+      "first_row_to_ring_mm": [
+        0.594612,
+        2.4193,
+        3.066516
+      ],
+      "first_vertex_to_tube_mm": [
+        0.10194,
+        1.435722,
+        2.005828
+      ],
+      "skin_SHA256": "51c302865c5b463e16660dd20ec8190fbcbe3dc72999111c91ae61a61b45b9f0",
+      "midrib_SHA256": "a481d5213f9375bae1c5f38bda8a803de795586cfca6ffbb047739d1d5c326ff",
+      "petiole_SHA256": "d543f658bd6317ce3d4632935651669bf3c561d5a29c1e52ea168a5b55da0404"
+    },
+    {
+      "frame": 1319,
+      "donor": 9,
+      "upper_count": 5,
+      "lower_count": 6,
+      "missing_upper": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        31.859665,
+        48.963579,
+        60.335459
+      ],
+      "first_row_to_ring_mm": [
+        1.200026,
+        2.267619,
+        3.223231
+      ],
+      "first_vertex_to_tube_mm": [
+        0.197463,
+        1.601915,
+        2.121647
+      ],
+      "skin_SHA256": "f8b10d06ae1ef76c747d7abb29979c8334b83504fb0924d672d1eb96102c0b91",
+      "midrib_SHA256": "bd09744bf4b0a4b60bbf434d63f7b369e5e81edbbc74c6b57ab4ff44ea9b4662",
+      "petiole_SHA256": "ee3b4615b59e30b72bf4c1c6c99c7caea54bc33e5801aafe4d19fd39d084364f"
+    },
+    {
+      "frame": 1319,
+      "donor": 10,
+      "upper_count": 6,
+      "lower_count": 6,
+      "missing_upper": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17
+      ],
+      "missing_lower": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        26.906608,
+        47.190109,
+        58.72368
+      ],
+      "first_row_to_ring_mm": [
+        0.628237,
+        2.236187,
+        3.335345
+      ],
+      "first_vertex_to_tube_mm": [
+        0.060959,
+        1.491249,
+        2.144616
+      ],
+      "skin_SHA256": "de31681ade0975519a123615440168c3d0d70bfc60a52e0c5ef467f1ce05a1b1",
+      "midrib_SHA256": "6658dd33df62914058057a3b0308a3d28eae99b2e4f5a2a125cb199d7dc9ea77",
+      "petiole_SHA256": "bc206d2f15184d881d05b25ef407949c7380a43ea76e746ca23763f25bb5801d"
+    },
+    {
+      "frame": 1319,
+      "donor": 11,
+      "upper_count": 5,
+      "lower_count": 5,
+      "missing_upper": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.295293,
+        52.205791,
+        67.219851
+      ],
+      "first_row_to_ring_mm": [
+        1.065463,
+        2.556907,
+        3.767696
+      ],
+      "first_vertex_to_tube_mm": [
+        0.203342,
+        1.778672,
+        2.512747
+      ],
+      "skin_SHA256": "7a4c38f001c2e9c9f3d5cd87fc1fe44983e3bb5378e1d5c7eabebd4e3c6a99d9",
+      "midrib_SHA256": "2b404d43c933a56aa589ffb32751b6dc1175f9c2366db900ce3d6dddb430f498",
+      "petiole_SHA256": "2bc09862cb2f023ced1c4cae58ebda5a0a446d83c12d772fecd7f4016007fb78"
+    },
+    {
+      "frame": 1319,
+      "donor": 12,
+      "upper_count": 7,
+      "lower_count": 7,
+      "missing_upper": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        30.802509,
+        47.689894,
+        57.657
+      ],
+      "first_row_to_ring_mm": [
+        0.549069,
+        2.154011,
+        2.947363
+      ],
+      "first_vertex_to_tube_mm": [
+        0.073813,
+        1.482195,
+        2.114496
+      ],
+      "skin_SHA256": "4cb5d3c77360242d39b262309e8eb613831c879f531492ddea1fec5024788f9e",
+      "midrib_SHA256": "e8f5902389794abab061d14642ef348760a20c80aa74ddf9fa5cef504917fd43",
+      "petiole_SHA256": "803a4db5d3a49b77b9cb2fef91928d90fd5634a576060fd38c0ab5f5a57a4c52"
+    },
+    {
+      "frame": 1319,
+      "donor": 13,
+      "upper_count": 5,
+      "lower_count": 5,
+      "missing_upper": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        33.306245,
+        50.505328,
+        62.632723
+      ],
+      "first_row_to_ring_mm": [
+        1.207283,
+        2.524506,
+        3.407209
+      ],
+      "first_vertex_to_tube_mm": [
+        0.158731,
+        1.640169,
+        2.321917
+      ],
+      "skin_SHA256": "2c8fb0682b7edf15de72d5e6097c870fa9dee3053b2b861930b76c3ace2c7f44",
+      "midrib_SHA256": "27d142c96e799f781d8a4ad9996e214b0c45527b8330963204165e3a85613246",
+      "petiole_SHA256": "10f7dc9da6d6bc0c60771178e03a0748732b165bcabc29dbfc64b76374fff880"
+    },
+    {
+      "frame": 1319,
+      "donor": 14,
+      "upper_count": 8,
+      "lower_count": 8,
+      "missing_upper": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "missing_lower": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        33.872984,
+        46.851689,
+        60.232645
+      ],
+      "first_row_to_ring_mm": [
+        1.236309,
+        2.070548,
+        3.157081
+      ],
+      "first_vertex_to_tube_mm": [
+        0.128211,
+        1.521003,
+        2.014599
+      ],
+      "skin_SHA256": "690327d8fbe2f28be4b5c6dad0df679b41e41c870197936ee2dda7d70fc4c5cc",
+      "midrib_SHA256": "0d27a71915ce0581534263e05a0f36c7c13f99f30a8e24033df300120fa91fbb",
+      "petiole_SHA256": "c85dd28c7d9a878ec0a3dfabcda1bbc071822bba4f6d7e553ebb2b9865419b95"
+    },
+    {
+      "frame": 1319,
+      "donor": 15,
+      "upper_count": 8,
+      "lower_count": 8,
+      "missing_upper": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "missing_lower": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        29.092145,
+        42.723915,
+        52.954813
+      ],
+      "first_row_to_ring_mm": [
+        1.262983,
+        2.01318,
+        3.472517
+      ],
+      "first_vertex_to_tube_mm": [
+        0.101993,
+        1.293426,
+        1.757568
+      ],
+      "skin_SHA256": "77f3c9fc03d12750255a49de18e6679c9914f962763e23b8f6d50ccceb7951a4",
+      "midrib_SHA256": "917bbc1a3c6f22d10dd4b3fce767c785f1920bf477d3cfeaa034f66082be7d14",
+      "petiole_SHA256": "406ce471fcc323fbb618802a8efbe95a5f6056da13ce719764c23c0ff38c8fa2"
+    },
+    {
+      "frame": 1434,
+      "donor": 0,
+      "upper_count": 6,
+      "lower_count": 7,
+      "missing_upper": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        7,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        29.776205,
+        43.954174,
+        55.748902
+      ],
+      "first_row_to_ring_mm": [
+        0.510093,
+        2.233793,
+        2.763179
+      ],
+      "first_vertex_to_tube_mm": [
+        0.045716,
+        1.424885,
+        1.915569
+      ],
+      "skin_SHA256": "ff67ad6f763887bb004519a1d7d91c9d8888a4e89698dbed8f799e5561a6f527",
+      "midrib_SHA256": "e211676066a5dc0c9ae733617b0dec7f0912002c21d2602c9f1ab9c7db40fff0",
+      "petiole_SHA256": "7979a2d112441c211d025b950652abbb2971b3a33617b42b698918325ef1e058"
+    },
+    {
+      "frame": 1434,
+      "donor": 1,
+      "upper_count": 5,
+      "lower_count": 5,
+      "missing_upper": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        30.942085,
+        49.105947,
+        62.515218
+      ],
+      "first_row_to_ring_mm": [
+        0.914877,
+        2.312207,
+        3.490067
+      ],
+      "first_vertex_to_tube_mm": [
+        0.171575,
+        1.548096,
+        2.224972
+      ],
+      "skin_SHA256": "cd64de69c5748a70ffd330f41787a95546a75ad16a2d91a7236ebc2ac740ffad",
+      "midrib_SHA256": "1d943a7d57701b20714ecca9fe64a6fc277081a07a1cc61516f98190f4e5f21c",
+      "petiole_SHA256": "9b74a11c8f6cb07bab8cb40101faf847c0b656932f1f469f4d9a56102d48bf41"
+    },
+    {
+      "frame": 1434,
+      "donor": 2,
+      "upper_count": 9,
+      "lower_count": 9,
+      "missing_upper": [
+        5,
+        7,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "missing_lower": [
+        5,
+        7,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        30.794259,
+        41.875575,
+        52.383466
+      ],
+      "first_row_to_ring_mm": [
+        0.652005,
+        2.065902,
+        3.208539
+      ],
+      "first_vertex_to_tube_mm": [
+        0.101893,
+        1.23946,
+        1.759426
+      ],
+      "skin_SHA256": "de651701d9b8d905dc20ec85522f5ee29a749e5031648bad5c08b7139d501476",
+      "midrib_SHA256": "e668e5a34fd069428d460446e71eb3affe0e366a6b4d82b35e75417cbc33dd1e",
+      "petiole_SHA256": "b653eafd2f48319d8debf27f47ddadaed23d1f7e4c6784f47d366b1a7b4d54ff"
+    },
+    {
+      "frame": 1434,
+      "donor": 3,
+      "upper_count": 5,
+      "lower_count": 6,
+      "missing_upper": [
+        3,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        3,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        29.464029,
+        49.547796,
+        65.908874
+      ],
+      "first_row_to_ring_mm": [
+        1.357457,
+        2.181537,
+        3.566731
+      ],
+      "first_vertex_to_tube_mm": [
+        0.204759,
+        1.493859,
+        1.952679
+      ],
+      "skin_SHA256": "cbc9d209c4b62ea037e2e7bc227f92b9d862dcaf67a3eb209387961a4dcf8a40",
+      "midrib_SHA256": "f70889f04e678141429e08a39771b302d7f6e66e7e07c60f8dec6f241d8273cd",
+      "petiole_SHA256": "91fa561c14f8b968e9cad357e08c9d895eba2d7befaf72423ef542836f514937"
+    },
+    {
+      "frame": 1434,
+      "donor": 4,
+      "upper_count": 8,
+      "lower_count": 7,
+      "missing_upper": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "missing_lower": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        31.7257,
+        41.823622,
+        54.353355
+      ],
+      "first_row_to_ring_mm": [
+        0.528374,
+        1.994339,
+        3.411658
+      ],
+      "first_vertex_to_tube_mm": [
+        0.025199,
+        1.261115,
+        1.826896
+      ],
+      "skin_SHA256": "b76162d7faba3650f9e04c0ebca6f460a4759eaff54d53241400c07168b7dd49",
+      "midrib_SHA256": "744c423ae5a6a00e95e30da63f287e0d3f4cd3f5700e3fe946fdcdb7c05f9f00",
+      "petiole_SHA256": "04f7b7406c027a84509508b80358ace566489845b0aaed194ddfd3b4462780a0"
+    },
+    {
+      "frame": 1434,
+      "donor": 5,
+      "upper_count": 5,
+      "lower_count": 5,
+      "missing_upper": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.840144,
+        46.617774,
+        51.907438
+      ],
+      "first_row_to_ring_mm": [
+        1.147135,
+        2.27611,
+        3.14861
+      ],
+      "first_vertex_to_tube_mm": [
+        0.159332,
+        1.300509,
+        1.918229
+      ],
+      "skin_SHA256": "de26a141b9ceaf3c608f4ddfd193d3a9a999523131b2cffcf3cbe8e1327f2f03",
+      "midrib_SHA256": "cfddd3002e9a7bd364a1ab333b77dd5dba131c4da7d598251fb0ebc261df050f",
+      "petiole_SHA256": "69c35fc9ab8cc52bad8ee55a786ba11ffc066911a9198f6c75181140f1fd9faa"
+    },
+    {
+      "frame": 1434,
+      "donor": 6,
+      "upper_count": 6,
+      "lower_count": 6,
+      "missing_upper": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.397018,
+        46.998661,
+        53.723648
+      ],
+      "first_row_to_ring_mm": [
+        0.649186,
+        2.082476,
+        3.478763
+      ],
+      "first_vertex_to_tube_mm": [
+        0.067903,
+        1.364721,
+        2.019474
+      ],
+      "skin_SHA256": "3b5d64251caca69c05bb3f5e3ff3dd109ade067ba75e8afe1c97d1c9efebc194",
+      "midrib_SHA256": "2e23610fd6532b3048273b13b1bcce5d8a19d52a4c42c2d3e67fb7f7cc9d8978",
+      "petiole_SHA256": "3dcb71b264e4c0afc22b9a4693d4e967940c0db3fb0b8a6cd6a368d2df69228a"
+    },
+    {
+      "frame": 1434,
+      "donor": 7,
+      "upper_count": 8,
+      "lower_count": 8,
+      "missing_upper": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        17
+      ],
+      "missing_lower": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        31.169777,
+        46.213936,
+        54.408001
+      ],
+      "first_row_to_ring_mm": [
+        0.699664,
+        1.996561,
+        3.526
+      ],
+      "first_vertex_to_tube_mm": [
+        0.088769,
+        1.422297,
+        1.981307
+      ],
+      "skin_SHA256": "ef56d031c63378ebf943596131fe04a311e3b71b2c8c7cda450936a02a92d700",
+      "midrib_SHA256": "63a9163f305ee10cfcca5ce7203e50a390809b8abbd3265c31cf01516905111f",
+      "petiole_SHA256": "12bb5574fe8bff0b0c7e9fce75bd2c4db82c331e984a890ae3bb13dabde276ad"
+    },
+    {
+      "frame": 1434,
+      "donor": 8,
+      "upper_count": 6,
+      "lower_count": 7,
+      "missing_upper": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17
+      ],
+      "missing_lower": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        29.10695,
+        42.72679,
+        57.848201
+      ],
+      "first_row_to_ring_mm": [
+        0.591386,
+        2.42718,
+        3.020519
+      ],
+      "first_vertex_to_tube_mm": [
+        0.098908,
+        1.369564,
+        1.966022
+      ],
+      "skin_SHA256": "1272294544ad4e2ceed77da527ac8bcf64a22c8fe7d73be6d69c8ea9bfdd7f56",
+      "midrib_SHA256": "55ff3961672057b4610f20968bb4e8c77836df88de1b141e80e39b7ac4ac94be",
+      "petiole_SHA256": "84362505085d866515e832db5798eb5113b5f822de6613e542976dffc5b2ba97"
+    },
+    {
+      "frame": 1434,
+      "donor": 9,
+      "upper_count": 5,
+      "lower_count": 4,
+      "missing_upper": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.234677,
+        46.914461,
+        59.639626
+      ],
+      "first_row_to_ring_mm": [
+        1.186694,
+        2.205804,
+        3.201517
+      ],
+      "first_vertex_to_tube_mm": [
+        0.198952,
+        1.52973,
+        2.04761
+      ],
+      "skin_SHA256": "20319b63f49889ec2386ead68047d510dd227d43c28d1db7e597f4498708df14",
+      "midrib_SHA256": "856fb9f91005d24090af140ef63420fec73d3d88ca1e2136b498e9b1dff7e211",
+      "petiole_SHA256": "5ba58c961abd3b3dc1065cc3323f8b89f08a98c0b816ec53da3273cd5d59f26e"
+    },
+    {
+      "frame": 1434,
+      "donor": 10,
+      "upper_count": 8,
+      "lower_count": 8,
+      "missing_upper": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        17
+      ],
+      "missing_lower": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        27.640556,
+        46.017492,
+        58.253
+      ],
+      "first_row_to_ring_mm": [
+        0.62357,
+        2.213658,
+        3.343024
+      ],
+      "first_vertex_to_tube_mm": [
+        0.063884,
+        1.459498,
+        2.15226
+      ],
+      "skin_SHA256": "02fb9b3cbd247682bc15230445bae92213e2618041eaf137b098197e203da448",
+      "midrib_SHA256": "e74d4453f0d460b0ac98bca3bd20ceae37d6eef0469b3673ec86cf00540be5b0",
+      "petiole_SHA256": "53c36145138a47f11621f386a38c302da860456c1920646aef96243afa9b6aac"
+    },
+    {
+      "frame": 1434,
+      "donor": 11,
+      "upper_count": 5,
+      "lower_count": 5,
+      "missing_upper": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        31.855839,
+        51.116472,
+        66.540665
+      ],
+      "first_row_to_ring_mm": [
+        1.067739,
+        2.531438,
+        3.739658
+      ],
+      "first_vertex_to_tube_mm": [
+        0.20238,
+        1.748055,
+        2.469985
+      ],
+      "skin_SHA256": "54c3840994194871ed3facc2ea0fdbed3eed3eb6c2645684e0fc4efe1dbd804a",
+      "midrib_SHA256": "162885bbc78044d36faad08bd6b08e8319f2d93ba81c01dc92c85c6b930fa525",
+      "petiole_SHA256": "6acd5f22b2fd1564d4cbcf5709f4f7febe687e5e5c5dd38973f53a159f3be98e"
+    },
+    {
+      "frame": 1434,
+      "donor": 12,
+      "upper_count": 6,
+      "lower_count": 6,
+      "missing_upper": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        31.370473,
+        47.264007,
+        57.340214
+      ],
+      "first_row_to_ring_mm": [
+        0.549384,
+        2.145048,
+        2.940104
+      ],
+      "first_vertex_to_tube_mm": [
+        0.0751,
+        1.479277,
+        2.100976
+      ],
+      "skin_SHA256": "023a43d11334927af6583424234424732d7087e724ea146813015d0fdcbca08a",
+      "midrib_SHA256": "89713e99ba2f41e36b6fe15a87b2f29729692a16e27db18a89367c9b4bc5c9e4",
+      "petiole_SHA256": "ffbae2de9d5a505d119b8d5193536606935cfe908ad1dcf7274a524fd1c78ada"
+    },
+    {
+      "frame": 1434,
+      "donor": 13,
+      "upper_count": 5,
+      "lower_count": 5,
+      "missing_upper": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        33.306245,
+        50.505328,
+        62.632723
+      ],
+      "first_row_to_ring_mm": [
+        1.207283,
+        2.524506,
+        3.407209
+      ],
+      "first_vertex_to_tube_mm": [
+        0.158731,
+        1.640169,
+        2.321917
+      ],
+      "skin_SHA256": "2c8fb0682b7edf15de72d5e6097c870fa9dee3053b2b861930b76c3ace2c7f44",
+      "midrib_SHA256": "27d142c96e799f781d8a4ad9996e214b0c45527b8330963204165e3a85613246",
+      "petiole_SHA256": "10f7dc9da6d6bc0c60771178e03a0748732b165bcabc29dbfc64b76374fff880"
+    },
+    {
+      "frame": 1434,
+      "donor": 14,
+      "upper_count": 8,
+      "lower_count": 8,
+      "missing_upper": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "missing_lower": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        33.872984,
+        46.851689,
+        60.232645
+      ],
+      "first_row_to_ring_mm": [
+        1.236309,
+        2.070548,
+        3.157081
+      ],
+      "first_vertex_to_tube_mm": [
+        0.128211,
+        1.521003,
+        2.014599
+      ],
+      "skin_SHA256": "690327d8fbe2f28be4b5c6dad0df679b41e41c870197936ee2dda7d70fc4c5cc",
+      "midrib_SHA256": "0d27a71915ce0581534263e05a0f36c7c13f99f30a8e24033df300120fa91fbb",
+      "petiole_SHA256": "c85dd28c7d9a878ec0a3dfabcda1bbc071822bba4f6d7e553ebb2b9865419b95"
+    },
+    {
+      "frame": 1434,
+      "donor": 15,
+      "upper_count": 8,
+      "lower_count": 8,
+      "missing_upper": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "missing_lower": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        29.092145,
+        42.723915,
+        52.954813
+      ],
+      "first_row_to_ring_mm": [
+        1.262983,
+        2.01318,
+        3.472517
+      ],
+      "first_vertex_to_tube_mm": [
+        0.101993,
+        1.293426,
+        1.757568
+      ],
+      "skin_SHA256": "77f3c9fc03d12750255a49de18e6679c9914f962763e23b8f6d50ccceb7951a4",
+      "midrib_SHA256": "917bbc1a3c6f22d10dd4b3fce767c785f1920bf477d3cfeaa034f66082be7d14",
+      "petiole_SHA256": "406ce471fcc323fbb618802a8efbe95a5f6056da13ce719764c23c0ff38c8fa2"
+    },
+    {
+      "frame": 1457,
+      "donor": 0,
+      "upper_count": 6,
+      "lower_count": 6,
+      "missing_upper": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        29.94413,
+        44.508109,
+        55.254522
+      ],
+      "first_row_to_ring_mm": [
+        0.511216,
+        2.281341,
+        2.749342
+      ],
+      "first_vertex_to_tube_mm": [
+        0.043782,
+        1.433849,
+        1.956205
+      ],
+      "skin_SHA256": "2a3606ed9f340c88982704273366b55370e161dc9e9b8c3d7d83c8cebc1644c4",
+      "midrib_SHA256": "ed2b451f429522aa2aa64b3bccb310e9e1045a5feab97bea6a001c74bb917682",
+      "petiole_SHA256": "e526c794664f38ab3d640e10fb03fcf172c1cc11096ecfd12ba824a76c70e421"
+    },
+    {
+      "frame": 1457,
+      "donor": 1,
+      "upper_count": 5,
+      "lower_count": 6,
+      "missing_upper": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        30.031568,
+        50.184,
+        62.772233
+      ],
+      "first_row_to_ring_mm": [
+        0.913175,
+        2.397776,
+        3.536184
+      ],
+      "first_vertex_to_tube_mm": [
+        0.171185,
+        1.584512,
+        2.316208
+      ],
+      "skin_SHA256": "eea3b06fd15dd98006e07b160937c7a3ec81965ff11f1c3e5c8f16278a837619",
+      "midrib_SHA256": "5608d9e7a0263c7a7d7359e6b2ea766203e7d8047bbb2e9b95e6deac86fb9c6f",
+      "petiole_SHA256": "30d260eefb1651a894c9c0f41a9d08c3cadd0217ba4dc1560054020f10951c05"
+    },
+    {
+      "frame": 1457,
+      "donor": 2,
+      "upper_count": 9,
+      "lower_count": 9,
+      "missing_upper": [
+        5,
+        7,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "missing_lower": [
+        5,
+        7,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        30.880836,
+        42.094648,
+        51.936669
+      ],
+      "first_row_to_ring_mm": [
+        0.653417,
+        2.087151,
+        3.229545
+      ],
+      "first_vertex_to_tube_mm": [
+        0.105529,
+        1.299431,
+        1.797815
+      ],
+      "skin_SHA256": "b87e1400327309b1c3c9b6a791ba01ae7e6617b55556972bf36b38fd0f56679c",
+      "midrib_SHA256": "a192142f2223ae0ef4c0897d6419414a7d1c16e103ebfc4219dbcd628925b392",
+      "petiole_SHA256": "20db9928afc2803485ab478c5b6387e11108f092a7f101fb5a8cf05b869e7883"
+    },
+    {
+      "frame": 1457,
+      "donor": 3,
+      "upper_count": 6,
+      "lower_count": 6,
+      "missing_upper": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        3,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        28.761901,
+        49.613191,
+        65.556831
+      ],
+      "first_row_to_ring_mm": [
+        1.380973,
+        2.238641,
+        3.602312
+      ],
+      "first_vertex_to_tube_mm": [
+        0.206383,
+        1.578961,
+        2.043415
+      ],
+      "skin_SHA256": "5626854270aadc68bd36f08d77bbb4b9a3f751bf5967053bb6124731ded99988",
+      "midrib_SHA256": "617faf3a5f310c5347ea5bf050a9e50661d381a4b2097b87d79c7e0e0224be9b",
+      "petiole_SHA256": "fc540c7490e0b90b0a64fdd8a1043b2b1c63c75546e5b6a5230323c61974d90f"
+    },
+    {
+      "frame": 1457,
+      "donor": 4,
+      "upper_count": 8,
+      "lower_count": 8,
+      "missing_upper": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "missing_lower": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        31.168175,
+        42.083725,
+        54.564302
+      ],
+      "first_row_to_ring_mm": [
+        0.531307,
+        2.007301,
+        3.427873
+      ],
+      "first_vertex_to_tube_mm": [
+        0.024825,
+        1.281176,
+        1.841301
+      ],
+      "skin_SHA256": "95b9e7ae33510235ece0dbad1d2a8b83461edf8354e2de96e419f8ed470997a0",
+      "midrib_SHA256": "d092ccb8955ada444131022b4de833289d3486ddebfd557a813937b6bffebf7a",
+      "petiole_SHA256": "36ee26724b04ae71ed6d575eeae199928ebe5ce92b84d38b9caf9f1c07e0ac9f"
+    },
+    {
+      "frame": 1457,
+      "donor": 5,
+      "upper_count": 5,
+      "lower_count": 5,
+      "missing_upper": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.830811,
+        46.558161,
+        51.866915
+      ],
+      "first_row_to_ring_mm": [
+        1.146805,
+        2.277622,
+        3.1491
+      ],
+      "first_vertex_to_tube_mm": [
+        0.159432,
+        1.299492,
+        1.91749
+      ],
+      "skin_SHA256": "78d6485d80bcd0963add1373c485ebb660376aac505de5a09ba53efd1363df53",
+      "midrib_SHA256": "afb90bbae796ee8ad9593f2d8950a6af86c80fb328c381e2a9e31ddd09bb88bb",
+      "petiole_SHA256": "d57734b45dacc18e3f637a74c1043f96ba0767a7421d1eac973fdf747cd8dedb"
+    },
+    {
+      "frame": 1457,
+      "donor": 6,
+      "upper_count": 6,
+      "lower_count": 6,
+      "missing_upper": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.748555,
+        46.923582,
+        52.852593
+      ],
+      "first_row_to_ring_mm": [
+        0.649334,
+        2.063672,
+        3.455608
+      ],
+      "first_vertex_to_tube_mm": [
+        0.068512,
+        1.348518,
+        1.99944
+      ],
+      "skin_SHA256": "e9eda7ffa699e06b9148ddbc4a267976d34f685df033653cb36653cca98b81cf",
+      "midrib_SHA256": "dc3d432d719274a4f9e741fb8b87a29ac57193388b4ace13ccea9f25dcc811dd",
+      "petiole_SHA256": "e6d256d456cea5a4be836598903690a264697db118f3212e144838fe9683de61"
+    },
+    {
+      "frame": 1457,
+      "donor": 7,
+      "upper_count": 7,
+      "lower_count": 9,
+      "missing_upper": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        17
+      ],
+      "missing_lower": [
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        31.084376,
+        45.952484,
+        53.459193
+      ],
+      "first_row_to_ring_mm": [
+        0.70208,
+        1.96915,
+        3.535175
+      ],
+      "first_vertex_to_tube_mm": [
+        0.091828,
+        1.36576,
+        2.010822
+      ],
+      "skin_SHA256": "70b4335af7ffd11d49f258d48cb7b9705604cf2d1a70d37ef0b71373ca727add",
+      "midrib_SHA256": "41db9f57c88c5dbe7007055c74c0ffe58488b7e1aa586b60d38c449805cb6e29",
+      "petiole_SHA256": "5bfa061962785e6e8ed686014a0d679441c08d18e0a8cdf6a96d210ff8eab41d"
+    },
+    {
+      "frame": 1457,
+      "donor": 8,
+      "upper_count": 7,
+      "lower_count": 7,
+      "missing_upper": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        17
+      ],
+      "missing_lower": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        30.670561,
+        42.17707,
+        57.606564
+      ],
+      "first_row_to_ring_mm": [
+        0.588897,
+        2.404106,
+        3.029091
+      ],
+      "first_vertex_to_tube_mm": [
+        0.096533,
+        1.335599,
+        1.938034
+      ],
+      "skin_SHA256": "134bd5e775da666ae0af49a30bf02b3ea4f09e276d99aadb37f8307a1dd3bdac",
+      "midrib_SHA256": "c41a5fe7595c51c27dcd2419e9365eb85096053dbfdd1bf1babe001665f67e46",
+      "petiole_SHA256": "33bda6e6e222105ae6da2b8ff39e69c0b5d34dc433ee27154b1d8836460d3cc9"
+    },
+    {
+      "frame": 1457,
+      "donor": 9,
+      "upper_count": 5,
+      "lower_count": 5,
+      "missing_upper": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17
+      ],
+      "missing_lower": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.987041,
+        45.485835,
+        59.247047
+      ],
+      "first_row_to_ring_mm": [
+        1.169812,
+        2.185907,
+        3.155519
+      ],
+      "first_vertex_to_tube_mm": [
+        0.196572,
+        1.411619,
+        1.894337
+      ],
+      "skin_SHA256": "379bfe030dd238cadb148c1a76752ab5b1a04c543348b90d9ac5a88e8830d44b",
+      "midrib_SHA256": "65b927d92d208911978176113c5f7d031de32e7b90b10e6fc46c53c4f5b69ba0",
+      "petiole_SHA256": "796d857c8ceb090bbe457b5ed9959336ed054c87240bc0c68612592f35d5684c"
+    },
+    {
+      "frame": 1457,
+      "donor": 10,
+      "upper_count": 9,
+      "lower_count": 9,
+      "missing_upper": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        15,
+        17
+      ],
+      "missing_lower": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        15,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        30.540451,
+        44.650946,
+        57.929602
+      ],
+      "first_row_to_ring_mm": [
+        0.614995,
+        2.328273,
+        3.358602
+      ],
+      "first_vertex_to_tube_mm": [
+        0.07067,
+        1.376901,
+        2.07237
+      ],
+      "skin_SHA256": "9aad7c088fd170ed4a5bb5e5312a191c98861b9a2962cfa889222929805eb523",
+      "midrib_SHA256": "f9fcd4d257b1d64a74aa7a78880ba75874f67dc80f9d176584c8dd360934c8c0",
+      "petiole_SHA256": "35a7854c40f6fdf59d43c3f59696d93aa974f18daf8988ce440bef9af5f85a06"
+    },
+    {
+      "frame": 1457,
+      "donor": 11,
+      "upper_count": 5,
+      "lower_count": 5,
+      "missing_upper": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        31.218206,
+        47.255845,
+        64.284218
+      ],
+      "first_row_to_ring_mm": [
+        1.076461,
+        2.505011,
+        3.569102
+      ],
+      "first_vertex_to_tube_mm": [
+        0.197027,
+        1.612677,
+        2.211694
+      ],
+      "skin_SHA256": "fbb6da509cd3e65941dcc9b4fc8fe1bf82ce4d765866b83c71ede9aa6a1c7a08",
+      "midrib_SHA256": "ce8a3082361edb8631d92a2cb06bbddd714c7f274faab98341a94c6049719a1c",
+      "petiole_SHA256": "037ecc16828ca2177ca8d0a6c01a153965136227aa3d4dd22b8218851b409e09"
+    },
+    {
+      "frame": 1457,
+      "donor": 12,
+      "upper_count": 6,
+      "lower_count": 7,
+      "missing_upper": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        30.699939,
+        44.404224,
+        54.760308
+      ],
+      "first_row_to_ring_mm": [
+        0.554726,
+        2.062258,
+        3.642756
+      ],
+      "first_vertex_to_tube_mm": [
+        0.088616,
+        1.479183,
+        2.005102
+      ],
+      "skin_SHA256": "b77123e4aea822537b9b51ccbe84bbc15be63f480c11a61fc4c75aa415a7a856",
+      "midrib_SHA256": "0ff3158cd452c8aae4e1f7b61b54ddf7694287562006936a5e0a587a157585e3",
+      "petiole_SHA256": "74118abcea2a2253a03fd038d6a377e369f8fbbeda740bd14979f6024b9611af"
+    },
+    {
+      "frame": 1457,
+      "donor": 13,
+      "upper_count": 5,
+      "lower_count": 5,
+      "missing_upper": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "missing_lower": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        33.160639,
+        46.475046,
+        60.948506
+      ],
+      "first_row_to_ring_mm": [
+        1.193769,
+        2.403295,
+        3.34612
+      ],
+      "first_vertex_to_tube_mm": [
+        0.156179,
+        1.561046,
+        2.246406
+      ],
+      "skin_SHA256": "64c355f257d2e05a86022bfd21e581e36c4ed436650ed8ea599c267062acd8ca",
+      "midrib_SHA256": "0fb5460a13755d0c352a0fff5b2e489e92b910e553dcaf3f112c152e46429af7",
+      "petiole_SHA256": "8c78cf5c0925e80534446e48a8d18973b4fec22cdb8aa955f77e529913e76bb5"
+    },
+    {
+      "frame": 1457,
+      "donor": 14,
+      "upper_count": 7,
+      "lower_count": 8,
+      "missing_upper": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "missing_lower": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.547545,
+        45.329702,
+        55.419991
+      ],
+      "first_row_to_ring_mm": [
+        1.211477,
+        1.910131,
+        3.072687
+      ],
+      "first_vertex_to_tube_mm": [
+        0.131839,
+        1.401505,
+        1.864276
+      ],
+      "skin_SHA256": "846976f1563257013053310c23a02ff48fb952ae6ada51e647a7c1f9de666ad0",
+      "midrib_SHA256": "d837ad66b946dd7377bc7a1f9e75d253b20f11bfaf5615039c060134dd4e5d0f",
+      "petiole_SHA256": "a6db62c9ac19035610abf75acba43bbb958eef2ed9b7f15d0496f8c2e659e036"
+    },
+    {
+      "frame": 1457,
+      "donor": 15,
+      "upper_count": 8,
+      "lower_count": 8,
+      "missing_upper": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "missing_lower": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        31.223647,
+        39.92574,
+        50.853642
+      ],
+      "first_row_to_ring_mm": [
+        1.271132,
+        2.044308,
+        3.339304
+      ],
+      "first_vertex_to_tube_mm": [
+        0.106064,
+        1.200786,
+        1.724966
+      ],
+      "skin_SHA256": "91e0b8198b13bb551bf88f09195d866f5f55b4badd6aefef09eb50f497fc98cf",
+      "midrib_SHA256": "7bfc6934dd3080d4c85c5848ed1b9c520e647fe4aad89aaf11c6ea9872a2447a",
+      "petiole_SHA256": "aebfa96754f89cd06766e1ebf90fc6becfe2d0de67263cdfc5a7cd1f34ed3462"
+    },
+    {
+      "frame": 9721,
+      "donor": 0,
+      "upper_count": 6,
+      "lower_count": 6,
+      "missing_upper": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        29.657649,
+        46.005182,
+        56.01916
+      ],
+      "first_row_to_ring_mm": [
+        0.517387,
+        2.299583,
+        2.728716
+      ],
+      "first_vertex_to_tube_mm": [
+        0.039261,
+        1.424643,
+        2.071796
+      ],
+      "skin_SHA256": "6e3b0a77ac5dee792232fbe52b6b11554db28c02213eb19f05d9c5f14abe9c39",
+      "midrib_SHA256": "c924389db2b1c33d33c143ff67e725ae625e8e4068fc8fe352f3953c1822f211",
+      "petiole_SHA256": "0b399148dbdd436cebaa3a89e6f87629ee54f3009b3efdb73cb2834d760a104f"
+    },
+    {
+      "frame": 9721,
+      "donor": 1,
+      "upper_count": 5,
+      "lower_count": 5,
+      "missing_upper": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        28.591969,
+        52.482252,
+        64.159741
+      ],
+      "first_row_to_ring_mm": [
+        0.908604,
+        2.45401,
+        3.615542
+      ],
+      "first_vertex_to_tube_mm": [
+        0.168739,
+        1.741334,
+        2.501452
+      ],
+      "skin_SHA256": "d7bc45d3df6318e58de82b78dce833034848e875ff035d6eca2c8bc4ae90eec1",
+      "midrib_SHA256": "71401e6b369199e04bb460c679a772cb5f1169632def31a981bf14532e792ab2",
+      "petiole_SHA256": "904c6b6b430615c2c9875b3a75a3415b6fc3578a82803a57c5c1e2536867b9d9"
+    },
+    {
+      "frame": 9721,
+      "donor": 2,
+      "upper_count": 6,
+      "lower_count": 6,
+      "missing_upper": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        28.813331,
+        43.087877,
+        52.690719
+      ],
+      "first_row_to_ring_mm": [
+        0.655264,
+        2.169174,
+        3.280224
+      ],
+      "first_vertex_to_tube_mm": [
+        0.111907,
+        1.31536,
+        1.917316
+      ],
+      "skin_SHA256": "75fa58cc70de6d6b332d3df7675dcb4bf964caef1c3703b31538bb3e80508162",
+      "midrib_SHA256": "32a94c65d9e208fa9887f4e7d71ed667fac62dfd7c6e845b57d24a1c18a88de8",
+      "petiole_SHA256": "b0fc4f159ae847c03ef60d422fcf7418efb4b19193714b4d21f43673f96b52ed"
+    },
+    {
+      "frame": 9721,
+      "donor": 3,
+      "upper_count": 6,
+      "lower_count": 6,
+      "missing_upper": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        28.043552,
+        50.891852,
+        66.36775
+      ],
+      "first_row_to_ring_mm": [
+        1.465152,
+        2.472094,
+        3.705115
+      ],
+      "first_vertex_to_tube_mm": [
+        0.212768,
+        1.684027,
+        2.247861
+      ],
+      "skin_SHA256": "d38e837f0f1f26e173b2ccca34456a7028f781d519debaf74de6fad59b7fedf6",
+      "midrib_SHA256": "99d79ad465ad87797bf7093cbf134078cca5ace61b4673bda0c3ba80a81dc770",
+      "petiole_SHA256": "5800847ad97642ebc78c95e70216de33e0413fd3758c3bb14b05e77c44f554c2"
+    },
+    {
+      "frame": 9721,
+      "donor": 4,
+      "upper_count": 7,
+      "lower_count": 7,
+      "missing_upper": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        27.849034,
+        44.209564,
+        56.313167
+      ],
+      "first_row_to_ring_mm": [
+        0.551332,
+        2.182946,
+        3.529563
+      ],
+      "first_vertex_to_tube_mm": [
+        0.024072,
+        1.368513,
+        1.869648
+      ],
+      "skin_SHA256": "abf900257eb2a84084422b306bd48ee60b2d0d6f41a8468af69b9f606e74e0aa",
+      "midrib_SHA256": "75dded7455297493ba7823eb85a277f00789f5e6f51c1672e773cbf5c3391ab1",
+      "petiole_SHA256": "a3ca96bb0dd5dc5606ddcc089466037f32e534cefc640bf57d25db9400cc1c9a"
+    },
+    {
+      "frame": 9721,
+      "donor": 5,
+      "upper_count": 7,
+      "lower_count": 7,
+      "missing_upper": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "missing_lower": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        29.626202,
+        47.915659,
+        56.371717
+      ],
+      "first_row_to_ring_mm": [
+        1.171128,
+        2.276813,
+        3.099377
+      ],
+      "first_vertex_to_tube_mm": [
+        0.148594,
+        1.350847,
+        1.972166
+      ],
+      "skin_SHA256": "b16ede282b86662393d2da0a32eadf7b186b7919b6616311dbf3468daf1bc1fa",
+      "midrib_SHA256": "8439da1bae6096b174383e764baf349fc4aa691ad80e6a68f382b636b22a4ccd",
+      "petiole_SHA256": "aacd8695f30381501d43ac6497e84260c37d28859749491952db5b91f436c4d5"
+    },
+    {
+      "frame": 9721,
+      "donor": 6,
+      "upper_count": 10,
+      "lower_count": 10,
+      "missing_upper": [
+        6,
+        8,
+        9,
+        10,
+        12,
+        14,
+        15,
+        16
+      ],
+      "missing_lower": [
+        6,
+        8,
+        9,
+        10,
+        12,
+        14,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        29.924839,
+        48.132414,
+        59.578247
+      ],
+      "first_row_to_ring_mm": [
+        0.647998,
+        2.128946,
+        3.55034
+      ],
+      "first_vertex_to_tube_mm": [
+        0.064095,
+        1.393442,
+        2.068718
+      ],
+      "skin_SHA256": "0593993cc61c8e512eb544517454cedb0a2764f800484e2ad00c05247da60502",
+      "midrib_SHA256": "f15b9f2872d3e7c44f4309f81a51fc6c1b8fe85e66b9000f3c1e9da69d398d75",
+      "petiole_SHA256": "ca0c3f891aa4bb4bcf94c97b4cb937f2421cadb239e39114f9f51670000a61de"
+    },
+    {
+      "frame": 9721,
+      "donor": 7,
+      "upper_count": 8,
+      "lower_count": 8,
+      "missing_upper": [
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17
+      ],
+      "missing_lower": [
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        31.59359,
+        47.923365,
+        58.163593
+      ],
+      "first_row_to_ring_mm": [
+        0.695181,
+        2.071584,
+        3.664503
+      ],
+      "first_vertex_to_tube_mm": [
+        0.082376,
+        1.493898,
+        2.093676
+      ],
+      "skin_SHA256": "d93c7b5557378751c2a3a7f63c99f5c62625299da6c95bc5e11e442f313744be",
+      "midrib_SHA256": "87221443d2a129bf862a9cec50f7287eda0cd016816046ee91941becddc6033f",
+      "petiole_SHA256": "7cfaa20a3d1d0e1d0d6837d2f0d4cfd13a3dcf63d28a20cab18d9e5713a965a6"
+    },
+    {
+      "frame": 9721,
+      "donor": 8,
+      "upper_count": 5,
+      "lower_count": 6,
+      "missing_upper": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        27.914274,
+        44.945627,
+        58.491597
+      ],
+      "first_row_to_ring_mm": [
+        0.594612,
+        2.4193,
+        3.066516
+      ],
+      "first_vertex_to_tube_mm": [
+        0.10194,
+        1.435722,
+        2.005828
+      ],
+      "skin_SHA256": "51c302865c5b463e16660dd20ec8190fbcbe3dc72999111c91ae61a61b45b9f0",
+      "midrib_SHA256": "a481d5213f9375bae1c5f38bda8a803de795586cfca6ffbb047739d1d5c326ff",
+      "petiole_SHA256": "d543f658bd6317ce3d4632935651669bf3c561d5a29c1e52ea168a5b55da0404"
+    },
+    {
+      "frame": 9721,
+      "donor": 9,
+      "upper_count": 5,
+      "lower_count": 6,
+      "missing_upper": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        31.859665,
+        48.963579,
+        60.335459
+      ],
+      "first_row_to_ring_mm": [
+        1.200026,
+        2.267619,
+        3.223231
+      ],
+      "first_vertex_to_tube_mm": [
+        0.197463,
+        1.601915,
+        2.121647
+      ],
+      "skin_SHA256": "f8b10d06ae1ef76c747d7abb29979c8334b83504fb0924d672d1eb96102c0b91",
+      "midrib_SHA256": "bd09744bf4b0a4b60bbf434d63f7b369e5e81edbbc74c6b57ab4ff44ea9b4662",
+      "petiole_SHA256": "ee3b4615b59e30b72bf4c1c6c99c7caea54bc33e5801aafe4d19fd39d084364f"
+    },
+    {
+      "frame": 9721,
+      "donor": 10,
+      "upper_count": 6,
+      "lower_count": 6,
+      "missing_upper": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17
+      ],
+      "missing_lower": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        26.906608,
+        47.190109,
+        58.72368
+      ],
+      "first_row_to_ring_mm": [
+        0.628237,
+        2.236187,
+        3.335345
+      ],
+      "first_vertex_to_tube_mm": [
+        0.060959,
+        1.491249,
+        2.144616
+      ],
+      "skin_SHA256": "de31681ade0975519a123615440168c3d0d70bfc60a52e0c5ef467f1ce05a1b1",
+      "midrib_SHA256": "6658dd33df62914058057a3b0308a3d28eae99b2e4f5a2a125cb199d7dc9ea77",
+      "petiole_SHA256": "bc206d2f15184d881d05b25ef407949c7380a43ea76e746ca23763f25bb5801d"
+    },
+    {
+      "frame": 9721,
+      "donor": 11,
+      "upper_count": 5,
+      "lower_count": 5,
+      "missing_upper": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.295293,
+        52.205791,
+        67.219851
+      ],
+      "first_row_to_ring_mm": [
+        1.065463,
+        2.556907,
+        3.767696
+      ],
+      "first_vertex_to_tube_mm": [
+        0.203342,
+        1.778672,
+        2.512747
+      ],
+      "skin_SHA256": "7a4c38f001c2e9c9f3d5cd87fc1fe44983e3bb5378e1d5c7eabebd4e3c6a99d9",
+      "midrib_SHA256": "2b404d43c933a56aa589ffb32751b6dc1175f9c2366db900ce3d6dddb430f498",
+      "petiole_SHA256": "2bc09862cb2f023ced1c4cae58ebda5a0a446d83c12d772fecd7f4016007fb78"
+    },
+    {
+      "frame": 9721,
+      "donor": 12,
+      "upper_count": 7,
+      "lower_count": 7,
+      "missing_upper": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        30.802509,
+        47.689894,
+        57.657
+      ],
+      "first_row_to_ring_mm": [
+        0.549069,
+        2.154011,
+        2.947363
+      ],
+      "first_vertex_to_tube_mm": [
+        0.073813,
+        1.482195,
+        2.114496
+      ],
+      "skin_SHA256": "4cb5d3c77360242d39b262309e8eb613831c879f531492ddea1fec5024788f9e",
+      "midrib_SHA256": "e8f5902389794abab061d14642ef348760a20c80aa74ddf9fa5cef504917fd43",
+      "petiole_SHA256": "803a4db5d3a49b77b9cb2fef91928d90fd5634a576060fd38c0ab5f5a57a4c52"
+    },
+    {
+      "frame": 9721,
+      "donor": 13,
+      "upper_count": 5,
+      "lower_count": 5,
+      "missing_upper": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        33.306245,
+        50.505328,
+        62.632723
+      ],
+      "first_row_to_ring_mm": [
+        1.207283,
+        2.524506,
+        3.407209
+      ],
+      "first_vertex_to_tube_mm": [
+        0.158731,
+        1.640169,
+        2.321917
+      ],
+      "skin_SHA256": "2c8fb0682b7edf15de72d5e6097c870fa9dee3053b2b861930b76c3ace2c7f44",
+      "midrib_SHA256": "27d142c96e799f781d8a4ad9996e214b0c45527b8330963204165e3a85613246",
+      "petiole_SHA256": "10f7dc9da6d6bc0c60771178e03a0748732b165bcabc29dbfc64b76374fff880"
+    },
+    {
+      "frame": 9721,
+      "donor": 14,
+      "upper_count": 8,
+      "lower_count": 8,
+      "missing_upper": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "missing_lower": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        33.872984,
+        46.851689,
+        60.232645
+      ],
+      "first_row_to_ring_mm": [
+        1.236309,
+        2.070548,
+        3.157081
+      ],
+      "first_vertex_to_tube_mm": [
+        0.128211,
+        1.521003,
+        2.014599
+      ],
+      "skin_SHA256": "690327d8fbe2f28be4b5c6dad0df679b41e41c870197936ee2dda7d70fc4c5cc",
+      "midrib_SHA256": "0d27a71915ce0581534263e05a0f36c7c13f99f30a8e24033df300120fa91fbb",
+      "petiole_SHA256": "c85dd28c7d9a878ec0a3dfabcda1bbc071822bba4f6d7e553ebb2b9865419b95"
+    },
+    {
+      "frame": 9721,
+      "donor": 15,
+      "upper_count": 8,
+      "lower_count": 8,
+      "missing_upper": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "missing_lower": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        29.092145,
+        42.723915,
+        52.954813
+      ],
+      "first_row_to_ring_mm": [
+        1.262983,
+        2.01318,
+        3.472517
+      ],
+      "first_vertex_to_tube_mm": [
+        0.101993,
+        1.293426,
+        1.757568
+      ],
+      "skin_SHA256": "77f3c9fc03d12750255a49de18e6679c9914f962763e23b8f6d50ccceb7951a4",
+      "midrib_SHA256": "917bbc1a3c6f22d10dd4b3fce767c785f1920bf477d3cfeaa034f66082be7d14",
+      "petiole_SHA256": "406ce471fcc323fbb618802a8efbe95a5f6056da13ce719764c23c0ff38c8fa2"
+    },
+    {
+      "frame": 9830,
+      "donor": 0,
+      "upper_count": 6,
+      "lower_count": 7,
+      "missing_upper": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        7,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        29.781915,
+        43.975404,
+        55.721489
+      ],
+      "first_row_to_ring_mm": [
+        0.510104,
+        2.236696,
+        2.762877
+      ],
+      "first_vertex_to_tube_mm": [
+        0.045627,
+        1.425415,
+        1.917481
+      ],
+      "skin_SHA256": "f2c1ec891df4b68be11bcad5d2abac41f14c54964e05a934710497a036c50bd4",
+      "midrib_SHA256": "cad46b1bbcf8ebac66f5fa9ca167d5fd1b7f8a22818e93009ee40f943e64d86d",
+      "petiole_SHA256": "d6222d97e304616a5da8a68a388dad2bf330e1b5966ecb69303a3fd942105d39"
+    },
+    {
+      "frame": 9830,
+      "donor": 1,
+      "upper_count": 5,
+      "lower_count": 5,
+      "missing_upper": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        30.898619,
+        49.150414,
+        62.52347
+      ],
+      "first_row_to_ring_mm": [
+        0.914801,
+        2.315983,
+        3.492358
+      ],
+      "first_vertex_to_tube_mm": [
+        0.171563,
+        1.549815,
+        2.229284
+      ],
+      "skin_SHA256": "9e498eb3f4decbde6566e9d8391409c4534e8bb23723ab7c403275444b5f58d9",
+      "midrib_SHA256": "08c5b6cb3052068fb75ce50b69d638f45c387bfe8e6731157f530143ab581224",
+      "petiole_SHA256": "6fe88532432b34dc01ab6e5d91875fa0d80fd6ceed3a36dffe5e03f85e0aaa17"
+    },
+    {
+      "frame": 9830,
+      "donor": 2,
+      "upper_count": 9,
+      "lower_count": 9,
+      "missing_upper": [
+        5,
+        7,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "missing_lower": [
+        5,
+        7,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        30.803115,
+        41.883125,
+        52.361351
+      ],
+      "first_row_to_ring_mm": [
+        0.652076,
+        2.066386,
+        3.209632
+      ],
+      "first_vertex_to_tube_mm": [
+        0.102063,
+        1.243768,
+        1.759931
+      ],
+      "skin_SHA256": "3b2fb004e6d870d3a53e4f3405aa4e9b6aac8609bd41c8293016a78adfec295a",
+      "midrib_SHA256": "ab553ebeb4fe00b1119817c59dac26a49fabd9439e08bf2624f5df52e0679afc",
+      "petiole_SHA256": "4e980fbd57ddb22c9515d221a7a7946ffa110497f20ccfe2773317ad664fe1bc"
+    },
+    {
+      "frame": 9830,
+      "donor": 3,
+      "upper_count": 6,
+      "lower_count": 6,
+      "missing_upper": [
+        3,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "missing_lower": [
+        3,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        29.570583,
+        49.550542,
+        65.975099
+      ],
+      "first_row_to_ring_mm": [
+        1.354351,
+        2.173488,
+        3.561545
+      ],
+      "first_vertex_to_tube_mm": [
+        0.204562,
+        1.482712,
+        1.939921
+      ],
+      "skin_SHA256": "ca00356155af503efacb99a63c7c4e7dd394235c67c28e1586dee8e22dbc619f",
+      "midrib_SHA256": "56814c4214f45bf0729169c86398bb741f39611bbc5e9a4c54169e538b55d165",
+      "petiole_SHA256": "22f1752494c44eff65c1502bf5b5227303f43963317e0cf75f297fdc9a3d63cb"
+    },
+    {
+      "frame": 9830,
+      "donor": 4,
+      "upper_count": 8,
+      "lower_count": 7,
+      "missing_upper": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "missing_lower": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        31.712705,
+        41.725843,
+        54.271648
+      ],
+      "first_row_to_ring_mm": [
+        0.527225,
+        1.993019,
+        3.405182
+      ],
+      "first_vertex_to_tube_mm": [
+        0.025365,
+        1.251608,
+        1.820923
+      ],
+      "skin_SHA256": "b28a83699e32f0ae006d414b32e632ffe02e86c9d03537b33e9fb6cccbff48b3",
+      "midrib_SHA256": "e2964ba948bd8f11d05f2bd79f65a7fd67229abc1469a909b97d04458e12b944",
+      "petiole_SHA256": "455836d929ae66280788be48360c76002f020338a46be1c553a7c383a62ca824"
+    },
+    {
+      "frame": 9830,
+      "donor": 5,
+      "upper_count": 5,
+      "lower_count": 5,
+      "missing_upper": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.791584,
+        46.307974,
+        51.698896
+      ],
+      "first_row_to_ring_mm": [
+        1.145408,
+        2.284197,
+        3.151207
+      ],
+      "first_vertex_to_tube_mm": [
+        0.159846,
+        1.29517,
+        1.914295
+      ],
+      "skin_SHA256": "49e80251b7afff48da2a91017801be5078c637411252c01403ded0b527980be8",
+      "midrib_SHA256": "cb314a76612b80d6e165b2c082faff8b59ea81fc0f7676fb00a026d7cbbee269",
+      "petiole_SHA256": "f518e66f1da225956dcb70713a9bd376a0bab3f00329d5134bd729b60e9c8921"
+    },
+    {
+      "frame": 9830,
+      "donor": 6,
+      "upper_count": 6,
+      "lower_count": 6,
+      "missing_upper": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.561262,
+        46.968407,
+        53.374246
+      ],
+      "first_row_to_ring_mm": [
+        0.649238,
+        2.076272,
+        3.471357
+      ],
+      "first_vertex_to_tube_mm": [
+        0.068113,
+        1.359574,
+        2.013235
+      ],
+      "skin_SHA256": "9407a7a16d1b9c91b220a210725832b037559bd10f94080240f43aa06c7053d9",
+      "midrib_SHA256": "96ed956ad235780d37dd2e516ac54972cfafa7f09a29bef0834c8ae1451f8a12",
+      "petiole_SHA256": "a3022d0f61fbcd4170d9cf26c984c0cdd345daaee2a09e7b99fffb50f4b26f63"
+    },
+    {
+      "frame": 9830,
+      "donor": 7,
+      "upper_count": 8,
+      "lower_count": 8,
+      "missing_upper": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        17
+      ],
+      "missing_lower": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        31.150512,
+        46.102123,
+        54.241092
+      ],
+      "first_row_to_ring_mm": [
+        0.700073,
+        1.991581,
+        3.522202
+      ],
+      "first_vertex_to_tube_mm": [
+        0.089287,
+        1.412707,
+        1.981018
+      ],
+      "skin_SHA256": "4a05a31a534fd9943942a07adaa0e17f28894ccc637e0ab73d9ceef45275412e",
+      "midrib_SHA256": "b41ccb0d4e24acc337c06aa42a5ae430f57fc9474216c21fb07cb7b2e837c0bb",
+      "petiole_SHA256": "733f3b59ad32a266ce8cbee086c89d9e7b969b42e9c3a817166cc38c96ba239a"
+    },
+    {
+      "frame": 9830,
+      "donor": 8,
+      "upper_count": 7,
+      "lower_count": 7,
+      "missing_upper": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        17
+      ],
+      "missing_lower": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        29.261292,
+        42.656009,
+        57.807985
+      ],
+      "first_row_to_ring_mm": [
+        0.591095,
+        2.426743,
+        3.029002
+      ],
+      "first_vertex_to_tube_mm": [
+        0.098632,
+        1.364024,
+        1.964287
+      ],
+      "skin_SHA256": "1fb152542afd35720abe104770e9a4c26081aef06e1793467e9e9a7c0433a614",
+      "midrib_SHA256": "5c1833fe9fdaeabb7c5c2723ae4fb4dcd7c82c92517a6658e576b1e7cbb77f54",
+      "petiole_SHA256": "e5a23eb8570940c3fcb409a79d7d40a4758f415a331a6a1538b9b9bb111c6faa"
+    },
+    {
+      "frame": 9830,
+      "donor": 9,
+      "upper_count": 5,
+      "lower_count": 4,
+      "missing_upper": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        32.288501,
+        46.709407,
+        59.58244
+      ],
+      "first_row_to_ring_mm": [
+        1.185348,
+        2.216785,
+        3.2006
+      ],
+      "first_vertex_to_tube_mm": [
+        0.198839,
+        1.524929,
+        2.037127
+      ],
+      "skin_SHA256": "5ac6c8ff4ffe06a1ae8f0a87260f975be4f20789a05e69f29d8d6fd49a8ae95e",
+      "midrib_SHA256": "81ad7fc061fbfe20d1244664c62057f6b0c50fc21b24a191ae4073ee6b1a01b1",
+      "petiole_SHA256": "4c3c626078495066d68c2a5317dde5c6df85adfa373f125883cddec8353564f2"
+    },
+    {
+      "frame": 9830,
+      "donor": 10,
+      "upper_count": 8,
+      "lower_count": 8,
+      "missing_upper": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        17
+      ],
+      "missing_lower": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        27.788484,
+        45.799619,
+        58.198374
+      ],
+      "first_row_to_ring_mm": [
+        0.622894,
+        2.22683,
+        3.344227
+      ],
+      "first_vertex_to_tube_mm": [
+        0.064342,
+        1.455207,
+        2.146865
+      ],
+      "skin_SHA256": "6a7e9879110ee227e55af5c9f6c8d18342b8cafbe090c2c17b4f499da526b968",
+      "midrib_SHA256": "51804579ad5e4eac6c0ba02d312ceded6ad2a054aeb62aa227438828eaf36ed5",
+      "petiole_SHA256": "2666b6e32f84805c200850fc6f69815c79cc563921b86c6a68f9ab5eb7e007a8"
+    },
+    {
+      "frame": 9830,
+      "donor": 11,
+      "upper_count": 5,
+      "lower_count": 5,
+      "missing_upper": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        31.767672,
+        50.86633,
+        66.388054
+      ],
+      "first_row_to_ring_mm": [
+        1.068269,
+        2.523935,
+        3.734284
+      ],
+      "first_vertex_to_tube_mm": [
+        0.202134,
+        1.740815,
+        2.45882
+      ],
+      "skin_SHA256": "e84f81a8cae80b9483c046f146a1124d12697d1f8d7324f77a2e766b98384a7b",
+      "midrib_SHA256": "78c160fe7268b1a7b73f133d3bb86c9b31ef035f8b6c650b57b3c2c08a538242",
+      "petiole_SHA256": "0ef192e500b78d357f675f63ba78ea80640927ef9c448a9dec717188d82e94cc"
+    },
+    {
+      "frame": 9830,
+      "donor": 12,
+      "upper_count": 6,
+      "lower_count": 6,
+      "missing_upper": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        31.60445,
+        47.052407,
+        57.186233
+      ],
+      "first_row_to_ring_mm": [
+        0.549556,
+        2.140589,
+        2.935523
+      ],
+      "first_vertex_to_tube_mm": [
+        0.075747,
+        1.4815,
+        2.093657
+      ],
+      "skin_SHA256": "8f55678d83a1d8fb39136f77ded9567e77758316e88437e40896f2a261ae28b5",
+      "midrib_SHA256": "330c6e90f119717002f66c840e9e1b9065269bfbe31a67c69ab1eafbf459ecfc",
+      "petiole_SHA256": "e2f86fe2d7bef1a99f63ad1efb73af2fbbe7dbf835c0ca35e40a722676af9bdd"
+    },
+    {
+      "frame": 9830,
+      "donor": 13,
+      "upper_count": 5,
+      "lower_count": 5,
+      "missing_upper": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "missing_lower": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        33.291062,
+        50.297852,
+        62.436083
+      ],
+      "first_row_to_ring_mm": [
+        1.207066,
+        2.529741,
+        3.404808
+      ],
+      "first_vertex_to_tube_mm": [
+        0.158672,
+        1.63999,
+        2.317283
+      ],
+      "skin_SHA256": "77698fe2bdfec7b1370280063fd2324ef51dbfa730c8d50659c4fefb337a89c7",
+      "midrib_SHA256": "efab65a0ab36096a5b9e2e668518b92f1f9d52a8836e7c1fd532b357767c3f6a",
+      "petiole_SHA256": "6e35830d2c1a40345ed498cb6ea10147638be094a270a22f9db75ed592638e8c"
+    },
+    {
+      "frame": 9830,
+      "donor": 14,
+      "upper_count": 8,
+      "lower_count": 8,
+      "missing_upper": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "missing_lower": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        33.872984,
+        46.851689,
+        60.232645
+      ],
+      "first_row_to_ring_mm": [
+        1.236309,
+        2.070548,
+        3.157081
+      ],
+      "first_vertex_to_tube_mm": [
+        0.128211,
+        1.521003,
+        2.014599
+      ],
+      "skin_SHA256": "690327d8fbe2f28be4b5c6dad0df679b41e41c870197936ee2dda7d70fc4c5cc",
+      "midrib_SHA256": "0d27a71915ce0581534263e05a0f36c7c13f99f30a8e24033df300120fa91fbb",
+      "petiole_SHA256": "c85dd28c7d9a878ec0a3dfabcda1bbc071822bba4f6d7e553ebb2b9865419b95"
+    },
+    {
+      "frame": 9830,
+      "donor": 15,
+      "upper_count": 8,
+      "lower_count": 8,
+      "missing_upper": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "missing_lower": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "petiole_midrib": true,
+      "midrib_skin": true,
+      "lateral_reach_p0_50_100_mm": [
+        29.092145,
+        42.723915,
+        52.954813
+      ],
+      "first_row_to_ring_mm": [
+        1.262983,
+        2.01318,
+        3.472517
+      ],
+      "first_vertex_to_tube_mm": [
+        0.101993,
+        1.293426,
+        1.757568
+      ],
+      "skin_SHA256": "77f3c9fc03d12750255a49de18e6679c9914f962763e23b8f6d50ccceb7951a4",
+      "midrib_SHA256": "917bbc1a3c6f22d10dd4b3fce767c785f1920bf477d3cfeaa034f66082be7d14",
+      "petiole_SHA256": "406ce471fcc323fbb618802a8efbe95a5f6056da13ce719764c23c0ff38c8fa2"
+    }
+  ]
+}

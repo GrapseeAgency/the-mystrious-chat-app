@@ -1,0 +1,372 @@
+{
+  "fit": {
+    "sites": 2115,
+    "before": 4046,
+    "after": 2659,
+    "clear": 1387,
+    "added": 0,
+    "old_terminal_pairs": 812,
+    "new_terminal_pairs": 530
+  },
+  "additional": {
+    "sites": 2308,
+    "before": 3899,
+    "after": 2829,
+    "clear": 1195,
+    "added": 125,
+    "old_terminal_pairs": 764,
+    "new_terminal_pairs": 557
+  },
+  "input": "5a0fa9bf6ef389ee4bd4d2323db2114c53cbaf6e935ce3870b04fba9f6e8e312",
+  "output": "1fd5ed381a6de44e85daee92501c40a713a2417e9f9219351f25b70c9572cc49",
+  "scope": "Scene 01, attached lamina triangles against attached lamina triangles. Subjects are the selected donor-11 stations and the turned neighbours, versus all live members of the two adult carriers at each date. A pair is counted once per date. AABB broad phase, segment-triangle intersections in double precision. Excludes detached blades, exact coplanar coincidence, margins between surfaces, stalks, branches, hair and other organs. Seven fitting dates and seven additional dates flagged separately. This is not a per-frame physics simulation.",
+  "first_label": "Leaf • living calendar, zero-based station",
+  "second_label": "Field / Soft terminal leaves, offset by 23643",
+  "subject_count": 338,
+  "study_station": 10577,
+  "stations_in_pitch": 249,
+  "observations": [
+    {
+      "frame": 9685,
+      "fitted": false,
+      "sites": 338,
+      "before": 415,
+      "after": 306,
+      "clear": 125,
+      "added": 16,
+      "station_before": [
+        [
+          10577,
+          10582
+        ]
+      ],
+      "station_after": [],
+      "old_pairs_checked": 3344,
+      "new_pairs_checked": 3318,
+      "old_terminal_pairs": 70,
+      "new_terminal_pairs": 54,
+      "changed_carrier_rotations": 249,
+      "active_station": true,
+      "readback_matrices": 0
+    },
+    {
+      "frame": 9693,
+      "fitted": true,
+      "sites": 338,
+      "before": 663,
+      "after": 432,
+      "clear": 231,
+      "added": 0,
+      "station_before": [
+        [
+          10577,
+          10582
+        ]
+      ],
+      "station_after": [],
+      "old_pairs_checked": 4545,
+      "new_pairs_checked": 4481,
+      "old_terminal_pairs": 136,
+      "new_terminal_pairs": 84,
+      "changed_carrier_rotations": 249,
+      "active_station": true,
+      "readback_matrices": 0
+    },
+    {
+      "frame": 9711,
+      "fitted": false,
+      "sites": 338,
+      "before": 723,
+      "after": 511,
+      "clear": 238,
+      "added": 26,
+      "station_before": [
+        [
+          10577,
+          10582
+        ]
+      ],
+      "station_after": [],
+      "old_pairs_checked": 4825,
+      "new_pairs_checked": 4756,
+      "old_terminal_pairs": 145,
+      "new_terminal_pairs": 93,
+      "changed_carrier_rotations": 249,
+      "active_station": true,
+      "readback_matrices": 0
+    },
+    {
+      "frame": 9721,
+      "fitted": true,
+      "sites": 338,
+      "before": 736,
+      "after": 478,
+      "clear": 258,
+      "added": 0,
+      "station_before": [
+        [
+          10577,
+          10582
+        ],
+        [
+          10577,
+          10584
+        ]
+      ],
+      "station_after": [],
+      "old_pairs_checked": 4803,
+      "new_pairs_checked": 4729,
+      "old_terminal_pairs": 142,
+      "new_terminal_pairs": 93,
+      "changed_carrier_rotations": 249,
+      "active_station": true,
+      "readback_matrices": 67
+    },
+    {
+      "frame": 9738,
+      "fitted": true,
+      "sites": 338,
+      "before": 697,
+      "after": 448,
+      "clear": 249,
+      "added": 0,
+      "station_before": [
+        [
+          10577,
+          10582
+        ],
+        [
+          10577,
+          10584
+        ]
+      ],
+      "station_after": [],
+      "old_pairs_checked": 4759,
+      "new_pairs_checked": 4699,
+      "old_terminal_pairs": 150,
+      "new_terminal_pairs": 97,
+      "changed_carrier_rotations": 249,
+      "active_station": true,
+      "readback_matrices": 0
+    },
+    {
+      "frame": 9754,
+      "fitted": false,
+      "sites": 338,
+      "before": 706,
+      "after": 507,
+      "clear": 216,
+      "added": 17,
+      "station_before": [
+        [
+          10577,
+          10582
+        ],
+        [
+          10577,
+          10584
+        ]
+      ],
+      "station_after": [],
+      "old_pairs_checked": 4789,
+      "new_pairs_checked": 4700,
+      "old_terminal_pairs": 144,
+      "new_terminal_pairs": 100,
+      "changed_carrier_rotations": 249,
+      "active_station": true,
+      "readback_matrices": 0
+    },
+    {
+      "frame": 9795,
+      "fitted": true,
+      "sites": 338,
+      "before": 721,
+      "after": 466,
+      "clear": 255,
+      "added": 0,
+      "station_before": [
+        [
+          10577,
+          10582
+        ]
+      ],
+      "station_after": [],
+      "old_pairs_checked": 4827,
+      "new_pairs_checked": 4746,
+      "old_terminal_pairs": 149,
+      "new_terminal_pairs": 97,
+      "changed_carrier_rotations": 249,
+      "active_station": true,
+      "readback_matrices": 0
+    },
+    {
+      "frame": 9810,
+      "fitted": false,
+      "sites": 338,
+      "before": 712,
+      "after": 509,
+      "clear": 222,
+      "added": 19,
+      "station_before": [
+        [
+          10577,
+          10582
+        ]
+      ],
+      "station_after": [],
+      "old_pairs_checked": 4859,
+      "new_pairs_checked": 4796,
+      "old_terminal_pairs": 144,
+      "new_terminal_pairs": 112,
+      "changed_carrier_rotations": 249,
+      "active_station": true,
+      "readback_matrices": 0
+    },
+    {
+      "frame": 9826,
+      "fitted": true,
+      "sites": 338,
+      "before": 619,
+      "after": 417,
+      "clear": 202,
+      "added": 0,
+      "station_before": [
+        [
+          10577,
+          10582
+        ]
+      ],
+      "station_after": [],
+      "old_pairs_checked": 4372,
+      "new_pairs_checked": 4326,
+      "old_terminal_pairs": 115,
+      "new_terminal_pairs": 77,
+      "changed_carrier_rotations": 249,
+      "active_station": true,
+      "readback_matrices": 0
+    },
+    {
+      "frame": 9829,
+      "fitted": false,
+      "sites": 338,
+      "before": 545,
+      "after": 378,
+      "clear": 175,
+      "added": 8,
+      "station_before": [
+        [
+          10577,
+          10582
+        ]
+      ],
+      "station_after": [],
+      "old_pairs_checked": 4114,
+      "new_pairs_checked": 4070,
+      "old_terminal_pairs": 106,
+      "new_terminal_pairs": 76,
+      "changed_carrier_rotations": 249,
+      "active_station": true,
+      "readback_matrices": 0
+    },
+    {
+      "frame": 9830,
+      "fitted": true,
+      "sites": 338,
+      "before": 542,
+      "after": 370,
+      "clear": 172,
+      "added": 0,
+      "station_before": [
+        [
+          10577,
+          10582
+        ]
+      ],
+      "station_after": [],
+      "old_pairs_checked": 4056,
+      "new_pairs_checked": 4016,
+      "old_terminal_pairs": 109,
+      "new_terminal_pairs": 76,
+      "changed_carrier_rotations": 249,
+      "active_station": true,
+      "readback_matrices": 0
+    },
+    {
+      "frame": 9833,
+      "fitted": false,
+      "sites": 338,
+      "before": 504,
+      "after": 390,
+      "clear": 136,
+      "added": 22,
+      "station_before": [
+        [
+          10577,
+          10582
+        ],
+        [
+          10577,
+          10584
+        ]
+      ],
+      "station_after": [
+        [
+          10577,
+          10582
+        ]
+      ],
+      "old_pairs_checked": 3728,
+      "new_pairs_checked": 3680,
+      "old_terminal_pairs": 103,
+      "new_terminal_pairs": 78,
+      "changed_carrier_rotations": 249,
+      "active_station": true,
+      "readback_matrices": 0
+    },
+    {
+      "frame": 9842,
+      "fitted": false,
+      "sites": 280,
+      "before": 294,
+      "after": 228,
+      "clear": 83,
+      "added": 17,
+      "station_before": [],
+      "station_after": [],
+      "old_pairs_checked": 2319,
+      "new_pairs_checked": 2284,
+      "old_terminal_pairs": 52,
+      "new_terminal_pairs": 44,
+      "changed_carrier_rotations": 224,
+      "active_station": false,
+      "readback_matrices": 0
+    },
+    {
+      "frame": 9850,
+      "fitted": true,
+      "sites": 87,
+      "before": 68,
+      "after": 48,
+      "clear": 20,
+      "added": 0,
+      "station_before": [],
+      "station_after": [],
+      "old_pairs_checked": 479,
+      "new_pairs_checked": 474,
+      "old_terminal_pairs": 11,
+      "new_terminal_pairs": 6,
+      "changed_carrier_rotations": 74,
+      "active_station": false,
+      "readback_matrices": 0
+    }
+  ],
+  "totals": {
+    "sites": 4423,
+    "before": 7945,
+    "after": 5488,
+    "clear": 2582,
+    "added": 125,
+    "old_terminal_pairs": 1576,
+    "new_terminal_pairs": 1087
+  }
+}
