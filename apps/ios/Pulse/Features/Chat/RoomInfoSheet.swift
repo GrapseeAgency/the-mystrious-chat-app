@@ -340,10 +340,11 @@ struct RoomInfoSheet: View {
 
 
 @MainActor
-private struct AnuxeveDmDeletionSection: View {
+struct AnuxeveDmDeletionSection: View {
     @ObservedObject var session: PulseSession
     @Environment(\.scenePhase) private var scenePhase
     let room: String
+    var embedded = false
 
     private struct Review {
         let id = UUID()
@@ -359,35 +360,59 @@ private struct AnuxeveDmDeletionSection: View {
     @State private var error: String?
     @State private var retry = 0
 
-    var body: some View {
+    @ViewBuilder
+    private func controls(_ shown: Review) -> some View {
+        Text("Permanently removes the server chat history for both participants. Exported copies and already-delivered notifications cannot be recalled.")
+            .font(.caption).foregroundStyle(.secondary)
+        if shown.snapshot.eligible != true {
+            Text(shown.snapshot.reason ?? "Deletion unavailable").font(.caption)
+        } else if armed == nil {
+            Button("Review deletion", role: .destructive) {
+                if owns(shown), scenePhase == .active { armed = shown; error = nil }
+            }.disabled(intent != nil)
+        } else {
+            Text("This cannot be undone.").foregroundStyle(.red)
+            Button("Cancel") { armed = nil }.disabled(intent != nil)
+            Button(intent == nil ? "Delete for both" : "Deleting…", role: .destructive) {
+                guard let armed, intent == nil, owns(armed), scenePhase == .active,
+                      receipt?.snapshot == armed.snapshot else { return }
+                intent = armed
+            }.disabled(intent != nil)
+        }
+        if let error { Text(error).font(.caption).foregroundStyle(.red) }
+    }
+
+    @ViewBuilder
+    private var reviewContent: some View {
         if let shown = receipt, shown.snapshot.state == "active", owns(shown) {
-            Section("Delete chat for both") {
-                Text("Permanently removes the server chat history for both participants. Exported copies and already-delivered notifications cannot be recalled.")
-                    .font(.caption).foregroundStyle(.secondary)
-                if shown.snapshot.eligible != true {
-                    Text(shown.snapshot.reason ?? "Deletion unavailable").font(.caption)
-                } else if armed == nil {
-                    Button("Review deletion", role: .destructive) {
-                        if owns(shown), scenePhase == .active { armed = shown; error = nil }
-                    }.disabled(intent != nil)
-                } else {
-                    Text("This cannot be undone.").foregroundStyle(.red)
-                    Button("Cancel") { armed = nil }.disabled(intent != nil)
-                    Button(intent == nil ? "Delete for both" : "Deleting…", role: .destructive) {
-                        guard let armed, intent == nil, owns(armed), scenePhase == .active,
-                              receipt?.snapshot == armed.snapshot else { return }
-                        intent = armed
-                    }.disabled(intent != nil)
+            if embedded {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Delete chat for both").font(.headline).foregroundStyle(.red)
+                    controls(shown).buttonStyle(.bordered)
                 }
-                if let error { Text(error).font(.caption).foregroundStyle(.red) }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            } else {
+                Section("Delete chat for both") { controls(shown) }
             }
         } else if let error {
-            Section { Text(error).font(.caption); Button("Retry") { retry += 1 } }
+            if embedded {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(error).font(.caption)
+                    Button("Retry deletion status") { retry += 1 }.buttonStyle(.bordered)
+                }
+            } else {
+                Section { Text(error).font(.caption); Button("Retry") { retry += 1 } }
+            }
         }
+    }
 
-        Color.clear.frame(height: 0).listRowInsets(EdgeInsets()).listRowBackground(Color.clear)
-            .task(id: "\(session.sessionGeneration):\(session.api.baseURL.absoluteString):\(room):\(retry):\(intent != nil):\(scenePhase)") {
-                guard scenePhase == .active else {
+    var body: some View {
+        Group {
+            reviewContent
+            Color.clear.frame(height: 0).listRowInsets(EdgeInsets()).listRowBackground(Color.clear)
+        }
+            .task(id: "\(session.sessionGeneration):\(session.api.baseURL.absoluteString):\(room):\(retry):\(intent != nil):\(session.ready):\(session.isForeground):\(scenePhase)") {
+                guard scenePhase == .active, session.isForeground, session.ready else {
                     armed = nil
                     if intent == nil { receipt = nil }
                     return
@@ -395,7 +420,7 @@ private struct AnuxeveDmDeletionSection: View {
                 guard intent == nil, let store = session.store else { return }
                 let epoch = session.sessionGeneration, api = session.api
                 func current() -> Bool {
-                    !Task.isCancelled && scenePhase == .active && intent==nil &&
+                    !Task.isCancelled && scenePhase == .active && session.isForeground && session.ready && intent==nil &&
                         session.ownsSignedRoomRead(api, generation: epoch, store: store)
                 }
                 while current() {
@@ -442,7 +467,7 @@ private struct AnuxeveDmDeletionSection: View {
     }
 
     private func owns(_ review: Review) -> Bool {
-        !Task.isCancelled && review.snapshot.conversationId == room &&
+        !Task.isCancelled && session.ready && session.isForeground && review.snapshot.conversationId == room &&
             session.ownsSignedRoomRead(review.api, generation: review.epoch, store: review.store)
     }
 }

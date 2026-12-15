@@ -870,7 +870,7 @@ internal fun MirrorRoot(
                             pipFor = null
                             openById(pipConvo.id)
                         },
-                        onClose = { pipFor = null },
+                        onClose = { if (pipFor?.id == pipConvo.id) pipFor = null },
                         modifier = Modifier
                             .align(Alignment.BottomStart)
                             .padding(start = 12.dp, bottom = 116.dp),
@@ -1033,17 +1033,55 @@ internal fun MirrorRoot(
             }
         }
 
+        // A confirmed departure closes only the matching room and pending open, not a newer destination.
+        fun closeDepartedRoom(id: String) {
+            if (roomInfoFor?.id == id) roomInfoFor = null
+            if (managerFor?.id == id) managerFor = null
+            if (pipFor?.id == id) pipFor = null
+            if (roomOpenRequest?.let { !it.personal && it.id == id } == true) roomOpenRequest = null
+            if (openRoom?.id == id) {
+                // Do not cancel/re-dispatch a newer DM/open request just because
+                // this older departure finished. Hide the departed room while
+                // preserving that request's original navigation context.
+                if (roomOpenRequest != null) closingRoomId = id else openRoom = null
+                pendingJump = null
+            }
+        }
+
+        // Listen to the same durable tombstone written by foreground confirmation
+        // and authenticated reconnect. An inbox row that disappears is not a receipt.
+        val retirementEpoch = repository.attachmentSessionKey()
+        val retirementAccount = remember(repository, viewerId, retirementEpoch) { repository.boundToCurrentAccount() }
+        val retainedDm = (openRoom ?: roomShown)?.takeUnless { it.isGroupish || it.isSelf }?.id
+        val retiredRoom = androidx.compose.runtime.key(retirementAccount, viewerId, retirementEpoch, retainedDm) {
+            val audit = remember(retirementAccount, retainedDm) {
+                retainedDm?.let(retirementAccount::observeRetiredDm) ?: kotlinx.coroutines.flow.flowOf(false)
+            }
+            val retired by audit.collectAsStateWithLifecycle(initialValue = false)
+            retainedDm?.takeIf { retired && retirementEpoch != null && retirementAccount.viewerId == viewerId &&
+                retirementAccount.attachmentSessionKey() == retirementEpoch }
+        }
+        LaunchedEffect(retiredRoom, retirementEpoch, viewerId) {
+            val id = retiredRoom ?: return@LaunchedEffect
+            if (repository.attachmentSessionKey() != retirementEpoch || repository.viewerId != viewerId) return@LaunchedEffect
+            closeDepartedRoom(id)
+            if (roomShown?.id == id) roomShown = null
+        }
+
         // R73 - the room slides over the shell with the web's signature
         // full-screen entrance (chat-room.tsx:3895 slide-up spring 320/34,
         // exit slides back down). roomShown keeps the convo composed through
         // the exit so the slide-down is visible.
-        LaunchedEffect(openRoom) { if (openRoom != null) roomShown = openRoom }
+        LaunchedEffect(openRoom, retiredRoom) {
+            openRoom?.takeUnless { it.id == retiredRoom }?.let { roomShown = it }
+        }
         AnimatedVisibility(
-            visible = viewingStory == null && openRoom != null && openRoom?.id != closingRoomId,
+            visible = viewingStory == null && openRoom != null && openRoom?.id != closingRoomId &&
+                openRoom?.id != retiredRoom,
             enter = slideInVertically(MirrorMotion.soft()) { it } + fadeIn(tween(90)),
             exit = slideOutVertically(tween(210, easing = FastOutSlowInEasing)) { it } + fadeOut(tween(150)),
         ) {
-            roomShown?.let { shown ->
+            roomShown?.takeUnless { it.id == retiredRoom }?.let { shown ->
                 val convo = conversations.firstOrNull { it.id == shown.id } ?: shown
                 val roomTypers = typers
                     .filter { it.conversationId == convo.id }
@@ -1085,23 +1123,9 @@ internal fun MirrorRoot(
             }
         }
 
-        // A confirmed departure closes only the matching room and pending open, not a newer destination.
-        fun closeDepartedRoom(id: String) {
-            if (roomInfoFor?.id == id) roomInfoFor = null
-            if (managerFor?.id == id) managerFor = null
-            if (pipFor?.id == id) pipFor = null
-            if (roomOpenRequest?.let { !it.personal && it.id == id } == true) roomOpenRequest = null
-            if (openRoom?.id == id) {
-                // Do not cancel/re-dispatch a newer DM/open request just because
-                // this older departure finished. Hide the departed room while
-                // preserving that request's original navigation context.
-                if (roomOpenRequest != null) closingRoomId = id else openRoom = null
-                pendingJump = null
-            }
-        }
-
-        if (roomInfoFor != null) {
-            val convo = roomInfoFor!!
+        val displayedRoomInfo = roomInfoFor?.takeUnless { it.id == retiredRoom }
+        if (displayedRoomInfo != null) {
+            val convo = displayedRoomInfo
             androidx.compose.runtime.key(viewerId, convo.id, repository.attachmentSessionKey()) {
                 val infoRepository = remember(repository, viewerId, convo.id, repository.attachmentSessionKey()) { repository.boundToCurrentAccount() }
                 val infoScope = androidx.compose.runtime.rememberCoroutineScope()
@@ -1624,6 +1648,17 @@ private fun MirrorPipChat(
     fun owns() = viewerId.isNotBlank() && target.viewerId == viewerId &&
         target.attachmentSessionKey() == epoch && repository.attachmentSessionKey() == epoch
     if (!owns()) return
+    if (!convo.isGroupish && !convo.isSelf) {
+        val retired by androidx.compose.runtime.key(target, convo.id, epoch) {
+            remember(target, convo.id) { target.observeRetiredDm(convo.id) }
+                .collectAsStateWithLifecycle(initialValue = false)
+        }
+        val dismiss by androidx.compose.runtime.rememberUpdatedState(onClose)
+        LaunchedEffect(target, convo.id, epoch, retired) {
+            if (retired && owns()) dismiss()
+        }
+        if (retired) return
+    }
     app.pulse.ui.security.SecureWindowProtection(true)
     val messages by remember(target, convo.id) {
         target.observeRiverMessages(convo.id)

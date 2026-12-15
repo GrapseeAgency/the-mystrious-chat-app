@@ -1571,7 +1571,7 @@ internal fun MirrorRoom(
             sendError = "Finish or remove the attachment first. Your message draft is kept."
             return
         }
-        if (pendingEffect == MirrorMessageEffect.WHISPERLINE && isGroup) {
+        if (pendingEffect == MirrorMessageEffect.WHISPERLINE && (isGroup || isNotebook)) {
             sendError = "Whisperline is available only in private chats."
             return
         }
@@ -2462,6 +2462,16 @@ internal fun MirrorRoom(
     // is always dark (web R54-c) so the dark glow palette is the only one.
     val convThemes by repository.convThemes.collectAsStateWithLifecycle(initialValue = emptyMap<String, ConvTheme>())
     val globalPrefs by repository.pulsePrefs.collectAsStateWithLifecycle(initialValue = WirePulsePrefs(readReceipts = false))
+    val roomThemeConnected by repository.observeConnected().collectAsStateWithLifecycle(initialValue = false)
+    LaunchedEffect(repository, groupId, viewerId, mediaSession, readingEnabled, windowFocused, roomThemeConnected) {
+        if (!readingEnabled || !windowFocused || mediaSession == null || repository.viewerId != viewerId ||
+            repository.attachmentSessionKey() != mediaSession) return@LaunchedEffect
+        // The account preferences are a bounded projection. Read this exact
+        // room on entry/resume/reconnect so its saved wallpaper is not skipped.
+        try { repository.refreshConvTheme(groupId) }
+        catch (cancelled: CancellationException) { throw cancelled }
+        catch (_: Exception) { /* Keep the last confirmed personal theme while offline. */ }
+    }
     val roomTheme = convThemes[groupId]
     val roomWallpaper = roomTheme?.wallpaper ?: (globalPrefs.wallpaper ?: "none")
     val roomTint = roomTheme?.tint

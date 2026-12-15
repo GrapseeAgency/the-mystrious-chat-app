@@ -10992,6 +10992,9 @@ class PulseRepositoryImpl constructor(
             false
         }
     }
+    override fun observeRetiredDm(room: String): Flow<Boolean> =
+        wave7Dao.observe(retiredDmKey(room)).map { it != null }.distinctUntilChanged()
+
     private fun retiredDmKey(room:String)="anuxeve-retired-dm:v1|"+room
     private suspend fun dmRetired(room:String)=
         app.pulse.domain.model.PulseDemo.isDemoConversation(room) || wave7Dao.get(retiredDmKey(room))!=null

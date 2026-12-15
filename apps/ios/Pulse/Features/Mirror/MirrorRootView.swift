@@ -156,6 +156,8 @@ final class MirrorViewModel: ObservableObject {
         var groupPhoto: String? = nil
         var avatarPath: String? = nil
         var avatarSubject: String? = nil
+        var isSelf = false
+        var isDirectChat: Bool { !isGroup && !isSelf }
     }
 
     private var timer: Timer?
@@ -167,6 +169,7 @@ final class MirrorViewModel: ObservableObject {
     private var inboxRefreshQueued = false
     private var inboxSnapshots: AnyCancellable?
     private var inboxInvalidations: AnyCancellable?
+    private var inboxRetirements: AnyCancellable?
     private var client: PulseAPIClient?
 
 
@@ -218,7 +221,8 @@ final class MirrorViewModel: ObservableObject {
             verificationBadge: summary.isGroup ? nil : other?.verificationBadge,
             groupPhoto: summary.isGroup && summary.id.hasPrefix("g_") ? summary.photo : nil,
             avatarPath: summary.isGroup || summary.isSelf == true ? nil : other?.avatar,
-            avatarSubject: summary.isGroup || summary.isSelf == true ? nil : other?.id
+            avatarSubject: summary.isGroup || summary.isSelf == true ? nil : other?.id,
+            isSelf: summary.isSelf == true
         )
     }
 
@@ -248,6 +252,14 @@ final class MirrorViewModel: ObservableObject {
                 // still cannot repeatedly invalidate an in-flight request.
                 self.refresh()
             }
+        inboxRetirements = session.retiredDmEvents.sink { [weak self, weak session] room in
+            guard let self, let session, let client = self.client, let store = self.store,
+                  session.ownsSignedRoomRead(client, generation: inboxEpoch, store: store) else { return }
+            // Do not retain a deleted room or its preview while the inbox waits
+            // for a network snapshot. The store already confirmed the receipt.
+            self.inbox.removeAll { $0.id == room }
+            self.projectInbox(viewerId: viewerId)
+        }
         inbox = ((try? store?.cachedConversations()) ?? []).map { WireConversationSummary(cached: $0) }
         projectInbox()
         expiryTimer?.invalidate()
@@ -267,6 +279,7 @@ final class MirrorViewModel: ObservableObject {
     func stop() {
         inboxSnapshots?.cancel(); inboxSnapshots = nil
         inboxInvalidations?.cancel(); inboxInvalidations = nil
+        inboxRetirements?.cancel(); inboxRetirements = nil
         timer?.invalidate(); timer = nil
         expiryTimer?.invalidate(); expiryTimer = nil
         refreshRevision &+= 1
@@ -457,6 +470,10 @@ struct MirrorRootView: View {
     }
 
     private func enterRoom(_ row: MirrorViewModel.MirrorRow) {
+        if row.isDirectChat, (try? session.store?.isDmRetired(row.id)) == true {
+            session.toasts.show("This chat was deleted for both participants.")
+            return
+        }
         // The native group room owns durable masked sends and expiring reveal proofs.
         // Re-enter it on ordinary inbox taps too, not just mask controls or deep links.
         if row.isGroup && row.id.hasPrefix("g_"),
@@ -534,7 +551,9 @@ struct MirrorRootView: View {
                 }
                 .id(route.id)
             } else if let row = openRow {
-                MirrorRoomView(row: row, session: session, onBack: { openRow = nil }, onMaskControls: { room in
+                MirrorRoomView(row: row, session: session, onBack: {
+                    if openRow?.id == row.id { openRow = nil }
+                }, onMaskControls: { room in
                     guard session.ready,session.isForeground,openRow?.id==room.id,room.isGroup,room.id.hasPrefix("g_") else{return}
                     openRow=nil
                     nativeRoute=MirrorNativeRoomRoute(conversation:room,jump:nil,openMaskControls:true)
@@ -2327,6 +2346,7 @@ struct MirrorRoomView: View {
     let onBack: () -> Void
     let onMaskControls: (WireConversationSummary) -> Void
     @State private var maskReview: ReviewedRoomMediaScope?
+    @State private var dmRetired = false
     @State private var readVisitID = UUID()
     @State private var isReadingTail = false
     @State private var visibleReadIDs: Set<String> = []
@@ -2573,6 +2593,20 @@ struct MirrorRoomView: View {
     }
 
     var body: some View {
+        roomContent
+            .disabled(dmRetired)
+            .opacity(dmRetired ? 0 : 1)
+            .accessibilityHidden(dmRetired)
+            .onReceive(session.retiredDmEvents) { room in
+                if room == row.id { closeRetiredDm() }
+            }
+            .task(id: "retirement:\(session.sessionGeneration):\(session.api.baseURL):\(session.ready):\(session.connected):\(session.isForeground):\(scenePhase)") {
+                guard row.isDirectChat, scenePhase == .active, !dmRetired else { return }
+                if await session.watchDmRetirement(row.id), !Task.isCancelled { closeRetiredDm() }
+            }
+    }
+
+    private var roomContent: some View {
         VStack(spacing: 0) {
             if let staged=localAttachment, localAttachmentScope?.currentStore(session) != nil {
                 localAttachmentReview(staged)
@@ -2619,7 +2653,7 @@ struct MirrorRoomView: View {
                                     .frame(maxWidth: .infinity).padding(.vertical, 4)
                             case .message(_, let message, let head):
                                 MirrorBubble(
-                                    privateConversationID: row.isGroup ? nil : row.id,
+                                    privateConversationID: row.isDirectChat ? row.id : nil,
                                     message: message,
                                     mine: message.senderId == session.viewer?.id,
                                     isGroup: row.isGroup,
@@ -3233,12 +3267,29 @@ struct MirrorRoomView: View {
 
     private func updateReadBoundary() {
         guard session.ownsRoomReadVisit(conversationId: row.id, entryID: readVisitID) else { return }
-        let ids = !trayOpen && activeSheet == nil && !menuOpen && !trayEffectsOpen && !docPickerOpen && !photoPickerOpen &&
+        let ids = !dmRetired && !trayOpen && activeSheet == nil && !menuOpen && !trayEffectsOpen && !docPickerOpen && !photoPickerOpen &&
             threadPresentation == nil && quoteDestination == nil ? topicMessages.filter {
             visibleReadIDs.contains($0.id) && !$0.id.hasPrefix("local_") && $0.deletedAt == nil &&
                 PulseRemediationLogic.isAlive($0.expiresAt)
         }.map(\.id) : []
         session.setVisibleReadBoundaries(conversationId: row.id, messageIds: ids)
+    }
+
+    private func closeRetiredDm() {
+        guard row.isDirectChat, !dmRetired else { return }
+        dmRetired = true
+        messages.removeAll()
+        visibleReadIDs.removeAll()
+        updateReadBoundary()
+        roomOperations.stop()
+        cancelMirrorOlderHistory()
+        cancelMirrorQuoteOpen()
+        clearOneTimePresentation()
+        ownDeletion.invalidate()
+        activeSheet = nil; threadPresentation = nil; quoteDestination = nil; pendingRoomFocus = nil
+        cameraOpen = false; docPickerOpen = false; photoPickerOpen = false
+        replyReview = nil; draftJournal = nil; draftText = ""
+        onBack()
     }
 
     private func clearOneTimePresentation() {
@@ -3312,12 +3363,13 @@ struct MirrorRoomView: View {
     }
 
     private func acceptCarrier(_ message: WireChatMessage) {
-        guard message.conversationId == row.id else { return }
+        guard !dmRetired, message.conversationId == row.id, let store = session.store,
+              (try? store.isDmRetired(row.id)) == false else { return }
         roomOperations.invalidateReads()
-        let committed = (try? session.store?.mergeMessages([message]))?.first ?? message
+        let committed = (try? store.mergeMessages([message]))?.first ?? message
         let next = PulseTextDelivery.timeline(messages, pending: [committed])
         let local = PulseQuotePrivacy.project(next, known: [committed])
-        messages = (try? session.store?.projectCachedQuotes(local)) ?? local
+        messages = (try? store.projectCachedQuotes(local)) ?? local
     }
 
     private func observeMirrorThreadCounts() {
@@ -3889,25 +3941,25 @@ struct MirrorRoomView: View {
 
     @discardableResult
     private func load() async -> Bool {
-        guard scenePhase == .active else { return false }
+        guard scenePhase == .active, !dmRetired, let store = session.store,
+              (try? store.isDmRetired(row.id)) == false else { return false }
         scheduleReadMembersRefresh()
         guard let ticket = roomOperations.beginRead() else { return false }
-        let api = session.api, store = session.store
-        let generation = session.sessionGeneration
+        let api = session.api, generation = session.sessionGeneration
         let watermark = session.messageRevision
-        let snapshotRequest = store?.beginMessageSnapshot()
+        let snapshotRequest = store.beginMessageSnapshot()
         let requestedTopic = selectedTopicId
         let historyTicket = historyWindow.revision
         do {
             let page = try await api.messages(conversationId: row.id, topicId: requestedTopic)
-            guard roomOperations.accepts(ticket), selectedTopicId == requestedTopic,
+            guard !dmRetired, roomOperations.accepts(ticket), selectedTopicId == requestedTopic,
                   session.ownsSignedRoomRead(api, generation: generation, store: store) else { return false }
-            let pending = try store.map { try PulseTextDelivery.pendingMessages(store: $0, conversationId: row.id) } ?? []
+            let pending = try PulseTextDelivery.pendingMessages(store: store, conversationId: row.id)
             let eligible = page.messages.filter { session.acceptsSyncMessage($0.id, startedAt: watermark) }
-            _ = try store?.mergeMessages(eligible, snapshotRequest: snapshotRequest)
-            let committed = try store?.currentMessageSnapshot(messages + page.messages) ?? eligible
+            _ = try store.mergeMessages(eligible, snapshotRequest: snapshotRequest)
+            let committed = try store.currentMessageSnapshot(messages + page.messages)
             let next = PulseTextDelivery.timeline(committed, pending: pending)
-            messages = try store?.projectCachedQuotes(next) ?? next
+            messages = try store.projectCachedQuotes(next)
             if (!historySeeded || (historyWindow.cursor == nil && !page.messages.isEmpty)),
                page.messages.allSatisfy({ PulseFormat.date($0.createdAt) != nil }),
                historyWindow.seed(cursor: PulseHistoryCursor.oldest(page.messages),
@@ -3930,6 +3982,7 @@ struct MirrorRoomView: View {
     }
 
     private func send() {
+        guard !dmRetired else { return }
         if localAttachment != nil {sendLocalAttachment();return}
         let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else {
@@ -3940,7 +3993,7 @@ struct MirrorRoomView: View {
             session.toasts.show("The account store is not ready. Your draft is kept.")
             return
         }
-        guard armedEffect != "whisperline" || !row.isGroup else {
+        guard armedEffect != "whisperline" || row.isDirectChat else {
             session.toasts.show("Whisperline is only for private chats.")
             return
         }
@@ -4267,7 +4320,7 @@ struct MirrorRoomView: View {
                 closeTray()
                 activeSheet = .reactionObjects
             },
-            MirrorTrayTileSpec(icon: "sparkles", label: "Effects", help: "Confetti, lasers, echo, sparkles", tone: MirrorTrayTone.violet) {
+            MirrorTrayTileSpec(icon: "sparkles", label: "Effects", help: "Explosive letters, SoundWord, Magic Gesture and more", tone: MirrorTrayTone.violet) {
                 trayEffectsOpen.toggle()
             },
             MirrorTrayTileSpec(icon: "dice", label: "Commands", help: "Every slash command", tone: MirrorTrayTone.orange) {
@@ -4295,7 +4348,7 @@ struct MirrorRoomView: View {
             (.soundword, "Hear each word · try sea or rain"),
             (.whisperline, "A private chat note")
         ]
-        for (effect, hint) in interactions where effect != .whisperline || !row.isGroup {
+        for (effect, hint) in interactions where effect != .whisperline || row.isDirectChat {
             tiles.append(MirrorTrayTileSpec(icon: effect.symbol, label: effect.title, help: hint, tone: MirrorTrayTone.violet) {
                 guard !anonNext, !recording, localAttachment == nil, session.ready, scenePhase == .active else {
                     session.toasts.show("Finish the current action and turn off Incognito first.")
@@ -5370,6 +5423,10 @@ struct MirrorRoomSheetView: View {
                     if let settings = session.prefs {
                         MirrorPersonalRoomThemeEntry(room:row.id,visit:readVisit,session:session,prefs:settings)
                         MirrorScreenSecurityEditor(room: row.id, settings: settings, session: session, onChanged: onSent)
+                    }
+                    if row.isDirectChat {
+                        AnuxeveDmDeletionSection(session: session, room: row.id, embedded: true)
+                            .padding(.vertical, 12)
                     }
                     ForEach(memberRows, id: \.id) { member in
                         HStack {

@@ -388,7 +388,7 @@ private struct RoomMessageRow: View {
         message: message,
         mine: message.senderId == session.viewer?.id,
         groupChat: conversation.isGroup,
-        privateConversationID: conversation.isGroup ? nil : conversation.id,
+        privateConversationID: conversation.isGroup || conversation.isSelf == true ? nil : conversation.id,
         viewerColor: { colorOf(message.senderId) },
         seen: viewModel.isSeen(message),
         seenLabel: viewModel.readLabel(message),
@@ -765,6 +765,8 @@ private struct RoomContent: View {
                     personal: settings.screenPrivacy[room])
             }))
             .disabled(departureEpoch != nil)
+            .opacity(departureEpoch == nil ? 1 : 0)
+            .accessibilityHidden(departureEpoch != nil)
     }
 
     // ChatRoomView.body - R12 type-check decomposition: the original single builder
@@ -1124,20 +1126,22 @@ private struct RoomContent: View {
         }
     }
 
+    private func closeRetiredDm() {
+        guard !conversation.isGroup, conversation.isSelf != true, departureEpoch == nil else { return }
+        departureEpoch = session.sessionGeneration
+        viewModel.updateReadViewport(visibleIDs: [], tailVisible: false)
+        if dmInfoOpen { dmInfoOpen = false } else { onLeft() }
+    }
+
     private var chatBodyStyled2: some View {
         chatBodyStyled1
-        .onReceive(session.retiredDmEvents){room in
-            guard room==conversation.id,departureEpoch==nil else{return}
-            departureEpoch=session.sessionGeneration
-            viewModel.updateReadViewport(visibleIDs:[],tailVisible:false)
-            if dmInfoOpen{dmInfoOpen=false}else{onLeft()}
+        .onReceive(session.retiredDmEvents) { room in
+            if room == conversation.id { closeRetiredDm() }
         }
-        .task(id:session.sessionGeneration){
-            guard !conversation.isGroup,conversation.isSelf != true else{return}
-            while !Task.isCancelled{
-                await session.reconcileDmRetirement(conversation.id)
-                do{try await Task.sleep(nanoseconds:20_000_000_000)}catch{return}
-            }
+        .task(id: "retirement:\(session.sessionGeneration):\(session.api.baseURL):\(session.ready):\(session.connected):\(session.isForeground):\(scenePhase)") {
+            guard !conversation.isGroup, conversation.isSelf != true,
+                  scenePhase == .active, departureEpoch == nil else { return }
+            if await session.watchDmRetirement(conversation.id), !Task.isCancelled { closeRetiredDm() }
         }
         .task {
             // R1-W2B F-MS-29 - the quick-phrase rail seeds on room open.
@@ -3139,7 +3143,7 @@ private struct RoomContent: View {
                 }
             }),
         ]
-        if !conversation.isGroup {
+        if !conversation.isGroup, conversation.isSelf != true {
             express.insert(item("Whisperline", "bubble.left") {
                 viewModel.armInteraction(.whisperline)
             }, at: 0)
@@ -4693,7 +4697,7 @@ final class RoomViewModel: ObservableObject {
 
     func armInteraction(_ effect: ArmedInteraction) {
         guard !maskTransmissionHeld, editingTarget == nil, staged == nil, !dmBlocked,
-              effect != .whisperline || !isGroupRoom else { return }
+              effect != .whisperline || (!isGroupRoom && !isNotebookRoom) else { return }
         guard !anonOn else { errorText = "Turn off Incognito before choosing interactive text."; return }
         armedInteraction = effect
         errorText = nil
@@ -5105,6 +5109,7 @@ final class RoomViewModel: ObservableObject {
     private let readVisitID: UUID
     var mediaVisitID: UUID { readVisitID }
     private let isGroupRoom: Bool
+    private let isNotebookRoom: Bool
     private weak var session: PulseSession?
     private var cancellables: Set<AnyCancellable> = []
     private var typingStopTask: Task<Void, Never>?
@@ -5223,6 +5228,7 @@ final class RoomViewModel: ObservableObject {
         self.draftJournal = session.store.map { PulseDraftJournal(store: $0, conversationId: conversation.id) }
         self.session = session
         self.isGroupRoom = conversation.isGroup
+        self.isNotebookRoom = conversation.isSelf == true
         self.initialJumpMessageId = initialJumpMessageId
         self.voiceRate = VoicePlaybackManager.storedRate()
         self.readReceiptMembers = conversation.members
@@ -6684,7 +6690,7 @@ final class RoomViewModel: ObservableObject {
     func sendEffect(effect: String, session: PulseSession) {
         let body = draft.trimmingCharacters(in: .whitespacesAndNewlines)
         if effect == "whisperline" {
-            guard !isGroupRoom, !dmBlocked else { return }
+            guard !isGroupRoom, !isNotebookRoom, !dmBlocked else { return }
         }
         guard effect != PulseEmojiBurstStyle.wire else { return }
         guard !body.isEmpty else {
@@ -6760,7 +6766,7 @@ final class RoomViewModel: ObservableObject {
     /// the sender's client fires the burst locally (web fireParticles parity).
     private func sendWithEffect(effect: String, content: String, session: PulseSession) {
         guard !maskTransmissionHeld else { errorText = "End the mask before sending anything other than plain group text."; return }
-        guard effect != "whisperline" || (!isGroupRoom && !dmBlocked) else { return }
+        guard effect != "whisperline" || (!isGroupRoom && !isNotebookRoom && !dmBlocked) else { return }
         if ArmedInteraction(rawValue: effect) != nil {
             guard !dmBlocked, session.sessionGeneration == readSessionGeneration,
                   session.activeRoomId == conversationId,

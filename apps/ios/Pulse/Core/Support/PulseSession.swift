@@ -451,14 +451,33 @@ public final class PulseSession: ObservableObject {
         return true
     }
 
-    func reconcileDmRetirement(_ room:String) async{
-        guard ready,let owner=viewer?.id else{return}
-        let epoch=generation,client=api
-        do{
-            guard let receipt=try await client.anuxeveDmDeletion(room:room),receipt.state=="deleted",
-                  !Task.isCancelled,generation==epoch,viewer?.id==owner else{return}
-            try acceptDmRetirement(receipt,epoch:epoch)
-        }catch{/* network failure is not proof */}
+    @discardableResult
+    func reconcileDmRetirement(_ room: String) async -> Bool {
+        guard ready, isForeground, let store else { return false }
+        let epoch = sessionGeneration, client = api
+        func current() -> Bool {
+            !Task.isCancelled && ready && isForeground &&
+                ownsSignedRoomRead(client, generation: epoch, store: store)
+        }
+        guard current() else { return false }
+        do {
+            if try store.isDmRetired(room) { return true }
+            guard let receipt = try await client.anuxeveDmDeletion(room: room),
+                  receipt.state == "deleted", current() else { return false }
+            try acceptDmRetirement(receipt, epoch: epoch)
+            return true
+        } catch {
+            return false // Offline or a failed query is not proof of deletion.
+        }
+    }
+
+    /// Also finds a tombstone recorded by the inbox when no room view was mounted.
+    func watchDmRetirement(_ room: String) async -> Bool {
+        while !Task.isCancelled && ready && isForeground {
+            if await reconcileDmRetirement(room) { return !Task.isCancelled }
+            do { try await Task.sleep(for: .seconds(20)) } catch { return false }
+        }
+        return false
     }
 
     @Published public private(set) var ready = false {

@@ -1510,6 +1510,8 @@ interface PulseRepository {
     suspend fun anuxeveIncomingSparks(after:String):Result<app.pulse.protocol.AnuxeveConnectionsDto?> = Result.success(null)
     suspend fun anuxeveTree(): Result<app.pulse.protocol.AnuxeveTreeDto?> = Result.success(null)
     suspend fun anuxeveDmDeletion(room:String):Result<app.pulse.protocol.AnuxeveDmDeletion?> = Result.success(null)
+    /** A durable tombstone, not an inference from a missing inbox row or a network failure. */
+    fun observeRetiredDm(room: String): Flow<Boolean> = kotlinx.coroutines.flow.flowOf(false)
     fun boundDmDeletion():PulseRepository? = null
     suspend fun anuxeveDeleteDm(snapshot:app.pulse.protocol.AnuxeveDmDeletion,stillReviewed:()->Boolean={false}):Result<app.pulse.protocol.AnuxeveDmDeletion> =
         Result.failure(UnsupportedOperationException("Open the original signed-in chat to review deletion."))
