@@ -1,0 +1,1175 @@
+{
+  "master_sha256": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8",
+  "scope": "Reopened mesh at render-level subdivision on 53 nursery branch nodes and 24 later runner nodes. The remaining 24 juvenile main-axis sites are covered separately by the pivot test, not this triangle test. A positive pair count means surfaces intersect, not that their union is watertight. No pairs can include an organ buried entirely in the parent, e.g. before the bud grows through its bark. The optical ray test uses each bud against its own surface only; foliage or another branch can still obscure it. No scene saved during this pass.",
+  "nursery": {
+    "nodes": 53,
+    "nodes_sampled": 53,
+    "visible_poses": 429,
+    "crossing": 397,
+    "unconfirmed": 32,
+    "not_crossing_nearest_vertex_mm": {
+      "75": {
+        "Bud retained • Leaf • young lateral 01.03": 0.42297004256397486,
+        "Bud retained • Leaf • young lateral 02.01": 0.0012084879017493222
+      },
+      "90": {
+        "Bud retained • Leaf • young lateral 01.05": 0.11675363930407912,
+        "Bud retained • Leaf • young lateral 02.04": 0.5155342514626682,
+        "Bud retained • Leaf • young lateral 03.00": 0.37981680361554027
+      },
+      "103": {
+        "Bud retained • Leaf • young lateral 02.06": 0.25974868913181126,
+        "Bud retained • Leaf • young lateral 03.02": 0.2926134329754859
+      },
+      "183": {
+        "Bud retained • Leaf • young lateral 04.00": 0.34819479333236814
+      },
+      "211": {
+        "Bud retained • Leaf • young lateral 04.04": 0.13101627700962126
+      },
+      "232": {
+        "Bud retained • Leaf • young lateral 01.00": 3.4753254149109125,
+        "Bud retained • Leaf • young lateral 01.01": 3.0115710105746984,
+        "Bud retained • Leaf • young lateral 01.02": 2.5653820484876633,
+        "Bud retained • Leaf • young lateral 01.03": 2.0337384194135666,
+        "Bud retained • Leaf • young lateral 01.04": 1.4687260845676064,
+        "Bud retained • Leaf • young lateral 01.05": 0.8595620165579021,
+        "Bud retained • Leaf • young lateral 02.00": 0.024455479433527216,
+        "Bud retained • Leaf • young lateral 05.04": 0.43328601168468595
+      },
+      "280": {
+        "Bud retained • Leaf • young lateral 06.05": 0.5346829420886934
+      },
+      "318": {
+        "Bud retained • Leaf • young lateral 06.00": 0.07088898564688861
+      },
+      "341": {
+        "Bud retained • Leaf • young lateral 05.00": 4.446650855243206,
+        "Bud retained • Leaf • young lateral 05.01": 3.933800384402275,
+        "Bud retained • Leaf • young lateral 05.02": 3.4195566549897194,
+        "Bud retained • Leaf • young lateral 05.03": 2.860277658328414,
+        "Bud retained • Leaf • young lateral 05.04": 2.246143063530326,
+        "Bud retained • Leaf • young lateral 05.05": 1.554852700792253,
+        "Bud retained • Leaf • young lateral 05.06": 0.8758597541600466,
+        "Bud retained • Leaf • young lateral 06.00": 0.626037479378283,
+        "Bud retained • Leaf • young lateral 06.01": 0.33518869895488024
+      },
+      "370": {
+        "Bud retained • Leaf • young lateral 07.00": 0.5006942083127797
+      },
+      "390": {
+        "Bud retained • Leaf • young lateral 07.00": 0.9242480737157166,
+        "Bud retained • Leaf • young lateral 07.01": 0.20153702644165605,
+        "Bud retained • Leaf • young lateral 07.02": 0.10155000200029463
+      }
+    },
+    "macro": [
+      {
+        "frame": 75,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 0,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 18,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 90,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 324,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 744,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 103,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 351,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 701,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 117,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 365,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 685,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 119,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 365,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 679,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 120,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 418,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 0,
+        "leaf_pivot_distance_mm": 20.794963984685893
+      },
+      {
+        "frame": 122,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 418,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 0,
+        "leaf_pivot_distance_mm": 91.23393376062245
+      },
+      {
+        "frame": 131,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 423,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 0,
+        "leaf_pivot_distance_mm": 613.3177904713407
+      },
+      {
+        "frame": 151,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 479,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 0,
+        "leaf_pivot_distance_mm": 877.4868713733215
+      },
+      {
+        "frame": 166,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 502,
+        "leaf_visible": false
+      },
+      {
+        "frame": 173,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 481,
+        "leaf_visible": false
+      },
+      {
+        "frame": 178,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 493,
+        "leaf_visible": false
+      },
+      {
+        "frame": 179,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 495,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 240,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 181,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 514,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 649,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 183,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 535,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 222,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 186,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 530,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 489,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 194,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 592,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 673,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 211,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 592,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 663,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 232,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 0,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 305,
+        "leaf_pivot_distance_mm": 0.0
+      }
+    ],
+    "optics": [
+      {
+        "frame": 90,
+        "view": "70 · The vacant place",
+        "normalized_box": [
+          [
+            0.34587,
+            0.32865
+          ],
+          [
+            0.51247,
+            0.53521
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.328647183949349,
+        "visible_bundle_face_samples_against_own_surface": 0,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 103,
+        "view": "70 · The vacant place",
+        "normalized_box": [
+          [
+            0.35335,
+            0.30474
+          ],
+          [
+            0.53305,
+            0.52467
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.30473934380905576,
+        "visible_bundle_face_samples_against_own_surface": 0,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 117,
+        "view": "70 · The vacant place",
+        "normalized_box": [
+          [
+            0.35014,
+            0.30463
+          ],
+          [
+            0.53432,
+            0.53261
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.3046333790477701,
+        "visible_bundle_face_samples_against_own_surface": 0,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 119,
+        "view": "70 · The vacant place",
+        "normalized_box": [
+          [
+            0.3454,
+            0.31102
+          ],
+          [
+            0.52843,
+            0.53977
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.3110201603389487,
+        "visible_bundle_face_samples_against_own_surface": 0,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 120,
+        "view": "70 · The vacant place",
+        "normalized_box": [
+          [
+            0.34403,
+            0.31149
+          ],
+          [
+            0.58465,
+            0.62597
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.3114937806473603,
+        "visible_bundle_face_samples_against_own_surface": 2006,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 122,
+        "view": "70 · The vacant place",
+        "normalized_box": [
+          [
+            0.34168,
+            0.31242
+          ],
+          [
+            0.60389,
+            0.66254
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.312421265208116,
+        "visible_bundle_face_samples_against_own_surface": 2006,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 131,
+        "view": "70 · The vacant place",
+        "normalized_box": [
+          [
+            0.3362,
+            0.3211
+          ],
+          [
+            0.5983,
+            0.67164
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.32109718393550096,
+        "visible_bundle_face_samples_against_own_surface": 2012,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 151,
+        "view": "70 · The vacant place",
+        "normalized_box": [
+          [
+            0.33499,
+            0.31239
+          ],
+          [
+            0.59914,
+            0.67934
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.3123899188397509,
+        "visible_bundle_face_samples_against_own_surface": 2006,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 166,
+        "view": "70 · The vacant place",
+        "normalized_box": [
+          [
+            0.33639,
+            0.30408
+          ],
+          [
+            0.61038,
+            0.68002
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.30407963103793667,
+        "visible_bundle_face_samples_against_own_surface": 2005,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 173,
+        "view": "70 · The vacant place",
+        "normalized_box": [
+          [
+            0.33735,
+            0.30343
+          ],
+          [
+            0.63093,
+            0.67742
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.3034338375275365,
+        "visible_bundle_face_samples_against_own_surface": 2006,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 178,
+        "view": "70 · The vacant place",
+        "normalized_box": [
+          [
+            0.33604,
+            0.30264
+          ],
+          [
+            0.66908,
+            0.71449
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.28550640770632685,
+        "visible_bundle_face_samples_against_own_surface": 2016,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 179,
+        "view": "70 · The vacant place",
+        "normalized_box": [
+          [
+            0.33595,
+            0.30368
+          ],
+          [
+            0.6739,
+            0.72574
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.27426085603471084,
+        "visible_bundle_face_samples_against_own_surface": 2016,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 181,
+        "view": "70 · The vacant place",
+        "normalized_box": [
+          [
+            0.33601,
+            0.30676
+          ],
+          [
+            0.65117,
+            0.70251
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.2974861117974936,
+        "visible_bundle_face_samples_against_own_surface": 2015,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 183,
+        "view": "70 · The vacant place",
+        "normalized_box": [
+          [
+            0.33012,
+            0.31023
+          ],
+          [
+            0.60653,
+            0.65596
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.31023459384950547,
+        "visible_bundle_face_samples_against_own_surface": 2016,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 186,
+        "view": "70 · The vacant place",
+        "normalized_box": [
+          [
+            0.33462,
+            0.31246
+          ],
+          [
+            0.55225,
+            0.58465
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.3124632564697325,
+        "visible_bundle_face_samples_against_own_surface": 0,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 194,
+        "view": "70 · The vacant place",
+        "normalized_box": [
+          [
+            0.34039,
+            0.31308
+          ],
+          [
+            0.52559,
+            0.54831
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.3130794497697016,
+        "visible_bundle_face_samples_against_own_surface": 0,
+        "bundle_triangle_centres": 2184
+      }
+    ],
+    "sampled_visible_by_frame": {
+      "75": 12,
+      "90": 18,
+      "103": 22,
+      "117": 23,
+      "119": 23,
+      "120": 23,
+      "122": 23,
+      "131": 23,
+      "151": 13,
+      "166": 13,
+      "173": 13,
+      "178": 13,
+      "179": 13,
+      "181": 13,
+      "183": 14,
+      "186": 14,
+      "194": 15,
+      "211": 19,
+      "232": 26,
+      "249": 16,
+      "280": 23,
+      "318": 21,
+      "341": 22,
+      "370": 7,
+      "390": 7
+    }
+  },
+  "runners": {
+    "nodes": 24,
+    "nodes_sampled": 24,
+    "visible_poses": 624,
+    "crossing": 624,
+    "unconfirmed": 0,
+    "not_crossing_nearest_vertex_mm": {},
+    "macro": [
+      {
+        "frame": 470,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 431,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 767,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 527,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 590,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 606,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 570,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 602,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 685,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 579,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 611,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 577,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 580,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 650,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 0,
+        "leaf_pivot_distance_mm": 8.461431829880487
+      },
+      {
+        "frame": 582,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 652,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 0,
+        "leaf_pivot_distance_mm": 37.40972389896525
+      },
+      {
+        "frame": 590,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 593,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 0,
+        "leaf_pivot_distance_mm": 170.51980055633803
+      },
+      {
+        "frame": 600,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 591,
+        "leaf_visible": false
+      },
+      {
+        "frame": 624,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 591,
+        "leaf_visible": false
+      },
+      {
+        "frame": 650,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 587,
+        "leaf_visible": false
+      },
+      {
+        "frame": 666,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 574,
+        "leaf_visible": false
+      },
+      {
+        "frame": 672,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 587,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 10,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 677,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 593,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 229,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 682,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 617,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 110,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 700,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 607,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 306,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 728,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 607,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 501,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 801,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 609,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 576,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 911,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 631,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 583,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 918,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 611,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 595,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 930,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 593,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 0,
+        "leaf_pivot_distance_mm": 203.90881863600637
+      },
+      {
+        "frame": 955,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 591,
+        "leaf_visible": false
+      },
+      {
+        "frame": 978,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 591,
+        "leaf_visible": false
+      },
+      {
+        "frame": 1022,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 570,
+        "leaf_visible": false
+      },
+      {
+        "frame": 1031,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 572,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 12,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 1043,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 646,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 90,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 1084,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 610,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 568,
+        "leaf_pivot_distance_mm": 0.0
+      }
+    ],
+    "optics": [
+      {
+        "frame": 527,
+        "view": "72 · Winter on the lower cane",
+        "normalized_box": [
+          [
+            0.46699,
+            0.38888
+          ],
+          [
+            0.71934,
+            0.55626
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.2806604915604697,
+        "visible_bundle_face_samples_against_own_surface": 0,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 570,
+        "view": "72 · Winter on the lower cane",
+        "normalized_box": [
+          [
+            0.46395,
+            0.38714
+          ],
+          [
+            0.72276,
+            0.55948
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.2772361113268642,
+        "visible_bundle_face_samples_against_own_surface": 0,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 579,
+        "view": "72 · Winter on the lower cane",
+        "normalized_box": [
+          [
+            0.46465,
+            0.38689
+          ],
+          [
+            0.72427,
+            0.5594
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.2757332799310488,
+        "visible_bundle_face_samples_against_own_surface": 0,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 580,
+        "view": "72 · Winter on the lower cane",
+        "normalized_box": [
+          [
+            0.37026,
+            0.38706
+          ],
+          [
+            0.72427,
+            0.58558
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.2757304991897671,
+        "visible_bundle_face_samples_against_own_surface": 2008,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 582,
+        "view": "72 · Winter on the lower cane",
+        "normalized_box": [
+          [
+            0.33407,
+            0.38599
+          ],
+          [
+            0.72565,
+            0.60324
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.2743457312671961,
+        "visible_bundle_face_samples_against_own_surface": 2008,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 590,
+        "view": "72 · Winter on the lower cane",
+        "normalized_box": [
+          [
+            0.32941,
+            0.38316
+          ],
+          [
+            0.72875,
+            0.61398
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.2712492926699477,
+        "visible_bundle_face_samples_against_own_surface": 2011,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 600,
+        "view": "72 · Winter on the lower cane",
+        "normalized_box": [
+          [
+            0.33108,
+            0.38245
+          ],
+          [
+            0.72895,
+            0.626
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.2710527438610001,
+        "visible_bundle_face_samples_against_own_surface": 2026,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 624,
+        "view": "72 · Winter on the lower cane",
+        "normalized_box": [
+          [
+            0.33026,
+            0.38324
+          ],
+          [
+            0.72928,
+            0.61977
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.2707200762398535,
+        "visible_bundle_face_samples_against_own_surface": 2010,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 650,
+        "view": "72 · Winter on the lower cane",
+        "normalized_box": [
+          [
+            0.3242,
+            0.37908
+          ],
+          [
+            0.73277,
+            0.62884
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.2672273794178326,
+        "visible_bundle_face_samples_against_own_surface": 2024,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 666,
+        "view": "72 · Winter on the lower cane",
+        "normalized_box": [
+          [
+            0.31211,
+            0.37143
+          ],
+          [
+            0.74085,
+            0.65502
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.2591468239653505,
+        "visible_bundle_face_samples_against_own_surface": 2024,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 672,
+        "view": "72 · Winter on the lower cane",
+        "normalized_box": [
+          [
+            0.26424,
+            0.37025
+          ],
+          [
+            0.74228,
+            0.68138
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.2577206127572168,
+        "visible_bundle_face_samples_against_own_surface": 2022,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 677,
+        "view": "72 · Winter on the lower cane",
+        "normalized_box": [
+          [
+            0.31871,
+            0.37394
+          ],
+          [
+            0.7383,
+            0.64226
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.2616972145780232,
+        "visible_bundle_face_samples_against_own_surface": 2015,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 682,
+        "view": "72 · Winter on the lower cane",
+        "normalized_box": [
+          [
+            0.39819,
+            0.37766
+          ],
+          [
+            0.73435,
+            0.59008
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.26565336999809597,
+        "visible_bundle_face_samples_against_own_surface": 629,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 700,
+        "view": "72 · Winter on the lower cane",
+        "normalized_box": [
+          [
+            0.46006,
+            0.38335
+          ],
+          [
+            0.72715,
+            0.56102
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.2728471583240586,
+        "visible_bundle_face_samples_against_own_surface": 0,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 728,
+        "view": "72 · Winter on the lower cane",
+        "normalized_box": [
+          [
+            0.45968,
+            0.3832
+          ],
+          [
+            0.72681,
+            0.55969
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.27319018341648416,
+        "visible_bundle_face_samples_against_own_surface": 0,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 801,
+        "view": "72 · Winter on the lower cane",
+        "normalized_box": [
+          [
+            0.4607,
+            0.3846
+          ],
+          [
+            0.72552,
+            0.56032
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.27447860602902663,
+        "visible_bundle_face_samples_against_own_surface": 0,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 911,
+        "view": "72 · Winter on the lower cane",
+        "normalized_box": [
+          [
+            0.46476,
+            0.38563
+          ],
+          [
+            0.72494,
+            0.55827
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.2750599247089234,
+        "visible_bundle_face_samples_against_own_surface": 0,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 918,
+        "view": "72 · Winter on the lower cane",
+        "normalized_box": [
+          [
+            0.46336,
+            0.38592
+          ],
+          [
+            0.72418,
+            0.56122
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.2758197616205147,
+        "visible_bundle_face_samples_against_own_surface": 0,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 930,
+        "view": "72 · Winter on the lower cane",
+        "normalized_box": [
+          [
+            0.32929,
+            0.38163
+          ],
+          [
+            0.72909,
+            0.6239
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.27090944979585996,
+        "visible_bundle_face_samples_against_own_surface": 2034,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 955,
+        "view": "72 · Winter on the lower cane",
+        "normalized_box": [
+          [
+            0.33117,
+            0.38227
+          ],
+          [
+            0.72943,
+            0.61749
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.270574438478578,
+        "visible_bundle_face_samples_against_own_surface": 2009,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 978,
+        "view": "72 · Winter on the lower cane",
+        "normalized_box": [
+          [
+            0.33028,
+            0.38285
+          ],
+          [
+            0.72938,
+            0.62254
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.27061679149858364,
+        "visible_bundle_face_samples_against_own_surface": 2019,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 1022,
+        "view": "72 · Winter on the lower cane",
+        "normalized_box": [
+          [
+            0.31705,
+            0.37317
+          ],
+          [
+            0.73983,
+            0.63745
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.26017282260185093,
+        "visible_bundle_face_samples_against_own_surface": 2008,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 1031,
+        "view": "72 · Winter on the lower cane",
+        "normalized_box": [
+          [
+            0.25982,
+            0.37272
+          ],
+          [
+            0.74074,
+            0.69443
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.2592599735208643,
+        "visible_bundle_face_samples_against_own_surface": 2033,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 1043,
+        "view": "72 · Winter on the lower cane",
+        "normalized_box": [
+          [
+            0.43308,
+            0.37713
+          ],
+          [
+            0.73233,
+            0.56854
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.26766609883875814,
+        "visible_bundle_face_samples_against_own_surface": 0,
+        "bundle_triangle_centres": 2184
+      },
+      {
+        "frame": 1084,
+        "view": "72 · Winter on the lower cane",
+        "normalized_box": [
+          [
+            0.45935,
+            0.38146
+          ],
+          [
+            0.72776,
+            0.5615
+          ]
+        ],
+        "minimum_normalized_edge_clearance": 0.27223689824718,
+        "visible_bundle_face_samples_against_own_surface": 0,
+        "bundle_triangle_centres": 2184
+      }
+    ],
+    "sampled_visible_by_frame": {
+      "470": 24,
+      "527": 24,
+      "570": 24,
+      "579": 24,
+      "580": 24,
+      "582": 24,
+      "590": 24,
+      "600": 24,
+      "624": 24,
+      "650": 24,
+      "666": 24,
+      "672": 24,
+      "677": 24,
+      "682": 24,
+      "700": 24,
+      "728": 24,
+      "801": 24,
+      "911": 24,
+      "918": 24,
+      "930": 24,
+      "955": 24,
+      "978": 24,
+      "1022": 24,
+      "1031": 24,
+      "1043": 24,
+      "1084": 24
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "source_SHA256": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8",
+  "current_SHA256": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7",
+  "first_527": "14f140c040425b71f1b365705b04a1acee23b8f9ace1a104647e6d937a3e7f13",
+  "native_signatures": {
+    "identities": "d3a1363230ce92fb387c432d78ca8ff57fee01b896858c60496f998df6ce34cb",
+    "structure": "a86d0ec2a7511211f782e4b4d9c9fb233e76e55623944ecd2ff61eee8757a96e",
+    "leaves": "07b0df642be35d49a67b778b948308a140ffd23f80c359f26d98b913ef5e4160",
+    "flowers": "70f3725d1d1d46f43b1088369ba3c447856676714b13676ebaf450fbebbd8f08",
+    "nodes": "390be9ecd5c2b6017e7d7a7eda7fab58cb41919558640ba658ff2ca96d57b608",
+    "archive": "a88f33038302991e58d027767e4e54b5952ce4d5a9f5a2b28218a0c6bc640a95"
+  },
+  "compared": 155,
+  "old_control_vertex_overlays": [
+    560,
+    575,
+    590,
+    599,
+    744,
+    747,
+    752,
+    758,
+    765,
+    774,
+    786,
+    904,
+    911,
+    920,
+    927,
+    934,
+    942,
+    950,
+    1003
+  ],
+  "current_control_vertex_overlays": [
+    560,
+    575,
+    590,
+    599,
+    744,
+    747,
+    752,
+    758,
+    765,
+    774,
+    786,
+    904,
+    911,
+    920,
+    927,
+    934,
+    942,
+    950,
+    1003
+  ],
+  "maximum_abs_inset_change_px": 0.0,
+  "differences": [],
+  "arm_births": [
+    341.4,
+    319.0,
+    369.13,
+    295.0,
+    269.0,
+    399.0
+  ],
+  "additional_matching_measures": {
+    "sprig-runners": [
+      "shoots",
+      "leaves",
+      "intersections"
+    ],
+    "sprig-pinna": [
+      "objects",
+      "distinct_meshes",
+      "mesh_keys",
+      "leaflets",
+      "leaf_and_shape_identity",
+      "shape_calendars",
+      "shaft_rings",
+      "blade_starts",
+      "key_quad_cells",
+      "opposing_key_quads",
+      "unfolding_quad_cells",
+      "opposing_unfolding_quads"
+    ],
+    "sprig-stations": [
+      "terminal_rings_checked",
+      "surfaces"
+    ],
+    "air-check": [
+      "linked_florets",
+      "distinct_original_sprays",
+      "attachment_last_frame",
+      "airborne_frames"
+    ],
+    "blade-checks": [
+      "unique_meshes",
+      "unique_blades",
+      "total_leaflets_across_all_leaf_objects",
+      "stalk_socket_checks_all_keys"
+    ],
+    "attachment-check": [
+      "pedicels",
+      "inherited_pairs",
+      "opening_travel_frames_both_springs"
+    ],
+    "wood-check": [
+      "ridges",
+      "total_seating_checks"
+    ],
+    "cutting-checks": [
+      "contact_leaves",
+      "counts_frame_attached_cast_litter",
+      "checked_pose_range"
+    ]
+  },
+  "nursery": {
+    "checked_poses": 429,
+    "old_unconfirmed": 32,
+    "new_unconfirmed": 48,
+    "macro_samples_with_visible_trace_against_own_surface": 10,
+    "macro_sample_poses": 16
+  },
+  "runners": {
+    "checked_poses": 624,
+    "old_unconfirmed": 0,
+    "new_unconfirmed": 0,
+    "macro_samples_with_visible_trace_against_own_surface": 15,
+    "macro_sample_poses": 25
+  },
+  "scope": "Matching frames of the same 1,092-frame Japanese wisteria. The native signature domain is documented in sprig-identity.json; bud surface and scale geometry, study optics, growth-dependent down on leaflets and light response intentionally differ. The display comparison uses control-vertex bounds rounded by both audits and is not a full-resolution collision test."
+}

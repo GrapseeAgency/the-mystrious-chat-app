@@ -1,0 +1,525 @@
+{
+  "master_sha256": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7",
+  "baseline_sha256": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8",
+  "stills": {
+    "Fuyume-Sleeping.png": {
+      "camera": "70 · The vacant place",
+      "frame": 151,
+      "samples": 10,
+      "size": [
+        1052,
+        947
+      ],
+      "sha256": "c8eceeec675e550550a62f555a4bfb6a8f728bbbd35636bd5b561b7a78bc599c",
+      "rgb_sha256": "7a49f375d497e7f5445e072ddc079837c5540e04a6bd40bca65b38e3bcf1a789",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    },
+    "Fuyume-Unwrapping.png": {
+      "camera": "70 · The vacant place",
+      "frame": 179,
+      "samples": 10,
+      "size": [
+        1052,
+        947
+      ],
+      "sha256": "0b1476bf43c0be237108d533ad674b7b582fdaa34ca3846f10d6049fb3ca52a6",
+      "rgb_sha256": "c322249ceff9465ac4a481fe612a68218c4545e9d3d50bf9ee5a21966a75d634",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    },
+    "Fuyume-Folded.png": {
+      "camera": "71 · Under the unfolding leaf",
+      "frame": 185,
+      "samples": 9,
+      "size": [
+        963,
+        866
+      ],
+      "sha256": "9bd2bf777d3c54910319ebdf11682a20ffe42118e3ec2a5f170d11f059a51680",
+      "rgb_sha256": "4502fdd95b4ee1286c8a112badb463c4c44f1f138dbe73c23bbca41509abef17",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    },
+    "Fuyume-Young-Leaf.png": {
+      "camera": "71 · Under the unfolding leaf",
+      "frame": 191,
+      "samples": 9,
+      "size": [
+        963,
+        866
+      ],
+      "sha256": "e7e4fe506bff2d5e9ff46504a9bf3057fc39e3730e2e4d8cccc2a55e41e16715",
+      "rgb_sha256": "21ee9799d5ac3474b2c73a01cd272aa9a0f0986d8596dafb64f4675658741ab6",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    },
+    "Fuyume-New-Scar.png": {
+      "camera": "72 · Winter on the lower cane",
+      "frame": 582,
+      "samples": 9,
+      "size": [
+        963,
+        866
+      ],
+      "sha256": "ed36acda9ac4ad6ce43be73619b00936773b9c993e1f3c59509b701874425272",
+      "rgb_sha256": "c8d3748fdb955f3daffad3af3e6c06bb84eaea910fed47a177f32ea1cdb42b07",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    },
+    "Fuyume-Old-Cane.png": {
+      "camera": "72 · Winter on the lower cane",
+      "frame": 620,
+      "samples": 10,
+      "size": [
+        1052,
+        947
+      ],
+      "sha256": "4b96cf4e02c366a110f68ecd45db05a778efbc7c8d8f2e8360e6be0c9bd7a604",
+      "rgb_sha256": "b8df7c79ef2fa50daa593f37e1e622abe6f777a77943e858b1bed097b98edca6",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    },
+    "Fuyume-Scales.png": {
+      "camera": "72 · Winter on the lower cane",
+      "frame": 672,
+      "samples": 10,
+      "size": [
+        1052,
+        947
+      ],
+      "sha256": "9e51200f9eca9f660710889505b9f88dd8562b785b99251c7a0309476e6c4142",
+      "rgb_sha256": "70d5b91cc70b6d31fe74759fb02968359fa6b70ca2e1f1ef1a143645935fdcbd",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    },
+    "Fuyume-New-Stalk.png": {
+      "camera": "73 · The new stalk",
+      "frame": 681,
+      "samples": 9,
+      "size": [
+        963,
+        866
+      ],
+      "sha256": "c5502ab4ccf8ad1f8e161d629cb05ead66a24509471a86885d02dae5670a4326",
+      "rgb_sha256": "05bd9beb3d0eab752e7902102f9de858c0a29f29c4751ad2b3bd3d1a4a11a8ca",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    },
+    "Sprig-Cutting.png": {
+      "camera": "34 · Paired pinnae | F4",
+      "frame": 4,
+      "samples": 8,
+      "size": [
+        1061,
+        796
+      ],
+      "sha256": "1d7b383001a076525dfe7b9a87f6ccc1a76180c409dce3302faebde66efddf98",
+      "rgb_sha256": "485df42f28a576307e346af931e9657ad1a6110a6f5bb3d0537b6c279c0ff380",
+      "master": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7"
+    },
+    "Sprig-Slender.png": {
+      "camera": "43 · The bole thickens",
+      "frame": 93,
+      "samples": 6,
+      "size": [
+        663,
+        883
+      ],
+      "sha256": "916413547d03b7278123977cc50b0b949c9a9c7299baf6d616b326f656c4f40b",
+      "rgb_sha256": "bebbc11f6267e4ec30a4a95dc65b2fe32146006d575831ce85398d22ea01b1d6",
+      "master": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7"
+    },
+    "Sprig-Socket.png": {
+      "camera": "70 · The vacant place",
+      "frame": 119,
+      "samples": 9,
+      "size": [
+        963,
+        866
+      ],
+      "sha256": "6324654ce353799b0afb2bb2fa80dd1abaf28975e861cced8cc816371b7794be",
+      "rgb_sha256": "d9bfd39644005524ac4b9a8d93edc1c3800b356929c0583ac6dc7bdf845124d9",
+      "master": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7"
+    },
+    "Sprig-Trace.png": {
+      "camera": "70 · The vacant place",
+      "frame": 121,
+      "samples": 9,
+      "size": [
+        963,
+        866
+      ],
+      "sha256": "5f43d8756a4bd4bb1b67b4c8986d92153b5c5275ee404a35d511595d5feade50",
+      "rgb_sha256": "c51cc3119c5ca6372a943b7ad907ddca8c1edcb04807c7b3ccd444cdacbd1465",
+      "master": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7"
+    },
+    "Sprig-First-Winter.png": {
+      "camera": "36 · Winter axil | F151",
+      "frame": 151,
+      "samples": 8,
+      "size": [
+        834,
+        783
+      ],
+      "sha256": "73b67ddf7785aea2e35f164d8a1923d48c5a9ab9d5ca9e9d09dfb31f5652762a",
+      "rgb_sha256": "0b9629b97f944f6f4cbd3611c6f6e0ca7f4db059e5d6f34049cf79461f41abb5",
+      "master": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7"
+    },
+    "Sprig-Sleeping.png": {
+      "camera": "70 · The vacant place",
+      "frame": 151,
+      "samples": 10,
+      "size": [
+        1052,
+        947
+      ],
+      "sha256": "240e5490665f3fb3b5043c1c3902b217230c192a77899f815f50e571b04a9368",
+      "rgb_sha256": "cc123f8909d7d05b6fa827e513b398574dd6887fa60ec3fb1142f61612633f0b",
+      "master": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7"
+    },
+    "Sprig-Waking.png": {
+      "camera": "70 · The vacant place",
+      "frame": 173,
+      "samples": 9,
+      "size": [
+        963,
+        866
+      ],
+      "sha256": "1e2da19bccb394072ec1b0e953b937b3e435f08c873064642c0d534256f61a82",
+      "rgb_sha256": "6d564272aab2dde18c1b1d1eaf97204892967eeda6654c5eb87bbffa45358780",
+      "master": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7"
+    },
+    "Sprig-Unwrapping.png": {
+      "camera": "70 · The vacant place",
+      "frame": 179,
+      "samples": 10,
+      "size": [
+        1052,
+        947
+      ],
+      "sha256": "3b371b050fd65c186cfe0c5bc59474871ca67159ab0bfb7ed4ff66a95030b3c2",
+      "rgb_sha256": "4c531468d20f374d02127c9e85815aa87d2d7d7dac8eb4cb22630f7c7cebcdc5",
+      "master": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7"
+    },
+    "Sprig-Folded.png": {
+      "camera": "71 · Under the unfolding leaf",
+      "frame": 185,
+      "samples": 9,
+      "size": [
+        963,
+        866
+      ],
+      "sha256": "74924bb1d7808db116984bba9f74e2b4a516fd6f652210a23142f1a83de5cec5",
+      "rgb_sha256": "3f0e0c260fb7694fd98dd46bbef4f540f0520373f3ce3c6bcab922158c498c29",
+      "master": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7"
+    },
+    "Sprig-First-Return.png": {
+      "camera": "37 · Returning green | F186",
+      "frame": 186,
+      "samples": 8,
+      "size": [
+        948,
+        935
+      ],
+      "sha256": "f6bc807fbb7d75f4591afed2ecd95965ced2b74ae2f48b3177b146ed33351807",
+      "rgb_sha256": "a9f4d272fe38eff13fb2e5e70423041328a26ed8ded4d62995e217e958234ac6",
+      "master": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7"
+    },
+    "Sprig-Young-Leaf.png": {
+      "camera": "71 · Under the unfolding leaf",
+      "frame": 191,
+      "samples": 9,
+      "size": [
+        963,
+        866
+      ],
+      "sha256": "a3ea7b0ef5989a211915d46d39614946605e69badbba11cfbda179011391c056",
+      "rgb_sha256": "e5e89eb562b20594f5de65af42cf32e403d142c6a3e670d4ec96869e578cbfec",
+      "master": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7"
+    },
+    "Sprig-Down.png": {
+      "camera": "74 · Down before summer",
+      "frame": 188,
+      "samples": 12,
+      "size": [
+        1219,
+        1025
+      ],
+      "sha256": "209dcfc5b042041f07d2d83c19c3a44d01077d3b8c18282541b2857e1dcd7565",
+      "rgb_sha256": "5383bd071bb4eca6044f1f9c3c58774ecb3f94cda6af2dcb3f4318750baf9479",
+      "master": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7"
+    },
+    "Sprig-Thinning.png": {
+      "camera": "74 · Down before summer",
+      "frame": 194,
+      "samples": 10,
+      "size": [
+        1121,
+        942
+      ],
+      "sha256": "9e43ab53661f83d9ef912f9e8cdf93f10579a0e22ae04f59254b90e21e44a567",
+      "rgb_sha256": "dad02192d4252283986898fbac347a809dee8f94241f69d289a60a11a787dcfc",
+      "master": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7"
+    },
+    "Sprig-Clear.png": {
+      "camera": "74 · Down before summer",
+      "frame": 201,
+      "samples": 10,
+      "size": [
+        1121,
+        942
+      ],
+      "sha256": "a9ec363b8e060270610622a44c6f70faed4a1537fe13460a5ae260a1e9c92d1d",
+      "rgb_sha256": "9603ffc46c300dfb234848435ce64f1458622e97bde0436dbac0f4e794d9235c",
+      "master": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7"
+    },
+    "Sprig-Older.png": {
+      "camera": "43 · The bole thickens",
+      "frame": 527,
+      "samples": 6,
+      "size": [
+        663,
+        883
+      ],
+      "sha256": "371d215d1587f3b6b5f82437d3cf5c4d5be60813594fb2707b4a4c570bc2b111",
+      "rgb_sha256": "52445a05b35383bdedc0c59de6c0a55681553a183acadf5699e02d21d17c9f11",
+      "master": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7"
+    },
+    "Sprig-Gold.png": {
+      "camera": "55 · One shoot in daylight",
+      "frame": 570,
+      "samples": 6,
+      "size": [
+        772,
+        565
+      ],
+      "sha256": "8e579be62c8a6101b08cc11c71c7ccf9cdc9e385b16a0ee768e8e8565c958063",
+      "rgb_sha256": "e2e66bfbee42a57bf20c37f0d762ebe155e9108af19787a765c36a8c950ef9a5",
+      "master": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7"
+    },
+    "Sprig-Attached.png": {
+      "camera": "72 · Winter on the lower cane",
+      "frame": 579,
+      "samples": 9,
+      "size": [
+        963,
+        866
+      ],
+      "sha256": "d58ab771871809ff808d0496706027d4b29deb0359c61a06fe7b20890672a0b5",
+      "rgb_sha256": "768d7a0a451da7da21154f5c5c09a87d614ce85b5b13abed81071ff7c1493b3e",
+      "master": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7"
+    },
+    "Sprig-New-Scar.png": {
+      "camera": "72 · Winter on the lower cane",
+      "frame": 582,
+      "samples": 9,
+      "size": [
+        963,
+        866
+      ],
+      "sha256": "815a038c01dd64bdf1f74d8e20d2adce3d3bdf424785585cebaa1844170e14b5",
+      "rgb_sha256": "1ddc8d26725c55994cb42b78d3c2d93c3c6cfc20b73553186e029db766da10e2",
+      "master": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7"
+    },
+    "Sprig-Old-Cane.png": {
+      "camera": "72 · Winter on the lower cane",
+      "frame": 620,
+      "samples": 10,
+      "size": [
+        1052,
+        947
+      ],
+      "sha256": "ac6506cd02dbb56d4691ac07e3adc38cdbec6d485cc0c297e371ab53e09bc91c",
+      "rgb_sha256": "9d65693ed3db9fba43761d101e7d1496873819fc458f6d42e9ca6a978bb8e93b",
+      "master": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7"
+    },
+    "Sprig-Bare.png": {
+      "camera": "55 · One shoot in daylight",
+      "frame": 624,
+      "samples": 6,
+      "size": [
+        772,
+        565
+      ],
+      "sha256": "760aa5a9d1d6c822ee5a5781de516e18dd9188e80abc7dd6d30f161b5885f62e",
+      "rgb_sha256": "2148b0b827f43c23dc8e4e0a8029e3e4c8c753c6ab1c3ecc7b51daa0a526c620",
+      "master": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7"
+    },
+    "Sprig-Young-Silver.png": {
+      "camera": "75 · A returning leaflet",
+      "frame": 691,
+      "samples": 11,
+      "size": [
+        1145,
+        963
+      ],
+      "sha256": "266614bfebc8fa5295603691e469ab871ecbf69066abad449924fe02878bf049",
+      "rgb_sha256": "a43a796e2a036abcdedd4918518f46e094dd7afa82b01350ea4088cbb7ebea24",
+      "master": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7"
+    },
+    "Sprig-Margins.png": {
+      "camera": "75 · A returning leaflet",
+      "frame": 700,
+      "samples": 10,
+      "size": [
+        1084,
+        911
+      ],
+      "sha256": "0e3d5b18878ed8f9daec6bcf7a7661a50e55d0489cd1f3bde0f4add323aaf3a1",
+      "rgb_sha256": "af312618686859bb6bc74ed18444b233c9ec3ed6b721501d2bb297da64bdd4b2",
+      "master": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7"
+    },
+    "Sprig-Scales.png": {
+      "camera": "72 · Winter on the lower cane",
+      "frame": 672,
+      "samples": 10,
+      "size": [
+        1052,
+        947
+      ],
+      "sha256": "3ea6c0fdf9e6dbe2d2c881b4ec23a56443c966643bb5bca73addc9825be0a598",
+      "rgb_sha256": "6956319ab7c6414a4a753688499146ad116cef814b1bcf89e77f8539a5a04671",
+      "master": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7"
+    },
+    "Sprig-New-Stalk.png": {
+      "camera": "73 · The new stalk",
+      "frame": 681,
+      "samples": 9,
+      "size": [
+        963,
+        866
+      ],
+      "sha256": "09ad8445dd625bfd7e2e5ba9f6687b984cbbae1752e810783333d19b157d37c4",
+      "rgb_sha256": "7f46f6b818845415e5e494e8e8f9cd64c96d7f29067438713b97a997236ad52d",
+      "master": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7"
+    },
+    "Sprig-Flowers.png": {
+      "camera": "64 · From a closed bud",
+      "frame": 706,
+      "samples": 8,
+      "size": [
+        893,
+        798
+      ],
+      "sha256": "e191c089a334d9014af3bf37b55249d95a83a25d6704c706d8b731c15d0dcd48",
+      "rgb_sha256": "9222ee2b62ab0ad2e32a96effde7fe1392f55319a57ea3ac582ef5f583bf272e",
+      "master": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7"
+    },
+    "Sprig-Next-Winter.png": {
+      "camera": "72 · Winter on the lower cane",
+      "frame": 978,
+      "samples": 8,
+      "size": [
+        907,
+        816
+      ],
+      "sha256": "243503fd99cfd646323509a7fa669a4031a171a1efe2bd66f70a0220df46bc35",
+      "rgb_sha256": "fd26211805607030c12559c62693de28db453a08eff7138e5f0925a758cef866",
+      "master": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7"
+    },
+    "Sprig-Second-Start.png": {
+      "camera": "72 · Winter on the lower cane",
+      "frame": 1030,
+      "samples": 8,
+      "size": [
+        907,
+        816
+      ],
+      "sha256": "eb2314d7a048a4cc6febe146e8842eff62526a501bb983a2eef27c14dd624dfd",
+      "rgb_sha256": "76ebe786044c63099d426d420b715412fcfa1c202c83f27ff5dee40cc9eca493",
+      "master": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7"
+    },
+    "Sprig-Mature-Leaf.png": {
+      "camera": "73 · The new stalk",
+      "frame": 1044,
+      "samples": 8,
+      "size": [
+        907,
+        816
+      ],
+      "sha256": "c0bc92c974d1697f4ea396fee27741b71f05b445707da9d29795ea945dd9b394",
+      "rgb_sha256": "4e841561bf023c4fbceeb6a4355e6b66703d146b1368eb289a8f637413a20d11",
+      "master": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7"
+    },
+    "Sprig-Return.png": {
+      "camera": "75 · A returning leaflet",
+      "frame": 1050,
+      "samples": 10,
+      "size": [
+        1084,
+        911
+      ],
+      "sha256": "7ceca8edb05e1277c448f53cc22455de979f2fe0bb7ea58d0b83ee988a3e7c5f",
+      "rgb_sha256": "5fbce011b66b41878f908c0068e02d0d5965b5a498abbc534f933fa7daa29ebd",
+      "master": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7"
+    },
+    "Sprig-Adult.png": {
+      "camera": "20 · Wisteria | full specimen",
+      "frame": 726,
+      "samples": 8,
+      "size": [
+        721,
+        1284
+      ],
+      "sha256": "93ef8bef1794258e24b83695235f55c2569a5e49e077be55227dc453b821a32d",
+      "rgb_sha256": "2a25b50021e91705f73987a4a02a5694a08d5e0763c7a6db4440785ee36bd155",
+      "master": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7"
+    },
+    "Sprig-Profile.png": {
+      "camera": "21 · Wisteria | Anuxeve profile",
+      "frame": 726,
+      "samples": 8,
+      "size": [
+        752,
+        1483
+      ],
+      "sha256": "aa34a713e666ccabc2726ca66249bc3b5676baf2f5cb07de3d1016a744fd8cb4",
+      "rgb_sha256": "68c07ab3d4281148c4373f520c4eeb3cf3da4fde1beeda49e151a841594c7627",
+      "master": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7"
+    }
+  },
+  "controls": [
+    {
+      "matched": "Sleeping",
+      "frame": 151,
+      "changed_pixels_above_10_of_255_on_any_rgb_channel": 26398,
+      "pixel_count": 996244
+    },
+    {
+      "matched": "Unwrapping",
+      "frame": 179,
+      "changed_pixels_above_10_of_255_on_any_rgb_channel": 39258,
+      "pixel_count": 996244
+    },
+    {
+      "matched": "Folded",
+      "frame": 185,
+      "changed_pixels_above_10_of_255_on_any_rgb_channel": 3810,
+      "pixel_count": 833958
+    },
+    {
+      "matched": "Young-Leaf",
+      "frame": 191,
+      "changed_pixels_above_10_of_255_on_any_rgb_channel": 2447,
+      "pixel_count": 833958
+    },
+    {
+      "matched": "New-Scar",
+      "frame": 582,
+      "changed_pixels_above_10_of_255_on_any_rgb_channel": 27742,
+      "pixel_count": 833958
+    },
+    {
+      "matched": "Old-Cane",
+      "frame": 620,
+      "changed_pixels_above_10_of_255_on_any_rgb_channel": 35851,
+      "pixel_count": 996244
+    },
+    {
+      "matched": "Scales",
+      "frame": 672,
+      "changed_pixels_above_10_of_255_on_any_rgb_channel": 55500,
+      "pixel_count": 996244
+    },
+    {
+      "matched": "New-Stalk",
+      "frame": 681,
+      "changed_pixels_above_10_of_255_on_any_rgb_channel": 7432,
+      "pixel_count": 833958
+    }
+  ],
+  "note": "Matched-view differences include possible Cycles noise. They are not a visual-quality metric."
+}
