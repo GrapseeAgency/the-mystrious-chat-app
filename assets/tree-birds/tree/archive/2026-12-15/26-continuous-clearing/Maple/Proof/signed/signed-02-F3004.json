@@ -1,0 +1,53 @@
+{
+  "scene": "Maple | Between the Lobes",
+  "frame": 3004,
+  "camera": "F",
+  "title": "The bare tree",
+  "world": [
+    [
+      0.9783263206481934,
+      -0.040427304804325104,
+      0.2030842900276184,
+      3.762381076812744
+    ],
+    [
+      0.2070690542459488,
+      0.19100421667099,
+      -0.9594997763633728,
+      -17.959402084350586
+    ],
+    [
+      3.450899654922068e-08,
+      0.9807563424110413,
+      0.1952356994152069,
+      5.833348274230957
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "focus": 19.135000228881836,
+  "aperture": 13.899999618530273,
+  "type": "PERSP",
+  "lens": 86.0,
+  "fit": "AUTO",
+  "scale": 6.0,
+  "shift_x": 0.0,
+  "shift_y": 0.0,
+  "w": 882,
+  "h": 662,
+  "samples": 5,
+  "exposure": -0.18000000715255737,
+  "white_balance_temperature": 6500.0,
+  "published_source_commit": "8f0a520293ee1ec8e2d4d78aef0a99b80be8ea32",
+  "published_source_frame_sha256": "f512e4d24f406ffb991c930c4b983b5a3694106a1c03151adfc918c6909e2de0",
+  "published_source_path": "Proof/still/still-06-F3004.png",
+  "published_source_master_sha256": "639726d06d541dad5ee2ec82864881c437ce80727fc21a49852463c74cc5bd6e",
+  "resolution": [
+    882,
+    662
+  ]
+}

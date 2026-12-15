@@ -1,0 +1,53 @@
+{
+  "scene": "Maple | Between the Lobes",
+  "frame": 3064,
+  "camera": "O",
+  "title": "Paired wings",
+  "world": [
+    [
+      -0.5,
+      -0.7848857641220093,
+      -0.36599814891815186,
+      -2.744598627090454
+    ],
+    [
+      -0.8660255670547485,
+      0.4531536102294922,
+      0.2113093137741089,
+      -0.134818434715271
+    ],
+    [
+      -2.6298809530089784e-07,
+      0.4226183593273163,
+      -0.9063079953193665,
+      1.177491307258606
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "focus": 0.21699999272823334,
+  "aperture": 53.0,
+  "type": "PERSP",
+  "lens": 92.0,
+  "fit": "AUTO",
+  "scale": 6.0,
+  "shift_x": 0.0,
+  "shift_y": 0.0,
+  "w": 882,
+  "h": 662,
+  "samples": 5,
+  "exposure": -0.18000000715255737,
+  "white_balance_temperature": 6500.0,
+  "published_source_commit": "8f0a520293ee1ec8e2d4d78aef0a99b80be8ea32",
+  "published_source_frame_sha256": "99553415559fcdd8e66beb5f77f0455be3eaec717f42b6b70ae8cca252df8b6f",
+  "published_source_path": "Proof/still/still-11-O3064.png",
+  "published_source_master_sha256": "639726d06d541dad5ee2ec82864881c437ce80727fc21a49852463c74cc5bd6e",
+  "resolution": [
+    882,
+    662
+  ]
+}

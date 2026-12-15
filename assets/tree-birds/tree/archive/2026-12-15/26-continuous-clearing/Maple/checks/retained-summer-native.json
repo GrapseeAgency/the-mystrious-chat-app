@@ -1,0 +1,18 @@
+{
+  "frame": 3098,
+  "camera": "PL",
+  "native_pixels": [
+    290,
+    628
+  ],
+  "portrait_presentation_pixels": [
+    390,
+    844
+  ],
+  "source_master_sha256": "69af48233a890abb08fb89e99703cf9120cf3ca816e6e54dfcfeb7452ea8098f",
+  "source_authored_save_sha256": "b9710deab3b462f87dc3d803123449a6e8766f4d4c8344be55ceac2dd1064dd2",
+  "picture": "Proof/portrait/portrait-10-PL3098.png",
+  "old_file_sha256": "138d4b93d6c60f655e252eb230c20311d341e086f6c39c974289eea4a8371b6a",
+  "published_proof_sha256": "138d4b93d6c60f655e252eb230c20311d341e086f6c39c974289eea4a8371b6a",
+  "scope": "This visually inspected lower-resolution render came from the exact authored save whose native bytes are preserved in the final editable. No pixels were altered in the individual proof PNG."
+}

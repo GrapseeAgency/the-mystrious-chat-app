@@ -1,0 +1,9 @@
+{
+  "archive_sha256": "69af48233a890abb08fb89e99703cf9120cf3ca816e6e54dfcfeb7452ea8098f",
+  "prior_landscape_authoring_sha256": "307901c1e6e870711679874f4705ecb6c908d6b29d5797904e920a977879a9c2",
+  "witness": "Proof/ground/ground-04-OA0113.png",
+  "pixel_exact_rerender": true,
+  "proof_sha256": "0d5c9497fffd14f1659fb3a386cbe1ef97cdd45f81688d499907dfe31ebdc614",
+  "settled_rerender_sha256": "56f7f83f186360f677c5362a6c323c5832f4f60e96a2e2112df1dcd30cd0dddf",
+  "scope": "Five early ground plates were retained when only the optional portrait collection changed. This new native repeat independently checks their shared outdoor view at frame 113."
+}

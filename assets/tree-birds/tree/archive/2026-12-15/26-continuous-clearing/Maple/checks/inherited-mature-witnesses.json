@@ -1,0 +1,44 @@
+[
+  {
+    "new": "Proof/signed/signed-00-F1801.png",
+    "parent_path": "Proof/whole/whole-02-F1801.png",
+    "parent_sha256": "aea5af1df5161fe4c88bd5bc584d85e587f50d65ac1a36d31133411e410166fa",
+    "parent_master_sha256": "2ed22554dabf4c01eb6197d76d16bd06fd7d6460009a8102aa518cd44d4e438f",
+    "parent_commit": "5313ca8908f43dd1234eb72d6b57fb9dc64ae2e7"
+  },
+  {
+    "new": "Proof/signed/signed-01-F2972.png",
+    "parent_path": "Proof/whole/whole-03-F2972.png",
+    "parent_sha256": "412d2d8f7a643bdce87b6af03ac2db397220f757578a3a04e995c7b4dfeb3fbd",
+    "parent_master_sha256": "2ed22554dabf4c01eb6197d76d16bd06fd7d6460009a8102aa518cd44d4e438f",
+    "parent_commit": "5313ca8908f43dd1234eb72d6b57fb9dc64ae2e7"
+  },
+  {
+    "new": "Proof/signed/signed-02-F3004.png",
+    "parent_path": "Proof/whole/whole-04-F3004.png",
+    "parent_sha256": "f512e4d24f406ffb991c930c4b983b5a3694106a1c03151adfc918c6909e2de0",
+    "parent_master_sha256": "2ed22554dabf4c01eb6197d76d16bd06fd7d6460009a8102aa518cd44d4e438f",
+    "parent_commit": "5313ca8908f43dd1234eb72d6b57fb9dc64ae2e7"
+  },
+  {
+    "new": "Proof/signed/signed-03-AG3026.png",
+    "parent_path": "Proof/whole/whole-05-AG3026.png",
+    "parent_sha256": "3aa4b31787fb66c7f5d4213a1118440c8b881c5628a37d2f1b37c9aa749130c6",
+    "parent_master_sha256": "2ed22554dabf4c01eb6197d76d16bd06fd7d6460009a8102aa518cd44d4e438f",
+    "parent_commit": "5313ca8908f43dd1234eb72d6b57fb9dc64ae2e7"
+  },
+  {
+    "new": "Proof/signed/signed-04-O3064.png",
+    "parent_path": "Proof/whole/whole-06-O3064.png",
+    "parent_sha256": "99553415559fcdd8e66beb5f77f0455be3eaec717f42b6b70ae8cca252df8b6f",
+    "parent_master_sha256": "2ed22554dabf4c01eb6197d76d16bd06fd7d6460009a8102aa518cd44d4e438f",
+    "parent_commit": "5313ca8908f43dd1234eb72d6b57fb9dc64ae2e7"
+  },
+  {
+    "new": "Proof/signed/signed-05-F3098.png",
+    "parent_path": "Proof/whole/whole-07-F3098.png",
+    "parent_sha256": "486c5623c9b691f5e943cc07c6c12ab4df3a058c73a1c1ac2c4e14e96dd1674e",
+    "parent_master_sha256": "2ed22554dabf4c01eb6197d76d16bd06fd7d6460009a8102aa518cd44d4e438f",
+    "parent_commit": "5313ca8908f43dd1234eb72d6b57fb9dc64ae2e7"
+  }
+]

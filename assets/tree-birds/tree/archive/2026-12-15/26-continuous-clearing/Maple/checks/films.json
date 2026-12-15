@@ -1,0 +1,880 @@
+{
+  "clearing": {
+    "file": "Maple-Still-Under-the-Sky.mp4",
+    "sha256": "8a1ac9ebfdca600175eb42951ed9e8ad48195e0758d50c45efd904f138a53a8c",
+    "resolution": [
+      480,
+      360
+    ],
+    "fps": 6,
+    "frames": 63,
+    "distinct_source_images": 26,
+    "distinct_decoded": 52,
+    "duration": 10.5,
+    "ledger": [
+      {
+        "path": "Proof/ground/ground-00-OA0001.png",
+        "sha256": "95fe9423b6d8cec2807282f06f107f49324c42a82114df0ff44bf38d49222a27",
+        "kind": "native fixed witness",
+        "original_frame": 1,
+        "camera": "OA",
+        "output_frame": 0
+      },
+      {
+        "path": "Proof/ground/ground-00-OA0001.png",
+        "sha256": "95fe9423b6d8cec2807282f06f107f49324c42a82114df0ff44bf38d49222a27",
+        "kind": "native fixed witness",
+        "original_frame": 1,
+        "camera": "OA",
+        "output_frame": 1
+      },
+      {
+        "path": "Proof/ground/ground-00-OA0001.png",
+        "sha256": "95fe9423b6d8cec2807282f06f107f49324c42a82114df0ff44bf38d49222a27",
+        "kind": "native fixed witness",
+        "original_frame": 1,
+        "camera": "OA",
+        "output_frame": 2
+      },
+      {
+        "path": "Proof/ground/ground-00-OA0001.png",
+        "sha256": "95fe9423b6d8cec2807282f06f107f49324c42a82114df0ff44bf38d49222a27",
+        "kind": "native fixed witness",
+        "original_frame": 1,
+        "camera": "OA",
+        "output_frame": 3
+      },
+      {
+        "path": "Proof/ground/ground-01-OC0032.png",
+        "sha256": "9642b18581c95f0d7b817816ecb31efa56b9b5efb288d6dcc5d2ff2ece0a0459",
+        "kind": "native fixed witness",
+        "original_frame": 32,
+        "camera": "OC",
+        "output_frame": 4
+      },
+      {
+        "path": "Proof/ground/ground-01-OC0032.png",
+        "sha256": "9642b18581c95f0d7b817816ecb31efa56b9b5efb288d6dcc5d2ff2ece0a0459",
+        "kind": "native fixed witness",
+        "original_frame": 32,
+        "camera": "OC",
+        "output_frame": 5
+      },
+      {
+        "path": "Proof/ground/ground-01-OC0032.png",
+        "sha256": "9642b18581c95f0d7b817816ecb31efa56b9b5efb288d6dcc5d2ff2ece0a0459",
+        "kind": "native fixed witness",
+        "original_frame": 32,
+        "camera": "OC",
+        "output_frame": 6
+      },
+      {
+        "path": "Proof/ground/ground-02-OA0066.png",
+        "sha256": "be84424c8e37ff2f685eecd2ec2724a574ac57167f0ea1d4b02f08305b79060a",
+        "kind": "native fixed witness",
+        "original_frame": 66,
+        "camera": "OA",
+        "output_frame": 7
+      },
+      {
+        "path": "Proof/ground/ground-02-OA0066.png",
+        "sha256": "be84424c8e37ff2f685eecd2ec2724a574ac57167f0ea1d4b02f08305b79060a",
+        "kind": "native fixed witness",
+        "original_frame": 66,
+        "camera": "OA",
+        "output_frame": 8
+      },
+      {
+        "path": "Proof/ground/ground-02-OA0066.png",
+        "sha256": "be84424c8e37ff2f685eecd2ec2724a574ac57167f0ea1d4b02f08305b79060a",
+        "kind": "native fixed witness",
+        "original_frame": 66,
+        "camera": "OA",
+        "output_frame": 9
+      },
+      {
+        "path": "Proof/ground/ground-03-OA0091.png",
+        "sha256": "6ccd4187b6f892ae38a83bca8f494b3ba5af0e592b21666d394d31399da83869",
+        "kind": "native fixed witness",
+        "original_frame": 91,
+        "camera": "OA",
+        "output_frame": 10
+      },
+      {
+        "path": "Proof/ground/ground-03-OA0091.png",
+        "sha256": "6ccd4187b6f892ae38a83bca8f494b3ba5af0e592b21666d394d31399da83869",
+        "kind": "native fixed witness",
+        "original_frame": 91,
+        "camera": "OA",
+        "output_frame": 11
+      },
+      {
+        "path": "Proof/ground/ground-03-OA0091.png",
+        "sha256": "6ccd4187b6f892ae38a83bca8f494b3ba5af0e592b21666d394d31399da83869",
+        "kind": "native fixed witness",
+        "original_frame": 91,
+        "camera": "OA",
+        "output_frame": 12
+      },
+      {
+        "path": "Proof/motion/motion-00-OA0090.png",
+        "sha256": "12497e176c1aa4ed7bddbdf5af70c2dbc64985baaaa461a32249b6ee9810828c",
+        "kind": "native wind motion",
+        "original_frame": 90,
+        "camera": "OA",
+        "output_frame": 13
+      },
+      {
+        "path": "Proof/motion/motion-01-OA0092.png",
+        "sha256": "715f491e07937292962ae39189c2eae006ed75014e1070caf3d908d71ebcbb26",
+        "kind": "native wind motion",
+        "original_frame": 92,
+        "camera": "OA",
+        "output_frame": 14
+      },
+      {
+        "path": "Proof/motion/motion-02-OA0094.png",
+        "sha256": "e7aa5a817d7434752c172c1e844b53eed738daca8eec5fc0723b8a95db05f5b6",
+        "kind": "native wind motion",
+        "original_frame": 94,
+        "camera": "OA",
+        "output_frame": 15
+      },
+      {
+        "path": "Proof/motion/motion-03-OA0096.png",
+        "sha256": "de5907fbc467eecd96c7a3e2861c5eab105fc42fa1e2eadabbc6901a5d2c010d",
+        "kind": "native wind motion",
+        "original_frame": 96,
+        "camera": "OA",
+        "output_frame": 16
+      },
+      {
+        "path": "Proof/motion/motion-04-OA0098.png",
+        "sha256": "e96f6015e785506db31c1c7953799cdd949b95bce861a6903ad13b24bf0c662c",
+        "kind": "native wind motion",
+        "original_frame": 98,
+        "camera": "OA",
+        "output_frame": 17
+      },
+      {
+        "path": "Proof/motion/motion-05-OA0100.png",
+        "sha256": "7df50dbb3f292fcf9640060a4a8035c626939d5467652548f60bac50903129e1",
+        "kind": "native wind motion",
+        "original_frame": 100,
+        "camera": "OA",
+        "output_frame": 18
+      },
+      {
+        "path": "Proof/motion/motion-06-OA0102.png",
+        "sha256": "b2d9cf2056c08a32104d353ca84fb2294af7d082a495ba7f798b038a956fd064",
+        "kind": "native wind motion",
+        "original_frame": 102,
+        "camera": "OA",
+        "output_frame": 19
+      },
+      {
+        "path": "Proof/motion/motion-07-OA0104.png",
+        "sha256": "37e0f6b4325599da0e568515b4dbd1014981ba8a64aafffb937b35cd1c0eda8c",
+        "kind": "native wind motion",
+        "original_frame": 104,
+        "camera": "OA",
+        "output_frame": 20
+      },
+      {
+        "path": "Proof/motion/motion-08-OA0106.png",
+        "sha256": "20f2808e7e37dd6c91c50efb010ef58385f566882f93acd43a7dafc5865c092c",
+        "kind": "native wind motion",
+        "original_frame": 106,
+        "camera": "OA",
+        "output_frame": 21
+      },
+      {
+        "path": "Proof/motion/motion-09-OA0108.png",
+        "sha256": "f7de5aad84ce28701ac037e04be5b210a8c19610a3d15ff35e207c7b8b370910",
+        "kind": "native wind motion",
+        "original_frame": 108,
+        "camera": "OA",
+        "output_frame": 22
+      },
+      {
+        "path": "Proof/motion/motion-10-OA0110.png",
+        "sha256": "eba653fa6ecc295cb781f3dac53c7d6a05f28c948df1b5acb550f18eef33ef7d",
+        "kind": "native wind motion",
+        "original_frame": 110,
+        "camera": "OA",
+        "output_frame": 23
+      },
+      {
+        "path": "Proof/motion/motion-11-OA0112.png",
+        "sha256": "a25d3a461b4484479276b68dc39076a37181eb7d7702634d07b4d9ecb1e0010c",
+        "kind": "native wind motion",
+        "original_frame": 112,
+        "camera": "OA",
+        "output_frame": 24
+      },
+      {
+        "path": "Proof/ground/ground-05-OA0136.png",
+        "sha256": "5a8aa9d70dd445703ce9cc130d04502857b81a42bbca79d8d128a0e1e8ef0fea",
+        "kind": "native clearing and join",
+        "original_frame": 136,
+        "camera": "OA",
+        "output_frame": 25
+      },
+      {
+        "path": "Proof/ground/ground-05-OA0136.png",
+        "sha256": "5a8aa9d70dd445703ce9cc130d04502857b81a42bbca79d8d128a0e1e8ef0fea",
+        "kind": "native clearing and join",
+        "original_frame": 136,
+        "camera": "OA",
+        "output_frame": 26
+      },
+      {
+        "path": "Proof/ground/ground-05-OA0136.png",
+        "sha256": "5a8aa9d70dd445703ce9cc130d04502857b81a42bbca79d8d128a0e1e8ef0fea",
+        "kind": "native clearing and join",
+        "original_frame": 136,
+        "camera": "OA",
+        "output_frame": 27
+      },
+      {
+        "path": "Proof/ground/ground-06-OA0145.png",
+        "sha256": "28dfe664f60deb268d084841562438671618b99aded58b790e4fe958e82f08c1",
+        "kind": "native clearing and join",
+        "original_frame": 145,
+        "camera": "OA",
+        "output_frame": 28
+      },
+      {
+        "path": "Proof/ground/ground-06-OA0145.png",
+        "sha256": "28dfe664f60deb268d084841562438671618b99aded58b790e4fe958e82f08c1",
+        "kind": "native clearing and join",
+        "original_frame": 145,
+        "camera": "OA",
+        "output_frame": 29
+      },
+      {
+        "path": "Proof/ground/ground-06-OA0145.png",
+        "sha256": "28dfe664f60deb268d084841562438671618b99aded58b790e4fe958e82f08c1",
+        "kind": "native clearing and join",
+        "original_frame": 145,
+        "camera": "OA",
+        "output_frame": 30
+      },
+      {
+        "path": "Proof/ground/ground-07-OA0153.png",
+        "sha256": "644ebc236024e8250e2fdeac93c705da17e636c20f33c1d24c800fc57708af9e",
+        "kind": "native clearing and join",
+        "original_frame": 153,
+        "camera": "OA",
+        "output_frame": 31
+      },
+      {
+        "path": "Proof/ground/ground-07-OA0153.png",
+        "sha256": "644ebc236024e8250e2fdeac93c705da17e636c20f33c1d24c800fc57708af9e",
+        "kind": "native clearing and join",
+        "original_frame": 153,
+        "camera": "OA",
+        "output_frame": 32
+      },
+      {
+        "path": "Proof/ground/ground-07-OA0153.png",
+        "sha256": "644ebc236024e8250e2fdeac93c705da17e636c20f33c1d24c800fc57708af9e",
+        "kind": "native clearing and join",
+        "original_frame": 153,
+        "camera": "OA",
+        "output_frame": 33
+      },
+      {
+        "path": "Proof/ground/ground-08-OA0168.png",
+        "sha256": "bb66461038e5c70bf6d95e4e5480384629f62805c34ae0ed3a4377e5e05a98b2",
+        "kind": "native clearing and join",
+        "original_frame": 168,
+        "camera": "OA",
+        "output_frame": 34
+      },
+      {
+        "path": "Proof/ground/ground-08-OA0168.png",
+        "sha256": "bb66461038e5c70bf6d95e4e5480384629f62805c34ae0ed3a4377e5e05a98b2",
+        "kind": "native clearing and join",
+        "original_frame": 168,
+        "camera": "OA",
+        "output_frame": 35
+      },
+      {
+        "path": "Proof/ground/ground-08-OA0168.png",
+        "sha256": "bb66461038e5c70bf6d95e4e5480384629f62805c34ae0ed3a4377e5e05a98b2",
+        "kind": "native clearing and join",
+        "original_frame": 168,
+        "camera": "OA",
+        "output_frame": 36
+      },
+      {
+        "path": "Proof/ground/ground-08-OA0168.png",
+        "sha256": "bb66461038e5c70bf6d95e4e5480384629f62805c34ae0ed3a4377e5e05a98b2",
+        "kind": "native clearing and join",
+        "original_frame": 168,
+        "camera": "OA",
+        "output_frame": 37
+      },
+      {
+        "path": "Proof/signed/signed-00-F1801.png",
+        "sha256": "aea5af1df5161fe4c88bd5bc584d85e587f50d65ac1a36d31133411e410166fa",
+        "kind": "signed mature native witness",
+        "original_frame": 1801,
+        "camera": "F",
+        "output_frame": 38
+      },
+      {
+        "path": "Proof/signed/signed-00-F1801.png",
+        "sha256": "aea5af1df5161fe4c88bd5bc584d85e587f50d65ac1a36d31133411e410166fa",
+        "kind": "signed mature native witness",
+        "original_frame": 1801,
+        "camera": "F",
+        "output_frame": 39
+      },
+      {
+        "path": "Proof/signed/signed-00-F1801.png",
+        "sha256": "aea5af1df5161fe4c88bd5bc584d85e587f50d65ac1a36d31133411e410166fa",
+        "kind": "signed mature native witness",
+        "original_frame": 1801,
+        "camera": "F",
+        "output_frame": 40
+      },
+      {
+        "path": "Proof/signed/signed-00-F1801.png",
+        "sha256": "aea5af1df5161fe4c88bd5bc584d85e587f50d65ac1a36d31133411e410166fa",
+        "kind": "signed mature native witness",
+        "original_frame": 1801,
+        "camera": "F",
+        "output_frame": 41
+      },
+      {
+        "path": "Proof/signed/signed-01-F2972.png",
+        "sha256": "412d2d8f7a643bdce87b6af03ac2db397220f757578a3a04e995c7b4dfeb3fbd",
+        "kind": "signed mature native witness",
+        "original_frame": 2972,
+        "camera": "F",
+        "output_frame": 42
+      },
+      {
+        "path": "Proof/signed/signed-01-F2972.png",
+        "sha256": "412d2d8f7a643bdce87b6af03ac2db397220f757578a3a04e995c7b4dfeb3fbd",
+        "kind": "signed mature native witness",
+        "original_frame": 2972,
+        "camera": "F",
+        "output_frame": 43
+      },
+      {
+        "path": "Proof/signed/signed-01-F2972.png",
+        "sha256": "412d2d8f7a643bdce87b6af03ac2db397220f757578a3a04e995c7b4dfeb3fbd",
+        "kind": "signed mature native witness",
+        "original_frame": 2972,
+        "camera": "F",
+        "output_frame": 44
+      },
+      {
+        "path": "Proof/signed/signed-01-F2972.png",
+        "sha256": "412d2d8f7a643bdce87b6af03ac2db397220f757578a3a04e995c7b4dfeb3fbd",
+        "kind": "signed mature native witness",
+        "original_frame": 2972,
+        "camera": "F",
+        "output_frame": 45
+      },
+      {
+        "path": "Proof/signed/signed-02-F3004.png",
+        "sha256": "f512e4d24f406ffb991c930c4b983b5a3694106a1c03151adfc918c6909e2de0",
+        "kind": "signed mature native witness",
+        "original_frame": 3004,
+        "camera": "F",
+        "output_frame": 46
+      },
+      {
+        "path": "Proof/signed/signed-02-F3004.png",
+        "sha256": "f512e4d24f406ffb991c930c4b983b5a3694106a1c03151adfc918c6909e2de0",
+        "kind": "signed mature native witness",
+        "original_frame": 3004,
+        "camera": "F",
+        "output_frame": 47
+      },
+      {
+        "path": "Proof/signed/signed-02-F3004.png",
+        "sha256": "f512e4d24f406ffb991c930c4b983b5a3694106a1c03151adfc918c6909e2de0",
+        "kind": "signed mature native witness",
+        "original_frame": 3004,
+        "camera": "F",
+        "output_frame": 48
+      },
+      {
+        "path": "Proof/signed/signed-02-F3004.png",
+        "sha256": "f512e4d24f406ffb991c930c4b983b5a3694106a1c03151adfc918c6909e2de0",
+        "kind": "signed mature native witness",
+        "original_frame": 3004,
+        "camera": "F",
+        "output_frame": 49
+      },
+      {
+        "path": "Proof/signed/signed-03-AG3026.png",
+        "sha256": "3aa4b31787fb66c7f5d4213a1118440c8b881c5628a37d2f1b37c9aa749130c6",
+        "kind": "signed mature native witness",
+        "original_frame": 3026,
+        "camera": "AG",
+        "output_frame": 50
+      },
+      {
+        "path": "Proof/signed/signed-03-AG3026.png",
+        "sha256": "3aa4b31787fb66c7f5d4213a1118440c8b881c5628a37d2f1b37c9aa749130c6",
+        "kind": "signed mature native witness",
+        "original_frame": 3026,
+        "camera": "AG",
+        "output_frame": 51
+      },
+      {
+        "path": "Proof/signed/signed-03-AG3026.png",
+        "sha256": "3aa4b31787fb66c7f5d4213a1118440c8b881c5628a37d2f1b37c9aa749130c6",
+        "kind": "signed mature native witness",
+        "original_frame": 3026,
+        "camera": "AG",
+        "output_frame": 52
+      },
+      {
+        "path": "Proof/signed/signed-03-AG3026.png",
+        "sha256": "3aa4b31787fb66c7f5d4213a1118440c8b881c5628a37d2f1b37c9aa749130c6",
+        "kind": "signed mature native witness",
+        "original_frame": 3026,
+        "camera": "AG",
+        "output_frame": 53
+      },
+      {
+        "path": "Proof/signed/signed-04-O3064.png",
+        "sha256": "99553415559fcdd8e66beb5f77f0455be3eaec717f42b6b70ae8cca252df8b6f",
+        "kind": "signed mature native witness",
+        "original_frame": 3064,
+        "camera": "O",
+        "output_frame": 54
+      },
+      {
+        "path": "Proof/signed/signed-04-O3064.png",
+        "sha256": "99553415559fcdd8e66beb5f77f0455be3eaec717f42b6b70ae8cca252df8b6f",
+        "kind": "signed mature native witness",
+        "original_frame": 3064,
+        "camera": "O",
+        "output_frame": 55
+      },
+      {
+        "path": "Proof/signed/signed-04-O3064.png",
+        "sha256": "99553415559fcdd8e66beb5f77f0455be3eaec717f42b6b70ae8cca252df8b6f",
+        "kind": "signed mature native witness",
+        "original_frame": 3064,
+        "camera": "O",
+        "output_frame": 56
+      },
+      {
+        "path": "Proof/signed/signed-04-O3064.png",
+        "sha256": "99553415559fcdd8e66beb5f77f0455be3eaec717f42b6b70ae8cca252df8b6f",
+        "kind": "signed mature native witness",
+        "original_frame": 3064,
+        "camera": "O",
+        "output_frame": 57
+      },
+      {
+        "path": "Proof/signed/signed-05-F3098.png",
+        "sha256": "486c5623c9b691f5e943cc07c6c12ab4df3a058c73a1c1ac2c4e14e96dd1674e",
+        "kind": "signed mature native witness",
+        "original_frame": 3098,
+        "camera": "F",
+        "output_frame": 58
+      },
+      {
+        "path": "Proof/signed/signed-05-F3098.png",
+        "sha256": "486c5623c9b691f5e943cc07c6c12ab4df3a058c73a1c1ac2c4e14e96dd1674e",
+        "kind": "signed mature native witness",
+        "original_frame": 3098,
+        "camera": "F",
+        "output_frame": 59
+      },
+      {
+        "path": "Proof/signed/signed-05-F3098.png",
+        "sha256": "486c5623c9b691f5e943cc07c6c12ab4df3a058c73a1c1ac2c4e14e96dd1674e",
+        "kind": "signed mature native witness",
+        "original_frame": 3098,
+        "camera": "F",
+        "output_frame": 60
+      },
+      {
+        "path": "Proof/signed/signed-05-F3098.png",
+        "sha256": "486c5623c9b691f5e943cc07c6c12ab4df3a058c73a1c1ac2c4e14e96dd1674e",
+        "kind": "signed mature native witness",
+        "original_frame": 3098,
+        "camera": "F",
+        "output_frame": 61
+      },
+      {
+        "path": "Proof/signed/signed-05-F3098.png",
+        "sha256": "486c5623c9b691f5e943cc07c6c12ab4df3a058c73a1c1ac2c4e14e96dd1674e",
+        "kind": "signed mature native witness",
+        "original_frame": 3098,
+        "camera": "F",
+        "output_frame": 62
+      }
+    ]
+  },
+  "portrait": {
+    "file": "Maple-The-Whole-Crown.mp4",
+    "sha256": "a6f0cc81816070af6cf8262a749420f86db051b48f2fb981a4b90890cdacc7d9",
+    "resolution": [
+      390,
+      844
+    ],
+    "fps": 6,
+    "frames": 43,
+    "distinct_source_images": 9,
+    "distinct_decoded": 30,
+    "duration": 7.166667,
+    "ledger": [
+      {
+        "path": "Proof/portrait/portrait-00-PO0001.png",
+        "sha256": "beafcc9286fa1fd45cd844e12cfb8b0bff66acdd3d4f4a8fbdd5f0065a64e54d",
+        "kind": "native portrait hold",
+        "original_frame": 1,
+        "camera": "PO",
+        "output_frame": 0
+      },
+      {
+        "path": "Proof/portrait/portrait-00-PO0001.png",
+        "sha256": "beafcc9286fa1fd45cd844e12cfb8b0bff66acdd3d4f4a8fbdd5f0065a64e54d",
+        "kind": "native portrait hold",
+        "original_frame": 1,
+        "camera": "PO",
+        "output_frame": 1
+      },
+      {
+        "path": "Proof/portrait/portrait-00-PO0001.png",
+        "sha256": "beafcc9286fa1fd45cd844e12cfb8b0bff66acdd3d4f4a8fbdd5f0065a64e54d",
+        "kind": "native portrait hold",
+        "original_frame": 1,
+        "camera": "PO",
+        "output_frame": 2
+      },
+      {
+        "path": "Proof/portrait/portrait-00-PO0001.png",
+        "sha256": "beafcc9286fa1fd45cd844e12cfb8b0bff66acdd3d4f4a8fbdd5f0065a64e54d",
+        "kind": "native portrait hold",
+        "original_frame": 1,
+        "camera": "PO",
+        "output_frame": 3
+      },
+      {
+        "path": "Proof/portrait/portrait-00-PO0001.png",
+        "sha256": "beafcc9286fa1fd45cd844e12cfb8b0bff66acdd3d4f4a8fbdd5f0065a64e54d",
+        "kind": "native portrait hold",
+        "original_frame": 1,
+        "camera": "PO",
+        "output_frame": 4
+      },
+      {
+        "path": "Proof/portrait/portrait-01-PO0067.png",
+        "sha256": "fcbf35c28f8409d3cbd549ecaa1fb7572376fecf61fe3efef090518e3694c06c",
+        "kind": "native portrait hold",
+        "original_frame": 67,
+        "camera": "PO",
+        "output_frame": 5
+      },
+      {
+        "path": "Proof/portrait/portrait-01-PO0067.png",
+        "sha256": "fcbf35c28f8409d3cbd549ecaa1fb7572376fecf61fe3efef090518e3694c06c",
+        "kind": "native portrait hold",
+        "original_frame": 67,
+        "camera": "PO",
+        "output_frame": 6
+      },
+      {
+        "path": "Proof/portrait/portrait-01-PO0067.png",
+        "sha256": "fcbf35c28f8409d3cbd549ecaa1fb7572376fecf61fe3efef090518e3694c06c",
+        "kind": "native portrait hold",
+        "original_frame": 67,
+        "camera": "PO",
+        "output_frame": 7
+      },
+      {
+        "path": "Proof/portrait/portrait-01-PO0067.png",
+        "sha256": "fcbf35c28f8409d3cbd549ecaa1fb7572376fecf61fe3efef090518e3694c06c",
+        "kind": "native portrait hold",
+        "original_frame": 67,
+        "camera": "PO",
+        "output_frame": 8
+      },
+      {
+        "path": "Proof/portrait/portrait-03-PO0168.png",
+        "sha256": "5e7e5216d5a1ac8afcae36d5bb08e5a66a084bab62c8d5d2b8985d46b751c3fc",
+        "kind": "native portrait hold",
+        "original_frame": 168,
+        "camera": "PO",
+        "output_frame": 9
+      },
+      {
+        "path": "Proof/portrait/portrait-03-PO0168.png",
+        "sha256": "5e7e5216d5a1ac8afcae36d5bb08e5a66a084bab62c8d5d2b8985d46b751c3fc",
+        "kind": "native portrait hold",
+        "original_frame": 168,
+        "camera": "PO",
+        "output_frame": 10
+      },
+      {
+        "path": "Proof/portrait/portrait-03-PO0168.png",
+        "sha256": "5e7e5216d5a1ac8afcae36d5bb08e5a66a084bab62c8d5d2b8985d46b751c3fc",
+        "kind": "native portrait hold",
+        "original_frame": 168,
+        "camera": "PO",
+        "output_frame": 11
+      },
+      {
+        "path": "Proof/portrait/portrait-03-PO0168.png",
+        "sha256": "5e7e5216d5a1ac8afcae36d5bb08e5a66a084bab62c8d5d2b8985d46b751c3fc",
+        "kind": "native portrait hold",
+        "original_frame": 168,
+        "camera": "PO",
+        "output_frame": 12
+      },
+      {
+        "path": "Proof/portrait/portrait-04-PL0001.png",
+        "sha256": "66274f4a886533e4a2146988b633cbc3b81b05b0414956ef38871e66dcb588c1",
+        "kind": "native portrait hold",
+        "original_frame": 1,
+        "camera": "PL",
+        "output_frame": 13
+      },
+      {
+        "path": "Proof/portrait/portrait-04-PL0001.png",
+        "sha256": "66274f4a886533e4a2146988b633cbc3b81b05b0414956ef38871e66dcb588c1",
+        "kind": "native portrait hold",
+        "original_frame": 1,
+        "camera": "PL",
+        "output_frame": 14
+      },
+      {
+        "path": "Proof/portrait/portrait-04-PL0001.png",
+        "sha256": "66274f4a886533e4a2146988b633cbc3b81b05b0414956ef38871e66dcb588c1",
+        "kind": "native portrait hold",
+        "original_frame": 1,
+        "camera": "PL",
+        "output_frame": 15
+      },
+      {
+        "path": "Proof/portrait/portrait-04-PL0001.png",
+        "sha256": "66274f4a886533e4a2146988b633cbc3b81b05b0414956ef38871e66dcb588c1",
+        "kind": "native portrait hold",
+        "original_frame": 1,
+        "camera": "PL",
+        "output_frame": 16
+      },
+      {
+        "path": "Proof/portrait/portrait-05-PL0760.png",
+        "sha256": "a4cdf5b935c4ab490623ef4aaa3b86f8a29099d3dbc626c766b702bb0de7c6a0",
+        "kind": "native portrait hold",
+        "original_frame": 760,
+        "camera": "PL",
+        "output_frame": 17
+      },
+      {
+        "path": "Proof/portrait/portrait-05-PL0760.png",
+        "sha256": "a4cdf5b935c4ab490623ef4aaa3b86f8a29099d3dbc626c766b702bb0de7c6a0",
+        "kind": "native portrait hold",
+        "original_frame": 760,
+        "camera": "PL",
+        "output_frame": 18
+      },
+      {
+        "path": "Proof/portrait/portrait-05-PL0760.png",
+        "sha256": "a4cdf5b935c4ab490623ef4aaa3b86f8a29099d3dbc626c766b702bb0de7c6a0",
+        "kind": "native portrait hold",
+        "original_frame": 760,
+        "camera": "PL",
+        "output_frame": 19
+      },
+      {
+        "path": "Proof/portrait/portrait-05-PL0760.png",
+        "sha256": "a4cdf5b935c4ab490623ef4aaa3b86f8a29099d3dbc626c766b702bb0de7c6a0",
+        "kind": "native portrait hold",
+        "original_frame": 760,
+        "camera": "PL",
+        "output_frame": 20
+      },
+      {
+        "path": "Proof/portrait/portrait-05-PL0760.png",
+        "sha256": "a4cdf5b935c4ab490623ef4aaa3b86f8a29099d3dbc626c766b702bb0de7c6a0",
+        "kind": "native portrait hold",
+        "original_frame": 760,
+        "camera": "PL",
+        "output_frame": 21
+      },
+      {
+        "path": "Proof/portrait/portrait-06-PL1801.png",
+        "sha256": "8ce710562513bc11bb7e9495d9f25c612e306a30b6c6d6338691ea24b65c0336",
+        "kind": "native portrait hold",
+        "original_frame": 1801,
+        "camera": "PL",
+        "output_frame": 22
+      },
+      {
+        "path": "Proof/portrait/portrait-06-PL1801.png",
+        "sha256": "8ce710562513bc11bb7e9495d9f25c612e306a30b6c6d6338691ea24b65c0336",
+        "kind": "native portrait hold",
+        "original_frame": 1801,
+        "camera": "PL",
+        "output_frame": 23
+      },
+      {
+        "path": "Proof/portrait/portrait-06-PL1801.png",
+        "sha256": "8ce710562513bc11bb7e9495d9f25c612e306a30b6c6d6338691ea24b65c0336",
+        "kind": "native portrait hold",
+        "original_frame": 1801,
+        "camera": "PL",
+        "output_frame": 24
+      },
+      {
+        "path": "Proof/portrait/portrait-06-PL1801.png",
+        "sha256": "8ce710562513bc11bb7e9495d9f25c612e306a30b6c6d6338691ea24b65c0336",
+        "kind": "native portrait hold",
+        "original_frame": 1801,
+        "camera": "PL",
+        "output_frame": 25
+      },
+      {
+        "path": "Proof/portrait/portrait-06-PL1801.png",
+        "sha256": "8ce710562513bc11bb7e9495d9f25c612e306a30b6c6d6338691ea24b65c0336",
+        "kind": "native portrait hold",
+        "original_frame": 1801,
+        "camera": "PL",
+        "output_frame": 26
+      },
+      {
+        "path": "Proof/portrait/portrait-07-PL2972.png",
+        "sha256": "b173c45e525ff8916ea377b4dc23a52eab0dd67097bb0d519a5164443e052e24",
+        "kind": "native portrait hold",
+        "original_frame": 2972,
+        "camera": "PL",
+        "output_frame": 27
+      },
+      {
+        "path": "Proof/portrait/portrait-07-PL2972.png",
+        "sha256": "b173c45e525ff8916ea377b4dc23a52eab0dd67097bb0d519a5164443e052e24",
+        "kind": "native portrait hold",
+        "original_frame": 2972,
+        "camera": "PL",
+        "output_frame": 28
+      },
+      {
+        "path": "Proof/portrait/portrait-07-PL2972.png",
+        "sha256": "b173c45e525ff8916ea377b4dc23a52eab0dd67097bb0d519a5164443e052e24",
+        "kind": "native portrait hold",
+        "original_frame": 2972,
+        "camera": "PL",
+        "output_frame": 29
+      },
+      {
+        "path": "Proof/portrait/portrait-07-PL2972.png",
+        "sha256": "b173c45e525ff8916ea377b4dc23a52eab0dd67097bb0d519a5164443e052e24",
+        "kind": "native portrait hold",
+        "original_frame": 2972,
+        "camera": "PL",
+        "output_frame": 30
+      },
+      {
+        "path": "Proof/portrait/portrait-07-PL2972.png",
+        "sha256": "b173c45e525ff8916ea377b4dc23a52eab0dd67097bb0d519a5164443e052e24",
+        "kind": "native portrait hold",
+        "original_frame": 2972,
+        "camera": "PL",
+        "output_frame": 31
+      },
+      {
+        "path": "Proof/portrait/portrait-08-PL3004.png",
+        "sha256": "5d164b91912f5597cb20b3d286ee5b6fa07b60f826f4b860105a070a177446e6",
+        "kind": "native portrait hold",
+        "original_frame": 3004,
+        "camera": "PL",
+        "output_frame": 32
+      },
+      {
+        "path": "Proof/portrait/portrait-08-PL3004.png",
+        "sha256": "5d164b91912f5597cb20b3d286ee5b6fa07b60f826f4b860105a070a177446e6",
+        "kind": "native portrait hold",
+        "original_frame": 3004,
+        "camera": "PL",
+        "output_frame": 33
+      },
+      {
+        "path": "Proof/portrait/portrait-08-PL3004.png",
+        "sha256": "5d164b91912f5597cb20b3d286ee5b6fa07b60f826f4b860105a070a177446e6",
+        "kind": "native portrait hold",
+        "original_frame": 3004,
+        "camera": "PL",
+        "output_frame": 34
+      },
+      {
+        "path": "Proof/portrait/portrait-08-PL3004.png",
+        "sha256": "5d164b91912f5597cb20b3d286ee5b6fa07b60f826f4b860105a070a177446e6",
+        "kind": "native portrait hold",
+        "original_frame": 3004,
+        "camera": "PL",
+        "output_frame": 35
+      },
+      {
+        "path": "Proof/portrait/portrait-08-PL3004.png",
+        "sha256": "5d164b91912f5597cb20b3d286ee5b6fa07b60f826f4b860105a070a177446e6",
+        "kind": "native portrait hold",
+        "original_frame": 3004,
+        "camera": "PL",
+        "output_frame": 36
+      },
+      {
+        "path": "Proof/portrait/portrait-10-PL3098.png",
+        "sha256": "138d4b93d6c60f655e252eb230c20311d341e086f6c39c974289eea4a8371b6a",
+        "kind": "native portrait hold",
+        "original_frame": 3098,
+        "camera": "PL",
+        "output_frame": 37
+      },
+      {
+        "path": "Proof/portrait/portrait-10-PL3098.png",
+        "sha256": "138d4b93d6c60f655e252eb230c20311d341e086f6c39c974289eea4a8371b6a",
+        "kind": "native portrait hold",
+        "original_frame": 3098,
+        "camera": "PL",
+        "output_frame": 38
+      },
+      {
+        "path": "Proof/portrait/portrait-10-PL3098.png",
+        "sha256": "138d4b93d6c60f655e252eb230c20311d341e086f6c39c974289eea4a8371b6a",
+        "kind": "native portrait hold",
+        "original_frame": 3098,
+        "camera": "PL",
+        "output_frame": 39
+      },
+      {
+        "path": "Proof/portrait/portrait-10-PL3098.png",
+        "sha256": "138d4b93d6c60f655e252eb230c20311d341e086f6c39c974289eea4a8371b6a",
+        "kind": "native portrait hold",
+        "original_frame": 3098,
+        "camera": "PL",
+        "output_frame": 40
+      },
+      {
+        "path": "Proof/portrait/portrait-10-PL3098.png",
+        "sha256": "138d4b93d6c60f655e252eb230c20311d341e086f6c39c974289eea4a8371b6a",
+        "kind": "native portrait hold",
+        "original_frame": 3098,
+        "camera": "PL",
+        "output_frame": 41
+      },
+      {
+        "path": "Proof/portrait/portrait-10-PL3098.png",
+        "sha256": "138d4b93d6c60f655e252eb230c20311d341e086f6c39c974289eea4a8371b6a",
+        "kind": "native portrait hold",
+        "original_frame": 3098,
+        "camera": "PL",
+        "output_frame": 42
+      }
+    ]
+  }
+}
