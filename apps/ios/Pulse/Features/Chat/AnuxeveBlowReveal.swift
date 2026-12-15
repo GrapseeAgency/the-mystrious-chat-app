@@ -10,10 +10,13 @@ private final class MagicBlowDetector: @unchecked Sendable {
     private var seen = 0.0
     private var sustained = 0.0
     private var emitted = false
+    private var nextUpdate = 0.0
 
-    func sample(_ buffer: AVAudioPCMBuffer) -> Bool {
+    struct Reading: Sendable { let progress: Double; let detected: Bool }
+
+    func sample(_ buffer: AVAudioPCMBuffer) -> Reading? {
         guard let data = buffer.floatChannelData?[0], buffer.frameLength > 1,
-              buffer.format.sampleRate > 0 else { return false }
+              buffer.format.sampleRate > 0 else { return nil }
         let count = Int(buffer.frameLength)
         var squares = 0.0, crosses = 0
         for i in 0..<count {
@@ -22,22 +25,27 @@ private final class MagicBlowDetector: @unchecked Sendable {
             if i > 0, (data[i] < 0) != (data[i - 1] < 0) { crosses += 1 }
         }
         let rms = sqrt(squares / Double(count))
-        guard rms.isFinite else { return false }
+        guard rms.isFinite else { return nil }
         let seconds = Double(count) / buffer.format.sampleRate
         // Zero crossings scale with hardware sample rate. Compare with the
         // same approximate bandwidth as the Android 16 kHz detector.
         let noiseRate = Double(crosses) / seconds
         lock.lock()
         defer { lock.unlock() }
-        if emitted { return false }
+        if emitted { return nil }
         seen += seconds
         if seen < 0.35 {
             floor = min(0.08, max(0.006, floor * 0.82 + rms * 0.18))
-            return false
+            return nil
         }
         sustained = rms > max(0.055, floor * 2.8) && noiseRate > 2_560 ? sustained + seconds : 0
-        if sustained >= 0.10 { emitted = true }
-        return emitted
+        if sustained >= 0.10 {
+            emitted = true
+            return Reading(progress: 1, detected: true)
+        }
+        guard seen >= nextUpdate else { return nil }
+        nextUpdate = seen + 0.048
+        return Reading(progress: min(0.96, sustained / 0.10), detected: false)
     }
 }
 
@@ -52,6 +60,7 @@ private final class MagicBlowCapture {
 
     func start(_ owner: UUID, displaced handler: @escaping () -> Void,
                inputChanged: @escaping @MainActor () -> Void,
+               pulse: (@MainActor (Double) -> Void)?,
                detected: @escaping @MainActor () -> Void) -> Bool {
         if let previous = id {
             let old = displaced
@@ -83,12 +92,15 @@ private final class MagicBlowCapture {
             }
             let detector = MagicBlowDetector()
             input.installTap(onBus: 0, bufferSize: 960, format: format) { buffer, _ in
-                if detector.sample(buffer) {
-                    Task { @MainActor in
-                        guard self.id == owner else { return }
+                guard let reading = detector.sample(buffer), reading.detected || pulse != nil else { return }
+                Task { @MainActor in
+                    guard self.id == owner else { return }
+                    if reading.detected {
                         let sameInput = self.inputIsCurrent(owner)
                         self.stop(owner)
                         if sameInput { detected() } else { inputChanged() }
+                    } else if self.inputIsCurrent(owner) {
+                        pulse?(reading.progress)
                     }
                 }
             }
@@ -131,6 +143,7 @@ private final class MagicBlowCapture {
 @MainActor
 struct AnuxeveBlowReveal: View {
     let reveal: () -> Void
+    var reportProgress: ((Double?) -> Void)? = nil
     @Environment(\.scenePhase) private var scenePhase
     @State private var intent: UUID?
     @State private var permissionRequest: UUID?
@@ -179,20 +192,24 @@ struct AnuxeveBlowReveal: View {
                 if intent == ticket { cancel() }
             }, inputChanged: {
                 if intent == ticket { stopForInputChange() }
+            }, pulse: { amount in
+                if intent == ticket, MagicInputLease.owns(ticket), scenePhase == .active { reportProgress?(amount) }
             }, detected: {
                 guard intent == ticket, MagicInputLease.owns(ticket) else { return }
                 guard scenePhase == .active, UIApplication.shared.applicationState == .active else {
                     cancel()
                     return
                 }
-                cancel()
+                reportProgress?(1)
                 reveal()
+                cancel()
             }) else {
                 feedback = "Microphone busy. You can still tap to reveal."
                 cancel()
                 return
             }
             listening = true
+            reportProgress?(0)
             defer { capture.stop(ticket) }
             do { try await Task.sleep(nanoseconds: 7_000_000_000) } catch { return }
             if intent == ticket {
@@ -249,5 +266,6 @@ struct AnuxeveBlowReveal: View {
         }
         listening = false
         intent = nil
+        reportProgress?(nil)
     }
 }

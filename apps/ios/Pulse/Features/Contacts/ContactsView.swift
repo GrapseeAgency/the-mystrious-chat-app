@@ -1137,6 +1137,7 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
  @State private var intent:AnuxeveGlobalAction?
  @State private var removeId:String?
  @State private var pendingSend:String?
+ @State private var leaveReview:GlobalMembershipIntent?
  @State private var pendingMembership:GlobalMembershipIntent?
  @State private var membershipReady=false
  @State private var membershipError:String?
@@ -1289,8 +1290,12 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
      }else{
       HStack{
        Text("Global Chat").font(.headline);Spacer()
-       Button("Leave",role:.destructive){beginMembership(false)}
-        .disabled(busy || p.membership==nil || !membershipReady || pendingMembership != nil)
+       Button("Leave", role: .destructive) {
+        guard let latest = freshPage()?.membership, latest.joined else { return }
+        leaveReview = GlobalMembershipIntent(join: false, rulesVersion: latest.rulesVersion,
+            reviewedRevision: latest.revision, operationId: UUID().uuidString.lowercased())
+       }
+       .disabled(busy || p.membership == nil || !membershipReady || pendingMembership != nil || !trackingReady || pendingSend != nil)
       }
       if p.membership==nil{Text("This server doesn’t support reviewed membership changes.").font(.caption)}
       ScrollViewReader{proxy in
@@ -1344,6 +1349,23 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
   .padding(.horizontal, 12)
   .emberCard(radius: 18)
   .tint(PulseTheme.accent)
+  .alert("Leave Global Chat?", isPresented: Binding(
+    get: { leaveReview != nil }, set: { if !$0 { leaveReview = nil } }
+  ), presenting: leaveReview) { reviewed in
+    Button("Leave Global Chat", role: .destructive) {
+      leaveReview = nil
+      guard !busy, membershipReady, pendingMembership == nil, trackingReady, pendingSend == nil,
+            let latest = freshPage()?.membership, latest.joined,
+            latest.revision == reviewed.reviewedRevision, latest.rulesVersion == reviewed.rulesVersion else {
+        membershipError = "Your access changed. Review the current feed before leaving."
+        return
+      }
+      membershipWork = MembershipWork(intent: reviewed, send: true)
+    }
+    Button("Stay", role: .cancel) { leaveReview = nil }
+  } message: { _ in
+    Text("You’ll stop seeing the feed. Your published messages stay visible to members. You can join again later.")
+  }
   .confirmationDialog("Remove your public message?", isPresented: Binding(
    get:{removeId != nil},set:{if !$0{removeId=nil}}
   ), titleVisibility:.visible){
@@ -1356,7 +1378,7 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
   }
   .onChange(of:scenePhase){_,phase in
    if phase != .active {
-    page=nil;pageDeadline=nil;pageError=nil;intent=nil;recoveryCheck=nil;removeId=nil;cancelReview=nil;membershipWork=nil
+    page=nil;pageDeadline=nil;pageError=nil;intent=nil;recoveryCheck=nil;removeId=nil;cancelReview=nil;leaveReview=nil;membershipWork=nil
    }
   }
   .task(id:pageDeadline) {

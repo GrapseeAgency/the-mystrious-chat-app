@@ -5,6 +5,8 @@ import ImageIO
 @MainActor
 struct AnuxeveWhisperlineView: View {
     let content: String
+    let mine: Bool
+    let expiresAt: String?
 
     @Environment(\.scenePhase) private var phase
     @Environment(\.accessibilityReduceMotion) private var systemReduced
@@ -21,6 +23,7 @@ struct AnuxeveWhisperlineView: View {
     @State private var ignoreTapUntil: TimeInterval = 0
     @State private var playSource: String?
     @State private var start: TimeInterval?
+    @State private var retiredExpiry: String?
 
     private nonisolated static let width = 180
     private nonisolated static let height = 36
@@ -28,13 +31,20 @@ struct AnuxeveWhisperlineView: View {
     private nonisolated static let rows = 4
     private var owns: Bool { playID != nil && seat.current == playID }
     private var duration: TimeInterval { intensity == .gentle ? 0.82 : 1.04 }
-    private var enabled: Bool { phase == .active && !systemReduced && !appReduced && intensity != .still }
+    private var inTime: Bool { (expiresAt == nil || retiredExpiry != expiresAt) && PulseRemediationLogic.isAlive(expiresAt) }
+    private var visible: Bool { phase == .active && inTime }
+    private var enabled: Bool { visible && !systemReduced && !appReduced && intensity != .still }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 5) {
             Text("WHISPERLINE").font(.caption2.weight(.semibold)).tracking(1.7)
-            Text(content).lineSpacing(3).textSelection(.enabled)
-            if let poster {
+            if visible {
+                Text(mine ? "Private note you sent" : "Private note for this chat").font(.caption)
+                Text(content).lineSpacing(3).textSelection(.enabled)
+            } else {
+                Text(inTime ? "Private chat note" : "Private note unavailable").font(.caption)
+            }
+            if visible, let poster {
                 if enabled {
                     Button {
                         guard !claimedThisTouch, traceTicket == nil, ProcessInfo.processInfo.systemUptime >= ignoreTapUntil else {return}
@@ -78,6 +88,14 @@ struct AnuxeveWhisperlineView: View {
         .task {
             let image = await Studio.shared.poster()
             if !Task.isCancelled { poster = image }
+        }
+        .task(id: "\(expiresAt ?? ""):\(phase == .active)") {
+            guard phase == .active, let deadline = PulseRemediationLogic.expiryEpoch(expiresAt) else { return }
+            while !Task.isCancelled {
+                let remaining = deadline - Date().timeIntervalSince1970
+                if remaining <= 0 { retiredExpiry = expiresAt; reset(); return }
+                do { try await Task.sleep(for: .seconds(min(remaining, 60))) } catch { return }
+            }
         }
         .task(id: playID) {
             guard let request = playID, owns, playSource == content, enabled else { return }

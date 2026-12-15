@@ -136,13 +136,14 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color,
     var reading by remember(id, content, mine) { mutableStateOf(mine) }
     var pageIndex by remember(id, content) { mutableStateOf(0) }
     var progress by remember(id, content) { mutableStateOf(emptyMap<Int, Set<Int>>()) }
+    var completedPages by remember(id, content) { mutableStateOf(emptySet<Int>()) }
     var pass by remember(id, content) { mutableStateOf(0) }
     var playback by remember(id, content) { mutableFloatStateOf(1f) }
     var strokeAt by remember(id, content, pass, pageIndex) { mutableStateOf<Long?>(null) }
     val raised = app.pulse.ui.LocalPulseHighContrast.current
     var scatterSeed by remember(id, content) { androidx.compose.runtime.mutableIntStateOf(0) }
     fun cover() {
-        playback = 1f; pass += 1; opened = false; reading = mine; pageIndex = 0; progress = emptyMap()
+        playback = 1f; pass += 1; opened = false; reading = mine; pageIndex = 0; progress = emptyMap(); completedPages = emptySet()
     }
     val reportStage by rememberUpdatedState(onRoomStage)
     LaunchedEffect(active, opened, reading) { reportStage(active && opened && !reading) }
@@ -178,6 +179,12 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color,
     val gathered = progress[pageIndex].orEmpty()
     val assembled = activeSlots.all { it in gathered }
     val ready = !motion || playback >= 1f
+    val wholeNote = pageCount > 0 && completedPages.size == pageCount
+    LaunchedEffect(pageIndex, pass, assembled, active && opened && !reading && pageCount > 0) {
+        if (assembled && active && opened && !reading && pageIndex in 0 until pageCount) {
+            completedPages = completedPages + pageIndex
+        }
+    }
     fun gather(index: Int) {
         val prior = progress[pageIndex].orEmpty()
         if (canAct() && opened && !reading && ready && index in activeSlots && index !in prior) {
@@ -193,11 +200,11 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color,
         opened = true
         reading = false
         pageIndex = 0
-        progress = emptyMap()
+        progress = emptyMap(); completedPages = emptySet()
     }
     fun readPlain() {
         if (!canAct()) return
-        playback = 1f; opened = false; reading = true; pass += 1; pageIndex = 0; progress = emptyMap()
+        playback = 1f; opened = false; reading = true; pass += 1; pageIndex = 0; progress = emptyMap(); completedPages = emptySet()
     }
     fun pageBy(delta: Int) {
         if (!canAct() || !opened || reading) return
@@ -241,6 +248,7 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color,
                     fontWeight = FontWeight.SemiBold)
                 Text(
                     when {
+                        wholeNote -> "Whole note gathered"
                         assembled -> "Page gathered"
                         !ready -> "Letters settling"
                         else -> "${activeSlots.count { it in gathered }} of ${activeSlots.size} gathered"
@@ -248,11 +256,7 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color,
                     modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                 )
                 if (assembled) {
-                    if (!raised && activeSlots.isNotEmpty())
-                        ExplosiveTypeLock(strokeAt, motion && !gentle, Modifier.width(38.dp).height(32.dp))
-                    SelectionContainer {
-                        Text(page.joinToString(""), color = color, fontSize = 17.sp, lineHeight = 23.sp)
-                    }
+                    ExplosiveProof(page.joinToString(""), true, color)
                 } else {
                     val renderedPage = pageIndex
                     val renderedPass = pass
@@ -262,9 +266,9 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color,
                             if (pageIndex == renderedPage && pass == renderedPass && !reading) gather(index)
                         }
                     }
-                    Text(page.mapIndexed { index, letter ->
+                    ExplosiveProof(page.mapIndexed { index, letter ->
                         if (index in gathered || letter.all { it.isWhitespace() }) letter else "·"
-                    }.joinToString(""), color = color, fontSize = 17.sp, lineHeight = 23.sp)
+                    }.joinToString(""), false, color)
                     if (ready) {
                         Text("Tap a letter or drag it to the tray.", color = color, fontSize = 12.sp)
                         ExplosiveAction("Gather the rest of this page", color) {
@@ -291,6 +295,19 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color,
     }
 }
 
+/** The proof shows only already collected graphemes, in their original reading order. */
+@Composable
+private fun ExplosiveProof(text: String, complete: Boolean, ink: Color) {
+    Column(Modifier.fillMaxWidth().border(1.dp, ink.copy(alpha = .27f), RoundedCornerShape(7.dp))
+        .background(ink.copy(alpha = .06f), RoundedCornerShape(7.dp)).padding(horizontal = 11.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(if (complete) "SET TYPE · PAGE READABLE" else "PAGE PROOF", color = ink, fontSize = 10.sp,
+            letterSpacing = 1.25.sp, fontWeight = FontWeight.SemiBold)
+        if (complete) SelectionContainer { Text(text, color = ink, fontSize = 17.sp, lineHeight = 23.sp) }
+        else Text(text, color = ink, fontSize = 17.sp, lineHeight = 23.sp)
+    }
+}
+
 @Composable
 private fun ExplosiveLetterField(
     page: List<String>, order: List<Int>, gathered: Set<Int>, playback: Float,
@@ -314,7 +331,8 @@ private fun ExplosiveLetterField(
     val currentGather by rememberUpdatedState(gather)
     // The native hit area stays fixed. Only the artwork follows the finger.
     var pointerOwner by remember { mutableStateOf<Int?>(null) }
-    var overTray by remember { mutableStateOf(false) }
+    var dropX by remember { mutableStateOf<Float?>(null) }
+    val overTray = dropX != null
     Box(Modifier.fillMaxWidth().height(trayTop + 48.dp)) {
         ExplosiveStage(color, playback, gentle, Modifier.matchParentSize())
         if (!ready && hasArtSpace && !gentle) {
@@ -324,12 +342,22 @@ private fun ExplosiveLetterField(
             .border(if (raised || overTray) 2.dp else 1.dp, color.copy(alpha = if (raised || overTray) 1f else .28f), RoundedCornerShape(10.dp))
             .background(color.copy(alpha = if (overTray) .13f else .055f), RoundedCornerShape(10.dp)),
             contentAlignment = Alignment.Center) {
-            if (overTray && hasArtSpace && mayStamp) {
-                CinderFilm(CinderCue.Afterglow, Modifier.width(132.dp).height(46.dp))
+            if (hasArtSpace || overTray) Canvas(Modifier.matchParentSize()) {
+                val rail = size.height * .80f
+                drawLine(color.copy(alpha = .34f), Offset(8.dp.toPx(), rail), Offset(size.width - 8.dp.toPx(), rail))
+                for (slot in 1..11) {
+                    val x = size.width * slot / 12f
+                    drawLine(color.copy(alpha = .24f), Offset(x, rail), Offset(x, rail + 3.dp.toPx()))
+                }
+                dropX?.let { x ->
+                    val mark = Offset(x.coerceIn(0f, size.width), rail)
+                    drawLine(color, mark - Offset(0f, 5.dp.toPx()), mark + Offset(0f, 6.dp.toPx()),
+                        strokeWidth = 2.dp.toPx())
+                }
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 if (hasArtSpace) ExplosiveTypeLock(strokeAt, mayStamp, Modifier.width(38.dp).height(32.dp))
-                Text(if (overTray) "RELEASE TO GATHER" else "COLLECT LETTERS", color = color.copy(alpha = if (raised) 1f else .9f), fontSize = 10.sp,
+                Text(if (overTray) "RELEASE TO SET TYPE" else "SET TYPE HERE", color = color.copy(alpha = if (raised) 1f else .9f), fontSize = 10.sp,
                     letterSpacing = 1.3.sp, fontWeight = FontWeight.SemiBold)
             }
         }
@@ -352,9 +380,9 @@ private fun ExplosiveLetterField(
                 var drag by remember { mutableStateOf(Offset.Zero) }
                 val dragModifier = if (!ready) Modifier else Modifier.pointerInput(index, x, y, widthPx, cellPx, trayTopPx, trayBottomPx) {
                     val origin = Offset(x * widthPx, y * cellPx)
-                    fun inTray(point: Offset): Boolean {
+                    fun trayHit(point: Offset): Float? {
                         val hit = origin + point
-                        return hit.x >= 0f && hit.x < fieldWidthPx && hit.y >= trayTopPx && hit.y < trayBottomPx
+                        return hit.x.takeIf { it >= 0f && it < fieldWidthPx && hit.y >= trayTopPx && hit.y < trayBottomPx }
                     }
                     awaitEachGesture {
                         val down = awaitFirstDown(requireUnconsumed = false)
@@ -374,14 +402,15 @@ private fun ExplosiveLetterField(
                                 if (pointerOwner != index) break
                                 change.consume()
                                 drag = travel
-                                overTray = inTray(change.position)
+                                val hit = trayHit(change.position)
+                                dropX = hit
                                 if (!change.pressed) {
-                                    if (overTray) currentGather(index)
+                                    if (hit != null) currentGather(index)
                                     break
                                 }
                             }
                         } finally {
-                            if (claimed && pointerOwner == index) { pointerOwner = null; overTray = false }
+                            if (claimed && pointerOwner == index) { pointerOwner = null; dropX = null }
                             drag = Offset.Zero
                         }
                     }
@@ -405,8 +434,12 @@ private fun ExplosiveLetterField(
                         .border(1.dp, color.copy(alpha = .26f + .18f * flight), RoundedCornerShape(8.dp))
                         .padding(horizontal = 4.dp), contentAlignment = Alignment.Center) {
                         if (pointerOwner == index && hasArtSpace && mayStamp) {
-                            CinderReflection((drag.getDistance() / (cellPx * 2)).coerceIn(.12f, 1f),
-                                Modifier.matchParentSize(), turn = (drag.x / cellPx * 30).coerceIn(-32f, 32f))
+                            Canvas(Modifier.matchParentSize()) {
+                                val shift = (drag.x / cellPx).coerceIn(-.4f, .4f) * size.width
+                                val x = size.width * .5f + shift
+                                drawLine(color.copy(alpha = .52f), Offset(x - .18f * size.width, size.height - 3.dp.toPx()),
+                                    Offset(x + .18f * size.width, size.height - 3.dp.toPx()), strokeWidth = 1.dp.toPx())
+                            }
                         }
                         Text(page[index], color = color, fontSize = 18.sp, fontFamily = FontFamily.Serif,
                             fontWeight = FontWeight.Medium, maxLines = 1)

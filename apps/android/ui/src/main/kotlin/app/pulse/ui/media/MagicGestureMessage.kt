@@ -28,6 +28,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
@@ -46,8 +48,12 @@ import kotlin.math.sin
 
 /** UI-only Magic message; an inactive room never retains a revealed body. */
 @Composable
-fun MagicGestureMessage(id: String, content: String, color: Color) {
+fun MagicGestureMessage(id: String, content: String, color: Color, expiresAtMs: Long? = null) {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val window = LocalWindowInfo.current
+    val focused = window.isWindowFocused
+    var expired by remember(id, expiresAtMs) { mutableStateOf(false) }
+    fun stillLive() = expiresAtMs?.let { System.currentTimeMillis() < it } ?: true
     var active by remember(lifecycle) { mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
     var revealed by remember(id, content, lifecycle) { mutableStateOf(false) }
     var openingRequest by remember(id, content, lifecycle) { mutableStateOf<Any?>(null) }
@@ -58,12 +64,33 @@ fun MagicGestureMessage(id: String, content: String, color: Color) {
     val gestures by MagicGestureDeviceSettings.observe()
     var travel by remember(id, content, lifecycle, gestures.swipe, gestures.sensitivity) { mutableFloatStateOf(0f) }
     var openingFrom by remember(id, content, lifecycle) { mutableFloatStateOf(0f) }
-    val trackingAperture = if (reduced) 0f else travel * if (gentle) .18f else .66f
-    val shownAperture = if (opening) maxOf(aperture.value, openingFrom) else trackingAperture
+    var shake by remember(id, content, gestures.shake, gestures.sensitivity) { mutableStateOf<Float?>(null) }
+    var breath by remember(id, content, gestures.blow) { mutableStateOf<Float?>(null) }
+    fun readAperture() = if (reduced) 0f else maxOf(travel, shake ?: 0f, breath ?: 0f) * if (gentle) .18f else .72f
+    val shownAperture = if (opening) maxOf(aperture.value, openingFrom) else readAperture()
+    val listeningLabel = when {
+        shake != null -> if ((shake ?: 0f) >= .5f) "A shake registered. Move back to open." else "Listening for a shake."
+        breath != null -> "Listening for a short breath."
+        else -> null
+    }
+    LaunchedEffect(id, expiresAtMs) {
+        val deadline = expiresAtMs ?: return@LaunchedEffect
+        while (true) {
+            val left = deadline - System.currentTimeMillis()
+            if (left <= 0) {
+                expired = true; revealed = false; openingRequest = null
+                break
+            }
+            kotlinx.coroutines.delay(left.coerceAtMost(60_000L))
+        }
+    }
+    LaunchedEffect(focused) {
+        if (!focused) { revealed = false; openingRequest = null; travel = 0f; shake = null; breath = null }
+    }
     DisposableEffect(lifecycle, id, content) {
         val observer = LifecycleEventObserver { _, _ ->
             active = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
-            if (!active) { revealed = false; openingRequest = null; travel = 0f; openingFrom = 0f }
+            if (!active) { revealed = false; openingRequest = null; travel = 0f; openingFrom = 0f; shake = null; breath = null }
         }
         lifecycle.addObserver(observer)
         onDispose {
@@ -72,9 +99,9 @@ fun MagicGestureMessage(id: String, content: String, color: Color) {
             openingRequest = null
         }
     }
-    LaunchedEffect(id, content, lifecycle, openingRequest, active, reduced, gentle) {
+    LaunchedEffect(id, content, lifecycle, openingRequest, active, focused, expired, reduced, gentle) {
         val request = openingRequest
-        if (request == null || !active) {
+        if (request == null || !active || !focused || expired) {
             aperture.snapTo(0f)
             return@LaunchedEffect
         }
@@ -82,45 +109,44 @@ fun MagicGestureMessage(id: String, content: String, color: Color) {
             aperture.snapTo(openingFrom)
             aperture.animateTo(1f, tween(if (gentle) 160 else 235, easing = CubicBezierEasing(.2f, .72f, .22f, 1f)))
         }
-        if (openingRequest === request && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+        if (openingRequest === request && window.isWindowFocused && stillLive() &&
+            lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
             revealed = true
             openingRequest = null
         }
     }
     val reveal: () -> Unit = {
-        if (openingRequest == null && !revealed && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
-            openingFrom = if (reduced) 0f else travel * if (gentle) .18f else .66f
+        if (openingRequest == null && !revealed && window.isWindowFocused && stillLive() &&
+            lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+            openingFrom = readAperture()
             if (reduced) revealed = true else openingRequest = Any()
         }
     }
+    if (expired || !stillLive()) { Text("Magic message expired", color = color); return }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (!active || !revealed) {
+        if (!active || !focused || !revealed) {
             Row(Modifier.fillMaxWidth().heightIn(min = 52.dp)
                 .background(color.copy(alpha = .045f), RoundedCornerShape(12.dp))
                 .border(1.dp, color.copy(alpha = .25f), RoundedCornerShape(12.dp))
-                .clickable(enabled = active && !opening, role = Role.Button, onClickLabel = "Reveal message", onClick = reveal)
+                .clickable(enabled = active && focused && !opening, role = Role.Button, onClickLabel = "Reveal message", onClick = reveal)
                 .semantics { stateDescription = if (opening) "Opening" else if (travel >= 1f) "Release to reveal" else "Covered" }
-                .magicRevealSwipe(id, content, active && !opening && gestures.swipe, gestures.sensitivity, reveal,
+                .magicRevealSwipe(id, content, active && focused && !opening && gestures.swipe, gestures.sensitivity, reveal,
                     progress = { travel = it })
                 .padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(42.dp), contentAlignment = Alignment.Center) {
-                    if (shownAperture > 0f) {
-                        CinderReflection(shownAperture, Modifier.matchParentSize(), turn = 64f * shownAperture)
-                    }
-                    MagicAperture(color, shownAperture, Modifier.size(37.dp))
-                }
+                MagicAperture(color, shownAperture, Modifier.size(46.dp))
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     MagicFrostInk(shownAperture)
                     Text("MAGIC REVEAL", color = color, fontSize = 11.sp, letterSpacing = 1.5.sp,
                         fontWeight = FontWeight.SemiBold)
-                    Text(if (opening) "Opening…" else if (travel >= 1f) "Release to reveal" else if (gestures.swipe) "Swipe across or tap to read" else "Tap to read",
+                    Text(if (opening) "Opening…" else if (travel >= 1f) "Release to reveal"
+                        else listeningLabel ?: if (gestures.swipe) "Swipe across or tap to read" else "Tap to read",
                         color = color.copy(alpha = .9f), fontSize = 12.sp)
                 }
             }
-            if (!opening && active) key(id, content, lifecycle) {
-                if (gestures.shake) AnuxeveShakeReveal(id, content, color, gestures.sensitivity, reveal)
-                if (gestures.blow) AnuxeveBlowReveal(id, content, color, reveal)
+            if (!opening) key(id, content, lifecycle) {
+                if (gestures.shake) AnuxeveShakeReveal(id, content, color, gestures.sensitivity, reveal, reportProgress = { shake = it })
+                if (gestures.blow) AnuxeveBlowReveal(id, content, color, reveal, reportProgress = { breath = it })
             }
         } else {
             androidx.compose.foundation.text.selection.SelectionContainer {
@@ -154,23 +180,35 @@ private fun MagicAperture(ink: Color, progress: Float, modifier: Modifier) {
         val radius = size.minDimension * .44f
         val center = Offset(size.width / 2f, size.height / 2f)
         fun point(angle: Float, ring: Float) = center + Offset(cos(angle) * radius * ring, sin(angle) * radius * ring)
-        val gold = Color(0xFFC99662)
-        drawCircle(ink.copy(alpha = .07f), radius * 1.1f, center)
-        drawCircle(ink.copy(alpha = .38f), radius, center, style = Stroke(1.dp.toPx()))
-        repeat(6) { blade ->
-            val angle = (blade * Math.PI / 3f).toFloat() + .54f * progress
-            drawPath(Path().apply {
-                val a = point(angle - .45f, .91f)
-                val b = point(angle + .48f, .91f)
-                val c = point(angle + .74f, .28f + .51f * progress)
-                moveTo(a.x, a.y)
-                lineTo(b.x, b.y)
-                lineTo(c.x, c.y)
-                close()
-            }, if (blade % 2 == 0) gold.copy(alpha = .78f) else ink.copy(alpha = .51f))
+        if (radius <= 0f) return@Canvas
+        val gate = progress.coerceIn(0f,1f)
+        val edge = Color(0xFFDEBD91)
+        val mist = Color(0xFF709CAD)
+        val pore = .16f + gate * .54f
+        drawCircle(Brush.radialGradient(listOf(mist.copy(alpha = .34f * gate), ink.copy(alpha = .045f), Color.Transparent),
+            center = center, radius = radius * 1.10f), radius * 1.10f, center)
+        drawCircle(edge.copy(alpha = .65f), radius, center, style = Stroke(.85.dp.toPx()))
+        drawCircle(ink.copy(alpha = .31f), radius * .90f, center, style = Stroke(.55.dp.toPx()))
+        for (i in 0 until 24) {
+            val angle = (i * Math.PI / 12f).toFloat()
+            drawLine(edge.copy(alpha = if (i % 6 == 0) .73f else .31f),
+                point(angle,.93f), point(angle,.99f), if(i % 6 == 0) 1.dp.toPx() else .55.dp.toPx())
         }
-        drawCircle(gold.copy(alpha = .46f * progress), radius * (.18f + .38f * progress), center,
-            style = Stroke(1.dp.toPx()))
+        repeat(7) { blade ->
+            val angle = (blade * 2 * Math.PI / 7).toFloat() + .62f * gate
+            val a = point(angle - .42f, .86f)
+            val b = point(angle + .43f, .84f)
+            val c = point(angle + .51f, pore)
+            val u = point(angle + .86f, .61f)
+            val v = point(angle + .55f, .42f + .23f * gate)
+            val foil = Path().apply {
+                moveTo(a.x, a.y); lineTo(b.x, b.y); cubicTo(u.x,u.y,v.x,v.y,c.x,c.y)
+                lineTo(a.x, a.y); close()
+            }
+            drawPath(foil, Brush.linearGradient(listOf(edge.copy(alpha = .88f), mist.copy(alpha = .59f), ink.copy(alpha = .19f)), a, c))
+            drawPath(foil, edge.copy(alpha = .33f), style = Stroke(.55.dp.toPx()))
+        }
+        drawCircle(mist.copy(alpha = .37f + .42f * gate), radius * pore, center, style = Stroke(.80.dp.toPx()))
     }
 }
 

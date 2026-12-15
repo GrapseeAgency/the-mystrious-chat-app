@@ -36,6 +36,7 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
  var trackingReady by remember(bound,boundary){mutableStateOf(false)}
  var trackingError by remember(bound,boundary){mutableStateOf<String?>(null)}
  var trackingRevision by remember(bound,boundary){mutableIntStateOf(0)}
+ var leaveReview by remember(bound,boundary){mutableStateOf<GlobalMembershipIntent?>(null)}
  var cancelReview by remember(bound,boundary){mutableStateOf<String?>(null)}
  var report by remember(bound,boundary){mutableStateOf<String?>(null)}
  var remove by remember(bound,boundary){mutableStateOf<String?>(null)}
@@ -81,7 +82,7 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
  }
  LaunchedEffect(bound,boundary,open,before,revision,busy,lifecycle){
   if(!open||lifecycle!=androidx.lifecycle.Lifecycle.State.RESUMED){
-   page=null;pageDeadline=0L;pageError=null;report=null;remove=null;cancelReview=null
+   page=null;pageDeadline=0L;pageError=null;report=null;remove=null;cancelReview=null;leaveReview=null
    return@LaunchedEffect
   }
   if(busy)return@LaunchedEffect
@@ -318,7 +319,11 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
     Button(onClick={beginMembership(true)},enabled=!busy&&!p.suspended&&p.membership!=null&&membershipReady&&pendingMembership==null){Text("Accept rules and join")}
     if(p.suspended)Text("Your access is suspended.")
    }else{
-    Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){Text("Global Chat",modifier=Modifier.weight(1f));TextButton(onClick={beginMembership(false)},enabled=!busy&&p.membership!=null&&membershipReady&&pendingMembership==null){Text("Leave")}}
+    Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){Text("Global Chat",modifier=Modifier.weight(1f));TextButton(onClick={
+        freshPage()?.membership?.takeIf { it.joined }?.let {
+          leaveReview=GlobalMembershipIntent(false,it.rulesVersion,it.revision,UUID.randomUUID().toString())
+        }
+       },enabled=!busy&&p.membership!=null&&membershipReady&&pendingMembership==null&&trackingReady&&pendingSend==null){Text("Leave")}}
     if(p.membership==null)Text("This server doesn’t support reviewed membership changes.")
     if(p.messages.isEmpty())Text("No visible messages yet.")
     else key(before) {
@@ -360,6 +365,19 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
     }
    }
   }
+ }
+ leaveReview?.let { reviewed ->
+  AlertDialog(onDismissRequest={leaveReview=null},title={Text("Leave Global Chat?")},
+   text={Text("You’ll stop seeing the feed. Your published messages stay visible to members. You can join again later.")},
+   confirmButton={TextButton(enabled=!busy,onClick={
+    leaveReview=null
+    val latest=freshPage()?.membership
+    if(latest?.joined==true&&latest.revision==reviewed.reviewedRevision&&latest.rulesVersion==reviewed.rulesVersion&&
+       membershipReady&&pendingMembership==null&&trackingReady&&pendingSend==null){
+     membershipAction(reviewed,send=true)
+    }else membershipError="Your access changed. Review the current feed before leaving."
+   }){Text("Leave Global Chat")}},
+   dismissButton={TextButton(onClick={leaveReview=null}){Text("Stay")}})
  }
  cancelReview?.let{key->
   AlertDialog(onDismissRequest={cancelReview=null},title={Text("Cancel this public send?")},

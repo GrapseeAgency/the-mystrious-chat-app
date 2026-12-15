@@ -4979,14 +4979,14 @@ struct MirrorBubble: View {
                             SoundWordBubble(content: message.content, expiresAt: message.expiresAt)
                                 .id(message.id + ":" + (message.editedAt ?? ""))
                         } else if WireChatMessage.receiptBoundEffect(message.payload) == "emoji_pop" {
-                            ExplosiveEmojiBubble(emoji: message.content)
+                            ExplosiveEmojiBubble(emoji: message.content, expiresAt: message.expiresAt)
                                 .id(message.id + ":" + (message.editedAt ?? ""))
                         } else if message.magicGesturePreview != nil, message.viewOnce != true {
-                            AnuxeveInteractiveMessage(content: message.content, magic: true, mine: mine)
+                            AnuxeveInteractiveMessage(content: message.content, magic: true, mine: mine, expiresAt: message.expiresAt)
                                 .id(message.id + ":" + (message.editedAt ?? ""))
                         } else if WireChatMessage.hasWhisperlineMarker(kind: message.kind, payload: message.payload) {
                             if message.mayPresentWhisperline(inPrivateConversation: privateConversationID) {
-                                AnuxeveWhisperlineView(content: message.content)
+                                AnuxeveWhisperlineView(content: message.content, mine: mine, expiresAt: message.expiresAt)
                                     .id(message.id + ":" + (message.editedAt ?? ""))
                             } else {
                                 Text("Private note unavailable").font(.footnote)

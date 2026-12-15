@@ -1223,6 +1223,7 @@ internal fun MirrorRoom(
     var maskJournalReady by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(false) }
     var maskStart by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<Pair<String, String>?>(null) }
     var maskOpen by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(false) }
+    var maskAvatarPreview by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<String?>(null) }
     var maskNotice by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<MaskActionNotice?>(null) }
     var maskForegroundStamp by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(0L) }
     var maskEndReview by remember(repository, groupId, viewerId, mediaSession) {
@@ -1388,6 +1389,8 @@ internal fun MirrorRoom(
                 maskForegroundStamp++
                 maskReveal = null
                 maskEndReview = null
+                maskAvatarPreview = null
+                maskOpen = false
                 maskNotice = null
                 maskMotionCue = null
                 maskArchive = null
@@ -2106,9 +2109,13 @@ internal fun MirrorRoom(
         }
     }
 
+    val maskPreviewAllowed = maskOpen && maskSessions != null && ownsMaskContext() &&
+        foreground.isAtLeast(Lifecycle.State.RESUMED) && maskTransportAvailable && maskAudienceEligible &&
+        !isBroadcast && !maskBusy && !maskUnconfirmed && maskStart == null && currentMask() == null
+    LaunchedEffect(maskPreviewAllowed) { if (!maskPreviewAllowed) maskAvatarPreview = null }
     if (maskOpen && maskSessions != null && ownsMaskContext()) {
         androidx.compose.material3.AlertDialog(
-            onDismissRequest = { maskOpen = false },
+            onDismissRequest = { maskAvatarPreview = null; maskOpen = false },
             title = {
                 val dialogFocused = androidx.compose.ui.platform.LocalWindowInfo.current.isWindowFocused
                 val cue = if (dialogFocused) drawableMaskCue() else null
@@ -2118,7 +2125,7 @@ internal fun MirrorRoom(
                 }
             },
             text = {
-                Column(Modifier.verticalScroll(rememberScrollState())) {
+                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(when {
                         !maskTransportAvailable || isBroadcast -> "New masked sends are unavailable. You can end an existing mask without revealing."
                         !maskAudienceEligible -> "Mask Mode requires a group with at least two other members, all accepted friends."
@@ -2135,17 +2142,43 @@ internal fun MirrorRoom(
                         }
                     }
                     val pending = maskStart
-                    if (maskTransportAvailable && !isBroadcast &&
-                        (pending != null || (maskAudienceEligible && currentMask() == null && !maskUnconfirmed))) {
-                        listOf("hare", "heron", "moth", "fox").forEach { avatar ->
-                            val label = avatar.replaceFirstChar { it.uppercase() }
-                            androidx.compose.material3.TextButton(
-                                enabled = !maskBusy && (pending == null || pending.first == avatar),
-                                onClick = { changeMask(avatar = avatar) },
-                            ) {
-                                MirrorMaskGlyph(avatar, sizeDp = 20)
-                                Spacer(Modifier.width(6.dp))
-                                Text(if (pending?.first == avatar) "Retry $label" else "Wear $label")
+                    if (maskTransportAvailable && !isBroadcast && pending != null) {
+                        androidx.compose.material3.TextButton(enabled = !maskBusy, onClick = { changeMask(avatar = pending.first) }) {
+                            MirrorMaskGlyph(pending.first, sizeDp = 20)
+                            Spacer(Modifier.width(6.dp))
+                            Text("Retry the same mask")
+                        }
+                    } else if (maskPreviewAllowed) {
+                        val avatar = maskAvatarPreview
+                        if (avatar == null) {
+                            listOf("hare", "heron", "moth", "fox").forEach { option ->
+                                androidx.compose.material3.TextButton(onClick = { maskAvatarPreview = option }) {
+                                    MirrorMaskGlyph(option, sizeDp = 24)
+                                    Spacer(Modifier.width(8.dp))
+                                    Text("Preview ${option.replaceFirstChar { it.uppercase() }}")
+                                }
+                            }
+                        } else {
+                            val shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp)
+                            val colors = androidx.compose.material3.MaterialTheme.colorScheme
+                            Column(Modifier.fillMaxWidth().background(colors.primary.copy(alpha = .08f), shape)
+                                .border(1.dp, colors.primary.copy(alpha = .28f), shape).padding(12.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                    MirrorMaskGlyph(avatar, sizeDp = 42)
+                                    Column {
+                                        Text("ONLY YOU SEE THIS PREVIEW", style = androidx.compose.material3.MaterialTheme.typography.labelSmall)
+                                        Text(avatar.replaceFirstChar { it.uppercase() }, style = androidx.compose.material3.MaterialTheme.typography.titleSmall)
+                                    }
+                                }
+                                Text("Once confirmed, your new plain messages use this face and a room alias. Nothing has changed yet.")
+                                androidx.compose.material3.Button(onClick = {
+                                    if (maskAvatarPreview == avatar && maskPreviewAllowed) {
+                                        maskAvatarPreview = null
+                                        changeMask(avatar = avatar)
+                                    }
+                                }) { Text("Wear this mask") }
+                                androidx.compose.material3.TextButton(onClick = { maskAvatarPreview = null }) { Text("Choose another") }
                             }
                         }
                     }
@@ -2175,7 +2208,7 @@ internal fun MirrorRoom(
                     ) { Text("Back to recent masks") }
                 }
             },
-            confirmButton = { androidx.compose.material3.TextButton(onClick = { maskOpen = false }) { Text("Done") } },
+            confirmButton = { androidx.compose.material3.TextButton(onClick = { maskAvatarPreview = null; maskOpen = false }) { Text("Done") } },
         )
     }
     maskEndReview?.takeIf { ownsMaskContext() && foreground.isAtLeast(Lifecycle.State.RESUMED) }?.let { mask ->
@@ -5509,7 +5542,7 @@ private fun MirrorBubbleRow(
                             message.hasWhisperlineMarker -> {
                                 if (message.mayPresentWhisperline(privateConversationId)) {
                                     androidx.compose.runtime.key(message.id, message.editedAt) {
-                                        app.pulse.ui.media.AnuxeveWhisperline(message.id, message.body, if (mine) outgoingInk else incomingInk)
+                                        app.pulse.ui.media.AnuxeveWhisperline(message.id, message.body, if (mine) outgoingInk else incomingInk, mine, message.expiresAtEpochMs)
                                     }
                                 } else Text("Private note unavailable", color = if (mine) outgoingInk else incomingInk)
                             }
@@ -5517,7 +5550,7 @@ private fun MirrorBubbleRow(
                                 androidx.compose.runtime.key(viewerId, message.conversationId, message.id, message.editedAt) {
                                     if (interactiveEffect == "soundword") app.pulse.ui.media.SoundWordMessage(
                                         message.body, if (mine) outgoingInk else incomingInk, message.expiresAtEpochMs
-                                    ) else app.pulse.ui.media.ExplosiveEmoji(message.body, if (mine) outgoingInk else incomingInk)
+                                    ) else app.pulse.ui.media.ExplosiveEmoji(message.body, if (mine) outgoingInk else incomingInk, message.expiresAtEpochMs)
                                 }
                             }
                             interactiveEffect == EmojiBurstStyle.Wire -> {

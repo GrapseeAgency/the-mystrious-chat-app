@@ -17,8 +17,11 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -27,6 +30,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.delay
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -35,80 +39,173 @@ import app.pulse.ui.LocalPulseReducedMotion
 import app.pulse.ui.PulseMotionGate
 import kotlin.math.*
 
-/** A real tap puts energy into the seal; the readable emoji is never baked into the plate. */
+private enum class BurstInk(val light: Color, val depth: Color) {
+    Petal(Color(0xFFFFCDDF), Color(0xFFD277A1)),
+    Current(Color(0xFFB7F3FF), Color(0xFF68BBEB)),
+    Facet(Color(0xFFFFDF9B), Color(0xFFDE8F54)),
+}
+
+private fun emojiInk(emoji: String) = when (emoji) {
+    "❤️", "😍", "🌸", "🫶" -> BurstInk.Petal
+    "🌊", "🥹", "💫" -> BurstInk.Current
+    else -> BurstInk.Facet
+}
+
+private data class BurstPress(val contact: PressInteraction.Press, val at: Long, val lifted: Long? = null)
+
+/** Local reaction to a signed emoji: a quick tap, or a held charge released into real spring artwork. */
 @Composable
-fun ExplosiveEmoji(emoji: String, color: Color) {
+fun ExplosiveEmoji(emoji: String, color: Color, expiresAtMs: Long? = null) {
     var replay by remember(emoji) { mutableIntStateOf(0) }
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
-    val focused = LocalWindowInfo.current.isWindowFocused
+    val window = LocalWindowInfo.current
+    val focused = window.isWindowFocused
+    var expired by remember(expiresAtMs) { mutableStateOf(false) }
+    fun inTime() = !expired && (expiresAtMs == null || System.currentTimeMillis() < expiresAtMs)
+    LaunchedEffect(expiresAtMs, lifecycle, focused) {
+        val deadline = expiresAtMs ?: return@LaunchedEffect
+        if (lifecycle != Lifecycle.State.RESUMED || !focused) return@LaunchedEffect
+        while (true) {
+            val remaining = deadline - System.currentTimeMillis()
+            if (remaining <= 0) { expired = true; break }
+            delay(remaining.coerceAtMost(60_000L))
+        }
+    }
+    if (!inTime()) {
+        Text("Explosive emoji unavailable", color = color, fontSize = 12.sp)
+        return
+    }
     val motion = lifecycle == Lifecycle.State.RESUMED && focused &&
         !LocalPulseReducedMotion.current && !PulseMotionGate.quiet
     val gentle = LocalPulseGentleMotion.current
+    val ink = remember(emoji) { emojiInk(emoji) }
     val interactions = remember(emoji) { MutableInteractionSource() }
-    var pressed by remember(emoji) { mutableStateOf<Offset?>(null) }
+    var pressed by remember(emoji) { mutableStateOf<BurstPress?>(null) }
     var bounds by remember { mutableStateOf(IntSize.Zero) }
     var pivot by remember(emoji) { mutableStateOf(Offset(.50f, .46f)) }
-    val phase = remember { Animatable(1f) }
-    LaunchedEffect(interactions) {
-        interactions.interactions.collect {
-            when (it) {
-                is PressInteraction.Press -> pressed = it.pressPosition
-                is PressInteraction.Cancel -> pressed = null
+    var strength by remember(emoji) { mutableFloatStateOf(0f) }
+    val charge = remember(emoji) { Animatable(0f) }
+    val phase = remember(emoji) { Animatable(1f) }
+    LaunchedEffect(interactions, motion) {
+        if (!motion) { pressed = null; replay = 0 }
+        interactions.interactions.collect { event ->
+            when (event) {
+                is PressInteraction.Press -> if (motion) {
+                    pressed = BurstPress(event, android.os.SystemClock.elapsedRealtime())
+                }
+                is PressInteraction.Release -> pressed?.takeIf { it.contact === event.press }?.let {
+                    pressed = it.copy(lifted = android.os.SystemClock.elapsedRealtime())
+                }
+                is PressInteraction.Cancel -> if (pressed?.contact === event.press) pressed = null
                 else -> Unit
             }
         }
     }
-    LaunchedEffect(motion) {
-        if (!motion) { replay = 0; pressed = null }
+    val held = motion && pressed?.let { it.lifted == null } == true
+    LaunchedEffect(held) {
+        charge.snapTo(0f)
+        if (held) charge.animateTo(1f, tween(520, easing = LinearEasing))
     }
     LaunchedEffect(replay, motion, gentle) {
         if (replay == 0 || !motion) { phase.snapTo(1f); return@LaunchedEffect }
         phase.snapTo(0f)
-        phase.animateTo(1f, tween(if (gentle) 560 else 870, easing = LinearEasing))
+        phase.animateTo(1f, tween(if (gentle) 560 else (830 + 170 * strength).toInt(), easing = LinearEasing))
     }
     Box(
         Modifier.size(148.dp, 122.dp).onSizeChanged { bounds = it }
             .clickable(interactionSource = interactions, indication = LocalIndication.current,
                 role = Role.Button, onClickLabel = "Burst emoji") {
-                pivot = pressed?.takeIf { it.x.isFinite() && it.y.isFinite() && bounds.width > 0 && bounds.height > 0 }
+                if (!inTime() || !window.isWindowFocused || lifecycle != Lifecycle.State.RESUMED) return@clickable
+                val now = android.os.SystemClock.elapsedRealtime()
+                val sample = pressed?.takeIf { motion && (it.lifted == null || now - it.lifted <= 180L) }
+                val location = sample?.contact?.pressPosition
+                pivot = location?.takeIf { it.x.isFinite() && it.y.isFinite() && bounds.width > 0 && bounds.height > 0 }
                     ?.let { Offset((it.x / bounds.width).coerceIn(.29f, .71f), (it.y / bounds.height).coerceIn(.29f, .60f)) }
                     ?: Offset(.50f, .46f)
+                strength = sample?.let { (((it.lifted ?: now) - it.at) / 520f).coerceIn(0f, 1f) } ?: 0f
                 pressed = null
                 replay++
             }, contentAlignment = Alignment.Center,
     ) {
         val inFlight = motion && phase.value < 1f
-        if (inFlight && !gentle) {
+        if (inFlight && !gentle && ink == BurstInk.Facet) {
             key(replay) {
                 CinderFilm(CinderCue.Impact, Modifier.matchParentSize().graphicsLayer {
                     translationX = (pivot.x - .50f) * size.width * .67f
                     translationY = (pivot.y - .46f) * size.height
                     rotationZ = (replay % 5 - 2) * 8f
+                    alpha = .55f + strength * .36f
                 })
             }
         }
-        if (inFlight) Canvas(Modifier.matchParentSize()) {
-            val t = phase.value
+        if (held || inFlight || (!motion && replay % 2 == 1)) Canvas(Modifier.matchParentSize()) {
+            val t = if (motion) phase.value else .65f
             val origin = Offset(size.width * pivot.x, size.height * pivot.y)
-            val distance = (1 - (1 - t).pow(3)) * size.minDimension
-            val glow = sin(PI * t).toFloat().coerceAtLeast(0f)
-            for (i in 0 until (if (gentle) 5 else 9)) {
-                val angle = i * 2.399963 + (replay % 11) * .43
-                val vector = Offset(cos(angle).toFloat(), sin(angle).toFloat() * .72f)
-                val span = distance * (if (gentle) .23f else .32f + .045f * (i % 4))
-                val tip = origin + vector * span + Offset(0f, size.height * .05f * t * t)
-                val ink = if (i % 3 == 0) color else Color(0xFFF2C38D)
-                drawLine(ink.copy(alpha = .68f * glow), tip - vector * (3.dp.toPx() + 7.dp.toPx() * glow),
-                    tip, (if (i % 3 == 0) 1.8.dp else 1.15.dp).toPx(), StrokeCap.Round)
+            if (held && charge.value > 0) {
+                val iris = 22.dp.toPx() + charge.value * 10.dp.toPx()
+                val core = Offset(size.width * .5f, size.height * .46f)
+                drawCircle(ink.depth.copy(alpha = .16f), radius = iris, center = core, style = Stroke(1.dp.toPx()))
+                drawArc(ink.light.copy(alpha = .85f), startAngle = -90f, sweepAngle = charge.value * 360f,
+                    useCenter = false, topLeft = core - Offset(iris, iris),
+                    size = androidx.compose.ui.geometry.Size(iris * 2, iris * 2),
+                    style = Stroke(1.7.dp.toPx(), cap = StrokeCap.Round))
+            }
+            if (inFlight || (!motion && replay % 2 == 1)) {
+                val distance = (1 - (1 - t).pow(3)) * size.minDimension
+                val glow = if (motion) sin(PI * t).toFloat().coerceAtLeast(0f) else .85f
+                if (motion && !gentle) {
+                    val radius = (16.dp.toPx() + distance * (.34f + .10f * strength)).coerceAtLeast(1f)
+                    drawCircle(Brush.radialGradient(listOf(ink.depth.copy(alpha = .30f * glow), Color.Transparent),
+                        center = origin, radius = radius), radius, origin)
+                }
+                for (i in 0 until (if (gentle || !motion) 5 else 9 + (strength * 4).toInt())) {
+                    val angle = i * 2.399963 + (replay % 11) * .43
+                    val unit = Offset(cos(angle).toFloat(), sin(angle).toFloat())
+                    val tangent = Offset(-unit.y, unit.x)
+                    val span = distance * (if (gentle || !motion) .27f else .37f + .035f * (i % 4) + strength * .075f)
+                    val tip = origin + Offset(unit.x * span, unit.y * span * .72f) + Offset(0f, size.height * .035f * t * t)
+                    val length = (4.dp.toPx() + 5.dp.toPx() * glow) * (1f + strength * .18f)
+                    val width = length * (if (i % 2 == 0) .32f else .21f)
+                    val base = tip - unit * length
+                    val lit = (if (i % 3 == 0) color else ink.light).copy(alpha = .83f * glow)
+                    val deep = ink.depth.copy(alpha = .64f * glow)
+                    val shape = Path().apply {
+                        moveTo(base.x, base.y)
+                        if (ink == BurstInk.Current) {
+                            val bend = base + unit * (.62f * length) + tangent * (width * 2)
+                            quadraticBezierTo(bend.x, bend.y, tip.x, tip.y)
+                        } else if (ink == BurstInk.Petal) {
+                            val first = base + tangent * width
+                            val crown = tip + tangent * width
+                            cubicTo(first.x, first.y, crown.x, crown.y, tip.x, tip.y)
+                            val back = tip - tangent * width * 1.6f
+                            val stem = base - tangent * width
+                            cubicTo(back.x, back.y, stem.x, stem.y, base.x, base.y)
+                            close()
+                        } else {
+                            val shoulder = base + unit * (length * .72f) + tangent * width
+                            lineTo(shoulder.x, shoulder.y)
+                            lineTo(tip.x, tip.y)
+                            val heel = base + unit * (length * .43f) - tangent * width
+                            lineTo(heel.x, heel.y)
+                            close()
+                        }
+                    }
+                    if (ink == BurstInk.Current) drawPath(shape, lit, style = Stroke(1.5.dp.toPx(), cap = StrokeCap.Round))
+                    else {
+                        drawPath(shape, deep)
+                        drawLine(lit, base, tip, .85.dp.toPx(), StrokeCap.Round)
+                    }
+                }
             }
         }
         Text(emoji, fontSize = 40.sp, modifier = Modifier.graphicsLayer {
             val p = if (motion) phase.value else 1f
-            val bump = 1f + .17f * sin(3f * PI.toFloat() * p) * (1 - p)
+            val bump = 1f + .15f * sin(3f * PI.toFloat() * p) * (1 - p) + .12f * charge.value
             scaleX = bump
             scaleY = bump
         })
-        Text(if (motion) "Tap to burst" else if (replay % 2 == 0) "Tap for ✨" else "✨  ✨  ✨",
+        Text(if (motion) "Tap or hold, then release" else if (replay % 2 == 0) "Show burst" else "Burst shown",
             color = color, fontSize = 11.sp, modifier = Modifier.align(Alignment.BottomCenter))
     }
 }

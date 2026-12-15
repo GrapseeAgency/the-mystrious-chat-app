@@ -15,10 +15,9 @@ FFmpeg 7.1.6 encoded the VP9+alpha WebM masters from Blender RGBA frames. Both n
 
 ## Live attachment points
 
-- An explicit tap on the sender's or recipient's explosive emoji starts the impact. Native foreground streaks use the current activation, independent of the plate; Android also places the impact around the real touch position when available. Existing sending and confirmed message payloads are unchanged.
-- Opening Explosive Letters launches the plate behind the actual flying glyphs. The tray warms when a live dragged glyph is over its drop target. The moving glyph reflects its own travel, and accepting a letter remains a real native gesture and an accessible tap.
-- Magic Gesture reflects the live cover aperture progress. The plate cannot reveal anything by itself: swipe, shake, explicitly armed local microphone and the accessible tap still use the prior reveal rules.
-- SoundWord afterglow appears only when the player reports a current cue; reflective accent rotation follows the actual word index. Audio files and playback logic are unchanged.
+- The faceted explosive emoji family uses the impact as optional background art. The actual message emoji, hold-and-release charge, particle shapes and accessible still print are native. Android uses the actual touch position when available; iOS uses its native button center.
+- Opening Explosive Letters launches the impact behind the true flying glyphs. The current tray and moving grip are independent native artwork; the tray's caret is attached to the live drop position, not a recorded pointer or baked letter.
+- The initial Cinder study also used an afterglow/reflection for Magic Gesture and SoundWord. Their current visible treatments are distinct: a local gesture-driven glass iris and a waveform derived from the bundled audio samples, driven by the actual player. The afterglow masters and editable Blender bands are retained as project source; they are not a claim of current Magic or SoundWord playback.
 
 ## Reproduce
 

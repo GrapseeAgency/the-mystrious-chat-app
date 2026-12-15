@@ -28,6 +28,7 @@ struct AnuxeveExplosiveReveal: View {
     @State private var pageIndex = 0
     @State private var pass = 0
     @State private var gatheredByPage: [Int: Set<Int>] = [:]
+    @State private var completedPages: Set<Int> = []
     @State private var indexedText: String?
     @State private var pageStart: [String.Index] = []
     @State private var glyphPage: [Character] = []
@@ -70,12 +71,12 @@ struct AnuxeveExplosiveReveal: View {
                 Text("EXPLOSIVE LETTERS")
                     .font(.caption2.weight(.semibold)).tracking(1.9)
                     .accessibilityAddTraits(.isHeader)
-                Text(available.isEmpty ? "Page gathered" : flightStart == nil || reduced
+                Text(pageCount > 0 && completedPages.count == pageCount ? "Whole note gathered"
+                    : available.isEmpty ? "Page gathered" : flightStart == nil || reduced
                     ? "\(order.count - available.count) of \(order.count) gathered" : "Letters settling")
                     .font(.caption)
                 if available.isEmpty {
-                    if !raised && !order.isEmpty { ExplosiveTypeLock(strokeAt:strokeAt, mayMove:mayStamp) }
-                    Text(String(page)).font(.body).lineSpacing(3).textSelection(.enabled)
+                    proof(String(page), complete: true)
                 } else {
                     TimelineView(.animation(minimumInterval: intensity == .gentle ? 1.0 / 30 : 1.0 / 60,
                                             paused: flightStart == nil || reduced || !active)) { _ in
@@ -88,18 +89,20 @@ struct AnuxeveExplosiveReveal: View {
                                   order.contains(index) else { return }
                             if gatheredByPage[renderedPage, default: []].insert(index).inserted {
                                 strokeAt = mayStamp ? ProcessInfo.processInfo.systemUptime : nil
+                                if (gatheredByPage[renderedPage]?.count ?? 0) == order.count { completedPages.insert(renderedPage) }
                             }
                         }
                         .id("\(renderedPass):\(renderedPage)")
                     }
-                    Text(page.enumerated().map { index, letter in
+                    proof(page.enumerated().map { index, letter in
                         gathered.contains(index) || letter.isWhitespace ? String(letter) : "·"
-                    }.joined())
+                    }.joined(), complete: false)
                     if flightStart == nil || reduced {
                         Text("Tap a letter or drag it to the tray.").font(.caption)
                         action("Gather the rest of this page") {
                             guard active, opened, !reading, indexedText == content, pageIndex == renderedPage, pass == renderedPass else { return }
                             gatheredByPage[renderedPage] = Set(order)
+                            completedPages.insert(renderedPage)
                         }
                     }
                 }
@@ -138,7 +141,7 @@ struct AnuxeveExplosiveReveal: View {
 
     private func closeInteraction() {
         pass &+= 1; flightStart = nil; strokeAt = nil; opened = false; reading = mine; pageIndex = 0
-        indexedText = nil; gatheredByPage.removeAll(); orders.removeAll(); pageStart.removeAll(); glyphPage.removeAll()
+        indexedText = nil; gatheredByPage.removeAll(); completedPages.removeAll(); orders.removeAll(); pageStart.removeAll(); glyphPage.removeAll()
     }
 
     private func open() {
@@ -177,6 +180,7 @@ struct AnuxeveExplosiveReveal: View {
         strokeAt = nil
         let page = Array(indexedText[pageStart[index]..<pageStart[index + 1]])
         glyphPage = page
+        if page.allSatisfy(\.isWhitespace) { completedPages.insert(index) }
         if orders[index] == nil {
             var slots = page.indices.filter { !page[$0].isWhitespace }
             if slots.count > 1 {
@@ -186,6 +190,18 @@ struct AnuxeveExplosiveReveal: View {
             }
             orders[index] = slots
         }
+    }
+
+    private func proof(_ text: String, complete: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(complete ? "SET TYPE · PAGE READABLE" : "PAGE PROOF")
+                .font(.caption2.weight(.semibold)).tracking(1.2)
+            if complete { Text(text).font(.body).lineSpacing(3).textSelection(.enabled) }
+            else { Text(text).font(.body).lineSpacing(3) }
+        }.frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 11).padding(.vertical, 8)
+            .background(RoundedRectangle(cornerRadius: 7).fill(.primary.opacity(0.06)))
+            .overlay(RoundedRectangle(cornerRadius: 7).strokeBorder(.primary.opacity(0.27)).allowsHitTesting(false))
     }
 
     @ViewBuilder private func pager(_ count: Int) -> some View {
@@ -218,7 +234,8 @@ private struct ExplosiveLetterField: View {
     @ScaledMetric(relativeTo: .subheadline) private var rowHeight: CGFloat = 46
     @ScaledMetric(relativeTo: .caption2) private var trayHeight: CGFloat = 48
     @State private var pointerOwner: Int?
-    @State private var overTray = false
+    @State private var dropX: CGFloat?
+    private var overTray: Bool { dropX != nil }
     private var columns: Int { textSize.isAccessibilitySize ? 2 : 3 }
 
     var body: some View {
@@ -241,8 +258,25 @@ private struct ExplosiveLetterField: View {
                     .fill(.primary.opacity(overTray ? 0.13 : 0.055))
                     .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(.primary.opacity(raised || overTray ? 1 : 0.28), lineWidth: raised || overTray ? 2 : 1))
                     .overlay {
-                        if overTray && !raised && !gentle && !textSize.isAccessibilitySize {
-                            CinderFilm(cue: .afterglow).frame(width: 132, height: min(46, tray.height))
+                        if overTray || (!raised && !textSize.isAccessibilitySize) {
+                            Canvas { context, size in
+                                let rail = size.height * 0.8
+                                var rule = Path()
+                                rule.move(to: CGPoint(x: 8, y: rail))
+                                rule.addLine(to: CGPoint(x: size.width - 8, y: rail))
+                                for slot in 1...11 {
+                                    let x = size.width * CGFloat(slot) / 12
+                                    rule.move(to: CGPoint(x: x, y: rail))
+                                    rule.addLine(to: CGPoint(x: x, y: rail + 3))
+                                }
+                                context.stroke(rule, with: .color(.primary.opacity(0.34)), lineWidth: 1)
+                                if let dropX {
+                                    var cursor = Path()
+                                    cursor.move(to: CGPoint(x: dropX, y: rail - 5))
+                                    cursor.addLine(to: CGPoint(x: dropX, y: rail + 6))
+                                    context.stroke(cursor, with: .foreground, lineWidth: 2)
+                                }
+                            }.accessibilityHidden(true)
                         }
                     }
                     .overlay {
@@ -276,10 +310,10 @@ private struct ExplosiveLetterField: View {
                                 guard pointerOwner == nil || pointerOwner == index else { return false }
                                 pointerOwner = index
                                 return true
-                            }, hover: { inside in
-                                if pointerOwner == index { overTray = inside }
+                            }, hover: { position in
+                                if pointerOwner == index { dropX = position }
                             }, release: {
-                                if pointerOwner == index { pointerOwner = nil; overTray = false }
+                                if pointerOwner == index { pointerOwner = nil; dropX = nil }
                             }, gather: {
                                 if pointerOwner == nil || pointerOwner == index { gather(index) }
                             })
@@ -300,7 +334,7 @@ private struct ExplosiveLetterField: View {
     }
 
     private var trayLabel:some View {
-        Text(overTray ? "RELEASE TO GATHER" : "COLLECT LETTERS").font(.caption2.weight(.semibold)).tracking(1.3)
+        Text(overTray ? "RELEASE TO SET TYPE" : "SET TYPE HERE").font(.caption2.weight(.semibold)).tracking(1.3)
     }
 
     private static func pose(index: Int, fraction: Double) -> (x: CGFloat, y: CGFloat, z: CGFloat) {
@@ -323,7 +357,7 @@ private struct ExplosiveLetter: View {
     let tray: CGRect
     let flare: CGFloat
     let claim: () -> Bool
-    let hover: (Bool) -> Void
+    let hover: (CGFloat?) -> Void
     let release: () -> Void
     let gather: () -> Void
     @GestureState private var down = false
@@ -346,9 +380,11 @@ private struct ExplosiveLetter: View {
                                    startPoint: .top, endPoint: .bottom)))
                 .background {
                     if ownsDrag {
-                        let distance = hypot(Double(drag.width), Double(drag.height))
-                        CinderReflection(amount: min(1, distance / 96),
-                                         turn: min(32, max(-32, Double(drag.width) / 2)))
+                        GeometryReader { grip in
+                            let shift = min(0.4, max(-0.4, drag.width / cell.width)) * grip.size.width
+                            Capsule().fill(.primary.opacity(0.52)).frame(width: grip.size.width * 0.36, height: 1)
+                                .position(x: grip.size.width * 0.5 + shift, y: grip.size.height - 3)
+                        }.allowsHitTesting(false).accessibilityHidden(true)
                     }
                 }
                 .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(.primary.opacity(0.26 + 0.18 * Double(flare))))
@@ -368,7 +404,7 @@ private struct ExplosiveLetter: View {
                 guard ownsDrag else {return}
                 drag = CGSize(width:min(max(value.translation.width, -cell.minX), tray.maxX-cell.maxX),
                               height:min(max(value.translation.height, -cell.minY), tray.maxY-cell.maxY))
-                hover(tray.contains(value.location))
+                hover(tray.contains(value.location) ? value.location.x : nil)
             }
             .onEnded { value in
                 if ready && ownsDrag && tray.contains(value.location) { gather() }

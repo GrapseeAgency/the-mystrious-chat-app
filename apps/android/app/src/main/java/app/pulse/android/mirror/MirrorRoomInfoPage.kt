@@ -1764,7 +1764,7 @@ internal fun MirrorRoomInfoPage(
                                         }
                                     }
                                     InfoThemePicker(
-                                        override = themeBasis?.value,
+                                        review = themeBasis,
                                         globalWallpaper = globalWallpaper,
                                         confirmed = themeBasis != null,
                                         enabled = themeBasis?.unconfirmed == false && !themeBusy,
@@ -2402,18 +2402,43 @@ private fun InfoChoiceGrid(tokens: List<String>, content: @Composable (String) -
 /** Per-conversation wallpaper/tint picker (web ConvThemePicker). */
 @Composable
 private fun InfoThemePicker(
-    override: ConvTheme?,
+    review: app.pulse.domain.model.ConvThemeReview?,
     globalWallpaper: String?,
     confirmed: Boolean,
     enabled: Boolean,
     onCommit: (ConvTheme?) -> Unit,
 ) {
+    data class Draft(val value: ConvTheme?, val basis: app.pulse.domain.model.ConvThemeReview)
+    var draft by remember { mutableStateOf<Draft?>(null) }
+    // A server refresh may replace the basis; do not convert an old preview into a new write.
+    val override = if (draft != null) draft?.value else review?.value
     val effectiveWallpaper = override?.wallpaper ?: globalWallpaper ?: "none"
+    val stale = draft?.let { it.basis != review } == true
+    fun preview(value: ConvTheme?) {
+        val basis = review ?: return
+        if (!enabled) return
+        draft = if (basis.value == value) null else Draft(value, basis)
+    }
+    LaunchedEffect(review?.value, enabled) {
+        if (enabled && draft?.let { it.value == review?.value } == true) draft = null
+    }
     val theme = app.pulse.ui.LocalPulseUiTheme.current
     val accent = BotanicalChrome.accent
     val stronger = app.pulse.ui.LocalPulseHighContrast.current
     Column(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        val previewShape = RoundedCornerShape(16.dp)
+        val previewPaint = mirrorRoomWash(effectiveWallpaper, override?.tint, accent)
+        Column(Modifier.fillMaxWidth().clip(previewShape)
+            .background(if (theme.isSeasonal) theme.pageBase(true) else MirrorArt.Bg)
+            .drawBehind { drawMirrorRoomWash(previewPaint) }
+            .border(1.dp, BotanicalChrome.border, previewShape)
+            .padding(horizontal = 14.dp, vertical = 13.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text("Theme preview", color = BotanicalChrome.muted, fontSize = 11.sp)
+            Text(infoWallpaperLabel(effectiveWallpaper) + (override?.tint?.let { " · " + infoTintLabel(it) } ?: ""),
+                color = BotanicalChrome.text, fontWeight = FontWeight.SemiBold)
+            Text("Only you see these colors.", color = BotanicalChrome.text, fontSize = 12.sp)
+        }
         Column {
             InfoFormLabel("Wallpaper", "")
             InfoChoiceGrid(INFO_WALLPAPERS) { token ->
@@ -2421,8 +2446,8 @@ private fun InfoThemePicker(
                 val paint = mirrorRoomWash(token, override?.tint, accent)
                 val shape = RoundedCornerShape(12.dp)
                 Column(Modifier.fillMaxWidth().heightIn(min = 64.dp).clip(shape)
-                    .selectable(selected = chosen, enabled = enabled, role = Role.RadioButton) {
-                        if (override?.wallpaper != token) onCommit(ConvTheme(wallpaper = token, tint = override?.tint))
+                    .selectable(selected = chosen, enabled = enabled && !stale, role = Role.RadioButton) {
+                        if (override?.wallpaper != token) preview(ConvTheme(wallpaper = token, tint = override?.tint))
                     }.padding(3.dp), horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Box(Modifier.fillMaxWidth().height(42.dp).clip(shape)
@@ -2450,10 +2475,10 @@ private fun InfoThemePicker(
                 val chosen = confirmed && (if (clear) override?.tint == null else override?.tint == token)
                 val fill = if (clear) BotanicalChrome.field else mirrorRoomWash(null, token, accent).top.copy(alpha = 1f)
                 Column(Modifier.fillMaxWidth().heightIn(min = 58.dp).clip(RoundedCornerShape(12.dp))
-                    .selectable(selected = chosen, enabled = enabled, role = Role.RadioButton) {
+                    .selectable(selected = chosen, enabled = enabled && !stale, role = Role.RadioButton) {
                         if (!chosen) {
-                            if (clear) onCommit(override?.copy(tint = null))
-                            else onCommit(ConvTheme(wallpaper = effectiveWallpaper, tint = token))
+                            if (clear) preview(override?.copy(tint = null))
+                            else preview(ConvTheme(wallpaper = effectiveWallpaper, tint = token))
                         }
                     }.padding(3.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     Box(Modifier.size(29.dp).background(fill, CircleShape)
@@ -2476,13 +2501,27 @@ private fun InfoThemePicker(
                     .clip(CircleShape)
                     .background(MirrorArt.White7)
                     .border(1.dp, MirrorArt.Hairline, CircleShape)
-                    .clickable(enabled = enabled, onClick = { onCommit(null) })
+                    .clickable(enabled = enabled && !stale, onClick = { preview(null) })
                     .padding(horizontal = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
             ) {
                 MirrorLucideIcon("LRefreshCw", tint = MirrorArt.TextSoft, modifier = Modifier.size(16.dp))
                 Text("Reset to default", color = MirrorArt.TextSoft, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+            }
+        }
+        draft?.let { choice ->
+            if (stale) Text("The saved theme changed. Review this preview against the latest choice before saving.",
+                color = BotanicalChrome.text, fontSize = 12.sp)
+            androidx.compose.material3.TextButton(onClick = { draft = null }) { Text("Discard preview") }
+            if (stale) {
+                androidx.compose.material3.OutlinedButton(enabled = enabled, onClick = {
+                    review?.let { latest -> draft = Draft(choice.value, latest) }
+                }) { Text("Review against latest") }
+            } else {
+                androidx.compose.material3.Button(enabled = enabled, onClick = {
+                    if (choice.basis == review) onCommit(choice.value)
+                }) { Text("Save for this chat") }
             }
         }
     }

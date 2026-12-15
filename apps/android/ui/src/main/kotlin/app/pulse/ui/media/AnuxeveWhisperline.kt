@@ -36,6 +36,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import app.pulse.ui.LocalPulseGentleMotion
 import app.pulse.ui.LocalPulseReducedMotion
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 private const val WhisperWidth = 180
@@ -58,7 +59,7 @@ private val whisperInk = arrayOfNulls<Bitmap>(2)
 
 /** A private note stays readable. The rendered line is decorative, local and never auto-plays. */
 @Composable
-fun AnuxeveWhisperline(id: String, content: String, ink: Color) {
+fun AnuxeveWhisperline(id: String, content: String, ink: Color, mine: Boolean, expiresAtMs: Long?) {
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val reduced = LocalPulseReducedMotion.current || app.pulse.ui.PulseMotionGate.quiet
@@ -66,6 +67,9 @@ fun AnuxeveWhisperline(id: String, content: String, ink: Color) {
     var active by remember(lifecycle) { mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
     val window = LocalWindowInfo.current
     val focused = window.isWindowFocused
+    var expired by remember(id, expiresAtMs) { mutableStateOf(false) }
+    fun inTime() = !expired && (expiresAtMs == null || System.currentTimeMillis() < expiresAtMs)
+    val visible = active && focused && inTime()
     var cue by remember(id, content, reduced, gentle) { mutableStateOf<Any?>(null) }
     var traceAt by remember(id, content, reduced, gentle) { mutableStateOf<Int?>(null) }
     fun stop() {
@@ -77,18 +81,27 @@ fun AnuxeveWhisperline(id: String, content: String, ink: Color) {
     val poster by produceState<Bitmap?>(null, context) {
         value = withContext(Dispatchers.IO) { whisperBitmap(context, false) }
     }
-    val atlas by produceState<Pair<Any, Bitmap>?>(null, context, id, content, cue, owns, active, reduced, gentle, focused) {
+    val atlas by produceState<Pair<Any, Bitmap>?>(null, context, id, content, cue, owns, visible, reduced, gentle) {
         value = null
         val requested = cue
-        if (requested != null && owns && active && focused && !reduced) {
+        if (requested != null && owns && visible && !reduced) {
             val bitmap = withContext(Dispatchers.IO) { whisperBitmap(context, true) }
             if (cue === requested && ChatArtworkPlaybackSeat.current === requested &&
-                window.isWindowFocused && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                window.isWindowFocused && inTime() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
                 if (bitmap == null) stop() else value = requested to bitmap
             }
         }
     }
-    LaunchedEffect(owns, focused) { if ((!owns || !focused) && cue != null) stop() }
+    LaunchedEffect(owns, visible) { if ((!owns || !visible) && cue != null) stop() }
+    LaunchedEffect(id, expiresAtMs, active, focused) {
+        val deadline = expiresAtMs ?: return@LaunchedEffect
+        if (!active || !focused) return@LaunchedEffect
+        while (true) {
+            val remaining = deadline - System.currentTimeMillis()
+            if (remaining <= 0) { expired = true; stop(); break }
+            delay(remaining.coerceAtMost(60_000L))
+        }
+    }
     DisposableEffect(lifecycle, id, content, reduced, gentle) {
         val observer = LifecycleEventObserver { _, _ ->
             active = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
@@ -102,15 +115,20 @@ fun AnuxeveWhisperline(id: String, content: String, ink: Color) {
         modifier = Modifier.background(ink.copy(alpha = .045f), shape)
             .border(1.dp, ink.copy(alpha = .24f), shape).padding(horizontal = 12.dp, vertical = 8.dp)) {
         Text("WHISPERLINE", color = ink, fontSize = 10.sp, letterSpacing = 1.7.sp, fontWeight = FontWeight.SemiBold)
+        if (!visible) {
+            Text(if (inTime()) "Private chat note" else "Private note unavailable", color = ink, fontSize = 12.sp)
+            return@Column
+        }
+        Text(if (mine) "Private note you sent" else "Private note for this chat", color = ink, fontSize = 11.sp)
         SelectionContainer { Text(content, color = ink, fontSize = 15.sp, lineHeight = 22.sp) }
         if (poster != null) {
-            val mayPlay = !reduced && active && focused
+            val mayPlay = !reduced
             val strip = Modifier.width(112.dp).heightIn(min = if (mayPlay) 48.dp else 20.dp)
-            val trace = if (!mayPlay || gentle) Modifier else Modifier.pointerInput(id, content, lifecycle) {
+            val trace = if (!mayPlay || gentle) Modifier else Modifier.pointerInput(id, content, expiresAtMs, lifecycle) {
                 var touch: Any? = null
                 fun sample(x: Float) {
                     if (touch != null && touch === cue && touch === ChatArtworkPlaybackSeat.current &&
-                        window.isWindowFocused && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                        window.isWindowFocused && inTime() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
                         traceAt = (x / size.width.coerceAtLeast(1) * (WhisperFrames - 1)).toInt().coerceIn(0, WhisperFrames - 1)
                     }
                 }
@@ -121,7 +139,7 @@ fun AnuxeveWhisperline(id: String, content: String, ink: Color) {
                 try {
                     detectHorizontalDragGestures(
                         onDragStart = { at ->
-                            if (window.isWindowFocused && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                            if (window.isWindowFocused && inTime() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
                                 touch = ChatArtworkPlaybackSeat.acquire(); cue = touch; sample(at.x)
                             }
                         }, onDragEnd = { lift() }, onDragCancel = { lift() },
@@ -130,7 +148,7 @@ fun AnuxeveWhisperline(id: String, content: String, ink: Color) {
             }
             Box(strip.then(trace).then(if (mayPlay) Modifier.clickable(role = Role.Button,
                 onClickLabel = if (cue == null) "Play Whisperline artwork" else "Stop Whisperline artwork") {
-                if (owns) stop() else if (window.isWindowFocused && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                if (owns) stop() else if (window.isWindowFocused && inTime() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
                     traceAt = null; cue = ChatArtworkPlaybackSeat.acquire()
                 }
             }.semantics { contentDescription = if (owns) "Stop Whisperline artwork" else if (gentle) "Whisperline artwork" else "Whisperline artwork: play or trace" } else Modifier),

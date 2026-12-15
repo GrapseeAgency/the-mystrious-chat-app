@@ -553,6 +553,7 @@ private struct RoomContent: View {
     var openMaskControls = false
     var onLeft: () -> Void
     @State private var maskStudioOpen = false
+    @State private var maskAvatarPreview: String?
     @State private var maskStudioVisit: UUID?
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -1605,7 +1606,9 @@ private struct RoomContent: View {
             maskStudioOpen=true;composerFocused=false
             await viewModel.refreshOwnedMasks(session:session)
         }
-        .onChange(of:scenePhase) { _, phase in if phase != .active {maskStudioOpen=false} }
+        .onChange(of: scenePhase) { _, phase in if phase != .active { maskStudioOpen = false; maskAvatarPreview = nil } }
+        .onChange(of: maskStudioOpen) { _, open in if !open { maskAvatarPreview = nil } }
+        .onChange(of: maskCanPreview) { _, ready in if !ready { maskAvatarPreview = nil } }
         .onAppear {
             let cardAPI = session.api, cardEpoch = session.sessionGeneration
             @MainActor func ownsGameCard() -> Bool {
@@ -1667,17 +1670,17 @@ private struct RoomContent: View {
         .modifier(PulseProfileOutputProtection(stop: viewModel.stopVoicePlayback))
         .onChange(of: scenePhase) { _, phase in
             if phase != .active {
-                maskEndTarget = nil; maskRevealTarget = nil
+                maskEndTarget = nil; maskRevealTarget = nil; maskAvatarPreview = nil
                 viewModel.retireMaskPresentation()
                 viewModel.stopVoicePlayback()
             }
         }
         .onChange(of: session.sessionGeneration) { _, _ in
-            maskEndTarget = nil; maskRevealTarget = nil
+            maskEndTarget = nil; maskRevealTarget = nil; maskAvatarPreview = nil
             viewModel.retireMaskPresentation()
         }
         .onDisappear {
-            maskEndTarget = nil; maskRevealTarget = nil
+            maskEndTarget = nil; maskRevealTarget = nil; maskAvatarPreview = nil
             viewModel.retireMaskPresentation()
             // Wave 2 - honest teardown: a recording or playback must never
             // outlive the room (roomVisible off / conversation change).
@@ -3043,6 +3046,19 @@ private struct RoomContent: View {
         viewModel.acceptsAttachmentSession(session,conversationId:conversation.id)
     }
 
+    private var maskCanPreview: Bool {
+        maskStudioCurrent && viewModel.maskControlReady && !viewModel.maskBusy && !viewModel.maskNeedsRefresh &&
+        viewModel.pendingMaskStart == nil && viewModel.activeOwnedMask == nil && viewModel.maskTransportAvailable &&
+        viewModel.maskAudienceEligible && conversation.broadcastMode != true
+    }
+
+    private func previewMask(_ avatar: String) {
+        guard maskCanPreview else { return }
+        composerFocused = false
+        maskAvatarPreview = avatar
+        maskStudioOpen = true
+    }
+
     // Both presentations use the very same session, recovery state and confirmed audience. Starting,
     // ending without disclosure, and irrevocably revealing an alias remain distinct operations.
     private var maskChoices: [MaskChoice] {
@@ -3058,8 +3074,8 @@ private struct RoomContent: View {
             } else if viewModel.maskTransportAvailable,viewModel.maskAudienceEligible,
                     conversation.broadcastMode != true,!viewModel.maskNeedsRefresh {
                 for avatar in ["hare","heron","moth","fox"] {
-                    choices.append(MaskChoice(id:"wear:"+avatar,title:"Wear \(avatar.capitalized)",symbol:"theatermasks",avatar:avatar,
-                        run:{viewModel.changeOwnedMask(session:session,starting:avatar)}))
+                    choices.append(MaskChoice(id:"preview:"+avatar,title:"Preview \(avatar.capitalized)",symbol:"theatermasks",avatar:avatar,
+                        run:{previewMask(avatar)}))
                 }
             } else if viewModel.maskTransportAvailable,conversation.broadcastMode != true,!viewModel.maskNeedsRefresh {
                 choices.append(MaskChoice(id:"audience",title:"Requires two other members, all accepted friends",symbol:"person.2"))
@@ -3101,7 +3117,10 @@ private struct RoomContent: View {
             else if !viewModel.maskControlReady { Text("Mask availability hasn’t been confirmed.").font(.caption) }
             ScrollView {
                 LazyVStack(alignment:.leading,spacing:2) {
-                    ForEach(maskChoices) { choice in
+                    if let avatar = maskAvatarPreview, maskCanPreview {
+                        maskPreviewCard(avatar)
+                    }
+                    ForEach(maskChoices.filter { maskAvatarPreview == nil || !$0.id.hasPrefix("preview:") }) { choice in
                         if choice.run != nil {
                             Button {
                                 guard maskStudioCurrent,!viewModel.maskBusy,
@@ -3119,6 +3138,35 @@ private struct RoomContent: View {
                 }
             }.frame(maxHeight:164)
         }.padding(.horizontal,12).padding(.bottom,8)
+    }
+
+    private func maskPreviewCard(_ avatar: String) -> some View {
+        VStack(alignment: .leading, spacing: 7) {
+            HStack(spacing: 10) {
+                MirrorMaskGlyph(avatar: avatar, size: 42)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("ONLY YOU SEE THIS PREVIEW").font(.caption2.weight(.semibold)).tracking(0.8)
+                    Text(avatar.capitalized).font(.headline)
+                }.frame(maxWidth: .infinity, alignment: .leading)
+            }
+            Text("Once confirmed, your new plain messages use this face and a room alias. Nothing has changed yet.")
+                .font(.caption)
+            ViewThatFits(in: .horizontal) {
+                HStack { maskPreviewChoices(avatar) }
+                VStack(alignment: .leading) { maskPreviewChoices(avatar) }
+            }
+        }.padding(10)
+            .background(.primary.opacity(0.07), in: RoundedRectangle(cornerRadius: 12))
+            .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(.primary.opacity(0.24)).allowsHitTesting(false))
+    }
+
+    @ViewBuilder private func maskPreviewChoices(_ avatar: String) -> some View {
+        Button("Wear this mask") {
+            guard maskStudioOpen, maskAvatarPreview == avatar, maskCanPreview else { return }
+            maskAvatarPreview = nil
+            viewModel.changeOwnedMask(session: session, starting: avatar)
+        }.buttonStyle(.borderedProminent).frame(minHeight: 44)
+        Button("Choose another") { maskAvatarPreview = nil }.frame(minHeight: 44)
     }
 
     private var attachmentActions: UIMenu {
@@ -4035,7 +4083,7 @@ struct BubbleView: View {
                 let effect = WireChatMessage.receiptBoundEffect(message.payload)
                 if WireChatMessage.hasWhisperlineMarker(kind: message.kind, payload: message.payload) {
                     if !isPending, message.mayPresentWhisperline(inPrivateConversation: privateConversationID) {
-                        AnuxeveWhisperlineView(content: message.content)
+                        AnuxeveWhisperlineView(content: message.content, mine: mine, expiresAt: message.expiresAt)
                             .id(message.id + ":" + (message.editedAt ?? ""))
                     } else {
                         Text("Private note unavailable").font(.footnote)
@@ -4044,7 +4092,7 @@ struct BubbleView: View {
                     SoundWordBubble(content: message.content, expiresAt: message.expiresAt)
                         .id(message.id + ":" + (message.editedAt ?? ""))
                 } else if effect == "emoji_pop" {
-                    ExplosiveEmojiBubble(emoji: message.content).id(message.id + ":" + (message.editedAt ?? ""))
+                    ExplosiveEmojiBubble(emoji: message.content, expiresAt: message.expiresAt).id(message.id + ":" + (message.editedAt ?? ""))
                 } else if effect == PulseEmojiBurstStyle.wire {
                     PulseEmojiBurstBubble(content: message.content).id(message.id + ":" + (message.editedAt ?? ""))
                 } else if let effect, ["explosive","magic"].contains(effect) {
@@ -7981,10 +8029,22 @@ struct ConvThemeSheet: View {
     @State private var job: Task<Void, Never>?
     @State private var busy = true
     @State private var issue: String?
+    @State private var draft: ThemeDraft?
+    private struct ThemeDraft {
+        let value: WireConvTheme?
+        let basis: PulseRoomThemeState
+    }
+    private var draftIsStale: Bool {
+        guard let draft else { return false }
+        guard let reviewed else { return true }
+        return draft.basis.revision != reviewed.revision || draft.basis.roomId != reviewed.roomId ||
+               draft.basis.ownerId != reviewed.ownerId || draft.basis.theme != reviewed.theme
+    }
 
     @Environment(\.dismiss) private var dismiss
 
     private var override: WireConvTheme? {
+        if let draft { return draft.value }
         if let reviewed { return reviewed.theme }
         return nil
     }
@@ -8016,6 +8076,26 @@ struct ConvThemeSheet: View {
                         Button("Refresh current choice", action: refresh).disabled(busy)
                     }
                     VStack(alignment: .leading, spacing: 8) {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text("Theme preview").font(.caption.weight(.semibold))
+                            Text(effectiveWallpaper.rawValue.capitalized +
+                                 (override?.tint.map { " · " + $0.capitalized } ?? ""))
+                                .font(.headline)
+                            Text("Only you see these colors.").font(.caption)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(14)
+                        .background {
+                            ZStack {
+                                if previewUnderChatChrome { MirrorArt.bg }
+                                else { PulseUiTheme.tokens(for: themeIdentity, dark: true).pageBg.color }
+                                PersonalRoomWashLayer(paper: effectiveWallpaper,
+                                    tint: override?.tint.map { PersonalRoomWallpaper.tintColor(named: $0) },
+                                    dark: previewDark ?? (themeScheme == .dark),
+                                    hasArt: themeIdentity.seasonalAppearance != nil,
+                                    underChatChrome: previewUnderChatChrome, raised: previewRaised)
+                            }.clipShape(RoundedRectangle(cornerRadius: 16))
+                        }
                         Text("WALLPAPER")
                             .font(.caption2.weight(.bold))
                             .foregroundStyle(.secondary)
@@ -8046,10 +8126,23 @@ struct ConvThemeSheet: View {
                             .foregroundStyle(.secondary)
                     }
 
+                    if let draft {
+                        if draftIsStale {
+                            Text("The saved theme changed. Review this preview against the latest choice before saving.")
+                                .font(.footnote)
+                            Button("Review against latest") {
+                                if let reviewed { preview(draft.value, against: reviewed) }
+                            }.buttonStyle(.bordered).disabled(!canChange)
+                        } else {
+                            Button("Save for this chat") { apply(draft.value) }
+                                .buttonStyle(.borderedProminent).disabled(!canChange)
+                        }
+                        Button("Discard preview") { self.draft = nil }.disabled(busy)
+                    }
                     if override != nil {
                         Button {
                             PulseHaptics.tap()
-                            apply(nil)
+                            preview(nil)
                         } label: {
                             Label("Reset to default", systemImage: "arrow.counterclockwise")
                                 .font(.subheadline.weight(.semibold))
@@ -8058,7 +8151,7 @@ struct ConvThemeSheet: View {
                                 .background(RoundedRectangle(cornerRadius: 14).fill(Color.red.opacity(0.08)))
                         }
                         .buttonStyle(PulseButtonStyle())
-                        .disabled(!canChange)
+                        .disabled(!canChange || draftIsStale)
                     }
                 }
                 .padding(16)
@@ -8081,6 +8174,8 @@ struct ConvThemeSheet: View {
             }
             refresh()
         }
+        .onChange(of: session.sessionGeneration) { _, _ in draft = nil }
+        .onChange(of: session.api.baseURL) { _, _ in draft = nil }
         .onDisappear { requestId = UUID(); job?.cancel(); job = nil; reviewed = nil; reviewedScope = nil }
     }
 
@@ -8095,8 +8190,14 @@ struct ConvThemeSheet: View {
 
     private func refresh() { run(.read) }
 
+    private func preview(_ value: WireConvTheme?, against basis: PulseRoomThemeState? = nil) {
+        guard canChange, let reviewed else { return }
+        if draftIsStale && basis == nil { return }
+        draft = value == reviewed.theme ? nil : ThemeDraft(value: value, basis: basis ?? reviewed)
+    }
+
     private func apply(_ value: WireConvTheme?) {
-        guard canChange, let reviewed, value != reviewed.theme else { return }
+        guard canChange, !draftIsStale, let reviewed, value != reviewed.theme else { return }
         run(.write(value, reviewed))
     }
 
@@ -8160,6 +8261,7 @@ struct ConvThemeSheet: View {
                 }
                 try prefs.adoptConfirmedRoomTheme(state, api: api)
                 reviewed = state; reviewedScope = scope
+                if let draft, draft.value == state.theme { self.draft = nil }
             } catch {
                 guard owns() else { return }
                 issue = ChatsViewModel.describe(error)
@@ -8184,7 +8286,7 @@ struct ConvThemeSheet: View {
         let accent = PulseTheme.accent(for:themeIdentity)
         return Button {
             PulseHaptics.tap()
-            apply(WireConvTheme(wallpaper: token.rawValue, tint: override?.tint))
+            preview(WireConvTheme(wallpaper: token.rawValue, tint: override?.tint))
         } label: {
             VStack(spacing:5) {
                 ZStack {
@@ -8209,7 +8311,7 @@ struct ConvThemeSheet: View {
         .accessibilityLabel("\(token.rawValue.capitalized) wallpaper")
         .accessibilityValue(reviewed == nil ? "Current choice unavailable" : selected ? (isOverride ? "Selected for this chat" : "Using appearance default") : "Not selected")
         .accessibilityAddTraits(selected ? .isSelected : [])
-        .disabled(!canChange)
+        .disabled(!canChange || draftIsStale)
     }
 
     private var selectionMark:some View {
@@ -8225,7 +8327,7 @@ struct ConvThemeSheet: View {
             guard tint != nil || override?.tint != nil else { return }
             PulseHaptics.tap()
             // Preserve tapping the active tint to clear it. Clearing never selects a different wallpaper.
-            apply(WireConvTheme(wallpaper:effectiveWallpaper.rawValue,tint:selected ? nil : tint))
+            preview(WireConvTheme(wallpaper:effectiveWallpaper.rawValue,tint:selected ? nil : tint))
         } label: {
             VStack(spacing:4) {
                 ZStack {
@@ -8243,7 +8345,7 @@ struct ConvThemeSheet: View {
         .accessibilityLabel(tint == nil ? label : "\(label) tint")
         .accessibilityValue(reviewed == nil ? "Current choice unavailable" : selected ? "Selected" : "Not selected")
         .accessibilityAddTraits(selected ? .isSelected : [])
-        .disabled(!canChange)
+        .disabled(!canChange || draftIsStale)
     }
 
 }
@@ -8397,8 +8499,21 @@ struct AnuxeveInteractiveMessage: View {
     private var opening: Bool { openingRequest != nil }
     @State private var aperture: Double = 0
     @State private var swipeTravel: Double = 0
+    @State private var shake: Double?
+    @State private var breath: Double?
+    @State private var expired = false
     @State private var ignoreTapUntil: TimeInterval = 0
-    private var trackingAperture: Double { reduced ? 0 : swipeTravel * (intensity == .gentle ? 0.18 : 0.66) }
+    private var inTime: Bool { !expired && PulseRemediationLogic.isAlive(expiresAt) }
+    private var trackingAperture: Double {
+        reduced ? 0 : max(swipeTravel, max(shake ?? 0, breath ?? 0)) * (intensity == .gentle ? 0.18 : 0.72)
+    }
+    private var coverHint: String {
+        if opening { return "Opening…" }
+        if swipeTravel >= 1 { return "Release to reveal" }
+        if let shake { return shake >= 0.5 ? "A shake registered. Move back to open." : "Listening for a shake." }
+        if breath != nil { return "Listening for a short breath." }
+        return showSwipe ? "Swipe across or tap to read" : "Tap to read"
+    }
     private var shownAperture: Double { opening ? aperture : trackingAperture }
     private func trackSwipe(_ fraction: Double) {
         // SwiftUI's button and simultaneous drag can both finish on a release.
@@ -8409,7 +8524,7 @@ struct AnuxeveInteractiveMessage: View {
     private var reduced: Bool { systemReduced || appReduced || intensity == .still }
 
     private func reveal() {
-        guard revealPhase == .active, !opening, !revealed else { return }
+        guard revealPhase == .active, inTime, !opening, !revealed else { return }
         revealSource = content
         aperture = trackingAperture
         if reduced { revealed = true } else { openingRequest = UUID() }
@@ -8419,31 +8534,27 @@ struct AnuxeveInteractiveMessage: View {
         revealSource = nil
         revealed = false
         openingRequest = nil
-        aperture = 0; swipeTravel = 0; ignoreTapUntil = 0
+        aperture = 0; swipeTravel = 0; shake = nil; breath = nil; ignoreTapUntil = 0
     }
 
     var body: some View {
         if magic {
             VStack(alignment: .leading, spacing: 8) {
-                if !revealed || revealSource != content || revealPhase != .active {
+                if !inTime {
+                    Text("Magic message expired").font(.footnote)
+                } else if !revealed || revealSource != content || revealPhase != .active {
                     Button {
                         if swipeTravel == 0, ProcessInfo.processInfo.systemUptime >= ignoreTapUntil { reveal() }
                     } label: {
                         HStack(spacing: 12) {
-                            ZStack {
-                                if shownAperture > 0 {
-                                    CinderReflection(amount: shownAperture, turn: 64 * shownAperture)
-                                }
-                                MagicApertureMark(progress: shownAperture)
-                                    .frame(width: 37, height: 37)
-                            }
-                            .frame(width: 42, height: 42)
-                            .allowsHitTesting(false)
-                            .accessibilityHidden(true)
+                            MagicApertureMark(progress: shownAperture)
+                                .frame(width: 46, height: 46)
+                                .allowsHitTesting(false)
+                                .accessibilityHidden(true)
                             VStack(alignment: .leading, spacing: 4) {
                                 MagicFrostInk(progress: shownAperture)
                                 Text("MAGIC REVEAL").font(.caption2.weight(.semibold)).tracking(1.5)
-                                Text(opening ? "Opening…" : swipeTravel >= 1 ? "Release to reveal" : showSwipe ? "Swipe across or tap to read" : "Tap to read")
+                                Text(coverHint)
                                     .font(.caption)
                             }
                         }
@@ -8459,10 +8570,10 @@ struct AnuxeveInteractiveMessage: View {
                     .magicRevealSwipe(enabled: showSwipe && revealPhase == .active && !opening, sensitivity: sensitivity,
                                      progress: trackSwipe, reveal: reveal)
                     .disabled(revealPhase != .active || opening)
-                    if !opening && revealPhase == .active {
+                    if !opening {
                         Group {
-                            if showShake { AnuxeveShakeReveal(sensitivity: sensitivity, reveal: reveal) }
-                            if showBlow { AnuxeveBlowReveal(reveal: reveal) }
+                            if showShake { AnuxeveShakeReveal(sensitivity: sensitivity, reveal: reveal, reportProgress: { shake = $0 }) }
+                            if showBlow { AnuxeveBlowReveal(reveal: reveal, reportProgress: { breath = $0 }) }
                         }
                         .id(content)
                     }
@@ -8478,11 +8589,20 @@ struct AnuxeveInteractiveMessage: View {
                 let duration = intensity == .gentle ? 0.16 : 0.235
                 withAnimation(.timingCurve(0.2, 0.72, 0.22, 1, duration: duration)) { aperture = 1 }
                 do { try await Task.sleep(for: .seconds(duration)) } catch { return }
-                guard !Task.isCancelled, openingRequest == request, revealSource == source, source == content, revealPhase == .active else { return }
+                guard !Task.isCancelled, openingRequest == request, revealSource == source, source == content, revealPhase == .active, inTime else { return }
                 revealed = true; openingRequest = nil
             }
+            .task(id: expiresAt) {
+                expired = false
+                guard let deadline = PulseRemediationLogic.expiryEpoch(expiresAt) else { return }
+                while !Task.isCancelled {
+                    let left = deadline - Date().timeIntervalSince1970
+                    if left <= 0 { expired = true; resetReveal(); return }
+                    do { try await Task.sleep(for: .seconds(min(60, left))) } catch { return }
+                }
+            }
             .onChange(of: reduced) { _, value in
-                if value, opening, revealSource == content, revealPhase == .active { revealed = true; openingRequest = nil }
+                if value, opening, revealSource == content, revealPhase == .active, inTime { revealed = true; openingRequest = nil }
             }
             .onChange(of: revealPhase) { _, phase in if phase != .active { resetReveal() } }
             .onChange(of: content) { _, _ in resetReveal() }
@@ -8508,7 +8628,9 @@ private struct MagicApertureMark: View, Animatable {
             let radius = min(size.width, size.height) * 0.44
             let center = CGPoint(x: size.width / 2, y: size.height / 2)
             let amount = min(1, max(0, progress))
-            let gold = Color(red: 0.79, green: 0.59, blue: 0.38)
+            let edge = Color(red: 0.87, green: 0.74, blue: 0.57)
+            let mist = Color(red: 0.44, green: 0.61, blue: 0.68)
+            let pore = 0.16 + 0.54 * amount
             func point(_ angle: Double, _ ring: Double) -> CGPoint {
                 CGPoint(x: center.x + CGFloat(cos(angle) * ring) * radius,
                         y: center.y + CGFloat(sin(angle) * ring) * radius)
@@ -8517,18 +8639,31 @@ private struct MagicApertureMark: View, Animatable {
                 let r = radius * CGFloat(scale)
                 return Path(ellipseIn: CGRect(x: center.x-r, y: center.y-r, width: 2*r, height: 2*r))
             }
-            context.fill(circle(1.1), with: .color(.primary.opacity(0.07)))
-            context.stroke(circle(1), with: .color(.primary.opacity(0.38)), lineWidth: 1)
-            for blade in 0..<6 {
-                let angle = Double(blade) * .pi / 3 + 0.54 * amount
-                var shape = Path()
-                shape.move(to: point(angle - 0.45, 0.91))
-                shape.addLine(to: point(angle + 0.48, 0.91))
-                shape.addLine(to: point(angle + 0.74, 0.28 + 0.51 * amount))
-                shape.closeSubpath()
-                context.fill(shape, with: .color(blade.isMultiple(of: 2) ? gold.opacity(0.78) : .primary.opacity(0.51)))
+            context.fill(circle(1.1), with: .radialGradient(Gradient(colors: [mist.opacity(0.34 * amount), .clear]),
+                center: center, startRadius: 0, endRadius: radius * 1.1))
+            context.stroke(circle(1), with: .color(edge.opacity(0.65)), lineWidth: 0.85)
+            context.stroke(circle(0.90), with: .color(.primary.opacity(0.31)), lineWidth: 0.55)
+            for i in 0..<24 {
+                let angle = Double(i) * .pi / 12
+                var tick = Path(); tick.move(to: point(angle, 0.93)); tick.addLine(to: point(angle, 0.99))
+                context.stroke(tick, with: .color(edge.opacity(i.isMultiple(of: 6) ? 0.73 : 0.31)),
+                               lineWidth: i.isMultiple(of: 6) ? 1 : 0.55)
             }
-            context.stroke(circle(0.18 + 0.38 * amount), with: .color(gold.opacity(0.46 * amount)), lineWidth: 1)
+            for blade in 0..<7 {
+                let angle = Double(blade) * (2 * .pi / 7) + 0.62 * amount
+                let a = point(angle - 0.42, 0.86)
+                let b = point(angle + 0.43, 0.84)
+                let c = point(angle + 0.51, pore)
+                var shape = Path()
+                shape.move(to: a); shape.addLine(to: b)
+                shape.addCurve(to: c, control1: point(angle + 0.86, 0.61),
+                               control2: point(angle + 0.55, 0.42 + 0.23 * amount))
+                shape.closeSubpath()
+                context.fill(shape, with: .linearGradient(Gradient(colors: [edge.opacity(0.88),
+                    mist.opacity(0.59), .primary.opacity(0.19)]), startPoint: a, endPoint: c))
+                context.stroke(shape, with: .color(edge.opacity(0.33)), lineWidth: 0.55)
+            }
+            context.stroke(circle(pore), with: .color(mist.opacity(0.37 + 0.42 * amount)), lineWidth: 0.80)
         }
     }
 }

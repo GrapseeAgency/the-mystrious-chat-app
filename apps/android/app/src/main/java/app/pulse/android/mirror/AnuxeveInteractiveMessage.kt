@@ -12,7 +12,7 @@ import app.pulse.ui.media.MagicGestureMessage
 internal fun AnuxeveInteractiveMessage(id:String,content:String,magic:Boolean,color:Color,mine:Boolean,
                                       expiresAtMs:Long?=null,onRoomStage:(Boolean)->Unit={}){
     if (magic) {
-        MagicGestureMessage(id, content, color)
+        MagicGestureMessage(id, content, color, expiresAtMs)
     } else {
         ExplosiveLetters(id, content, mine, color, expiresAtMs, onRoomStage)
     }

@@ -4512,21 +4512,21 @@ internal fun Bubble(
             val isVoice = message.kind == Message.Kind.VOICE || message.audioPath != null
             if (isNote) {
                 androidx.compose.runtime.key(message.id, message.editedAt) {
-                    app.pulse.ui.media.AnuxeveWhisperline(message.id, message.body, contentColor)
+                    app.pulse.ui.media.AnuxeveWhisperline(message.id, message.body, contentColor, mine, message.expiresAtEpochMs)
                 }
             } else if (app.pulse.protocol.PulseWave7Logic.receiptBoundEffect(message.payload) == "soundword") {
                 androidx.compose.runtime.key(message.conversationId, message.id, message.editedAt) {
                     app.pulse.ui.media.SoundWordMessage(message.body, contentColor, message.expiresAtEpochMs)
                 }
             } else if (app.pulse.protocol.PulseWave7Logic.receiptBoundEffect(message.payload) == "emoji_pop") {
-                app.pulse.ui.media.ExplosiveEmoji(message.body, contentColor)
+                app.pulse.ui.media.ExplosiveEmoji(message.body, contentColor, message.expiresAtEpochMs)
             } else if (isReactionObject) {
                 androidx.compose.runtime.key(message.conversationId, message.id, message.editedAt) {
                     app.pulse.ui.media.AnuxeveEmojiBurst(message.id, message.body, contentColor)
                 }
             } else if (isMagic) {
                 androidx.compose.runtime.key(message.conversationId, message.id, message.editedAt) {
-                    app.pulse.ui.media.MagicGestureMessage(message.id, message.body, contentColor)
+                    app.pulse.ui.media.MagicGestureMessage(message.id, message.body, contentColor, message.expiresAtEpochMs)
                 }
             } else if (isExplosive) {
                 androidx.compose.runtime.key(message.conversationId, message.id, message.editedAt) {
