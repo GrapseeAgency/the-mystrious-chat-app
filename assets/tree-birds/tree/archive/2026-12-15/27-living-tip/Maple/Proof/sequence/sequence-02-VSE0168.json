@@ -1,0 +1,14 @@
+{
+  "frame": 168,
+  "scene": "Maple | One continuous life",
+  "label": "First sample of inherited scene",
+  "camera": "VSE",
+  "resolution": [
+    448,
+    336
+  ],
+  "samples": 3,
+  "elapsed": 3.86,
+  "mapped_native_frame": 1,
+  "mapped_source": "Maple | Between the Lobes"
+}

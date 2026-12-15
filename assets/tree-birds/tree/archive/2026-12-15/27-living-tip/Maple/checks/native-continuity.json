@@ -1,0 +1,459 @@
+{
+  "master_sha256": "5bdba8fc3197092f59273e8e269d6e1e3b09ff46facdb823aab3d30f5dd2828a",
+  "parent_sha256": "69af48233a890abb08fb89e99703cf9120cf3ca816e6e54dfcfeb7452ea8098f",
+  "sources": {
+    "living_tip.py": "890edef77381a6dbacce39f0c19099731cd289c11970e90029bee2d3e0f609c6",
+    "sockets.py": "10bdb50804d6ae9a96eae1a0996f473e3ccc991b2eb974cee294914ab01c2f73",
+    "apex.py": "8a852076907963802e75caa94226ef4943724689686256df62b4d869c1ea5d68",
+    "drift.py": "bc551bee0f9b4503fa263349eb6593848155c30356ed580f61e08fc37a45ef55",
+    "scars.py": "d219ba5fcd1424e9f5a115e80b7c8a236c06d7d1752d20ae1b5a949d0bcbf342",
+    "reading.py": "0b1477dddc446e4ecc9abb49827696a748e97f6d0367c86821e59169b3a399ee",
+    "growth.py": "b9fbd6058751c6533a211f0a894df1bebb10ea71ff1ae1ce46f2f01809762853",
+    "first_green_utils.py": "4c3f5773a56b57b8485fd03d700829e277542e4909d3db7a1c7ea5d200cc4585"
+  },
+  "live_seats": {
+    "47": [
+      {
+        "actor": "Where the Wing Fell | Seed leaf on the left",
+        "ring": 2,
+        "miss_mm": 0.03248069920719477,
+        "seat_z_mm": 18.16843305197027,
+        "cortex_z_mm": 18.16643844358623
+      }
+    ],
+    "56": [
+      {
+        "actor": "Where the Wing Fell | Seed leaf on the left",
+        "ring": 2,
+        "miss_mm": 0.0323520321199566,
+        "seat_z_mm": 22.470056182808346,
+        "cortex_z_mm": 22.461130749434233
+      },
+      {
+        "actor": "Where the Wing Fell | Seed leaf on the right",
+        "ring": 2,
+        "miss_mm": 0.032525654212972335,
+        "seat_z_mm": 22.45645183655951,
+        "cortex_z_mm": 22.461130749434233
+      }
+    ],
+    "66": [
+      {
+        "actor": "Where the Wing Fell | Seed leaf on the left",
+        "ring": 2,
+        "miss_mm": 0.03266255532990027,
+        "seat_z_mm": 25.755118785632984,
+        "cortex_z_mm": 25.728808948770165
+      },
+      {
+        "actor": "Where the Wing Fell | Seed leaf on the right",
+        "ring": 2,
+        "miss_mm": 0.032366397307093335,
+        "seat_z_mm": 25.709076474110287,
+        "cortex_z_mm": 25.728808948770165
+      }
+    ],
+    "78": [
+      {
+        "actor": "Where the Wing Fell | Seed leaf on the left",
+        "ring": 2,
+        "miss_mm": 0.032457897191554896,
+        "seat_z_mm": 27.98252532051669,
+        "cortex_z_mm": 27.951978030614555
+      },
+      {
+        "actor": "Where the Wing Fell | Seed leaf on the right",
+        "ring": 2,
+        "miss_mm": 0.032397217192933245,
+        "seat_z_mm": 27.9211588203907,
+        "cortex_z_mm": 27.951978030614555
+      },
+      {
+        "actor": "Where the Wing Fell | Triangular first leaf L",
+        "ring": 5,
+        "miss_mm": 4.285135181922143e-06,
+        "seat_z_mm": 61.662256717681885,
+        "cortex_z_mm": 61.66225648485124
+      }
+    ],
+    "82": [
+      {
+        "actor": "Where the Wing Fell | Seed leaf on the left",
+        "ring": 2,
+        "miss_mm": 0.03240111898596835,
+        "seat_z_mm": 28.73980522983604,
+        "cortex_z_mm": 28.709233622066677
+      },
+      {
+        "actor": "Where the Wing Fell | Seed leaf on the right",
+        "ring": 2,
+        "miss_mm": 0.03249086184969359,
+        "seat_z_mm": 28.678116906020378,
+        "cortex_z_mm": 28.709233622066677
+      },
+      {
+        "actor": "Where the Wing Fell | Triangular first leaf L",
+        "ring": 5,
+        "miss_mm": 5.4928819214291e-06,
+        "seat_z_mm": 70.36833837628365,
+        "cortex_z_mm": 70.36833744496107
+      },
+      {
+        "actor": "Where the Wing Fell | Triangular first leaf R",
+        "ring": 5,
+        "miss_mm": 5.74853478922647e-06,
+        "seat_z_mm": 70.36833961804707,
+        "cortex_z_mm": 70.36833744496107
+      }
+    ],
+    "91": [
+      {
+        "actor": "Where the Wing Fell | Seed leaf on the left",
+        "ring": 2,
+        "miss_mm": 0.03218225525531561,
+        "seat_z_mm": 29.702618925107853,
+        "cortex_z_mm": 29.672134085558355
+      },
+      {
+        "actor": "Where the Wing Fell | Seed leaf on the right",
+        "ring": 2,
+        "miss_mm": 0.032540234881168945,
+        "seat_z_mm": 29.641104862093925,
+        "cortex_z_mm": 29.672134085558355
+      },
+      {
+        "actor": "Where the Wing Fell | Triangular first leaf L",
+        "ring": 5,
+        "miss_mm": 2.962760820333776e-05,
+        "seat_z_mm": 74.63332389791806,
+        "cortex_z_mm": 74.63333150371909
+      },
+      {
+        "actor": "Where the Wing Fell | Triangular first leaf R",
+        "ring": 5,
+        "miss_mm": 2.930764048719763e-05,
+        "seat_z_mm": 74.63332265615463,
+        "cortex_z_mm": 74.63333150371909
+      }
+    ],
+    "102": [
+      {
+        "actor": "Where the Wing Fell | Seed leaf on the left",
+        "ring": 2,
+        "miss_mm": 0.03262283032871185,
+        "seat_z_mm": 30.001807337005932,
+        "cortex_z_mm": 29.97130516450852
+      },
+      {
+        "actor": "Where the Wing Fell | Seed leaf on the right",
+        "ring": 2,
+        "miss_mm": 0.03220851137736714,
+        "seat_z_mm": 29.94024960531129,
+        "cortex_z_mm": 29.97130516450852
+      },
+      {
+        "actor": "Where the Wing Fell | Triangular first leaf L",
+        "ring": 5,
+        "miss_mm": 4.4322359402773364e-05,
+        "seat_z_mm": 74.83170678218205,
+        "cortex_z_mm": 74.83171066269279
+      },
+      {
+        "actor": "Where the Wing Fell | Triangular first leaf R",
+        "ring": 5,
+        "miss_mm": 4.4543973846388936e-05,
+        "seat_z_mm": 74.8317080239455,
+        "cortex_z_mm": 74.83171066269279
+      }
+    ],
+    "121": [
+      {
+        "actor": "Where the Wing Fell | Seed leaf on the left",
+        "ring": 2,
+        "miss_mm": 0.032151220487413874,
+        "seat_z_mm": 29.978597536683083,
+        "cortex_z_mm": 29.949669842608273
+      },
+      {
+        "actor": "Where the Wing Fell | Seed leaf on the right",
+        "ring": 2,
+        "miss_mm": 0.032560484958263324,
+        "seat_z_mm": 29.920372491081555,
+        "cortex_z_mm": 29.949669842608273
+      },
+      {
+        "actor": "Where the Wing Fell | Triangular first leaf L",
+        "ring": 5,
+        "miss_mm": 2.4324145533838916e-05,
+        "seat_z_mm": 74.7426226735115,
+        "cortex_z_mm": 74.74263524636626
+      },
+      {
+        "actor": "Where the Wing Fell | Triangular first leaf R",
+        "ring": 5,
+        "miss_mm": 2.4572961746242572e-05,
+        "seat_z_mm": 74.7426226735115,
+        "cortex_z_mm": 74.74263524636626
+      }
+    ],
+    "132": [
+      {
+        "actor": "Where the Wing Fell | Seed leaf on the left",
+        "ring": 2,
+        "miss_mm": 0.03267041656446038,
+        "seat_z_mm": 30.0248751623763,
+        "cortex_z_mm": 29.99928069766611
+      },
+      {
+        "actor": "Where the Wing Fell | Seed leaf on the right",
+        "ring": 2,
+        "miss_mm": 0.03224949649765614,
+        "seat_z_mm": 29.973100249965984,
+        "cortex_z_mm": 29.99928069766611
+      },
+      {
+        "actor": "Where the Wing Fell | Triangular first leaf L",
+        "ring": 5,
+        "miss_mm": 3.7800275900649174e-05,
+        "seat_z_mm": 74.9469834069411,
+        "cortex_z_mm": 74.94697626680136
+      },
+      {
+        "actor": "Where the Wing Fell | Triangular first leaf R",
+        "ring": 5,
+        "miss_mm": 3.7612287377700736e-05,
+        "seat_z_mm": 74.94698092341423,
+        "cortex_z_mm": 74.94697626680136
+      }
+    ],
+    "137": [
+      {
+        "actor": "Where the Wing Fell | Seed leaf on the right",
+        "ring": 2,
+        "miss_mm": 0.03204635283910246,
+        "seat_z_mm": 29.92734147442712,
+        "cortex_z_mm": 29.952854965813458
+      },
+      {
+        "actor": "Where the Wing Fell | Triangular first leaf L",
+        "ring": 5,
+        "miss_mm": 7.686682874780331e-05,
+        "seat_z_mm": 74.75573693712552,
+        "cortex_z_mm": 74.75575059652328
+      },
+      {
+        "actor": "Where the Wing Fell | Triangular first leaf R",
+        "ring": 5,
+        "miss_mm": 7.715396951887268e-05,
+        "seat_z_mm": 74.75573693712552,
+        "cortex_z_mm": 74.75575059652328
+      }
+    ],
+    "145": [
+      {
+        "actor": "Where the Wing Fell | Triangular first leaf L",
+        "ring": 5,
+        "miss_mm": 2.3044987453241982e-05,
+        "seat_z_mm": 74.99879598617554,
+        "cortex_z_mm": 74.9987862072885
+      },
+      {
+        "actor": "Where the Wing Fell | Triangular first leaf R",
+        "ring": 5,
+        "miss_mm": 2.3835279032529617e-05,
+        "seat_z_mm": 74.99879722793897,
+        "cortex_z_mm": 74.9987862072885
+      }
+    ],
+    "150": [
+      {
+        "actor": "Where the Wing Fell | Triangular first leaf L",
+        "ring": 5,
+        "miss_mm": 2.7139456177675933e-06,
+        "seat_z_mm": 74.96518269181252,
+        "cortex_z_mm": 74.96518176048994
+      },
+      {
+        "actor": "Where the Wing Fell | Triangular first leaf R",
+        "ring": 5,
+        "miss_mm": 3.446657859149681e-06,
+        "seat_z_mm": 74.96518393357594,
+        "cortex_z_mm": 74.96518176048994
+      }
+    ],
+    "153": [
+      {
+        "actor": "Where the Wing Fell | Triangular first leaf R",
+        "ring": 5,
+        "miss_mm": 1.193062354485518e-06,
+        "seat_z_mm": 74.9732901652654,
+        "cortex_z_mm": 74.97328985482454
+      }
+    ],
+    "158": [],
+    "164": [],
+    "168": []
+  },
+  "tip": {
+    "47": {
+      "root_offset_mm": 0.2999990475790752,
+      "live_cap_length_mm": 7.948374814004297
+    },
+    "56": {
+      "root_offset_mm": 0.2999998552909096,
+      "live_cap_length_mm": 8.69999998896372
+    },
+    "66": {
+      "root_offset_mm": 0.3000014039485899,
+      "live_cap_length_mm": 8.700003503627173
+    },
+    "78": {
+      "root_offset_mm": 0.30000045569000383,
+      "live_cap_length_mm": 8.69999974158719
+    },
+    "82": {
+      "root_offset_mm": 0.3000006040105653,
+      "live_cap_length_mm": 7.795203936721213
+    }
+  },
+  "fall": [
+    {
+      "start": 133,
+      "land": 141,
+      "parts": [
+        {
+          "original": "Where the Wing Fell | Seed leaf on the left",
+          "actor": "The Living Tip | 00 released blade with its base",
+          "vertices": 288,
+          "release_match_mm": 5.118055675140632e-07
+        }
+      ],
+      "soil_contact_mm": 0.41999966990155513,
+      "actor": "Where the Wing Fell | Seed leaf on the left"
+    },
+    {
+      "start": 138,
+      "land": 145,
+      "parts": [
+        {
+          "original": "Where the Wing Fell | Seed leaf on the right",
+          "actor": "The Living Tip | 01 released blade with its base",
+          "vertices": 288,
+          "release_match_mm": 9.313225746154785e-07
+        }
+      ],
+      "soil_contact_mm": 0.4199997347486967,
+      "actor": "Where the Wing Fell | Seed leaf on the right"
+    },
+    {
+      "start": 151,
+      "land": 160,
+      "parts": [
+        {
+          "original": "Where the Wing Fell | Triangular first leaf L",
+          "actor": "The Living Tip | 02 released blade with its base",
+          "vertices": 674,
+          "release_match_mm": 2.8325070302459503e-06
+        },
+        {
+          "original": "Where the Wing Fell | Triangular first leaf L stalk",
+          "actor": "The Living Tip | 02 released original stalk",
+          "vertices": 48,
+          "release_match_mm": 2.8836300808521656e-06
+        }
+      ],
+      "soil_contact_mm": 0.4200000393885899,
+      "actor": "Where the Wing Fell | Triangular first leaf L"
+    },
+    {
+      "start": 154,
+      "land": 162,
+      "parts": [
+        {
+          "original": "Where the Wing Fell | Triangular first leaf R",
+          "actor": "The Living Tip | 03 released blade with its base",
+          "vertices": 674,
+          "release_match_mm": 2.9542896757948957e-06
+        },
+        {
+          "original": "Where the Wing Fell | Triangular first leaf R stalk",
+          "actor": "The Living Tip | 03 released original stalk",
+          "vertices": 48,
+          "release_match_mm": 3.115673457217221e-06
+        }
+      ],
+      "soil_contact_mm": 0.4200000235926593,
+      "actor": "Where the Wing Fell | Triangular first leaf R"
+    }
+  ],
+  "handoff": {
+    "original_wood_sections": 7,
+    "max_original_wood_gap_mm": 1.5132200726561175e-05,
+    "camera_matrix_max_delta": 1.4901161193847656e-07,
+    "lens_mm": 86.0,
+    "transferred_litter_parts": [
+      {
+        "actor": "The Living Tip | 00 released blade with its base · carried",
+        "max_absolute_vertex_error_mm": 2.983436414583096e-07
+      },
+      {
+        "actor": "The Living Tip | 01 released blade with its base · carried",
+        "max_absolute_vertex_error_mm": 9.626814125208586e-07
+      },
+      {
+        "actor": "The Living Tip | 02 released blade with its base · carried",
+        "max_absolute_vertex_error_mm": 4.940821251823293e-07
+      },
+      {
+        "actor": "The Living Tip | 02 released original stalk · carried",
+        "max_absolute_vertex_error_mm": 3.080744451586584e-07
+      },
+      {
+        "actor": "The Living Tip | 03 released blade with its base · carried",
+        "max_absolute_vertex_error_mm": 1.953876951285672e-06
+      },
+      {
+        "actor": "The Living Tip | 03 released original stalk · carried",
+        "max_absolute_vertex_error_mm": 7.546618946675354e-07
+      }
+    ],
+    "wild_seedling_time_not_claimed": true
+  },
+  "reading": {
+    "scene": "Maple | One continuous life",
+    "frames": 3287,
+    "fps": 18,
+    "render": [
+      960,
+      720
+    ],
+    "trim_duplicate_origin_handoff": 168,
+    "strip": [
+      {
+        "name": "01 · From the samara to the living tip",
+        "source": "Maple | Where the Wing Fell · origin",
+        "camera": "Where the Wing Fell | OA · Lift from the seedbed",
+        "start": 1,
+        "end_exclusive": 168,
+        "source_start": 1,
+        "mode": "CAMERA"
+      },
+      {
+        "name": "02 · Same seedling across the years",
+        "source": "Maple | Between the Lobes",
+        "camera": "F · From the first fork",
+        "start": 168,
+        "end_exclusive": 3288,
+        "source_start": 1,
+        "mode": "CAMERA"
+      }
+    ],
+    "strict_native_strips": true,
+    "source_dates_unchanged": true
+  },
+  "sampled_monotone_seed_seat_mm": {
+    "56": 22.46325400968393,
+    "66": 25.732097629871635,
+    "82": 28.708961067928207
+  }
+}

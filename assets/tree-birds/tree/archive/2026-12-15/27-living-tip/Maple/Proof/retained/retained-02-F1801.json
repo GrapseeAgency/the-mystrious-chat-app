@@ -1,0 +1,53 @@
+{
+  "scene": "Maple | Between the Lobes",
+  "frame": 1801,
+  "camera": "F",
+  "title": "Older wood, same permanent forks",
+  "world": [
+    [
+      0.9783263206481934,
+      -0.03879954293370247,
+      0.2034016102552414,
+      3.024899482727051
+    ],
+    [
+      0.20706911385059357,
+      0.18331371247768402,
+      -0.9609987139701843,
+      -14.58568286895752
+    ],
+    [
+      5.294614524586905e-09,
+      0.9822884798049927,
+      0.18737481534481049,
+      4.610390663146973
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "focus": 15.49515438079834,
+  "aperture": 12.946207046508789,
+  "type": "PERSP",
+  "lens": 86.0,
+  "fit": "AUTO",
+  "scale": 6.0,
+  "shift_x": 0.0,
+  "shift_y": 0.0,
+  "w": 882,
+  "h": 662,
+  "samples": 5,
+  "exposure": -0.18000000715255737,
+  "white_balance_temperature": 6500.0,
+  "published_source_commit": "8f0a520293ee1ec8e2d4d78aef0a99b80be8ea32",
+  "published_source_frame_sha256": "aea5af1df5161fe4c88bd5bc584d85e587f50d65ac1a36d31133411e410166fa",
+  "published_source_path": "Proof/still/still-03-F1801.png",
+  "published_source_master_sha256": "639726d06d541dad5ee2ec82864881c437ce80727fc21a49852463c74cc5bd6e",
+  "resolution": [
+    882,
+    662
+  ]
+}
