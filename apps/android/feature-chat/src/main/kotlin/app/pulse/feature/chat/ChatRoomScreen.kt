@@ -105,6 +105,8 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.drawBehind
+import app.pulse.ui.media.paintChatPaper
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -813,7 +815,7 @@ fun ChatRoomScreen(
                 viewModel.send(outcome.content, onRejected = restoreRejected)
             }
             is PulseSlash.Outcome.Effect -> {
-                if ((outcome.effect == "whisperline" || outcome.effect == "magic") &&
+                if ((outcome.effect == "whisperline" || outcome.effect == "magic" || outcome.effect == "soundword") &&
                     (!countLifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) ||
                         maskSessionBinding == null || viewModel.roomPresenceSession() != maskSessionBinding)) {
                     viewModel.notify("Return to this chat before sending your note.", isError = true)
@@ -1019,6 +1021,7 @@ fun ChatRoomScreen(
                         ?.let { brush -> Modifier.background(brush) }
                         ?: Modifier,
                 )
+                .drawBehind { paintChatPaper(effectiveWallpaper) }
                 .then(
                     // R1-W2F F-FX-05 - the tint glow replaces the TOP gradient
                     // stop (web applyConvTint parity), visible even on `none`.
@@ -1844,7 +1847,7 @@ fun ChatRoomScreen(
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     // R3-B item 4 - the incognito arming toggle (web anonNext;
                                     // GROUPS only - the server clamps anon off on DMs).
-                                    if (conversation?.isGroupish == true) {
+                                    if (conversation?.isGroupish == true && !conversationId.startsWith("g_")) {
                                         IconButton(
                                             onClick = {
                                                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -2001,6 +2004,13 @@ fun ChatRoomScreen(
             Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp)) {
                 Text("Reaction objects", style = MaterialTheme.typography.titleLarge)
                 Text("Send a separate reaction without replacing your draft.", style = MaterialTheme.typography.bodySmall)
+                app.pulse.ui.media.ExplosiveEmojiPicker(MaterialTheme.colorScheme.onSurface,
+                    enabled = !anonNext && state.editing == null && !recording && !slowBlocked) { emoji ->
+                    if (reactionGallerySession == epoch &&
+                        lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
+                        viewModel.roomPresenceSession() == epoch) viewModel.sendEmojiPop(emoji, epoch)
+                    reactionGallerySession = null
+                }
                 app.pulse.ui.media.ReactionObject.entries.forEach { reaction ->
                     Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                         app.pulse.ui.media.ReactionObjectPoster(reaction, Modifier.size(52.dp))
@@ -2080,7 +2090,7 @@ fun ChatRoomScreen(
             onPickEffect = { effect ->
                 attachOpen = false
                 attachEffectsOpen = false
-                if (effect == "explosive" || effect == "whisperline" || effect == "magic") {
+                if (effect == "explosive" || effect == "whisperline" || effect == "magic" || effect == "soundword") {
                     // Choosing the effect only prepares it. The send button
                     // remains the single action that submits the edited draft.
                     val command = "/effects $effect"
@@ -2139,7 +2149,7 @@ fun ChatRoomScreen(
             // Group-gated like the composer toggle (web groupOnly parity):
             // null in DMs hides the row entirely. Both entries flip the SAME
             // VM anonNext state - one source of truth.
-            onIncognito = if (conversation?.isGroupish == true) {
+            onIncognito = if (conversation?.isGroupish == true && !conversationId.startsWith("g_")) {
                 {
                     attachOpen = false
                     attachEffectsOpen = false
@@ -2992,12 +3002,13 @@ private fun AttachSheet(
                         }
                     }
                 }
+                SheetAction(PulseIcons.Sparkle, "SoundWord", { onPickEffect("soundword") }, tint = expressive)
                 SheetAction(PulseIcons.Sparkle, "Magic Gesture", { onPickEffect("magic") }, tint = expressive)
                 SheetAction(PulseIcons.Sparkle, "Explosive letters", { onPickEffect("explosive") }, tint = expressive)
             }
             if (whisperAvailable) SheetAction(PulseIcons.PaperPlane, "Whisperline · private note", { onPickEffect("whisperline") }, tint = expressive)
             SheetAction(PulseIcons.Sparkle, "Effects", onToggleEffects, tint = expressive)
-            SheetAction(PulseIcons.Sparkle, "Reaction objects", onReactionObjects, tint = expressive)
+            SheetAction(PulseIcons.Sparkle, "Explosive emoji & objects", onReactionObjects, tint = expressive)
             SheetAction(PulseIcons.Smile, "Stickers", onStickers)
             SheetAction(PulseIcons.PaperPlane, "Schedule send", onScheduleSend)
             SheetAction(PulseIcons.Calendar, "Scheduled sends", onScheduledSends)
@@ -3163,6 +3174,7 @@ internal fun ConvThemeSheet(
                                             listOf(MaterialTheme.colorScheme.surface, MaterialTheme.colorScheme.surface),
                                         ),
                                 )
+                                .drawBehind { paintChatPaper(id) }
                                 .then(
                                     if (selected) {
                                         Modifier.border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(12.dp))
@@ -4501,6 +4513,12 @@ internal fun Bubble(
                 androidx.compose.runtime.key(message.id, message.editedAt) {
                     app.pulse.ui.media.AnuxeveWhisperline(message.id, message.body, contentColor)
                 }
+            } else if (app.pulse.protocol.PulseWave7Logic.receiptBoundEffect(message.payload) == "soundword") {
+                androidx.compose.runtime.key(message.conversationId, message.id, message.editedAt) {
+                    app.pulse.ui.media.SoundWordMessage(message.body, contentColor, message.expiresAtEpochMs)
+                }
+            } else if (app.pulse.protocol.PulseWave7Logic.receiptBoundEffect(message.payload) == "emoji_pop") {
+                app.pulse.ui.media.ExplosiveEmoji(message.body, contentColor)
             } else if (isReactionObject) {
                 androidx.compose.runtime.key(message.conversationId, message.id, message.editedAt) {
                     app.pulse.ui.media.AnuxeveEmojiBurst(message.id, message.body, contentColor)

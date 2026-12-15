@@ -98,7 +98,7 @@ func nativeProfileUnderModerationReview(ctx context.Context, tx *sql.Tx, owner s
 	var hold bool
 	// Report writers also take the target account lock. The callers keep
 	// that lock until their cleanup transaction commits.
-	err := tx.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM native_account_reports WHERE reported_id=$1)", owner).Scan(&hold)
+	err := tx.QueryRowContext(ctx, "SELECT (EXISTS(SELECT 1 FROM native_account_reports WHERE reported_id=$1) OR EXISTS(SELECT 1 FROM native_mask_reports WHERE reported_id=$1))", owner).Scan(&hold)
 	return hold, err
 }
 

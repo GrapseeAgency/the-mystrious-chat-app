@@ -1273,6 +1273,9 @@ interface PulseRepository {
     suspend fun endOwnedMask(selection: app.pulse.domain.model.OwnedMaskSelection, reveal: Boolean): Result<Unit> =
         Result.failure(UnsupportedOperationException("Mask Mode is unavailable."))
 
+    suspend fun reportMaskedMessage(roomId: String, messageId: String, maskId: String, content: String, reason: String): Result<Unit> =
+        Result.failure(UnsupportedOperationException("Mask reports unavailable."))
+
     suspend fun readMaskRevealProofs(roomId: String, references: List<app.pulse.protocol.NativeMaskRevealReference>): Result<List<app.pulse.protocol.NativeMaskRevealProof>> =
         Result.failure(UnsupportedOperationException("Mask Mode is unavailable."))
 

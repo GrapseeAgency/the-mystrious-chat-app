@@ -1207,7 +1207,7 @@ public struct PulseAPIClient: Sendable {
             requestedEffect.map({ !receipt.message.confirmsInteraction($0) }) == true ||
             (requestedEffect == PulseEmojiBurstStyle.wire &&
              receipt.message.content != content.trimmingCharacters(in: .whitespacesAndNewlines)) ||
-            ((requestedEffect == "magic" || requestedEffect == "whisperline") &&
+            ((requestedEffect == "magic" || requestedEffect == "whisperline" || requestedEffect == "soundword" || requestedEffect == "emoji_pop") &&
              (receipt.message.content != content.trimmingCharacters(in: .whitespacesAndNewlines) ||
               receipt.message.parentId != parentId || receipt.message.topicId != topicId)) {
             throw Failure(kind: .server, message: "Interactive message delivery was not confirmed. Retry with the same identity.")
@@ -1250,6 +1250,23 @@ public struct PulseAPIClient: Sendable {
             session.alias.range(of: #"^Mask [a-f0-9]{16}$"#, options: .regularExpression) != nil &&
             ["hare", "heron", "moth", "fox"].contains(session.avatar) &&
             (session.revealedAt == nil || session.endedAt != nil)
+    }
+
+    func reportMaskedMessage(_ message: WireChatMessage, reason: String) async throws {
+        let room = message.conversationId
+        guard let mask = message.mask, message.senderId != userId, message.deletedAt == nil,
+              room.hasPrefix("g_"), !message.id.hasPrefix("local_"),
+              ["spam", "harassment", "unsafe", "other"].contains(reason) else {
+            throw Failure(kind: .validation, message: "Choose a live masked message.")
+        }
+        let data = try await postRaw("/api/v2/rooms/\(q(room))/mask-reports", body: [
+            "messageId": message.id, "sessionId": mask.id, "reason": reason, "content": message.content
+        ], rejectsRedirects: true)
+        let expected = ["viewerId": userId, "roomId": room, "messageId": message.id,
+                        "sessionId": mask.id, "reason": reason, "state": "accepted"]
+        guard try JSONDecoder().decode([String: String].self, from: data) == expected else {
+            throw Failure(kind: .server, message: "The report could not be confirmed.")
+        }
     }
 
     public func startNativeMask(conversationId: String, avatar: String, clientId: String) async throws -> WireNativeMaskSession {

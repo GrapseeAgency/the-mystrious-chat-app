@@ -22,12 +22,16 @@ fun Message.unavailableInteraction(now: Long = System.currentTimeMillis()): Stri
         authorId.isNotBlank() && authorId != "system" && id.isNotBlank() &&
         !id.startsWith(TEMP_MESSAGE_PREFIX) && !isDeleted && !viewOnce && !anon && !hasUnrevealedMask && imagePath == null && filePath == null && audioPath == null &&
         fileName == null && hasLiveInteractionDeadline(now) && PulseWave7Logic.receiptBoundEffect(payload) == marker &&
-        (marker != "emoji_burst" || PulseWave7Logic.isReactionObjectBody(body))
+        (marker != "emoji_burst" || PulseWave7Logic.isReactionObjectBody(body)) &&
+        (marker != "emoji_pop" || body in PulseWave7Logic.popEmoji) &&
+        (marker != "soundword" || body.isNotBlank())
     if (exact) return null
     return when (marker) {
         "whisperline" -> "Private note unavailable"
         "magic" -> "Magic message unavailable"
         "explosive" -> "Explosive letters unavailable"
+        "soundword" -> "SoundWord unavailable"
+        "emoji_pop" -> "Explosive emoji unavailable"
         else -> "Reaction object unavailable"
     }
 }
@@ -41,7 +45,7 @@ private fun Message.hasLiveInteractionDeadline(now: Long): Boolean =
 val Message.allowsDetachedInteractionBody: Boolean
     get() = when (PulseWave7Logic.declaredInteraction(kind.name, payload)) {
         null -> true
-        "emoji_burst" -> unavailableInteraction() == null
+        "soundword", "emoji_pop", "emoji_burst" -> unavailableInteraction() == null
         else -> false
     }
 

@@ -112,7 +112,7 @@ func(s *server) nativeSendOwned(w http.ResponseWriter,r *http.Request,owner stri
   encoded,err:=json.Marshal(payload);if err!=nil{return err}
   rawPayload:=string(encoded)
   b.Payload,b.Content,rich=payload,content,&rawPayload
- }else if len(b.Payload)>0{v,ok:=b.Payload["effect"].(string);if b.Kind!="text"||len(b.Payload)!=1||!ok||!oneOf(v,"explosive","magic",emojiBurstEffect,whisperlineEffect){return fail(400,"Unsupported message effect.")};if v==emojiBurstEffect&&!validBurstEmoji(b.Content){return fail(400,"Choose a reaction object from the gallery.")};effect=v}
+ }else if len(b.Payload)>0{v,ok:=b.Payload["effect"].(string);if b.Kind!="text"||len(b.Payload)!=1||!ok||!oneOf(v,"explosive","magic",emojiBurstEffect,whisperlineEffect,"soundword",emojiPopEffect,"confetti","lasers","echo","sparkles"){return fail(400,"Unsupported message effect.")};if v==emojiBurstEffect&&!validBurstEmoji(b.Content){return fail(400,"Choose a reaction object from the gallery.")};if v==emojiPopEffect&&!validPopEmoji(b.Content){return fail(400,"Choose one explosive emoji from the palette.")};effect=v}
  var mediaPath *string;var ms *int64
  switch b.Kind{
  case "text","poll","sticker","location":if b.Content==""||b.ImagePath!=nil||b.AudioPath!=nil||b.FilePath!=nil||b.DurationMS!=nil||b.FileName!=nil||b.FileSize!=nil{return fail(400,"Invalid message content.")}

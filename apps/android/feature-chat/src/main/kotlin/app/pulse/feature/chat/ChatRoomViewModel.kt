@@ -1139,7 +1139,7 @@ class ChatRoomViewModel @Inject constructor(
 
     /** /effects <name> [text] - effect rides the text row's payload blob. */
     fun sendEffect(effect: String, content: String, expectedSession: String? = null, onRejected: (() -> Unit)? = null) {
-        val literal = effect == "whisperline" || effect == "magic"
+        val literal = effect == "whisperline" || effect == "magic" || effect == "soundword"
         if (literal) {
             val room = conversation.value
             val state = _state.value
@@ -1173,7 +1173,14 @@ class ChatRoomViewModel @Inject constructor(
         )
     }
 
-    fun sendReactionObject(reaction: app.pulse.ui.media.ReactionObject, expectedSession: String) {
+    fun sendReactionObject(reaction: app.pulse.ui.media.ReactionObject, expectedSession: String) =
+        sendPaletteItem(reaction.title, app.pulse.ui.media.EmojiBurstStyle.Wire, expectedSession)
+
+    fun sendEmojiPop(emoji: String, expectedSession: String) {
+        if (emoji in app.pulse.protocol.PulseWave7Logic.popEmoji) sendPaletteItem(emoji, "emoji_pop", expectedSession)
+    }
+
+    private fun sendPaletteItem(body: String, effect: String, expectedSession: String) {
         if (repo.attachmentSessionKey() != expectedSession || _state.value.editing != null ||
             _anonNext.value || _slowModeUntilMs.value > System.currentTimeMillis()) {
             notify("Reaction unavailable in this chat state. Your draft is unchanged.", isError = true)
@@ -1184,12 +1191,12 @@ class ChatRoomViewModel @Inject constructor(
         val topic = _activeTopicId.value
         val payload = app.pulse.protocol.PulseJson.encodeToString(
             app.pulse.protocol.EffectPayloadDto.serializer(),
-            app.pulse.protocol.EffectPayloadDto(effect = app.pulse.ui.media.EmojiBurstStyle.Wire),
+            app.pulse.protocol.EffectPayloadDto(effect = effect),
         )
         viewModelScope.launch {
             if (repo.attachmentSessionKey() != expectedSession || owned.attachmentSessionKey() != expectedSession) return@launch
             safelySend {
-                owned.sendRichMessage(conversationId = conversationId, body = reaction.title, payload = payload, topicId = topic)
+                owned.sendRichMessage(conversationId = conversationId, body = body, payload = payload, topicId = topic)
             }.onSuccess { receipt ->
                 if (repo.attachmentSessionKey() == expectedSession && !receipt.message.id.startsWith(TEMP_MESSAGE_PREFIX)) {
                     afterOwnSend(receipt.message)

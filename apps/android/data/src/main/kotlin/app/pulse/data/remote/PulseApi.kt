@@ -1281,7 +1281,7 @@ class PulseApi(
                     (requestedEffect == null || message.kind == "text" && message.deletedAt == null &&
                         message.mask == null && message.viewOnce != true) &&
                     (requestedEffect != "emoji_burst" || message.content == content.trim()) &&
-                    ((requestedEffect != "magic" && requestedEffect != "whisperline") ||
+                    ((requestedEffect != "magic" && requestedEffect != "whisperline" && requestedEffect != "soundword" && requestedEffect != "emoji_pop") ||
                         (message.content == content.trim() && message.parentId == parentId && message.topicId == topicId))) {
                     "Interactive message delivery was not confirmed; retry with the same identity"
                 }
@@ -1337,6 +1337,22 @@ class PulseApi(
                 if (reveal) reply.transportAvailable == true && session.revealedAt != null else session.revealedAt == null)
             session
         }
+
+    internal suspend fun reportMaskedMessage(
+        room: String, owner: String, id: String, mask: String, content: String, reason: String,
+    ): PulseResult<Unit> {
+        if (!room.matches(Regex("g_[A-Za-z0-9_-]{1,126}")) || !mask.matches(Regex("[0-9a-f]{32}")) ||
+            !id.matches(Regex("[0-9a-f]{32}")) || content.isBlank() || reason !in setOf("spam", "harassment", "unsafe", "other")
+        ) return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Choose a live masked message.")
+        return post("/api/v2/rooms/$room/mask-reports", buildJsonObject {
+            put("messageId", id); put("sessionId", mask); put("reason", reason); put("content", content)
+        }) { raw ->
+            val receipt = PulseJson.parseToJsonElement(raw).jsonObject
+            val expected = mapOf("viewerId" to owner, "roomId" to room, "messageId" to id, "sessionId" to mask,
+                "reason" to reason, "state" to "accepted")
+            require(receipt.size == expected.size && expected.all { (key, value) -> receipt[key] == JsonPrimitive(value) })
+        }
+    }
 
     internal suspend fun maskRevealProofs(
         room: String,

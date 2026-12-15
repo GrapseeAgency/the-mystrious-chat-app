@@ -1294,7 +1294,7 @@ public final class PulseStore: Sendable {
         return [received, canonical].allSatisfy {
             $0.confirmsInteraction(queued) && $0.conversationId == local.conversationId && $0.senderId == local.senderId &&
                 (queued != PulseEmojiBurstStyle.wire || $0.content == originalText) &&
-                ((queued != "magic" && queued != "whisperline") ||
+                ((queued != "magic" && queued != "whisperline" && queued != "soundword" && queued != "emoji_pop") ||
                  ($0.content == originalText && $0.parentId == local.parentId && $0.topicId == local.topicId))
         }
     }

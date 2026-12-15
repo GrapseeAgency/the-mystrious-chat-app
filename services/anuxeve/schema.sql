@@ -131,7 +131,7 @@ CREATE TABLE IF NOT EXISTS messages(
  sender_id text NOT NULL REFERENCES accounts(id),
  client_id text NOT NULL,
  body text NOT NULL CHECK(char_length(body) BETWEEN 1 AND 8000),
- effect text NOT NULL DEFAULT 'none' CHECK(effect IN ('none','explosive','magic','emoji_burst','whisperline')),
+ effect text NOT NULL DEFAULT 'none' CHECK(effect IN ('none','explosive','magic','emoji_burst','whisperline','soundword','emoji_pop','confetti','lasers','echo','sparkles')),
  created_at timestamptz NOT NULL DEFAULT now(),
  UNIQUE(room_id,sender_id,client_id)
 );
@@ -845,11 +845,13 @@ BEGIN
  IF NOT EXISTS (
   SELECT 1 FROM pg_constraint WHERE conrelid='messages'::regclass
    AND conname='messages_effect_check'
-   AND position('whisperline' in pg_get_constraintdef(oid)) > 0
+   AND position('soundword' in pg_get_constraintdef(oid)) > 0
+   AND position('emoji_pop' in pg_get_constraintdef(oid)) > 0
+   AND position('sparkles' in pg_get_constraintdef(oid)) > 0
  ) THEN
   ALTER TABLE messages DROP CONSTRAINT IF EXISTS messages_effect_check;
   ALTER TABLE messages ADD CONSTRAINT messages_effect_check
-   CHECK(effect IN ('none','explosive','magic','emoji_burst','whisperline'));
+   CHECK(effect IN ('none','explosive','magic','emoji_burst','whisperline','soundword','emoji_pop','confetti','lasers','echo','sparkles'));
  END IF;
 END $emoji_burst$;
 -- Do not retain precise coordinates or sticker payloads in soft-deleted rows.
@@ -1983,6 +1985,22 @@ COMMIT;
 BEGIN;
 -- Native account safety reports. Only the reporter's own reason/date
 -- history is exposed; private evidence and replay receipts are moderation data.
+-- Private evidence queue, intentionally invisible to named account-report history.
+-- As with named reports, erasure honors an existing moderation hold.
+CREATE TABLE IF NOT EXISTS native_mask_reports (
+ reporter_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ reported_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ room_id text NOT NULL,
+ message_id text NOT NULL,
+ session_id text NOT NULL,
+ reason text NOT NULL CHECK(reason IN ('spam','harassment','unsafe','other')),
+ evidence text NOT NULL CHECK(char_length(evidence) BETWEEN 1 AND 8000),
+ reported_at timestamptz NOT NULL DEFAULT now(),
+ CHECK(reporter_id<>reported_id),
+ PRIMARY KEY(reporter_id,message_id)
+);
+CREATE INDEX IF NOT EXISTS native_mask_reports_subject_idx ON native_mask_reports(reported_id,reported_at DESC);
+
 CREATE TABLE IF NOT EXISTS native_account_reports (
  id text PRIMARY KEY,
  reporter_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,

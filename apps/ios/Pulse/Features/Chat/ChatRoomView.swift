@@ -743,6 +743,7 @@ private struct RoomContent: View {
         ("sparkles", "sparkles"),
         ("explosive", "bolt.circle"),
         ("magic", "wand.and.stars"),
+        ("soundword", "waveform"),
     ]
 
     var body: some View {
@@ -2702,12 +2703,12 @@ private struct RoomContent: View {
         if let editing = viewModel.editingTarget {
             editBar(editing)
         }
-        if viewModel.magicGestureArmed {
+        if let armed = viewModel.armedInteraction {
             HStack {
-                Label("Magic Gesture · next message", systemImage: "wand.and.stars")
+                Label(armed.title + " · next message", systemImage: armed.symbol)
                     .font(.caption.weight(.semibold))
                 Spacer(minLength: 4)
-                Button("Cancel") { viewModel.cancelMagicGesture() }
+                Button("Cancel") { viewModel.cancelInteraction() }
                     .font(.caption)
                     .frame(minHeight: 44)
             }
@@ -3005,7 +3006,8 @@ private struct RoomContent: View {
             item("GIF from device", "photo.on.rectangle") {
                 openRoomFile(.gif)
             },
-            item("Magic Gesture", "wand.and.stars") { viewModel.armMagicGesture() },
+            item("Magic Gesture", "wand.and.stars") { viewModel.armInteraction(.magic) },
+            item("SoundWord", "waveform") { viewModel.armInteraction(.soundword) },
             item("Emoji", "smiley") { emojiPickerOpen = true },
             item("Stickers", "face.smiling") { stickerOpen = true },
         ])
@@ -3120,23 +3122,26 @@ private struct RoomContent: View {
         var express: [UIMenuElement] = [
             item("Emoji", "smiley") { emojiPickerOpen = true },
             item("Stickers", "face.smiling") { stickerOpen = true },
+            UIMenu(title: "Explosive emoji", image: UIImage(systemName: "sparkles"), children: PulseEmojiBurstStyle.popEmoji.map { emoji in
+                item("Send " + emoji, "burst") { viewModel.sendPaletteItem(emoji, effect: "emoji_pop", session: session) }
+            }),
             UIMenu(title: "Reaction objects", image: nil, children: PulseReactionObject.allCases.map { reaction in
                 UIAction(title: reaction.rawValue, image: reaction.poster?.withRenderingMode(.alwaysOriginal)) { _ in
                     guard session.sessionGeneration == epoch, session.activeRoomId == conversation.id,
                           viewModel.acceptsAttachmentSession(session, conversationId: conversation.id) else { return }
-                    viewModel.sendReactionObject(reaction, session: session)
+                    viewModel.sendPaletteItem(reaction.rawValue, effect: PulseEmojiBurstStyle.wire, session: session)
                 }
             }),
             UIMenu(title: "Effects", image: UIImage(systemName: "sparkles"), children: Self.expressEffects.map { effect in
-                item(effect.name == "magic" ? "Magic Gesture" : effect.name.capitalized, effect.icon) {
-                    if effect.name == "magic" { viewModel.armMagicGesture() }
+                item(ArmedInteraction(rawValue: effect.name)?.title ?? effect.name.capitalized, effect.icon) {
+                    if let armed = ArmedInteraction(rawValue: effect.name) { viewModel.armInteraction(armed) }
                     else { viewModel.sendEffect(effect: effect.name, session: session) }
                 }
             }),
         ]
         if !conversation.isGroup {
-            express.insert(item("Send with Whisperline", "bubble.left") {
-                viewModel.sendEffect(effect: "whisperline", session: session)
+            express.insert(item("Whisperline", "bubble.left") {
+                viewModel.armInteraction(.whisperline)
             }, at: 0)
         }
         if viewModel.maskControlReady {
@@ -3156,7 +3161,7 @@ private struct RoomContent: View {
             }
             express.insert(UIMenu(title:"Mask Mode",image:UIImage(systemName:"theatermasks"),children:choices),at:0)
         }
-        if conversation.isGroup {
+        if conversation.isGroup && !conversation.id.hasPrefix("g_") {
             express.append(item(viewModel.anonOn ? "Incognito on - tap to send under your name" : "Incognito",
                 viewModel.anonOn ? "theatermasks.fill" : "theatermasks") {
                 PulseHaptics.tap(); viewModel.anonOn.toggle()
@@ -3833,13 +3838,19 @@ struct BubbleView: View {
                         .foregroundStyle(bubbleSecondaryInk(0.82))
                         .padding(.horizontal, 3)
                 }
+                if groupChat && !mine && !isDeleted && message.mask != nil, let gifSession {
+                    MaskReportControl(session: gifSession, message: message)
+                        .id(message.id + ":" + (message.editedAt ?? ""))
+                }
                 // R7 - sender name renders on HEAD rows of incoming group
                 // messages only (web chat-room.tsx:7289 head gate; the little
                 // color dot is the row's avatar stand-in - gated with it).
                 // EMB-I - sender name 12pt ember glow (#FFB86B).
                 if message.integrationLabel == nil && groupChat && !mine, isClusterHead, let sender = message.sender {
                     HStack(spacing: 5) {
-                        if warmRoomChrome && !message.hasUnrevealedMask && message.anon != true && !isDeleted {
+                        if let mask = message.mask, !isDeleted {
+                            MirrorMaskGlyph(avatar: mask.avatar, size: 22).accessibilityHidden(true)
+                        } else if warmRoomChrome && !message.hasUnrevealedMask && message.anon != true && !isDeleted {
                             RowAvatar(name: sender.name, colorName: sender.color, photoPath: sender.avatar,
                                 size: 20, personID: sender.id)
                                 .accessibilityHidden(true)
@@ -4018,6 +4029,11 @@ struct BubbleView: View {
                     } else {
                         Text("Private note unavailable").font(.footnote)
                     }
+                } else if effect == "soundword" {
+                    SoundWordBubble(content: message.content, expiresAt: message.expiresAt)
+                        .id(message.id + ":" + (message.editedAt ?? ""))
+                } else if effect == "emoji_pop" {
+                    ExplosiveEmojiBubble(emoji: message.content).id(message.id + ":" + (message.editedAt ?? ""))
                 } else if effect == PulseEmojiBurstStyle.wire {
                     PulseEmojiBurstBubble(content: message.content).id(message.id + ":" + (message.editedAt ?? ""))
                 } else if let effect, ["explosive","magic"].contains(effect) {
@@ -4673,15 +4689,17 @@ final class RoomViewModel: ObservableObject {
             noteRiverChanged()
         }
     }
-    @Published private(set) var magicGestureArmed = false
+    @Published private(set) var armedInteraction: ArmedInteraction?
 
-    func armMagicGesture() {
-        guard !maskTransmissionHeld, editingTarget == nil, staged == nil, !dmBlocked else { return }
-        magicGestureArmed = true
+    func armInteraction(_ effect: ArmedInteraction) {
+        guard !maskTransmissionHeld, editingTarget == nil, staged == nil, !dmBlocked,
+              effect != .whisperline || !isGroupRoom else { return }
+        guard !anonOn else { errorText = "Turn off Incognito before choosing interactive text."; return }
+        armedInteraction = effect
         errorText = nil
     }
 
-    func cancelMagicGesture() { magicGestureArmed = false }
+    func cancelInteraction() { armedInteraction = nil }
 
     @Published private(set) var ownedMasks: [WireNativeMaskSession] = []
     @Published private(set) var maskControlReady = false
@@ -6523,7 +6541,7 @@ final class RoomViewModel: ObservableObject {
                 self.maskUnconfirmed = false
                 self.pendingMaskStart = nil
                 self.anonOn = false
-                self.magicGestureArmed = false
+                self.armedInteraction = nil
                 let activeAfter = self.activeOwnedMask?.id
                 let sealed = attempt != nil && receipt.endedAt == nil && receipt.revealedAt == nil &&
                     list.transportAvailable && list.audienceEligible && activeAfter == receipt.id && activeBefore != activeAfter
@@ -6564,7 +6582,7 @@ final class RoomViewModel: ObservableObject {
                 errorText = "Masked sending is unavailable in this group. Your draft is kept."
                 return
             }
-            guard !magicGestureArmed, !maskBusy, !maskUnconfirmed, let active = activeOwnedMask,
+            guard armedInteraction == nil, !maskBusy, !maskUnconfirmed, let active = activeOwnedMask,
                   let viewer = session.viewer, maskContextCurrent(session, owner: viewer.id), let store = session.store,
                   replyTarget == nil, activeTopicId == nil, staged == nil, editingTarget == nil, !isRecording else {
                 errorText = "Confirm your mask and use plain group text without a quote or topic. Your draft is kept."
@@ -6583,10 +6601,10 @@ final class RoomViewModel: ObservableObject {
             return
         }
         guard staged == nil, editingTarget == nil else { return }
-        if magicGestureArmed {
+        if let armedInteraction {
             let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !text.isEmpty else { errorText = "Enter the message first."; return }
-            sendWithEffect(effect: "magic", content: text, session: session)
+            sendWithEffect(effect: armedInteraction.rawValue, content: text, session: session)
             return
         }
         guard let viewer = session.viewer, let store = session.store, session.ready else {
@@ -6617,7 +6635,7 @@ final class RoomViewModel: ObservableObject {
     /// draft was consumed (sheet opened / error shown / effect sent) - FALSE
     /// when the plain send path should proceed (text transform applied).
     func interpretSlashDraft(session: PulseSession) -> Bool {
-        guard !maskTransmissionHeld, !magicGestureArmed else { return false }
+        guard !maskTransmissionHeld, armedInteraction == nil else { return false }
         let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
         guard text.hasPrefix("/") else { return false }
         switch PulseRemediationLogic.applySlash(text) {
@@ -6677,7 +6695,8 @@ final class RoomViewModel: ObservableObject {
         sendWithEffect(effect: effect, content: body, session: session)
     }
 
-    func sendReactionObject(_ reaction: PulseReactionObject, session: PulseSession) {
+    func sendPaletteItem(_ body: String, effect: String, session: PulseSession) {
+        guard effect == "emoji_pop" || effect == PulseEmojiBurstStyle.wire else { return }
         guard !maskTransmissionHeld else { errorText = "End the mask before sending anything other than plain group text."; return }
         guard session.ready, !dmBlocked, !(isGroupRoom && anonOn),
               editingTarget == nil, staged == nil,
@@ -6687,7 +6706,7 @@ final class RoomViewModel: ObservableObject {
         }
         do {
             let message = try PulseTextDelivery.enqueue(store: store, viewer: viewer, conversationId: conversationId,
-                content: reaction.rawValue, effect: PulseEmojiBurstStyle.wire, topicId: activeTopicId)
+                content: body, effect: effect, topicId: activeTopicId)
             upsert(message)
             session.outbox?.reloadPending()
             session.flushOutbox()
@@ -6742,7 +6761,7 @@ final class RoomViewModel: ObservableObject {
     private func sendWithEffect(effect: String, content: String, session: PulseSession) {
         guard !maskTransmissionHeld else { errorText = "End the mask before sending anything other than plain group text."; return }
         guard effect != "whisperline" || (!isGroupRoom && !dmBlocked) else { return }
-        if effect == "magic" || effect == "whisperline" {
+        if ArmedInteraction(rawValue: effect) != nil {
             guard !dmBlocked, session.sessionGeneration == readSessionGeneration,
                   session.activeRoomId == conversationId,
                   effect != "whisperline" || session.isForeground else {
@@ -6760,7 +6779,7 @@ final class RoomViewModel: ObservableObject {
                 content: content, effect: effect, replyTo: replyTarget, topicId: activeTopicId, anon: isGroupRoom && anonOn, draftJournal: draftJournal)
             upsert(message)
             draft = ""; replyTarget = nil
-            magicGestureArmed = false
+            armedInteraction = nil
             if isGroupRoom { anonOn = false }
             typingStopTask?.cancel(); typingStopTask = nil; lastTypingSentAt = nil
             scheduleDraftSave(session: session)
@@ -7916,6 +7935,9 @@ private struct PersonalRoomWashLayer:View {
         ZStack {
             if let wash=paper.wash(dark:dark) {
                 wash.opacity(raised ? 0.17 : hasArt ? 0.38 : underChatChrome ? 0.62 : 1)
+            }
+            if !raised {
+                ChatPaper(paper: paper).opacity(hasArt ? 0.45 : 1)
             }
             if let tint {
                 LinearGradient(colors:[tint.opacity(raised ? 0.075 : 0.16),.clear],

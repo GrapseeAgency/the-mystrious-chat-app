@@ -3354,6 +3354,12 @@ class PulseRepositoryImpl constructor(
     } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
     catch (error: Exception) { Result.failure(error) }
 
+    override suspend fun reportMaskedMessage(
+        roomId: String, messageId: String, maskId: String, content: String, reason: String,
+    ): Result<Unit> = ownedMaskRequest(roomId) { bound, owner ->
+        bound.reportMaskedMessage(roomId, owner, messageId, maskId, content, reason).confirmedMaskResult()
+    }
+
     override suspend fun readMaskRevealProofs(
         roomId: String,
         references: List<app.pulse.protocol.NativeMaskRevealReference>,
@@ -7040,7 +7046,7 @@ class PulseRepositoryImpl constructor(
             effect(it) == queued && it.kind == Message.Kind.TEXT && !it.isDeleted && !it.viewOnce && it.mask == null &&
                 it.conversationId == local.conversationId && it.authorId == local.authorId &&
                 (queued != "emoji_burst" || it.body == local.body.trim()) &&
-                ((queued != "magic" && queued != "whisperline") ||
+                ((queued != "magic" && queued != "whisperline" && queued != "soundword" && queued != "emoji_pop") ||
                     (it.body == local.body.trim() && it.threadRootId == local.threadRootId && it.topicId == local.topicId))
         }
     }

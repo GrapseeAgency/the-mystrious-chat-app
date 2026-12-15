@@ -17,6 +17,12 @@ enum PulseTextDelivery {
             guard PulseRemediationLogic.effectNames.contains(effect) else {
                 throw PulseAPIClient.Failure(kind: .validation, message: "This effect is not supported.")
             }
+            if effect == "emoji_pop", anon || !PulseEmojiBurstStyle.popEmoji.contains(text) {
+                throw PulseAPIClient.Failure(kind: .validation, message: "Choose a single explosive emoji with Incognito off.")
+            }
+            if ["soundword", "magic", "whisperline", "explosive"].contains(effect), anon {
+                throw PulseAPIClient.Failure(kind: .validation, message: "Turn off Incognito before using interactive text.")
+            }
             if effect == PulseEmojiBurstStyle.wire, anon || !PulseEmojiBurstStyle.accepts(text) {
                 throw PulseAPIClient.Failure(kind: .validation, message: "Choose a reaction object with Incognito off.")
             }

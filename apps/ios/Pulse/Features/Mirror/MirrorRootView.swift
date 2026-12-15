@@ -456,6 +456,20 @@ struct MirrorRootView: View {
         }
     }
 
+    private func enterRoom(_ row: MirrorViewModel.MirrorRow) {
+        // The native group room owns durable masked sends and expiring reveal proofs.
+        // Re-enter it on ordinary inbox taps too, not just mask controls or deep links.
+        if row.isGroup && row.id.hasPrefix("g_"),
+           let owner = session.viewer?.id, session.ready, session.api.userId == owner,
+           let store = session.store, let record = try? store.cachedConversation(id: row.id),
+           let raw = record.wireJson,
+           let summary = try? JSONDecoder().decode(WireConversationSummary.self, from: Data(raw.utf8)),
+           summary.id == row.id, summary.isGroup, summary.members.contains(where: { $0.id == owner }) {
+            openRow = nil
+            nativeRoute = MirrorNativeRoomRoute(conversation: summary, jump: nil)
+        } else { openRow = row }
+    }
+
     @ViewBuilder private var panel: some View {
         switch tab {
         case 5:
@@ -475,16 +489,16 @@ struct MirrorRootView: View {
         case 1:
             ContactsView(session: session, onOpenRoom: { room in
                 guard let owner = session.viewer?.id else { return }
-                openRow = MirrorViewModel.buildRow(summary: room, viewerId: owner)
+                enterRoom(MirrorViewModel.buildRow(summary: room, viewerId: owner))
             })
         case 2:
             AnuxeveNotificationsView(session: session, onOpenRoom: { room in
                 guard let owner = session.viewer?.id else { return }
-                openRow = MirrorViewModel.buildRow(summary: room, viewerId: owner)
+                enterRoom(MirrorViewModel.buildRow(summary: room, viewerId: owner))
             })
         default:
             MirrorHomeView(model: model, session: session, activeSheet: $homeSheet,
-                searchRequested: $searchRequested, onOpen: { openRow = $0 },
+                searchRequested: $searchRequested, onOpen: { enterRoom($0) },
                 onStories: { dockSheet = .stories },
                 onNotifications: { activate(.hub) })
         }
@@ -533,7 +547,7 @@ struct MirrorRootView: View {
         .sheet(item: $homeSheet) { sheet in
             MirrorHomeSheetView(sheet: sheet, model: model, session: session, onOpenRow: { row in
                 homeSheet = nil
-                openRow = row
+                enterRoom(row)
             })
         }
         .sheet(item: $dockSheet) { sheet in
@@ -2725,7 +2739,7 @@ struct MirrorRoomView: View {
                     if let effect = armedEffect {
                         armedPill(
                             icon: "sparkles",
-                            label: effect == "explosive" ? "Explosive letters armed" : "\(effect) effect armed",
+                            label: (ArmedInteraction(rawValue: effect)?.title ?? effect.capitalized) + " · next message",
                             tint: Color(red: 0xC4/255.0, green: 0xB5/255.0, blue: 0xFD/255.0),
                             wash: Color(red: 0x8B/255.0, green: 0x5C/255.0, blue: 0xF6/255.0)
                         ) { armedEffect = nil }
@@ -2920,7 +2934,8 @@ struct MirrorRoomView: View {
                 onCreated: { message in
                     if generation == session.sessionGeneration { acceptCarrier(message) }
                 },
-                onSendReactionObject: sendMirrorReactionObject
+                onSendReactionObject: { sendMirrorPaletteItem($0.rawValue, effect: PulseEmojiBurstStyle.wire) },
+                onSendEmojiPop: { sendMirrorPaletteItem($0, effect: "emoji_pop") }
             )
             .id(generation)
         }
@@ -3925,8 +3940,12 @@ struct MirrorRoomView: View {
             session.toasts.show("The account store is not ready. Your draft is kept.")
             return
         }
-        guard armedEffect != "explosive" || !anonNext else {
-            session.toasts.show("Turn off Incognito to send Explosive letters. Your draft is kept.")
+        guard armedEffect != "whisperline" || !row.isGroup else {
+            session.toasts.show("Whisperline is only for private chats.")
+            return
+        }
+        guard armedEffect == nil || !anonNext else {
+            session.toasts.show("Turn off Incognito to send interactive messages. Your draft is kept.")
             return
         }
         do {
@@ -3980,7 +3999,7 @@ struct MirrorRoomView: View {
         })
     }
 
-    private func sendMirrorReactionObject(_ reaction: PulseReactionObject) {
+    private func sendMirrorPaletteItem(_ body: String, effect: String) {
         guard activeSheet == .reactionObjects, let scope = reactionGalleryScope, scenePhase == .active,
               let viewer = session.viewer, let store = scope.currentStore(session, requireVisible: true),
               !anonNext, !recording, localAttachment == nil else {
@@ -3989,7 +4008,7 @@ struct MirrorRoomView: View {
         }
         do {
             let message = try PulseTextDelivery.enqueue(store: store, viewer: viewer, conversationId: scope.room,
-                content: reaction.rawValue, effect: PulseEmojiBurstStyle.wire, topicId: scope.topic)
+                content: body, effect: effect, topicId: scope.topic)
             reactionGalleryScope = nil
             activeSheet = nil
             acceptCarrier(message)
@@ -4238,7 +4257,7 @@ struct MirrorRoomView: View {
                 closeTray()
                 beginMirrorRich(.sticker)
             },
-            MirrorTrayTileSpec(icon: "cube", label: "Reaction objects", help: "Send Prism, Ember, or Drift", tone: MirrorTrayTone.violet) {
+            MirrorTrayTileSpec(icon: "cube", label: "Explosive emoji", help: "Burst an emoji or send a reaction object", tone: MirrorTrayTone.violet) {
                 guard scenePhase == .active, let scope = ReviewedRoomMediaScope(session: session, room: row.id,
                     visit: readVisitID, topic: selectedTopicId), !anonNext, !recording, localAttachment == nil else {
                     session.toasts.show("Finish the current action before choosing a reaction object.")
@@ -4247,15 +4266,6 @@ struct MirrorRoomView: View {
                 reactionGalleryScope = scope
                 closeTray()
                 activeSheet = .reactionObjects
-            },
-            MirrorTrayTileSpec(icon: "textformat.abc", label: "Explosive letters", help: "Send letters they can gather and read", tone: MirrorTrayTone.violet) {
-                guard !anonNext, !recording, localAttachment == nil, session.ready else {
-                    session.toasts.show("Finish the current action and turn off Incognito before using Explosive letters.")
-                    return
-                }
-                armedEffect = "explosive"
-                closeTray()
-                composerFocused = true
             },
             MirrorTrayTileSpec(icon: "sparkles", label: "Effects", help: "Confetti, lasers, echo, sparkles", tone: MirrorTrayTone.violet) {
                 trayEffectsOpen.toggle()
@@ -4279,7 +4289,30 @@ struct MirrorRoomView: View {
                 activeSheet = .location
             },
         ]
-        if row.isGroup {
+        let interactions: [(ArmedInteraction, String)] = [
+            (.explosive, "Release letters they can gather"),
+            (.magic, "Reveal with a gesture"),
+            (.soundword, "Hear each word · try sea or rain"),
+            (.whisperline, "A private chat note")
+        ]
+        for (effect, hint) in interactions where effect != .whisperline || !row.isGroup {
+            tiles.append(MirrorTrayTileSpec(icon: effect.symbol, label: effect.title, help: hint, tone: MirrorTrayTone.violet) {
+                guard !anonNext, !recording, localAttachment == nil, session.ready, scenePhase == .active else {
+                    session.toasts.show("Finish the current action and turn off Incognito first.")
+                    return
+                }
+                armedEffect = effect.rawValue
+                closeTray()
+                composerFocused = true
+            })
+        }
+        if row.isGroup && row.id.hasPrefix("g_") {
+            tiles.append(MirrorTrayTileSpec(icon: "theatermasks", label: "Mask Mode",
+                help: "Choose a mask for this circle", tone: MirrorTrayTone.violet) {
+                closeTray()
+                beginMirrorMaskControls()
+            })
+        } else if row.isGroup {
             tiles.append(
                 MirrorTrayTileSpec(
                     icon: "theatermasks", label: "Incognito",
@@ -4776,6 +4809,10 @@ struct MirrorBubble: View {
                 } else {
                     VStack(alignment: .leading, spacing: 0) {
                         // R54-c: sender name INSIDE the incoming group bubble
+                        if !mine, message.mask != nil, let gifSession {
+                            MaskReportControl(session: gifSession, message: message)
+                                .id(message.id + ":" + (message.editedAt ?? ""))
+                        }
                         if let mask = message.mask, mine || head {
                             Text("\(message.displayAuthorName) · \(mask.avatar.capitalized)")
                                 .font(.system(size: 12, weight: .semibold))
@@ -4886,6 +4923,12 @@ struct MirrorBubble: View {
                                 }
                             } else { Text(message.fileName ?? "Document") }
                             if !message.content.isEmpty { Text(message.content) }
+                        } else if WireChatMessage.receiptBoundEffect(message.payload) == "soundword" {
+                            SoundWordBubble(content: message.content, expiresAt: message.expiresAt)
+                                .id(message.id + ":" + (message.editedAt ?? ""))
+                        } else if WireChatMessage.receiptBoundEffect(message.payload) == "emoji_pop" {
+                            ExplosiveEmojiBubble(emoji: message.content)
+                                .id(message.id + ":" + (message.editedAt ?? ""))
                         } else if message.magicGesturePreview != nil, message.viewOnce != true {
                             AnuxeveInteractiveMessage(content: message.content, magic: true, mine: mine)
                                 .id(message.id + ":" + (message.editedAt ?? ""))
@@ -5292,6 +5335,7 @@ struct MirrorRoomSheetView: View {
     var onScheduled: (String, PulseDraftReceipt?) -> Void = { _, _ in }
     var onCreated: (WireChatMessage) -> Void = { _ in }
     var onSendReactionObject: (PulseReactionObject) -> Void = { _ in }
+    var onSendEmojiPop: (String) -> Void = { _ in }
     @Environment(\.dismiss) private var dismiss
     @State private var pinned: [WireChatMessage]?
     @State private var pinError: String?
@@ -5424,7 +5468,14 @@ struct MirrorRoomSheetView: View {
         case .reactionObjects:
             MirrorPanel(title: "Reaction objects") {
                 MirrorPanelScroll {
-                    MirrorPanelHint("Send a separate reaction without replacing your draft.")
+                    MirrorPanelHint("Explosive emoji · tap to send without replacing your draft.")
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 48))]) {
+                        ForEach(PulseEmojiBurstStyle.popEmoji, id: \.self) { emoji in
+                            Button { onSendEmojiPop(emoji) } label: {
+                                Text(emoji).font(.title).frame(minWidth: 48, minHeight: 48)
+                            }.accessibilityLabel("Send explosive emoji " + emoji)
+                        }
+                    }
                     ForEach(PulseReactionObject.allCases, id: \.rawValue) { reaction in
                         HStack(spacing: 12) {
                             if let poster = reaction.poster {

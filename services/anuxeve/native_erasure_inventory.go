@@ -172,6 +172,7 @@ const nativeErasureInventorySQL = `SELECT
   EXISTS(SELECT 1 FROM support_tickets WHERE owner_id=$1)
   OR EXISTS(SELECT 1 FROM support_messages WHERE author_id=$1)
   OR EXISTS(SELECT 1 FROM native_account_reports WHERE reporter_id=$1 OR reported_id=$1)
+  OR EXISTS(SELECT 1 FROM native_mask_reports WHERE reporter_id=$1 OR reported_id=$1)
  ),
  (
   EXISTS(SELECT 1 FROM native_store_memberships WHERE account_id=$1)

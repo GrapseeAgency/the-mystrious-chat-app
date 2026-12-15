@@ -162,7 +162,7 @@ object PulseWave7Logic {
         val objectValue = runCatching { json.parseToJsonElement(payload) as? JsonObject }.getOrNull() ?: return null
         if (objectValue.size != 1) return null
         val value = (objectValue["effect"] as? JsonPrimitive)?.takeIf { it.isString }?.content
-        return value?.takeIf { it == "explosive" || it == "emoji_burst" || it == "magic" || it == "whisperline" }
+        return value?.takeIf { it == "explosive" || it == "soundword" || it == "emoji_pop" || it == "emoji_burst" || it == "magic" || it == "whisperline" }
     }
 
     /** Reading a label must not enable an interaction. An uninspectable text payload has
@@ -176,7 +176,7 @@ object PulseWave7Logic {
         val root = runCatching { json.parseToJsonElement(raw) as? JsonObject }.getOrNull() ?: return opaque
         val value = root["effect"] ?: return null
         val marker = (value as? JsonPrimitive)?.takeIf { it.isString }?.content ?: return opaque
-        return when (marker) { "magic", "whisperline", "explosive", "emoji_burst" -> marker; else -> null }
+        return when (marker) { "magic", "whisperline", "explosive", "soundword", "emoji_pop", "emoji_burst" -> marker; else -> null }
     }
 
     fun hasWhisperlineMarker(kind: String, raw: String?) = declaredInteraction(kind, raw) == "whisperline"
@@ -185,6 +185,8 @@ object PulseWave7Logic {
         "whisperline" -> "Whisperline"
         "magic" -> "Magic message"
         "explosive" -> "Explosive letters"
+        "soundword" -> "SoundWord"
+        "emoji_pop" -> "Explosive emoji"
         "emoji_burst" -> "Reaction object"
         "unreadable" -> "Message details unavailable"
         else -> null
@@ -194,6 +196,8 @@ object PulseWave7Logic {
         "Magic message".takeIf { declaredInteraction(kind, payload) == "magic" }
 
     /** F-MS-23 whitelist - confetti · lasers · echo · sparkles (web parity). */
+    val popEmoji = listOf("❤️", "😂", "🥹", "😍", "🔥", "🥳", "👏", "😮", "💫", "🌸", "🫶", "🌊")
+
     val EFFECT_NAMES: Set<String> = setOf("confetti", "lasers", "echo", "sparkles", "explosive")
 
     /** Cell getter over the 9-char board string; out-of-range/short board → ' '. */

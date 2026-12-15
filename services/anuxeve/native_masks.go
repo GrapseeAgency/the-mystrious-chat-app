@@ -8,10 +8,6 @@ import (
 	"time"
 )
 
-// Deliberately not configurable until Android and iOS support explicit mask
-// selection, durable sends, and convergence after an affirmative reveal.
-const nativeMaskTransportReady = false
-
 const nativeMaskClientVersion = "2"
 
 // Must pass before registering send/reveal routes. Recovery remains useful
@@ -19,7 +15,8 @@ const nativeMaskClientVersion = "2"
 func nativeMaskSchemaReady(ctx context.Context, db *sql.DB) (bool, error) {
 	var ready bool
 	err := db.QueryRowContext(ctx, `SELECT
-		EXISTS (SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('native_mask_sessions')
+		to_regclass('native_mask_reports') IS NOT NULL
+		AND EXISTS (SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('native_mask_sessions')
 		  AND attname='reveal_audience' AND atttypid='jsonb'::regtype AND attnotnull AND NOT attisdropped)
 		AND EXISTS (SELECT 1 FROM pg_trigger t WHERE t.tgrelid=to_regclass('native_mask_messages')
 		  AND t.tgname='anuxeve_mask_binding_guard' AND t.tgenabled IN ('O','A') AND NOT t.tgisinternal

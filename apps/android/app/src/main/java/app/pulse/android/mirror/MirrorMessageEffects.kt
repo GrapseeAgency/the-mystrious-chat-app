@@ -48,6 +48,7 @@ enum class MirrorMessageEffect(val wire: String) {
     SPARKLES("sparkles"),
     EXPLOSIVE("explosive"),
     MAGIC("magic"),
+    SOUNDWORD("soundword"),
     EMOJI_BURST(EmojiBurstStyle.Wire),
     WHISPERLINE("whisperline");
 
@@ -66,6 +67,7 @@ private val EFFECT_DURATION_MS = mapOf(
     MirrorMessageEffect.SPARKLES to 2200L,
     MirrorMessageEffect.EXPLOSIVE to 1L,
     MirrorMessageEffect.MAGIC to 1L,
+    MirrorMessageEffect.SOUNDWORD to 1L,
     MirrorMessageEffect.EMOJI_BURST to 1L,
     MirrorMessageEffect.WHISPERLINE to 1L,
 )
@@ -186,7 +188,7 @@ fun MirrorMessageEffectsLayer(
             MirrorMessageEffect.LASERS -> drawLasers(t, duration, w, h, world.nonce)
             MirrorMessageEffect.ECHO -> drawEcho(t, w, h, world.origin)
             MirrorMessageEffect.SPARKLES -> drawSparkles(t, w, h, world.origin, starPath, world.nonce)
-            MirrorMessageEffect.EXPLOSIVE, MirrorMessageEffect.MAGIC, MirrorMessageEffect.EMOJI_BURST, MirrorMessageEffect.WHISPERLINE -> Unit
+            MirrorMessageEffect.EXPLOSIVE, MirrorMessageEffect.SOUNDWORD, MirrorMessageEffect.MAGIC, MirrorMessageEffect.EMOJI_BURST, MirrorMessageEffect.WHISPERLINE -> Unit
         }
     }
 }

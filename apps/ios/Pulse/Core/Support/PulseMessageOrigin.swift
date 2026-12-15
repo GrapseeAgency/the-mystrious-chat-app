@@ -92,7 +92,7 @@ extension WireChatMessage {
 
     static func receiptBoundEffect(in value: [String: Any]?) -> String? {
         guard let value, value.count == 1, let effect = value["effect"] as? String,
-              effect == "explosive" || effect == PulseEmojiBurstStyle.wire || effect == "magic" || effect == "whisperline" else { return nil }
+              effect == "soundword" || effect == "emoji_pop" || effect == "explosive" || effect == PulseEmojiBurstStyle.wire || effect == "magic" || effect == "whisperline" else { return nil }
         return effect
     }
 
@@ -121,7 +121,7 @@ extension WireChatMessage {
         }
         guard let value = shape["effect"] else { return nil }
         guard let marker = value as? String else { return opaque }
-        return ["whisperline", "magic", "explosive", PulseEmojiBurstStyle.wire].contains(marker) ? marker : nil
+        return ["soundword", "emoji_pop", "whisperline", "magic", "explosive", PulseEmojiBurstStyle.wire].contains(marker) ? marker : nil
     }
 
     static func hasWhisperlineMarker(kind: String, payload: String?) -> Bool {
@@ -132,6 +132,8 @@ extension WireChatMessage {
         switch declaredInteraction(kind: kind, payload: payload) {
         case "whisperline": return "Whisperline"
         case "magic": return "Magic message"
+        case "soundword": return "SoundWord"
+        case "emoji_pop": return "Explosive emoji"
         case "explosive": return "Explosive letters"
         case PulseEmojiBurstStyle.wire: return "Reaction object"
         case "unreadable": return "Message details unavailable"
@@ -143,13 +145,17 @@ extension WireChatMessage {
         guard let marker = Self.declaredInteraction(kind: kind, payload: payload) else { return nil }
         guard marker != "unreadable" else { return "Message details unavailable" }
         let exact = !id.isEmpty && !id.hasPrefix("local_") && !hasUnrevealedMask && anon != true &&
-            confirmsInteraction(marker) && (marker != PulseEmojiBurstStyle.wire || PulseEmojiBurstStyle.accepts(content)) &&
+            confirmsInteraction(marker) && (marker != "emoji_pop" || PulseEmojiBurstStyle.popEmoji.contains(content)) &&
+            (marker != "soundword" || !content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty) &&
+            (marker != PulseEmojiBurstStyle.wire || PulseEmojiBurstStyle.accepts(content)) &&
             PulseRemediationLogic.isAlive(expiresAt, now: now)
         guard !exact else { return nil }
         switch marker {
         case "whisperline": return "Private note unavailable"
         case "magic": return "Magic message unavailable"
         case "explosive": return "Explosive letters unavailable"
+        case "soundword": return "SoundWord unavailable"
+        case "emoji_pop": return "Explosive emoji unavailable"
         default: return "Reaction object unavailable"
         }
     }
@@ -158,7 +164,7 @@ extension WireChatMessage {
     var allowsDetachedInteractionBody: Bool {
         switch Self.declaredInteraction(kind: kind, payload: payload) {
         case nil: return true
-        case PulseEmojiBurstStyle.wire: return unavailableInteraction() == nil
+        case "soundword", "emoji_pop", PulseEmojiBurstStyle.wire: return unavailableInteraction() == nil
         default: return false
         }
     }

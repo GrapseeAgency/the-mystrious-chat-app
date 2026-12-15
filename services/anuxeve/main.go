@@ -464,6 +464,8 @@ func (s *server) routes() http.Handler{
  // so disabling transport cannot strand an already active mask.
  route(m,"GET /api/conversations/{room}/mask-sessions",s.nativeMaskSessionControl)
  route(m,"POST /api/conversations/{room}/mask-sessions",s.nativeMaskSessionControl)
+ // Reporting an existing message remains possible if new masked sends are disabled.
+ route(m,"POST /api/v2/rooms/{room}/mask-reports",s.nativeMaskReport)
  if s.maskTransportEnabled{
   route(m,"POST /api/v2/rooms/{room}/masked-messages",s.nativeMaskedSend)
   route(m,"POST /api/v2/rooms/{room}/mask-reveal-proofs",s.nativeMaskRevealProofs)
@@ -729,7 +731,9 @@ func main(){
  if len(secret)<32||len(key)<32||err!=nil||parsed.Scheme!="https"||parsed.Host==""||parsed.User!=nil||parsed.Fragment!=""{log.Fatal("OTP delivery configuration required")}
  s:=&server{db:db,secret:[]byte(secret),mailURL:mailURL,mailKey:key,kdf:make(chan struct{},2),uploads:make(chan struct{},4),streams:make(chan struct{},64),mail:&http.Client{Timeout:8*time.Second,CheckRedirect:func(*http.Request,[]*http.Request)error{return http.ErrUseLastResponse}}}
  s.configureProfileTree()
- if nativeMaskTransportReady{
+ // Both native apps negotiate v2 and require an explicit mask selection.
+ // Recovery stays available even on older schemas or during operator rollback.
+ if os.Getenv("ANUXEVE_DISABLE_MASK_TRANSPORT")!="1"{
   ctx,cancel:=context.WithTimeout(context.Background(),3*time.Second)
   ready,err:=nativeMaskSchemaReady(ctx,db)
   cancel()

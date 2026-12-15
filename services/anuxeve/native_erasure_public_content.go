@@ -50,7 +50,7 @@ func (s *server) eraseNativePublicContentBatch(ctx context.Context, owner, opera
  SELECT 1 FROM sessions WHERE account_id=$1 AND revoked_at IS NULL AND expires_at>clock_timestamp()
  ) AND NOT EXISTS(
  SELECT 1 FROM native_scheduled_messages WHERE owner_id=$1 AND sent_at IS NULL AND cancelled_at IS NULL
- ), EXISTS(SELECT 1 FROM native_account_reports WHERE reported_id=$1)`,
+ ), (EXISTS(SELECT 1 FROM native_account_reports WHERE reported_id=$1) OR EXISTS(SELECT 1 FROM native_mask_reports WHERE reported_id=$1))`,
 		owner).Scan(&quiet, &out.ModerationHold)
 	if err != nil {
 		return nativePublicErasureBatch{}, err

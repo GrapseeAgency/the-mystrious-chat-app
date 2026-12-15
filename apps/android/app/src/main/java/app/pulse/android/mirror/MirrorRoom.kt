@@ -1533,7 +1533,8 @@ internal fun MirrorRoom(
         // transformed bodies, /remind creates a real reminder, unknown words
         // surface the /help affordance (web L530-540).
         // Do not interpret the body of an explicitly armed private note as a command.
-        val isLiteralNote = pendingEffect == MirrorMessageEffect.MAGIC || pendingEffect == MirrorMessageEffect.WHISPERLINE
+        val isLiteralNote = pendingEffect == MirrorMessageEffect.SOUNDWORD || pendingEffect == MirrorMessageEffect.EXPLOSIVE ||
+            pendingEffect == MirrorMessageEffect.MAGIC || pendingEffect == MirrorMessageEffect.WHISPERLINE
         val text: String = when (val slash = if (isLiteralNote) null else mirrorSlashSendBody(rawText)) {
             is MirrorSlashBody.Error -> {
                 sendError = slash.message
@@ -1567,11 +1568,15 @@ internal fun MirrorRoom(
         if (text.length > 2000) { sendError = "The message exceeds 2000 characters. Your draft is unchanged."; return }
         if (isLiteralNote && (captionFor != null || preparingAttachment || uploadingImage ||
                 pendingPhoto != null || pendingDocument != null)) {
-            sendError = "Finish or remove the attachment first. Your private-effect draft is kept."
+            sendError = "Finish or remove the attachment first. Your message draft is kept."
             return
         }
         if (pendingEffect == MirrorMessageEffect.WHISPERLINE && isGroup) {
             sendError = "Whisperline is available only in private chats."
+            return
+        }
+        if (anonNext && pendingEffect != null) {
+            sendError = "Turn off Incognito before sending an effect. Your draft is kept."
             return
         }
         val draftToken = actionRepository.captureDraftToken(groupId)
@@ -1656,7 +1661,7 @@ internal fun MirrorRoom(
         }
     }
 
-    fun sendReactionObject(reaction: ReactionObject) {
+    fun sendReactionObject(body: String, effect: String = EmojiBurstStyle.Wire) {
         if (maskHoldsComposer() || broadcastLocked || sending || editing != null ||
             slowModeUntil > System.currentTimeMillis() || (isGroup && anonNext)) {
             sendError = "This reaction can't be sent in the current chat state. Your draft is unchanged."
@@ -1670,8 +1675,8 @@ internal fun MirrorRoom(
         historyScope.launch {
             try {
                 if (!roomActionsLive.get() || repository.attachmentSessionKey() != epoch) return@launch
-                val payload = Json.encodeToString(EffectPayloadDto.serializer(), EffectPayloadDto(effect = EmojiBurstStyle.Wire))
-                bound.sendRichMessage(conversationId = groupId, body = reaction.title, payload = payload, topicId = topic).getOrThrow()
+                val payload = Json.encodeToString(EffectPayloadDto.serializer(), EffectPayloadDto(effect = effect))
+                bound.sendRichMessage(conversationId = groupId, body = body, payload = payload, topicId = topic).getOrThrow()
                 if (roomActionsLive.get() && repository.attachmentSessionKey() == epoch) {
                     sendError = null
                     trayEffectsOpen = false
@@ -1785,7 +1790,7 @@ internal fun MirrorRoom(
                 val effectWord = cmd.split(Regex("\\s+")).getOrNull(1)?.lowercase() ?: ""
                 val effect = MirrorMessageEffect.parse(effectWord)
                 if (effect == null || effect == MirrorMessageEffect.WHISPERLINE) {
-                    sendError = "Usage: /effects confetti|lasers|echo|sparkles|explosive|magic|emoji_burst [text]"
+                    sendError = "Usage: /effects confetti|lasers|echo|sparkles|explosive|magic|soundword|emoji_burst [text]"
                 } else {
                     val rest = draftValue.text.replace(Regex("^/\\S*\\s*"), "").trim()
                     draftValue = TextFieldValue("")
@@ -2854,7 +2859,7 @@ internal fun MirrorRoom(
                 ownsMaskContext() && !maskBusy && !maskUnconfirmed }
             val chipsVisible = maskCue != null || visibleMaskNotice != null || pendingOutbox > 0 || slowModeSecondsLeft > 0 ||
                 scheduledCount > 0 || activeTopicId != null || replyTo != null ||
-                editing != null || sendError != null || maskSessions != null
+                editing != null || pendingEffect != null || sendError != null || maskSessions != null
             AnimatedVisibility(
                 visible = chipsVisible && !broadcastLocked,
                 enter = expandVertically(MirrorMotion.snappy()) + fadeIn(),
@@ -2930,6 +2935,8 @@ internal fun MirrorRoom(
                                 MirrorMessageEffect.EMOJI_BURST -> "Reaction object"
                                 MirrorMessageEffect.WHISPERLINE -> "Whisperline · next message"
                                 MirrorMessageEffect.MAGIC -> "Magic Gesture · next message"
+                                MirrorMessageEffect.SOUNDWORD -> "SoundWord · next message"
+                                MirrorMessageEffect.EXPLOSIVE -> "Explosive letters · next message"
                                 else -> "${armed.wire} effect armed - type a message and send"
                             },
                             onCancel = { pendingEffect = null },
@@ -3238,9 +3245,15 @@ internal fun MirrorRoom(
                                     beginLocationReview()
                                 },
                             )
-                            // web groupOnly filter: Incognito hides in DMs; armed
-                            // state rides the amber tint (chat-room.tsx:2804-2812)
-                            if (isGroup) {
+                            // Native groups require a real server-issued persona. Never set the
+                            // legacy anon flag (or silently turn it into a named effect).
+                            if (maskCandidate && maskSessions != null) {
+                                add(MirrorTrayTileSpec("LVenetianMask", "Mask Mode",
+                                    "Choose a mask for this circle", TrayToneAmber) {
+                                    trayOpen = false
+                                    maskOpen = true
+                                })
+                            } else if (isGroup && !groupId.startsWith("g_")) {
                                 add(
                                     MirrorTrayTileSpec(
                                         "LVenetianMask",
@@ -3260,14 +3273,22 @@ internal fun MirrorRoom(
                             it == MirrorMessageEffect.EMOJI_BURST || it == MirrorMessageEffect.WHISPERLINE
                         }
                         MirrorTrayGroup("Message effects", effects.map { effect ->
-                            MirrorTrayTileSpec("LSparkles", effect.wire.replaceFirstChar { it.uppercase() },
-                                "Apply to the next message", TrayToneViolet) {
+                            val sound = effect == MirrorMessageEffect.SOUNDWORD
+                            MirrorTrayTileSpec(if (sound) "LMusic" else "LSparkles", when (effect) {
+                                MirrorMessageEffect.SOUNDWORD -> "SoundWord"
+                                MirrorMessageEffect.EXPLOSIVE -> "Explosive letters"
+                                MirrorMessageEffect.MAGIC -> "Magic Gesture"
+                                else -> effect.wire.replaceFirstChar { it.uppercase() }
+                            }, if (sound) "Hear each word · try sea or rain" else "Apply to the next message", TrayToneViolet) {
                                 pendingEffect = effect
                                 trayOpen = false
                                 trayEffectsOpen = false
                                 sendError = "${effect.wire} effect armed - type a message and send"
                             }
                         })
+                        app.pulse.ui.media.ExplosiveEmojiPicker(BotanicalChrome.text, !sending) { emoji ->
+                            sendReactionObject(emoji, "emoji_pop")
+                        }
                         Text("Reaction objects", color = BotanicalChrome.text, fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold, modifier = Modifier.semantics { heading() })
                         ReactionObject.entries.chunked(2).forEach { objects ->
@@ -3276,7 +3297,7 @@ internal fun MirrorRoom(
                                     Column(
                                         Modifier.weight(1f).clip(RoundedCornerShape(12.dp))
                                             .clickable(enabled = !sending, role = Role.Button, onClickLabel = "Send ${reaction.title}") {
-                                                sendReactionObject(reaction)
+                                                sendReactionObject(reaction.title)
                                             }
                                             .padding(bottom = 6.dp),
                                         horizontalAlignment = Alignment.CenterHorizontally,
@@ -5207,6 +5228,9 @@ private fun MirrorBubbleRow(
                         // R54-c: sender name is the FIRST LINE INSIDE the
                         // incoming group bubble
                         val maskPresentation = message.mask?.takeIf { it.isValid() }
+                        if (maskPresentation != null && !mine && repository != null && message.kind == Message.Kind.TEXT) {
+                            MaskReportControl(repository, viewerId, message, maskPresentation.id, incomingInk)
+                        }
                         if (maskPresentation != null && (mine || head)) {
                             Text(
                                 maskAuthorName ?: (maskPresentation.alias + " · " + maskPresentation.avatar.replaceFirstChar { it.uppercase() }),
@@ -5472,6 +5496,13 @@ private fun MirrorBubbleRow(
                                         app.pulse.ui.media.AnuxeveWhisperline(message.id, message.body, if (mine) outgoingInk else incomingInk)
                                     }
                                 } else Text("Private note unavailable", color = if (mine) outgoingInk else incomingInk)
+                            }
+                            interactiveEffect == "soundword" || interactiveEffect == "emoji_pop" -> {
+                                androidx.compose.runtime.key(viewerId, message.conversationId, message.id, message.editedAt) {
+                                    if (interactiveEffect == "soundword") app.pulse.ui.media.SoundWordMessage(
+                                        message.body, if (mine) outgoingInk else incomingInk, message.expiresAtEpochMs
+                                    ) else app.pulse.ui.media.ExplosiveEmoji(message.body, if (mine) outgoingInk else incomingInk)
+                                }
                             }
                             interactiveEffect == EmojiBurstStyle.Wire -> {
                                 androidx.compose.runtime.key(viewerId, message.conversationId, message.id, message.editedAt) {

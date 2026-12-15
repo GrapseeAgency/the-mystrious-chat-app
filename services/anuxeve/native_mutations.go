@@ -55,7 +55,7 @@ func(s *server) nativeMutation(w http.ResponseWriter,r *http.Request,remove bool
    }else{
     if m.FileName!=nil{return fail(400,"Attachments cannot be edited.")}
     if err=rejectNativeObjectTextEdit(ctx,tx,id);err!=nil{return err}
-    m,err=scanMessage(tx.QueryRowContext(ctx,"UPDATE messages SET body=$2,effect=CASE WHEN effect='emoji_burst' AND NOT $3 THEN 'none' ELSE effect END,edited_at=now(),revision=revision+1 WHERE id=$1 RETURNING "+messageColumns,id,b.Content,validBurstEmoji(b.Content)));if err!=nil{return err}
+    m,err=scanMessage(tx.QueryRowContext(ctx,"UPDATE messages SET body=$2,effect=CASE WHEN (effect='emoji_burst' AND NOT $3) OR (effect='emoji_pop' AND NOT $4) THEN 'none' ELSE effect END,edited_at=now(),revision=revision+1 WHERE id=$1 RETURNING "+messageColumns,id,b.Content,validBurstEmoji(b.Content),validPopEmoji(b.Content)));if err!=nil{return err}
    }
   }
  }

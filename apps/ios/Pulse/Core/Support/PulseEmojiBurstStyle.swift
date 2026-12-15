@@ -3,6 +3,7 @@ import UIKit
 
 enum PulseEmojiBurstStyle {
     static let wire = "emoji_burst"
+    static let popEmoji = ["❤️", "😂", "🥹", "😍", "🔥", "🥳", "👏", "😮", "💫", "🌸", "🫶", "🌊"]
     static func accepts(_ body: String) -> Bool { PulseReactionObject(rawValue: body) != nil }
 }
 

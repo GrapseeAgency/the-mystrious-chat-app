@@ -4,9 +4,10 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.unit.dp
+import app.pulse.ui.media.paintChatPaper
 
 /** The room and its preview both paint the owner's current paper and tint. */
-internal data class MirrorRoomWash(val top: Color, val bottom: Color)
+internal data class MirrorRoomWash(val top: Color, val bottom: Color, val paper: String?)
 
 internal fun mirrorRoomWash(wallpaper: String?, tint: String?, neutral: Color): MirrorRoomWash {
     val glowTop = when {
@@ -28,7 +29,7 @@ internal fun mirrorRoomWash(wallpaper: String?, tint: String?, neutral: Color): 
         "mono" -> Color.Transparent
         else -> Color.Transparent
     }
-    return MirrorRoomWash(glowTop, glowBottom)
+    return MirrorRoomWash(glowTop, glowBottom, wallpaper)
 }
 
 internal fun DrawScope.drawMirrorRoomWash(paint: MirrorRoomWash, showGrid: Boolean = true) {
@@ -52,6 +53,10 @@ internal fun DrawScope.drawMirrorRoomWash(paint: MirrorRoomWash, showGrid: Boole
         ry = 0.40f * h,
         fadeStop = 0.62f,
     )
+    if (paint.paper == "aurora" || paint.paper == "forest" || paint.paper == "dusk") {
+        paintChatPaper(paint.paper)
+        return
+    }
     if (!showGrid) return
     // dot grid: radial-gradient(circle, rgba(255,255,255,0.055) 1px, transparent 1px) @ 16px
     val step = 16.dp.toPx()
