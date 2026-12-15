@@ -1,0 +1,1159 @@
+{
+  "file": "Maple-Between-the-Lobes.mp4",
+  "sha256": "45b01c40fd9561dcd3c1d40eb842e3ad01d208ae3f858b4996c79f4a3af91689",
+  "fps": 6,
+  "seconds": 3.8333333333333335,
+  "unique": 23,
+  "source": [
+    {
+      "scene": "Maple | Between the Lobes",
+      "frame": 1,
+      "camera": "F",
+      "title": "The first shoot",
+      "world": [
+        [
+          0.9783263206481934,
+          -0.02285192348062992,
+          0.20580428838729858,
+          0.40854158997535706
+        ],
+        [
+          0.20706909894943237,
+          0.10796692222356796,
+          -0.9723506569862366,
+          -1.9881622791290283
+        ],
+        [
+          1.5222223481714536e-10,
+          0.9938919544219971,
+          0.11035880446434021,
+          0.4667247533798218
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "focus": 2.0687777996063232,
+      "aperture": 3.800022602081299,
+      "type": "PERSP",
+      "lens": 86.0,
+      "fit": "AUTO",
+      "scale": 6.0,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "w": 882,
+      "h": 662,
+      "samples": 5,
+      "exposure": -0.18000000715255737,
+      "white_balance_temperature": 6500.0,
+      "index": 0,
+      "png": "Proof/still/still-00-F1.png",
+      "sha256": "f990cadb964a37f33b00a502212aeb10813914c576ea981cdf55d6f2f58e3654",
+      "source": "full native still reduced intact for film",
+      "decoded_md5": "f8583daab9cdfc3316d2fb8486ca78fd"
+    },
+    {
+      "scene": "Maple | Between the Lobes",
+      "frame": 1,
+      "camera": "BE",
+      "title": "An actual seedling petiole",
+      "world": [
+        [
+          0.9812443852424622,
+          -0.07457298040390015,
+          0.17775912582874298,
+          0.05437979847192764
+        ],
+        [
+          0.19276782870292664,
+          0.37959805130958557,
+          -0.9048459529876709,
+          -0.12788870930671692
+        ],
+        [
+          -5.7736704306421416e-09,
+          0.9221412539482117,
+          0.38685372471809387,
+          0.428724467754364
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "focus": 0.09417212754487991,
+      "aperture": 159.0,
+      "type": "PERSP",
+      "lens": 83.0,
+      "fit": "HORIZONTAL",
+      "scale": 6.0,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "w": 882,
+      "h": 662,
+      "samples": 5,
+      "exposure": -0.18000000715255737,
+      "white_balance_temperature": 6500.0,
+      "index": 1,
+      "png": "Proof/still/still-01-BE1.png",
+      "sha256": "fbb7925fe158b067f7e82880b941ebcb8cfe25b298496b3c9467aa9697072db0",
+      "source": "full native still reduced intact for film",
+      "decoded_md5": "2a219f1e75a2ee36a61aa655faa201a2"
+    },
+    {
+      "scene": "Maple | Between the Lobes",
+      "frame": 760,
+      "camera": "F",
+      "title": "An open young crown",
+      "world": [
+        [
+          0.9783263206481934,
+          -0.03062465600669384,
+          0.20479196310043335,
+          2.016777276992798
+        ],
+        [
+          0.20706911385059357,
+          0.14469017088413239,
+          -0.9675678014755249,
+          -9.172597885131836
+        ],
+        [
+          1.3106691731934461e-08,
+          0.9890031218528748,
+          0.14789561927318573,
+          2.5193588733673096
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "focus": 9.660768508911133,
+      "aperture": 8.217670440673828,
+      "type": "PERSP",
+      "lens": 86.0,
+      "fit": "AUTO",
+      "scale": 6.0,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "w": 882,
+      "h": 662,
+      "samples": 5,
+      "exposure": -0.18000000715255737,
+      "white_balance_temperature": 6500.0,
+      "index": 2,
+      "png": "Proof/still/still-02-F760.png",
+      "sha256": "b0fc1453fa1827d4797135940c8e53fa6b7563eca5cdcb8a909d47869e99e029",
+      "source": "full native still reduced intact for film",
+      "decoded_md5": "82c29a9d95e57d898d418849050070fc"
+    },
+    {
+      "scene": "Maple | Between the Lobes",
+      "frame": 1801,
+      "camera": "F",
+      "title": "Older wood, same permanent forks",
+      "world": [
+        [
+          0.9783263206481934,
+          -0.03879954293370247,
+          0.2034016102552414,
+          3.024899482727051
+        ],
+        [
+          0.20706911385059357,
+          0.18331371247768402,
+          -0.9609987139701843,
+          -14.58568286895752
+        ],
+        [
+          5.294614524586905e-09,
+          0.9822884798049927,
+          0.18737481534481049,
+          4.610390663146973
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "focus": 15.49515438079834,
+      "aperture": 12.946207046508789,
+      "type": "PERSP",
+      "lens": 86.0,
+      "fit": "AUTO",
+      "scale": 6.0,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "w": 882,
+      "h": 662,
+      "samples": 5,
+      "exposure": -0.18000000715255737,
+      "white_balance_temperature": 6500.0,
+      "index": 3,
+      "png": "Proof/still/still-03-F1801.png",
+      "sha256": "aea5af1df5161fe4c88bd5bc584d85e587f50d65ac1a36d31133411e410166fa",
+      "source": "full native still reduced intact for film",
+      "decoded_md5": "c4f38cdad52071568ff81fe660135217"
+    },
+    {
+      "scene": "Maple | Between the Lobes",
+      "frame": 2946,
+      "camera": "F",
+      "title": "The inherited crown",
+      "world": [
+        [
+          0.9783263206481934,
+          -0.040427304804325104,
+          0.2030842900276184,
+          3.762381076812744
+        ],
+        [
+          0.2070690542459488,
+          0.19100421667099,
+          -0.9594997763633728,
+          -17.959402084350586
+        ],
+        [
+          3.450899654922068e-08,
+          0.9807563424110413,
+          0.1952356994152069,
+          5.833348274230957
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "focus": 19.135000228881836,
+      "aperture": 13.899999618530273,
+      "type": "PERSP",
+      "lens": 86.0,
+      "fit": "AUTO",
+      "scale": 6.0,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "w": 480,
+      "h": 360,
+      "samples": 3,
+      "exposure": -0.18000000715255737,
+      "white_balance_temperature": 6500.0,
+      "index": 4,
+      "png": "Proof/motion/motion-00-F2946.png",
+      "sha256": "7293f7ac75ac660b3c665e48f34a79ab8daaae7394b12ee58a3ecafe54396e03",
+      "source": "direct native motion",
+      "decoded_md5": "7301649c9e0e7377a63c7eb47ff75039"
+    },
+    {
+      "scene": "Maple | Between the Lobes",
+      "frame": 2956,
+      "camera": "F",
+      "title": "The inherited crown",
+      "world": [
+        [
+          0.9783263206481934,
+          -0.040427304804325104,
+          0.2030842900276184,
+          3.762381076812744
+        ],
+        [
+          0.2070690542459488,
+          0.19100421667099,
+          -0.9594997763633728,
+          -17.959402084350586
+        ],
+        [
+          3.450899654922068e-08,
+          0.9807563424110413,
+          0.1952356994152069,
+          5.833348274230957
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "focus": 19.135000228881836,
+      "aperture": 13.899999618530273,
+      "type": "PERSP",
+      "lens": 86.0,
+      "fit": "AUTO",
+      "scale": 6.0,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "w": 480,
+      "h": 360,
+      "samples": 3,
+      "exposure": -0.18000000715255737,
+      "white_balance_temperature": 6500.0,
+      "index": 5,
+      "png": "Proof/motion/motion-01-F2956.png",
+      "sha256": "1eff98718a5ec7876458d937f5f683173335e859dfd96713ced6d3feb2082a0d",
+      "source": "direct native motion",
+      "decoded_md5": "0346b7838324b5eb49b686ecc33930ac"
+    },
+    {
+      "scene": "Maple | Between the Lobes",
+      "frame": 2971,
+      "camera": "F",
+      "title": "The inherited crown",
+      "world": [
+        [
+          0.9783263206481934,
+          -0.040427304804325104,
+          0.2030842900276184,
+          3.762381076812744
+        ],
+        [
+          0.2070690542459488,
+          0.19100421667099,
+          -0.9594997763633728,
+          -17.959402084350586
+        ],
+        [
+          3.450899654922068e-08,
+          0.9807563424110413,
+          0.1952356994152069,
+          5.833348274230957
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "focus": 19.135000228881836,
+      "aperture": 13.899999618530273,
+      "type": "PERSP",
+      "lens": 86.0,
+      "fit": "AUTO",
+      "scale": 6.0,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "w": 480,
+      "h": 360,
+      "samples": 3,
+      "exposure": -0.18000000715255737,
+      "white_balance_temperature": 6500.0,
+      "index": 6,
+      "png": "Proof/motion/motion-02-F2971.png",
+      "sha256": "bf1eb77bbeded8bbe64a0e11d655db7c4ac7fb4cfdd9976548ec68775105d381",
+      "source": "direct native motion",
+      "decoded_md5": "3947547abe1b871db2d8f7d59f371676"
+    },
+    {
+      "scene": "Maple | Between the Lobes",
+      "frame": 2986,
+      "camera": "F",
+      "title": "The inherited crown",
+      "world": [
+        [
+          0.9783263206481934,
+          -0.040427304804325104,
+          0.2030842900276184,
+          3.762381076812744
+        ],
+        [
+          0.2070690542459488,
+          0.19100421667099,
+          -0.9594997763633728,
+          -17.959402084350586
+        ],
+        [
+          3.450899654922068e-08,
+          0.9807563424110413,
+          0.1952356994152069,
+          5.833348274230957
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "focus": 19.135000228881836,
+      "aperture": 13.899999618530273,
+      "type": "PERSP",
+      "lens": 86.0,
+      "fit": "AUTO",
+      "scale": 6.0,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "w": 480,
+      "h": 360,
+      "samples": 3,
+      "exposure": -0.18000000715255737,
+      "white_balance_temperature": 6500.0,
+      "index": 7,
+      "png": "Proof/motion/motion-03-F2986.png",
+      "sha256": "7181813b83e870e758dbb36771d3790846ae1de7e044a901bdf6c7cdac7e4155",
+      "source": "direct native motion",
+      "decoded_md5": "0fb72ec681908a94cac229719f8722f6"
+    },
+    {
+      "scene": "Maple | Between the Lobes",
+      "frame": 3004,
+      "camera": "F",
+      "title": "The inherited crown",
+      "world": [
+        [
+          0.9783263206481934,
+          -0.040427304804325104,
+          0.2030842900276184,
+          3.762381076812744
+        ],
+        [
+          0.2070690542459488,
+          0.19100421667099,
+          -0.9594997763633728,
+          -17.959402084350586
+        ],
+        [
+          3.450899654922068e-08,
+          0.9807563424110413,
+          0.1952356994152069,
+          5.833348274230957
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "focus": 19.135000228881836,
+      "aperture": 13.899999618530273,
+      "type": "PERSP",
+      "lens": 86.0,
+      "fit": "AUTO",
+      "scale": 6.0,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "w": 480,
+      "h": 360,
+      "samples": 3,
+      "exposure": -0.18000000715255737,
+      "white_balance_temperature": 6500.0,
+      "index": 8,
+      "png": "Proof/motion/motion-04-F3004.png",
+      "sha256": "195da10d495f04c78eb422a8075087806ae566994c3fcd67194dfb5703f5c107",
+      "source": "direct native motion",
+      "decoded_md5": "d24c9b14e71f938110ed26447fddc860"
+    },
+    {
+      "scene": "Maple | Between the Lobes",
+      "frame": 3013,
+      "camera": "BA",
+      "title": "The same bud",
+      "world": [
+        [
+          0.16257961094379425,
+          0.6489375233650208,
+          -0.7432684898376465,
+          -1.282780647277832
+        ],
+        [
+          -0.9866954684257507,
+          0.10692641884088516,
+          -0.12246990203857422,
+          2.613365888595581
+        ],
+        [
+          -2.178075249048561e-07,
+          0.7532907724380493,
+          0.6576876640319824,
+          4.077500820159912
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "focus": 0.020980555564165115,
+      "aperture": 200.0,
+      "type": "PERSP",
+      "lens": 83.0,
+      "fit": "HORIZONTAL",
+      "scale": 6.0,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "w": 480,
+      "h": 360,
+      "samples": 3,
+      "exposure": -0.18000000715255737,
+      "white_balance_temperature": 6500.0,
+      "index": 9,
+      "png": "Proof/motion/motion-05-BA3013.png",
+      "sha256": "24e85ea9920fe1f20607ad6a3b5ce81b002eb9c5448a504c015950442ca7f7d2",
+      "source": "direct native motion",
+      "decoded_md5": "2bb65afeb82efe6900b2c6f6f00afc45"
+    },
+    {
+      "scene": "Maple | Between the Lobes",
+      "frame": 3016,
+      "camera": "BA",
+      "title": "The same bud",
+      "world": [
+        [
+          0.16257961094379425,
+          0.6489375233650208,
+          -0.7432684898376465,
+          -1.2828357219696045
+        ],
+        [
+          -0.9866954684257507,
+          0.10692641884088516,
+          -0.12246990203857422,
+          2.6135928630828857
+        ],
+        [
+          -2.178075249048561e-07,
+          0.7532907724380493,
+          0.6576876640319824,
+          4.07681131362915
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "focus": 0.020980555564165115,
+      "aperture": 200.0,
+      "type": "PERSP",
+      "lens": 83.0,
+      "fit": "HORIZONTAL",
+      "scale": 6.0,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "w": 480,
+      "h": 360,
+      "samples": 3,
+      "exposure": -0.18000000715255737,
+      "white_balance_temperature": 6500.0,
+      "index": 10,
+      "png": "Proof/motion/motion-06-BA3016.png",
+      "sha256": "19bdfc7e76def9f5c5b0d988fc602a1644af5b542bef46ab2c490fa9069ab8a5",
+      "source": "direct native motion",
+      "decoded_md5": "c59933bece0b48ad076092c0a4b707fd"
+    },
+    {
+      "scene": "Maple | Between the Lobes",
+      "frame": 3019,
+      "camera": "BA",
+      "title": "The same bud",
+      "world": [
+        [
+          0.16257961094379425,
+          0.6489375233650208,
+          -0.7432684898376465,
+          -1.2831486463546753
+        ],
+        [
+          -0.9866954684257507,
+          0.10692641884088516,
+          -0.12246990203857422,
+          2.614269971847534
+        ],
+        [
+          -2.178075249048561e-07,
+          0.7532907724380493,
+          0.6576876640319824,
+          4.075375080108643
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "focus": 0.020980555564165115,
+      "aperture": 200.0,
+      "type": "PERSP",
+      "lens": 83.0,
+      "fit": "HORIZONTAL",
+      "scale": 6.0,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "w": 480,
+      "h": 360,
+      "samples": 3,
+      "exposure": -0.18000000715255737,
+      "white_balance_temperature": 6500.0,
+      "index": 11,
+      "png": "Proof/motion/motion-07-BA3019.png",
+      "sha256": "a87c39d0d22b9365462cbc6d10f9f3a664e902515b833455d704e9adf2ae3357",
+      "source": "direct native motion",
+      "decoded_md5": "7a5e6b9f3f542c7261850fc8d092cecb"
+    },
+    {
+      "scene": "Maple | Between the Lobes",
+      "frame": 3022,
+      "camera": "BA",
+      "title": "The same bud",
+      "world": [
+        [
+          0.16257961094379425,
+          0.6489375233650208,
+          -0.7432684898376465,
+          -1.2837458848953247
+        ],
+        [
+          -0.9866954684257507,
+          0.10692641884088516,
+          -0.12246990203857422,
+          2.615565061569214
+        ],
+        [
+          -2.178075249048561e-07,
+          0.7532907724380493,
+          0.6576876640319824,
+          4.072601318359375
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "focus": 0.020980555564165115,
+      "aperture": 200.0,
+      "type": "PERSP",
+      "lens": 83.0,
+      "fit": "HORIZONTAL",
+      "scale": 6.0,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "w": 480,
+      "h": 360,
+      "samples": 3,
+      "exposure": -0.18000000715255737,
+      "white_balance_temperature": 6500.0,
+      "index": 12,
+      "png": "Proof/motion/motion-08-BA3022.png",
+      "sha256": "5dc83efc9daf5771212de5d88b647fd0b0643c886dbd934d2b8683c49cdd936a",
+      "source": "direct native motion",
+      "decoded_md5": "ce64fbcdcc055ae27cebdeb1efa81c00"
+    },
+    {
+      "scene": "Maple | Between the Lobes",
+      "frame": 3023.5,
+      "camera": "BB",
+      "title": "The fork and new leaves",
+      "world": [
+        [
+          -0.02351956255733967,
+          0.6301262974739075,
+          -0.7761362791061401,
+          -1.3837056159973145
+        ],
+        [
+          -0.9997233152389526,
+          -0.014824413694441319,
+          0.018259461969137192,
+          2.638000965118408
+        ],
+        [
+          -5.954452575451796e-08,
+          0.7763510346412659,
+          0.630300760269165,
+          4.148645401000977
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "focus": 0.14248333871364594,
+      "aperture": 139.0,
+      "type": "PERSP",
+      "lens": 83.0,
+      "fit": "HORIZONTAL",
+      "scale": 6.0,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "w": 480,
+      "h": 360,
+      "samples": 3,
+      "exposure": -0.18000000715255737,
+      "white_balance_temperature": 6500.0,
+      "index": 13,
+      "png": "Proof/motion/motion-09-BB3023p5.png",
+      "sha256": "b04fb285cdc43f743221254dd220fadbdf19037c6573ca438dc6e7ba6f106647",
+      "source": "direct native motion",
+      "decoded_md5": "ea924f5fb0d5b837dffad241e6fecdef"
+    },
+    {
+      "scene": "Maple | Between the Lobes",
+      "frame": 3026,
+      "camera": "BB",
+      "title": "The fork and new leaves",
+      "world": [
+        [
+          -0.02351956255733967,
+          0.6301262974739075,
+          -0.7761362791061401,
+          -1.3844778537750244
+        ],
+        [
+          -0.9997233152389526,
+          -0.014824413694441319,
+          0.018259461969137192,
+          2.6399173736572266
+        ],
+        [
+          -5.954452575451796e-08,
+          0.7763510346412659,
+          0.630300760269165,
+          4.14406681060791
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "focus": 0.14248333871364594,
+      "aperture": 139.0,
+      "type": "PERSP",
+      "lens": 83.0,
+      "fit": "HORIZONTAL",
+      "scale": 6.0,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "w": 480,
+      "h": 360,
+      "samples": 3,
+      "exposure": -0.18000000715255737,
+      "white_balance_temperature": 6500.0,
+      "index": 14,
+      "png": "Proof/motion/motion-10-BB3026.png",
+      "sha256": "3d69ff8337a84b48fe9bee9ab3a39231adfcbb5659a1c4c44842a4647afb6f73",
+      "source": "direct native motion",
+      "decoded_md5": "ddd7b9059bb2794ef9f984c80962f252"
+    },
+    {
+      "scene": "Maple | Between the Lobes",
+      "frame": 3026,
+      "camera": "AG",
+      "title": "The returning flower",
+      "world": [
+        [
+          -0.676128625869751,
+          0.7367225885391235,
+          0.009485812857747078,
+          -2.621323585510254
+        ],
+        [
+          0.7367836833000183,
+          0.6760724782943726,
+          0.008707273751497269,
+          -0.1846364289522171
+        ],
+        [
+          1.747751525726926e-06,
+          0.012876228429377079,
+          -0.9999171495437622,
+          1.41426420211792
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "focus": 0.03360333293676376,
+      "aperture": 181.0,
+      "type": "PERSP",
+      "lens": 102.0,
+      "fit": "AUTO",
+      "scale": 6.0,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "w": 882,
+      "h": 662,
+      "samples": 5,
+      "exposure": -0.18000000715255737,
+      "white_balance_temperature": 6500.0,
+      "index": 15,
+      "png": "Proof/still/still-07-AG3026.png",
+      "sha256": "3aa4b31787fb66c7f5d4213a1118440c8b881c5628a37d2f1b37c9aa749130c6",
+      "source": "full native still reduced intact for film",
+      "decoded_md5": "7ebfcf67e6f57082044f3870ff4520bb"
+    },
+    {
+      "scene": "Maple | Between the Lobes",
+      "frame": 3028.5,
+      "camera": "BB",
+      "title": "The fork and new leaves",
+      "world": [
+        [
+          -0.02351956255733967,
+          0.6301262974739075,
+          -0.7761362791061401,
+          -1.3853894472122192
+        ],
+        [
+          -0.9997233152389526,
+          -0.014824413694441319,
+          0.018259461969137192,
+          2.6423957347869873
+        ],
+        [
+          -5.954452575451796e-08,
+          0.7763510346412659,
+          0.630300760269165,
+          4.137808322906494
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "focus": 0.14248333871364594,
+      "aperture": 139.0,
+      "type": "PERSP",
+      "lens": 83.0,
+      "fit": "HORIZONTAL",
+      "scale": 6.0,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "w": 480,
+      "h": 360,
+      "samples": 3,
+      "exposure": -0.18000000715255737,
+      "white_balance_temperature": 6500.0,
+      "index": 16,
+      "png": "Proof/motion/motion-11-BB3028p5.png",
+      "sha256": "0c2866b6529768fe739968b99bb1a5504dcce7b72140d27d9f314bc568021092",
+      "source": "direct native motion",
+      "decoded_md5": "61a4bac916be7ca5be26943484c2b5f1"
+    },
+    {
+      "scene": "Maple | Between the Lobes",
+      "frame": 3029,
+      "camera": "BB",
+      "title": "The most recent young leaves",
+      "world": [
+        [
+          -0.02351956255733967,
+          0.6301262974739075,
+          -0.7761362791061401,
+          -1.385589599609375
+        ],
+        [
+          -0.9997233152389526,
+          -0.014824413694441319,
+          0.018259461969137192,
+          2.6429638862609863
+        ],
+        [
+          -5.954452575451796e-08,
+          0.7763510346412659,
+          0.630300760269165,
+          4.136338233947754
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "focus": 0.14248333871364594,
+      "aperture": 139.0,
+      "type": "PERSP",
+      "lens": 83.0,
+      "fit": "HORIZONTAL",
+      "scale": 6.0,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "w": 882,
+      "h": 662,
+      "samples": 5,
+      "exposure": -0.18000000715255737,
+      "white_balance_temperature": 6500.0,
+      "index": 17,
+      "png": "Proof/still/still-08-BB3029.png",
+      "sha256": "f40f86db1a787b98e779b75f21b1069d55d0c1fd10b08f6a42ac7e6772e63735",
+      "source": "full native still reduced intact for film",
+      "decoded_md5": "b6819b317de066acb486d8705f0414af"
+    },
+    {
+      "scene": "Maple | Between the Lobes",
+      "frame": 3039,
+      "camera": "BF",
+      "title": "The mature branch with its new pair",
+      "world": [
+        [
+          0.0026462904643267393,
+          0.8032864332199097,
+          -0.5955872535705566,
+          -1.3672224283218384
+        ],
+        [
+          -0.9999966025352478,
+          0.002125662053003907,
+          -0.0015762438997626305,
+          2.657886028289795
+        ],
+        [
+          -8.33391808896522e-08,
+          0.5955893397331238,
+          0.8032891154289246,
+          4.138610363006592
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "focus": 0.15564894676208496,
+      "aperture": 142.0,
+      "type": "PERSP",
+      "lens": 83.0,
+      "fit": "HORIZONTAL",
+      "scale": 6.0,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "w": 882,
+      "h": 662,
+      "samples": 5,
+      "exposure": -0.18000000715255737,
+      "white_balance_temperature": 6500.0,
+      "index": 18,
+      "png": "Proof/still/still-09-BF3039.png",
+      "sha256": "72b074ca78b3e108e34f1efdc3aad5121e832a240dc07fc3f01ef37affd18d22",
+      "source": "full native still reduced intact for film",
+      "decoded_md5": "647cdb332b60ad2818eb49185d250f91"
+    },
+    {
+      "scene": "Maple | Between the Lobes",
+      "frame": 3044,
+      "camera": "BC",
+      "title": "The wider leaves",
+      "world": [
+        [
+          0.23200219869613647,
+          0.48100289702415466,
+          -0.8454650640487671,
+          -1.5914593935012817
+        ],
+        [
+          -0.9727151989936829,
+          0.1147238090634346,
+          -0.20165181159973145,
+          2.605456829071045
+        ],
+        [
+          -1.7105789140714478e-07,
+          0.8691803812980652,
+          0.49449506402015686,
+          4.163726329803467
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "focus": 0.36197221279144287,
+      "aperture": 89.0,
+      "type": "PERSP",
+      "lens": 83.0,
+      "fit": "HORIZONTAL",
+      "scale": 6.0,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "w": 882,
+      "h": 662,
+      "samples": 5,
+      "exposure": -0.18000000715255737,
+      "white_balance_temperature": 6500.0,
+      "index": 19,
+      "png": "Proof/still/still-10-BC3044.png",
+      "sha256": "75b47d6190482ab9cd775229e20bc414a9c65953cc241f7afbbdaac047b6655a",
+      "source": "full native still reduced intact for film",
+      "decoded_md5": "b7373d3f2b6ced009dd6bdf586851389"
+    },
+    {
+      "scene": "Maple | Between the Lobes",
+      "frame": 3064,
+      "camera": "O",
+      "title": "Paired wings",
+      "world": [
+        [
+          -0.5,
+          -0.7848857641220093,
+          -0.36599814891815186,
+          -2.744598627090454
+        ],
+        [
+          -0.8660255670547485,
+          0.4531536102294922,
+          0.2113093137741089,
+          -0.134818434715271
+        ],
+        [
+          -2.6298809530089784e-07,
+          0.4226183593273163,
+          -0.9063079953193665,
+          1.177491307258606
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "focus": 0.21699999272823334,
+      "aperture": 53.0,
+      "type": "PERSP",
+      "lens": 92.0,
+      "fit": "AUTO",
+      "scale": 6.0,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "w": 882,
+      "h": 662,
+      "samples": 5,
+      "exposure": -0.18000000715255737,
+      "white_balance_temperature": 6500.0,
+      "index": 20,
+      "png": "Proof/still/still-11-O3064.png",
+      "sha256": "99553415559fcdd8e66beb5f77f0455be3eaec717f42b6b70ae8cca252df8b6f",
+      "source": "full native still reduced intact for film",
+      "decoded_md5": "9d9d21820e3e93afb03ea58b1a90ae06"
+    },
+    {
+      "scene": "Maple | Between the Lobes",
+      "frame": 3098,
+      "camera": "F",
+      "title": "The full green crown",
+      "world": [
+        [
+          0.9783263206481934,
+          -0.040427304804325104,
+          0.2030842900276184,
+          3.762381076812744
+        ],
+        [
+          0.2070690542459488,
+          0.19100421667099,
+          -0.9594997763633728,
+          -17.959402084350586
+        ],
+        [
+          3.450899654922068e-08,
+          0.9807563424110413,
+          0.1952356994152069,
+          5.833348274230957
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "focus": 19.135000228881836,
+      "aperture": 13.899999618530273,
+      "type": "PERSP",
+      "lens": 86.0,
+      "fit": "AUTO",
+      "scale": 6.0,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "w": 882,
+      "h": 662,
+      "samples": 5,
+      "exposure": -0.18000000715255737,
+      "white_balance_temperature": 6500.0,
+      "index": 21,
+      "png": "Proof/still/still-12-F3098.png",
+      "sha256": "486c5623c9b691f5e943cc07c6c12ab4df3a058c73a1c1ac2c4e14e96dd1674e",
+      "source": "full native still reduced intact for film",
+      "decoded_md5": "0c505d9c8a0c293babf3511c22768df1"
+    },
+    {
+      "scene": "Maple | Between the Lobes",
+      "frame": 3120,
+      "camera": "F",
+      "title": "The next autumn",
+      "world": [
+        [
+          0.9783263206481934,
+          -0.040427304804325104,
+          0.2030842900276184,
+          3.762381076812744
+        ],
+        [
+          0.2070690542459488,
+          0.19100421667099,
+          -0.9594997763633728,
+          -17.959402084350586
+        ],
+        [
+          3.450899654922068e-08,
+          0.9807563424110413,
+          0.1952356994152069,
+          5.833348274230957
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "focus": 19.135000228881836,
+      "aperture": 13.899999618530273,
+      "type": "PERSP",
+      "lens": 86.0,
+      "fit": "AUTO",
+      "scale": 6.0,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "w": 882,
+      "h": 662,
+      "samples": 5,
+      "exposure": -0.18000000715255737,
+      "white_balance_temperature": 6500.0,
+      "index": 22,
+      "png": "Proof/still/still-13-F3120.png",
+      "sha256": "9d8b894ecd2f22a6f8f105b1338e63a9192126baf5844bac4e7f5659452a8e23",
+      "source": "full native still reduced intact for film",
+      "decoded_md5": "943cd1e114b48239eacadf3d5f89a980"
+    }
+  ]
+}

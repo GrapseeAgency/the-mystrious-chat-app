@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1300" height="1128">
+<rect width="1300" height="1128" fill="#f5f2e9"/>
+<defs><linearGradient id="portrait-cap" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#0a1510" stop-opacity="1"/><stop offset="66%" stop-color="#0a1510" stop-opacity="1"/><stop offset="100%" stop-color="#0a1510" stop-opacity="0"/></linearGradient></defs>
+<text x="45" y="47" fill="#8f5239" font-size="17" font-family="DejaVu Sans" font-weight="bold" text-anchor="start">ANUXEVE  /  JAPANESE MAPLE</text>
+<text x="45" y="119" fill="#263629" font-size="51" font-family="DejaVu Serif" font-weight="normal" text-anchor="start">The whole tree in portrait</text>
+<text x="1255" y="116" fill="#263629" font-size="21" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">390 × 844 each</text>
+<rect x="44" y="153" width="392" height="846" fill="#bcbfae"/>
+<image x="45" y="154" width="390" height="844" xlink:href="Proof/tall/tall-00-BD760.png"/>
+<rect x="45" y="154" width="390" height="237" fill="url(#portrait-cap)"/>
+<text x="68" y="202" fill="#adbda6" font-size="14" font-family="DejaVu Sans" font-weight="bold" text-anchor="start">WHOLE JAPANESE MAPLE</text>
+<text x="68" y="247" fill="#eff0e5" font-size="29" font-family="DejaVu Serif" font-weight="normal" text-anchor="start">Earlier growth</text>
+<text x="45" y="1029" fill="#263629" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="start">Earlier growth</text>
+<text x="435" y="1029" fill="#91583f" font-size="16" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">BD / 0760</text>
+<rect x="454" y="153" width="392" height="846" fill="#bcbfae"/>
+<image x="455" y="154" width="390" height="844" xlink:href="Proof/tall/tall-01-BD3004.png"/>
+<rect x="455" y="154" width="390" height="237" fill="url(#portrait-cap)"/>
+<text x="478" y="202" fill="#adbda6" font-size="14" font-family="DejaVu Sans" font-weight="bold" text-anchor="start">WHOLE JAPANESE MAPLE</text>
+<text x="478" y="247" fill="#eff0e5" font-size="29" font-family="DejaVu Serif" font-weight="normal" text-anchor="start">Mature winter</text>
+<text x="455" y="1029" fill="#263629" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="start">Mature winter</text>
+<text x="845" y="1029" fill="#91583f" font-size="16" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">BD / 3004</text>
+<rect x="864" y="153" width="392" height="846" fill="#bcbfae"/>
+<image x="865" y="154" width="390" height="844" xlink:href="Proof/tall/tall-02-BD3098.png"/>
+<rect x="865" y="154" width="390" height="237" fill="url(#portrait-cap)"/>
+<text x="888" y="202" fill="#adbda6" font-size="14" font-family="DejaVu Sans" font-weight="bold" text-anchor="start">WHOLE JAPANESE MAPLE</text>
+<text x="888" y="247" fill="#eff0e5" font-size="29" font-family="DejaVu Serif" font-weight="normal" text-anchor="start">Mature summer</text>
+<text x="865" y="1029" fill="#263629" font-size="20" font-family="DejaVu Sans" font-weight="bold" text-anchor="start">Mature summer</text>
+<text x="1255" y="1029" fill="#91583f" font-size="16" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">BD / 3098</text>
+<text x="45" y="1102" fill="#263629" font-size="17" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">The top label covers the stage’s upper margin, not the tree. The uncropped native plates and the unchanged B profile are also included.</text>
+</svg>

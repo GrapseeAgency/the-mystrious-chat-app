@@ -1,0 +1,27 @@
+{
+  "template": "38889d4a658498a5b3b641e8b82bf34180ca48e6bff817dc4cc267d46f0b9501",
+  "unchanged_layout": "2c4abb77622ebf9509773c6bc5c0f83c76c84319ee355d39ebf49b6cf2e6cc97",
+  "grass": "4b77d5e7830d409f9a96e0c1fbcd719875c18200cbb3c41341c96f094f6832f2",
+  "stages": [
+    {
+      "frame": 1,
+      "raw": "4a33b0bfbae8b81af63d97b5b31fe0862b699fadfef8231412a38fc85fad4023",
+      "registered": "676601030a7a406e4d13bfba2a4ea607743e2996f469f09b1165980fa3e6722d"
+    },
+    {
+      "frame": 760,
+      "raw": "02f0000486fb9a5d6c679c9b3f26d5380262cdd5f9e4165493365450670bfc63",
+      "registered": "b2736e9c7ac87a04800848be1dc42b707aab8520653a08d59e5996a8ffa5775f"
+    },
+    {
+      "frame": 3004,
+      "raw": "261b08b3677b1191733de7c89b71093221f1a5c83a8bad16b219063334e0c978",
+      "registered": "e0d88bb881a983c5838fa314ac90a18836aa7af220a6d3822b72ea5d9fc90835"
+    },
+    {
+      "frame": 3098,
+      "raw": "e19cd1df466f561f4bc8112467b8830dd2e63c0982f3c1be96a3f493e64a2d0d",
+      "registered": "4c3160205e141e2dc7da7bc91e6a894eb161cf9a6dd5db8655ecc36aaa390f2a"
+    }
+  ]
+}
