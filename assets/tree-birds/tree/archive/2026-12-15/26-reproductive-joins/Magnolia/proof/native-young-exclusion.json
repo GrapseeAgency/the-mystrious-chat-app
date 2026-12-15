@@ -1,0 +1,16 @@
+{
+  "master_SHA256": "96042095f7d9685d19d7ef55b5e44ddec526a638c0296aee92f39d95c13266a2",
+  "frames": [
+    {
+      "pose": "01",
+      "frame": 978,
+      "visible_altered_organ_instances": 0
+    },
+    {
+      "pose": "04",
+      "frame": 989,
+      "visible_altered_organ_instances": 0
+    }
+  ],
+  "scope": "The two credited original juvenile references have no revised reproductive source instance at these native frames in the reopened candidate."
+}

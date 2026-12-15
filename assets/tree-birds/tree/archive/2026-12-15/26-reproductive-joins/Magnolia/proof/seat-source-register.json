@@ -1,0 +1,947 @@
+{
+  "input": "6551ffd62ea81d69d672016b1f989e5f124e9d9e10d03d967360b48f4f0fdfb5",
+  "protos": [
+    {
+      "object": "Bud 00 • casing and spur",
+      "mesh": "trunk-0-0-0:n4-flower • casing",
+      "num": 3021,
+      "users": 1,
+      "materials": [
+        "Bud • soft silver casing",
+        "Bark • cinnamon shoot",
+        "Perule • backlit fibres",
+        "Perule • silver hairs"
+      ],
+      "modifiers": [],
+      "shape_keys": true,
+      "parts": [
+        {
+          "points": 18,
+          "first": 50,
+          "component": 50,
+          "lo": [
+            -3.6090760231018066,
+            -5.069425106048584,
+            -2.0949745178222656
+          ],
+          "hi": [
+            4.750346660614014,
+            3.7736093997955322,
+            9.95180606842041
+          ],
+          "rmin": 1.1220570802688599,
+          "rmax": 5.183321475982666,
+          "face_material": {
+            "1": 14
+          },
+          "sliced": {}
+        }
+      ]
+    },
+    {
+      "object": "Bud 01 • casing and spur",
+      "mesh": "trunk-0-0-0-0:n2-flower • casing",
+      "num": 3021,
+      "users": 1,
+      "materials": [
+        "Bud • soft silver casing",
+        "Bark • cinnamon shoot",
+        "Perule • backlit fibres",
+        "Perule • silver hairs"
+      ],
+      "modifiers": [],
+      "shape_keys": true,
+      "parts": [
+        {
+          "points": 18,
+          "first": 50,
+          "component": 50,
+          "lo": [
+            -3.815208673477173,
+            -5.123251914978027,
+            -2.1349239349365234
+          ],
+          "hi": [
+            3.666985511779785,
+            3.757199764251709,
+            10.177960395812988
+          ],
+          "rmin": 1.896497368812561,
+          "rmax": 5.142916202545166,
+          "face_material": {
+            "1": 14
+          },
+          "sliced": {}
+        }
+      ]
+    },
+    {
+      "object": "Bud 02 • casing and spur",
+      "mesh": "trunk-0-0-1:n4-flower • casing",
+      "num": 3021,
+      "users": 1,
+      "materials": [
+        "Bud • soft silver casing",
+        "Bark • cinnamon shoot",
+        "Perule • backlit fibres",
+        "Perule • silver hairs"
+      ],
+      "modifiers": [],
+      "shape_keys": true,
+      "parts": [
+        {
+          "points": 18,
+          "first": 50,
+          "component": 50,
+          "lo": [
+            -4.459013938903809,
+            -5.13601541519165,
+            -1.817021369934082
+          ],
+          "hi": [
+            4.16189432144165,
+            3.6418557167053223,
+            10.054726600646973
+          ],
+          "rmin": 0.4990454614162445,
+          "rmax": 5.658212661743164,
+          "face_material": {
+            "1": 14
+          },
+          "sliced": {}
+        }
+      ]
+    },
+    {
+      "object": "Bud 03 • casing and spur",
+      "mesh": "trunk-0-0-1-2:n2-flower • casing",
+      "num": 3021,
+      "users": 1,
+      "materials": [
+        "Bud • soft silver casing",
+        "Bark • cinnamon shoot",
+        "Perule • backlit fibres",
+        "Perule • silver hairs"
+      ],
+      "modifiers": [],
+      "shape_keys": true,
+      "parts": [
+        {
+          "points": 18,
+          "first": 50,
+          "component": 50,
+          "lo": [
+            -3.6090362071990967,
+            -5.041045188903809,
+            -2.0949745178222656
+          ],
+          "hi": [
+            5.0616559982299805,
+            3.7736093997955322,
+            9.905424118041992
+          ],
+          "rmin": 0.3541228771209717,
+          "rmax": 5.649176597595215,
+          "face_material": {
+            "1": 14
+          },
+          "sliced": {}
+        }
+      ]
+    },
+    {
+      "object": "Bud 04 • casing and spur",
+      "mesh": "trunk-0-0-2:n4-flower • casing",
+      "num": 3021,
+      "users": 1,
+      "materials": [
+        "Bud • soft silver casing",
+        "Bark • cinnamon shoot",
+        "Perule • backlit fibres",
+        "Perule • silver hairs"
+      ],
+      "modifiers": [],
+      "shape_keys": true,
+      "parts": [
+        {
+          "points": 18,
+          "first": 50,
+          "component": 50,
+          "lo": [
+            -3.6091156005859375,
+            -5.067046642303467,
+            -2.09531307220459
+          ],
+          "hi": [
+            4.8153510093688965,
+            3.7736093997955322,
+            9.95823860168457
+          ],
+          "rmin": 1.009472131729126,
+          "rmax": 5.193352222442627,
+          "face_material": {
+            "1": 14
+          },
+          "sliced": {}
+        }
+      ]
+    },
+    {
+      "object": "Bud 05 • casing and spur",
+      "mesh": "trunk-0-0-2-0:n2-flower • casing",
+      "num": 3021,
+      "users": 1,
+      "materials": [
+        "Bud • soft silver casing",
+        "Bark • cinnamon shoot",
+        "Perule • backlit fibres",
+        "Perule • silver hairs"
+      ],
+      "modifiers": [],
+      "shape_keys": true,
+      "parts": [
+        {
+          "points": 18,
+          "first": 50,
+          "component": 50,
+          "lo": [
+            -3.6090362071990967,
+            -5.078303813934326,
+            -2.0949745178222656
+          ],
+          "hi": [
+            4.0948286056518555,
+            3.7736093997955322,
+            9.95180606842041
+          ],
+          "rmin": 2.241101026535034,
+          "rmax": 5.187868118286133,
+          "face_material": {
+            "1": 14
+          },
+          "sliced": {}
+        }
+      ]
+    },
+    {
+      "object": "Cup 00 • exposed heart",
+      "mesh": "Cup 00 • exposed heart",
+      "num": 42,
+      "users": 1,
+      "materials": [
+        "Wax • rose reverse",
+        "Wax • porcelain lining",
+        "Bark • cinnamon shoot",
+        "Magnolia • pollen",
+        "Anthers • old cream",
+        "Stamens • coral filaments",
+        "Carpels • new centre"
+      ],
+      "modifiers": [
+        [
+          "Soften wax",
+          "SUBSURF"
+        ]
+      ],
+      "shape_keys": false,
+      "parts": [
+        {
+          "points": 18,
+          "first": 0,
+          "component": 0,
+          "lo": [
+            -3.5819382667541504,
+            -11.55297565460205,
+            -8.947441101074219
+          ],
+          "hi": [
+            11.616164207458496,
+            7.07070779800415,
+            59.2502555847168
+          ],
+          "rmin": 3.748168706893921,
+          "rmax": 12.72352123260498,
+          "face_material": {
+            "2": 14
+          },
+          "sliced": {}
+        }
+      ]
+    },
+    {
+      "object": "Cup 01 • exposed heart",
+      "mesh": "Cup 01 • exposed heart",
+      "num": 42,
+      "users": 1,
+      "materials": [
+        "Wax • rose reverse",
+        "Wax • porcelain lining",
+        "Bark • cinnamon shoot",
+        "Magnolia • pollen",
+        "Anthers • old cream",
+        "Stamens • coral filaments",
+        "Carpels • new centre"
+      ],
+      "modifiers": [
+        [
+          "Soften wax",
+          "SUBSURF"
+        ]
+      ],
+      "shape_keys": false,
+      "parts": [
+        {
+          "points": 18,
+          "first": 0,
+          "component": 0,
+          "lo": [
+            -11.034135818481445,
+            -11.801020622253418,
+            -8.984488487243652
+          ],
+          "hi": [
+            5.394357204437256,
+            8.2213716506958,
+            59.09130096435547
+          ],
+          "rmin": 3.728895902633667,
+          "rmax": 12.789885520935059,
+          "face_material": {
+            "2": 14
+          },
+          "sliced": {}
+        }
+      ]
+    },
+    {
+      "object": "Cup 02 • exposed heart",
+      "mesh": "Cup 02 • exposed heart",
+      "num": 42,
+      "users": 1,
+      "materials": [
+        "Wax • rose reverse",
+        "Wax • porcelain lining",
+        "Bark • cinnamon shoot",
+        "Magnolia • pollen",
+        "Anthers • old cream",
+        "Stamens • coral filaments",
+        "Carpels • new centre"
+      ],
+      "modifiers": [
+        [
+          "Soften wax",
+          "SUBSURF"
+        ]
+      ],
+      "shape_keys": false,
+      "parts": [
+        {
+          "points": 18,
+          "first": 0,
+          "component": 0,
+          "lo": [
+            -3.5819005966186523,
+            -11.524815559387207,
+            -8.947441101074219
+          ],
+          "hi": [
+            13.456354141235352,
+            3.745230197906494,
+            59.2071647644043
+          ],
+          "rmin": 3.748128652572632,
+          "rmax": 13.48346996307373,
+          "face_material": {
+            "2": 14
+          },
+          "sliced": {}
+        }
+      ]
+    },
+    {
+      "object": "Cup 03 • exposed heart",
+      "mesh": "Cup 03 • exposed heart",
+      "num": 42,
+      "users": 1,
+      "materials": [
+        "Wax • rose reverse",
+        "Wax • porcelain lining",
+        "Bark • cinnamon shoot",
+        "Magnolia • pollen",
+        "Anthers • old cream",
+        "Stamens • coral filaments",
+        "Carpels • new centre"
+      ],
+      "modifiers": [
+        [
+          "Soften wax",
+          "SUBSURF"
+        ]
+      ],
+      "shape_keys": false,
+      "parts": [
+        {
+          "points": 18,
+          "first": 0,
+          "component": 0,
+          "lo": [
+            -3.581979274749756,
+            -11.550445556640625,
+            -8.947705268859863
+          ],
+          "hi": [
+            11.985973358154297,
+            6.633838653564453,
+            59.256309509277344
+          ],
+          "rmin": 3.7481865882873535,
+          "rmax": 12.868651390075684,
+          "face_material": {
+            "2": 14
+          },
+          "sliced": {}
+        }
+      ]
+    },
+    {
+      "object": "Cup 04 • exposed heart",
+      "mesh": "Cup 04 • exposed heart",
+      "num": 42,
+      "users": 1,
+      "materials": [
+        "Wax • rose reverse",
+        "Wax • porcelain lining",
+        "Bark • cinnamon shoot",
+        "Magnolia • pollen",
+        "Anthers • old cream",
+        "Stamens • coral filaments",
+        "Carpels • new centre"
+      ],
+      "modifiers": [
+        [
+          "Soften wax",
+          "SUBSURF"
+        ]
+      ],
+      "shape_keys": false,
+      "parts": [
+        {
+          "points": 18,
+          "first": 0,
+          "component": 0,
+          "lo": [
+            -3.5819664001464844,
+            -11.54396915435791,
+            -8.947705268859863
+          ],
+          "hi": [
+            12.641749382019043,
+            5.651036262512207,
+            59.256309509277344
+          ],
+          "rmin": 3.7481093406677246,
+          "rmax": 13.116966247558594,
+          "face_material": {
+            "2": 14
+          },
+          "sliced": {}
+        }
+      ]
+    },
+    {
+      "object": "Cup 05 • exposed heart",
+      "mesh": "Cup 05 • exposed heart",
+      "num": 42,
+      "users": 1,
+      "materials": [
+        "Wax • rose reverse",
+        "Wax • porcelain lining",
+        "Bark • cinnamon shoot",
+        "Magnolia • pollen",
+        "Anthers • old cream",
+        "Stamens • coral filaments",
+        "Carpels • new centre"
+      ],
+      "modifiers": [
+        [
+          "Soften wax",
+          "SUBSURF"
+        ]
+      ],
+      "shape_keys": false,
+      "parts": [
+        {
+          "points": 18,
+          "first": 0,
+          "component": 0,
+          "lo": [
+            -3.581973075866699,
+            -11.561605453491211,
+            -8.947705268859863
+          ],
+          "hi": [
+            8.14381217956543,
+            9.172372817993164,
+            59.222938537597656
+          ],
+          "rmin": 3.298553705215454,
+          "rmax": 12.646949768066406,
+          "face_material": {
+            "2": 14
+          },
+          "sliced": {}
+        }
+      ]
+    },
+    {
+      "object": "Cup 06 • exposed heart",
+      "mesh": "Cup 06 • exposed heart",
+      "num": 42,
+      "users": 1,
+      "materials": [
+        "Wax • rose reverse",
+        "Wax • porcelain lining",
+        "Bark • cinnamon shoot",
+        "Magnolia • pollen",
+        "Anthers • old cream",
+        "Stamens • coral filaments",
+        "Carpels • new centre"
+      ],
+      "modifiers": [
+        [
+          "Soften wax",
+          "SUBSURF"
+        ]
+      ],
+      "shape_keys": false,
+      "parts": [
+        {
+          "points": 18,
+          "first": 0,
+          "component": 0,
+          "lo": [
+            -3.582019805908203,
+            -11.980510711669922,
+            -8.947466850280762
+          ],
+          "hi": [
+            8.058736801147461,
+            3.7451171875,
+            59.23737716674805
+          ],
+          "rmin": 3.7481071949005127,
+          "rmax": 13.012195587158203,
+          "face_material": {
+            "2": 14
+          },
+          "sliced": {}
+        }
+      ]
+    },
+    {
+      "object": "Cup 07 • exposed heart",
+      "mesh": "Cup 07 • exposed heart",
+      "num": 42,
+      "users": 1,
+      "materials": [
+        "Wax • rose reverse",
+        "Wax • porcelain lining",
+        "Bark • cinnamon shoot",
+        "Magnolia • pollen",
+        "Anthers • old cream",
+        "Stamens • coral filaments",
+        "Carpels • new centre"
+      ],
+      "modifiers": [
+        [
+          "Soften wax",
+          "SUBSURF"
+        ]
+      ],
+      "shape_keys": false,
+      "parts": [
+        {
+          "points": 18,
+          "first": 0,
+          "component": 0,
+          "lo": [
+            -3.5820579528808594,
+            -11.691658020019531,
+            -8.947466850280762
+          ],
+          "hi": [
+            8.579533576965332,
+            3.745245933532715,
+            59.21280288696289
+          ],
+          "rmin": 3.7481930255889893,
+          "rmax": 13.268186569213867,
+          "face_material": {
+            "2": 14
+          },
+          "sliced": {}
+        }
+      ]
+    },
+    {
+      "object": "Cup 08 • exposed heart",
+      "mesh": "Cup 08 • exposed heart",
+      "num": 42,
+      "users": 1,
+      "materials": [
+        "Wax • rose reverse",
+        "Wax • porcelain lining",
+        "Bark • cinnamon shoot",
+        "Magnolia • pollen",
+        "Anthers • old cream",
+        "Stamens • coral filaments",
+        "Carpels • new centre"
+      ],
+      "modifiers": [
+        [
+          "Soften wax",
+          "SUBSURF"
+        ]
+      ],
+      "shape_keys": false,
+      "parts": [
+        {
+          "points": 18,
+          "first": 0,
+          "component": 0,
+          "lo": [
+            -3.748049736022949,
+            -8.412213325500488,
+            -8.947466850280762
+          ],
+          "hi": [
+            11.373188972473145,
+            12.02596664428711,
+            59.20996856689453
+          ],
+          "rmin": 3.74812912940979,
+          "rmax": 13.595170974731445,
+          "face_material": {
+            "2": 14
+          },
+          "sliced": {}
+        }
+      ]
+    },
+    {
+      "object": "Cup 09 • exposed heart",
+      "mesh": "Cup 09 • exposed heart",
+      "num": 42,
+      "users": 1,
+      "materials": [
+        "Wax • rose reverse",
+        "Wax • porcelain lining",
+        "Bark • cinnamon shoot",
+        "Magnolia • pollen",
+        "Anthers • old cream",
+        "Stamens • coral filaments",
+        "Carpels • new centre"
+      ],
+      "modifiers": [
+        [
+          "Soften wax",
+          "SUBSURF"
+        ]
+      ],
+      "shape_keys": false,
+      "parts": [
+        {
+          "points": 18,
+          "first": 0,
+          "component": 0,
+          "lo": [
+            -6.324841499328613,
+            -10.206299781799316,
+            -8.676133155822754
+          ],
+          "hi": [
+            5.579293727874756,
+            3.850750207901001,
+            60.57170867919922
+          ],
+          "rmin": 3.848461151123047,
+          "rmax": 10.565075874328613,
+          "face_material": {
+            "2": 14
+          },
+          "sliced": {}
+        }
+      ]
+    },
+    {
+      "object": "Cup 10 • exposed heart",
+      "mesh": "Cup 10 • exposed heart",
+      "num": 42,
+      "users": 1,
+      "materials": [
+        "Wax • rose reverse",
+        "Wax • porcelain lining",
+        "Bark • cinnamon shoot",
+        "Magnolia • pollen",
+        "Anthers • old cream",
+        "Stamens • coral filaments",
+        "Carpels • new centre"
+      ],
+      "modifiers": [
+        [
+          "Soften wax",
+          "SUBSURF"
+        ]
+      ],
+      "shape_keys": false,
+      "parts": [
+        {
+          "points": 18,
+          "first": 0,
+          "component": 0,
+          "lo": [
+            -3.5821518898010254,
+            -11.459009170532227,
+            -8.947466850280762
+          ],
+          "hi": [
+            12.989946365356445,
+            3.7451767921447754,
+            59.257476806640625
+          ],
+          "rmin": 3.7481272220611572,
+          "rmax": 14.205354690551758,
+          "face_material": {
+            "2": 14
+          },
+          "sliced": {}
+        }
+      ]
+    },
+    {
+      "object": "Cup 11 • exposed heart",
+      "mesh": "Cup 11 • exposed heart",
+      "num": 42,
+      "users": 1,
+      "materials": [
+        "Wax • rose reverse",
+        "Wax • porcelain lining",
+        "Bark • cinnamon shoot",
+        "Magnolia • pollen",
+        "Anthers • old cream",
+        "Stamens • coral filaments",
+        "Carpels • new centre"
+      ],
+      "modifiers": [
+        [
+          "Soften wax",
+          "SUBSURF"
+        ]
+      ],
+      "shape_keys": false,
+      "parts": [
+        {
+          "points": 18,
+          "first": 0,
+          "component": 0,
+          "lo": [
+            -3.5819196701049805,
+            -11.54777717590332,
+            -8.94773006439209
+          ],
+          "hi": [
+            12.301721572875977,
+            6.2013349533081055,
+            59.2587890625
+          ],
+          "rmin": 3.748206615447998,
+          "rmax": 12.989775657653809,
+          "face_material": {
+            "2": 14
+          },
+          "sliced": {}
+        }
+      ]
+    },
+    {
+      "object": "Cup 12 • exposed heart",
+      "mesh": "Cup 12 • exposed heart",
+      "num": 42,
+      "users": 1,
+      "materials": [
+        "Wax • rose reverse",
+        "Wax • porcelain lining",
+        "Bark • cinnamon shoot",
+        "Magnolia • pollen",
+        "Anthers • old cream",
+        "Stamens • coral filaments",
+        "Carpels • new centre"
+      ],
+      "modifiers": [
+        [
+          "Soften wax",
+          "SUBSURF"
+        ]
+      ],
+      "shape_keys": false,
+      "parts": [
+        {
+          "points": 18,
+          "first": 0,
+          "component": 0,
+          "lo": [
+            -3.5819196701049805,
+            -12.2105073928833,
+            -8.94773006439209
+          ],
+          "hi": [
+            8.06999683380127,
+            3.745245933532715,
+            59.25659942626953
+          ],
+          "rmin": 3.7482104301452637,
+          "rmax": 12.76424503326416,
+          "face_material": {
+            "2": 14
+          },
+          "sliced": {}
+        }
+      ]
+    },
+    {
+      "object": "Cup 13 • exposed heart",
+      "mesh": "Cup 13 • exposed heart",
+      "num": 42,
+      "users": 1,
+      "materials": [
+        "Wax • rose reverse",
+        "Wax • porcelain lining",
+        "Bark • cinnamon shoot",
+        "Magnolia • pollen",
+        "Anthers • old cream",
+        "Stamens • coral filaments",
+        "Carpels • new centre"
+      ],
+      "modifiers": [
+        [
+          "Soften wax",
+          "SUBSURF"
+        ]
+      ],
+      "shape_keys": false,
+      "parts": [
+        {
+          "points": 18,
+          "first": 0,
+          "component": 0,
+          "lo": [
+            -5.17735481262207,
+            -11.414562225341797,
+            -8.94767951965332
+          ],
+          "hi": [
+            8.1158447265625,
+            3.745236396789551,
+            59.22897720336914
+          ],
+          "rmin": 3.748080015182495,
+          "rmax": 12.622631072998047,
+          "face_material": {
+            "2": 14
+          },
+          "sliced": {}
+        }
+      ]
+    },
+    {
+      "object": "Cup 14 • exposed heart",
+      "mesh": "Cup 14 • exposed heart",
+      "num": 42,
+      "users": 1,
+      "materials": [
+        "Wax • rose reverse",
+        "Wax • porcelain lining",
+        "Bark • cinnamon shoot",
+        "Magnolia • pollen",
+        "Anthers • old cream",
+        "Stamens • coral filaments",
+        "Carpels • new centre"
+      ],
+      "modifiers": [
+        [
+          "Soften wax",
+          "SUBSURF"
+        ]
+      ],
+      "shape_keys": false,
+      "parts": [
+        {
+          "points": 18,
+          "first": 0,
+          "component": 0,
+          "lo": [
+            -3.582296371459961,
+            -11.419450759887695,
+            -8.94773006439209
+          ],
+          "hi": [
+            11.546612739562988,
+            3.745274066925049,
+            59.232364654541016
+          ],
+          "rmin": 3.7481155395507812,
+          "rmax": 14.053853034973145,
+          "face_material": {
+            "2": 14
+          },
+          "sliced": {}
+        }
+      ]
+    },
+    {
+      "object": "Cup 15 • exposed heart",
+      "mesh": "Cup 15 • exposed heart",
+      "num": 42,
+      "users": 1,
+      "materials": [
+        "Wax • rose reverse",
+        "Wax • porcelain lining",
+        "Bark • cinnamon shoot",
+        "Magnolia • pollen",
+        "Anthers • old cream",
+        "Stamens • coral filaments",
+        "Carpels • new centre"
+      ],
+      "modifiers": [
+        [
+          "Soften wax",
+          "SUBSURF"
+        ]
+      ],
+      "shape_keys": false,
+      "parts": [
+        {
+          "points": 18,
+          "first": 0,
+          "component": 0,
+          "lo": [
+            -3.582035541534424,
+            -11.552309036254883,
+            -8.947705268859863
+          ],
+          "hi": [
+            11.738956451416016,
+            6.932701587677002,
+            59.25254440307617
+          ],
+          "rmin": 3.748109817504883,
+          "rmax": 12.771943092346191,
+          "face_material": {
+            "2": 14
+          },
+          "sliced": {}
+        }
+      ]
+    }
+  ]
+}

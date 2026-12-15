@@ -1,0 +1,74 @@
+[
+  {
+    "image": "Pioneer",
+    "caption": "The first shoot emerges",
+    "hold": 22,
+    "source": "Bearing Wood"
+  },
+  {
+    "image": "Year2",
+    "caption": "The same young tree",
+    "hold": 17,
+    "source": "Budwood"
+  },
+  {
+    "image": "Early-Flower",
+    "caption": "First flowering in the young crown",
+    "hold": 21,
+    "source": "Budwood"
+  },
+  {
+    "image": "Winter-Bud",
+    "caption": "A dormant bud on the same twig",
+    "hold": 25,
+    "source": "Budwood"
+  },
+  {
+    "image": "Opening-Cup",
+    "caption": "The same terminal opens",
+    "hold": 19,
+    "source": "Budwood"
+  },
+  {
+    "image": "Bearing-Cup",
+    "caption": "The flower grows from its woody seat",
+    "hold": 25,
+    "source": "Budwood"
+  },
+  {
+    "image": "Bloom",
+    "caption": "Flowers before mature leaves",
+    "hold": 19,
+    "source": "Budwood"
+  },
+  {
+    "image": "Spent-Cup",
+    "caption": "The cup lets its tepals go",
+    "hold": 20,
+    "source": "Budwood"
+  },
+  {
+    "image": "Flower-Fruit",
+    "caption": "Later fruit on the same twig",
+    "hold": 23,
+    "source": "Budwood"
+  },
+  {
+    "image": "Summer",
+    "caption": "The whole crown is in leaf",
+    "hold": 19,
+    "source": "Budwood"
+  },
+  {
+    "image": "Autumn",
+    "caption": "Ochre foliage and leaf fall",
+    "hold": 19,
+    "source": "Budwood"
+  },
+  {
+    "image": "Winter",
+    "caption": "Bare wood and new resting buds",
+    "hold": 27,
+    "source": "Budwood"
+  }
+]

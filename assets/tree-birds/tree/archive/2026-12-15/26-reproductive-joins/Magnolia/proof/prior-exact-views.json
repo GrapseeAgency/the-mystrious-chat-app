@@ -1,0 +1,26 @@
+{
+  "Pioneer": {
+    "exact_reference_SHA256": "118ca0f32a567e84bc14672a2c34744f71b558365f459d6d9088fbd1c6c5cba5",
+    "source_master_SHA256": "6551ffd62ea81d69d672016b1f989e5f124e9d9e10d03d967360b48f4f0fdfb5",
+    "frame": 978,
+    "source_commit": "6e1a9d7187015034c0202881bf8bdd548fea7802",
+    "source_archive": "assets/tree-birds/tree/archive/2026-12-15/25-branch-support/Magnolia",
+    "scope": "Credited exact inherited unaffected juvenile plate."
+  },
+  "Phone-Begin": {
+    "exact_reference_SHA256": "24ddb3a3e9f7024126db6e5cb78bb22bacda757c8b53fd94616bebd8e7dec8ee",
+    "source_master_SHA256": "6551ffd62ea81d69d672016b1f989e5f124e9d9e10d03d967360b48f4f0fdfb5",
+    "frame": 989,
+    "source_commit": "6e1a9d7187015034c0202881bf8bdd548fea7802",
+    "source_archive": "assets/tree-birds/tree/archive/2026-12-15/25-branch-support/Magnolia",
+    "scope": "Credited exact inherited unaffected juvenile plate."
+  },
+  "Verge-Front": {
+    "exact_reference_SHA256": "17760f309e28961a006dab7cf025970c35f5d3c008ae379e7f84dffc39ecffa2",
+    "source_master_SHA256": "6551ffd62ea81d69d672016b1f989e5f124e9d9e10d03d967360b48f4f0fdfb5",
+    "frame": null,
+    "source_commit": "6e1a9d7187015034c0202881bf8bdd548fea7802",
+    "source_archive": "assets/tree-birds/tree/archive/2026-12-15/25-branch-support/Magnolia",
+    "scope": "Unchanged, exact inherited grass illustration for the mock profile."
+  }
+}

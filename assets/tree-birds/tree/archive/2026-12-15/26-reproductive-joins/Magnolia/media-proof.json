@@ -1,0 +1,184 @@
+{
+  "matched_macro": {
+    "Winter-Bud": {
+      "pixels_changed_over_4_255": 3094,
+      "mean_MAE_255": 0.3287356197834015,
+      "seat_roi_xyxy": [
+        208,
+        286,
+        378,
+        456
+      ],
+      "seat_roi_changed_over_4_255": 3094,
+      "seat_roi_mean_MAE_255": 2.7181661128997803
+    },
+    "Bearing-Cup": {
+      "pixels_changed_over_4_255": 2161,
+      "mean_MAE_255": 0.12982502579689026,
+      "seat_roi_xyxy": [
+        195,
+        280,
+        365,
+        450
+      ],
+      "seat_roi_changed_over_4_255": 969,
+      "seat_roi_mean_MAE_255": 0.4891003370285034
+    },
+    "Spent-Cup": {
+      "pixels_changed_over_4_255": 2465,
+      "mean_MAE_255": 0.1252734363079071,
+      "seat_roi_xyxy": [
+        219,
+        319,
+        403,
+        503
+      ],
+      "seat_roi_changed_over_4_255": 699,
+      "seat_roi_mean_MAE_255": 0.294452965259552
+    }
+  },
+  "credited_early_plate_checks": {
+    "Pioneer": "No revised reproductive collar is visible here; exact earlier-file portrait or first-shoot plate by SHA-256.",
+    "Phone-Begin": "No revised reproductive collar is visible here; exact earlier-file portrait or first-shoot plate by SHA-256."
+  },
+  "portrait_edges": {
+    "Phone-Begin": {
+      "left_px": 366,
+      "right_px": 176,
+      "top_px": 943,
+      "alpha_threshold": 16,
+      "source": "Exact unaffected prior plate"
+    },
+    "Phone-Bloom": {
+      "left_px": 19,
+      "right_px": 7,
+      "top_px": 300,
+      "alpha_threshold": 16,
+      "source": "New"
+    },
+    "Phone-Form": {
+      "left_px": 278,
+      "right_px": 74,
+      "top_px": 158,
+      "alpha_threshold": 16,
+      "source": "New"
+    },
+    "Phone-Winter": {
+      "left_px": 25,
+      "right_px": 16,
+      "top_px": 308,
+      "alpha_threshold": 16,
+      "source": "New"
+    }
+  },
+  "video": {
+    "video_SHA256": "ffb7a8e423174522c080087e5c888bbc85946879c459565c4169edbb61a4475a",
+    "width": 540,
+    "height": 624,
+    "frames": 256,
+    "seconds": 21.333333,
+    "unique_native_images": 12,
+    "newly_rendered": 11,
+    "reused_exact_unchanged": 1,
+    "shots": [
+      {
+        "image": "Pioneer",
+        "caption": "The first shoot emerges",
+        "hold": 22,
+        "source": "Bearing Wood",
+        "source_SHA256": "118ca0f32a567e84bc14672a2c34744f71b558365f459d6d9088fbd1c6c5cba5",
+        "max_MAE": 1.5040900707244873
+      },
+      {
+        "image": "Year2",
+        "caption": "The same young tree",
+        "hold": 17,
+        "source": "Budwood",
+        "source_SHA256": "6f3c9290592a1445bd66ddf72f4f4e06d576f625f188c2713ec947aa36822194",
+        "max_MAE": 1.875613808631897
+      },
+      {
+        "image": "Early-Flower",
+        "caption": "First flowering in the young crown",
+        "hold": 21,
+        "source": "Budwood",
+        "source_SHA256": "011eeb110d7b48702b9d892f7e706612c590966be18dedb6c2347fb6f574b8ce",
+        "max_MAE": 1.6160860061645508
+      },
+      {
+        "image": "Winter-Bud",
+        "caption": "A dormant bud on the same twig",
+        "hold": 25,
+        "source": "Budwood",
+        "source_SHA256": "77266da558ed08b44f1e94ae7ca13d5d64d5be35e07bd59cd2ed8a8f800e6654",
+        "max_MAE": 1.3955967426300049
+      },
+      {
+        "image": "Opening-Cup",
+        "caption": "The same terminal opens",
+        "hold": 19,
+        "source": "Budwood",
+        "source_SHA256": "8bcf9001bd84010793d0f4947e5e44a75db5f028229f3468884bfd635a9d67dd",
+        "max_MAE": 1.512123942375183
+      },
+      {
+        "image": "Bearing-Cup",
+        "caption": "The flower grows from its woody seat",
+        "hold": 25,
+        "source": "Budwood",
+        "source_SHA256": "878670265f64c26bdad98bcf42d16e216c1ca1fc86ae7bd97bd7b8a2cd2148dd",
+        "max_MAE": 1.652557134628296
+      },
+      {
+        "image": "Bloom",
+        "caption": "Flowers before mature leaves",
+        "hold": 19,
+        "source": "Budwood",
+        "source_SHA256": "7d10e589f16496667c0c115fe5ec71789770af28cdcf1d51cf74257362d853e3",
+        "max_MAE": 1.9256218671798706
+      },
+      {
+        "image": "Spent-Cup",
+        "caption": "The cup lets its tepals go",
+        "hold": 20,
+        "source": "Budwood",
+        "source_SHA256": "da51c8174fad2071b582d527c74873f94d0f417e855577fa72dd0fa1513cb1e7",
+        "max_MAE": 1.624438762664795
+      },
+      {
+        "image": "Flower-Fruit",
+        "caption": "Later fruit on the same twig",
+        "hold": 23,
+        "source": "Budwood",
+        "source_SHA256": "17015c9da066626094e670093dd9bffd7fea4afe062500daae7769268bf11e9e",
+        "max_MAE": 1.5032567977905273
+      },
+      {
+        "image": "Summer",
+        "caption": "The whole crown is in leaf",
+        "hold": 19,
+        "source": "Budwood",
+        "source_SHA256": "9bcd2ebd57810b068bc20b683dfe63693e1b2952d58d109c553a7559fc5a5e46",
+        "max_MAE": 1.9993952512741089
+      },
+      {
+        "image": "Autumn",
+        "caption": "Ochre foliage and leaf fall",
+        "hold": 19,
+        "source": "Budwood",
+        "source_SHA256": "44fb8e7699f21e179e09fbace4d8efb061a6cb029d6680b7556c20e4bfd1811d",
+        "max_MAE": 2.6317639350891113
+      },
+      {
+        "image": "Winter",
+        "caption": "Bare wood and new resting buds",
+        "hold": 27,
+        "source": "Budwood",
+        "source_SHA256": "3d491c48fe798592cca6a1695ea8b3f6f7e75a65d54c8bf002db57a18288b28d",
+        "max_MAE": 1.429398775100708
+      }
+    ]
+  },
+  "saved_SHA256": "96042095f7d9685d19d7ef55b5e44ddec526a638c0296aee92f39d95c13266a2",
+  "mode": "Selected held native views plus clearly credited unchanged juvenile Bearing Wood view; no live app or physical simulation."
+}

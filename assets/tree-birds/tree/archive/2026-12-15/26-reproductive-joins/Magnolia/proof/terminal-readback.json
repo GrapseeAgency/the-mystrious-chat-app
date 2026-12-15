@@ -1,0 +1,640 @@
+{
+  "input_SHA256": "6551ffd62ea81d69d672016b1f989e5f124e9d9e10d03d967360b48f4f0fdfb5",
+  "master_SHA256": "96042095f7d9685d19d7ef55b5e44ddec526a638c0296aee92f39d95c13266a2",
+  "records": [
+    {
+      "name": "Bud 00 • casing and spur",
+      "unchanged_protected_evaluated_vertices": 3003,
+      "maximum_protected_shift_mm": 0.0,
+      "max_seat_shift_mm": 1.2740529744832148,
+      "original_mesh_exact": true,
+      "original_topology_exact": true,
+      "smooth_collar_faces_before": 14,
+      "smooth_collar_faces_after": 14
+    },
+    {
+      "name": "Bud 01 • casing and spur",
+      "unchanged_protected_evaluated_vertices": 3003,
+      "maximum_protected_shift_mm": 0.0,
+      "max_seat_shift_mm": 1.2747842528983095,
+      "original_mesh_exact": true,
+      "original_topology_exact": true,
+      "smooth_collar_faces_before": 14,
+      "smooth_collar_faces_after": 14
+    },
+    {
+      "name": "Bud 02 • casing and spur",
+      "unchanged_protected_evaluated_vertices": 3003,
+      "maximum_protected_shift_mm": 0.0,
+      "max_seat_shift_mm": 1.2694920192923544,
+      "original_mesh_exact": true,
+      "original_topology_exact": true,
+      "smooth_collar_faces_before": 14,
+      "smooth_collar_faces_after": 14
+    },
+    {
+      "name": "Bud 03 • casing and spur",
+      "unchanged_protected_evaluated_vertices": 3003,
+      "maximum_protected_shift_mm": 0.0,
+      "max_seat_shift_mm": 1.2740627238753304,
+      "original_mesh_exact": true,
+      "original_topology_exact": true,
+      "smooth_collar_faces_before": 14,
+      "smooth_collar_faces_after": 14
+    },
+    {
+      "name": "Bud 04 • casing and spur",
+      "unchanged_protected_evaluated_vertices": 3003,
+      "maximum_protected_shift_mm": 0.0,
+      "max_seat_shift_mm": 1.2740883114905839,
+      "original_mesh_exact": true,
+      "original_topology_exact": true,
+      "smooth_collar_faces_before": 14,
+      "smooth_collar_faces_after": 14
+    },
+    {
+      "name": "Bud 05 • casing and spur",
+      "unchanged_protected_evaluated_vertices": 3003,
+      "maximum_protected_shift_mm": 0.0,
+      "max_seat_shift_mm": 1.2740745047580677,
+      "original_mesh_exact": true,
+      "original_topology_exact": true,
+      "smooth_collar_faces_before": 14,
+      "smooth_collar_faces_after": 14
+    },
+    {
+      "name": "Cup 00 • exposed heart",
+      "unchanged_protected_evaluated_vertices": 82,
+      "maximum_protected_shift_mm": 0.0,
+      "max_seat_shift_mm": 0.385141565501828,
+      "original_mesh_exact": true,
+      "original_topology_exact": true,
+      "smooth_collar_faces_before": 60,
+      "smooth_collar_faces_after": 60
+    },
+    {
+      "name": "Cup 01 • exposed heart",
+      "unchanged_protected_evaluated_vertices": 82,
+      "maximum_protected_shift_mm": 0.0,
+      "max_seat_shift_mm": 0.3856068133230731,
+      "original_mesh_exact": true,
+      "original_topology_exact": true,
+      "smooth_collar_faces_before": 60,
+      "smooth_collar_faces_after": 60
+    },
+    {
+      "name": "Cup 02 • exposed heart",
+      "unchanged_protected_evaluated_vertices": 82,
+      "maximum_protected_shift_mm": 0.0,
+      "max_seat_shift_mm": 0.38519341691398296,
+      "original_mesh_exact": true,
+      "original_topology_exact": true,
+      "smooth_collar_faces_before": 60,
+      "smooth_collar_faces_after": 60
+    },
+    {
+      "name": "Cup 03 • exposed heart",
+      "unchanged_protected_evaluated_vertices": 82,
+      "maximum_protected_shift_mm": 0.0,
+      "max_seat_shift_mm": 0.3851324106438484,
+      "original_mesh_exact": true,
+      "original_topology_exact": true,
+      "smooth_collar_faces_before": 60,
+      "smooth_collar_faces_after": 60
+    },
+    {
+      "name": "Cup 04 • exposed heart",
+      "unchanged_protected_evaluated_vertices": 82,
+      "maximum_protected_shift_mm": 0.0,
+      "max_seat_shift_mm": 0.3851309376214677,
+      "original_mesh_exact": true,
+      "original_topology_exact": true,
+      "smooth_collar_faces_before": 60,
+      "smooth_collar_faces_after": 60
+    },
+    {
+      "name": "Cup 05 • exposed heart",
+      "unchanged_protected_evaluated_vertices": 82,
+      "maximum_protected_shift_mm": 0.0,
+      "max_seat_shift_mm": 0.3855832067206791,
+      "original_mesh_exact": true,
+      "original_topology_exact": true,
+      "smooth_collar_faces_before": 60,
+      "smooth_collar_faces_after": 60
+    },
+    {
+      "name": "Cup 06 • exposed heart",
+      "unchanged_protected_evaluated_vertices": 82,
+      "maximum_protected_shift_mm": 0.0,
+      "max_seat_shift_mm": 0.38556217170909163,
+      "original_mesh_exact": true,
+      "original_topology_exact": true,
+      "smooth_collar_faces_before": 60,
+      "smooth_collar_faces_after": 60
+    },
+    {
+      "name": "Cup 07 • exposed heart",
+      "unchanged_protected_evaluated_vertices": 82,
+      "maximum_protected_shift_mm": 0.0,
+      "max_seat_shift_mm": 0.3855933870548548,
+      "original_mesh_exact": true,
+      "original_topology_exact": true,
+      "smooth_collar_faces_before": 60,
+      "smooth_collar_faces_after": 60
+    },
+    {
+      "name": "Cup 08 • exposed heart",
+      "unchanged_protected_evaluated_vertices": 82,
+      "maximum_protected_shift_mm": 0.0,
+      "max_seat_shift_mm": 0.3853162981179573,
+      "original_mesh_exact": true,
+      "original_topology_exact": true,
+      "smooth_collar_faces_before": 60,
+      "smooth_collar_faces_after": 60
+    },
+    {
+      "name": "Cup 09 • exposed heart",
+      "unchanged_protected_evaluated_vertices": 82,
+      "maximum_protected_shift_mm": 0.0,
+      "max_seat_shift_mm": 0.38556688906432623,
+      "original_mesh_exact": true,
+      "original_topology_exact": true,
+      "smooth_collar_faces_before": 60,
+      "smooth_collar_faces_after": 60
+    },
+    {
+      "name": "Cup 10 • exposed heart",
+      "unchanged_protected_evaluated_vertices": 82,
+      "maximum_protected_shift_mm": 0.0,
+      "max_seat_shift_mm": 0.3854601506695529,
+      "original_mesh_exact": true,
+      "original_topology_exact": true,
+      "smooth_collar_faces_before": 60,
+      "smooth_collar_faces_after": 60
+    },
+    {
+      "name": "Cup 11 • exposed heart",
+      "unchanged_protected_evaluated_vertices": 82,
+      "maximum_protected_shift_mm": 0.0,
+      "max_seat_shift_mm": 0.3851277520443955,
+      "original_mesh_exact": true,
+      "original_topology_exact": true,
+      "smooth_collar_faces_before": 60,
+      "smooth_collar_faces_after": 60
+    },
+    {
+      "name": "Cup 12 • exposed heart",
+      "unchanged_protected_evaluated_vertices": 82,
+      "maximum_protected_shift_mm": 0.0,
+      "max_seat_shift_mm": 0.3855147290125226,
+      "original_mesh_exact": true,
+      "original_topology_exact": true,
+      "smooth_collar_faces_before": 60,
+      "smooth_collar_faces_after": 60
+    },
+    {
+      "name": "Cup 13 • exposed heart",
+      "unchanged_protected_evaluated_vertices": 82,
+      "maximum_protected_shift_mm": 0.0,
+      "max_seat_shift_mm": 0.3851597134822021,
+      "original_mesh_exact": true,
+      "original_topology_exact": true,
+      "smooth_collar_faces_before": 60,
+      "smooth_collar_faces_after": 60
+    },
+    {
+      "name": "Cup 14 • exposed heart",
+      "unchanged_protected_evaluated_vertices": 82,
+      "maximum_protected_shift_mm": 0.0,
+      "max_seat_shift_mm": 0.3855803292182672,
+      "original_mesh_exact": true,
+      "original_topology_exact": true,
+      "smooth_collar_faces_before": 60,
+      "smooth_collar_faces_after": 60
+    },
+    {
+      "name": "Cup 15 • exposed heart",
+      "unchanged_protected_evaluated_vertices": 82,
+      "maximum_protected_shift_mm": 0.0,
+      "max_seat_shift_mm": 0.38513656002795404,
+      "original_mesh_exact": true,
+      "original_topology_exact": true,
+      "smooth_collar_faces_before": 60,
+      "smooth_collar_faces_after": 60
+    }
+  ],
+  "before": {
+    "458": {
+      "organ": "Bud 00 • casing and spur",
+      "position": [
+        [
+          0.9707294702529907,
+          -0.7593556642532349,
+          0.19785133004188538,
+          2.5326898097991943
+        ],
+        [
+          0.7844549417495728,
+          0.9310768842697144,
+          -0.2753329873085022,
+          -3.972372531890869
+        ],
+        [
+          0.019916890189051628,
+          0.33846229314804077,
+          1.2013028860092163,
+          7.043071746826172
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "origin_distance_to_axis_mm": 1.940274119830894,
+      "sampled_ring_min_to_surface_mm": 0.31752235372550786,
+      "tip_center_surface_mm": 1.5036542899906635,
+      "intersecting_native_triangle_pairs": 12,
+      "wood_SHA256": "900e5960954079569c41baa1476ac6211e31edae4ae37405d4680f1efc976baf"
+    },
+    "472": {
+      "organ": "Cup 01 • exposed heart",
+      "position": [
+        [
+          0.7275643348693848,
+          -0.5685374140739441,
+          0.1452905535697937,
+          2.527482748031616
+        ],
+        [
+          0.5865781307220459,
+          0.6981514692306519,
+          -0.20543749630451202,
+          -3.974909782409668
+        ],
+        [
+          0.01643717661499977,
+          0.251085102558136,
+          0.9002110362052917,
+          7.0430073738098145
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "origin_distance_to_axis_mm": 1.9442830769912085,
+      "sampled_ring_min_to_surface_mm": 0.00507445247421856,
+      "tip_center_surface_mm": 0.23167980543803424,
+      "intersecting_native_triangle_pairs": 27,
+      "wood_SHA256": "ffb25f207441425f596b79fb352380d5ce59bc9c51bdffc0c261ec2144bb470e"
+    },
+    "481": {
+      "organ": "Cup 01 • exposed heart",
+      "position": [
+        [
+          0.9065225124359131,
+          -0.7217345237731934,
+          0.2587789297103882,
+          2.5312306880950928
+        ],
+        [
+          0.7664969563484192,
+          0.8628476858139038,
+          -0.2786152958869934,
+          -3.986760377883911
+        ],
+        [
+          -0.018698498606681824,
+          0.3797938823699951,
+          1.1247475147247314,
+          7.043413162231445
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "origin_distance_to_axis_mm": 1.9516809251527492,
+      "sampled_ring_min_to_surface_mm": 0.028970554922125302,
+      "tip_center_surface_mm": 0.3219760546926409,
+      "intersecting_native_triangle_pairs": 25,
+      "wood_SHA256": "5b58defc39e6d142ef1d1c49e41ecb9cd8b421fba87703fc56dc59eb87263ac8"
+    },
+    "489": {
+      "organ": "Cup 01 • exposed heart",
+      "position": [
+        [
+          0.8994404077529907,
+          -0.7200320959091187,
+          0.2867225706577301,
+          2.523759603500366
+        ],
+        [
+          0.7742867469787598,
+          0.8539371490478516,
+          -0.28446537256240845,
+          -3.99027943611145
+        ],
+        [
+          -0.0337061733007431,
+          0.4024851322174072,
+          1.11647629737854,
+          7.042771816253662
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "origin_distance_to_axis_mm": 1.9543367520030732,
+      "sampled_ring_min_to_surface_mm": 0.03695795749081299,
+      "tip_center_surface_mm": 0.3627810219768435,
+      "intersecting_native_triangle_pairs": 27,
+      "wood_SHA256": "24229766608237abb7e276e0982cd20c5675753d0fe82bdd96753fb8101142ef"
+    },
+    "556": {
+      "organ": "Fruit 00 • split follicles",
+      "position": [
+        [
+          0.4005700647830963,
+          -0.32532963156700134,
+          0.06484426558017731,
+          2.5893688201904297
+        ],
+        [
+          0.3303476870059967,
+          0.38193872570991516,
+          -0.12447376549243927,
+          -3.960055351257324
+        ],
+        [
+          0.030241426080465317,
+          0.13705457746982574,
+          0.5008015036582947,
+          6.943054676055908
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "origin_distance_to_axis_mm": 1.9140488226541927,
+      "sampled_ring_min_to_surface_mm": 0.1029308550641872,
+      "tip_center_surface_mm": 1.4183190651237965,
+      "intersecting_native_triangle_pairs": 43,
+      "wood_SHA256": "f789d91511d276edee2b2979468cbc700924b11cd3bfdc452fbf7778dfe1e182"
+    },
+    "9904": {
+      "organ": "Bud 00 • casing and spur",
+      "position": [
+        [
+          0.9707294702529907,
+          -0.7593556642532349,
+          0.19785133004188538,
+          2.556122303009033
+        ],
+        [
+          0.7844549417495728,
+          0.9310768842697144,
+          -0.2753329873085022,
+          -4.023320198059082
+        ],
+        [
+          0.019916890189051628,
+          0.33846229314804077,
+          1.2013028860092163,
+          7.043056964874268
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "origin_distance_to_axis_mm": 1.9534810748485436,
+      "sampled_ring_min_to_surface_mm": 0.3184755623806268,
+      "tip_center_surface_mm": 1.5163698699325323,
+      "intersecting_native_triangle_pairs": 12,
+      "wood_SHA256": "aeaff59eafed9eef58445f89fd16c57f775d196e69da2abc1699fdaa37f100d0"
+    }
+  },
+  "after": {
+    "458": {
+      "organ": "Bud 00 • casing and spur",
+      "position": [
+        [
+          0.9707294702529907,
+          -0.7593556642532349,
+          0.19785133004188538,
+          2.5326898097991943
+        ],
+        [
+          0.7844549417495728,
+          0.9310768842697144,
+          -0.2753329873085022,
+          -3.972372531890869
+        ],
+        [
+          0.019916890189051628,
+          0.33846229314804077,
+          1.2013028860092163,
+          7.043071746826172
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "origin_distance_to_axis_mm": 1.940274119830894,
+      "sampled_ring_min_to_surface_mm": 0.31752235372550786,
+      "tip_center_surface_mm": 1.5034995740279555,
+      "intersecting_native_triangle_pairs": 18,
+      "wood_SHA256": "900e5960954079569c41baa1476ac6211e31edae4ae37405d4680f1efc976baf"
+    },
+    "472": {
+      "organ": "Cup 01 • exposed heart",
+      "position": [
+        [
+          0.7275643348693848,
+          -0.5685374140739441,
+          0.1452905535697937,
+          2.527482748031616
+        ],
+        [
+          0.5865781307220459,
+          0.6981514692306519,
+          -0.20543749630451202,
+          -3.974909782409668
+        ],
+        [
+          0.01643717661499977,
+          0.251085102558136,
+          0.9002110362052917,
+          7.0430073738098145
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "origin_distance_to_axis_mm": 1.9442830769912085,
+      "sampled_ring_min_to_surface_mm": 0.2707000239752233,
+      "tip_center_surface_mm": 0.5460601532831788,
+      "intersecting_native_triangle_pairs": 28,
+      "wood_SHA256": "ffb25f207441425f596b79fb352380d5ce59bc9c51bdffc0c261ec2144bb470e"
+    },
+    "481": {
+      "organ": "Cup 01 • exposed heart",
+      "position": [
+        [
+          0.9065225124359131,
+          -0.7217345237731934,
+          0.2587789297103882,
+          2.5312306880950928
+        ],
+        [
+          0.7664969563484192,
+          0.8628476858139038,
+          -0.2786152958869934,
+          -3.986760377883911
+        ],
+        [
+          -0.018698498606681824,
+          0.3797938823699951,
+          1.1247475147247314,
+          7.043413162231445
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "origin_distance_to_axis_mm": 1.9516809251527492,
+      "sampled_ring_min_to_surface_mm": 0.12533563131000847,
+      "tip_center_surface_mm": 0.7219833205454051,
+      "intersecting_native_triangle_pairs": 25,
+      "wood_SHA256": "5b58defc39e6d142ef1d1c49e41ecb9cd8b421fba87703fc56dc59eb87263ac8"
+    },
+    "489": {
+      "organ": "Cup 01 • exposed heart",
+      "position": [
+        [
+          0.8994404077529907,
+          -0.7200320959091187,
+          0.2867225706577301,
+          2.523759603500366
+        ],
+        [
+          0.7742867469787598,
+          0.8539371490478516,
+          -0.28446537256240845,
+          -3.99027943611145
+        ],
+        [
+          -0.0337061733007431,
+          0.4024851322174072,
+          1.11647629737854,
+          7.042771816253662
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "origin_distance_to_axis_mm": 1.9543367520030732,
+      "sampled_ring_min_to_surface_mm": 0.18635626474861056,
+      "tip_center_surface_mm": 0.7625640137121081,
+      "intersecting_native_triangle_pairs": 27,
+      "wood_SHA256": "24229766608237abb7e276e0982cd20c5675753d0fe82bdd96753fb8101142ef"
+    },
+    "556": {
+      "organ": "Fruit 00 • split follicles",
+      "position": [
+        [
+          0.4005700647830963,
+          -0.32532963156700134,
+          0.06484426558017731,
+          2.5893688201904297
+        ],
+        [
+          0.3303476870059967,
+          0.38193872570991516,
+          -0.12447376549243927,
+          -3.960055351257324
+        ],
+        [
+          0.030241426080465317,
+          0.13705457746982574,
+          0.5008015036582947,
+          6.943054676055908
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "origin_distance_to_axis_mm": 1.9140488226541927,
+      "sampled_ring_min_to_surface_mm": 0.1029308550641872,
+      "tip_center_surface_mm": 1.4183190651237965,
+      "intersecting_native_triangle_pairs": 43,
+      "wood_SHA256": "f789d91511d276edee2b2979468cbc700924b11cd3bfdc452fbf7778dfe1e182"
+    },
+    "9904": {
+      "organ": "Bud 00 • casing and spur",
+      "position": [
+        [
+          0.9707294702529907,
+          -0.7593556642532349,
+          0.19785133004188538,
+          2.556122303009033
+        ],
+        [
+          0.7844549417495728,
+          0.9310768842697144,
+          -0.2753329873085022,
+          -4.023320198059082
+        ],
+        [
+          0.019916890189051628,
+          0.33846229314804077,
+          1.2013028860092163,
+          7.043056964874268
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "origin_distance_to_axis_mm": 1.9534810748485436,
+      "sampled_ring_min_to_surface_mm": 0.3184755623806268,
+      "tip_center_surface_mm": 1.5163820935413241,
+      "intersecting_native_triangle_pairs": 18,
+      "wood_SHA256": "aeaff59eafed9eef58445f89fd16c57f775d196e69da2abc1699fdaa37f100d0"
+    }
+  },
+  "unchanged_attachment_transforms": true,
+  "scope": "Direct topology and unique seat-material vertex comparisons on 22 source organs, parallel native six-date terminal witness. Ghost isolate scene exists only during audit and was not saved. Measured intersection is intentional contact at the lower seat, not a whole-plant collision or biomechanical simulation."
+}
