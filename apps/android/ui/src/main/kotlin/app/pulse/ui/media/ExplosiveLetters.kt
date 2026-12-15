@@ -34,6 +34,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -59,23 +60,25 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import java.text.BreakIterator
 import java.util.Locale
+import kotlin.math.abs
 import kotlin.math.sin
 
 private const val EXPLOSIVE_PAGE_LENGTH = 12
+private const val THREAD_TRAY_PAGE_LENGTH = 2
 
 /** Index only UTF-16 boundaries on opening. No split strings or tile orders for unvisited pages. */
-private class ExplosiveGlyphWindow(val text: String, private val breaks: IntArray) {
-    val pageCount = (breaks.size - 1 + EXPLOSIVE_PAGE_LENGTH - 1) / EXPLOSIVE_PAGE_LENGTH
+private class ExplosiveGlyphWindow(val text: String, private val breaks: IntArray, private val pageLength: Int) {
+    val pageCount = (breaks.size - 1 + pageLength - 1) / pageLength
     fun page(index: Int): List<String> {
         if (index !in 0 until pageCount) return emptyList()
-        val from = index * EXPLOSIVE_PAGE_LENGTH
-        return List(minOf(EXPLOSIVE_PAGE_LENGTH, breaks.lastIndex - from)) { i ->
+        val from = index * pageLength
+        return List(minOf(pageLength, breaks.lastIndex - from)) { i ->
             text.substring(breaks[from + i], breaks[from + i + 1])
         }
     }
 
     companion object {
-        fun open(value: String): ExplosiveGlyphWindow {
+        fun open(value: String, pageLength: Int): ExplosiveGlyphWindow {
             val offsets = IntArray(value.length + 1)
             var count = 0
             if (Build.VERSION.SDK_INT >= 24) {
@@ -89,7 +92,7 @@ private class ExplosiveGlyphWindow(val text: String, private val breaks: IntArra
                 var next = iterator.first()
                 while (next != BreakIterator.DONE) { offsets[count++] = next; next = iterator.next() }
             }
-            return ExplosiveGlyphWindow(value, offsets.copyOf(count))
+            return ExplosiveGlyphWindow(value, offsets.copyOf(count), pageLength)
         }
     }
 }
@@ -120,7 +123,7 @@ private fun authoredPose(index: Int, fraction: Float): FlightPose {
 /** The glyphs themselves fly within the open message, then stay in place until collected. */
 @Composable
 fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color,
-                     expiresAtMs: Long? = null, onRoomStage: (Boolean) -> Unit = {}) {
+                     expiresAtMs: Long? = null, compactThread: Boolean = false, onRoomStage: (Boolean) -> Unit = {}) {
     val motion = !LocalPulseReducedMotion.current && !app.pulse.ui.PulseMotionGate.quiet
     val gentle = LocalPulseGentleMotion.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -167,8 +170,9 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color,
         onDispose { lifecycle.removeObserver(observer) }
     }
     // Historical, covered, backgrounded and plain-reading rows do not segment text or draw random orders.
-    val window = remember(id, content, active, opened, reading) {
-        if (active && opened && !reading) ExplosiveGlyphWindow.open(content) else null
+    val pageLength = if (compactThread) THREAD_TRAY_PAGE_LENGTH else EXPLOSIVE_PAGE_LENGTH
+    val window = remember(id, content, active, opened, reading, pageLength) {
+        if (active && opened && !reading) ExplosiveGlyphWindow.open(content, pageLength) else null
     }
     val pageCount = window?.pageCount ?: 0
     val page = remember(window, pageIndex) { window?.page(pageIndex).orEmpty() }
@@ -274,7 +278,7 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color,
                     val renderedPass = pass
                     androidx.compose.runtime.key(id, content, renderedPage, renderedPass) {
                         ExplosiveLetterField(page, activeSlots, gathered, if (motion) playback else 1f,
-                            active && ready, motion, gentle, color) { index ->
+                            active && ready, motion, gentle, compactThread, color) { index ->
                             if (pageIndex == renderedPage && pass == renderedPass && !reading) gather(index)
                         }
                     }
@@ -282,7 +286,8 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color,
                         if (index in gathered || letter.all { it.isWhitespace() }) letter else "·"
                     }.joinToString(""), false, color)
                     if (ready) {
-                        Text("Tap a letter or drag it to the tray.", color = color, fontSize = 12.sp)
+                        Text(if (compactThread) "Tap a letter or slide it into the tray beside it."
+                            else "Tap a letter or drag it to the tray.", color = color, fontSize = 12.sp)
                         ExplosiveAction("Gather the rest of this page", color) {
                             if (canAct() && opened && !reading && ready && pageIndex == renderedPage && pass == renderedPass)
                                 progress = progress + (renderedPage to activeSlots.toSet())
@@ -330,21 +335,27 @@ private fun ExplosiveProof(text: String, complete: Boolean, ink: Color) {
 @Composable
 private fun ExplosiveLetterField(
     page: List<String>, order: List<Int>, gathered: Set<Int>, playback: Float,
-    ready: Boolean, motion: Boolean, gentle: Boolean, color: Color, gather: (Int) -> Unit,
+    ready: Boolean, motion: Boolean, gentle: Boolean, compactThread: Boolean, color: Color, gather: (Int) -> Unit,
 ) = BoxWithConstraints(Modifier.fillMaxWidth()) {
     val scale = LocalDensity.current.fontScale.coerceAtLeast(1f)
-    val columns = (maxWidth.value / (48f * scale)).toInt().coerceIn(1, 4)
-    val width = maxWidth / columns
+    val columns = if (compactThread) THREAD_TRAY_PAGE_LENGTH else (maxWidth.value / (48f * scale)).toInt().coerceIn(1, 4)
+    val width = maxWidth / (columns + (if (compactThread) 1 else 0))
     val cell = 48.dp * scale
     val rows = (order.size + columns - 1) / columns
     val sourceOrder = order.sorted()
-    val trayTop = cell * rows + 8.dp
+    // A thread has a short, independently scrolling viewport. Put its tray
+    // beside the tiles so one native drag can start and finish in the same row.
+    val trayLeft = if (compactThread) width * columns else 0.dp
+    val trayTop = if (compactThread) 0.dp else cell * rows + 8.dp
+    val trayHeight = if (compactThread) cell else 48.dp
+    val trayWidth = maxWidth - trayLeft
     val density = LocalDensity.current
     val widthPx = with(density) { width.toPx() }
     val cellPx = with(density) { cell.toPx() }
+    val trayLeftPx = with(density) { trayLeft.toPx() }
     val trayTopPx = with(density) { trayTop.toPx() }
-    val trayBottomPx = with(density) { (trayTop + 48.dp).toPx() }
-    val fieldWidthPx = widthPx * columns
+    val trayBottomPx = with(density) { (trayTop + trayHeight).toPx() }
+    val fieldWidthPx = with(density) { maxWidth.toPx() }
     val raised = app.pulse.ui.LocalPulseHighContrast.current
     val currentGather by rememberUpdatedState(gather)
     // The native hit area stays fixed. Only the artwork follows the finger.
@@ -362,16 +373,18 @@ private fun ExplosiveLetterField(
             ((it - start) / length).coerceIn(0f, 1f)
         }
     }
-    Box(Modifier.fillMaxWidth().height(trayTop + 48.dp)) {
-        Box(Modifier.absoluteOffset(y = trayTop).fillMaxWidth().height(48.dp)
+    Box(Modifier.fillMaxWidth().height(trayTop + trayHeight),
+        contentAlignment = if (compactThread) AbsoluteAlignment.TopLeft else Alignment.TopStart) {
+        Box(Modifier.absoluteOffset(x = trayLeft, y = trayTop).width(trayWidth).height(trayHeight)
             .border(if (raised || overTray) 2.dp else 1.dp, color.copy(alpha = if (raised || overTray) 1f else .28f), RoundedCornerShape(10.dp))
             .background(color.copy(alpha = if (overTray) .13f else .055f), RoundedCornerShape(10.dp)),
             contentAlignment = Alignment.Center) {
             Canvas(Modifier.matchParentSize()) {
                 val rail = size.height * .80f
                 drawLine(color.copy(alpha = .34f), Offset(8.dp.toPx(), rail), Offset(size.width - 8.dp.toPx(), rail))
-                for (slot in 1..11) {
-                    val x = size.width * slot / 12f
+                val marks = if (compactThread) 4 else 12
+                for (slot in 1 until marks) {
+                    val x = size.width * slot / marks
                     drawLine(color.copy(alpha = .24f), Offset(x, rail), Offset(x, rail + 3.dp.toPx()))
                 }
                 if (!raised) impression?.takeIf { impressionAge < 1f }?.let { print ->
@@ -393,7 +406,9 @@ private fun ExplosiveLetterField(
                 }
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(if (overTray) "RELEASE TO GATHER" else "LETTER TRAY", color = color.copy(alpha = if (raised) 1f else .9f), fontSize = 10.sp,
+                val label = if (compactThread) { if (overTray) "DROP" else "TRAY" }
+                    else if (overTray) "RELEASE TO GATHER" else "LETTER TRAY"
+                Text(label, color = color.copy(alpha = if (raised) 1f else .9f), fontSize = 10.sp,
                     letterSpacing = 1.3.sp, fontWeight = FontWeight.SemiBold)
             }
         }
@@ -408,7 +423,8 @@ private fun ExplosiveLetterField(
                 val bowSize = minOf(widthPx, cellPx) * accentMotion
                 // The slip opens on a single typeset line, then the actual letters fan
                 // across the available room. On Gentle, travel stays close to each tile.
-                val firstX = (fieldWidthPx - widthPx) * (.14f + .72f * ((source + .5f) / sourceOrder.size))
+                val tileRailWidth = if (compactThread) trayLeftPx else fieldWidthPx
+                val firstX = (tileRailWidth - widthPx) * (.14f + .72f * ((source + .5f) / sourceOrder.size))
                 val firstY = ((rows - 1) * cellPx) * .44f
                 val travel = (1f - pose.progress) * if (gentle) .28f else 1f
                 val dx = (firstX - x * widthPx) * travel
@@ -416,6 +432,7 @@ private fun ExplosiveLetterField(
                 var drag by remember(widthPx, cellPx) { mutableStateOf(Offset.Zero) }
                 var carrySpeed by remember(widthPx, cellPx) { mutableStateOf(Offset.Zero) }
                 var latestMotion by remember(widthPx, cellPx) { mutableStateOf<Pair<Offset, Long>?>(null) }
+                var ignoreTiltTapUntil by remember(widthPx, cellPx) { mutableStateOf(0L) }
                 LaunchedEffect(pointerOwner == index) {
                     while (pointerOwner == index) {
                         withFrameNanos {
@@ -443,7 +460,8 @@ private fun ExplosiveLetterField(
                     }
                     if (spring === state) { drag = Offset.Zero; carrySpeed = Offset.Zero; spring = null }
                 }
-                val dragModifier = if (!ready) Modifier else Modifier.pointerInput(index, x, y, widthPx, cellPx, trayTopPx, trayBottomPx, motion, gentle) {
+                val dragModifier = if (!ready) Modifier else Modifier.pointerInput(index, x, y, widthPx, cellPx,
+                    trayLeftPx, trayTopPx, trayBottomPx, fieldWidthPx, motion, gentle, compactThread) {
                     val origin = Offset(x * widthPx, y * cellPx)
                     fun clipped(delta: Offset): Offset = Offset(
                         delta.x.coerceIn(-origin.x, fieldWidthPx - origin.x - widthPx),
@@ -451,11 +469,15 @@ private fun ExplosiveLetterField(
                     )
                     fun trayHit(point: Offset): Float? {
                         val hit = origin + point
-                        return hit.x.takeIf { it >= 0f && it < fieldWidthPx && hit.y >= trayTopPx && hit.y < trayBottomPx }
+                        return (hit.x - trayLeftPx).takeIf {
+                            hit.x >= trayLeftPx && hit.x < fieldWidthPx && hit.y >= trayTopPx && hit.y < trayBottomPx
+                        }
                     }
                     awaitEachGesture {
                         val down = awaitFirstDown(requireUnconsumed = false)
+                        if (compactThread) ignoreTiltTapUntil = 0L
                         val kinetics = TouchKinetics(down.position, down.uptimeMillis)
+                        var yieldedToScroll = false
                         var carriedFrom = Offset.Zero
                         var claimed = false
                         var accepted = false
@@ -464,10 +486,21 @@ private fun ExplosiveLetterField(
                             while (true) {
                                 val change = awaitPointerEvent().changes.singleOrNull()?.takeIf { it.id == down.id } ?: break
                                 if (change.isConsumed) break
+                                if (yieldedToScroll) {
+                                    if (!change.pressed) break
+                                    continue
+                                }
                                 val travel = change.position - down.position
                                 if (!claimed) {
                                     if (!change.pressed) break // Native click and accessibility action stay independent.
                                     if (travel.getDistance() < viewConfiguration.touchSlop) continue
+                                    if (compactThread && abs(travel.x) <= 1.18f * abs(travel.y)) {
+                                        // Leave it unconsumed for the thread. If the list
+                                        // cannot scroll, the same press is still not a tap.
+                                        yieldedToScroll = true
+                                        ignoreTiltTapUntil = Long.MAX_VALUE
+                                        continue
+                                    }
                                     if (pointerOwner != null) break
                                     pointerOwner = index
                                     claimed = true
@@ -495,6 +528,7 @@ private fun ExplosiveLetterField(
                                 }
                             }
                         } finally {
+                            if (yieldedToScroll) ignoreTiltTapUntil = android.os.SystemClock.uptimeMillis() + 160L
                             if (claimed && pointerOwner == index) {
                                 pointerOwner = null; dropX = null; latestMotion = null
                                 if (motion && !accepted && drag.getDistance() > 1f) {
@@ -508,7 +542,10 @@ private fun ExplosiveLetterField(
                 }
                 Box(Modifier.zIndex(if (pointerOwner == index) 1f else 0f)
                     .absoluteOffset(x = width * x, y = cell * y).width(width).height(cell)
-                    .clickable(enabled = ready, role = Role.Button) { if (pointerOwner == null && spring == null) currentGather(index) }
+                    .clickable(enabled = ready, role = Role.Button) {
+                        if (pointerOwner == null && spring == null &&
+                            (!compactThread || android.os.SystemClock.uptimeMillis() >= ignoreTiltTapUntil)) currentGather(index)
+                    }
                     .then(dragModifier)
                     .semantics { contentDescription = "Gather ${page[index]}" }
                     .graphicsLayer {

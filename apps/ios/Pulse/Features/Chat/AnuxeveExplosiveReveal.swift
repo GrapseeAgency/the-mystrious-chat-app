@@ -7,7 +7,18 @@ struct ExplosiveStageWidthKey: PreferenceKey {
     static func reduce(value: inout Bool, nextValue: () -> Bool) { value = nextValue() || value }
 }
 
-/// In-thread interaction only. The data is always the recipient's real text;
+private struct CompactExplosiveThreadKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    var pulseCompactExplosiveThread: Bool {
+        get { self[CompactExplosiveThreadKey.self] }
+        set { self[CompactExplosiveThreadKey.self] = newValue }
+    }
+}
+
+/// The data is always the recipient's real text;
 /// authored Three.js path samples move the existing glyphs without a web scene.
 @MainActor
 struct AnuxeveExplosiveReveal: View {
@@ -17,6 +28,7 @@ struct AnuxeveExplosiveReveal: View {
     @Environment(\.accessibilityReduceMotion) private var systemReduced
     @Environment(\.pulseAnimationIntensity) private var intensity
     @Environment(\.scenePhase) private var phase
+    @Environment(\.pulseCompactExplosiveThread) private var compactThread
     @AppStorage(PulsePrefs.reducedMotionKey) private var appReduced = false
     private var reduced: Bool { systemReduced || appReduced || intensity == .still }
     @State private var retiredExpiry: String?
@@ -87,7 +99,8 @@ struct AnuxeveExplosiveReveal: View {
                             min(1, max(0, (ProcessInfo.processInfo.systemUptime - $0) / flightDuration))
                         } ?? 1
                         ExplosiveLetterField(page: page, order: order, gathered: gathered, fraction: fraction,
-                                             active: active, motion: !reduced, gentle: intensity == .gentle) { index in
+                                             active: active, motion: !reduced, gentle: intensity == .gentle,
+                                             compactThread: compactThread) { index in
                             guard active, opened, indexedText == content, pageIndex == renderedPage, pass == renderedPass, !reading,
                                   order.contains(index) else { return }
                             if gatheredByPage[renderedPage, default: []].insert(index).inserted {
@@ -100,7 +113,8 @@ struct AnuxeveExplosiveReveal: View {
                         gathered.contains(index) || letter.isWhitespace ? String(letter) : "·"
                     }.joined(), complete: false)
                     if flightStart == nil || reduced {
-                        Text("Tap a letter or drag it to the tray.").font(.caption)
+                        Text(compactThread ? "Tap a letter or slide it into the tray beside it." :
+                            "Tap a letter or drag it to the tray.").font(.caption)
                         action("Gather the rest of this page") {
                             guard active, opened, !reading, indexedText == content, pageIndex == renderedPage, pass == renderedPass else { return }
                             gatheredByPage[renderedPage] = Set(order)
@@ -145,6 +159,7 @@ struct AnuxeveExplosiveReveal: View {
         .onChange(of: intensity) { _, _ in flightStart = nil }
         .onChange(of: phase) { _, phase in if phase != .active { closeInteraction() } }
         .onChange(of: content) { _, _ in closeInteraction() }
+        .onChange(of: compactThread) { _, _ in closeInteraction() }
         .onChange(of: expiresAt) { _, _ in closeInteraction() }
         .onDisappear { closeInteraction() }
     }
@@ -174,8 +189,9 @@ struct AnuxeveExplosiveReveal: View {
         // Index only for an explicit open or resume; never while covered.
         var start = content.startIndex
         var boundaries = [start]
+        let pageLength = compactThread ? 2 : 12
         while start != content.endIndex {
-            start = content.index(start, offsetBy: 12, limitedBy: content.endIndex) ?? content.endIndex
+            start = content.index(start, offsetBy: pageLength, limitedBy: content.endIndex) ?? content.endIndex
             boundaries.append(start)
         }
         indexedText = content
@@ -257,29 +273,35 @@ private struct ExplosiveLetterField: View {
     let active: Bool
     let motion: Bool
     let gentle: Bool
+    let compactThread: Bool
     let gather: (Int) -> Void
     @Environment(\.pulseRaisedContrast) private var raised
     @Environment(\.dynamicTypeSize) private var textSize
+    @Environment(\.layoutDirection) private var layoutDirection
     @ScaledMetric(relativeTo: .subheadline) private var rowHeight: CGFloat = 46
     @ScaledMetric(relativeTo: .caption2) private var trayHeight: CGFloat = 48
     @State private var pointerOwner: Int?
     @State private var dropX: CGFloat?
     @State private var impression: LetterImpression?
     private var overTray: Bool { dropX != nil }
-    private var columns: Int { textSize.isAccessibilitySize ? 2 : 3 }
+    private var columns: Int { compactThread || textSize.isAccessibilitySize ? 2 : 3 }
 
     var body: some View {
         let rows = (order.count + columns - 1) / columns
-        let trayTop = CGFloat(rows) * rowHeight + 8
+        let trayTop = compactThread ? 0 : CGFloat(rows) * rowHeight + 8
+        let trayDepth = compactThread ? rowHeight : trayHeight
         let ordered = order.sorted()
         GeometryReader { space in
-            let tileWidth = space.size.width / CGFloat(columns)
-            let tray = CGRect(x: 0, y: trayTop, width: space.size.width, height: trayHeight)
+            let tileWidth = space.size.width / CGFloat(columns + (compactThread ? 1 : 0))
+            // Thread drops stay across one rail; they don't need to fight the
+            // reply scroll view to reach a tray below the visible viewport.
+            let trayLeft = compactThread ? tileWidth * CGFloat(columns) : 0
+            let tray = CGRect(x: trayLeft, y: trayTop, width: space.size.width - trayLeft, height: trayDepth)
             ZStack(alignment: .topLeading) {
                 RoundedRectangle(cornerRadius: 10)
                     .fill(.primary.opacity(overTray ? 0.13 : 0.055))
                     .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(.primary.opacity(raised || overTray ? 1 : 0.28), lineWidth: raised || overTray ? 2 : 1))
-                    .overlay { trayInk }
+                    .overlay { trayInk(originX: trayLeft) }
                     .overlay { trayLabel }
                     .frame(width: tray.width, height: tray.height)
                     .position(x: tray.midX, y: tray.midY)
@@ -290,14 +312,16 @@ private struct ExplosiveLetterField: View {
                         let y = CGFloat(destination / columns) * rowHeight
                         let pose = Self.pose(index: index, fraction: fraction)
                         let flare = CGFloat(sin(.pi * fraction) * (gentle ? 0.32 : 0.74))
-                        let firstX = (space.size.width - tileWidth) * (0.14 + 0.72 * ((CGFloat(source) + 0.5) / CGFloat(ordered.count)))
+                        let tileRailWidth = compactThread ? trayLeft : space.size.width
+                        let firstX = (tileRailWidth - tileWidth) * (0.14 + 0.72 * ((CGFloat(source) + 0.5) / CGFloat(ordered.count)))
                         let firstY = CGFloat(max(0, rows - 1)) * rowHeight * 0.44
                         let travel = (1 - pose.x) * (gentle ? 0.28 : 1)
                         let dx = (firstX - x) * travel
                         let dy = (firstY - y) * travel + pose.y * min(tileWidth, rowHeight) * (gentle ? 0.4 : 1)
                         let cell = CGRect(x:x,y:y,width:tileWidth,height:rowHeight)
                         ExplosiveLetter(letter: String(page[index]), cell:cell, ready: active && fraction >= 1,
-                            tray:tray, flare:flare, motion: motion, gentle: gentle, raised: raised, claim: {
+                            tray:tray, flare:flare, motion: motion, gentle: gentle, raised: raised,
+                            horizontalRail: compactThread, claim: {
                                 guard pointerOwner == nil || pointerOwner == index else { return false }
                                 pointerOwner = index
                                 return true
@@ -323,20 +347,24 @@ private struct ExplosiveLetterField: View {
                 }
             }
             .frame(width: space.size.width, height: tray.maxY, alignment: .topLeading)
+            // The compact rail uses physical x coordinates. Leave the surrounding
+            // thread and the reading proof in the reader's own layout direction.
+            .environment(\.layoutDirection, compactThread ? .leftToRight : layoutDirection)
             .coordinateSpace(name: "anuxeve-letter-tray")
         }
-        .frame(height: trayTop + trayHeight)
+        .frame(height: trayTop + trayDepth)
     }
 
-    private var trayInk: some View {
+    private func trayInk(originX: CGFloat) -> some View {
         TimelineView(.animation(minimumInterval: gentle ? 1.0 / 30 : 1.0 / 60, paused: impression == nil || !motion)) { _ in
             Canvas { context, size in
                 let rail = size.height * 0.8
                 var rule = Path()
                 rule.move(to: CGPoint(x: 8, y: rail))
                 rule.addLine(to: CGPoint(x: size.width - 8, y: rail))
-                for slot in 1...11 {
-                    let x = size.width * CGFloat(slot) / 12
+                let divisions = compactThread ? 4 : 12
+                for slot in 1..<divisions {
+                    let x = size.width * CGFloat(slot) / CGFloat(divisions)
                     rule.move(to: CGPoint(x: x, y: rail))
                     rule.addLine(to: CGPoint(x: x, y: rail + 3))
                 }
@@ -345,8 +373,9 @@ private struct ExplosiveLetterField: View {
                     let age = min(1, max(0, (ProcessInfo.processInfo.systemUptime - imprint.time) / (gentle ? 0.17 : 0.30)))
                     let span = (6 + imprint.energy * 8) * CGFloat(0.55 + 0.45 * age)
                     let spread = (2 + imprint.energy * 4) * CGFloat(age)
-                    let from = max(0, imprint.x - span)
-                    let to = min(size.width, imprint.x + span)
+                    let center = imprint.x - originX
+                    let from = max(0, center - span)
+                    let to = min(size.width, center + span)
                     for (shift, opacity) in [(-spread, 0.73), (spread, 0.18)] {
                         var ink = Path()
                         ink.move(to: CGPoint(x:from, y:rail + shift))
@@ -357,8 +386,8 @@ private struct ExplosiveLetterField: View {
                 }
                 if let dropX {
                     var cursor = Path()
-                    cursor.move(to: CGPoint(x: dropX, y: rail - 5))
-                    cursor.addLine(to: CGPoint(x: dropX, y: rail + 6))
+                    cursor.move(to: CGPoint(x: dropX - originX, y: rail - 5))
+                    cursor.addLine(to: CGPoint(x: dropX - originX, y: rail + 6))
                     context.stroke(cursor, with: .foreground, lineWidth: 2)
                 }
             }
@@ -372,7 +401,8 @@ private struct ExplosiveLetterField: View {
     }
 
     private var trayLabel: some View {
-        Text(overTray ? "RELEASE TO GATHER" : "LETTER TRAY").font(.caption2.weight(.semibold)).tracking(1.3)
+        Text(compactThread ? (overTray ? "DROP" : "TRAY") : (overTray ? "RELEASE TO GATHER" : "LETTER TRAY"))
+            .font(.caption2.weight(.semibold)).tracking(1.3)
     }
 
     private static func pose(index: Int, fraction: Double) -> (x: CGFloat, y: CGFloat, z: CGFloat) {
@@ -404,6 +434,7 @@ private struct ExplosiveLetter: View {
     let motion: Bool
     let gentle: Bool
     let raised: Bool
+    let horizontalRail: Bool
     let claim: () -> Bool
     let hover: (CGFloat?) -> Void
     let release: () -> Void
@@ -473,7 +504,9 @@ private struct ExplosiveLetter: View {
                 let now = ProcessInfo.processInfo.systemUptime
                 if !attempted {
                     let rest = displaced(at: now)
-                    attempted = true; dragVisit = UUID(); ownsDrag = claim()
+                    attempted = true; dragVisit = UUID()
+                    if horizontalRail, abs(value.translation.width) <= 1.18 * abs(value.translation.height) { return }
+                    ownsDrag = claim()
                     if ownsDrag {
                         carriedFrom = rest; returning = nil
                         kinetics = TouchKinetics(point: value.startLocation, at: now - 0.016)
@@ -487,6 +520,13 @@ private struct ExplosiveLetter: View {
             }
             .onEnded { value in
                 let now = ProcessInfo.processInfo.systemUptime
+                if horizontalRail && ownsDrag {
+                    drag = clipped(CGSize(width: carriedFrom.width + value.translation.width,
+                                          height: carriedFrom.height + value.translation.height))
+                    if kinetics?.point != value.location {
+                        _ = kinetics?.move(value.location, at: now, limit: cell.height * 22)
+                    }
+                }
                 let speed = kinetics?.released(at: now) ?? .zero
                 if ready && ownsDrag && tray.contains(value.location) {
                     let strength = min(1, hypot(speed.width, speed.height) / max(1, cell.height * 13))
