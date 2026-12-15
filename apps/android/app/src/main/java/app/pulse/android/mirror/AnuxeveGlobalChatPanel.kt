@@ -42,6 +42,7 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
  var remove by remember(bound,boundary){mutableStateOf<String?>(null)}
  var revision by remember(bound,boundary){mutableStateOf(0)}
  var notice by remember(bound,boundary){mutableStateOf<String?>(null)}
+ var confirmedPost by remember(bound,boundary){mutableStateOf<String?>(null)}
  val scope=rememberCoroutineScope()
  val lifecycle by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
  fun current()=repository.globalChatScope()==boundary&&bound.globalChatScope()==boundary
@@ -214,7 +215,8 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
         catch(cancelled:CancellationException){throw cancelled}
         catch(_:Exception){trackingError="Message sent. Check the saved receipt to clear recovery."}
        }
-       draft="";sendKey=null;latest();notice="Message sent."
+       confirmedPost = r.getOrNull()?.message?.id
+       draft="";sendKey=null;latest();notice="Published to Global Chat."
       }
       "leave"->{draft="";sendKey=null;latest()}
       "join"->{latest()}
@@ -222,6 +224,7 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
       "remove"->{
        val id=action.messageId
        if(id!=null)page=page?.removingMessage(id)
+       if(confirmedPost==id)confirmedPost=null
        remove=null
        notice="Message removed from Global Chat."
       }
@@ -260,6 +263,8 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
      if(!current()||!foreground()||pendingSend!=key)return@launch
      pendingSend=null
      if(sendKey==key){if(proof.state!="cancelled")draft="";sendKey=null}
+     confirmedPost=proof.messageId.takeIf { proof.state=="published" }
+     if(confirmedPost!=null)latest()
      notice=when(proof.state){
       "cancelled"->"The previous send was cancelled before publishing."
       "removed"->"The previous message was sent and later removed."
@@ -280,7 +285,7 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
     if (open && trackingReady && foreground() && restored != null) resolvePending(restored)
  }
  Column(Modifier.fillMaxWidth().padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
-  OutlinedButton(onClick={open=!open;if(!open){latest();actionError=null;notice=null}},enabled=!busy,modifier=Modifier.fillMaxWidth()){Text(if(open)"Close Global Chat" else "Global Chat")}
+  OutlinedButton(onClick={open=!open;if(!open){latest();actionError=null;notice=null;confirmedPost=null}},enabled=!busy,modifier=Modifier.fillMaxWidth()){Text(if(open)"Close Global Chat" else "Global Chat")}
   if(open){
    pageError?.let{Text(it,color=MaterialTheme.colorScheme.error)}
    actionError?.let{Text(it,color=MaterialTheme.colorScheme.error)}
@@ -329,6 +334,15 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
     else key(before) {
      val newestPage=before.isEmpty()
      val timeline=rememberLazyListState()
+     val postIndex=if(newestPage) p.messages.indexOfFirst { it.id == confirmedPost && it.authorId == owner } else -1
+     if(postIndex >= 0) TextButton(enabled=!busy,onClick={
+      val signedPage = freshPage()
+      val id = confirmedPost
+      val currentIndex = signedPage?.messages?.indexOfFirst { it.id == id && it.authorId == owner } ?: -1
+      if (currentIndex >= 0 && before.isEmpty()) scope.launch {
+       if (freshPage() === signedPage && before.isEmpty() && confirmedPost == id) timeline.scrollToItem(currentIndex)
+      }
+     }){Text("Find my published post")}
      val atNewest by remember(timeline){
       derivedStateOf{timeline.firstVisibleItemIndex==0&&timeline.firstVisibleItemScrollOffset==0}
      }
@@ -337,6 +351,8 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
       items(if(newestPage)p.messages else p.messages.asReversed(),key={it.id}){m->
        Column(Modifier.fillMaxWidth().padding(vertical=4.dp)){
         Text(m.name+(m.username?.let{" · @"+it}?:""),style=MaterialTheme.typography.labelMedium)
+        if(m.id==confirmedPost && m.authorId==owner)
+         Text("Your confirmed post",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.primary)
         Text(m.content,style=MaterialTheme.typography.bodyMedium)
         if(m.authorId!=owner)TextButton(onClick={report=m.id},enabled=!busy){Text("Report")}
         else if(p.canRemoveOwnMessages)TextButton(onClick={remove=m.id;actionError=null},enabled=!busy){Text("Remove")}

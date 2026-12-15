@@ -1440,6 +1440,8 @@ private extension Optional where Wrapped == String {
 struct MirrorMaskGlyph: View {
     let avatar: String
     var size: CGFloat = 24
+    @Environment(\.pulseRaisedContrast) private var raised
+    @Environment(\.colorSchemeContrast) private var contrast
 
     private struct Glyph {
         let outline: [(CGFloat, CGFloat)]
@@ -1454,6 +1456,14 @@ struct MirrorMaskGlyph: View {
     ]
 
     var body: some View {
+        Group {
+            if let cell = PressroomCells.masque(avatar) {
+                PressroomMaterial(cell: cell, enabled: !raised && contrast != .increased) { vector }
+            } else { vector }
+        }.frame(width: size, height: size).accessibilityHidden(true)
+    }
+
+    private var vector: some View {
         Canvas { context, bounds in
             guard let glyph = Self.glyphs[avatar] else { return }
             let unit = min(bounds.width, bounds.height) / 28

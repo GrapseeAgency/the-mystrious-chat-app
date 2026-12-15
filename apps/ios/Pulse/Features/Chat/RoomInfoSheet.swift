@@ -343,6 +343,7 @@ struct RoomInfoSheet: View {
 struct AnuxeveDmDeletionSection: View {
     @ObservedObject var session: PulseSession
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.dismiss) private var returnToChat
     let room: String
     var embedded = false
 
@@ -379,6 +380,7 @@ struct AnuxeveDmDeletionSection: View {
         if let explanation = error ?? reviewNotice {
             Text(explanation).font(.caption).foregroundStyle(.red)
         }
+        if reviewNotice != nil { Button("Back to chat") { returnToChat() }.disabled(intent != nil) }
     }
 
     @ViewBuilder
@@ -398,9 +400,14 @@ struct AnuxeveDmDeletionSection: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(error).font(.caption)
                     Button("Retry deletion status") { retry += 1 }.buttonStyle(.bordered)
+                    if reviewNotice != nil { Button("Back to chat") { returnToChat() } }
                 }
             } else {
-                Section { Text(error).font(.caption); Button("Retry") { retry += 1 } }
+                Section {
+                    Text(error).font(.caption)
+                    Button("Retry deletion status") { retry += 1 }
+                    if reviewNotice != nil { Button("Back to chat") { returnToChat() } }
+                }
             }
         } else if session.ready && session.isForeground {
             ProgressView("Checking deletion eligibility…")

@@ -13,7 +13,7 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.launch
 
 @Composable
-internal fun AnuxeveDmDeletionPanel(repository:PulseRepository,owner:String,room:String,onDeleted:()->Unit){
+internal fun AnuxeveDmDeletionPanel(repository:PulseRepository,owner:String,room:String,onDeleted:()->Unit,onReturnToChat:()->Unit){
     val epoch=repository.attachmentSessionKey()
     val bound=remember(repository,owner,epoch){repository.boundDmDeletion()} ?: return
     var status by remember(bound,room){mutableStateOf<AnuxeveDmDeletion?>(null)}
@@ -64,6 +64,7 @@ internal fun AnuxeveDmDeletionPanel(repository:PulseRepository,owner:String,room
             Text(error ?: reviewNotice ?: "Shared deletion is unavailable for this chat.",
                 color=MaterialTheme.colorScheme.onSurfaceVariant)
             TextButton(onClick={retry++}){Text("Check again")}
+            if (reviewNotice != null) TextButton(onClick=onReturnToChat){Text("Back to chat")}
         }
         return
     }
@@ -77,6 +78,7 @@ internal fun AnuxeveDmDeletionPanel(repository:PulseRepository,owner:String,room
             Text(if (busy) "Confirming deletion…" else "Review deletion")
         }
         (error ?: reviewNotice)?.let{Text(it,color=MaterialTheme.colorScheme.error,style=MaterialTheme.typography.bodySmall)}
+        if (reviewNotice != null) TextButton(onClick=onReturnToChat,enabled=!busy){Text("Back to chat")}
     }
     armed?.let { target ->
         AlertDialog(

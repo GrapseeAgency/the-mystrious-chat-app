@@ -64,6 +64,7 @@ fun AnuxeveWhisperline(id: String, content: String, ink: Color, mine: Boolean, e
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val reduced = LocalPulseReducedMotion.current || app.pulse.ui.PulseMotionGate.quiet
     val gentle = LocalPulseGentleMotion.current
+    val highContrast = app.pulse.ui.LocalPulseHighContrast.current
     var active by remember(lifecycle) { mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
     val window = LocalWindowInfo.current
     val focused = window.isWindowFocused
@@ -146,27 +147,33 @@ fun AnuxeveWhisperline(id: String, content: String, ink: Color, mine: Boolean, e
                     ) { change, _ -> if (touch != null) { change.consume(); sample(change.position.x) } }
                 } finally { lift() }
             }
-            Box(strip.then(trace).then(if (mayPlay) Modifier.clickable(role = Role.Button,
-                onClickLabel = if (cue == null) "Play Whisperline artwork" else "Stop Whisperline artwork") {
-                if (owns) stop() else if (window.isWindowFocused && inTime() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
-                    traceAt = null; cue = ChatArtworkPlaybackSeat.acquire()
-                }
-            }.semantics { contentDescription = if (owns) "Stop Whisperline artwork" else if (gentle) "Whisperline artwork" else "Whisperline artwork: play or trace" } else Modifier),
-                contentAlignment = Alignment.CenterStart) {
-                val ready = atlas
-                if (mayPlay && owns && ready != null && ready.first === cue) {
-                    key(ready.first, id, content) {
-                        AndroidView(
-                            factory = { host -> WhisperAtlasView(host, ready.second, gentle) {
-                                if (cue === ready.first) stop()
-                            } },
-                            modifier = Modifier.width(112.dp).height(23.dp),
-                            onRelease = { it.release() },
-                            update = { it.seek(traceAt) },
-                        )
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                Box(strip.then(trace).then(if (mayPlay) Modifier.clickable(role = Role.Button,
+                    onClickLabel = if (cue == null) "Play Whisperline artwork" else "Stop Whisperline artwork") {
+                    if (owns) stop() else if (window.isWindowFocused && inTime() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                        traceAt = null; cue = ChatArtworkPlaybackSeat.acquire()
                     }
-                } else {
-                    Image(requireNotNull(poster).asImageBitmap(), null, Modifier.width(112.dp).height(23.dp))
+                }.semantics { contentDescription = if (owns) "Stop Whisperline artwork" else if (gentle) "Whisperline artwork" else "Whisperline artwork: play or trace" } else Modifier),
+                    contentAlignment = Alignment.CenterStart) {
+                    val ready = atlas
+                    if (mayPlay && owns && ready != null && ready.first === cue) {
+                        key(ready.first, id, content) {
+                            AndroidView(
+                                factory = { host -> WhisperAtlasView(host, ready.second, gentle) {
+                                    if (cue === ready.first) stop()
+                                } },
+                                modifier = Modifier.width(112.dp).height(23.dp),
+                                onRelease = { it.release() },
+                                update = { it.seek(traceAt) },
+                            )
+                        }
+                    } else {
+                        Image(requireNotNull(poster).asImageBitmap(), null, Modifier.width(112.dp).height(23.dp))
+                    }
+                }
+                if (!highContrast) {
+                    val stroke = if (owns && mayPlay && !gentle) (traceAt ?: 0) / (WhisperFrames - 1f) else 0f
+                    PressroomMaterial(PressroomCells.inkSeal(stroke), Modifier.size(33.dp), light = .93f)
                 }
             }
             if (mayPlay && !gentle) Text("Tap to play · Slide to trace", color = ink, fontSize = 11.sp)

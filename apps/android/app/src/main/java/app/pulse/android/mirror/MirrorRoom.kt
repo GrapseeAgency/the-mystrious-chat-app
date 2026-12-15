@@ -6806,10 +6806,20 @@ private val maskGlyphs = mapOf(
 @Composable
 private fun MirrorMaskGlyph(avatar: String, sizeDp: Int = 24) {
     val glyph = maskGlyphs[avatar] ?: return
+    val cell = app.pulse.ui.media.PressroomCells.masque(avatar) ?: return
+    val size = Modifier.size(sizeDp.dp)
+    val stronger = app.pulse.ui.LocalPulseHighContrast.current
+    app.pulse.ui.media.PressroomMaterial(cell.toFloat(), size, enabled = !stronger) {
+        DrawMirrorMaskGlyph(glyph, size)
+    }
+}
+
+@Composable
+private fun DrawMirrorMaskGlyph(glyph: MaskGlyph, modifier: Modifier) {
     val ink = MirrorArt.Text
     val detail = MirrorArt.Bg
     val paper = MirrorArt.Faint.copy(alpha = 0.18f)
-    androidx.compose.foundation.Canvas(Modifier.size(sizeDp.dp)) {
+    androidx.compose.foundation.Canvas(modifier) {
         val unit = minOf(size.width, size.height) / 28f
         val center = Offset(size.width / 2f, size.height / 2f)
         fun path(coords: IntArray, closed: Boolean) = androidx.compose.ui.graphics.Path().apply {

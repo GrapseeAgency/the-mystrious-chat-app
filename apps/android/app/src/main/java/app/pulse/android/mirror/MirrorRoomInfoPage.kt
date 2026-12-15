@@ -1965,7 +1965,7 @@ internal fun MirrorRoomInfoPage(
                 )
 
                 if (!isGroup && peerId != null && peerId != viewerId) {
-                    AnuxeveDmDeletionPanel(repository,viewerId,conversationId,onLeft)
+                    AnuxeveDmDeletionPanel(repository,viewerId,conversationId,onLeft,onDismiss)
                 }
 
                 // ENCRYPTION section (DMs only)
@@ -2511,8 +2511,17 @@ private fun InfoThemePicker(
             }
         }
         draft?.let { choice ->
-            if (stale) Text("The saved theme changed. Review this preview against the latest choice before saving.",
-                color = BotanicalChrome.text, fontSize = 12.sp)
+            if (stale) {
+                Text("The saved theme changed. Compare it with your preview before saving.",
+                    color = BotanicalChrome.text, fontSize = 12.sp)
+                Text(review?.let {
+                    val saved = it.value
+                    if (saved == null) "Saved: Appearance default · " + infoWallpaperLabel(globalWallpaper)
+                    else "Saved: " + infoWallpaperLabel(saved.wallpaper) +
+                        (saved.tint?.let { tint -> " · " + infoTintLabel(tint) } ?: " · No tint")
+                } ?: "The current saved theme still needs confirmation.",
+                    color = BotanicalChrome.muted, fontSize = 12.sp)
+            }
             androidx.compose.material3.TextButton(onClick = { draft = null }) { Text("Discard preview") }
             if (stale) {
                 androidx.compose.material3.OutlinedButton(enabled = enabled, onClick = {

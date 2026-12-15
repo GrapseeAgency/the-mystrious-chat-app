@@ -1158,6 +1158,7 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
  @State private var recoveryCheck:GlobalSendResolution?
  @State private var cancelReview:String?
  @State private var globalTailVisible=false
+ @State private var confirmedPost:String?
  private var busy:Bool{intent != nil || recoveryCheck != nil || membershipWork != nil}
  private var journal:PulseGlobalSendJournal{.init(owner:scope.owner,gateway:scope.gateway)}
  private var membershipJournal:PulseGlobalMembershipJournal{.init(owner:scope.owner,gateway:scope.gateway)}
@@ -1234,7 +1235,7 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
   VStack(alignment:.leading,spacing:12){
    Button(opened ? "Close Global Chat":"Global Chat"){
     opened.toggle()
-    if !opened{latest();actionError=nil;notice=nil}
+    if !opened{latest();actionError=nil;notice=nil;confirmedPost=nil}
    }.disabled(busy)
    if opened{
     if let pageError{Text(pageError).font(.caption).foregroundStyle(.red)}
@@ -1299,12 +1300,21 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
       }
       if p.membership==nil{Text("This server doesn’t support reviewed membership changes.").font(.caption)}
       ScrollViewReader{proxy in
+       if before.isEmpty, let post = confirmedPost, p.messages.contains(where: { $0.id == post && $0.authorId == scope.owner }) {
+        Button("Find my published post") {
+         guard before.isEmpty, freshPage()?.messages.contains(where: { $0.id == post && $0.authorId == scope.owner }) == true else { return }
+         proxy.scrollTo(post, anchor: .center)
+        }.disabled(busy)
+       }
        ScrollView{
         LazyVStack(alignment:.leading,spacing:10){
          if p.messages.isEmpty{Text("No visible messages yet.").font(.caption)}
          ForEach(Array(p.messages.reversed())){m in
           VStack(alignment:.leading,spacing:4){
            Text(m.name+(m.username.map{" · @"+$0} ?? "")).font(.caption.weight(.semibold))
+           if m.id == confirmedPost, m.authorId == scope.owner {
+            Text("Your confirmed post").font(.caption2.weight(.semibold)).foregroundStyle(PulseTheme.accent)
+           }
            Text(m.content).font(.subheadline)
            if m.authorId != session.viewer?.id{
             Menu("Report"){ForEach(["spam","harassment","unsafe","other"],id:\.self){reason in Button(reason.capitalized){intent=AnuxeveGlobalAction(action:"report",messageId:m.id,reason:reason)}}}.font(.caption).disabled(busy)
@@ -1312,7 +1322,7 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
             Button("Remove",role:.destructive){removeId=m.id;actionError=nil}.font(.caption).disabled(busy)
            }
            Divider()
-          }.frame(maxWidth:.infinity,alignment:.leading)
+          }.frame(maxWidth:.infinity,alignment:.leading).id(m.id)
          }
          Color.clear.frame(height:1).id("global-chat-newest")
           .onAppear{globalTailVisible=true}
@@ -1453,7 +1463,8 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
    }
    guard owns(api) else{return}
    do{
-    do { _ = try await api.anuxeveGlobalAction(action) }
+    var actionReceipt: AnuxeveGlobalReceipt?
+    do { actionReceipt = try await api.anuxeveGlobalAction(action) }
     catch is CancellationError { throw CancellationError() }
     catch {
         guard owns(api), ["remove", "report"].contains(action.action),
@@ -1463,13 +1474,15 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
     if action.action=="send",let key=action.clientId{
      do{try journal.remove(key);pendingSend=nil}
      catch{trackingError="Message sent. Check the saved receipt to clear recovery."}
-     draft="";sendKey=nil;latest();notice="Message sent."
+     confirmedPost=actionReceipt?.message?.id
+     draft="";sendKey=nil;latest();notice="Published to Global Chat."
     }
     if action.action=="leave"{draft="";sendKey=nil;latest()}
     if action.action=="join"{latest()}
     if action.action=="report"{notice="Report received."}
     if action.action=="remove",let id=action.messageId{
      page=page?.removingMessage(id)
+     if confirmedPost==id { confirmedPost=nil }
      removeId=nil
      notice="Message removed from Global Chat."
     }
@@ -1508,6 +1521,8 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
     }else{
      try journal.remove(key);pendingSend=nil
      if sendKey==key{if proof.state != "cancelled"{draft=""};sendKey=nil}
+     confirmedPost=proof.state == "published" ? proof.messageId : nil
+     if confirmedPost != nil { latest() }
      switch proof.state {
      case "cancelled":notice="The previous send was cancelled before publishing."
      case "removed":notice="The previous message was sent and later removed."

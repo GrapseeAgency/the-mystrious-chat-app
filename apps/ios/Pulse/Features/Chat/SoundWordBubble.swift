@@ -230,6 +230,10 @@ struct SoundWordBubble: View {
         case "bird": return "Birdsong"
         case "heart": return "Heartbeat"
         case "bell": return "Bell"
+        case "ember": return "Fire crackle"
+        case "thunder": return "Thunder"
+        case "steps": return "Footsteps"
+        case "glass": return "Glass chime"
         default: return "Soft tone"
         }
     }
@@ -237,6 +241,7 @@ struct SoundWordBubble: View {
     private func inkStrip(clip: String, position: Double?) -> some View {
         Canvas { context, size in
             guard let envelope = SoundWordEnvelopes.byClip[clip], size.width > 8 else { return }
+            let brightness = SoundWordEnvelopes.brightness[clip]
             let y = size.height * 0.56
             let span = size.width - 8
             let step = span / CGFloat(envelope.count)
@@ -249,7 +254,9 @@ struct SoundWordBubble: View {
                 let x = 4 + span * CGFloat(amount)
                 let amplitude = size.height * (0.08 + 0.31 * CGFloat(level))
                 let lit = position.map { amount <= $0 } == true
-                let ink: Color = lit ? Color(red: 0.94, green: 0.64, blue: 0.42) :
+                let fraction = min(1, max(0, brightness?[i] ?? 0))
+                let ink: Color = lit ? Color(red: 0.94 - 0.40 * fraction, green: 0.64 + 0.19 * fraction,
+                                             blue: 0.42 + 0.47 * fraction) :
                     .primary.opacity(position == nil ? 0.64 : 0.33)
                 var mark = Path()
                 mark.move(to: CGPoint(x: x, y: y - amplitude))
@@ -296,6 +303,8 @@ struct ExplosiveEmojiBubble: View {
     @Environment(\.accessibilityReduceMotion) private var systemReduced
     @Environment(\.pulseAnimationIntensity) private var intensity
     @Environment(\.scenePhase) private var scene
+    @Environment(\.pulseRaisedContrast) private var raised
+    @Environment(\.colorSchemeContrast) private var contrast
     @AppStorage(PulsePrefs.reducedMotionKey) private var appReduced = false
     @State private var launch: TimeInterval?
     @State private var pressedAt: TimeInterval?
@@ -351,6 +360,11 @@ struct ExplosiveEmojiBubble: View {
                     let charge = held ? min(1, max(0, (now - (pressedAt ?? now)) / 0.52)) : 0
                     let printed = still && !orbit.isMultiple(of: 2)
                     ZStack {
+                        let glow = held ? charge : strength * (1 - t)
+                        if !still && intensity == .standard && !raised && contrast != .increased && glow > 0 {
+                            PressroomMaterial(cell: chargeCell, light: 0.84 * glow) { EmptyView() }
+                                .frame(width: 57 + glow * 24, height: 57 + glow * 24)
+                        }
                         if t < 1 || charge > 0 || printed {
                             nativeSparks(progress: printed ? 0.65 : t, charge: charge, printed: printed)
                         }
@@ -384,6 +398,14 @@ struct ExplosiveEmojiBubble: View {
         .onChange(of: intensity) { _, _ in clear() }
         .onChange(of: emoji) { _, _ in clear() }
         .onDisappear { clear() }
+    }
+
+    private var chargeCell: Double {
+        switch ink {
+        case .petal: PressroomCells.petal
+        case .current: PressroomCells.current
+        case .facet: PressroomCells.facet
+        }
     }
 
     private func liftReset() { pressedAt = nil; liftedAt = nil }

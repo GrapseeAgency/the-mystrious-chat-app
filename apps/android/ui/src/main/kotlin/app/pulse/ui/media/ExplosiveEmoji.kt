@@ -35,6 +35,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.pulse.ui.LocalPulseGentleMotion
+import app.pulse.ui.LocalPulseHighContrast
 import app.pulse.ui.LocalPulseReducedMotion
 import app.pulse.ui.PulseMotionGate
 import kotlin.math.*
@@ -78,6 +79,7 @@ fun ExplosiveEmoji(emoji: String, color: Color, expiresAtMs: Long? = null) {
     val motion = lifecycle == Lifecycle.State.RESUMED && focused &&
         !LocalPulseReducedMotion.current && !PulseMotionGate.quiet
     val gentle = LocalPulseGentleMotion.current
+    val contrast = LocalPulseHighContrast.current
     val ink = remember(emoji) { emojiInk(emoji) }
     val interactions = remember(emoji) { MutableInteractionSource() }
     var pressed by remember(emoji) { mutableStateOf<BurstPress?>(null) }
@@ -137,6 +139,16 @@ fun ExplosiveEmoji(emoji: String, color: Color, expiresAtMs: Long? = null) {
                     alpha = .55f + strength * .36f
                 })
             }
+        }
+        if (motion && !gentle && !contrast && (held || (inFlight && strength > .17f))) {
+            val cell = when (ink) {
+                BurstInk.Petal -> PressroomCells.Petal
+                BurstInk.Current -> PressroomCells.Current
+                BurstInk.Facet -> PressroomCells.Facet
+            }
+            val chargeLight = if (held) charge.value else strength * (1f - phase.value)
+            PressroomMaterial(cell.toFloat(), Modifier.size((57f + chargeLight * 24f).dp),
+                light = (.84f * chargeLight).coerceIn(0f, 1f))
         }
         if (held || inFlight || (!motion && replay % 2 == 1)) Canvas(Modifier.matchParentSize()) {
             val t = if (motion) phase.value else .65f

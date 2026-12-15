@@ -22,6 +22,10 @@ enum SoundWordScore {
         case "bird", "birds", "song", "morning", "পাখি", "পাখির", "ভোর", "🐦": return "bird"
         case "heart", "love", "heartbeat", "ভালোবাসি", "ভালোবাসা", "হৃদয়", "♥", "❤️", "💕": return "heart"
         case "bell", "star", "stars", "moon", "ঘণ্টা", "তারা", "চাঁদ", "⭐", "✨", "🔔": return "bell"
+        case "fire", "embers", "ember", "flame", "আগুন", "অঙ্গার", "শিখা", "🔥": return "ember"
+        case "thunder", "lightning", "rumble", "বজ্র", "বজ্রপাত", "বিদ্যুৎ", "⛈️": return "thunder"
+        case "footstep", "footsteps", "step", "steps", "পদধ্বনি", "পদক্ষেপ", "👣": return "steps"
+        case "glass", "crystal", "chime", "কাচ", "স্ফটিক", "ঝংকার": return "glass"
         default: return "note" + String(key.utf16.reduce(0) { ($0 * 3 + Int($1)) % 5 })
         }
     }

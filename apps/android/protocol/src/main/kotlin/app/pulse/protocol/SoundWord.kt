@@ -13,6 +13,10 @@ object SoundWord {
             "bird", "birds", "song", "morning", "পাখি", "পাখির", "ভোর", "🐦" -> "bird"
             "heart", "love", "heartbeat", "ভালোবাসি", "ভালোবাসা", "হৃদয়", "♥", "❤️", "💕" -> "heart"
             "bell", "star", "stars", "moon", "ঘণ্টা", "তারা", "চাঁদ", "⭐", "✨", "🔔" -> "bell"
+            "fire", "embers", "ember", "flame", "আগুন", "অঙ্গার", "শিখা", "🔥" -> "ember"
+            "thunder", "lightning", "rumble", "বজ্র", "বজ্রপাত", "বিদ্যুৎ", "⛈️" -> "thunder"
+            "footstep", "footsteps", "step", "steps", "পদধ্বনি", "পদক্ষেপ", "👣" -> "steps"
+            "glass", "crystal", "chime", "কাচ", "স্ফটিক", "ঝংকার" -> "glass"
             else -> "note" + key.fold(0) { index, ch -> (index * 3 + ch.code) % 5 }
         }
     }

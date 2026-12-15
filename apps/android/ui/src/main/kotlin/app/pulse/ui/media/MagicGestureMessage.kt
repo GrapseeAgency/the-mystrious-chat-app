@@ -134,7 +134,7 @@ fun MagicGestureMessage(id: String, content: String, color: Color, expiresAtMs: 
                     progress = { travel = it })
                 .padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically) {
-                MagicAperture(color, shownAperture, Modifier.size(46.dp))
+                MagicAperture(color, shownAperture, Modifier.size(52.dp))
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     MagicFrostInk(shownAperture)
                     Text("MAGIC REVEAL", color = color, fontSize = 11.sp, letterSpacing = 1.5.sp,
@@ -173,17 +173,25 @@ private fun MagicFrostInk(progress: Float) {
     )
 }
 
-/** Original vector iris. The covered composition never receives the message body. */
+/** A live coordinate in the authored iris. The covered composition never receives the message body. */
 @Composable
 private fun MagicAperture(ink: Color, progress: Float, modifier: Modifier) {
+    val stronger = LocalPulseHighContrast.current
+    PressroomMaterial(PressroomCells.iris(progress), modifier, enabled = !stronger) {
+        MagicApertureVector(ink, progress, modifier, stronger)
+    }
+}
+
+@Composable
+private fun MagicApertureVector(ink: Color, progress: Float, modifier: Modifier, stronger: Boolean) {
     Canvas(modifier) {
         val radius = size.minDimension * .44f
         val center = Offset(size.width / 2f, size.height / 2f)
         fun point(angle: Float, ring: Float) = center + Offset(cos(angle) * radius * ring, sin(angle) * radius * ring)
         if (radius <= 0f) return@Canvas
         val gate = progress.coerceIn(0f,1f)
-        val edge = Color(0xFFDEBD91)
-        val mist = Color(0xFF709CAD)
+        val edge = if (stronger) ink else Color(0xFFDEBD91)
+        val mist = if (stronger) ink else Color(0xFF709CAD)
         val pore = .16f + gate * .54f
         drawCircle(Brush.radialGradient(listOf(mist.copy(alpha = .34f * gate), ink.copy(alpha = .045f), Color.Transparent),
             center = center, radius = radius * 1.10f), radius * 1.10f, center)

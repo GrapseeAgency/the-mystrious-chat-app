@@ -322,12 +322,17 @@ private fun soundWordCueTitle(clip: String) = when (clip) {
     "bird" -> "Birdsong"
     "heart" -> "Heartbeat"
     "bell" -> "Bell"
+    "ember" -> "Fire crackle"
+    "thunder" -> "Thunder"
+    "steps" -> "Footsteps"
+    "glass" -> "Glass chime"
     else -> "Soft tone"
 }
 
 @Composable
 private fun SoundWordInk(clip: String, progress: Float?, ink: Color, modifier: Modifier) {
     val envelope = SoundWordEnvelopes.byClip[clip] ?: return
+    val brightness = SoundWordEnvelopes.brightness[clip]
     Canvas(modifier) {
         val pad = 4.dp.toPx()
         if (size.width <= 2 * pad || size.height <= 0f) return@Canvas
@@ -339,7 +344,9 @@ private fun SoundWordInk(clip: String, progress: Float?, ink: Color, modifier: M
             val amount = (i + .5f) / envelope.size
             val amplitude = size.height * (.08f + .31f * level)
             val lit = progress?.let { amount <= it } == true
-            val shade = if (lit) Color(0xFFF0A56D) else ink.copy(alpha = if (progress == null) .64f else .33f)
+            val energy = (brightness?.getOrNull(i) ?: 0f).coerceIn(0f, 1f)
+            val shade = if (lit) androidx.compose.ui.graphics.lerp(Color(0xFFF0A56D), Color(0xFF89D4E4), energy)
+                else ink.copy(alpha = if (progress == null) .64f else .33f)
             drawLine(shade, Offset(x, baseline - amplitude),
                 Offset(x, baseline + amplitude * .62f), minOf(2.2.dp.toPx(), step * .58f), StrokeCap.Round)
         }

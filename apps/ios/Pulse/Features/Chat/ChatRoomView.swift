@@ -8128,8 +8128,14 @@ struct ConvThemeSheet: View {
 
                     if let draft {
                         if draftIsStale {
-                            Text("The saved theme changed. Review this preview against the latest choice before saving.")
+                            Text("The saved theme changed. Compare it with your preview before saving.")
                                 .font(.footnote)
+                            if let reviewed {
+                                Text(savedAppearanceName(reviewed.theme))
+                                    .font(.subheadline.weight(.semibold))
+                            } else {
+                                Text("The current saved theme still needs confirmation.").font(.footnote)
+                            }
                             Button("Review against latest") {
                                 if let reviewed { preview(draft.value, against: reviewed) }
                             }.buttonStyle(.bordered).disabled(!canChange)
@@ -8189,6 +8195,12 @@ struct ConvThemeSheet: View {
         !busy && !hasUnconfirmed && reviewed != nil }
 
     private func refresh() { run(.read) }
+
+    private func savedAppearanceName(_ saved: WireConvTheme?) -> String {
+        guard let saved else { return "Saved: Appearance default · " + prefs.wallpaper.rawValue.capitalized }
+        let paper = (saved.wallpaper ?? prefs.wallpaper.rawValue).capitalized
+        return "Saved: " + paper + " · " + (saved.tint.map { $0.capitalized } ?? "No tint")
+    }
 
     private func preview(_ value: WireConvTheme?, against basis: PulseRoomThemeState? = nil) {
         guard canChange, let reviewed else { return }
@@ -8548,7 +8560,7 @@ struct AnuxeveInteractiveMessage: View {
                     } label: {
                         HStack(spacing: 12) {
                             MagicApertureMark(progress: shownAperture)
-                                .frame(width: 46, height: 46)
+                                .frame(width: 52, height: 52)
                                 .allowsHitTesting(false)
                                 .accessibilityHidden(true)
                             VStack(alignment: .leading, spacing: 4) {
@@ -8617,6 +8629,8 @@ struct AnuxeveInteractiveMessage: View {
 
 /// A local, authored lens mark. No message content enters the covered artwork.
 private struct MagicApertureMark: View, Animatable {
+    @Environment(\.pulseRaisedContrast) private var contrast
+    @Environment(\.colorSchemeContrast) private var systemContrast
     var progress: Double
     var animatableData: Double {
         get { progress }
@@ -8624,6 +8638,12 @@ private struct MagicApertureMark: View, Animatable {
     }
 
     var body: some View {
+        PressroomMaterial(cell: PressroomCells.iris(progress), enabled: !contrast && systemContrast != .increased) {
+            irisVector
+        }
+    }
+
+    private var irisVector: some View {
         Canvas { context, size in
             let radius = min(size.width, size.height) * 0.44
             let center = CGPoint(x: size.width / 2, y: size.height / 2)

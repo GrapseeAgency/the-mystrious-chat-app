@@ -11,6 +11,8 @@ struct AnuxeveWhisperlineView: View {
     @Environment(\.scenePhase) private var phase
     @Environment(\.accessibilityReduceMotion) private var systemReduced
     @Environment(\.pulseAnimationIntensity) private var intensity
+    @Environment(\.pulseRaisedContrast) private var raised
+    @Environment(\.colorSchemeContrast) private var contrast
     @AppStorage(PulsePrefs.reducedMotionKey) private var appReduced = false
     @State private var poster: CGImage?
     @State private var frames: [CGImage] = []
@@ -45,40 +47,48 @@ struct AnuxeveWhisperlineView: View {
                 Text(inTime ? "Private chat note" : "Private note unavailable").font(.caption)
             }
             if visible, let poster {
-                if enabled {
-                    Button {
-                        guard !claimedThisTouch, traceTicket == nil, ProcessInfo.processInfo.systemUptime >= ignoreTapUntil else {return}
-                        if owns { reset() } else { playSource = content; playID = seat.acquire() }
-                    } label: {
-                        artwork(poster).frame(width: 112, height: 44, alignment: .leading)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .simultaneousGesture(DragGesture(minimumDistance:10)
-                        .updating($traceDown) { _, down, _ in down = true }
-                        .onChanged { value in
-                            guard enabled, intensity == .standard,
-                                  abs(value.translation.width) > 1.25 * abs(value.translation.height) else {return}
-                            if traceTicket == nil {
-                                // A displaced finger must not reclaim the newer artwork.
-                                guard !claimedThisTouch else { return }
-                                claimedThisTouch = true
-                                playSource=content
-                                let ticket=seat.acquire()
-                                traceTicket=ticket; playID=ticket
-                            }
-                            guard traceTicket == playID, seat.current == playID else{return}
-                            ignoreTapUntil=ProcessInfo.processInfo.systemUptime+0.22
-                            traceAt=min(31,max(0,Int(value.location.x/112*31)))
+                HStack(spacing: 5) {
+                    if enabled {
+                        Button {
+                            guard !claimedThisTouch, traceTicket == nil, ProcessInfo.processInfo.systemUptime >= ignoreTapUntil else {return}
+                            if owns { reset() } else { playSource = content; playID = seat.acquire() }
+                        } label: {
+                            artwork(poster).frame(width: 112, height: 44, alignment: .leading)
+                                .contentShape(Rectangle())
                         }
-                        .onEnded { _ in endTrace() }, including:intensity == .standard ? .all : .subviews)
-                    .accessibilityLabel(owns ? "Stop Whisperline artwork" : "Play Whisperline artwork")
-                    if intensity == .standard { Text("Tap to play · Slide to trace").font(.caption2) }
-                } else {
-                    Image(decorative: poster, scale: 1).resizable().scaledToFit()
-                        .frame(width: 112, height: 23)
-                        .accessibilityHidden(true)
+                        .buttonStyle(.plain)
+                        .simultaneousGesture(DragGesture(minimumDistance:10)
+                            .updating($traceDown) { _, down, _ in down = true }
+                            .onChanged { value in
+                                guard enabled, intensity == .standard,
+                                      abs(value.translation.width) > 1.25 * abs(value.translation.height) else {return}
+                                if traceTicket == nil {
+                                    // A displaced finger must not reclaim the newer artwork.
+                                    guard !claimedThisTouch else { return }
+                                    claimedThisTouch = true
+                                    playSource=content
+                                    let ticket=seat.acquire()
+                                    traceTicket=ticket; playID=ticket
+                                }
+                                guard traceTicket == playID, seat.current == playID else{return}
+                                ignoreTapUntil=ProcessInfo.processInfo.systemUptime+0.22
+                                traceAt=min(31,max(0,Int(value.location.x/112*31)))
+                            }
+                            .onEnded { _ in endTrace() }, including:intensity == .standard ? .all : .subviews)
+                        .accessibilityLabel(owns ? "Stop Whisperline artwork" : "Play Whisperline artwork")
+                    } else {
+                        Image(decorative: poster, scale: 1).resizable().scaledToFit()
+                            .frame(width: 112, height: 23)
+                            .accessibilityHidden(true)
+                    }
+                    if !raised && contrast != .increased {
+                        let stroke = enabled && owns && traceTicket == playID && intensity == .standard ?
+                            Double(traceAt ?? 0) / 31.0 : 0.0
+                        PressroomMaterial(cell: PressroomCells.inkSeal(stroke), light: 0.93) { EmptyView() }
+                            .frame(width: 33, height: 33)
+                    }
                 }
+                if enabled && intensity == .standard { Text("Tap to play · Slide to trace").font(.caption2) }
             }
         }
         .padding(.horizontal, 12)

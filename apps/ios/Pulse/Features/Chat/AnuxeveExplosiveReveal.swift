@@ -306,7 +306,7 @@ private struct ExplosiveLetterField: View {
                         let dy = (firstY - y) * travel + pose.y * min(tileWidth, rowHeight) * (gentle ? 0.4 : 1)
                         let cell = CGRect(x:x,y:y,width:tileWidth,height:rowHeight)
                         ExplosiveLetter(letter: String(page[index]), cell:cell, ready: active && fraction >= 1,
-                            tray:tray, flare:flare, claim: {
+                            tray:tray, flare:flare, material: mayStamp && !textSize.isAccessibilitySize, claim: {
                                 guard pointerOwner == nil || pointerOwner == index else { return false }
                                 pointerOwner = index
                                 return true
@@ -356,6 +356,7 @@ private struct ExplosiveLetter: View {
     let ready: Bool
     let tray: CGRect
     let flare: CGFloat
+    let material: Bool
     let claim: () -> Bool
     let hover: (CGFloat?) -> Void
     let release: () -> Void
@@ -378,6 +379,16 @@ private struct ExplosiveLetter: View {
                 .background(RoundedRectangle(cornerRadius: 8).fill(
                     LinearGradient(colors: [.primary.opacity(0.15 + 0.08 * Double(flare)), .primary.opacity(0.05)],
                                    startPoint: .top, endPoint: .bottom)))
+                .background {
+                    if material {
+                        let tone = !ownsDrag || abs(drag.width) < 2 ? PressroomCells.typeRest :
+                            drag.width < 0 ? PressroomCells.typeLeft : PressroomCells.typeRight
+                        let travel = min(1.0, Double(hypot(drag.width, drag.height) / max(1, cell.height)))
+                        PressroomMaterial(cell: tone, light: ownsDrag ? 0.37 + 0.18 * travel : 0.35) { EmptyView() }
+                            .scaleEffect(1.20)
+                            .clipShape(RoundedRectangle(cornerRadius: 8))
+                    }
+                }
                 .background {
                     if ownsDrag {
                         GeometryReader { grip in

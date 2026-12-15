@@ -433,6 +433,16 @@ private fun ExplosiveLetterField(
                             color.copy(alpha = .05f))), RoundedCornerShape(8.dp))
                         .border(1.dp, color.copy(alpha = .26f + .18f * flight), RoundedCornerShape(8.dp))
                         .padding(horizontal = 4.dp), contentAlignment = Alignment.Center) {
+                        if (hasArtSpace && mayStamp) {
+                            val held = pointerOwner == index
+                            val swatch = when {
+                                !held || kotlin.math.abs(drag.x) < 2f -> PressroomCells.TypeRest
+                                drag.x < 0f -> PressroomCells.TypeLeft
+                                else -> PressroomCells.TypeRight
+                            }
+                            val finish = if (held) .37f + .18f * (drag.getDistance() / cellPx).coerceIn(0f, 1f) else .35f
+                            PressroomMaterial(swatch.toFloat(), Modifier.matchParentSize(), light = finish)
+                        }
                         if (pointerOwner == index && hasArtSpace && mayStamp) {
                             Canvas(Modifier.matchParentSize()) {
                                 val shift = (drag.x / cellPx).coerceIn(-.4f, .4f) * size.width
