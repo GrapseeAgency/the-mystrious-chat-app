@@ -1,0 +1,224 @@
+{
+  "Maple-The-Crown": [
+    {
+      "file": "proof/Maple-0001.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "4c8b4d9814a0337296b0320d726e68fe3a18d873330664b86187b4ba7f1cc938",
+      "camera": "F",
+      "frame": 1,
+      "caption": [
+        "First leaves",
+        "Base 5.05 mm"
+      ]
+    },
+    {
+      "file": "proof/Maple-0760.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "d3f913818ad109ad7ba94d3dde2e82c38c4f1d88880bee6949abaca6cd27eca9",
+      "camera": "F",
+      "frame": 760,
+      "caption": [
+        "A leader rises",
+        "Base 35.67 mm"
+      ]
+    },
+    {
+      "file": "proof/Maple-1260.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "c21c5b5d86963c92f787f8c76ab315bae63b06476205cfd2f08ea435f1d85fcd",
+      "camera": "F",
+      "frame": 1260,
+      "caption": [
+        "Side branches spread",
+        "Base 75.62 mm"
+      ]
+    },
+    {
+      "file": "proof/Maple-1801.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "fb61845b8cffc99a3004efaddd1d34c44cedeaadfd05d7a45adf41f23be95cc3",
+      "camera": "F",
+      "frame": 1801,
+      "caption": [
+        "The older fork",
+        "Base 132.93 mm"
+      ]
+    },
+    {
+      "file": "proof/Maple-2781.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "22e17675ea2155fb84c2c9e85d7cc6a5a11b93895b5eb3065f57ac5f01fb75b8",
+      "camera": "F",
+      "frame": 2781,
+      "caption": [
+        "An autumn canopy",
+        "Base 286.32 mm"
+      ]
+    },
+    {
+      "file": "proof/Maple-2940.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "47adc7cb6199d1079c4121faf76cb766066d6eec83410d7457fd73d335ec0248",
+      "camera": "F",
+      "frame": 2940,
+      "caption": [
+        "Amber returns",
+        "Base 287.74 mm"
+      ]
+    }
+  ],
+  "Maple-After-the-Rain": [
+    {
+      "file": "proof/Study-AO-2772.png",
+      "width": 936,
+      "height": 702,
+      "sha256": "e8223f5aa95cd6e8b0a51b9a0925d18abeb9918aae488e96e032f649e9dc349c",
+      "camera": "AO",
+      "frame": 2772,
+      "caption": [
+        "Beneath the leaf",
+        "Two buds sit inside the leaf bases."
+      ]
+    },
+    {
+      "file": "proof/Study-AU-2824.png",
+      "width": 936,
+      "height": 702,
+      "sha256": "29c2a3f45bf3d0e36132219c018abe6e1c681666ee3bff4d107e67c4887bc87b",
+      "camera": "AU",
+      "frame": 2824,
+      "caption": [
+        "After leaf fall",
+        "Look below the scales for the scar."
+      ]
+    },
+    {
+      "file": "proof/Study-AX-2836.png",
+      "width": 936,
+      "height": 702,
+      "sha256": "92d5ac8fc0f37bbcb622a152a611465e21f0c016202db0103acb6e1bfa982b47",
+      "camera": "AX",
+      "frame": 2836,
+      "caption": [
+        "The scales lift",
+        "The first side starts to grow."
+      ]
+    },
+    {
+      "file": "proof/Study-AV-2843.png",
+      "width": 936,
+      "height": 702,
+      "sha256": "7a9e58fa697a0b6082767d506782b8e533f0dec2308d6c262b65da913c66b3c9",
+      "camera": "AV",
+      "frame": 2843,
+      "caption": [
+        "A single shoot",
+        "21.4 and 0.0 mm"
+      ]
+    },
+    {
+      "file": "proof/Study-AW-2853.png",
+      "width": 936,
+      "height": 702,
+      "sha256": "0738801b58aa733d9711fb7d0fed984d7851c211395aa9042d5ce1a68be42912",
+      "camera": "AW",
+      "frame": 2853,
+      "caption": [
+        "Two growing tips",
+        "65.1 and 22.9 mm"
+      ]
+    },
+    {
+      "file": "proof/Study-AW-2864.png",
+      "width": 936,
+      "height": 702,
+      "sha256": "d23461cdbb00e1e4ffd52508446c20e305f6192e5925d38df330b628dad11a48",
+      "camera": "AW",
+      "frame": 2864,
+      "caption": [
+        "The new leaf pairs",
+        "104.8 and 68.3 mm"
+      ]
+    }
+  ],
+  "Maple-Through-the-Seasons": [
+    {
+      "file": "proof/Maple-2772.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "40ced84800acbf36817683aaa092f0ed9c286148a2f836523c300bc28f0c13a5",
+      "camera": "F",
+      "frame": 2772,
+      "caption": [
+        "Autumn light",
+        "Scarlet spreads through the crown."
+      ]
+    },
+    {
+      "file": "proof/Maple-2797.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "f8f17468ae56c337608b32fa930c65a0aa7df42cfd48a47623ab1f3d52d6f6a6",
+      "camera": "F",
+      "frame": 2797,
+      "caption": [
+        "Leaves fall",
+        "The gaps in the crown widen."
+      ]
+    },
+    {
+      "file": "proof/Maple-2824.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "30a4b045e34ef680475f3dfca2a1d82847fa7f02d7d28a92526700dcbf9ffc0e",
+      "camera": "F",
+      "frame": 2824,
+      "caption": [
+        "Winter",
+        "Bare tips carry resting buds."
+      ]
+    },
+    {
+      "file": "proof/Study-AG-2846.png",
+      "width": 936,
+      "height": 702,
+      "sha256": "ae1e255bf4201df8084ac7c99011b49eb8037e26bfb9d1272952e1312a518a0d",
+      "camera": "AG",
+      "frame": 2846,
+      "caption": [
+        "Red flowers",
+        "A cluster opens beneath the leaves."
+      ]
+    },
+    {
+      "file": "proof/Study-O-2897.png",
+      "width": 936,
+      "height": 702,
+      "sha256": "9ec5adfb63d967af28089c18cd331d9eeb095c2db8717f6454a30d4d26e41239",
+      "camera": "O",
+      "frame": 2897,
+      "caption": [
+        "Paired wings",
+        "Two wings grow from a fruit."
+      ]
+    },
+    {
+      "file": "proof/Maple-2897.png",
+      "width": 960,
+      "height": 720,
+      "sha256": "1d0a57004df3957e9a0332319e0ce80c23b8ce366fc30e37503fba5cc59bd393",
+      "camera": "F",
+      "frame": 2897,
+      "caption": [
+        "New green",
+        "The same tips now carry new leaves."
+      ]
+    }
+  ]
+}

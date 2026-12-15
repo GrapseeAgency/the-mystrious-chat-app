@@ -1,0 +1,13 @@
+{
+  "starting_commit": "bcf4f673cb6f2e997a272b809626d8796750693d",
+  "starting_blob": "9f5a1a046e1ffdb907717064952c1fed03580053",
+  "published_path": "assets/tree-birds/tree/archive/2026-12-14/18-living-detail/Maple",
+  "starting_sha256": "3ee144d5897d1fd6559889ad990ee1f6bfcffb47690cc66e2e05e1812cf19076",
+  "starting_manifest_sha256": "efec3e615fd8c97dccfa7a948d06fb6f78097cd49934f042e58c127b9de2cf87",
+  "verified_input_files": 162,
+  "application": "Blender 4.3.2, Cycles CPU, OpenImageDenoise",
+  "canonical_uncompressed_native_sha256": "3351812fffc04e1e6b1f2d24f60560c6804528f7c8d0d9cd9553a1ca201c6258",
+  "original_save_bytes": 107275405,
+  "output_bytes": 103997034,
+  "master_sha256": "5142732dc5a3a00634dd8b1ae96ccb92019e9141c6f249daa6869702f719dfe9"
+}

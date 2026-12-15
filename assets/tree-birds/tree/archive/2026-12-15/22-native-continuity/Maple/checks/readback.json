@@ -1,0 +1,1401 @@
+{
+  "master_sha256": "5142732dc5a3a00634dd8b1ae96ccb92019e9141c6f249daa6869702f719dfe9",
+  "parent": "3ee144d5897d1fd6559889ad990ee1f6bfcffb47690cc66e2e05e1812cf19076",
+  "embedded_source": {
+    "after_the_rain": "d2e37533540182dd4a9604bda02ce648a65e3daea276a4eb7da9dfb7d4f9b868",
+    "collars": "dc13bc02f88810578679b203c4de40ccc67c48173ac5ff78a1098a09af01bf13",
+    "first_green_utils": "4c3f5773a56b57b8485fd03d700829e277542e4909d3db7a1c7ea5d200cc4585",
+    "next_flush": "f6d25cc465294c574758927978d047c34004937eaca6dd3d1d7dd7f57b8fa6ec",
+    "year": "07067e239adde4c32ff43fb440af58e3c6db0f2d6289f95e09ad856ae4e20f3f"
+  },
+  "cambium": [
+    [
+      "Cambium | fluted collar \u00b7 occluded scars",
+      14516,
+      0.00245
+    ],
+    [
+      "Silver branch | far elbow",
+      2736,
+      0.00106
+    ],
+    [
+      "Silver branch | lower left arm",
+      2520,
+      0.00106
+    ],
+    [
+      "Silver branch | inner leader",
+      1536,
+      0.00106
+    ]
+  ],
+  "frames": {
+    "1": {
+      "base_diameter_mm": 5.04568673,
+      "flowers_gt_2pct": 0,
+      "floret_max_gap_mm": 0.0,
+      "wings_on_tree": 0,
+      "wing_origin_max_mm": 0.0,
+      "released": 0,
+      "settled": 0,
+      "this_year_leaf_instance_gap_max_mm": 0.0,
+      "counts": {
+        "all_leaf_instances": 10,
+        "leaf_instances_with_scale_over_0_01": 10
+      }
+    },
+    "760": {
+      "base_diameter_mm": 35.6691353,
+      "outer_mean_radius_40mm_up_mm": 13.18302199,
+      "flowers_gt_2pct": 0,
+      "floret_max_gap_mm": 0.0,
+      "wings_on_tree": 0,
+      "wing_origin_max_mm": 0.0,
+      "released": 0,
+      "settled": 0,
+      "this_year_leaf_instance_gap_max_mm": 0.0,
+      "counts": {
+        "all_leaf_instances": 532,
+        "leaf_instances_with_scale_over_0_01": 516
+      }
+    },
+    "1260": {
+      "base_diameter_mm": 75.62090052,
+      "outer_mean_radius_40mm_up_mm": 53.50208955,
+      "flowers_gt_2pct": 0,
+      "floret_max_gap_mm": 0.0,
+      "wings_on_tree": 0,
+      "wing_origin_max_mm": 0.0,
+      "released": 0,
+      "settled": 0,
+      "this_year_leaf_instance_gap_max_mm": 0.0,
+      "counts": {
+        "all_leaf_instances": 3140,
+        "leaf_instances_with_scale_over_0_01": 3045
+      }
+    },
+    "1801": {
+      "base_diameter_mm": 132.92969334,
+      "outer_mean_radius_40mm_up_mm": 103.17657134,
+      "flowers_gt_2pct": 0,
+      "floret_max_gap_mm": 0.0,
+      "wings_on_tree": 0,
+      "wing_origin_max_mm": 0.0,
+      "released": 0,
+      "settled": 0,
+      "this_year_leaf_instance_gap_max_mm": 0.0,
+      "counts": {
+        "all_leaf_instances": 3214,
+        "leaf_instances_with_scale_over_0_01": 3214
+      }
+    },
+    "2546": {
+      "base_diameter_mm": 278.40876893,
+      "outer_mean_radius_40mm_up_mm": 253.20893954,
+      "flowers_gt_2pct": 0,
+      "floret_max_gap_mm": 0.0,
+      "wings_on_tree": 90,
+      "wing_origin_max_mm": 0.0,
+      "released": 0,
+      "settled": 0,
+      "this_year_leaf_instance_gap_max_mm": 0.0,
+      "counts": {
+        "all_leaf_instances": 33721,
+        "leaf_instances_with_scale_over_0_01": 33721
+      }
+    },
+    "2596": {
+      "base_diameter_mm": 286.3069672,
+      "outer_mean_radius_40mm_up_mm": 259.37687144,
+      "flowers_gt_2pct": 0,
+      "floret_max_gap_mm": 0.0,
+      "wings_on_tree": 18,
+      "wing_origin_max_mm": 0.0,
+      "released": 72,
+      "settled": 15,
+      "this_year_leaf_instance_gap_max_mm": 0.0,
+      "counts": {
+        "all_leaf_instances": 33721,
+        "leaf_instances_with_scale_over_0_01": 33721
+      }
+    },
+    "2645": {
+      "base_diameter_mm": 286.3124776,
+      "outer_mean_radius_40mm_up_mm": 259.38409887,
+      "flowers_gt_2pct": 0,
+      "floret_max_gap_mm": 0.0,
+      "wings_on_tree": 0,
+      "wing_origin_max_mm": 0.0,
+      "released": 90,
+      "settled": 90,
+      "this_year_leaf_instance_gap_max_mm": 0.0,
+      "counts": {}
+    },
+    "2666": {
+      "base_diameter_mm": 286.30347344,
+      "outer_mean_radius_40mm_up_mm": 259.37142183,
+      "flowers_gt_2pct": 177,
+      "floret_max_gap_mm": 0.0,
+      "wings_on_tree": 14,
+      "wing_origin_max_mm": 0.0,
+      "released": 0,
+      "settled": 0,
+      "this_year_leaf_instance_gap_max_mm": 0.0,
+      "counts": {
+        "all_leaf_instances": 30107,
+        "leaf_instances_with_scale_over_0_01": 15324,
+        "previous_tip_leaves": 67
+      }
+    },
+    "2687": {
+      "base_diameter_mm": 286.30419104,
+      "outer_mean_radius_40mm_up_mm": 259.3729514,
+      "flowers_gt_2pct": 0,
+      "floret_max_gap_mm": 0.0,
+      "wings_on_tree": 90,
+      "wing_origin_max_mm": 0.0,
+      "released": 0,
+      "settled": 0,
+      "tracked_pair_diameter_mm": 0.77102414,
+      "axil_median_distance_to_node_mm": 0.42322793,
+      "this_year_leaf_instance_gap_max_mm": 0.0,
+      "counts": {
+        "all_leaf_instances": 33356,
+        "leaf_instances_with_scale_over_0_01": 33008,
+        "previous_tip_leaves": 1409,
+        "closed_buds": 117
+      }
+    },
+    "2720": {
+      "base_diameter_mm": 286.30725791,
+      "outer_mean_radius_40mm_up_mm": 259.37753756,
+      "flowers_gt_2pct": 0,
+      "floret_max_gap_mm": 0.0,
+      "wings_on_tree": 90,
+      "wing_origin_max_mm": 0.0,
+      "released": 0,
+      "settled": 0,
+      "tracked_pair_diameter_mm": 1.14367252,
+      "axil_median_distance_to_node_mm": 0.65328259,
+      "this_year_leaf_instance_gap_max_mm": 0.0,
+      "counts": {
+        "all_leaf_instances": 33675,
+        "leaf_instances_with_scale_over_0_01": 33675,
+        "previous_tip_leaves": 1728,
+        "closed_buds": 1713
+      }
+    },
+    "2772": {
+      "base_diameter_mm": 286.31855435,
+      "outer_mean_radius_40mm_up_mm": 259.39275053,
+      "flowers_gt_2pct": 0,
+      "floret_max_gap_mm": 0.0,
+      "wings_on_tree": 34,
+      "wing_origin_max_mm": 0.0,
+      "released": 56,
+      "settled": 6,
+      "tracked_pair_diameter_mm": 1.50851921,
+      "axil_median_distance_to_node_mm": 0.89369407,
+      "this_year_leaf_instance_gap_max_mm": 0.0,
+      "counts": {
+        "all_leaf_instances": 33675,
+        "leaf_instances_with_scale_over_0_01": 33675,
+        "previous_tip_leaves": 1728,
+        "closed_buds": 1728
+      }
+    },
+    "2781": {
+      "base_diameter_mm": 286.31776481,
+      "outer_mean_radius_40mm_up_mm": 259.39152295,
+      "flowers_gt_2pct": 0,
+      "floret_max_gap_mm": 0.0,
+      "wings_on_tree": 10,
+      "wing_origin_max_mm": 0.0,
+      "released": 80,
+      "settled": 33,
+      "tracked_pair_diameter_mm": 1.48857268,
+      "axil_median_distance_to_node_mm": 0.89229401,
+      "this_year_leaf_instance_gap_max_mm": 0.0,
+      "counts": {
+        "all_leaf_instances": 33675,
+        "leaf_instances_with_scale_over_0_01": 33675,
+        "previous_tip_leaves": 1728,
+        "closed_buds": 1728
+      }
+    },
+    "2793": {
+      "base_diameter_mm": 286.31773936,
+      "outer_mean_radius_40mm_up_mm": 259.39126459,
+      "flowers_gt_2pct": 0,
+      "floret_max_gap_mm": 0.0,
+      "wings_on_tree": 0,
+      "wing_origin_max_mm": 0.0,
+      "released": 90,
+      "settled": 78,
+      "tracked_pair_diameter_mm": 1.47049248,
+      "axil_median_distance_to_node_mm": 0.88498863,
+      "this_year_leaf_instance_gap_max_mm": 0.0,
+      "counts": {
+        "all_leaf_instances": 30909,
+        "leaf_instances_with_scale_over_0_01": 30909,
+        "previous_tip_leaves": 1728,
+        "leaf_scars": 606,
+        "closed_buds": 1728
+      }
+    },
+    "2806": {
+      "base_diameter_mm": 286.31771457,
+      "outer_mean_radius_40mm_up_mm": 259.39098048,
+      "flowers_gt_2pct": 0,
+      "floret_max_gap_mm": 0.0,
+      "wings_on_tree": 0,
+      "wing_origin_max_mm": 0.0,
+      "released": 90,
+      "settled": 90,
+      "tracked_pair_diameter_mm": 1.45112919,
+      "axil_median_distance_to_node_mm": 0.87577988,
+      "this_year_leaf_instance_gap_max_mm": 0.0,
+      "counts": {
+        "all_leaf_instances": 12834,
+        "leaf_instances_with_scale_over_0_01": 12834,
+        "previous_tip_leaves": 648,
+        "leaf_scars": 1728,
+        "closed_buds": 1728
+      }
+    },
+    "2810": {
+      "base_diameter_mm": 286.31771481,
+      "outer_mean_radius_40mm_up_mm": 259.39095484,
+      "flowers_gt_2pct": 0,
+      "floret_max_gap_mm": 0.0,
+      "wings_on_tree": 0,
+      "wing_origin_max_mm": 0.0,
+      "released": 90,
+      "settled": 90,
+      "tracked_pair_diameter_mm": 1.44951711,
+      "axil_median_distance_to_node_mm": 0.87484377,
+      "this_year_leaf_instance_gap_max_mm": 0.0,
+      "counts": {
+        "all_leaf_instances": 6049,
+        "leaf_instances_with_scale_over_0_01": 6049,
+        "previous_tip_leaves": 244,
+        "leaf_scars": 1728,
+        "closed_buds": 1728
+      }
+    },
+    "2811": {
+      "base_diameter_mm": 286.31771445,
+      "outer_mean_radius_40mm_up_mm": 259.39095038,
+      "flowers_gt_2pct": 0,
+      "floret_max_gap_mm": 0.0,
+      "wings_on_tree": 0,
+      "wing_origin_max_mm": 0.0,
+      "released": 90,
+      "settled": 90,
+      "tracked_pair_diameter_mm": 1.44899914,
+      "axil_median_distance_to_node_mm": 0.87503682,
+      "this_year_leaf_instance_gap_max_mm": 0.0,
+      "counts": {
+        "all_leaf_instances": 4655,
+        "leaf_instances_with_scale_over_0_01": 4655,
+        "previous_tip_leaves": 148,
+        "opening_scales": 505,
+        "leaf_scars": 1728,
+        "closed_buds": 1223
+      }
+    },
+    "2824": {
+      "base_diameter_mm": 286.31771293,
+      "outer_mean_radius_40mm_up_mm": 259.39094306,
+      "flowers_gt_2pct": 0,
+      "floret_max_gap_mm": 0.0,
+      "wings_on_tree": 0,
+      "wing_origin_max_mm": 0.0,
+      "released": 90,
+      "settled": 90,
+      "tracked_pair_diameter_mm": 1.44864909,
+      "axil_median_distance_to_node_mm": 0.87471414,
+      "this_year_leaf_instance_gap_max_mm": 0.0,
+      "counts": {
+        "opening_scales": 505,
+        "leaf_scars": 1728,
+        "closed_buds": 1223
+      }
+    },
+    "2833": {
+      "base_diameter_mm": 286.35877795,
+      "outer_mean_radius_40mm_up_mm": 259.43910032,
+      "flowers_gt_2pct": 0,
+      "floret_max_gap_mm": 0.0,
+      "wings_on_tree": 0,
+      "wing_origin_max_mm": 0.0,
+      "released": 0,
+      "settled": 0,
+      "tracked_pair_diameter_mm": 1.44901681,
+      "axil_median_distance_to_node_mm": 0.87462586,
+      "new_shoot_root_gap_max_mm": 0.00012,
+      "new_leaf_socket_gap_max_mm": 0.000124,
+      "new_shoots_over_10mm": 0,
+      "total_extension_m": 0.00013,
+      "tracked_pair_shoot_lengths_mm": [
+        0.00058659,
+        0.0
+      ],
+      "tracked_pair_shoot_diameters_mm": [
+        0.02092806,
+        0.0
+      ],
+      "this_year_leaf_instance_gap_max_mm": 0.0,
+      "counts": {
+        "all_leaf_instances": 1259,
+        "leaf_instances_with_scale_over_0_01": 0,
+        "opening_scales": 505,
+        "leaf_scars": 1728,
+        "closed_buds": 1223
+      }
+    },
+    "2835": {
+      "base_diameter_mm": 286.37930191,
+      "outer_mean_radius_40mm_up_mm": 259.46318051,
+      "flowers_gt_2pct": 64,
+      "floret_max_gap_mm": 0.0,
+      "wings_on_tree": 0,
+      "wing_origin_max_mm": 0.0,
+      "released": 0,
+      "settled": 0,
+      "tracked_pair_diameter_mm": 1.45025104,
+      "axil_median_distance_to_node_mm": 0.87547229,
+      "new_shoot_root_gap_max_mm": 0.00012,
+      "new_leaf_socket_gap_max_mm": 0.000314,
+      "new_shoots_over_10mm": 0,
+      "total_extension_m": 0.32121,
+      "tracked_pair_shoot_lengths_mm": [
+        1.01430174,
+        0.0
+      ],
+      "tracked_pair_shoot_diameters_mm": [
+        0.14132252,
+        0.0
+      ],
+      "this_year_leaf_instance_gap_max_mm": 0.0,
+      "counts": {
+        "all_leaf_instances": 4137,
+        "leaf_instances_with_scale_over_0_01": 0,
+        "opening_scales": 505,
+        "leaf_scars": 1728,
+        "closed_buds": 1223
+      }
+    },
+    "2839": {
+      "base_diameter_mm": 286.42036822,
+      "outer_mean_radius_40mm_up_mm": 259.51135647,
+      "flowers_gt_2pct": 177,
+      "floret_max_gap_mm": 0.0,
+      "wings_on_tree": 0,
+      "wing_origin_max_mm": 0.0,
+      "released": 0,
+      "settled": 0,
+      "tracked_pair_diameter_mm": 1.45523062,
+      "axil_median_distance_to_node_mm": 0.87809175,
+      "new_shoot_root_gap_max_mm": 0.000123,
+      "new_leaf_socket_gap_max_mm": 0.000311,
+      "new_shoots_over_10mm": 134,
+      "total_extension_m": 2.69698,
+      "tracked_pair_shoot_lengths_mm": [
+        8.42501409,
+        0.0
+      ],
+      "tracked_pair_shoot_diameters_mm": [
+        0.29238285,
+        0.0
+      ],
+      "this_year_leaf_instance_gap_max_mm": 0.0,
+      "counts": {
+        "all_leaf_instances": 12327,
+        "leaf_instances_with_scale_over_0_01": 1596,
+        "opening_scales": 505,
+        "leaf_scars": 1728,
+        "closed_buds": 1223
+      }
+    },
+    "2841": {
+      "base_diameter_mm": 286.44089684,
+      "outer_mean_radius_40mm_up_mm": 259.53544053,
+      "flowers_gt_2pct": 177,
+      "floret_max_gap_mm": 0.0,
+      "wings_on_tree": 0,
+      "wing_origin_max_mm": 0.0,
+      "released": 0,
+      "settled": 0,
+      "tracked_pair_diameter_mm": 1.45958997,
+      "axil_median_distance_to_node_mm": 0.88089187,
+      "new_shoot_root_gap_max_mm": 0.000123,
+      "new_leaf_socket_gap_max_mm": 0.00036,
+      "new_shoots_over_10mm": 226,
+      "total_extension_m": 4.94653,
+      "tracked_pair_shoot_lengths_mm": [
+        14.33520191,
+        0.0
+      ],
+      "tracked_pair_shoot_diameters_mm": [
+        0.30046128,
+        0.0
+      ],
+      "this_year_leaf_instance_gap_max_mm": 0.0,
+      "counts": {
+        "all_leaf_instances": 16833,
+        "leaf_instances_with_scale_over_0_01": 3876,
+        "opening_scales": 505,
+        "leaf_scars": 1728,
+        "closed_buds": 1223,
+        "this_year_leaves": 295
+      }
+    },
+    "2843": {
+      "base_diameter_mm": 286.46142589,
+      "outer_mean_radius_40mm_up_mm": 259.55953746,
+      "flowers_gt_2pct": 177,
+      "floret_max_gap_mm": 0.0,
+      "wings_on_tree": 0,
+      "wing_origin_max_mm": 0.0,
+      "released": 0,
+      "settled": 0,
+      "tracked_pair_diameter_mm": 1.46465993,
+      "axil_median_distance_to_node_mm": 0.88337556,
+      "new_shoot_root_gap_max_mm": 0.000124,
+      "new_leaf_socket_gap_max_mm": 0.000311,
+      "new_shoots_over_10mm": 273,
+      "total_extension_m": 7.89645,
+      "tracked_pair_shoot_lengths_mm": [
+        21.37814096,
+        0.00068935
+      ],
+      "tracked_pair_shoot_diameters_mm": [
+        0.31036098,
+        0.02192325
+      ],
+      "this_year_leaf_instance_gap_max_mm": 0.0,
+      "counts": {
+        "all_leaf_instances": 21192,
+        "leaf_instances_with_scale_over_0_01": 7003,
+        "opening_scales": 505,
+        "leaf_scars": 1728,
+        "closed_buds": 1223,
+        "this_year_leaves": 505
+      }
+    },
+    "2846": {
+      "base_diameter_mm": 286.49222811,
+      "outer_mean_radius_40mm_up_mm": 259.59568607,
+      "flowers_gt_2pct": 177,
+      "floret_max_gap_mm": 0.0,
+      "wings_on_tree": 14,
+      "wing_origin_max_mm": 0.0,
+      "released": 0,
+      "settled": 0,
+      "tracked_pair_diameter_mm": 1.4739687,
+      "axil_median_distance_to_node_mm": 0.88893539,
+      "new_shoot_root_gap_max_mm": 0.000123,
+      "new_leaf_socket_gap_max_mm": 0.000363,
+      "new_shoots_over_10mm": 390,
+      "total_extension_m": 13.50011,
+      "tracked_pair_shoot_lengths_mm": [
+        33.5157295,
+        2.4848995
+      ],
+      "tracked_pair_shoot_diameters_mm": [
+        0.32848043,
+        0.22159407
+      ],
+      "this_year_leaf_instance_gap_max_mm": 0.0,
+      "counts": {
+        "all_leaf_instances": 26775,
+        "leaf_instances_with_scale_over_0_01": 12675,
+        "opening_scales": 505,
+        "leaf_scars": 1728,
+        "closed_buds": 1223,
+        "this_year_leaves": 1075
+      }
+    },
+    "2849": {
+      "base_diameter_mm": 286.53979885,
+      "outer_mean_radius_40mm_up_mm": 259.65152,
+      "flowers_gt_2pct": 177,
+      "floret_max_gap_mm": 0.0,
+      "wings_on_tree": 72,
+      "wing_origin_max_mm": 0.0,
+      "released": 0,
+      "settled": 0,
+      "tracked_pair_diameter_mm": 1.48490226,
+      "axil_median_distance_to_node_mm": 0.89550501,
+      "new_shoot_root_gap_max_mm": 0.000123,
+      "new_leaf_socket_gap_max_mm": 0.000377,
+      "new_shoots_over_10mm": 417,
+      "total_extension_m": 20.19441,
+      "tracked_pair_shoot_lengths_mm": [
+        46.82371147,
+        9.21407682
+      ],
+      "tracked_pair_shoot_diameters_mm": [
+        0.35023798,
+        0.30771463
+      ],
+      "this_year_leaf_instance_gap_max_mm": 0.0,
+      "counts": {
+        "all_leaf_instances": 28984,
+        "leaf_instances_with_scale_over_0_01": 19144,
+        "opening_scales": 505,
+        "leaf_scars": 1728,
+        "closed_buds": 1223,
+        "this_year_leaves": 1571
+      }
+    },
+    "2853": {
+      "base_diameter_mm": 286.61442743,
+      "outer_mean_radius_40mm_up_mm": 259.7390911,
+      "flowers_gt_2pct": 177,
+      "floret_max_gap_mm": 0.0,
+      "wings_on_tree": 90,
+      "wing_origin_max_mm": 0.0,
+      "released": 0,
+      "settled": 0,
+      "tracked_pair_diameter_mm": 1.50287357,
+      "axil_median_distance_to_node_mm": 0.90595613,
+      "new_shoot_root_gap_max_mm": 0.000124,
+      "new_leaf_socket_gap_max_mm": 0.000305,
+      "new_shoots_over_10mm": 492,
+      "total_extension_m": 29.901,
+      "tracked_pair_shoot_lengths_mm": [
+        65.09507056,
+        22.8876873
+      ],
+      "tracked_pair_shoot_diameters_mm": [
+        0.3834554,
+        0.32658386
+      ],
+      "this_year_leaf_instance_gap_max_mm": 0.0,
+      "counts": {
+        "all_leaf_instances": 29859,
+        "leaf_instances_with_scale_over_0_01": 25906,
+        "opening_scales": 505,
+        "leaf_scars": 1728,
+        "closed_buds": 1223,
+        "this_year_leaves": 2390
+      }
+    },
+    "2859": {
+      "base_diameter_mm": 286.72636224,
+      "outer_mean_radius_40mm_up_mm": 259.87047462,
+      "flowers_gt_2pct": 24,
+      "floret_max_gap_mm": 0.0,
+      "wings_on_tree": 90,
+      "wing_origin_max_mm": 0.0,
+      "released": 0,
+      "settled": 0,
+      "tracked_pair_diameter_mm": 1.53491404,
+      "axil_median_distance_to_node_mm": 0.92436944,
+      "new_shoot_root_gap_max_mm": 0.00012,
+      "new_leaf_socket_gap_max_mm": 0.000333,
+      "new_shoots_over_10mm": 505,
+      "total_extension_m": 43.60772,
+      "tracked_pair_shoot_lengths_mm": [
+        90.10950183,
+        48.21183238
+      ],
+      "tracked_pair_shoot_diameters_mm": [
+        0.4402714,
+        0.36854623
+      ],
+      "this_year_leaf_instance_gap_max_mm": 0.0,
+      "counts": {
+        "all_leaf_instances": 30391,
+        "leaf_instances_with_scale_over_0_01": 29726,
+        "opening_scales": 93,
+        "leaf_scars": 1728,
+        "closed_buds": 1223,
+        "this_year_leaves": 2922,
+        "new_resting_buds": 138
+      }
+    },
+    "2864": {
+      "base_diameter_mm": 286.81964634,
+      "outer_mean_radius_40mm_up_mm": 259.97994766,
+      "flowers_gt_2pct": 0,
+      "floret_max_gap_mm": 0.0,
+      "wings_on_tree": 90,
+      "wing_origin_max_mm": 0.0,
+      "released": 0,
+      "settled": 0,
+      "tracked_pair_diameter_mm": 1.56370565,
+      "axil_median_distance_to_node_mm": 0.94059938,
+      "new_shoot_root_gap_max_mm": 0.000123,
+      "new_leaf_socket_gap_max_mm": 0.000361,
+      "new_shoots_over_10mm": 505,
+      "total_extension_m": 51.82417,
+      "tracked_pair_shoot_lengths_mm": [
+        104.77697475,
+        68.31713346
+      ],
+      "tracked_pair_shoot_diameters_mm": [
+        0.49125295,
+        0.41313113
+      ],
+      "this_year_leaf_instance_gap_max_mm": 0.0,
+      "counts": {
+        "all_leaf_instances": 30499,
+        "leaf_instances_with_scale_over_0_01": 30371,
+        "leaf_scars": 1728,
+        "closed_buds": 1223,
+        "this_year_leaves": 3030,
+        "new_resting_buds": 750
+      }
+    },
+    "2873": {
+      "base_diameter_mm": 286.98755222,
+      "outer_mean_radius_40mm_up_mm": 260.17697819,
+      "flowers_gt_2pct": 0,
+      "floret_max_gap_mm": 0.0,
+      "wings_on_tree": 90,
+      "wing_origin_max_mm": 0.0,
+      "released": 0,
+      "settled": 0,
+      "tracked_pair_diameter_mm": 1.61756249,
+      "axil_median_distance_to_node_mm": 0.97180026,
+      "new_shoot_root_gap_max_mm": 0.000123,
+      "new_leaf_socket_gap_max_mm": 0.000371,
+      "new_shoots_over_10mm": 505,
+      "total_extension_m": 57.6377,
+      "tracked_pair_shoot_lengths_mm": [
+        109.61684413,
+        85.96052496
+      ],
+      "tracked_pair_shoot_diameters_mm": [
+        0.58223465,
+        0.50605653
+      ],
+      "this_year_leaf_instance_gap_max_mm": 0.0,
+      "counts": {
+        "all_leaf_instances": 30499,
+        "leaf_instances_with_scale_over_0_01": 30499,
+        "leaf_scars": 1728,
+        "closed_buds": 1223,
+        "this_year_leaves": 3030,
+        "new_resting_buds": 2439
+      }
+    },
+    "2897": {
+      "base_diameter_mm": 287.39294007,
+      "outer_mean_radius_40mm_up_mm": 260.65256802,
+      "flowers_gt_2pct": 0,
+      "floret_max_gap_mm": 0.0,
+      "wings_on_tree": 90,
+      "wing_origin_max_mm": 0.0,
+      "released": 0,
+      "settled": 0,
+      "tracked_pair_diameter_mm": 1.75049919,
+      "axil_median_distance_to_node_mm": 1.04919452,
+      "new_shoot_root_gap_max_mm": 0.00012,
+      "new_leaf_socket_gap_max_mm": 0.000314,
+      "new_shoots_over_10mm": 505,
+      "total_extension_m": 58.08098,
+      "tracked_pair_shoot_lengths_mm": [
+        109.65308155,
+        85.95522699
+      ],
+      "tracked_pair_shoot_diameters_mm": [
+        0.72154707,
+        0.72897353
+      ],
+      "this_year_leaf_instance_gap_max_mm": 0.0,
+      "counts": {
+        "all_leaf_instances": 30499,
+        "leaf_instances_with_scale_over_0_01": 30499,
+        "leaf_scars": 1728,
+        "closed_buds": 1223,
+        "this_year_leaves": 3030,
+        "new_resting_buds": 3030
+      }
+    },
+    "2940": {
+      "base_diameter_mm": 287.7390535,
+      "outer_mean_radius_40mm_up_mm": 261.05856879,
+      "flowers_gt_2pct": 0,
+      "floret_max_gap_mm": 0.0,
+      "wings_on_tree": 90,
+      "wing_origin_max_mm": 0.0,
+      "released": 0,
+      "settled": 0,
+      "tracked_pair_diameter_mm": 1.8181436,
+      "axil_median_distance_to_node_mm": 1.08935021,
+      "new_shoot_root_gap_max_mm": 0.000181,
+      "new_leaf_socket_gap_max_mm": 0.000333,
+      "new_shoots_over_10mm": 505,
+      "total_extension_m": 58.08263,
+      "tracked_pair_shoot_lengths_mm": [
+        109.81106706,
+        85.91303984
+      ],
+      "tracked_pair_shoot_diameters_mm": [
+        0.72155459,
+        0.75929554
+      ],
+      "this_year_leaf_instance_gap_max_mm": 0.0,
+      "counts": {
+        "all_leaf_instances": 30499,
+        "leaf_instances_with_scale_over_0_01": 30499,
+        "leaf_scars": 1728,
+        "closed_buds": 1223,
+        "this_year_leaves": 3030,
+        "new_resting_buds": 3030
+      }
+    }
+  },
+  "launches": {
+    "Windborne | 02 / 05 / 1": {
+      "release": 2758,
+      "offset_mm": 0.0,
+      "touched": 2769,
+      "moss_gap_mm": -8.86e-06,
+      "settled_origin_mm": 4.84682247
+    },
+    "Windborne | 03 / 06 / -1": {
+      "release": 2758,
+      "offset_mm": 0.0,
+      "touched": 2771,
+      "moss_gap_mm": -8.68e-06,
+      "settled_origin_mm": 4.61678999
+    },
+    "Windborne | 04 / 08 / -1": {
+      "release": 2758,
+      "offset_mm": 0.0,
+      "touched": 2773,
+      "moss_gap_mm": -1.46e-06,
+      "settled_origin_mm": 4.63878037
+    },
+    "Windborne | 05 / 10 / -1": {
+      "release": 2758,
+      "offset_mm": 0.0,
+      "touched": 2769,
+      "moss_gap_mm": -1.33e-06,
+      "settled_origin_mm": 4.68148943
+    },
+    "Windborne | 07 / 00 / -1": {
+      "release": 2758,
+      "offset_mm": 0.0,
+      "touched": 2770,
+      "moss_gap_mm": -1.34e-06,
+      "settled_origin_mm": 4.86525521
+    },
+    "Windborne | 07 / 03 / -1": {
+      "release": 2758,
+      "offset_mm": 0.0,
+      "touched": 2776,
+      "moss_gap_mm": -8.78e-06,
+      "settled_origin_mm": 4.73194616
+    },
+    "Windborne | 02 / 00 / 1": {
+      "release": 2760,
+      "offset_mm": 0.0,
+      "touched": 2777,
+      "moss_gap_mm": 5.89e-06,
+      "settled_origin_mm": 4.87359846
+    },
+    "Windborne | 04 / 00 / 1": {
+      "release": 2760,
+      "offset_mm": 0.0,
+      "touched": 2772,
+      "moss_gap_mm": 1.38e-05,
+      "settled_origin_mm": 5.01212524
+    },
+    "Windborne | 06 / 11 / 1": {
+      "release": 2760,
+      "offset_mm": 0.0,
+      "touched": 2778,
+      "moss_gap_mm": 5.95e-06,
+      "settled_origin_mm": 4.88326373
+    },
+    "Windborne | 08 / 08 / -1": {
+      "release": 2760,
+      "offset_mm": 0.0,
+      "touched": 2772,
+      "moss_gap_mm": -8.53e-06,
+      "settled_origin_mm": 4.57279384
+    },
+    "Windborne | 08 / 08 / 1": {
+      "release": 2760,
+      "offset_mm": 0.0,
+      "touched": 2776,
+      "moss_gap_mm": 6.05e-06,
+      "settled_origin_mm": 4.65414813
+    },
+    "Windborne | 11 / 08 / 1": {
+      "release": 2760,
+      "offset_mm": 0.0,
+      "touched": 2773,
+      "moss_gap_mm": 6.46e-06,
+      "settled_origin_mm": 5.04274294
+    },
+    "Windborne | 01 / 05 / 1": {
+      "release": 2762,
+      "offset_mm": 0.0,
+      "touched": 2780,
+      "moss_gap_mm": -1.3e-06,
+      "settled_origin_mm": 4.92560444
+    },
+    "Windborne | 06 / 11 / -1": {
+      "release": 2762,
+      "offset_mm": 0.0,
+      "touched": 2773,
+      "moss_gap_mm": -1.1e-06,
+      "settled_origin_mm": 4.74383542
+    },
+    "Windborne | 11 / 08 / -1": {
+      "release": 2762,
+      "offset_mm": 0.0,
+      "touched": 2773,
+      "moss_gap_mm": -1.22e-06,
+      "settled_origin_mm": 4.77118324
+    },
+    "Windborne | 12 / 05 / 1": {
+      "release": 2762,
+      "offset_mm": 0.0,
+      "touched": 2773,
+      "moss_gap_mm": 6.19e-06,
+      "settled_origin_mm": 4.74046823
+    },
+    "Windborne | 13 / 00 / -1": {
+      "release": 2762,
+      "offset_mm": 0.0,
+      "touched": 2773,
+      "moss_gap_mm": 1.339e-05,
+      "settled_origin_mm": 4.91315359
+    },
+    "Windborne | 00 / 04 / -1": {
+      "release": 2764,
+      "offset_mm": 0.0,
+      "touched": 2779,
+      "moss_gap_mm": 1.383e-05,
+      "settled_origin_mm": 4.80767246
+    },
+    "Windborne | 03 / 03 / 1": {
+      "release": 2764,
+      "offset_mm": 0.0,
+      "touched": 2780,
+      "moss_gap_mm": -8.61e-06,
+      "settled_origin_mm": 4.86122584
+    },
+    "Windborne | 07 / 00 / 1": {
+      "release": 2764,
+      "offset_mm": 0.0,
+      "touched": 2777,
+      "moss_gap_mm": -1.22e-06,
+      "settled_origin_mm": 5.07692015
+    },
+    "Windborne | 10 / 00 / 1": {
+      "release": 2764,
+      "offset_mm": 0.0,
+      "touched": 2780,
+      "moss_gap_mm": -8.95e-06,
+      "settled_origin_mm": 4.96716192
+    },
+    "Windborne | 11 / 00 / -1": {
+      "release": 2764,
+      "offset_mm": 0.0,
+      "touched": 2776,
+      "moss_gap_mm": -8.99e-06,
+      "settled_origin_mm": 4.98334505
+    },
+    "Windborne | 14 / 07 / -1": {
+      "release": 2764,
+      "offset_mm": 0.0,
+      "touched": 2778,
+      "moss_gap_mm": -8.74e-06,
+      "settled_origin_mm": 4.66290535
+    },
+    "Windborne | 00 / 00 / 1": {
+      "release": 2766,
+      "offset_mm": 0.0,
+      "touched": 2777,
+      "moss_gap_mm": 6.22e-06,
+      "settled_origin_mm": 5.03436197
+    },
+    "Windborne | 03 / 00 / 1": {
+      "release": 2766,
+      "offset_mm": 0.0,
+      "touched": 2783,
+      "moss_gap_mm": 6.21e-06,
+      "settled_origin_mm": 5.25981886
+    },
+    "Windborne | 04 / 00 / -1": {
+      "release": 2766,
+      "offset_mm": 0.0,
+      "touched": 2781,
+      "moss_gap_mm": 6.07e-06,
+      "settled_origin_mm": 5.02592931
+    },
+    "Windborne | 06 / 04 / -1": {
+      "release": 2766,
+      "offset_mm": 0.0,
+      "touched": 2777,
+      "moss_gap_mm": 6.19e-06,
+      "settled_origin_mm": 4.51885164
+    },
+    "Windborne | 09 / 00 / 1": {
+      "release": 2766,
+      "offset_mm": 0.0,
+      "touched": 2777,
+      "moss_gap_mm": 6.16e-06,
+      "settled_origin_mm": 5.01071475
+    },
+    "Windborne | 12 / 00 / 1": {
+      "release": 2766,
+      "offset_mm": 0.0,
+      "touched": 2784,
+      "moss_gap_mm": -8.68e-06,
+      "settled_origin_mm": 4.89867199
+    },
+    "Windborne | 13 / 06 / 1": {
+      "release": 2766,
+      "offset_mm": 0.0,
+      "touched": 2780,
+      "moss_gap_mm": 6.28e-06,
+      "settled_origin_mm": 5.00425743
+    },
+    "Windborne | 00 / 00 / -1": {
+      "release": 2768,
+      "offset_mm": 0.0,
+      "touched": 2784,
+      "moss_gap_mm": -8.86e-06,
+      "settled_origin_mm": 4.94552404
+    },
+    "Windborne | 01 / 00 / -1": {
+      "release": 2768,
+      "offset_mm": 0.0,
+      "touched": 2785,
+      "moss_gap_mm": -8.74e-06,
+      "settled_origin_mm": 4.82305419
+    },
+    "Windborne | 02 / 00 / -1": {
+      "release": 2768,
+      "offset_mm": 0.0,
+      "touched": 2784,
+      "moss_gap_mm": -1.47e-06,
+      "settled_origin_mm": 4.89274878
+    },
+    "Windborne | 05 / 00 / -1": {
+      "release": 2768,
+      "offset_mm": 0.0,
+      "touched": 2784,
+      "moss_gap_mm": -1.27e-06,
+      "settled_origin_mm": 4.95960377
+    },
+    "Windborne | 05 / 02 / -1": {
+      "release": 2768,
+      "offset_mm": 0.0,
+      "touched": 2782,
+      "moss_gap_mm": 6.32e-06,
+      "settled_origin_mm": 4.90985438
+    },
+    "Windborne | 05 / 02 / 1": {
+      "release": 2768,
+      "offset_mm": 0.0,
+      "touched": 2786,
+      "moss_gap_mm": 6.18e-06,
+      "settled_origin_mm": 5.00570238
+    },
+    "Windborne | 06 / 00 / 1": {
+      "release": 2768,
+      "offset_mm": 0.0,
+      "touched": 2783,
+      "moss_gap_mm": 6.02e-06,
+      "settled_origin_mm": 4.97952802
+    },
+    "Windborne | 07 / 03 / 1": {
+      "release": 2768,
+      "offset_mm": 0.0,
+      "touched": 2783,
+      "moss_gap_mm": 6.2e-06,
+      "settled_origin_mm": 4.96065663
+    },
+    "Windborne | 09 / 03 / -1": {
+      "release": 2768,
+      "offset_mm": 0.0,
+      "touched": 2781,
+      "moss_gap_mm": -1.22e-06,
+      "settled_origin_mm": 4.72796289
+    },
+    "Windborne | 11 / 05 / -1": {
+      "release": 2768,
+      "offset_mm": 0.0,
+      "touched": 2781,
+      "moss_gap_mm": 6.36e-06,
+      "settled_origin_mm": 4.76883072
+    },
+    "Windborne | 12 / 00 / -1": {
+      "release": 2768,
+      "offset_mm": 0.0,
+      "touched": 2781,
+      "moss_gap_mm": -1.21e-06,
+      "settled_origin_mm": 4.88768844
+    },
+    "Windborne | 13 / 03 / 1": {
+      "release": 2768,
+      "offset_mm": 0.0,
+      "touched": 2779,
+      "moss_gap_mm": 1.359e-05,
+      "settled_origin_mm": 4.938222
+    },
+    "Windborne | 14 / 00 / 1": {
+      "release": 2768,
+      "offset_mm": 0.0,
+      "touched": 2784,
+      "moss_gap_mm": -8.97e-06,
+      "settled_origin_mm": 5.13807777
+    },
+    "Windborne | 00 / 04 / 1": {
+      "release": 2770,
+      "offset_mm": 0.0,
+      "touched": 2782,
+      "moss_gap_mm": -8.96e-06,
+      "settled_origin_mm": 4.89287032
+    },
+    "Windborne | 00 / 07 / 1": {
+      "release": 2770,
+      "offset_mm": 0.0,
+      "touched": 2781,
+      "moss_gap_mm": -1.52e-06,
+      "settled_origin_mm": 4.89131035
+    },
+    "Windborne | 01 / 12 / -1": {
+      "release": 2770,
+      "offset_mm": 0.0,
+      "touched": 2788,
+      "moss_gap_mm": -1.604e-05,
+      "settled_origin_mm": 4.51408047
+    },
+    "Windborne | 01 / 12 / 1": {
+      "release": 2770,
+      "offset_mm": 0.0,
+      "touched": 2785,
+      "moss_gap_mm": 6.12e-06,
+      "settled_origin_mm": 4.74903779
+    },
+    "Windborne | 03 / 03 / -1": {
+      "release": 2770,
+      "offset_mm": 0.0,
+      "touched": 2783,
+      "moss_gap_mm": -8.66e-06,
+      "settled_origin_mm": 4.65954421
+    },
+    "Windborne | 08 / 05 / -1": {
+      "release": 2770,
+      "offset_mm": 0.0,
+      "touched": 2784,
+      "moss_gap_mm": 6.1e-06,
+      "settled_origin_mm": 4.62849578
+    },
+    "Windborne | 13 / 06 / -1": {
+      "release": 2770,
+      "offset_mm": 0.0,
+      "touched": 2784,
+      "moss_gap_mm": -1.619e-05,
+      "settled_origin_mm": 4.83827526
+    },
+    "Windborne | 14 / 02 / 1": {
+      "release": 2770,
+      "offset_mm": 0.0,
+      "touched": 2783,
+      "moss_gap_mm": -1.33e-06,
+      "settled_origin_mm": 4.79091983
+    },
+    "Windborne | 02 / 06 / 1": {
+      "release": 2772,
+      "offset_mm": 0.0,
+      "touched": 2784,
+      "moss_gap_mm": -1.39e-06,
+      "settled_origin_mm": 4.80752066
+    },
+    "Windborne | 03 / 06 / 1": {
+      "release": 2772,
+      "offset_mm": 0.0,
+      "touched": 2783,
+      "moss_gap_mm": -8.63e-06,
+      "settled_origin_mm": 4.75765346
+    },
+    "Windborne | 07 / 09 / 1": {
+      "release": 2772,
+      "offset_mm": 0.0,
+      "touched": 2785,
+      "moss_gap_mm": -1.29e-06,
+      "settled_origin_mm": 4.65113623
+    },
+    "Windborne | 08 / 00 / 1": {
+      "release": 2772,
+      "offset_mm": 0.0,
+      "touched": 2784,
+      "moss_gap_mm": -1.17e-06,
+      "settled_origin_mm": 4.98616276
+    },
+    "Windborne | 08 / 05 / 1": {
+      "release": 2772,
+      "offset_mm": 0.0,
+      "touched": 2785,
+      "moss_gap_mm": -1.14e-06,
+      "settled_origin_mm": 4.68886364
+    },
+    "Windborne | 00 / 07 / -1": {
+      "release": 2774,
+      "offset_mm": 0.0,
+      "touched": 2787,
+      "moss_gap_mm": 5.91e-06,
+      "settled_origin_mm": 4.78618219
+    },
+    "Windborne | 03 / 00 / -1": {
+      "release": 2774,
+      "offset_mm": 0.0,
+      "touched": 2788,
+      "moss_gap_mm": -1.17e-06,
+      "settled_origin_mm": 5.03089791
+    },
+    "Windborne | 04 / 02 / -1": {
+      "release": 2774,
+      "offset_mm": 0.0,
+      "touched": 2792,
+      "moss_gap_mm": 5.91e-06,
+      "settled_origin_mm": 4.73857997
+    },
+    "Windborne | 04 / 02 / 1": {
+      "release": 2774,
+      "offset_mm": 0.0,
+      "touched": 2791,
+      "moss_gap_mm": 6.16e-06,
+      "settled_origin_mm": 4.73143719
+    },
+    "Windborne | 05 / 00 / 1": {
+      "release": 2774,
+      "offset_mm": 9.3e-07,
+      "touched": 2789,
+      "moss_gap_mm": -1.16e-06,
+      "settled_origin_mm": 5.04118018
+    },
+    "Windborne | 06 / 00 / -1": {
+      "release": 2774,
+      "offset_mm": 0.0,
+      "touched": 2786,
+      "moss_gap_mm": 6.15e-06,
+      "settled_origin_mm": 4.83115343
+    },
+    "Windborne | 10 / 04 / -1": {
+      "release": 2774,
+      "offset_mm": 0.0,
+      "touched": 2785,
+      "moss_gap_mm": -1.37e-06,
+      "settled_origin_mm": 4.54144739
+    },
+    "Windborne | 10 / 07 / 1": {
+      "release": 2774,
+      "offset_mm": 0.0,
+      "touched": 2785,
+      "moss_gap_mm": -1.39e-06,
+      "settled_origin_mm": 4.69990587
+    },
+    "Windborne | 02 / 06 / -1": {
+      "release": 2776,
+      "offset_mm": 0.0,
+      "touched": 2794,
+      "moss_gap_mm": -1.21e-06,
+      "settled_origin_mm": 4.82961629
+    },
+    "Windborne | 05 / 10 / 1": {
+      "release": 2776,
+      "offset_mm": 4.7e-07,
+      "touched": 2791,
+      "moss_gap_mm": -8.77e-06,
+      "settled_origin_mm": 4.74671135
+    },
+    "Windborne | 09 / 03 / 1": {
+      "release": 2776,
+      "offset_mm": 0.0,
+      "touched": 2787,
+      "moss_gap_mm": -1.53e-06,
+      "settled_origin_mm": 4.88750963
+    },
+    "Windborne | 09 / 06 / -1": {
+      "release": 2776,
+      "offset_mm": 0.0,
+      "touched": 2792,
+      "moss_gap_mm": -8.84e-06,
+      "settled_origin_mm": 4.78203641
+    },
+    "Windborne | 10 / 00 / -1": {
+      "release": 2776,
+      "offset_mm": 0.0,
+      "touched": 2788,
+      "moss_gap_mm": -1.12e-06,
+      "settled_origin_mm": 4.77755209
+    },
+    "Windborne | 10 / 04 / 1": {
+      "release": 2776,
+      "offset_mm": 0.0,
+      "touched": 2791,
+      "moss_gap_mm": 6.19e-06,
+      "settled_origin_mm": 4.68662521
+    },
+    "Windborne | 14 / 00 / -1": {
+      "release": 2776,
+      "offset_mm": 0.0,
+      "touched": 2787,
+      "moss_gap_mm": -1.41e-06,
+      "settled_origin_mm": 4.99237748
+    },
+    "Windborne | 14 / 02 / -1": {
+      "release": 2776,
+      "offset_mm": 0.0,
+      "touched": 2790,
+      "moss_gap_mm": -1.17e-06,
+      "settled_origin_mm": 4.69940761
+    },
+    "Windborne | 04 / 08 / 1": {
+      "release": 2778,
+      "offset_mm": 0.0,
+      "touched": 2795,
+      "moss_gap_mm": 1.335e-05,
+      "settled_origin_mm": 4.63022664
+    },
+    "Windborne | 10 / 07 / -1": {
+      "release": 2778,
+      "offset_mm": 0.0,
+      "touched": 2792,
+      "moss_gap_mm": -1.3e-06,
+      "settled_origin_mm": 4.56450041
+    },
+    "Windborne | 11 / 05 / 1": {
+      "release": 2778,
+      "offset_mm": 0.0,
+      "touched": 2790,
+      "moss_gap_mm": -1.09e-06,
+      "settled_origin_mm": 5.03956294
+    },
+    "Windborne | 12 / 05 / -1": {
+      "release": 2778,
+      "offset_mm": 0.0,
+      "touched": 2790,
+      "moss_gap_mm": 6.03e-06,
+      "settled_origin_mm": 4.7173542
+    },
+    "Windborne | 01 / 00 / 1": {
+      "release": 2780,
+      "offset_mm": 0.0,
+      "touched": 2793,
+      "moss_gap_mm": 6.12e-06,
+      "settled_origin_mm": 5.19109517
+    },
+    "Windborne | 01 / 05 / -1": {
+      "release": 2780,
+      "offset_mm": 0.0,
+      "touched": 2795,
+      "moss_gap_mm": 1.35e-05,
+      "settled_origin_mm": 4.66494542
+    },
+    "Windborne | 02 / 05 / -1": {
+      "release": 2780,
+      "offset_mm": 0.0,
+      "touched": 2791,
+      "moss_gap_mm": 6.16e-06,
+      "settled_origin_mm": 4.87024384
+    },
+    "Windborne | 12 / 06 / 1": {
+      "release": 2780,
+      "offset_mm": 0.0,
+      "touched": 2795,
+      "moss_gap_mm": -8.94e-06,
+      "settled_origin_mm": 4.76654526
+    },
+    "Windborne | 06 / 04 / 1": {
+      "release": 2782,
+      "offset_mm": 0.0,
+      "touched": 2794,
+      "moss_gap_mm": 6.1e-06,
+      "settled_origin_mm": 4.6296725
+    },
+    "Windborne | 07 / 09 / -1": {
+      "release": 2782,
+      "offset_mm": 0.0,
+      "touched": 2799,
+      "moss_gap_mm": -1.629e-05,
+      "settled_origin_mm": 4.46811877
+    },
+    "Windborne | 08 / 00 / -1": {
+      "release": 2782,
+      "offset_mm": 0.0,
+      "touched": 2793,
+      "moss_gap_mm": 6.17e-06,
+      "settled_origin_mm": 4.86346753
+    },
+    "Windborne | 09 / 00 / -1": {
+      "release": 2782,
+      "offset_mm": 0.0,
+      "touched": 2800,
+      "moss_gap_mm": 5.93e-06,
+      "settled_origin_mm": 4.83426917
+    },
+    "Windborne | 09 / 06 / 1": {
+      "release": 2782,
+      "offset_mm": 0.0,
+      "touched": 2799,
+      "moss_gap_mm": -1.22e-06,
+      "settled_origin_mm": 4.91331518
+    },
+    "Windborne | 11 / 00 / 1": {
+      "release": 2782,
+      "offset_mm": 0.0,
+      "touched": 2796,
+      "moss_gap_mm": -8.72e-06,
+      "settled_origin_mm": 5.26494347
+    },
+    "Windborne | 12 / 06 / -1": {
+      "release": 2782,
+      "offset_mm": 0.0,
+      "touched": 2794,
+      "moss_gap_mm": -8.57e-06,
+      "settled_origin_mm": 4.73678997
+    },
+    "Windborne | 13 / 00 / 1": {
+      "release": 2782,
+      "offset_mm": 0.0,
+      "touched": 2793,
+      "moss_gap_mm": -8.76e-06,
+      "settled_origin_mm": 5.02577471
+    },
+    "Windborne | 13 / 03 / -1": {
+      "release": 2782,
+      "offset_mm": 0.0,
+      "touched": 2800,
+      "moss_gap_mm": -8.77e-06,
+      "settled_origin_mm": 4.8722527
+    },
+    "Windborne | 14 / 07 / 1": {
+      "release": 2782,
+      "offset_mm": 0.0,
+      "touched": 2799,
+      "moss_gap_mm": -8.76e-06,
+      "settled_origin_mm": 4.77514649
+    }
+  },
+  "surveys": {
+    "long_shoots": 294,
+    "lateral_shoots": 211,
+    "measured_wave_sizes": [
+      243,
+      169,
+      93
+    ],
+    "undisturbed_buds": 1223,
+    "post_wind_shoot_bases": 6565,
+    "observed_new_leaf_origins": 20878
+  },
+  "external_dependencies": 0,
+  "nonpacked_images": [],
+  "limits": "Native scene samples after evaluation. Positions are compared at centres and instance origins, not all points on every organ; not a full intersection, stress, germination or climate study."
+}
