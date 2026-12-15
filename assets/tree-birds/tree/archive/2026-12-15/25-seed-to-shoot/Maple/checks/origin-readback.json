@@ -1,0 +1,1797 @@
+{
+  "master_sha256": "2ed22554dabf4c01eb6197d76d16bd06fd7d6460009a8102aa518cd44d4e438f",
+  "parent": "639726d06d541dad5ee2ec82864881c437ce80727fc21a49852463c74cc5bd6e",
+  "axes": [
+    {
+      "name": "Where the Wing Fell | Inherited shaft 1c73bbb2b483902c68e1709e",
+      "source": "Wood 1c73bbb2b483902c68e1709e",
+      "vertices": 144,
+      "maximum_world_gap_mm": 2.399963341663627e-07
+    },
+    {
+      "name": "Where the Wing Fell | Inherited shaft 7928c7472851f08047bb4eff",
+      "source": "Wood 7928c7472851f08047bb4eff",
+      "vertices": 192,
+      "maximum_world_gap_mm": 7.465118328985478e-06
+    },
+    {
+      "name": "Where the Wing Fell | Inherited shaft 69992a4c7c551935773bc78c",
+      "source": "Wood 69992a4c7c551935773bc78c",
+      "vertices": 192,
+      "maximum_world_gap_mm": 1.4930236657970957e-05
+    },
+    {
+      "name": "Where the Wing Fell | Inherited shaft a6e2bf1a36d1bb3b1a094056",
+      "source": "Wood a6e2bf1a36d1bb3b1a094056",
+      "vertices": 192,
+      "maximum_world_gap_mm": 1.4973743996409259e-05
+    },
+    {
+      "name": "Where the Wing Fell | Inherited shaft 21eb96442b45c2013317a22b",
+      "source": "Wood 21eb96442b45c2013317a22b",
+      "vertices": 192,
+      "maximum_world_gap_mm": 1.5045976658727517e-05
+    },
+    {
+      "name": "Where the Wing Fell | Inherited shaft 2e31c1cfebe2b7ef5cd29819",
+      "source": "Wood 2e31c1cfebe2b7ef5cd29819",
+      "vertices": 192,
+      "maximum_world_gap_mm": 1.5132200726561175e-05
+    },
+    {
+      "name": "Where the Wing Fell | Inherited shaft 2a5dfea0f101c753481dac3d",
+      "source": "Wood 2a5dfea0f101c753481dac3d",
+      "vertices": 192,
+      "maximum_world_gap_mm": 1.5040824664413378e-05
+    }
+  ],
+  "leaves": [
+    {
+      "name": "Where the Wing Fell | True leaf 00",
+      "variant": "Leaf · seven lobes · 02",
+      "vertices": 3965,
+      "socket_error_mm": 0.0,
+      "maximum_world_gap_mm": 1.725394278203209e-05
+    },
+    {
+      "name": "Where the Wing Fell | True leaf 01",
+      "variant": "Leaf · seven lobes · 14",
+      "vertices": 3965,
+      "socket_error_mm": 0.0,
+      "maximum_world_gap_mm": 6.267651142029592e-06
+    },
+    {
+      "name": "Where the Wing Fell | True leaf 02",
+      "variant": "Leaf · seven lobes · 13",
+      "vertices": 3965,
+      "socket_error_mm": 0.0,
+      "maximum_world_gap_mm": 1.1246741274082885e-05
+    },
+    {
+      "name": "Where the Wing Fell | True leaf 03",
+      "variant": "Leaf · seven lobes · 09",
+      "vertices": 3965,
+      "socket_error_mm": 0.0,
+      "maximum_world_gap_mm": 2.103449685534967e-06
+    },
+    {
+      "name": "Where the Wing Fell | True leaf 04",
+      "variant": "Leaf · seven lobes · 18",
+      "vertices": 3965,
+      "socket_error_mm": 0.0,
+      "maximum_world_gap_mm": 5.688696691557984e-06
+    },
+    {
+      "name": "Where the Wing Fell | True leaf 05",
+      "variant": "Leaf · seven lobes · 02",
+      "vertices": 3965,
+      "socket_error_mm": 0.0,
+      "maximum_world_gap_mm": 1.878510036020884e-05
+    },
+    {
+      "name": "Where the Wing Fell | True leaf 06",
+      "variant": "Leaf · seven lobes · 00",
+      "vertices": 3965,
+      "socket_error_mm": 0.0,
+      "maximum_world_gap_mm": 1.2668841440630155e-05
+    },
+    {
+      "name": "Where the Wing Fell | True leaf 07",
+      "variant": "Leaf · seven lobes · 09",
+      "vertices": 3965,
+      "socket_error_mm": 0.0,
+      "maximum_world_gap_mm": 0.0
+    },
+    {
+      "name": "Where the Wing Fell | True leaf 08",
+      "variant": "Leaf · seven lobes · 03",
+      "vertices": 3965,
+      "socket_error_mm": 0.0,
+      "maximum_world_gap_mm": 4.183061029544543e-06
+    },
+    {
+      "name": "Where the Wing Fell | True leaf 09",
+      "variant": "Leaf · seven lobes · 01",
+      "vertices": 3965,
+      "socket_error_mm": 0.0,
+      "maximum_world_gap_mm": 4.844583867937856e-06
+    }
+  ],
+  "roots": [
+    {
+      "frame": 38,
+      "name": "Where the Wing Fell | Side root 00",
+      "attachment_gap_mm": 1.3719677236862539e-08,
+      "centreline_distance_mm": 0.0008655669448352133,
+      "parent_wood_radius_mm": 0.7013705649478675
+    },
+    {
+      "frame": 45,
+      "name": "Where the Wing Fell | Side root 00",
+      "attachment_gap_mm": 9.70127683698127e-09,
+      "centreline_distance_mm": 0.003032685591161971,
+      "parent_wood_radius_mm": 0.7343833097448293
+    },
+    {
+      "frame": 45,
+      "name": "Where the Wing Fell | Side root 01",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.005147450686660687,
+      "parent_wood_radius_mm": 0.5992150563050087
+    },
+    {
+      "frame": 45,
+      "name": "Where the Wing Fell | Side root 02",
+      "attachment_gap_mm": 2.7284841053187847e-09,
+      "centreline_distance_mm": 0.006734985816474419,
+      "parent_wood_radius_mm": 0.4912159048970019
+    },
+    {
+      "frame": 49,
+      "name": "Where the Wing Fell | Side root 00",
+      "attachment_gap_mm": 1.4551915228366852e-08,
+      "centreline_distance_mm": 0.0024820593520771214,
+      "parent_wood_radius_mm": 0.7673658282515735
+    },
+    {
+      "frame": 49,
+      "name": "Where the Wing Fell | Side root 01",
+      "attachment_gap_mm": 3.880510734792508e-08,
+      "centreline_distance_mm": 0.003754898581191594,
+      "parent_wood_radius_mm": 0.6341777307673241
+    },
+    {
+      "frame": 49,
+      "name": "Where the Wing Fell | Side root 02",
+      "attachment_gap_mm": 6.669627822036492e-09,
+      "centreline_distance_mm": 0.004546282106271091,
+      "parent_wood_radius_mm": 0.5282773692498837
+    },
+    {
+      "frame": 49,
+      "name": "Where the Wing Fell | Side root 03",
+      "attachment_gap_mm": 9.701276809876216e-09,
+      "centreline_distance_mm": 0.005391233208844717,
+      "parent_wood_radius_mm": 0.37502164132359517
+    },
+    {
+      "frame": 64,
+      "name": "Where the Wing Fell | Side root 00",
+      "attachment_gap_mm": 1.3719677236862539e-08,
+      "centreline_distance_mm": 0.0027101238627073826,
+      "parent_wood_radius_mm": 0.8448116487464292
+    },
+    {
+      "frame": 64,
+      "name": "Where the Wing Fell | Side root 01",
+      "attachment_gap_mm": 3.880510734792508e-08,
+      "centreline_distance_mm": 0.0005173045674159618,
+      "parent_wood_radius_mm": 0.7414982430710033
+    },
+    {
+      "frame": 64,
+      "name": "Where the Wing Fell | Side root 02",
+      "attachment_gap_mm": 4.850638418490635e-09,
+      "centreline_distance_mm": 0.001683579336620741,
+      "parent_wood_radius_mm": 0.6700975251967166
+    },
+    {
+      "frame": 64,
+      "name": "Where the Wing Fell | Side root 03",
+      "attachment_gap_mm": 4.850638418490635e-09,
+      "centreline_distance_mm": 0.0004205344960910409,
+      "parent_wood_radius_mm": 0.5962277802791879
+    },
+    {
+      "frame": 64,
+      "name": "Where the Wing Fell | Side root 04",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.00188500172217994,
+      "parent_wood_radius_mm": 0.47948481011655936
+    },
+    {
+      "frame": 82,
+      "name": "Where the Wing Fell | Side root 00",
+      "attachment_gap_mm": 9.70127683698127e-09,
+      "centreline_distance_mm": 0.0012469998217922388,
+      "parent_wood_radius_mm": 1.1054872037312362
+    },
+    {
+      "frame": 82,
+      "name": "Where the Wing Fell | Side root 01",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.0018357384933771791,
+      "parent_wood_radius_mm": 1.0245320472199024
+    },
+    {
+      "frame": 82,
+      "name": "Where the Wing Fell | Side root 02",
+      "attachment_gap_mm": 4.850638418490635e-09,
+      "centreline_distance_mm": 0.006575246915421367,
+      "parent_wood_radius_mm": 0.9415687299814889
+    },
+    {
+      "frame": 82,
+      "name": "Where the Wing Fell | Side root 03",
+      "attachment_gap_mm": 9.701276809876216e-09,
+      "centreline_distance_mm": 0.005839418179263883,
+      "parent_wood_radius_mm": 0.8562857929614395
+    },
+    {
+      "frame": 82,
+      "name": "Where the Wing Fell | Side root 04",
+      "attachment_gap_mm": 9.701276782771162e-09,
+      "centreline_distance_mm": 0.005074261620043339,
+      "parent_wood_radius_mm": 0.7682691389554219
+    },
+    {
+      "frame": 82,
+      "name": "Where the Wing Fell | Side root 05",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.0046008162017659076,
+      "parent_wood_radius_mm": 0.6769480135425685
+    },
+    {
+      "frame": 82,
+      "name": "Where the Wing Fell | Side root 06",
+      "attachment_gap_mm": 7.76102142621693e-08,
+      "centreline_distance_mm": 0.0028287222694537285,
+      "parent_wood_radius_mm": 0.4805635071108878
+    },
+    {
+      "frame": 96,
+      "name": "Where the Wing Fell | Side root 00",
+      "attachment_gap_mm": 9.70127683698127e-09,
+      "centreline_distance_mm": 0.01068198748898427,
+      "parent_wood_radius_mm": 1.3137384384485788
+    },
+    {
+      "frame": 96,
+      "name": "Where the Wing Fell | Side root 01",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.008364909438755971,
+      "parent_wood_radius_mm": 1.2659143258828651
+    },
+    {
+      "frame": 96,
+      "name": "Where the Wing Fell | Side root 02",
+      "attachment_gap_mm": 1.999969465629895e-08,
+      "centreline_distance_mm": 0.003286020329053427,
+      "parent_wood_radius_mm": 1.2175328479523522
+    },
+    {
+      "frame": 96,
+      "name": "Where the Wing Fell | Side root 03",
+      "attachment_gap_mm": 9.701276809876216e-09,
+      "centreline_distance_mm": 0.01029764657908583,
+      "parent_wood_radius_mm": 1.118941194271203
+    },
+    {
+      "frame": 96,
+      "name": "Where the Wing Fell | Side root 04",
+      "attachment_gap_mm": 9.701276782771162e-09,
+      "centreline_distance_mm": 0.0016696537945873357,
+      "parent_wood_radius_mm": 1.0686386211077528
+    },
+    {
+      "frame": 96,
+      "name": "Where the Wing Fell | Side root 05",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.007252772209752071,
+      "parent_wood_radius_mm": 0.9657368415177606
+    },
+    {
+      "frame": 96,
+      "name": "Where the Wing Fell | Side root 06",
+      "attachment_gap_mm": 1.5522042939170033e-07,
+      "centreline_distance_mm": 0.004230979050595938,
+      "parent_wood_radius_mm": 0.8044708830891221
+    },
+    {
+      "frame": 96,
+      "name": "Where the Wing Fell | Side root 07",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.0008660665411888847,
+      "parent_wood_radius_mm": 0.5710916882369194
+    },
+    {
+      "frame": 104,
+      "name": "Where the Wing Fell | Side root 00",
+      "attachment_gap_mm": 9.70127683698127e-09,
+      "centreline_distance_mm": 0.00216229903828896,
+      "parent_wood_radius_mm": 1.4401327496555267
+    },
+    {
+      "frame": 104,
+      "name": "Where the Wing Fell | Side root 01",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.014610633056077982,
+      "parent_wood_radius_mm": 1.3877073935931106
+    },
+    {
+      "frame": 104,
+      "name": "Where the Wing Fell | Side root 02",
+      "attachment_gap_mm": 1.999969465629895e-08,
+      "centreline_distance_mm": 0.013832610932626868,
+      "parent_wood_radius_mm": 1.3346712060761396
+    },
+    {
+      "frame": 104,
+      "name": "Where the Wing Fell | Side root 03",
+      "attachment_gap_mm": 9.701276809876216e-09,
+      "centreline_distance_mm": 0.009613634667771936,
+      "parent_wood_radius_mm": 1.2809825445950171
+    },
+    {
+      "frame": 104,
+      "name": "Where the Wing Fell | Side root 04",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.0047636702192869005,
+      "parent_wood_radius_mm": 1.1714521208813282
+    },
+    {
+      "frame": 104,
+      "name": "Where the Wing Fell | Side root 05",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.009251582880208994,
+      "parent_wood_radius_mm": 1.1154945238304181
+    },
+    {
+      "frame": 104,
+      "name": "Where the Wing Fell | Side root 06",
+      "attachment_gap_mm": 1.5522042939170033e-07,
+      "centreline_distance_mm": 0.005342301833205964,
+      "parent_wood_radius_mm": 0.9419472689318953
+    },
+    {
+      "frame": 104,
+      "name": "Where the Wing Fell | Side root 07",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.0028206077404368487,
+      "parent_wood_radius_mm": 0.7575112979410568
+    },
+    {
+      "frame": 104,
+      "name": "Where the Wing Fell | Side root 08",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.005747211021390213,
+      "parent_wood_radius_mm": 0.48433343511627697
+    },
+    {
+      "frame": 120,
+      "name": "Where the Wing Fell | Side root 00",
+      "attachment_gap_mm": 9.70127683698127e-09,
+      "centreline_distance_mm": 0.009642334221894078,
+      "parent_wood_radius_mm": 1.7380189141377769
+    },
+    {
+      "frame": 120,
+      "name": "Where the Wing Fell | Side root 01",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.006910900436073737,
+      "parent_wood_radius_mm": 1.6165466903431356
+    },
+    {
+      "frame": 120,
+      "name": "Where the Wing Fell | Side root 02",
+      "attachment_gap_mm": 1.999969465629895e-08,
+      "centreline_distance_mm": 0.0025554518037349703,
+      "parent_wood_radius_mm": 1.5547645396728154
+    },
+    {
+      "frame": 120,
+      "name": "Where the Wing Fell | Side root 03",
+      "attachment_gap_mm": 9.701276809876216e-09,
+      "centreline_distance_mm": 0.012481014721994008,
+      "parent_wood_radius_mm": 1.4922222670357812
+    },
+    {
+      "frame": 120,
+      "name": "Where the Wing Fell | Side root 04",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.013937915107888985,
+      "parent_wood_radius_mm": 1.4288649379129479
+    },
+    {
+      "frame": 120,
+      "name": "Where the Wing Fell | Side root 05",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.003450635562225085,
+      "parent_wood_radius_mm": 1.3646297246776673
+    },
+    {
+      "frame": 120,
+      "name": "Where the Wing Fell | Side root 06",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.006774232055673927,
+      "parent_wood_radius_mm": 1.1658762814521189
+    },
+    {
+      "frame": 120,
+      "name": "Where the Wing Fell | Side root 07",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.0023605086966274557,
+      "parent_wood_radius_mm": 0.955748242255762
+    },
+    {
+      "frame": 120,
+      "name": "Where the Wing Fell | Side root 08",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.008944454620793428,
+      "parent_wood_radius_mm": 0.6485658148601228
+    },
+    {
+      "frame": 132,
+      "name": "Where the Wing Fell | Side root 00",
+      "attachment_gap_mm": 9.70127683698127e-09,
+      "centreline_distance_mm": 0.023370148661759058,
+      "parent_wood_radius_mm": 1.8783013056552136
+    },
+    {
+      "frame": 132,
+      "name": "Where the Wing Fell | Side root 01",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.017567708431688752,
+      "parent_wood_radius_mm": 1.8130232288741348
+    },
+    {
+      "frame": 132,
+      "name": "Where the Wing Fell | Side root 02",
+      "attachment_gap_mm": 4.850638418490635e-09,
+      "centreline_distance_mm": 0.02215170072361781,
+      "parent_wood_radius_mm": 1.7470220745486102
+    },
+    {
+      "frame": 132,
+      "name": "Where the Wing Fell | Side root 03",
+      "attachment_gap_mm": 9.701276809876216e-09,
+      "centreline_distance_mm": 0.01849016487477372,
+      "parent_wood_radius_mm": 1.6802520255729676
+    },
+    {
+      "frame": 132,
+      "name": "Where the Wing Fell | Side root 04",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.01364949163190144,
+      "parent_wood_radius_mm": 1.6126609880067049
+    },
+    {
+      "frame": 132,
+      "name": "Where the Wing Fell | Side root 05",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.006545613211638952,
+      "parent_wood_radius_mm": 1.4747692483522
+    },
+    {
+      "frame": 132,
+      "name": "Where the Wing Fell | Side root 06",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.010264737944282683,
+      "parent_wood_radius_mm": 1.3327617446278797
+    },
+    {
+      "frame": 132,
+      "name": "Where the Wing Fell | Side root 07",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.005778657152902209,
+      "parent_wood_radius_mm": 1.185843737788068
+    },
+    {
+      "frame": 132,
+      "name": "Where the Wing Fell | Side root 08",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.029776617081151324,
+      "parent_wood_radius_mm": 0.8721877409520269
+    },
+    {
+      "frame": 132,
+      "name": "Where the Wing Fell | Side root 09",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.06770337046218652,
+      "parent_wood_radius_mm": 0.6097025472403043
+    },
+    {
+      "frame": 137,
+      "name": "Where the Wing Fell | Side root 00",
+      "attachment_gap_mm": 3.999938899704872e-08,
+      "centreline_distance_mm": 0.026468345589503776,
+      "parent_wood_radius_mm": 1.9231297620723427
+    },
+    {
+      "frame": 137,
+      "name": "Where the Wing Fell | Side root 01",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.022386740752052242,
+      "parent_wood_radius_mm": 1.8562947340951932
+    },
+    {
+      "frame": 137,
+      "name": "Where the Wing Fell | Side root 02",
+      "attachment_gap_mm": 1.999969465629895e-08,
+      "centreline_distance_mm": 0.02319832622016925,
+      "parent_wood_radius_mm": 1.7887196933208238
+    },
+    {
+      "frame": 137,
+      "name": "Where the Wing Fell | Side root 03",
+      "attachment_gap_mm": 1.9402553646857487e-08,
+      "centreline_distance_mm": 0.02121059743167169,
+      "parent_wood_radius_mm": 1.7203571437354264
+    },
+    {
+      "frame": 137,
+      "name": "Where the Wing Fell | Side root 04",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.01847159272575243,
+      "parent_wood_radius_mm": 1.6511538038015643
+    },
+    {
+      "frame": 137,
+      "name": "Where the Wing Fell | Side root 05",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.010732352994410884,
+      "parent_wood_radius_mm": 1.5810485821291325
+    },
+    {
+      "frame": 137,
+      "name": "Where the Wing Fell | Side root 06",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.002734114634518564,
+      "parent_wood_radius_mm": 1.4378440262221956
+    },
+    {
+      "frame": 137,
+      "name": "Where the Wing Fell | Side root 07",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.0045105363759428965,
+      "parent_wood_radius_mm": 1.2141461265250566
+    },
+    {
+      "frame": 137,
+      "name": "Where the Wing Fell | Side root 08",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.010569870902208725,
+      "parent_wood_radius_mm": 0.9764117657543846
+    },
+    {
+      "frame": 137,
+      "name": "Where the Wing Fell | Side root 09",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.015068224302841436,
+      "parent_wood_radius_mm": 0.7176400370552422
+    },
+    {
+      "frame": 144,
+      "name": "Where the Wing Fell | Side root 00",
+      "attachment_gap_mm": 9.70127683698127e-09,
+      "centreline_distance_mm": 0.028434933657357907,
+      "parent_wood_radius_mm": 1.964592380676426
+    },
+    {
+      "frame": 144,
+      "name": "Where the Wing Fell | Side root 01",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.025202658323159755,
+      "parent_wood_radius_mm": 1.8963165094937713
+    },
+    {
+      "frame": 144,
+      "name": "Where the Wing Fell | Side root 02",
+      "attachment_gap_mm": 1.999969465629895e-08,
+      "centreline_distance_mm": 0.022940720756157242,
+      "parent_wood_radius_mm": 1.8272848128175427
+    },
+    {
+      "frame": 144,
+      "name": "Where the Wing Fell | Side root 03",
+      "attachment_gap_mm": 9.701276809876216e-09,
+      "centreline_distance_mm": 0.02158869184242153,
+      "parent_wood_radius_mm": 1.7574484129711894
+    },
+    {
+      "frame": 144,
+      "name": "Where the Wing Fell | Side root 04",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.01973693065489092,
+      "parent_wood_radius_mm": 1.6867532076738634
+    },
+    {
+      "frame": 144,
+      "name": "Where the Wing Fell | Side root 05",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.01580625754315975,
+      "parent_wood_radius_mm": 1.6151362111484777
+    },
+    {
+      "frame": 144,
+      "name": "Where the Wing Fell | Side root 06",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.008566235949421424,
+      "parent_wood_radius_mm": 1.4688442404156952
+    },
+    {
+      "frame": 144,
+      "name": "Where the Wing Fell | Side root 07",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.0013030542515436675,
+      "parent_wood_radius_mm": 1.2403233341880888
+    },
+    {
+      "frame": 144,
+      "name": "Where the Wing Fell | Side root 08",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.016534345055497692,
+      "parent_wood_radius_mm": 0.9974646871086135
+    },
+    {
+      "frame": 144,
+      "name": "Where the Wing Fell | Side root 09",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.029603164937920354,
+      "parent_wood_radius_mm": 0.7331156983374164
+    },
+    {
+      "frame": 151,
+      "name": "Where the Wing Fell | Side root 00",
+      "attachment_gap_mm": 9.70127683698127e-09,
+      "centreline_distance_mm": 0.029754539005164907,
+      "parent_wood_radius_mm": 1.9760417940660773
+    },
+    {
+      "frame": 151,
+      "name": "Where the Wing Fell | Side root 01",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.026873563569172147,
+      "parent_wood_radius_mm": 1.907367721936442
+    },
+    {
+      "frame": 151,
+      "name": "Where the Wing Fell | Side root 02",
+      "attachment_gap_mm": 1.999969465629895e-08,
+      "centreline_distance_mm": 0.02192418834428285,
+      "parent_wood_radius_mm": 1.837933578923553
+    },
+    {
+      "frame": 151,
+      "name": "Where the Wing Fell | Side root 03",
+      "attachment_gap_mm": 9.701276809876216e-09,
+      "centreline_distance_mm": 0.020622309999007778,
+      "parent_wood_radius_mm": 1.767690423730217
+    },
+    {
+      "frame": 151,
+      "name": "Where the Wing Fell | Side root 04",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.018996102370705984,
+      "parent_wood_radius_mm": 1.6965830350294424
+    },
+    {
+      "frame": 151,
+      "name": "Where the Wing Fell | Side root 05",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.017504043575779657,
+      "parent_wood_radius_mm": 1.6245488212417551
+    },
+    {
+      "frame": 151,
+      "name": "Where the Wing Fell | Side root 06",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.010498866830145422,
+      "parent_wood_radius_mm": 1.4774043854258205
+    },
+    {
+      "frame": 151,
+      "name": "Where the Wing Fell | Side root 07",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.002280653088446834,
+      "parent_wood_radius_mm": 1.325543795125058
+    },
+    {
+      "frame": 151,
+      "name": "Where the Wing Fell | Side root 08",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.01115060600518964,
+      "parent_wood_radius_mm": 1.0032774728707254
+    },
+    {
+      "frame": 151,
+      "name": "Where the Wing Fell | Side root 09",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.014689233080412506,
+      "parent_wood_radius_mm": 0.7373874863519047
+    },
+    {
+      "frame": 160,
+      "name": "Where the Wing Fell | Side root 00",
+      "attachment_gap_mm": 9.70127683698127e-09,
+      "centreline_distance_mm": 0.03245078466254453,
+      "parent_wood_radius_mm": 1.9760419389074408
+    },
+    {
+      "frame": 160,
+      "name": "Where the Wing Fell | Side root 01",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.029225072851121425,
+      "parent_wood_radius_mm": 1.9073676743756782
+    },
+    {
+      "frame": 160,
+      "name": "Where the Wing Fell | Side root 02",
+      "attachment_gap_mm": 1.999969465629895e-08,
+      "centreline_distance_mm": 0.0157309350223,
+      "parent_wood_radius_mm": 1.8379336746707267
+    },
+    {
+      "frame": 160,
+      "name": "Where the Wing Fell | Side root 03",
+      "attachment_gap_mm": 9.701276809876216e-09,
+      "centreline_distance_mm": 0.012741354627547495,
+      "parent_wood_radius_mm": 1.767690518747714
+    },
+    {
+      "frame": 160,
+      "name": "Where the Wing Fell | Side root 04",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.00989553480784489,
+      "parent_wood_radius_mm": 1.6965832191265529
+    },
+    {
+      "frame": 160,
+      "name": "Where the Wing Fell | Side root 05",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.013108898912163287,
+      "parent_wood_radius_mm": 1.6245488957853043
+    },
+    {
+      "frame": 160,
+      "name": "Where the Wing Fell | Side root 06",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.006377823126081026,
+      "parent_wood_radius_mm": 1.4774045295392986
+    },
+    {
+      "frame": 160,
+      "name": "Where the Wing Fell | Side root 07",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.005364830011690254,
+      "parent_wood_radius_mm": 1.3255439492727468
+    },
+    {
+      "frame": 160,
+      "name": "Where the Wing Fell | Side root 08",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.01837363734471917,
+      "parent_wood_radius_mm": 1.0866381370275198
+    },
+    {
+      "frame": 160,
+      "name": "Where the Wing Fell | Side root 09",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.031973268549427475,
+      "parent_wood_radius_mm": 0.82914645716611
+    },
+    {
+      "frame": 168,
+      "name": "Where the Wing Fell | Side root 00",
+      "attachment_gap_mm": 9.70127683698127e-09,
+      "centreline_distance_mm": 0.03337648561258279,
+      "parent_wood_radius_mm": 1.9760417365676957
+    },
+    {
+      "frame": 168,
+      "name": "Where the Wing Fell | Side root 01",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.029340058719625497,
+      "parent_wood_radius_mm": 1.9073677638799413
+    },
+    {
+      "frame": 168,
+      "name": "Where the Wing Fell | Side root 02",
+      "attachment_gap_mm": 1.999969465629895e-08,
+      "centreline_distance_mm": 0.010922588850278485,
+      "parent_wood_radius_mm": 1.8379336772488333
+    },
+    {
+      "frame": 168,
+      "name": "Where the Wing Fell | Side root 03",
+      "attachment_gap_mm": 9.701276809876216e-09,
+      "centreline_distance_mm": 0.006211860583396234,
+      "parent_wood_radius_mm": 1.7676905797254308
+    },
+    {
+      "frame": 168,
+      "name": "Where the Wing Fell | Side root 04",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.0019188058493436464,
+      "parent_wood_radius_mm": 1.6965829032918684
+    },
+    {
+      "frame": 168,
+      "name": "Where the Wing Fell | Side root 05",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.006705373175647937,
+      "parent_wood_radius_mm": 1.6245488100772114
+    },
+    {
+      "frame": 168,
+      "name": "Where the Wing Fell | Side root 06",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.0004541195434588604,
+      "parent_wood_radius_mm": 1.4774045906163973
+    },
+    {
+      "frame": 168,
+      "name": "Where the Wing Fell | Side root 07",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.003405040035071812,
+      "parent_wood_radius_mm": 1.3255435628642227
+    },
+    {
+      "frame": 168,
+      "name": "Where the Wing Fell | Side root 08",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.016173302362337206,
+      "parent_wood_radius_mm": 1.0866382794563987
+    },
+    {
+      "frame": 168,
+      "name": "Where the Wing Fell | Side root 09",
+      "attachment_gap_mm": 0.0,
+      "centreline_distance_mm": 0.003185387917883179,
+      "parent_wood_radius_mm": 0.8291469136527373
+    }
+  ],
+  "seed_leaf_seats": [
+    {
+      "frame": 45,
+      "name": "Where the Wing Fell | Seed leaf on the left",
+      "centreline_distance_mm": 0.028725285559356106,
+      "parent_wood_radius_mm": 0.6083686974133199
+    },
+    {
+      "frame": 49,
+      "name": "Where the Wing Fell | Seed leaf on the left",
+      "centreline_distance_mm": 0.02806517480974896,
+      "parent_wood_radius_mm": 0.6492466995788894
+    },
+    {
+      "frame": 49,
+      "name": "Where the Wing Fell | Seed leaf on the right",
+      "centreline_distance_mm": 0.026192545094294018,
+      "parent_wood_radius_mm": 0.6492466995788894
+    },
+    {
+      "frame": 64,
+      "name": "Where the Wing Fell | Seed leaf on the left",
+      "centreline_distance_mm": 0.020778431021947916,
+      "parent_wood_radius_mm": 0.9096344364968765
+    },
+    {
+      "frame": 64,
+      "name": "Where the Wing Fell | Seed leaf on the right",
+      "centreline_distance_mm": 0.02984946260949431,
+      "parent_wood_radius_mm": 0.9096344364968765
+    },
+    {
+      "frame": 82,
+      "name": "Where the Wing Fell | Seed leaf on the left",
+      "centreline_distance_mm": 0.010867252411479053,
+      "parent_wood_radius_mm": 1.3246629327621058
+    },
+    {
+      "frame": 82,
+      "name": "Where the Wing Fell | Seed leaf on the right",
+      "centreline_distance_mm": 0.009221652881310088,
+      "parent_wood_radius_mm": 1.3246629327621058
+    },
+    {
+      "frame": 96,
+      "name": "Where the Wing Fell | Seed leaf on the left",
+      "centreline_distance_mm": 0.010866892492825365,
+      "parent_wood_radius_mm": 1.6775336978696183
+    },
+    {
+      "frame": 96,
+      "name": "Where the Wing Fell | Seed leaf on the right",
+      "centreline_distance_mm": 0.009222064336293032,
+      "parent_wood_radius_mm": 1.6775336978696183
+    },
+    {
+      "frame": 104,
+      "name": "Where the Wing Fell | Seed leaf on the left",
+      "centreline_distance_mm": 0.010866891671341935,
+      "parent_wood_radius_mm": 1.8740511119394865
+    },
+    {
+      "frame": 104,
+      "name": "Where the Wing Fell | Seed leaf on the right",
+      "centreline_distance_mm": 0.009222063490468148,
+      "parent_wood_radius_mm": 1.8740511119394865
+    },
+    {
+      "frame": 120,
+      "name": "Where the Wing Fell | Seed leaf on the left",
+      "centreline_distance_mm": 0.013918042191078202,
+      "parent_wood_radius_mm": 2.220513309409217
+    },
+    {
+      "frame": 120,
+      "name": "Where the Wing Fell | Seed leaf on the right",
+      "centreline_distance_mm": 0.013126708688013182,
+      "parent_wood_radius_mm": 2.220513309409217
+    },
+    {
+      "frame": 132,
+      "name": "Where the Wing Fell | Seed leaf on the left",
+      "centreline_distance_mm": 0.01990176913149284,
+      "parent_wood_radius_mm": 2.4053778103036487
+    },
+    {
+      "frame": 132,
+      "name": "Where the Wing Fell | Seed leaf on the right",
+      "centreline_distance_mm": 0.019152723490134527,
+      "parent_wood_radius_mm": 2.4053778103036487
+    },
+    {
+      "frame": 137,
+      "name": "Where the Wing Fell | Seed leaf on the right",
+      "centreline_distance_mm": 0.019953614482477677,
+      "parent_wood_radius_mm": 2.4623008238921416
+    }
+  ],
+  "triangular_leaf_seats": [
+    {
+      "frame": 82,
+      "name": "Where the Wing Fell | Triangular first leaf L",
+      "centreline_distance_mm": 1.4379632949172973e-08,
+      "parent_wood_radius_mm": 1.324075121987748
+    },
+    {
+      "frame": 82,
+      "name": "Where the Wing Fell | Triangular first leaf R",
+      "centreline_distance_mm": 1.6746110299463177e-08,
+      "parent_wood_radius_mm": 1.324075121987748
+    },
+    {
+      "frame": 96,
+      "name": "Where the Wing Fell | Triangular first leaf L",
+      "centreline_distance_mm": 1.0595538309841614e-08,
+      "parent_wood_radius_mm": 1.6767892747486326
+    },
+    {
+      "frame": 96,
+      "name": "Where the Wing Fell | Triangular first leaf R",
+      "centreline_distance_mm": 7.037313657903501e-09,
+      "parent_wood_radius_mm": 1.6767892747486326
+    },
+    {
+      "frame": 104,
+      "name": "Where the Wing Fell | Triangular first leaf L",
+      "centreline_distance_mm": 1.5390414440713834e-08,
+      "parent_wood_radius_mm": 1.87321948173091
+    },
+    {
+      "frame": 104,
+      "name": "Where the Wing Fell | Triangular first leaf R",
+      "centreline_distance_mm": 1.3517673601002157e-08,
+      "parent_wood_radius_mm": 1.87321948173091
+    },
+    {
+      "frame": 120,
+      "name": "Where the Wing Fell | Triangular first leaf L",
+      "centreline_distance_mm": 4.619111616294645e-08,
+      "parent_wood_radius_mm": 2.2195279026285024
+    },
+    {
+      "frame": 120,
+      "name": "Where the Wing Fell | Triangular first leaf R",
+      "centreline_distance_mm": 4.553643829247395e-08,
+      "parent_wood_radius_mm": 2.2195279026285024
+    },
+    {
+      "frame": 132,
+      "name": "Where the Wing Fell | Triangular first leaf L",
+      "centreline_distance_mm": 2.8568563995374653e-08,
+      "parent_wood_radius_mm": 2.404502533852444
+    },
+    {
+      "frame": 132,
+      "name": "Where the Wing Fell | Triangular first leaf R",
+      "centreline_distance_mm": 1.8961494338396993e-08,
+      "parent_wood_radius_mm": 2.404502533852444
+    },
+    {
+      "frame": 137,
+      "name": "Where the Wing Fell | Triangular first leaf L",
+      "centreline_distance_mm": 4.424760158171935e-08,
+      "parent_wood_radius_mm": 2.4614048346352075
+    },
+    {
+      "frame": 137,
+      "name": "Where the Wing Fell | Triangular first leaf R",
+      "centreline_distance_mm": 4.473788179503068e-08,
+      "parent_wood_radius_mm": 2.4614048346352075
+    },
+    {
+      "frame": 144,
+      "name": "Where the Wing Fell | Triangular first leaf L",
+      "centreline_distance_mm": 1.9546074157974433e-08,
+      "parent_wood_radius_mm": 2.511086168875047
+    },
+    {
+      "frame": 144,
+      "name": "Where the Wing Fell | Triangular first leaf R",
+      "centreline_distance_mm": 2.2004729789324007e-08,
+      "parent_wood_radius_mm": 2.511086168875047
+    },
+    {
+      "frame": 151,
+      "name": "Where the Wing Fell | Triangular first leaf R",
+      "centreline_distance_mm": 2.852757331206054e-08,
+      "parent_wood_radius_mm": 2.5215127360531393
+    }
+  ],
+  "true_leaf_seats": [
+    {
+      "frame": 96,
+      "name": "Where the Wing Fell | True leaf 00",
+      "centreline_distance_mm": 0.07152802245682074,
+      "parent_wood_radius_mm": 0.9802669157955922
+    },
+    {
+      "frame": 96,
+      "name": "Where the Wing Fell | True leaf 01",
+      "centreline_distance_mm": 0.10623877200196331,
+      "parent_wood_radius_mm": 0.9802669157955922
+    },
+    {
+      "frame": 104,
+      "name": "Where the Wing Fell | True leaf 00",
+      "centreline_distance_mm": 0.07991092862766579,
+      "parent_wood_radius_mm": 1.0951028312117195
+    },
+    {
+      "frame": 104,
+      "name": "Where the Wing Fell | True leaf 01",
+      "centreline_distance_mm": 0.11868325216018374,
+      "parent_wood_radius_mm": 1.0951028312117195
+    },
+    {
+      "frame": 104,
+      "name": "Where the Wing Fell | True leaf 02",
+      "centreline_distance_mm": 0.11963442331406128,
+      "parent_wood_radius_mm": 1.0960451432284093
+    },
+    {
+      "frame": 104,
+      "name": "Where the Wing Fell | True leaf 03",
+      "centreline_distance_mm": 0.1195802670583674,
+      "parent_wood_radius_mm": 1.095978222573366
+    },
+    {
+      "frame": 104,
+      "name": "Where the Wing Fell | True leaf 04",
+      "centreline_distance_mm": 0.1185741122812947,
+      "parent_wood_radius_mm": 1.2674359125247157
+    },
+    {
+      "frame": 104,
+      "name": "Where the Wing Fell | True leaf 05",
+      "centreline_distance_mm": 0.11855905251805354,
+      "parent_wood_radius_mm": 1.2671804129289068
+    },
+    {
+      "frame": 120,
+      "name": "Where the Wing Fell | True leaf 00",
+      "centreline_distance_mm": 0.09468513090647898,
+      "parent_wood_radius_mm": 1.2975585665765677
+    },
+    {
+      "frame": 120,
+      "name": "Where the Wing Fell | True leaf 01",
+      "centreline_distance_mm": 0.1406249982175606,
+      "parent_wood_radius_mm": 1.2975585665765677
+    },
+    {
+      "frame": 120,
+      "name": "Where the Wing Fell | True leaf 02",
+      "centreline_distance_mm": 0.14175644585110966,
+      "parent_wood_radius_mm": 1.2986759688688796
+    },
+    {
+      "frame": 120,
+      "name": "Where the Wing Fell | True leaf 03",
+      "centreline_distance_mm": 0.14169313631075395,
+      "parent_wood_radius_mm": 1.2985947834415479
+    },
+    {
+      "frame": 120,
+      "name": "Where the Wing Fell | True leaf 04",
+      "centreline_distance_mm": 0.14049573037340968,
+      "parent_wood_radius_mm": 1.5017510923702568
+    },
+    {
+      "frame": 120,
+      "name": "Where the Wing Fell | True leaf 05",
+      "centreline_distance_mm": 0.14047636195052357,
+      "parent_wood_radius_mm": 1.5014483687669786
+    },
+    {
+      "frame": 120,
+      "name": "Where the Wing Fell | True leaf 06",
+      "centreline_distance_mm": 0.14062687333525553,
+      "parent_wood_radius_mm": 1.4380680440779627
+    },
+    {
+      "frame": 120,
+      "name": "Where the Wing Fell | True leaf 07",
+      "centreline_distance_mm": 0.09218137852185067,
+      "parent_wood_radius_mm": 0.38236793872798835
+    },
+    {
+      "frame": 132,
+      "name": "Where the Wing Fell | True leaf 00",
+      "centreline_distance_mm": 0.1027164680764415,
+      "parent_wood_radius_mm": 1.4055834630380624
+    },
+    {
+      "frame": 132,
+      "name": "Where the Wing Fell | True leaf 01",
+      "centreline_distance_mm": 0.15263774000661715,
+      "parent_wood_radius_mm": 1.4055834630380624
+    },
+    {
+      "frame": 132,
+      "name": "Where the Wing Fell | True leaf 02",
+      "centreline_distance_mm": 0.15376011410448584,
+      "parent_wood_radius_mm": 1.4067952139648203
+    },
+    {
+      "frame": 132,
+      "name": "Where the Wing Fell | True leaf 03",
+      "centreline_distance_mm": 0.1536877760005666,
+      "parent_wood_radius_mm": 1.40670684186695
+    },
+    {
+      "frame": 132,
+      "name": "Where the Wing Fell | True leaf 04",
+      "centreline_distance_mm": 0.15244796211590575,
+      "parent_wood_radius_mm": 1.6267767270432814
+    },
+    {
+      "frame": 132,
+      "name": "Where the Wing Fell | True leaf 05",
+      "centreline_distance_mm": 0.152620115979544,
+      "parent_wood_radius_mm": 1.6264485912799767
+    },
+    {
+      "frame": 132,
+      "name": "Where the Wing Fell | True leaf 06",
+      "centreline_distance_mm": 0.1529897162301097,
+      "parent_wood_radius_mm": 1.557790295993332
+    },
+    {
+      "frame": 132,
+      "name": "Where the Wing Fell | True leaf 07",
+      "centreline_distance_mm": 0.10003221448991154,
+      "parent_wood_radius_mm": 0.4142017620896527
+    },
+    {
+      "frame": 132,
+      "name": "Where the Wing Fell | True leaf 08",
+      "centreline_distance_mm": 0.1525073916204425,
+      "parent_wood_radius_mm": 1.3614079410701014
+    },
+    {
+      "frame": 132,
+      "name": "Where the Wing Fell | True leaf 09",
+      "centreline_distance_mm": 0.1525083857818296,
+      "parent_wood_radius_mm": 1.361566575057521
+    },
+    {
+      "frame": 137,
+      "name": "Where the Wing Fell | True leaf 00",
+      "centreline_distance_mm": 0.10511597140416001,
+      "parent_wood_radius_mm": 1.4388452660853301
+    },
+    {
+      "frame": 137,
+      "name": "Where the Wing Fell | True leaf 01",
+      "centreline_distance_mm": 0.1561005010681462,
+      "parent_wood_radius_mm": 1.4388452660853301
+    },
+    {
+      "frame": 137,
+      "name": "Where the Wing Fell | True leaf 02",
+      "centreline_distance_mm": 0.1573633059531299,
+      "parent_wood_radius_mm": 1.4400865817517865
+    },
+    {
+      "frame": 137,
+      "name": "Where the Wing Fell | True leaf 03",
+      "centreline_distance_mm": 0.15729965839207719,
+      "parent_wood_radius_mm": 1.439996128705101
+    },
+    {
+      "frame": 137,
+      "name": "Where the Wing Fell | True leaf 04",
+      "centreline_distance_mm": 0.15596480561703693,
+      "parent_wood_radius_mm": 1.6652739071245888
+    },
+    {
+      "frame": 137,
+      "name": "Where the Wing Fell | True leaf 05",
+      "centreline_distance_mm": 0.15591434776838586,
+      "parent_wood_radius_mm": 1.664938172024464
+    },
+    {
+      "frame": 137,
+      "name": "Where the Wing Fell | True leaf 06",
+      "centreline_distance_mm": 0.15604369433858847,
+      "parent_wood_radius_mm": 1.5946563114844383
+    },
+    {
+      "frame": 137,
+      "name": "Where the Wing Fell | True leaf 07",
+      "centreline_distance_mm": 0.10232943219863029,
+      "parent_wood_radius_mm": 0.42400626985154716
+    },
+    {
+      "frame": 137,
+      "name": "Where the Wing Fell | True leaf 08",
+      "centreline_distance_mm": 0.15648583782720457,
+      "parent_wood_radius_mm": 1.3936271559595752
+    },
+    {
+      "frame": 137,
+      "name": "Where the Wing Fell | True leaf 09",
+      "centreline_distance_mm": 0.15552121243285297,
+      "parent_wood_radius_mm": 1.3937866794061877
+    },
+    {
+      "frame": 144,
+      "name": "Where the Wing Fell | True leaf 00",
+      "centreline_distance_mm": 0.10711223741516107,
+      "parent_wood_radius_mm": 1.4678878359448577
+    },
+    {
+      "frame": 144,
+      "name": "Where the Wing Fell | True leaf 01",
+      "centreline_distance_mm": 0.1590860531308693,
+      "parent_wood_radius_mm": 1.4678878359448577
+    },
+    {
+      "frame": 144,
+      "name": "Where the Wing Fell | True leaf 02",
+      "centreline_distance_mm": 0.1603575647223508,
+      "parent_wood_radius_mm": 1.469152500167841
+    },
+    {
+      "frame": 144,
+      "name": "Where the Wing Fell | True leaf 03",
+      "centreline_distance_mm": 0.160289979740386,
+      "parent_wood_radius_mm": 1.4690620924610887
+    },
+    {
+      "frame": 144,
+      "name": "Where the Wing Fell | True leaf 04",
+      "centreline_distance_mm": 0.15893910777667603,
+      "parent_wood_radius_mm": 1.6988862811253853
+    },
+    {
+      "frame": 144,
+      "name": "Where the Wing Fell | True leaf 05",
+      "centreline_distance_mm": 0.15891781270989722,
+      "parent_wood_radius_mm": 1.698543516176699
+    },
+    {
+      "frame": 144,
+      "name": "Where the Wing Fell | True leaf 06",
+      "centreline_distance_mm": 0.1590872091556291,
+      "parent_wood_radius_mm": 1.6268428896063545
+    },
+    {
+      "frame": 144,
+      "name": "Where the Wing Fell | True leaf 07",
+      "centreline_distance_mm": 0.10427262596775286,
+      "parent_wood_radius_mm": 0.4325618004106603
+    },
+    {
+      "frame": 144,
+      "name": "Where the Wing Fell | True leaf 08",
+      "centreline_distance_mm": 0.15894157543432483,
+      "parent_wood_radius_mm": 1.4217549922273582
+    },
+    {
+      "frame": 144,
+      "name": "Where the Wing Fell | True leaf 09",
+      "centreline_distance_mm": 0.15894529137210275,
+      "parent_wood_radius_mm": 1.4219201272522328
+    },
+    {
+      "frame": 151,
+      "name": "Where the Wing Fell | True leaf 00",
+      "centreline_distance_mm": 0.1075571480105793,
+      "parent_wood_radius_mm": 1.473984304125808
+    },
+    {
+      "frame": 151,
+      "name": "Where the Wing Fell | True leaf 01",
+      "centreline_distance_mm": 0.15974568126841385,
+      "parent_wood_radius_mm": 1.473984304125808
+    },
+    {
+      "frame": 151,
+      "name": "Where the Wing Fell | True leaf 02",
+      "centreline_distance_mm": 0.16102885376133846,
+      "parent_wood_radius_mm": 1.475254494484168
+    },
+    {
+      "frame": 151,
+      "name": "Where the Wing Fell | True leaf 03",
+      "centreline_distance_mm": 0.16095729237850745,
+      "parent_wood_radius_mm": 1.475161670796415
+    },
+    {
+      "frame": 151,
+      "name": "Where the Wing Fell | True leaf 04",
+      "centreline_distance_mm": 0.15959812840779952,
+      "parent_wood_radius_mm": 1.7059401539328916
+    },
+    {
+      "frame": 151,
+      "name": "Where the Wing Fell | True leaf 05",
+      "centreline_distance_mm": 0.15957767116581842,
+      "parent_wood_radius_mm": 1.7055961014813603
+    },
+    {
+      "frame": 151,
+      "name": "Where the Wing Fell | True leaf 06",
+      "centreline_distance_mm": 0.15974765132050403,
+      "parent_wood_radius_mm": 1.6335981897064202
+    },
+    {
+      "frame": 151,
+      "name": "Where the Wing Fell | True leaf 07",
+      "centreline_distance_mm": 0.10471236378506352,
+      "parent_wood_radius_mm": 0.43435786211555233
+    },
+    {
+      "frame": 151,
+      "name": "Where the Wing Fell | True leaf 08",
+      "centreline_distance_mm": 0.15960385834102347,
+      "parent_wood_radius_mm": 1.4276579466411121
+    },
+    {
+      "frame": 151,
+      "name": "Where the Wing Fell | True leaf 09",
+      "centreline_distance_mm": 0.15960538245094924,
+      "parent_wood_radius_mm": 1.4278235133233277
+    },
+    {
+      "frame": 160,
+      "name": "Where the Wing Fell | True leaf 00",
+      "centreline_distance_mm": 0.10755716646626386,
+      "parent_wood_radius_mm": 1.47398428035328
+    },
+    {
+      "frame": 160,
+      "name": "Where the Wing Fell | True leaf 01",
+      "centreline_distance_mm": 0.159745657909904,
+      "parent_wood_radius_mm": 1.47398428035328
+    },
+    {
+      "frame": 160,
+      "name": "Where the Wing Fell | True leaf 02",
+      "centreline_distance_mm": 0.16102877360781864,
+      "parent_wood_radius_mm": 1.4752546520413155
+    },
+    {
+      "frame": 160,
+      "name": "Where the Wing Fell | True leaf 03",
+      "centreline_distance_mm": 0.16095737256007678,
+      "parent_wood_radius_mm": 1.4751617746917975
+    },
+    {
+      "frame": 160,
+      "name": "Where the Wing Fell | True leaf 04",
+      "centreline_distance_mm": 0.15959820845124917,
+      "parent_wood_radius_mm": 1.7059401770166422
+    },
+    {
+      "frame": 160,
+      "name": "Where the Wing Fell | True leaf 05",
+      "centreline_distance_mm": 0.15957759073660063,
+      "parent_wood_radius_mm": 1.705596078389274
+    },
+    {
+      "frame": 160,
+      "name": "Where the Wing Fell | True leaf 06",
+      "centreline_distance_mm": 0.15974787842329616,
+      "parent_wood_radius_mm": 1.6335981897064202
+    },
+    {
+      "frame": 160,
+      "name": "Where the Wing Fell | True leaf 07",
+      "centreline_distance_mm": 0.10471236378506352,
+      "parent_wood_radius_mm": 0.43435786211555233
+    },
+    {
+      "frame": 160,
+      "name": "Where the Wing Fell | True leaf 08",
+      "centreline_distance_mm": 0.15960381206835364,
+      "parent_wood_radius_mm": 1.427658011947578
+    },
+    {
+      "frame": 160,
+      "name": "Where the Wing Fell | True leaf 09",
+      "centreline_distance_mm": 0.15960542864544794,
+      "parent_wood_radius_mm": 1.4278235133233277
+    },
+    {
+      "frame": 168,
+      "name": "Where the Wing Fell | True leaf 00",
+      "centreline_distance_mm": 0.10755716646626386,
+      "parent_wood_radius_mm": 1.47398428035328
+    },
+    {
+      "frame": 168,
+      "name": "Where the Wing Fell | True leaf 01",
+      "centreline_distance_mm": 0.159745657909904,
+      "parent_wood_radius_mm": 1.47398428035328
+    },
+    {
+      "frame": 168,
+      "name": "Where the Wing Fell | True leaf 02",
+      "centreline_distance_mm": 0.16102877360781864,
+      "parent_wood_radius_mm": 1.4752546520413155
+    },
+    {
+      "frame": 168,
+      "name": "Where the Wing Fell | True leaf 03",
+      "centreline_distance_mm": 0.16095737256007678,
+      "parent_wood_radius_mm": 1.4751617746917975
+    },
+    {
+      "frame": 168,
+      "name": "Where the Wing Fell | True leaf 04",
+      "centreline_distance_mm": 0.15959820845124917,
+      "parent_wood_radius_mm": 1.7059401770166422
+    },
+    {
+      "frame": 168,
+      "name": "Where the Wing Fell | True leaf 05",
+      "centreline_distance_mm": 0.15957759073660063,
+      "parent_wood_radius_mm": 1.705596078389274
+    },
+    {
+      "frame": 168,
+      "name": "Where the Wing Fell | True leaf 06",
+      "centreline_distance_mm": 0.15974787842329616,
+      "parent_wood_radius_mm": 1.6335981897064202
+    },
+    {
+      "frame": 168,
+      "name": "Where the Wing Fell | True leaf 07",
+      "centreline_distance_mm": 0.10471236378506352,
+      "parent_wood_radius_mm": 0.43435786211555233
+    },
+    {
+      "frame": 168,
+      "name": "Where the Wing Fell | True leaf 08",
+      "centreline_distance_mm": 0.15960381206835364,
+      "parent_wood_radius_mm": 1.427658011947578
+    },
+    {
+      "frame": 168,
+      "name": "Where the Wing Fell | True leaf 09",
+      "centreline_distance_mm": 0.15960542864544794,
+      "parent_wood_radius_mm": 1.4278235133233277
+    }
+  ],
+  "stage": {
+    "1": {
+      "primary_root_visible": false,
+      "primary_depth_mm": null,
+      "root_collar_error_mm": null,
+      "wing_visible": true,
+      "visible_shaft_sections": 0,
+      "true_leaves": 0,
+      "triangular_first_leaves": 0,
+      "seed_leaves": 0,
+      "root_branches": 0
+    },
+    "12": {
+      "primary_root_visible": false,
+      "primary_depth_mm": null,
+      "root_collar_error_mm": null,
+      "wing_visible": true,
+      "visible_shaft_sections": 0,
+      "true_leaves": 0,
+      "triangular_first_leaves": 0,
+      "seed_leaves": 0,
+      "root_branches": 0
+    },
+    "14": {
+      "primary_root_visible": true,
+      "primary_depth_mm": 1.5000000184954843,
+      "root_collar_error_mm": 1.7488938109232167e-08,
+      "wing_visible": true,
+      "visible_shaft_sections": 0,
+      "true_leaves": 0,
+      "triangular_first_leaves": 0,
+      "seed_leaves": 0,
+      "root_branches": 0
+    },
+    "18": {
+      "primary_root_visible": true,
+      "primary_depth_mm": 6.388888699802919,
+      "root_collar_error_mm": 1.7472302218664596e-08,
+      "wing_visible": true,
+      "visible_shaft_sections": 0,
+      "true_leaves": 0,
+      "triangular_first_leaves": 0,
+      "seed_leaves": 0,
+      "root_branches": 0
+    },
+    "29": {
+      "primary_root_visible": true,
+      "primary_depth_mm": 20.249886676538154,
+      "root_collar_error_mm": 2.1254346454426444e-08,
+      "wing_visible": true,
+      "visible_shaft_sections": 1,
+      "true_leaves": 0,
+      "triangular_first_leaves": 0,
+      "seed_leaves": 0,
+      "root_branches": 0
+    },
+    "38": {
+      "primary_root_visible": true,
+      "primary_depth_mm": 36.663176031652256,
+      "root_collar_error_mm": 1.2653503361413211e-08,
+      "wing_visible": true,
+      "visible_shaft_sections": 1,
+      "true_leaves": 0,
+      "triangular_first_leaves": 0,
+      "seed_leaves": 0,
+      "root_branches": 1
+    },
+    "45": {
+      "primary_root_visible": true,
+      "primary_depth_mm": 41.52473062822537,
+      "root_collar_error_mm": 1.4154153974886274e-08,
+      "wing_visible": true,
+      "visible_shaft_sections": 1,
+      "true_leaves": 0,
+      "triangular_first_leaves": 0,
+      "seed_leaves": 1,
+      "root_branches": 3
+    },
+    "49": {
+      "primary_root_visible": true,
+      "primary_depth_mm": 46.205170458051725,
+      "root_collar_error_mm": 1.0963708949797947e-08,
+      "wing_visible": true,
+      "visible_shaft_sections": 1,
+      "true_leaves": 0,
+      "triangular_first_leaves": 0,
+      "seed_leaves": 2,
+      "root_branches": 4
+    },
+    "64": {
+      "primary_root_visible": true,
+      "primary_depth_mm": 62.51840480217652,
+      "root_collar_error_mm": 7.375638953503127e-09,
+      "wing_visible": true,
+      "visible_shaft_sections": 1,
+      "true_leaves": 0,
+      "triangular_first_leaves": 0,
+      "seed_leaves": 2,
+      "root_branches": 5
+    },
+    "82": {
+      "primary_root_visible": true,
+      "primary_depth_mm": 89.18666979843692,
+      "root_collar_error_mm": 1.412647595044206e-08,
+      "wing_visible": true,
+      "visible_shaft_sections": 1,
+      "true_leaves": 0,
+      "triangular_first_leaves": 2,
+      "seed_leaves": 2,
+      "root_branches": 7
+    },
+    "96": {
+      "primary_root_visible": true,
+      "primary_depth_mm": 116.15999928289966,
+      "root_collar_error_mm": 2.2765771512355043e-08,
+      "wing_visible": true,
+      "visible_shaft_sections": 3,
+      "true_leaves": 2,
+      "triangular_first_leaves": 2,
+      "seed_leaves": 2,
+      "root_branches": 8
+    },
+    "104": {
+      "primary_root_visible": true,
+      "primary_depth_mm": 129.81333723837452,
+      "root_collar_error_mm": 3.5505984739464675e-08,
+      "wing_visible": true,
+      "visible_shaft_sections": 4,
+      "true_leaves": 6,
+      "triangular_first_leaves": 2,
+      "seed_leaves": 2,
+      "root_branches": 9
+    },
+    "120": {
+      "primary_root_visible": true,
+      "primary_depth_mm": 141.59258595282154,
+      "root_collar_error_mm": 3.5471022123438165e-08,
+      "wing_visible": true,
+      "visible_shaft_sections": 7,
+      "true_leaves": 8,
+      "triangular_first_leaves": 2,
+      "seed_leaves": 2,
+      "root_branches": 9
+    },
+    "132": {
+      "primary_root_visible": true,
+      "primary_depth_mm": 158.9506208019884,
+      "root_collar_error_mm": 3.5516903498804155e-08,
+      "wing_visible": true,
+      "visible_shaft_sections": 7,
+      "true_leaves": 10,
+      "triangular_first_leaves": 2,
+      "seed_leaves": 2,
+      "root_branches": 10
+    },
+    "137": {
+      "primary_root_visible": true,
+      "primary_depth_mm": 164.9142685400875,
+      "root_collar_error_mm": 5.224649291029007e-09,
+      "wing_visible": true,
+      "visible_shaft_sections": 7,
+      "true_leaves": 10,
+      "triangular_first_leaves": 2,
+      "seed_leaves": 1,
+      "root_branches": 10
+    },
+    "144": {
+      "primary_root_visible": true,
+      "primary_depth_mm": 168.99999371344165,
+      "root_collar_error_mm": 1.6116287176072864e-08,
+      "wing_visible": true,
+      "visible_shaft_sections": 7,
+      "true_leaves": 10,
+      "triangular_first_leaves": 2,
+      "seed_leaves": 0,
+      "root_branches": 10
+    },
+    "151": {
+      "primary_root_visible": true,
+      "primary_depth_mm": 172.08377412134723,
+      "root_collar_error_mm": 1.6116287176072864e-08,
+      "wing_visible": false,
+      "visible_shaft_sections": 7,
+      "true_leaves": 10,
+      "triangular_first_leaves": 1,
+      "seed_leaves": 0,
+      "root_branches": 10
+    },
+    "160": {
+      "primary_root_visible": true,
+      "primary_depth_mm": 180.11110416227893,
+      "root_collar_error_mm": 1.6116287176072864e-08,
+      "wing_visible": false,
+      "visible_shaft_sections": 7,
+      "true_leaves": 10,
+      "triangular_first_leaves": 0,
+      "seed_leaves": 0,
+      "root_branches": 10
+    },
+    "168": {
+      "primary_root_visible": true,
+      "primary_depth_mm": 183.9999943094881,
+      "root_collar_error_mm": 1.6116287176072864e-08,
+      "wing_visible": false,
+      "visible_shaft_sections": 7,
+      "true_leaves": 10,
+      "triangular_first_leaves": 0,
+      "seed_leaves": 0,
+      "root_branches": 10
+    }
+  },
+  "base_calendar": {
+    "1": {
+      "open_or_opening_flowers": 0,
+      "leaves": 10,
+      "attached_wing_halves": 0
+    },
+    "760": {
+      "open_or_opening_flowers": 0,
+      "leaves": 532,
+      "attached_wing_halves": 0
+    },
+    "1801": {
+      "open_or_opening_flowers": 0,
+      "leaves": 3214,
+      "attached_wing_halves": 0
+    },
+    "2824": {
+      "open_or_opening_flowers": 0,
+      "leaves": 0,
+      "attached_wing_halves": 0
+    },
+    "2846": {
+      "open_or_opening_flowers": 177,
+      "leaves": 26775,
+      "attached_wing_halves": 14
+    },
+    "2940": {
+      "open_or_opening_flowers": 0,
+      "leaves": 30499,
+      "attached_wing_halves": 90
+    },
+    "2972": {
+      "open_or_opening_flowers": 0,
+      "leaves": 29013,
+      "attached_wing_halves": 0
+    },
+    "3004": {
+      "open_or_opening_flowers": 0,
+      "leaves": 0,
+      "attached_wing_halves": 0
+    },
+    "3026": {
+      "open_or_opening_flowers": 177,
+      "leaves": 24094,
+      "attached_wing_halves": 14
+    },
+    "3064": {
+      "open_or_opening_flowers": 0,
+      "leaves": 26638,
+      "attached_wing_halves": 90
+    },
+    "3120": {
+      "open_or_opening_flowers": 0,
+      "leaves": 26638,
+      "attached_wing_halves": 90
+    }
+  },
+  "source": {
+    "origin.py": "8d98d7b3f977cb214a05cb23c9d7f9a5ea7564a2443c9c3e2d38035b95290803",
+    "growth.py": "b9fbd6058751c6533a211f0a894df1bebb10ea71ff1ae1ce46f2f01809762853",
+    "substrate.py": "ed67b6cca7c22d71892e3b0d94a5563c82c740e4bab7ef5961b8bf337fa0224e",
+    "first_green_utils.py": "4c3f5773a56b57b8485fd03d700829e277542e4909d3db7a1c7ea5d200cc4585"
+  },
+  "handoff": {
+    "original_frame": 1,
+    "origin_frame": 168,
+    "camera_matrix_max_delta": 1.4901161193847656e-07,
+    "lens_mm": 86.0,
+    "exact_inherited_leaf_meshes": 10,
+    "stem_sections": 7,
+    "max_stem_vertex_gap_mm": 1.5132200726561175e-05,
+    "max_first_leaf_vertex_gap_mm": 1.878510036020884e-05,
+    "max_traced_lateral_attachment_gap_mm": 1.5522042939170033e-07
+  }
+}

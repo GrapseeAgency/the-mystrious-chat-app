@@ -1,0 +1,567 @@
+{
+  "file": "Maple-Where-the-Wing-Fell.mp4",
+  "sha256": "8c4e0794852956cf8b4f8e293c35978479a35d65f0348afa6494b6084edc5e34",
+  "unique": 45,
+  "distinct_native_views": 25,
+  "duration_seconds": 9.166667,
+  "frames": 55,
+  "fps": 6,
+  "source": [
+    {
+      "path": "Proof/motion/motion-00-OA001.png",
+      "chapter": "origin",
+      "source": "direct native motion",
+      "camera": "OA",
+      "frame": 1,
+      "file_sha256": "f0be998eedc556e8694d6f2d5338dce8e16d324458f3fe27bd890260ac3ab32a",
+      "output_pose": 0
+    },
+    {
+      "path": "Proof/motion/motion-00-OA001.png",
+      "chapter": "origin",
+      "source": "direct native motion",
+      "camera": "OA",
+      "frame": 1,
+      "file_sha256": "f0be998eedc556e8694d6f2d5338dce8e16d324458f3fe27bd890260ac3ab32a",
+      "output_pose": 1
+    },
+    {
+      "path": "Proof/motion/motion-01-OA014.png",
+      "chapter": "origin",
+      "source": "direct native motion",
+      "camera": "OA",
+      "frame": 14,
+      "file_sha256": "fe977aa280bfdc6b96fd8135514f205bcd60cc5be7e90c1617fcd758d9dbab89",
+      "output_pose": 2
+    },
+    {
+      "path": "Proof/motion/motion-02-OA022.png",
+      "chapter": "origin",
+      "source": "direct native motion",
+      "camera": "OA",
+      "frame": 22,
+      "file_sha256": "93fea3bb435d8fa85d206b9faa348dd6b99e811847151fed8fca20e1c302b34b",
+      "output_pose": 3
+    },
+    {
+      "path": "Proof/motion/motion-03-OA029.png",
+      "chapter": "origin",
+      "source": "direct native motion",
+      "camera": "OA",
+      "frame": 29,
+      "file_sha256": "b059519c5bdfcd5129fb407c2b9f8565c57772a570111d4fc295236bfcc1e05b",
+      "output_pose": 4
+    },
+    {
+      "path": "Proof/origin/origin-02-OC032.png",
+      "chapter": "origin",
+      "source": "direct section plate",
+      "camera": "OC",
+      "frame": 32,
+      "file_sha256": "35e4b98d453863e83e8459f0f6b38a4f11d958e8202ad84afaef26cfcab97929",
+      "output_pose": 5
+    },
+    {
+      "path": "Proof/origin/origin-02-OC032.png",
+      "chapter": "origin",
+      "source": "direct section plate",
+      "camera": "OC",
+      "frame": 32,
+      "file_sha256": "35e4b98d453863e83e8459f0f6b38a4f11d958e8202ad84afaef26cfcab97929",
+      "output_pose": 6
+    },
+    {
+      "path": "Proof/origin/origin-02-OC032.png",
+      "chapter": "origin",
+      "source": "direct section plate",
+      "camera": "OC",
+      "frame": 32,
+      "file_sha256": "35e4b98d453863e83e8459f0f6b38a4f11d958e8202ad84afaef26cfcab97929",
+      "output_pose": 7
+    },
+    {
+      "path": "Proof/motion/motion-04-OA036.png",
+      "chapter": "origin",
+      "source": "direct native motion",
+      "camera": "OA",
+      "frame": 36,
+      "file_sha256": "b30146f01e85e2c8edc1b7c331113bdea2b4c666e222f5b6f5c6c08e2d951819",
+      "output_pose": 8
+    },
+    {
+      "path": "Proof/motion/motion-05-OA042.png",
+      "chapter": "origin",
+      "source": "direct native motion",
+      "camera": "OA",
+      "frame": 42,
+      "file_sha256": "01d2dea5eaa0c9dfbc172e64d7035a2534fa25172846fe59ee760b4f5904d27e",
+      "output_pose": 9
+    },
+    {
+      "path": "Proof/motion/motion-06-OA048.png",
+      "chapter": "origin",
+      "source": "direct native motion",
+      "camera": "OA",
+      "frame": 48,
+      "file_sha256": "c8abd76fbffce855563a88cccd634828a175c4fd27dc63b3d05fd401ece615ad",
+      "output_pose": 10
+    },
+    {
+      "path": "Proof/motion/motion-07-OA054.png",
+      "chapter": "origin",
+      "source": "direct native motion",
+      "camera": "OA",
+      "frame": 54,
+      "file_sha256": "05a1c6df606617c3d861d48ded0b6d180593f63bfc302eafef9a83809aa1cc89",
+      "output_pose": 11
+    },
+    {
+      "path": "Proof/motion/motion-08-OA062.png",
+      "chapter": "origin",
+      "source": "direct native motion",
+      "camera": "OA",
+      "frame": 62,
+      "file_sha256": "7c44ff612f558a2cd40a867f690e2977d7bd96cec640a31e73f24ed5ecf38e64",
+      "output_pose": 12
+    },
+    {
+      "path": "Proof/motion/motion-09-OA072.png",
+      "chapter": "origin",
+      "source": "direct native motion",
+      "camera": "OA",
+      "frame": 72,
+      "file_sha256": "90ff0c27094756d24115a5f7a149f3a92f0479b10e7b7b69b2b9ed8bf0532c9e",
+      "output_pose": 13
+    },
+    {
+      "path": "Proof/motion/motion-09-OA072.png",
+      "chapter": "origin",
+      "source": "direct native motion",
+      "camera": "OA",
+      "frame": 72,
+      "file_sha256": "90ff0c27094756d24115a5f7a149f3a92f0479b10e7b7b69b2b9ed8bf0532c9e",
+      "output_pose": 14
+    },
+    {
+      "path": "Proof/motion/motion-10-OA083.png",
+      "chapter": "origin",
+      "source": "direct native motion",
+      "camera": "OA",
+      "frame": 83,
+      "file_sha256": "cf0bc4e5241785d38a28fde5fe14f3f32b4f7a610dc07aa60df4f9b3faab9e2c",
+      "output_pose": 15
+    },
+    {
+      "path": "Proof/motion/motion-11-OA095.png",
+      "chapter": "origin",
+      "source": "direct native motion",
+      "camera": "OA",
+      "frame": 95,
+      "file_sha256": "6f4c5828a9b105e52571391262ea58fb1199ef57b93cf57dd7bbc37915461dc7",
+      "output_pose": 16
+    },
+    {
+      "path": "Proof/motion/motion-12-OA111.png",
+      "chapter": "origin",
+      "source": "direct native motion",
+      "camera": "OA",
+      "frame": 111,
+      "file_sha256": "4f94e4bdc3698c30d172ef8cb608974650fa4fac1271058c69ec13428611a682",
+      "output_pose": 17
+    },
+    {
+      "path": "Proof/motion/motion-13-OA128.png",
+      "chapter": "origin",
+      "source": "direct native motion",
+      "camera": "OA",
+      "frame": 128,
+      "file_sha256": "68116e62f5b73dd9e3404fe0e4f82fcc52bd3a950dfbf0095c941c1c9308a681",
+      "output_pose": 18
+    },
+    {
+      "path": "Proof/motion/motion-14-OA145.png",
+      "chapter": "origin",
+      "source": "direct native motion",
+      "camera": "OA",
+      "frame": 145,
+      "file_sha256": "fb5acda2dedb26126a6b51e83e3f7cd8f9a559b83962f2220caa9f4e0415f742",
+      "output_pose": 19
+    },
+    {
+      "path": "Proof/motion/motion-15-OA168.png",
+      "chapter": "origin",
+      "source": "direct native motion",
+      "camera": "OA",
+      "frame": 168,
+      "file_sha256": "c6dd7b5c611d0893984f6a2711ab311f24498ee1113c32396337b59368ce6f53",
+      "output_pose": 20
+    },
+    {
+      "path": "Proof/motion/motion-15-OA168.png",
+      "chapter": "origin",
+      "source": "direct native motion",
+      "camera": "OA",
+      "frame": 168,
+      "file_sha256": "c6dd7b5c611d0893984f6a2711ab311f24498ee1113c32396337b59368ce6f53",
+      "output_pose": 21
+    },
+    {
+      "path": "Proof/whole/whole-00-F001.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "F",
+      "frame": 1,
+      "file_sha256": "6dd403942dac03bee72a06a046e4ed1434a47e30f5185576dd71e1dc4b501073",
+      "output_pose": 22
+    },
+    {
+      "path": "Proof/whole/whole-00-F001.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "F",
+      "frame": 1,
+      "file_sha256": "6dd403942dac03bee72a06a046e4ed1434a47e30f5185576dd71e1dc4b501073",
+      "output_pose": 23
+    },
+    {
+      "path": "Proof/whole/whole-00-F001.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "F",
+      "frame": 1,
+      "file_sha256": "6dd403942dac03bee72a06a046e4ed1434a47e30f5185576dd71e1dc4b501073",
+      "output_pose": 24
+    },
+    {
+      "path": "Proof/whole/whole-01-F760.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "F",
+      "frame": 760,
+      "file_sha256": "b0fc1453fa1827d4797135940c8e53fa6b7563eca5cdcb8a909d47869e99e029",
+      "output_pose": 25
+    },
+    {
+      "path": "Proof/whole/whole-01-F760.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "F",
+      "frame": 760,
+      "file_sha256": "b0fc1453fa1827d4797135940c8e53fa6b7563eca5cdcb8a909d47869e99e029",
+      "output_pose": 26
+    },
+    {
+      "path": "Proof/whole/whole-01-F760.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "F",
+      "frame": 760,
+      "file_sha256": "b0fc1453fa1827d4797135940c8e53fa6b7563eca5cdcb8a909d47869e99e029",
+      "output_pose": 27
+    },
+    {
+      "path": "Proof/whole/whole-01-F760.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "F",
+      "frame": 760,
+      "file_sha256": "b0fc1453fa1827d4797135940c8e53fa6b7563eca5cdcb8a909d47869e99e029",
+      "output_pose": 28
+    },
+    {
+      "path": "Proof/whole/whole-02-F1801.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "F",
+      "frame": 1801,
+      "file_sha256": "aea5af1df5161fe4c88bd5bc584d85e587f50d65ac1a36d31133411e410166fa",
+      "output_pose": 29
+    },
+    {
+      "path": "Proof/whole/whole-02-F1801.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "F",
+      "frame": 1801,
+      "file_sha256": "aea5af1df5161fe4c88bd5bc584d85e587f50d65ac1a36d31133411e410166fa",
+      "output_pose": 30
+    },
+    {
+      "path": "Proof/whole/whole-02-F1801.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "F",
+      "frame": 1801,
+      "file_sha256": "aea5af1df5161fe4c88bd5bc584d85e587f50d65ac1a36d31133411e410166fa",
+      "output_pose": 31
+    },
+    {
+      "path": "Proof/whole/whole-02-F1801.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "F",
+      "frame": 1801,
+      "file_sha256": "aea5af1df5161fe4c88bd5bc584d85e587f50d65ac1a36d31133411e410166fa",
+      "output_pose": 32
+    },
+    {
+      "path": "Proof/whole/whole-03-F2972.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "F",
+      "frame": 2972,
+      "file_sha256": "412d2d8f7a643bdce87b6af03ac2db397220f757578a3a04e995c7b4dfeb3fbd",
+      "output_pose": 33
+    },
+    {
+      "path": "Proof/whole/whole-03-F2972.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "F",
+      "frame": 2972,
+      "file_sha256": "412d2d8f7a643bdce87b6af03ac2db397220f757578a3a04e995c7b4dfeb3fbd",
+      "output_pose": 34
+    },
+    {
+      "path": "Proof/whole/whole-03-F2972.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "F",
+      "frame": 2972,
+      "file_sha256": "412d2d8f7a643bdce87b6af03ac2db397220f757578a3a04e995c7b4dfeb3fbd",
+      "output_pose": 35
+    },
+    {
+      "path": "Proof/whole/whole-03-F2972.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "F",
+      "frame": 2972,
+      "file_sha256": "412d2d8f7a643bdce87b6af03ac2db397220f757578a3a04e995c7b4dfeb3fbd",
+      "output_pose": 36
+    },
+    {
+      "path": "Proof/whole/whole-04-F3004.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "F",
+      "frame": 3004,
+      "file_sha256": "f512e4d24f406ffb991c930c4b983b5a3694106a1c03151adfc918c6909e2de0",
+      "output_pose": 37
+    },
+    {
+      "path": "Proof/whole/whole-04-F3004.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "F",
+      "frame": 3004,
+      "file_sha256": "f512e4d24f406ffb991c930c4b983b5a3694106a1c03151adfc918c6909e2de0",
+      "output_pose": 38
+    },
+    {
+      "path": "Proof/whole/whole-04-F3004.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "F",
+      "frame": 3004,
+      "file_sha256": "f512e4d24f406ffb991c930c4b983b5a3694106a1c03151adfc918c6909e2de0",
+      "output_pose": 39
+    },
+    {
+      "path": "Proof/whole/whole-04-F3004.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "F",
+      "frame": 3004,
+      "file_sha256": "f512e4d24f406ffb991c930c4b983b5a3694106a1c03151adfc918c6909e2de0",
+      "output_pose": 40
+    },
+    {
+      "path": "Proof/whole/whole-05-AG3026.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "AG",
+      "frame": 3026,
+      "file_sha256": "3aa4b31787fb66c7f5d4213a1118440c8b881c5628a37d2f1b37c9aa749130c6",
+      "output_pose": 41
+    },
+    {
+      "path": "Proof/whole/whole-05-AG3026.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "AG",
+      "frame": 3026,
+      "file_sha256": "3aa4b31787fb66c7f5d4213a1118440c8b881c5628a37d2f1b37c9aa749130c6",
+      "output_pose": 42
+    },
+    {
+      "path": "Proof/whole/whole-05-AG3026.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "AG",
+      "frame": 3026,
+      "file_sha256": "3aa4b31787fb66c7f5d4213a1118440c8b881c5628a37d2f1b37c9aa749130c6",
+      "output_pose": 43
+    },
+    {
+      "path": "Proof/whole/whole-05-AG3026.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "AG",
+      "frame": 3026,
+      "file_sha256": "3aa4b31787fb66c7f5d4213a1118440c8b881c5628a37d2f1b37c9aa749130c6",
+      "output_pose": 44
+    },
+    {
+      "path": "Proof/whole/whole-06-O3064.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "O",
+      "frame": 3064,
+      "file_sha256": "99553415559fcdd8e66beb5f77f0455be3eaec717f42b6b70ae8cca252df8b6f",
+      "output_pose": 45
+    },
+    {
+      "path": "Proof/whole/whole-06-O3064.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "O",
+      "frame": 3064,
+      "file_sha256": "99553415559fcdd8e66beb5f77f0455be3eaec717f42b6b70ae8cca252df8b6f",
+      "output_pose": 46
+    },
+    {
+      "path": "Proof/whole/whole-06-O3064.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "O",
+      "frame": 3064,
+      "file_sha256": "99553415559fcdd8e66beb5f77f0455be3eaec717f42b6b70ae8cca252df8b6f",
+      "output_pose": 47
+    },
+    {
+      "path": "Proof/whole/whole-06-O3064.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "O",
+      "frame": 3064,
+      "file_sha256": "99553415559fcdd8e66beb5f77f0455be3eaec717f42b6b70ae8cca252df8b6f",
+      "output_pose": 48
+    },
+    {
+      "path": "Proof/whole/whole-07-F3098.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "F",
+      "frame": 3098,
+      "file_sha256": "486c5623c9b691f5e943cc07c6c12ab4df3a058c73a1c1ac2c4e14e96dd1674e",
+      "output_pose": 49
+    },
+    {
+      "path": "Proof/whole/whole-07-F3098.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "F",
+      "frame": 3098,
+      "file_sha256": "486c5623c9b691f5e943cc07c6c12ab4df3a058c73a1c1ac2c4e14e96dd1674e",
+      "output_pose": 50
+    },
+    {
+      "path": "Proof/whole/whole-07-F3098.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "F",
+      "frame": 3098,
+      "file_sha256": "486c5623c9b691f5e943cc07c6c12ab4df3a058c73a1c1ac2c4e14e96dd1674e",
+      "output_pose": 51
+    },
+    {
+      "path": "Proof/whole/whole-07-F3098.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "F",
+      "frame": 3098,
+      "file_sha256": "486c5623c9b691f5e943cc07c6c12ab4df3a058c73a1c1ac2c4e14e96dd1674e",
+      "output_pose": 52
+    },
+    {
+      "path": "Proof/whole/whole-07-F3098.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "F",
+      "frame": 3098,
+      "file_sha256": "486c5623c9b691f5e943cc07c6c12ab4df3a058c73a1c1ac2c4e14e96dd1674e",
+      "output_pose": 53
+    },
+    {
+      "path": "Proof/whole/whole-07-F3098.png",
+      "chapter": "existing master",
+      "source": "direct whole-life plate",
+      "camera": "F",
+      "frame": 3098,
+      "file_sha256": "486c5623c9b691f5e943cc07c6c12ab4df3a058c73a1c1ac2c4e14e96dd1674e",
+      "output_pose": 54
+    }
+  ],
+  "pose_hashes": [
+    "3ef3cca621a60a4bfb26dc086a2667fa",
+    "f787dd5084ad2984f39d5be9c69f44a6",
+    "0743bbcfbf14e3a2c4b9cb1592d4c2ed",
+    "3e77e379713a62b27e3157c95ef027ec",
+    "dedff3c2e4950202185c802a29e803cd",
+    "00d7852233a76a95c11c9f01153fb0c1",
+    "f081f1b19eea105c585770710b99a5d8",
+    "02d8276098e2c0ea55aa7adf79ea9954",
+    "f9efe35f817a098307b668307511edc8",
+    "22289b7ed59fd7a8bae36f65aaad88af",
+    "20ac62a6e59517d50278cc2ba880b928",
+    "54bcaa8404f64b4d2ba3bb238a5ba7ef",
+    "fc64e92fde667f1c956147398a0b9bef",
+    "25a8533304af30aec323ac707c76cdd4",
+    "a69f3df9cb44dca578ac686406d055bc",
+    "df6d5cff80f4d2effa6baab7ea99dbe1",
+    "ac9735fdbbe1d061a6709b7d59eed4a7",
+    "d52623794c40e65ed42ed24a356afee4",
+    "1a26dd2944487c736ce53f72cc594c9a",
+    "ff04465108d493e46992c2381637cc5c",
+    "cbec1d3d026fb00640fdbae2819cb1fd",
+    "f705d1b55ef733cbfad6039519bc135b",
+    "90babc0f5fc4f73bc424017e79d62298",
+    "6e2cb127a963b61ff4d4188e188c0d19",
+    "50d28b566ed51d7c465302997b2c737d",
+    "d503acbc4ba4bb9bdc78f3e9044f8cdb",
+    "65364a4fb3b4f3f4ba875a0c81777f64",
+    "65364a4fb3b4f3f4ba875a0c81777f64",
+    "d503acbc4ba4bb9bdc78f3e9044f8cdb",
+    "5d0e8e46507f5110fefe34983f38135f",
+    "5d0e8e46507f5110fefe34983f38135f",
+    "ad5fd8aa140a06e5a53bdaa046b39689",
+    "b081f99e985e32e4da06d10abbbcea07",
+    "0285c10ad37d565247f6dc502e9fe7f5",
+    "bee3aec7155957ddc4d13e33e2b56641",
+    "857d4a20f25b96fc491bbc12f0450a57",
+    "5eb523fb65f9ebe06332b8627886e060",
+    "9b7e1d2a3314a95a4329aa495c8c5f6e",
+    "d182e75f04daa746ab36365d36118164",
+    "8f0536eabccc08a4ee48638f13791741",
+    "59bbaa61ed2f65201369d0cde7b75de7",
+    "d3c664975d78b9dd82ff63a795258b6c",
+    "117ab91992cc1b419dc0a1afe8d373b8",
+    "0468347a75b2f5dffbee1373f6b1ae8e",
+    "deeb1d8c53f91a0a48bb6ffc3ec23798",
+    "0c203dcd21ed200c509a8bb2c4c371ec",
+    "0c203dcd21ed200c509a8bb2c4c371ec",
+    "0c203dcd21ed200c509a8bb2c4c371ec",
+    "0c203dcd21ed200c509a8bb2c4c371ec",
+    "e719826aa2580d2851e54574813d0407",
+    "fb917dc503964b800423ce6ac7008563",
+    "fb917dc503964b800423ce6ac7008563",
+    "fb917dc503964b800423ce6ac7008563",
+    "e719826aa2580d2851e54574813d0407",
+    "e719826aa2580d2851e54574813d0407"
+  ],
+  "resolution": [
+    480,
+    360
+  ]
+}

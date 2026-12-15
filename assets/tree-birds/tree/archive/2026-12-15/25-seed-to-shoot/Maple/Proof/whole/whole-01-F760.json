@@ -1,0 +1,53 @@
+{
+  "scene": "Maple | Between the Lobes",
+  "frame": 760,
+  "camera": "F",
+  "title": "An open young crown",
+  "world": [
+    [
+      0.9783263206481934,
+      -0.03062465600669384,
+      0.20479196310043335,
+      2.016777276992798
+    ],
+    [
+      0.20706911385059357,
+      0.14469017088413239,
+      -0.9675678014755249,
+      -9.172597885131836
+    ],
+    [
+      1.3106691731934461e-08,
+      0.9890031218528748,
+      0.14789561927318573,
+      2.5193588733673096
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "focus": 9.660768508911133,
+  "aperture": 8.217670440673828,
+  "type": "PERSP",
+  "lens": 86.0,
+  "fit": "AUTO",
+  "scale": 6.0,
+  "shift_x": 0.0,
+  "shift_y": 0.0,
+  "w": 882,
+  "h": 662,
+  "samples": 5,
+  "exposure": -0.18000000715255737,
+  "white_balance_temperature": 6500.0,
+  "published_source_commit": "8f0a520293ee1ec8e2d4d78aef0a99b80be8ea32",
+  "published_source_frame_sha256": "b0fc1453fa1827d4797135940c8e53fa6b7563eca5cdcb8a909d47869e99e029",
+  "published_source_path": "Proof/still/still-02-F760.png",
+  "published_source_master_sha256": "639726d06d541dad5ee2ec82864881c437ce80727fc21a49852463c74cc5bd6e",
+  "resolution": [
+    882,
+    662
+  ]
+}

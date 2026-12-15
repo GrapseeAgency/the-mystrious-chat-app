@@ -1,0 +1,57 @@
+[
+  {
+    "released_path": "Proof/still/still-02-F760.png",
+    "previous_sha256": "b0fc1453fa1827d4797135940c8e53fa6b7563eca5cdcb8a909d47869e99e029",
+    "copy": "whole/whole-01-F760.png"
+  },
+  {
+    "released_path": "Proof/still/still-03-F1801.png",
+    "previous_sha256": "aea5af1df5161fe4c88bd5bc584d85e587f50d65ac1a36d31133411e410166fa",
+    "copy": "whole/whole-02-F1801.png"
+  },
+  {
+    "released_path": "Proof/still/still-05-F2972.png",
+    "previous_sha256": "412d2d8f7a643bdce87b6af03ac2db397220f757578a3a04e995c7b4dfeb3fbd",
+    "copy": "whole/whole-03-F2972.png"
+  },
+  {
+    "released_path": "Proof/still/still-06-F3004.png",
+    "previous_sha256": "f512e4d24f406ffb991c930c4b983b5a3694106a1c03151adfc918c6909e2de0",
+    "copy": "whole/whole-04-F3004.png"
+  },
+  {
+    "released_path": "Proof/still/still-07-AG3026.png",
+    "previous_sha256": "3aa4b31787fb66c7f5d4213a1118440c8b881c5628a37d2f1b37c9aa749130c6",
+    "copy": "whole/whole-05-AG3026.png"
+  },
+  {
+    "released_path": "Proof/still/still-11-O3064.png",
+    "previous_sha256": "99553415559fcdd8e66beb5f77f0455be3eaec717f42b6b70ae8cca252df8b6f",
+    "copy": "whole/whole-06-O3064.png"
+  },
+  {
+    "released_path": "Proof/still/still-12-F3098.png",
+    "previous_sha256": "486c5623c9b691f5e943cc07c6c12ab4df3a058c73a1c1ac2c4e14e96dd1674e",
+    "copy": "whole/whole-07-F3098.png"
+  },
+  {
+    "released_path": "Proof/profile/profile-00-B1.png",
+    "previous_sha256": "4a33b0bfbae8b81af63d97b5b31fe0862b699fadfef8231412a38fc85fad4023",
+    "copy": "phone/phone-02-B001.png"
+  },
+  {
+    "released_path": "Proof/profile/profile-01-B760.png",
+    "previous_sha256": "02f0000486fb9a5d6c679c9b3f26d5380262cdd5f9e4165493365450670bfc63",
+    "copy": "phone/phone-03-B760.png"
+  },
+  {
+    "released_path": "Proof/profile/profile-02-B3004.png",
+    "previous_sha256": "261b08b3677b1191733de7c89b71093221f1a5c83a8bad16b219063334e0c978",
+    "copy": "phone/phone-04-B3004.png"
+  },
+  {
+    "released_path": "Proof/profile/profile-03-B3098.png",
+    "previous_sha256": "e19cd1df466f561f4bc8112467b8830dd2e63c0982f3c1be96a3f493e64a2d0d",
+    "copy": "phone/phone-05-B3098.png"
+  }
+]

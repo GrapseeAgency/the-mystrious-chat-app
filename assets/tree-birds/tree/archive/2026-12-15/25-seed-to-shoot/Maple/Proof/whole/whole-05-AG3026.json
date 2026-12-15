@@ -1,0 +1,53 @@
+{
+  "scene": "Maple | Between the Lobes",
+  "frame": 3026,
+  "camera": "AG",
+  "title": "The returning flower",
+  "world": [
+    [
+      -0.676128625869751,
+      0.7367225885391235,
+      0.009485812857747078,
+      -2.621323585510254
+    ],
+    [
+      0.7367836833000183,
+      0.6760724782943726,
+      0.008707273751497269,
+      -0.1846364289522171
+    ],
+    [
+      1.747751525726926e-06,
+      0.012876228429377079,
+      -0.9999171495437622,
+      1.41426420211792
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "focus": 0.03360333293676376,
+  "aperture": 181.0,
+  "type": "PERSP",
+  "lens": 102.0,
+  "fit": "AUTO",
+  "scale": 6.0,
+  "shift_x": 0.0,
+  "shift_y": 0.0,
+  "w": 882,
+  "h": 662,
+  "samples": 5,
+  "exposure": -0.18000000715255737,
+  "white_balance_temperature": 6500.0,
+  "published_source_commit": "8f0a520293ee1ec8e2d4d78aef0a99b80be8ea32",
+  "published_source_frame_sha256": "3aa4b31787fb66c7f5d4213a1118440c8b881c5628a37d2f1b37c9aa749130c6",
+  "published_source_path": "Proof/still/still-07-AG3026.png",
+  "published_source_master_sha256": "639726d06d541dad5ee2ec82864881c437ce80727fc21a49852463c74cc5bd6e",
+  "resolution": [
+    882,
+    662
+  ]
+}

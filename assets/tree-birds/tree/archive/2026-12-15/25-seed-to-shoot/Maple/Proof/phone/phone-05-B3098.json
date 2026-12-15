@@ -1,0 +1,53 @@
+{
+  "scene": "Maple | Between the Lobes",
+  "frame": 3098,
+  "camera": "B",
+  "title": "Mature summer",
+  "world": [
+    [
+      0.139173224568367,
+      -0.04056690260767937,
+      0.9894367456436157,
+      14.442447662353516
+    ],
+    [
+      0.9902679920196533,
+      0.0057012951001524925,
+      -0.13905635476112366,
+      -2.4584248065948486
+    ],
+    [
+      5.3535938349114076e-08,
+      0.9991605281829834,
+      0.04096560925245285,
+      1.6660873889923096
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "focus": 10.0,
+  "aperture": 2.799999952316284,
+  "type": "ORTHO",
+  "lens": 50.0,
+  "fit": "AUTO",
+  "scale": 2.509999990463257,
+  "shift_x": 0.0,
+  "shift_y": 0.0,
+  "w": 390,
+  "h": 844,
+  "samples": 4,
+  "exposure": -0.18000000715255737,
+  "white_balance_temperature": 6500.0,
+  "published_source_commit": "8f0a520293ee1ec8e2d4d78aef0a99b80be8ea32",
+  "published_source_frame_sha256": "e19cd1df466f561f4bc8112467b8830dd2e63c0982f3c1be96a3f493e64a2d0d",
+  "published_source_path": "Proof/profile/profile-03-B3098.png",
+  "published_source_master_sha256": "639726d06d541dad5ee2ec82864881c437ce80727fc21a49852463c74cc5bd6e",
+  "resolution": [
+    390,
+    844
+  ]
+}
