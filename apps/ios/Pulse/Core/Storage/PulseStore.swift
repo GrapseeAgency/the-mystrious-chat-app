@@ -63,6 +63,7 @@ public final class PulseStore: Sendable {
     private let inboxSnapshotCommits: InboxSnapshotCommitOrder
     private let savedSnapshotVersions = MessageSnapshotVersions()
     private let messageSnapshotVersions = MessageSnapshotVersions()
+    private let ownMaskSnapshotVersions = MessageSnapshotVersions()
 
     func messageSnapshotVersion(_ id: String) -> UInt64 { messageSnapshotVersions.version(id) }
     /// Capture before fetching a full projection. For send ACKs this fences the
@@ -568,6 +569,63 @@ public final class PulseStore: Sendable {
             } else {
                 try db.execute(sql: "DELETE FROM wave7Cache WHERE key = ?", arguments: [key])
             }
+        }
+    }
+
+    // The database is already bound to the original account and gateway.
+    // Keep only a hold bit, not an alias, identity, message, or replayable Mask.
+    private static func knownOwnMaskHoldKey(owner: String, room: String) -> String {
+        "mask-active-hold:v1|\(owner.utf8.count)|\(owner)" + room
+    }
+
+    private static func hasKnownOwnMaskHold(_ db: Database, owner: String, room: String) throws -> Bool {
+        guard room.hasPrefix("g_") else { return false }
+        return try Int.fetchOne(db, sql: "SELECT EXISTS (SELECT 1 FROM wave7Cache WHERE key = ?)",
+            arguments: [knownOwnMaskHoldKey(owner: owner, room: room)]) == 1
+    }
+
+    private static let knownOwnMaskHoldMessage = "Confirm your mask status in the chat before sending under your name."
+
+    private static func requireKnownOwnMaskResolvedForNamedSend(_ db: Database, owner: String, room: String) throws {
+        if try hasKnownOwnMaskHold(db, owner: owner, room: room) {
+            throw PulseAPIClient.Failure(kind: .validation, message: knownOwnMaskHoldMessage)
+        }
+    }
+
+    func hasKnownOwnMaskHold(owner: String, room: String) throws -> Bool {
+        guard composerOwner == owner else { throw CocoaError(.userCancelled) }
+        return try dbQueue.read { try Self.hasKnownOwnMaskHold($0, owner: owner, room: room) }
+    }
+
+    func beginOwnMaskSnapshot() -> UInt64 { ownMaskSnapshotVersions.begin() }
+
+    func applyOwnMaskSnapshot(_ page: WireOwnedMaskPage, owner: String, room: String, request: UInt64,
+                              completing start: PulsePendingMaskStart? = nil) throws {
+        let active = page.sessions.contains { $0.endedAt == nil && $0.revealedAt == nil }
+        guard composerOwner == owner, room.hasPrefix("g_"),
+              page.authoritativeActiveSnapshot || (active && start == nil) else {
+            throw CocoaError(.userCancelled)
+        }
+        try dbQueue.write { db in
+            // A stale read from a different presentation cannot erase the
+            // hold committed by a newer validated read of this room.
+            guard self.ownMaskSnapshotVersions.accepts(room, request: request) else { throw CocoaError(.userCancelled) }
+            let key = Self.knownOwnMaskHoldKey(owner: owner, room: room)
+            if active {
+                try db.execute(sql: "INSERT OR IGNORE INTO wave7Cache (key,json,updatedAt) VALUES (?,?,?)",
+                    arguments: [key, "1", Int64(Date().timeIntervalSince1970 * 1000)])
+            } else {
+                try db.execute(sql: "DELETE FROM wave7Cache WHERE key = ?", arguments: [key])
+            }
+            if let start {
+                let startKey = pendingMaskStartKey(owner: owner, room: room)
+                guard let raw = try String.fetchOne(db, sql: "SELECT json FROM wave7Cache WHERE key = ?", arguments: [startKey]),
+                      try Self.decodePendingMaskStart(raw) == start else { throw CocoaError(.fileReadCorruptFile) }
+                // No crash can leave a confirmed active Mask with neither its
+                // admitted start nor a durable hold before a named send.
+                try db.execute(sql: "DELETE FROM wave7Cache WHERE key = ?", arguments: [startKey])
+            }
+            self.ownMaskSnapshotVersions.note([room], request: request)
         }
     }
 
@@ -1151,6 +1209,11 @@ public final class PulseStore: Sendable {
         let commit: (Bool) throws -> Void = { consume in
             try self.dbQueue.write { db in
                 try Self.requireResolvedMaskStart(db, owner: message.senderId, room: message.conversationId)
+                let isMasked = envelope.kind == PulseOutboxForward.maskedTextKind && envelope.maskSessionId != nil &&
+                    envelope.maskSessionId == message.mask?.id && message.anon == true
+                if !isMasked {
+                    try Self.requireKnownOwnMaskResolvedForNamedSend(db, owner: message.senderId, room: message.conversationId)
+                }
                 let treatmentKey = Self.composerTreatmentKey(owner: message.senderId, room: message.conversationId)
                 let marker: PulseComposerTreatment?
                 if let token, token.parentId == nil { marker = try Self.composerTreatment(db, key: treatmentKey) }
@@ -2121,7 +2184,12 @@ public final class PulseStore: Sendable {
                       existing.kind == kind, existing.payloadJson == payloadJson else { throw CocoaError(.coderInvalidValue) }
                 return
             }
-            if let composerOwner { try Self.requireResolvedMaskStart(db, owner: composerOwner, room: conversationId) }
+            if let composerOwner {
+                try Self.requireResolvedMaskStart(db, owner: composerOwner, room: conversationId)
+                if kind != PulseOutboxForward.maskedTextKind {
+                    try Self.requireKnownOwnMaskResolvedForNamedSend(db, owner: composerOwner, room: conversationId)
+                }
+            }
             try row.insert(db)
         }
     }
@@ -2131,7 +2199,7 @@ public final class PulseStore: Sendable {
     /// Return the committed pending state; no fallible post-commit read should
     /// tell the OS a saved reply failed. Never overwrite the composer draft.
     func persistNotificationReply(conversationId: String, clientId: String, content: String, reason: String?) throws -> Bool {
-        let row = OutboxRow(id: nil, conversationId: conversationId, clientId: clientId,
+        let proposed = OutboxRow(id: nil, conversationId: conversationId, clientId: clientId,
             content: content, kind: "text", createdAt: PulseOutboxClock.now(), attempts: 0, failureReason: reason)
         return try dbQueue.write { db in
             if let existing = try OutboxRow.fetchOne(db, sql: "SELECT * FROM outbox WHERE clientId = ?", arguments: [clientId]) {
@@ -2141,8 +2209,13 @@ public final class PulseStore: Sendable {
                 }
                 return existing.failureReason == nil
             }
+            var row = proposed
+            if row.failureReason == nil, let composerOwner,
+               try Self.hasKnownOwnMaskHold(db, owner: composerOwner, room: conversationId) {
+                row.failureReason = Self.knownOwnMaskHoldMessage
+            }
             try row.insert(db)
-            return reason == nil
+            return row.failureReason == nil
         }
     }
 
@@ -2259,6 +2332,7 @@ public final class PulseStore: Sendable {
                                arguments: [clientId])
                 return db.changesCount == 1
             }
+            try Self.requireKnownOwnMaskResolvedForNamedSend(db, owner: message.senderId, room: message.conversationId)
             if let rootId = message.parentId {
                 guard try !Self.threadIsDenied(db, rootId: rootId), message.parentId == rootId,
                       intent?.parentId == rootId,
@@ -3777,6 +3851,9 @@ extension PulseStore {
                         message: "Remove the prepared treatment before scheduling plain text.")
                 }
                 try Self.requireResolvedMaskStart(db, owner: command.owner, room: command.conversationId)
+                if previous == nil {
+                    try Self.requireKnownOwnMaskResolvedForNamedSend(db, owner: command.owner, room: command.conversationId)
+                }
                 let prior = try String.fetchOne(db,sql: "SELECT json FROM wave7Cache WHERE key=?",arguments: [command.headKey])
                 guard prior == nil || prior == command.clientId else {
                     throw PulseAPIClient.Failure(kind: .validation,message: "An earlier schedule in this chat still needs confirmation. Resolve it in Drafts & outbox before choosing another time.")

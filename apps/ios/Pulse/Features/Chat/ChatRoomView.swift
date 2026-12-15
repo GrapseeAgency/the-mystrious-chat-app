@@ -5420,7 +5420,8 @@ final class RoomViewModel: ObservableObject {
             do {
                 guard let store = session.store else { throw CocoaError(.fileReadNoSuchFile) }
                 pendingMaskStart = try store.pendingMaskStart(owner: owner, room: conversation.id)
-                maskUnconfirmed = pendingMaskStart != nil
+                let lastKnownActive = try store.hasKnownOwnMaskHold(owner: owner, room: conversation.id)
+                maskUnconfirmed = pendingMaskStart != nil || lastKnownActive
             } catch {
                 // A missing/corrupt journal isn't permission to send named text.
                 maskUnconfirmed = true
@@ -6527,30 +6528,34 @@ final class RoomViewModel: ObservableObject {
 
     func refreshOwnedMasks(session: PulseSession, background: Bool = false) async {
         guard isGroupRoom, conversationId.hasPrefix("g_"), session.isForeground, !maskBusy, (!background || !maskArchiveBusy),
-              let owner = session.viewer?.id,
+              let owner = session.viewer?.id, let store = session.store,
               maskContextCurrent(session, owner: owner) else { return }
         let ticket = UUID()
         maskReadTicket = ticket
         let api = session.api
         let epoch = session.sessionGeneration
+        let snapshot = store.beginOwnMaskSnapshot()
         do {
-            do {
-                guard let store = session.store else { throw CocoaError(.fileReadNoSuchFile) }
-                pendingMaskStart = try store.pendingMaskStart(owner: owner, room: conversationId)
-            } catch {
-                maskUnconfirmed = true
-                return
-            }
-            if pendingMaskStart != nil { maskUnconfirmed = true }
+            pendingMaskStart = try store.pendingMaskStart(owner: owner, room: conversationId)
+            let lastKnownActive = try store.hasKnownOwnMaskHold(owner: owner, room: conversationId)
+            if pendingMaskStart != nil || (lastKnownActive && activeOwnedMask == nil) { maskUnconfirmed = true }
             let pending = pendingMaskStart
             let result = try await api.nativeMaskSessions(conversationId: conversationId, pendingStart: pending?.id)
-            guard !Task.isCancelled, session.sessionGeneration == epoch, maskReadTicket == ticket,
-                  session.api.baseURL == api.baseURL, maskContextCurrent(session, owner: owner), !maskBusy else { return }
-            if !result.transportAvailable, let pending, result.retiredStartClientId == pending.id {
-                guard let store = session.store else { throw CocoaError(.fileReadNoSuchFile) }
-                try store.finishPendingMaskStart(pending, owner: owner, room: conversationId)
-                pendingMaskStart = nil
+            guard !Task.isCancelled, maskReadTicket == ticket,
+                  session.ownsSignedRoomRead(api, generation: epoch, store: store),
+                  maskContextCurrent(session, owner: owner), !maskBusy else { return }
+            let retired = !result.transportAvailable && result.retiredStartClientId == pending?.id ? pending : nil
+            if result.authoritativeActiveSnapshot {
+                try store.applyOwnMaskSnapshot(result, owner: owner, room: conversationId, request: snapshot, completing: retired)
+            } else {
+                // A legacy disabled response may provide an explicit active
+                // row, but an empty result cannot clear a prior known hold.
+                if result.sessions.contains(where: { $0.endedAt == nil && $0.revealedAt == nil }) {
+                    try store.applyOwnMaskSnapshot(result, owner: owner, room: conversationId, request: snapshot)
+                }
+                if let retired { try store.finishPendingMaskStart(retired, owner: owner, room: conversationId) }
             }
+            if retired != nil { pendingMaskStart = nil }
             if !background || ownedMasks != result.sessions || maskRecentBefore != result.nextBefore {
                 showRecentMasks()
             }
@@ -6565,14 +6570,16 @@ final class RoomViewModel: ObservableObject {
             maskControlReady = result.transportAvailable || !result.sessions.isEmpty || pendingMaskStart != nil
             // A read can race an uncertain start. Only its idempotent ACK
             // followed by a fresh read may settle the queued start intent.
-            maskUnconfirmed = pendingMaskStart != nil
+            let unresolvedCachedHold = !result.authoritativeActiveSnapshot && activeOwnedMask == nil &&
+                (try? store.hasKnownOwnMaskHold(owner: owner, room: conversationId)) != false
+            maskUnconfirmed = pendingMaskStart != nil || unresolvedCachedHold
         } catch {
-            // An old/disabled server yields no capability on a first open.
-            // A failure after learning about a mask never downgrades a draft.
-            guard !Task.isCancelled, session.sessionGeneration == epoch, maskReadTicket == ticket,
-                  maskContextCurrent(session, owner: owner) else { return }
+            // A failed read cannot turn a known active Mask into a named draft.
+            guard !Task.isCancelled, maskReadTicket == ticket, maskContextCurrent(session, owner: owner),
+                  session.ownsSignedRoomRead(api, generation: epoch, store: store) else { return }
             maskAudienceEligible = false
-            if maskControlReady || pendingMaskStart != nil { maskUnconfirmed = true }
+            if maskControlReady || pendingMaskStart != nil ||
+                (try? store.hasKnownOwnMaskHold(owner: owner, room: conversationId)) != false { maskUnconfirmed = true }
         }
     }
 
@@ -6696,7 +6703,8 @@ final class RoomViewModel: ObservableObject {
             guard let self, let session else { return }
             func ownsReview() -> Bool {
                 !Task.isCancelled && session.isForeground && self.maskForegroundEpoch == foregroundEpoch &&
-                    session.sessionGeneration == epoch && self.maskContextCurrent(session, owner: owner)
+                    session.ownsSignedRoomRead(api, generation: epoch, store: store) &&
+                    self.maskContextCurrent(session, owner: owner)
             }
             defer {
                 self.maskBusy = false
@@ -6716,13 +6724,12 @@ final class RoomViewModel: ObservableObject {
                 guard ownsReview() else { return }
                 // Fetch full authoritative list; a replay may carry an ended
                 // mask, or another device may already have changed selection.
+                let snapshot = store.beginOwnMaskSnapshot()
                 let list = try await api.nativeMaskSessions(conversationId: self.conversationId)
                 guard ownsReview() else { return }
-                // The exact mutation receipt already proved the session changed.
-                // Older sessions do not have to appear in the fresh current snapshot.
-                if let attempt {
-                    try store.finishPendingMaskStart(attempt, owner: owner, room: self.conversationId)
-                }
+                // Commit the signed current hold and completed start together,
+                // before exposing either a masked or named composer state.
+                try store.applyOwnMaskSnapshot(list, owner: owner, room: self.conversationId, request: snapshot, completing: attempt)
                 self.ownedMasks = list.sessions
                 self.maskTransportAvailable = list.transportAvailable
                 self.maskAudienceEligible = list.audienceEligible

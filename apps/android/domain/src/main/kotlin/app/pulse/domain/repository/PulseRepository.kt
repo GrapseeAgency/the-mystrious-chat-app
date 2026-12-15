@@ -1270,6 +1270,10 @@ interface PulseRepository {
     suspend fun ownedMaskSessions(roomId: String, before: String? = null, pendingStart: String? = null): Result<app.pulse.domain.model.OwnedMaskPage> =
         Result.failure(UnsupportedOperationException("Mask Mode is unavailable."))
 
+    /** Last signed active hold only; no alias or ability to send as that mask offline. */
+    suspend fun knownActiveOwnedMask(roomId: String): Result<Boolean> =
+        Result.failure(UnsupportedOperationException("Mask status is unavailable."))
+
     /** Durable owner-and-room start, never automatically resubmitted after a restart. */
     suspend fun pendingOwnedMaskStart(roomId: String): Result<Pair<String, String>?> =
         Result.failure(UnsupportedOperationException("Mask journal is unavailable."))

@@ -1242,7 +1242,8 @@ public struct PulseAPIClient: Sendable {
         } else if result.retiredStartClientId != nil { throw invalid }
         return WireOwnedMaskPage(sessions: sessions, nextBefore: result.nextBefore,
                                  transportAvailable: available, audienceEligible: available && result.audienceEligible == true,
-                                 retiredStartClientId: result.retiredStartClientId)
+                                 retiredStartClientId: result.retiredStartClientId,
+                                 authoritativeActiveSnapshot: before == nil && result.maskVersion == "2")
     }
 
     private static func validOwnedMask(_ session: WireNativeMaskSession) -> Bool {

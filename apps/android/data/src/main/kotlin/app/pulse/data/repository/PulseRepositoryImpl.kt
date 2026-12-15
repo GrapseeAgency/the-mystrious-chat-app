@@ -1828,7 +1828,10 @@ class PulseRepositoryImpl constructor(
                     return@withTransaction 0
                 }
                 val echo = messageDao.byId(app.pulse.domain.model.TEMP_MESSAGE_PREFIX + clientId)
-                if (echo != null && echo.authorId == owner) requireResolvedMaskStart(owner, echo.conversationId)
+                if (echo != null && echo.authorId == owner) {
+                    if (saved?.kind == MaskedTextKind) requireResolvedMaskStart(owner, echo.conversationId)
+                    else requireNamedMaskClear(owner, echo.conversationId)
+                }
                 echo?.threadRootId?.let { rootId ->
                     check(!threadIsDenied(rootId) && app.pulse.domain.sync.threadRootAvailable(
                         messageDao.byId(rootId)?.toDomain(), echo.conversationId, rootId)) {
@@ -3118,7 +3121,7 @@ class PulseRepositoryImpl constructor(
         )
         persistComposerSend(draftToken) {
             requireConversationOwner(owner, epoch)
-            requireResolvedMaskStart(owner, conversationId)
+            requireNamedMaskClear(owner, conversationId, binding?.account?.gateway ?: api.recoveryGateway())
             if (originalNotificationBinding != null) requireSignedRoomRead(originalNotificationBinding)
             check(parentId == null || !threadIsDenied(parentId)) { "This thread is unavailable. Your draft is still saved." }
             check(!dmRetired(temp.conversationId)){"Conversation retired"}
@@ -3221,7 +3224,7 @@ class PulseRepositoryImpl constructor(
                 }
             }
             check(!dmRetired(temp.conversationId)){"Conversation retired"}
-            requireResolvedMaskStart(owner, conversationId)
+            requireNamedMaskClear(owner, conversationId, binding?.account?.gateway ?: api.recoveryGateway())
             requireCurrentThreadExpressionDraft()
             messageDao.upsertAll(listOf(MessageEntity.from(temp.copy(payload = payload)).copy(kind = if (kind == "audio") "VOICE" else kind.uppercase(java.util.Locale.ROOT))))
             // DAO work can suspend inside this transaction. A stale review rolls back its echo too.
@@ -3248,8 +3251,19 @@ class PulseRepositoryImpl constructor(
         }
     }
 
+    // Bound live state reads and local changes are ordered per room. A paged
+    // archive neither waits for these requests nor writes the privacy hold.
+    private val ownedMaskStateLanes = Array(16) { Mutex() }
+    private fun ownedMaskStateLane(room: String): Mutex = ownedMaskStateLanes[room.hashCode() and 15]
+
     override suspend fun ownedMaskSessions(roomId: String, before: String?, pendingStart: String?) =
+        if (before == null) ownedMaskStateLane(roomId).withLock {
+            readOwnedMasks(roomId, before, pendingStart)
+        } else readOwnedMasks(roomId, before, pendingStart)
+
+    private suspend fun readOwnedMasks(roomId: String, before: String?, pendingStart: String?) =
         ownedMaskRequest(roomId) { bound, owner ->
+            val epoch = attachmentSession
             val page = bound.maskSessions(roomId, owner, before, pendingStart).confirmedMaskResult()
             val sessions = checkNotNull(page.sessions)
             check(sessions.size <= 30 && sessions.count { it.endedAt == null } <= (if (before == null) 1 else 0) &&
@@ -3257,12 +3271,68 @@ class PulseRepositoryImpl constructor(
                 (page.nextBefore == null || (sessions.size == 30 && page.nextBefore == sessions.last().id))) {
                 "Mask history could not be confirmed."
             }
+            val verified = sessions.map { it.ownedMaskSession(roomId, owner) }
+            // Only a recognized v2 recent page proves absence. A versionless,
+            // disabled fallback can confirm a positive but must not clear a hold.
+            val knownActiveHold = before == null && reconcileKnownMaskHold(
+                bound, owner, epoch, roomId,
+                when {
+                    verified.any { !it.ended } -> true
+                    page.maskVersion == "2" -> false
+                    else -> null
+                },
+            )
             app.pulse.domain.model.OwnedMaskPage(
-                sessions.map { it.ownedMaskSession(roomId, owner) }, page.nextBefore,
+                verified, page.nextBefore,
                 transportAvailable = page.transportAvailable == true, retiredStartClientId = page.retiredStartClientId,
                 audienceEligible = page.transportAvailable == true && page.audienceEligible == true,
+                knownActiveHold = knownActiveHold,
             )
         }
+
+    private fun knownMaskHoldKey(owner: String, room: String, origin: String): String {
+        val gateway = checkNotNull(app.pulse.domain.sync.NotificationGateway.canonical(origin)) {
+            "Confirm the original chat gateway before sending."
+        }
+        return "known-mask-active:v1|" + recoveryKey(owner, gateway, true, room)
+    }
+
+    private suspend fun reconcileKnownMaskHold(bound: PulseApi, owner: String, epoch: String, room: String, active: Boolean?): Boolean {
+        val key = knownMaskHoldKey(owner, room, bound.recoveryGateway())
+        return database.withTransaction {
+            requireConversationOwner(owner, epoch)
+            check(api.authenticatedBindingMatches(bound) && !dmRetired(room)) { "The original signed-in group changed." }
+            val held = when (active) {
+                true -> {
+                    wave7Dao.upsert(Wave7CacheEntity(key, "1", System.currentTimeMillis()))
+                    true
+                }
+                false -> {
+                    wave7Dao.delete(key)
+                    false
+                }
+                null -> wave7Dao.get(key) != null
+            }
+            requireConversationOwner(owner, epoch)
+            check(api.authenticatedBindingMatches(bound)) { "The original signed-in group changed." }
+            held
+        }
+    }
+
+    private suspend fun hasKnownMaskHold(owner: String, room: String, origin: String): Boolean =
+        room.startsWith("g_") && wave7Dao.get(knownMaskHoldKey(owner, room, origin)) != null
+
+    override suspend fun knownActiveOwnedMask(roomId: String): Result<Boolean> = try {
+        val owner = checkNotNull(viewerId)
+        val epoch = attachmentSession
+        val gateway = api.recoveryGateway()
+        requireConversationOwner(owner, epoch)
+        val active = hasKnownMaskHold(owner, roomId, gateway)
+        requireConversationOwner(owner, epoch)
+        check(api.recoveryGateway() == gateway) { "The original chat gateway changed." }
+        Result.success(active)
+    } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+    catch (error: Exception) { Result.failure(error) }
 
     private fun ownedMaskStartPrefix(owner: String) = maskStartJournalPrefix(owner)
     private fun ownedMaskStartKey(owner: String, room: String) = ownedMaskStartPrefix(owner) + room
@@ -3272,6 +3342,13 @@ class PulseRepositoryImpl constructor(
 
     private suspend fun requireResolvedMaskStart(owner: String, room: String) {
         check(!hasPendingMaskStart(owner, room)) { "Confirm the pending mask change in this chat before sending." }
+    }
+
+    private suspend fun requireNamedMaskClear(owner: String, room: String, origin: String = api.recoveryGateway()) {
+        requireResolvedMaskStart(owner, room)
+        check(!hasKnownMaskHold(owner, room, origin)) {
+            "Refresh or end your mask in this chat before sending under your name. Nothing was queued."
+        }
     }
 
     private fun validPendingMaskStart(avatar: String, clientId: String) =
@@ -3310,6 +3387,9 @@ class PulseRepositoryImpl constructor(
     catch (error: Exception) { Result.failure(error) }
 
     override suspend fun startOwnedMask(roomId: String, avatar: String, clientId: String) =
+        ownedMaskStateLane(roomId).withLock { startOwnedMaskInLane(roomId, avatar, clientId) }
+
+    private suspend fun startOwnedMaskInLane(roomId: String, avatar: String, clientId: String) =
         ownedMaskRequest(roomId) { bound, owner ->
             require(validPendingMaskStart(avatar, clientId)) { "Choose a mask before starting." }
             val epoch = attachmentSession
@@ -3332,11 +3412,17 @@ class PulseRepositoryImpl constructor(
                 )
             }
             val session = result.confirmedMaskResult()
-            // A delayed retry can be accepted for a mask that has since ended.
-            session.ownedMaskSession(roomId, owner)
+            // Write the confirmed hold before the start journal can be resolved.
+            // An ended retry never clears it; only the next signed recent page can.
+            session.ownedMaskSession(roomId, owner).also {
+                if (!it.ended) reconcileKnownMaskHold(bound, owner, epoch, roomId, true)
+            }
         }
 
     override suspend fun endOwnedMask(selection: app.pulse.domain.model.OwnedMaskSelection, reveal: Boolean) =
+        ownedMaskStateLane(selection.roomId).withLock { endOwnedMaskInLane(selection, reveal) }
+
+    private suspend fun endOwnedMaskInLane(selection: app.pulse.domain.model.OwnedMaskSelection, reveal: Boolean) =
         ownedMaskRequest(selection.roomId) { bound, owner ->
             require(owner == selection.ownerId && selection.presentation.isValid()) {
                 "Return to the original account and group."
@@ -3806,7 +3892,7 @@ class PulseRepositoryImpl constructor(
                     val queued = database.withTransaction {
                         requireReview()
                         check(!dmRetired(room)) { "This chat is no longer available." }
-                        requireResolvedMaskStart(owner, room)
+                        requireNamedMaskClear(owner, room, review.account.gateway)
                         val existing = outboxDao.byClientId(operationId)
                         if (existing != null) {
                             val local = messageDao.byId(localId)?.toDomain()
@@ -4036,7 +4122,7 @@ class PulseRepositoryImpl constructor(
                     echo.threadRootId == null) { "Attachment changed or was already queued; check the original chat and topic." }
                 return@withTransaction checkNotNull(echo).toDomain()
             }
-            requireResolvedMaskStart(owner, conversationId)
+            requireNamedMaskClear(owner, conversationId, binding?.account?.gateway ?: api.recoveryGateway())
             val record = checkNotNull(saved)
             // Hashing/decoding multi-MB files must not hold Room's writer lock.
             // The immutable reference and metadata must still match that read.
@@ -4482,7 +4568,7 @@ class PulseRepositoryImpl constructor(
                 }
                 check(database.attachmentDraftDao().delete(reviewedSlot, clientId) == 1)
             }
-            requireResolvedMaskStart(owner, conversationId)
+            requireNamedMaskClear(owner, conversationId, reviewed?.account?.gateway ?: api.recoveryGateway())
             val temp = Message(id = app.pulse.domain.model.TEMP_MESSAGE_PREFIX + clientId,
                 conversationId = conversationId, authorId = owner, authorName = owner, kind = kindOf(validated.kind),
                 body = validated.caption, createdAt = java.time.Instant.now().toString(),
@@ -4551,7 +4637,7 @@ class PulseRepositoryImpl constructor(
         )
         try {
             database.withTransaction {
-                requireResolvedMaskStart(owner, conversationId)
+                requireNamedMaskClear(owner, conversationId)
                 check(!dmRetired(temp.conversationId)){"Conversation retired"}
                 messageDao.upsertAll(listOf(MessageEntity.from(temp)))
                 outboxDao.insert(OutboxEntity(conversationId = conversationId, clientId = operationId,
@@ -5465,7 +5551,7 @@ class PulseRepositoryImpl constructor(
                     check(app.pulse.domain.sync.threadRootAvailable(root, conversationId, rootId)) { "This thread is unavailable. Your reply is still saved." }
                     val echo = messageDao.byId(app.pulse.domain.model.TEMP_MESSAGE_PREFIX + clientId)
                     check(echo != null && echo.authorId == owner && echo.conversationId == conversationId && echo.threadRootId == rootId) { "This reply does not belong to this thread" }
-                    requireResolvedMaskStart(owner, conversationId)
+                    requireNamedMaskClear(owner, conversationId)
                     check(outboxDao.retryFailed(clientId, owner) == 1) { "This reply is no longer awaiting recovery" }
                 }
                 // Keep the original clientId, envelope and upload receipt. Never create another send.
@@ -5981,7 +6067,7 @@ class PulseRepositoryImpl constructor(
                 check(sourceRoom?.memberIds?.contains(owner) == true && targetRoom?.memberIds?.contains(owner) == true) {
                     "Refresh the source and destination chats before forwarding."
                 }
-                requireResolvedMaskStart(owner, targetConversationId)
+                requireNamedMaskClear(owner, targetConversationId)
                 val plan = ForwardMessagePlan.create(current, targetConversationId, owner, clientId, System.currentTimeMillis())
                 messageDao.upsertAll(listOf(MessageEntity.from(plan.message)))
                 outboxDao.insert(OutboxEntity(conversationId = targetConversationId, clientId = clientId,
@@ -6773,7 +6859,7 @@ class PulseRepositoryImpl constructor(
         val binding = captureSignedGateway()
         return try {
             requireConversationOwner(owner, epoch)
-            requireResolvedMaskStart(owner, conversationId)
+            requireNamedMaskClear(owner, conversationId)
             val key = composerTreatmentKey(owner, api.recoveryGateway(), conversationId)
             check(wave7Dao.get(key) == null) { "Remove the prepared treatment before scheduling plain text. Nothing was queued." }
             val intent = scheduledCreationIntent(owner, conversationId, content, scheduledAtIso)
@@ -6782,6 +6868,7 @@ class PulseRepositoryImpl constructor(
             val command = app.pulse.protocol.ScheduledCommandDto(owner,id,"create",conversationId,content.trim(),java.time.Instant.parse(scheduledAtIso).toString())
             database.withTransaction {
                 requireConversationOwner(owner, epoch)
+                requireNamedMaskClear(owner, conversationId, binding?.account?.gateway ?: api.recoveryGateway())
                 check(wave7Dao.get(key) == null) { "Remove the prepared treatment before scheduling plain text. Nothing was queued." }
                 scheduledJournal.stage(command)
             }
@@ -6840,7 +6927,8 @@ class PulseRepositoryImpl constructor(
         val epoch = attachmentSession
         database.withTransaction {
             requireConversationOwner(owner, epoch)
-            requireResolvedMaskStart(owner, entry.conversationId)
+            if (entry.kind == MaskedTextKind) requireResolvedMaskStart(owner, entry.conversationId)
+            else requireNamedMaskClear(owner, entry.conversationId)
             check(!dmRetired(entry.conversationId)){"Conversation retired"}
             outboxDao.insert(OutboxEntity.from(entry))
         }

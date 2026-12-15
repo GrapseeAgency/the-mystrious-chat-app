@@ -35,6 +35,17 @@ public struct WireOwnedMaskPage: Sendable {
     public let transportAvailable: Bool
     public let audienceEligible: Bool
     public let retiredStartClientId: String?
+    let authoritativeActiveSnapshot: Bool
+
+    init(sessions: [WireNativeMaskSession], nextBefore: String?, transportAvailable: Bool,
+         audienceEligible: Bool, retiredStartClientId: String?, authoritativeActiveSnapshot: Bool = false) {
+        self.sessions = sessions
+        self.nextBefore = nextBefore
+        self.transportAvailable = transportAvailable
+        self.audienceEligible = audienceEligible
+        self.retiredStartClientId = retiredStartClientId
+        self.authoritativeActiveSnapshot = authoritativeActiveSnapshot
+    }
 }
 
 public struct WireMaskRevealReference: Codable, Hashable, Sendable {

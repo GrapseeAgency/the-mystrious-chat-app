@@ -596,6 +596,9 @@ data class OwnedMaskPage(
     val transportAvailable: Boolean = true,
     val retiredStartClientId: String? = null,
     val audienceEligible: Boolean = false,
+    // A compatibility response may return no visible session without
+    // authorizing release of the durable named-send hold.
+    val knownActiveHold: Boolean = sessions.any { !it.ended },
 )
 
 class MaskStartRefusal(message: String) : IllegalStateException(message)
