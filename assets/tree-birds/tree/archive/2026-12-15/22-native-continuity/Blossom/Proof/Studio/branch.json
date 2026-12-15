@@ -1,0 +1,455 @@
+{
+  "inputs": {
+    "Yoshino-A-Bud-Becomes-a-Branch.blend": "0c28777b77ce7cc123edaa40ef6eb5c75c00479914f81e9699af3e9b482097c4"
+  },
+  "frames": [
+    {
+      "order": 0,
+      "file": "tip-1327.png",
+      "frame": 1327,
+      "actual": 1327.0,
+      "kind": "tip",
+      "camera": "Yoshino | two summers",
+      "width": 544,
+      "height": 408,
+      "samples": 6,
+      "matrix": [
+        [
+          0.8539873361587524,
+          -0.10932348668575287,
+          0.508678674697876,
+          1.5753684043884277
+        ],
+        [
+          0.5202937722206116,
+          0.17943879961967468,
+          -0.8349228501319885,
+          -2.7916884422302246
+        ],
+        [
+          -7.45913375510554e-09,
+          0.9776758551597595,
+          0.21011878550052643,
+          6.343559265136719
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 135.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.017999999225139618,
+        "clip_end": 1000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.48030024766921997,
+        "aperture_fstop": 27.0,
+        "aperture_blades": 7,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "sha256": "b58acba13a45dc88b687f7ffc1b87cc71a851ffbe05f7c67c18f84ea851bf4e0"
+    },
+    {
+      "order": 1,
+      "file": "tip-1391.png",
+      "frame": 1391,
+      "actual": 1391.0,
+      "kind": "tip",
+      "camera": "Yoshino | two summers",
+      "width": 544,
+      "height": 408,
+      "samples": 6,
+      "matrix": [
+        [
+          0.8539873361587524,
+          -0.10932348668575287,
+          0.508678674697876,
+          1.8212358951568604
+        ],
+        [
+          0.5202937722206116,
+          0.17943879961967468,
+          -0.8349228501319885,
+          -2.8204455375671387
+        ],
+        [
+          -7.45913375510554e-09,
+          0.9776758551597595,
+          0.21011878550052643,
+          6.465141773223877
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 135.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.017999999225139618,
+        "clip_end": 1000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.7200000286102295,
+        "aperture_fstop": 27.0,
+        "aperture_blades": 7,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "sha256": "33568875968504052b8a039ee5c684954851e37af511360f7fb2f7b909ac685c"
+    },
+    {
+      "order": 2,
+      "file": "tip-1456.png",
+      "frame": 1456,
+      "actual": 1456.0,
+      "kind": "tip",
+      "camera": "Yoshino | two summers",
+      "width": 544,
+      "height": 408,
+      "samples": 6,
+      "matrix": [
+        [
+          0.8539873361587524,
+          -0.10932348668575287,
+          0.508678674697876,
+          2.1770904064178467
+        ],
+        [
+          0.5202937722206116,
+          0.17943879961967468,
+          -0.8349228501319885,
+          -3.4904379844665527
+        ],
+        [
+          -7.45913375510554e-09,
+          0.9776758551597595,
+          0.21011878550052643,
+          6.540806293487549
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 135.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.017999999225139618,
+        "clip_end": 1000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 1.4700000286102295,
+        "aperture_fstop": 27.0,
+        "aperture_blades": 7,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "sha256": "828ddd48ebbcf35100744092fe5406074b371565e8a5071bb45929760c9cd00b"
+    },
+    {
+      "order": 3,
+      "file": "tip-1522.png",
+      "frame": 1522,
+      "actual": 1522.0,
+      "kind": "tip",
+      "camera": "Yoshino | two summers",
+      "width": 544,
+      "height": 408,
+      "samples": 6,
+      "matrix": [
+        [
+          0.8539873361587524,
+          -0.10932348668575287,
+          0.508678674697876,
+          2.1949520111083984
+        ],
+        [
+          0.5202937722206116,
+          0.17943879961967468,
+          -0.8349228501319885,
+          -3.4203362464904785
+        ],
+        [
+          -7.45913375510554e-09,
+          0.9776758551597595,
+          0.21011878550052643,
+          6.649763584136963
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 135.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.017999999225139618,
+        "clip_end": 1000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 1.4508823156356812,
+        "aperture_fstop": 27.0,
+        "aperture_blades": 7,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "sha256": "5b3a8bef32ec05ea5021d2ae88dd952fc87559d62f1e5da741bb3476f5445469"
+    },
+    {
+      "order": 4,
+      "file": "tip-1567.png",
+      "frame": 1567,
+      "actual": 1567.0,
+      "kind": "tip",
+      "camera": "Yoshino | two summers",
+      "width": 544,
+      "height": 408,
+      "samples": 6,
+      "matrix": [
+        [
+          0.8539873361587524,
+          -0.10932348668575287,
+          0.508678674697876,
+          1.9824182987213135
+        ],
+        [
+          0.5202937722206116,
+          0.17943879961967468,
+          -0.8349228501319885,
+          -3.200678825378418
+        ],
+        [
+          -7.45913375510554e-09,
+          0.9776758551597595,
+          0.21011878550052643,
+          6.527722358703613
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 135.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.017999999225139618,
+        "clip_end": 1000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 1.06223464012146,
+        "aperture_fstop": 27.0,
+        "aperture_blades": 7,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "sha256": "8bbc369bbd58ad43c926429b5425ab63b002b17e57efb910325b53f2401862ae"
+    },
+    {
+      "order": 5,
+      "file": "tip-1623.png",
+      "frame": 1623,
+      "actual": 1623.0,
+      "kind": "tip",
+      "camera": "Yoshino | two summers",
+      "width": 544,
+      "height": 408,
+      "samples": 6,
+      "matrix": [
+        [
+          0.8539873361587524,
+          -0.10932348668575287,
+          0.508678674697876,
+          2.0609164237976074
+        ],
+        [
+          0.5202937722206116,
+          0.17943879961967468,
+          -0.8349228501319885,
+          -3.3590941429138184
+        ],
+        [
+          -7.45913375510554e-09,
+          0.9776758551597595,
+          0.21011878550052643,
+          6.523144721984863
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 135.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.017999999225139618,
+        "clip_end": 1000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 1.2565046548843384,
+        "aperture_fstop": 27.0,
+        "aperture_blades": 7,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "sha256": "08f903cb7d4c1c3aaba509c2d3f9c0fae8562f16d7b639923fdcef291e0aa9d3"
+    },
+    {
+      "order": 6,
+      "file": "face-1393.35.png",
+      "frame": 1393.35,
+      "actual": 1393.3499755859375,
+      "kind": "face",
+      "camera": "Yoshino | last white petals",
+      "width": 544,
+      "height": 408,
+      "samples": 6,
+      "matrix": [
+        [
+          0.2813449800014496,
+          -0.3127742111682892,
+          -0.9072030186653137,
+          -1.9759032726287842
+        ],
+        [
+          -0.9596067070960999,
+          -0.0917016863822937,
+          -0.2659808397293091,
+          -2.5982024669647217
+        ],
+        [
+          -1.0132078642755005e-07,
+          0.9453904628753662,
+          -0.3259400427341461,
+          4.87234354019165
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 98.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.0003499999875202775,
+        "clip_end": 1000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.1410111039876938,
+        "aperture_fstop": 88.0,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "sha256": "8f49d61e2dc1b0902f16d66bd31e765d166e3944c3aa9e878e50e82aac141fe1"
+    },
+    {
+      "order": 7,
+      "file": "face-1397.5.png",
+      "frame": 1397.5,
+      "actual": 1397.5,
+      "kind": "face",
+      "camera": "Yoshino | last white petals",
+      "width": 544,
+      "height": 408,
+      "samples": 6,
+      "matrix": [
+        [
+          0.2813449800014496,
+          -0.3127742111682892,
+          -0.9072030186653137,
+          -2.01435923576355
+        ],
+        [
+          -0.9596067070960999,
+          -0.0917016863822937,
+          -0.2659808397293091,
+          -2.6253838539123535
+        ],
+        [
+          -1.0132078642755005e-07,
+          0.9453904628753662,
+          -0.3259400427341461,
+          4.881038188934326
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 98.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.0003499999875202775,
+        "clip_end": 1000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.1410111039876938,
+        "aperture_fstop": 88.0,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "sha256": "52b260b23bfea31fa5fb276e48b44d3f141f2105a5a97541227bd3cd7c5106ef"
+    }
+  ]
+}

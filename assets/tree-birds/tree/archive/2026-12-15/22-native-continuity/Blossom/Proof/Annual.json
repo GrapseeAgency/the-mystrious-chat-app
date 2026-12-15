@@ -1,0 +1,2164 @@
+{
+  "studio": "Yoshino-A-Bud-Becomes-a-Branch.blend",
+  "sha256": "0c28777b77ce7cc123edaa40ef6eb5c75c00479914f81e9699af3e9b482097c4",
+  "wood_members": 1503,
+  "windows": [
+    [
+      -38,
+      104
+    ],
+    [
+      67,
+      104
+    ],
+    [
+      172,
+      104
+    ],
+    [
+      277,
+      104
+    ],
+    [
+      382,
+      104
+    ],
+    [
+      487,
+      104
+    ],
+    [
+      592,
+      104
+    ],
+    [
+      697,
+      104
+    ],
+    [
+      802,
+      104
+    ],
+    [
+      907,
+      104
+    ],
+    [
+      1012,
+      104
+    ],
+    [
+      1117,
+      104
+    ],
+    [
+      1222,
+      104
+    ],
+    [
+      1327,
+      240
+    ],
+    [
+      1568,
+      240
+    ]
+  ],
+  "poses": [
+    {
+      "frame": 1,
+      "wood_extent_min_m": [
+        -0.0009851495269685984,
+        -0.033219289034605026,
+        -0.000354908435838297
+      ],
+      "wood_extent_max_m": [
+        0.07409635186195374,
+        0.004183019977062941,
+        0.5476317405700684
+      ],
+      "bole_span_at_20cm_mm": [
+        9.1327,
+        9.1762
+      ],
+      "bole_top_m": 0.5476317405700684,
+      "noncollapsed_permanent_axes": 1,
+      "source_instances": {
+        "06 • Whip and scaffold foliage": 9,
+        "07 • Copper terminal flush": 5,
+        "Nurse wood | alternating serrate blades": 4,
+        "Spring extensions | leader and eight scaffolds": 7
+      }
+    },
+    {
+      "frame": 22,
+      "wood_extent_min_m": [
+        -0.004598755389451981,
+        -0.04145164415240288,
+        -0.00029316567815840244
+      ],
+      "wood_extent_max_m": [
+        0.07704479247331619,
+        0.00811367854475975,
+        1.0203008651733398
+      ],
+      "bole_span_at_20cm_mm": [
+        13.9577,
+        14.0251
+      ],
+      "bole_top_m": 1.0203008651733398,
+      "noncollapsed_permanent_axes": 1,
+      "source_instances": {
+        "06 • Whip and scaffold foliage": 16,
+        "07 • Copper terminal flush": 5,
+        "Nurse wood | alternating serrate blades": 19,
+        "Spring extensions | leader and eight scaffolds": 18
+      }
+    },
+    {
+      "frame": 49,
+      "wood_extent_min_m": [
+        -0.13755294680595398,
+        -0.04922975227236748,
+        -0.0003046302299480885
+      ],
+      "wood_extent_max_m": [
+        0.09420127421617508,
+        0.03863052651286125,
+        1.6340073347091675
+      ],
+      "bole_span_at_20cm_mm": [
+        20.0633,
+        20.1569
+      ],
+      "bole_top_m": 1.6340073347091675,
+      "noncollapsed_permanent_axes": 1,
+      "source_instances": {
+        "06 • Whip and scaffold foliage": 24,
+        "07 • Copper terminal flush": 5,
+        "Nurse wood | alternating serrate blades": 43,
+        "Spring extensions | leader and eight scaffolds": 32
+      }
+    },
+    {
+      "frame": 64,
+      "wood_extent_min_m": [
+        -0.07933717221021652,
+        -0.04157286882400513,
+        -0.0004193873901385814
+      ],
+      "wood_extent_max_m": [
+        0.12127779424190521,
+        0.05856219679117203,
+        1.627445101737976
+      ],
+      "bole_span_at_20cm_mm": [
+        20.0617,
+        20.1538
+      ],
+      "bole_top_m": 1.627445101737976,
+      "noncollapsed_permanent_axes": 1,
+      "source_instances": {
+        "06 • Whip and scaffold foliage": 8,
+        "07 • Copper terminal flush": 1,
+        "Nurse wood | alternating serrate blades": 9,
+        "Spring extensions | leader and eight scaffolds": 9
+      }
+    },
+    {
+      "frame": 69,
+      "wood_extent_min_m": [
+        -0.07887102663516998,
+        -0.04149256646633148,
+        -0.000422004668507725
+      ],
+      "wood_extent_max_m": [
+        0.1214674785733223,
+        0.0586102232336998,
+        1.627146601676941
+      ],
+      "bole_span_at_20cm_mm": [
+        20.0616,
+        20.1535
+      ],
+      "bole_top_m": 1.627146601676941,
+      "noncollapsed_permanent_axes": 1,
+      "source_instances": {}
+    },
+    {
+      "frame": 81,
+      "wood_extent_min_m": [
+        -0.1227453425526619,
+        -0.04722658172249794,
+        -0.0003377433749847114
+      ],
+      "wood_extent_max_m": [
+        0.10102757066488266,
+        0.04350346326828003,
+        1.6317403316497803
+      ],
+      "bole_span_at_20cm_mm": [
+        20.0628,
+        20.1555
+      ],
+      "bole_top_m": 1.6317403316497803,
+      "noncollapsed_permanent_axes": 1,
+      "source_instances": {}
+    },
+    {
+      "frame": 113,
+      "wood_extent_min_m": [
+        -0.18594664335250854,
+        -0.04959968477487564,
+        -0.00036061587161384523
+      ],
+      "wood_extent_max_m": [
+        0.09977167844772339,
+        0.04401206970214844,
+        2.098787784576416
+      ],
+      "bole_span_at_20cm_mm": [
+        24.8606,
+        24.9753
+      ],
+      "bole_top_m": 2.098787784576416,
+      "noncollapsed_permanent_axes": 1,
+      "source_instances": {
+        "06 • Whip and scaffold foliage": 16,
+        "07 • Copper terminal flush": 5,
+        "Nurse wood | alternating serrate blades": 41,
+        "Short shoots | alternate foliage": 27,
+        "Spring extensions | leader and eight scaffolds": 46
+      }
+    },
+    {
+      "frame": 127,
+      "wood_extent_min_m": [
+        -0.15338215231895447,
+        -0.044428981840610504,
+        -0.00048149298527278006
+      ],
+      "wood_extent_max_m": [
+        0.12332791835069656,
+        0.06398482620716095,
+        2.399728536605835
+      ],
+      "bole_span_at_20cm_mm": [
+        27.9717,
+        28.097
+      ],
+      "bole_top_m": 2.399728536605835,
+      "noncollapsed_permanent_axes": 1,
+      "source_instances": {
+        "06 • Whip and scaffold foliage": 17,
+        "07 • Copper terminal flush": 5,
+        "Nurse wood | alternating serrate blades": 61,
+        "Short shoots | alternate foliage": 42,
+        "Spring extensions | leader and eight scaffolds": 59
+      }
+    },
+    {
+      "frame": 154,
+      "wood_extent_min_m": [
+        -0.15778183937072754,
+        -0.04438729211688042,
+        -0.0005217058933340013
+      ],
+      "wood_extent_max_m": [
+        0.1257970780134201,
+        0.07008757442235947,
+        2.571272134780884
+      ],
+      "bole_span_at_20cm_mm": [
+        29.7378,
+        29.8671
+      ],
+      "bole_top_m": 2.571272134780884,
+      "noncollapsed_permanent_axes": 1,
+      "source_instances": {
+        "06 • Whip and scaffold foliage": 16,
+        "07 • Copper terminal flush": 5,
+        "Nurse wood | alternating serrate blades": 76,
+        "Short shoots | alternate foliage": 53,
+        "Spring extensions | leader and eight scaffolds": 68
+      }
+    },
+    {
+      "frame": 173,
+      "wood_extent_min_m": [
+        -0.20767733454704285,
+        -0.04963783174753189,
+        -0.00043491963879205287
+      ],
+      "wood_extent_max_m": [
+        0.10697755217552185,
+        0.05007762834429741,
+        2.580153703689575
+      ],
+      "bole_span_at_20cm_mm": [
+        29.7388,
+        29.8707
+      ],
+      "bole_top_m": 2.580153703689575,
+      "noncollapsed_permanent_axes": 1,
+      "source_instances": {}
+    },
+    {
+      "frame": 174,
+      "wood_extent_min_m": [
+        -0.20123574137687683,
+        -0.049011021852493286,
+        -0.0004442406352609396
+      ],
+      "wood_extent_max_m": [
+        0.10925664752721786,
+        0.051724549382925034,
+        2.5793514251708984
+      ],
+      "bole_span_at_20cm_mm": [
+        29.7388,
+        29.8705
+      ],
+      "bole_top_m": 2.5793514251708984,
+      "noncollapsed_permanent_axes": 1,
+      "source_instances": {}
+    },
+    {
+      "frame": 186,
+      "wood_extent_min_m": [
+        -0.15659847855567932,
+        -0.04435814172029495,
+        -0.0005121286958456039
+      ],
+      "wood_extent_max_m": [
+        0.12622329592704773,
+        0.07502111792564392,
+        2.573463201522827
+      ],
+      "bole_span_at_20cm_mm": [
+        29.7381,
+        29.8686
+      ],
+      "bole_top_m": 2.573463201522827,
+      "noncollapsed_permanent_axes": 1,
+      "source_instances": {}
+    },
+    {
+      "frame": 199,
+      "wood_extent_min_m": [
+        -0.2411460131406784,
+        -0.0529482401907444,
+        -0.00038059658254496753
+      ],
+      "wood_extent_max_m": [
+        0.09517183154821396,
+        0.041880860924720764,
+        2.5848166942596436
+      ],
+      "bole_span_at_20cm_mm": [
+        29.7395,
+        29.8731
+      ],
+      "bole_top_m": 2.5848166942596436,
+      "noncollapsed_permanent_axes": 1,
+      "source_instances": {
+        "06 • Whip and scaffold foliage": 3,
+        "07 • Copper terminal flush": 1,
+        "Nurse wood | alternating serrate blades": 23,
+        "Short shoots | alternate foliage": 16,
+        "Spring extensions | leader and eight scaffolds": 11
+      }
+    },
+    {
+      "frame": 203,
+      "wood_extent_min_m": [
+        -0.23554429411888123,
+        -0.05236630514264107,
+        -0.0003954979474656284
+      ],
+      "wood_extent_max_m": [
+        0.09756617993116379,
+        0.0435042679309845,
+        2.606778621673584
+      ],
+      "bole_span_at_20cm_mm": [
+        29.9752,
+        30.1091
+      ],
+      "bole_top_m": 2.606778621673584,
+      "noncollapsed_permanent_axes": 1,
+      "source_instances": {
+        "06 • Whip and scaffold foliage": 13,
+        "07 • Copper terminal flush": 5,
+        "Nurse wood | alternating serrate blades": 63,
+        "Short shoots | alternate foliage": 37,
+        "Spring extensions | leader and eight scaffolds": 52
+      }
+    },
+    {
+      "frame": 219,
+      "wood_extent_min_m": [
+        -0.2063881903886795,
+        -0.04923294112086296,
+        -0.0005095579545013607
+      ],
+      "wood_extent_max_m": [
+        0.12508009374141693,
+        0.12392449378967285,
+        3.099562883377075
+      ],
+      "bole_span_at_20cm_mm": [
+        35.1282,
+        35.2884
+      ],
+      "bole_top_m": 3.099562883377075,
+      "noncollapsed_permanent_axes": 3,
+      "source_instances": {
+        "06 • Whip and scaffold foliage": 17,
+        "07 • Copper terminal flush": 5,
+        "Nurse wood | alternating serrate blades": 151,
+        "Short shoots | alternate foliage": 81,
+        "Spring extensions | leader and eight scaffolds": 101
+      }
+    },
+    {
+      "frame": 232,
+      "wood_extent_min_m": [
+        -0.2490762621164322,
+        -0.054584164172410965,
+        -0.00044681181316263974
+      ],
+      "wood_extent_max_m": [
+        0.11695194244384766,
+        0.14549565315246582,
+        3.3060362339019775
+      ],
+      "bole_span_at_20cm_mm": [
+        37.3729,
+        37.5518
+      ],
+      "bole_top_m": 3.3060362339019775,
+      "noncollapsed_permanent_axes": 3,
+      "source_instances": {
+        "06 • Whip and scaffold foliage": 18,
+        "07 • Copper terminal flush": 5,
+        "Nurse wood | alternating serrate blades": 183,
+        "Short shoots | alternate foliage": 96,
+        "Spring extensions | leader and eight scaffolds": 116
+      }
+    },
+    {
+      "frame": 234,
+      "wood_extent_min_m": [
+        -0.23706494271755219,
+        -0.05354662612080574,
+        -0.00046621746150776744
+      ],
+      "wood_extent_max_m": [
+        0.14621251821517944,
+        0.16240961849689484,
+        3.3410720825195312
+      ],
+      "bole_span_at_20cm_mm": [
+        37.8248,
+        38.0066
+      ],
+      "bole_top_m": 3.3410720825195312,
+      "noncollapsed_permanent_axes": 3,
+      "source_instances": {
+        "06 • Whip and scaffold foliage": 18,
+        "07 • Copper terminal flush": 5,
+        "Nurse wood | alternating serrate blades": 185,
+        "Short shoots | alternate foliage": 108,
+        "Spring extensions | leader and eight scaffolds": 118
+      }
+    },
+    {
+      "frame": 259,
+      "wood_extent_min_m": [
+        -0.24086347222328186,
+        -0.05452320724725723,
+        -0.0004555175546556711
+      ],
+      "wood_extent_max_m": [
+        0.17497265338897705,
+        0.20151719450950623,
+        3.4494903087615967
+      ],
+      "bole_span_at_20cm_mm": [
+        39.117,
+        39.3093
+      ],
+      "bole_top_m": 3.4494903087615967,
+      "noncollapsed_permanent_axes": 3,
+      "source_instances": {
+        "06 • Whip and scaffold foliage": 18,
+        "07 • Copper terminal flush": 5,
+        "Nurse wood | alternating serrate blades": 191,
+        "Short shoots | alternate foliage": 113,
+        "Spring extensions | leader and eight scaffolds": 120
+      }
+    },
+    {
+      "frame": 279,
+      "wood_extent_min_m": [
+        -0.21311382949352264,
+        -0.051601335406303406,
+        -0.0005085060256533325
+      ],
+      "wood_extent_max_m": [
+        0.22800986468791962,
+        0.21420890092849731,
+        3.4433720111846924
+      ],
+      "bole_span_at_20cm_mm": [
+        39.1165,
+        39.3056
+      ],
+      "bole_top_m": 3.4433720111846924,
+      "noncollapsed_permanent_axes": 3,
+      "source_instances": {}
+    },
+    {
+      "frame": 291,
+      "wood_extent_min_m": [
+        -0.25758376717567444,
+        -0.056131280958652496,
+        -0.0004408587410580367
+      ],
+      "wood_extent_max_m": [
+        0.1474372297525406,
+        0.1790071725845337,
+        3.4518930912017822
+      ],
+      "bole_span_at_20cm_mm": [
+        39.1169,
+        39.308
+      ],
+      "bole_top_m": 3.4518930912017822,
+      "noncollapsed_permanent_axes": 3,
+      "source_instances": {}
+    },
+    {
+      "frame": 337,
+      "wood_extent_min_m": [
+        -0.20246389508247375,
+        -0.05239768698811531,
+        -0.000564253656193614
+      ],
+      "wood_extent_max_m": [
+        0.38575655221939087,
+        0.3535292446613312,
+        3.968296766281128
+      ],
+      "bole_span_at_20cm_mm": [
+        46.3808,
+        46.6242
+      ],
+      "bole_top_m": 3.968296766281128,
+      "noncollapsed_permanent_axes": 3,
+      "source_instances": {
+        "06 • Whip and scaffold foliage": 23,
+        "07 • Copper terminal flush": 5,
+        "Nurse wood | alternating serrate blades": 297,
+        "Short shoots | alternate foliage": 216,
+        "Spring extensions | leader and eight scaffolds": 198
+      }
+    },
+    {
+      "frame": 364,
+      "wood_extent_min_m": [
+        -0.27944183349609375,
+        -0.05515587329864502,
+        -0.0005409988225437701
+      ],
+      "wood_extent_max_m": [
+        0.3612446188926697,
+        0.3398371636867523,
+        4.114109992980957
+      ],
+      "bole_span_at_20cm_mm": [
+        48.7412,
+        49.0084
+      ],
+      "bole_top_m": 4.114109992980957,
+      "noncollapsed_permanent_axes": 5,
+      "source_instances": {
+        "06 • Whip and scaffold foliage": 25,
+        "07 • Copper terminal flush": 5,
+        "Nurse wood | alternating serrate blades": 288,
+        "Short shoots | alternate foliage": 221,
+        "Spring extensions | leader and eight scaffolds": 213
+      }
+    },
+    {
+      "frame": 384,
+      "wood_extent_min_m": [
+        -0.3275732100009918,
+        -0.05781174823641777,
+        -0.0004928635898977518
+      ],
+      "wood_extent_max_m": [
+        0.29512885212898254,
+        0.3127104640007019,
+        4.116260528564453
+      ],
+      "bole_span_at_20cm_mm": [
+        48.7415,
+        49.0123
+      ],
+      "bole_top_m": 4.116260528564453,
+      "noncollapsed_permanent_axes": 5,
+      "source_instances": {}
+    },
+    {
+      "frame": 396,
+      "wood_extent_min_m": [
+        -0.2619120180606842,
+        -0.054111313074827194,
+        -0.0005550076020881534
+      ],
+      "wood_extent_max_m": [
+        0.37881869077682495,
+        0.3467218577861786,
+        4.1122260093688965
+      ],
+      "bole_span_at_20cm_mm": [
+        48.7412,
+        49.0081
+      ],
+      "bole_top_m": 4.1122260093688965,
+      "noncollapsed_permanent_axes": 5,
+      "source_instances": {}
+    },
+    {
+      "frame": 442,
+      "wood_extent_min_m": [
+        -0.7410876750946045,
+        -0.06689200550317764,
+        -0.00048205285565927625
+      ],
+      "wood_extent_max_m": [
+        0.5325102210044861,
+        0.47484278678894043,
+        5.05244255065918
+      ],
+      "bole_span_at_20cm_mm": [
+        63.9561,
+        64.3879
+      ],
+      "bole_top_m": 5.05244255065918,
+      "noncollapsed_permanent_axes": 5,
+      "source_instances": {
+        "06 • Whip and scaffold foliage": 40,
+        "07 • Copper terminal flush": 5,
+        "Nurse wood | alternating serrate blades": 382,
+        "Short shoots | alternate foliage": 354,
+        "Spring extensions | leader and eight scaffolds": 351
+      }
+    },
+    {
+      "frame": 469,
+      "wood_extent_min_m": [
+        -0.8114678263664246,
+        -0.07739860564470291,
+        -0.0004951112205162644
+      ],
+      "wood_extent_max_m": [
+        0.6188311576843262,
+        0.5199511647224426,
+        5.293422222137451
+      ],
+      "bole_span_at_20cm_mm": [
+        67.3386,
+        67.8031
+      ],
+      "bole_top_m": 5.293422222137451,
+      "noncollapsed_permanent_axes": 5,
+      "source_instances": {
+        "06 • Whip and scaffold foliage": 42,
+        "07 • Copper terminal flush": 5,
+        "Nurse wood | alternating serrate blades": 355,
+        "Short shoots | alternate foliage": 376,
+        "Spring extensions | leader and eight scaffolds": 334
+      }
+    },
+    {
+      "frame": 489,
+      "wood_extent_min_m": [
+        -0.7671343684196472,
+        -0.06560103595256805,
+        -0.00053318653954193
+      ],
+      "wood_extent_max_m": [
+        0.6810624599456787,
+        0.5284438729286194,
+        5.2789435386657715
+      ],
+      "bole_span_at_20cm_mm": [
+        67.3388,
+        67.8017
+      ],
+      "bole_top_m": 5.2789435386657715,
+      "noncollapsed_permanent_axes": 5,
+      "source_instances": {
+        "Nurse wood | first buds": 49,
+        "Short shoots | winter tips": 11
+      }
+    },
+    {
+      "frame": 501,
+      "wood_extent_min_m": [
+        -0.7847964763641357,
+        -0.06648238748311996,
+        -0.0005134008242748678
+      ],
+      "wood_extent_max_m": [
+        0.649743378162384,
+        0.5288273096084595,
+        5.276660442352295
+      ],
+      "bole_span_at_20cm_mm": [
+        67.3389,
+        67.805
+      ],
+      "bole_top_m": 5.276660442352295,
+      "noncollapsed_permanent_axes": 5,
+      "source_instances": {
+        "Nurse wood | first axillary flowers": 49,
+        "Nurse wood | first buds": 36,
+        "Short shoots | axillary flowers": 11,
+        "Short shoots | winter tips": 8
+      }
+    },
+    {
+      "frame": 510,
+      "wood_extent_min_m": [
+        -0.7753134369850159,
+        -0.06528639048337936,
+        -0.000533045909833163
+      ],
+      "wood_extent_max_m": [
+        0.662588894367218,
+        0.53229820728302,
+        5.274240016937256
+      ],
+      "bole_span_at_20cm_mm": [
+        67.3388,
+        67.8043
+      ],
+      "bole_top_m": 5.274240016937256,
+      "noncollapsed_permanent_axes": 5,
+      "source_instances": {
+        "Nurse wood | first axillary flowers": 49,
+        "Short shoots | axillary flowers": 11
+      }
+    },
+    {
+      "frame": 547,
+      "wood_extent_min_m": [
+        -1.3412835597991943,
+        -0.7764243483543396,
+        -0.0005462912959046662
+      ],
+      "wood_extent_max_m": [
+        0.8878969550132751,
+        0.9003442525863647,
+        6.427062511444092
+      ],
+      "bole_span_at_20cm_mm": [
+        95.2405,
+        96.2657
+      ],
+      "bole_top_m": 6.427062511444092,
+      "noncollapsed_permanent_axes": 23,
+      "source_instances": {
+        "06 • Whip and scaffold foliage": 83,
+        "07 • Copper terminal flush": 5,
+        "Nurse wood | alternating serrate blades": 273,
+        "Short shoots | alternate foliage": 208,
+        "Spring extensions | leader and eight scaffolds": 805
+      }
+    },
+    {
+      "frame": 574,
+      "wood_extent_min_m": [
+        -1.312938928604126,
+        -0.8561699986457825,
+        -0.0005457507213577628
+      ],
+      "wood_extent_max_m": [
+        0.944829523563385,
+        1.0580061674118042,
+        6.5374250411987305
+      ],
+      "bole_span_at_20cm_mm": [
+        101.4249,
+        102.5921
+      ],
+      "bole_top_m": 6.5374250411987305,
+      "noncollapsed_permanent_axes": 23,
+      "source_instances": {
+        "06 • Whip and scaffold foliage": 105,
+        "Nurse wood | alternating serrate blades": 281,
+        "Short shoots | alternate foliage": 223,
+        "Spring extensions | leader and eight scaffolds": 832
+      }
+    },
+    {
+      "frame": 594,
+      "wood_extent_min_m": [
+        -1.3169573545455933,
+        -0.8692032694816589,
+        -0.0005490142502821982
+      ],
+      "wood_extent_max_m": [
+        0.9339240789413452,
+        1.0513345003128052,
+        6.552455902099609
+      ],
+      "bole_span_at_20cm_mm": [
+        101.425,
+        102.5869
+      ],
+      "bole_top_m": 6.552455902099609,
+      "noncollapsed_permanent_axes": 23,
+      "source_instances": {
+        "Nurse wood | first buds": 49,
+        "Short shoots | winter tips": 11
+      }
+    },
+    {
+      "frame": 606,
+      "wood_extent_min_m": [
+        -1.3197722434997559,
+        -0.8787242770195007,
+        -0.000550568220205605
+      ],
+      "wood_extent_max_m": [
+        0.9064775705337524,
+        1.0290415287017822,
+        6.546392440795898
+      ],
+      "bole_span_at_20cm_mm": [
+        101.425,
+        102.586
+      ],
+      "bole_top_m": 6.546392440795898,
+      "noncollapsed_permanent_axes": 23,
+      "source_instances": {
+        "Nurse wood | first axillary flowers": 49,
+        "Nurse wood | first buds": 36,
+        "Short shoots | axillary flowers": 11,
+        "Short shoots | winter tips": 8
+      }
+    },
+    {
+      "frame": 652,
+      "wood_extent_min_m": [
+        -1.4981119632720947,
+        -1.043950080871582,
+        -0.0005402622628025711
+      ],
+      "wood_extent_max_m": [
+        1.09372079372406,
+        1.3918671607971191,
+        6.84166145324707
+      ],
+      "bole_span_at_20cm_mm": [
+        130.9052,
+        132.9425
+      ],
+      "bole_top_m": 6.6258864402771,
+      "noncollapsed_permanent_axes": 84,
+      "source_instances": {
+        "01 • Flowering spurs": 13,
+        "04 • Leaf fans": 64,
+        "06 • Whip and scaffold foliage": 325,
+        "Nurse wood | alternating serrate blades": 413,
+        "Short shoots | alternate foliage": 323,
+        "Spring extensions | leader and eight scaffolds": 1063
+      }
+    },
+    {
+      "frame": 679,
+      "wood_extent_min_m": [
+        -1.5968290567398071,
+        -1.1004023551940918,
+        -0.0005318874609656632
+      ],
+      "wood_extent_max_m": [
+        1.0342943668365479,
+        1.363427996635437,
+        6.980545997619629
+      ],
+      "bole_span_at_20cm_mm": [
+        137.1393,
+        139.4346
+      ],
+      "bole_top_m": 6.639808177947998,
+      "noncollapsed_permanent_axes": 84,
+      "source_instances": {
+        "01 • Flowering spurs": 23,
+        "04 • Leaf fans": 64,
+        "06 • Whip and scaffold foliage": 383,
+        "Nurse wood | alternating serrate blades": 400,
+        "Short shoots | alternate foliage": 349,
+        "Spring extensions | leader and eight scaffolds": 1039
+      }
+    },
+    {
+      "frame": 699,
+      "wood_extent_min_m": [
+        -1.713782787322998,
+        -1.1249139308929443,
+        -0.0005219619488343596
+      ],
+      "wood_extent_max_m": [
+        0.9970576763153076,
+        1.3228732347488403,
+        7.018094539642334
+      ],
+      "bole_span_at_20cm_mm": [
+        137.1388,
+        139.4425
+      ],
+      "bole_top_m": 6.64373779296875,
+      "noncollapsed_permanent_axes": 84,
+      "source_instances": {
+        "01 • Flowering spurs": 23,
+        "02 • Imbricate buds": 36,
+        "Nurse wood | first buds": 49,
+        "Short shoots | winter tips": 11
+      }
+    },
+    {
+      "frame": 711,
+      "wood_extent_min_m": [
+        -1.6583256721496582,
+        -1.115034818649292,
+        -0.000529899843968451
+      ],
+      "wood_extent_max_m": [
+        1.0123183727264404,
+        1.3618738651275635,
+        7.006927013397217
+      ],
+      "bole_span_at_20cm_mm": [
+        137.1391,
+        139.4382
+      ],
+      "bole_top_m": 6.637139320373535,
+      "noncollapsed_permanent_axes": 84,
+      "source_instances": {
+        "01 • Flowering spurs": 23,
+        "02 • Imbricate buds": 28,
+        "03 • Axillary clusters": 36,
+        "Nurse wood | first axillary flowers": 49,
+        "Nurse wood | first buds": 36,
+        "Short shoots | axillary flowers": 11,
+        "Short shoots | winter tips": 8
+      }
+    },
+    {
+      "frame": 736,
+      "wood_extent_min_m": [
+        -1.6640136241912842,
+        -1.1733793020248413,
+        -0.000524936942383647
+      ],
+      "wood_extent_max_m": [
+        1.1939703226089478,
+        1.5087382793426514,
+        7.1729865074157715
+      ],
+      "bole_span_at_20cm_mm": [
+        149.7938,
+        152.6388
+      ],
+      "bole_top_m": 6.6303205490112305,
+      "noncollapsed_permanent_axes": 112,
+      "source_instances": {
+        "01 • Flowering spurs": 78,
+        "03 • Axillary clusters": 12,
+        "04 • Leaf fans": 329,
+        "05 • Scattered petals": 110,
+        "06 • Whip and scaffold foliage": 636,
+        "Nurse wood | alternating serrate blades": 446,
+        "Nurse wood | first drifting petals": 27,
+        "Short shoots | alternate foliage": 407,
+        "Short shoots | scatter": 7,
+        "Spring extensions | leader and eight scaffolds": 1095
+      }
+    },
+    {
+      "frame": 757,
+      "wood_extent_min_m": [
+        -1.882159948348999,
+        -1.294771432876587,
+        -0.0004902144428342581
+      ],
+      "wood_extent_max_m": [
+        1.3836798667907715,
+        1.681225299835205,
+        7.223402500152588
+      ],
+      "bole_span_at_20cm_mm": [
+        176.0416,
+        180.033
+      ],
+      "bole_top_m": 6.615386962890625,
+      "noncollapsed_permanent_axes": 132,
+      "source_instances": {
+        "01 • Flowering spurs": 226,
+        "04 • Leaf fans": 1444,
+        "05 • Scattered petals": 1,
+        "06 • Whip and scaffold foliage": 1160,
+        "Nurse wood | alternating serrate blades": 471,
+        "Short shoots | alternate foliage": 460,
+        "Spring extensions | leader and eight scaffolds": 1095
+      }
+    },
+    {
+      "frame": 784,
+      "wood_extent_min_m": [
+        -1.8586394786834717,
+        -1.3116753101348877,
+        -0.000496628344990313
+      ],
+      "wood_extent_max_m": [
+        1.377261996269226,
+        1.743717908859253,
+        7.282576560974121
+      ],
+      "bole_span_at_20cm_mm": [
+        184.2084,
+        188.4934
+      ],
+      "bole_top_m": 6.626941204071045,
+      "noncollapsed_permanent_axes": 164,
+      "source_instances": {
+        "01 • Flowering spurs": 272,
+        "04 • Leaf fans": 2307,
+        "06 • Whip and scaffold foliage": 1214,
+        "Nurse wood | alternating serrate blades": 449,
+        "Short shoots | alternate foliage": 446,
+        "Spring extensions | leader and eight scaffolds": 1044
+      }
+    },
+    {
+      "frame": 804,
+      "wood_extent_min_m": [
+        -1.8572337627410889,
+        -1.3230266571044922,
+        -0.0004956225166097283
+      ],
+      "wood_extent_max_m": [
+        1.3644342422485352,
+        1.7368477582931519,
+        7.318279266357422
+      ],
+      "bole_span_at_20cm_mm": [
+        184.2086,
+        188.4945
+      ],
+      "bole_top_m": 6.639753818511963,
+      "noncollapsed_permanent_axes": 164,
+      "source_instances": {
+        "01 • Flowering spurs": 272,
+        "02 • Imbricate buds": 1395,
+        "Nurse wood | first buds": 49,
+        "Short shoots | winter tips": 11
+      }
+    },
+    {
+      "frame": 816,
+      "wood_extent_min_m": [
+        -1.8602609634399414,
+        -1.315812349319458,
+        -0.0004905323730781674
+      ],
+      "wood_extent_max_m": [
+        1.3829476833343506,
+        1.7383146286010742,
+        7.313351154327393
+      ],
+      "bole_span_at_20cm_mm": [
+        184.2085,
+        188.4986
+      ],
+      "bole_top_m": 6.645031452178955,
+      "noncollapsed_permanent_axes": 164,
+      "source_instances": {
+        "01 • Flowering spurs": 272,
+        "02 • Imbricate buds": 928,
+        "03 • Axillary clusters": 1382,
+        "Nurse wood | first axillary flowers": 49,
+        "Nurse wood | first buds": 36,
+        "Short shoots | axillary flowers": 11,
+        "Short shoots | winter tips": 8
+      }
+    },
+    {
+      "frame": 862,
+      "wood_extent_min_m": [
+        -2.0648958683013916,
+        -1.328819751739502,
+        -0.000500077847391367
+      ],
+      "wood_extent_max_m": [
+        1.5574485063552856,
+        1.9169024229049683,
+        7.500370502471924
+      ],
+      "bole_span_at_20cm_mm": [
+        219.9157,
+        224.9708
+      ],
+      "bole_top_m": 6.620471000671387,
+      "noncollapsed_permanent_axes": 388,
+      "source_instances": {
+        "01 • Flowering spurs": 489,
+        "04 • Leaf fans": 4701,
+        "05 • Scattered petals": 1,
+        "06 • Whip and scaffold foliage": 10,
+        "Nurse wood | alternating serrate blades": 483,
+        "Pioneer | Fan 01 | B03": 10,
+        "Pioneer | Fan 03 | B05": 6,
+        "Pioneer | Fan 06 | B04": 10,
+        "Pioneer | Fan 07 | B02": 28,
+        "Short shoots | alternate foliage": 511,
+        "Spring extensions | leader and eight scaffolds": 1095
+      }
+    },
+    {
+      "frame": 889,
+      "wood_extent_min_m": [
+        -1.9835455417633057,
+        -1.287842869758606,
+        -0.0004894649027846754
+      ],
+      "wood_extent_max_m": [
+        1.6750634908676147,
+        1.9670305252075195,
+        7.526774883270264
+      ],
+      "bole_span_at_20cm_mm": [
+        226.0684,
+        231.2474
+      ],
+      "bole_top_m": 6.623520851135254,
+      "noncollapsed_permanent_axes": 389,
+      "source_instances": {
+        "01 • Flowering spurs": 561,
+        "04 • Leaf fans": 5365,
+        "06 • Whip and scaffold foliage": 7,
+        "Nurse wood | alternating serrate blades": 456,
+        "Pioneer | Fan 01 | B03": 18,
+        "Pioneer | Fan 03 | B05": 13,
+        "Pioneer | Fan 06 | B04": 18,
+        "Pioneer | Fan 07 | B02": 32,
+        "Short shoots | alternate foliage": 489,
+        "Spring extensions | leader and eight scaffolds": 1044
+      }
+    },
+    {
+      "frame": 909,
+      "wood_extent_min_m": [
+        -1.93463933467865,
+        -1.2810956239700317,
+        -0.0004404678475111723
+      ],
+      "wood_extent_max_m": [
+        1.703249454498291,
+        1.9830063581466675,
+        7.5277533531188965
+      ],
+      "bole_span_at_20cm_mm": [
+        225.7043,
+        230.927
+      ],
+      "bole_top_m": 6.649122714996338,
+      "noncollapsed_permanent_axes": 389,
+      "source_instances": {
+        "01 • Flowering spurs": 561,
+        "02 • Imbricate buds": 3000,
+        "03 • Axillary clusters": 4,
+        "Nurse wood | first buds": 25,
+        "Short shoots | winter tips": 3
+      }
+    },
+    {
+      "frame": 921,
+      "wood_extent_min_m": [
+        -1.9263231754302979,
+        -1.3289555311203003,
+        -0.000417850271333009
+      ],
+      "wood_extent_max_m": [
+        1.6581296920776367,
+        1.9746050834655762,
+        7.5385894775390625
+      ],
+      "bole_span_at_20cm_mm": [
+        225.5238,
+        230.7667
+      ],
+      "bole_top_m": 6.6314873695373535,
+      "noncollapsed_permanent_axes": 389,
+      "source_instances": {
+        "01 • Flowering spurs": 561,
+        "02 • Imbricate buds": 2073,
+        "03 • Axillary clusters": 2990
+      }
+    },
+    {
+      "frame": 967,
+      "wood_extent_min_m": [
+        -1.9348427057266235,
+        -1.3555361032485962,
+        -0.00036341819213703275
+      ],
+      "wood_extent_max_m": [
+        1.6719341278076172,
+        2.112680196762085,
+        7.516062259674072
+      ],
+      "bole_span_at_20cm_mm": [
+        248.0588,
+        253.8401
+      ],
+      "bole_top_m": 6.622350215911865,
+      "noncollapsed_permanent_axes": 553,
+      "source_instances": {
+        "01 • Flowering spurs": 894,
+        "03 • Axillary clusters": 300,
+        "04 • Leaf fans": 8453,
+        "05 • Scattered petals": 1,
+        "Pioneer | Fan 01 | B03": 153,
+        "Pioneer | Fan 02 | B03": 36,
+        "Pioneer | Fan 03 | B05": 99,
+        "Pioneer | Fan 04 | B05": 5,
+        "Pioneer | Fan 06 | B04": 106,
+        "Pioneer | Fan 07 | B02": 204,
+        "Pioneer | Fan 08 | B06": 16,
+        "Pioneer | Fan 09 | B07": 18,
+        "Pioneer | Fan 10 | B08": 4,
+        "Pioneer | Fan 11 | B04": 21,
+        "Pioneer | Fan 12 | B06": 32
+      }
+    },
+    {
+      "frame": 994,
+      "wood_extent_min_m": [
+        -1.9413868188858032,
+        -1.3667441606521606,
+        -0.00036108738277107477
+      ],
+      "wood_extent_max_m": [
+        1.6587615013122559,
+        2.0539467334747314,
+        7.524163722991943
+      ],
+      "bole_span_at_20cm_mm": [
+        252.96,
+        258.877
+      ],
+      "bole_top_m": 6.636241912841797,
+      "noncollapsed_permanent_axes": 639,
+      "source_instances": {
+        "01 • Flowering spurs": 1269,
+        "04 • Leaf fans": 8428,
+        "Fan | alternate blades": 38,
+        "Pioneer | Fan 01 | B03": 205,
+        "Pioneer | Fan 02 | B03": 52,
+        "Pioneer | Fan 03 | B05": 153,
+        "Pioneer | Fan 04 | B05": 18,
+        "Pioneer | Fan 05 | B01": 8,
+        "Pioneer | Fan 06 | B04": 148,
+        "Pioneer | Fan 07 | B02": 240,
+        "Pioneer | Fan 08 | B06": 25,
+        "Pioneer | Fan 09 | B07": 26,
+        "Pioneer | Fan 10 | B08": 11,
+        "Pioneer | Fan 11 | B04": 30,
+        "Pioneer | Fan 12 | B06": 48
+      }
+    },
+    {
+      "frame": 1014,
+      "wood_extent_min_m": [
+        -1.9658952951431274,
+        -1.391143560409546,
+        -0.0003491897659841925
+      ],
+      "wood_extent_max_m": [
+        1.5805020332336426,
+        2.0210037231445312,
+        7.562502861022949
+      ],
+      "bole_span_at_20cm_mm": [
+        252.9588,
+        258.8922
+      ],
+      "bole_top_m": 6.6496500968933105,
+      "noncollapsed_permanent_axes": 639,
+      "source_instances": {
+        "01 • Flowering spurs": 1269,
+        "02 • Imbricate buds": 4758,
+        "03 • Axillary clusters": 17,
+        "Fan | dormant buds": 27
+      }
+    },
+    {
+      "frame": 1026,
+      "wood_extent_min_m": [
+        -1.9516041278839111,
+        -1.3658794164657593,
+        -0.00035077420761808753
+      ],
+      "wood_extent_max_m": [
+        1.628839135169983,
+        2.028007745742798,
+        7.544859886169434
+      ],
+      "bole_span_at_20cm_mm": [
+        252.9593,
+        258.8898
+      ],
+      "bole_top_m": 6.6492838859558105,
+      "noncollapsed_permanent_axes": 639,
+      "source_instances": {
+        "01 • Flowering spurs": 1269,
+        "02 • Imbricate buds": 3209,
+        "03 • Axillary clusters": 4752,
+        "Fan | clustered flowers": 27,
+        "Fan | dormant buds": 11
+      }
+    },
+    {
+      "frame": 1072,
+      "wood_extent_min_m": [
+        -1.976025938987732,
+        -1.5927777290344238,
+        -0.00034623630926944315
+      ],
+      "wood_extent_max_m": [
+        1.6560006141662598,
+        2.114994525909424,
+        7.526640892028809
+      ],
+      "bole_span_at_20cm_mm": [
+        278.3402,
+        285.0112
+      ],
+      "bole_top_m": 6.630476474761963,
+      "noncollapsed_permanent_axes": 803,
+      "source_instances": {
+        "01 • Flowering spurs": 1955,
+        "03 • Axillary clusters": 606,
+        "04 • Leaf fans": 15535,
+        "05 • Scattered petals": 1,
+        "Fan | alternate blades": 1376,
+        "Fan | clustered flowers": 35,
+        "Pioneer | Fan 01 | B03": 512,
+        "Pioneer | Fan 02 | B03": 276,
+        "Pioneer | Fan 03 | B05": 475,
+        "Pioneer | Fan 04 | B05": 186,
+        "Pioneer | Fan 05 | B01": 73,
+        "Pioneer | Fan 06 | B04": 415,
+        "Pioneer | Fan 07 | B02": 313,
+        "Pioneer | Fan 08 | B06": 187,
+        "Pioneer | Fan 09 | B07": 182,
+        "Pioneer | Fan 10 | B08": 86,
+        "Pioneer | Fan 11 | B04": 164,
+        "Pioneer | Fan 12 | B06": 217
+      }
+    },
+    {
+      "frame": 1099,
+      "wood_extent_min_m": [
+        -2.179936647415161,
+        -1.7948588132858276,
+        -0.000353908515535295
+      ],
+      "wood_extent_max_m": [
+        1.8143633604049683,
+        2.0666444301605225,
+        7.538349628448486
+      ],
+      "bole_span_at_20cm_mm": [
+        283.9903,
+        290.7953
+      ],
+      "bole_top_m": 6.637697696685791,
+      "noncollapsed_permanent_axes": 803,
+      "source_instances": {
+        "01 • Flowering spurs": 2051,
+        "04 • Leaf fans": 15894,
+        "Fan | alternate blades": 1943,
+        "Pioneer | Fan 01 | B03": 475,
+        "Pioneer | Fan 02 | B03": 343,
+        "Pioneer | Fan 03 | B05": 465,
+        "Pioneer | Fan 04 | B05": 235,
+        "Pioneer | Fan 05 | B01": 109,
+        "Pioneer | Fan 06 | B04": 411,
+        "Pioneer | Fan 07 | B02": 262,
+        "Pioneer | Fan 08 | B06": 248,
+        "Pioneer | Fan 09 | B07": 250,
+        "Pioneer | Fan 10 | B08": 116,
+        "Pioneer | Fan 11 | B04": 194,
+        "Pioneer | Fan 12 | B06": 243
+      }
+    },
+    {
+      "frame": 1119,
+      "wood_extent_min_m": [
+        -2.1321659088134766,
+        -1.76616632938385,
+        -0.00035790077527053654
+      ],
+      "wood_extent_max_m": [
+        1.8380632400512695,
+        2.066267728805542,
+        7.540882587432861
+      ],
+      "bole_span_at_20cm_mm": [
+        283.9914,
+        290.7887
+      ],
+      "bole_top_m": 6.644521236419678,
+      "noncollapsed_permanent_axes": 803,
+      "source_instances": {
+        "01 • Flowering spurs": 2051,
+        "02 • Imbricate buds": 9222,
+        "03 • Axillary clusters": 27,
+        "Fan | dormant buds": 1089
+      }
+    },
+    {
+      "frame": 1131,
+      "wood_extent_min_m": [
+        -2.1366264820098877,
+        -1.771573781967163,
+        -0.0003497934085316956
+      ],
+      "wood_extent_max_m": [
+        1.850208044052124,
+        2.093940258026123,
+        7.540806770324707
+      ],
+      "bole_span_at_20cm_mm": [
+        283.9912,
+        290.7999
+      ],
+      "bole_top_m": 6.635926723480225,
+      "noncollapsed_permanent_axes": 803,
+      "source_instances": {
+        "01 • Flowering spurs": 2051,
+        "02 • Imbricate buds": 6235,
+        "03 • Axillary clusters": 9200,
+        "Fan | clustered flowers": 1090,
+        "Fan | dormant buds": 606
+      }
+    },
+    {
+      "frame": 1177,
+      "wood_extent_min_m": [
+        -2.272045135498047,
+        -1.889338731765747,
+        -0.0003701640525832772
+      ],
+      "wood_extent_max_m": [
+        1.9012216329574585,
+        2.1039414405822754,
+        7.513455867767334
+      ],
+      "bole_span_at_20cm_mm": [
+        307.0487,
+        314.5901
+      ],
+      "bole_top_m": 6.624691963195801,
+      "noncollapsed_permanent_axes": 1207,
+      "source_instances": {
+        "01 • Flowering spurs": 3034,
+        "03 • Axillary clusters": 852,
+        "04 • Leaf fans": 22356,
+        "05 • Scattered petals": 4,
+        "Fan | alternate blades": 6645,
+        "Fan | clustered flowers": 195,
+        "Pioneer | Fan 01 | B03": 205,
+        "Pioneer | Fan 02 | B03": 281,
+        "Pioneer | Fan 03 | B05": 304,
+        "Pioneer | Fan 04 | B05": 387,
+        "Pioneer | Fan 05 | B01": 340,
+        "Pioneer | Fan 06 | B04": 189,
+        "Pioneer | Fan 07 | B02": 29,
+        "Pioneer | Fan 08 | B06": 442,
+        "Pioneer | Fan 09 | B07": 429,
+        "Pioneer | Fan 10 | B08": 351,
+        "Pioneer | Fan 11 | B04": 300,
+        "Pioneer | Fan 12 | B06": 289
+      }
+    },
+    {
+      "frame": 1204,
+      "wood_extent_min_m": [
+        -2.213883876800537,
+        -1.8362268209457397,
+        -0.0003623083757702261
+      ],
+      "wood_extent_max_m": [
+        1.9535740613937378,
+        2.0883491039276123,
+        7.542002201080322
+      ],
+      "bole_span_at_20cm_mm": [
+        312.3638,
+        320.0446
+      ],
+      "bole_top_m": 6.643545150756836,
+      "noncollapsed_permanent_axes": 1214,
+      "source_instances": {
+        "01 • Flowering spurs": 3477,
+        "04 • Leaf fans": 23991,
+        "Fan | alternate blades": 7037,
+        "Pioneer | Fan 01 | B03": 127,
+        "Pioneer | Fan 02 | B03": 209,
+        "Pioneer | Fan 03 | B05": 212,
+        "Pioneer | Fan 04 | B05": 348,
+        "Pioneer | Fan 05 | B01": 352,
+        "Pioneer | Fan 06 | B04": 119,
+        "Pioneer | Fan 07 | B02": 13,
+        "Pioneer | Fan 08 | B06": 402,
+        "Pioneer | Fan 09 | B07": 384,
+        "Pioneer | Fan 10 | B08": 342,
+        "Pioneer | Fan 11 | B04": 263,
+        "Pioneer | Fan 12 | B06": 228
+      }
+    },
+    {
+      "frame": 1224,
+      "wood_extent_min_m": [
+        -2.1971843242645264,
+        -1.8192477226257324,
+        -0.0003692719619721174
+      ],
+      "wood_extent_max_m": [
+        1.940674901008606,
+        2.045940637588501,
+        7.548109531402588
+      ],
+      "bole_span_at_20cm_mm": [
+        312.3643,
+        320.0342
+      ],
+      "bole_top_m": 6.647653102874756,
+      "noncollapsed_permanent_axes": 1214,
+      "source_instances": {
+        "01 • Flowering spurs": 3477,
+        "02 • Imbricate buds": 13913,
+        "03 • Axillary clusters": 44,
+        "Fan | clustered flowers": 10,
+        "Fan | dormant buds": 3786
+      }
+    },
+    {
+      "frame": 1236,
+      "wood_extent_min_m": [
+        -2.2100136280059814,
+        -1.8211733102798462,
+        -0.0003765753353945911
+      ],
+      "wood_extent_max_m": [
+        1.9516208171844482,
+        2.064068555831909,
+        7.522675037384033
+      ],
+      "bole_span_at_20cm_mm": [
+        312.3642,
+        320.0241
+      ],
+      "bole_top_m": 6.642246246337891,
+      "noncollapsed_permanent_axes": 1214,
+      "source_instances": {
+        "01 • Flowering spurs": 3477,
+        "02 • Imbricate buds": 9526,
+        "03 • Axillary clusters": 13874,
+        "Fan | clustered flowers": 3779,
+        "Fan | dormant buds": 2275
+      }
+    },
+    {
+      "frame": 1282,
+      "wood_extent_min_m": [
+        -2.221426010131836,
+        -1.8316314220428467,
+        -0.0003923532203771174
+      ],
+      "wood_extent_max_m": [
+        2.027773141860962,
+        2.138066291809082,
+        7.511622428894043
+      ],
+      "bole_span_at_20cm_mm": [
+        366.1036,
+        374.4841
+      ],
+      "bole_top_m": 6.6360979080200195,
+      "noncollapsed_permanent_axes": 1503,
+      "source_instances": {
+        "01 • Flowering spurs": 4176,
+        "03 • Axillary clusters": 1251,
+        "04 • Leaf fans": 32713,
+        "05 • Scattered petals": 4,
+        "Fan | alternate blades": 8972,
+        "Fan | clustered flowers": 270
+      }
+    },
+    {
+      "frame": 1309,
+      "wood_extent_min_m": [
+        -2.2122247219085693,
+        -1.861722469329834,
+        -0.0004058712220285088
+      ],
+      "wood_extent_max_m": [
+        1.9378962516784668,
+        2.0990102291107178,
+        7.522149562835693
+      ],
+      "bole_span_at_20cm_mm": [
+        366.1034,
+        374.4625
+      ],
+      "bole_top_m": 6.635449409484863,
+      "noncollapsed_permanent_axes": 1503,
+      "source_instances": {
+        "01 • Flowering spurs": 4421,
+        "04 • Leaf fans": 33640,
+        "Fan | alternate blades": 8447,
+        "Renewal | resting tips 1": 282
+      }
+    },
+    {
+      "frame": 1327,
+      "wood_extent_min_m": [
+        -2.2662243843078613,
+        -1.8364591598510742,
+        -0.00039065684541128576
+      ],
+      "wood_extent_max_m": [
+        1.8781037330627441,
+        1.9845668077468872,
+        7.562394618988037
+      ],
+      "bole_span_at_20cm_mm": [
+        366.1011,
+        374.4907
+      ],
+      "bole_top_m": 6.652806758880615,
+      "noncollapsed_permanent_axes": 1503,
+      "source_instances": {
+        "01 • Flowering spurs": 4471,
+        "02 • Imbricate buds": 19760,
+        "Fan | dormant buds": 4486,
+        "Renewal | resting tips 1": 282
+      }
+    },
+    {
+      "frame": 1329,
+      "wood_extent_min_m": [
+        -2.26957368850708,
+        -1.8439606428146362,
+        -0.00038964420673437417
+      ],
+      "wood_extent_max_m": [
+        1.8706694841384888,
+        1.9861958026885986,
+        7.565127372741699
+      ],
+      "bole_span_at_20cm_mm": [
+        366.101,
+        374.4924
+      ],
+      "bole_top_m": 6.651808261871338,
+      "noncollapsed_permanent_axes": 1503,
+      "source_instances": {
+        "01 • Flowering spurs": 4471,
+        "02 • Imbricate buds": 19814,
+        "Fan | dormant buds": 4486,
+        "Renewal | resting tips 1": 282
+      }
+    },
+    {
+      "frame": 1362,
+      "wood_extent_min_m": [
+        -2.2075870037078857,
+        -1.8110685348510742,
+        -0.0004031045828014612
+      ],
+      "wood_extent_max_m": [
+        1.9574190378189087,
+        2.0498850345611572,
+        7.527856826782227
+      ],
+      "bole_span_at_20cm_mm": [
+        366.1033,
+        374.4671
+      ],
+      "bole_top_m": 6.641322135925293,
+      "noncollapsed_permanent_axes": 1503,
+      "source_instances": {
+        "01 • Flowering spurs": 4471,
+        "02 • Imbricate buds": 10273,
+        "03 • Axillary clusters": 19824,
+        "Fan | clustered flowers": 4486,
+        "Fan | dormant buds": 1903,
+        "Renewal | resting tips 1": 282
+      }
+    },
+    {
+      "frame": 1382,
+      "wood_extent_min_m": [
+        -2.197112798690796,
+        -1.8693431615829468,
+        -0.0003961699840147048
+      ],
+      "wood_extent_max_m": [
+        1.942116379737854,
+        2.1144025325775146,
+        7.551229476928711
+      ],
+      "bole_span_at_20cm_mm": [
+        366.104,
+        374.4774
+      ],
+      "bole_top_m": 6.636695861816406,
+      "noncollapsed_permanent_axes": 1503,
+      "source_instances": {
+        "01 • Flowering spurs": 4471,
+        "03 • Axillary clusters": 19824,
+        "04 • Leaf fans": 352,
+        "05 • Scattered petals": 383,
+        "Fan | alternate blades": 226,
+        "Fan | clustered flowers": 4483,
+        "Fan | falling petals": 81,
+        "Renewal | resting tips 1": 282,
+        "Renewal | wood retained over winter": 3
+      }
+    },
+    {
+      "frame": 1391,
+      "wood_extent_min_m": [
+        -2.185016632080078,
+        -1.8010375499725342,
+        -0.00038918224163353443
+      ],
+      "wood_extent_max_m": [
+        1.9642659425735474,
+        2.076975107192993,
+        7.544178485870361
+      ],
+      "bole_span_at_20cm_mm": [
+        366.214,
+        374.5998
+      ],
+      "bole_top_m": 6.629280090332031,
+      "noncollapsed_permanent_axes": 1503,
+      "source_instances": {
+        "01 • Flowering spurs": 4471,
+        "03 • Axillary clusters": 19955,
+        "04 • Leaf fans": 12545,
+        "05 • Scattered petals": 4674,
+        "Fan | alternate blades": 4145,
+        "Fan | clustered flowers": 4513,
+        "Fan | falling petals": 1258,
+        "Renewal | petioles and blades": 21,
+        "Renewal | resting tips 1": 282,
+        "Renewal | wood retained over winter": 115
+      }
+    },
+    {
+      "frame": 1403,
+      "wood_extent_min_m": [
+        -2.2430994510650635,
+        -1.8614896535873413,
+        -0.00038890691939741373
+      ],
+      "wood_extent_max_m": [
+        1.9336042404174805,
+        2.0526657104492188,
+        7.57411003112793
+      ],
+      "bole_span_at_20cm_mm": [
+        368.1491,
+        376.5338
+      ],
+      "bole_top_m": 6.668721675872803,
+      "noncollapsed_permanent_axes": 1503,
+      "source_instances": {
+        "01 • Flowering spurs": 4471,
+        "03 • Axillary clusters": 17892,
+        "04 • Leaf fans": 35186,
+        "05 • Scattered petals": 11067,
+        "Fan | alternate blades": 8840,
+        "Fan | clustered flowers": 3982,
+        "Fan | falling petals": 2517,
+        "Renewal | petioles and blades": 558,
+        "Renewal | resting tips 1": 239,
+        "Renewal | wood retained over winter": 281
+      }
+    },
+    {
+      "frame": 1428,
+      "wood_extent_min_m": [
+        -2.2521286010742188,
+        -1.8647359609603882,
+        -0.00040246793651022017
+      ],
+      "wood_extent_max_m": [
+        1.961096167564392,
+        2.092721939086914,
+        7.513853549957275
+      ],
+      "bole_span_at_20cm_mm": [
+        373.3809,
+        381.7332
+      ],
+      "bole_top_m": 6.623926162719727,
+      "noncollapsed_permanent_axes": 1503,
+      "source_instances": {
+        "01 • Flowering spurs": 4471,
+        "03 • Axillary clusters": 1367,
+        "04 • Leaf fans": 35521,
+        "05 • Scattered petals": 11316,
+        "Fan | alternate blades": 8972,
+        "Fan | clustered flowers": 272,
+        "Fan | falling petals": 2541,
+        "Renewal | petioles and blades": 1768,
+        "Renewal | wood retained over winter": 282
+      }
+    },
+    {
+      "frame": 1456,
+      "wood_extent_min_m": [
+        -2.2442286014556885,
+        -1.8530398607254028,
+        -0.0003926028439309448
+      ],
+      "wood_extent_max_m": [
+        1.9907772541046143,
+        2.11270809173584,
+        7.52252721786499
+      ],
+      "bole_span_at_20cm_mm": [
+        377.3485,
+        385.7094
+      ],
+      "bole_top_m": 6.634323596954346,
+      "noncollapsed_permanent_axes": 1503,
+      "source_instances": {
+        "01 • Flowering spurs": 4471,
+        "03 • Axillary clusters": 1367,
+        "04 • Leaf fans": 35521,
+        "05 • Scattered petals": 2100,
+        "Fan | alternate blades": 8972,
+        "Fan | clustered flowers": 272,
+        "Fan | falling petals": 232,
+        "Renewal | petioles and blades": 1957,
+        "Renewal | wood retained over winter": 150
+      }
+    },
+    {
+      "frame": 1498,
+      "wood_extent_min_m": [
+        -2.2758255004882812,
+        -1.8449139595031738,
+        -0.0004046353278681636
+      ],
+      "wood_extent_max_m": [
+        1.956214189529419,
+        2.060426712036133,
+        7.500659942626953
+      ],
+      "bole_span_at_20cm_mm": [
+        379.3439,
+        387.6839
+      ],
+      "bole_top_m": 6.62230110168457,
+      "noncollapsed_permanent_axes": 1503,
+      "source_instances": {
+        "01 • Flowering spurs": 4471,
+        "04 • Leaf fans": 35521,
+        "Fan | alternate blades": 8972,
+        "Renewal | petioles and blades": 1957,
+        "Renewal | resting tips 2": 754
+      }
+    },
+    {
+      "frame": 1522,
+      "wood_extent_min_m": [
+        -2.2169580459594727,
+        -1.8127411603927612,
+        -0.00039139293949119747
+      ],
+      "wood_extent_max_m": [
+        1.9706381559371948,
+        2.086798667907715,
+        7.520580768585205
+      ],
+      "bole_span_at_20cm_mm": [
+        379.4253,
+        387.7853
+      ],
+      "bole_top_m": 6.628230094909668,
+      "noncollapsed_permanent_axes": 1503,
+      "source_instances": {
+        "01 • Flowering spurs": 4471,
+        "04 • Leaf fans": 35337,
+        "Fan | alternate blades": 8891,
+        "Renewal | petioles and blades": 1956,
+        "Renewal | resting tips 2": 754
+      }
+    },
+    {
+      "frame": 1528,
+      "wood_extent_min_m": [
+        -2.197214126586914,
+        -1.795096516609192,
+        -0.0003914085391443223
+      ],
+      "wood_extent_max_m": [
+        1.9643797874450684,
+        2.0711445808410645,
+        7.538262844085693
+      ],
+      "bole_span_at_20cm_mm": [
+        379.4257,
+        387.7848
+      ],
+      "bole_top_m": 6.626328468322754,
+      "noncollapsed_permanent_axes": 1503,
+      "source_instances": {
+        "01 • Flowering spurs": 4471,
+        "04 • Leaf fans": 33982,
+        "Fan | alternate blades": 8415,
+        "Renewal | petioles and blades": 1877,
+        "Renewal | resting tips 2": 754
+      }
+    },
+    {
+      "frame": 1545,
+      "wood_extent_min_m": [
+        -2.17331600189209,
+        -1.794918179512024,
+        -0.00039875475340522826
+      ],
+      "wood_extent_max_m": [
+        1.9921365976333618,
+        2.088824510574341,
+        7.527699947357178
+      ],
+      "bole_span_at_20cm_mm": [
+        379.4266,
+        387.7709
+      ],
+      "bole_top_m": 6.650516986846924,
+      "noncollapsed_permanent_axes": 1503,
+      "source_instances": {
+        "01 • Flowering spurs": 4471,
+        "02 • Imbricate buds": 9076,
+        "04 • Leaf fans": 21869,
+        "Fan | alternate blades": 5301,
+        "Fan | dormant buds": 2427,
+        "Renewal | basal flower buds": 51,
+        "Renewal | petioles and blades": 1190,
+        "Renewal | resting tips 2": 754
+      }
+    },
+    {
+      "frame": 1567,
+      "wood_extent_min_m": [
+        -2.2092087268829346,
+        -1.841681718826294,
+        -0.00040178396739065647
+      ],
+      "wood_extent_max_m": [
+        1.9106873273849487,
+        2.0346908569335938,
+        7.551861763000488
+      ],
+      "bole_span_at_20cm_mm": [
+        379.4259,
+        387.767
+      ],
+      "bole_top_m": 6.643487453460693,
+      "noncollapsed_permanent_axes": 1503,
+      "source_instances": {
+        "01 • Flowering spurs": 4471,
+        "02 • Imbricate buds": 19824,
+        "Fan | dormant buds": 4486,
+        "Renewal | basal flower buds": 187,
+        "Renewal | resting tips 2": 754
+      }
+    },
+    {
+      "frame": 1607,
+      "wood_extent_min_m": [
+        -2.222198724746704,
+        -1.8505473136901855,
+        -0.0003991351695731282
+      ],
+      "wood_extent_max_m": [
+        1.9315001964569092,
+        2.0717575550079346,
+        7.533271789550781
+      ],
+      "bole_span_at_20cm_mm": [
+        379.4256,
+        387.772
+      ],
+      "bole_top_m": 6.6351704597473145,
+      "noncollapsed_permanent_axes": 1503,
+      "source_instances": {
+        "01 • Flowering spurs": 4471,
+        "02 • Imbricate buds": 5500,
+        "03 • Axillary clusters": 19824,
+        "Fan | clustered flowers": 4486,
+        "Fan | dormant buds": 730,
+        "Renewal | basal flower buds": 69,
+        "Renewal | flowers on last year’s wood": 187,
+        "Renewal | resting tips 2": 754
+      }
+    },
+    {
+      "frame": 1623,
+      "wood_extent_min_m": [
+        -2.206502676010132,
+        -1.828502893447876,
+        -0.0004037449252791703
+      ],
+      "wood_extent_max_m": [
+        1.963969349861145,
+        2.079768180847168,
+        7.525269508361816
+      ],
+      "bole_span_at_20cm_mm": [
+        379.4262,
+        387.7633
+      ],
+      "bole_top_m": 6.641114711761475,
+      "noncollapsed_permanent_axes": 1503,
+      "source_instances": {
+        "01 • Flowering spurs": 4471,
+        "03 • Axillary clusters": 19824,
+        "04 • Leaf fans": 352,
+        "05 • Scattered petals": 383,
+        "Fan | alternate blades": 226,
+        "Fan | clustered flowers": 4483,
+        "Fan | falling petals": 81,
+        "Renewal | flowers on last year’s wood": 187,
+        "Renewal | resting tips 2": 754,
+        "Renewal | wood retained over winter": 1
+      }
+    },
+    {
+      "frame": 1634,
+      "wood_extent_min_m": [
+        -2.2052621841430664,
+        -1.7910856008529663,
+        -0.0003982876951340586
+      ],
+      "wood_extent_max_m": [
+        1.9736249446868896,
+        2.0511903762817383,
+        7.523277759552002
+      ],
+      "bole_span_at_20cm_mm": [
+        379.7091,
+        388.0565
+      ],
+      "bole_top_m": 6.642818450927734,
+      "noncollapsed_permanent_axes": 1503,
+      "source_instances": {
+        "01 • Flowering spurs": 4471,
+        "03 • Axillary clusters": 20064,
+        "04 • Leaf fans": 18069,
+        "05 • Scattered petals": 6093,
+        "Fan | alternate blades": 5472,
+        "Fan | clustered flowers": 4539,
+        "Fan | falling petals": 1663,
+        "Renewal | flowers on last year’s wood": 187,
+        "Renewal | petioles and blades": 486,
+        "Renewal | resting tips 2": 754,
+        "Renewal | their petal fall": 40,
+        "Renewal | wood retained over winter": 161
+      }
+    },
+    {
+      "frame": 1646,
+      "wood_extent_min_m": [
+        -2.2599892616271973,
+        -1.903478741645813,
+        -0.0003897754359059036
+      ],
+      "wood_extent_max_m": [
+        1.8838475942611694,
+        2.0801970958709717,
+        7.5743303298950195
+      ],
+      "bole_span_at_20cm_mm": [
+        381.4701,
+        389.8325
+      ],
+      "bole_top_m": 6.644854545593262,
+      "noncollapsed_permanent_axes": 1503,
+      "source_instances": {
+        "01 • Flowering spurs": 4471,
+        "03 • Axillary clusters": 16091,
+        "04 • Leaf fans": 35488,
+        "05 • Scattered petals": 11242,
+        "Fan | alternate blades": 8936,
+        "Fan | clustered flowers": 3467,
+        "Fan | falling petals": 2533,
+        "Renewal | flowers on last year’s wood": 192,
+        "Renewal | petioles and blades": 2928,
+        "Renewal | resting tips 2": 539,
+        "Renewal | their petal fall": 94,
+        "Renewal | wood retained over winter": 282
+      }
+    },
+    {
+      "frame": 1702,
+      "wood_extent_min_m": [
+        -2.2729055881500244,
+        -1.872273325920105,
+        -0.00039485361776314676
+      ],
+      "wood_extent_max_m": [
+        2.065574884414673,
+        2.1767616271972656,
+        7.606947422027588
+      ],
+      "bole_span_at_20cm_mm": [
+        391.8238,
+        400.1658
+      ],
+      "bole_top_m": 6.700949668884277,
+      "noncollapsed_permanent_axes": 1503,
+      "source_instances": {
+        "01 • Flowering spurs": 4471,
+        "03 • Axillary clusters": 1367,
+        "04 • Leaf fans": 35521,
+        "05 • Scattered petals": 280,
+        "Fan | alternate blades": 8972,
+        "Fan | clustered flowers": 272,
+        "Fan | falling petals": 29,
+        "Renewal | flowers on last year’s wood": 12,
+        "Renewal | petioles and blades": 4390,
+        "Renewal | wood retained over winter": 67
+      }
+    }
+  ],
+  "scope": "Native viewport readback: trunk mesh cut by world plane z = 0.20 m, measuring spans along X and Y, not breast-height or a circle fit. Wood bounds use evaluated world vertices of the 1,503 permanent axes, excluding collapsed meshes under a millimetre, temporary branches, fan fields and leaves. These are not total canopy dimensions. Counts are nondegenerate Geometry Nodes instances grouped by parent, not a census of individual flowers or petals; realized geometry and tiny instances are not counted."
+}

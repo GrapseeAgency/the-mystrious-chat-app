@@ -1,0 +1,7046 @@
+{
+  "codec_name": "h264",
+  "width": 448,
+  "height": 336,
+  "sample_aspect_ratio": "1:1",
+  "pix_fmt": "yuv420p",
+  "r_frame_rate": "10/1",
+  "duration": "9.000000",
+  "nb_frames": "90",
+  "native_frames": [
+    168,
+    173,
+    178,
+    182,
+    185,
+    187.0,
+    188.33333,
+    189.66667,
+    191.0,
+    192.33333,
+    193.66667,
+    195.0,
+    196.33333,
+    197.66667,
+    199.0,
+    199.4,
+    199.664,
+    199.928,
+    200.192,
+    200.456,
+    200.72,
+    200.984,
+    201.248,
+    201.512,
+    201.776,
+    202.04,
+    202.304,
+    202.568,
+    202.832,
+    203.096,
+    203.36,
+    203.624,
+    203.888,
+    204.152,
+    204.416,
+    204.68,
+    204.944,
+    205.208,
+    205.472,
+    205.736,
+    206.0,
+    206.38,
+    206.76769,
+    207.15538,
+    207.54308,
+    207.93077,
+    208.31846,
+    208.70615,
+    209.09385,
+    209.48154,
+    209.86923,
+    210.25692,
+    210.64462,
+    211.03231,
+    211.42,
+    211.93,
+    212.5835,
+    213.237,
+    213.8905,
+    214.544,
+    215.1975,
+    215.851,
+    216.5045,
+    217.158,
+    217.8115,
+    218.465,
+    219.1185,
+    219.772,
+    220.4255,
+    221.079,
+    221.7325,
+    222.386,
+    223.0395,
+    223.693,
+    224.3465,
+    225.0,
+    227,
+    229,
+    232,
+    234,
+    240,
+    244,
+    251,
+    258,
+    265,
+    278,
+    284,
+    291,
+    299,
+    307
+  ],
+  "engine": "Blender 4.3.2 Cycles",
+  "decoded_yuv420p_md5": [
+    "7211ed8b4cf6e7f87dce72ea1b48c517",
+    "9fda08929d974d78e1395ea0aa1f8654",
+    "1da9ebc2088b008a53f174bbc48d21c1",
+    "9c4b44e60d8bf760c9e287ac06f12494",
+    "cd7b753ffeab966e02375c5a08c5951a",
+    "76de0ac5026ec02c1b48ec5ba265301c",
+    "faa3cb6ffa25475a1897ac8d23dced85",
+    "5c4bc17c3ade47e5cb3b23846ce549e6",
+    "9b482244054f49ba5b43da64973c739c",
+    "68d2f1fcf9819fbde392fbef1c5f99dc",
+    "1f00d4636f61bf882a83ec76330a690c",
+    "12f5c63003715607a43b70456bc3bcc0",
+    "673a5fbaf65f829a86e57131c752c304",
+    "88488080e34b2447d6fd85d830f6f64b",
+    "45bdb0d19ae422739f4c77594af09d44",
+    "5e3cb742bd983afb7ddd81d069434e60",
+    "cd2919943a57dabc774886d00a723233",
+    "e52bd6aaa85488a97c6c9471a66afdf4",
+    "8556c44db13366bed0e3be4ce6a6028a",
+    "3c26bb7105c0d870947ee260553631a7",
+    "9738fb971bd84a8a80609d6f3861a428",
+    "322744ee7e1f5084efe382a5a0873778",
+    "762888f904ca907aa62fcc435cf3ac4f",
+    "59a8b1a4e70e0e08c91f439791150617",
+    "db65438b90ab739b786714bad8c00b40",
+    "e71806537f8d50baf2bab38ff1242fad",
+    "91b2724cb157138872cf6124e5d0d6f9",
+    "d77d057ed6522beade1646db427aa121",
+    "3ed6696bce6433cea3d92ec28847b9f8",
+    "8321a2d2fa6451ef1fd2f1e3d37a79d6",
+    "02eb55aab772a204c68f025c3af71424",
+    "cf40dd1f75ee5a0efeb0028d624a210d",
+    "f3cfbfdc6fb646b15ad317adffe7e5de",
+    "90496b3cc61a549ae39ce3b261d40928",
+    "bd1ddd201878546edda37039d9028fb6",
+    "e811d60f1a3878f0f7edaf6d8f819408",
+    "69a741eeebf69d5014875a5575acdbaa",
+    "8492887a9168fbfaafb77222be3c4ec0",
+    "da7f2abb70831c417a913fbc62be39b8",
+    "a367715d1f01dfb6fae9a83cb1d6a2d6",
+    "36d415f9c998bb3b503499f00c6f3cdc",
+    "d1e8293058ed6b9487e6626ed1c45642",
+    "3418cfca1b84d23108ed972715f8bad7",
+    "75b142b96c6775d25ff7ed5e2b557694",
+    "8530cbc44d291b1a23ed313afba4b5da",
+    "aba9b375689a4f905e717e956a5d7595",
+    "48c3c7f53d7737bd2af95679b93e2384",
+    "2e0bf21b8cc4e7c9b4ad382bfbc3432f",
+    "6f4bb41db964b71d1c748b6905997597",
+    "034884b370403de33469602fa237c2ce",
+    "3d5a8a94762e9459a38959d9b78e9bb2",
+    "74ad130c52fb95ad64e6b1e81261929b",
+    "ef28d46bcc7359e84ee1f493397ed857",
+    "a7e4e429298ba0c7f818952ea87f19b9",
+    "2c918d19403ed35bdcdf85a499638426",
+    "3291617f5cb21429ca805cc2dbda9d22",
+    "48e657ec31290f6d98ee4d049b512fb7",
+    "5a8c3607e26c2c073eb98b711d61cb1c",
+    "5a9473cb8f16e73ffe717d4a64e57aa9",
+    "78dfbf5fbb19b2700d34134dc0956254",
+    "bee2e999e0f51f9949ef10d84b78c945",
+    "918cfe859564ea405b7219743041fd66",
+    "b4579360ab9773820dd18f8562e26d7c",
+    "6c8eb245fad5894cb2bcdb59032a9541",
+    "1a5ef9b60f4459df7ed4107057e12a2a",
+    "50b1a4f748f00ae33ffacd0f48203314",
+    "8cb2ad69d91b13ca3047609e8ce1895e",
+    "7aac181b1a831a31797e54a45c5ce6af",
+    "491ed4d4c99f57054fccb5da73826309",
+    "739c81a728ef034046a9297a3e4948f3",
+    "28ddce267b03685b967526f0af79ac11",
+    "8183db6fa32a72ebf49b8747532f69aa",
+    "4f937874eec304d04ee39c4dbdbeba9b",
+    "265859bde898f79dfd023923332be36f",
+    "2812f382be80eaad390c8a4aba69d3bd",
+    "496277f6141fbfa753051ffb664dfae6",
+    "67d41971490ea3c5c971df9f85e64729",
+    "885218eebd29d944449f92821e20b2d7",
+    "9f5e60851068d23c978b63c146eb7076",
+    "188a05c55cc21d37fffbe3c05107a42b",
+    "4ff4ad945e8869d383c6e7a492bc2bc2",
+    "b22a32ac833ab7cb2e86199ed75cbc7b",
+    "2c624f58720320a6b0726b17f6770cc4",
+    "d1a0e469bed77276abbface7684535e2",
+    "2187f39b7ffe322a3a53643a52769763",
+    "2c17794595eecaa3532c541bba6b7aab",
+    "045d8e2d7c47c3d3992dee6f2fe2323f",
+    "55bcf3f39e5a176e2b3861e05c6236fe",
+    "aea878ce8d333602ceeb187b7f1b6951",
+    "b3c8dcf13ca7b6d49ffa9f459a9d5bdc"
+  ],
+  "distinct_decoded_frames": 90,
+  "decoded_frames": 90,
+  "source_frame_count": 90,
+  "source": {
+    "inputs": {
+      "Yoshino-A-Bud-Becomes-a-Branch.blend": "0c28777b77ce7cc123edaa40ef6eb5c75c00479914f81e9699af3e9b482097c4"
+    },
+    "frames": [
+      {
+        "order": 0,
+        "file": "pose-000.png",
+        "frame": 168,
+        "actual": 168.0,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.002972391666844487
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.001521160826086998
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7756349444389343
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.038975127041339874,
+          "aperture_fstop": 191.5763702392578,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5273110719846149,
+            0.5001670713555262
+          ],
+          "range_uv": [
+            [
+              0.3852052983916012,
+              0.43466556000962076
+            ],
+            [
+              0.728696284442288,
+              0.567249723834682
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "234d78cdfe3a47337f5e7027bd1852cb880b92b1a020e0fc7c37b6eab7c72e77"
+      },
+      {
+        "order": 1,
+        "file": "pose-001.png",
+        "frame": 173,
+        "actual": 173.0,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.001154595986008644
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.0022247526794672012
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7755382657051086
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.039018791168928146,
+          "aperture_fstop": 191.36788940429688,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5292539311734393,
+            0.5002607462415019
+          ],
+          "range_uv": [
+            [
+              0.38735509853100336,
+              0.4348159695195817
+            ],
+            [
+              0.7303469881301334,
+              0.5672609074468961
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "47299920f5dafa6b3d2b6d6fffaf23a2e8154219e3f0fe20879b9865bf5255a2"
+      },
+      {
+        "order": 2,
+        "file": "pose-002.png",
+        "frame": 178,
+        "actual": 178.0,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            0.0078655406832695
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.005807042121887207
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7747149467468262
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.03912707418203354,
+          "aperture_fstop": 190.8509063720703,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5323142820644183,
+            0.5005602234477509
+          ],
+          "range_uv": [
+            [
+              0.390914791777934,
+              0.43520152049259164
+            ],
+            [
+              0.7325307871480365,
+              0.5673369883324568
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "1013c79aaaf4efdd0e52d15a958cc3218774bf8f5a51c61aefcf3a745490085d"
+      },
+      {
+        "order": 3,
+        "file": "pose-003.png",
+        "frame": 182,
+        "actual": 182.0,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            0.012754535302519798
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.007689142599701881
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7743543982505798
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.039279960095882416,
+          "aperture_fstop": 190.12094116210938,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5350832059606737,
+            0.5006499765967521
+          ],
+          "range_uv": [
+            [
+              0.39433159167399967,
+              0.43549786849618743
+            ],
+            [
+              0.734327065058763,
+              0.5671373562178543
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "c298f551b707da3f372bfa90115964248ed0e89201188be4ac530e93371d3d22"
+      },
+      {
+        "order": 4,
+        "file": "pose-004.png",
+        "frame": 185,
+        "actual": 185.0,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            0.014218988828361034
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.008178237825632095
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.774353563785553
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.03944314643740654,
+          "aperture_fstop": 189.341796875,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5372536415848762,
+            0.500543707800147
+          ],
+          "range_uv": [
+            [
+              0.3971625088639291,
+              0.43566600464262845
+            ],
+            [
+              0.7355691138005578,
+              0.5667359800362815
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "c2376684042e53dbefe83e3381250e03ff3b905d52e1380c49bf2b7b6825d9bc"
+      },
+      {
+        "order": 5,
+        "file": "pose-005.png",
+        "frame": 187.0,
+        "actual": 187.0,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            0.013736987486481667
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.007897060364484787
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7745265364646912
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.03957856819033623,
+          "aperture_fstop": 188.6952362060547,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5386728455865099,
+            0.5004475427998863
+          ],
+          "range_uv": [
+            [
+              0.39910650129844766,
+              0.4357987963108534
+            ],
+            [
+              0.7362978610109009,
+              0.5664094261336937
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "28087284c2a8a800c920304360999ed851a83fac3c59c5561dd797224adab5d8"
+      },
+      {
+        "order": 6,
+        "file": "pose-006.png",
+        "frame": 188.33333,
+        "actual": 188.3333282470703,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            0.012420305982232094
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.007298396900296211
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7747559547424316
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.03968178853392601,
+          "aperture_fstop": 188.20242309570312,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5391146369540889,
+            0.5003415098835113
+          ],
+          "range_uv": [
+            [
+              0.39898426200534765,
+              0.43534150282459094
+            ],
+            [
+              0.7368123941574611,
+              0.5666767644439326
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "d61ac90346dfb354fca112d80e957d7bde4847a5b4f12d80b2f8b2a6f2e18561"
+      },
+      {
+        "order": 7,
+        "file": "pose-007.png",
+        "frame": 189.66667,
+        "actual": 189.6666717529297,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            0.010539526119828224
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.006464490666985512
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7750526666641235
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.03979600593447685,
+          "aperture_fstop": 187.65707397460938,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5388139646364709,
+            0.500238848437067
+          ],
+          "range_uv": [
+            [
+              0.3967502161690672,
+              0.4341213158189374
+            ],
+            [
+              0.7373958049312288,
+              0.5677298402849306
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "bea658b9319e96e9f165fcd2d6058c4bc353eb5ead0c9fce8d19905a1d61a245"
+      },
+      {
+        "order": 8,
+        "file": "pose-008.png",
+        "frame": 191.0,
+        "actual": 191.0,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            0.00809473916888237
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.005394957959651947
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7754162549972534
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.03992178291082382,
+          "aperture_fstop": 187.0565643310547,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5379466503838036,
+            0.5001757219370531
+          ],
+          "range_uv": [
+            [
+              0.3928822725181689,
+              0.43232986650776845
+            ],
+            [
+              0.7380193291482349,
+              0.569410299213591
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "decc64b3dbd6cd4b0c962a1af0c6a2be2704180b7130ddbf98cee23d1b28c026"
+      },
+      {
+        "order": 9,
+        "file": "pose-009.png",
+        "frame": 192.33333,
+        "actual": 192.3333282470703,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            0.004692758899182081
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.00393063947558403
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.775887668132782
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.04005967080593109,
+          "aperture_fstop": 186.39820861816406,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.536708059844361,
+            0.5001063064152257
+          ],
+          "range_uv": [
+            [
+              0.38784002463314615,
+              0.43011645186831426
+            ],
+            [
+              0.738648908626085,
+              0.5714890412591018
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "846a9a784e34fa56b278b8108d34fe33eea0cf3574af09e20b44a6183d151ec5"
+      },
+      {
+        "order": 10,
+        "file": "pose-010.png",
+        "frame": 193.66667,
+        "actual": 193.6666717529297,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            0.0010903007350862026
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.0023643672466278076
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7764027714729309
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.04022923484444618,
+          "aperture_fstop": 185.59962463378906,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5352810002814715,
+            0.5000414452967832
+          ],
+          "range_uv": [
+            [
+              0.382147463290364,
+              0.4264291317553388
+            ],
+            [
+              0.7391208609423341,
+              0.5737514714327685
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "50056f71f38b194a8473f91b545e41a8d3e9509ae80160a588ae6810a10fc79a"
+      },
+      {
+        "order": 11,
+        "file": "pose-011.png",
+        "frame": 195.0,
+        "actual": 195.0,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.002713861409574747
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            0.0006351619958877563
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7770299315452576
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.04052199423313141,
+          "aperture_fstop": 184.27908325195312,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5337084320452219,
+            0.499954301668969
+          ],
+          "range_uv": [
+            [
+              0.3764850993702625,
+              0.4212383896548413
+            ],
+            [
+              0.7388001511746867,
+              0.5810658836131727
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "fae7fa45276b68e573bf4fa867a1ec0005bbee260bff6f1d813f68a8cccbad2e"
+      },
+      {
+        "order": 12,
+        "file": "pose-012.png",
+        "frame": 196.33333,
+        "actual": 196.3333282470703,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.006087799556553364
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.000972498208284378
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7776660919189453
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.04089869558811188,
+          "aperture_fstop": 182.60775756835938,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5324334443849397,
+            0.4999036748516079
+          ],
+          "range_uv": [
+            [
+              0.3714683316204993,
+              0.4154943188252787
+            ],
+            [
+              0.7381214089198936,
+              0.5898788539194185
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "b496a5928c432db2f79b6768587d5a2b1aa9ddcab3b8908238a87be8d0d56e51"
+      },
+      {
+        "order": 13,
+        "file": "pose-013.png",
+        "frame": 197.66667,
+        "actual": 197.6666717529297,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.008832467719912529
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.0023368429392576218
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7782473564147949
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.041298504918813705,
+          "aperture_fstop": 180.8476104736328,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5318751973882233,
+            0.49986280806922595
+          ],
+          "range_uv": [
+            [
+              0.36777196375262255,
+              0.4088772622710771
+            ],
+            [
+              0.7376666683426959,
+              0.5988073918137468
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "d482f93dde0a111cf5e2ce5eef672e6ae37050529988e150d8e00e1cdbf13d2b"
+      },
+      {
+        "order": 14,
+        "file": "pose-014.png",
+        "frame": 199.0,
+        "actual": 199.0,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.01095041073858738
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.00341695174574852
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7787275910377502
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.0416606068611145,
+          "aperture_fstop": 179.26058959960938,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5323398713092192,
+            0.49989543497882033
+          ],
+          "range_uv": [
+            [
+              0.366245779151392,
+              0.4028813100890493
+            ],
+            [
+              0.7379495759384598,
+              0.6068785940628346
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "4755fcc4e4a04177f1d1a62bcf72b39847b81f60499f2901fbdce08868a320a0"
+      },
+      {
+        "order": 15,
+        "file": "pose-015.png",
+        "frame": 199.4,
+        "actual": 199.39999389648438,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.01105049904435873
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.0035031791776418686
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7787960767745972
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.04175278916954994,
+          "aperture_fstop": 178.85743713378906,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5324275684223955,
+            0.4999628054450294
+          ],
+          "range_uv": [
+            [
+              0.36591148440985044,
+              0.40077557186186025
+            ],
+            [
+              0.7381109437525699,
+              0.6094389235299975
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "326d9139e2efcadb758c0d781eff3ba4e3bad17718d48c9cf709d1da4228656d"
+      },
+      {
+        "order": 16,
+        "file": "pose-016.png",
+        "frame": 199.664,
+        "actual": 199.66400146484375,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.011117207817733288
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.0035562701523303986
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.778837263584137
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.04180797562003136,
+          "aperture_fstop": 178.61622619628906,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5325516114146831,
+            0.4999869864297262
+          ],
+          "range_uv": [
+            [
+              0.36579909287254336,
+              0.3991099631490476
+            ],
+            [
+              0.738291815805079,
+              0.6110027247577471
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "5989debd9cf5ea84bcaaa0a2819272684cb0c7f3619d913c72621df3f1e36229"
+      },
+      {
+        "order": 17,
+        "file": "pose-017.png",
+        "frame": 199.928,
+        "actual": 199.92799377441406,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.011184470728039742
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.0036059580743312836
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7788741588592529
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.04185811057686806,
+          "aperture_fstop": 178.3971710205078,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5327651696520787,
+            0.5000162757805487
+          ],
+          "range_uv": [
+            [
+              0.36582293294724877,
+              0.39709866922859915
+            ],
+            [
+              0.7385475901904637,
+              0.6126002077702483
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "66407e7c9c626b077c5b788f5b1a304f8f991f3c272308d956e9dd58625cea7c"
+      },
+      {
+        "order": 18,
+        "file": "pose-018.png",
+        "frame": 200.192,
+        "actual": 200.19200134277344,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.011252257972955704
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.003651915118098259
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.778907299041748
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.04190272465348244,
+          "aperture_fstop": 178.20236206054688,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5330699776016805,
+            0.5000596845354922
+          ],
+          "range_uv": [
+            [
+              0.36608484692980514,
+              0.39385398296406227
+            ],
+            [
+              0.7388643184503704,
+              0.6150446906363766
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "087a7956ee18b513db4f3b10c20a07542d9691f863342bdae75b45845300f730"
+      },
+      {
+        "order": 19,
+        "file": "pose-019.png",
+        "frame": 200.456,
+        "actual": 200.45599365234375,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.011320652440190315
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.0036938656121492386
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7789358496665955
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.04194134101271629,
+          "aperture_fstop": 178.03375244140625,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5334960453086036,
+            0.5001139451051124
+          ],
+          "range_uv": [
+            [
+              0.3666888650899881,
+              0.38920900353999005
+            ],
+            [
+              0.7392765059667666,
+              0.6184339166204105
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "ad653b18a9c6c1209ea12f62f8569e2b31f2d290a9aaaf3fc0ce3a84b4b78926"
+      },
+      {
+        "order": 20,
+        "file": "pose-020.png",
+        "frame": 200.72,
+        "actual": 200.72000122070312,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.011389614082872868
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.003731444478034973
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7789589762687683
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.04197349026799202,
+          "aperture_fstop": 177.89344787597656,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5340485228601723,
+            0.5001781860005187
+          ],
+          "range_uv": [
+            [
+              0.36771230097166063,
+              0.38321953917746665
+            ],
+            [
+              0.7398365808730457,
+              0.6227616840368083
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "72670d15c2c578e50327ec694cee7af224625381739190ca24856df3635a45b6"
+      },
+      {
+        "order": 21,
+        "file": "pose-021.png",
+        "frame": 200.984,
+        "actual": 200.98399353027344,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.011459234170615673
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.0037643127143383026
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7789771556854248
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.04199870303273201,
+          "aperture_fstop": 177.78341674804688,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5346836535653576,
+            0.5002248726875015
+          ],
+          "range_uv": [
+            [
+              0.36918336809608865,
+              0.37596881085485084
+            ],
+            [
+              0.7404818558679725,
+              0.6283115030441266
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "0fba6c0cfc3e9a490f2105103b42beb2fc214b94a7734cf79752199ff04f7178"
+      },
+      {
+        "order": 22,
+        "file": "pose-022.png",
+        "frame": 201.248,
+        "actual": 201.2480010986328,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.011199625208973885
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.003659462556242943
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7789546251296997
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.04201802611351013,
+          "aperture_fstop": 177.69960021972656,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5353922213311547,
+            0.5002828584366056
+          ],
+          "range_uv": [
+            [
+              0.3683378098122605,
+              0.36765134304151015
+            ],
+            [
+              0.7412072129547637,
+              0.6346270544323592
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "674b87fff69441d94c06f04ce0ebc9466dd809d6a9c191fab6dcb673ddd70fc2"
+      },
+      {
+        "order": 23,
+        "file": "pose-023.png",
+        "frame": 201.512,
+        "actual": 201.51199340820312,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.01091957651078701
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.003547605127096176
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7789314389228821
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.042039789259433746,
+          "aperture_fstop": 177.60824584960938,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5361754329165246,
+            0.5003303128240076
+          ],
+          "range_uv": [
+            [
+              0.36201614963485457,
+              0.35842711904418373
+            ],
+            [
+              0.741947958096961,
+              0.6415251438273408
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "114fcf8953e347806a51589112477089d499aaa1a8cfb00b13e54912e72f3818"
+      },
+      {
+        "order": 24,
+        "file": "pose-024.png",
+        "frame": 201.776,
+        "actual": 201.7760009765625,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.010640567168593407
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.003444487228989601
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7789181470870972
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.042074523866176605,
+          "aperture_fstop": 177.46685791015625,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5369634288298577,
+            0.5003642999226321
+          ],
+          "range_uv": [
+            [
+              0.35410932749821455,
+              0.34862962111795937
+            ],
+            [
+              0.7425800978480004,
+              0.6487301315860456
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "b5a17f58e6fd3c0dcd3c9d5de5885089c391efa05d4a7bd3dd71fd94903c75c7"
+      },
+      {
+        "order": 25,
+        "file": "pose-025.png",
+        "frame": 202.04,
+        "actual": 202.0399932861328,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.010362875647842884
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.0033572185784578323
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7789226174354553
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.042132746428251266,
+          "aperture_fstop": 177.23287963867188,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5377480938413327,
+            0.5003847377023787
+          ],
+          "range_uv": [
+            [
+              0.3447231106355008,
+              0.33861044559194853
+            ],
+            [
+              0.7431074183811164,
+              0.6559557866107897
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "def96c3a4cb32b184a4612d60f0f8d0363360d63902e468855905b7ec87034d8"
+      },
+      {
+        "order": 26,
+        "file": "pose-026.png",
+        "frame": 202.304,
+        "actual": 202.3040008544922,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.010086653754115105
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.003292873501777649
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7789532542228699
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.04222498834133148,
+          "aperture_fstop": 176.86378479003906,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5384986129531248,
+            0.5003623575444394
+          ],
+          "range_uv": [
+            [
+              0.3340374310283911,
+              0.3287120913749934
+            ],
+            [
+              0.7434616238191436,
+              0.6628992428787674
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "be19c434a44467f4ce4febb2b0e896bf1f868b0e64b06a9778debe128760343d"
+      },
+      {
+        "order": 27,
+        "file": "pose-027.png",
+        "frame": 202.568,
+        "actual": 202.5679931640625,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.00981215387582779
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.0032585542649030685
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7790178656578064
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.04236175864934921,
+          "aperture_fstop": 176.3170166015625,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5391622893016523,
+            0.5003069108831034
+          ],
+          "range_uv": [
+            [
+              0.3221374323127617,
+              0.3192439353328141
+            ],
+            [
+              0.7435765846400478,
+              0.6693324028186239
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "634651eaa454784aba4d55cd5d9fdc2a63931f2558e13f443edde9826cfc9fa3"
+      },
+      {
+        "order": 28,
+        "file": "pose-028.png",
+        "frame": 202.832,
+        "actual": 202.83200073242188,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.009539548307657242
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.0032613780349493027
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7791242003440857
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.04255359619855881,
+          "aperture_fstop": 175.5500030517578,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5397347917272137,
+            0.5002165334359707
+          ],
+          "range_uv": [
+            [
+              0.30936383339643614,
+              0.3106632431376292
+            ],
+            [
+              0.7433941348034916,
+              0.675524210360603
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "a90cc626858d2a20c733dfa044f8dbd12d0c1f39c15a65fc4729d86dbca58828"
+      },
+      {
+        "order": 29,
+        "file": "pose-029.png",
+        "frame": 203.096,
+        "actual": 203.0959930419922,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.009181026369333267
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.003267873078584671
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7792695164680481
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.04281099885702133,
+          "aperture_fstop": 174.520263671875,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5395870803269157,
+            0.49995504418085607
+          ],
+          "range_uv": [
+            [
+              0.2749044079569329,
+              0.29477302794287774
+            ],
+            [
+              0.7427833430972443,
+              0.6858745511259613
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "7108b0a138b74d2af53c175dfa2d0e40277ca86265196865105d835995df968d"
+      },
+      {
+        "order": 30,
+        "file": "pose-030.png",
+        "frame": 203.36,
+        "actual": 203.36000061035156,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.008670664392411709
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.003254782408475876
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7794538736343384
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.04314452409744263,
+          "aperture_fstop": 173.1851806640625,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5369580364708454,
+            0.4994221186752602
+          ],
+          "range_uv": [
+            [
+              0.21574553475292374,
+              0.2892405853498153
+            ],
+            [
+              0.7416467587086057,
+              0.68827952327606
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "577869831d75f06346abed6f0c02a962720d3ae922fb01423ab6d04a3042ea21"
+      },
+      {
+        "order": 31,
+        "file": "pose-031.png",
+        "frame": 203.624,
+        "actual": 203.62399291992188,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.00816289521753788
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.0033000800758600235
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7797038555145264
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.043564651161432266,
+          "aperture_fstop": 171.5023193359375,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5354365997337099,
+            0.4991825160633569
+          ],
+          "range_uv": [
+            [
+              0.19752554623718677,
+              0.28893647051846166
+            ],
+            [
+              0.7400527324391298,
+              0.6885097875682052
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "ac3749c15af716010c5dda7cfed940a7feaedabca9765e6399b97b69400540e9"
+      },
+      {
+        "order": 32,
+        "file": "pose-032.png",
+        "frame": 203.888,
+        "actual": 203.88800048828125,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.00765791442245245
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.003410864621400833
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7800284028053284
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.04408195987343788,
+          "aperture_fstop": 169.428955078125,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5351571835542188,
+            0.4990674450627395
+          ],
+          "range_uv": [
+            [
+              0.20097448528349438,
+              0.28905920168129207
+            ],
+            [
+              0.7379577493284742,
+              0.6882795279948202
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "df9c1fb54ebfb037877acd8ed13650a79ace9b79f8326dbf5f5f994b912a11a2"
+      },
+      {
+        "order": 33,
+        "file": "pose-033.png",
+        "frame": 204.152,
+        "actual": 204.15199279785156,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.007156555540859699
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.0038039609789848328
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7806676030158997
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.04502354562282562,
+          "aperture_fstop": 165.98388671875,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5340786680562474,
+            0.49897860922324866
+          ],
+          "range_uv": [
+            [
+              0.20684224700895482,
+              0.2911597605010613
+            ],
+            [
+              0.7332632667018065,
+              0.6863419802748484
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "85553fea315602b96ad3c50d7ccddf7c10508e7ad46eaea0d4c58db5d4e74323"
+      },
+      {
+        "order": 34,
+        "file": "pose-034.png",
+        "frame": 204.416,
+        "actual": 204.41600036621094,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.00666981004178524
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.00524071604013443
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.782468318939209
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.047537948936223984,
+          "aperture_fstop": 157.90615844726562,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5304493814370171,
+            0.49909590002068105
+          ],
+          "range_uv": [
+            [
+              0.22045518636197153,
+              0.3001200671354761
+            ],
+            [
+              0.7198130386379543,
+              0.678763715178363
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "511598ca519487a50edf3bb5bca0dbfe68b6094ed61d5d574e789eb4137bd8be"
+      },
+      {
+        "order": 35,
+        "file": "pose-035.png",
+        "frame": 204.68,
+        "actual": 204.67999267578125,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.0062171402387320995
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.007402362301945686
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7850777506828308
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.05114150792360306,
+          "aperture_fstop": 146.98439025878906,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5266966748333745,
+            0.4992686660949425
+          ],
+          "range_uv": [
+            [
+              0.23850892466747642,
+              0.31230188182017027
+            ],
+            [
+              0.703431914318149,
+              0.6684198000799455
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "588d9156d5757d2105e072048ac643de8013261a603e545d02e32abb8d1b850e"
+      },
+      {
+        "order": 36,
+        "file": "pose-036.png",
+        "frame": 204.944,
+        "actual": 204.94400024414062,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.005818115547299385
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.009843092411756516
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7880027294158936
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.05515878647565842,
+          "aperture_fstop": 135.5872344970703,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5249942463729127,
+            0.4993718233390733
+          ],
+          "range_uv": [
+            [
+              0.2578234568777745,
+              0.32418823509575767
+            ],
+            [
+              0.68949487056607,
+              0.6581605879934649
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "c3a898450c055705a1b9d9f406f2b2b0a79884f9f6e83630b2d12d155814b39b"
+      },
+      {
+        "order": 37,
+        "file": "pose-037.png",
+        "frame": 205.208,
+        "actual": 205.20799255371094,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.005428130738437176
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.012129807844758034
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7907842397689819
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.058971747756004333,
+          "aperture_fstop": 125.86296081542969,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5266161982403269,
+            0.49932741060988606
+          ],
+          "range_uv": [
+            [
+              0.2768300797399117,
+              0.33381134313953575
+            ],
+            [
+              0.6810039280929465,
+              0.6496006727076316
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "2751f772b9861570d7966efee11dc07d555f04abe29713cb3fe45c341f46ec74"
+      },
+      {
+        "order": 38,
+        "file": "pose-038.png",
+        "frame": 205.472,
+        "actual": 205.4720001220703,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.005091248080134392
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.014168944209814072
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7933031320571899
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.062411677092313766,
+          "aperture_fstop": 118.24401092529297,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5311876265206822,
+            0.49911443310705517
+          ],
+          "range_uv": [
+            [
+              0.2953470603937949,
+              0.34119903235329513
+            ],
+            [
+              0.6774995876008605,
+              0.6426887332055011
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "830e9a6f5d945b4f7aa34f7119d5c9387b7c1a49797cc1d255a13d9e47acd927"
+      },
+      {
+        "order": 39,
+        "file": "pose-039.png",
+        "frame": 205.736,
+        "actual": 205.73599243164062,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.004814499989151955
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.015991708263754845
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.795587420463562
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.06551691144704819,
+          "aperture_fstop": 112.3702621459961,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5379039787050965,
+            0.49881118222024196
+          ],
+          "range_uv": [
+            [
+              0.3134575174568335,
+              0.34696357395069233
+            ],
+            [
+              0.6776589696615534,
+              0.6370286514481522
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "e12da55e8ac55278dd8d358178854acb3118549e72c0e9a17d1ee23d175dcc03"
+      },
+      {
+        "order": 40,
+        "file": "pose-040.png",
+        "frame": 206.0,
+        "actual": 206.0,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.004588183015584946
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.017623798921704292
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.7976652383804321
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.06832768768072128,
+          "aperture_fstop": 107.875732421875,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5461817679238504,
+            0.498423095203566
+          ],
+          "range_uv": [
+            [
+              0.33127148892092656,
+              0.3515297485697464
+            ],
+            [
+              0.6805127111288017,
+              0.632259092322984
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "b54708d603bc5d09bd920533a67816d14aa916a8a273e6dcb739ee7c55bee275"
+      },
+      {
+        "order": 41,
+        "file": "pose-041.png",
+        "frame": 206.38,
+        "actual": 206.3800048828125,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.004331494215875864
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.019689317792654037
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.800347089767456
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.07193639874458313,
+          "aperture_fstop": 103.09307861328125,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5599580856643903,
+            0.4977697763874669
+          ],
+          "range_uv": [
+            [
+              0.3565059922773773,
+              0.3566358813754203
+            ],
+            [
+              0.6879001848481656,
+              0.6265241573198356
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "5e15d079821113bca5634d3ebec89ebfc0c67b59c51694785862aa031aaafda6"
+      },
+      {
+        "order": 42,
+        "file": "pose-042.png",
+        "frame": 206.76769,
+        "actual": 206.76768493652344,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.004126620013266802
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.021522415801882744
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.8027844429016113
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.07519739121198654,
+          "aperture_fstop": 99.24894714355469,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5751961838842382,
+            0.4970349099513986
+          ],
+          "range_uv": [
+            [
+              0.38149794786705743,
+              0.36062981013872664
+            ],
+            [
+              0.6978450372345916,
+              0.6216238281229853
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "0bb3aab4e07d5ebbc78a78597e1431b0a57963c3761295be765da8ec96504ef4"
+      },
+      {
+        "order": 43,
+        "file": "pose-043.png",
+        "frame": 207.15538,
+        "actual": 207.15538024902344,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.003993718419224024
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.02318248525261879
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.8050166964530945
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.07816740870475769,
+          "aperture_fstop": 95.3143081665039,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.5904683105780798,
+            0.4962892261519724
+          ],
+          "range_uv": [
+            [
+              0.4052386581535873,
+              0.3625829726081679
+            ],
+            [
+              0.7087307516685051,
+              0.6185142588693945
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "adce60c596166acdbd50c07c227311b29711f2f7328fdf249ba71362c84786b9"
+      },
+      {
+        "order": 44,
+        "file": "pose-044.png",
+        "frame": 207.54308,
+        "actual": 207.54307556152344,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.003955166786909103
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.024979734793305397
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.8073824048042297
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.08130057156085968,
+          "aperture_fstop": 90.66638946533203,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.6050841798884404,
+            0.4955603236139561
+          ],
+          "range_uv": [
+            [
+              0.42824596602534093,
+              0.3647099242856454
+            ],
+            [
+              0.7190076795589365,
+              0.6152757386981742
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "6cdfa18a1943d4301a545408471c623cecf82adebd915ff0cacb44e1c031ff42"
+      },
+      {
+        "order": 45,
+        "file": "pose-045.png",
+        "frame": 207.93077,
+        "actual": 207.93077087402344,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.003984382376074791
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.027468238025903702
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.8105236887931824
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.08546565473079681,
+          "aperture_fstop": 85.35716247558594,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.6182213717089889,
+            0.4949186988770652
+          ],
+          "range_uv": [
+            [
+              0.45134954213545175,
+              0.36840314417101777
+            ],
+            [
+              0.726770466544657,
+              0.6107876453454109
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "2111601f5740f90d768201882b6ac9634dbd5d778475807e65572873fe6546f4"
+      },
+      {
+        "order": 46,
+        "file": "pose-046.png",
+        "frame": 208.31846,
+        "actual": 208.31846618652344,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.004123524762690067
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.03124728985130787
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.8151115775108337
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.0915590301156044,
+          "aperture_fstop": 79.483642578125,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.6287888626327783,
+            0.49441487843562654
+          ],
+          "range_uv": [
+            [
+              0.47439916298076046,
+              0.37453553575451265
+            ],
+            [
+              0.730266344314857,
+              0.6043468162901594
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "9f20e25dfd168cbe94a8d76fca6b5d147b26d892746f0324564bd473fbb230be"
+      },
+      {
+        "order": 47,
+        "file": "pose-047.png",
+        "frame": 208.70615,
+        "actual": 208.70614624023438,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.004414735361933708
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.036915987730026245
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.8218165636062622
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.10047660768032074,
+          "aperture_fstop": 73.14305877685547,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.6358269043120215,
+            0.49410093406302646
+          ],
+          "range_uv": [
+            [
+              0.4964822429989613,
+              0.3833351650659329
+            ],
+            [
+              0.728431265170661,
+              0.5958415192629651
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "bfa0e8e8f89e87ee244c64999ea319791ae71e353bd35b65712634d977559848"
+      },
+      {
+        "order": 48,
+        "file": "pose-048.png",
+        "frame": 209.09385,
+        "actual": 209.09385681152344,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.00496034137904644
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.045095209032297134
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.831312894821167
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.11311037093400955,
+          "aperture_fstop": 66.43217468261719,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.6388803636688429,
+            0.4939954954200603
+          ],
+          "range_uv": [
+            [
+              0.516357676179822,
+              0.3943347459416208
+            ],
+            [
+              0.7212677640227823,
+              0.5857001675050351
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "90b71f1962f9cbc7142db44c23aac7ad858dd4f51b3317d8e089032c4706c4d0"
+      },
+      {
+        "order": 49,
+        "file": "pose-049.png",
+        "frame": 209.48154,
+        "actual": 209.48153686523438,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.005900420248508453
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.05594172328710556
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.8437319993972778
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.129616379737854,
+          "aperture_fstop": 59.51804733276367,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.6388205952281114,
+            0.4940503290567444
+          ],
+          "range_uv": [
+            [
+              0.5330640783511369,
+              0.40605708798057
+            ],
+            [
+              0.7108196834960664,
+              0.5751656783148635
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "a45c73646ae96d39319e015f1c5b75d08c1a472066da767f43d24981872034d8"
+      },
+      {
+        "order": 50,
+        "file": "pose-050.png",
+        "frame": 209.86923,
+        "actual": 209.86923217773438,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.0069970302283763885
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.06851360201835632
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.8580880165100098
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.1486998051404953,
+          "aperture_fstop": 52.70205307006836,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.6376769433583228,
+            0.49412363645770513
+          ],
+          "range_uv": [
+            [
+              0.5465835887705012,
+              0.41661810869759325
+            ],
+            [
+              0.7005056788605935,
+              0.5656879953723726
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "0b52a876a98dad7cff59b0d6d084cfa95daa178e9c1f7bcde4bff10bfe10423e"
+      },
+      {
+        "order": 51,
+        "file": "pose-051.png",
+        "frame": 210.25692,
+        "actual": 210.25692749023438,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.00819776114076376
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.08182747662067413
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.8732857704162598
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.16889184713363647,
+          "aperture_fstop": 46.3027458190918,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.6367474074259789,
+            0.49414072780970314
+          ],
+          "range_uv": [
+            [
+              0.5575698092868087,
+              0.42497346653818213
+            ],
+            [
+              0.6921754617769466,
+              0.5580913859176704
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "ae7de50340695c94933c56b800a929e00ef075fc89a21ec332eec5de0bc29536"
+      },
+      {
+        "order": 52,
+        "file": "pose-052.png",
+        "frame": 210.64462,
+        "actual": 210.64462280273438,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.00944469217211008
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.09490299224853516
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.8882297277450562
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.18872417509555817,
+          "aperture_fstop": 40.63839340209961,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.636911639518475,
+            0.49405065417505095
+          ],
+          "range_uv": [
+            [
+              0.5670387647989691,
+              0.4312752778174264
+            ],
+            [
+              0.68661429964578,
+              0.5521556135843756
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "7148906975c0a4eab2e7288eb7e2bbf69f75174453819ffa8a3b96ce99c0de19"
+      },
+      {
+        "order": 53,
+        "file": "pose-053.png",
+        "frame": 211.03231,
+        "actual": 211.0323028564453,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.010703210718929768
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.1067691296339035
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.9018266797065735
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.20672807097434998,
+          "aperture_fstop": 36.027366638183594,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.6386980282185294,
+            0.4938163259456802
+          ],
+          "range_uv": [
+            [
+              0.5758452301897627,
+              0.43579711075454025
+            ],
+            [
+              0.684140094050852,
+              0.5475664361864113
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "14ef070386910933d55fb9ff154a9843d629bb5d3eb01dd3b08e68c449a00de3"
+      },
+      {
+        "order": 54,
+        "file": "pose-054.png",
+        "frame": 211.42,
+        "actual": 211.4199981689453,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.012169535271823406
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.11689087748527527
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.9133974313735962
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.22195914387702942,
+          "aperture_fstop": 32.666507720947266,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.6422380456144623,
+            0.4934436284548018
+          ],
+          "range_uv": [
+            [
+              0.5846045804137735,
+              0.43890082256816043
+            ],
+            [
+              0.6845997953227922,
+              0.5440083733151917
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "584fdf7af8af0ad45d63b0f3543d11e5329e97cae9db58ea56c79e987e1734d3"
+      },
+      {
+        "order": 55,
+        "file": "pose-055.png",
+        "frame": 211.93,
+        "actual": 211.92999267578125,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.014047009870409966
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.12819357216358185
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.9263710975646973
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.23897038400173187,
+          "aperture_fstop": 29.83477783203125,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.6483886143719767,
+            0.4929368770810324
+          ],
+          "range_uv": [
+            [
+              0.5960351859433326,
+              0.44178184696710343
+            ],
+            [
+              0.6877569526353589,
+              0.5403952183280671
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "7b1e787ed88e5031e17f3169f72ef3c38707a735ed69f8ad438fd885e34d2ee8"
+      },
+      {
+        "order": 56,
+        "file": "pose-056.png",
+        "frame": 212.5835,
+        "actual": 212.58349609375,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.016451489180326462
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.14159667491912842
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.9417558908462524
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.25911617279052734,
+          "aperture_fstop": 27.990562438964844,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.6564886288957641,
+            0.4926106874515252
+          ],
+          "range_uv": [
+            [
+              0.6096866925762628,
+              0.4450123875102677
+            ],
+            [
+              0.6927908949027589,
+              0.5368057498781624
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "39bdae461158502edd8dca7634bb106ce616fbbda7f764175ccaff8ce4b18d3b"
+      },
+      {
+        "order": 57,
+        "file": "pose-057.png",
+        "frame": 213.237,
+        "actual": 213.23699951171875,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.019085928797721863
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.1568005532026291
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.959001362323761
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.28178611397743225,
+          "aperture_fstop": 27.03536033630371,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.6622830793586434,
+            0.493011164411946
+          ],
+          "range_uv": [
+            [
+              0.6206826339712005,
+              0.44910804235029517
+            ],
+            [
+              0.6956269507021433,
+              0.5338031757371016
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "a0fd119db13c5a38f90190e5d679ec3d87eae196729d3f2ef52a991131e33208"
+      },
+      {
+        "order": 58,
+        "file": "pose-058.png",
+        "frame": 213.8905,
+        "actual": 213.8905029296875,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.022143706679344177
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.1751757562160492
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            0.9796249866485596
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.30898845195770264,
+          "aperture_fstop": 26.253328323364258,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.6651880710777054,
+            0.49391233655836037
+          ],
+          "range_uv": [
+            [
+              0.628591361417546,
+              0.45392636908840744
+            ],
+            [
+              0.695514203499057,
+              0.5310765193943547
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "be796da90e448390d28f5e76f222100703bf0b77796ce75a97f02ffbddc321ea"
+      },
+      {
+        "order": 59,
+        "file": "pose-059.png",
+        "frame": 214.544,
+        "actual": 214.54400634765625,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.025379054248332977
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.19530564546585083
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            1.0022473335266113
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.3388283848762512,
+          "aperture_fstop": 25.628948211669922,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.6670431988799794,
+            0.4945099728959777
+          ],
+          "range_uv": [
+            [
+              0.6349347635865586,
+              0.4582139797585022
+            ],
+            [
+              0.6945965767904346,
+              0.5282512371747922
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "469ab27333744ede1c803d8483f7b756ca19bef2164ed8e59f4fee0e8b4323ae"
+      },
+      {
+        "order": 60,
+        "file": "pose-060.png",
+        "frame": 215.1975,
+        "actual": 215.19749450683594,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.028879541903734207
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.2157200127840042
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            1.025308609008789
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.369109183549881,
+          "aperture_fstop": 25.200754165649414,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.6694198829857432,
+            0.494213626276367
+          ],
+          "range_uv": [
+            [
+              0.6411361241787801,
+              0.4611443423664778
+            ],
+            [
+              0.6945798920568484,
+              0.5249590798466056
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "58fff601b31e50a620c3bb859b005f60f6a017507502d78308bd525863c92d1a"
+      },
+      {
+        "order": 61,
+        "file": "pose-061.png",
+        "frame": 215.851,
+        "actual": 215.8509979248047,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.03276187926530838
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.23496179282665253
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            1.0472525358200073
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.3976362943649292,
+          "aperture_fstop": 25.00725555419922,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.6734534055955501,
+            0.49262541104081126
+          ],
+          "range_uv": [
+            [
+              0.6477590581551961,
+              0.46226620862323753
+            ],
+            [
+              0.6966502377838533,
+              0.5208525378673526
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "7f8ed144cb6ae4fe431563a52379e731f9b0f3bee2dd52f2f553b42f9064583f"
+      },
+      {
+        "order": 62,
+        "file": "pose-062.png",
+        "frame": 216.5045,
+        "actual": 216.50450134277344,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.036800872534513474
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.25161170959472656
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            1.0666639804840088
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.4224685728549957,
+          "aperture_fstop": 25.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.679908635324085,
+            0.48948342006444
+          ],
+          "range_uv": [
+            [
+              0.654000248631687,
+              0.4613234914330351
+            ],
+            [
+              0.701561007205245,
+              0.515667131786828
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "7b3ddbdc4f93168083955b6fbe607ea757e2d966eb1412499dc025d9516063e7"
+      },
+      {
+        "order": 63,
+        "file": "pose-063.png",
+        "frame": 217.158,
+        "actual": 217.1580047607422,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.0410107746720314
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.26578953862190247
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            1.0836236476898193
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.44373461604118347,
+          "aperture_fstop": 25.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.6882459410858875,
+            0.48511611437564356
+          ],
+          "range_uv": [
+            [
+              0.6620306289999096,
+              0.4588461233451094
+            ],
+            [
+              0.7086408745263693,
+              0.5095709416450843
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "17874f89612d055b89ce207bcfbb41a2ca919588f03d59c441b8ac345bbb6f12"
+      },
+      {
+        "order": 64,
+        "file": "pose-064.png",
+        "frame": 217.8115,
+        "actual": 217.81149291992188,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.045457154512405396
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.2783356308937073
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            1.0989302396774292
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.46256503462791443,
+          "aperture_fstop": 25.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.6974748895129774,
+            0.4800458287094512
+          ],
+          "range_uv": [
+            [
+              0.6711501399289656,
+              0.45560511522612906
+            ],
+            [
+              0.7167573921211711,
+              0.502862596578126
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "29b56c9d18f87a2adff3e892e2cd5af07af5352e5a0ec733dff3ff35d943b3a8"
+      },
+      {
+        "order": 65,
+        "file": "pose-065.png",
+        "frame": 218.465,
+        "actual": 218.46499633789062,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.04988422989845276
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.28995662927627563
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            1.1133419275283813
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.48009854555130005,
+          "aperture_fstop": 25.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.7066246183641701,
+            0.4747351651272273
+          ],
+          "range_uv": [
+            [
+              0.68010991824146,
+              0.4519582826354028
+            ],
+            [
+              0.7249092675008191,
+              0.49606450468440155
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "944e62f812f4c331147c660c95a11ed44f1baf3d2e296b73c6119729dbd03bc1"
+      },
+      {
+        "order": 66,
+        "file": "pose-066.png",
+        "frame": 219.1185,
+        "actual": 219.11849975585938,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.054273571819067
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.3014601469039917
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            1.1276495456695557
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.4974723160266876,
+          "aperture_fstop": 25.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.7148352258226075,
+            0.4696084393298887
+          ],
+          "range_uv": [
+            [
+              0.6887112296268739,
+              0.44868406289547585
+            ],
+            [
+              0.7321955595042751,
+              0.4892731045905379
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "f5ab810b7216f49e3cd935c706445c96f6dd44354fbc83e942e03bf4ed425be5"
+      },
+      {
+        "order": 67,
+        "file": "pose-067.png",
+        "frame": 219.772,
+        "actual": 219.77200317382812,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.05872353911399841
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.31370171904563904
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            1.14265775680542
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.5158242583274841,
+          "aperture_fstop": 25.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.7213160540015822,
+            0.46507903568781905
+          ],
+          "range_uv": [
+            [
+              0.6956550354756779,
+              0.44594071433180527
+            ],
+            [
+              0.7377742436274023,
+              0.48313636406479255
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "bebf809f83cff34aa4b702750ea8df5907b67c1fb75c3136c6ca4bb10a76623a"
+      },
+      {
+        "order": 68,
+        "file": "pose-068.png",
+        "frame": 220.4255,
+        "actual": 220.42550659179688,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.06296392530202866
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.32732847332954407
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            1.159069299697876
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.5362105369567871,
+          "aperture_fstop": 25.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.725400468815183,
+            0.46150573663205796
+          ],
+          "range_uv": [
+            [
+              0.7002437132353041,
+              0.4440778076997184
+            ],
+            [
+              0.7409493555994753,
+              0.47802143667923425
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "4d74f468d01c950247426ebeace6b43cdde077c7a150d525794926ceb3be6bb6"
+      },
+      {
+        "order": 69,
+        "file": "pose-069.png",
+        "frame": 221.079,
+        "actual": 221.07899475097656,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.06701245903968811
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.34239819645881653
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            1.1769129037857056
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.5586854815483093,
+          "aperture_fstop": 25.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.7272395241634395,
+            0.4589118080422949
+          ],
+          "range_uv": [
+            [
+              0.7026214507293685,
+              0.4431052432513949
+            ],
+            [
+              0.7418805705328039,
+              0.4739642718169774
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "b339c5352344e723023f421b1a58bddf9eb17ff8e778e8ea673b5be228008ffb"
+      },
+      {
+        "order": 70,
+        "file": "pose-070.png",
+        "frame": 221.7325,
+        "actual": 221.7324981689453,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.07107285410165787
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.35856950283050537
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            1.195763349533081
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.5826316475868225,
+          "aperture_fstop": 25.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.7274620449155215,
+            0.45711159477619234
+          ],
+          "range_uv": [
+            [
+              0.7033843051208588,
+              0.4428109780173172
+            ],
+            [
+              0.7412214727519016,
+              0.4708049383872448
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "ec7565bc71baeefeb8064cc383ccbbe31e06a231c8bd3d086b81fdb0ebee919f"
+      },
+      {
+        "order": 71,
+        "file": "pose-071.png",
+        "frame": 222.386,
+        "actual": 222.38600158691406,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.07495757192373276
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.3753335475921631
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            1.2151435613632202
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.6074174046516418,
+          "aperture_fstop": 25.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.7266337990604581,
+            0.4559197266123577
+          ],
+          "range_uv": [
+            [
+              0.7030740959825759,
+              0.4429943251111957
+            ],
+            [
+              0.73955664601811,
+              0.46869856245530783
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "486e2be746156cf7e5442480101f5790a78e372a06373f3daf5b0cc39c264a78"
+      },
+      {
+        "order": 72,
+        "file": "pose-072.png",
+        "frame": 223.0395,
+        "actual": 223.0395050048828,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.07869716733694077
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.39226964116096497
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            1.2345995903015137
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.6324116587638855,
+          "aperture_fstop": 25.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.7252436785893565,
+            0.45517261587137764
+          ],
+          "range_uv": [
+            [
+              0.7021607106114085,
+              0.44348537957447715
+            ],
+            [
+              0.7373856478080614,
+              0.4675180294268135
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "6de7fcfad324b3d03ede0b822b06aae4963a1b5eb2315abb9843f78e3ce03d96"
+      },
+      {
+        "order": 73,
+        "file": "pose-073.png",
+        "frame": 223.693,
+        "actual": 223.6929931640625,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.08242762833833694
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.4090002179145813
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            1.253692626953125
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.6569826602935791,
+          "aperture_fstop": 25.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.7236994745262698,
+            0.45472620928449614
+          ],
+          "range_uv": [
+            [
+              0.7010401973367418,
+              0.4441396109384143
+            ],
+            [
+              0.7351263594016972,
+              0.4666790003749749
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "f1fa8052f0da20650185b98c739cda82ac8080f62cc3788a613974ba12395700"
+      },
+      {
+        "order": 74,
+        "file": "pose-074.png",
+        "frame": 224.3465,
+        "actual": 224.34649658203125,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.08605165779590607
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.4250562787055969
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            1.2719550132751465
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.6805004477500916,
+          "aperture_fstop": 25.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.7223816518428127,
+            0.454451715311153
+          ],
+          "range_uv": [
+            [
+              0.7001415398885124,
+              0.44457453041271777
+            ],
+            [
+              0.7331406498319762,
+              0.46602975955097115
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "5b81c6b572f5819940dd7c555ec4e581f0dba7ccf1736cd73796ac3e33455b83"
+      },
+      {
+        "order": 75,
+        "file": "pose-075.png",
+        "frame": 225.0,
+        "actual": 225.0,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.0895918607711792
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.44001320004463196
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            1.288931131362915
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.7023333311080933,
+          "aperture_fstop": 25.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.7215607453097439,
+            0.4542437308270691
+          ],
+          "range_uv": [
+            [
+              0.6997071904362971,
+              0.44468168550234755
+            ],
+            [
+              0.731721456401224,
+              0.4654846510465228
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "39c53f723805a36b94ad45bdf0c43a0972adf56dec74ee2de5dcecc9f6d7a234"
+      },
+      {
+        "order": 76,
+        "file": "pose-076.png",
+        "frame": 227,
+        "actual": 227.0,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.09966792166233063
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.4768775999546051
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            1.330804467201233
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.7558127045631409,
+          "aperture_fstop": 25.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.7226789208554697,
+            0.45351966977119235
+          ],
+          "range_uv": [
+            [
+              0.7017270513636167,
+              0.44464880981691507
+            ],
+            [
+              0.7315798718840822,
+              0.4640149643992807
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "5dbd3f6101450e7afa810854e5fd93931d2a3a28a6f95a1528dc4793295c0c12"
+      },
+      {
+        "order": 77,
+        "file": "pose-077.png",
+        "frame": 229,
+        "actual": 229.0,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.10752834379673004
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.5017837882041931
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            1.3594110012054443
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.7919753193855286,
+          "aperture_fstop": 25.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 1366,
+          "centre_uv": [
+            0.726709221358351,
+            0.45271855338766154
+          ],
+          "range_uv": [
+            [
+              0.706523087322042,
+              0.4442482786447834
+            ],
+            [
+              0.7350984852362668,
+              0.4627585606478961
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "0bea904414ec5a16000808da8ae31bad55c174583c13a3dc6c22f06d254dcbe1"
+      },
+      {
+        "order": 78,
+        "file": "pose-078.png",
+        "frame": 232,
+        "actual": 232.0,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.11231640726327896
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.5221163630485535
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            1.3841774463653564
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.8233211040496826,
+          "aperture_fstop": 25.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 286,
+          "centre_uv": [
+            0.7268171488329962,
+            0.45203615664111524
+          ],
+          "range_uv": [
+            [
+              0.7131952160552986,
+              0.44346593237576953
+            ],
+            [
+              0.7407806828662568,
+              0.46138334276546006
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "8baad48b2afcb2934c938a608de458a452e1253e32de3d52745f7ec756fc658a"
+      },
+      {
+        "order": 79,
+        "file": "pose-079.png",
+        "frame": 234,
+        "actual": 234.0,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.11060847342014313
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.5286091566085815
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            1.3932697772979736
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.8353333473205566,
+          "aperture_fstop": 25.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 286,
+          "centre_uv": [
+            0.7275951672948305,
+            0.4516287395262942
+          ],
+          "range_uv": [
+            [
+              0.7140958775522108,
+              0.4431305916282595
+            ],
+            [
+              0.7415070504843575,
+              0.46089669277947415
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "cb9a26c66ae9b909c102a7fc6143468fa712d3041ceef080153ff9a21bdeb238"
+      },
+      {
+        "order": 80,
+        "file": "pose-080.png",
+        "frame": 240,
+        "actual": 240.0,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.09816264361143112
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.5410370230674744
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            1.4133834838867188
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.8633497953414917,
+          "aperture_fstop": 25.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 286,
+          "centre_uv": [
+            0.723823212245372,
+            0.4510143636029193
+          ],
+          "range_uv": [
+            [
+              0.7105982009306504,
+              0.44266845020291384
+            ],
+            [
+              0.7375222274989077,
+              0.46011003829492586
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "92f082e26eab8027a9377c665811f881d44625464aa2fc8fa37504b30d3ff2d0"
+      },
+      {
+        "order": 81,
+        "file": "pose-081.png",
+        "frame": 244,
+        "actual": 244.0,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.09616883099079132
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.5500259399414062
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            1.4252068996429443
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.8790583610534668,
+          "aperture_fstop": 25.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 286,
+          "centre_uv": [
+            0.7218684322031216,
+            0.45065162199970693
+          ],
+          "range_uv": [
+            [
+              0.7088186213422794,
+              0.44241082680512317
+            ],
+            [
+              0.7354144222864002,
+              0.4596314655700696
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "da320144a59efff657f6c73347d344bb5b4a1b5bb1b40c8ea92ef215cd22391f"
+      },
+      {
+        "order": 82,
+        "file": "pose-082.png",
+        "frame": 251,
+        "actual": 251.0,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.10538752377033234
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.5676995515823364
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            1.4433138370513916
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.9013968110084534,
+          "aperture_fstop": 25.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 286,
+          "centre_uv": [
+            0.719355050881885,
+            0.45008799205977096
+          ],
+          "range_uv": [
+            [
+              0.7066237615456414,
+              0.4420542919727302
+            ],
+            [
+              0.7325825915857408,
+              0.458846091400199
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "d9d5101d946b6933ca348eabe4e21b3ee3296e2dc2da46a753068906d27cc118"
+      },
+      {
+        "order": 83,
+        "file": "pose-083.png",
+        "frame": 258,
+        "actual": 258.0,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.11711666733026505
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.5827447772026062
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            1.457200288772583
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.9179385900497437,
+          "aperture_fstop": 25.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 286,
+          "centre_uv": [
+            0.7175694924889503,
+            0.449642073590913
+          ],
+          "range_uv": [
+            [
+              0.7050639997962317,
+              0.44175959961244976
+            ],
+            [
+              0.730577550643995,
+              0.4582407543282475
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "a9078dab0a8cb7ddd0468312671999dd78ce9de1e81ced6db11542b1d6e1924b"
+      },
+      {
+        "order": 84,
+        "file": "pose-084.png",
+        "frame": 265,
+        "actual": 265.0,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.11598098278045654
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.589496374130249
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            1.4658939838409424
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.9295704364776611,
+          "aperture_fstop": 25.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 286,
+          "centre_uv": [
+            0.7163799269201263,
+            0.4493370954321677
+          ],
+          "range_uv": [
+            [
+              0.7040301896724781,
+              0.44155108620192995
+            ],
+            [
+              0.7292226702317138,
+              0.45782949764631314
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "6dadf2987cf394993cfa7bc3d3c852b79c29d82e8fc817031d57b44880bfc053"
+      },
+      {
+        "order": 85,
+        "file": "pose-085.png",
+        "frame": 278,
+        "actual": 278.0,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.11012071371078491
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.5942677855491638
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            1.4738869667053223
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.9411702752113342,
+          "aperture_fstop": 25.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 286,
+          "centre_uv": [
+            0.7152331675647149,
+            0.44906672370923695
+          ],
+          "range_uv": [
+            [
+              0.7030365799852711,
+              0.4413718364437954
+            ],
+            [
+              0.7279054969362934,
+              0.45745610894960587
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "22991889e4e0940133871fdd8e5d519ef017e31b00f9b706f9a087751824e476"
+      },
+      {
+        "order": 86,
+        "file": "pose-086.png",
+        "frame": 284,
+        "actual": 284.0,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.1212649717926979
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.600172221660614
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            1.476705551147461
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.9434155225753784,
+          "aperture_fstop": 25.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 286,
+          "centre_uv": [
+            0.7149745628900255,
+            0.4490408340648683
+          ],
+          "range_uv": [
+            [
+              0.7028055302937622,
+              0.4413721667494824
+            ],
+            [
+              0.7276330930855612,
+              0.457407220339566
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "936d0cc83809c4e407a0be580b147e2773bdac50de04bd965904b0f94faa4564"
+      },
+      {
+        "order": 87,
+        "file": "pose-087.png",
+        "frame": 291,
+        "actual": 291.0,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.1253514438867569
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.6025951504707336
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            1.4779921770095825
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.9445728063583374,
+          "aperture_fstop": 25.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 286,
+          "centre_uv": [
+            0.7148220709588416,
+            0.44913506430541056
+          ],
+          "range_uv": [
+            [
+              0.7026670239942179,
+              0.44147876215751436
+            ],
+            [
+              0.727471453688301,
+              0.4574900437031512
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "c48bd08b7607daa731021eaffb55190c705ed2cf6a1db1955dcb64ef788266a0"
+      },
+      {
+        "order": 88,
+        "file": "pose-088.png",
+        "frame": 299,
+        "actual": 299.0,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.11138835549354553
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.597374677658081
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            1.4769304990768433
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.9450526833534241,
+          "aperture_fstop": 25.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 286,
+          "centre_uv": [
+            0.7147405912231358,
+            0.4494242459193369
+          ],
+          "range_uv": [
+            [
+              0.7025918266695558,
+              0.4417608147489558
+            ],
+            [
+              0.7273655370439648,
+              0.4577801789543558
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "87e167a360008318f51c438e115b47c1f70c24013a59a1e2a0e92f787e1ac059"
+      },
+      {
+        "order": 89,
+        "file": "pose-089.png",
+        "frame": 307,
+        "actual": 307.0,
+        "kind": "pan",
+        "camera": "Yoshino | out into the light",
+        "width": 448,
+        "height": 336,
+        "samples": 6,
+        "matrix": [
+          [
+            0.9990646243095398,
+            0.032211173325777054,
+            -0.028849590569734573,
+            -0.10623323172330856
+          ],
+          [
+            -0.04324186220765114,
+            0.7442103624343872,
+            -0.6665441393852234,
+            -0.5958352088928223
+          ],
+          [
+            -6.119309503560544e-09,
+            0.6671682000160217,
+            0.7449070811271667,
+            1.4768965244293213
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "optics": {
+          "lens": 84.0,
+          "sensor_fit": "AUTO",
+          "sensor_width": 36.0,
+          "sensor_height": 24.0,
+          "clip_start": 0.00011999999696854502,
+          "clip_end": 150.0,
+          "shift_x": 0.0,
+          "shift_y": 0.0
+        },
+        "dof": {
+          "use_dof": true,
+          "focus_distance": 0.9456105828285217,
+          "aperture_fstop": 25.0,
+          "aperture_blades": 9,
+          "aperture_ratio": 1.0,
+          "aperture_rotation": 0.0
+        },
+        "framing": {
+          "active_lateral": 3,
+          "sampled_vertices": 286,
+          "centre_uv": [
+            0.7143834979900027,
+            0.4498474588473479
+          ],
+          "range_uv": [
+            [
+              0.7022119055843958,
+              0.4421633621573311
+            ],
+            [
+              0.7270245789645529,
+              0.4582235912547732
+            ]
+          ],
+          "in_frame_fraction": 1.0,
+          "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+        },
+        "sha256": "c832c71be675e8d91f0a91defecb9c5e53fbad96b0babfd0448b5ba633695466"
+      }
+    ]
+  },
+  "mp4_sha256": "e6f5180e7233a04566f9cbc9c912bc754b0c600a4371fe965cffb5d2fb6f3614"
+}

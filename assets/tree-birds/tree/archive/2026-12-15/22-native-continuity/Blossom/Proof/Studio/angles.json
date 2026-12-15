@@ -1,0 +1,615 @@
+{
+  "inputs": {
+    "Yoshino-A-Bud-Becomes-a-Branch.blend": "0c28777b77ce7cc123edaa40ef6eb5c75c00479914f81e9699af3e9b482097c4"
+  },
+  "frames": [
+    {
+      "order": 0,
+      "file": "angle-echo-0173.png",
+      "frame": 173,
+      "actual": 173.0,
+      "kind": "angle-echo",
+      "camera": "Yoshino | the other side of the shoot",
+      "width": 704,
+      "height": 528,
+      "samples": 8,
+      "matrix": [
+        [
+          -0.8227105736732483,
+          -0.3886140286922455,
+          -0.41488122940063477,
+          -0.009765421971678734
+        ],
+        [
+          -0.5684604644775391,
+          0.5624256730079651,
+          0.600441575050354,
+          0.04209273308515549
+        ],
+        [
+          -1.5099580252808664e-07,
+          0.72983318567276,
+          -0.6836252808570862,
+          0.7307102680206299
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 32.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.00011999999696854502,
+        "clip_end": 150.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.02311111055314541,
+        "aperture_fstop": 123.07691955566406,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "framing": {
+        "active_lateral": 3,
+        "sampled_vertices": 1366,
+        "centre_uv": [
+          0.47818212917869596,
+          0.4849837092838609
+        ],
+        "range_uv": [
+          [
+            0.35954436907913645,
+            0.38126423526988573
+          ],
+          [
+            0.5588434056601388,
+            0.5451118963934053
+          ]
+        ],
+        "in_frame_fraction": 1.0,
+        "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+      },
+      "sha256": "05ab8cfd31f895944cfebfe713885c0fadddc7ba032195f577bd37185428691a"
+    },
+    {
+      "order": 1,
+      "file": "angle-echo-0204.png",
+      "frame": 204,
+      "actual": 204.0,
+      "kind": "angle-echo",
+      "camera": "Yoshino | the other side of the shoot",
+      "width": 704,
+      "height": 528,
+      "samples": 8,
+      "matrix": [
+        [
+          -0.8227105736732483,
+          -0.3886140286922455,
+          -0.41488122940063477,
+          -0.015265732072293758
+        ],
+        [
+          -0.5684604644775391,
+          0.5624256730079651,
+          0.600441575050354,
+          0.03999219462275505
+        ],
+        [
+          -1.5099580252808664e-07,
+          0.72983318567276,
+          -0.6836252808570862,
+          0.7312688231468201
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 32.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.00011999999696854502,
+        "clip_end": 150.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.02311111055314541,
+        "aperture_fstop": 123.07691955566406,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "framing": {
+        "active_lateral": 3,
+        "sampled_vertices": 1366,
+        "centre_uv": [
+          0.493912325522286,
+          0.4962062333015044
+        ],
+        "range_uv": [
+          [
+            0.3571712969141726,
+            0.3320538782570386
+          ],
+          [
+            0.6974505797151983,
+            0.7004741715813427
+          ]
+        ],
+        "in_frame_fraction": 1.0,
+        "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+      },
+      "sha256": "bc3ff884407c6bd42e460b9515c1df550df050aa7298de747ef5084b80be1793"
+    },
+    {
+      "order": 2,
+      "file": "angle-echo-0208.png",
+      "frame": 208,
+      "actual": 208.0,
+      "kind": "angle-echo",
+      "camera": "Yoshino | the other side of the shoot",
+      "width": 704,
+      "height": 528,
+      "samples": 8,
+      "matrix": [
+        [
+          -0.8227105736732483,
+          -0.3886140286922455,
+          -0.41488122940063477,
+          -0.006501835770905018
+        ],
+        [
+          -0.5684604644775391,
+          0.5624256730079651,
+          0.600441575050354,
+          0.04384448006749153
+        ],
+        [
+          -1.5099580252808664e-07,
+          0.72983318567276,
+          -0.6836252808570862,
+          0.7301411628723145
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 32.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.00011999999696854502,
+        "clip_end": 150.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.02311111055314541,
+        "aperture_fstop": 123.07691955566406,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "framing": {
+        "active_lateral": 3,
+        "sampled_vertices": 1366,
+        "centre_uv": [
+          0.5020550282996942,
+          0.5024904550512543
+        ],
+        "range_uv": [
+          [
+            0.3584067223742715,
+            0.30950243802592553
+          ],
+          [
+            0.7064180163252712,
+            0.7137506184351123
+          ]
+        ],
+        "in_frame_fraction": 1.0,
+        "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+      },
+      "sha256": "f36d26a59e6ddab6ade848fc16b54b2cc04bb6c46b70997d047545dd32cf1b22"
+    },
+    {
+      "order": 3,
+      "file": "angle-echo-0234.png",
+      "frame": 234,
+      "actual": 234.0,
+      "kind": "angle-echo",
+      "camera": "Yoshino | the other side of the shoot",
+      "width": 704,
+      "height": 528,
+      "samples": 8,
+      "matrix": [
+        [
+          -0.8227105736732483,
+          -0.3886140286922455,
+          -0.41488122940063477,
+          -0.010879958979785442
+        ],
+        [
+          -0.5684604644775391,
+          0.5624256730079651,
+          0.600441575050354,
+          0.04271375387907028
+        ],
+        [
+          -1.5099580252808664e-07,
+          0.72983318567276,
+          -0.6836252808570862,
+          0.7303150296211243
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 32.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.00011999999696854502,
+        "clip_end": 150.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.02311111055314541,
+        "aperture_fstop": 123.07691955566406,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "framing": {
+        "active_lateral": 3,
+        "sampled_vertices": 286,
+        "centre_uv": [
+          0.555330844699998,
+          0.541945446268151
+        ],
+        "range_uv": [
+          [
+            0.37126415739280133,
+            0.35224380453024673
+          ],
+          [
+            0.7481344411250611,
+            0.7194342017746989
+          ]
+        ],
+        "in_frame_fraction": 1.0,
+        "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+      },
+      "sha256": "7b4fe51da723bcca3b9e009e6af73b71bf2f3d58913afcc4aea493d19c7fdf7f"
+    },
+    {
+      "order": 4,
+      "file": "angle-late-0643.png",
+      "frame": 643,
+      "actual": 643.0,
+      "kind": "angle-late",
+      "camera": "Yoshino | a higher fork",
+      "width": 704,
+      "height": 528,
+      "samples": 8,
+      "matrix": [
+        [
+          0.8321229815483093,
+          -0.4666309952735901,
+          0.29971128702163696,
+          -0.2163006216287613
+        ],
+        [
+          0.554591178894043,
+          0.7001452445983887,
+          -0.4496946632862091,
+          0.8817296624183655
+        ],
+        [
+          3.678815829744053e-08,
+          0.5404185056686401,
+          0.8413963913917542,
+          2.335630416870117
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 56.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.00011999999696854502,
+        "clip_end": 150.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.03422222286462784,
+        "aperture_fstop": 145.4545440673828,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "framing": {
+        "active_lateral": 57,
+        "sampled_vertices": 1366,
+        "centre_uv": [
+          0.4557594470152408,
+          0.4700678935684069
+        ],
+        "range_uv": [
+          [
+            0.338616590862331,
+            0.360953228894181
+          ],
+          [
+            0.5700448320678656,
+            0.5495701430169883
+          ]
+        ],
+        "in_frame_fraction": 1.0,
+        "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+      },
+      "sha256": "314f0f568e0aa6d347a2cc5d0e1cb2c7a7443e309a5949f422a7a855707310b1"
+    },
+    {
+      "order": 5,
+      "file": "angle-late-0653.png",
+      "frame": 653,
+      "actual": 653.0,
+      "kind": "angle-late",
+      "camera": "Yoshino | a higher fork",
+      "width": 704,
+      "height": 528,
+      "samples": 8,
+      "matrix": [
+        [
+          0.8321229815483093,
+          -0.4666309952735901,
+          0.29971128702163696,
+          -0.21267448365688324
+        ],
+        [
+          0.554591178894043,
+          0.7001452445983887,
+          -0.4496946632862091,
+          0.8783673644065857
+        ],
+        [
+          3.678815829744053e-08,
+          0.5404185056686401,
+          0.8413963913917542,
+          2.3331127166748047
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 56.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.00011999999696854502,
+        "clip_end": 150.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.03422222286462784,
+        "aperture_fstop": 145.4545440673828,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "framing": {
+        "active_lateral": 57,
+        "sampled_vertices": 1366,
+        "centre_uv": [
+          0.47348755357174976,
+          0.4826583487745199
+        ],
+        "range_uv": [
+          [
+            0.339815782375836,
+            0.3416853277049323
+          ],
+          [
+            0.6202833046829539,
+            0.5861301618569517
+          ]
+        ],
+        "in_frame_fraction": 1.0,
+        "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+      },
+      "sha256": "cc0fbb72e4d6c74ee70fa1880288f31d8ad37c03d7e685d8ae1dca3e30c86403"
+    },
+    {
+      "order": 6,
+      "file": "angle-late-0655.png",
+      "frame": 655,
+      "actual": 655.0,
+      "kind": "angle-late",
+      "camera": "Yoshino | a higher fork",
+      "width": 704,
+      "height": 528,
+      "samples": 8,
+      "matrix": [
+        [
+          0.8321229815483093,
+          -0.4666309952735901,
+          0.29971128702163696,
+          -0.21176104247570038
+        ],
+        [
+          0.554591178894043,
+          0.7001452445983887,
+          -0.4496946632862091,
+          0.8768543004989624
+        ],
+        [
+          3.678815829744053e-08,
+          0.5404185056686401,
+          0.8413963913917542,
+          2.3324618339538574
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 56.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.00011999999696854502,
+        "clip_end": 150.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.03422222286462784,
+        "aperture_fstop": 145.4545440673828,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "framing": {
+        "active_lateral": 57,
+        "sampled_vertices": 1366,
+        "centre_uv": [
+          0.479267254742323,
+          0.445371213912666
+        ],
+        "range_uv": [
+          [
+            0.3428532116506677,
+            0.2908204035511064
+          ],
+          [
+            0.7805354352845866,
+            0.6229209859452153
+          ]
+        ],
+        "in_frame_fraction": 1.0,
+        "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+      },
+      "sha256": "36434ec9ef5ebd0d2c6e3e12ce2592548e5524379071b6b5d30dbc0f40ce8ac6"
+    },
+    {
+      "order": 7,
+      "file": "angle-late-0732.png",
+      "frame": 732,
+      "actual": 732.0,
+      "kind": "angle-late",
+      "camera": "Yoshino | a higher fork",
+      "width": 704,
+      "height": 528,
+      "samples": 8,
+      "matrix": [
+        [
+          0.8321229815483093,
+          -0.4666309952735901,
+          0.29971128702163696,
+          -0.21884189546108246
+        ],
+        [
+          0.554591178894043,
+          0.7001452445983887,
+          -0.4496946632862091,
+          0.8643784523010254
+        ],
+        [
+          3.678815829744053e-08,
+          0.5404185056686401,
+          0.8413963913917542,
+          2.333139657974243
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 56.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.00011999999696854502,
+        "clip_end": 150.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.03422222286462784,
+        "aperture_fstop": 145.4545440673828,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "framing": {
+        "active_lateral": 57,
+        "sampled_vertices": 286,
+        "centre_uv": [
+          0.44813238485505813,
+          0.43205043023263123
+        ],
+        "range_uv": [
+          [
+            0.3334844497615831,
+            0.29233107346297654
+          ],
+          [
+            0.5863079055852473,
+            0.5479955778989427
+          ]
+        ],
+        "in_frame_fraction": 1.0,
+        "scope": "New scale and cuff vertices tested against camera frustum, not occlusion by other objects."
+      },
+      "sha256": "c1679b78d287d3dd94c04eb4a568307cbf5f2c9408aeae7312ec45cb8c252805"
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "inputs": {
+    "Yoshino-A-Bud-Becomes-a-Branch.blend": "0c28777b77ce7cc123edaa40ef6eb5c75c00479914f81e9699af3e9b482097c4",
+    "Yoshino-Petals-in-Flight.blend": "d196e55f3da62a79576517cd543061691313d0d0a2b71f723aa77bd04458ccb8"
+  },
+  "frames": [
+    {
+      "order": 0,
+      "file": "swell-0173.png",
+      "frame": 173,
+      "actual": 173.0,
+      "kind": "swell",
+      "camera": "Yoshino | from a single bud",
+      "width": 704,
+      "height": 528,
+      "samples": 8,
+      "matrix": [
+        [
+          0.9990646243095398,
+          0.032211173325777054,
+          -0.028849594295024872,
+          -0.0017523732967674732
+        ],
+        [
+          -0.04324186593294144,
+          0.7442103028297424,
+          -0.6665441989898682,
+          0.0008074380457401276
+        ],
+        [
+          -6.044335698618397e-09,
+          0.6671682596206665,
+          0.7449070811271667,
+          0.7771790623664856
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 84.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.00011999999696854502,
+        "clip_end": 150.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.04106666520237923,
+        "aperture_fstop": 181.81817626953125,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "matrix_max_abs_delta": 5.960464477539063e-08,
+      "sha256": "d595006c5451ac3ed5d757c8f080edc349046cb84c13a3260bb606f540fb6264"
+    },
+    {
+      "order": 1,
+      "file": "swell-0203.png",
+      "frame": 203,
+      "actual": 203.0,
+      "kind": "swell",
+      "camera": "Yoshino | from a single bud",
+      "width": 704,
+      "height": 528,
+      "samples": 8,
+      "matrix": [
+        [
+          0.9990646243095398,
+          0.032211173325777054,
+          -0.028849594295024872,
+          -0.009291598573327065
+        ],
+        [
+          -0.04324186593294144,
+          0.7442103028297424,
+          -0.6665441989898682,
+          -0.002194451168179512
+        ],
+        [
+          -6.044335698618397e-09,
+          0.6671682596206665,
+          0.7449070811271667,
+          0.778001606464386
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 84.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.00011999999696854502,
+        "clip_end": 150.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.04106666520237923,
+        "aperture_fstop": 181.81817626953125,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "matrix_max_abs_delta": 5.960464477539063e-08,
+      "sha256": "c38f3728b9d34e180555c4b58b4da994e6b4b77dab92c8b4d6e7945496952890"
+    },
+    {
+      "order": 2,
+      "file": "swell-0207.png",
+      "frame": 207,
+      "actual": 207.0,
+      "kind": "swell",
+      "camera": "Yoshino | from a single bud",
+      "width": 704,
+      "height": 528,
+      "samples": 8,
+      "matrix": [
+        [
+          0.9990646243095398,
+          0.032211173325777054,
+          -0.028849594295024872,
+          -0.0005409540608525276
+        ],
+        [
+          -0.04324186593294144,
+          0.7442103028297424,
+          -0.6665441989898682,
+          0.0016525909304618835
+        ],
+        [
+          -6.044335698618397e-09,
+          0.6671682596206665,
+          0.7449070811271667,
+          0.7768775820732117
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 84.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.00011999999696854502,
+        "clip_end": 150.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.04106666520237923,
+        "aperture_fstop": 181.81817626953125,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "matrix_max_abs_delta": 5.960464477539063e-08,
+      "sha256": "bc8e13abf25aa1323dc594cf26d222fa02d6dfe2b8084f4897c59beeb9663143"
+    },
+    {
+      "order": 3,
+      "file": "swell-0234.png",
+      "frame": 234,
+      "actual": 234.0,
+      "kind": "swell",
+      "camera": "Yoshino | from a single bud",
+      "width": 704,
+      "height": 528,
+      "samples": 8,
+      "matrix": [
+        [
+          0.9990646243095398,
+          0.032211173325777054,
+          -0.028849594295024872,
+          -0.0028669098392128944
+        ],
+        [
+          -0.04324186593294144,
+          0.7442103028297424,
+          -0.6665441989898682,
+          0.0014284588396549225
+        ],
+        [
+          -6.044335698618397e-09,
+          0.6671682596206665,
+          0.7449070811271667,
+          0.77678382396698
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 84.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.00011999999696854502,
+        "clip_end": 150.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.04106666520237923,
+        "aperture_fstop": 181.81817626953125,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "matrix_max_abs_delta": 5.960464477539063e-08,
+      "sha256": "969a4eb2642d399a07bab5f65feac3ed38bb1656d74b68f38cdc5c86e64fa6d5"
+    },
+    {
+      "order": 4,
+      "file": "swell-0391.png",
+      "frame": 391,
+      "actual": 391.0,
+      "kind": "swell",
+      "camera": "Yoshino | from a single bud",
+      "width": 704,
+      "height": 528,
+      "samples": 8,
+      "matrix": [
+        [
+          0.9990646243095398,
+          0.032211173325777054,
+          -0.028849594295024872,
+          0.010374028235673904
+        ],
+        [
+          -0.04324186593294144,
+          0.7442103028297424,
+          -0.6665441989898682,
+          0.006969397887587547
+        ],
+        [
+          -6.044335698618397e-09,
+          0.6671682596206665,
+          0.7449070811271667,
+          0.7754773497581482
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 84.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.00011999999696854502,
+        "clip_end": 150.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.04106666520237923,
+        "aperture_fstop": 181.81817626953125,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "matrix_max_abs_delta": 5.960464477539063e-08,
+      "sha256": "522ae8be93417089ce16772111830bbe9c135433f8a1cf196be30e5c5fc8ad3c"
+    },
+    {
+      "order": 5,
+      "file": "echo-0204.png",
+      "frame": 204,
+      "actual": 204.0,
+      "kind": "echo",
+      "camera": "Yoshino | the other side of the shoot",
+      "width": 704,
+      "height": 528,
+      "samples": 8,
+      "matrix": [
+        [
+          -0.8227105736732483,
+          -0.3886140286922455,
+          -0.41488128900527954,
+          -0.03084682486951351
+        ],
+        [
+          -0.5684605240821838,
+          0.5624256134033203,
+          0.600441575050354,
+          0.06254211068153381
+        ],
+        [
+          -1.5099580252808664e-07,
+          0.7298332452774048,
+          -0.6836252212524414,
+          0.7055948972702026
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 84.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.00011999999696854502,
+        "clip_end": 150.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.06066666543483734,
+        "aperture_fstop": 123.07691955566406,
+        "aperture_blades": 9,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "matrix_max_abs_delta": 5.960464477539063e-08,
+      "sha256": "b7b2f0a4584ac215220e776b89463b7cf2f1b43ac98bdc4a90d652d377a3b56c"
+    }
+  ]
+}
