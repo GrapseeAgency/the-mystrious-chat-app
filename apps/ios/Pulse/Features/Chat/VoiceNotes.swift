@@ -701,8 +701,15 @@ struct SignedChatVoice: View {
     let mine: Bool
     @StateObject private var playback = PrivateChatVoicePlayback()
     @State private var reviewed: PrivateChatVoicePlayback.Source?
-    @AppStorage(VoicePlaybackManager.rateKey) private var rate = VoicePlaybackManager.defaultRate
+    @AppStorage(VoicePlaybackManager.rateKey) private var storedRate = Double(VoicePlaybackManager.defaultRate)
     @Environment(\.scenePhase) private var phase
+
+    // AppStorage supports Double. The audio player and the shared rate choices
+    // still use Float and the same existing UserDefaults key.
+    private var rate: Float {
+        let saved = Float(storedRate)
+        return VoicePlaybackManager.rates.contains(saved) ? saved : VoicePlaybackManager.defaultRate
+    }
 
     private var source: PrivateChatVoicePlayback.Source? {
         phase == .active ? PrivateChatVoicePlayback.source(message, session) : nil
@@ -712,8 +719,9 @@ struct SignedChatVoice: View {
         let toggle: (() -> Void)? = source != nil && source == reviewed ? togglePlayback : nil
         VoiceBubble(message: message, mine: mine, playback: playback.state, rate: rate, onPlayToggle: toggle,
                     onRateCycle: {
-                        rate = VoicePlaybackManager.nextRate(after: rate)
-                        playback.setRate(rate)
+                        let next = VoicePlaybackManager.nextRate(after: rate)
+                        storedRate = Double(next)
+                        playback.setRate(next)
                     }, onTranscribe: nil, onSeek: { fraction in
                         guard let reviewed, reviewed == source else { return }
                         playback.seek(fraction, message: message, session: session)

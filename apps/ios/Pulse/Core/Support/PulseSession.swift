@@ -305,7 +305,6 @@ public final class PulseSession: ObservableObject {
     /// the share picker, and notification reconciliation.
     let inboxSnapshots = PassthroughSubject<[WireConversationSummary], Never>()
 
-    @discardableResult
     private struct CanonicalInboxPage {
         let request: UInt64, receivedAt: TimeInterval
         let rooms: [WireConversationSummary]
@@ -324,6 +323,7 @@ public final class PulseSession: ObservableObject {
     /// Every mounted consumer and the foreground repair lane share one
     /// signed, durable inbox projection. A caller leaving its view does not
     /// cancel useful work for the still-active session.
+    @discardableResult
     func refreshCanonicalInbox(client: PulseAPIClient, epoch: UUID, store: PulseStore,
                                reuseRecent: Bool = true) async throws -> [WireConversationSummary]? {
         func eligible() -> Bool {

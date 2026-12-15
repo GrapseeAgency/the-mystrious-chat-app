@@ -4885,13 +4885,13 @@ final class RoomViewModel: ObservableObject {
     @Published private(set) var maskTransportAvailable = false
     @Published private(set) var maskAudienceEligible = false
     @Published private(set) var maskBusy = false
-    @Published fileprivate(set) var maskSealCue: RoomMaskSealCue?
+    @Published fileprivate var maskSealCue: RoomMaskSealCue?
     private var maskSealExpiry: Task<Void, Never>?
     fileprivate struct MaskActionNotice {
         let message: String
         let namedSending: Bool
     }
-    @Published fileprivate(set) var maskActionNotice: MaskActionNotice?
+    @Published fileprivate var maskActionNotice: MaskActionNotice?
     private var maskNoticeExpiry: Task<Void, Never>?
     private var maskForegroundEpoch = UUID()
 
