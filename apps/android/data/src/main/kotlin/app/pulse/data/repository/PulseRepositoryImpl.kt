@@ -2709,12 +2709,16 @@ class PulseRepositoryImpl constructor(
                             } else if (received != null || canonical.mask != null) {
                                 continue
                             }
-                            if (reviewedForwardSource(queued.wirePayload) != null ||
-                                !matchesStructuredDelivery(queued.kind, queued.wirePayload, saved, wire.toDomain(), canonical)) continue
+                            if (reviewedForwardSource(queued.wirePayload) != null) continue
+                            val observed = wire.toDomain()
+                            val terminal = settlesRetiredThreadExpression(queued.kind, queued.wirePayload, saved, observed,
+                                canonical, ThreadExpressionProof(clientId, ThreadExpressionProof.Source.SIGNED_HISTORY))
+                            if (!terminal && !matchesStructuredDelivery(queued.kind, queued.wirePayload, saved, observed, canonical)) continue
                             outboxDao.deleteByClientId(clientId)
                             messageDao.deleteById(localId)
                             attachmentConsumptionDao.deleteOutcome(clientId, "queued")
-                            settled.add(Triple(clientId,canonical,saved))
+                            // Committed but no longer viewable: settle recovery without delivery motion or success fanout.
+                            if (!terminal) settled.add(Triple(clientId,canonical,saved))
                         }
                         requireScope()
                         if (next == null) wave7Dao.delete(key)
@@ -3632,8 +3636,10 @@ class PulseRepositoryImpl constructor(
                             "The thread effect receipt wasn't confirmed."
                         }
                         val receipt = response.value.toReceipt()
+                        val proof = if (requiresExactClientId)
+                            ThreadExpressionProof(clientId, ThreadExpressionProof.Source.SEND_ACK) else null
                         val retained = commitSendAcknowledgement(clientId, receipt.message, temp.conversationId,
-                            temp.authorId, deliveryEpoch, original, watermark)
+                            temp.authorId, deliveryEpoch, original, watermark, proof)
                         scheduleConversationsRefresh()
                         Result.success(receipt.copy(message = retained))
                     }
@@ -6900,7 +6906,10 @@ class PulseRepositoryImpl constructor(
         return attemptOutboxSend(entry, binding)
     }
 
-    private suspend fun attemptOutboxSend(entry: OutboxEntry, binding: SignedGatewayBinding): Result<Message> {
+    private suspend fun attemptOutboxSend(
+        entry: OutboxEntry, binding: SignedGatewayBinding,
+        recordThreadProof: (ThreadExpressionProof) -> Unit = {},
+    ): Result<Message> {
         requireSignedRoomRead(binding)
         if(dmRetired(entry.conversationId))return Result.failure(OutboxDeliveryException(OutboxFailureClass.DROP,"Conversation retired"))
         val current = outboxDao.pendingByClientId(entry.clientId)
@@ -7052,7 +7061,11 @@ class PulseRepositoryImpl constructor(
                 if ((threadAttachment || threadExpression) && returned?.sendClientId != entry.clientId) {
                     val label = if (threadExpression) "effect" else "attachment"
                     Result.failure(OutboxDeliveryException(OutboxFailureClass.RETRY, "The thread $label receipt wasn't confirmed."))
-                } else Result.success(r.value.messageOrThrow())
+                } else {
+                    val real = r.value.messageOrThrow()
+                    if (threadExpression) recordThreadProof(ThreadExpressionProof(entry.clientId, ThreadExpressionProof.Source.SEND_ACK))
+                    Result.success(real)
+                }
             }
             is PulseResult.Failure -> {
                 holdMessageRetries(r, entry.conversationId)
@@ -7094,6 +7107,52 @@ class PulseRepositoryImpl constructor(
     private fun isReviewedThreadExpressionEffect(effect: String?): Boolean = when (effect) {
         "magic", "explosive", "soundword", "whisperline", "emoji_pop" -> true
         else -> false
+    }
+
+    /** Created only after comparing a raw, authenticated own sendClientId. */
+    private data class ThreadExpressionProof(val clientId: String, val source: Source) {
+        enum class Source { SEND_ACK, SIGNED_HISTORY }
+    }
+
+    private fun settlesRetiredThreadExpression(
+        queuedKind: String?, queuedPayload: String?, local: Message?, received: Message, canonical: Message,
+        proof: ThreadExpressionProof?,
+    ): Boolean {
+        if (proof == null || queuedKind != "text" || local == null || !canonical.isDeleted ||
+            local.id != app.pulse.domain.model.TEMP_MESSAGE_PREFIX + proof.clientId) return false
+        val parent = local.threadRootId ?: return false
+        val effect = app.pulse.protocol.PulseWave7Logic.receiptBoundEffect(queuedPayload)
+        if (!isReviewedThreadExpressionEffect(effect) ||
+            app.pulse.protocol.PulseWave7Logic.receiptBoundEffect(local.payload) != effect ||
+            local.kind != Message.Kind.TEXT || local.isDeleted || local.viewOnce || local.anon ||
+            local.mask != null || local.topicId != null || local.replyToId != null ||
+            received.id.isBlank() || received.id.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX) ||
+            canonical.id != received.id) return false
+
+        fun sameNamedThread(row: Message): Boolean =
+            row.conversationId == local.conversationId && row.authorId == local.authorId &&
+                row.threadRootId == parent && row.topicId == local.topicId && row.createdAt == received.createdAt &&
+                row.kind == Message.Kind.TEXT && !row.viewOnce && !row.anon && row.mask == null && row.replyToId == null
+        fun redactedTombstone(row: Message): Boolean {
+            val deletedAt = app.pulse.core.time.PulseTime.epochMs(row.deletedAt)
+            val createdAt = app.pulse.core.time.PulseTime.epochMs(row.createdAt)
+            return row.isDeleted && createdAt > 0L && deletedAt >= createdAt &&
+                row.payload == null && (row.body.isEmpty() || row.body == "Deleted message") &&
+                row.imagePath == null && row.audioPath == null && row.filePath == null &&
+                row.fileName == null && row.fileSize == null && row.durationMs == null &&
+                row.poll == null && row.linkPreview == null && row.replyToBody == null &&
+                row.replyToAuthor == null && row.quoteBounds == null
+        }
+
+        if (!sameNamedThread(received) || !sameNamedThread(canonical) || !redactedTombstone(canonical)) return false
+        return if (received.isDeleted) {
+            // Neither a bare 410 nor a tombstone-shaped send response proves the original operation.
+            proof.source == ThreadExpressionProof.Source.SIGNED_HISTORY && redactedTombstone(received)
+        } else {
+            // A delayed exact live receipt settles, but it never replaces the canonical tombstone.
+            app.pulse.protocol.PulseWave7Logic.receiptBoundEffect(received.payload) == effect &&
+                received.body == local.body.trim()
+        }
     }
 
     private fun matchesStructuredDelivery(
@@ -7154,7 +7213,8 @@ class PulseRepositoryImpl constructor(
     }
 
     private suspend fun commitSendAcknowledgement(clientId: String, real: Message, room: String,
-        owner: String, epoch: String, binding: SignedGatewayBinding? = null, startedAt: MessageFetchFence? = null): Message {
+        owner: String, epoch: String, binding: SignedGatewayBinding? = null, startedAt: MessageFetchFence? = null,
+        threadProof: ThreadExpressionProof? = null): Message {
         fun requireScope() {
             requireConversationOwner(owner, epoch)
             if (binding != null) requireSignedRoomRead(binding)
@@ -7183,7 +7243,8 @@ class PulseRepositoryImpl constructor(
                     app.pulse.domain.sync.mergeMessageState(prior, retainedProjection))
                 val queued = outboxDao.byClientId(clientId)
                 if (queued != null || local != null) {
-                    check(matchesStructuredDelivery(queued?.kind, queued?.wirePayload, local, real, accepted)) {
+                    val terminal = settlesRetiredThreadExpression(queued?.kind, queued?.wirePayload, local, real, accepted, threadProof)
+                    check(terminal || matchesStructuredDelivery(queued?.kind, queued?.wirePayload, local, real, accepted)) {
                         "The saved message does not match the delivery acknowledgement."
                     }
                 }
@@ -7258,16 +7319,22 @@ class PulseRepositoryImpl constructor(
             val original = this@PulseRepositoryImpl
             val scoped = object : PulseRepository by original {
                 var watermark: MessageFetchFence? = null
+                var threadProof: ThreadExpressionProof? = null
                 override suspend fun attemptOutboxSend(entry: OutboxEntry): Result<Message> {
                     requireSignedRoomRead(binding)
                     watermark = messageFetchFence()
-                    return original.attemptOutboxSend(entry, binding)
+                    threadProof = null
+                    return original.attemptOutboxSend(entry, binding) { threadProof = it }
                 }
                 override suspend fun resolveOutboxDelivery(entry: OutboxEntry, real: Message) {
-                    val retained = commitSendAcknowledgement(entry.clientId, real, entry.conversationId, owner, epoch, binding, watermark)
+                    val proof = threadProof?.takeIf { it.clientId == entry.clientId }
+                    threadProof = null
+                    val retained = commitSendAcknowledgement(entry.clientId, real, entry.conversationId, owner, epoch, binding, watermark, proof)
                     requireSignedRoomRead(binding)
                     scheduleConversationsRefresh()
-                    eventsBus.tryEmit(PulseEvent.OutboxFlushed(entry.clientId, retained))
+                    if (proof == null || !retained.isDeleted) {
+                        eventsBus.tryEmit(PulseEvent.OutboxFlushed(entry.clientId, retained))
+                    }
                 }
                 override suspend fun dropOutboxEntry(clientId: String, reason: String) {
                     original.dropOutboxEntry(clientId, reason, binding)

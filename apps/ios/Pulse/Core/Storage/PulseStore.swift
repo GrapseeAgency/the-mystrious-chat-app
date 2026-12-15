@@ -937,7 +937,8 @@ public final class PulseStore: Sendable {
                         continue
                     }
                     guard Self.matchesStructuredDelivery(intent: intent, local: local,
-                                                               received: received, canonical: message) else { continue }
+                                                          received: received, canonical: message,
+                                                          fromSignedOwnerHistory: true) else { continue }
                     try Self.retireDeliveredOutbox(clientId: clientId, db: db)
                     confirmed.append((clientId, message))
                 }
@@ -1319,7 +1320,8 @@ public final class PulseStore: Sendable {
     }
 
     private static func matchesStructuredDelivery(intent: PulseOutboxForward?, local: WireChatMessage?,
-                                                  received: WireChatMessage, canonical: WireChatMessage) -> Bool {
+                                                  received: WireChatMessage, canonical: WireChatMessage,
+                                                  fromSignedOwnerHistory: Bool = false) -> Bool {
         if intent?.kind == "poll" || local?.kind == "poll" || received.kind == "poll" ||
             canonical.kind == "poll" || received.poll != nil || canonical.poll != nil {
             guard intent?.kind == "poll", let local, local.kind == "poll",
@@ -1369,13 +1371,46 @@ public final class PulseStore: Sendable {
                   intent?.topicId == local.topicId, intent?.replyToId == local.replyTo?.id else { return false }
         }
         let exactTextAndRoute = isThreadEffect || ["magic", "whisperline", "soundword", "emoji_pop"].contains(queued)
-        return [received, canonical].allSatisfy {
-            $0.confirmsInteraction(queued) && $0.conversationId == local.conversationId && $0.senderId == local.senderId &&
-                (queued != PulseEmojiBurstStyle.wire || $0.content == originalText) &&
+        func matchesLiveReceipt(_ row: WireChatMessage) -> Bool {
+            row.confirmsInteraction(queued) && row.conversationId == local.conversationId && row.senderId == local.senderId &&
+                (queued != PulseEmojiBurstStyle.wire || row.content == originalText) &&
                 (!exactTextAndRoute ||
-                 ($0.content == originalText && $0.parentId == local.parentId && $0.topicId == local.topicId)) &&
-                (!isThreadEffect || $0.replyTo?.id == local.replyTo?.id)
+                 (row.content == originalText && row.parentId == local.parentId && row.topicId == local.topicId)) &&
+                (!isThreadEffect || row.replyTo?.id == local.replyTo?.id)
         }
+        let liveReceipt = matchesLiveReceipt(received)
+        if liveReceipt && matchesLiveReceipt(canonical) { return true }
+
+        // A deletion/expiry projection no longer has its original body or
+        // effect. It cannot prove a different send or override a live mismatch.
+        // Only the exact accepted thread effect may retire its local operation.
+        guard isThreadEffect, let root = local.parentId,
+              ["magic", "explosive", "soundword", "whisperline", "emoji_pop"].contains(queued),
+              intent?.kind == "text", WireChatMessage.receiptBoundEffect(intent?.payload) == queued,
+              intent?.reviewedSource == nil, intent?.maskSessionId == nil, intent?.anon != true, intent?.viewOnce != true,
+              local.kind == "text", local.topicId == nil, local.replyTo == nil,
+              local.mask == nil, local.anon != true, local.viewOnce != true else { return false }
+        func matchesNamedThread(_ row: WireChatMessage) -> Bool {
+            row.id == received.id && row.createdAt == received.createdAt &&
+                row.conversationId == local.conversationId && row.senderId == local.senderId &&
+                row.kind == "text" && row.parentId == root && row.topicId == nil && row.replyTo == nil &&
+                row.mask == nil && row.anon != true && row.viewOnce != true &&
+                (row.sendClientId == nil || row.sendClientId == received.sendClientId)
+        }
+        func matchesTombstone(_ row: WireChatMessage) -> Bool {
+            guard let deleted = row.deletedAt.flatMap(PulseFormat.date),
+                  let created = PulseFormat.date(row.createdAt), deleted >= created else { return false }
+            return matchesNamedThread(row) && row.payload == nil && (row.content.isEmpty || row.content == "Deleted message") &&
+                row.imagePath == nil && row.audioPath == nil && row.filePath == nil &&
+                row.fileName == nil && row.fileSize == nil && row.durationMs == nil &&
+                row.poll == nil && row.linkPreview == nil
+        }
+        guard matchesTombstone(canonical) else { return false }
+        // An exact live ACK may finish after a newer tombstone lands. A
+        // tombstone-only proof is admitted only by the signed own-history
+        // caller, with its exact sendClientId check above. Neither proves read.
+        return (liveReceipt && matchesNamedThread(received)) ||
+            (fromSignedOwnerHistory && matchesTombstone(received))
     }
 
     /// The acknowledgement is one SQLite transaction, never three independent writes.

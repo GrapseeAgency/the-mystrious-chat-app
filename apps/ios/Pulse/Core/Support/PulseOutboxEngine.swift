@@ -567,8 +567,16 @@ public final class PulseOutboxEngine: ObservableObject {
                 guard canWork, !Task.isCancelled else { return false }
                 let real = try store.resolveDelivery(clientId: entry.clientId, message: receipt.message, projection: projection)
                 _ = refreshPendingCount()
+                // Use the committed projection to retire the optimistic UI row.
+                // A vanished thread effect has no new send celebration.
                 onEvent?(.delivered(message: real, conversationId: entry.conversationId, clientId: entry.clientId))
-                onAcknowledgement?(receipt)
+                let threadEffect = forward?.parentId != nil &&
+                    WireChatMessage.receiptBoundEffect(forward?.payload).map {
+                        ["magic", "explosive", "soundword", "whisperline", "emoji_pop"].contains($0)
+                    } == true
+                if !threadEffect || (real.deletedAt == nil && PulseRemediationLogic.isAlive(real.expiresAt)) {
+                    onAcknowledgement?(receipt)
+                }
             } catch {
                 if Task.isCancelled || !canWork { return false }
                 if postingReviewedForward, let failure = error as? PulseAPIClient.Failure,
