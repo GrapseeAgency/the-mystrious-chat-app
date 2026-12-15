@@ -1216,7 +1216,7 @@ private struct RoomContent: View {
             }
         }
         .sheet(item: $threadRoot, onDismiss: { threadJumpMessageId = nil }) { root in
-            ThreadView(conversation: conversation, root: root, session: session,
+            ThreadView(conversation: conversation, root: root, session: session, roomViewModel: viewModel,
                 initialJumpMessageId: threadJumpMessageId, readAuthority: threadReadAuthority)
                 .id(threadReadAuthority.id)
         }

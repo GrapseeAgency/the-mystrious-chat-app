@@ -14,6 +14,8 @@ struct ThreadView: View {
     let conversation: WireConversationSummary
     let root: WireChatMessage
     @ObservedObject var session: PulseSession
+    // Use the live room's Mask state, not a value captured when the sheet opened.
+    @ObservedObject var roomViewModel: RoomViewModel
     var initialJumpMessageId: String? = nil
 
     enum Phase: Equatable { case loading, loaded, failed(String) }
@@ -124,8 +126,17 @@ struct ThreadView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var viewerId: String { session.viewer?.id ?? "" }
+    private var holdsNamedThreadActions: Bool {
+        conversation.isGroup && roomViewModel.maskTransmissionHeld
+    }
+    private var threadMaskHoldMessage: String {
+        if roomViewModel.maskNeedsRefresh || roomViewModel.maskBusy {
+            return "Confirm your mask status in the chat before sending a thread reply. Your draft is kept."
+        }
+        return "Thread replies use your name. End your mask in the chat before replying. Your draft is kept."
+    }
     private var mayPost: Bool {
-        guard !viewerId.isEmpty, !conversation.dmBlockedNow else { return false }
+        guard !holdsNamedThreadActions, !viewerId.isEmpty, !conversation.dmBlockedNow else { return false }
         return conversation.broadcastMode != true || conversation.members.first(where: { $0.id == viewerId })?.role == "admin"
     }
     private var canSend: Bool { mayPost && !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !rootUnavailable &&
@@ -282,6 +293,8 @@ struct ThreadView: View {
                 }
                 if rootUnavailable {
                     Text("This thread is no longer available. Your draft is kept.").font(.footnote).padding()
+                } else if holdsNamedThreadActions {
+                    Label(threadMaskHoldMessage, systemImage: "lock").font(.footnote).padding(12)
                 } else if !mayPost {
                     Label("This thread is read-only for you.", systemImage: "lock").font(.footnote).padding(12)
                 } else if threadRecorder != nil {
@@ -411,6 +424,21 @@ struct ThreadView: View {
         }
         .onChange(of: rootUnavailable) { _, unavailable in
             if unavailable { clearAttachment(); attachmentRecoveryChecked = false }
+        }
+        .onChange(of: holdsNamedThreadActions) { _, held in
+            guard held else { return }
+            composerFocused = false
+            showPollComposer = false
+            pollComposerScope = nil
+            pollTask?.cancel(); pollTask = nil; pollTicket = nil
+            closePollCandidate = nil
+            if threadRecorder != nil || voicePermissionPending { cancelVoiceCapture() }
+            if attachmentIntent != nil && attachmentReview == nil {
+                // Invalidate a picker/import that returns after the Mask state changed.
+                // Any already committed attachment journal remains recoverable.
+                clearAttachment()
+                attachmentRecoveryChecked = false
+            }
         }
         .onChange(of: session.sessionGeneration) { _, _ in
             clearAttachment()
@@ -598,7 +626,8 @@ struct ThreadView: View {
     }
 
     private func visiblePoll(_ message: WireChatMessage) -> WireChatMessage? {
-        guard scopeVisible, confirmationScope != nil, !rootUnavailable, message.conversationId == conversation.id,
+        guard !holdsNamedThreadActions, scopeVisible, confirmationScope != nil, !rootUnavailable,
+              message.conversationId == conversation.id,
               PulseRemediationLogic.threadRootAvailable(parent ?? root, roomId: conversation.id, rootId: root.id) else { return nil }
         let current = message.id == root.id ? parent : replies.first(where: { $0.id == message.id })
         guard let current, current.id == root.id || current.parentId == root.id,
@@ -928,7 +957,7 @@ struct ThreadView: View {
     }
 
     private var retryAllowed: Bool {
-        session.ready && draftSession == session.sessionGeneration && !rootUnavailable &&
+        !holdsNamedThreadActions && session.ready && draftSession == session.sessionGeneration && !rootUnavailable &&
             PulseRemediationLogic.threadRootAvailable(parent ?? root, roomId: conversation.id, rootId: root.id)
     }
 
@@ -1335,7 +1364,7 @@ struct ThreadView: View {
                         }), axis: .vertical).lineLimit(1...4).disabled(attachmentCaptionConflict)
                         if let errorText { Text(errorText).font(.caption).foregroundStyle(.secondary) }
                     } else {
-                        Text("Return to this thread to review the attachment.")
+                        Text(holdsNamedThreadActions ? threadMaskHoldMessage : "Return to this thread to review the attachment.")
                     }
                 }
             }
@@ -1481,7 +1510,6 @@ struct ThreadView: View {
         } trailing: {
             Button {
                 sendReply()
-                PulseHaptics.tap()
             } label: {
                 Image(systemName: "arrow.up.circle.fill")
                     .font(.system(size: 32))
@@ -1506,6 +1534,7 @@ struct ThreadView: View {
         do {
             let message = try PulseTextDelivery.enqueue(store: store, viewer: viewer,
                 conversationId: conversation.id, content: draft, parentId: root.id, draftJournal: draftJournal)
+            PulseHaptics.tap()
             appendReply(message)
             initialJumpResolved = true // Sending intentionally returns to the new reply.
             tailScrollRevision += 1
