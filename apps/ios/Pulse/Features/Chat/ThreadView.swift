@@ -514,7 +514,7 @@ struct ThreadView: View {
                     message: parentMessage,
                     mine: parentMessage.senderId == viewerId,
                     groupChat: conversation.isGroup,
-                    privateConversationID: conversation.isGroup ? nil : conversation.id,
+                    privateConversationID: (conversation.isGroup || conversation.isSelf == true) ? nil : conversation.id,
                     viewerColor: { colorOf(senderId: parentMessage.senderId) },
                     // Wave 8 - thread bubbles honor the prefs corner token too.
                     bubbleRadius: session.prefs?.bubbleRadius ?? .lg,
@@ -569,7 +569,7 @@ struct ThreadView: View {
                         message: reply,
                         mine: reply.senderId == viewerId,
                         groupChat: conversation.isGroup,
-                        privateConversationID: conversation.isGroup ? nil : conversation.id,
+                        privateConversationID: (conversation.isGroup || conversation.isSelf == true) ? nil : conversation.id,
                         viewerColor: { colorOf(senderId: reply.senderId) },
                         // Wave 8 - prefs corner token (session handoff).
                         bubbleRadius: session.prefs?.bubbleRadius ?? .lg,

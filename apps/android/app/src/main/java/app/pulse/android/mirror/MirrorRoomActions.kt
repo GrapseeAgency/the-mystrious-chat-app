@@ -1061,13 +1061,20 @@ private fun MirrorThreadTextBubble(message: Message, mine: Boolean, viewerId: St
                 !message.id.startsWith("local_")) {
                 TextButton(onClick = onDocument) { Text(message.fileName ?: "Open document", color = ink) }
                 if (message.body.isNotBlank()) MirrorEmojiText(message.body, color = ink, fontSize = 13.sp)
-            } else if (effect == EmojiBurstStyle.Wire) {
-                androidx.compose.runtime.key(viewerId, message.conversationId, message.id, message.editedAt) {
-                    AnuxeveEmojiBurst(message.id, message.body, ink)
-                }
-            } else if (effect in setOf("explosive", "magic")) {
-                androidx.compose.runtime.key(viewerId, message.conversationId, message.id, message.editedAt) {
-                    AnuxeveInteractiveMessage(message.id, message.body, effect == "magic", ink, mine)
+            } else if (effect != null) {
+                // A live thread carrier is not a detached preview. Reuse the room's
+                // interactive view only while the original row can be presented here.
+                if (!mayOpen) {
+                    Text(threadMessageLabel(message), color = ink, fontSize = 13.sp)
+                } else androidx.compose.runtime.key(viewerId, message.conversationId, message.id, message.editedAt, message.expiresAtEpochMs) {
+                    when (effect) {
+                        "soundword" -> app.pulse.ui.media.SoundWordMessage(message.body, ink, message.expiresAtEpochMs)
+                        "emoji_pop" -> app.pulse.ui.media.ExplosiveEmoji(message.body, ink, message.expiresAtEpochMs)
+                        "explosive", "magic" -> AnuxeveInteractiveMessage(message.id, message.body,
+                            effect == "magic", ink, mine, expiresAtMs = message.expiresAtEpochMs)
+                        EmojiBurstStyle.Wire -> AnuxeveEmojiBurst(message.id, message.body, ink)
+                        else -> Text(threadMessageLabel(message), color = ink, fontSize = 13.sp)
+                    }
                 }
             } else {
                 Text(if (canOpen) "View-once photo · Tap to open" else if (message.viewOnce && message.viewedAt != null) "Photo opened" else threadMessageLabel(message),
