@@ -655,7 +655,8 @@ private struct RoomContent: View {
     // ── R1-W2B - location share / conv themes / quick phrases ──
     @State private var locationOpen = false
     @State private var locationReview: ReviewedRoomMediaScope?
-    @State private var themeOpen = false
+    @State private var roomThemeReview: RoomThemeReviewPresentation?
+    @State private var pendingRoomTheme: ReviewedRoomMediaScope?
     @State private var phrasesOpen = false
     // R5-A Item 1 - composer emoji picker (draft-only; stickers send instantly).
 
@@ -692,16 +693,25 @@ private struct RoomContent: View {
         }
     }
 
-    private var readSurfaceObscured: Bool {
+    private var otherReadSurfaceObscured: Bool {
         let messageSurface = threadRoot != nil || retainedThreadRoot != nil || forwardSource != nil || infoTarget != nil ||
             lightbox != nil || reactionTarget != nil || whoReactedOpen
         let roomSurface = pinsOpen || searchOpen || showFileImporter || showPhotoPicker || showCamera || pollBuilderOpen ||
             safetyOpen || dmInfoOpen || groupInfoOpen || departureEpoch != nil || scheduleOpen || scheduledManagerOpen ||
-            stickerOpen || emojiPickerOpen || locationOpen || themeOpen || phrasesOpen || leaderboardOpen
+            stickerOpen || emojiPickerOpen || locationOpen || phrasesOpen || leaderboardOpen
         let collaboration = wave7.redPacketCreateOpen || wave7.redPacketDetailId != nil || wave7.gameCreateOpen || wave7.tournamentCreateOpen ||
             wave7.kanbanOpen || wave7.whiteboardOpen || wave7.eventsOpen || wave7.remindersOpen
         return messageSurface || roomSurface || collaboration || viewModel.staged != nil ||
             scenePhase != .active || veilEngaged
+    }
+
+    private var roomThemeVisible: Bool {
+        !otherReadSurfaceObscured && viewOnceTask == nil && !viewModel.isRecording && !maskStudioOpen &&
+            maskRevealTarget == nil && maskEndTarget == nil
+    }
+
+    private var readSurfaceObscured: Bool {
+        otherReadSurfaceObscured || roomThemeReview != nil || pendingRoomTheme != nil
     }
 
     /// F-CH-04 - broadcast composer lock: broadcastMode on + the viewer is
@@ -970,17 +980,22 @@ private struct RoomContent: View {
                 ZStack {
                     PulseChatCanvas(room: true)
                     PersonalRoomWallpaper(room: conversation.id, visit: readVisitID,
-                        session: session, prefs: prefs, dark: colorScheme == .dark, underChatChrome: false)
+                        session: session, prefs: prefs, dark: colorScheme == .dark, underChatChrome: false,
+                        look: roomThemeVisible ? roomThemeReview?.lookInRoom(conversation.id, readVisitID, session: session) : nil)
                 }
                 .ignoresSafeArea()
             }
             .toolbar {
                 ToolbarItem(placement: .principal) { roomIdentity }
                 ToolbarItemGroup(placement: .topBarTrailing) {
-                    roomCallButtons
-                    roomOptions
+                    if roomThemeReview == nil {
+                        roomCallButtons
+                        roomOptions
+                    }
                 }
             }
+            .modifier(RoomThemeLookHost(review: $roomThemeReview, session: session, room: conversation.id,
+                visit: readVisitID, dark: colorScheme == .dark, underChatChrome: false, visible: roomThemeVisible))
     }
 
     private var roomIdentity: some View {
@@ -1011,7 +1026,7 @@ private struct RoomContent: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .disabled(!conversation.isGroup && peer == nil)
+        .disabled(roomThemeReview != nil || (!conversation.isGroup && peer == nil))
         .accessibilityElement(children: .combine)
         .accessibilityHint(conversation.isGroup ? "Opens group info" : "Opens chat info")
     }
@@ -1052,7 +1067,7 @@ private struct RoomContent: View {
                 searchOpen.toggle()
                 if !searchOpen { searchQuery = ""; viewModel.cancelRoomSearch() }
             }
-            Button("Chat theme", systemImage: "paintpalette") { themeOpen = true }
+            Button("Chat theme", systemImage: "paintpalette") { beginRoomTheme() }
             Button("Recap with AI", systemImage: "sparkles") { viewModel.requestRecap(session: session) }
             let upcoming = viewModel.upcomingReminderCount
             Button(upcoming > 0 ? "Reminders (\(upcoming))" : "Reminders", systemImage: "bell") {
@@ -1100,7 +1115,10 @@ private struct RoomContent: View {
         // R2-D ITEM 1 - the DM info sheet (groups keep GroupInfoView below;
         // the onDetailUpdated handoff matches that sheet's veil plumbing).
         .fullScreenCover(isPresented: $dmInfoOpen, onDismiss: {
-            if departureEpoch==session.sessionGeneration{onLeft()}
+            let pending = pendingRoomTheme
+            pendingRoomTheme = nil
+            if departureEpoch == session.sessionGeneration { onLeft(); return }
+            if let pending { beginRoomTheme(pending) }
         }) {
             if let partner = dmPartner {
                 RoomInfoSheet(
@@ -1114,6 +1132,7 @@ private struct RoomContent: View {
                         // sheet's fresh detail (dmBlocked is private(set)).
                         viewModel.applyFreshDetail(detail)
                     },
+                    onOpenRoomTheme: queueRoomThemeFromInfo
                 )
             }
         }
@@ -1129,8 +1148,29 @@ private struct RoomContent: View {
         }
     }
 
+    private func queueRoomThemeFromInfo() {
+        guard dmInfoOpen, departureEpoch == nil, scenePhase == .active, session.isForeground,
+              let scope = ReviewedRoomMediaScope(session: session, room: conversation.id, visit: readVisitID,
+                                                 requireVisible: false) else { return }
+        pendingRoomTheme = scope
+        dmInfoOpen = false
+    }
+
+    private func beginRoomTheme(_ reviewed: ReviewedRoomMediaScope? = nil) {
+        guard roomThemeReview == nil, roomThemeVisible, departureEpoch == nil, session.isForeground,
+              session.prefs === prefs, prefs.holdsPersonalAppearance(for: session.api),
+              let scope = reviewed ?? ReviewedRoomMediaScope(session: session, room: conversation.id, visit: readVisitID),
+              scope.room == conversation.id, scope.visit == readVisitID,
+              scope.currentStore(session, requireVisible: true) != nil else { return }
+        composerFocused = false
+        roomThemeReview = RoomThemeReviewPresentation(scope: scope, prefs: prefs)
+        viewModel.readSurfaceObscured = true
+        session.setVisibleReadBoundaries(conversationId: conversation.id, messageIds: [])
+    }
+
     private func closeRetiredDm(announce: Bool = false) {
         guard !conversation.isGroup, conversation.isSelf != true, departureEpoch == nil else { return }
+        roomThemeReview = nil; pendingRoomTheme = nil
         departureEpoch = session.sessionGeneration
         if announce, scenePhase == .active, session.isForeground,
            session.recognizesRoomMediaVisit(conversationId: conversation.id, entryID: readVisitID) {
@@ -1358,9 +1398,6 @@ private struct RoomContent: View {
 
     private var chatBodyStyled7: some View {
         chatBodyStyled6
-        .sheet(isPresented: $themeOpen) {
-            ConvThemeSheet(conversationId: conversation.id, session: session, prefs: prefs)
-        }
         .sheet(isPresented: $phrasesOpen) {
             QuickPhrasesSheet(session: session) {
                 viewModel.loadQuickPhrases(session: session)
@@ -3847,9 +3884,10 @@ struct BubbleView: View {
     /// no handler was wired - the gesture modifier is then never attached,
     /// so thread rows and decorative uses keep their exact old behavior.
     @AppStorage(MagicGestureDeviceSettings.swipe) private var magicSwipeEnabled = true
+    @Environment(\.roomThemeActionsPaused) private var themeReviewPausesActions
     @State private var stagedLetterKey: String?
     private var letterKey: String { message.conversationId + ":" + message.id + ":" + (message.editedAt ?? "") }
-    private var roomLetterStage: Bool { stagedLetterKey == letterKey && message.unavailableInteraction() == nil &&
+    private var roomLetterStage: Bool { !themeReviewPausesActions && stagedLetterKey == letterKey && message.unavailableInteraction() == nil &&
         WireChatMessage.receiptBoundEffect(message.payload) == "explosive" }
     @Environment(\.pulseAnimationIntensity) private var artIntensity
     @Environment(\.accessibilityReduceMotion) private var artSystemStill
@@ -3972,6 +4010,7 @@ struct BubbleView: View {
                     if mine && !roomLetterStage { Spacer(minLength: 44) }
                     bubble
                         .onPreferenceChange(ExplosiveStageWidthKey.self) { on in stagedLetterKey = on ? letterKey : nil }
+                        .onChange(of: themeReviewPausesActions) { _, paused in if paused { stagedLetterKey = nil } }
                         .modifier(RoomConfirmationInk(confirmed:isDeleted && !mine, tombstone: true))
                         .modifier(RoomOwnDeleteInk(id:message.id,tombstone:isDeleted && mine))
                         .offset(x: reservesArtworkSwipe ? 0 : swipeX)
@@ -4119,7 +4158,9 @@ struct BubbleView: View {
                 // solo-emoji rows render oversized plain text; everything else
                 // flows through the ported FORMAT_RE formatter + mention chips.
                 let effect = WireChatMessage.receiptBoundEffect(message.payload)
-                if WireChatMessage.hasWhisperlineMarker(kind: message.kind, payload: message.payload) {
+                if themeReviewPausesActions, RoomThemeLook.pausesInteraction(message) {
+                    Text("Message effect paused").font(.footnote)
+                } else if WireChatMessage.hasWhisperlineMarker(kind: message.kind, payload: message.payload) {
                     if !isPending, message.mayPresentWhisperline(inPrivateConversation: privateConversationID) {
                         AnuxeveWhisperlineView(content: message.content, mine: mine, expiresAt: message.expiresAt)
                             .id(message.id + ":" + (message.editedAt ?? ""))
@@ -5582,7 +5623,9 @@ final class RoomViewModel: ObservableObject {
                     // REM-B F-MS-23 - effect-flagged rows burst full-screen.
                     if message.incomingPreview(viewerId: session.viewer?.id, roomId: convId) != nil,
                        incomingEffectHistory.admit(roomId: convId, messageId: message.id) {
-                        fireIncomingEffectIfAny(message, viewerId: session.viewer?.id, session: session)
+                        if !readSurfaceObscured {
+                            fireIncomingEffectIfAny(message, viewerId: session.viewer?.id, session: session)
+                        }
                     }
                     if !message.isOutgoingFor(session.viewer?.id) {
                         Task { await session.markReadIfVisible(conversationId: self.conversationId) }
@@ -7234,7 +7277,7 @@ final class RoomViewModel: ObservableObject {
                     triggerUnfurl(for: message, viewerId: viewer.id, session: session)
                 }
             }
-            if original != nil, session.isForeground, session.activeRoomId==conversationId,
+            if original != nil, !readSurfaceObscured, session.isForeground, session.activeRoomId==conversationId,
                let effect = PulseRemediationLogic.effectOfPayload(message.payload),
                let name = PulseRemediationLogic.particleKind(forEffect: effect) {
                 let kind = Self.particleKind(named: name)
@@ -8072,6 +8115,98 @@ final class RoomViewModel: ObservableObject {
 // signed single-room update; the account settings snapshot carries the
 // resulting personal choice to the room and the owner's other devices.
 // ─────────────────────────────────────────────────────────────
+/// In-memory paint only; a nil value here previews following Appearance, not absence of a preview.
+struct RoomThemeLook: Equatable {
+    let value: WireConvTheme?
+    let fraction: Double
+
+    /// Rendering stays in the real bubble, but mounting one of these controls under
+    /// the comparison would otherwise leave a prior gesture/sensor/replay running.
+    static func pausesInteraction(_ message: WireChatMessage) -> Bool {
+        if WireChatMessage.hasWhisperlineMarker(kind: message.kind, payload: message.payload) { return true }
+        guard let effect = WireChatMessage.receiptBoundEffect(message.payload) else { return false }
+        switch effect {
+        case "magic", "explosive", "soundword", "emoji_pop", PulseEmojiBurstStyle.wire: return true
+        default: return false
+        }
+    }
+}
+
+private struct RoomThemeActionsPausedKey: EnvironmentKey { static let defaultValue = false }
+
+extension EnvironmentValues {
+    var roomThemeActionsPaused: Bool {
+        get { self[RoomThemeActionsPausedKey.self] }
+        set { self[RoomThemeActionsPausedKey.self] = newValue }
+    }
+}
+
+@MainActor
+struct RoomThemeReviewPresentation {
+    let scope: ReviewedRoomMediaScope
+    let preferences: ObjectIdentifier
+    var look: RoomThemeLook? = nil
+
+    init(scope: ReviewedRoomMediaScope, prefs: PulsePrefs) {
+        self.scope = scope
+        self.preferences = ObjectIdentifier(prefs)
+    }
+
+    func isCurrent(_ room: String, _ visit: UUID, session: PulseSession) -> Bool {
+        guard let prefs = session.prefs, ObjectIdentifier(prefs) == preferences else { return false }
+        return scope.room == room && scope.visit == visit && session.activeRoomId == room &&
+            scope.currentStore(session, requireVisible: true) != nil &&
+            prefs.holdsPersonalAppearance(for: session.api)
+    }
+
+    func lookInRoom(_ room: String, _ visit: UUID, session: PulseSession) -> RoomThemeLook? {
+        isCurrent(room, visit, session: session) ? look : nil
+    }
+}
+
+/// Keep the original conversation and the same editor mounted. The viewer can compare
+/// paint without action or read access to the underlying viewport or sending a new message.
+@MainActor
+struct RoomThemeLookHost: ViewModifier {
+    @Binding var review: RoomThemeReviewPresentation?
+    @ObservedObject var session: PulseSession
+    let room: String
+    let visit: UUID
+    let dark: Bool
+    let underChatChrome: Bool
+    let visible: Bool
+    @Environment(\.scenePhase) private var phase
+
+    private var isCurrent: Bool {
+        visible && phase == .active && review?.isCurrent(room, visit, session: session) == true
+    }
+
+    func body(content: Content) -> some View {
+        content
+            .environment(\.roomThemeActionsPaused, review != nil)
+            .allowsHitTesting(review == nil)
+            .accessibilityHidden(review != nil)
+            .overlay(alignment: .top) {
+                if let opened = review, isCurrent, let prefs = session.prefs {
+                    let id = opened.scope.id
+                    ConvThemeSheet(conversationId: room, session: session, prefs: prefs,
+                        presentationCurrent: { isCurrent && review?.scope.id == id && session.prefs === prefs },
+                        previewDark: dark, previewUnderChatChrome: underChatChrome,
+                        closeEditor: { if review?.scope.id == id { review = nil } },
+                        paintInRoom: { look in
+                            guard var current = review, current.scope.id == id, isCurrent,
+                                  session.prefs === prefs, current.look != look else { return }
+                            current.look = look
+                            review = current
+                        })
+                        .id(id)
+                }
+            }
+            .onChange(of: isCurrent) { _, live in if !live { review = nil } }
+            .onDisappear { review = nil }
+    }
+}
+
 /// The signed chat controls the *backdrop only*. Its owner's override never changes another
 /// member's view, a paid sent bubble, the header, the interaction targets or the message payload.
 @MainActor
@@ -8082,9 +8217,11 @@ struct PersonalRoomWallpaper: View {
     @ObservedObject var prefs:PulsePrefs
     let dark:Bool
     let underChatChrome:Bool
+    var look: RoomThemeLook? = nil
     @Environment(\.pulseRaisedContrast) private var raised
     @Environment(\.pulseBotanicalTheme) private var season
     @Environment(\.scenePhase) private var phase
+    @Environment(\.layoutDirection) private var layoutDirection
     private struct Authority:Equatable {
         let account:PulseProfileSignedScope
         let visit:UUID
@@ -8132,10 +8269,51 @@ struct PersonalRoomWallpaper: View {
         default:return .clear
         }
     }
+    private var settledPaint: some View {
+        let (paper, tint) = paint
+        return layer(paper, tint)
+    }
+
+    private func layer(_ paper: PulseWallpaper, _ tint: Color?) -> some View {
+        PersonalRoomWashLayer(paper: paper, tint: tint, dark: dark, hasArt: season.seasonalAppearance != nil,
+                              underChatChrome: underChatChrome, raised: raised)
+    }
+
+    @ViewBuilder private var comparedPaint: some View {
+        if let look, let key = authority, unavailable != key {
+            let candidatePaper = (look.value?.wallpaper).flatMap(PulseWallpaper.init(rawValue:)) ?? prefs.wallpaper
+            let candidateTint = (look.value?.tint).map { Self.tintColor(named: $0) }
+            if look.fraction <= 0 {
+                settledPaint
+            } else if look.fraction >= 1 {
+                layer(candidatePaper, candidateTint)
+            } else {
+                // Complementary masks put one—and only one—wash on the existing canvas.
+                // The end stops are identical to the committed rendering, including reset.
+                GeometryReader { geometry in
+                    let width = geometry.size.width * CGFloat(look.fraction)
+                    ZStack {
+                        settledPaint.mask(alignment: .trailing) {
+                            Rectangle().frame(width: geometry.size.width - width)
+                        }
+                        layer(candidatePaper, candidateTint).mask(alignment: .leading) {
+                            Rectangle().frame(width: width)
+                        }
+                        Rectangle().fill(Color.white.opacity(0.54)).frame(width: 1)
+                            .position(x: layoutDirection == .leftToRight ? width : geometry.size.width - width,
+                                      y: geometry.size.height / 2)
+                    }
+                }
+                .transaction { $0.animation = nil }
+            }
+        } else {
+            settledPaint
+        }
+    }
+
     var body:some View {
-        let (paper,tint)=paint
-        PersonalRoomWashLayer(paper:paper,tint:tint,dark:dark,hasArt:season.seasonalAppearance != nil,
-                              underChatChrome:underChatChrome,raised:raised)
+        comparedPaint
+        .allowsHitTesting(false).accessibilityHidden(true)
         .task(id:clock) {
             let original=clock
             guard let key=original.authority else{seen=nil;unavailable=nil;return}
@@ -8157,7 +8335,7 @@ struct PersonalRoomWallpaper: View {
     }
 }
 
-/// Only these layers are the signed personal choice. No prefs, network or room content in a preview.
+/// One paint implementation for the signed room, the editor swatches, and the room comparison.
 private struct PersonalRoomWashLayer:View {
     let paper:PulseWallpaper
     let tint:Color?
@@ -8191,11 +8369,16 @@ struct ConvThemeSheet: View {
     var presentationCurrent:()->Bool = { true }
     var previewDark:Bool? = nil
     var previewUnderChatChrome = false
+    var closeEditor: (() -> Void)? = nil
+    var paintInRoom: ((RoomThemeLook?) -> Void)? = nil
     @ScaledMetric(relativeTo:.footnote) private var swatchWidth:CGFloat = 72
     @Environment(\.pulseRaisedContrast) private var previewRaised
     @Environment(\.scenePhase) private var themePhase
     @Environment(\.colorScheme) private var themeScheme
     @Environment(\.pulseBotanicalTheme) private var themeIdentity
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    @State private var lookingInRoom = false
+    @State private var fraction = 1.0
     @State private var reviewed: PulseRoomThemeState?
     @State private var reviewedScope: ThemeScope?
     @State private var hasUnconfirmed = false
@@ -8232,7 +8415,40 @@ struct ConvThemeSheet: View {
         return prefs.wallpaper
     }
 
+    private var stillComparison: Bool { systemReduceMotion || prefs.reducedMotion }
+
+    private var roomLook: RoomThemeLook? {
+        guard lookingInRoom, let draft, !draftIsStale, themePhase == .active, session.isForeground,
+              presentationCurrent() else { return nil }
+        return RoomThemeLook(value: draft.value, fraction: fraction)
+    }
+
     var body: some View {
+        // A real container keeps the editor's task/draft lifetime stable while choosing or looking.
+        VStack(spacing: 0) {
+            if lookingInRoom, let draft { roomComparison(draft) }
+            else { editor }
+        }
+        .task(id: "\(session.sessionGeneration)-\(conversationId)-\(session.isForeground)-\(themePhase)") {
+            guard themePhase == .active,session.isForeground,presentationCurrent() else {
+                requestId=UUID();job?.cancel();job=nil;reviewed=nil;reviewedScope=nil;busy=false
+                return
+            }
+            refresh()
+        }
+        .onChange(of: roomLook, initial: true) { _, look in paintInRoom?(look) }
+        .onChange(of: stillComparison) { _, still in
+            if still { fraction = fraction < 0.5 ? 0 : 1 }
+        }
+        .onChange(of: session.sessionGeneration) { _, _ in draft = nil; lookingInRoom = false }
+        .onChange(of: session.api.baseURL) { _, _ in draft = nil; lookingInRoom = false }
+        .onDisappear {
+            paintInRoom?(nil)
+            requestId = UUID(); job?.cancel(); job = nil; reviewed = nil; reviewedScope = nil
+        }
+    }
+
+    private var editor: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
@@ -8314,8 +8530,15 @@ struct ConvThemeSheet: View {
                                 if let reviewed { preview(draft.value, against: reviewed) }
                             }.buttonStyle(.bordered).disabled(!canChange)
                         } else {
-                            Button("Save for this chat") { apply(draft.value) }
-                                .buttonStyle(.borderedProminent).disabled(!canChange)
+                            if paintInRoom != nil {
+                                Button("Compare in this chat", systemImage: "rectangle.split.2x1") {
+                                    fraction = 1
+                                    lookingInRoom = true
+                                }.buttonStyle(.borderedProminent).disabled(!canChange)
+                            } else {
+                                Button("Save for this chat") { apply(draft.value) }
+                                    .buttonStyle(.borderedProminent).disabled(!canChange)
+                            }
                         }
                         Button("Discard preview") { self.draft = nil }.disabled(busy)
                     }
@@ -8341,22 +8564,73 @@ struct ConvThemeSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Done") { dismiss() }
+                    Button(hasUnconfirmed ? "Close" : draft == nil ? "Done" : "Cancel") { close() }
                 }
             }
         }
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
-        .task(id: "\(session.sessionGeneration)-\(conversationId)-\(session.isForeground)-\(themePhase)") {
-            guard themePhase == .active,session.isForeground,presentationCurrent() else {
-                requestId=UUID();job?.cancel();job=nil;reviewed=nil;reviewedScope=nil;busy=false
-                return
+    }
+
+    private func roomComparison(_ draft: ThemeDraft) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text("Preview in this chat").font(.headline)
+                Spacer(minLength: 8)
+                Button("Edit", systemImage: "paintpalette") { lookingInRoom = false }
+                    .frame(minHeight: 44)
+                    .accessibilityLabel("Return to theme options")
             }
-            refresh()
+            if let issue {
+                Text(issue).font(.footnote)
+            } else if draftIsStale {
+                Text("The saved theme changed. Return to options to review it.").font(.footnote)
+            } else if busy {
+                ProgressView("Confirming this theme…").font(.footnote)
+            } else if hasUnconfirmed {
+                Text("Save was requested. Return to options to confirm the result.").font(.footnote)
+            } else {
+                Text("Only you see this. Show the full preview to save it.").font(.caption)
+            }
+            if !draftIsStale {
+                HStack(spacing: 12) {
+                    Button("Saved") { fraction = 0 }.frame(minHeight: 44)
+                    if !stillComparison {
+                        Slider(value: $fraction, in: 0...1)
+                            .accessibilityLabel("Compare saved theme and preview")
+                            .accessibilityValue("\(Int((fraction * 100).rounded())) percent preview")
+                    } else {
+                        Spacer(minLength: 8)
+                    }
+                    Button("Preview") { fraction = 1 }.frame(minHeight: 44)
+                }
+                .buttonStyle(.bordered)
+            }
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 10) { roomComparisonActions(draft) }
+                VStack(alignment: .leading, spacing: 4) { roomComparisonActions(draft) }
+            }
         }
-        .onChange(of: session.sessionGeneration) { _, _ in draft = nil }
-        .onChange(of: session.api.baseURL) { _, _ in draft = nil }
-        .onDisappear { requestId = UUID(); job?.cancel(); job = nil; reviewed = nil; reviewedScope = nil }
+        .padding(.horizontal, 14).padding(.vertical, 6)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(PulseUiTheme.tokens(for: themeIdentity, dark: previewDark ?? (themeScheme == .dark)).pageBg.color)
+    }
+
+    @ViewBuilder private func roomComparisonActions(_ draft: ThemeDraft) -> some View {
+        if hasUnconfirmed {
+            Button("Close") { close() }.buttonStyle(.bordered)
+        } else {
+            Button("Discard preview") { self.draft = nil; close() }
+                .buttonStyle(.bordered).disabled(busy)
+        }
+        Button("Save preview") { apply(draft.value) }
+            .buttonStyle(.borderedProminent).disabled(!canChange || draftIsStale || fraction != 1)
+    }
+
+    private func close() {
+        lookingInRoom = false
+        paintInRoom?(nil)
+        if let closeEditor { closeEditor() } else { dismiss() }
     }
 
     private struct ThemeScope: Equatable {
@@ -8447,7 +8721,11 @@ struct ConvThemeSheet: View {
                 }
                 try prefs.adoptConfirmedRoomTheme(state, api: api)
                 reviewed = state; reviewedScope = scope
-                if let draft, draft.value == state.theme { self.draft = nil }
+                if let draft, draft.value == state.theme {
+                    self.draft = nil
+                    if lookingInRoom, issue == nil, case .write = operation { close() }
+                    else { lookingInRoom = false }
+                }
             } catch {
                 guard owns() else { return }
                 issue = ChatsViewModel.describe(error)

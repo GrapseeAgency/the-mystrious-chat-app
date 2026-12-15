@@ -476,6 +476,7 @@ internal data class MirrorMediaSelection(
 internal fun MirrorRoom(
     onOpenLiveRoom: (app.pulse.feature.voice.VoiceRoomsEngine.RoomKind) -> Unit,
     readingEnabled: Boolean = false,
+    visualThemePreview: MirrorRoomThemePreview? = null,
     /**
      * Section 13 item 11 - the SAME room screen-privacy state MirrorRoomSecurity
      * leases the activity window with; the room's content-bearing dialogs (the
@@ -2446,7 +2447,8 @@ internal fun MirrorRoom(
 
     var previousEntryCount by remember(groupId, activeTopicId) { mutableStateOf(0) }
     var previousTailId by remember(groupId, activeTopicId) { mutableStateOf<String?>(null) }
-    LaunchedEffect(visibleMessages.lastOrNull()?.id, entries.size, activeTopicId) {
+    LaunchedEffect(visibleMessages.lastOrNull()?.id, entries.size, activeTopicId, visualThemePreview != null) {
+        if (visualThemePreview != null) return@LaunchedEffect
         val tail = visibleMessages.lastOrNull()
         val lastVisible = listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: -1
         if (shouldFollowMessageTail(
@@ -2712,8 +2714,14 @@ internal fun MirrorRoom(
     val roomTheme = convThemes[groupId]
     val roomWallpaper = roomTheme?.wallpaper ?: (globalPrefs.wallpaper ?: "none")
     val roomTint = roomTheme?.tint
-    val paidLook = currentPaidChatLook(repository, viewerId, readingEnabled && !isNotebook)
+    // The paid appearance read keeps its signed owner, lease and lifecycle
+    // checks. Visual review never enables reading, sending or message replay.
+    val paidLook = currentPaidChatLook(repository, viewerId, (readingEnabled || visualThemePreview != null) && !isNotebook)
     val wallpaperPaint = mirrorRoomWash(roomWallpaper, roomTint, BotanicalChrome.accent)
+    val comparedWallpaper = visualThemePreview?.choice?.wallpaper ?: (globalPrefs.wallpaper ?: "none")
+    val comparedPaint = visualThemePreview?.let {
+        mirrorRoomWash(comparedWallpaper, it.choice?.tint, BotanicalChrome.accent)
+    }
     val appearance = app.pulse.ui.LocalPulseUiTheme.current
     val warmCanvas = botanicalAppearance(appearance) == null && !app.pulse.ui.LocalPulseHighContrast.current
     val backdrop = if (warmCanvas) Modifier.drawBehind {
@@ -2869,7 +2877,18 @@ internal fun MirrorRoom(
                     state = listState,
                     modifier = Modifier
                         .fillMaxSize()
-                        .drawBehind { drawMirrorRoomWash(wallpaperPaint, showGrid = !warmCanvas || roomWallpaper != "none") },
+                        .drawBehind {
+                            val savedGrid = !warmCanvas || roomWallpaper != "none"
+                            if (comparedPaint == null || visualThemePreview == null) {
+                                drawMirrorRoomWash(wallpaperPaint, showGrid = savedGrid)
+                            } else {
+                                drawMirrorRoomThemeComparison(
+                                    saved = wallpaperPaint, savedGrid = savedGrid,
+                                    preview = comparedPaint, previewGrid = !warmCanvas || comparedWallpaper != "none",
+                                    fraction = visualThemePreview.fraction,
+                                )
+                            }
+                        },
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(
                         start = 12.dp,
                         top = 12.dp,
@@ -2987,7 +3006,8 @@ internal fun MirrorRoom(
                                 val readers = app.pulse.domain.sync.confirmedReaders(members, viewerId, created, entry.message.readByMembershipIds)
                                 // R76 - the jump flash ring (web flashHighlight): an amber
                                 // border drawn OVER the row bounds - zero layout shift.
-                                val flashing = jumpFlashId == entry.message.id || quoteFlashId == entry.message.id
+                                val flashing = visualThemePreview == null &&
+                                    (jumpFlashId == entry.message.id || quoteFlashId == entry.message.id)
                                 Box(
                                     Modifier
                                         .fillMaxWidth()
@@ -3015,8 +3035,11 @@ internal fun MirrorRoom(
                                     readers = readers,
                                     showReadBy = showReadBy,
                                     confirmationScope = motionKey.takeIf { roomMotionActive },
-                                    ownDeleteCue = ownDeletion.cue?.takeIf { it.id==entry.message.id },
-                                    deliveryCue = deliveryMotion.forMessage(entry.message.id).takeIf{entry.message.allowsOrdinaryRoomMotion()},
+                                    visualReview = visualThemePreview != null,
+                                    ownDeleteCue = ownDeletion.cue?.takeIf { visualThemePreview == null && it.id==entry.message.id },
+                                    deliveryCue = deliveryMotion.forMessage(entry.message.id).takeIf {
+                                        visualThemePreview == null && entry.message.allowsOrdinaryRoomMotion()
+                                    },
                                     verificationBadge = members.firstOrNull { it.id == entry.message.authorId }?.verificationBadge,
                                     senderAvatar = members.firstOrNull { it.id == entry.message.authorId }?.avatar,
                                     maskAuthorName = maskAttribution.author(entry.message),
@@ -5292,6 +5315,7 @@ private fun MirrorBubbleRow(
     showReadBy: Boolean,
     deliveryCue: app.pulse.ui.RoomMotionCue?,
     confirmationScope: String?,
+    visualReview: Boolean,
     ownDeleteCue: app.pulse.ui.OwnDeleteCue?,
     onOpenMenu: () -> Unit,
     onViewOnce: () -> Unit,
@@ -5330,8 +5354,19 @@ private fun MirrorBubbleRow(
     val incomingStatusInk = if (raisedContrast) incomingInk else MirrorArt.Faint
     val unavailableArt = message.queuedInteractionLabel(viewerId) ?: message.unavailableInteraction()
     val interactiveEffect = if (unavailableArt == null) interactiveMessageEffect(message) else null
+    // A same-window visual review still has window focus. Do not keep a live
+    // row's prior replay, audio or armed gesture running underneath it.
+    val pausedEffect = if (!visualReview) null else when {
+        message.mayPresentWhisperline(privateConversationId) -> "Private chat note"
+        interactiveEffect == "magic" -> "Magic message"
+        interactiveEffect == "explosive" -> "Explosive letters"
+        interactiveEffect == "soundword" -> "SoundWord message"
+        interactiveEffect == "emoji_pop" || interactiveEffect == EmojiBurstStyle.Wire -> "Explosive emoji"
+        else -> null
+    }
     var stageRequested by remember(message.conversationId, message.id, message.editedAt, message.body) { mutableStateOf(false) }
-    val roomStage = stageRequested && interactiveEffect == "explosive"
+    LaunchedEffect(visualReview) { if (visualReview) stageRequested = false }
+    val roomStage = !visualReview && stageRequested && interactiveEffect == "explosive"
     val artworkClaimsSwipe = roomStage || (interactiveEffect == "whisperline" &&
         message.mayPresentWhisperline(privateConversationId) && !app.pulse.ui.LocalPulseReducedMotion.current &&
         !app.pulse.ui.LocalPulseGentleMotion.current)
@@ -5582,6 +5617,7 @@ private fun MirrorBubbleRow(
                         // players, document cards, images, plain text.
                         when {
                             unavailableArt != null -> Text(unavailableArt, color = if (mine) outgoingInk else incomingInk)
+                            pausedEffect != null -> Text(pausedEffect, color = if (mine) outgoingInk else incomingInk)
                             message.viewOnce && mine && message.imagePath == "/api/messages/${message.id}/view-once" -> {
                                 Text(if (message.viewedAt == null) "View-once photo sent" else "Photo opened",
                                     color = MirrorArt.TextSoft, fontSize = 13.sp, modifier = Modifier.padding(12.dp))

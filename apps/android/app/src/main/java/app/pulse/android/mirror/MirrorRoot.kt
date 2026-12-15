@@ -49,6 +49,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -72,6 +73,7 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import app.pulse.android.SessionViewModel
 import app.pulse.domain.model.Conversation
+import app.pulse.domain.model.ConvTheme
 import app.pulse.domain.sync.miniChatPreview
 import app.pulse.domain.model.Message
 import app.pulse.domain.model.QuickPhrase
@@ -92,6 +94,8 @@ internal enum class MirrorTab { Chats, Hub, Contacts, Profile }
 
 /** One typer in flight - the relay's typing event with a 4s expiry stamp. */
 private data class MirrorTyper(val conversationId: String, val userId: String, val userName: String, val expiresAt: Long)
+
+private class MirrorThemeComparison(val room: String, val owner: String, val epoch: String, val value: ConvTheme?)
 
 /**
  * R64 - native mirror root with the web's LIVE WIRE: typing events from the
@@ -269,6 +273,20 @@ internal fun MirrorRoot(
     var rowOptions by remember { mutableStateOf<Conversation?>(null) }
     // R70 - full room-info page + the classic group manager it hands off to
     var roomInfoFor by remember { mutableStateOf<Conversation?>(null) }
+    var themeComparison by remember(repository, viewerId, sparkEpoch, roomVisitSequence) {
+        mutableStateOf<MirrorThemeComparison?>(null)
+    }
+    var themeReveal by remember(themeComparison) { mutableStateOf(1f) }
+    val comparisonWindowFocused = androidx.compose.ui.platform.LocalWindowInfo.current.isWindowFocused
+    val comparisonFocus = androidx.compose.ui.platform.LocalFocusManager.current
+    val closeThemeComparison by androidx.compose.runtime.rememberUpdatedState<() -> Unit>({ themeComparison = null })
+    androidx.compose.runtime.DisposableEffect(lifecycleOwner) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_PAUSE) closeThemeComparison()
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
     var managerFor by remember { mutableStateOf<Conversation?>(null) }
     // R72 - the web #/user/:id profile page (member taps, contacts rows)
     var userPageFor by remember { mutableStateOf<String?>(null) }
@@ -309,6 +327,7 @@ internal fun MirrorRoot(
     var backExitArmed by remember { mutableStateOf(false) }
     androidx.activity.compose.BackHandler {
         when {
+            themeComparison != null -> themeComparison = null
             roomOpenRequest != null -> roomOpenRequest = null
             viewingStory != null -> viewingStory = null
             spotlightOpen -> spotlightOpen = false
@@ -648,6 +667,65 @@ internal fun MirrorRoot(
         } finally { if (roomOpenRequest == request) roomOpenRequest = null }
     }
 
+    // A confirmed departure closes only the matching room and pending open, not a newer destination.
+    fun closeDepartedRoom(id: String, announceRetirement: Boolean = false) {
+        if (announceRetirement && openRoom?.id == id && closingRoomId != id && dockLifecycle == Lifecycle.State.RESUMED) {
+            android.widget.Toast.makeText(navigationContext, "Chat deleted for both", android.widget.Toast.LENGTH_SHORT).show()
+        }
+        if (roomInfoFor?.id == id) roomInfoFor = null
+        if (managerFor?.id == id) managerFor = null
+        if (pipFor?.id == id) pipFor = null
+        if (roomOpenRequest?.let { !it.personal && it.id == id } == true) roomOpenRequest = null
+        if (openRoom?.id == id) {
+            // Do not cancel/re-dispatch a newer DM/open request just because
+            // this older departure finished. Hide the departed room while
+            // preserving that request's original navigation context.
+            if (roomOpenRequest != null) closingRoomId = id else openRoom = null
+            pendingJump = null
+        }
+    }
+
+    // Listen to the same durable tombstone written by foreground confirmation
+    // and authenticated reconnect. An inbox row that disappears is not a receipt.
+    val retirementEpoch = repository.attachmentSessionKey()
+    val retirementAccount = remember(repository, viewerId, retirementEpoch) { repository.boundToCurrentAccount() }
+    val retainedDm = (openRoom ?: roomShown)?.takeUnless { it.isGroupish || it.isSelf }?.id
+    val (retiredRoom, seenActiveRoom) = androidx.compose.runtime.key(retirementAccount, viewerId, retirementEpoch, retainedDm) {
+        val audit = remember(retirementAccount, retainedDm) {
+            retainedDm?.let(retirementAccount::observeRetiredDm) ?: kotlinx.coroutines.flow.flowOf(false)
+        }
+        val retired: Boolean? by audit.collectAsStateWithLifecycle(initialValue = null)
+        var wasVisible by remember { mutableStateOf(false) }
+        LaunchedEffect(retired, retainedDm, openRoom?.id) {
+            if (retired == false && retainedDm != null && openRoom?.id == retainedDm) wasVisible = true
+        }
+        val id = retainedDm?.takeIf { retired == true && retirementEpoch != null && retirementAccount.viewerId == viewerId &&
+            retirementAccount.attachmentSessionKey() == retirementEpoch }
+        id to wasVisible
+    }
+    LaunchedEffect(retiredRoom, retirementEpoch, viewerId) {
+        val id = retiredRoom ?: return@LaunchedEffect
+        if (repository.attachmentSessionKey() != retirementEpoch || repository.viewerId != viewerId) return@LaunchedEffect
+        closeDepartedRoom(id, announceRetirement = seenActiveRoom)
+        if (roomShown?.id == id) roomShown = null
+    }
+
+    fun canCompareRoomTheme(room: String, owner: String, epoch: String): Boolean =
+        repository.viewerId == owner && viewerId == owner && repository.attachmentSessionKey() == epoch &&
+            dockLifecycle.isAtLeast(Lifecycle.State.RESUMED) &&
+            lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
+            comparisonWindowFocused && readingEnabled &&
+            openRoom?.id == room && roomShown?.id == room && roomInfoFor?.id == room &&
+            closingRoomId != room && retiredRoom != room && roomOpenRequest == null &&
+            pendingJump == null && viewingStory == null && managerFor == null && userPageFor == null &&
+            !settingsOpen && !profileEditOpen && !profileSavedOpen && !callsOpen && !spotlightOpen
+
+    val requestedComparison = themeComparison
+    val comparison = requestedComparison?.takeIf { canCompareRoomTheme(it.room, it.owner, it.epoch) }
+    LaunchedEffect(requestedComparison, comparison) {
+        if (comparison == null && themeComparison === requestedComparison) themeComparison = null
+    }
+
     // art-scene ::before breathe: opacity 1 -> 0.86 -> 1 over 7s (globals.css)
     val breatheAlpha = if (app.pulse.ui.LocalPulseReducedMotion.current) {
         1f
@@ -664,6 +742,12 @@ internal fun MirrorRoot(
         )
         alpha
     }
+    MirrorRoomThemeComparisonHost(
+        active = comparison != null,
+        fraction = themeReveal,
+        onFraction = { if (comparison != null && themeComparison === comparison) themeReveal = it },
+        onDismiss = { if (comparison != null && themeComparison === comparison) themeComparison = null },
+    ) {
     Box(
         Modifier
             .fillMaxSize()
@@ -1052,49 +1136,6 @@ internal fun MirrorRoot(
             }
         }
 
-        // A confirmed departure closes only the matching room and pending open, not a newer destination.
-        fun closeDepartedRoom(id: String, announceRetirement: Boolean = false) {
-            if (announceRetirement && openRoom?.id == id && closingRoomId != id && dockLifecycle == Lifecycle.State.RESUMED) {
-                android.widget.Toast.makeText(navigationContext, "Chat deleted for both", android.widget.Toast.LENGTH_SHORT).show()
-            }
-            if (roomInfoFor?.id == id) roomInfoFor = null
-            if (managerFor?.id == id) managerFor = null
-            if (pipFor?.id == id) pipFor = null
-            if (roomOpenRequest?.let { !it.personal && it.id == id } == true) roomOpenRequest = null
-            if (openRoom?.id == id) {
-                // Do not cancel/re-dispatch a newer DM/open request just because
-                // this older departure finished. Hide the departed room while
-                // preserving that request's original navigation context.
-                if (roomOpenRequest != null) closingRoomId = id else openRoom = null
-                pendingJump = null
-            }
-        }
-
-        // Listen to the same durable tombstone written by foreground confirmation
-        // and authenticated reconnect. An inbox row that disappears is not a receipt.
-        val retirementEpoch = repository.attachmentSessionKey()
-        val retirementAccount = remember(repository, viewerId, retirementEpoch) { repository.boundToCurrentAccount() }
-        val retainedDm = (openRoom ?: roomShown)?.takeUnless { it.isGroupish || it.isSelf }?.id
-        val (retiredRoom, seenActiveRoom) = androidx.compose.runtime.key(retirementAccount, viewerId, retirementEpoch, retainedDm) {
-            val audit = remember(retirementAccount, retainedDm) {
-                retainedDm?.let(retirementAccount::observeRetiredDm) ?: kotlinx.coroutines.flow.flowOf(false)
-            }
-            val retired: Boolean? by audit.collectAsStateWithLifecycle(initialValue = null)
-            var wasVisible by remember { mutableStateOf(false) }
-            LaunchedEffect(retired, retainedDm, openRoom?.id) {
-                if (retired == false && retainedDm != null && openRoom?.id == retainedDm) wasVisible = true
-            }
-            val id = retainedDm?.takeIf { retired == true && retirementEpoch != null && retirementAccount.viewerId == viewerId &&
-                retirementAccount.attachmentSessionKey() == retirementEpoch }
-            id to wasVisible
-        }
-        LaunchedEffect(retiredRoom, retirementEpoch, viewerId) {
-            val id = retiredRoom ?: return@LaunchedEffect
-            if (repository.attachmentSessionKey() != retirementEpoch || repository.viewerId != viewerId) return@LaunchedEffect
-            closeDepartedRoom(id, announceRetirement = seenActiveRoom)
-            if (roomShown?.id == id) roomShown = null
-        }
-
         // R73 - the room slides over the shell with the web's signature
         // full-screen entrance (chat-room.tsx:3895 slide-up spring 320/34,
         // exit slides back down). roomShown keeps the convo composed through
@@ -1122,6 +1163,9 @@ internal fun MirrorRoot(
                             roomInfoFor == null && managerFor == null && userPageFor == null &&
                             !settingsOpen && !profileEditOpen && !profileSavedOpen && !callsOpen && !spotlightOpen,
                         accountRouter = repository,
+                        visualThemePreview = comparison?.takeIf { it.room == convo.id }?.let {
+                            MirrorRoomThemePreview(it.value, themeReveal)
+                        },
                         viewerId = viewerId.orEmpty(),
                         typers = roomTypers,
                         pipActive = pipFor?.id == convo.id,
@@ -1156,28 +1200,51 @@ internal fun MirrorRoot(
             androidx.compose.runtime.key(viewerId, convo.id, repository.attachmentSessionKey()) {
                 val infoRepository = remember(repository, viewerId, convo.id, repository.attachmentSessionKey()) { repository.boundToCurrentAccount() }
                 val infoScope = androidx.compose.runtime.rememberCoroutineScope()
-                MirrorRoomInfoPage(
-                    conversationId = convo.id,
-                    viewerId = viewerId.orEmpty(),
-                    viewerName = viewerName.orEmpty(),
-                    repository = infoRepository,
-                    presence = presence,
-                    onChanged = {
-                        infoScope.launch {
-                            try {
-                                withContext(Dispatchers.IO) { infoRepository.refreshConversations() }
-                            } catch (cancelled: CancellationException) {
-                                throw cancelled
-                            } catch (_: Exception) {
-                                // The confirmed mutation is independent of this refresh.
-                            }
-                        }
-                    },
-                    onDismiss = { roomInfoFor = null },
-                    onLeft = { closeDepartedRoom(convo.id, announceRetirement = !convo.isGroupish && !convo.isSelf) },
-                    onOpenManager = { managerFor = roomInfoFor; roomInfoFor = null },
-                    onOpenUser = { roomInfoFor = null; userPageFor = it },
-                )
+                val compareOwner = viewerId
+                val compareEpoch = repository.attachmentSessionKey()
+                val inspectingThisRoom = comparison?.room == convo.id
+                // Keep the original editor mounted so its reviewed choice and
+                // scroll state survive Back. An unplaced page cannot receive input.
+                Layout(content = {
+                    Box(Modifier.fillMaxSize()) {
+                        MirrorRoomInfoPage(
+                            conversationId = convo.id,
+                            viewerId = viewerId.orEmpty(),
+                            viewerName = viewerName.orEmpty(),
+                            repository = infoRepository,
+                            presence = presence,
+                            onChanged = {
+                                infoScope.launch {
+                                    try {
+                                        withContext(Dispatchers.IO) { infoRepository.refreshConversations() }
+                                    } catch (cancelled: CancellationException) {
+                                        throw cancelled
+                                    } catch (_: Exception) {
+                                        // The confirmed mutation is independent of this refresh.
+                                    }
+                                }
+                            },
+                            onDismiss = { roomInfoFor = null },
+                            onLeft = { closeDepartedRoom(convo.id, announceRetirement = !convo.isGroupish && !convo.isSelf) },
+                            onOpenManager = { managerFor = roomInfoFor; roomInfoFor = null },
+                            onOpenUser = { roomInfoFor = null; userPageFor = it },
+                            onCompareTheme = if (compareOwner != null && compareEpoch != null &&
+                                canCompareRoomTheme(convo.id, compareOwner, compareEpoch)) {
+                                { value ->
+                                    if (canCompareRoomTheme(convo.id, compareOwner, compareEpoch)) {
+                                        comparisonFocus.clearFocus(force = true)
+                                        themeComparison = MirrorThemeComparison(convo.id, compareOwner, compareEpoch, value)
+                                    }
+                                }
+                            } else null,
+                        )
+                    }
+                }) { children, constraints ->
+                    val page = children.single().measure(constraints)
+                    layout(page.width, page.height) {
+                        if (!inspectingThisRoom) page.placeRelative(0, 0)
+                    }
+                }
             }
         }
         if (managerFor != null) {
@@ -1308,6 +1375,7 @@ internal fun MirrorRoot(
                     .background(MirrorArt.BubbleIn, RoundedCornerShape(12.dp)).padding(12.dp))
         }
     }
+    }
 }
 
 /**
@@ -1399,6 +1467,7 @@ private fun MirrorRoomScaffold(
     convo: Conversation,
     readingEnabled: Boolean,
     accountRouter: PulseRepository,
+    visualThemePreview: MirrorRoomThemePreview? = null,
     viewerId: String,
     typers: List<String>,
     pipActive: Boolean,
@@ -1586,6 +1655,7 @@ private fun MirrorRoomScaffold(
             MirrorRoom(
                 onOpenLiveRoom = { kind -> if (!convo.isSelf) onOpenLiveRoom(convo.id, kind) },
                 readingEnabled = readingEnabled,
+                visualThemePreview = visualThemePreview,
                 screenPrivacyOn = roomPrivacyOn,
                 title = convo.title,
                 headerName = other?.name?.trim()?.takeWhile{!it.isWhitespace()}

@@ -2401,10 +2401,18 @@ struct MirrorRoomView: View {
     private var motionScope:String? {
         guard session.ready,session.isForeground,session.connected,scenePhase == .active,
               session.ownsRoomReadVisit(conversationId:row.id,entryID:readVisitID),
-              !menuOpen,!trayOpen,activeSheet==nil,deleteOwnTarget==nil,!appMotionReduced,!reduceMotion else{return nil}
+              !menuOpen,!trayOpen,activeSheet==nil,roomThemeReview==nil,pendingRoomTheme==nil,
+              deleteOwnTarget==nil,!appMotionReduced,!reduceMotion else{return nil}
         return "\(session.sessionGeneration)|\(row.id)"
     }
     private var motionRows:[RoomMotionCarrier]{WireChatMessage.roomMotionCarriers(messages,viewer:session.viewer?.id)}
+
+    private var roomThemeVisible: Bool {
+        !dmRetired && !recording && activeSheet == nil && !cameraOpen && !docPickerOpen && !photoPickerOpen &&
+            cameraReview == nil && fileReview == nil && photoReview == nil && oneTimeRequest == nil &&
+            oneTimeTarget == nil && threadPresentation == nil && quoteDestination == nil && quoteOpenRequest == nil &&
+            !roomOperations.pending.contains("open-thread") && deleteOwnTarget == nil && maskReview == nil
+    }
     @State private var receiptMembersRefresh = PulseCoalescedRefresh()
     @StateObject private var privacyEvidence = PulseRoomPrivacyEvidence()
     @State private var oneTimeTarget: MediaLightboxTarget?
@@ -2436,6 +2444,8 @@ struct MirrorRoomView: View {
     // R64 - room kebab + sheets + the composer focus ring
     @State private var menuOpen = false
     @State private var activeSheet: MirrorRoomSheet?
+    @State private var roomThemeReview: RoomThemeReviewPresentation?
+    @State private var pendingRoomTheme: ReviewedRoomMediaScope?
     @State private var reactionGalleryScope: ReviewedRoomMediaScope?
     @State private var richReview: ReviewedRoomMediaScope?
     @State private var locationReview: ReviewedRoomMediaScope?
@@ -2737,7 +2747,8 @@ struct MirrorRoomView: View {
                 .background {
                     if let settings=session.prefs {
                         PersonalRoomWallpaper(room:row.id,visit:readVisitID,session:session,prefs:settings,
-                                              dark:true,underChatChrome:true)
+                            dark:true,underChatChrome:true,
+                            look:roomThemeVisible ? roomThemeReview?.lookInRoom(row.id,readVisitID,session:session) : nil)
                     }
                 }
                 .coordinateSpace(name: "mirror-read-viewport")
@@ -2769,7 +2780,8 @@ struct MirrorRoomView: View {
                 }
                 .onChange(of: trayOpen) { _ in updateReadBoundary() }
                 .onChange(of: activeSheet != nil || menuOpen || trayEffectsOpen || docPickerOpen || photoPickerOpen ||
-                          quoteDestination != nil || threadPresentation != nil) { _ in updateReadBoundary() }
+                          quoteDestination != nil || threadPresentation != nil ||
+                          roomThemeReview != nil || pendingRoomTheme != nil) { _ in updateReadBoundary() }
                 // R102 tap-away scrim (web 5113-5131): a transparent catcher
                 // over the message list closes the tray; the tray + composer
                 // themselves stay interactive.
@@ -2960,6 +2972,7 @@ struct MirrorRoomView: View {
                     muted: row.muted,
                     onDismiss: { menuOpen = false },
                     onRoomInfo: { menuOpen = false; activeSheet = .info },
+                    onRoomTheme: { beginRoomTheme() },
                     onMaskControls: row.isGroup && row.id.hasPrefix("g_") ? beginMirrorMaskControls : nil,
                     onSearch: beginMirrorRoomSearch,
                     onPinned: beginMirrorPins,
@@ -2970,6 +2983,8 @@ struct MirrorRoomView: View {
                 )
             }
         }
+        .modifier(RoomThemeLookHost(review:$roomThemeReview,session:session,room:row.id,
+            visit:readVisitID,dark:true,underChatChrome:true,visible:roomThemeVisible))
         .fullScreenCover(item: $oneTimeTarget, onDismiss: { oneTimeMessageID = nil }) { target in
             MediaLightboxView(url: target.url, caption: target.caption, expiresAt: target.expiresAt, singleUse: target.singleUse,
                 reviewedPhoto: target.reviewedPhoto, oncePhoto: target.oncePhoto, session: session)
@@ -3019,6 +3034,7 @@ struct MirrorRoomView: View {
                 onLeftGroup: {
                     if generation == session.sessionGeneration { activeSheet = nil; onBack() }
                 },
+                onOpenRoomTheme: queueRoomThemeFromInfo,
                 captureScheduledDraft: { draftJournal?.captureReceipt() },
                 onScheduled: { body, receipt in
                     if generation == session.sessionGeneration, mirrorMayUsePlainDraft,
@@ -3287,7 +3303,8 @@ struct MirrorRoomView: View {
             }
         }
         .task(id: readRevision) {
-            if readRevision > 0 && !Task.isCancelled && scenePhase == .active {
+            if readRevision > 0 && !Task.isCancelled && scenePhase == .active &&
+                roomThemeReview == nil && pendingRoomTheme == nil {
                 await session.markReadIfVisible(conversationId: row.id)
             }
         }
@@ -3336,7 +3353,8 @@ struct MirrorRoomView: View {
     private func updateReadBoundary() {
         guard session.ownsRoomReadVisit(conversationId: row.id, entryID: readVisitID) else { return }
         let ids = !dmRetired && !trayOpen && activeSheet == nil && !menuOpen && !trayEffectsOpen && !docPickerOpen && !photoPickerOpen &&
-            threadPresentation == nil && quoteDestination == nil ? topicMessages.filter {
+            threadPresentation == nil && quoteDestination == nil && roomThemeReview == nil && pendingRoomTheme == nil
+            ? topicMessages.filter {
             visibleReadIDs.contains($0.id) && !$0.id.hasPrefix("local_") && $0.deletedAt == nil &&
                 PulseRemediationLogic.isAlive($0.expiresAt)
         }.map(\.id) : []
@@ -3346,6 +3364,7 @@ struct MirrorRoomView: View {
     private func closeRetiredDm(announce: Bool = false) {
         guard row.isDirectChat, !dmRetired else { return }
         dmRetired = true
+        roomThemeReview = nil; pendingRoomTheme = nil
         if announce, scenePhase == .active, session.isForeground,
            session.recognizesRoomMediaVisit(conversationId: row.id, entryID: readVisitID) {
             session.toasts.show("Chat deleted for both")
@@ -3626,10 +3645,32 @@ struct MirrorRoomView: View {
         activeSheet = nil
     }
 
+    private func queueRoomThemeFromInfo(_ scope: ReviewedRoomMediaScope) {
+        guard activeSheet == .info, !dmRetired, scenePhase == .active, session.isForeground,
+              scope.room == row.id, scope.visit == readVisitID, scope.currentStore(session) != nil else { return }
+        pendingRoomTheme = scope
+        activeSheet = nil
+    }
+
+    private func beginRoomTheme(_ reviewed: ReviewedRoomMediaScope? = nil) {
+        menuOpen = false
+        guard roomThemeReview == nil, roomThemeVisible, scenePhase == .active, session.isForeground,
+              let prefs = session.prefs,
+              prefs.holdsPersonalAppearance(for: session.api), let scope = reviewed ?? ReviewedRoomMediaScope(session: session, room: row.id, visit: readVisitID),
+              scope.room == row.id, scope.visit == readVisitID,
+              scope.currentStore(session, requireVisible: true) != nil else { return }
+        composerFocused = false
+        trayOpen = false; trayEffectsOpen = false
+        roomThemeReview = RoomThemeReviewPresentation(scope: scope, prefs: prefs)
+        updateReadBoundary()
+    }
+
     private func finishMirrorRoomSheet() {
         let next = pendingRoomFocus
-        pendingRoomFocus = nil; searchRoomScope = nil; pinnedRoomScope = nil
-        if let next { openMirrorFocusedMessage(next) }
+        let theme = pendingRoomTheme
+        pendingRoomFocus = nil; searchRoomScope = nil; pinnedRoomScope = nil; pendingRoomTheme = nil
+        if let theme { beginRoomTheme(theme) }
+        else if let next { openMirrorFocusedMessage(next) }
     }
 
     private func mirrorQuoteStore(_ review: MirrorQuoteReview, visible: Bool) -> PulseStore? {
@@ -4935,6 +4976,7 @@ private struct MirrorReactionChip: Identifiable {
 /// which dies with the sheet.
 struct MirrorBubble: View {
     @Environment(\.pulseRaisedContrast) private var raisedContrast
+    @Environment(\.roomThemeActionsPaused) private var themeReviewPausesActions
     private var strongerBubbleInk: Color { mine ? MirrorArt.onBubbleOut : .white }
     @ScaledMetric(relativeTo:.caption) private var senderTextSize:CGFloat=12.0
     @ScaledMetric(relativeTo:.caption2) private var statusTextSize:CGFloat=10.0
@@ -4966,7 +5008,7 @@ struct MirrorBubble: View {
 
     @State private var stagedLetterKey: String?
     private var letterKey: String { message.conversationId + ":" + message.id + ":" + (message.editedAt ?? "") }
-    private var roomLetterStage: Bool { stagedLetterKey == letterKey && message.unavailableInteraction() == nil &&
+    private var roomLetterStage: Bool { !themeReviewPausesActions && stagedLetterKey == letterKey && message.unavailableInteraction() == nil &&
         WireChatMessage.receiptBoundEffect(message.payload) == "explosive" }
 
     private var receiptProjection: (label: String, seen: Bool) {
@@ -5161,6 +5203,8 @@ struct MirrorBubble: View {
                                 }
                             } else { Text(message.fileName ?? "Document") }
                             if !message.content.isEmpty { Text(message.content) }
+                        } else if themeReviewPausesActions, RoomThemeLook.pausesInteraction(message) {
+                            Text("Message effect paused").font(.footnote)
                         } else if WireChatMessage.receiptBoundEffect(message.payload) == "soundword" {
                             SoundWordBubble(content: message.content, expiresAt: message.expiresAt)
                                 .id(message.id + ":" + (message.editedAt ?? ""))
@@ -5259,6 +5303,7 @@ struct MirrorBubble: View {
         }
         .frame(maxWidth: .infinity, alignment: mine ? .trailing : .leading)
         .onPreferenceChange(ExplosiveStageWidthKey.self) { on in stagedLetterKey = on ? letterKey : nil }
+        .onChange(of: themeReviewPausesActions) { _, paused in if paused { stagedLetterKey = nil } }
     }
 }
 
@@ -5306,6 +5351,7 @@ struct MirrorRoomKebab: View {
     let muted: Bool
     let onDismiss: () -> Void
     let onRoomInfo: () -> Void
+    let onRoomTheme: () -> Void
     let onMaskControls: (() -> Void)?
     let onSearch: () -> Void
     let onPinned: () -> Void
@@ -5319,6 +5365,7 @@ struct MirrorRoomKebab: View {
                 .onTapGesture { onDismiss() }
             VStack(alignment: .leading, spacing: 0) {
                 MirrorKebabRow(icon: "info.circle", label: "Room info", action: onRoomInfo)
+                MirrorKebabRow(icon: "paintpalette", label: "Chat theme", action: onRoomTheme)
                 if let onMaskControls {
                     MirrorKebabRow(icon:"theatermasks",label:"Mask controls",action:onMaskControls)
                 }
@@ -5500,13 +5547,9 @@ private struct MirrorPersonalRoomThemeEntry:View {
     let visit:UUID
     @ObservedObject var session:PulseSession
     @ObservedObject var prefs:PulsePrefs
+    let open: (ReviewedRoomMediaScope) -> Void
     @Environment(\.scenePhase) private var phase
-    @State private var target:Target?
     @State private var issue:String?
-    private struct Target:Identifiable {
-        let scope:ReviewedRoomMediaScope
-        var id:UUID {scope.id}
-    }
     private func current(_ scope:ReviewedRoomMediaScope)->Bool {
         phase == .active && session.isForeground && session.prefs === prefs && prefs.holdsPersonalAppearance(for:session.api) &&
         scope.room==room && scope.visit==visit && scope.currentStore(session) != nil
@@ -5516,7 +5559,7 @@ private struct MirrorPersonalRoomThemeEntry:View {
             Button {
                 guard let scope=ReviewedRoomMediaScope(session:session,room:room,visit:visit,requireVisible:false),
                       current(scope) else{issue="Reopen this chat to change its theme.";return}
-                issue=nil;target=Target(scope:scope)
+                issue=nil;open(scope)
             } label:{
                 HStack(spacing:12) {
                     Image(systemName:"paintpalette").foregroundStyle(MirrorArt.controlAccent).accessibilityHidden(true)
@@ -5530,20 +5573,7 @@ private struct MirrorPersonalRoomThemeEntry:View {
             }.buttonStyle(.plain)
             if let issue { Text(issue).font(.caption).foregroundStyle(.secondary) }
         }
-        .sheet(item:$target){ sheet in
-            if current(sheet.scope) {
-                ConvThemeSheet(conversationId:room,session:session,prefs:prefs,
-                    presentationCurrent:{target?.id==sheet.id && current(sheet.scope)},
-                    previewDark:true,previewUnderChatChrome:true)
-            } else {
-                VStack(spacing:12) {
-                    Text("This chat is no longer open in the same account.")
-                    Button("Close"){target=nil}
-                }.padding()
-            }
-        }
-        .onChange(of:session.sessionGeneration){_,_ in target=nil;issue=nil}
-        .onChange(of:phase){_,phase in if phase != .active {target=nil}}
+        .onChange(of:session.sessionGeneration){_,_ in issue=nil}
     }
 }
 
@@ -5569,6 +5599,7 @@ struct MirrorRoomSheetView: View {
     var onInsertDraft: (String) -> Void = { _ in }
     var onSent: () -> Void = {}
     var onLeftGroup: () -> Void = {}
+    var onOpenRoomTheme: (ReviewedRoomMediaScope) -> Void = { _ in }
     var captureScheduledDraft: () -> PulseDraftReceipt? = { nil }
     var onScheduled: (String, PulseDraftReceipt?) -> Void = { _, _ in }
     var onCreated: (WireChatMessage) -> Void = { _ in }
@@ -5606,7 +5637,7 @@ struct MirrorRoomSheetView: View {
                     }
                     NativeDisappearingTimer(room: row.id, session: session, onChanged: onSent)
                     if let settings = session.prefs {
-                        MirrorPersonalRoomThemeEntry(room:row.id,visit:readVisit,session:session,prefs:settings)
+                        MirrorPersonalRoomThemeEntry(room:row.id,visit:readVisit,session:session,prefs:settings,open:onOpenRoomTheme)
                         MirrorScreenSecurityEditor(room: row.id, settings: settings, session: session, onChanged: onSent)
                     }
                     if row.isDirectChat {

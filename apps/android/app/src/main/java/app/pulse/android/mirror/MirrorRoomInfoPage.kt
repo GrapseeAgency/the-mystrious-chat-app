@@ -566,6 +566,7 @@ internal fun MirrorRoomInfoPage(
     onOpenManager: () -> Unit,
     // R72 - the web #/user/:id page (member row tap = openProfileForUser)
     onOpenUser: (String) -> Unit = {},
+    onCompareTheme: ((ConvTheme?) -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -1769,6 +1770,7 @@ internal fun MirrorRoomInfoPage(
                                         confirmed = themeBasis != null,
                                         enabled = themeBasis?.unconfirmed == false && !themeBusy,
                                         onCommit = ::commitTheme,
+                                        onCompare = onCompareTheme,
                                     )
                                 }
                             }
@@ -2407,6 +2409,7 @@ private fun InfoThemePicker(
     confirmed: Boolean,
     enabled: Boolean,
     onCommit: (ConvTheme?) -> Unit,
+    onCompare: ((ConvTheme?) -> Unit)?,
 ) {
     data class Draft(val value: ConvTheme?, val basis: app.pulse.domain.model.ConvThemeReview)
     var draft by remember { mutableStateOf<Draft?>(null) }
@@ -2528,6 +2531,11 @@ private fun InfoThemePicker(
                     review?.let { latest -> draft = Draft(choice.value, latest) }
                 }) { Text("Review against latest") }
             } else {
+                if (onCompare != null) {
+                    androidx.compose.material3.OutlinedButton(enabled = enabled, onClick = {
+                        if (enabled && draft == choice && choice.basis == review) onCompare(choice.value)
+                    }) { Text("Compare in conversation") }
+                }
                 androidx.compose.material3.Button(enabled = enabled, onClick = {
                     if (choice.basis == review) onCommit(choice.value)
                 }) { Text("Save for this chat") }

@@ -21,6 +21,7 @@ struct RoomInfoSheet: View {
     /// room view model so the river re-veils without a refetch.
     var roomModel: RoomViewModel? = nil
     var onDetailUpdated: ((WireConversationSummary) -> Void)? = nil
+    var onOpenRoomTheme: (() -> Void)? = nil
 
     @Environment(\.pulseBotanicalTheme) private var season
     @Environment(\.dismiss) private var dismiss
@@ -239,7 +240,7 @@ struct RoomInfoSheet: View {
             Section {
                 Button {
                     PulseHaptics.tap()
-                    themeOpen = true
+                    if let onOpenRoomTheme { onOpenRoomTheme() } else { themeOpen = true }
                 } label: {
                     Label("Chat theme", systemImage: "paintpalette")
                 }
