@@ -51,15 +51,31 @@ private struct MagicTouchBounds: PreferenceKey {
     static func reduce(value: inout CGSize, nextValue: () -> CGSize) { value = nextValue() }
 }
 
+private struct MagicThreadGestureKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    var pulsePreciseMagicThread: Bool {
+        get { self[MagicThreadGestureKey.self] }
+        set { self[MagicThreadGestureKey.self] = newValue }
+    }
+}
+
+private enum MagicThreadSwipeAxis: Equatable { case horizontal, yielded }
+
 private struct MagicRevealSwipe: ViewModifier {
     let enabled: Bool
     let sensitivity: MagicGestureSensitivity
     let progress: (Double) -> Void
     let contact: ((MagicVeilContact?) -> Void)?
+    let threadDrag: ((Bool) -> Void)?
     let reveal: () -> Void
     @GestureState private var tracking = false
     @State private var bounds: CGSize = .zero
     @State private var kinetics: TouchKinetics?
+    @State private var threadAxis: MagicThreadSwipeAxis?
+    @State private var threadVisit: UUID?
 
     private func fraction(_ travel: CGSize) -> Double {
         let horizontal = abs(travel.width)
@@ -70,6 +86,7 @@ private struct MagicRevealSwipe: ViewModifier {
     private func follow(_ value: DragGesture.Value) {
         let amount = fraction(value.translation)
         progress(amount)
+        if amount <= 0, threadDrag != nil { contact?(nil) }
         guard let contact, amount > 0, bounds.width > 0, bounds.height > 0 else { return }
         let now = ProcessInfo.processInfo.systemUptime
         var sample = kinetics ?? TouchKinetics(point: value.startLocation, at: now - 0.016)
@@ -84,6 +101,21 @@ private struct MagicRevealSwipe: ViewModifier {
 
     private func reset() {
         progress(0); contact?(nil); kinetics = nil
+        threadAxis = nil; threadVisit = nil; threadDrag?(false)
+    }
+
+    private func changed(_ value: DragGesture.Value) {
+        if let threadDrag {
+            if threadAxis == nil {
+                // This press belongs to the first direction, even if a scrolling
+                // finger drifts sideways later. Never turn it into a new swipe.
+                threadVisit = UUID()
+                threadAxis = enabled && fraction(value.translation) > 0 ? .horizontal : .yielded
+                threadDrag(true)
+            }
+            guard threadAxis == .horizontal else { return }
+        }
+        if enabled { follow(value) }
     }
 
     func body(content: Content) -> some View {
@@ -98,26 +130,37 @@ private struct MagicRevealSwipe: ViewModifier {
             .onPreferenceChange(MagicTouchBounds.self) { bounds = $0 }
             .simultaneousGesture(DragGesture(minimumDistance: 10)
                 .updating($tracking) { _, state, _ in state = true }
-                .onChanged { if enabled { follow($0) } }
+                .onChanged { changed($0) }
                 .onEnded { value in
-                    if enabled && fraction(value.translation) >= 1 {
+                    if enabled && (threadDrag == nil || threadAxis == .horizontal) && fraction(value.translation) >= 1 {
                         follow(value); reveal()
                     }
                     reset()
-                }, including: enabled ? .all : .subviews)
-            .onChange(of: tracking) { _, down in if !down { reset() } }
+                }, including: enabled || threadDrag != nil ? .all : .subviews)
+            .onChange(of: tracking) { _, down in
+                guard !down else { return }
+                guard let visit = threadVisit else { reset(); return }
+                // Give the actual release handler the first claim in this
+                // transaction; a cancelled drag must only withdraw its preview.
+                Task { @MainActor in
+                    await Task.yield()
+                    if threadVisit == visit && !tracking { reset() }
+                }
+            }
             .onChange(of: enabled) { _, _ in reset() }
             .onChange(of: sensitivity) { _, _ in reset() }
             .onDisappear { reset() }
-            .id("\(enabled):\(sensitivity.rawValue)")
+            .id("\(enabled):\(sensitivity.rawValue):\(threadDrag != nil)")
     }
 }
 
 extension View {
     func magicRevealSwipe(enabled: Bool, sensitivity: MagicGestureSensitivity,
                           progress: @escaping (Double) -> Void = { _ in },
-                          contact: ((MagicVeilContact?) -> Void)? = nil, reveal: @escaping () -> Void) -> some View {
-        modifier(MagicRevealSwipe(enabled:enabled,sensitivity:sensitivity,progress:progress,contact:contact,reveal:reveal))
+                          contact: ((MagicVeilContact?) -> Void)? = nil, threadDrag: ((Bool) -> Void)? = nil,
+                          reveal: @escaping () -> Void) -> some View {
+        modifier(MagicRevealSwipe(enabled:enabled,sensitivity:sensitivity,progress:progress,contact:contact,
+                                  threadDrag:threadDrag,reveal:reveal))
     }
 }
 

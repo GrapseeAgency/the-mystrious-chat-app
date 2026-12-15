@@ -231,6 +231,7 @@ struct ThreadView: View {
                             LazyVStack(spacing: 6) {
                                 threadBody
                                     .environment(\.pulseCompactExplosiveThread, true)
+                                    .environment(\.pulsePreciseMagicThread, true)
                                 failedReplyRecovery
                                 Color.clear.frame(height: 4).id("thread-tail")
                                     .background(GeometryReader { tail in

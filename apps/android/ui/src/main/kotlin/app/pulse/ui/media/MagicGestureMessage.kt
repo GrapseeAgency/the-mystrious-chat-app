@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.stateDescription
@@ -48,7 +49,8 @@ import kotlin.math.sin
 
 /** UI-only Magic message; an inactive room never retains a revealed body. */
 @Composable
-fun MagicGestureMessage(id: String, content: String, color: Color, expiresAtMs: Long? = null) {
+fun MagicGestureMessage(id: String, content: String, color: Color, expiresAtMs: Long? = null,
+                        preciseThread: Boolean = false) {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val window = LocalWindowInfo.current
     val focused = window.isWindowFocused
@@ -58,6 +60,7 @@ fun MagicGestureMessage(id: String, content: String, color: Color, expiresAtMs: 
     var revealed by remember(id, content, lifecycle) { mutableStateOf(false) }
     var openingRequest by remember(id, content, lifecycle) { mutableStateOf<Any?>(null) }
     val opening = openingRequest != null
+    var tapQuietUntil by remember(id, content, lifecycle) { mutableStateOf(0L) }
     val aperture = remember(id, content, lifecycle) { Animatable(0f) }
     val reduced = LocalPulseReducedMotion.current || PulseMotionGate.quiet
     val gentle = LocalPulseGentleMotion.current
@@ -147,10 +150,13 @@ fun MagicGestureMessage(id: String, content: String, color: Color, expiresAtMs: 
             Box(Modifier.fillMaxWidth().heightIn(min = 64.dp)
                 .background(color.copy(alpha = .044f), shape)
                 .border(1.dp, color.copy(alpha = .28f), shape)
-                .clickable(enabled = active && focused && !opening, role = Role.Button, onClickLabel = "Reveal message", onClick = reveal)
+                .threadMagicTapFence(id, content, preciseThread && active && focused && !opening) { tapQuietUntil = it }
+                .clickable(enabled = active && focused && !opening, role = Role.Button, onClickLabel = "Reveal message") {
+                    if (!preciseThread || android.os.SystemClock.uptimeMillis() >= tapQuietUntil) reveal()
+                }
                 .semantics { stateDescription = if (opening) "Opening" else if (travel >= 1f) "Release to reveal" else "Covered" }
                 .magicRevealSwipe(id, content, active && focused && !opening && gestures.swipe, gestures.sensitivity, reveal,
-                    progress = { travel = it }, contact = { handleTouch(it) })) {
+                    progress = { travel = it }, contact = { handleTouch(it) }, preciseThread = preciseThread)) {
                 MagicVellum(color, touch, touchFade.value, shownAperture, Modifier.matchParentSize())
                 Column(Modifier.padding(horizontal = 14.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                     Text("Magic Gesture", color = color, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
@@ -288,6 +294,34 @@ private fun MagicVellum(
     }
 }
 
+/** Observe rather than consume: a thread that cannot scroll can otherwise
+ * deliver a release from an abandoned vertical press to its click handler. */
+private fun Modifier.threadMagicTapFence(id: String, content: String, enabled: Boolean,
+                                          inhibitTapUntil: (Long) -> Unit): Modifier = composed {
+    val inhibit by rememberUpdatedState(inhibitTapUntil)
+    if (!enabled) this else pointerInput(id, content) {
+        awaitEachGesture {
+            val first = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+            inhibit(0L)
+            var moved = false
+            try {
+                while (true) {
+                    val event = awaitPointerEvent(PointerEventPass.Initial)
+                    val tracked = event.changes.firstOrNull { it.id == first.id }
+                    if (!moved && (tracked == null || event.changes.any { it.id != first.id && it.pressed } ||
+                            (tracked.position - first.position).getDistance() >= viewConfiguration.touchSlop)) {
+                        moved = true
+                        inhibit(Long.MAX_VALUE)
+                    }
+                    if (event.changes.none { it.pressed }) break
+                }
+            } finally {
+                if (moved) inhibit(android.os.SystemClock.uptimeMillis() + 160L)
+            }
+        }
+    }
+}
+
 private fun Modifier.magicRevealSwipe(
     id: String,
     content: String,
@@ -296,11 +330,12 @@ private fun Modifier.magicRevealSwipe(
     onReveal: () -> Unit,
     progress: (Float) -> Unit = {},
     contact: ((MagicVeilContact?) -> Unit)? = null,
+    preciseThread: Boolean = false,
 ): Modifier = composed {
     val commit by rememberUpdatedState(onReveal)
     val preview by rememberUpdatedState(progress)
     val mark by rememberUpdatedState(contact)
-    if (!enabled) this else pointerInput(id, content, sensitivity) {
+    if (!enabled) this else pointerInput(id, content, sensitivity, preciseThread) {
         val threshold = sensitivity.swipeDp.dp.toPx()
         try {
             awaitEachGesture {
@@ -314,8 +349,17 @@ private fun Modifier.magicRevealSwipe(
                         val delta = change.position - first.position
                         val dx = abs(delta.x); val dy = abs(delta.y)
                         if (!horizontal) {
-                            if (!change.pressed || (dy >= viewConfiguration.touchSlop && dy >= dx)) break
-                            if (dx < viewConfiguration.touchSlop || dx <= 1.25f * dy) continue
+                            if (!change.pressed) break
+                            val slop = viewConfiguration.touchSlop
+                            if (preciseThread) {
+                                // The first beyond-slop sample decides once, even
+                                // when its horizontal component alone is smaller.
+                                if (delta.getDistance() < slop) continue
+                                if (dx <= 1.25f * dy) break
+                            } else {
+                                if (dy >= slop && dy >= dx) break
+                                if (dx < slop || dx <= 1.25f * dy) continue
+                            }
                             horizontal = true
                         }
                         val amount = if (dx > 1.25f * dy) (dx / threshold).coerceIn(0f, 1f) else 0f
@@ -323,7 +367,8 @@ private fun Modifier.magicRevealSwipe(
                         val width = size.width.coerceAtLeast(1).toFloat()
                         val height = size.height.coerceAtLeast(1).toFloat()
                         val speed = kinetics.move(change.position, change.uptimeMillis, width * 14f).getDistance()
-                        mark?.invoke(MagicVeilContact(
+                        if (preciseThread && amount <= 0f) mark?.invoke(null)
+                        else mark?.invoke(MagicVeilContact(
                             (change.position.x / width).coerceIn(0f, 1f), (change.position.y / height).coerceIn(0f, 1f),
                             (speed / (width * 8f)).coerceIn(0f, 1f), if (delta.x < 0) -1f else 1f))
                         change.consume()

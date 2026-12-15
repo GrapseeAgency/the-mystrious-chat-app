@@ -8665,6 +8665,7 @@ struct AnuxeveInteractiveMessage: View {
     var expiresAt: String? = nil
     @AppStorage(MagicGestureDeviceSettings.swipe) private var showSwipe = true
     @Environment(\.scenePhase) private var revealPhase
+    @Environment(\.pulsePreciseMagicThread) private var preciseThread
     @Environment(\.accessibilityReduceMotion) private var systemReduced
     @Environment(\.pulseAnimationIntensity) private var intensity
     @AppStorage(PulsePrefs.reducedMotionKey) private var appReduced = false
@@ -8685,6 +8686,7 @@ struct AnuxeveInteractiveMessage: View {
     @State private var breath: Double?
     @State private var expired = false
     @State private var ignoreTapUntil: TimeInterval = 0
+    @State private var threadDragHeld = false
     private var inTime: Bool { !expired && PulseRemediationLogic.isAlive(expiresAt) }
     private var trackingAperture: Double {
         reduced ? 0 : max(swipeTravel, max(shake ?? 0, breath ?? 0)) * (intensity == .gentle ? 0.18 : 0.72)
@@ -8704,6 +8706,11 @@ struct AnuxeveInteractiveMessage: View {
         swipeTravel = fraction
     }
     private var reduced: Bool { systemReduced || appReduced || intensity == .still }
+
+    private func trackThreadDrag(_ pressed: Bool) {
+        if pressed || threadDragHeld { ignoreTapUntil = ProcessInfo.processInfo.systemUptime + 0.20 }
+        threadDragHeld = pressed
+    }
 
     private func trackContact(_ next: MagicVeilContact?) {
         if let next {
@@ -8727,6 +8734,7 @@ struct AnuxeveInteractiveMessage: View {
         revealed = false
         openingRequest = nil
         aperture = 0; swipeTravel = 0; shake = nil; breath = nil; ignoreTapUntil = 0
+        threadDragHeld = false
         clearContact()
     }
 
@@ -8737,7 +8745,7 @@ struct AnuxeveInteractiveMessage: View {
                     Text("Magic message expired").font(.footnote)
                 } else if !revealed || revealSource != content || revealPhase != .active {
                     Button {
-                        if swipeTravel == 0, ProcessInfo.processInfo.systemUptime >= ignoreTapUntil { reveal() }
+                        if !threadDragHeld, swipeTravel == 0, ProcessInfo.processInfo.systemUptime >= ignoreTapUntil { reveal() }
                     } label: {
                         VStack(alignment: .leading, spacing: 5) {
                             Text("Magic Gesture").font(.subheadline.weight(.semibold))
@@ -8756,7 +8764,8 @@ struct AnuxeveInteractiveMessage: View {
                     .accessibilityValue(opening ? "Opening" : swipeTravel >= 1 ? "Release to reveal" : "Covered")
                     .accessibilityHint("Tap to read the message.")
                     .magicRevealSwipe(enabled: showSwipe && revealPhase == .active && !opening, sensitivity: sensitivity,
-                                     progress: trackSwipe, contact: trackContact, reveal: reveal)
+                                     progress: trackSwipe, contact: trackContact,
+                                     threadDrag: preciseThread ? trackThreadDrag : nil, reveal: reveal)
                     .disabled(revealPhase != .active || opening)
                     if !opening {
                         Group {
