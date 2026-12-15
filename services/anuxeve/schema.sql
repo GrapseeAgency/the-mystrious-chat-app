@@ -2000,6 +2000,24 @@ CREATE TABLE IF NOT EXISTS native_mask_reports (
  PRIMARY KEY(reporter_id,message_id)
 );
 CREATE INDEX IF NOT EXISTS native_mask_reports_subject_idx ON native_mask_reports(reported_id,reported_at DESC);
+CREATE INDEX IF NOT EXISTS native_mask_reports_queue_idx ON native_mask_reports(reported_at,message_id,reporter_id);
+
+-- Operator-only review record for this exact version of a masked report.
+-- A later report update opens a new review; past decisions remain recorded.
+-- No app route reads this table or reveals the reported identity. A decision
+-- does not remove evidence or release the existing moderation hold.
+CREATE TABLE IF NOT EXISTS native_mask_review_decisions (
+ reporter_id text NOT NULL,
+ message_id text NOT NULL,
+ report_version timestamptz NOT NULL,
+ outcome text NOT NULL CHECK(outcome IN ('no_action','escalated','action_recorded')),
+ reviewed_by text NOT NULL DEFAULT SESSION_USER,
+ reviewed_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+ PRIMARY KEY(reporter_id,message_id,report_version,outcome),
+ FOREIGN KEY(reporter_id,message_id) REFERENCES native_mask_reports(reporter_id,message_id) ON DELETE CASCADE
+);
+CREATE UNIQUE INDEX IF NOT EXISTS native_mask_final_decision_once
+ ON native_mask_review_decisions(reporter_id,message_id,report_version) WHERE outcome<>'escalated';
 
 CREATE TABLE IF NOT EXISTS native_account_reports (
  id text PRIMARY KEY,

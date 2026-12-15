@@ -13,6 +13,23 @@ fun Message.mayPresentWhisperline(inPrivateConversation: String?, now: Long = Sy
         authorId.isNotBlank() && authorId != "system" && poll == null && !viewOnce && imagePath == null && filePath == null && audioPath == null && fileName == null && !anon && !hasUnrevealedMask && hasLiveInteractionDeadline(now) &&
         PulseWave7Logic.receiptBoundEffect(payload) == "whisperline"
 
+/** An owner's queued carrier is not a failed or confirmed interaction. It never exposes the body. */
+fun Message.queuedInteractionLabel(viewer: String?, now: Long = System.currentTimeMillis()): String? {
+    if (viewer.isNullOrBlank() || viewer != authorId || !id.startsWith(TEMP_MESSAGE_PREFIX) ||
+        kind != Message.Kind.TEXT || isDeleted || viewOnce || anon || mask != null || poll != null ||
+        imagePath != null || filePath != null || audioPath != null || fileName != null ||
+        !hasLiveInteractionDeadline(now)) return null
+    return when (PulseWave7Logic.receiptBoundEffect(payload)) {
+        "whisperline" -> "Whisperline queued"
+        "magic" -> "Magic message queued"
+        "explosive" -> "Explosive letters queued"
+        "soundword" -> "SoundWord queued"
+        "emoji_pop" -> "Explosive emoji queued"
+        "emoji_burst" -> "Reaction object queued"
+        else -> null
+    }
+}
+
 /** Conceal an invalid/private-looking wire row instead of mounting sensors, art, or a raw
  * label. The separate Whisperline check additionally needs a confirmed active direct room. */
 fun Message.unavailableInteraction(now: Long = System.currentTimeMillis()): String? {

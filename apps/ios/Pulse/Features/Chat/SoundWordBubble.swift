@@ -230,6 +230,15 @@ enum ArmedInteraction: String {
         }
     }
 
+    var recipientHint: String {
+        switch self {
+        case .explosive: return "They can drag the letters back together."
+        case .magic: return "They can swipe, shake, blow, or tap to reveal."
+        case .soundword: return "They can play each word’s cue."
+        case .whisperline: return "A note for this private chat."
+        }
+    }
+
     var symbol: String {
         switch self {
         case .explosive: return "textformat.abc"

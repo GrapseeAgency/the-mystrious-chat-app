@@ -84,6 +84,7 @@ import app.pulse.domain.model.Conversation
 import app.pulse.domain.model.Message
 import app.pulse.domain.model.TEMP_MESSAGE_PREFIX
 import app.pulse.domain.model.unavailableInteraction
+import app.pulse.domain.model.queuedInteractionLabel
 import app.pulse.domain.repository.PulseEvent
 import app.pulse.domain.sync.withReadScopeExpiry
 import app.pulse.domain.usecase.SendMessageUseCase
@@ -1053,7 +1054,7 @@ private fun ThreadContentBubble(
 ) {
     val mine = message.authorId == viewerId
     val tombstoneInk=app.pulse.ui.rememberRoomConfirmationMotion(message.id,message.isDeleted,confirmationScope)
-    if (!message.isDeleted) message.unavailableInteraction()?.let {
+    if (!message.isDeleted) (message.queuedInteractionLabel(viewerId) ?: message.unavailableInteraction())?.let {
         Text(it, style = MaterialTheme.typography.bodySmall)
         return
     }

@@ -2598,7 +2598,7 @@ struct MirrorRoomView: View {
             .opacity(dmRetired ? 0 : 1)
             .accessibilityHidden(dmRetired)
             .onReceive(session.retiredDmEvents) { room in
-                if room == row.id { closeRetiredDm() }
+                if room == row.id { closeRetiredDm(announce: true) }
             }
             .task(id: "retirement:\(session.sessionGeneration):\(session.api.baseURL):\(session.ready):\(session.connected):\(session.isForeground):\(scenePhase)") {
                 guard row.isDirectChat, scenePhase == .active, !dmRetired else { return }
@@ -3275,9 +3275,13 @@ struct MirrorRoomView: View {
         session.setVisibleReadBoundaries(conversationId: row.id, messageIds: ids)
     }
 
-    private func closeRetiredDm() {
+    private func closeRetiredDm(announce: Bool = false) {
         guard row.isDirectChat, !dmRetired else { return }
         dmRetired = true
+        if announce, scenePhase == .active, session.isForeground,
+           session.recognizesRoomMediaVisit(conversationId: row.id, entryID: readVisitID) {
+            session.toasts.show("Chat deleted for both")
+        }
         messages.removeAll()
         visibleReadIDs.removeAll()
         updateReadBoundary()
@@ -4342,14 +4346,9 @@ struct MirrorRoomView: View {
                 activeSheet = .location
             },
         ]
-        let interactions: [(ArmedInteraction, String)] = [
-            (.explosive, "Release letters they can gather"),
-            (.magic, "Reveal with a gesture"),
-            (.soundword, "Hear each word · try sea or rain"),
-            (.whisperline, "A private chat note")
-        ]
-        for (effect, hint) in interactions where effect != .whisperline || row.isDirectChat {
-            tiles.append(MirrorTrayTileSpec(icon: effect.symbol, label: effect.title, help: hint, tone: MirrorTrayTone.violet) {
+        let interactions: [ArmedInteraction] = [.explosive, .magic, .soundword, .whisperline]
+        for effect in interactions where effect != .whisperline || row.isDirectChat {
+            tiles.append(MirrorTrayTileSpec(icon: effect.symbol, label: effect.title, help: effect.recipientHint, tone: MirrorTrayTone.violet) {
                 guard !anonNext, !recording, localAttachment == nil, session.ready, scenePhase == .active else {
                     session.toasts.show("Finish the current action and turn off Incognito first.")
                     return
@@ -4912,7 +4911,7 @@ struct MirrorBubble: View {
                         }
                         if message.deletedAt != nil {
                             Label("Message deleted", systemImage: "trash")
-                        } else if let unavailable = message.unavailableInteraction() {
+                        } else if let unavailable = message.queuedInteractionLabel(viewerId: viewerId) ?? message.unavailableInteraction() {
                             Text(unavailable).font(.footnote)
                         } else if message.viewOnce == true {
                             if mine {

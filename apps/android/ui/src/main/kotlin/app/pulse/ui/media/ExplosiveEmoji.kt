@@ -54,6 +54,7 @@ fun ExplosiveEmoji(emoji: String, color: Color) {
             when (it) {
                 is PressInteraction.Press -> pressed = it.pressPosition
                 is PressInteraction.Cancel -> pressed = null
+                else -> Unit
             }
         }
     }

@@ -1126,9 +1126,13 @@ private struct RoomContent: View {
         }
     }
 
-    private func closeRetiredDm() {
+    private func closeRetiredDm(announce: Bool = false) {
         guard !conversation.isGroup, conversation.isSelf != true, departureEpoch == nil else { return }
         departureEpoch = session.sessionGeneration
+        if announce, scenePhase == .active, session.isForeground,
+           session.recognizesRoomMediaVisit(conversationId: conversation.id, entryID: readVisitID) {
+            session.toasts.show("Chat deleted for both")
+        }
         viewModel.updateReadViewport(visibleIDs: [], tailVisible: false)
         if dmInfoOpen { dmInfoOpen = false } else { onLeft() }
     }
@@ -1136,7 +1140,7 @@ private struct RoomContent: View {
     private var chatBodyStyled2: some View {
         chatBodyStyled1
         .onReceive(session.retiredDmEvents) { room in
-            if room == conversation.id { closeRetiredDm() }
+            if room == conversation.id { closeRetiredDm(announce: true) }
         }
         .task(id: "retirement:\(session.sessionGeneration):\(session.api.baseURL):\(session.ready):\(session.connected):\(session.isForeground):\(scenePhase)") {
             guard !conversation.isGroup, conversation.isSelf != true,
@@ -2709,8 +2713,11 @@ private struct RoomContent: View {
         }
         if let armed = viewModel.armedInteraction {
             HStack {
-                Label(armed.title + " · next message", systemImage: armed.symbol)
-                    .font(.caption.weight(.semibold))
+                VStack(alignment: .leading, spacing: 3) {
+                    Label(armed.title + " · next message", systemImage: armed.symbol)
+                        .font(.caption.weight(.semibold))
+                    Text(armed.recipientHint).font(.caption2).foregroundStyle(.secondary)
+                }
                 Spacer(minLength: 4)
                 Button("Cancel") { viewModel.cancelInteraction() }
                     .font(.caption)
@@ -3830,7 +3837,7 @@ struct BubbleView: View {
         VStack(alignment: mine ? .trailing : .leading, spacing: 2) {
             // Block contradictory protected rows before system content, queued media, polls,
             // lightboxes, quotes, or gesture handlers can be mounted for them.
-            if !isDeleted, let unavailable = message.unavailableInteraction() {
+            if !isDeleted, let unavailable = message.queuedInteractionLabel(viewerId: viewerId) ?? message.unavailableInteraction() {
                 Text(unavailable).font(.footnote)
             } else if isSystem && !isDeleted {
                 CapsuleLabel(message.content)

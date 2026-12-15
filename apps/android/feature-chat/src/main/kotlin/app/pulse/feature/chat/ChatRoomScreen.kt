@@ -6,6 +6,7 @@ import app.pulse.domain.model.mayCopyReviewedBody
 
 import app.pulse.domain.model.hasWhisperlineMarker
 import app.pulse.domain.model.unavailableInteraction
+import app.pulse.domain.model.queuedInteractionLabel
 import app.pulse.domain.model.mayPresentWhisperline
 
 
@@ -3877,7 +3878,7 @@ private fun MessageRow(
 
     Column(modifier = modifier.fillMaxWidth().roomDeliveryInk(deliveryCue), horizontalAlignment = if (mine) Alignment.End else Alignment.Start) {
         // A mixed protected row must not mount a poll, attachment, system label or its actions.
-        if (!message.isDeleted) message.unavailableInteraction()?.let {
+        if (!message.isDeleted) (message.queuedInteractionLabel(viewerId) ?: message.unavailableInteraction())?.let {
             Text(it, style = MaterialTheme.typography.bodySmall)
             return@Column
         }

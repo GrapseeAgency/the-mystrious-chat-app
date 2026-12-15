@@ -7,6 +7,7 @@ import app.pulse.domain.model.mayCopyReviewedBody
 import app.pulse.domain.sync.canUseSavedLibrary
 import app.pulse.domain.model.hasWhisperlineMarker
 import app.pulse.domain.model.unavailableInteraction
+import app.pulse.domain.model.queuedInteractionLabel
 import app.pulse.domain.model.mayPresentWhisperline
 import app.pulse.ui.media.AnuxeveWhisperline
 
@@ -1029,7 +1030,7 @@ private fun MirrorThreadTextBubble(message: Message, mine: Boolean, viewerId: St
             val ink = if (mine) MirrorArt.Ink else MirrorArt.Text
             val effect = interactiveMessageEffect(message)
             val poll = message.poll
-            val unavailableArt = message.unavailableInteraction()
+            val unavailableArt = message.queuedInteractionLabel(viewerId) ?: message.unavailableInteraction()
             if (unavailableArt != null) {
                 Text(unavailableArt, color = ink)
             } else if (message.hasWhisperlineMarker) {

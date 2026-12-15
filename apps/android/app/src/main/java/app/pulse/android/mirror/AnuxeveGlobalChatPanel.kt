@@ -232,6 +232,8 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
    }finally{busy=false}
   }
  }
+ fun hasExactDraft(key: String) = key == sendKey && AnuxeveGlobalText.trimmed(draft).isNotEmpty()
+
  fun resolvePending(key:String,cancel:Boolean=false){
   if(busy||!open||pendingSend!=key||!foreground()||!current())return
   cancelReview=null;busy=true;trackingError=null;notice=null
@@ -250,7 +252,8 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
     if(!current()||!foreground()||pendingSend!=key)return@launch
     if(proof.state=="notObserved"){
      if(cancel)trackingError="Cancellation not confirmed. The earlier send is still tracked."
-     else notice="No receipt yet. The earlier send may still complete."
+     else notice=if(hasExactDraft(key)) "No receipt yet. You can retry the exact text or cancel if not sent."
+      else "No receipt yet. Cancel if not sent before writing a replacement."
     }else{
      bound.forgetGlobalSend(boundary,key)
      if(!current()||!foreground()||pendingSend!=key)return@launch
@@ -270,6 +273,10 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
    }}
    finally{busy=false}
   }
+ }
+ val restored = pendingSend?.takeUnless { hasExactDraft(it) }
+ LaunchedEffect(open, restored, trackingReady, lifecycle) {
+    if (open && trackingReady && foreground() && restored != null) resolvePending(restored)
  }
  Column(Modifier.fillMaxWidth().padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
   OutlinedButton(onClick={open=!open;if(!open){latest();actionError=null;notice=null}},enabled=!busy,modifier=Modifier.fillMaxWidth()){Text(if(open)"Close Global Chat" else "Global Chat")}
@@ -292,7 +299,9 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
    }
    if(!trackingReady&&trackingError!=null)TextButton(onClick={trackingRevision++},enabled=!busy){Text("Reload recovery")}
    pendingSend?.let{key->
-    Text("A previous public send is being tracked.",style=MaterialTheme.typography.bodySmall)
+    Text(if(hasExactDraft(key)) "Checking whether this message reached Global Chat. Your text is still here."
+        else "The previous send is tracked, but its text wasn’t saved. Check the receipt or cancel if not sent before posting a replacement.",
+        style=MaterialTheme.typography.bodySmall)
     TextButton(onClick={resolvePending(key)},enabled=!busy){Text("Check previous send")}
     TextButton(onClick={cancelReview=key},enabled=!busy){Text("Cancel if not sent")}
    }
@@ -336,7 +345,7 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
     }
     p.nextCursor?.let{cursor->TextButton(onClick={if(freshPage()?.nextCursor==cursor)older(cursor)},enabled=!busy){Text("Older messages")}}
     if(p.suspended)Text("Sending is suspended.")
-    else{
+    else if(restored == null){
      val content=AnuxeveGlobalText.trimmed(draft)
      OutlinedTextField(value=draft,onValueChange={
       val clipped=AnuxeveGlobalText.clip(it)

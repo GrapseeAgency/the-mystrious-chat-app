@@ -133,7 +133,9 @@ func (s *server) nativeRoomTheme(w http.ResponseWriter,r *http.Request) error {
 		return nil
 	}
 	if choice == nil { delete(m,room) } else { m[room] = choice }
-	if len(m)>48 { return fail(409,"You can customize 48 chats. Reset another chat theme before adding this one.") }
+	reclaimed, err := reclaimUnavailableRoomThemes(ctx, tx, owner, room, m)
+	if err != nil { return err }
+	if len(m)>48 { return fail(409,"You can customize 48 active chats. Reset the theme in another chat to make room.") }
 	rev,err := nextSettingsRevision(ctx,tx,owner)
 	if err != nil { return err }
 	var priorExtras []byte
@@ -148,6 +150,11 @@ func (s *server) nativeRoomTheme(w http.ResponseWriter,r *http.Request) error {
 	if _,err = tx.ExecContext(ctx,`UPDATE native_settings SET extras=$2::jsonb WHERE account_id=$1`,owner,string(raw)); err != nil { return err }
 	at := time.Now().UTC()
 	if err = stampSetting(ctx,tx,owner,nativeRoomThemeStamp+room,in.ClientID,at,rev); err != nil { return err }
+	// An old reviewed write must not resurrect an automatically reclaimed
+	// preference if the same former member later rejoins that group.
+	for _, discarded := range reclaimed {
+		if err = stampSetting(ctx, tx, owner, nativeRoomThemeStamp+discarded, in.ClientID, at, rev); err != nil { return err }
+	}
 	if err = stampSetting(ctx,tx,owner,nativeRoomThemeKey,in.ClientID,at,rev); err != nil { return err }
 	state.Revision = rev
 	state.SettingsRevision = rev
@@ -160,6 +167,38 @@ func (s *server) nativeRoomTheme(w http.ResponseWriter,r *http.Request) error {
 	if err = tx.Commit(); err != nil { return err }
 	respond(w,200,out)
 	return nil
+}
+
+// Only reclaim themes with no live ownership: missing/retired rooms, a
+// former group membership, or an unrelated legacy room preference. A temporary
+// read failure or block is not a reason to erase a saved theme. The caller
+// serializes all writes for the account and stamps changes in one revision.
+func reclaimUnavailableRoomThemes(ctx context.Context, tx *sql.Tx, owner, reviewedRoom string, themes map[string]*nativeRoomThemeValue) ([]string, error) {
+	if len(themes) == 0 { return nil, nil }
+	keys := make([]string, 0, len(themes))
+	for room := range themes { if room != reviewedRoom { keys = append(keys, room) } }
+	raw, err := json.Marshal(keys)
+	if err != nil { return nil, err }
+	rows, err := tx.QueryContext(ctx, `
+		SELECT candidate.id
+		FROM jsonb_array_elements_text($2::jsonb) AS candidate(id)
+		LEFT JOIN rooms r ON r.id=candidate.id
+		LEFT JOIN native_group_members gm ON gm.room_id=r.id AND gm.account_id=$1
+		WHERE r.id IS NULL OR r.retired_at IS NOT NULL
+		   OR (r.group_name IS NOT NULL AND (gm.account_id IS NULL OR gm.left_at IS NOT NULL))
+		   OR (r.group_name IS NULL AND r.low_id<>$1 AND r.high_id<>$1)
+		ORDER BY candidate.id`, owner, string(raw))
+	if err != nil { return nil, err }
+	defer rows.Close()
+	var reclaimed []string
+	for rows.Next() {
+		var room string
+		if err = rows.Scan(&room); err != nil { return nil, err }
+		reclaimed = append(reclaimed, room)
+	}
+	if err = rows.Err(); err != nil { return nil, err }
+	for _, room := range reclaimed { delete(themes, room) }
+	return reclaimed, nil
 }
 
 func decodeNativeRoomTheme(room string,data json.RawMessage)(*nativeRoomThemeValue,error) {

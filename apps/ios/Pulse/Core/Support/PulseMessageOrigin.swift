@@ -141,6 +141,14 @@ extension WireChatMessage {
         }
     }
 
+    func queuedInteractionLabel(viewerId: String?, now: Date = Date()) -> String? {
+        guard let viewerId, !viewerId.isEmpty, senderId == viewerId, id.hasPrefix("local_"), anon != true,
+              let effect = Self.receiptBoundEffect(payload), confirmsInteraction(effect),
+              PulseRemediationLogic.isAlive(expiresAt, now: now),
+              let label = Self.interactionPreview(kind: kind, payload: payload) else { return nil }
+        return label + " queued"
+    }
+
     func unavailableInteraction(now: Date = Date()) -> String? {
         guard let marker = Self.declaredInteraction(kind: kind, payload: payload) else { return nil }
         guard marker != "unreadable" else { return "Message details unavailable" }

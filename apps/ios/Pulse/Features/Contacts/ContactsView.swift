@@ -1214,6 +1214,10 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
   guard opened,owns(session.api),let deadline=pageDeadline,deadline > ContinuousClock().now else{return nil}
   return page
  }
+ private func hasExactDraft(_ key: String) -> Bool {
+    key == sendKey && !AnuxeveGlobalText.trimmed(draft).isEmpty
+ }
+
  private func mayDispatch(_ action:AnuxeveGlobalAction)->Bool {
   guard let reviewed=freshPage(),!reviewed.suspended,reviewed.joined else{return false}
   switch action.action {
@@ -1254,7 +1258,8 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
      Button("Reload recovery"){trackingRevision+=1}.disabled(busy)
     }
     if let pendingSend{
-     Text("A previous public send is being tracked.").font(.caption)
+     Text(hasExactDraft(pendingSend) ? "Checking whether this message reached Global Chat. Your text is still here."
+        : "The previous send is tracked, but its text wasn’t saved. Check the receipt or cancel if not sent before posting a replacement.").font(.caption)
      Button("Check previous send"){recoveryCheck=GlobalSendResolution(clientId:pendingSend,cancel:false)}.disabled(busy)
      Button("Cancel if not sent"){cancelReview=pendingSend}.disabled(busy)
       .confirmationDialog("Cancel this public send?",isPresented:Binding(
@@ -1317,7 +1322,7 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
       }.id(before)
       if let cursor=p.nextCursor{Button("Older messages"){if freshPage()?.nextCursor==cursor{older(cursor)}}.disabled(busy)}
       if p.suspended{Text("Sending is suspended.")}
-      else{
+      else if pendingSend.map(hasExactDraft) ?? true {
        let content=AnuxeveGlobalText.trimmed(draft)
        TextField("Public message",text:Binding(get:{draft},set:{
         let clipped=AnuxeveGlobalText.clip($0)
@@ -1374,7 +1379,12 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
    let api=session.api
    guard opened,owns(api) else{return}
    trackingReady=false;trackingError=nil
-   do{pendingSend=try journal.pending();trackingReady=true}
+   do {
+    pendingSend=try journal.pending();trackingReady=true
+    if let key=pendingSend, !hasExactDraft(key), recoveryCheck==nil {
+     recoveryCheck=GlobalSendResolution(clientId:key,cancel:false)
+    }
+   }
    catch{trackingError="Couldn’t read public-send recovery. No new message was sent."}
   }
   .task(id:"\(opened):\(before):\(revision):\(busy):\(scenePhase)"){
@@ -1469,7 +1479,10 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
     guard owns(api),pendingSend==key else{return}
     if proof.state=="notObserved"{
      if request.cancel{trackingError="Cancellation not confirmed. The earlier send is still tracked."}
-     else{notice="No receipt yet. The earlier send may still complete."}
+     else {
+      notice=hasExactDraft(key) ? "No receipt yet. You can retry the exact text or cancel if not sent."
+        : "No receipt yet. Cancel if not sent before writing a replacement."
+     }
     }else{
      try journal.remove(key);pendingSend=nil
      if sendKey==key{if proof.state != "cancelled"{draft=""};sendKey=nil}

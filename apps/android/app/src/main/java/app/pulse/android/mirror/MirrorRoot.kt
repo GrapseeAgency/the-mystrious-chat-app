@@ -1034,7 +1034,10 @@ internal fun MirrorRoot(
         }
 
         // A confirmed departure closes only the matching room and pending open, not a newer destination.
-        fun closeDepartedRoom(id: String) {
+        fun closeDepartedRoom(id: String, announceRetirement: Boolean = false) {
+            if (announceRetirement && openRoom?.id == id && closingRoomId != id && dockLifecycle == Lifecycle.State.RESUMED) {
+                android.widget.Toast.makeText(navigationContext, "Chat deleted for both", android.widget.Toast.LENGTH_SHORT).show()
+            }
             if (roomInfoFor?.id == id) roomInfoFor = null
             if (managerFor?.id == id) managerFor = null
             if (pipFor?.id == id) pipFor = null
@@ -1053,18 +1056,23 @@ internal fun MirrorRoot(
         val retirementEpoch = repository.attachmentSessionKey()
         val retirementAccount = remember(repository, viewerId, retirementEpoch) { repository.boundToCurrentAccount() }
         val retainedDm = (openRoom ?: roomShown)?.takeUnless { it.isGroupish || it.isSelf }?.id
-        val retiredRoom = androidx.compose.runtime.key(retirementAccount, viewerId, retirementEpoch, retainedDm) {
+        val (retiredRoom, seenActiveRoom) = androidx.compose.runtime.key(retirementAccount, viewerId, retirementEpoch, retainedDm) {
             val audit = remember(retirementAccount, retainedDm) {
                 retainedDm?.let(retirementAccount::observeRetiredDm) ?: kotlinx.coroutines.flow.flowOf(false)
             }
-            val retired by audit.collectAsStateWithLifecycle(initialValue = false)
-            retainedDm?.takeIf { retired && retirementEpoch != null && retirementAccount.viewerId == viewerId &&
+            val retired: Boolean? by audit.collectAsStateWithLifecycle(initialValue = null)
+            var wasVisible by remember { mutableStateOf(false) }
+            LaunchedEffect(retired, retainedDm, openRoom?.id) {
+                if (retired == false && retainedDm != null && openRoom?.id == retainedDm) wasVisible = true
+            }
+            val id = retainedDm?.takeIf { retired == true && retirementEpoch != null && retirementAccount.viewerId == viewerId &&
                 retirementAccount.attachmentSessionKey() == retirementEpoch }
+            id to wasVisible
         }
         LaunchedEffect(retiredRoom, retirementEpoch, viewerId) {
             val id = retiredRoom ?: return@LaunchedEffect
             if (repository.attachmentSessionKey() != retirementEpoch || repository.viewerId != viewerId) return@LaunchedEffect
-            closeDepartedRoom(id)
+            closeDepartedRoom(id, announceRetirement = seenActiveRoom)
             if (roomShown?.id == id) roomShown = null
         }
 
@@ -1147,7 +1155,7 @@ internal fun MirrorRoot(
                         }
                     },
                     onDismiss = { roomInfoFor = null },
-                    onLeft = { closeDepartedRoom(convo.id) },
+                    onLeft = { closeDepartedRoom(convo.id, announceRetirement = !convo.isGroupish && !convo.isSelf) },
                     onOpenManager = { managerFor = roomInfoFor; roomInfoFor = null },
                     onOpenUser = { roomInfoFor = null; userPageFor = it },
                 )

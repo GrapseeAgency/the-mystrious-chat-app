@@ -3,6 +3,7 @@ package app.pulse.android.mirror
 import app.pulse.domain.model.allowsDetachedInteractionBody
 import app.pulse.domain.model.hasWhisperlineMarker
 import app.pulse.domain.model.unavailableInteraction
+import app.pulse.domain.model.queuedInteractionLabel
 import app.pulse.domain.model.mayPresentWhisperline
 
 
@@ -3230,8 +3231,8 @@ internal fun MirrorRoom(
                                     stickerOpen = true
                                 },
                             )
-                            if (!isGroup) add(
-                                MirrorTrayTileSpec("LMessageCircle", "Whisperline", "Send a private-chat note", TrayToneViolet) {
+                            if (!isGroup && !isNotebook) add(
+                                MirrorTrayTileSpec("LMessageCircle", "Whisperline", "A note for this private chat", TrayToneViolet) {
                                     pendingEffect = MirrorMessageEffect.WHISPERLINE
                                     trayOpen = false
                                     trayEffectsOpen = false
@@ -3239,7 +3240,7 @@ internal fun MirrorRoom(
                                 },
                             )
                             add(
-                                MirrorTrayTileSpec("LSparkles", "Effects", "Confetti, lasers, echo, sparkles", TrayToneViolet) {
+                                MirrorTrayTileSpec("LSparkles", "Effects", "SoundWord, Magic Gesture, explosive letters and more", TrayToneViolet) {
                                     trayEffectsOpen = !trayEffectsOpen
                                 },
                             )
@@ -3289,11 +3290,16 @@ internal fun MirrorRoom(
                                 MirrorMessageEffect.EXPLOSIVE -> "Explosive letters"
                                 MirrorMessageEffect.MAGIC -> "Magic Gesture"
                                 else -> effect.wire.replaceFirstChar { it.uppercase() }
-                            }, if (sound) "Hear each word · try sea or rain" else "Apply to the next message", TrayToneViolet) {
+                            }, when (effect) {
+                                MirrorMessageEffect.SOUNDWORD -> "Hear each word · try sea or rain"
+                                MirrorMessageEffect.EXPLOSIVE -> "They can drag the letters back together"
+                                MirrorMessageEffect.MAGIC -> "They swipe, shake, blow, or tap to reveal"
+                                else -> "Apply to the next message"
+                            }, TrayToneViolet) {
                                 pendingEffect = effect
                                 trayOpen = false
                                 trayEffectsOpen = false
-                                sendError = "${effect.wire} effect armed - type a message and send"
+                                sendError = null
                             }
                         })
                         app.pulse.ui.media.ExplosiveEmojiPicker(BotanicalChrome.text, !sending) { emoji ->
@@ -5047,7 +5053,7 @@ private fun MirrorBubbleRow(
     val outgoingInk = colorLook?.ink ?: app.pulse.ui.pulseInkOnAccent(outgoingFill)
     val outgoingStatusInk = if (raisedContrast) outgoingInk else outgoingInk.copy(alpha = 0.66f)
     val incomingStatusInk = if (raisedContrast) incomingInk else MirrorArt.Faint
-    val unavailableArt = message.unavailableInteraction()
+    val unavailableArt = message.queuedInteractionLabel(viewerId) ?: message.unavailableInteraction()
     val interactiveEffect = if (unavailableArt == null) interactiveMessageEffect(message) else null
     var stageRequested by remember(message.conversationId, message.id, message.editedAt, message.body) { mutableStateOf(false) }
     val roomStage = stageRequested && interactiveEffect == "explosive"
