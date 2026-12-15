@@ -1,0 +1,3 @@
+# Archival copy and native verification
+
+The native Blender readbacks under `checks/` describe the original worker save, SHA-256 `5142732dc5a3a00634dd8b1ae96ccb92019e9141c6f249daa6869702f719dfe9`. The checked-in editable has SHA-256 `2c563bc6d4cce79d11c3bbcb35f3375335043f4fde63fe2854f6a946908424b9`, recorded in `SHA256SUMS`. For the archive, one environment-specific home-directory string was made relative and the file was recompressed. A decompressed byte comparison accounted for that single fixed-length field only; no geometry, animation, textures, camera data or render evidence was changed. Native checks were performed on the original save. The editorial note itself is outside the original release manifest.
