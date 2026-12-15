@@ -1,0 +1,970 @@
+{
+  "master_sha256": "bd7b08f4c2648afdd4a71cb6226a8d8e893d3162859243cbcb4b5511216d4c09",
+  "fruit": 68,
+  "seeds": 204,
+  "shells": 68,
+  "surface_vertices": {
+    "n": 68,
+    "low": 6008.0,
+    "median": 6660.0,
+    "high": 7344.0
+  },
+  "attached_seed_centre_error_mm": {
+    "n": 204,
+    "low": 2.071463483652523e-05,
+    "median": 0.00014998767501783614,
+    "high": 0.00044282047598531607
+  },
+  "launch_seed_centre_error_mm": {
+    "n": 204,
+    "low": 2.1613603030958936e-05,
+    "median": 0.0002526500516371072,
+    "high": 0.0007521345721581569
+  },
+  "shell_transfer_max_vertex_error_mm": {
+    "n": 68,
+    "low": 5.406216235937807e-06,
+    "median": 0.00022692944864697212,
+    "high": 0.0006046113157150683
+  },
+  "lowest_point_minus_ground_mm": {
+    "seed_first": {
+      "n": 204,
+      "low": -4.501559344033401e-06,
+      "median": -2.628469334547967e-07,
+      "high": 3.833177542739152e-06
+    },
+    "seed_rest": {
+      "n": 204,
+      "low": -9.82165494767262e-07,
+      "median": -4.8752302542198755e-08,
+      "high": 1.1337889065099471e-06
+    },
+    "shell_first": {
+      "n": 68,
+      "low": -2.748539646921233e-05,
+      "median": 2.6539108757828167e-07,
+      "high": 3.316750401063939e-05
+    },
+    "shell_rest": {
+      "n": 68,
+      "low": -2.630065059142095e-05,
+      "median": 3.42136527442527e-08,
+      "high": 2.4921552422424442e-05
+    },
+    "seed_late": {
+      "n": 204,
+      "low": -9.82165494767262e-07,
+      "median": -4.8752302542198755e-08,
+      "high": 1.1337889065099471e-06
+    },
+    "shell_late": {
+      "n": 68,
+      "low": -2.630065059142095e-05,
+      "median": 3.42136527442527e-08,
+      "high": 2.4921552422424442e-05
+    }
+  },
+  "dates_checked": 106,
+  "calendar": [
+    {
+      "pod": "A \u00b7 arm0.side0.shoot0__n0__pod__9",
+      "axis": "A \u00b7 arm0.side0.shoot0__n0__raceme__9",
+      "clocks": [
+        945,
+        951,
+        950,
+        949,
+        971,
+        994,
+        998
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm0.side0.shoot0__n1__pod__9",
+      "axis": "A \u00b7 arm0.side0.shoot0__n1__raceme__9",
+      "clocks": [
+        963,
+        969,
+        968,
+        967,
+        988,
+        1010,
+        1014
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm0.side0.shoot0__n2__pod__9",
+      "axis": "A \u00b7 arm0.side0.shoot0__n2__raceme__9",
+      "clocks": [
+        975,
+        981,
+        980,
+        979,
+        993,
+        1016,
+        1020
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm0.side0__n4__pod__9",
+      "axis": "A \u00b7 arm0.side0__n4__raceme__9",
+      "clocks": [
+        967,
+        972,
+        971,
+        970,
+        993,
+        1016,
+        1020
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm0.side1.shoot0__n2__pod__9",
+      "axis": "A \u00b7 arm0.side1.shoot0__n2__raceme__9",
+      "clocks": [
+        934,
+        940,
+        939,
+        938,
+        957,
+        980,
+        984
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm0.side1.shoot1__n1__pod__9",
+      "axis": "A \u00b7 arm0.side1.shoot1__n1__raceme__9",
+      "clocks": [
+        947,
+        953,
+        952,
+        951,
+        967,
+        990,
+        994
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm0.side2.shoot0__n0__pod__9",
+      "axis": "A \u00b7 arm0.side2.shoot0__n0__raceme__9",
+      "clocks": [
+        961,
+        966,
+        965,
+        964,
+        984,
+        1006,
+        1010
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm0.side2.shoot1__n0__pod__9",
+      "axis": "A \u00b7 arm0.side2.shoot1__n0__raceme__9",
+      "clocks": [
+        936,
+        942,
+        941,
+        940,
+        954,
+        977,
+        981
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm0.side2.shoot1__n1__pod__9",
+      "axis": "A \u00b7 arm0.side2.shoot1__n1__raceme__9",
+      "clocks": [
+        959,
+        964,
+        963,
+        962,
+        982,
+        1006,
+        1010
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm0.side2.shoot1__n5__pod__9",
+      "axis": "A \u00b7 arm0.side2.shoot1__n5__raceme__9",
+      "clocks": [
+        957,
+        962,
+        962,
+        961,
+        982,
+        1005,
+        1009
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm0__n1__pod__9",
+      "axis": "A \u00b7 arm0__n1__raceme__9",
+      "clocks": [
+        924,
+        930,
+        929,
+        928,
+        949,
+        972,
+        976
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm0__n6__pod__9",
+      "axis": "A \u00b7 arm0__n6__raceme__9",
+      "clocks": [
+        941,
+        946,
+        945,
+        944,
+        966,
+        990,
+        994
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm1.side0.shoot0__n0__pod__9",
+      "axis": "A \u00b7 arm1.side0.shoot0__n0__raceme__9",
+      "clocks": [
+        931,
+        937,
+        936,
+        935,
+        954,
+        976,
+        980
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm1.side1.shoot0__n0__pod__9",
+      "axis": "A \u00b7 arm1.side1.shoot0__n0__raceme__9",
+      "clocks": [
+        941,
+        947,
+        946,
+        945,
+        959,
+        983,
+        987
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm1.side1.shoot0__n2__pod__9",
+      "axis": "A \u00b7 arm1.side1.shoot0__n2__raceme__9",
+      "clocks": [
+        929,
+        935,
+        934,
+        933,
+        955,
+        977,
+        981
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm1.side1.shoot0__n6__pod__9",
+      "axis": "A \u00b7 arm1.side1.shoot0__n6__raceme__9",
+      "clocks": [
+        936,
+        941,
+        940,
+        939,
+        961,
+        984,
+        988
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm1.side2.shoot0__n0__pod__9",
+      "axis": "A \u00b7 arm1.side2.shoot0__n0__raceme__9",
+      "clocks": [
+        938,
+        944,
+        943,
+        942,
+        963,
+        985,
+        989
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm1.side2.shoot0__n2__pod__9",
+      "axis": "A \u00b7 arm1.side2.shoot0__n2__raceme__9",
+      "clocks": [
+        915,
+        920,
+        919,
+        918,
+        940,
+        962,
+        966
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm1.side2.shoot0__n4__pod__9",
+      "axis": "A \u00b7 arm1.side2.shoot0__n4__raceme__9",
+      "clocks": [
+        924,
+        930,
+        929,
+        928,
+        942,
+        966,
+        970
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm1.side2.shoot1__n2__pod__9",
+      "axis": "A \u00b7 arm1.side2.shoot1__n2__raceme__9",
+      "clocks": [
+        927,
+        933,
+        932,
+        931,
+        952,
+        976,
+        980
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm1.side2__n4__pod__9",
+      "axis": "A \u00b7 arm1.side2__n4__raceme__9",
+      "clocks": [
+        944,
+        949,
+        948,
+        947,
+        962,
+        984,
+        988
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm1.side2__n5__pod__9",
+      "axis": "A \u00b7 arm1.side2__n5__raceme__9",
+      "clocks": [
+        968,
+        974,
+        973,
+        972,
+        994,
+        1016,
+        1020
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm1.side2__n6__pod__9",
+      "axis": "A \u00b7 arm1.side2__n6__raceme__9",
+      "clocks": [
+        935,
+        940,
+        939,
+        938,
+        958,
+        981,
+        985
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm1__n1__pod__9",
+      "axis": "A \u00b7 arm1__n1__raceme__9",
+      "clocks": [
+        913,
+        918,
+        917,
+        916,
+        938,
+        962,
+        966
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm1__n4__pod__9",
+      "axis": "A \u00b7 arm1__n4__raceme__9",
+      "clocks": [
+        924,
+        929,
+        929,
+        928,
+        950,
+        973,
+        977
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm1__n5__pod__9",
+      "axis": "A \u00b7 arm1__n5__raceme__9",
+      "clocks": [
+        929,
+        935,
+        934,
+        933,
+        955,
+        979,
+        983
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm1__n6__pod__9",
+      "axis": "A \u00b7 arm1__n6__raceme__9",
+      "clocks": [
+        960,
+        965,
+        964,
+        963,
+        980,
+        1003,
+        1007
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm2.bridge.spur__n0__pod__9",
+      "axis": "A \u00b7 arm2.bridge.spur__n0__raceme__9",
+      "clocks": [
+        931,
+        937,
+        936,
+        935,
+        949,
+        972,
+        976
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm2.bridge.spur__n5__pod__9",
+      "axis": "A \u00b7 arm2.bridge.spur__n5__raceme__9",
+      "clocks": [
+        942,
+        948,
+        947,
+        946,
+        967,
+        990,
+        994
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm2.bridge.spur__n6__pod__9",
+      "axis": "A \u00b7 arm2.bridge.spur__n6__raceme__9",
+      "clocks": [
+        933,
+        938,
+        937,
+        936,
+        951,
+        974,
+        978
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm2.bridge__n2__pod__9",
+      "axis": "A \u00b7 arm2.bridge__n2__raceme__9",
+      "clocks": [
+        942,
+        947,
+        946,
+        945,
+        967,
+        990,
+        994
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm2.side0.shoot0__n5__pod__9",
+      "axis": "A \u00b7 arm2.side0.shoot0__n5__raceme__9",
+      "clocks": [
+        934,
+        940,
+        939,
+        938,
+        952,
+        974,
+        978
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm2.side0.shoot0__n6__pod__9",
+      "axis": "A \u00b7 arm2.side0.shoot0__n6__raceme__9",
+      "clocks": [
+        964,
+        970,
+        969,
+        968,
+        984,
+        1008,
+        1012
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm2.side0.shoot1__n3__pod__9",
+      "axis": "A \u00b7 arm2.side0.shoot1__n3__raceme__9",
+      "clocks": [
+        963,
+        968,
+        967,
+        967,
+        983,
+        1005,
+        1009
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm2.side1__n4__pod__9",
+      "axis": "A \u00b7 arm2.side1__n4__raceme__9",
+      "clocks": [
+        922,
+        928,
+        927,
+        926,
+        942,
+        966,
+        970
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm2.side1__n6__pod__9",
+      "axis": "A \u00b7 arm2.side1__n6__raceme__9",
+      "clocks": [
+        966,
+        972,
+        971,
+        970,
+        986,
+        1009,
+        1013
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm2.side2.shoot1__n5__pod__9",
+      "axis": "A \u00b7 arm2.side2.shoot1__n5__raceme__9",
+      "clocks": [
+        919,
+        925,
+        924,
+        923,
+        942,
+        966,
+        970
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm2.side2.shoot1__n6__pod__9",
+      "axis": "A \u00b7 arm2.side2.shoot1__n6__raceme__9",
+      "clocks": [
+        944,
+        950,
+        949,
+        948,
+        967,
+        991,
+        995
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm2.side2__n0__pod__9",
+      "axis": "A \u00b7 arm2.side2__n0__raceme__9",
+      "clocks": [
+        948,
+        953,
+        952,
+        951,
+        966,
+        990,
+        994
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm2.side2__n4__pod__9",
+      "axis": "A \u00b7 arm2.side2__n4__raceme__9",
+      "clocks": [
+        925,
+        930,
+        929,
+        928,
+        951,
+        974,
+        978
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm2__n5__pod__9",
+      "axis": "A \u00b7 arm2__n5__raceme__9",
+      "clocks": [
+        920,
+        926,
+        925,
+        924,
+        943,
+        966,
+        970
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm3.side0.shoot0__n0__pod__9",
+      "axis": "A \u00b7 arm3.side0.shoot0__n0__raceme__9",
+      "clocks": [
+        967,
+        973,
+        972,
+        971,
+        990,
+        1012,
+        1016
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm3.side0.shoot0__n3__pod__9",
+      "axis": "A \u00b7 arm3.side0.shoot0__n3__raceme__9",
+      "clocks": [
+        944,
+        949,
+        948,
+        947,
+        970,
+        993,
+        997
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm3.side0.shoot0__n5__pod__9",
+      "axis": "A \u00b7 arm3.side0.shoot0__n5__raceme__9",
+      "clocks": [
+        922,
+        928,
+        927,
+        926,
+        948,
+        971,
+        975
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm3.side0__n2__pod__9",
+      "axis": "A \u00b7 arm3.side0__n2__raceme__9",
+      "clocks": [
+        943,
+        949,
+        948,
+        947,
+        961,
+        984,
+        988
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm3.side1.shoot0__n2__pod__9",
+      "axis": "A \u00b7 arm3.side1.shoot0__n2__raceme__9",
+      "clocks": [
+        966,
+        972,
+        971,
+        970,
+        984,
+        1007,
+        1011
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm3.side1.shoot0__n6__pod__9",
+      "axis": "A \u00b7 arm3.side1.shoot0__n6__raceme__9",
+      "clocks": [
+        967,
+        972,
+        971,
+        970,
+        990,
+        1013,
+        1017
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm3.side1.shoot1__n2__pod__9",
+      "axis": "A \u00b7 arm3.side1.shoot1__n2__raceme__9",
+      "clocks": [
+        925,
+        930,
+        929,
+        928,
+        951,
+        974,
+        978
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm3.side1__n4__pod__9",
+      "axis": "A \u00b7 arm3.side1__n4__raceme__9",
+      "clocks": [
+        954,
+        960,
+        959,
+        958,
+        972,
+        996,
+        1000
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm3.side2.shoot0__n4__pod__9",
+      "axis": "A \u00b7 arm3.side2.shoot0__n4__raceme__9",
+      "clocks": [
+        920,
+        925,
+        924,
+        923,
+        940,
+        963,
+        967
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm3.side2.shoot0__n6__pod__9",
+      "axis": "A \u00b7 arm3.side2.shoot0__n6__raceme__9",
+      "clocks": [
+        917,
+        923,
+        922,
+        921,
+        943,
+        965,
+        969
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm3.side2__n0__pod__9",
+      "axis": "A \u00b7 arm3.side2__n0__raceme__9",
+      "clocks": [
+        963,
+        969,
+        968,
+        967,
+        989,
+        1011,
+        1015
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm3.side2__n2__pod__9",
+      "axis": "A \u00b7 arm3.side2__n2__raceme__9",
+      "clocks": [
+        936,
+        941,
+        940,
+        940,
+        954,
+        977,
+        981
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm3.side2__n4__pod__9",
+      "axis": "A \u00b7 arm3.side2__n4__raceme__9",
+      "clocks": [
+        918,
+        924,
+        923,
+        922,
+        938,
+        960,
+        964
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm3.side2__n5__pod__9",
+      "axis": "A \u00b7 arm3.side2__n5__raceme__9",
+      "clocks": [
+        917,
+        923,
+        922,
+        921,
+        940,
+        963,
+        967
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm3.side2__n6__pod__9",
+      "axis": "A \u00b7 arm3.side2__n6__raceme__9",
+      "clocks": [
+        937,
+        943,
+        942,
+        941,
+        957,
+        980,
+        984
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm3__n3__pod__9",
+      "axis": "A \u00b7 arm3__n3__raceme__9",
+      "clocks": [
+        944,
+        949,
+        948,
+        947,
+        964,
+        987,
+        991
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm3__n4__pod__9",
+      "axis": "A \u00b7 arm3__n4__raceme__9",
+      "clocks": [
+        961,
+        967,
+        966,
+        965,
+        987,
+        1010,
+        1014
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm3__n5__pod__9",
+      "axis": "A \u00b7 arm3__n5__raceme__9",
+      "clocks": [
+        974,
+        979,
+        978,
+        977,
+        992,
+        1014,
+        1018
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm4.side0.shoot0__n2__pod__9",
+      "axis": "A \u00b7 arm4.side0.shoot0__n2__raceme__9",
+      "clocks": [
+        938,
+        943,
+        942,
+        941,
+        964,
+        987,
+        991
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm4.side0__n4__pod__9",
+      "axis": "A \u00b7 arm4.side0__n4__raceme__9",
+      "clocks": [
+        944,
+        949,
+        948,
+        947,
+        967,
+        989,
+        993
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm4.side1__n2__pod__9",
+      "axis": "A \u00b7 arm4.side1__n2__raceme__9",
+      "clocks": [
+        925,
+        931,
+        930,
+        929,
+        950,
+        974,
+        978
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm4.side2__n0__pod__9",
+      "axis": "A \u00b7 arm4.side2__n0__raceme__9",
+      "clocks": [
+        938,
+        943,
+        942,
+        941,
+        958,
+        980,
+        984
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm4__n5__pod__9",
+      "axis": "A \u00b7 arm4__n5__raceme__9",
+      "clocks": [
+        923,
+        929,
+        928,
+        927,
+        941,
+        963,
+        967
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm5.side0__n3__pod__9",
+      "axis": "A \u00b7 arm5.side0__n3__raceme__9",
+      "clocks": [
+        966,
+        971,
+        970,
+        969,
+        991,
+        1015,
+        1019
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm5.side0__n5__pod__9",
+      "axis": "A \u00b7 arm5.side0__n5__raceme__9",
+      "clocks": [
+        926,
+        932,
+        931,
+        930,
+        951,
+        974,
+        978
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm5.side2__n4__pod__9",
+      "axis": "A \u00b7 arm5.side2__n4__raceme__9",
+      "clocks": [
+        943,
+        949,
+        948,
+        947,
+        968,
+        991,
+        995
+      ]
+    },
+    {
+      "pod": "A \u00b7 arm5__n3__pod__9",
+      "axis": "A \u00b7 arm5__n3__raceme__9",
+      "clocks": [
+        914,
+        920,
+        919,
+        918,
+        939,
+        963,
+        967
+      ]
+    }
+  ],
+  "scope": "Evaluated Blender geometry on recorded event frames. Each attached seed and its launch share the same fruit-local seat. Shell appearance and handoff are checked at the previous whole frame and handoff frame respectively. Landing checks measure lowest evaluated points at first contact, rest and last frame against 18 mm studio ground. No self-collision, occlusion or between-frame clearance claim.",
+  "closed_shell_check": {
+    "frame": 886,
+    "bodies": 204,
+    "outer_skin_intersections": [],
+    "rays_at_broad_faces": 408,
+    "successful_rays": 408,
+    "hit_distance_mm": {
+      "n": 408,
+      "low": 4.5025767758488655,
+      "median": 4.565285285934806,
+      "high": 4.621121101081371
+    },
+    "scope": "Triangle overlap with the labelled outer velvet only; two opposite thickness rays per seed. This excludes funicles, nap, lips, the inner lining and other dates."
+  }
+}

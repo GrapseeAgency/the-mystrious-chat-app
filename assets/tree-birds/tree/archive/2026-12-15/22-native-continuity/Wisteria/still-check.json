@@ -1,0 +1,742 @@
+{
+  "master_sha256": "bd7b08f4c2648afdd4a71cb6226a8d8e893d3162859243cbcb4b5511216d4c09",
+  "new_stills": 34,
+  "matched_pairs": {
+    "Grain-Slender": {
+      "control": "Sprig-Slender",
+      "mean_rgb_difference_8bit": 0.04521413641392324,
+      "pixels_with_at_least_one_channel_differing_by_8": 359
+    },
+    "Grain-Older": {
+      "control": "Sprig-Older",
+      "mean_rgb_difference_8bit": 0.06190616909423118,
+      "pixels_with_at_least_one_channel_differing_by_8": 950
+    },
+    "Grain-Down": {
+      "control": "Sprig-Down",
+      "mean_rgb_difference_8bit": 0.234499022922961,
+      "pixels_with_at_least_one_channel_differing_by_8": 2124
+    },
+    "Grain-Gold": {
+      "control": "Sprig-Gold",
+      "mean_rgb_difference_8bit": 0.18565194797254955,
+      "pixels_with_at_least_one_channel_differing_by_8": 4041
+    },
+    "Grain-Wood": {
+      "control": "Sprig-Old-Cane",
+      "mean_rgb_difference_8bit": 0.0006504430641489434,
+      "pixels_with_at_least_one_channel_differing_by_8": 0
+    },
+    "Grain-Flowers": {
+      "control": "Sprig-Flowers",
+      "mean_rgb_difference_8bit": 0.35059747165599703,
+      "pixels_with_at_least_one_channel_differing_by_8": 5124
+    },
+    "Grain-Velour": {
+      "control": "Sprig-Velour",
+      "mean_rgb_difference_8bit": 3.038463420142112,
+      "pixels_with_at_least_one_channel_differing_by_8": 83072
+    },
+    "Grain-Before": {
+      "control": "Sprig-Before",
+      "mean_rgb_difference_8bit": 7.329779468264945,
+      "pixels_with_at_least_one_channel_differing_by_8": 146841
+    },
+    "Grain-Curl": {
+      "control": "Sprig-Curl",
+      "mean_rgb_difference_8bit": 9.109544250112782,
+      "pixels_with_at_least_one_channel_differing_by_8": 177821
+    }
+  },
+  "frames": {
+    "Grain-Adult": {
+      "sha256": "af3dd3d368afb8152bd1afc41e4283e5ec3a6d9b11fae9dfbe4d1f0f67cac908",
+      "size": [
+        652,
+        1161
+      ],
+      "frame": 726,
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 7,
+      "mean_rgb": [
+        191.02921112009426,
+        191.79033702699704,
+        186.29529229614835
+      ]
+    },
+    "Grain-Autumn-Profile": {
+      "sha256": "f1754091bb89f3a84b79dc82497c4f86cb6c1ff8e5690c5a1121545620eb0d3b",
+      "size": [
+        752,
+        1483
+      ],
+      "frame": 886,
+      "camera": "21 \u00b7 Wisteria | Anuxeve profile",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 5,
+      "mean_rgb": [
+        207.9266097330024,
+        211.14947059583076,
+        194.25302452619044
+      ]
+    },
+    "Grain-Before": {
+      "sha256": "71eb1a5bb110ed14047bdf55a284541a77481c78117535815c087e771450f68d",
+      "size": [
+        1116,
+        964
+      ],
+      "frame": 942,
+      "camera": "76 \u00b7 From flower to fruit",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 10,
+      "mean_rgb": [
+        165.93146741474442,
+        161.38188588468003,
+        151.3454384732075
+      ]
+    },
+    "Grain-Curl": {
+      "sha256": "8c7fe5b81eefd0d28242908ed9f48d0857bb155e298b2f0bd00be058eb8ddeca",
+      "size": [
+        1116,
+        964
+      ],
+      "frame": 951,
+      "camera": "76 \u00b7 From flower to fruit",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 10,
+      "mean_rgb": [
+        166.01186811225628,
+        162.9559769999554,
+        155.30492627046803
+      ]
+    },
+    "Grain-Cutting": {
+      "sha256": "869fbe90f930299718b8c872bc6f59044e61d293c7e71dec3d95a9b406eb47a4",
+      "size": [
+        981,
+        735
+      ],
+      "frame": 4,
+      "camera": "34 \u00b7 Paired pinnae | F4",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 7,
+      "mean_rgb": [
+        192.94189186377915,
+        197.6133447058742,
+        182.72162377693178
+      ]
+    },
+    "Grain-Dormant": {
+      "sha256": "9a840212c4634e6ff427780a166a35dc10e9e07f1148c457970de3a8c3bc0a11",
+      "size": [
+        828,
+        745
+      ],
+      "frame": 151,
+      "camera": "70 \u00b7 The vacant place",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 7,
+      "mean_rgb": [
+        191.35037934053108,
+        186.6107414972603,
+        180.12893849495833
+      ]
+    },
+    "Grain-Down": {
+      "sha256": "eb5ae23e118670a8d90f6e1051a9f795822550ed9088ade2d478a3fd07360d1d",
+      "size": [
+        1219,
+        1025
+      ],
+      "frame": 188,
+      "camera": "74 \u00b7 Down before summer",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 12,
+      "mean_rgb": [
+        163.26165229396346,
+        170.46204445867264,
+        138.4130174673363
+      ]
+    },
+    "Grain-Dry": {
+      "sha256": "5bf3f28a4b2e80b044456568082afc2fbebe9e3404be514cb177c94670a89731",
+      "size": [
+        1078,
+        932
+      ],
+      "frame": 911,
+      "camera": "80 \u00b7 The broad face",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 11,
+      "mean_rgb": [
+        159.3241766663747,
+        141.29114378876795,
+        104.53064608598024
+      ]
+    },
+    "Grain-Flight": {
+      "sha256": "954dbb6842ab10a045b06073b748005db0c56de6eac1a0b32ffdeac2262fbdd6",
+      "size": [
+        942,
+        814
+      ],
+      "frame": 954,
+      "camera": "78 \u00b7 One seed",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 7,
+      "mean_rgb": [
+        206.10970568136173,
+        204.125757054101,
+        200.23700683891767
+      ]
+    },
+    "Grain-Flowers": {
+      "sha256": "46bcf5c580bbfd8a9a5e0f46f847cfc3b7dfb6b96428a6083c2e8030c9565e1d",
+      "size": [
+        893,
+        798
+      ],
+      "frame": 706,
+      "camera": "64 \u00b7 From a closed bud",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 8,
+      "mean_rgb": [
+        160.98353105608365,
+        143.25258835779258,
+        157.17049622937523
+      ]
+    },
+    "Grain-Gold": {
+      "sha256": "cc3c7494e2d9963e0541922406beb53877597f4bef96088a71abe968c2a7f8b6",
+      "size": [
+        772,
+        565
+      ],
+      "frame": 570,
+      "camera": "55 \u00b7 One shoot in daylight",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 6,
+      "mean_rgb": [
+        177.309191159613,
+        171.58341051859324,
+        161.20904901646108
+      ]
+    },
+    "Grain-New": {
+      "sha256": "d7a4e8632a02e5ccdfd745a60f27c4e0e4efc40ac68b37d134a7f8a5c13e1d3f",
+      "size": [
+        936,
+        787
+      ],
+      "frame": 691,
+      "camera": "75 \u00b7 A returning leaflet",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 7,
+      "mean_rgb": [
+        176.10510947121494,
+        177.4967582184863,
+        169.89807122145115
+      ]
+    },
+    "Grain-Next-Winter": {
+      "sha256": "abaae1d41fd4adbfb42b85561eb48feef58b03da156f5efa42363ead2b0419b7",
+      "size": [
+        828,
+        745
+      ],
+      "frame": 978,
+      "camera": "72 \u00b7 Winter on the lower cane",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 7,
+      "mean_rgb": [
+        184.78575365561068,
+        181.34429205978665,
+        176.67299225107803
+      ]
+    },
+    "Grain-Older": {
+      "sha256": "04a5c743134dc92f94b7468a6785c6206130f34b5995422735f0dedfd32bd66b",
+      "size": [
+        663,
+        883
+      ],
+      "frame": 527,
+      "camera": "43 \u00b7 The bole thickens",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 6,
+      "mean_rgb": [
+        166.2545534983747,
+        165.32174525006448,
+        156.90985072485304
+      ]
+    },
+    "Grain-Profile": {
+      "sha256": "be8ef67cf40cfe6e9f30ff58670d3f01fed393f2f04218e00f07923cb0b86b83",
+      "size": [
+        752,
+        1483
+      ],
+      "frame": 726,
+      "camera": "21 \u00b7 Wisteria | Anuxeve profile",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 8,
+      "mean_rgb": [
+        204.18729286523867,
+        209.27117078664583,
+        194.8511239078349
+      ]
+    },
+    "Grain-Rest": {
+      "sha256": "cfa5ad2cb1dde6ad95488a24dfa424bcc90129ba125021598ae8464ebfc2d7d7",
+      "size": [
+        1054,
+        911
+      ],
+      "frame": 978,
+      "camera": "79 \u00b7 The testa",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 9,
+      "mean_rgb": [
+        207.28477682634968,
+        204.01955958899973,
+        199.75637839853195
+      ]
+    },
+    "Grain-Return": {
+      "sha256": "c40874082c5b33f62e402d6139f40e9631db45a28c08e824b7bec707f9dc7693",
+      "size": [
+        936,
+        787
+      ],
+      "frame": 1050,
+      "camera": "75 \u00b7 A returning leaflet",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 7,
+      "mean_rgb": [
+        176.1097359332747,
+        178.04870002932265,
+        170.24520927681664
+      ]
+    },
+    "Grain-Scales": {
+      "sha256": "961671a109e74d352595803023a271cdc85c42f114ec20bd7c5ef2b4dd20d5c9",
+      "size": [
+        806,
+        725
+      ],
+      "frame": 672,
+      "camera": "72 \u00b7 Winter on the lower cane",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 7,
+      "mean_rgb": [
+        184.38904765979294,
+        180.13016685205784,
+        172.86916231710447
+      ]
+    },
+    "Grain-Seam": {
+      "sha256": "523f2bdfa4472dd5cd2a38e4adf68c02aa9b6ab7216d11cb0e46c883f0bbd8d3",
+      "size": [
+        1153,
+        996
+      ],
+      "frame": 947,
+      "camera": "77 \u00b7 Through the seam",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 11,
+      "mean_rgb": [
+        183.12737768071418,
+        180.5519040603002,
+        173.29378485320294
+      ]
+    },
+    "Grain-Slender": {
+      "sha256": "d9babf3d72198b8bd500354fa409f447b254eba65b1deb4afcd3b86ea40b0b82",
+      "size": [
+        663,
+        883
+      ],
+      "frame": 93,
+      "camera": "43 \u00b7 The bole thickens",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 6,
+      "mean_rgb": [
+        189.73594577651602,
+        193.04446824465478,
+        185.26728433336922
+      ]
+    },
+    "Grain-Socket": {
+      "sha256": "858834a603e4497ec33e30ab5b39c911d605c80fea8dd30b26f34b07a3b08acd",
+      "size": [
+        828,
+        745
+      ],
+      "frame": 119,
+      "camera": "70 \u00b7 The vacant place",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 7,
+      "mean_rgb": [
+        194.78190513244496,
+        187.8817073566125,
+        174.74788282592485
+      ]
+    },
+    "Grain-Velour": {
+      "sha256": "ff3378dcc183813b62f1d8088b826f006d4d68e2caa8f5b85171efd3de3301e2",
+      "size": [
+        1091,
+        943
+      ],
+      "frame": 838,
+      "camera": "76 \u00b7 From flower to fruit",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 9,
+      "mean_rgb": [
+        64.98741948245211,
+        88.12704932772039,
+        47.35793093594268
+      ]
+    },
+    "Grain-Waking": {
+      "sha256": "8766ebd4a85192561792ff853087984b4289e47203d127fda3a75014264d9d04",
+      "size": [
+        828,
+        745
+      ],
+      "frame": 179,
+      "camera": "70 \u00b7 The vacant place",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 7,
+      "mean_rgb": [
+        187.95444995622995,
+        183.108972862562,
+        175.72714068021918
+      ]
+    },
+    "Grain-Whole-Autumn": {
+      "sha256": "2093249fdafb3bced2e82919a6a551472bedc1bf35f8251f92b047b91968cd87",
+      "size": [
+        506,
+        901
+      ],
+      "frame": 886,
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 6,
+      "mean_rgb": [
+        194.31452097581519,
+        193.39023175830104,
+        185.78275346233653
+      ]
+    },
+    "Grain-Whole-Cane": {
+      "sha256": "cdb751f13093ba1d1214a538a56ff85463ad71eea4cf62d13dfe73ff3b6a2c61",
+      "size": [
+        506,
+        901
+      ],
+      "frame": 93,
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 6,
+      "mean_rgb": [
+        200.26958627436358,
+        200.92780968006562,
+        197.4321790018118
+      ]
+    },
+    "Grain-Whole-Canopy": {
+      "sha256": "173f75d7c065e5ba11a77aa6948185da19f3b2c29a1b3d30743fcb63ebd893e5",
+      "size": [
+        506,
+        901
+      ],
+      "frame": 527,
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 6,
+      "mean_rgb": [
+        191.36065767943393,
+        193.27619289941347,
+        187.0447197448597
+      ]
+    },
+    "Grain-Whole-Cutting": {
+      "sha256": "7dd9a4f05e9fab484f7df668291977811b3926de2abc05a8c71bde20b2c4392c",
+      "size": [
+        506,
+        901
+      ],
+      "frame": 4,
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 6,
+      "mean_rgb": [
+        200.8785714599062,
+        201.3637153272824,
+        198.17649910288523
+      ]
+    },
+    "Grain-Whole-Return": {
+      "sha256": "08030dbbc421003e1d7103d2f6f9b1ce0c5783543feb5a19027bd0f1d44478b6",
+      "size": [
+        506,
+        901
+      ],
+      "frame": 1084,
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 6,
+      "mean_rgb": [
+        190.8616052431861,
+        191.5515171987208,
+        186.03648339789342
+      ]
+    },
+    "Grain-Whole-Summer": {
+      "sha256": "bd2cd8935a7ecd2ac05fcaddbd3c28da61e271c81f0d1931cf93d6371343b1cd",
+      "size": [
+        506,
+        901
+      ],
+      "frame": 832,
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 6,
+      "mean_rgb": [
+        190.36029356928842,
+        192.62315257969846,
+        185.88319083319809
+      ]
+    },
+    "Grain-Whole-Trained": {
+      "sha256": "cbfb42c39bfb4d41237559ff9bf3d4dcf5c001d97dcec71a774743acd37e41cd",
+      "size": [
+        506,
+        901
+      ],
+      "frame": 392,
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 6,
+      "mean_rgb": [
+        198.3501599013832,
+        198.96086693309584,
+        195.03410132790532
+      ]
+    },
+    "Grain-Whole-Winter": {
+      "sha256": "e6df4e1edb60a0e233f21e7caa8a321c84c3368bae9d35d4636b61dc0b96df85",
+      "size": [
+        506,
+        901
+      ],
+      "frame": 978,
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 6,
+      "mean_rgb": [
+        196.62865810057338,
+        196.46173772663664,
+        192.68951713730462
+      ]
+    },
+    "Grain-Winter-Profile": {
+      "sha256": "b4895162d2b139875286c5a3464b05099f0c95bae2da4bbf3404f5d221941800",
+      "size": [
+        752,
+        1483
+      ],
+      "frame": 978,
+      "camera": "21 \u00b7 Wisteria | Anuxeve profile",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 5,
+      "mean_rgb": [
+        212.23477604338532,
+        216.45115027044088,
+        204.02190607021421
+      ]
+    },
+    "Grain-Wood": {
+      "sha256": "705b957fa29287d9229a7b3632cd4790d8d25a49cecc75f47b8e022a3f6cb7e9",
+      "size": [
+        1052,
+        947
+      ],
+      "frame": 620,
+      "camera": "72 \u00b7 Winter on the lower cane",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 10,
+      "mean_rgb": [
+        182.41201251902143,
+        178.59337672297147,
+        173.72511252263502
+      ]
+    },
+    "Grain-Young": {
+      "sha256": "51d3dacc88d0e9f5692a4d638ddb745e01eb3e12b345afd28b89a6d881dd8299",
+      "size": [
+        868,
+        750
+      ],
+      "frame": 793,
+      "camera": "76 \u00b7 From flower to fruit",
+      "scene": "Grain \u2022 Japanese wisteria",
+      "samples": 6,
+      "mean_rgb": [
+        58.29055299539171,
+        83.67177112135177,
+        41.672056835637484
+      ]
+    },
+    "Sprig-Before": {
+      "sha256": "ec3a051821f2533c017e824d7a36f0fc385af14d4e915ecdda23ad8c60d17500",
+      "size": [
+        1116,
+        964
+      ],
+      "frame": 942,
+      "camera": "76 \u00b7 From flower to fruit",
+      "scene": "Sprig \u2022 Japanese wisteria",
+      "samples": 10,
+      "mean_rgb": [
+        160.4283739719508,
+        155.06977814214966,
+        146.11498906884398
+      ]
+    },
+    "Sprig-Curl": {
+      "sha256": "2cc4f71a0e7f69525b9d728b894276f73aa06e9d2dff0ee3c873defb82cb9776",
+      "size": [
+        1116,
+        964
+      ],
+      "frame": 951,
+      "camera": "76 \u00b7 From flower to fruit",
+      "scene": "Sprig \u2022 Japanese wisteria",
+      "samples": 10,
+      "mean_rgb": [
+        159.97077031187257,
+        155.90463495887803,
+        149.1922033715552
+      ]
+    },
+    "Sprig-Down": {
+      "sha256": "209dcfc5b042041f07d2d83c19c3a44d01077d3b8c18282541b2857e1dcd7565",
+      "size": [
+        1219,
+        1025
+      ],
+      "frame": 188,
+      "camera": "74 \u00b7 Down before summer",
+      "scene": "Sprig \u2022 Japanese wisteria",
+      "samples": 12,
+      "mean_rgb": [
+        163.04060345345044,
+        170.13536805458293,
+        138.2619660257308
+      ]
+    },
+    "Sprig-Flowers": {
+      "sha256": "e191c089a334d9014af3bf37b55249d95a83a25d6704c706d8b731c15d0dcd48",
+      "size": [
+        893,
+        798
+      ],
+      "frame": 706,
+      "camera": "64 \u00b7 From a closed bud",
+      "scene": "Sprig \u2022 Japanese wisteria",
+      "samples": 8,
+      "mean_rgb": [
+        160.6614717083863,
+        142.68676310036008,
+        157.06902334223017
+      ]
+    },
+    "Sprig-Gold": {
+      "sha256": "8e579be62c8a6101b08cc11c71c7ccf9cdc9e385b16a0ee768e8e8565c958063",
+      "size": [
+        772,
+        565
+      ],
+      "frame": 570,
+      "camera": "55 \u00b7 One shoot in daylight",
+      "scene": "Sprig \u2022 Japanese wisteria",
+      "samples": 6,
+      "mean_rgb": [
+        177.49752854326195,
+        171.6972098674859,
+        161.2986060800587
+      ]
+    },
+    "Sprig-Old-Cane": {
+      "sha256": "ac6506cd02dbb56d4691ac07e3adc38cdbec6d485cc0c297e371ab53e09bc91c",
+      "size": [
+        1052,
+        947
+      ],
+      "frame": 620,
+      "camera": "72 \u00b7 Winter on the lower cane",
+      "scene": "Sprig \u2022 Japanese wisteria",
+      "samples": 10,
+      "mean_rgb": [
+        182.41178968204576,
+        178.5934429718021,
+        173.72524903537686
+      ]
+    },
+    "Sprig-Older": {
+      "sha256": "371d215d1587f3b6b5f82437d3cf5c4d5be60813594fb2707b4a4c570bc2b111",
+      "size": [
+        663,
+        883
+      ],
+      "frame": 527,
+      "camera": "43 \u00b7 The bole thickens",
+      "scene": "Sprig \u2022 Japanese wisteria",
+      "samples": 6,
+      "mean_rgb": [
+        166.2392570234819,
+        165.33019204719957,
+        156.92758643661315
+      ]
+    },
+    "Sprig-Slender": {
+      "sha256": "916413547d03b7278123977cc50b0b949c9a9c7299baf6d616b326f656c4f40b",
+      "size": [
+        663,
+        883
+      ],
+      "frame": 93,
+      "camera": "43 \u00b7 The bole thickens",
+      "scene": "Sprig \u2022 Japanese wisteria",
+      "samples": 6,
+      "mean_rgb": [
+        189.69702730817912,
+        192.99008761096565,
+        185.24333779160239
+      ]
+    },
+    "Sprig-Velour": {
+      "sha256": "b8925f1039966461df9425095e8e94625a54ec21eee5eb41b4a459c6b7282933",
+      "size": [
+        1091,
+        943
+      ],
+      "frame": 838,
+      "camera": "76 \u00b7 From flower to fruit",
+      "scene": "Sprig \u2022 Japanese wisteria",
+      "samples": 9,
+      "mean_rgb": [
+        62.75512070706727,
+        85.58705226314208,
+        43.41897993124115
+      ]
+    }
+  },
+  "scope": "Matched dates, camera IDs, output sizes and Cycles samples. Sprig controls for three new fruit lenses were rendered from the original opened file plus the named camera, not transplanted content or painted overlays. Native image differences include render variance."
+}

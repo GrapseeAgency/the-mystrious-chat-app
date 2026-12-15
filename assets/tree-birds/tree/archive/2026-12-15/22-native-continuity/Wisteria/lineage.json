@@ -1,0 +1,360 @@
+{
+  "source_SHA256": "1fc7e786c227a331513cebf288b21084a0d68cf1d11430199b587a8e61d025c7",
+  "current_SHA256": "bd7b08f4c2648afdd4a71cb6226a8d8e893d3162859243cbcb4b5511216d4c09",
+  "first_527": "14f140c040425b71f1b365705b04a1acee23b8f9ace1a104647e6d937a3e7f13",
+  "native_signatures": {
+    "identities": "d3a1363230ce92fb387c432d78ca8ff57fee01b896858c60496f998df6ce34cb",
+    "structure": "a86d0ec2a7511211f782e4b4d9c9fb233e76e55623944ecd2ff61eee8757a96e",
+    "leaves": "07b0df642be35d49a67b778b948308a140ffd23f80c359f26d98b913ef5e4160",
+    "flowers": "70f3725d1d1d46f43b1088369ba3c447856676714b13676ebaf450fbebbd8f08",
+    "nodes": "390be9ecd5c2b6017e7d7a7eda7fab58cb41919558640ba658ff2ca96d57b608",
+    "archive": "a88f33038302991e58d027767e4e54b5952ce4d5a9f5a2b28218a0c6bc640a95"
+  },
+  "compared": 155,
+  "old_control_vertex_overlays": [
+    560,
+    575,
+    590,
+    599,
+    744,
+    747,
+    752,
+    758,
+    765,
+    774,
+    786,
+    904,
+    911,
+    920,
+    927,
+    934,
+    942,
+    950,
+    1003
+  ],
+  "current_control_vertex_overlays": [
+    560,
+    575,
+    590,
+    599,
+    744,
+    747,
+    752,
+    758,
+    765,
+    774,
+    786,
+    904,
+    911,
+    920,
+    927,
+    934,
+    942,
+    950,
+    961,
+    978,
+    1003
+  ],
+  "maximum_abs_inset_change_px": 39.522,
+  "differences": [
+    {
+      "frame": 927,
+      "profile_insets_px_LTRB_change": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_mask_vertices_by_object": [
+        "Grain \u00b7 17 / 3",
+        "Grain \u00b7 23 / 2"
+      ]
+    },
+    {
+      "frame": 934,
+      "profile_insets_px_LTRB_change": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_mask_vertices_by_object": [
+        "Grain \u00b7 17 / 3",
+        "Grain \u00b7 36 / 2",
+        "Grain \u00b7 40 / 2",
+        "Grain \u00b7 40 / 3",
+        "Grain \u00b7 67 / 1",
+        "Grain \u00b7 67 / 2",
+        "Grain \u00b7 67 / 3"
+      ]
+    },
+    {
+      "frame": 942,
+      "profile_insets_px_LTRB_change": [
+        0.0,
+        0.0,
+        0.0,
+        -21.6963
+      ],
+      "changed_mask_vertices_by_object": [
+        "Grain \u00b7 18 / 3",
+        "Grain \u00b7 19 / 2",
+        "Grain \u00b7 19 / 3",
+        "Grain \u00b7 34 / 1",
+        "Grain \u00b7 34 / 2",
+        "Grain \u00b7 34 / 3",
+        "Grain \u00b7 36 / 1",
+        "Grain \u00b7 39 / 1",
+        "Grain \u00b7 39 / 2",
+        "Grain \u00b7 39 / 3",
+        "Grain \u00b7 40 / 1",
+        "Grain \u00b7 40 / 2",
+        "Grain \u00b7 65 / 3"
+      ]
+    },
+    {
+      "frame": 950,
+      "profile_insets_px_LTRB_change": [
+        0.0,
+        0.0,
+        0.0,
+        -19.887
+      ],
+      "changed_mask_vertices_by_object": [
+        "Grain \u00b7 04 / 1",
+        "Grain \u00b7 04 / 3",
+        "Grain \u00b7 27 / 1",
+        "Grain \u00b7 27 / 2",
+        "Grain \u00b7 27 / 3",
+        "Grain \u00b7 29 / 1",
+        "Grain \u00b7 29 / 2",
+        "Grain \u00b7 29 / 3",
+        "Grain \u00b7 31 / 1",
+        "Grain \u00b7 31 / 2",
+        "Grain \u00b7 31 / 3",
+        "Grain \u00b7 52 / 3",
+        "Grain \u00b7 55 / 3",
+        "Grain \u00b7 59 / 3",
+        "Grain \u00b7 62 / 3",
+        "Grain \u00b7 spent shell 49",
+        "Grain \u00b7 spent shell 54",
+        "Grain \u00b7 spent shell 63",
+        "Grain \u00b7 spent shell 67"
+      ]
+    },
+    {
+      "frame": 961,
+      "profile_insets_px_LTRB_change": [
+        0.0,
+        0.0,
+        0.0,
+        -34.7912
+      ],
+      "changed_mask_vertices_by_object": [
+        "Grain \u00b7 00 / 1",
+        "Grain \u00b7 00 / 3",
+        "Grain \u00b7 05 / 3",
+        "Grain \u00b7 07 / 1",
+        "Grain \u00b7 11 / 1",
+        "Grain \u00b7 11 / 2",
+        "Grain \u00b7 11 / 3",
+        "Grain \u00b7 28 / 1",
+        "Grain \u00b7 28 / 2",
+        "Grain \u00b7 28 / 3",
+        "Grain \u00b7 30 / 1",
+        "Grain \u00b7 30 / 2",
+        "Grain \u00b7 30 / 3",
+        "Grain \u00b7 37 / 1",
+        "Grain \u00b7 37 / 2",
+        "Grain \u00b7 37 / 3",
+        "Grain \u00b7 38 / 3",
+        "Grain \u00b7 66 / 1",
+        "Grain \u00b7 66 / 2",
+        "Grain \u00b7 66 / 3",
+        "Grain \u00b7 spent shell 17",
+        "Grain \u00b7 spent shell 19",
+        "Grain \u00b7 spent shell 24",
+        "Grain \u00b7 spent shell 27",
+        "Grain \u00b7 spent shell 31",
+        "Grain \u00b7 spent shell 34",
+        "Grain \u00b7 spent shell 36",
+        "Grain \u00b7 spent shell 39",
+        "Grain \u00b7 spent shell 40",
+        "Grain \u00b7 spent shell 47",
+        "Grain \u00b7 spent shell 65",
+        "Grain \u00b7 spent shell 67"
+      ]
+    },
+    {
+      "frame": 978,
+      "profile_insets_px_LTRB_change": [
+        0.0,
+        0.0,
+        0.0,
+        -34.7912
+      ],
+      "changed_mask_vertices_by_object": [
+        "Grain \u00b7 01 / 2",
+        "Grain \u00b7 06 / 1",
+        "Grain \u00b7 06 / 2",
+        "Grain \u00b7 06 / 3",
+        "Grain \u00b7 08 / 1",
+        "Grain \u00b7 08 / 2",
+        "Grain \u00b7 08 / 3",
+        "Grain \u00b7 09 / 1",
+        "Grain \u00b7 09 / 2",
+        "Grain \u00b7 09 / 3",
+        "Grain \u00b7 32 / 2",
+        "Grain \u00b7 33 / 1",
+        "Grain \u00b7 33 / 2",
+        "Grain \u00b7 33 / 3",
+        "Grain \u00b7 64 / 3",
+        "Grain \u00b7 spent shell 04",
+        "Grain \u00b7 spent shell 05",
+        "Grain \u00b7 spent shell 11",
+        "Grain \u00b7 spent shell 28",
+        "Grain \u00b7 spent shell 30",
+        "Grain \u00b7 spent shell 37",
+        "Grain \u00b7 spent shell 38",
+        "Grain \u00b7 spent shell 66"
+      ]
+    },
+    {
+      "frame": 1003,
+      "profile_insets_px_LTRB_change": [
+        0.0,
+        0.0,
+        0.0,
+        -39.522
+      ],
+      "changed_mask_vertices_by_object": [
+        "A \u00b7 arm0.side0.shoot0__n2__pod__9",
+        "Grain \u00b7 spent shell 01",
+        "Grain \u00b7 spent shell 02",
+        "Grain \u00b7 spent shell 03",
+        "Grain \u00b7 spent shell 06",
+        "Grain \u00b7 spent shell 08",
+        "Grain \u00b7 spent shell 09",
+        "Grain \u00b7 spent shell 21",
+        "Grain \u00b7 spent shell 32",
+        "Grain \u00b7 spent shell 33",
+        "Grain \u00b7 spent shell 35",
+        "Grain \u00b7 spent shell 64"
+      ]
+    },
+    {
+      "frame": 1018,
+      "profile_insets_px_LTRB_change": [
+        0.0,
+        0.0,
+        0.0,
+        -39.522
+      ],
+      "changed_mask_vertices_by_object": []
+    },
+    {
+      "frame": 1045,
+      "profile_insets_px_LTRB_change": [
+        0.0,
+        0.0,
+        0.0,
+        -39.522
+      ],
+      "changed_mask_vertices_by_object": []
+    },
+    {
+      "frame": 1084,
+      "profile_insets_px_LTRB_change": [
+        0.0,
+        0.0,
+        0.0,
+        -39.522
+      ],
+      "changed_mask_vertices_by_object": []
+    },
+    {
+      "frame": 1092,
+      "profile_insets_px_LTRB_change": [
+        0.0,
+        0.0,
+        0.0,
+        -39.522
+      ],
+      "changed_mask_vertices_by_object": []
+    }
+  ],
+  "arm_births": [
+    341.4,
+    319.0,
+    369.13,
+    295.0,
+    269.0,
+    399.0
+  ],
+  "additional_matching_measures": {
+    "grain-runners": [
+      "shoots",
+      "leaves",
+      "intersections"
+    ],
+    "grain-pinna": [
+      "objects",
+      "distinct_meshes",
+      "mesh_keys",
+      "leaflets",
+      "leaf_and_shape_identity",
+      "shape_calendars",
+      "shaft_rings",
+      "blade_starts",
+      "key_quad_cells",
+      "opposing_key_quads",
+      "unfolding_quad_cells",
+      "opposing_unfolding_quads"
+    ],
+    "grain-stations": [
+      "terminal_rings_checked",
+      "surfaces"
+    ],
+    "air-check": [
+      "linked_florets",
+      "distinct_original_sprays",
+      "attachment_last_frame",
+      "airborne_frames"
+    ],
+    "blade-checks": [
+      "unique_meshes",
+      "unique_blades",
+      "total_leaflets_across_all_leaf_objects",
+      "stalk_socket_checks_all_keys"
+    ],
+    "attachment-check": [
+      "pedicels",
+      "inherited_pairs",
+      "opening_travel_frames_both_springs"
+    ],
+    "wood-check": [
+      "ridges",
+      "total_seating_checks"
+    ],
+    "cutting-checks": [
+      "contact_leaves",
+      "counts_frame_attached_cast_litter",
+      "checked_pose_range"
+    ]
+  },
+  "nursery": {
+    "checked_poses": 429,
+    "old_unconfirmed": 48,
+    "new_unconfirmed": 48,
+    "macro_samples_with_visible_trace_against_own_surface": 10,
+    "macro_sample_poses": 16
+  },
+  "runners": {
+    "checked_poses": 624,
+    "old_unconfirmed": 0,
+    "new_unconfirmed": 0,
+    "macro_samples_with_visible_trace_against_own_surface": 15,
+    "macro_sample_poses": 25
+  },
+  "scope": "Matching frames of the same 1,092-frame Japanese wisteria. The native signature domain is documented in grain-identity.json; native pod modifiers, released seeds and husks, optics, cane surface, leaf and flower shading intentionally differ. The display comparison uses control-vertex bounds rounded by both audits and is not a full-resolution collision test."
+}

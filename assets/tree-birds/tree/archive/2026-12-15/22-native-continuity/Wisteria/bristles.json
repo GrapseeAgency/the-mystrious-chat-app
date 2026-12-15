@@ -1,0 +1,557 @@
+{
+  "master_sha256": "bd7b08f4c2648afdd4a71cb6226a8d8e893d3162859243cbcb4b5511216d4c09",
+  "bud_leaf_links": 101,
+  "starts": 178,
+  "full_spring_coats_by_duration_frames": {
+    "22": 77,
+    "54": 24
+  },
+  "sampled_poses": 54,
+  "evaluated_shafts_including_repeated_sites": 37686,
+  "worst_nearest_leaf_vertex_local_mm": 0.01928,
+  "scope": "Every linked leaf clock and render toggle read directly. At all listed dates, two selected leaves had render-level subdivision and the same Geometry Nodes graph temporarily enabled in the viewport, compared to their no-down output. No hair-motion physics; shafts are swept cones about evaluated leaf vertices, root distances in object space; checks exclude subframes and mutual intersections.",
+  "details": [
+    {
+      "leaf": "Leaf • young lateral 01.03",
+      "frame": 76,
+      "visible": true,
+      "base_vertices": 16415,
+      "bristles": 1770,
+      "peak_root_offset_local_mm": 0.016224,
+      "median_local_length_mm": 0.815859,
+      "median_world_length_mm": 0.018861,
+      "max_world_length_mm": 0.028257
+    },
+    {
+      "leaf": "Leaf • young lateral 01.03",
+      "frame": 80,
+      "visible": true,
+      "base_vertices": 16415,
+      "bristles": 1770,
+      "peak_root_offset_local_mm": 0.016231,
+      "median_local_length_mm": 0.815857,
+      "median_world_length_mm": 0.137314,
+      "max_world_length_mm": 0.205727
+    },
+    {
+      "leaf": "Leaf • young lateral 01.03",
+      "frame": 83,
+      "visible": true,
+      "base_vertices": 16415,
+      "bristles": 1770,
+      "peak_root_offset_local_mm": 0.016226,
+      "median_local_length_mm": 0.815854,
+      "median_world_length_mm": 0.264224,
+      "max_world_length_mm": 0.395867
+    },
+    {
+      "leaf": "Leaf • young lateral 01.03",
+      "frame": 86,
+      "visible": true,
+      "base_vertices": 16415,
+      "bristles": 1770,
+      "peak_root_offset_local_mm": 0.015164,
+      "median_local_length_mm": 0.762445,
+      "median_world_length_mm": 0.365083,
+      "max_world_length_mm": 0.546977
+    },
+    {
+      "leaf": "Leaf • young lateral 01.03",
+      "frame": 89,
+      "visible": true,
+      "base_vertices": 16415,
+      "bristles": 1770,
+      "peak_root_offset_local_mm": 0.009725,
+      "median_local_length_mm": 0.488936,
+      "median_world_length_mm": 0.288075,
+      "max_world_length_mm": 0.4316
+    },
+    {
+      "leaf": "Leaf • young lateral 01.03",
+      "frame": 92,
+      "visible": true,
+      "base_vertices": 16415,
+      "bristles": 1770,
+      "peak_root_offset_local_mm": 0.003006,
+      "median_local_length_mm": 0.151072,
+      "median_world_length_mm": 0.092821,
+      "max_world_length_mm": 0.139067
+    },
+    {
+      "leaf": "Leaf • young lateral 01.03",
+      "frame": 94,
+      "visible": true,
+      "base_vertices": 16415,
+      "bristles": 1770,
+      "peak_root_offset_local_mm": 0.000505,
+      "median_local_length_mm": 0.025081,
+      "median_world_length_mm": 0.01541,
+      "max_world_length_mm": 0.023089
+    },
+    {
+      "leaf": "Leaf • young lateral 01.03",
+      "frame": 96,
+      "visible": true,
+      "base_vertices": 16415,
+      "bristles": 0
+    },
+    {
+      "leaf": "Leaf • young lateral 01.03",
+      "frame": 102,
+      "visible": true,
+      "base_vertices": 16415,
+      "bristles": 0
+    },
+    {
+      "leaf": "Leaf • young lateral 01.03",
+      "frame": 181,
+      "visible": true,
+      "base_vertices": 16415,
+      "bristles": 1770,
+      "peak_root_offset_local_mm": 0.016224,
+      "median_local_length_mm": 0.815857,
+      "median_world_length_mm": 0.019888,
+      "max_world_length_mm": 0.029796
+    },
+    {
+      "leaf": "Leaf • young lateral 01.03",
+      "frame": 185,
+      "visible": true,
+      "base_vertices": 16415,
+      "bristles": 1770,
+      "peak_root_offset_local_mm": 0.016232,
+      "median_local_length_mm": 0.815856,
+      "median_world_length_mm": 0.14508,
+      "max_world_length_mm": 0.217363
+    },
+    {
+      "leaf": "Leaf • young lateral 01.03",
+      "frame": 188,
+      "visible": true,
+      "base_vertices": 16415,
+      "bristles": 1770,
+      "peak_root_offset_local_mm": 0.016227,
+      "median_local_length_mm": 0.815856,
+      "median_world_length_mm": 0.279203,
+      "max_world_length_mm": 0.418308
+    },
+    {
+      "leaf": "Leaf • young lateral 01.03",
+      "frame": 191,
+      "visible": true,
+      "base_vertices": 16415,
+      "bristles": 1770,
+      "peak_root_offset_local_mm": 0.015167,
+      "median_local_length_mm": 0.762447,
+      "median_world_length_mm": 0.385787,
+      "max_world_length_mm": 0.577995
+    },
+    {
+      "leaf": "Leaf • young lateral 01.03",
+      "frame": 194,
+      "visible": true,
+      "base_vertices": 16415,
+      "bristles": 1770,
+      "peak_root_offset_local_mm": 0.009725,
+      "median_local_length_mm": 0.488934,
+      "median_world_length_mm": 0.304408,
+      "max_world_length_mm": 0.456074
+    },
+    {
+      "leaf": "Leaf • young lateral 01.03",
+      "frame": 197,
+      "visible": true,
+      "base_vertices": 16415,
+      "bristles": 1770,
+      "peak_root_offset_local_mm": 0.00301,
+      "median_local_length_mm": 0.151071,
+      "median_world_length_mm": 0.098083,
+      "max_world_length_mm": 0.146952
+    },
+    {
+      "leaf": "Leaf • young lateral 01.03",
+      "frame": 199,
+      "visible": true,
+      "base_vertices": 16415,
+      "bristles": 1770,
+      "peak_root_offset_local_mm": 0.000503,
+      "median_local_length_mm": 0.025079,
+      "median_world_length_mm": 0.016283,
+      "max_world_length_mm": 0.024396
+    },
+    {
+      "leaf": "Leaf • young lateral 01.03",
+      "frame": 201,
+      "visible": true,
+      "base_vertices": 16415,
+      "bristles": 0
+    },
+    {
+      "leaf": "Leaf • young lateral 01.03",
+      "frame": 207,
+      "visible": true,
+      "base_vertices": 16415,
+      "bristles": 0
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 435,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 478,
+      "peak_root_offset_local_mm": 0.019271,
+      "median_local_length_mm": 1.004644,
+      "median_world_length_mm": 0.024002,
+      "max_world_length_mm": 0.0347
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 441,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 478,
+      "peak_root_offset_local_mm": 0.019275,
+      "median_local_length_mm": 1.004642,
+      "median_world_length_mm": 0.154793,
+      "max_world_length_mm": 0.223789
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 448,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 478,
+      "peak_root_offset_local_mm": 0.019272,
+      "median_local_length_mm": 1.004642,
+      "median_world_length_mm": 0.364856,
+      "max_world_length_mm": 0.527481
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 451,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 478,
+      "peak_root_offset_local_mm": 0.01927,
+      "median_local_length_mm": 1.004643,
+      "median_world_length_mm": 0.440272,
+      "max_world_length_mm": 0.636513
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 455,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 478,
+      "peak_root_offset_local_mm": 0.019279,
+      "median_local_length_mm": 1.004628,
+      "median_world_length_mm": 0.498653,
+      "max_world_length_mm": 0.720914
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 460,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 478,
+      "peak_root_offset_local_mm": 0.018523,
+      "median_local_length_mm": 0.965472,
+      "median_world_length_mm": 0.483485,
+      "max_world_length_mm": 0.698984
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 466,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 478,
+      "peak_root_offset_local_mm": 0.014264,
+      "median_local_length_mm": 0.743272,
+      "median_world_length_mm": 0.372212,
+      "max_world_length_mm": 0.538114
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 472,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 478,
+      "peak_root_offset_local_mm": 0.007525,
+      "median_local_length_mm": 0.392182,
+      "median_world_length_mm": 0.196395,
+      "max_world_length_mm": 0.283933
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 478,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 478,
+      "peak_root_offset_local_mm": 0.001953,
+      "median_local_length_mm": 0.101623,
+      "median_world_length_mm": 0.05089,
+      "max_world_length_mm": 0.073573
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 484,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 0
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 487,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 0
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 492,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 0
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 675,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 478,
+      "peak_root_offset_local_mm": 0.019267,
+      "median_local_length_mm": 1.004646,
+      "median_world_length_mm": 0.005806,
+      "max_world_length_mm": 0.008393
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 681,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 478,
+      "peak_root_offset_local_mm": 0.019269,
+      "median_local_length_mm": 1.004644,
+      "median_world_length_mm": 0.040523,
+      "max_world_length_mm": 0.058585
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 688,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 478,
+      "peak_root_offset_local_mm": 0.019274,
+      "median_local_length_mm": 1.004642,
+      "median_world_length_mm": 0.114189,
+      "max_world_length_mm": 0.165087
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 691,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 478,
+      "peak_root_offset_local_mm": 0.01928,
+      "median_local_length_mm": 1.004643,
+      "median_world_length_mm": 0.153673,
+      "max_world_length_mm": 0.222168
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 695,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 478,
+      "peak_root_offset_local_mm": 0.01928,
+      "median_local_length_mm": 1.004643,
+      "median_world_length_mm": 0.211067,
+      "max_world_length_mm": 0.305144
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 700,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 478,
+      "peak_root_offset_local_mm": 0.01862,
+      "median_local_length_mm": 0.970696,
+      "median_world_length_mm": 0.276328,
+      "max_world_length_mm": 0.399495
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 706,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 478,
+      "peak_root_offset_local_mm": 0.014533,
+      "median_local_length_mm": 0.757501,
+      "median_world_length_mm": 0.280675,
+      "max_world_length_mm": 0.405777
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 712,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 478,
+      "peak_root_offset_local_mm": 0.007847,
+      "median_local_length_mm": 0.408483,
+      "median_world_length_mm": 0.180622,
+      "max_world_length_mm": 0.261128
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 718,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 478,
+      "peak_root_offset_local_mm": 0.00214,
+      "median_local_length_mm": 0.111123,
+      "median_world_length_mm": 0.054315,
+      "max_world_length_mm": 0.078524
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 724,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 0
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 727,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 0
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 732,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 0
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 1033,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 478,
+      "peak_root_offset_local_mm": 0.019273,
+      "median_local_length_mm": 1.004644,
+      "median_world_length_mm": 0.005806,
+      "max_world_length_mm": 0.008393
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 1039,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 478,
+      "peak_root_offset_local_mm": 0.019271,
+      "median_local_length_mm": 1.004646,
+      "median_world_length_mm": 0.040523,
+      "max_world_length_mm": 0.058584
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 1046,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 478,
+      "peak_root_offset_local_mm": 0.019267,
+      "median_local_length_mm": 1.004643,
+      "median_world_length_mm": 0.114189,
+      "max_world_length_mm": 0.165085
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 1049,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 478,
+      "peak_root_offset_local_mm": 0.019278,
+      "median_local_length_mm": 1.004641,
+      "median_world_length_mm": 0.153672,
+      "max_world_length_mm": 0.222168
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 1053,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 478,
+      "peak_root_offset_local_mm": 0.019272,
+      "median_local_length_mm": 1.004643,
+      "median_world_length_mm": 0.211066,
+      "max_world_length_mm": 0.305144
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 1058,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 478,
+      "peak_root_offset_local_mm": 0.018624,
+      "median_local_length_mm": 0.970696,
+      "median_world_length_mm": 0.276327,
+      "max_world_length_mm": 0.399492
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 1064,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 478,
+      "peak_root_offset_local_mm": 0.014536,
+      "median_local_length_mm": 0.757499,
+      "median_world_length_mm": 0.280674,
+      "max_world_length_mm": 0.405776
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 1070,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 478,
+      "peak_root_offset_local_mm": 0.007837,
+      "median_local_length_mm": 0.408481,
+      "median_world_length_mm": 0.180621,
+      "max_world_length_mm": 0.261128
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 1076,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 478,
+      "peak_root_offset_local_mm": 0.002134,
+      "median_local_length_mm": 0.111127,
+      "median_world_length_mm": 0.054317,
+      "max_world_length_mm": 0.078527
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 1082,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 0
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 1085,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 0
+    },
+    {
+      "leaf": "Unfurling pinna • 13.02",
+      "frame": 1090,
+      "visible": true,
+      "base_vertices": 1102,
+      "bristles": 0
+    }
+  ]
+}

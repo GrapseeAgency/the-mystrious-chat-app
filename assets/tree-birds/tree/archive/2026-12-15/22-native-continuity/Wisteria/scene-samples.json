@@ -1,0 +1,96 @@
+{
+  "master_sha256": "bd7b08f4c2648afdd4a71cb6226a8d8e893d3162859243cbcb4b5511216d4c09",
+  "native_proofs": {
+    "scene-samples/Grain-0001.png": {
+      "frame": 1,
+      "camera": 34,
+      "samples": 4,
+      "size": [
+        512,
+        442
+      ],
+      "sha256": "eda88d1520fa4d49e1761eef3293f7db1abfed4cd3b2048e5f266dd1110e9db5"
+    },
+    "scene-samples/Grain-0119.png": {
+      "frame": 119,
+      "camera": 70,
+      "samples": 4,
+      "size": [
+        512,
+        442
+      ],
+      "sha256": "39e9415e61ad86d9fe2b4eb871c5d622ce9ec6db5d8683d591965f17271c05c5"
+    },
+    "scene-samples/Grain-0151.png": {
+      "frame": 151,
+      "camera": 70,
+      "samples": 4,
+      "size": [
+        512,
+        442
+      ],
+      "sha256": "bc52ff14eba979638af6594b8463639ced2780dd25affc35cfaa57088f0cd5b6"
+    },
+    "scene-samples/Grain-0181.png": {
+      "frame": 181,
+      "camera": 70,
+      "samples": 4,
+      "size": [
+        512,
+        442
+      ],
+      "sha256": "bc987c1bbdee530b875cc27efca46f4ef3d1263c7e7da78fca1cb32a93122910"
+    },
+    "Grain-Velour.png": {
+      "frame": 838,
+      "camera": 76,
+      "samples": 9,
+      "size": [
+        1091,
+        943
+      ],
+      "sha256": "ff3378dcc183813b62f1d8088b826f006d4d68e2caa8f5b85171efd3de3301e2"
+    },
+    "Grain-Dry.png": {
+      "frame": 911,
+      "camera": 80,
+      "samples": 11,
+      "size": [
+        1078,
+        932
+      ],
+      "sha256": "5bf3f28a4b2e80b044456568082afc2fbebe9e3404be514cb177c94670a89731"
+    },
+    "Grain-Before.png": {
+      "frame": 942,
+      "camera": 76,
+      "samples": 10,
+      "size": [
+        1116,
+        964
+      ],
+      "sha256": "71eb1a5bb110ed14047bdf55a284541a77481c78117535815c087e771450f68d"
+    },
+    "Grain-Seam.png": {
+      "frame": 947,
+      "camera": 77,
+      "samples": 11,
+      "size": [
+        1153,
+        996
+      ],
+      "sha256": "523f2bdfa4472dd5cd2a38e4adf68c02aa9b6ab7216d11cb0e46c883f0bbd8d3"
+    },
+    "Grain-Curl.png": {
+      "frame": 951,
+      "camera": 76,
+      "samples": 10,
+      "size": [
+        1116,
+        964
+      ],
+      "sha256": "8c7fe5b81eefd0d28242908ed9f48d0857bb155e298b2f0bd00be058eb8ddeca"
+    }
+  },
+  "scope": "Four exact native sequence PNGs and five individual Cycles stills from the reopened Grain scene. Check the separate calendar and proof records for full sequence details."
+}

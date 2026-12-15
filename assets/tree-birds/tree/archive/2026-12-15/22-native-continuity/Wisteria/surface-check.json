@@ -1,0 +1,144 @@
+{
+  "master_sha256": "bd7b08f4c2648afdd4a71cb6226a8d8e893d3162859243cbcb4b5511216d4c09",
+  "materials": {
+    "06 \u00b7 Chlorophyll \u2192 straw \u00b7 individual timing": {
+      "owners": 738,
+      "connected_new_nodes": 25,
+      "tissue_fields": [
+        "Mizue \u00b7 blade"
+      ]
+    },
+    "06B \u00b7 Veined juvenile leaf \u2022 bronze to gold": {
+      "owners": 77,
+      "connected_new_nodes": 25,
+      "tissue_fields": [
+        "Mizue \u00b7 blade"
+      ]
+    },
+    "10 \u00b7 Reflexed standard": {
+      "owners": 6758,
+      "connected_new_nodes": 11,
+      "tissue_fields": [
+        "Aoba \u00b7 tone",
+        "Lamina",
+        "silk_age"
+      ]
+    },
+    "11 \u00b7 Wings": {
+      "owners": 6602,
+      "connected_new_nodes": 11,
+      "tissue_fields": [
+        "Aoba \u00b7 tone",
+        "Lamina",
+        "silk_age"
+      ]
+    },
+    "12 \u00b7 Keel": {
+      "owners": 6602,
+      "connected_new_nodes": 11,
+      "tissue_fields": [
+        "Aoba \u00b7 tone",
+        "Lamina",
+        "silk_age"
+      ]
+    },
+    "Fuyume \u2022 sap through silvered grain": {
+      "owners": 8,
+      "connected_new_nodes": 13,
+      "tissue_fields": [
+        "Fuyume \u2022 current",
+        "Fuyume \u2022 lift",
+        "Kioku \u2022 face",
+        "Kioku \u2022 pith coordinates",
+        "Kioku \u2022 station set"
+      ]
+    },
+    "Kioku \u2022 sap through silvered grain": {
+      "owners": 55,
+      "connected_new_nodes": 13,
+      "tissue_fields": [
+        "Kioku \u2022 face",
+        "Kioku \u2022 pith coordinates",
+        "Kioku \u2022 station set"
+      ]
+    }
+  },
+  "scope": "Graph connectivity, material assignment and native red-channel threshold counts among visible leaf owners. These are artist controls, not measured chlorophyll values or projected pixel counts.",
+  "visible_leaf_owners": {
+    "84": {
+      "clear": 34
+    },
+    "93": {
+      "clear": 38
+    },
+    "110": {
+      "clear": 9,
+      "fully weighted": 27,
+      "partly weighted": 9
+    },
+    "119": {
+      "fully weighted": 40,
+      "clear": 5
+    },
+    "162": {
+      "clear": 2
+    },
+    "191": {
+      "clear": 34,
+      "partly weighted": 1
+    },
+    "527": {
+      "clear": 675
+    },
+    "551": {
+      "clear": 335,
+      "fully weighted": 232,
+      "partly weighted": 139
+    },
+    "572": {
+      "fully weighted": 410,
+      "partly weighted": 126,
+      "clear": 16
+    },
+    "609": {
+      "fully weighted": 46,
+      "partly weighted": 37,
+      "clear": 3
+    },
+    "620": {},
+    "657": {
+      "clear": 260,
+      "partly weighted": 1
+    },
+    "726": {
+      "clear": 712
+    },
+    "832": {
+      "clear": 720
+    },
+    "886": {
+      "clear": 347,
+      "partly weighted": 169,
+      "fully weighted": 204
+    },
+    "904": {
+      "fully weighted": 500,
+      "partly weighted": 122,
+      "clear": 37
+    },
+    "929": {
+      "fully weighted": 287,
+      "partly weighted": 46,
+      "clear": 1
+    },
+    "943": {
+      "fully weighted": 102,
+      "partly weighted": 62,
+      "clear": 4
+    },
+    "978": {},
+    "1084": {
+      "clear": 720
+    }
+  }
+}

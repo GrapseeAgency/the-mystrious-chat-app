@@ -1,0 +1,66 @@
+{
+  "master_sha256": "bd7b08f4c2648afdd4a71cb6226a8d8e893d3162859243cbcb4b5511216d4c09",
+  "forms": {
+    "Grain \u00b7 three seats 2": {
+      "vertices": 864,
+      "faces": 848,
+      "oriented_edges": 3404,
+      "closed_components": 5,
+      "tie_count": 3,
+      "quads_checked": 65676,
+      "opposing": 0,
+      "smallest_half_cross_m2": 1.8643741795002736e-09,
+      "template_beak_separation_mm": [
+        0.26299,
+        0.26299,
+        2.98501,
+        18.95624,
+        73.70452,
+        108.92153,
+        101.05693,
+        104.11262
+      ]
+    },
+    "Grain \u00b7 three seats 3": {
+      "vertices": 864,
+      "faces": 848,
+      "oriented_edges": 3404,
+      "closed_components": 5,
+      "tie_count": 3,
+      "quads_checked": 65676,
+      "opposing": 0,
+      "smallest_half_cross_m2": 2.2673842943216688e-09,
+      "template_beak_separation_mm": [
+        0.27096,
+        0.27097,
+        2.8854,
+        18.26404,
+        69.68722,
+        99.56851,
+        92.53881,
+        94.70723
+      ]
+    },
+    "Grain \u00b7 three seats 4": {
+      "vertices": 864,
+      "faces": 848,
+      "oriented_edges": 3404,
+      "closed_components": 5,
+      "tie_count": 3,
+      "quads_checked": 65676,
+      "opposing": 0,
+      "smallest_half_cross_m2": 2.2398717546168033e-09,
+      "template_beak_separation_mm": [
+        0.27874,
+        0.27874,
+        2.76788,
+        17.55207,
+        67.5283,
+        92.225,
+        80.21361,
+        83.45907
+      ]
+    }
+  },
+  "scope": "Control shells including both lips, inner walls and short seed ties. Every stored fold and ten uniform intermediate blends on each segment; checks polygon winding and quad area, not full self-collision."
+}
