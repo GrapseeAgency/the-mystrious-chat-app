@@ -232,9 +232,19 @@ private struct ExplosiveLetterField: View {
                 ExplosiveLetterStage(fraction: fraction, gentle: gentle)
                     .allowsHitTesting(false)
                     .accessibilityHidden(true)
+                if fraction < 1 && !gentle && !raised && !textSize.isAccessibilitySize {
+                    CinderFilm(cue: .impact)
+                        .frame(width: min(space.size.width, 180), height: 110)
+                        .position(x: space.size.width / 2, y: 52)
+                }
                 RoundedRectangle(cornerRadius: 10)
                     .fill(.primary.opacity(overTray ? 0.13 : 0.055))
                     .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(.primary.opacity(raised || overTray ? 1 : 0.28), lineWidth: raised || overTray ? 2 : 1))
+                    .overlay {
+                        if overTray && !raised && !gentle && !textSize.isAccessibilitySize {
+                            CinderFilm(cue: .afterglow).frame(width: 132, height: min(46, tray.height))
+                        }
+                    }
                     .overlay {
                         ViewThatFits(in: .horizontal) {
                             if !raised && !textSize.isAccessibilitySize {
@@ -334,6 +344,13 @@ private struct ExplosiveLetter: View {
                 .background(RoundedRectangle(cornerRadius: 8).fill(
                     LinearGradient(colors: [.primary.opacity(0.15 + 0.08 * Double(flare)), .primary.opacity(0.05)],
                                    startPoint: .top, endPoint: .bottom)))
+                .background {
+                    if ownsDrag {
+                        let distance = hypot(Double(drag.width), Double(drag.height))
+                        CinderReflection(amount: min(1, distance / 96),
+                                         turn: min(32, max(-32, Double(drag.width) / 2)))
+                    }
+                }
                 .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(.primary.opacity(0.26 + 0.18 * Double(flare))))
                 .frame(width: cell.width, height: cell.height)
                 .offset(drag)

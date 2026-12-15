@@ -129,8 +129,14 @@ fun SoundWordMessage(body: String, color: Color, expiresAtMs: Long?) {
             .clickable(role = Role.Button, onClickLabel = if (playing) "Stop SoundWord" else "Play every word") {
                 if (playing) player.stop() else if (canPlay()) player.play(0, true)
             }.heightIn(min = 48.dp).padding(end = 6.dp)) {
-            Icon(if (playing) Icons.Filled.Stop else Icons.Filled.PlayArrow,
-                contentDescription = null, tint = color, modifier = Modifier.size(21.dp))
+            Box(Modifier.size(34.dp), contentAlignment = Alignment.Center) {
+                if (playing) {
+                    CinderFilm(CinderCue.Afterglow, Modifier.matchParentSize())
+                    CinderReflection(.30f + .16f * (index % 3), Modifier.matchParentSize(), turn = (index % 7) * 16f)
+                }
+                Icon(if (playing) Icons.Filled.Stop else Icons.Filled.PlayArrow,
+                    contentDescription = null, tint = color, modifier = Modifier.size(20.dp))
+            }
             Spacer(Modifier.width(5.dp))
             Text(when {
                 player.failed -> "Sound unavailable · Retry"

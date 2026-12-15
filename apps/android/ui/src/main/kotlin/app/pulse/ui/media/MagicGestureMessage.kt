@@ -104,7 +104,12 @@ fun MagicGestureMessage(id: String, content: String, color: Color) {
                     progress = { travel = it })
                 .padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically) {
-                MagicAperture(color, shownAperture, Modifier.size(37.dp))
+                Box(Modifier.size(42.dp), contentAlignment = Alignment.Center) {
+                    if (shownAperture > 0f) {
+                        CinderReflection(shownAperture, Modifier.matchParentSize(), turn = 64f * shownAperture)
+                    }
+                    MagicAperture(color, shownAperture, Modifier.size(37.dp))
+                }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     MagicFrostInk(shownAperture)
                     Text("MAGIC REVEAL", color = color, fontSize = 11.sp, letterSpacing = 1.5.sp,

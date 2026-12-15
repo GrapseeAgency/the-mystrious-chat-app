@@ -111,7 +111,15 @@ struct SoundWordBubble: View {
                         if player.failed { Text("Sound unavailable · Retry") }
                         else if let i = player.index { Text("Stop · \(i + 1) / \(score.count)") }
                         else { Text("SoundWord · Play or tap a word") }
-                    }, icon: { Image(systemName: player.index == nil ? "play.fill" : "stop.fill") })
+                    }, icon: {
+                        ZStack {
+                            if let index = player.index {
+                                CinderFilm(cue: .afterglow)
+                                CinderReflection(amount: 0.3 + 0.16 * Double(index % 3), turn: Double(index % 7) * 16)
+                            }
+                            Image(systemName: player.index == nil ? "play.fill" : "stop.fill")
+                        }.frame(width: 34, height: 34)
+                    })
                     .font(.caption.weight(.semibold))
                     .frame(minHeight: 44)
                     .contentShape(Rectangle())
@@ -135,38 +143,39 @@ struct SoundWordBubble: View {
 
 struct ExplosiveEmojiBubble: View {
     let emoji: String
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var launch: Date?
+    @Environment(\.accessibilityReduceMotion) private var systemReduced
+    @Environment(\.pulseAnimationIntensity) private var intensity
+    @Environment(\.scenePhase) private var scene
+    @AppStorage(PulsePrefs.reducedMotionKey) private var appReduced = false
+    @State private var launch: TimeInterval?
     @State private var orbit = 0
+    private var still: Bool { systemReduced || appReduced || intensity == .still || scene != .active }
+    private var duration: Double { intensity == .gentle ? 0.56 : 0.87 }
 
     var body: some View {
         Button {
             orbit += 1
-            launch = reduceMotion ? nil : Date()
+            launch = still ? nil : ProcessInfo.processInfo.systemUptime
         } label: {
             ZStack {
-                TimelineView(.animation(paused: launch == nil || reduceMotion)) { clock in
-                    let t = min(1, max(0, launch.map { clock.date.timeIntervalSince($0) / 0.87 } ?? 1))
+                if launch != nil && !still && intensity == .standard {
+                    CinderFilm(cue: .impact)
+                        .rotationEffect(.degrees(Double(orbit % 5 - 2) * 8))
+                        .id(orbit)
+                }
+                TimelineView(.animation(paused: launch == nil || still)) { _ in
+                    let t = min(1, max(0, launch.map { (ProcessInfo.processInfo.systemUptime - $0) / duration } ?? 1))
                     ZStack {
-                        if t < 1 && !reduceMotion {
-                            ForEach(0..<10, id: \.self) { i in
-                                let angle = Double(i) * .pi / 5 + Double(orbit) * 0.39
-                                let distance = (1 - pow(1 - t, 3)) * Double(54 + i % 3 * 4)
-                                Text(i % 3 == 0 ? "✨" : emoji)
-                                    .font(.system(size: CGFloat(12 + i % 4 * 2)))
-                                    .rotationEffect(.degrees((i % 2 == 0 ? 44 : -44) * t))
-                                    .offset(x: cos(angle) * distance, y: sin(angle) * distance * 0.76 + 8 * t * t)
-                                    .opacity(min(1, (1 - t) * 1.6))
-                                    .accessibilityHidden(true)
-                            }
+                        if t < 1 && !still {
+                            nativeSparks(progress: t)
                         }
                         Text(emoji).font(.system(size: 40))
-                            .scaleEffect(1 + 0.22 * sin(3 * .pi * t) * (1 - t))
+                            .scaleEffect(1 + 0.17 * sin(3 * .pi * t) * (1 - t))
                     }
                 }
                 VStack {
                     Spacer()
-                    Text(reduceMotion ? (orbit.isMultiple(of: 2) ? "Tap for ✨" : "✨  ✨  ✨") : "Tap to burst")
+                    Text(still ? (orbit.isMultiple(of: 2) ? "Tap for ✨" : "✨  ✨  ✨") : "Tap to burst")
                         .font(.caption2)
                 }
             }
@@ -177,10 +186,35 @@ struct ExplosiveEmojiBubble: View {
         .accessibilityLabel("Burst emoji \(emoji)")
         .task(id: orbit) {
             guard launch != nil else { return }
-            do { try await Task.sleep(for: .milliseconds(900)) } catch { return }
+            do { try await Task.sleep(for: .seconds(duration)) } catch { return }
             launch = nil
         }
+        .onChange(of: still) { _, value in if value { launch = nil } }
+        .onChange(of: intensity) { _, _ in launch = nil }
         .onDisappear { launch = nil }
+    }
+
+    private func nativeSparks(progress t: Double) -> some View {
+        Canvas { context, size in
+            let origin = CGPoint(x: size.width * 0.5, y: size.height * 0.46)
+            let distance = (1 - pow(1 - t, 3)) * Double(min(size.width, size.height))
+            let glow = max(0, sin(.pi * t))
+            let gentle = intensity == .gentle
+            for i in 0..<(gentle ? 5 : 9) {
+                let angle = Double(i) * 2.399963 + Double(orbit % 11) * 0.43
+                let vector = CGVector(dx: cos(angle), dy: sin(angle) * 0.72)
+                let span = distance * (gentle ? 0.23 : 0.32 + 0.045 * Double(i % 4))
+                let tip = CGPoint(x: origin.x + vector.dx * span,
+                                  y: origin.y + vector.dy * span + size.height * 0.05 * t * t)
+                let length = 3 + 7 * glow
+                var mark = Path()
+                mark.move(to: CGPoint(x: tip.x - vector.dx * length, y: tip.y - vector.dy * length))
+                mark.addLine(to: tip)
+                let ink: Color = i.isMultiple(of: 3) ? .primary : Color(red: 0.95, green: 0.76, blue: 0.55)
+                context.stroke(mark, with: .color(ink.opacity(0.68 * glow)),
+                               style: StrokeStyle(lineWidth: i.isMultiple(of: 3) ? 1.8 : 1.15, lineCap: .round))
+            }
+        }.allowsHitTesting(false).accessibilityHidden(true)
     }
 }
 

@@ -8423,9 +8423,16 @@ struct AnuxeveInteractiveMessage: View {
                         if swipeTravel == 0, ProcessInfo.processInfo.systemUptime >= ignoreTapUntil { reveal() }
                     } label: {
                         HStack(spacing: 12) {
-                            MagicApertureMark(progress: shownAperture)
-                                .frame(width: 37, height: 37)
-                                .accessibilityHidden(true)
+                            ZStack {
+                                if shownAperture > 0 {
+                                    CinderReflection(amount: shownAperture, turn: 64 * shownAperture)
+                                }
+                                MagicApertureMark(progress: shownAperture)
+                                    .frame(width: 37, height: 37)
+                            }
+                            .frame(width: 42, height: 42)
+                            .allowsHitTesting(false)
+                            .accessibilityHidden(true)
                             VStack(alignment: .leading, spacing: 4) {
                                 MagicFrostInk(progress: shownAperture)
                                 Text("MAGIC REVEAL").font(.caption2.weight(.semibold)).tracking(1.5)

@@ -317,10 +317,16 @@ private fun ExplosiveLetterField(
     var overTray by remember { mutableStateOf(false) }
     Box(Modifier.fillMaxWidth().height(trayTop + 48.dp)) {
         ExplosiveStage(color, playback, gentle, Modifier.matchParentSize())
+        if (!ready && hasArtSpace && !gentle) {
+            CinderFilm(CinderCue.Impact, Modifier.align(Alignment.TopCenter).widthIn(max = 180.dp).fillMaxWidth().height(110.dp))
+        }
         Box(Modifier.absoluteOffset(y = trayTop).fillMaxWidth().height(48.dp)
             .border(if (raised || overTray) 2.dp else 1.dp, color.copy(alpha = if (raised || overTray) 1f else .28f), RoundedCornerShape(10.dp))
             .background(color.copy(alpha = if (overTray) .13f else .055f), RoundedCornerShape(10.dp)),
             contentAlignment = Alignment.Center) {
+            if (overTray && hasArtSpace && mayStamp) {
+                CinderFilm(CinderCue.Afterglow, Modifier.width(132.dp).height(46.dp))
+            }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 if (hasArtSpace) ExplosiveTypeLock(strokeAt, mayStamp, Modifier.width(38.dp).height(32.dp))
                 Text(if (overTray) "RELEASE TO GATHER" else "COLLECT LETTERS", color = color.copy(alpha = if (raised) 1f else .9f), fontSize = 10.sp,
@@ -398,6 +404,10 @@ private fun ExplosiveLetterField(
                             color.copy(alpha = .05f))), RoundedCornerShape(8.dp))
                         .border(1.dp, color.copy(alpha = .26f + .18f * flight), RoundedCornerShape(8.dp))
                         .padding(horizontal = 4.dp), contentAlignment = Alignment.Center) {
+                        if (pointerOwner == index && hasArtSpace && mayStamp) {
+                            CinderReflection((drag.getDistance() / (cellPx * 2)).coerceIn(.12f, 1f),
+                                Modifier.matchParentSize(), turn = (drag.x / cellPx * 30).coerceIn(-32f, 32f))
+                        }
                         Text(page[index], color = color, fontSize = 18.sp, fontFamily = FontFamily.Serif,
                             fontWeight = FontWeight.Medium, maxLines = 1)
                     }
