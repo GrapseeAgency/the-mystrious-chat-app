@@ -1,0 +1,175 @@
+{
+  "source": "Yoshino-Rootflare.blend",
+  "sha256": "29b6d8b7a804c20baf5c41376d668a670bff006f6057a3f961d1a7adb25e58bc",
+  "output": "Yoshino-Living-Forks.blend",
+  "base": "7c5eff79817848ebec3f6b01451dea31e7901f28",
+  "members": [
+    {
+      "id": "B01",
+      "host": "TRUNK",
+      "verts": 79,
+      "rings": [
+        0,
+        1,
+        2
+      ],
+      "moving_control_points": 18,
+      "original_proximal_vertices": 6,
+      "permanent_first_segment_mm": 294.1827147573732,
+      "rest_radii_mm": [
+        76.0001,
+        60.0,
+        44.0
+      ],
+      "bias": 0.21784569275884919
+    },
+    {
+      "id": "B02",
+      "host": "TRUNK",
+      "verts": 48,
+      "rings": [
+        0,
+        1,
+        2
+      ],
+      "moving_control_points": 18,
+      "original_proximal_vertices": 6,
+      "permanent_first_segment_mm": 266.08005357535507,
+      "rest_radii_mm": [
+        90.0001,
+        68.0001,
+        50.0
+      ],
+      "bias": 0.8010038144122742
+    },
+    {
+      "id": "B03",
+      "host": "TRUNK",
+      "verts": 48,
+      "rings": [
+        0,
+        1,
+        2
+      ],
+      "moving_control_points": 18,
+      "original_proximal_vertices": 6,
+      "permanent_first_segment_mm": 236.9836997754113,
+      "rest_radii_mm": [
+        81.0,
+        60.0,
+        49.0
+      ],
+      "bias": 0.9739126356525829
+    },
+    {
+      "id": "B04",
+      "host": "TRUNK",
+      "verts": 48,
+      "rings": [
+        0,
+        1,
+        2
+      ],
+      "moving_control_points": 18,
+      "original_proximal_vertices": 6,
+      "permanent_first_segment_mm": 276.508085565797,
+      "rest_radii_mm": [
+        76.0001,
+        57.0,
+        46.0001
+      ],
+      "bias": 0.3414063727334022
+    },
+    {
+      "id": "B05",
+      "host": "TRUNK",
+      "verts": 48,
+      "rings": [
+        0,
+        1,
+        2
+      ],
+      "moving_control_points": 18,
+      "original_proximal_vertices": 6,
+      "permanent_first_segment_mm": 230.1646160647607,
+      "rest_radii_mm": [
+        72.0,
+        57.0,
+        46.0
+      ],
+      "bias": -0.27956071224337553
+    },
+    {
+      "id": "B06",
+      "host": "TRUNK",
+      "verts": 48,
+      "rings": [
+        0,
+        1,
+        2
+      ],
+      "moving_control_points": 18,
+      "original_proximal_vertices": 6,
+      "permanent_first_segment_mm": 208.42122195627593,
+      "rest_radii_mm": [
+        60.0,
+        49.0,
+        40.0001
+      ],
+      "bias": -0.6838272688753654
+    },
+    {
+      "id": "B07",
+      "host": "TRUNK",
+      "verts": 48,
+      "rings": [
+        0,
+        1,
+        2
+      ],
+      "moving_control_points": 18,
+      "original_proximal_vertices": 6,
+      "permanent_first_segment_mm": 184.98292392588252,
+      "rest_radii_mm": [
+        47.0,
+        39.0,
+        34.0
+      ],
+      "bias": -0.9846453428861752
+    },
+    {
+      "id": "B08",
+      "host": "TRUNK",
+      "verts": 48,
+      "rings": [
+        0,
+        1,
+        2
+      ],
+      "moving_control_points": 18,
+      "original_proximal_vertices": 6,
+      "permanent_first_segment_mm": 138.71499813584202,
+      "rest_radii_mm": [
+        35.0,
+        31.0001,
+        27.0
+      ],
+      "bias": -0.9060142197827228
+    }
+  ],
+  "skipped": [],
+  "guide_helpers": [
+    "Union Study | B01",
+    "Union Study | B02",
+    "Union Study | B03",
+    "Union Study | B04",
+    "Union Study | B05",
+    "Union Study | B06",
+    "Union Study | B07",
+    "Union Study | B08"
+  ],
+  "host_modifier": "Living Forks | host-side shoulder",
+  "shared_cork": "Continuous branch-and-trunk reference on the affected seats only",
+  "purpose": "Independent shoulder growth on the original first-order axes, with a recessed mature cap, preserved original cage and an asymmetric upper ridge and lower collar.",
+  "scope": "Old source faces, positions, shapes and bark charts are never rewritten; local native Set Position before the existing roundover and lattice controls."
+}
