@@ -1,0 +1,466 @@
+{
+  "master_sha256": "41ad44ccc679e07ebb8103f3991e6566eac8794df982b0c8b61804b1c7fe5776",
+  "parent_sha256": "73b523db7446843929f5d027df9a4362681004899a0131e3ae9dfff839672c1b",
+  "lineage_domains": 6,
+  "lineage_hashes": {
+    "identities": "d3a1363230ce92fb387c432d78ca8ff57fee01b896858c60496f998df6ce34cb",
+    "structure": "a86d0ec2a7511211f782e4b4d9c9fb233e76e55623944ecd2ff61eee8757a96e",
+    "leaves": "07b0df642be35d49a67b778b948308a140ffd23f80c359f26d98b913ef5e4160",
+    "flowers": "70f3725d1d1d46f43b1088369ba3c447856676714b13676ebaf450fbebbd8f08",
+    "nodes": "390be9ecd5c2b6017e7d7a7eda7fab58cb41919558640ba658ff2ca96d57b608",
+    "archive": "a88f33038302991e58d027767e4e54b5952ce4d5a9f5a2b28218a0c6bc640a95"
+  },
+  "growth_csv_sha256": "14f140c040425b71f1b365705b04a1acee23b8f9ace1a104647e6d937a3e7f13",
+  "native_specimen_sample_dates": 155,
+  "same_frame_keys": [
+    "visible_seeds",
+    "visible_husks",
+    "counts",
+    "crown_arms",
+    "training_laterals_before_cut",
+    "compound_leaves",
+    "primary_diameter_mm_at_84mm"
+  ],
+  "min_camera_insets": {
+    "1": 0.06411,
+    "2": 0.06171,
+    "4": 0.06083,
+    "5": 0.06095,
+    "6": 0.06109,
+    "7": 0.06125,
+    "8": 0.0614,
+    "9": 0.06156,
+    "12": 0.06198,
+    "15": 0.06225,
+    "16": 0.06225,
+    "17": 0.06222,
+    "19": 0.06216,
+    "21": 0.06199,
+    "26": 0.06195,
+    "27": 0.06197,
+    "31": 0.06196,
+    "34": 0.06184,
+    "38": 0.06106,
+    "42": 0.0557,
+    "44": 0.05433,
+    "50": 0.05355,
+    "53": 0.05162,
+    "63": 0.04611,
+    "65": 0.04333,
+    "69": 0.0392,
+    "72": 0.03812,
+    "77": 0.03799,
+    "88": 0.04087,
+    "93": 0.04127,
+    "99": 0.04086,
+    "104": 0.03549,
+    "107": 0.03386,
+    "110": 0.03513,
+    "116": 0.02947,
+    "117": 0.02745,
+    "119": 0.03713,
+    "121": 0.04208,
+    "123": 0.029,
+    "125": 0.0375,
+    "127": 0.05467,
+    "130": 0.05826,
+    "132": 0.05841,
+    "135": 0.05529,
+    "137": 0.0553,
+    "140": 0.05533,
+    "142": 0.05537,
+    "146": 0.05262,
+    "149": 0.05078,
+    "150": 0.05024,
+    "151": 0.04976,
+    "152": 0.04928,
+    "155": 0.04779,
+    "162": 0.04528,
+    "163": 0.04537,
+    "170": 0.04848,
+    "177": 0.05456,
+    "178": 0.04272,
+    "185": 0.03348,
+    "186": 0.03358,
+    "190": 0.03293,
+    "192": 0.03199,
+    "195": 0.03083,
+    "201": 0.03131,
+    "211": 0.03451,
+    "221": 0.03325,
+    "225": 0.03115,
+    "230": 0.02826,
+    "233": 0.03169,
+    "239": 0.03165,
+    "243": 0.02509,
+    "245": 0.02355,
+    "252": 0.01965,
+    "257": 0.01642,
+    "262": 0.01749,
+    "265": 0.01709,
+    "269": 0.01596,
+    "273": 0.01483,
+    "275": 0.01475,
+    "280": 0.01367,
+    "284": 0.01353,
+    "286": 0.01399,
+    "291": 0.01221,
+    "295": 0.01511,
+    "301": 0.02131,
+    "309": 0.01846,
+    "316": 0.01347,
+    "318": 0.01265,
+    "327": 0.01458,
+    "334": 0.02026,
+    "341": 0.02259,
+    "350": 0.0176,
+    "352": 0.01614,
+    "356": 0.01429,
+    "360": 0.01405,
+    "370": 0.02022,
+    "372": 0.02182,
+    "379": 0.02724,
+    "384": 0.03117,
+    "392": 0.03833,
+    "397": 0.04168,
+    "399": 0.043,
+    "410": 0.04728,
+    "425": 0.04813,
+    "433": 0.04831,
+    "440": 0.04863,
+    "456": 0.04819,
+    "471": 0.04485,
+    "489": 0.04233,
+    "504": 0.04057,
+    "518": 0.03926,
+    "524": 0.03895,
+    "525": 0.0389,
+    "526": 0.03885,
+    "527": 0.0388,
+    "528": 0.03875,
+    "539": 0.03527,
+    "560": 0.03024,
+    "575": 0.03104,
+    "590": 0.03814,
+    "599": 0.01895,
+    "624": 0.03814,
+    "644": 0.03814,
+    "661": 0.03814,
+    "676": 0.03814,
+    "685": 0.03814,
+    "691": 0.03814,
+    "704": 0.03427,
+    "715": 0.03126,
+    "726": 0.02963,
+    "735": 0.02822,
+    "744": 0.02921,
+    "747": 0.02948,
+    "752": 0.0314,
+    "758": 0.03315,
+    "765": 0.0322,
+    "774": 0.03207,
+    "786": 0.02737,
+    "801": 0.02968,
+    "832": 0.02731,
+    "886": 0.0303,
+    "904": 0.03302,
+    "911": 0.03449,
+    "920": 0.03433,
+    "927": 0.03056,
+    "934": 0.03045,
+    "942": 0.02985,
+    "950": 0.03814,
+    "961": 0.03814,
+    "978": 0.03814,
+    "1003": 0.03814,
+    "1018": 0.03814,
+    "1045": 0.03552,
+    "1084": 0.03208,
+    "1092": 0.03141
+  },
+  "text_box_hit_changes": {},
+  "review_strips": [
+    {
+      "strip": "01 \u00b7 Rooted cutting through spring return",
+      "saved_source": "Nodo \u2022 Japanese wisteria",
+      "review_dates": [
+        1,
+        1090
+      ],
+      "source_dates": [
+        1,
+        1090
+      ],
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "kind": "SCENE"
+    },
+    {
+      "strip": "02 \u00b7 Flowering through another winter",
+      "saved_source": "Nodo \u2022 Japanese wisteria",
+      "review_dates": [
+        1091,
+        1451
+      ],
+      "source_dates": [
+        729,
+        1089
+      ],
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "kind": "SCENE"
+    },
+    {
+      "strip": "03 \u00b7 One more turn of the old vine",
+      "saved_source": "Nodo \u2022 Japanese wisteria",
+      "review_dates": [
+        1452,
+        1815
+      ],
+      "source_dates": [
+        729,
+        1092
+      ],
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "kind": "SCENE"
+    }
+  ],
+  "scars": {
+    "root_offset_maximum_mm": 0.0010133885226201597,
+    "samples": 340
+  },
+  "seed_inner_overlap_counts": {
+    "closed": 0,
+    "last_contact": 0,
+    "before_switch": 0,
+    "held": 0,
+    "cast": 0
+  },
+  "seed_prior_inner_overlap_counts": {
+    "closed": 204,
+    "last_contact": 114,
+    "before_switch": 65,
+    "held": 65,
+    "cast": 65
+  },
+  "seed_outer_overlap_counts": {
+    "closed": 0,
+    "last_contact": 0,
+    "before_switch": 0,
+    "held": 0,
+    "cast": 0
+  },
+  "native_stills": {
+    "Nodo-Cutting": {
+      "frame": 4,
+      "camera": 34,
+      "size": [
+        913,
+        685
+      ],
+      "samples": 6,
+      "sha256": "6132558cf9a31bfeb02336e36ae6c38a34b3f573a19afa9e5367f3fba815a1f5"
+    },
+    "Nodo-Slender": {
+      "frame": 93,
+      "camera": 43,
+      "size": [
+        627,
+        835
+      ],
+      "samples": 6,
+      "sha256": "55669ebd2c737457e2247eb63a2c7d3a8290f9c4e397775d6a8ef0b66c76931c"
+    },
+    "Nodo-Hardening": {
+      "frame": 620,
+      "camera": 72,
+      "size": [
+        828,
+        745
+      ],
+      "samples": 7,
+      "sha256": "a8a7139caf9976a99c8fe29a7081953e602bf72e86651aba33fc381e0150201c"
+    },
+    "Nodo-Flowers": {
+      "frame": 706,
+      "camera": 64,
+      "size": [
+        766,
+        684
+      ],
+      "samples": 6,
+      "sha256": "1543a46bfc7f83b2cb728bf6551614ef3464c37980ccd28d56daa2681db67b86"
+    },
+    "Nodo-Margin": {
+      "frame": 902,
+      "camera": 81,
+      "size": [
+        800,
+        704
+      ],
+      "samples": 7,
+      "sha256": "53519fcb87ce1d32feb2b9ac2397d3bcec9de302587cbabcc3cf93627781e5f6"
+    },
+    "Nodo-On-Valve": {
+      "frame": 947,
+      "camera": 77,
+      "size": [
+        843,
+        728
+      ],
+      "samples": 7,
+      "sha256": "ad21dad782304cf899e8b5d8544fadb875ad4455b67c2802b205a29b74010d1f"
+    },
+    "Nodo-Flight": {
+      "frame": 956,
+      "camera": 78,
+      "size": [
+        843,
+        728
+      ],
+      "samples": 7,
+      "sha256": "669028cf0910e22cbd38c3f0082a6044f8e35481c0d74289532c60485d48be5d"
+    },
+    "Nodo-Rest": {
+      "frame": 978,
+      "camera": 79,
+      "size": [
+        843,
+        728
+      ],
+      "samples": 7,
+      "sha256": "0b45a27158beee78c1bcef6b98bb3231955ff8fdac08e4c48476b4ce20f4ea40"
+    },
+    "Nodo-Intact": {
+      "frame": 966,
+      "camera": 82,
+      "size": [
+        916,
+        729
+      ],
+      "samples": 7,
+      "sha256": "57dadf049c51588402b757676de278400bd78b91cbfb604dfa3968eb39fa8167"
+    },
+    "Nodo-Scar": {
+      "frame": 971,
+      "camera": 83,
+      "size": [
+        986,
+        785
+      ],
+      "samples": 8,
+      "sha256": "8089e6c751efa1a14784c9ae5c3e9fb1e0fe98a2b7016eb6f38ec0048da55c6d"
+    },
+    "Nodo-Winter-Seat": {
+      "frame": 991,
+      "camera": 83,
+      "size": [
+        986,
+        785
+      ],
+      "samples": 8,
+      "sha256": "5afd5118c351d04673bf276283af1b6d8ab96c455af08700055290737f52d493"
+    },
+    "Nodo-New-Spring": {
+      "frame": 1068,
+      "camera": 83,
+      "size": [
+        986,
+        785
+      ],
+      "samples": 8,
+      "sha256": "04ea220b9d0a4bbaee0d3edd4b9cd09ab3693318429bae0126b61b5cccc26656"
+    },
+    "Nodo-Profile": {
+      "frame": 726,
+      "camera": 21,
+      "size": [
+        661,
+        1305
+      ],
+      "samples": 7,
+      "sha256": "42e9f36a47fe8cf378fd2a3d33b5ca7c4bf44558611a1cf72fbc65f29f86de9d"
+    },
+    "Nodo-Autumn-Profile": {
+      "frame": 886,
+      "camera": 21,
+      "size": [
+        661,
+        1305
+      ],
+      "samples": 6,
+      "sha256": "0aa30e9462084854729447f5339dfd06c893576d7bb3f75d541eabb1fde9be85"
+    },
+    "Nodo-Winter-Profile": {
+      "frame": 978,
+      "camera": 21,
+      "size": [
+        661,
+        1305
+      ],
+      "samples": 6,
+      "sha256": "58b85e2c72ecd77acf5e07155b5219a83d0385d3111665e67bad5f0f9b0ec0ea"
+    },
+    "Hibiki-On-Valve-Control": {
+      "frame": 947,
+      "camera": 77,
+      "size": [
+        843,
+        728
+      ],
+      "samples": 7,
+      "sha256": "edd730babc25d384f65b4dad882865a37357edf0bca1a3c5d2d46e75895c0c4b"
+    },
+    "Hibiki-Winter-Seat-Control": {
+      "frame": 991,
+      "camera": 83,
+      "size": [
+        986,
+        785
+      ],
+      "samples": 8,
+      "sha256": "4615530528921ca476512b296a68dec2fb025007286f937507c851acbaa32550"
+    },
+    "Hibiki-New-Spring-Control": {
+      "frame": 1068,
+      "camera": 83,
+      "size": [
+        986,
+        785
+      ],
+      "samples": 8,
+      "sha256": "eb8b2f27f685e83056b6a961ba990595d9007ec1b89ca563ca2e09086530148e"
+    }
+  },
+  "matched_pairs": {
+    "On-Valve": {
+      "prior_sha256": "edd730babc25d384f65b4dad882865a37357edf0bca1a3c5d2d46e75895c0c4b",
+      "nodo_sha256": "ad21dad782304cf899e8b5d8544fadb875ad4455b67c2802b205a29b74010d1f",
+      "pixels_differing_at_least_20": 953,
+      "mean_rgb_difference": 0.09492198193265809,
+      "size": [
+        843,
+        728
+      ]
+    },
+    "Winter-Seat": {
+      "prior_sha256": "4615530528921ca476512b296a68dec2fb025007286f937507c851acbaa32550",
+      "nodo_sha256": "5afd5118c351d04673bf276283af1b6d8ab96c455af08700055290737f52d493",
+      "pixels_differing_at_least_20": 1538,
+      "mean_rgb_difference": 0.1776484369280328,
+      "size": [
+        986,
+        785
+      ]
+    },
+    "New-Spring": {
+      "prior_sha256": "eb8b2f27f685e83056b6a961ba990595d9007ec1b89ca563ca2e09086530148e",
+      "nodo_sha256": "04ea220b9d0a4bbaee0d3edd4b9cd09ab3693318429bae0126b61b5cccc26656",
+      "pixels_differing_at_least_20": 137,
+      "mean_rgb_difference": 0.012208713927037979,
+      "size": [
+        986,
+        785
+      ]
+    }
+  },
+  "scope": "Independent native readback of the inherited plant and retained review. The accepted film shows authored motion, not a live app, physics clearance, or new separately simulated seasonal growth. Small projection changes are listed rather than erased."
+}

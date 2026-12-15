@@ -1,0 +1,154 @@
+{
+  "master_sha256": "2d805b760d0991b711cf8ea92e65c6b36d166f7ee4adda57d81a286be4990a9c",
+  "seeds": 204,
+  "fruits": 68,
+  "whole_and_subframes": 325,
+  "measurements": {
+    "maturation_fill0": {
+      "n": 204,
+      "low": 0.3999999573669241,
+      "median": 0.40000002451137473,
+      "high": 0.40000017353367695
+    },
+    "maturation_fill1": {
+      "n": 204,
+      "low": 0.6799999350705469,
+      "median": 0.6800000383782541,
+      "high": 0.6800002747110444
+    },
+    "maturation_fill2": {
+      "n": 204,
+      "low": 0.9999998974105196,
+      "median": 1.000000060331563,
+      "high": 1.0000003706835316
+    },
+    "pose_shift_closed": {
+      "n": 204,
+      "low": 0.0,
+      "median": 2.9802322387695312e-05,
+      "high": 0.0005331201499700045
+    },
+    "lining_clearance_closed": {
+      "n": 204,
+      "low": 0.08994578092824668,
+      "median": 0.158955946972128,
+      "high": 0.4442492499947548
+    },
+    "pose_shift_unchanged": {
+      "n": 204,
+      "low": 0.0,
+      "median": 2.9802322387695312e-05,
+      "high": 0.0005331203533391635
+    },
+    "pose_shift_last_contact": {
+      "n": 204,
+      "low": 2.911540826239532,
+      "median": 11.760656729193222,
+      "high": 19.720278096315795
+    },
+    "lining_clearance_last_contact": {
+      "n": 204,
+      "low": 0.01769254231476225,
+      "median": 0.5661927571054548,
+      "high": 2.9605443123728037
+    },
+    "pose_shift_before_switch": {
+      "n": 204,
+      "low": 4.894503860041962,
+      "median": 14.325806389093787,
+      "high": 23.53174186100735
+    },
+    "lining_clearance_before_switch": {
+      "n": 204,
+      "low": 0.23547541059087962,
+      "median": 1.5626902459189296,
+      "high": 3.4696816001087427
+    },
+    "pose_shift_held": {
+      "n": 204,
+      "low": 5.3013271438230225,
+      "median": 15.13696776022749,
+      "high": 23.624661056867907
+    },
+    "lining_clearance_held": {
+      "n": 204,
+      "low": 0.2825858537107706,
+      "median": 1.5746885328553617,
+      "high": 3.5061677917838097
+    },
+    "swing_held": {
+      "n": 204,
+      "low": 5.4168780137478,
+      "median": 15.470416433121247,
+      "high": 23.691054969822606
+    },
+    "seat_error_held": {
+      "n": 204,
+      "low": 0.004468361094949558,
+      "median": 0.248479688827818,
+      "high": 0.7647648316888024
+    },
+    "pose_shift_cast": {
+      "n": 204,
+      "low": 5.417218593768653,
+      "median": 15.470794896608965,
+      "high": 23.69097040415527
+    },
+    "lining_clearance_cast": {
+      "n": 204,
+      "low": 0.29615405946969986,
+      "median": 1.582528871949762,
+      "high": 3.5176249220967293
+    },
+    "swing_cast": {
+      "n": 204,
+      "low": 5.417101048782149,
+      "median": 15.47038456538472,
+      "high": 23.6911382371378
+    },
+    "seat_error_cast": {
+      "n": 204,
+      "low": 0.0,
+      "median": 0.000476837158203125,
+      "high": 0.0009902267292640299
+    },
+    "pose_shift_first_step": {
+      "n": 204,
+      "low": 17.82381165547975,
+      "median": 29.45389494713936,
+      "high": 39.84421546865166
+    },
+    "lining_clearance_first_step": {
+      "n": 204,
+      "low": 2.8350783977657557,
+      "median": 17.329134978353977,
+      "high": 30.050858855247498
+    },
+    "sweep_land": {
+      "n": 204,
+      "low": -4.5164324918856025e-06,
+      "median": -1.7266251969849655e-07,
+      "high": 3.560224635934528e-06
+    },
+    "sweep_rest": {
+      "n": 204,
+      "low": -1.812162388897809e-06,
+      "median": -9.937498740564266e-08,
+      "high": 1.8206949940757777e-06
+    },
+    "largest_step_at_constraint_change_mm": {
+      "n": 204,
+      "low": 0.010586328589164508,
+      "median": 0.2600162988975012,
+      "high": 0.7513858354850209
+    },
+    "first_free_frame_step_mm": {
+      "n": 204,
+      "low": 17.26222139526879,
+      "median": 24.981042528565286,
+      "high": 31.051508272926327
+    }
+  },
+  "overlaps": {},
+  "scope": "Checks exact inherited pod shell against actual native seed geometry. Measures selected dates and broad surface triangles; excludes fibres, ties, other objects, and unsampled frames. Not a general physics or clearance proof."
+}
