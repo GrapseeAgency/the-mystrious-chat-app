@@ -1,0 +1,1131 @@
+{
+  "parent": "2c563bc6d4cce79d11c3bbcb35f3375335043f4fde63fe2854f6a946908424b9",
+  "master": "644c3309c469d44739ba9925482e07e5d878cfb547e596e713a99f4685985db5",
+  "trees": {
+    "tea.py": "8dcc9b886990303d7f6d987ef356a696a45e84c9bf90e6e1c2fb0a9779d80e3e",
+    "bough.py": "0ea3983c5737292447943022494f9147ed9a01a40fc76621b5451760a0ffff04",
+    "collars.py": "57363019819f99b846468b2055129b9f72a49f5d07f2b9328ba935a6198bddab",
+    "next_flush.py": "a64d56492749bf0bfc9467db3576e5629de64c392076405c2388068ae4d82b70",
+    "year.py": "e5ef513a9349278da1b8b77f07f4a7ba1ded1bc658dc9e6459ce8a5638a61789",
+    "first_green_utils.py": "e6f444b8493fa807ab28fe7542f829a9066286fc8399d05b853d5ed4adee13e3"
+  },
+  "forms": {
+    "Under Silver Wood | Return across the exposed stem": {
+      "v": 37248,
+      "polygons": 34920,
+      "native_attributes": [
+        "fg_ring",
+        "ar_index",
+        "position",
+        "fg_rind",
+        "ar_mid",
+        "ar_open",
+        ".select_vert",
+        ".edge_verts",
+        ".select_edge",
+        ".select_poly",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge"
+      ]
+    },
+    "Under Silver Wood | Three shadows inside the abscission surface": {
+      "v": 320,
+      "polygons": 281,
+      "native_attributes": [
+        "position",
+        "sw_trace_space",
+        "pb_join",
+        "pb_grain",
+        ".select_vert",
+        ".edge_verts",
+        ".select_edge",
+        "material_index",
+        ".select_poly",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge"
+      ]
+    }
+  },
+  "path_dependencies": [],
+  "image_dependencies": [],
+  "wave_counts": [
+    249,
+    107,
+    32
+  ],
+  "stay_dormant": 2642,
+  "calendar": {
+    "1": {
+      "stem_at_first_ring_diameter_mm": 5.04568673,
+      "new_leaf_instance_max_gap_mm": 0.0,
+      "counts": {
+        "leaf_total": 10
+      },
+      "open_or_opening_flowers": 0,
+      "max_floret_base_gap_mm": 0.0,
+      "attached_wing_halves": 0,
+      "released_wing_halves": 0
+    },
+    "760": {
+      "stem_at_first_ring_diameter_mm": 35.6691353,
+      "new_leaf_instance_max_gap_mm": 0.0,
+      "counts": {
+        "litter": 17,
+        "leaf_total": 532
+      },
+      "open_or_opening_flowers": 0,
+      "max_floret_base_gap_mm": 0.0,
+      "attached_wing_halves": 0,
+      "released_wing_halves": 0
+    },
+    "1260": {
+      "stem_at_first_ring_diameter_mm": 75.62090052,
+      "new_leaf_instance_max_gap_mm": 0.0,
+      "counts": {
+        "litter": 415,
+        "leaf_total": 3140
+      },
+      "open_or_opening_flowers": 0,
+      "max_floret_base_gap_mm": 0.0,
+      "attached_wing_halves": 0,
+      "released_wing_halves": 0
+    },
+    "1801": {
+      "stem_at_first_ring_diameter_mm": 132.92969334,
+      "new_leaf_instance_max_gap_mm": 0.0,
+      "counts": {
+        "litter": 458,
+        "leaf_total": 3214
+      },
+      "open_or_opening_flowers": 0,
+      "max_floret_base_gap_mm": 0.0,
+      "attached_wing_halves": 0,
+      "released_wing_halves": 0
+    },
+    "2720": {
+      "stem_at_first_ring_diameter_mm": 286.30725791,
+      "new_leaf_instance_max_gap_mm": 0.0,
+      "counts": {
+        "litter": 1599,
+        "leaf_total": 33675
+      },
+      "open_or_opening_flowers": 0,
+      "max_floret_base_gap_mm": 0.0,
+      "attached_wing_halves": 90,
+      "released_wing_halves": 0
+    },
+    "2940": {
+      "stem_at_first_ring_diameter_mm": 287.7390535,
+      "new_leaf_instance_max_gap_mm": 0.0,
+      "counts": {
+        "litter": 5,
+        "leaf_total": 30499,
+        "sixth_year_leaves": 3030,
+        "dormant_older_axils": 3030
+      },
+      "open_or_opening_flowers": 0,
+      "max_floret_base_gap_mm": 0.0,
+      "attached_wing_halves": 90,
+      "released_wing_halves": 0
+    },
+    "2956": {
+      "stem_at_first_ring_diameter_mm": 287.73904859,
+      "new_leaf_instance_max_gap_mm": 0.0,
+      "counts": {
+        "leaf_total": 30499,
+        "sixth_year_leaves": 3030,
+        "dormant_older_axils": 3030
+      },
+      "open_or_opening_flowers": 0,
+      "max_floret_base_gap_mm": 0.0,
+      "attached_wing_halves": 39,
+      "released_wing_halves": 51
+    },
+    "2972": {
+      "stem_at_first_ring_diameter_mm": 287.73903619,
+      "new_leaf_instance_max_gap_mm": 0.0,
+      "counts": {
+        "litter": 1486,
+        "leaf_total": 29013,
+        "sixth_year_leaves": 3030,
+        "attached_recessed_leaf_scars": 924,
+        "dormant_older_axils": 3030
+      },
+      "open_or_opening_flowers": 0,
+      "max_floret_base_gap_mm": 0.0,
+      "attached_wing_halves": 0,
+      "released_wing_halves": 90
+    },
+    "2990": {
+      "stem_at_first_ring_diameter_mm": 287.73899568,
+      "new_leaf_instance_max_gap_mm": 0.0,
+      "counts": {
+        "litter": 22324,
+        "leaf_total": 5976,
+        "sixth_year_leaves": 581,
+        "attached_recessed_leaf_scars": 3030,
+        "dormant_older_axils": 3030
+      },
+      "open_or_opening_flowers": 0,
+      "max_floret_base_gap_mm": 0.0,
+      "attached_wing_halves": 0,
+      "released_wing_halves": 90
+    },
+    "3004": {
+      "stem_at_first_ring_diameter_mm": 287.73899602,
+      "new_leaf_instance_max_gap_mm": 0.0,
+      "counts": {
+        "litter": 16017,
+        "opening_tip_buds": 388,
+        "attached_recessed_leaf_scars": 3030,
+        "dormant_older_axils": 2642
+      },
+      "open_or_opening_flowers": 0,
+      "max_floret_base_gap_mm": 0.0,
+      "attached_wing_halves": 0,
+      "released_wing_halves": 90
+    },
+    "3012": {
+      "stem_at_first_ring_diameter_mm": 287.75299202,
+      "roots_count": 388,
+      "roots_max_gap_mm": 5.96e-05,
+      "leaf_mount_count": 1824,
+      "leaf_mount_max_gap_mm": 5.96e-05,
+      "watched_tip_lengths_mm": [
+        5.96e-05,
+        0.0
+      ],
+      "new_leaf_instance_max_gap_mm": 0.0,
+      "counts": {
+        "litter": 8640,
+        "leaf_total": 309,
+        "opening_tip_buds": 388,
+        "attached_recessed_leaf_scars": 3030,
+        "dormant_older_axils": 2642
+      },
+      "open_or_opening_flowers": 0,
+      "max_floret_base_gap_mm": 0.0,
+      "attached_wing_halves": 0,
+      "released_wing_halves": 0
+    },
+    "3016": {
+      "stem_at_first_ring_diameter_mm": 287.77164779,
+      "roots_count": 388,
+      "roots_max_gap_mm": 0.0001231,
+      "leaf_mount_count": 1824,
+      "leaf_mount_max_gap_mm": 0.00035918,
+      "watched_tip_lengths_mm": [
+        1.67701168,
+        0.0
+      ],
+      "new_leaf_instance_max_gap_mm": 0.0,
+      "counts": {
+        "litter": 6448,
+        "leaf_total": 5555,
+        "opening_tip_buds": 388,
+        "attached_recessed_leaf_scars": 3030,
+        "dormant_older_axils": 2642
+      },
+      "open_or_opening_flowers": 103,
+      "max_floret_base_gap_mm": 0.0,
+      "attached_wing_halves": 0,
+      "released_wing_halves": 0
+    },
+    "3020": {
+      "stem_at_first_ring_diameter_mm": 287.79030313,
+      "roots_count": 388,
+      "roots_max_gap_mm": 0.0001231,
+      "leaf_mount_count": 1824,
+      "leaf_mount_max_gap_mm": 0.00031434,
+      "watched_tip_lengths_mm": [
+        7.95947304,
+        1.29324227
+      ],
+      "new_leaf_instance_max_gap_mm": 0.0,
+      "counts": {
+        "litter": 5122,
+        "leaf_total": 13129,
+        "opening_tip_buds": 388,
+        "attached_recessed_leaf_scars": 3030,
+        "dormant_older_axils": 2642,
+        "new_leaf_instances": 91
+      },
+      "open_or_opening_flowers": 177,
+      "max_floret_base_gap_mm": 0.0,
+      "attached_wing_halves": 0,
+      "released_wing_halves": 0
+    },
+    "3026": {
+      "stem_at_first_ring_diameter_mm": 287.81828161,
+      "roots_count": 388,
+      "roots_max_gap_mm": 0.00012378,
+      "leaf_mount_count": 1824,
+      "leaf_mount_max_gap_mm": 0.0003115,
+      "watched_tip_lengths_mm": [
+        22.8101537,
+        16.581216
+      ],
+      "new_leaf_instance_max_gap_mm": 0.0,
+      "counts": {
+        "litter": 3856,
+        "leaf_total": 24094,
+        "opening_tip_buds": 388,
+        "attached_recessed_leaf_scars": 3030,
+        "dormant_older_axils": 2642,
+        "new_leaf_instances": 881
+      },
+      "open_or_opening_flowers": 177,
+      "max_floret_base_gap_mm": 0.0,
+      "attached_wing_halves": 14,
+      "released_wing_halves": 0
+    },
+    "3033": {
+      "stem_at_first_ring_diameter_mm": 287.86607853,
+      "roots_count": 388,
+      "roots_max_gap_mm": 0.00012288,
+      "leaf_mount_count": 1824,
+      "leaf_mount_max_gap_mm": 0.0003115,
+      "watched_tip_lengths_mm": [
+        42.19328467,
+        47.98021855
+      ],
+      "new_leaf_instance_max_gap_mm": 0.0,
+      "counts": {
+        "litter": 3521,
+        "leaf_total": 26484,
+        "opening_tip_buds": 388,
+        "attached_recessed_leaf_scars": 3030,
+        "dormant_older_axils": 2642,
+        "new_leaf_instances": 1670
+      },
+      "open_or_opening_flowers": 177,
+      "max_floret_base_gap_mm": 0.0,
+      "attached_wing_halves": 90,
+      "released_wing_halves": 0
+    },
+    "3041": {
+      "stem_at_first_ring_diameter_mm": 287.94380961,
+      "roots_count": 388,
+      "roots_max_gap_mm": 0.00017881,
+      "leaf_mount_count": 1824,
+      "leaf_mount_max_gap_mm": 0.00037961,
+      "watched_tip_lengths_mm": [
+        57.40852076,
+        87.2249044
+      ],
+      "new_leaf_instance_max_gap_mm": 0.0,
+      "counts": {
+        "litter": 3399,
+        "leaf_total": 26638,
+        "opening_tip_buds": 32,
+        "attached_recessed_leaf_scars": 3030,
+        "dormant_older_axils": 2642,
+        "new_leaf_instances": 1824,
+        "future_buds": 375
+      },
+      "open_or_opening_flowers": 0,
+      "max_floret_base_gap_mm": 0.0,
+      "attached_wing_halves": 90,
+      "released_wing_halves": 0
+    },
+    "3064": {
+      "stem_at_first_ring_diameter_mm": 288.1672201,
+      "roots_count": 388,
+      "roots_max_gap_mm": 0.00012289,
+      "leaf_mount_count": 1824,
+      "leaf_mount_max_gap_mm": 0.0003168,
+      "watched_tip_lengths_mm": [
+        59.00631827,
+        116.62522906
+      ],
+      "new_leaf_instance_max_gap_mm": 0.0,
+      "counts": {
+        "litter": 2342,
+        "leaf_total": 26638,
+        "attached_recessed_leaf_scars": 3030,
+        "dormant_older_axils": 2642,
+        "new_leaf_instances": 1824,
+        "future_buds": 1824
+      },
+      "open_or_opening_flowers": 0,
+      "max_floret_base_gap_mm": 0.0,
+      "attached_wing_halves": 90,
+      "released_wing_halves": 0
+    },
+    "3089": {
+      "stem_at_first_ring_diameter_mm": 288.34919533,
+      "roots_count": 388,
+      "roots_max_gap_mm": 0.00012378,
+      "leaf_mount_count": 1824,
+      "leaf_mount_max_gap_mm": 0.00032107,
+      "watched_tip_lengths_mm": [
+        59.00578867,
+        116.62587213
+      ],
+      "new_leaf_instance_max_gap_mm": 0.0,
+      "counts": {
+        "litter": 642,
+        "leaf_total": 26638,
+        "attached_recessed_leaf_scars": 3030,
+        "dormant_older_axils": 2642,
+        "new_leaf_instances": 1824,
+        "future_buds": 1824
+      },
+      "open_or_opening_flowers": 0,
+      "max_floret_base_gap_mm": 0.0,
+      "attached_wing_halves": 90,
+      "released_wing_halves": 0
+    },
+    "3120": {
+      "stem_at_first_ring_diameter_mm": 288.49232461,
+      "roots_count": 388,
+      "roots_max_gap_mm": 0.00012378,
+      "leaf_mount_count": 1824,
+      "leaf_mount_max_gap_mm": 0.000321,
+      "watched_tip_lengths_mm": [
+        58.97489085,
+        116.61949737
+      ],
+      "new_leaf_instance_max_gap_mm": 0.0,
+      "counts": {
+        "litter": 4,
+        "leaf_total": 26638,
+        "attached_recessed_leaf_scars": 3030,
+        "dormant_older_axils": 2642,
+        "new_leaf_instances": 1824,
+        "future_buds": 1824
+      },
+      "open_or_opening_flowers": 0,
+      "max_floret_base_gap_mm": 0.0,
+      "attached_wing_halves": 90,
+      "released_wing_halves": 0
+    }
+  },
+  "starts": {
+    "Windborne | 02 / 05 / 1": [
+      2944,
+      0.0
+    ],
+    "Windborne | 03 / 06 / -1": [
+      2944,
+      0.0
+    ],
+    "Windborne | 04 / 08 / -1": [
+      2944,
+      0.0
+    ],
+    "Windborne | 05 / 10 / -1": [
+      2944,
+      7e-07
+    ],
+    "Windborne | 07 / 00 / -1": [
+      2944,
+      0.0
+    ],
+    "Windborne | 07 / 03 / -1": [
+      2944,
+      0.0
+    ],
+    "Windborne | 02 / 00 / 1": [
+      2946,
+      0.0
+    ],
+    "Windborne | 04 / 00 / 1": [
+      2946,
+      0.0
+    ],
+    "Windborne | 06 / 11 / 1": [
+      2946,
+      0.0
+    ],
+    "Windborne | 08 / 08 / -1": [
+      2946,
+      0.0
+    ],
+    "Windborne | 08 / 08 / 1": [
+      2946,
+      0.0
+    ],
+    "Windborne | 11 / 08 / 1": [
+      2946,
+      0.0
+    ],
+    "Windborne | 01 / 05 / 1": [
+      2948,
+      0.0
+    ],
+    "Windborne | 06 / 11 / -1": [
+      2948,
+      0.0
+    ],
+    "Windborne | 11 / 08 / -1": [
+      2948,
+      0.0
+    ],
+    "Windborne | 12 / 05 / 1": [
+      2948,
+      0.0
+    ],
+    "Windborne | 13 / 00 / -1": [
+      2948,
+      0.0
+    ],
+    "Windborne | 00 / 04 / -1": [
+      2950,
+      0.0
+    ],
+    "Windborne | 03 / 03 / 1": [
+      2950,
+      0.0
+    ],
+    "Windborne | 07 / 00 / 1": [
+      2950,
+      0.0
+    ],
+    "Windborne | 10 / 00 / 1": [
+      2950,
+      0.0
+    ],
+    "Windborne | 11 / 00 / -1": [
+      2950,
+      0.0
+    ],
+    "Windborne | 14 / 07 / -1": [
+      2950,
+      0.0
+    ],
+    "Windborne | 00 / 00 / 1": [
+      2952,
+      0.0
+    ],
+    "Windborne | 03 / 00 / 1": [
+      2952,
+      0.0
+    ],
+    "Windborne | 04 / 00 / -1": [
+      2952,
+      0.0
+    ],
+    "Windborne | 06 / 04 / -1": [
+      2952,
+      0.0
+    ],
+    "Windborne | 09 / 00 / 1": [
+      2952,
+      0.0
+    ],
+    "Windborne | 12 / 00 / 1": [
+      2952,
+      0.0
+    ],
+    "Windborne | 13 / 06 / 1": [
+      2952,
+      0.0
+    ],
+    "Windborne | 00 / 00 / -1": [
+      2954,
+      0.0
+    ],
+    "Windborne | 01 / 00 / -1": [
+      2954,
+      0.0
+    ],
+    "Windborne | 02 / 00 / -1": [
+      2954,
+      0.0
+    ],
+    "Windborne | 05 / 00 / -1": [
+      2954,
+      0.0
+    ],
+    "Windborne | 05 / 02 / -1": [
+      2954,
+      0.0
+    ],
+    "Windborne | 05 / 02 / 1": [
+      2954,
+      0.0
+    ],
+    "Windborne | 06 / 00 / 1": [
+      2954,
+      0.0
+    ],
+    "Windborne | 07 / 03 / 1": [
+      2954,
+      0.0
+    ],
+    "Windborne | 09 / 03 / -1": [
+      2954,
+      0.0
+    ],
+    "Windborne | 11 / 05 / -1": [
+      2954,
+      0.0
+    ],
+    "Windborne | 12 / 00 / -1": [
+      2954,
+      0.0
+    ],
+    "Windborne | 13 / 03 / 1": [
+      2954,
+      0.0
+    ],
+    "Windborne | 14 / 00 / 1": [
+      2954,
+      0.0
+    ],
+    "Windborne | 00 / 04 / 1": [
+      2956,
+      0.0
+    ],
+    "Windborne | 00 / 07 / 1": [
+      2956,
+      0.0
+    ],
+    "Windborne | 01 / 12 / -1": [
+      2956,
+      0.0
+    ],
+    "Windborne | 01 / 12 / 1": [
+      2956,
+      0.0
+    ],
+    "Windborne | 03 / 03 / -1": [
+      2956,
+      0.0
+    ],
+    "Windborne | 08 / 05 / -1": [
+      2956,
+      0.0
+    ],
+    "Windborne | 13 / 06 / -1": [
+      2956,
+      0.0
+    ],
+    "Windborne | 14 / 02 / 1": [
+      2956,
+      0.0
+    ],
+    "Windborne | 02 / 06 / 1": [
+      2958,
+      0.0
+    ],
+    "Windborne | 03 / 06 / 1": [
+      2958,
+      0.0
+    ],
+    "Windborne | 07 / 09 / 1": [
+      2958,
+      0.0
+    ],
+    "Windborne | 08 / 00 / 1": [
+      2958,
+      0.0
+    ],
+    "Windborne | 08 / 05 / 1": [
+      2958,
+      0.0
+    ],
+    "Windborne | 00 / 07 / -1": [
+      2960,
+      0.0
+    ],
+    "Windborne | 03 / 00 / -1": [
+      2960,
+      0.0
+    ],
+    "Windborne | 04 / 02 / -1": [
+      2960,
+      0.0
+    ],
+    "Windborne | 04 / 02 / 1": [
+      2960,
+      0.0
+    ],
+    "Windborne | 05 / 00 / 1": [
+      2960,
+      0.0
+    ],
+    "Windborne | 06 / 00 / -1": [
+      2960,
+      0.0
+    ],
+    "Windborne | 10 / 04 / -1": [
+      2960,
+      0.0
+    ],
+    "Windborne | 10 / 07 / 1": [
+      2960,
+      0.0
+    ],
+    "Windborne | 02 / 06 / -1": [
+      2962,
+      0.0
+    ],
+    "Windborne | 05 / 10 / 1": [
+      2962,
+      0.0
+    ],
+    "Windborne | 09 / 03 / 1": [
+      2962,
+      0.0
+    ],
+    "Windborne | 09 / 06 / -1": [
+      2962,
+      0.0
+    ],
+    "Windborne | 10 / 00 / -1": [
+      2962,
+      0.0
+    ],
+    "Windborne | 10 / 04 / 1": [
+      2962,
+      0.0
+    ],
+    "Windborne | 14 / 00 / -1": [
+      2962,
+      0.0
+    ],
+    "Windborne | 14 / 02 / -1": [
+      2962,
+      0.0
+    ],
+    "Windborne | 04 / 08 / 1": [
+      2964,
+      0.0
+    ],
+    "Windborne | 10 / 07 / -1": [
+      2964,
+      0.0
+    ],
+    "Windborne | 11 / 05 / 1": [
+      2964,
+      0.0
+    ],
+    "Windborne | 12 / 05 / -1": [
+      2964,
+      0.0
+    ],
+    "Windborne | 01 / 00 / 1": [
+      2966,
+      0.0
+    ],
+    "Windborne | 01 / 05 / -1": [
+      2966,
+      0.0
+    ],
+    "Windborne | 02 / 05 / -1": [
+      2966,
+      0.0
+    ],
+    "Windborne | 12 / 06 / 1": [
+      2966,
+      0.0
+    ],
+    "Windborne | 06 / 04 / 1": [
+      2968,
+      0.0
+    ],
+    "Windborne | 07 / 09 / -1": [
+      2968,
+      0.0
+    ],
+    "Windborne | 08 / 00 / -1": [
+      2968,
+      0.0
+    ],
+    "Windborne | 09 / 00 / -1": [
+      2968,
+      0.0
+    ],
+    "Windborne | 09 / 06 / 1": [
+      2968,
+      0.0
+    ],
+    "Windborne | 11 / 00 / 1": [
+      2968,
+      0.0
+    ],
+    "Windborne | 12 / 06 / -1": [
+      2968,
+      0.0
+    ],
+    "Windborne | 13 / 00 / 1": [
+      2968,
+      0.0
+    ],
+    "Windborne | 13 / 03 / -1": [
+      2968,
+      0.0
+    ],
+    "Windborne | 14 / 07 / 1": [
+      2968,
+      0.0
+    ]
+  },
+  "landings": {
+    "Windborne | 02 / 05 / 1": [
+      2955,
+      0.0098188
+    ],
+    "Windborne | 05 / 10 / -1": [
+      2955,
+      0.01460783
+    ],
+    "Windborne | 07 / 00 / -1": [
+      2956,
+      0.00983768
+    ],
+    "Windborne | 03 / 06 / -1": [
+      2957,
+      0.01005275
+    ],
+    "Windborne | 04 / 00 / 1": [
+      2958,
+      0.00763979
+    ],
+    "Windborne | 08 / 08 / -1": [
+      2958,
+      0.00557157
+    ],
+    "Windborne | 04 / 08 / -1": [
+      2959,
+      0.00457911
+    ],
+    "Windborne | 06 / 11 / -1": [
+      2959,
+      0.00534425
+    ],
+    "Windborne | 11 / 08 / -1": [
+      2959,
+      0.00533152
+    ],
+    "Windborne | 11 / 08 / 1": [
+      2959,
+      0.01315996
+    ],
+    "Windborne | 12 / 05 / 1": [
+      2959,
+      0.00506381
+    ],
+    "Windborne | 13 / 00 / -1": [
+      2959,
+      0.0058344
+    ],
+    "Windborne | 07 / 03 / -1": [
+      2962,
+      0.00200043
+    ],
+    "Windborne | 08 / 08 / 1": [
+      2962,
+      0.00163916
+    ],
+    "Windborne | 11 / 00 / -1": [
+      2962,
+      0.00221911
+    ],
+    "Windborne | 00 / 00 / 1": [
+      2963,
+      0.00316846
+    ],
+    "Windborne | 02 / 00 / 1": [
+      2963,
+      0.00115955
+    ],
+    "Windborne | 06 / 04 / -1": [
+      2963,
+      0.00088114
+    ],
+    "Windborne | 07 / 00 / 1": [
+      2963,
+      0.00125353
+    ],
+    "Windborne | 09 / 00 / 1": [
+      2963,
+      0.00124283
+    ],
+    "Windborne | 06 / 11 / 1": [
+      2964,
+      0.00050003
+    ],
+    "Windborne | 14 / 07 / -1": [
+      2964,
+      0.0007475
+    ],
+    "Windborne | 00 / 04 / -1": [
+      2965,
+      0.00021702
+    ],
+    "Windborne | 13 / 03 / 1": [
+      2965,
+      0.00024748
+    ],
+    "Windborne | 01 / 05 / 1": [
+      2966,
+      -1.3e-06
+    ],
+    "Windborne | 03 / 03 / 1": [
+      2966,
+      -8.61e-06
+    ],
+    "Windborne | 10 / 00 / 1": [
+      2966,
+      -8.95e-06
+    ],
+    "Windborne | 13 / 06 / 1": [
+      2966,
+      6.28e-06
+    ],
+    "Windborne | 00 / 07 / 1": [
+      2967,
+      -1.52e-06
+    ],
+    "Windborne | 04 / 00 / -1": [
+      2967,
+      6.07e-06
+    ],
+    "Windborne | 09 / 03 / -1": [
+      2967,
+      -1.22e-06
+    ],
+    "Windborne | 11 / 05 / -1": [
+      2967,
+      6.36e-06
+    ],
+    "Windborne | 12 / 00 / -1": [
+      2967,
+      -1.21e-06
+    ],
+    "Windborne | 00 / 04 / 1": [
+      2968,
+      -8.96e-06
+    ],
+    "Windborne | 05 / 02 / -1": [
+      2968,
+      6.32e-06
+    ],
+    "Windborne | 03 / 00 / 1": [
+      2969,
+      6.21e-06
+    ],
+    "Windborne | 03 / 03 / -1": [
+      2969,
+      -8.66e-06
+    ],
+    "Windborne | 03 / 06 / 1": [
+      2969,
+      -8.63e-06
+    ],
+    "Windborne | 06 / 00 / 1": [
+      2969,
+      6.02e-06
+    ],
+    "Windborne | 07 / 03 / 1": [
+      2969,
+      6.2e-06
+    ],
+    "Windborne | 14 / 02 / 1": [
+      2969,
+      -1.33e-06
+    ],
+    "Windborne | 00 / 00 / -1": [
+      2970,
+      -8.86e-06
+    ],
+    "Windborne | 02 / 00 / -1": [
+      2970,
+      -1.47e-06
+    ],
+    "Windborne | 02 / 06 / 1": [
+      2970,
+      -1.39e-06
+    ],
+    "Windborne | 05 / 00 / -1": [
+      2970,
+      -1.27e-06
+    ],
+    "Windborne | 08 / 00 / 1": [
+      2970,
+      -1.17e-06
+    ],
+    "Windborne | 08 / 05 / -1": [
+      2970,
+      6.1e-06
+    ],
+    "Windborne | 12 / 00 / 1": [
+      2970,
+      -8.68e-06
+    ],
+    "Windborne | 13 / 06 / -1": [
+      2970,
+      -1.619e-05
+    ],
+    "Windborne | 14 / 00 / 1": [
+      2970,
+      -8.97e-06
+    ],
+    "Windborne | 01 / 00 / -1": [
+      2971,
+      -8.74e-06
+    ],
+    "Windborne | 01 / 12 / 1": [
+      2971,
+      6.12e-06
+    ],
+    "Windborne | 07 / 09 / 1": [
+      2971,
+      -1.29e-06
+    ],
+    "Windborne | 08 / 05 / 1": [
+      2971,
+      -1.14e-06
+    ],
+    "Windborne | 10 / 04 / -1": [
+      2971,
+      -1.37e-06
+    ],
+    "Windborne | 10 / 07 / 1": [
+      2971,
+      -1.39e-06
+    ],
+    "Windborne | 05 / 02 / 1": [
+      2972,
+      6.18e-06
+    ],
+    "Windborne | 06 / 00 / -1": [
+      2972,
+      6.15e-06
+    ],
+    "Windborne | 00 / 07 / -1": [
+      2973,
+      5.91e-06
+    ],
+    "Windborne | 09 / 03 / 1": [
+      2973,
+      -1.53e-06
+    ],
+    "Windborne | 14 / 00 / -1": [
+      2973,
+      -1.41e-06
+    ],
+    "Windborne | 01 / 12 / -1": [
+      2974,
+      -1.604e-05
+    ],
+    "Windborne | 03 / 00 / -1": [
+      2974,
+      -1.17e-06
+    ],
+    "Windborne | 10 / 00 / -1": [
+      2974,
+      -1.12e-06
+    ],
+    "Windborne | 05 / 00 / 1": [
+      2975,
+      -1.16e-06
+    ],
+    "Windborne | 11 / 05 / 1": [
+      2976,
+      -1.09e-06
+    ],
+    "Windborne | 12 / 05 / -1": [
+      2976,
+      6.03e-06
+    ],
+    "Windborne | 14 / 02 / -1": [
+      2976,
+      -1.17e-06
+    ],
+    "Windborne | 02 / 05 / -1": [
+      2977,
+      6.16e-06
+    ],
+    "Windborne | 04 / 02 / 1": [
+      2977,
+      6.16e-06
+    ],
+    "Windborne | 05 / 10 / 1": [
+      2977,
+      -8.77e-06
+    ],
+    "Windborne | 10 / 04 / 1": [
+      2977,
+      6.19e-06
+    ],
+    "Windborne | 04 / 02 / -1": [
+      2978,
+      5.91e-06
+    ],
+    "Windborne | 09 / 06 / -1": [
+      2978,
+      -8.84e-06
+    ],
+    "Windborne | 10 / 07 / -1": [
+      2978,
+      -1.3e-06
+    ],
+    "Windborne | 01 / 00 / 1": [
+      2979,
+      6.12e-06
+    ],
+    "Windborne | 08 / 00 / -1": [
+      2979,
+      6.17e-06
+    ],
+    "Windborne | 13 / 00 / 1": [
+      2979,
+      -8.76e-06
+    ],
+    "Windborne | 02 / 06 / -1": [
+      2980,
+      -1.21e-06
+    ],
+    "Windborne | 06 / 04 / 1": [
+      2980,
+      6.1e-06
+    ],
+    "Windborne | 12 / 06 / -1": [
+      2980,
+      -8.57e-06
+    ],
+    "Windborne | 01 / 05 / -1": [
+      2981,
+      1.35e-05
+    ],
+    "Windborne | 04 / 08 / 1": [
+      2981,
+      1.335e-05
+    ],
+    "Windborne | 12 / 06 / 1": [
+      2981,
+      -8.94e-06
+    ],
+    "Windborne | 11 / 00 / 1": [
+      2982,
+      -8.72e-06
+    ],
+    "Windborne | 07 / 09 / -1": [
+      2985,
+      -1.629e-05
+    ],
+    "Windborne | 09 / 06 / 1": [
+      2985,
+      -1.22e-06
+    ],
+    "Windborne | 14 / 07 / 1": [
+      2985,
+      -8.76e-06
+    ],
+    "Windborne | 09 / 00 / -1": [
+      2986,
+      5.93e-06
+    ],
+    "Windborne | 13 / 03 / -1": [
+      2986,
+      -8.77e-06
+    ]
+  },
+  "constraints": "Centres and instance origins, not surface-wide intersections. Real geometry and curves read in Blender. Temporal montage and published snapshots, not an app, ecology or physiology simulation."
+}

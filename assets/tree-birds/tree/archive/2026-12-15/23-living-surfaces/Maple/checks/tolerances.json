@@ -1,0 +1,9 @@
+{
+  "poses": 19,
+  "releases": 90,
+  "touchdowns": 90,
+  "allowed_position_error_mm": 0.02,
+  "max_takeoff_gap_mm": 7e-07,
+  "max_touchdown_gap_mm": 0.01460783,
+  "master": "644c3309c469d44739ba9925482e07e5d878cfb547e596e713a99f4685985db5"
+}
