@@ -88,6 +88,8 @@ import app.pulse.domain.model.Message
 import app.pulse.domain.model.PollInfo
 import app.pulse.domain.model.ConversationMember
 import app.pulse.domain.repository.PulseRepository
+import app.pulse.protocol.EffectPayloadDto
+import kotlinx.serialization.json.Json
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -497,6 +499,19 @@ internal fun MirrorForwardSheet(
     }
 }
 
+private enum class ThreadReplyEffect(val wire: String, val title: String) {
+    MAGIC("magic", "Magic Gesture"),
+    LETTERS("explosive", "Explosive Letters"),
+    SOUND("soundword", "SoundWord"),
+    WHISPER("whisperline", "Whisperline"),
+}
+
+/** Presentation only. Opening the choices never arms the ordinary Send button. */
+private class ThreadExpressionReview(
+    val composerRevision: Long,
+    val token: app.pulse.domain.model.ComposerDraftToken?,
+)
+
 /** web ThreadSheet chat-room.tsx:6234 - parent + replies + reply composer. */
 @Composable
 internal fun MirrorThreadSheet(
@@ -880,6 +895,84 @@ internal fun MirrorThreadSheet(
         )
     }
     MirrorSheet(title = scopeUnread?.takeIf { it > 0 }?.let { "Thread · $it unread" } ?: "Thread", onDismiss = onDismiss) {
+        val window = androidx.compose.ui.platform.LocalWindowInfo.current
+        val epoch = threadRepository.attachmentSessionKey()
+        val room = root.conversationId
+        val rootId = root.id
+        val presented = remember(threadRepository, epoch, room, rootId) { java.util.concurrent.atomic.AtomicBoolean(true) }
+        androidx.compose.runtime.DisposableEffect(presented) { onDispose { presented.set(false) } }
+        val namedActionsAllowed by androidx.compose.runtime.rememberUpdatedState(
+            canPost && readingEnabled && viewOnceGrant == null && photoTarget == null &&
+                discardConfirm == null && !threadPollComposer && closingPoll == null && !recoveryBusy,
+        )
+        val privateWhisperline by androidx.compose.runtime.rememberUpdatedState(
+            privateConversationId == room,
+        )
+        var expressionReview by remember(presented) { mutableStateOf<ThreadExpressionReview?>(null) }
+        fun ownsThreadExpression(): Boolean =
+            presented.get() && namedActionsAllowed && epoch != null &&
+                threadRepository.viewerId == viewerId && threadRepository.attachmentSessionKey() == epoch &&
+                repository.viewerId == viewerId && repository.attachmentSessionKey() == epoch &&
+                revealLifecycle.lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) &&
+                window.isWindowFocused && !denied && threadRootAvailable(currentRoot, room, rootId)
+        val mayOfferExpressions = available && threadLifecycle.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) &&
+            ownsThreadExpression()
+        LaunchedEffect(mayOfferExpressions) {
+            if (!mayOfferExpressions) expressionReview = null
+        }
+        fun sendThreadExpression(review: ThreadExpressionReview, effect: ThreadReplyEffect?, emoji: String? = null) {
+            if (sending || expressionReview !== review || !ownsThreadExpression()) return
+            val typed = effect != null
+            val token = if (typed) review.token else null
+            val body = if (typed) draft.text.trim() else emoji ?: return
+            fun reviewIsCurrent(): Boolean =
+                expressionReview === review && ownsThreadExpression() &&
+                    (effect != ThreadReplyEffect.WHISPER || privateWhisperline) &&
+                    (!typed || (token != null && draftToken == token && composer.revision == review.composerRevision &&
+                        threadRepository.captureThreadDraftToken(room, rootId) == token))
+            if (!reviewIsCurrent()) {
+                expressionReview = null
+                error = "The thread or draft changed. Review the reply again. Nothing was queued."
+                return
+            }
+            if (typed && (body.isEmpty() || body.length > SendMessageUseCase.MAX_LENGTH)) return
+            if (!typed && body !in app.pulse.protocol.PulseWave7Logic.popEmoji) return
+            val payload = Json.encodeToString(EffectPayloadDto.serializer(), EffectPayloadDto(effect = effect?.wire ?: "emoji_pop"))
+            sending = true
+            scope.launch {
+                try {
+                    if (!reviewIsCurrent()) {
+                        if (ownsThreadExpression() && expressionReview === review) {
+                            expressionReview = null
+                            error = "The draft changed. Review the reply again. Nothing was queued."
+                        }
+                        return@launch
+                    }
+                    expressionReview = null
+                    threadRepository.sendRichMessage(conversationId = room, body = body, kind = "text",
+                        payload = payload, parentId = rootId, draftToken = token).getOrThrow()
+                    if (ownsThreadExpression()) {
+                        if (typed) composer.clearIfUnchanged(review.composerRevision, notify = false)
+                        error = null
+                    }
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (failure: Exception) {
+                    if (presented.get() && threadRepository.attachmentSessionKey() == epoch) {
+                        // An effect can be refused in an otherwise readable thread (e.g. Whisperline opt-out).
+                        // Only the signed thread read, never this send's status, can withdraw the thread.
+                        error = when {
+                            failure is IllegalStateException && typed &&
+                                failure.message == "The thread draft changed. Review the reply again. Nothing was queued." ->
+                                failure.message
+                            failure is PulseApiException && failure.status in setOf(400, 403, 404, 409, 410) ->
+                                (failure.message ?: "This reply effect was refused.") + " Check Outbox for the saved reply."
+                            else -> "Reply wasn't confirmed. Check Outbox for recovery before retrying."
+                        }
+                    }
+                } finally { sending = false }
+            }
+        }
         Column(Modifier.heightIn(max = 430.dp)) {
             draftError?.let { Text(it, color = MirrorArt.Accent, fontSize = 12.sp) }
             error?.let { text ->
@@ -968,44 +1061,80 @@ internal fun MirrorThreadSheet(
             Spacer(Modifier.height(8.dp))
             if (!canPost) Text("This thread is read-only for you.", color = MirrorArt.TextSoft,
                 fontSize = 12.sp, modifier = Modifier.padding(vertical = 8.dp))
-            else Row(Modifier.fillMaxWidth().clip(CircleShape).background(MirrorArt.White7)
-                .border(1.dp, MirrorArt.Hairline, CircleShape)
-                .padding(start = 14.dp, end = 4.dp, top = 4.dp, bottom = 4.dp).imePadding(),
-                verticalAlignment = Alignment.CenterVertically) {
-                app.pulse.feature.chat.ThreadAttachmentControl(threadRepository, root.conversationId, root.id,
-                    valid = available, active = readingEnabled && viewOnceGrant == null && photoTarget == null &&
-                        discardConfirm == null && !threadPollComposer)
-                androidx.compose.foundation.text.BasicTextField(
-                    value = draft,
-                    onValueChange = { if (it.text.length <= SendMessageUseCase.MAX_LENGTH) draft = it },
-                    textStyle = androidx.compose.ui.text.TextStyle(color = MirrorArt.Text, fontSize = 14.sp),
-                    cursorBrush = androidx.compose.ui.graphics.SolidColor(MirrorArt.Accent),
-                    modifier = Modifier.weight(1f).semantics { contentDescription = "Reply" }, maxLines = 3,
-                )
-                if (draft.text.isNotBlank()) {
-                    Box(Modifier.size(36.dp).clip(CircleShape).background(MirrorArt.Accent)
-                        .semantics { contentDescription = "Send reply"; role = androidx.compose.ui.semantics.Role.Button }
-                        .mirrorPressClick(enabled = !sending && available, onClick = {
-                            if (sending || denied || !threadRootAvailable(currentRoot, root.conversationId, root.id)) return@mirrorPressClick
-                            val body = draft.text
-                            val revision = composer.revision
-                            val token = draftToken
-                            if (token == null) { error = "Draft storage isn't ready. Try again."; return@mirrorPressClick }
-                            sending = true
-                            scope.launch {
-                                try {
-                                    SendMessageUseCase(threadRepository)(root.conversationId, body, parentId = root.id, draftToken = token).getOrThrow()
-                                    composer.clearIfUnchanged(revision, notify = false)
-                                    error = null
-                                } catch (cancelled: CancellationException) {
-                                    throw cancelled
-                                } catch (failure: Exception) {
-                                    denied = denied || threadAccessDenied((failure as? PulseApiException)?.status)
-                                    error = "Reply wasn't confirmed. Check Outbox for recovery before retrying."
-                                } finally { sending = false }
+            else {
+                val review = expressionReview
+                if (review == null) {
+                    TextButton(enabled = mayOfferExpressions && !sending, onClick = {
+                        if (ownsThreadExpression() && !sending) expressionReview = ThreadExpressionReview(composer.revision, draftToken)
+                    }) { Text("Reply effects") }
+                } else {
+                    Column(Modifier.fillMaxWidth().background(MirrorArt.White7, RoundedCornerShape(12.dp))
+                        .padding(horizontal = 10.dp, vertical = 4.dp)) {
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween) {
+                            Text("Send once in this thread", color = MirrorArt.Text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                            TextButton(onClick = { expressionReview = null }) { Text("Close") }
+                        }
+                        val draftChanged = review.composerRevision != composer.revision || review.token != draftToken
+                        val canSendEffect = mayOfferExpressions && !sending && !draftChanged &&
+                            review.token != null && draft.text.isNotBlank()
+                        if (draftChanged) Text("Draft changed. Reopen these choices to send it.", color = MirrorArt.TextSoft, fontSize = 12.sp)
+                        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
+                            ThreadReplyEffect.entries.filter { it != ThreadReplyEffect.WHISPER || privateWhisperline }.forEach { effect ->
+                                TextButton(enabled = canSendEffect, onClick = { sendThreadExpression(review, effect) }) {
+                                    Text("Send as ${effect.title}")
+                                }
                             }
-                        }), contentAlignment = Alignment.Center) {
-                        MirrorLucideIcon("LSendHorizontal", tint = Color(0xFF20150C), modifier = Modifier.size(16.dp))
+                        }
+                        app.pulse.ui.media.ExplosiveEmojiPicker(MirrorArt.TextSoft, mayOfferExpressions && !sending) { emoji ->
+                            sendThreadExpression(review, null, emoji)
+                        }
+                        Text("Explosive emoji sends separately. Your typed reply stays here.", color = MirrorArt.TextSoft, fontSize = 11.sp)
+                    }
+                }
+                Row(Modifier.fillMaxWidth().clip(CircleShape).background(MirrorArt.White7)
+                    .border(1.dp, MirrorArt.Hairline, CircleShape)
+                    .padding(start = 14.dp, end = 4.dp, top = 4.dp, bottom = 4.dp).imePadding(),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    app.pulse.feature.chat.ThreadAttachmentControl(threadRepository, root.conversationId, root.id,
+                        valid = available, active = readingEnabled && viewOnceGrant == null && photoTarget == null &&
+                            discardConfirm == null && !threadPollComposer)
+                    androidx.compose.foundation.text.BasicTextField(
+                        value = draft,
+                        onValueChange = { if (it.text.length <= SendMessageUseCase.MAX_LENGTH) draft = it },
+                        textStyle = androidx.compose.ui.text.TextStyle(color = MirrorArt.Text, fontSize = 14.sp),
+                        cursorBrush = androidx.compose.ui.graphics.SolidColor(MirrorArt.Accent),
+                        modifier = Modifier.weight(1f).semantics { contentDescription = "Reply" }, maxLines = 3,
+                    )
+                    if (draft.text.isNotBlank()) {
+                        Box(Modifier.size(36.dp).clip(CircleShape).background(MirrorArt.Accent)
+                            .semantics {
+                                contentDescription = "Send reply"
+                                role = androidx.compose.ui.semantics.Role.Button
+                            }
+                            .mirrorPressClick(enabled = !sending && available && expressionReview == null, onClick = {
+                                if (expressionReview != null || sending || denied ||
+                                    !threadRootAvailable(currentRoot, root.conversationId, root.id)) return@mirrorPressClick
+                                val body = draft.text
+                                val revision = composer.revision
+                                val token = draftToken
+                                if (token == null) { error = "Draft storage isn't ready. Try again."; return@mirrorPressClick }
+                                sending = true
+                                scope.launch {
+                                    try {
+                                        SendMessageUseCase(threadRepository)(root.conversationId, body, parentId = root.id, draftToken = token).getOrThrow()
+                                        composer.clearIfUnchanged(revision, notify = false)
+                                        error = null
+                                    } catch (cancelled: CancellationException) {
+                                        throw cancelled
+                                    } catch (failure: Exception) {
+                                        denied = denied || threadAccessDenied((failure as? PulseApiException)?.status)
+                                        error = "Reply wasn't confirmed. Check Outbox for recovery before retrying."
+                                    } finally { sending = false }
+                                }
+                            }), contentAlignment = Alignment.Center) {
+                            MirrorLucideIcon("LSendHorizontal", tint = Color(0xFF20150C), modifier = Modifier.size(16.dp))
+                        }
                     }
                 }
             }

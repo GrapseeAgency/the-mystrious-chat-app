@@ -85,6 +85,7 @@ struct ThreadView: View {
     @State private var attachmentCaptionConflict = false
     @State private var attachmentRecoveryChecked = false
     @State private var attachmentParked = false
+    @State private var expressionReview: ThreadExpressionReview?
     @State private var threadRecorder: VoiceRecorder?
     @State private var voicePermissionPending = false
     @State private var recordedAt: TimeInterval?
@@ -97,6 +98,49 @@ struct ThreadView: View {
     @State private var systemPickerVisit: UUID?
     @State private var documentPicker = false
     @State private var pickedPhoto: PhotosPickerItem?
+
+    private enum ThreadTreatment: String, CaseIterable, Identifiable {
+        case magic, explosive, soundword, whisperline
+        var id: String { rawValue }
+
+        var title: String {
+            switch self {
+            case .magic: "Magic Gesture"
+            case .explosive: "Explosive Letters"
+            case .soundword: "SoundWord"
+            case .whisperline: "Whisperline"
+            }
+        }
+
+        var symbol: String {
+            switch self {
+            case .magic: "hand.tap"
+            case .explosive: "textformat"
+            case .soundword: "waveform"
+            case .whisperline: "bubble.left"
+            }
+        }
+    }
+
+    private enum ThreadExpression {
+        case note(ThreadTreatment)
+        case emoji(String)
+    }
+
+    private struct ThreadExpressionScope: Equatable {
+        let signed: PulseProfileSignedScope
+        let store: ObjectIdentifier
+        let visit: String
+        let rootID: String
+    }
+
+    private struct ThreadExpressionReview: Identifiable {
+        let id = UUID()
+        let scope: ThreadExpressionScope
+        let text: String
+        let draftRevision: UInt64
+        let receipt: PulseDraftReceipt?
+    }
 
     private enum AttachmentKind: String {
         case photo, camera, document = "file", audio, voiceNote
@@ -149,6 +193,29 @@ struct ThreadView: View {
         return "\(session.sessionGeneration)|\(conversation.id)|\(root.id)|\(readOwner.id)"
     }
 
+    private var allowsThreadWhisperline: Bool { !conversation.isGroup && conversation.isSelf != true }
+
+    // Unlike poll mutation or a remote action, an explicitly reviewed send
+    // can queue offline in an already known thread. It still needs the exact
+    // visible/account-bound visit and the outbox checks the server on dispatch.
+    private var threadExpressionScope: ThreadExpressionScope? {
+        let api = session.api
+        guard mayPost, phase == .loaded, scopeVisible, session.isForeground, readScenePhase == .active,
+              draftSession == session.sessionGeneration, session.ready, session.activeRoomId == conversation.id,
+              let readOwner, !rootUnavailable, let parent,
+              PulseRemediationLogic.threadRootAvailable(parent, roomId: conversation.id, rootId: root.id),
+              !session.threadAccessDenied(rootId: root.id),
+              lightbox == nil, discardReply == nil, !showPollComposer, closePollCandidate == nil,
+              attachmentIntent == nil, attachmentReview == nil, attachmentTask == nil, threadRecorder == nil,
+              !voicePermissionPending, !photoPicker, !documentPicker, !cameraPicker, !cameraRequestPending,
+              let store = session.store, store.composerOwner == session.viewer?.id,
+              session.ownsSignedRoomRead(api, generation: session.sessionGeneration, store: store),
+              let signed = PulseProfileSignedScope(session.sessionGeneration, api,
+                  viewer: session.viewer?.id, subject: conversation.id) else { return nil }
+        return ThreadExpressionScope(signed: signed, store: ObjectIdentifier(store),
+                                     visit: String(describing: readOwner.id), rootID: root.id)
+    }
+
     private var readCandidate: [String] {
         guard phase == .loaded, !rootUnavailable, lightbox == nil, discardReply == nil,
               readScenePhase == .active, !session.threadAccessDenied(rootId: root.id),
@@ -173,7 +240,17 @@ struct ThreadView: View {
     }
 
     var body: some View {
-        withAttachmentPickers(threadPresentation)
+        withThreadExpressions(withAttachmentPickers(threadPresentation))
+    }
+
+    private func withThreadExpressions<Content: View>(_ content: Content) -> some View {
+        content
+            .sheet(item: $expressionReview) { review in
+                threadExpressions(review)
+            }
+            .onChange(of: threadExpressionScope) { _, current in
+                if let review = expressionReview, current != review.scope { expressionReview = nil }
+            }
     }
 
     private func withAttachmentPickers<Content: View>(_ content: Content) -> some View {
@@ -1497,6 +1574,11 @@ struct ThreadView: View {
                 }
                 .accessibilityLabel("New poll in this thread")
                 .disabled(confirmationScope == nil)
+                Button(action: beginThreadExpressionReview) {
+                    Image(systemName: "sparkles").frame(minWidth: 44, minHeight: 44)
+                }
+                .accessibilityLabel("Send with an effect in this thread")
+                .disabled(threadExpressionScope == nil)
             }
         } editor: {
             PulseComposerInput(text: Binding(get: { draft }, set: editDraft),
@@ -1526,23 +1608,156 @@ struct ThreadView: View {
         .background(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial))
     }
 
+    private func beginThreadExpressionReview() {
+        pruneExpired()
+        guard expressionReview == nil, let scope = threadExpressionScope else { return }
+        composerFocused = false
+        expressionReview = ThreadExpressionReview(scope: scope,
+            text: draft.trimmingCharacters(in: .whitespacesAndNewlines), draftRevision: draftRevision,
+            receipt: draftJournal?.captureReceipt())
+    }
+
+    private func threadExpressions(_ review: ThreadExpressionReview) -> some View {
+        NavigationStack {
+            Form {
+                Section {
+                    Text("Send to this thread")
+                        .font(.subheadline.weight(.semibold))
+                    Text(conversation.isGroup ? "Thread effects send under your name. Nothing is sent until you pick a Send action." :
+                         "Nothing is sent until you pick a Send action.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
+                Section("Send draft as") {
+                    if review.text.isEmpty {
+                        Text("Write a thread reply to send it with an effect.").foregroundStyle(.secondary)
+                    } else if review.text.utf16.count > 2000 {
+                        Text("Shorten your reply to 2,000 characters before sending.").foregroundStyle(.secondary)
+                    } else if review.receipt == nil {
+                        Text("Reopen this thread to use its saved draft.").foregroundStyle(.secondary)
+                    } else {
+                        ForEach(ThreadTreatment.allCases.filter { $0 != .whisperline || allowsThreadWhisperline }) { treatment in
+                            Button {
+                                sendThreadExpression(.note(treatment), review: review)
+                            } label: {
+                                Label("Send as " + treatment.title, systemImage: treatment.symbol)
+                                    .frame(minHeight: 44, alignment: .leading)
+                            }
+                        }
+                    }
+                }
+                Section {
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 44), spacing: 8)], spacing: 8) {
+                        ForEach(PulseEmojiBurstStyle.popEmoji, id: \.self) { emoji in
+                            Button {
+                                sendThreadExpression(.emoji(emoji), review: review)
+                            } label: {
+                                Text(emoji).font(.title2)
+                                    .frame(maxWidth: .infinity, minHeight: 44)
+                                    .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 10))
+                            }
+                            .buttonStyle(.borderless)
+                            .accessibilityLabel("Send explosive " + emoji)
+                        }
+                    }
+                } header: {
+                    Text("Explosive emoji")
+                } footer: {
+                    Text("Sends a separate reply and keeps your written draft.")
+                }
+                if !review.text.isEmpty {
+                    Section("Current draft") {
+                        Text(review.text)
+                            .textSelection(.enabled)
+                    }
+                }
+            }
+            .privacySensitive()
+            .navigationTitle("Thread effects")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { expressionReview = nil }
+                }
+            }
+        }
+        .background {
+            if let settings = session.prefs {
+                PulseRoomPrivacyBinding(settings: settings, evidence: privacyEvidence, session: session, room: conversation.id)
+            } else {
+                PulseWindowPrivacyShield(policy: { true })
+            }
+        }
+        .presentationDetents([.large])
+    }
+
+    private func sendThreadExpression(_ expression: ThreadExpression, review: ThreadExpressionReview) {
+        guard expressionReview?.id == review.id else { return }
+        pruneExpired()
+        guard let live = threadExpressionScope, live == review.scope,
+              let viewer = session.viewer, let store = session.store else {
+            expressionReview = nil
+            errorText = "This thread changed. Open its effects again to send. Your draft is kept."
+            return
+        }
+
+        let effect: String
+        let body: String
+        let journal: PulseDraftJournal?
+        let expectedDraft: PulseDraftReceipt?
+        switch expression {
+        case .note(let selected):
+            guard selected != .whisperline || allowsThreadWhisperline,
+                  let receipt = review.receipt, let draftJournal, draftJournal.matches(receipt),
+                  draftRevision == review.draftRevision,
+                  draft.trimmingCharacters(in: .whitespacesAndNewlines) == review.text else {
+                expressionReview = nil
+                errorText = "The reply draft changed. Review it again before sending. Nothing was queued."
+                return
+            }
+            body = review.text
+            effect = selected.rawValue
+            journal = draftJournal
+            expectedDraft = receipt
+        case .emoji(let emoji):
+            guard PulseEmojiBurstStyle.popEmoji.contains(emoji) else { return }
+            body = emoji
+            effect = "emoji_pop"
+            journal = nil // A palette send must not consume the written draft.
+            expectedDraft = nil
+        }
+        expressionReview = nil
+        do {
+            let message = try PulseTextDelivery.enqueue(store: store, viewer: viewer,
+                conversationId: conversation.id, content: body, effect: effect, parentId: review.scope.rootID,
+                draftJournal: journal, expectedDraftReceipt: expectedDraft)
+            presentQueuedReply(message, consumesDraft: journal != nil)
+        } catch is PulseStore.ThreadAccessError {
+            pruneExpired()
+            errorText = "Reopen this thread before sending. Nothing was queued and your draft is kept."
+        } catch { errorText = RoomViewModel.describe(error) }
+    }
+
     /// Commit locally before clearing the composer. Recovery always reuses
     /// the persisted clientId; a lost response never creates a replacement send.
     private func sendReply() {
         pruneExpired()
-        guard canSend, let viewer = session.viewer, let store = session.store, session.ready else { return }
+        guard expressionReview == nil, canSend, let viewer = session.viewer, let store = session.store, session.ready else { return }
         do {
             let message = try PulseTextDelivery.enqueue(store: store, viewer: viewer,
                 conversationId: conversation.id, content: draft, parentId: root.id, draftJournal: draftJournal)
-            PulseHaptics.tap()
-            appendReply(message)
-            initialJumpResolved = true // Sending intentionally returns to the new reply.
-            tailScrollRevision += 1
-            draft = ""
-            errorText = nil
-            session.outbox?.reloadPending()
-            session.flushOutbox()
+            presentQueuedReply(message, consumesDraft: true)
         } catch { errorText = RoomViewModel.describe(error) }
+    }
+
+    private func presentQueuedReply(_ message: WireChatMessage, consumesDraft: Bool) {
+        PulseHaptics.tap()
+        appendReply(message)
+        initialJumpResolved = true // Sending intentionally returns to the new reply.
+        tailScrollRevision += 1
+        if consumesDraft { draft = "" }
+        errorText = nil
+        session.outbox?.reloadPending()
+        session.flushOutbox()
     }
 
     private func errorStrip(_ text: String) -> some View {

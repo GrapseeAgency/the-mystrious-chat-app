@@ -116,9 +116,15 @@ final class PulseDraftJournal {
         }
     }
 
-    func prepareSend(reviewedTreatmentID: UUID? = nil) throws -> PulseDraftConsumption {
+    func prepareSend(reviewedTreatmentID: UUID? = nil, matching receipt: PulseDraftReceipt? = nil) throws -> PulseDraftConsumption {
         guard isCurrentOwner, reviewedTreatmentID == nil || parentId == nil else { throw CocoaError(.userCancelled) }
-        var token = store.captureDraftConsumption(conversationId: conversationId, parentId: parentId)
+        if let receipt, !matches(receipt) {
+            throw PulseAPIClient.Failure(kind: .validation,
+                message: "The reply draft changed. Review it again. Nothing was queued.")
+        }
+        // Reuse the reviewed token, not a newer revision captured after the
+        // comparison. The storage transaction can still refuse that old token.
+        var token = receipt?.draft ?? store.captureDraftConsumption(conversationId: conversationId, parentId: parentId)
         token.reviewedTreatmentID = reviewedTreatmentID
         return token
     }

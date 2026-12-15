@@ -3172,6 +3172,23 @@ class PulseRepositoryImpl constructor(
         if (draftToken != null && !draftToken.owns(conversationId, owner, parentId)) {
             return Result.failure(IllegalStateException("The composer account changed; nothing was queued"))
         }
+        val wireTreatment = if (kind == "text" && !anon) app.pulse.protocol.PulseWave7Logic.receiptBoundEffect(payload) else null
+        val threadExpression = if (parentId == null) null else {
+            (richPayload?.get("effect") as? kotlinx.serialization.json.JsonPrimitive)
+                ?.takeIf { it.isString }?.content?.takeIf(::isReviewedThreadExpressionEffect)
+        }
+        val typedThreadExpression = threadExpression != null && threadExpression != "emoji_pop"
+        if (threadExpression != null && (wireTreatment != threadExpression || replyToId != null || topicId != null ||
+                (draftToken != null) != typedThreadExpression)) {
+            return Result.failure(IllegalArgumentException("Review this thread effect again. Nothing was queued."))
+        }
+        fun requireCurrentThreadExpressionDraft() {
+            if (!typedThreadExpression) return
+            val reviewed = checkNotNull(draftToken)
+            check(draftVersions[reviewed.storageKey]?.get() == reviewed.revision) {
+                "The thread draft changed. Review the reply again. Nothing was queued."
+            }
+        }
         val clientId = java.util.UUID.randomUUID().toString().replace("-", "")
         val nowIso = java.time.OffsetDateTime.now()
             .format(java.time.format.DateTimeFormatter.ISO_OFFSET_DATE_TIME)
@@ -3191,8 +3208,7 @@ class PulseRepositoryImpl constructor(
             // the server will store (web optimistic-mask parity).
             anonAlias = anonAliasPreview.takeIf { anon },
         )
-        val wireTreatment = if (kind == "text" && !anon) app.pulse.protocol.PulseWave7Logic.receiptBoundEffect(payload) else null
-        persistComposerSend(draftToken, wireTreatment) {
+        persistComposerSend(draftToken, wireTreatment, requiresCurrentThreadDraft = typedThreadExpression) {
             requireConversationOwner(owner, epoch)
             if (parentId != null) {
                 check(!threadIsDenied(parentId) && app.pulse.domain.sync.threadRootAvailable(
@@ -3202,13 +3218,17 @@ class PulseRepositoryImpl constructor(
             }
             check(!dmRetired(temp.conversationId)){"Conversation retired"}
             requireResolvedMaskStart(owner, conversationId)
+            requireCurrentThreadExpressionDraft()
             messageDao.upsertAll(listOf(MessageEntity.from(temp.copy(payload = payload)).copy(kind = if (kind == "audio") "VOICE" else kind.uppercase(java.util.Locale.ROOT))))
+            // DAO work can suspend inside this transaction. A stale review rolls back its echo too.
+            requireCurrentThreadExpressionDraft()
             outboxDao.insert(OutboxEntity(
                 conversationId = conversationId, clientId = clientId, content = body, createdAt = nowIso,
                 kind = kind, wirePayload = payload,
             ))
         }
-        return sendPersistedNowOrQueue(temp.copy(payload = payload, kind = kindOf(kind)), clientId, epoch, binding) { bound ->
+        return sendPersistedNowOrQueue(temp.copy(payload = payload, kind = kindOf(kind)), clientId, epoch, binding,
+            requiresExactClientId = threadExpression != null) { bound ->
             bound.sendMessage(
                 conversationId = conversationId,
                 senderId = owner,
@@ -3518,14 +3538,17 @@ class PulseRepositoryImpl constructor(
 
     /** Queue + explicit draft clear commit together; late journal writes share this lock. */
     private suspend fun persistComposerSend(
-        token: app.pulse.domain.model.ComposerDraftToken?, wireTreatment: String? = null, write: suspend () -> Unit,
+        token: app.pulse.domain.model.ComposerDraftToken?, wireTreatment: String? = null,
+        requiresCurrentThreadDraft: Boolean = false, write: suspend () -> Unit,
     ) {
         draftMutex.withLock {
             // Cancellation after SQLite commit must not skip the in-memory fence:
             // old journal tasks intentionally outlive the composing UI.
             kotlinx.coroutines.withContext(kotlinx.coroutines.NonCancellable) {
                 val counter = token?.let { draftVersions[it.storageKey] }
-                val consume = token != null && counter?.get() == token.revision
+                fun currentDraftRevision() = token != null && counter?.get() == token.revision
+                val consume = currentDraftRevision()
+                var consumedDraft = false
                 database.withTransaction {
                     // A known interactive draft must not silently become text or a masked send
                     // after a reconnect, stale composer, or second window changed its choice.
@@ -3543,12 +3566,14 @@ class PulseRepositoryImpl constructor(
                         }
                     }
                     write()
-                    if (consume) {
+                    // A reviewed thread effect must not clear a draft edited while its echo/outbox writes suspend.
+                    if (consume && (!requiresCurrentThreadDraft || currentDraftRevision())) {
                         persistDraftWithMirror(checkNotNull(token).storageKey, "")
                         if (treatment != null) wave7Dao.acknowledgeReadIntent(treatment.key, treatment.json)
+                        consumedDraft = true
                     }
                 }
-                if (consume) {
+                if (consumedDraft) {
                     val consumed = checkNotNull(token)
                     threadDraftBuffers.computeIfPresent(consumed.storageKey) { _, buffered ->
                         buffered.takeIf { it.first > consumed.revision }
@@ -3573,6 +3598,7 @@ class PulseRepositoryImpl constructor(
         clientId: String,
         deliveryEpoch: String,
         binding: SignedGatewayBinding?,
+        requiresExactClientId: Boolean = false,
         send: suspend (PulseApi) -> PulseResult<app.pulse.protocol.MessageSendEnvelopeDto>,
     ): Result<SendReceipt> {
         requireConversationOwner(temp.authorId, deliveryEpoch)
@@ -3602,6 +3628,9 @@ class PulseRepositoryImpl constructor(
                 requireSignedRoomRead(original)
                 when (response) {
                     is PulseResult.Success -> {
+                        check(!requiresExactClientId || response.value.message?.sendClientId == clientId) {
+                            "The thread effect receipt wasn't confirmed."
+                        }
                         val receipt = response.value.toReceipt()
                         val retained = commitSendAcknowledgement(clientId, receipt.message, temp.conversationId,
                             temp.authorId, deliveryEpoch, original, watermark)
@@ -7017,9 +7046,12 @@ class PulseRepositoryImpl constructor(
         return when (r) {
             is PulseResult.Success -> {
                 val returned = r.value.message
-                if (queued.threadRootId != null && entry.kind in setOf("image", "file", "audio") &&
-                    returned?.sendClientId != entry.clientId) {
-                    Result.failure(OutboxDeliveryException(OutboxFailureClass.RETRY, "The thread attachment receipt wasn't confirmed."))
+                val threadAttachment = queued.threadRootId != null && entry.kind in setOf("image", "file", "audio")
+                val threadExpression = queued.threadRootId != null && entry.kind == "text" &&
+                    isReviewedThreadExpressionEffect(app.pulse.protocol.PulseWave7Logic.receiptBoundEffect(entry.wirePayload ?: queued.payload))
+                if ((threadAttachment || threadExpression) && returned?.sendClientId != entry.clientId) {
+                    val label = if (threadExpression) "effect" else "attachment"
+                    Result.failure(OutboxDeliveryException(OutboxFailureClass.RETRY, "The thread $label receipt wasn't confirmed."))
                 } else Result.success(r.value.messageOrThrow())
             }
             is PulseResult.Failure -> {
@@ -7057,6 +7089,11 @@ class PulseRepositoryImpl constructor(
     private fun reviewedForwardSource(raw: String?): kotlinx.serialization.json.JsonObject? = raw?.let {
         runCatching { (PulseJson.parseToJsonElement(it) as? kotlinx.serialization.json.JsonObject)
             ?.get("reviewedForwardSource") as? kotlinx.serialization.json.JsonObject }.getOrNull()
+    }
+
+    private fun isReviewedThreadExpressionEffect(effect: String?): Boolean = when (effect) {
+        "magic", "explosive", "soundword", "whisperline", "emoji_pop" -> true
+        else -> false
     }
 
     private fun matchesStructuredDelivery(
@@ -7110,7 +7147,8 @@ class PulseRepositoryImpl constructor(
             effect(it) == queued && it.kind == Message.Kind.TEXT && !it.isDeleted && !it.viewOnce && it.mask == null &&
                 it.conversationId == local.conversationId && it.authorId == local.authorId &&
                 (queued != "emoji_burst" || it.body == local.body.trim()) &&
-                ((queued != "magic" && queued != "whisperline" && queued != "soundword" && queued != "emoji_pop") ||
+                ((local.threadRootId == null && queued != "magic" && queued != "whisperline" &&
+                    queued != "soundword" && queued != "emoji_pop") ||
                     (it.body == local.body.trim() && it.threadRootId == local.threadRootId && it.topicId == local.topicId))
         }
     }

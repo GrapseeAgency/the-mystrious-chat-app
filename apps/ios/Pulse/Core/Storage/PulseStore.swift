@@ -1250,6 +1250,19 @@ public final class PulseStore: Sendable {
                 }
                 if let root = envelope.parentId {
                     if try Self.threadIsDenied(db, rootId: root) { throw ThreadAccessError() }
+                    if envelope.kind == "text", let effect = WireChatMessage.receiptBoundEffect(envelope.payload),
+                       ["magic", "explosive", "soundword", "whisperline", "emoji_pop"].contains(effect) {
+                        // Same SQL transaction as enqueue/clear: no stale draft
+                        // or withdrawn thread can turn a reviewed effect into a
+                        // different action. A palette send consumes no draft.
+                        guard message.parentId == root, envelope.topicId == nil, envelope.replyToId == nil,
+                              envelope.anon != true,
+                              (effect == "emoji_pop" ? token == nil : (token != nil && consume)) else {
+                            throw PulseAPIClient.Failure(kind: .validation,
+                                message: "Review the original thread reply again. Nothing was queued.")
+                        }
+                        try Self.requireReviewableThread(db, room: message.conversationId, root: root)
+                    }
                     if envelope.uploadDataUrl != nil {
                         guard root == message.parentId, envelope.topicId == nil, envelope.replyToId == nil,
                               envelope.viewOnce != true, envelope.anon != true,
@@ -1350,11 +1363,18 @@ public final class PulseStore: Sendable {
               !received.id.isEmpty, !received.id.hasPrefix("local_"),
               received.sendClientId.map({ "local_" + $0 }) == local.id else { return false }
         let originalText = local.content.trimmingCharacters(in: .whitespacesAndNewlines)
+        let isThreadEffect = local.parentId != nil || intent?.parentId != nil
+        if isThreadEffect {
+            guard local.parentId != nil, intent?.parentId == local.parentId,
+                  intent?.topicId == local.topicId, intent?.replyToId == local.replyTo?.id else { return false }
+        }
+        let exactTextAndRoute = isThreadEffect || ["magic", "whisperline", "soundword", "emoji_pop"].contains(queued)
         return [received, canonical].allSatisfy {
             $0.confirmsInteraction(queued) && $0.conversationId == local.conversationId && $0.senderId == local.senderId &&
                 (queued != PulseEmojiBurstStyle.wire || $0.content == originalText) &&
-                ((queued != "magic" && queued != "whisperline" && queued != "soundword" && queued != "emoji_pop") ||
-                 ($0.content == originalText && $0.parentId == local.parentId && $0.topicId == local.topicId))
+                (!exactTextAndRoute ||
+                 ($0.content == originalText && $0.parentId == local.parentId && $0.topicId == local.topicId)) &&
+                (!isThreadEffect || $0.replyTo?.id == local.replyTo?.id)
         }
     }
 
