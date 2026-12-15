@@ -1,0 +1,250 @@
+{
+  "master_sha256": "73b523db7446843929f5d027df9a4362681004899a0131e3ae9dfff839672c1b",
+  "parent_sha256": "c31d468afcd42dbfe55fc70ba56ba14fbe9a19e8fab102890eb8c56e60a2299a",
+  "same_lineage_domains": {
+    "identities": "d3a1363230ce92fb387c432d78ca8ff57fee01b896858c60496f998df6ce34cb",
+    "structure": "a86d0ec2a7511211f782e4b4d9c9fb233e76e55623944ecd2ff61eee8757a96e",
+    "leaves": "07b0df642be35d49a67b778b948308a140ffd23f80c359f26d98b913ef5e4160",
+    "flowers": "70f3725d1d1d46f43b1088369ba3c447856676714b13676ebaf450fbebbd8f08",
+    "nodes": "390be9ecd5c2b6017e7d7a7eda7fab58cb41919558640ba658ff2ca96d57b608",
+    "archive": "a88f33038302991e58d027767e4e54b5952ce4d5a9f5a2b28218a0c6bc640a95"
+  },
+  "growth_csv_sha256": "14f140c040425b71f1b365705b04a1acee23b8f9ace1a104647e6d937a3e7f13",
+  "same_authored_frame_measurements": 155,
+  "review_frames": [
+    1,
+    1815
+  ],
+  "review_strips": [
+    {
+      "strip": "01 \u00b7 Rooted cutting through spring return",
+      "saved_source": "Hibiki \u2022 Japanese wisteria",
+      "review_dates": [
+        1,
+        1090
+      ],
+      "source_dates": [
+        1,
+        1090
+      ],
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "kind": "SCENE"
+    },
+    {
+      "strip": "02 \u00b7 Flowering through another winter",
+      "saved_source": "Hibiki \u2022 Japanese wisteria",
+      "review_dates": [
+        1091,
+        1451
+      ],
+      "source_dates": [
+        729,
+        1089
+      ],
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "kind": "SCENE"
+    },
+    {
+      "strip": "03 \u00b7 One more turn of the old vine",
+      "saved_source": "Hibiki \u2022 Japanese wisteria",
+      "review_dates": [
+        1452,
+        1815
+      ],
+      "source_dates": [
+        729,
+        1092
+      ],
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "kind": "SCENE"
+    }
+  ],
+  "colour_control_pairs": {
+    "Hardening": {
+      "mean_native_rgb_8bit_difference": 0.13491229776610575,
+      "pixels_differing_at_least_8": 0,
+      "size": [
+        828,
+        745
+      ],
+      "before_sha256": "6736814ee629ae8a1377c0978d24c1bd274880b1eee6f2774f87462a983fb01d",
+      "after_sha256": "f10b9b27501c34fadb634a88a6c001a6d29ab7ba404a744882017b031a6526c6"
+    },
+    "Flowers": {
+      "mean_native_rgb_8bit_difference": 0.4699274477170588,
+      "pixels_differing_at_least_8": 962,
+      "size": [
+        766,
+        684
+      ],
+      "before_sha256": "335b1da5d57a8be2d7ff3f379a6c2dff81f9bbcd53836463b16f28e811a40f82",
+      "after_sha256": "f2cba33cd50f5d93e87cde0b01fa1d2546854da4389ab5a7f2fdaad0ddbc4e03"
+    },
+    "Blade": {
+      "mean_native_rgb_8bit_difference": 0.9214547821969697,
+      "pixels_differing_at_least_8": 15702,
+      "size": [
+        800,
+        704
+      ],
+      "before_sha256": "3f34b9c6ed99f8c85207de14862570baec8486b2b5d85306d22a8ca485725b7a",
+      "after_sha256": "d573110a4fd49bcd780d3fac07636b8f26f9c7b6cd2a54053e3371691df19b53"
+    },
+    "Margin": {
+      "mean_native_rgb_8bit_difference": 0.22791903409090908,
+      "pixels_differing_at_least_8": 11553,
+      "size": [
+        800,
+        704
+      ],
+      "before_sha256": "836d1473d39b186007b2ca2d5fcd3800da879330930dc1033a4666c75cf4f5bb",
+      "after_sha256": "5bdc13c48aa28749f87d7bd28fec677ce784eba171cb31536d697e6941ed12ec"
+    },
+    "Cast": {
+      "mean_native_rgb_8bit_difference": 0.9673295269380678,
+      "pixels_differing_at_least_8": 10825,
+      "size": [
+        843,
+        728
+      ],
+      "before_sha256": "c3d4a095ff0cc328dc14ffdfb7b28dd6cee5dcb0f159c5c968def8f27c39a87d",
+      "after_sha256": "25bb09d9855f0ec97e060e76f4e81021fb1b85aa9a776dcf86b282734b5e02fb"
+    }
+  },
+  "linked_projection_candidates": {
+    "calendar-1248": {
+      "prior": "source-0886",
+      "old_sha256": "276c2ebb6e041ceaaec016173f09d2006d94c9bed365339b9e4ded75a0057506",
+      "new_sha256": "afc04d0d09e8dee14373255991840df05dce58a13c96009cb11048ca082ac2ad",
+      "mean_rgb_8bit_difference": 0.0005426935903692858,
+      "pixels_differing_at_least_20": 0
+    },
+    "calendar-1091": {
+      "prior": "calendar-1090",
+      "old_sha256": "d107e8ec1bf4c4f5bb036d87287a4e01f76141636677c6dcbf0f13380751390d",
+      "new_sha256": "94e07d6e5f83a01597241742415204f2f13d1180c2b5ec7e23b26b38a192611a",
+      "mean_rgb_8bit_difference": 3.8270548641613797,
+      "pixels_differing_at_least_20": 23889
+    },
+    "calendar-1452": {
+      "prior": "calendar-1451",
+      "old_sha256": "8e33983639a81cb569b693bbb4f808e982fac95323db319fba1997050edcb6ae",
+      "new_sha256": "2945a2a03727a7d75b5da69946f41ddad47c2af0e539526226ef5c1eb5ec7ef7",
+      "mean_rgb_8bit_difference": 3.858001108264194,
+      "pixels_differing_at_least_20": 23854
+    }
+  },
+  "native_stills": {
+    "Hibiki-Profile": {
+      "frame": 726,
+      "camera": 21,
+      "size": [
+        661,
+        1305
+      ],
+      "samples": 7,
+      "sha256": "0720cd51dea81d2edf644e527a09e322f70df9d1abecdf6c64a6282cc089fdbb"
+    },
+    "Hibiki-Autumn-Profile": {
+      "frame": 886,
+      "camera": 21,
+      "size": [
+        661,
+        1305
+      ],
+      "samples": 6,
+      "sha256": "1f352a52ca3d683f35795d40ab1a4f4397a0f0dec54d8f73eed030e913d839b2"
+    },
+    "Hibiki-Winter-Profile": {
+      "frame": 978,
+      "camera": 21,
+      "size": [
+        661,
+        1305
+      ],
+      "samples": 6,
+      "sha256": "466935d45fd325e2b32c1a849181a2ccaca6c499d441fb2f2c0ac5887ceb2a90"
+    },
+    "Hibiki-Cutting": {
+      "frame": 4,
+      "camera": 34,
+      "size": [
+        913,
+        685
+      ],
+      "samples": 6,
+      "sha256": "1c2836732c8e8171ad61499b13f4d5633d166f8aa398a8bb22666e850debd45f"
+    },
+    "Hibiki-Slender": {
+      "frame": 93,
+      "camera": 43,
+      "size": [
+        627,
+        835
+      ],
+      "samples": 6,
+      "sha256": "b0d51fb4ad625ff0eaed9b37c8874601a1405b1b9a1570f3b848472ef6b6712b"
+    },
+    "Hibiki-Hardening": {
+      "frame": 620,
+      "camera": 72,
+      "size": [
+        828,
+        745
+      ],
+      "samples": 7,
+      "sha256": "f10b9b27501c34fadb634a88a6c001a6d29ab7ba404a744882017b031a6526c6"
+    },
+    "Hibiki-Blade": {
+      "frame": 820,
+      "camera": 81,
+      "size": [
+        800,
+        704
+      ],
+      "samples": 7,
+      "sha256": "d573110a4fd49bcd780d3fac07636b8f26f9c7b6cd2a54053e3371691df19b53"
+    },
+    "Hibiki-Margin": {
+      "frame": 902,
+      "camera": 81,
+      "size": [
+        800,
+        704
+      ],
+      "samples": 7,
+      "sha256": "5bdc13c48aa28749f87d7bd28fec677ce784eba171cb31536d697e6941ed12ec"
+    },
+    "Hibiki-Cast": {
+      "frame": 951,
+      "camera": 76,
+      "size": [
+        843,
+        728
+      ],
+      "samples": 7,
+      "sha256": "25bb09d9855f0ec97e060e76f4e81021fb1b85aa9a776dcf86b282734b5e02fb"
+    },
+    "Hibiki-Flowers": {
+      "frame": 706,
+      "camera": 64,
+      "size": [
+        766,
+        684
+      ],
+      "samples": 6,
+      "sha256": "f2cba33cd50f5d93e87cde0b01fa1d2546854da4389ab5a7f2fdaad0ddbc4e03"
+    },
+    "Hibiki-Again": {
+      "frame": 1050,
+      "camera": 75,
+      "size": [
+        1010,
+        849
+      ],
+      "samples": 7,
+      "sha256": "e64077aeb0d7b71ba32e5c6102771d0e8485d80cd1a6b84b98f7e2052839b9bd"
+    }
+  },
+  "scope": "Geometry/control lineage and layout vs prior. Two short editorial joins and one direct/source frame pair, measured after native rendering. Lighting variance can contribute to still differences. Repeating the scene is not new annual growth."
+}

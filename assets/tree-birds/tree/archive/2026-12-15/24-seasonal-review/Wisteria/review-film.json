@@ -1,0 +1,617 @@
+{
+  "master_sha256": "73b523db7446843929f5d027df9a4362681004899a0131e3ae9dfff839672c1b",
+  "film_sha256": "4ffc25940004ef3f5cd1c989a2afdcf910d332a716f58a9921396e497b53a811",
+  "stream": {
+    "codec_name": "h264",
+    "width": 384,
+    "height": 684,
+    "r_frame_rate": "8/1",
+    "duration": "6.250000",
+    "nb_frames": "50"
+  },
+  "frames": [
+    {
+      "frame": 1,
+      "png_sha256": "f206d111fc7a2dbb4f025bb846fa3dc4d94bc5f872c9b788eee04eef82e70b08",
+      "native_rgb_sha256": "a92e04173d4aef94fe2b0f66374c7443773c4a6402cb8d3520af13207ce999ea",
+      "rgb_mean": [
+        200.8792360602733,
+        201.35972959370426,
+        198.1856393362616
+      ],
+      "decoded_rgb_sha256": "db1eb3184116e101ca81ea1a47feffa11521533415c7fa6cee2b541285209e5b",
+      "decode_mae_8bit": 1.4148644664063772
+    },
+    {
+      "frame": 7,
+      "png_sha256": "6921f6df173fdae832f9a7ee41a8cb2e5643e074b3154c3f4f3920bab7bde809",
+      "native_rgb_sha256": "29501aa454e36d438611218954bb620f2bf8a02791153b165c94e3a1ed018610",
+      "rgb_mean": [
+        200.8719535444119,
+        201.35378538311372,
+        198.17894399707174
+      ],
+      "decoded_rgb_sha256": "1380260801091dc2b3d9e86a909216db36562412a56af115024548490cd28047",
+      "decode_mae_8bit": 1.4127826582072556
+    },
+    {
+      "frame": 14,
+      "png_sha256": "f82ba43ed0709e10f1f02a9bed632cf5d5898df302e98a7606598d120b027bb7",
+      "native_rgb_sha256": "91f011710f0ee88436ed1f649dcd3f109d7fccd07d15ca789dd63800ac894474",
+      "rgb_mean": [
+        200.873127897755,
+        201.35447550634456,
+        198.17997727550025
+      ],
+      "decoded_rgb_sha256": "d447df2973be9484266e43a46c520666303a7561b3e62666d8afe3c84ab4a878",
+      "decode_mae_8bit": 1.4137739954449324
+    },
+    {
+      "frame": 30,
+      "png_sha256": "0d6f22a8e7baf88596c2606eb1c9acb7d168af6b0b297d9e13cfda4e1e03f1b5",
+      "native_rgb_sha256": "c2eb7523525c4eb2178a0f9a8a727cd71a7ae6b820b69cd1f0abc733673231f2",
+      "rgb_mean": [
+        200.84498154587604,
+        201.33275378233284,
+        198.14418237554904
+      ],
+      "decoded_rgb_sha256": "bf06938ba76a4c066182393516169261a1fa49f02ba46ca38d12081c229b9b7a",
+      "decode_mae_8bit": 1.4188361700829673
+    },
+    {
+      "frame": 63,
+      "png_sha256": "991968f1f7e82a711a923a464904f52bc1205bf2422a8498a7058e0f9ad4b83a",
+      "native_rgb_sha256": "797ef43743a1948f8c5bcab3e3268e07c2a0706a6c3654499a41e10c91dd33bc",
+      "rgb_mean": [
+        200.6723782942899,
+        201.20829520497804,
+        197.94384455832113
+      ],
+      "decoded_rgb_sha256": "0e85133b0f12c66700bae44668b3e5f36fd02e20d29d7d793ccec9e7aefd9d60",
+      "decode_mae_8bit": 1.4335791341304702
+    },
+    {
+      "frame": 93,
+      "png_sha256": "cb8ddb14717b2bf0cf3fec796b1a824d253c6148ae8adcf60bb9fdcdcee4594d",
+      "native_rgb_sha256": "00c9046956f66a69509e6ca2b4b78d0e28421cb0174e2714ba18885e3e9df1e0",
+      "rgb_mean": [
+        200.32083104563202,
+        200.9533461444607,
+        197.51521321376282
+      ],
+      "decoded_rgb_sha256": "72dd7a9547425ef5660b36836f324fee3628e4b854a241fdf34ae6146c67da25",
+      "decode_mae_8bit": 1.461944088579795
+    },
+    {
+      "frame": 151,
+      "png_sha256": "6584fa283a4cfad0f46b239f56605408161cc7c45088b518c24690f0e447ae76",
+      "native_rgb_sha256": "f781d31dcf935abca90abbbc59dafef15b61ceeb04e12b047b8a7b2443d9776d",
+      "rgb_mean": [
+        200.63714388116153,
+        201.13735358711565,
+        198.00851787457296
+      ],
+      "decoded_rgb_sha256": "640ae88911ba5d5b526679ed7a677c71f547cb391862dbfab4d68d15902cb740",
+      "decode_mae_8bit": 1.4194284305352205
+    },
+    {
+      "frame": 219,
+      "png_sha256": "3eff90acdd081a0d717dfe7939f89f1141e3d0f81596753eae93eb901b82218c",
+      "native_rgb_sha256": "c8ed76f4873669427abba9039f860818daf1f3c26b7a8d78ce36da01b0f10f67",
+      "rgb_mean": [
+        200.13482186432407,
+        200.77811584919473,
+        197.3162861456808
+      ],
+      "decoded_rgb_sha256": "40a0917834a17e8ffc8738e43a3238f9a68bb7b8eb737781184157a4ab359aab",
+      "decode_mae_8bit": 1.4625287233609892
+    },
+    {
+      "frame": 293,
+      "png_sha256": "0a58e3c18799d4dc34f6fdb4ad4766ffb6726650a9020a4029937eda83636a86",
+      "native_rgb_sha256": "1e18cc5d7ab3e8a09027c9865861a6fdc045f030c2653db925ed2c80cf77d073",
+      "rgb_mean": [
+        199.82347334065398,
+        200.52689192898976,
+        196.94539256954613
+      ],
+      "decoded_rgb_sha256": "2503c23d5d860974344a863910818e89ccef1d8ec97db36ef01a8b283e2e6af4",
+      "decode_mae_8bit": 1.4809078615584839
+    },
+    {
+      "frame": 389,
+      "png_sha256": "fe1aa9da95c4f94c2717202379dc772821e26e15f087a7ac98014066d80604f6",
+      "native_rgb_sha256": "f565781f20c4f73d1771142babf8cfd57d674092b2075c38a56f5216e97ca193",
+      "rgb_mean": [
+        198.48103495607614,
+        199.1019780990727,
+        195.3213839067838
+      ],
+      "decoded_rgb_sha256": "dba4bf1ca4537a37b1e27b38ae799c528b44a510042f0a6883e3a653b2551523",
+      "decode_mae_8bit": 1.5247999532292176
+    },
+    {
+      "frame": 448,
+      "png_sha256": "4b8a7637ad6de6dda91086ca855895d0558762349759dd996105daa3e34a9b55",
+      "native_rgb_sha256": "b4f3b6aae2c22d9986a8d52989498736bff3d59d4d4211518a4798dd3b94935c",
+      "rgb_mean": [
+        195.80941922889215,
+        196.74854349682772,
+        192.322638329673
+      ],
+      "decoded_rgb_sha256": "fd3069d28f7253c559c5c5efbcfa47a49a743fa2575cdf0da286d52772bdf311",
+      "decode_mae_8bit": 1.6002152981129005
+    },
+    {
+      "frame": 527,
+      "png_sha256": "828aaa6b7115ecb07f6b3b5a01ec0a6db1bdc6065e2a705922c85fe933b27d78",
+      "native_rgb_sha256": "e0e91978872d5b46fd1acaecda9715be43d68b4e23ff5b5d3d9450babf0bd383",
+      "rgb_mean": [
+        191.47069454612006,
+        193.3589365239141,
+        187.46608482796486
+      ],
+      "decoded_rgb_sha256": "90d6b3b7c19b1c14f8cb0849b8aed88371a1a35eeb599068a842803295115f8d",
+      "decode_mae_8bit": 1.6844471896860258
+    },
+    {
+      "frame": 565,
+      "png_sha256": "df1d6d734ab2b83a9ea910858793fc6c20de73ecd534d64b963088eb1d6fd329",
+      "native_rgb_sha256": "68a0b479595faa15580b75d6b9ab72c8588887d3af219b904db8a422ca78beb2",
+      "rgb_mean": [
+        195.36122041239628,
+        192.51517889824305,
+        183.60268347364567
+      ],
+      "decoded_rgb_sha256": "439133d3f791d062ff36583905ac5d715f72f1ab5d8ace70b15d44dba0c62d4b",
+      "decode_mae_8bit": 2.203629565235074
+    },
+    {
+      "frame": 620,
+      "png_sha256": "56175136b4965dc7364cd4fc9643e50153f2569579c5da9c8ddb192f2545a0d7",
+      "native_rgb_sha256": "bec279d2bde88b1100918b17e9ff5dc1cc98f9c6e6d156d070c88ca5748dbc7b",
+      "rgb_mean": [
+        196.5391387567106,
+        196.61608177769645,
+        193.07676000488044
+      ],
+      "decoded_rgb_sha256": "94b1da2423465ec54c39fbbd5b15339b2ed2e840b9740de342bc28c0be027baa",
+      "decode_mae_8bit": 1.4773657373515536
+    },
+    {
+      "frame": 646,
+      "png_sha256": "dd8362ce79d050080aea1a7a537a53aba0f1a95dd841c266a704f834763e76e1",
+      "native_rgb_sha256": "10573cfa852ddd6cb6cd1e60fb65b222e9f90c620343de63d4cd1db7d1c29a31",
+      "rgb_mean": [
+        196.55141227428012,
+        196.61145299536358,
+        193.05950311127378
+      ],
+      "decoded_rgb_sha256": "d6226344fde8749bfda90e6d41e75bedf8a9f625f382114e020aef35506763c1",
+      "decode_mae_8bit": 1.492409915405889
+    },
+    {
+      "frame": 681,
+      "png_sha256": "eb9a2a883297dfc2533496974528c48c74befc43658236026074aa382c41492b",
+      "native_rgb_sha256": "fe1d1d6d72019140abf5267bd7bb57671705b9b2db185d1bb27f549b32229fce",
+      "rgb_mean": [
+        195.94820262933138,
+        196.04160947413374,
+        192.32176519033675
+      ],
+      "decoded_rgb_sha256": "87046d765b0da2ea892471d908f5f9ab51263f59922c91ebc4ee825d3f434a73",
+      "decode_mae_8bit": 1.5237374430616561
+    },
+    {
+      "frame": 706,
+      "png_sha256": "cbf651b36388eb43f9d29da6b913650323d418253db66647f963a9f08005e62b",
+      "native_rgb_sha256": "bda9f40e549ac61cf738513e7f289c04b04b7fdaf6b46d69b7867ccd1336421a",
+      "rgb_mean": [
+        193.5480493533431,
+        193.9569874023914,
+        189.5677579001952
+      ],
+      "decoded_rgb_sha256": "fda4facb10a3bbe99beefa8d48f9531f9dea7ac3d89483bfe3e1cbfc12c8ab3d",
+      "decode_mae_8bit": 1.6700867801366521
+    },
+    {
+      "frame": 729,
+      "png_sha256": "035f0d85a1e0e16d2fc73389ddeb1997561cf82c3258303cc910f7d6e3f0788e",
+      "native_rgb_sha256": "9b419e0a66896dd08782dd20d3ad6022ee0dfe07790dcac719d5ef1a96bf244b",
+      "rgb_mean": [
+        191.1650042703758,
+        191.96831914958517,
+        186.74694973157636
+      ],
+      "decoded_rgb_sha256": "f8d86356ecd97823965e12db9df14ab319cd3fac889d36f0165e2d525459e209",
+      "decode_mae_8bit": 1.7850768159264683
+    },
+    {
+      "frame": 758,
+      "png_sha256": "620dde4e39b0a4fb230054236657ee2d6714f2cdb1f45c10f083a3e26845a382",
+      "native_rgb_sha256": "cb070a095c6723159d149af97ff55e246ca0e9055d2778b218e553f69a2aabfb",
+      "rgb_mean": [
+        190.7657927647633,
+        192.35632091874086,
+        186.1629262750122
+      ],
+      "decoded_rgb_sha256": "f0566df948d83b9145b14c92ea58bd860db5766c655e9174299b7522dd317a2b",
+      "decode_mae_8bit": 1.7627221612168538
+    },
+    {
+      "frame": 797,
+      "png_sha256": "83f2ddeeeef37a0f865e1f6028a587c8864869955da3f067f57e713eb9027338",
+      "native_rgb_sha256": "e02a08d0228c30687b007afea50846cb83706dbd39e08d35c3c970e3b5e16ee6",
+      "rgb_mean": [
+        190.6660489873109,
+        192.85650393484627,
+        186.5072825158614
+      ],
+      "decoded_rgb_sha256": "8d290f64605d268acf95d10bcf5a3cf35b4ff613fba78072464dddb5791f2081",
+      "decode_mae_8bit": 1.7225272490645844
+    },
+    {
+      "frame": 832,
+      "png_sha256": "a220b9534f25bf540d4704bdc4f0dc713f8822b839c8c537767f043b9a1c018b",
+      "native_rgb_sha256": "889d1388d8fc71aaddca2c3cc1f52e30e6d44f028cd17f4dd736a55d2107d00f",
+      "rgb_mean": [
+        190.5785520375793,
+        192.76985724743778,
+        186.43319149585164
+      ],
+      "decoded_rgb_sha256": "a73c35c9d92cab44e9eb1b382a281dd380833b3dddd89e673da3c0b9374af6b5",
+      "decode_mae_8bit": 1.7362712502033513
+    },
+    {
+      "frame": 886,
+      "png_sha256": "d7fda32147144c81e594059e2bd4e64431ca9d346ccf7382ae6a7d6de8d75a7b",
+      "native_rgb_sha256": "370ca287aac1af0b2bf6783e3563672a3d5d12229d8523dfb104a7b98933a4ee",
+      "rgb_mean": [
+        194.09180545387994,
+        193.21974133723768,
+        185.79656234748657
+      ],
+      "decoded_rgb_sha256": "1e4b274459876ecd778450b55c009bd4591216f1aea8fb4ab0ef3cb36642587f",
+      "decode_mae_8bit": 1.8253022307629738
+    },
+    {
+      "frame": 912,
+      "png_sha256": "acd0cf7252f88bab9c9e9c1144405c87b0fe29f19f7ef979eac8ee8b42e3fe85",
+      "native_rgb_sha256": "c863d01909a85d378970d52d0d73bf10decbbbe1f5beb310c333a0f6c56c817f",
+      "rgb_mean": [
+        195.7561729807223,
+        192.7083409590044,
+        183.75116672767203
+      ],
+      "decoded_rgb_sha256": "87ebc658434d190cfb47045e5b9138f5bf79417228689785f26c6e885b966577",
+      "decode_mae_8bit": 2.1963457784285016
+    },
+    {
+      "frame": 947,
+      "png_sha256": "eb8b587cece34a1baf58b729f3188559a52ae4a426f1b43bc0545c0538f07dee",
+      "native_rgb_sha256": "969022f305131dede14568ca6c84741455d0b4cf19354a9c898b2344a0b0ee6a",
+      "rgb_mean": [
+        196.00959690702783,
+        195.44537350536848,
+        190.32706121888725
+      ],
+      "decoded_rgb_sha256": "1fa3893665bd8e1e95f9801d94e0164881b182510e62705d6ca4371daff4139a",
+      "decode_mae_8bit": 1.723622803806735
+    },
+    {
+      "frame": 978,
+      "png_sha256": "8e72a57b84eff59f5d2f3490cc2950b6a19409bb4aaac0fb02b7156554887630",
+      "native_rgb_sha256": "4b62fb6b6bd4ec101aa9b19d2b75b26d633350f2e3a74152d3d4e57276aebec8",
+      "rgb_mean": [
+        196.41052418862859,
+        196.36160550878478,
+        192.7160123840898
+      ],
+      "decoded_rgb_sha256": "d1ffdf6423c46b1bb3c8605a10f32005c09e319d7ea933bb7dd34c1accb9e60b",
+      "decode_mae_8bit": 1.5244504433056776
+    },
+    {
+      "frame": 1011,
+      "png_sha256": "b4e72c00f6c5810dab6f75512333ac441a17cdaef0d961080d2b9e6992b8b02d",
+      "native_rgb_sha256": "1e26b3485110a2ced423012f3b4d0e51ea24217487be43b82fffb3f78309ef83",
+      "rgb_mean": [
+        196.3949906966813,
+        196.37722288311372,
+        192.75584126403123
+      ],
+      "decoded_rgb_sha256": "1d4d30d5a0b12ff2d61a94e4d210e1255fdae70b8cc9d69bc33df06cc4632b98",
+      "decode_mae_8bit": 1.5117486172116479
+    },
+    {
+      "frame": 1049,
+      "png_sha256": "93f21d75495c516194270b3092a52907c8fc598807a6290bdfadd7f8fb9b2512",
+      "native_rgb_sha256": "4bc483f8d7b6f30556ee8b46f363f97fa03efad697170f688297a16898c8a8df",
+      "rgb_mean": [
+        194.82707265739384,
+        194.95357491459248,
+        191.06611075524646
+      ],
+      "decoded_rgb_sha256": "c4f34f319c8a7aa1a4a31db9318b79253abadb4f2aa80f679a231276ed692a64",
+      "decode_mae_8bit": 1.6154958719700667
+    },
+    {
+      "frame": 1089,
+      "png_sha256": "fbd0810e6107de2316d998443768a091f9039a8c1b123f3f0d8eeb9645ad9929",
+      "native_rgb_sha256": "3de421c3606e6415c9d809e22eec7d2782bda9e8aa7e6cc3c24bfd3d58dd1f65",
+      "rgb_mean": [
+        190.55654053806734,
+        191.3668672218155,
+        185.89906661786236
+      ],
+      "decoded_rgb_sha256": "c585990c442ada8d690f7df7194180584f301edb63ae2f7ffc6720130406466d",
+      "decode_mae_8bit": 1.8038791788677404
+    },
+    {
+      "frame": 1092,
+      "png_sha256": "51c117125e15b29632c6c44abd9133ac24eb8092613a8dcf3e17905b6055668d",
+      "native_rgb_sha256": "7e8683c84d18cde325cabda541b74bfd2cd58ea0c3c4b9fde65699ed816f6d2c",
+      "rgb_mean": [
+        191.033575829673,
+        191.873451988775,
+        186.5654435090288
+      ],
+      "decoded_rgb_sha256": "812059c6adc24d0c2a04bd7921ebc34df554f97503bd5bde761584b5cae5dd96",
+      "decode_mae_8bit": 1.8056991723605011
+    },
+    {
+      "frame": 1135,
+      "png_sha256": "853b9ff75c9c30af2d6c8af1dba4c2e3dea5683b5c5a7cb7e6f0061ebaa3070e",
+      "native_rgb_sha256": "8fcacc1ee0c2b507a6d0c1ed9264da0118668b6efe014fb56c5b53fa10e54371",
+      "rgb_mean": [
+        190.68300466691068,
+        192.75069012323084,
+        186.30459599194728
+      ],
+      "decoded_rgb_sha256": "e507b988ad52d0820c10c158d35a26a078676fe5a1f93acb854af6f3cbed9e6e",
+      "decode_mae_8bit": 1.7428738103953147
+    },
+    {
+      "frame": 1175,
+      "png_sha256": "76ce68000bb29bd10f35dc8ea1a1dc1da2fd3e2059bdf01d66b2fb20f1cc802f",
+      "native_rgb_sha256": "c55fbee3691dfcd1d0e2d4c6a6bbdf4b2a181beb6b4c0bbc47eb3ddce310c343",
+      "rgb_mean": [
+        190.62342148609076,
+        192.85062454245974,
+        186.4643194851147
+      ],
+      "decoded_rgb_sha256": "f7f0bf7468d5016555cbed95a6003fad50566999638642100e0c9a4800e1ed3f",
+      "decode_mae_8bit": 1.7385093846591833
+    },
+    {
+      "frame": 1222,
+      "png_sha256": "a37b60c78e5b7b059c74f5fe3bd7a249e6b04ea9d1a8da155a54f56436d115bd",
+      "native_rgb_sha256": "425a49df842a571cdc280ce9e2410b3aeb18cb0076fc5f3ab66667b2595ae8cd",
+      "rgb_mean": [
+        190.49592789165447,
+        192.68486151781357,
+        186.20667474987798
+      ],
+      "decoded_rgb_sha256": "cd146e492ac39b3f55a42dd26a8a079b7b3cb4008c2e26591d6898d8bf240c8b",
+      "decode_mae_8bit": 1.7150057955100049
+    },
+    {
+      "frame": 1245,
+      "png_sha256": "003da747450e913aeb63201a094012b9cd621c48a8f18ddd1112cad879f3d51e",
+      "native_rgb_sha256": "7971d99bcd8dae3b928142bcc131e7581accae55e86585bbc99bc898a5719878",
+      "rgb_mean": [
+        193.56448267447536,
+        193.25226863714008,
+        186.0391654465593
+      ],
+      "decoded_rgb_sha256": "606aa7c5276f3739ddce4d1362adf80404764e99b802f973668667715777a04a",
+      "decode_mae_8bit": 1.8081927667968114
+    },
+    {
+      "frame": 1287,
+      "png_sha256": "1fae5ebe70f1f0f1ac83757e644072f92819c6e56765d42e3bd5553cc83914d3",
+      "native_rgb_sha256": "aea0ab06657dbfe79717a49d989c9ddf85811d34b5fd9c15d7c5611c5d612f1a",
+      "rgb_mean": [
+        196.05186600170816,
+        193.53489888360176,
+        185.33621583699366
+      ],
+      "decoded_rgb_sha256": "2b24cfe1f3ea51b22e5b32deec88b7dd3bca97c6cd4c05677817c8756aa1179a",
+      "decode_mae_8bit": 2.127759221978201
+    },
+    {
+      "frame": 1311,
+      "png_sha256": "5514998501b591d8627bd5a0909c2fec6f60590aacc6345e20d93259b508b1f9",
+      "native_rgb_sha256": "f2913dcfa11b0b830ee458d63e0ae7508b4d3f426b0336140dadd0aba122a170",
+      "rgb_mean": [
+        196.15592590897998,
+        195.79979563201562,
+        191.29248642630552
+      ],
+      "decoded_rgb_sha256": "242e81e2f8ed95c423c8e7b510c8d21bd10d663689e10fea1f2f3e47384db3b8",
+      "decode_mae_8bit": 1.6612143118594436
+    },
+    {
+      "frame": 1345,
+      "png_sha256": "8011244fd64cf2e8e9a646dab48f762d0515f9bf14a56287b18bfc2b78877747",
+      "native_rgb_sha256": "611a1d0d7caefc5ce7a426bd220fea3051fbc5e250f0733eb8536daa2faf29d2",
+      "rgb_mean": [
+        196.40097684846268,
+        196.3572054965837,
+        192.71620302586626
+      ],
+      "decoded_rgb_sha256": "6797f680454c385728a641d6dadb2d2711e1128827dac41bb1ecdb6b3664f296",
+      "decode_mae_8bit": 1.5031582987636245
+    },
+    {
+      "frame": 1376,
+      "png_sha256": "59b4f14fd5de034049dac285c4993793009545dfddf8d113f0b751719eb64286",
+      "native_rgb_sha256": "c7e662d78a064163e1f9126b96c0417545498aeb0976039886307a27234af10d",
+      "rgb_mean": [
+        196.40657409102002,
+        196.38964128843338,
+        192.76546486090777
+      ],
+      "decoded_rgb_sha256": "93bbdef4468fb9fea4efbca1b93bf6186ef036a62cbb9f30685f85e344d7cff6",
+      "decode_mae_8bit": 1.511031804132097
+    },
+    {
+      "frame": 1406,
+      "png_sha256": "3c24a7d8be45b39253acb40944379fc398d1663840b9a9f88e45a2ce6b26cdce",
+      "native_rgb_sha256": "fcf1d6e052a23826d563671643111541bcc75fc46b312d906f7c1d6e07a06e70",
+      "rgb_mean": [
+        195.3413974804783,
+        195.40540736334796,
+        191.63407073572475
+      ],
+      "decoded_rgb_sha256": "63f6f4c10258f6ae0465a7e2b1a5244dddfa65d96596966c46e6eac16f0513b0",
+      "decode_mae_8bit": 1.582852916056613
+    },
+    {
+      "frame": 1445,
+      "png_sha256": "b6deda7cb02765134d747cf32ead0b80ef351d0d65df216c1bf8d03442ac2ace",
+      "native_rgb_sha256": "5b6772369eb46bbe1b1936c71948f17573379b2fe47b31c09b14d709ec76f9ca",
+      "rgb_mean": [
+        191.1005444729136,
+        191.8276217057101,
+        186.61426305514885
+      ],
+      "decoded_rgb_sha256": "390a1ce40b83a84ccc66ebad87cc49a0fc08cfb747285a7b988067a91a3672ed",
+      "decode_mae_8bit": 1.802157048153571
+    },
+    {
+      "frame": 1452,
+      "png_sha256": "ddeb142ff4bf09df580a85b3b348b93f0c5b346b3dc5600a9e5e1ad2ee6383c7",
+      "native_rgb_sha256": "9b419e0a66896dd08782dd20d3ad6022ee0dfe07790dcac719d5ef1a96bf244b",
+      "rgb_mean": [
+        191.1650042703758,
+        191.96831914958517,
+        186.74694973157636
+      ],
+      "decoded_rgb_sha256": "1fc732f6c6145622c7c9be455ad6362faed19cc1b0fe7128a7f91606a04be8c5",
+      "decode_mae_8bit": 1.7742394664063772
+    },
+    {
+      "frame": 1491,
+      "png_sha256": "5daa852c6b40c82a9d21806ee9797243929fcfa544d30fc8ae447c6a1eddea1b",
+      "native_rgb_sha256": "475801067a1534098a0c8d8941b3c582135cd77ee31f10900c067c4d9ccee047",
+      "rgb_mean": [
+        190.68700433138116,
+        192.67364796852124,
+        186.17047568936067
+      ],
+      "decoded_rgb_sha256": "18728a0788426125fb9342ffed65af7d9c8e1cba24bdfc1248e5abf063cd1aa7",
+      "decode_mae_8bit": 1.7441917805433544
+    },
+    {
+      "frame": 1534,
+      "png_sha256": "5fe8aff28ccf16b4fc95e08b860c2473905a68d0a13d50a48ec5e5b2009d6265",
+      "native_rgb_sha256": "abbfdf38b81208327e8667b56cf5da08741cc362423d24d32eaeef2d37661374",
+      "rgb_mean": [
+        190.59636560517325,
+        192.8128088396779,
+        186.4184015068326
+      ],
+      "decoded_rgb_sha256": "21317e4cf3e3ea13ab633736a7da1451ba9fd2e64fa8a4239b1d1c99ff199184",
+      "decode_mae_8bit": 1.7220976695949244
+    },
+    {
+      "frame": 1562,
+      "png_sha256": "3981b381aee6bca227606974f5665d13bc32f93d112fe1bc67a2e771cd270b09",
+      "native_rgb_sha256": "fa9c6b4a64854f44b1b526a85f859d1db2873d3dead4c2c485425b77ecec8011",
+      "rgb_mean": [
+        190.55238836017568,
+        192.7355493533431,
+        186.40993701195706
+      ],
+      "decoded_rgb_sha256": "e2973b2e59b9ed110a4af8a0406825501a908a253499493f2635fee5df8100fe",
+      "decode_mae_8bit": 1.7261557975435171
+    },
+    {
+      "frame": 1612,
+      "png_sha256": "5ce46bb3d5d5ebf3935e6745432a2c0dc7538ee059cd20f85bc56ced7c1969cb",
+      "native_rgb_sha256": "8938135db45d658e374508d9b98e489f92f6794a11685670abc2ab59ec0f9d9e",
+      "rgb_mean": [
+        194.40963961078575,
+        192.6952629331381,
+        184.54116337237676
+      ],
+      "decoded_rgb_sha256": "2dbd287cdb15a920f849b484a649a0120b886d7dda2be2e3d959ec4b4d0c412b",
+      "decode_mae_8bit": 1.9780126484463967
+    },
+    {
+      "frame": 1642,
+      "png_sha256": "d82542398ddc864ea2b85c32dfa96c85d8936b516329a9ed2e32f30438d5388d",
+      "native_rgb_sha256": "f14fa8bb12fed0bacba50e57042796a0842144e1106c14b009877f44a3616bad",
+      "rgb_mean": [
+        196.07756832601268,
+        193.24705267813567,
+        184.7923949182528
+      ],
+      "decoded_rgb_sha256": "c22d80a54862376daba4401a57b53db8a58418dd423ed79d161def7d8b0b720d",
+      "decode_mae_8bit": 2.147246624369611
+    },
+    {
+      "frame": 1669,
+      "png_sha256": "d7e9b0caae7e6ac8cfb04ca3007442258e58af550b4e50e6a5d966fe021d9162",
+      "native_rgb_sha256": "dc013ef20d6c1b2ff3fddf0556f86cbd649ad3f1fd04294887b06090ea048a0a",
+      "rgb_mean": [
+        195.98373444363105,
+        195.31848996461687,
+        189.97663113103954
+      ],
+      "decoded_rgb_sha256": "516df40e13c0effee49fb063f347409c687ed16a38e8a1c432be110ed04259b9",
+      "decode_mae_8bit": 1.77604039572149
+    },
+    {
+      "frame": 1708,
+      "png_sha256": "37ed5a8aa3bbdc262ef801484b834aa7b2dd871770e255a4d9fbb5e466ff6b82",
+      "native_rgb_sha256": "1ddef7703e17d5be04ecbe0c311df6371c79cfc66bdca3cde122c3efa51aa9ec",
+      "rgb_mean": [
+        196.38804752318205,
+        196.3449014763299,
+        192.70206121888725
+      ],
+      "decoded_rgb_sha256": "b6dc1a62c9883b6a2be0b43880be9fbb116226c392db4bde7fe2cc129035aee8",
+      "decode_mae_8bit": 1.5242483630226127
+    },
+    {
+      "frame": 1752,
+      "png_sha256": "dd74d9c1912763eb510944f7397ef3cf978def4f603ea5aa9c83ef933f39f20f",
+      "native_rgb_sha256": "a2febb52ec3b74a89cc4c6ab25adc466c21d64171db5c906f6f051668c60547f",
+      "rgb_mean": [
+        196.21138741459248,
+        196.209454306979,
+        192.53323267447536
+      ],
+      "decoded_rgb_sha256": "5600871e70c3c85940dec6bb355d5ba21b005aa45884c2f32e19bc162c1da9ca",
+      "decode_mae_8bit": 1.5212565580771107
+    },
+    {
+      "frame": 1782,
+      "png_sha256": "663168a806c363bdf719177c73a078c54210274d714e9c3b56202c6432b85200",
+      "native_rgb_sha256": "c8b04dbc139d5262c266da15869f19d1e9550fc48aa038132846deeff0cff46f",
+      "rgb_mean": [
+        193.78919976207905,
+        194.08192639702293,
+        189.88567212664714
+      ],
+      "decoded_rgb_sha256": "53f30d11d572b623c34e5312a9aed5562c4c41a8b8810b64f1eb7b1f4e93297d",
+      "decode_mae_8bit": 1.6767147592321459
+    },
+    {
+      "frame": 1815,
+      "png_sha256": "37ef5d7304365e400cdac5197bb79e8e7ede556e98a59f4721cec90eea5ac004",
+      "native_rgb_sha256": "4254b30114a799469ab2b6fb01512c79ad9d2b0454a31a4c94424162502ca77b",
+      "rgb_mean": [
+        190.48598020375792,
+        191.32876936920448,
+        185.84601863714008
+      ],
+      "decoded_rgb_sha256": "a4bb1bba11f5373fa1004c5f3aab8f9b8513f38a749cc927d17b5a5bc08ba7a8",
+      "decode_mae_8bit": 1.8176638502521556
+    }
+  ],
+  "distinct_native": 49,
+  "distinct_decoded": 50,
+  "scope": "50 sampled frame outputs from the saved native Blender review calendar. One black-free neutral row was padded at the bottom for H.264 dimensions; no rendered content cropped or interpolated. The calendar intentionally revisits adult source ranges."
+}
