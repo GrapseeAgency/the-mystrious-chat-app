@@ -6,6 +6,7 @@ import android.graphics.Rect
 import android.graphics.RectF
 import android.os.SystemClock
 import android.view.View
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -18,7 +19,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -72,11 +75,11 @@ fun AnuxeveWhisperline(id: String, content: String, ink: Color, mine: Boolean, e
     fun inTime() = !expired && (expiresAtMs == null || System.currentTimeMillis() < expiresAtMs)
     val visible = active && focused && inTime()
     var cue by remember(id, content, reduced, gentle) { mutableStateOf<Any?>(null) }
-    var traceAt by remember(id, content, reduced, gentle) { mutableStateOf<Int?>(null) }
+    var tracePoint by remember(id, content, reduced, gentle) { mutableStateOf<Float?>(null) }
     fun stop() {
         ChatArtworkPlaybackSeat.release(cue)
         cue = null
-        traceAt = null
+        tracePoint = null
     }
     val owns = cue != null && cue === ChatArtworkPlaybackSeat.current
     val poster by produceState<Bitmap?>(null, context) {
@@ -130,7 +133,7 @@ fun AnuxeveWhisperline(id: String, content: String, ink: Color, mine: Boolean, e
                 fun sample(x: Float) {
                     if (touch != null && touch === cue && touch === ChatArtworkPlaybackSeat.current &&
                         window.isWindowFocused && inTime() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
-                        traceAt = (x / size.width.coerceAtLeast(1) * (WhisperFrames - 1)).toInt().coerceIn(0, WhisperFrames - 1)
+                        tracePoint = (x / size.width.coerceAtLeast(1)).coerceIn(0f, 1f)
                     }
                 }
                 fun lift() {
@@ -151,7 +154,7 @@ fun AnuxeveWhisperline(id: String, content: String, ink: Color, mine: Boolean, e
                 Box(strip.then(trace).then(if (mayPlay) Modifier.clickable(role = Role.Button,
                     onClickLabel = if (cue == null) "Play Whisperline artwork" else "Stop Whisperline artwork") {
                     if (owns) stop() else if (window.isWindowFocused && inTime() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
-                        traceAt = null; cue = ChatArtworkPlaybackSeat.acquire()
+                        tracePoint = null; cue = ChatArtworkPlaybackSeat.acquire()
                     }
                 }.semantics { contentDescription = if (owns) "Stop Whisperline artwork" else if (gentle) "Whisperline artwork" else "Whisperline artwork: play or trace" } else Modifier),
                     contentAlignment = Alignment.CenterStart) {
@@ -164,16 +167,22 @@ fun AnuxeveWhisperline(id: String, content: String, ink: Color, mine: Boolean, e
                                 } },
                                 modifier = Modifier.width(112.dp).height(23.dp),
                                 onRelease = { it.release() },
-                                update = { it.seek(traceAt) },
+                                update = { view -> view.seek(tracePoint?.let { (it * (WhisperFrames - 1)).toInt() }) },
                             )
                         }
                     } else {
                         Image(requireNotNull(poster).asImageBitmap(), null, Modifier.width(112.dp).height(23.dp))
                     }
-                }
-                if (!highContrast) {
-                    val stroke = if (owns && mayPlay && !gentle) (traceAt ?: 0) / (WhisperFrames - 1f) else 0f
-                    PressroomMaterial(PressroomCells.inkSeal(stroke), Modifier.size(33.dp), light = .93f)
+                    val position = if (owns && mayPlay && !gentle) tracePoint else null
+                    if (position != null) Canvas(Modifier.matchParentSize()) {
+                        val x = size.width * position
+                        val y = size.height * .78f
+                        val nib = if (highContrast) 2.2.dp.toPx() else 1.55.dp.toPx()
+                        val from = (x - 9.dp.toPx()).coerceAtLeast(0f)
+                        drawLine(ink.copy(alpha = if (highContrast) 1f else .51f),
+                            Offset(from,y + 1.dp.toPx()), Offset(x,y), 1.dp.toPx(), StrokeCap.Round)
+                        drawCircle(ink, nib, Offset(x,y))
+                    }
                 }
             }
             if (mayPlay && !gentle) Text("Tap to play · Slide to trace", color = ink, fontSize = 11.sp)

@@ -64,6 +64,24 @@ fun MagicGestureMessage(id: String, content: String, color: Color, expiresAtMs: 
     val gestures by MagicGestureDeviceSettings.observe()
     var travel by remember(id, content, lifecycle, gestures.swipe, gestures.sensitivity) { mutableFloatStateOf(0f) }
     var openingFrom by remember(id, content, lifecycle) { mutableFloatStateOf(0f) }
+    var touch by remember(id, content, lifecycle) { mutableStateOf<MagicVeilContact?>(null) }
+    var returning by remember(id, content, lifecycle) { mutableStateOf<Any?>(null) }
+    val touchFade = remember(id, content, lifecycle) { Animatable(1f) }
+    fun dropMark() { touch = null; returning = null }
+    fun handleTouch(next: MagicVeilContact?) {
+        if (next != null) {
+            if (!reduced && active && focused) { touch = next; returning = null }
+        } else if (touch != null && returning == null) returning = Any()
+    }
+    LaunchedEffect(returning, reduced, active, focused) {
+        val settling = returning
+        touchFade.snapTo(1f)
+        if (reduced || !active || !focused) { dropMark(); return@LaunchedEffect }
+        if (settling == null) return@LaunchedEffect
+        touchFade.animateTo(0f, tween(if (gentle) 140 else 265,
+            easing = CubicBezierEasing(.16f, .72f, .29f, 1f)))
+        if (returning === settling) dropMark()
+    }
     var shake by remember(id, content, gestures.shake, gestures.sensitivity) { mutableStateOf<Float?>(null) }
     var breath by remember(id, content, gestures.blow) { mutableStateOf<Float?>(null) }
     fun readAperture() = if (reduced) 0f else maxOf(travel, shake ?: 0f, breath ?: 0f) * if (gentle) .18f else .72f
@@ -78,19 +96,19 @@ fun MagicGestureMessage(id: String, content: String, color: Color, expiresAtMs: 
         while (true) {
             val left = deadline - System.currentTimeMillis()
             if (left <= 0) {
-                expired = true; revealed = false; openingRequest = null
+                expired = true; revealed = false; openingRequest = null; dropMark()
                 break
             }
             kotlinx.coroutines.delay(left.coerceAtMost(60_000L))
         }
     }
     LaunchedEffect(focused) {
-        if (!focused) { revealed = false; openingRequest = null; travel = 0f; shake = null; breath = null }
+        if (!focused) { revealed = false; openingRequest = null; travel = 0f; shake = null; breath = null; dropMark() }
     }
     DisposableEffect(lifecycle, id, content) {
         val observer = LifecycleEventObserver { _, _ ->
             active = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
-            if (!active) { revealed = false; openingRequest = null; travel = 0f; openingFrom = 0f; shake = null; breath = null }
+            if (!active) { revealed = false; openingRequest = null; travel = 0f; openingFrom = 0f; shake = null; breath = null; dropMark() }
         }
         lifecycle.addObserver(observer)
         onDispose {
@@ -125,23 +143,21 @@ fun MagicGestureMessage(id: String, content: String, color: Color, expiresAtMs: 
     if (expired || !stillLive()) { Text("Magic message expired", color = color); return }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (!active || !focused || !revealed) {
-            Row(Modifier.fillMaxWidth().heightIn(min = 52.dp)
-                .background(color.copy(alpha = .045f), RoundedCornerShape(12.dp))
-                .border(1.dp, color.copy(alpha = .25f), RoundedCornerShape(12.dp))
+            val shape = RoundedCornerShape(12.dp)
+            Box(Modifier.fillMaxWidth().heightIn(min = 64.dp)
+                .background(color.copy(alpha = .044f), shape)
+                .border(1.dp, color.copy(alpha = .28f), shape)
                 .clickable(enabled = active && focused && !opening, role = Role.Button, onClickLabel = "Reveal message", onClick = reveal)
                 .semantics { stateDescription = if (opening) "Opening" else if (travel >= 1f) "Release to reveal" else "Covered" }
                 .magicRevealSwipe(id, content, active && focused && !opening && gestures.swipe, gestures.sensitivity, reveal,
-                    progress = { travel = it })
-                .padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalAlignment = Alignment.CenterVertically) {
-                MagicAperture(color, shownAperture, Modifier.size(52.dp))
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    MagicFrostInk(shownAperture)
-                    Text("MAGIC REVEAL", color = color, fontSize = 11.sp, letterSpacing = 1.5.sp,
-                        fontWeight = FontWeight.SemiBold)
+                    progress = { travel = it }, contact = { handleTouch(it) })) {
+                MagicVellum(color, touch, touchFade.value, shownAperture, Modifier.matchParentSize())
+                Column(Modifier.padding(horizontal = 14.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    Text("Magic Gesture", color = color, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.background(color.copy(alpha = .035f), shape))
                     Text(if (opening) "Opening…" else if (travel >= 1f) "Release to reveal"
                         else listeningLabel ?: if (gestures.swipe) "Swipe across or tap to read" else "Tap to read",
-                        color = color.copy(alpha = .9f), fontSize = 12.sp)
+                        color = color.copy(alpha = .92f), fontSize = 12.sp)
                 }
             }
             if (!opening) key(id, content, lifecycle) {
@@ -220,6 +236,58 @@ private fun MagicApertureVector(ink: Color, progress: Float, modifier: Modifier,
     }
 }
 
+/** A contact is measured location and pace, never inferred force or saved gesture history. */
+private data class MagicVeilContact(val x: Float, val y: Float, val pace: Float, val direction: Float)
+
+@Composable
+private fun MagicVellum(
+    ink: Color, contact: MagicVeilContact?, remaining: Float, aperture: Float, modifier: Modifier,
+) {
+    val stronger = LocalPulseHighContrast.current
+    Canvas(modifier) {
+        if (size.width <= 0 || size.height <= 0) return@Canvas
+        val amount = aperture.coerceIn(0f, 1f)
+        val level = if (contact == null) amount else maxOf(remaining * .76f, amount)
+        val finger = Offset(size.width * (contact?.x ?: .71f), size.height * (contact?.y ?: .51f))
+        val marked = if (stronger) .21f else .43f
+        val radius = size.height * (.23f + .34f * amount + .14f * (contact?.pace ?: 0f)) + 1.dp.toPx()
+        // Readable controls remain above a quiet, unprinted surface. Fibres never use the body.
+        if (!stronger) {
+            for (line in 0 until 30) {
+                val fx = .035f + ((line * 23 + 17) % 91) / 100f
+                val fy = .095f + ((line * 37 + 9) % 79) / 100f
+                val point = Offset(size.width * fx, size.height * fy)
+                val distance = (point - finger).getDistance()
+                val strain = (1f - distance / (radius * 1.6f)).coerceIn(0f, 1f) * level
+                val bend = size.height * (if (point.y < finger.y) -.11f else .11f) * strain
+                val reach = size.width * (.045f + .055f * ((line * 3) % 7) / 7f)
+                val end = Offset((point.x + reach).coerceAtMost(size.width * .96f), point.y)
+                if (end.x <= point.x) continue
+                val fibre = Path().apply {
+                    moveTo(point.x, point.y)
+                    quadraticBezierTo(point.x + reach * .51f, point.y + bend, end.x, end.y + bend * .58f)
+                }
+                drawPath(fibre, ink.copy(alpha = .047f + .081f * strain), style = Stroke(.66.dp.toPx()))
+            }
+        }
+        if (level <= .008f) return@Canvas
+        val edge = minOf(size.width * .5f, radius * .3f)
+        val within = Offset(finger.x.coerceIn(edge, size.width - edge), finger.y)
+        val paper = if (stronger) ink else Color(0xFFB77A5F)
+        drawCircle(Brush.radialGradient(listOf(paper.copy(alpha = marked * level * .46f), Color.Transparent),
+            center = within, radius = radius), radius, within)
+        val tip = contact?.direction ?: 1f
+        val ridge = Path().apply {
+            moveTo((within.x - radius * .72f * tip).coerceIn(0f, size.width), within.y)
+            cubicTo(within.x - 1.dp.toPx() * tip, within.y - radius * .46f,
+                within.x + radius * .28f * tip, within.y + radius * .33f,
+                (within.x + radius * .63f * tip).coerceIn(0f, size.width), within.y - radius * .1f)
+        }
+        drawPath(ridge, paper.copy(alpha = level * (if (stronger) .87f else .53f)),
+            style = Stroke((if (stronger) 1.5.dp else .85.dp).toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round))
+    }
+}
+
 private fun Modifier.magicRevealSwipe(
     id: String,
     content: String,
@@ -227,14 +295,17 @@ private fun Modifier.magicRevealSwipe(
     sensitivity: MagicGestureSensitivity,
     onReveal: () -> Unit,
     progress: (Float) -> Unit = {},
+    contact: ((MagicVeilContact?) -> Unit)? = null,
 ): Modifier = composed {
     val commit by rememberUpdatedState(onReveal)
     val preview by rememberUpdatedState(progress)
+    val mark by rememberUpdatedState(contact)
     if (!enabled) this else pointerInput(id, content, sensitivity) {
         val threshold = sensitivity.swipeDp.dp.toPx()
         try {
             awaitEachGesture {
                 val first = awaitFirstDown(requireUnconsumed = false)
+                val kinetics = TouchKinetics(first.position, first.uptimeMillis)
                 var horizontal = false
                 try {
                     while (true) {
@@ -249,15 +320,21 @@ private fun Modifier.magicRevealSwipe(
                         }
                         val amount = if (dx > 1.25f * dy) (dx / threshold).coerceIn(0f, 1f) else 0f
                         preview(amount)
+                        val width = size.width.coerceAtLeast(1).toFloat()
+                        val height = size.height.coerceAtLeast(1).toFloat()
+                        val speed = kinetics.move(change.position, change.uptimeMillis, width * 14f).getDistance()
+                        mark?.invoke(MagicVeilContact(
+                            (change.position.x / width).coerceIn(0f, 1f), (change.position.y / height).coerceIn(0f, 1f),
+                            (speed / (width * 8f)).coerceIn(0f, 1f), if (delta.x < 0) -1f else 1f))
                         change.consume()
                         if (!change.pressed) {
                             if (amount >= 1f) commit()
                             break
                         }
                     }
-                } finally { preview(0f) }
+                } finally { preview(0f); mark?.invoke(null) }
             }
-        } finally { preview(0f) }
+        } finally { preview(0f); mark?.invoke(null) }
     }
 }
 

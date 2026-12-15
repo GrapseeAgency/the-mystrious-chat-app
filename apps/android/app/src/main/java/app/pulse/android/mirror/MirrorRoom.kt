@@ -670,6 +670,7 @@ internal fun MirrorRoom(
     var trayEffectsOpen by remember { mutableStateOf(false) }
     var expressionMenuOpen by remember(groupId, viewerId) { mutableStateOf(false) }
     var pendingEffect by remember(groupId, viewerId) { mutableStateOf<MirrorMessageEffect?>(null) }
+    var removeEffectReview by remember(groupId, viewerId, mediaSession) { mutableStateOf<MirrorMessageEffect?>(null) }
     var anonNext by remember(groupId) { mutableStateOf(false) }
     var slashHelpOpen by remember { mutableStateOf(false) }
     val gameOwner = repository.reminderDeliveryOwner()
@@ -2983,7 +2984,10 @@ internal fun MirrorRoom(
                                 MirrorMessageEffect.EXPLOSIVE -> "Explosive letters · next message"
                                 else -> "${armed.wire} effect armed - type a message and send"
                             },
-                            onCancel = { pendingEffect = null },
+                            onCancel = {
+                                if (armed.interactiveTitle != null && draftValue.text.isNotBlank()) removeEffectReview = armed
+                                else pendingEffect = null
+                            },
                         )
                     }
                     replyTo?.let { target ->
@@ -3675,7 +3679,8 @@ internal fun MirrorRoom(
                         if (sending || voiceBusy || uploadingImage || preparingAttachment) {
                             MirrorLucideIcon("LLoaderCircle", tint = MirrorArt.Text, modifier = Modifier.size(17.dp), description = "Sending")
                         } else if (hasText) {
-                            MirrorLucideIcon("LSendHorizontal", tint = MirrorArt.Text, modifier = Modifier.size(17.dp), description = "Send message")
+                            MirrorLucideIcon("LSendHorizontal", tint = MirrorArt.Text, modifier = Modifier.size(17.dp),
+                                description = if (editing != null) "Save edit" else pendingEffect?.interactiveTitle?.let { "Send as $it" } ?: "Send message")
                         } else {
                             MirrorLucideIcon("LPlus", tint = MirrorArt.Text, modifier = Modifier.size(19.dp), description = if (trayOpen) "Close more actions" else "More message actions")
                         }
@@ -3683,6 +3688,21 @@ internal fun MirrorRoom(
                 }
             }
         }
+    }
+
+    removeEffectReview?.let { reviewed ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { removeEffectReview = null },
+            title = { Text("Use plain text instead?") },
+            text = { Text("If you send this draft after removing ${reviewed.interactiveTitle}, it will arrive as an ordinary message. Nothing sends now.") },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { removeEffectReview = null }) { Text("Keep effect") } },
+            confirmButton = { androidx.compose.material3.TextButton(onClick = {
+                removeEffectReview = null
+                if (mediaSession != null && roomActionsLive.get() && repository.attachmentSessionKey() == mediaSession && !sending && pendingEffect == reviewed) {
+                    pendingEffect = null
+                }
+            }) { Text("Use plain text") } },
+        )
     }
 
     // R64 - the room kebab: the web Conversation menu (chat-room.tsx R54-c)

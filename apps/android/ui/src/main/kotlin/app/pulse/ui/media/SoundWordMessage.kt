@@ -27,6 +27,8 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalWindowInfo
 import app.pulse.ui.LocalPulseReducedMotion
 import app.pulse.ui.PulseMotionGate
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -40,7 +42,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.setProgress
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.buildAnnotatedString
@@ -57,7 +65,7 @@ import kotlinx.coroutines.delay
 
 /** Main-thread playback. A single explicit score owns audio focus and releases
  * it on stop, interruption or teardown. Word-to-word playback never reacquires focus. */
-private class WordPlayer(private val app: Context, private val score: List<SoundWord.Cue>) {
+private class WordPlayer(private val app: Context, private val score: List<SoundWord.Cue>, private val expiresAtMs: Long?) {
     companion object { private var active: WordPlayer? = null }
 
     var index by mutableIntStateOf(-1)
@@ -106,7 +114,7 @@ private class WordPlayer(private val app: Context, private val score: List<Sound
         }.getOrNull()
     }
 
-    fun play(at: Int, sequence: Boolean) {
+    fun play(at: Int, sequence: Boolean, startAt: Float = 0f) {
         if (at !in score.indices) return
         active?.stop()
         failure = null
@@ -142,10 +150,11 @@ private class WordPlayer(private val app: Context, private val score: List<Sound
         if (acquired == null) { stop(); failure = "Audio is in use"; return }
         releaseFocus = acquired
         active = this
-        playCue(at, sequence)
+        playCue(at, sequence, startAt)
     }
 
-    private fun playCue(at: Int, sequence: Boolean) {
+    private fun playCue(at: Int, sequence: Boolean, startAt: Float = 0f) {
+        if (expiresAtMs != null && System.currentTimeMillis() >= expiresAtMs) { stop(); return }
         val cue = score.getOrNull(at) ?: run { stop(); return }
         val old = player
         player = null
@@ -159,10 +168,23 @@ private class WordPlayer(private val app: Context, private val score: List<Sound
             app.assets.openFd("soundword_" + cue.clip + ".wav").use {
                 next.setDataSource(it.fileDescriptor, it.startOffset, it.length)
             }
+            fun startPrepared(source: MediaPlayer) {
+                if (player !== source || active !== this) return
+                if (expiresAtMs != null && System.currentTimeMillis() >= expiresAtMs) { stop(); return }
+                try {
+                    source.setOnSeekCompleteListener(null)
+                    source.start(); index = at; preparing = false
+                } catch (_: IllegalStateException) { stop(); failure = "Sound unavailable" }
+            }
             next.setOnPreparedListener {
                 if (player === it && active === this) {
-                    try { it.start(); index = at; preparing = false }
-                    catch (_: IllegalStateException) { stop(); failure = "Sound unavailable" }
+                    try {
+                        val position = (it.duration * startAt.coerceIn(0f, .95f)).toInt()
+                        if (position > 0) {
+                            it.setOnSeekCompleteListener { current -> startPrepared(current) }
+                            it.seekTo(position)
+                        } else startPrepared(it)
+                    } catch (_: IllegalStateException) { stop(); failure = "Sound unavailable" }
                 }
             }
             next.setOnCompletionListener {
@@ -215,9 +237,10 @@ fun SoundWordMessage(body: String, color: Color, expiresAtMs: Long?) {
     val focused = window.isWindowFocused
     val meterMoving = !LocalPulseReducedMotion.current && !PulseMotionGate.quiet
     val score = remember(body) { SoundWord.score(body) }
-    val player = remember(app, body, expiresAtMs) { WordPlayer(app, score) }
+    val player = remember(app, body, expiresAtMs) { WordPlayer(app, score, expiresAtMs) }
     var expired by remember(expiresAtMs) { mutableStateOf(expiresAtMs != null && expiresAtMs <= System.currentTimeMillis()) }
     var chosen by remember(player) { mutableIntStateOf(0) }
+    var seek by remember(player) { mutableFloatStateOf(0f) }
     var playhead by remember(player) { mutableStateOf<Float?>(null) }
     DisposableEffect(player, lifecycle) {
         val observer = LifecycleEventObserver { _, _ ->
@@ -247,11 +270,14 @@ fun SoundWordMessage(body: String, color: Color, expiresAtMs: Long?) {
     if (expired || score.isEmpty()) { Text("SoundWord unavailable", color = color); return }
     fun canPlay() = window.isWindowFocused && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
         (expiresAtMs == null || expiresAtMs > System.currentTimeMillis())
-    fun playWord(i: Int) {
-        if (i in score.indices && canPlay()) { chosen = i; player.play(i, false) }
+    fun playWord(i: Int, from: Float = 0f) {
+        if (i in score.indices && canPlay()) {
+            chosen = i; seek = from
+            player.play(i, false, from)
+        }
     }
     fun browse(i: Int) {
-        if (i in score.indices && canPlay()) { player.stop(); chosen = i }
+        if (i in score.indices && canPlay()) { player.stop(); chosen = i; seek = 0f }
     }
     var layout by remember(body) { mutableStateOf<TextLayoutResult?>(null) }
     val playing = index >= 0
@@ -280,7 +306,18 @@ fun SoundWordMessage(body: String, color: Color, expiresAtMs: Long?) {
             .border(1.dp, color.copy(alpha = .22f), border).padding(horizontal = 9.dp, vertical = 4.dp)) {
             Text("SOUNDWORD · " + soundWordCueTitle(cue.clip).uppercase(), color = color,
                 fontSize = 10.sp, letterSpacing = 1.2.sp, fontWeight = FontWeight.SemiBold)
-            SoundWordInk(cue.clip, if (playing) playhead else null, color, Modifier.fillMaxWidth().height(31.dp))
+            SoundWordInk(cue.clip, if (playing) playhead else null, seek, color, Modifier.fillMaxWidth().height(46.dp)) { target ->
+                if (!canPlay()) false else {
+                    if (player.index >= 0 || player.preparing) player.stop()
+                    chosen = selected
+                    seek = target.coerceIn(0f, .95f)
+                    true
+                }
+            }
+            Text(if (seek > .01f && !playing) "Start at ${(seek * 100).toInt()}% · silent until Play"
+                else "Slide the sound strip to choose where this word starts",
+                color = color, fontSize = 11.sp)
+
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = { browse(selected - 1) }, enabled = selected > 0) {
                     Icon(Icons.Filled.KeyboardArrowLeft, "Select previous word", tint = color.copy(alpha = if (selected > 0) 1f else .36f))
@@ -294,13 +331,13 @@ fun SoundWordMessage(body: String, color: Color, expiresAtMs: Long?) {
                     Icon(Icons.Filled.KeyboardArrowRight, "Select next word", tint = color.copy(alpha = if (selected < score.lastIndex) 1f else .36f))
                 }
             }
-            TextButton(onClick = { playWord(selected) }, modifier = Modifier.fillMaxWidth()) {
-                Text(if (playing) "Replay this word" else "Play selected word", color = color)
+            TextButton(onClick = { playWord(selected, if (playing) 0f else seek) }, modifier = Modifier.fillMaxWidth()) {
+                Text(if (playing) "Replay this word" else if (seek > .01f) "Play from this point" else "Play selected word", color = color)
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier
             .clickable(role = Role.Button, onClickLabel = if (engaged) "Stop SoundWord" else "Play every word") {
-                if (engaged) player.stop() else if (canPlay()) player.play(0, true)
+                if (engaged) player.stop() else if (canPlay()) { seek = 0f; player.play(0, true) }
             }.heightIn(min = 48.dp).padding(end = 6.dp)) {
             Icon(if (engaged) Icons.Filled.Stop else Icons.Filled.PlayArrow,
                 contentDescription = null, tint = color, modifier = Modifier.size(18.dp))
@@ -330,10 +367,39 @@ private fun soundWordCueTitle(clip: String) = when (clip) {
 }
 
 @Composable
-private fun SoundWordInk(clip: String, progress: Float?, ink: Color, modifier: Modifier) {
+private fun SoundWordInk(clip: String, progress: Float?, seek: Float, ink: Color, modifier: Modifier, choose: (Float) -> Boolean) {
     val envelope = SoundWordEnvelopes.byClip[clip] ?: return
     val brightness = SoundWordEnvelopes.brightness[clip]
-    Canvas(modifier) {
+    val setPoint by rememberUpdatedState(choose)
+    val track = Modifier
+        .semantics {
+            contentDescription = "Choose start position for this word"
+            progressBarRangeInfo = ProgressBarRangeInfo(seek, 0f..1f)
+            stateDescription = if (seek > .01f) "${(seek * 100).toInt()} percent. Silent until play." else "Start of word."
+            setProgress { position -> setPoint(position) }
+        }
+        .pointerInput(clip) {
+            awaitEachGesture {
+                val down = awaitFirstDown(requireUnconsumed = false)
+                val padding = 4.dp.toPx()
+                val span = (size.width - 2 * padding).coerceAtLeast(1f)
+                var tracking = false
+                while (true) {
+                    val change = awaitPointerEvent().changes.singleOrNull()?.takeIf { it.id == down.id } ?: break
+                    if (change.isConsumed) break
+                    val delta = change.position - down.position
+                    val x = kotlin.math.abs(delta.x)
+                    val y = kotlin.math.abs(delta.y)
+                    if (!tracking && y >= viewConfiguration.touchSlop && x <= 1.2f * y) break
+                    if (!tracking && x >= viewConfiguration.touchSlop && x > 1.2f * y) tracking = true
+                    if (tracking || (!change.pressed && x < viewConfiguration.touchSlop && y < viewConfiguration.touchSlop)) {
+                        if (setPoint(((change.position.x - padding) / span).coerceIn(0f, 1f))) change.consume()
+                    }
+                    if (!change.pressed) break
+                }
+            }
+        }
+    Canvas(modifier.then(track)) {
         val pad = 4.dp.toPx()
         if (size.width <= 2 * pad || size.height <= 0f) return@Canvas
         val baseline = size.height * .56f
@@ -353,6 +419,10 @@ private fun SoundWordInk(clip: String, progress: Float?, ink: Color, modifier: M
         if (progress != null) {
             val x = pad + (size.width - 2 * pad) * progress
             drawCircle(Color(0xFFFFD2A1), 2.35.dp.toPx(), Offset(x, baseline))
+        } else if (seek > .01f) {
+            val x = pad + (size.width - 2 * pad) * seek
+            drawLine(ink.copy(alpha = .84f), Offset(x, size.height * .12f), Offset(x, size.height * .87f),
+                strokeWidth = 1.4.dp.toPx(), cap = StrokeCap.Round)
         }
     }
 }

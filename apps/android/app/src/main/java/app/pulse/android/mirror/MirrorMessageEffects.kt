@@ -52,6 +52,14 @@ enum class MirrorMessageEffect(val wire: String) {
     EMOJI_BURST(EmojiBurstStyle.Wire),
     WHISPERLINE("whisperline");
 
+    val interactiveTitle: String? get() = when (this) {
+        WHISPERLINE -> "Whisperline"
+        MAGIC -> "Magic message"
+        SOUNDWORD -> "SoundWord"
+        EXPLOSIVE -> "Explosive letters"
+        else -> null
+    }
+
     companion object {
         /** Web isMessageEffect - never throws, null on unknown names. */
         fun parse(value: String?): MirrorMessageEffect? =

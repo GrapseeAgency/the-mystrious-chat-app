@@ -24,6 +24,7 @@ struct AnuxeveExplosiveReveal: View {
     private var active: Bool { phase == .active && inTime }
     private var flightDuration: Double { ExplosiveFlight.duration * (intensity == .gentle ? 0.64 : 0.78) }
     @State private var opened = false
+    @State private var paused = false
     @State private var reading: Bool
     @State private var pageIndex = 0
     @State private var pass = 0
@@ -34,9 +35,6 @@ struct AnuxeveExplosiveReveal: View {
     @State private var glyphPage: [Character] = []
     @State private var orders: [Int: [Int]] = [:]
     @State private var flightStart: TimeInterval?
-    @State private var strokeAt: TimeInterval?
-    @Environment(\.pulseRaisedContrast) private var raised
-    private var mayStamp: Bool { active && !reduced && intensity == .standard && !raised }
 
     init(content: String, mine: Bool, expiresAt: String? = nil) {
         self.content = content
@@ -52,6 +50,11 @@ struct AnuxeveExplosiveReveal: View {
             } else if reading {
                 Text(content).font(.body).lineSpacing(3).textSelection(.enabled)
                 action("Scatter letters") { open() }
+                if !mine { action("Cover note") { closeInteraction() } }
+            } else if paused {
+                Text("Letter field covered").font(.caption)
+                action("Resume gathering") { resumeGathering() }
+                action("Read full message") { closeInteraction(); reading = true }
             } else if !opened {
                 if reduced {
                     action("Read message") { flightStart = nil; reading = true }
@@ -84,11 +87,10 @@ struct AnuxeveExplosiveReveal: View {
                             min(1, max(0, (ProcessInfo.processInfo.systemUptime - $0) / flightDuration))
                         } ?? 1
                         ExplosiveLetterField(page: page, order: order, gathered: gathered, fraction: fraction,
-                                             active: active, gentle: intensity == .gentle, strokeAt:strokeAt, mayStamp:mayStamp) { index in
+                                             active: active, motion: !reduced, gentle: intensity == .gentle) { index in
                             guard active, opened, indexedText == content, pageIndex == renderedPage, pass == renderedPass, !reading,
                                   order.contains(index) else { return }
                             if gatheredByPage[renderedPage, default: []].insert(index).inserted {
-                                strokeAt = mayStamp ? ProcessInfo.processInfo.systemUptime : nil
                                 if (gatheredByPage[renderedPage]?.count ?? 0) == order.count { completedPages.insert(renderedPage) }
                             }
                         }
@@ -112,13 +114,20 @@ struct AnuxeveExplosiveReveal: View {
                         VStack(alignment: .leading, spacing: 3) { pager(pageCount) }
                     }
                 }
+                if pageCount > 1, flightStart == nil || reduced,
+                   let next = (1..<pageCount).lazy.map({ (renderedPage + $0) % pageCount })
+                    .first(where: { !self.completedPages.contains($0) }) {
+                    action("Next unfinished page") { changePage(by: next - pageIndex) }
+                }
                 action("Read full message") { closeInteraction(); reading = true }
-                action("Close letter field") { closeInteraction() }
+                if !mine { action("Cover and pause gathering") { pauseGathering() } }
+                else { action("Close letter field") { closeInteraction() } }
             }
         }
         .preference(key: ExplosiveStageWidthKey.self, value: active && opened && !reading && indexedText == content)
-        .task(id: "\(expiresAt ?? ""):\(phase == .active):\(opened || reading)") {
-            guard phase == .active, opened || reading, let deadline = PulseRemediationLogic.expiryEpoch(expiresAt) else { return }
+        .task(id: "\(expiresAt ?? ""):\(phase == .active):\(opened || reading || paused)") {
+            guard phase == .active, opened || reading || paused,
+                  let deadline = PulseRemediationLogic.expiryEpoch(expiresAt) else { return }
             // Also withdraw on a quiet connection with no page refresh. Privacy doesn't wait for art or incoming messages.
             while !Task.isCancelled {
                 let left = deadline - Date().timeIntervalSince1970
@@ -136,18 +145,33 @@ struct AnuxeveExplosiveReveal: View {
         .onChange(of: intensity) { _, _ in flightStart = nil }
         .onChange(of: phase) { _, phase in if phase != .active { closeInteraction() } }
         .onChange(of: content) { _, _ in closeInteraction() }
+        .onChange(of: expiresAt) { _, _ in closeInteraction() }
         .onDisappear { closeInteraction() }
     }
 
     private func closeInteraction() {
-        pass &+= 1; flightStart = nil; strokeAt = nil; opened = false; reading = mine; pageIndex = 0
+        pass &+= 1; flightStart = nil; opened = false; paused = false; reading = mine; pageIndex = 0
         indexedText = nil; gatheredByPage.removeAll(); completedPages.removeAll(); orders.removeAll(); pageStart.removeAll(); glyphPage.removeAll()
     }
 
-    private func open() {
-        guard active else { return }
-        // Keep boundaries, not copies of every unvisited glyph and permutation. This runs
-        // only for an explicit scattering gesture; reading the plain text never starts it.
+    private func pauseGathering() {
+        guard active, opened, !reading, indexedText == content else { return }
+        // No visible text, glyph array, caret, or animation survives while covered.
+        // Only the mounted row's page index and gathered slot numbers are retained.
+        pass &+= 1; paused = true; opened = false; flightStart = nil
+        indexedText = nil; pageStart.removeAll(); glyphPage.removeAll()
+    }
+
+    private func resumeGathering() {
+        guard active, paused else { return }
+        indexPages()
+        pass &+= 1; paused = false; opened = true; reading = false
+        showPage(pageIndex)
+    }
+
+    private func indexPages() {
+        // Keep boundaries, not copies of every unvisited glyph and permutation.
+        // Index only for an explicit open or resume; never while covered.
         var start = content.startIndex
         var boundaries = [start]
         while start != content.endIndex {
@@ -156,8 +180,15 @@ struct AnuxeveExplosiveReveal: View {
         }
         indexedText = content
         pageStart = boundaries
+    }
+
+    private func open() {
+        guard active else { return }
+        indexPages()
         pass &+= 1
+        paused = false
         gatheredByPage.removeAll()
+        completedPages.removeAll()
         orders.removeAll()
         showPage(0)
         reading = false
@@ -177,7 +208,6 @@ struct AnuxeveExplosiveReveal: View {
             pageIndex = 0; glyphPage.removeAll(); return
         }
         pageIndex = index
-        strokeAt = nil
         let page = Array(indexedText[pageStart[index]..<pageStart[index + 1]])
         glyphPage = page
         if page.allSatisfy(\.isWhitespace) { completedPages.insert(index) }
@@ -225,9 +255,8 @@ private struct ExplosiveLetterField: View {
     let gathered: Set<Int>
     let fraction: Double
     let active: Bool
+    let motion: Bool
     let gentle: Bool
-    let strokeAt: TimeInterval?
-    let mayStamp: Bool
     let gather: (Int) -> Void
     @Environment(\.pulseRaisedContrast) private var raised
     @Environment(\.dynamicTypeSize) private var textSize
@@ -235,6 +264,7 @@ private struct ExplosiveLetterField: View {
     @ScaledMetric(relativeTo: .caption2) private var trayHeight: CGFloat = 48
     @State private var pointerOwner: Int?
     @State private var dropX: CGFloat?
+    @State private var impression: LetterImpression?
     private var overTray: Bool { dropX != nil }
     private var columns: Int { textSize.isAccessibilitySize ? 2 : 3 }
 
@@ -246,50 +276,11 @@ private struct ExplosiveLetterField: View {
             let tileWidth = space.size.width / CGFloat(columns)
             let tray = CGRect(x: 0, y: trayTop, width: space.size.width, height: trayHeight)
             ZStack(alignment: .topLeading) {
-                ExplosiveLetterStage(fraction: fraction, gentle: gentle)
-                    .allowsHitTesting(false)
-                    .accessibilityHidden(true)
-                if fraction < 1 && !gentle && !raised && !textSize.isAccessibilitySize {
-                    CinderFilm(cue: .impact)
-                        .frame(width: min(space.size.width, 180), height: 110)
-                        .position(x: space.size.width / 2, y: 52)
-                }
                 RoundedRectangle(cornerRadius: 10)
                     .fill(.primary.opacity(overTray ? 0.13 : 0.055))
                     .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(.primary.opacity(raised || overTray ? 1 : 0.28), lineWidth: raised || overTray ? 2 : 1))
-                    .overlay {
-                        if overTray || (!raised && !textSize.isAccessibilitySize) {
-                            Canvas { context, size in
-                                let rail = size.height * 0.8
-                                var rule = Path()
-                                rule.move(to: CGPoint(x: 8, y: rail))
-                                rule.addLine(to: CGPoint(x: size.width - 8, y: rail))
-                                for slot in 1...11 {
-                                    let x = size.width * CGFloat(slot) / 12
-                                    rule.move(to: CGPoint(x: x, y: rail))
-                                    rule.addLine(to: CGPoint(x: x, y: rail + 3))
-                                }
-                                context.stroke(rule, with: .color(.primary.opacity(0.34)), lineWidth: 1)
-                                if let dropX {
-                                    var cursor = Path()
-                                    cursor.move(to: CGPoint(x: dropX, y: rail - 5))
-                                    cursor.addLine(to: CGPoint(x: dropX, y: rail + 6))
-                                    context.stroke(cursor, with: .foreground, lineWidth: 2)
-                                }
-                            }.accessibilityHidden(true)
-                        }
-                    }
-                    .overlay {
-                        ViewThatFits(in: .horizontal) {
-                            if !raised && !textSize.isAccessibilitySize {
-                                HStack(spacing:6) {
-                                    ExplosiveTypeLock(strokeAt:strokeAt,mayMove:mayStamp)
-                                    trayLabel
-                                }.fixedSize(horizontal:true,vertical:false)
-                            }
-                            trayLabel
-                        }
-                    }
+                    .overlay { trayInk }
+                    .overlay { trayLabel }
                     .frame(width: tray.width, height: tray.height)
                     .position(x: tray.midX, y: tray.midY)
                     .allowsHitTesting(false)
@@ -306,7 +297,7 @@ private struct ExplosiveLetterField: View {
                         let dy = (firstY - y) * travel + pose.y * min(tileWidth, rowHeight) * (gentle ? 0.4 : 1)
                         let cell = CGRect(x:x,y:y,width:tileWidth,height:rowHeight)
                         ExplosiveLetter(letter: String(page[index]), cell:cell, ready: active && fraction >= 1,
-                            tray:tray, flare:flare, material: mayStamp && !textSize.isAccessibilitySize, claim: {
+                            tray:tray, flare:flare, motion: motion, gentle: gentle, raised: raised, claim: {
                                 guard pointerOwner == nil || pointerOwner == index else { return false }
                                 pointerOwner = index
                                 return true
@@ -314,8 +305,12 @@ private struct ExplosiveLetterField: View {
                                 if pointerOwner == index { dropX = position }
                             }, release: {
                                 if pointerOwner == index { pointerOwner = nil; dropX = nil }
-                            }, gather: {
-                                if pointerOwner == nil || pointerOwner == index { gather(index) }
+                            }, gather: { drop, speed in
+                                guard pointerOwner == nil || pointerOwner == index else { return }
+                                if let drop, motion && !raised {
+                                    impression = LetterImpression(x: drop, energy: speed, time: ProcessInfo.processInfo.systemUptime)
+                                }
+                                gather(index)
                             })
                             .zIndex(pointerOwner == index ? 1 : 0)
                             .scaleEffect(1 + 0.06 * flare)
@@ -333,8 +328,51 @@ private struct ExplosiveLetterField: View {
         .frame(height: trayTop + trayHeight)
     }
 
-    private var trayLabel:some View {
-        Text(overTray ? "RELEASE TO SET TYPE" : "SET TYPE HERE").font(.caption2.weight(.semibold)).tracking(1.3)
+    private var trayInk: some View {
+        TimelineView(.animation(minimumInterval: gentle ? 1.0 / 30 : 1.0 / 60, paused: impression == nil || !motion)) { _ in
+            Canvas { context, size in
+                let rail = size.height * 0.8
+                var rule = Path()
+                rule.move(to: CGPoint(x: 8, y: rail))
+                rule.addLine(to: CGPoint(x: size.width - 8, y: rail))
+                for slot in 1...11 {
+                    let x = size.width * CGFloat(slot) / 12
+                    rule.move(to: CGPoint(x: x, y: rail))
+                    rule.addLine(to: CGPoint(x: x, y: rail + 3))
+                }
+                context.stroke(rule, with: .color(.primary.opacity(0.34)), lineWidth: 1)
+                if !raised, let imprint = impression, motion {
+                    let age = min(1, max(0, (ProcessInfo.processInfo.systemUptime - imprint.time) / (gentle ? 0.17 : 0.30)))
+                    let span = (6 + imprint.energy * 8) * CGFloat(0.55 + 0.45 * age)
+                    let spread = (2 + imprint.energy * 4) * CGFloat(age)
+                    let from = max(0, imprint.x - span)
+                    let to = min(size.width, imprint.x + span)
+                    for (shift, opacity) in [(-spread, 0.73), (spread, 0.18)] {
+                        var ink = Path()
+                        ink.move(to: CGPoint(x:from, y:rail + shift))
+                        ink.addLine(to: CGPoint(x:to, y:rail + shift))
+                        context.stroke(ink, with: .color(.primary.opacity(opacity * (1 - age))),
+                                       style: StrokeStyle(lineWidth: 1.1, lineCap: .round))
+                    }
+                }
+                if let dropX {
+                    var cursor = Path()
+                    cursor.move(to: CGPoint(x: dropX, y: rail - 5))
+                    cursor.addLine(to: CGPoint(x: dropX, y: rail + 6))
+                    context.stroke(cursor, with: .foreground, lineWidth: 2)
+                }
+            }
+        }.accessibilityHidden(true)
+            .task(id: impression?.id) {
+                guard let selected = impression else { return }
+                do { try await Task.sleep(for: .seconds(gentle ? 0.17 : 0.30)) } catch { return }
+                if selected.id == impression?.id { impression = nil }
+            }
+            .onChange(of: motion) { _, enabled in if !enabled { impression = nil } }
+    }
+
+    private var trayLabel: some View {
+        Text(overTray ? "RELEASE TO GATHER" : "LETTER TRAY").font(.caption2.weight(.semibold)).tracking(1.3)
     }
 
     private static func pose(index: Int, fraction: Double) -> (x: CGFloat, y: CGFloat, z: CGFloat) {
@@ -350,59 +388,80 @@ private struct ExplosiveLetterField: View {
     }
 }
 
+private struct LetterImpression {
+    let x: CGFloat
+    let energy: CGFloat
+    let time: TimeInterval
+    let id = UUID()
+}
+
 private struct ExplosiveLetter: View {
     let letter: String
     let cell: CGRect
     let ready: Bool
     let tray: CGRect
     let flare: CGFloat
-    let material: Bool
+    let motion: Bool
+    let gentle: Bool
+    let raised: Bool
     let claim: () -> Bool
     let hover: (CGFloat?) -> Void
     let release: () -> Void
-    let gather: () -> Void
+    let gather: (CGFloat?, CGFloat) -> Void
     @GestureState private var down = false
     @State private var attempted = false
+    @State private var dragVisit: UUID?
     @State private var ownsDrag = false
     @State private var drag: CGSize = .zero
+    @State private var carriedFrom: CGSize = .zero
+    @State private var kinetics: TouchKinetics?
+    @State private var returning: ContactReturn?
     @State private var ignoreTapUntil: TimeInterval = 0
 
     var body: some View {
         Button {
-            if ready && !attempted && ProcessInfo.processInfo.systemUptime >= ignoreTapUntil { gather() }
+            if ready && !attempted && returning == nil && ProcessInfo.processInfo.systemUptime >= ignoreTapUntil {
+                gather(nil, 0)
+            }
         } label: {
-            Text(letter)
-                .font(.system(.subheadline, design: .serif, weight: .medium))
-                .lineLimit(1)
-                .minimumScaleFactor(0.65)
-                .frame(minWidth: min(34, cell.width), minHeight: 32)
-                .background(RoundedRectangle(cornerRadius: 8).fill(
-                    LinearGradient(colors: [.primary.opacity(0.15 + 0.08 * Double(flare)), .primary.opacity(0.05)],
-                                   startPoint: .top, endPoint: .bottom)))
-                .background {
-                    if material {
-                        let tone = !ownsDrag || abs(drag.width) < 2 ? PressroomCells.typeRest :
-                            drag.width < 0 ? PressroomCells.typeLeft : PressroomCells.typeRight
-                        let travel = min(1.0, Double(hypot(drag.width, drag.height) / max(1, cell.height)))
-                        PressroomMaterial(cell: tone, light: ownsDrag ? 0.37 + 0.18 * travel : 0.35) { EmptyView() }
-                            .scaleEffect(1.20)
-                            .clipShape(RoundedRectangle(cornerRadius: 8))
+            TimelineView(.animation(minimumInterval: gentle ? 1.0 / 30 : 1.0 / 60,
+                                    paused: !motion || (!ownsDrag && returning == nil))) { _ in
+                let now = ProcessInfo.processInfo.systemUptime
+                let displayed = displaced(at: now)
+                let velocity = ownsDrag ? kinetics?.released(at: now) ?? .zero : returning.map {
+                    let age = max(0, now - $0.started)
+                    let factor = exp(-$0.rate * CGFloat(age))
+                    return CGSize(width: $0.velocity.width * factor, height: $0.velocity.height * factor)
+                } ?? .zero
+                let tilt = motion ? min(10, max(-10, velocity.width / max(1, cell.height * 1.9))) * (gentle ? 0.42 : 1) : 0
+                Text(letter)
+                    .font(.system(.subheadline, design: .serif, weight: .medium))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.65)
+                    .frame(minWidth: min(34, cell.width), minHeight: 32)
+                    .background(RoundedRectangle(cornerRadius: 8).fill(
+                        LinearGradient(colors: [.primary.opacity(0.15 + 0.08 * Double(flare)), .primary.opacity(0.05)],
+                                       startPoint: .top, endPoint: .bottom)))
+                    .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(.primary.opacity(ownsDrag ? 0.49 : 0.26 + 0.18 * Double(flare))))
+                    .overlay(alignment: .bottom) {
+                        if ownsDrag && !raised {
+                            GeometryReader { grip in
+                                let shift = min(0.37, max(-0.37, velocity.width / max(1, cell.height * 18))) * grip.size.width
+                                Capsule().fill(.primary.opacity(0.48))
+                                    .frame(width: grip.size.width * 0.36, height: 1)
+                                    .position(x: grip.size.width * 0.5 + shift, y: grip.size.height - 3)
+                            }.allowsHitTesting(false).accessibilityHidden(true)
+                        }
                     }
-                }
-                .background {
-                    if ownsDrag {
-                        GeometryReader { grip in
-                            let shift = min(0.4, max(-0.4, drag.width / cell.width)) * grip.size.width
-                            Capsule().fill(.primary.opacity(0.52)).frame(width: grip.size.width * 0.36, height: 1)
-                                .position(x: grip.size.width * 0.5 + shift, y: grip.size.height - 3)
-                        }.allowsHitTesting(false).accessibilityHidden(true)
-                    }
-                }
-                .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(.primary.opacity(0.26 + 0.18 * Double(flare))))
-                .frame(width: cell.width, height: cell.height)
-                .offset(drag)
-                .frame(width: cell.width, height: cell.height)
-                .contentShape(Rectangle())
+                    .scaleEffect(ownsDrag && motion ? (gentle ? 1.035 : 1.075) : 1)
+                    .rotationEffect(.degrees(Double(tilt)))
+                    .shadow(color: .black.opacity(ownsDrag && motion && !raised ? 0.19 : 0),
+                            radius: 3, x: -tilt * 0.14, y: 2 + abs(tilt) * 0.12)
+                    .frame(width: cell.width, height: cell.height)
+                    .offset(displayed)
+                    .frame(width: cell.width, height: cell.height)
+                    .contentShape(Rectangle())
+            }
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text("Gather " + letter))
@@ -410,66 +469,75 @@ private struct ExplosiveLetter: View {
         .simultaneousGesture(DragGesture(minimumDistance: 8, coordinateSpace: .named("anuxeve-letter-tray"))
             .updating($down) { _, held, _ in held = true }
             .onChanged { value in
-                guard ready else {return}
-                if !attempted { attempted = true; ownsDrag = claim() }
-                guard ownsDrag else {return}
-                drag = CGSize(width:min(max(value.translation.width, -cell.minX), tray.maxX-cell.maxX),
-                              height:min(max(value.translation.height, -cell.minY), tray.maxY-cell.maxY))
+                guard ready else { return }
+                let now = ProcessInfo.processInfo.systemUptime
+                if !attempted {
+                    let rest = displaced(at: now)
+                    attempted = true; dragVisit = UUID(); ownsDrag = claim()
+                    if ownsDrag {
+                        carriedFrom = rest; returning = nil
+                        kinetics = TouchKinetics(point: value.startLocation, at: now - 0.016)
+                    }
+                }
+                guard ownsDrag else { return }
+                drag = clipped(CGSize(width: carriedFrom.width + value.translation.width,
+                                      height: carriedFrom.height + value.translation.height))
+                _ = kinetics?.move(value.location, at: now, limit: cell.height * 22)
                 hover(tray.contains(value.location) ? value.location.x : nil)
             }
             .onEnded { value in
-                if ready && ownsDrag && tray.contains(value.location) { gather() }
-                finishTouch()
+                let now = ProcessInfo.processInfo.systemUptime
+                let speed = kinetics?.released(at: now) ?? .zero
+                if ready && ownsDrag && tray.contains(value.location) {
+                    let strength = min(1, hypot(speed.width, speed.height) / max(1, cell.height * 13))
+                    gather(value.location.x, strength)
+                    finishTouch(settle: false)
+                } else { finishTouch(settle: true, velocity: speed) }
             })
-        .onChange(of: down) { _, pressed in if !pressed { finishTouch() } }
+        .task(id: returning?.id) {
+            guard let selected = returning else { return }
+            do { try await Task.sleep(for: .seconds(0.43)) } catch { return }
+            if returning?.id == selected.id { returning = nil }
+        }
+        .onChange(of: down) { _, pressed in
+            if !pressed, let visit = dragVisit {
+                // SwiftUI can reset GestureState in the same transaction as onEnded.
+                // Give the exact release handler first claim; canceled gestures fall back here.
+                Task { @MainActor in
+                    await Task.yield()
+                    if dragVisit == visit && attempted && !down { finishTouch(settle: true) }
+                }
+            }
+        }
         .onChange(of: cell) { _, _ in cancelUntilLift() }
         .onChange(of: tray) { _, _ in cancelUntilLift() }
-        .onDisappear { finishTouch() }
+        .onChange(of: motion) { _, on in if !on { returning = nil } }
+        .onDisappear { finishTouch(settle: false) }
+    }
+
+    private func clipped(_ offset: CGSize) -> CGSize {
+        CGSize(width: min(max(offset.width, -cell.minX), tray.maxX - cell.maxX),
+               height: min(max(offset.height, -cell.minY), tray.maxY - cell.maxY))
+    }
+
+    private func displaced(at now: TimeInterval) -> CGSize {
+        if ownsDrag { return drag }
+        if motion, let returning { return clipped(returning.displacement(at: now)) }
+        return .zero
     }
 
     private func cancelUntilLift() {
         if ownsDrag { release() }
-        ownsDrag = false; drag = .zero
+        ownsDrag = false; drag = .zero; returning = nil; kinetics = nil
     }
 
-    private func finishTouch() {
-        if attempted { ignoreTapUntil = ProcessInfo.processInfo.systemUptime + 0.2 }
+    private func finishTouch(settle: Bool, velocity: CGSize = .zero) {
+        let now = ProcessInfo.processInfo.systemUptime
+        if attempted { ignoreTapUntil = now + 0.2 }
+        let back = settle && motion && ownsDrag && hypot(drag.width, drag.height) > 1 ?
+            ContactReturn(from: drag, velocity: velocity, started: now, rate: gentle ? 24 : 18) : nil
         cancelUntilLift()
-        attempted = false
-    }
-
-}
-
-/// Editable, local vector artwork. The curves are engraved guides, not particles or emoji.
-private struct ExplosiveLetterStage: View {
-    let fraction: Double
-    let gentle: Bool
-
-    var body: some View {
-        Canvas { context, size in
-            let w = size.width, h = size.height
-            guard w > 0, h > 0 else { return }
-            let phase = min(1, max(0, fraction))
-            let flare = sin(.pi * phase) * (gentle ? 0.3 : 1)
-            let x = w * CGFloat(0.22 + 0.56 * phase)
-            let gold = Color(red: 0.867, green: 0.690, blue: 0.443)
-            let panel = Path(roundedRect: CGRect(origin: .zero, size: size), cornerRadius: 12)
-            context.fill(panel, with: .radialGradient(
-                Gradient(colors: [gold.opacity(0.1 + 0.1 * flare), .primary.opacity(0.055), .clear]),
-                center: CGPoint(x: x, y: h * 0.35), startRadius: 0, endRadius: max(w, h) * 0.83))
-            for i in 0..<3 {
-                let y = h * (0.24 + CGFloat(i) * 0.16)
-                var arc = Path()
-                arc.move(to: CGPoint(x: w * 0.07, y: y + h * 0.12))
-                arc.addCurve(to: CGPoint(x: w * 0.93, y: y - h * 0.08),
-                             control1: CGPoint(x: w * 0.29, y: y - h * 0.19),
-                             control2: CGPoint(x: w * 0.71, y: y + h * 0.17))
-                context.stroke(arc, with: .color(.primary.opacity(0.075 + 0.055 * flare)), lineWidth: 0.7)
-            }
-            if flare > 0.001 {
-                context.fill(Path(ellipseIn: CGRect(x: x - 1.65, y: h * 0.32 - 1.65, width: 3.3, height: 3.3)),
-                             with: .color(gold.opacity(0.55 * flare)))
-            }
-        }
+        returning = back
+        attempted = false; dragVisit = nil
     }
 }

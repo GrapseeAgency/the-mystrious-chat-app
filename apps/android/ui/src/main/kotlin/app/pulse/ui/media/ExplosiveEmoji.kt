@@ -6,6 +6,8 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.horizontalScroll
@@ -23,6 +25,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.IntSize
@@ -35,7 +38,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.pulse.ui.LocalPulseGentleMotion
-import app.pulse.ui.LocalPulseHighContrast
 import app.pulse.ui.LocalPulseReducedMotion
 import app.pulse.ui.PulseMotionGate
 import kotlin.math.*
@@ -79,17 +81,21 @@ fun ExplosiveEmoji(emoji: String, color: Color, expiresAtMs: Long? = null) {
     val motion = lifecycle == Lifecycle.State.RESUMED && focused &&
         !LocalPulseReducedMotion.current && !PulseMotionGate.quiet
     val gentle = LocalPulseGentleMotion.current
-    val contrast = LocalPulseHighContrast.current
     val ink = remember(emoji) { emojiInk(emoji) }
     val interactions = remember(emoji) { MutableInteractionSource() }
     var pressed by remember(emoji) { mutableStateOf<BurstPress?>(null) }
     var bounds by remember { mutableStateOf(IntSize.Zero) }
     var pivot by remember(emoji) { mutableStateOf(Offset(.50f, .46f)) }
     var strength by remember(emoji) { mutableFloatStateOf(0f) }
+    var direction by remember(emoji) { mutableStateOf(Offset.Zero) }
+    var pulled by remember(emoji) { mutableStateOf(false) }
+    var drift by remember(emoji) { mutableStateOf(Offset.Zero) }
+    var settle by remember(emoji) { mutableStateOf<ContactReturn?>(null) }
+    var ignoreTapBefore by remember(emoji) { mutableLongStateOf(0L) }
     val charge = remember(emoji) { Animatable(0f) }
     val phase = remember(emoji) { Animatable(1f) }
     LaunchedEffect(interactions, motion) {
-        if (!motion) { pressed = null; replay = 0 }
+        if (!motion) { pressed = null; replay = 0; pulled = false; drift = Offset.Zero; settle = null }
         interactions.interactions.collect { event ->
             when (event) {
                 is PressInteraction.Press -> if (motion) {
@@ -103,7 +109,7 @@ fun ExplosiveEmoji(emoji: String, color: Color, expiresAtMs: Long? = null) {
             }
         }
     }
-    val held = motion && pressed?.let { it.lifted == null } == true
+    val held = motion && (pulled || pressed?.let { it.lifted == null } == true)
     LaunchedEffect(held) {
         charge.snapTo(0f)
         if (held) charge.animateTo(1f, tween(520, easing = LinearEasing))
@@ -113,49 +119,98 @@ fun ExplosiveEmoji(emoji: String, color: Color, expiresAtMs: Long? = null) {
         phase.snapTo(0f)
         phase.animateTo(1f, tween(if (gentle) 560 else (830 + 170 * strength).toInt(), easing = LinearEasing))
     }
+    LaunchedEffect(settle, motion, gentle) {
+        val back = settle ?: return@LaunchedEffect
+        if (!motion) return@LaunchedEffect
+        val start = withFrameNanos { it }
+        var elapsed = 0f
+        while (elapsed < .4f && settle === back) {
+            withFrameNanos { now ->
+                elapsed = (now - start) / 1_000_000_000f
+                drift = back.displacement(elapsed)
+            }
+        }
+        if (settle === back) { drift = Offset.Zero; settle = null }
+    }
+
+    fun launch(contact: Offset?, impulse: Offset, hold: Long) {
+        if (!inTime() || !window.isWindowFocused || lifecycle != Lifecycle.State.RESUMED) return
+        pivot = contact?.takeIf { it.x.isFinite() && it.y.isFinite() && bounds.width > 0 && bounds.height > 0 }
+            ?.let { Offset((it.x / bounds.width).coerceIn(.22f, .78f), (it.y / bounds.height).coerceIn(.24f, .70f)) }
+            ?: Offset(.50f, .46f)
+        val unit = bounds.width.coerceAtLeast(1) * 3.2f
+        direction = if (motion) Offset((impulse.x / unit).coerceIn(-1f, 1f), (impulse.y / unit).coerceIn(-1f, 1f)) else Offset.Zero
+        strength = (hold / 520f + direction.getDistance() * .18f).coerceIn(0f, 1f)
+        pressed = null
+        replay++
+    }
+
+    val currentLaunch by rememberUpdatedState<(Offset?, Offset, Long) -> Unit>(::launch)
+    val pull = if (!motion) Modifier else Modifier.pointerInput(emoji, expiresAtMs, gentle) {
+        awaitEachGesture {
+            val down = awaitFirstDown(requireUnconsumed = false)
+            val hand = TouchKinetics(down.position, down.uptimeMillis)
+            var claimed = false
+            var releaseSpeed = Offset.Zero
+            try {
+                while (true) {
+                    val change = awaitPointerEvent().changes.singleOrNull()?.takeIf { it.id == down.id } ?: break
+                    if (change.isConsumed) break
+                    val displacement = change.position - down.position
+                    val across = abs(displacement.x)
+                    val downwards = abs(displacement.y)
+                    if (!claimed) {
+                        if (!change.pressed || (downwards >= viewConfiguration.touchSlop && across <= 1.2f * downwards)) break
+                        if (across < viewConfiguration.touchSlop || across <= 1.2f * downwards) continue
+                        claimed = true; pulled = true; settle = null
+                    }
+                    change.consume()
+                    drift = Offset((displacement.x * .30f).coerceIn(-.22f * size.width, .22f * size.width),
+                        (displacement.y * .24f).coerceIn(-.16f * size.height, .16f * size.height))
+                    if (change.pressed) hand.move(change.position, change.uptimeMillis, size.width * 14f)
+                    else {
+                        releaseSpeed = hand.release(change.uptimeMillis)
+                        val local = change.position
+                        if (local.x in 0f..size.width.toFloat() && local.y in 0f..size.height.toFloat()) {
+                            currentLaunch(local, releaseSpeed, change.uptimeMillis - down.uptimeMillis)
+                        }
+                        break
+                    }
+                }
+            } finally {
+                if (claimed) {
+                    pulled = false
+                    ignoreTapBefore = android.os.SystemClock.elapsedRealtime() + 175
+                    settle = ContactReturn(drift, releaseSpeed * .23f, if (gentle) 24f else 17f)
+                }
+            }
+        }
+    }
     Box(
         Modifier.size(148.dp, 122.dp).onSizeChanged { bounds = it }
             .clickable(interactionSource = interactions, indication = LocalIndication.current,
                 role = Role.Button, onClickLabel = "Burst emoji") {
-                if (!inTime() || !window.isWindowFocused || lifecycle != Lifecycle.State.RESUMED) return@clickable
                 val now = android.os.SystemClock.elapsedRealtime()
+                if (now < ignoreTapBefore || pulled) return@clickable
                 val sample = pressed?.takeIf { motion && (it.lifted == null || now - it.lifted <= 180L) }
-                val location = sample?.contact?.pressPosition
-                pivot = location?.takeIf { it.x.isFinite() && it.y.isFinite() && bounds.width > 0 && bounds.height > 0 }
-                    ?.let { Offset((it.x / bounds.width).coerceIn(.29f, .71f), (it.y / bounds.height).coerceIn(.29f, .60f)) }
-                    ?: Offset(.50f, .46f)
-                strength = sample?.let { (((it.lifted ?: now) - it.at) / 520f).coerceIn(0f, 1f) } ?: 0f
-                pressed = null
-                replay++
-            }, contentAlignment = Alignment.Center,
+                launch(sample?.contact?.pressPosition, Offset.Zero, sample?.let { (it.lifted ?: now) - it.at } ?: 0)
+            }.then(pull), contentAlignment = Alignment.Center,
     ) {
         val inFlight = motion && phase.value < 1f
-        if (inFlight && !gentle && ink == BurstInk.Facet) {
-            key(replay) {
-                CinderFilm(CinderCue.Impact, Modifier.matchParentSize().graphicsLayer {
-                    translationX = (pivot.x - .50f) * size.width * .67f
-                    translationY = (pivot.y - .46f) * size.height
-                    rotationZ = (replay % 5 - 2) * 8f
-                    alpha = .55f + strength * .36f
-                })
-            }
-        }
-        if (motion && !gentle && !contrast && (held || (inFlight && strength > .17f))) {
-            val cell = when (ink) {
-                BurstInk.Petal -> PressroomCells.Petal
-                BurstInk.Current -> PressroomCells.Current
-                BurstInk.Facet -> PressroomCells.Facet
-            }
-            val chargeLight = if (held) charge.value else strength * (1f - phase.value)
-            PressroomMaterial(cell.toFloat(), Modifier.size((57f + chargeLight * 24f).dp),
-                light = (.84f * chargeLight).coerceIn(0f, 1f))
-        }
         if (held || inFlight || (!motion && replay % 2 == 1)) Canvas(Modifier.matchParentSize()) {
             val t = if (motion) phase.value else .65f
             val origin = Offset(size.width * pivot.x, size.height * pivot.y)
             if (held && charge.value > 0) {
                 val iris = 22.dp.toPx() + charge.value * 10.dp.toPx()
-                val core = Offset(size.width * .5f, size.height * .46f)
+                val rest = Offset(size.width * .5f, size.height * .46f)
+                val core = rest + drift
+                if (pulled && drift.getDistance() > 1.dp.toPx()) {
+                    val tether = Path().apply {
+                        moveTo(rest.x, rest.y)
+                        quadraticBezierTo(rest.x + drift.x * .44f, rest.y + drift.y * .4f + 5.dp.toPx(), core.x, core.y)
+                    }
+                    drawPath(tether, ink.light.copy(alpha = .38f + .36f * charge.value), style = Stroke(1.2.dp.toPx(), cap = StrokeCap.Round))
+                }
                 drawCircle(ink.depth.copy(alpha = .16f), radius = iris, center = core, style = Stroke(1.dp.toPx()))
                 drawArc(ink.light.copy(alpha = .85f), startAngle = -90f, sweepAngle = charge.value * 360f,
                     useCenter = false, topLeft = core - Offset(iris, iris),
@@ -175,7 +230,8 @@ fun ExplosiveEmoji(emoji: String, color: Color, expiresAtMs: Long? = null) {
                     val unit = Offset(cos(angle).toFloat(), sin(angle).toFloat())
                     val tangent = Offset(-unit.y, unit.x)
                     val span = distance * (if (gentle || !motion) .27f else .37f + .035f * (i % 4) + strength * .075f)
-                    val tip = origin + Offset(unit.x * span, unit.y * span * .72f) + Offset(0f, size.height * .035f * t * t)
+                    val carried = if (motion) direction * (distance * (.29f + .09f * strength)) else Offset.Zero
+                    val tip = origin + Offset(unit.x * span, unit.y * span * .72f) + carried + Offset(0f, size.height * .05f * t * t)
                     val length = (4.dp.toPx() + 5.dp.toPx() * glow) * (1f + strength * .18f)
                     val width = length * (if (i % 2 == 0) .32f else .21f)
                     val base = tip - unit * length
@@ -214,10 +270,13 @@ fun ExplosiveEmoji(emoji: String, color: Color, expiresAtMs: Long? = null) {
         Text(emoji, fontSize = 40.sp, modifier = Modifier.graphicsLayer {
             val p = if (motion) phase.value else 1f
             val bump = 1f + .15f * sin(3f * PI.toFloat() * p) * (1 - p) + .12f * charge.value
+            translationX = drift.x
+            translationY = drift.y
+            rotationZ = (drift.x / 3.6f).coerceIn(-9f, 9f)
             scaleX = bump
             scaleY = bump
         })
-        Text(if (motion) "Tap or hold, then release" else if (replay % 2 == 0) "Show burst" else "Burst shown",
+        Text(if (motion) "Pull sideways or tap" else if (replay % 2 == 0) "Show burst" else "Burst shown",
             color = color, fontSize = 11.sp, modifier = Modifier.align(Alignment.BottomCenter))
     }
 }

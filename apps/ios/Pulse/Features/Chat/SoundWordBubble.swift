@@ -33,7 +33,7 @@ private final class SoundWordPlayer: NSObject, ObservableObject, AVAudioPlayerDe
         return min(1, max(0, audio.currentTime / audio.duration))
     }
 
-    func play(_ score: [SoundWordScore.Cue], at i: Int, sequence: Bool, expiry: Date?) {
+    func play(_ score: [SoundWordScore.Cue], at i: Int, sequence: Bool, expiry: Date?, from: Double = 0) {
         Self.active?.stop()
         guard score.indices.contains(i), (expiry ?? .distantFuture) > Date() else { return }
         failure = nil
@@ -41,10 +41,10 @@ private final class SoundWordPlayer: NSObject, ObservableObject, AVAudioPlayerDe
         else { failure = "Audio is in use"; return }
         output = lease
         Self.active = self
-        playCue(score, at: i, sequence: sequence, expiry: expiry)
+        playCue(score, at: i, sequence: sequence, expiry: expiry, from: from)
     }
 
-    private func playCue(_ score: [SoundWordScore.Cue], at i: Int, sequence: Bool, expiry: Date?) {
+    private func playCue(_ score: [SoundWordScore.Cue], at i: Int, sequence: Bool, expiry: Date?, from: Double = 0) {
         guard Self.active === self, output?.active == true, score.indices.contains(i), (expiry ?? .distantFuture) > Date() else {
             stop()
             return
@@ -57,6 +57,7 @@ private final class SoundWordPlayer: NSObject, ObservableObject, AVAudioPlayerDe
               let player = try? AVAudioPlayer(contentsOf: url) else { stop(); failure = "Sound unavailable"; return }
         audio = player
         player.delegate = self
+        player.currentTime = min(0.95, max(0, from)) * player.duration
         guard player.play() else { stop(); failure = "Sound unavailable"; return }
         index = i
         if sequence && i + 1 < score.count {
@@ -94,6 +95,7 @@ struct SoundWordBubble: View {
     @StateObject private var player = SoundWordPlayer()
     @State private var expired = false
     @State private var chosen = 0
+    @State private var seek = 0.0
     private let score: [SoundWordScore.Cue]
     private let expiry: Date?
     private let script: AttributedString
@@ -145,7 +147,7 @@ struct SoundWordBubble: View {
                 inkPanel
                 Button {
                     if player.index != nil { player.stop() }
-                    else if canPlay { player.play(score, at: 0, sequence: true, expiry: expiry) }
+                    else if canPlay { seek = 0; player.play(score, at: 0, sequence: true, expiry: expiry) }
                 } label: {
                     Label(player.failure.map { $0 + " · Tap to retry" } ??
                             (player.index == nil ? "Play every word" : "Stop playback"),
@@ -167,7 +169,7 @@ struct SoundWordBubble: View {
         }
         .modifier(PulseProfileOutputProtection(stop: { player.interrupt("Playback interrupted or output changed") }))
         .onChange(of: player.index) { _, next in if let next { chosen = next } }
-        .onChange(of: scenePhase) { _, phase in if phase != .active { player.stop() } }
+        .onChange(of: scenePhase) { _, phase in if phase != .active { player.stop(); seek = 0 } }
         .onDisappear { player.stop() }
     }
 
@@ -176,9 +178,34 @@ struct SoundWordBubble: View {
         let cue = score[slot]
         return VStack(alignment: .leading, spacing: 4) {
             Text("SOUNDWORD · " + cueTitle(cue.clip).uppercased()).font(.caption2.weight(.semibold)).tracking(1.2)
-            TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: !trackMoves || player.index == nil)) { _ in
-                inkStrip(clip: cue.clip, position: trackMoves ? player.playhead(for: slot) : nil)
-            }
+            GeometryReader { space in
+                TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: !trackMoves || player.index == nil)) { _ in
+                    inkStrip(clip: cue.clip, position: trackMoves ? player.playhead(for: slot) : nil)
+                }
+                .contentShape(Rectangle())
+                .simultaneousGesture(DragGesture(minimumDistance: 10)
+                    .onChanged { value in
+                        guard abs(value.translation.width) > 1.2 * abs(value.translation.height) else { return }
+                        seekPoint(from: value.location.x, width: space.size.width, word: slot)
+                    })
+                .simultaneousGesture(SpatialTapGesture().onEnded { value in
+                    seekPoint(from: value.location.x, width: space.size.width, word: slot)
+                })
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("Choose start position for this word")
+                .accessibilityValue(seek > 0.01 ? "\(Int(seek * 100)) percent. Silent until play." : "Start of word")
+                .accessibilityAdjustableAction { movement in
+                    switch movement {
+                    case .increment: selectStart(seek + 0.1, word: slot)
+                    case .decrement: selectStart(seek - 0.1, word: slot)
+                    @unknown default: break
+                    }
+                }
+            }.frame(height: 46)
+            Text(seek > 0.01 && player.index == nil ? "Start at \(Int(seek * 100))% · silent until Play" :
+                    "Slide the sound strip to choose where this word starts")
+                .font(.caption2)
+
             HStack {
                 step("Select previous word", icon: "chevron.left", to: slot - 1)
                 VStack(spacing: 2) {
@@ -188,9 +215,9 @@ struct SoundWordBubble: View {
                 step("Select next word", icon: "chevron.right", to: slot + 1)
             }
             Button {
-                playWord(slot)
+                playWord(slot, from: player.index == nil ? seek : 0)
             } label: {
-                Text(player.index != nil ? "Replay this word" : "Play selected word")
+                Text(player.index != nil ? "Replay this word" : seek > 0.01 ? "Play from this point" : "Play selected word")
                     .font(.caption.weight(.semibold))
                     .frame(maxWidth: .infinity, minHeight: 44)
                     .contentShape(Rectangle())
@@ -205,7 +232,7 @@ struct SoundWordBubble: View {
         Button {
             if canPlay, score.indices.contains(index) {
                 player.stop()
-                chosen = index
+                chosen = index; seek = 0
             }
         } label: {
             Image(systemName: icon).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
@@ -216,10 +243,22 @@ struct SoundWordBubble: View {
         .accessibilityLabel(Text(description))
     }
 
-    private func playWord(_ index: Int) {
+    private func seekPoint(from x: CGFloat, width: CGFloat, word: Int) {
+        guard width > 8 else { return }
+        selectStart(Double((x - 4) / (width - 8)), word: word)
+    }
+
+    private func selectStart(_ point: Double, word: Int) {
+        guard canPlay, score.indices.contains(word), point.isFinite else { return }
+        if player.index != nil { player.stop() }
+        chosen = word
+        seek = min(0.95, max(0, point))
+    }
+
+    private func playWord(_ index: Int, from: Double = 0) {
         guard canPlay, score.indices.contains(index) else { return }
-        chosen = index
-        player.play(score, at: index, sequence: false, expiry: expiry)
+        chosen = index; seek = from
+        player.play(score, at: index, sequence: false, expiry: expiry, from: from)
     }
 
     private func cueTitle(_ clip: String) -> String {
@@ -267,8 +306,14 @@ struct SoundWordBubble: View {
                 let x = 4 + span * CGFloat(position)
                 context.fill(Path(ellipseIn: CGRect(x: x - 2.2, y: y - 2.2, width: 4.4, height: 4.4)),
                              with: .color(Color(red: 1.0, green: 0.82, blue: 0.63)))
+            } else if seek > 0.01 {
+                let x = 4 + span * CGFloat(seek)
+                var mark = Path()
+                mark.move(to: CGPoint(x:x,y:size.height*0.12))
+                mark.addLine(to: CGPoint(x:x,y:size.height*0.87))
+                context.stroke(mark, with: .color(.primary.opacity(0.84)), style: StrokeStyle(lineWidth: 1.4, lineCap: .round))
             }
-        }.frame(height: 31).allowsHitTesting(false).accessibilityHidden(true)
+        }.accessibilityHidden(true)
     }
 }
 
@@ -303,10 +348,18 @@ struct ExplosiveEmojiBubble: View {
     @Environment(\.accessibilityReduceMotion) private var systemReduced
     @Environment(\.pulseAnimationIntensity) private var intensity
     @Environment(\.scenePhase) private var scene
-    @Environment(\.pulseRaisedContrast) private var raised
-    @Environment(\.colorSchemeContrast) private var contrast
     @AppStorage(PulsePrefs.reducedMotionKey) private var appReduced = false
     @State private var launch: TimeInterval?
+    @GestureState private var dragDown = false
+    @State private var pulled = false
+    @State private var pullVisit: UUID?
+    @State private var pullStart: TimeInterval?
+    @State private var touch: TouchKinetics?
+    @State private var drift = CGSize.zero
+    @State private var returnDrift: ContactReturn?
+    @State private var ignoreTapUntil: TimeInterval = 0
+    @State private var origin = CGPoint(x: 0.50, y: 0.46)
+    @State private var toss = CGSize.zero
     @State private var pressedAt: TimeInterval?
     @State private var liftedAt: TimeInterval?
     @State private var strength: Double = 0
@@ -315,7 +368,7 @@ struct ExplosiveEmojiBubble: View {
     private var inTime: Bool { (expiresAt == nil || retiredExpiry != expiresAt) && PulseRemediationLogic.isAlive(expiresAt) }
     private var still: Bool { systemReduced || appReduced || intensity == .still || scene != .active }
     private var duration: Double { intensity == .gentle ? 0.56 : 0.83 + 0.17 * strength }
-    private var held: Bool { pressedAt != nil && liftedAt == nil && !still }
+    private var held: Bool { !still && (pulled || pressedAt != nil && liftedAt == nil) }
     private var ink: BurstInk {
         switch emoji {
         case "❤️", "😍", "🌸", "🫶": .petal
@@ -340,41 +393,32 @@ struct ExplosiveEmojiBubble: View {
     }
     private var burst: some View {
         Button {
-            guard inTime, scene == .active else { return }
             let now = ProcessInfo.processInfo.systemUptime
-            strength = !still && (liftedAt.map { now - $0 <= 0.18 } ?? true)
-                ? pressedAt.map { min(1, max(0, ((liftedAt ?? now) - $0) / 0.52)) } ?? 0 : 0
-            liftReset()
-            orbit += 1
-            launch = still ? nil : now
+            guard now >= ignoreTapUntil && !pulled else { return }
+            let press = liftedAt.map { now - $0 <= 0.18 } ?? true
+            startBurst(location: nil, speed: .zero, hold: press ? pressedAt.map { (liftedAt ?? now) - $0 } ?? 0 : 0)
         } label: {
             ZStack {
-                if launch != nil && !still && intensity == .standard && ink == .facet {
-                    CinderFilm(cue: .impact).opacity(0.55 + strength * 0.36)
-                        .rotationEffect(.degrees(Double(orbit % 5 - 2) * 8))
-                        .id(orbit)
-                }
-                TimelineView(.animation(paused: still || (launch == nil && !held))) { _ in
+                TimelineView(.animation(minimumInterval: intensity == .gentle ? 1.0 / 30 : 1.0 / 60,
+                                        paused: still || (launch == nil && !held && returnDrift == nil))) { _ in
                     let now = ProcessInfo.processInfo.systemUptime
                     let t = min(1, max(0, launch.map { (now - $0) / duration } ?? 1))
-                    let charge = held ? min(1, max(0, (now - (pressedAt ?? now)) / 0.52)) : 0
+                    let charge = held ? min(1, max(0, (now - (pullStart ?? pressedAt ?? now)) / 0.52)) : 0
                     let printed = still && !orbit.isMultiple(of: 2)
+                    let position = pulled ? drift : returnDrift?.displacement(at: now) ?? .zero
                     ZStack {
-                        let glow = held ? charge : strength * (1 - t)
-                        if !still && intensity == .standard && !raised && contrast != .increased && glow > 0 {
-                            PressroomMaterial(cell: chargeCell, light: 0.84 * glow) { EmptyView() }
-                                .frame(width: 57 + glow * 24, height: 57 + glow * 24)
-                        }
                         if t < 1 || charge > 0 || printed {
-                            nativeSparks(progress: printed ? 0.65 : t, charge: charge, printed: printed)
+                            nativeSparks(progress: printed ? 0.65 : t, charge: charge, printed: printed, offset: position)
                         }
                         Text(emoji).font(.system(size: 40))
                             .scaleEffect(1 + 0.15 * sin(3 * .pi * t) * (1 - t) + 0.12 * charge)
+                            .rotationEffect(.degrees(Double(min(9,max(-9,position.width / 3.6)))))
+                            .offset(position)
                     }
                 }
                 VStack {
                     Spacer()
-                    Text(still ? (orbit.isMultiple(of: 2) ? "Show burst" : "Burst shown") : "Tap or hold, then release")
+                    Text(still ? (orbit.isMultiple(of: 2) ? "Show burst" : "Burst shown") : "Pull sideways or tap")
                         .font(.caption2)
                 }
             }
@@ -382,11 +426,35 @@ struct ExplosiveEmojiBubble: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(EmojiChargeButton { down in
-            guard !still else { return }
+            guard !still, !pulled else { return }
             let now = ProcessInfo.processInfo.systemUptime
             if down { pressedAt = now; liftedAt = nil }
             else if pressedAt != nil { liftedAt = now }
         })
+        .simultaneousGesture(DragGesture(minimumDistance: 10)
+            .updating($dragDown) { _, active, _ in active = true }
+            .onChanged { value in
+                guard !still, inTime else { return }
+                let translation = value.translation
+                guard pulled || abs(translation.width) > 1.2 * abs(translation.height) else { return }
+                let now = ProcessInfo.processInfo.systemUptime
+                if !pulled {
+                    pulled = true; pullVisit = UUID(); pullStart = pressedAt ?? now; returnDrift = nil
+                    touch = TouchKinetics(point: value.startLocation, at: now - 0.016)
+                }
+                _ = touch?.move(value.location, at: now, limit: 148 * 14)
+                drift = CGSize(width:min(32,max(-32,translation.width * 0.30)),
+                               height:min(18,max(-18,translation.height * 0.24)))
+            }
+            .onEnded { value in
+                guard pulled else { return }
+                let now = ProcessInfo.processInfo.systemUptime
+                let speed = touch?.released(at: now) ?? .zero
+                if CGRect(x:0,y:0,width:148,height:122).contains(value.location) {
+                    startBurst(location: value.location, speed: speed, hold: now - (pullStart ?? now))
+                }
+                endPull(at: now, speed: speed)
+            }, including: still ? .subviews : .all)
         .accessibilityLabel("Burst emoji \(emoji)")
         .accessibilityHint(still ? "Shows a still version" : "Activate for a burst")
         .task(id: orbit) {
@@ -394,33 +462,73 @@ struct ExplosiveEmojiBubble: View {
             do { try await Task.sleep(for: .seconds(duration)) } catch { return }
             launch = nil
         }
+        .task(id: returnDrift?.id) {
+            guard let selected = returnDrift else { return }
+            do { try await Task.sleep(for: .seconds(0.4)) } catch { return }
+            if selected.id == returnDrift?.id { returnDrift = nil }
+        }
+        .onChange(of: dragDown) { _, active in
+            if !active, let visit = pullVisit {
+                Task { @MainActor in
+                    await Task.yield()
+                    if pullVisit == visit && pulled && !dragDown {
+                        endPull(at: ProcessInfo.processInfo.systemUptime, speed: .zero)
+                    }
+                }
+            }
+        }
         .onChange(of: still) { _, value in if value { clear() } }
         .onChange(of: intensity) { _, _ in clear() }
         .onChange(of: emoji) { _, _ in clear() }
         .onDisappear { clear() }
     }
 
-    private var chargeCell: Double {
-        switch ink {
-        case .petal: PressroomCells.petal
-        case .current: PressroomCells.current
-        case .facet: PressroomCells.facet
-        }
+    private func startBurst(location: CGPoint?, speed: CGSize, hold: TimeInterval) {
+        guard inTime && scene == .active else { return }
+        origin = location.map { CGPoint(x:min(0.78,max(0.22,$0.x / 148)),
+                                       y:min(0.70,max(0.24,$0.y / 122))) } ?? CGPoint(x: 0.50,y:0.46)
+        toss = still ? .zero : CGSize(width:min(1,max(-1,speed.width / (148 * 3.2))),
+                                     height:min(1,max(-1,speed.height / (148 * 3.2))))
+        strength = still ? 0 : min(1,max(0,hold / 0.52 + 0.18 * Double(hypot(toss.width,toss.height))))
+        pressedAt = nil; liftedAt = nil
+        orbit += 1
+        launch = still ? nil : ProcessInfo.processInfo.systemUptime
     }
 
-    private func liftReset() { pressedAt = nil; liftedAt = nil }
-    private func clear() { launch = nil; liftReset(); orbit = 0; strength = 0 }
+    private func endPull(at now: TimeInterval, speed: CGSize) {
+        ignoreTapUntil = now + 0.175
+        if !still, hypot(drift.width,drift.height) > 1 {
+            returnDrift = ContactReturn(from: drift, velocity: CGSize(width:speed.width*0.23,height:speed.height*0.23),
+                                       started: now, rate: intensity == .gentle ? 24 : 17)
+        }
+        pulled = false; pullVisit = nil; touch = nil; drift = .zero; pullStart = nil; pressedAt = nil; liftedAt = nil
+    }
 
-    private func nativeSparks(progress t: Double, charge: Double, printed: Bool) -> some View {
+    private func clear() {
+        launch = nil; pressedAt = nil; liftedAt = nil; orbit = 0; strength = 0
+        pulled = false; pullVisit = nil; pullStart = nil; touch = nil; drift = .zero; returnDrift = nil; toss = .zero; ignoreTapUntil = 0
+    }
+
+    private func nativeSparks(progress t: Double, charge: Double, printed: Bool, offset: CGSize) -> some View {
         Canvas { context, size in
-            let origin = CGPoint(x: size.width * 0.5, y: size.height * 0.46)
+            let raisedFrom = CGPoint(x:size.width*0.5, y:size.height*0.46)
+            let center = CGPoint(x:raisedFrom.x + offset.width,y:raisedFrom.y + offset.height)
+            let origin = CGPoint(x:size.width * self.origin.x, y:size.height * self.origin.y)
             let style = ink
             if charge > 0 {
                 let radius = 22 + charge * 10
-                let circle = CGRect(x: origin.x - radius, y: origin.y - radius, width: radius * 2, height: radius * 2)
+                if pulled && hypot(offset.width,offset.height) > 1 {
+                    var tether = Path()
+                    tether.move(to:raisedFrom)
+                    tether.addQuadCurve(to:center,control:CGPoint(x:raisedFrom.x + 0.44 * offset.width,
+                                                                  y:raisedFrom.y + 0.40 * offset.height + 5))
+                    context.stroke(tether,with:.color(style.light.opacity(0.38 + 0.36 * charge)),
+                                   style:StrokeStyle(lineWidth:1.2,lineCap:.round))
+                }
+                let circle = CGRect(x: center.x - radius, y: center.y - radius, width: radius * 2, height: radius * 2)
                 context.stroke(Path(ellipseIn: circle), with: .color(style.depth.opacity(0.25)), lineWidth: 1)
                 var arc = Path()
-                arc.addArc(center: origin, radius: radius, startAngle: .degrees(-90),
+                arc.addArc(center: center, radius: radius, startAngle: .degrees(-90),
                            endAngle: .degrees(-90 + charge * 360), clockwise: false)
                 context.stroke(arc, with: .color(style.light.opacity(0.85)), style: StrokeStyle(lineWidth: 1.7, lineCap: .round))
             }
@@ -438,8 +546,9 @@ struct ExplosiveEmojiBubble: View {
                 let angle = Double(i) * 2.399963 + Double(orbit % 11) * 0.43
                 let u = CGVector(dx: cos(angle), dy: sin(angle))
                 let span = distance * (gentle ? 0.27 : 0.37 + 0.035 * Double(i % 4) + strength * 0.075)
-                let tip = CGPoint(x: origin.x + u.dx * span,
-                                  y: origin.y + u.dy * span * 0.72 + size.height * 0.035 * t * t)
+                let thrust = printed ? 0 : distance * (0.29 + 0.09 * strength)
+                let tip = CGPoint(x: origin.x + u.dx * span + toss.width * thrust,
+                                  y: origin.y + u.dy * span * 0.72 + toss.height * thrust + size.height * 0.05 * t * t)
                 let length = (4 + 5 * glow) * (1 + strength * 0.18)
                 let width = length * (i.isMultiple(of: 2) ? 0.32 : 0.21)
                 let base = CGPoint(x: tip.x - u.dx * length, y: tip.y - u.dy * length)

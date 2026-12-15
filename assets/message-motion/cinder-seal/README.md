@@ -1,5 +1,8 @@
 # Cinder Seal
 
+The later direct-touch pass removes the Cinder plate from the primary explosive emoji and letter views. This directory preserves the original source and its earlier attachment history. It must not be read as current native effect playback or phone proof.
+
+
 Original Anuxeve motion art: a brief copper-and-ash impact ring followed by a quieter ember afterglow. The readable emoji or text, input validation, touch targets, sound, and foreground response are live parts of the existing Android and iOS clients. Neither plate contains any real message, username, emoji, or captured device screen.
 
 ## Provenance and packaging

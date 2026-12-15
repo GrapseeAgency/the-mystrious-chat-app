@@ -39,7 +39,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -132,26 +131,26 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color,
     fun inTime() = expiresAtMs == null || System.currentTimeMillis() < expiresAtMs
     val active = resumed && focused && !expired && inTime()
     fun canAct() = display.isWindowFocused && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) && !expired && inTime()
-    var opened by remember(id, content) { mutableStateOf(false) }
-    var reading by remember(id, content, mine) { mutableStateOf(mine) }
-    var pageIndex by remember(id, content) { mutableStateOf(0) }
-    var progress by remember(id, content) { mutableStateOf(emptyMap<Int, Set<Int>>()) }
-    var completedPages by remember(id, content) { mutableStateOf(emptySet<Int>()) }
+    var opened by remember(id, content, expiresAtMs) { mutableStateOf(false) }
+    var paused by remember(id, content, expiresAtMs) { mutableStateOf(false) }
+    var reading by remember(id, content, expiresAtMs, mine) { mutableStateOf(mine) }
+    var pageIndex by remember(id, content, expiresAtMs) { mutableStateOf(0) }
+    var progress by remember(id, content, expiresAtMs) { mutableStateOf(emptyMap<Int, Set<Int>>()) }
+    var completedPages by remember(id, content, expiresAtMs) { mutableStateOf(emptySet<Int>()) }
     var pass by remember(id, content) { mutableStateOf(0) }
     var playback by remember(id, content) { mutableFloatStateOf(1f) }
-    var strokeAt by remember(id, content, pass, pageIndex) { mutableStateOf<Long?>(null) }
-    val raised = app.pulse.ui.LocalPulseHighContrast.current
     var scatterSeed by remember(id, content) { androidx.compose.runtime.mutableIntStateOf(0) }
     fun cover() {
-        playback = 1f; pass += 1; opened = false; reading = mine; pageIndex = 0; progress = emptyMap(); completedPages = emptySet()
+        playback = 1f; pass += 1; opened = false; paused = false; reading = mine
+        pageIndex = 0; progress = emptyMap(); completedPages = emptySet()
     }
     val reportStage by rememberUpdatedState(onRoomStage)
     LaunchedEffect(active, opened, reading) { reportStage(active && opened && !reading) }
     DisposableEffect(id, content) { onDispose { reportStage(false) } }
     // No dependency on incoming traffic, list polling, or the animation clock to withdraw a timed row.
-    LaunchedEffect(id, expiresAtMs, resumed, focused, opened, reading) {
+    LaunchedEffect(id, expiresAtMs, resumed, focused, opened, reading, paused) {
         val deadline = expiresAtMs ?: return@LaunchedEffect
-        if (!resumed || !focused || (!opened && !reading)) return@LaunchedEffect
+        if (!resumed || !focused || (!opened && !reading && !paused)) return@LaunchedEffect
         while (true) {
             val left = deadline - System.currentTimeMillis()
             if (left <= 0L) { expired = true; cover(); break }
@@ -180,6 +179,10 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color,
     val assembled = activeSlots.all { it in gathered }
     val ready = !motion || playback >= 1f
     val wholeNote = pageCount > 0 && completedPages.size == pageCount
+    val nextUnfinished = if (pageCount > 1 && ready) {
+        (1 until pageCount).asSequence().map { (pageIndex + it) % pageCount }
+            .firstOrNull { it !in completedPages }
+    } else null
     LaunchedEffect(pageIndex, pass, assembled, active && opened && !reading && pageCount > 0) {
         if (assembled && active && opened && !reading && pageIndex in 0 until pageCount) {
             completedPages = completedPages + pageIndex
@@ -189,7 +192,6 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color,
         val prior = progress[pageIndex].orEmpty()
         if (canAct() && opened && !reading && ready && index in activeSlots && index !in prior) {
             progress = progress + (pageIndex to (prior + index))
-            strokeAt = if (motion && !gentle && !raised) android.os.SystemClock.elapsedRealtime() else null
         }
     }
     fun open() {
@@ -198,13 +200,15 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color,
         scatterSeed = kotlin.random.Random.nextInt()
         playback = if (motion) 0f else 1f
         opened = true
+        paused = false
         reading = false
         pageIndex = 0
         progress = emptyMap(); completedPages = emptySet()
     }
     fun readPlain() {
         if (!canAct()) return
-        playback = 1f; opened = false; reading = true; pass += 1; pageIndex = 0; progress = emptyMap(); completedPages = emptySet()
+        cover()
+        reading = true
     }
     fun pageBy(delta: Int) {
         if (!canAct() || !opened || reading) return
@@ -233,6 +237,14 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color,
             reading -> {
                 SelectionContainer { Text(content, color = color, fontSize = 15.sp, lineHeight = 22.sp) }
                 ExplosiveAction("Scatter letters", color) { open() }
+                if (!mine) ExplosiveAction("Cover note", color) { if (canAct()) { cover(); reading = false } }
+            }
+            paused -> {
+                Text("Letter field covered", color = color, fontSize = 13.sp)
+                ExplosiveAction("Resume gathering", color) {
+                    if (canAct()) { pass += 1; paused = false; opened = true; playback = 1f }
+                }
+                ExplosiveAction("Read full message", color) { readPlain() }
             }
             !opened -> {
                 if (motion) {
@@ -262,7 +274,7 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color,
                     val renderedPass = pass
                     androidx.compose.runtime.key(id, content, renderedPage, renderedPass) {
                         ExplosiveLetterField(page, activeSlots, gathered, if (motion) playback else 1f,
-                            active && ready, gentle, color, strokeAt, motion && !gentle) { index ->
+                            active && ready, motion, gentle, color) { index ->
                             if (pageIndex == renderedPage && pass == renderedPass && !reading) gather(index)
                         }
                     }
@@ -288,8 +300,15 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color,
                         else Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) { pager() }
                     }
                 }
+                nextUnfinished?.let { target ->
+                    ExplosiveAction("Next unfinished page", color) { pageBy(target - pageIndex) }
+                }
                 ExplosiveAction("Read full message", color) { readPlain() }
-                ExplosiveAction("Close letter field", color) { cover() }
+                if (!mine) ExplosiveAction("Cover and pause gathering", color) {
+                    if (canAct() && opened && !reading) {
+                        playback = 1f; pass += 1; opened = false; paused = true
+                    }
+                } else ExplosiveAction("Close letter field", color) { cover() }
             }
         }
     }
@@ -311,7 +330,7 @@ private fun ExplosiveProof(text: String, complete: Boolean, ink: Color) {
 @Composable
 private fun ExplosiveLetterField(
     page: List<String>, order: List<Int>, gathered: Set<Int>, playback: Float,
-    ready: Boolean, gentle: Boolean, color: Color, strokeAt: Long?, mayStamp: Boolean, gather: (Int) -> Unit,
+    ready: Boolean, motion: Boolean, gentle: Boolean, color: Color, gather: (Int) -> Unit,
 ) = BoxWithConstraints(Modifier.fillMaxWidth()) {
     val scale = LocalDensity.current.fontScale.coerceAtLeast(1f)
     val columns = (maxWidth.value / (48f * scale)).toInt().coerceIn(1, 4)
@@ -327,27 +346,45 @@ private fun ExplosiveLetterField(
     val trayBottomPx = with(density) { (trayTop + 48.dp).toPx() }
     val fieldWidthPx = widthPx * columns
     val raised = app.pulse.ui.LocalPulseHighContrast.current
-    val hasArtSpace = !raised && maxWidth >= 154.dp * scale
     val currentGather by rememberUpdatedState(gather)
     // The native hit area stays fixed. Only the artwork follows the finger.
     var pointerOwner by remember { mutableStateOf<Int?>(null) }
     var dropX by remember { mutableStateOf<Float?>(null) }
+    var impression by remember { mutableStateOf<LetterImpression?>(null) }
+    var impressionAge by remember { mutableFloatStateOf(1f) }
     val overTray = dropX != null
-    Box(Modifier.fillMaxWidth().height(trayTop + 48.dp)) {
-        ExplosiveStage(color, playback, gentle, Modifier.matchParentSize())
-        if (!ready && hasArtSpace && !gentle) {
-            CinderFilm(CinderCue.Impact, Modifier.align(Alignment.TopCenter).widthIn(max = 180.dp).fillMaxWidth().height(110.dp))
+    LaunchedEffect(impression, motion, gentle) {
+        if (impression == null || !motion) { impressionAge = 1f; return@LaunchedEffect }
+        impressionAge = 0f
+        val start = withFrameNanos { it }
+        val length = if (gentle) 170_000_000f else 300_000_000f
+        while (impressionAge < 1f) impressionAge = withFrameNanos {
+            ((it - start) / length).coerceIn(0f, 1f)
         }
+    }
+    Box(Modifier.fillMaxWidth().height(trayTop + 48.dp)) {
         Box(Modifier.absoluteOffset(y = trayTop).fillMaxWidth().height(48.dp)
             .border(if (raised || overTray) 2.dp else 1.dp, color.copy(alpha = if (raised || overTray) 1f else .28f), RoundedCornerShape(10.dp))
             .background(color.copy(alpha = if (overTray) .13f else .055f), RoundedCornerShape(10.dp)),
             contentAlignment = Alignment.Center) {
-            if (hasArtSpace || overTray) Canvas(Modifier.matchParentSize()) {
+            Canvas(Modifier.matchParentSize()) {
                 val rail = size.height * .80f
                 drawLine(color.copy(alpha = .34f), Offset(8.dp.toPx(), rail), Offset(size.width - 8.dp.toPx(), rail))
                 for (slot in 1..11) {
                     val x = size.width * slot / 12f
                     drawLine(color.copy(alpha = .24f), Offset(x, rail), Offset(x, rail + 3.dp.toPx()))
+                }
+                if (!raised) impression?.takeIf { impressionAge < 1f }?.let { print ->
+                    val gap = (2.dp.toPx() + print.impact * 4.dp.toPx()) * impressionAge
+                    val span = (6.dp.toPx() + print.impact * 8.dp.toPx()) * (.55f + .45f * impressionAge)
+                    val alpha = (1f - impressionAge) * .73f
+                    val x = print.x.coerceIn(0f, size.width)
+                    val from = (x - span).coerceAtLeast(0f)
+                    val to = (x + span).coerceAtMost(size.width)
+                    drawLine(color.copy(alpha = alpha), Offset(from, rail - gap), Offset(to, rail - gap),
+                        strokeWidth = 1.15.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round)
+                    drawLine(color.copy(alpha = alpha * .25f), Offset(from, rail + gap), Offset(to, rail + gap),
+                        strokeWidth = .85.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round)
                 }
                 dropX?.let { x ->
                     val mark = Offset(x.coerceIn(0f, size.width), rail)
@@ -356,8 +393,7 @@ private fun ExplosiveLetterField(
                 }
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                if (hasArtSpace) ExplosiveTypeLock(strokeAt, mayStamp, Modifier.width(38.dp).height(32.dp))
-                Text(if (overTray) "RELEASE TO SET TYPE" else "SET TYPE HERE", color = color.copy(alpha = if (raised) 1f else .9f), fontSize = 10.sp,
+                Text(if (overTray) "RELEASE TO GATHER" else "LETTER TRAY", color = color.copy(alpha = if (raised) 1f else .9f), fontSize = 10.sp,
                     letterSpacing = 1.3.sp, fontWeight = FontWeight.SemiBold)
             }
         }
@@ -377,16 +413,53 @@ private fun ExplosiveLetterField(
                 val travel = (1f - pose.progress) * if (gentle) .28f else 1f
                 val dx = (firstX - x * widthPx) * travel
                 val dy = (firstY - y * cellPx) * travel + pose.bow * bowSize
-                var drag by remember { mutableStateOf(Offset.Zero) }
-                val dragModifier = if (!ready) Modifier else Modifier.pointerInput(index, x, y, widthPx, cellPx, trayTopPx, trayBottomPx) {
+                var drag by remember(widthPx, cellPx) { mutableStateOf(Offset.Zero) }
+                var carrySpeed by remember(widthPx, cellPx) { mutableStateOf(Offset.Zero) }
+                var latestMotion by remember(widthPx, cellPx) { mutableStateOf<Pair<Offset, Long>?>(null) }
+                LaunchedEffect(pointerOwner == index) {
+                    while (pointerOwner == index) {
+                        withFrameNanos {
+                            if (pointerOwner == index) {
+                                val sample = latestMotion
+                                val elapsed = android.os.SystemClock.uptimeMillis() - (sample?.second ?: 0)
+                                carrySpeed = if (sample == null || elapsed > 220)
+                                    Offset.Zero else sample.first * kotlin.math.exp(-elapsed.coerceAtLeast(0) / 57f)
+                            }
+                        }
+                    }
+                }
+                var spring by remember(widthPx, cellPx) { mutableStateOf<ContactReturn?>(null) }
+                LaunchedEffect(spring, motion, gentle) {
+                    val state = spring ?: return@LaunchedEffect
+                    if (!motion) { drag = Offset.Zero; carrySpeed = Offset.Zero; spring = null; return@LaunchedEffect }
+                    val start = withFrameNanos { it }
+                    var seconds = 0f
+                    while (seconds < .43f && spring === state) {
+                        withFrameNanos { frame ->
+                            seconds = (frame - start) / 1_000_000_000f
+                            drag = state.displacement(seconds)
+                            carrySpeed = state.velocity * kotlin.math.exp(-state.rate * seconds)
+                        }
+                    }
+                    if (spring === state) { drag = Offset.Zero; carrySpeed = Offset.Zero; spring = null }
+                }
+                val dragModifier = if (!ready) Modifier else Modifier.pointerInput(index, x, y, widthPx, cellPx, trayTopPx, trayBottomPx, motion, gentle) {
                     val origin = Offset(x * widthPx, y * cellPx)
+                    fun clipped(delta: Offset): Offset = Offset(
+                        delta.x.coerceIn(-origin.x, fieldWidthPx - origin.x - widthPx),
+                        delta.y.coerceIn(-origin.y, trayBottomPx - origin.y - cellPx),
+                    )
                     fun trayHit(point: Offset): Float? {
                         val hit = origin + point
                         return hit.x.takeIf { it >= 0f && it < fieldWidthPx && hit.y >= trayTopPx && hit.y < trayBottomPx }
                     }
                     awaitEachGesture {
                         val down = awaitFirstDown(requireUnconsumed = false)
+                        val kinetics = TouchKinetics(down.position, down.uptimeMillis)
+                        var carriedFrom = Offset.Zero
                         var claimed = false
+                        var accepted = false
+                        var release = Offset.Zero
                         try {
                             while (true) {
                                 val change = awaitPointerEvent().changes.singleOrNull()?.takeIf { it.id == down.id } ?: break
@@ -398,34 +471,55 @@ private fun ExplosiveLetterField(
                                     if (pointerOwner != null) break
                                     pointerOwner = index
                                     claimed = true
+                                    carriedFrom = drag
+                                    spring = null
+                                    latestMotion = null
                                 }
                                 if (pointerOwner != index) break
                                 change.consume()
-                                drag = travel
+                                drag = clipped(carriedFrom + travel)
+                                if (change.pressed) {
+                                    carrySpeed = kinetics.move(change.position, change.uptimeMillis, cellPx * 22f)
+                                    latestMotion = carrySpeed to change.uptimeMillis
+                                }
                                 val hit = trayHit(change.position)
                                 dropX = hit
                                 if (!change.pressed) {
-                                    if (hit != null) currentGather(index)
+                                    release = kinetics.release(change.uptimeMillis)
+                                    if (hit != null) {
+                                        accepted = true
+                                        if (motion && !raised) impression = LetterImpression(hit, (release.getDistance() / (cellPx * 13f)).coerceIn(0f, 1f))
+                                        currentGather(index)
+                                    }
                                     break
                                 }
                             }
                         } finally {
-                            if (claimed && pointerOwner == index) { pointerOwner = null; dropX = null }
-                            drag = Offset.Zero
+                            if (claimed && pointerOwner == index) {
+                                pointerOwner = null; dropX = null; latestMotion = null
+                                if (motion && !accepted && drag.getDistance() > 1f) {
+                                    spring = ContactReturn(drag, release, if (gentle) 24f else 18f)
+                                } else {
+                                    drag = Offset.Zero; carrySpeed = Offset.Zero; spring = null
+                                }
+                            }
                         }
                     }
                 }
                 Box(Modifier.zIndex(if (pointerOwner == index) 1f else 0f)
                     .absoluteOffset(x = width * x, y = cell * y).width(width).height(cell)
-                    .clickable(enabled = ready, role = Role.Button) { if (pointerOwner == null) currentGather(index) }
+                    .clickable(enabled = ready, role = Role.Button) { if (pointerOwner == null && spring == null) currentGather(index) }
                     .then(dragModifier)
                     .semantics { contentDescription = "Gather ${page[index]}" }
                     .graphicsLayer {
                         translationX = (dx + drag.x).coerceIn(-x * widthPx, fieldWidthPx - (x + 1) * widthPx)
                         translationY = (dy + drag.y).coerceIn(-y * cellPx, trayBottomPx - (y + 1) * cellPx)
-                        rotationZ = pose.tilt * 44f * accentMotion
-                        scaleX = 1f + .06f * flight
-                        scaleY = 1f + .06f * flight
+                        val held = pointerOwner == index
+                        val liveTurn = (carrySpeed.x / (cellPx * 1.9f)).coerceIn(-10f, 10f)
+                        rotationZ = pose.tilt * 44f * accentMotion + if (motion) liveTurn * (if (gentle) .42f else 1f) else 0f
+                        val lift = if (motion && held) (if (gentle) .035f else .075f) else 0f
+                        scaleX = 1f + .06f * flight + lift
+                        scaleY = scaleX
                     },
                     contentAlignment = Alignment.Center) {
                     Box(Modifier.padding(2.dp).widthIn(min = 34.dp).heightIn(min = 32.dp)
@@ -433,22 +527,14 @@ private fun ExplosiveLetterField(
                             color.copy(alpha = .05f))), RoundedCornerShape(8.dp))
                         .border(1.dp, color.copy(alpha = .26f + .18f * flight), RoundedCornerShape(8.dp))
                         .padding(horizontal = 4.dp), contentAlignment = Alignment.Center) {
-                        if (hasArtSpace && mayStamp) {
-                            val held = pointerOwner == index
-                            val swatch = when {
-                                !held || kotlin.math.abs(drag.x) < 2f -> PressroomCells.TypeRest
-                                drag.x < 0f -> PressroomCells.TypeLeft
-                                else -> PressroomCells.TypeRight
-                            }
-                            val finish = if (held) .37f + .18f * (drag.getDistance() / cellPx).coerceIn(0f, 1f) else .35f
-                            PressroomMaterial(swatch.toFloat(), Modifier.matchParentSize(), light = finish)
-                        }
-                        if (pointerOwner == index && hasArtSpace && mayStamp) {
+                        if (pointerOwner == index && !raised) {
                             Canvas(Modifier.matchParentSize()) {
-                                val shift = (drag.x / cellPx).coerceIn(-.4f, .4f) * size.width
-                                val x = size.width * .5f + shift
-                                drawLine(color.copy(alpha = .52f), Offset(x - .18f * size.width, size.height - 3.dp.toPx()),
-                                    Offset(x + .18f * size.width, size.height - 3.dp.toPx()), strokeWidth = 1.dp.toPx())
+                                val travel = (carrySpeed.x / (cellPx * 18f)).coerceIn(-.37f, .37f)
+                                val x = size.width * (.5f + travel)
+                                val margin = size.width * .18f
+                                val line = size.height - 3.dp.toPx()
+                                drawLine(color.copy(alpha = .48f), Offset(x - margin, line), Offset(x + margin, line),
+                                    strokeWidth = 1.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round)
                             }
                         }
                         Text(page[index], color = color, fontSize = 18.sp, fontFamily = FontFamily.Serif,
@@ -460,33 +546,7 @@ private fun ExplosiveLetterField(
     }
 }
 
-/** An original letterpress stage: a wide wash, three engraved arcs, and a short traveling highlight. */
-@Composable
-private fun ExplosiveStage(ink: Color, fraction: Float, gentle: Boolean, modifier: Modifier) {
-    Canvas(modifier) {
-        val w = size.width
-        val h = size.height
-        if (w <= 0f || h <= 0f) return@Canvas
-        val x = w * (.22f + .56f * fraction.coerceIn(0f, 1f))
-        val flare = sin(Math.PI * fraction.coerceIn(0f, 1f)).toFloat() * if (gentle) .3f else 1f
-        val warm = Color(0xFFDDB071)
-        drawRoundRect(
-            brush = Brush.radialGradient(listOf(warm.copy(alpha = .10f + .10f * flare),
-                ink.copy(alpha = .055f), Color.Transparent), Offset(x, h * .35f), maxOf(w, h) * .83f),
-            cornerRadius = androidx.compose.ui.geometry.CornerRadius(12.dp.toPx()),
-        )
-        repeat(3) { i ->
-            val y = h * (.24f + i * .16f)
-            drawPath(Path().apply {
-                moveTo(w * .07f, y + h * .12f)
-                cubicTo(w * .29f, y - h * .19f, w * .71f, y + h * .17f, w * .93f, y - h * .08f)
-            }, ink.copy(alpha = .075f + .055f * flare), style = Stroke((.7.dp).toPx()))
-        }
-        if (flare > .001f) {
-            drawCircle(warm.copy(alpha = .55f * flare), (1.65.dp).toPx(), Offset(x, h * .32f))
-        }
-    }
-}
+private data class LetterImpression(val x: Float, val impact: Float, val id: Any = Any())
 
 @Composable
 private fun ExplosiveAction(title: String, color: Color, activate: () -> Unit) {

@@ -560,6 +560,7 @@ private struct RoomContent: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     @State private var composerFocused = false
+    @State private var removeEffectReview: ArmedInteraction?
     @State private var maskRevealTarget: WireNativeMaskSession?
     @State private var maskEndTarget: WireNativeMaskSession?
     @StateObject private var deliveryMotion=RoomDeliveryMotionState()
@@ -2714,26 +2715,41 @@ private struct RoomContent: View {
         if let editing = viewModel.editingTarget {
             editBar(editing)
         }
-        if let armed = viewModel.armedInteraction {
-            HStack {
-                VStack(alignment: .leading, spacing: 3) {
-                    Label(armed.title + " · next message", systemImage: armed.symbol)
-                        .font(.caption.weight(.semibold))
-                    Text(armed.recipientHint).font(.caption2).foregroundStyle(.secondary)
-                }
-                Spacer(minLength: 4)
-                Button("Cancel") { viewModel.cancelInteraction() }
-                    .font(.caption)
-                    .frame(minHeight: 44)
-            }
-            .padding(.horizontal, 8)
-        }
+        if let armed = viewModel.armedInteraction { armedInteractionBar(armed) }
         if let reply = viewModel.replyTarget {
             replyBar(reply)
         }
         if let staged = viewModel.staged {
             stagedMediaBar(staged)
         }
+    }
+
+    private func armedInteractionBar(_ armed: ArmedInteraction) -> some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 3) {
+                Label(armed.title + " · next message", systemImage: armed.symbol).font(.caption.weight(.semibold))
+                Text(armed.recipientHint).font(.caption2).foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 4)
+            Button("Remove") {
+                if viewModel.draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { viewModel.cancelInteraction() }
+                else { removeEffectReview = armed }
+            }.font(.caption).frame(minHeight: 44)
+        }.padding(.horizontal, 8)
+            .alert("Use plain text instead?", isPresented: Binding(
+                get: { removeEffectReview != nil }, set: { if !$0 { removeEffectReview = nil } }
+            ), presenting: removeEffectReview) { reviewed in
+                Button("Use plain text") {
+                    removeEffectReview = nil
+                    if scenePhase == .active && session.activeRoomId == conversation.id && viewModel.armedInteraction == reviewed {
+                        viewModel.cancelInteraction()
+                    }
+                }
+                Button("Keep effect", role: .cancel) { removeEffectReview = nil }
+            } message: { reviewed in
+                Text("If you send this draft after removing \(reviewed.title), it will arrive as an ordinary message. Nothing sends now.")
+            }
+            .onChange(of: scenePhase) { _, phase in if phase != .active { removeEffectReview = nil } }
     }
 
     @ViewBuilder
@@ -2855,7 +2871,7 @@ private struct RoomContent: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(
             viewModel.isRecording ? "Send voice note"
-                : (viewModel.canStartVoiceRecording ? "Record voice note" : "Send message"),
+                : (viewModel.canStartVoiceRecording ? "Record voice note" : viewModel.armedInteraction.map { "Send as \($0.title)" } ?? "Send message"),
         )
         .accessibilityAddTraits(.isButton)
         .accessibilityAction {
@@ -6743,6 +6759,10 @@ final class RoomViewModel: ObservableObject {
     /// particle burst). An empty draft surfaces the honest toast instead of
     /// a silent no-op; reply/edit/staged state blocks like the plain send.
     func sendEffect(effect: String, session: PulseSession) {
+        guard armedInteraction == nil else {
+            errorText = "Send the prepared message or remove its effect first. The draft is unchanged."
+            return
+        }
         let body = draft.trimmingCharacters(in: .whitespacesAndNewlines)
         if effect == "whisperline" {
             guard !isGroupRoom, !isNotebookRoom, !dmBlocked else { return }
@@ -8511,6 +8531,9 @@ struct AnuxeveInteractiveMessage: View {
     private var opening: Bool { openingRequest != nil }
     @State private var aperture: Double = 0
     @State private var swipeTravel: Double = 0
+    @State private var touch: MagicVeilContact?
+    @State private var touchOpacity: Double = 1
+    @State private var contactReturn: UUID?
     @State private var shake: Double?
     @State private var breath: Double?
     @State private var expired = false
@@ -8535,6 +8558,16 @@ struct AnuxeveInteractiveMessage: View {
     }
     private var reduced: Bool { systemReduced || appReduced || intensity == .still }
 
+    private func trackContact(_ next: MagicVeilContact?) {
+        if let next {
+            if !reduced && revealPhase == .active && inTime {
+                contactReturn = nil; touchOpacity = 1; touch = next
+            }
+        } else if touch != nil && contactReturn == nil { contactReturn = UUID() }
+    }
+
+    private func clearContact() { contactReturn = nil; touch = nil; touchOpacity = 1 }
+
     private func reveal() {
         guard revealPhase == .active, inTime, !opening, !revealed else { return }
         revealSource = content
@@ -8547,6 +8580,7 @@ struct AnuxeveInteractiveMessage: View {
         revealed = false
         openingRequest = nil
         aperture = 0; swipeTravel = 0; shake = nil; breath = nil; ignoreTapUntil = 0
+        clearContact()
     }
 
     var body: some View {
@@ -8558,29 +8592,24 @@ struct AnuxeveInteractiveMessage: View {
                     Button {
                         if swipeTravel == 0, ProcessInfo.processInfo.systemUptime >= ignoreTapUntil { reveal() }
                     } label: {
-                        HStack(spacing: 12) {
-                            MagicApertureMark(progress: shownAperture)
-                                .frame(width: 52, height: 52)
-                                .allowsHitTesting(false)
-                                .accessibilityHidden(true)
-                            VStack(alignment: .leading, spacing: 4) {
-                                MagicFrostInk(progress: shownAperture)
-                                Text("MAGIC REVEAL").font(.caption2.weight(.semibold)).tracking(1.5)
-                                Text(coverHint)
-                                    .font(.caption)
-                            }
+                        VStack(alignment: .leading, spacing: 5) {
+                            Text("Magic Gesture").font(.subheadline.weight(.semibold))
+                            Text(coverHint).font(.caption)
                         }
-                        .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
-                        .padding(12)
-                        .background(RoundedRectangle(cornerRadius: 12).fill(.primary.opacity(0.045)))
-                        .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(.primary.opacity(0.25)))
+                        .frame(maxWidth: .infinity, minHeight: 40, alignment: .leading)
+                        .padding(.horizontal, 14).padding(.vertical, 12)
+                        .background {
+                            MagicVellum(contact: touch, remainder: touchOpacity, aperture: shownAperture)
+                                .allowsHitTesting(false).accessibilityHidden(true)
+                        }
+                        .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(.primary.opacity(0.28)).allowsHitTesting(false))
                         .contentShape(Rectangle())
                     }.buttonStyle(.plain)
                     .accessibilityLabel("Reveal Magic message")
                     .accessibilityValue(opening ? "Opening" : swipeTravel >= 1 ? "Release to reveal" : "Covered")
                     .accessibilityHint("Tap to read the message.")
                     .magicRevealSwipe(enabled: showSwipe && revealPhase == .active && !opening, sensitivity: sensitivity,
-                                     progress: trackSwipe, reveal: reveal)
+                                     progress: trackSwipe, contact: trackContact, reveal: reveal)
                     .disabled(revealPhase != .active || opening)
                     if !opening {
                         Group {
@@ -8595,6 +8624,13 @@ struct AnuxeveInteractiveMessage: View {
                         Text("Cover again").font(.caption).frame(minHeight: 44).contentShape(Rectangle())
                     }.buttonStyle(.plain)
                 }
+            }
+            .task(id: contactReturn) {
+                guard let request = contactReturn, !reduced else { return }
+                let duration = intensity == .gentle ? 0.14 : 0.265
+                withAnimation(.timingCurve(0.16, 0.72, 0.29, 1, duration: duration)) { touchOpacity = 0 }
+                do { try await Task.sleep(for: .seconds(duration)) } catch { return }
+                if contactReturn == request { clearContact() }
             }
             .task(id: openingRequest) {
                 guard let request = openingRequest, let source = revealSource, source == content, revealPhase == .active else { return }
@@ -8614,6 +8650,7 @@ struct AnuxeveInteractiveMessage: View {
                 }
             }
             .onChange(of: reduced) { _, value in
+                if value { clearContact() }
                 if value, opening, revealSource == content, revealPhase == .active, inTime { revealed = true; openingRequest = nil }
             }
             .onChange(of: revealPhase) { _, phase in if phase != .active { resetReveal() } }
@@ -8627,64 +8664,60 @@ struct AnuxeveInteractiveMessage: View {
 }
 
 
-/// A local, authored lens mark. No message content enters the covered artwork.
-private struct MagicApertureMark: View, Animatable {
-    @Environment(\.pulseRaisedContrast) private var contrast
+/// The real covered surface is generated from local touch position and pace, not from text.
+private struct MagicVellum: View, Animatable {
+    @Environment(\.pulseRaisedContrast) private var raised
     @Environment(\.colorSchemeContrast) private var systemContrast
-    var progress: Double
-    var animatableData: Double {
-        get { progress }
-        set { progress = newValue }
+    let contact: MagicVeilContact?
+    var remainder: Double
+    var aperture: Double
+    var animatableData: AnimatablePair<Double, Double> {
+        get { AnimatablePair(remainder, aperture) }
+        set { remainder = newValue.first; aperture = newValue.second }
     }
 
     var body: some View {
-        PressroomMaterial(cell: PressroomCells.iris(progress), enabled: !contrast && systemContrast != .increased) {
-            irisVector
-        }
-    }
-
-    private var irisVector: some View {
         Canvas { context, size in
-            let radius = min(size.width, size.height) * 0.44
-            let center = CGPoint(x: size.width / 2, y: size.height / 2)
-            let amount = min(1, max(0, progress))
-            let edge = Color(red: 0.87, green: 0.74, blue: 0.57)
-            let mist = Color(red: 0.44, green: 0.61, blue: 0.68)
-            let pore = 0.16 + 0.54 * amount
-            func point(_ angle: Double, _ ring: Double) -> CGPoint {
-                CGPoint(x: center.x + CGFloat(cos(angle) * ring) * radius,
-                        y: center.y + CGFloat(sin(angle) * ring) * radius)
+            guard size.width > 0, size.height > 0 else { return }
+            let stronger = raised || systemContrast == .increased
+            let depth = min(1, max(0, aperture))
+            let level = contact == nil ? depth : max(remainder * 0.76, depth)
+            let normalized = contact?.position ?? CGPoint(x: 0.71,y:0.51)
+            let focal = CGPoint(x: size.width * normalized.x, y: size.height * normalized.y)
+            let radius = size.height * (0.23 + 0.34 * CGFloat(depth) + 0.14 * (contact?.pace ?? 0)) + 1
+            context.fill(Path(roundedRect: CGRect(origin: .zero, size: size), cornerRadius: 12),
+                         with: .color(.primary.opacity(0.045)))
+            if !stronger {
+                for i in 0..<30 {
+                    let p = CGPoint(x: size.width * (0.035 + Double((i * 23 + 17) % 91) / 100),
+                                    y: size.height * (0.095 + Double((i * 37 + 9) % 79) / 100))
+                    let distance = hypot(p.x - focal.x, p.y - focal.y)
+                    let pressure = min(1, max(0, 1 - distance / (radius * 1.6))) * CGFloat(level)
+                    let bend = size.height * (p.y < focal.y ? -0.11 : 0.11) * pressure
+                    let reach = size.width * (0.045 + 0.055 * Double((i * 3) % 7) / 7)
+                    let end = CGPoint(x: min(size.width * 0.96,p.x + reach),y:p.y + bend * 0.58)
+                    guard end.x > p.x else { continue }
+                    var fiber = Path()
+                    fiber.move(to:p); fiber.addQuadCurve(to:end,control:CGPoint(x:p.x + reach * 0.51,y:p.y+bend))
+                    context.stroke(fiber,with:.color(.primary.opacity(0.047 + 0.081 * Double(pressure))),lineWidth:0.66)
+                }
             }
-            func circle(_ scale: Double) -> Path {
-                let r = radius * CGFloat(scale)
-                return Path(ellipseIn: CGRect(x: center.x-r, y: center.y-r, width: 2*r, height: 2*r))
-            }
-            context.fill(circle(1.1), with: .radialGradient(Gradient(colors: [mist.opacity(0.34 * amount), .clear]),
-                center: center, startRadius: 0, endRadius: radius * 1.1))
-            context.stroke(circle(1), with: .color(edge.opacity(0.65)), lineWidth: 0.85)
-            context.stroke(circle(0.90), with: .color(.primary.opacity(0.31)), lineWidth: 0.55)
-            for i in 0..<24 {
-                let angle = Double(i) * .pi / 12
-                var tick = Path(); tick.move(to: point(angle, 0.93)); tick.addLine(to: point(angle, 0.99))
-                context.stroke(tick, with: .color(edge.opacity(i.isMultiple(of: 6) ? 0.73 : 0.31)),
-                               lineWidth: i.isMultiple(of: 6) ? 1 : 0.55)
-            }
-            for blade in 0..<7 {
-                let angle = Double(blade) * (2 * .pi / 7) + 0.62 * amount
-                let a = point(angle - 0.42, 0.86)
-                let b = point(angle + 0.43, 0.84)
-                let c = point(angle + 0.51, pore)
-                var shape = Path()
-                shape.move(to: a); shape.addLine(to: b)
-                shape.addCurve(to: c, control1: point(angle + 0.86, 0.61),
-                               control2: point(angle + 0.55, 0.42 + 0.23 * amount))
-                shape.closeSubpath()
-                context.fill(shape, with: .linearGradient(Gradient(colors: [edge.opacity(0.88),
-                    mist.opacity(0.59), .primary.opacity(0.19)]), startPoint: a, endPoint: c))
-                context.stroke(shape, with: .color(edge.opacity(0.33)), lineWidth: 0.55)
-            }
-            context.stroke(circle(pore), with: .color(mist.opacity(0.37 + 0.42 * amount)), lineWidth: 0.80)
-        }
+            guard level > 0.008 else { return }
+            let edge = min(size.width * 0.5,radius * 0.30)
+            let center = CGPoint(x:min(size.width-edge,max(edge,focal.x)),y:focal.y)
+            let paper: Color = stronger ? .primary : Color(red:0.718,green:0.478,blue:0.373)
+            let well = Path(ellipseIn:CGRect(x:center.x-radius,y:center.y-radius,width:radius*2,height:radius*2))
+            context.fill(well,with:.radialGradient(Gradient(colors:[paper.opacity((stronger ? 0.21 : 0.43) * level * 0.46),.clear]),
+                                                         center:center,startRadius:0,endRadius:radius))
+            let direction = contact?.direction ?? 1
+            var ridge = Path()
+            ridge.move(to:CGPoint(x:min(size.width,max(0,center.x-radius*0.72*direction)),y:center.y))
+            ridge.addCurve(to:CGPoint(x:min(size.width,max(0,center.x+radius*0.63*direction)),y:center.y-radius*0.10),
+                control1:CGPoint(x:center.x-direction,y:center.y-radius*0.46),
+                control2:CGPoint(x:center.x+radius*0.28*direction,y:center.y+radius*0.33))
+            context.stroke(ridge, with:.color(paper.opacity(level * (stronger ? 0.87 : 0.53))),
+                           style:StrokeStyle(lineWidth:stronger ? 1.5 : 0.85,lineCap:.round))
+        }.clipShape(RoundedRectangle(cornerRadius: 12))
     }
 }
 

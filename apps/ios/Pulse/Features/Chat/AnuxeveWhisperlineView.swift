@@ -18,7 +18,7 @@ struct AnuxeveWhisperlineView: View {
     @State private var frames: [CGImage] = []
     @ObservedObject private var seat = ChatArtworkPlaybackSeat.shared
     @State private var playID: UUID?
-    @State private var traceAt: Int?
+    @State private var tracePoint: Double?
     @State private var traceTicket: UUID?
     @GestureState private var traceDown = false
     @State private var claimedThisTouch = false
@@ -54,6 +54,21 @@ struct AnuxeveWhisperlineView: View {
                             if owns { reset() } else { playSource = content; playID = seat.acquire() }
                         } label: {
                             artwork(poster).frame(width: 112, height: 44, alignment: .leading)
+                                .overlay {
+                                    if enabled && owns && traceTicket == playID && intensity == .standard, let tracePoint {
+                                        Canvas { context, size in
+                                            let x = size.width * tracePoint, y = size.height * 0.78
+                                            let stronger = raised || contrast == .increased
+                                            let nib: CGFloat = stronger ? 2.2 : 1.55
+                                            var stroke = Path()
+                                            stroke.move(to: CGPoint(x:max(0,x - 9),y:y + 1))
+                                            stroke.addLine(to: CGPoint(x:x,y:y))
+                                            context.stroke(stroke, with:.color(.primary.opacity(stronger ? 1 : 0.51)),
+                                                           style:StrokeStyle(lineWidth:1,lineCap:.round))
+                                            context.fill(Path(ellipseIn:CGRect(x:x-nib,y:y-nib,width:nib*2,height:nib*2)),with:.foreground)
+                                        }.allowsHitTesting(false).accessibilityHidden(true)
+                                    }
+                                }
                                 .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
@@ -72,7 +87,7 @@ struct AnuxeveWhisperlineView: View {
                                 }
                                 guard traceTicket == playID, seat.current == playID else{return}
                                 ignoreTapUntil=ProcessInfo.processInfo.systemUptime+0.22
-                                traceAt=min(31,max(0,Int(value.location.x/112*31)))
+                                tracePoint=min(1,max(0,Double(value.location.x/112)))
                             }
                             .onEnded { _ in endTrace() }, including:intensity == .standard ? .all : .subviews)
                         .accessibilityLabel(owns ? "Stop Whisperline artwork" : "Play Whisperline artwork")
@@ -80,12 +95,6 @@ struct AnuxeveWhisperlineView: View {
                         Image(decorative: poster, scale: 1).resizable().scaledToFit()
                             .frame(width: 112, height: 23)
                             .accessibilityHidden(true)
-                    }
-                    if !raised && contrast != .increased {
-                        let stroke = enabled && owns && traceTicket == playID && intensity == .standard ?
-                            Double(traceAt ?? 0) / 31.0 : 0.0
-                        PressroomMaterial(cell: PressroomCells.inkSeal(stroke), light: 0.93) { EmptyView() }
-                            .frame(width: 33, height: 33)
                     }
                 }
                 if enabled && intensity == .standard { Text("Tap to play · Slide to trace").font(.caption2) }
@@ -127,7 +136,8 @@ struct AnuxeveWhisperlineView: View {
     }
 
     @ViewBuilder private func artwork(_ poster: CGImage) -> some View {
-        if let i=traceAt, enabled, owns, traceTicket==playID, playSource==content, frames.indices.contains(i) {
+        if let point = tracePoint, enabled, owns, traceTicket==playID, playSource==content, frames.indices.contains(Int(point * 31)) {
+            let i = Int(point * 31)
             Image(decorative:frames[i],scale:1).resizable().scaledToFit().frame(height:23).accessibilityHidden(true)
         } else if let start, enabled, owns, playSource == content, !frames.isEmpty {
             TimelineView(.animation(minimumInterval: 1.0 / 30)) { _ in
@@ -147,7 +157,7 @@ struct AnuxeveWhisperlineView: View {
         if let traceTicket, traceTicket == playID { reset() }
     }
     private func reset() {
-        seat.release(playID); playID = nil; playSource = nil; traceTicket=nil; traceAt=nil; start = nil; frames = []
+        seat.release(playID); playID = nil; playSource = nil; traceTicket=nil; tracePoint=nil; start = nil; frames = []
     }
 
     /// Exactly one shared poster and cropped atlas. No content or playback state in this actor.

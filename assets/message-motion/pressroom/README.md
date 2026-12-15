@@ -1,5 +1,8 @@
 # Anuxeve Pressroom
 
+Historical material map: the next direct-touch pass moved the live Magic, letter and emoji effects to native deforming/settling surfaces and gave Whisperline a native exact-position nib. The atlas is retained as an editable study and still supplies the approved anonymous emblems and Android device-practice iris. It is not the current full-screen or release effect for those interactions.
+
+
 Original local material study for the actual Android and iOS messaging views. The atlas is a material source, not an animation file or a recording of the app. It has no live message data, photos, or private account information.
 
 | Cells, row-major | Authoring layer | Native driver |
