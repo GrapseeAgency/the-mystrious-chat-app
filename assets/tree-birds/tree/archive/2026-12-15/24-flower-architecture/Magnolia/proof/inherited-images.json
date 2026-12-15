@@ -1,0 +1,90 @@
+{
+  "Pioneer": {
+    "method": "Exact unaffected Silver Skin native reference; these frames contain no tepal instances.",
+    "source_archive": "assets/tree-birds/tree/archive/2026-12-15/23-living-surfaces/Magnolia",
+    "source_commit": "646622b9367123fdf8075773e4ff0a7c476da80f",
+    "source_master_sha256": "332181b54d6203581fdbb0b96a1bdc2736e8d9962c9aff400789bfc35cab1b25",
+    "frame": 978,
+    "digest": "118ca0f32a567e84bc14672a2c34744f71b558365f459d6d9088fbd1c6c5cba5"
+  },
+  "Year2": {
+    "method": "Exact unaffected Silver Skin native reference; these frames contain no tepal instances.",
+    "source_archive": "assets/tree-birds/tree/archive/2026-12-15/23-living-surfaces/Magnolia",
+    "source_commit": "646622b9367123fdf8075773e4ff0a7c476da80f",
+    "source_master_sha256": "332181b54d6203581fdbb0b96a1bdc2736e8d9962c9aff400789bfc35cab1b25",
+    "frame": 1326,
+    "digest": "c89fe51ac9313a45d907687c99eef83859bd04621f03277003252691b0e5f208"
+  },
+  "Year7": {
+    "method": "Exact unaffected Silver Skin native reference; these frames contain no tepal instances.",
+    "source_archive": "assets/tree-birds/tree/archive/2026-12-15/23-living-surfaces/Magnolia",
+    "source_commit": "646622b9367123fdf8075773e4ff0a7c476da80f",
+    "source_master_sha256": "332181b54d6203581fdbb0b96a1bdc2736e8d9962c9aff400789bfc35cab1b25",
+    "frame": 3151,
+    "digest": "d2f9427b6a9af975c9672f89b238297665cd4e69be75624e0de828a1c45987bb"
+  },
+  "Year23": {
+    "method": "Exact unaffected Silver Skin native reference; these frames contain no tepal instances.",
+    "source_archive": "assets/tree-birds/tree/archive/2026-12-15/23-living-surfaces/Magnolia",
+    "source_commit": "646622b9367123fdf8075773e4ff0a7c476da80f",
+    "source_master_sha256": "332181b54d6203581fdbb0b96a1bdc2736e8d9962c9aff400789bfc35cab1b25",
+    "frame": 8991,
+    "digest": "3edd0a40c4992fa3cd665a82452c58fbebc28808343b223ad51065ca03ac15ae"
+  },
+  "Summer": {
+    "method": "Exact unaffected Silver Skin native reference; these frames contain no tepal instances.",
+    "source_archive": "assets/tree-birds/tree/archive/2026-12-15/23-living-surfaces/Magnolia",
+    "source_commit": "646622b9367123fdf8075773e4ff0a7c476da80f",
+    "source_master_sha256": "332181b54d6203581fdbb0b96a1bdc2736e8d9962c9aff400789bfc35cab1b25",
+    "frame": 9721,
+    "digest": "391f173f6008a912c6f4e266fb645a00350357966fb4e560a50c70a4a2732495"
+  },
+  "Autumn": {
+    "method": "Exact unaffected Silver Skin native reference; these frames contain no tepal instances.",
+    "source_archive": "assets/tree-birds/tree/archive/2026-12-15/23-living-surfaces/Magnolia",
+    "source_commit": "646622b9367123fdf8075773e4ff0a7c476da80f",
+    "source_master_sha256": "332181b54d6203581fdbb0b96a1bdc2736e8d9962c9aff400789bfc35cab1b25",
+    "frame": 9826,
+    "digest": "e53d52bf553f5cb4ef79fb03b254a9e009273c8558376ea1004571153e7963ce"
+  },
+  "Winter": {
+    "method": "Exact unaffected Silver Skin native reference; these frames contain no tepal instances.",
+    "source_archive": "assets/tree-birds/tree/archive/2026-12-15/23-living-surfaces/Magnolia",
+    "source_commit": "646622b9367123fdf8075773e4ff0a7c476da80f",
+    "source_master_sha256": "332181b54d6203581fdbb0b96a1bdc2736e8d9962c9aff400789bfc35cab1b25",
+    "frame": 9904,
+    "digest": "557a02e495bcb046315e56a0f2a38ed12569dd9f6e76adff0a42f2471d9ee015"
+  },
+  "Phone-Begin": {
+    "method": "Exact unaffected Silver Skin native reference; these frames contain no tepal instances.",
+    "source_archive": "assets/tree-birds/tree/archive/2026-12-15/23-living-surfaces/Magnolia",
+    "source_commit": "646622b9367123fdf8075773e4ff0a7c476da80f",
+    "source_master_sha256": "332181b54d6203581fdbb0b96a1bdc2736e8d9962c9aff400789bfc35cab1b25",
+    "frame": 989,
+    "digest": "24ddb3a3e9f7024126db6e5cb78bb22bacda757c8b53fd94616bebd8e7dec8ee"
+  },
+  "Phone-Form": {
+    "method": "Exact unaffected Silver Skin native reference; these frames contain no tepal instances.",
+    "source_archive": "assets/tree-birds/tree/archive/2026-12-15/23-living-surfaces/Magnolia",
+    "source_commit": "646622b9367123fdf8075773e4ff0a7c476da80f",
+    "source_master_sha256": "332181b54d6203581fdbb0b96a1bdc2736e8d9962c9aff400789bfc35cab1b25",
+    "frame": 3516,
+    "digest": "15c7ad432b313727c9ff1b02a4bb602da0933c5790711b163992b9f30bd0ea99"
+  },
+  "Phone-Winter": {
+    "method": "Exact unaffected Silver Skin native reference; these frames contain no tepal instances.",
+    "source_archive": "assets/tree-birds/tree/archive/2026-12-15/23-living-surfaces/Magnolia",
+    "source_commit": "646622b9367123fdf8075773e4ff0a7c476da80f",
+    "source_master_sha256": "332181b54d6203581fdbb0b96a1bdc2736e8d9962c9aff400789bfc35cab1b25",
+    "frame": 9904,
+    "digest": "c4ebefd7c8f0206f279954bc6913c71a069b1c3e65d14431214e9f9bac1ddf3e"
+  },
+  "Verge-Front": {
+    "method": "The unchanged foreground Verge plate is independent of the flower revision.",
+    "source_archive": "assets/tree-birds/tree/archive/2026-12-15/23-living-surfaces/Magnolia",
+    "source_commit": "646622b9367123fdf8075773e4ff0a7c476da80f",
+    "source_master_sha256": "332181b54d6203581fdbb0b96a1bdc2736e8d9962c9aff400789bfc35cab1b25",
+    "frame": null,
+    "digest": "17760f309e28961a006dab7cf025970c35f5d3c008ae379e7f84dffc39ecffa2"
+  }
+}

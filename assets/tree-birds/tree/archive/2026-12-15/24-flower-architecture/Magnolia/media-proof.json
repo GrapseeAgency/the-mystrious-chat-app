@@ -1,0 +1,220 @@
+{
+  "matched_macro": {
+    "April-475": {
+      "pixels_changed_over_4_255": 12184,
+      "mean_MAE_255": 0.8119043111801147
+    },
+    "April-481": {
+      "pixels_changed_over_4_255": 18177,
+      "mean_MAE_255": 1.0709139108657837
+    },
+    "April-489": {
+      "pixels_changed_over_4_255": 21251,
+      "mean_MAE_255": 1.1928670406341553
+    }
+  },
+  "portrait_edges": {
+    "Phone-Begin": {
+      "left_px": 366,
+      "right_px": 176,
+      "top_px": 943,
+      "alpha_threshold": 16,
+      "source": "Exact unaffected prior plate"
+    },
+    "Phone-Bloom": {
+      "left_px": 19,
+      "right_px": 7,
+      "top_px": 300,
+      "alpha_threshold": 16,
+      "source": "New"
+    },
+    "Phone-Form": {
+      "left_px": 278,
+      "right_px": 74,
+      "top_px": 158,
+      "alpha_threshold": 16,
+      "source": "Exact unaffected prior plate"
+    },
+    "Phone-Winter": {
+      "left_px": 25,
+      "right_px": 16,
+      "top_px": 308,
+      "alpha_threshold": 16,
+      "source": "Exact unaffected prior plate"
+    }
+  },
+  "video": {
+    "video_SHA256": "1d184d71cbcecd6a8d83f43d39ffc3c840458d962e2bbefd6c6c5cdee2cf9180",
+    "width": 540,
+    "height": 624,
+    "frames": 354,
+    "seconds": 29.5,
+    "unique_native_images": 20,
+    "newly_rendered": 13,
+    "reused_exact_unchanged": 7,
+    "shots": [
+      {
+        "image": "Pioneer",
+        "caption": "The first shoot",
+        "hold": 25,
+        "source": "Silver Skin",
+        "source_SHA256": "118ca0f32a567e84bc14672a2c34744f71b558365f459d6d9088fbd1c6c5cba5",
+        "max_MAE": 1.4967100620269775
+      },
+      {
+        "image": "Year2",
+        "caption": "The same young stem",
+        "hold": 18,
+        "source": "Silver Skin",
+        "source_SHA256": "c89fe51ac9313a45d907687c99eef83859bd04621f03277003252691b0e5f208",
+        "max_MAE": 1.8986042737960815
+      },
+      {
+        "image": "Early-Flower",
+        "caption": "A young spring bloom",
+        "hold": 16,
+        "source": "Ivory Rims",
+        "source_SHA256": "2f4234698c839ea90038daff4fa10bc324a5772aa1f67b8a317b7a627cb4f888",
+        "max_MAE": 1.6250869035720825
+      },
+      {
+        "image": "Year7",
+        "caption": "Small branches spread",
+        "hold": 18,
+        "source": "Silver Skin",
+        "source_SHA256": "d2f9427b6a9af975c9672f89b238297665cd4e69be75624e0de828a1c45987bb",
+        "max_MAE": 1.8527469635009766
+      },
+      {
+        "image": "Year23",
+        "caption": "The same mature wood",
+        "hold": 18,
+        "source": "Silver Skin",
+        "source_SHA256": "3edd0a40c4992fa3cd665a82452c58fbebc28808343b223ad51065ca03ac15ae",
+        "max_MAE": 1.9758185148239136
+      },
+      {
+        "image": "Winter-Coat",
+        "caption": "The winter bud",
+        "hold": 23,
+        "source": "Ivory Rims",
+        "source_SHA256": "f5caa94424fba685b3a99b62df0e59229ee5ccf13056caa6bc07d9903bb21e69",
+        "max_MAE": 1.397647500038147
+      },
+      {
+        "image": "April-472",
+        "caption": "The cup is still narrow",
+        "hold": 17,
+        "source": "Ivory Rims",
+        "source_SHA256": "911b60c12351c21a987f145ddbd18f76dc33a21436fb00f09bae5d076cc964d3",
+        "max_MAE": 1.5155487060546875
+      },
+      {
+        "image": "April-475",
+        "caption": "The young cup begins to open",
+        "hold": 15,
+        "source": "Ivory Rims",
+        "source_SHA256": "e7de851d93246f9a40b54eba243069834ca8a6aa1b8b8343ab357a666d017ec1",
+        "max_MAE": 1.6658984422683716
+      },
+      {
+        "image": "April-477",
+        "caption": "The upper rims lift",
+        "hold": 11,
+        "source": "Ivory Rims",
+        "source_SHA256": "dce3c8c85edce82036dd43c2ea15a838142cc7f55c0875ec895a2390c5983941",
+        "max_MAE": 1.6680258512496948
+      },
+      {
+        "image": "April-479",
+        "caption": "The cup slowly widens",
+        "hold": 11,
+        "source": "Ivory Rims",
+        "source_SHA256": "21f2c98c8141a906fe55196c139e9d0719c94329061f3a0b75f224b48c78f035",
+        "max_MAE": 1.6761043071746826
+      },
+      {
+        "image": "April-481",
+        "caption": "Ivory lining and rose outside",
+        "hold": 18,
+        "source": "Ivory Rims",
+        "source_SHA256": "ed13d92bd1f164630fb9456a710c9faf820104dc206fcdfb6aadb8b0aa1fe8f0",
+        "max_MAE": 1.6781972646713257
+      },
+      {
+        "image": "April-482",
+        "caption": "Fine curves in the light",
+        "hold": 12,
+        "source": "Ivory Rims",
+        "source_SHA256": "95f48735889abf662d42498567bde5afe0275b9f6d71d97ae8b1df35c611318b",
+        "max_MAE": 1.6969181299209595
+      },
+      {
+        "image": "April-484",
+        "caption": "A sheltered center",
+        "hold": 12,
+        "source": "Ivory Rims",
+        "source_SHA256": "f2f3960298a8aa43eb6ef7b0732084fc1ca8a1f6b56da51dd0ec4487d8124644",
+        "max_MAE": 1.693582534790039
+      },
+      {
+        "image": "April-486",
+        "caption": "The same attachment points",
+        "hold": 14,
+        "source": "Ivory Rims",
+        "source_SHA256": "638fd04d28102650e13aa478c1d2c993dac25e6fa5f1f54296c99c3a7ab3e88c",
+        "max_MAE": 1.688804268836975
+      },
+      {
+        "image": "April-489",
+        "caption": "The cup starts to shed",
+        "hold": 17,
+        "source": "Ivory Rims",
+        "source_SHA256": "66b1ba812e31e2ab458a27924f1a609e73131d396858f577f4727ed51c4f5302",
+        "max_MAE": 1.6985013484954834
+      },
+      {
+        "image": "April-491",
+        "caption": "The later spring pass",
+        "hold": 17,
+        "source": "Ivory Rims",
+        "source_SHA256": "c9c976f7e2e61e87e619dc34f4d8062f8256b0f9ed80cd2e122588482b492734",
+        "max_MAE": 1.7191003561019897
+      },
+      {
+        "image": "Orchard-Bloom",
+        "caption": "The whole orchard blooms",
+        "hold": 25,
+        "source": "Ivory Rims",
+        "source_SHA256": "85e1984e4fb7cc678c726a4edb312ff0739a29f2cb85b8d174e342401e7c9357",
+        "max_MAE": 1.9090226888656616
+      },
+      {
+        "image": "Summer",
+        "caption": "Full leaf after the flowers",
+        "hold": 21,
+        "source": "Silver Skin",
+        "source_SHA256": "391f173f6008a912c6f4e266fb645a00350357966fb4e560a50c70a4a2732495",
+        "max_MAE": 2.059462785720825
+      },
+      {
+        "image": "Autumn",
+        "caption": "Yellow-brown leaves begin to fall",
+        "hold": 21,
+        "source": "Silver Skin",
+        "source_SHA256": "e53d52bf553f5cb4ef79fb03b254a9e009273c8558376ea1004571153e7963ce",
+        "max_MAE": 2.648470401763916
+      },
+      {
+        "image": "Winter",
+        "caption": "Bare wood and next spring\u2019s buds",
+        "hold": 25,
+        "source": "Silver Skin",
+        "source_SHA256": "557a02e495bcb046315e56a0f2a38ed12569dd9f6e76adff0a42f2471d9ee015",
+        "max_MAE": 1.4490764141082764
+      }
+    ]
+  },
+  "saved_SHA256": "6bee3f551cb7571cb361d754d0aafa58e9bc808371ec8717d41220f5dbe077fe",
+  "mode": "Selected held native positions plus explicitly credited unchanged Silver Skin views; no realtime renderer or physical simulation."
+}
