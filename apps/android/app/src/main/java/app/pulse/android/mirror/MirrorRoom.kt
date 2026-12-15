@@ -421,6 +421,12 @@ internal fun mirrorSlashSendBody(inputRaw: String): MirrorSlashBody? {
     }
 }
 
+// Selecting the same message again creates a new composer action. A late
+// acknowledgment for the earlier send must not consume that newer selection.
+private class MirrorReplySelection(val message: Message) {
+    val token: String = java.util.UUID.randomUUID().toString()
+}
+
 internal data class MirrorMediaSelection(
     val draft: app.pulse.domain.model.AttachmentDraft,
     val sessionKey: String,
@@ -428,6 +434,8 @@ internal data class MirrorMediaSelection(
     val submitted: app.pulse.domain.model.AttachmentDraft? = null,
     val originalRepository: PulseRepository? = null,
     val photoQuality: app.pulse.ui.media.ChatPhotoQuality? = null,
+    // Only a mounted picker owns this quote; a restored journal entry does not.
+    val replySelectionToken: String? = null,
 ) {
     fun freeze(caption: String): MirrorMediaSelection =
         if (submitted != null) this else copy(submitted = draft.copy(caption = caption.trim()))
@@ -556,13 +564,17 @@ internal fun MirrorRoom(
     var ttlStripOpen by remember { mutableStateOf(false) }
     // R73 - message-level state (web chat-room.tsx): reply bar, edit bar,
     // the long-press action panel and the surfaces it opens.
-    var replyTo by remember(groupId) { mutableStateOf<Message?>(null) }
+    val mediaSession = repository.attachmentSessionKey()
+    var replySelection by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<MirrorReplySelection?>(null) }
     var draftBeforeEdit by remember(groupId) { mutableStateOf<TextFieldValue?>(null) }
-    var replyBeforeEdit by remember(groupId) { mutableStateOf<Message?>(null) }
+    var replyBeforeEdit by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<Message?>(null) }
+    fun consumeReplySelection(token: String?) {
+        if (token != null && replySelection?.token == token) replySelection = null
+    }
     fun finishEditing() {
         editing = null
         draftValue = draftBeforeEdit ?: TextFieldValue("")
-        replyTo = replyBeforeEdit
+        replySelection = replyBeforeEdit?.let(::MirrorReplySelection)
         draftBeforeEdit = null
         replyBeforeEdit = null
     }
@@ -578,7 +590,6 @@ internal fun MirrorRoom(
     var locationOpen by remember { mutableStateOf(false) }
     var locationReview by remember(repository, groupId) { mutableStateOf<app.pulse.feature.chat.RoomPinReview?>(null) }
     LaunchedEffect(locationOpen) { if (!locationOpen) locationReview = null }
-    val mediaSession = repository.attachmentSessionKey()
     var retainedThreadFor by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<String?>(null) }
     var captionFor by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<MirrorMediaSelection?>(null) }
     var pendingPhoto by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<MirrorMediaSelection?>(null) }
@@ -843,6 +854,39 @@ internal fun MirrorRoom(
     val readWindow = androidx.compose.ui.platform.LocalWindowInfo.current
     val windowFocused = readWindow.isWindowFocused
     val readRows = androidx.compose.runtime.rememberUpdatedState(visibleMessages)
+    val replyTopic = activeTopicId
+    val replyGestureScope = remember(repository, groupId, viewerId, mediaSession, replyTopic) { Any() }
+    fun selectReviewedReply(reviewed: Message): Boolean {
+        if (!roomActionsLive.get() || mediaSession == null || repository.attachmentSessionKey() != mediaSession ||
+            repository.viewerId != viewerId || activeTopicId != replyTopic || reviewed.conversationId != groupId
+        ) return false
+        // A running gesture or open menu can outlive its rendered row. Never
+        // resolve against a replacement row, and check expiry even before the
+        // timeline's expiry timer has recomposed.
+        val live = readRows.value.firstOrNull { it.id == reviewed.id && it.conversationId == groupId }
+        if (live == null || live.isDeleted ||
+            live.expiresAtEpochMs?.let { it <= System.currentTimeMillis() } == true ||
+            (live.expiresAtRaw != null && live.expiresAtEpochMs == null)
+        ) {
+            sendError = "This message is no longer available to reply to."
+            return false
+        }
+        if (live.createdAt != reviewed.createdAt || live.editedAt != reviewed.editedAt ||
+            live.authorId != reviewed.authorId || live.topicId != reviewed.topicId ||
+            live.threadRootId != reviewed.threadRootId || live.kind != reviewed.kind || live.viewOnce != reviewed.viewOnce
+        ) {
+            sendError = "This message changed. Choose it again to reply."
+            return false
+        }
+        if (live.id.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX)) {
+            sendError = "Wait for the original message to send before replying to it."
+            return false
+        }
+        replySelection = MirrorReplySelection(
+            if (live.viewOnce) live.copy(body = "View-once message", imagePath = null) else live,
+        )
+        return true
+    }
     val minimumReadPixels = with(LocalDensity.current) { 44.dp.roundToPx() }
     val latestReadMembers = androidx.compose.runtime.rememberUpdatedState(members)
     val readScope = remember(repository, viewerId, groupId) {
@@ -1597,7 +1641,7 @@ internal fun MirrorRoom(
             }
             val selection = currentMask()
             if (!ownsMaskContext() || maskUnconfirmed || maskBusy || maskStart != null || selection == null ||
-                editing != null || replyTo != null || sendTopicId != null || captionFor != null ||
+                editing != null || replySelection != null || sendTopicId != null || captionFor != null ||
                 pendingEffect != null || anonNext || rawText.startsWith("/")) {
                 sendError = "Confirm your mask and use plain group text without a quote, topic or command. Draft kept."
                 return
@@ -1712,7 +1756,8 @@ internal fun MirrorRoom(
             return
         }
         val draftToken = if (selectedTreatment != null) token.copy(reviewedTreatmentId = selectedTreatment.id) else token
-        val replyTarget = replyTo
+        val submittedReply = replySelection
+        val replyTargetId = submittedReply?.message?.id
         // R74 - web consumes the armed effect at submit time (chat-room L3137:
         // "const armedEffect = pendingEffect; if (!== null) setPendingEffect(null)")
         val effectTarget = pendingEffect
@@ -1735,14 +1780,14 @@ internal fun MirrorRoom(
                         kind = "text",
                         payload = payload,
                         topicId = sendTopicId,
-                        replyToId = replyTarget?.id,
+                        replyToId = replyTargetId,
                         draftToken = draftToken,
                     ).getOrThrow()
                 } else if (anonTarget) {
                     actionRepository.sendRichMessage(
                         conversationId = groupId,
                         body = text,
-                        replyToId = replyTarget?.id,
+                        replyToId = replyTargetId,
                         draftToken = draftToken,
                         topicId = sendTopicId,
                         anon = true,
@@ -1752,7 +1797,7 @@ internal fun MirrorRoom(
                     actionRepository.sendMessage(
                         conversationId = groupId,
                         body = text,
-                        replyToId = replyTarget?.id,
+                        replyToId = replyTargetId,
                         draftToken = draftToken,
                         topicId = sendTopicId,
                     ).getOrThrow()
@@ -1767,7 +1812,7 @@ internal fun MirrorRoom(
                     }
                     val ownsSubmittedDraft = composerDraft.revision == submittedRevision
                     composerDraft.clearIfUnchanged(submittedRevision, notify = false)
-                    if (replyTo?.id == replyTarget?.id) replyTo = null
+                    consumeReplySelection(submittedReply?.token)
                     sendError = null
                     // R74 - the effect arm is one-shot like the web pendingEffect
                     // (armed stays until a send consumes it - web L3103 keeps it
@@ -1857,14 +1902,14 @@ internal fun MirrorRoom(
     // R74 - the slash fast-path (web handleSlashSelect L3000+): the palette
     // and the tray Commands tile dispatch through the same parser branches.
     fun openPoll() {
-        if (anonNext || replyTo != null || editing != null || activeTopicId != null || pendingEffect != null) {
+        if (anonNext || replySelection != null || editing != null || activeTopicId != null || pendingEffect != null) {
             sendError = "This poll composer sends a named poll. Clear anonymous mode, reply, edit, topic or effect first."
         } else { pollOpen = true }
     }
     fun openSchedule() {
         if (!treatmentLoaded || treatmentBusy || needsTreatmentReview || savedTreatment != null) {
             sendError = "Send or remove the prepared treatment before scheduling plain text."
-        } else if (anonNext || replyTo != null || editing != null || activeTopicId != null || pendingEffect != null) {
+        } else if (anonNext || replySelection != null || editing != null || activeTopicId != null || pendingEffect != null) {
             sendError = "Scheduling supports plain named messages only. Clear anonymous mode, reply, edit or topic first."
         } else { scheduleOpen = true }
     }
@@ -1873,7 +1918,7 @@ internal fun MirrorRoom(
             sendError = "Return to named chat mode before sharing a pin."
             return
         }
-        locationReview = app.pulse.feature.chat.RoomPinReview.begin(repository, groupId, activeTopicId, replyTo?.id)
+        locationReview = app.pulse.feature.chat.RoomPinReview.begin(repository, groupId, activeTopicId, replySelection?.message?.id)
         locationOpen = locationReview != null
         if (!locationOpen) sendError = "Reopen this chat and wait for any unsent reply target before sharing a pin."
     }
@@ -2420,15 +2465,16 @@ internal fun MirrorRoom(
         val original = repository.boundRoomAttachments(groupId) ?: return null
         val epoch = original.attachmentSessionKey() ?: return null
         if (mediaSession != epoch || repository.attachmentSessionKey() != epoch) return null
-        if (replyTo?.id?.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX) == true) {
+        val pickedReply = replySelection
+        if (pickedReply?.message?.id?.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX) == true) {
             sendError = "Wait for the original message to send before replying to it."
             return null
         }
         return MirrorMediaSelection(app.pulse.domain.model.AttachmentDraft(
             selectionId = java.util.UUID.randomUUID().toString(), conversationId = groupId, kind = kind, dataUrl = "",
             caption = if (kind == "file") draftValue.text else "", topicId = activeTopicId,
-            replyToId = replyTo?.id), epoch, draftRevision = if (kind == "file") composerDraft.revision else null,
-            originalRepository = original, photoQuality = photoQuality)
+            replyToId = pickedReply?.message?.id), epoch, draftRevision = if (kind == "file") composerDraft.revision else null,
+            originalRepository = original, photoQuality = photoQuality, replySelectionToken = pickedReply?.token)
     }
     fun deleteCameraScratch(uri: Uri?) {
         // Only our own freshly allocated capture URI is ever passed here,
@@ -2625,7 +2671,7 @@ internal fun MirrorRoom(
                 ensureActive()
                 if (ownsMedia(selection) && captionFor?.draft?.selectionId == submitted.selectionId) {
                     selection.draftRevision?.let { composerDraft.clearIfUnchanged(it) }
-                    if (replyTo?.id == submitted.replyToId) replyTo = null
+                    consumeReplySelection(selection.replySelectionToken)
                     captionFor = null; sendError = null
                 }
             } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (failure: Exception) {
@@ -2986,9 +3032,8 @@ internal fun MirrorRoom(
                                         if (messageId == entry.message.id) toggleReaction(entry.message, emoji, maskHoldsComposer())
                                     },
                                     // R74 - swipe-to-reply + effect origin registration
-                                    onReply = {
-                                        replyTo = if (entry.message.viewOnce) entry.message.copy(body = "View-once message", imagePath = null) else entry.message
-                                    },
+                                    onReply = { selectReviewedReply(entry.message) },
+                                    replyGestureScope = replyGestureScope,
                                     registerRect = { rect -> roomEffects.position(entry.message.id, rect) },
                                     repository = repository,
                                     onRematch = {
@@ -3046,7 +3091,7 @@ internal fun MirrorRoom(
             val visibleMaskNotice = maskNotice?.takeIf { windowFocused && foreground.isAtLeast(Lifecycle.State.RESUMED) &&
                 ownsMaskContext() && !maskBusy && !maskUnconfirmed }
             val chipsVisible = maskCue != null || visibleMaskNotice != null || pendingOutbox > 0 || slowModeSecondsLeft > 0 ||
-                scheduledCount > 0 || activeTopicId != null || replyTo != null ||
+                scheduledCount > 0 || activeTopicId != null || replySelection != null ||
                 editing != null || pendingEffect != null || sendError != null || maskSessions != null || !treatmentLoaded || treatmentBusy
             AnimatedVisibility(
                 visible = chipsVisible && !broadcastLocked,
@@ -3151,12 +3196,13 @@ internal fun MirrorRoom(
                             },
                         )
                     }
-                    replyTo?.let { target ->
+                    replySelection?.let { selection ->
+                        val target = selection.message
                         MirrorComposerBar(
                             glyph = "LCornerDownRight",
                             tint = MirrorArt.Accent2,
                             text = "Replying to ${target.displayAuthorName} - ${(target.interactionPreview ?: target.body).replace(Regex("\\s+"), " ").take(72)}",
-                            onCancel = { replyTo = null },
+                            onCancel = { consumeReplySelection(selection.token) },
                         )
                     }
                     editing?.let { target ->
@@ -4178,11 +4224,11 @@ internal fun MirrorRoom(
             repository = repository,
             namedActionsAllowed = !maskHoldsComposer(),
             onReaction = { emoji -> toggleReaction(target, emoji, maskHoldsComposer()) },
-            onReply = { replyTo = if (target.viewOnce) target.copy(body = "View-once message", imagePath = null) else target },
+            onReply = { selectReviewedReply(target) },
             onEdit = {
                 if (editing == null) {
                     draftBeforeEdit = draftValue
-                    replyBeforeEdit = replyTo
+                    replyBeforeEdit = replySelection?.message
                 }
                 val actionRepository = repository.boundToCurrentAccount()
                 val owner = actionRepository.attachmentSessionKey()
@@ -5239,7 +5285,8 @@ private fun MirrorBubbleRow(
     onOpenThread: (() -> Unit)? = null,
     onOpenRetainedThread: (() -> Unit)? = null,
     // R74 - swipe-to-reply trigger + the effect-origin registration
-    onReply: () -> Unit = {},
+    onReply: () -> Boolean,
+    replyGestureScope: Any,
     registerRect: (Rect) -> Unit = {},
     repository: PulseRepository? = null,
     onRematch: () -> Unit = {},
@@ -5335,7 +5382,7 @@ private fun MirrorBubbleRow(
                 animationSpec = MirrorMotion.snappy(),
                 label = "swipeSettle",
             )
-            val swipeX = if (magicSwipeReserved) 0f else if (swipeDragging) swipeDragPx else swipeSettle
+            val swipeX = if (magicSwipeReserved || message.isDeleted) 0f else if (swipeDragging) swipeDragPx else swipeSettle
             val swipeThreshold = with(LocalDensity.current) { 28.dp.toPx() }
             val swipeClamp = with(LocalDensity.current) { 64.dp.toPx() }
             val swipeToward = if (mine) -swipeX else swipeX
@@ -5414,26 +5461,35 @@ private fun MirrorBubbleRow(
                         )
                         // R74 - the horizontal drag gesture (web drag="x"
                         // constraints ±64, snapToOrigin, threshold 28)
-                        .pointerInput(message.id, mine, magicSwipeReserved) {
-                            if (magicSwipeReserved) return@pointerInput
-                            detectHorizontalDragGestures(
-                                onDragEnd = {
-                                    val toward = if (mine) -swipeDragPx else swipeDragPx
-                                    if (toward >= swipeThreshold) {
-                                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                        onReply()
-                                    }
-                                    swipeDragging = false
-                                    swipeDragPx = 0f
-                                },
-                                onDragCancel = {
-                                    swipeDragging = false
-                                    swipeDragPx = 0f
-                                },
-                            ) { change, dragAmount ->
-                                change.consume()
-                                swipeDragging = true
-                                swipeDragPx = (swipeDragPx + dragAmount).coerceIn(-swipeClamp, swipeClamp)
+                        .pointerInput(
+                            replyGestureScope, message.id, message.createdAt, message.editedAt,
+                            message.authorId, message.topicId, message.deletedAt, message.expiresAtEpochMs,
+                            message.kind, message.viewOnce, mine, magicSwipeReserved,
+                        ) {
+                            if (magicSwipeReserved || message.isDeleted) return@pointerInput
+                            fun resetReplyDrag() {
+                                swipeDragging = false
+                                swipeDragPx = 0f
+                            }
+                            try {
+                                detectHorizontalDragGestures(
+                                    onDragEnd = {
+                                        val toward = if (mine) -swipeDragPx else swipeDragPx
+                                        if (toward >= swipeThreshold && onReply()) {
+                                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                        }
+                                        resetReplyDrag()
+                                    },
+                                    onDragCancel = { resetReplyDrag() },
+                                ) { change, dragAmount ->
+                                    change.consume()
+                                    swipeDragging = true
+                                    swipeDragPx = (swipeDragPx + dragAmount).coerceIn(-swipeClamp, swipeClamp)
+                                }
+                            } finally {
+                                // Modifier replacement cancels the whole pointer coroutine;
+                                // it need not deliver detectHorizontalDragGestures' callback.
+                                resetReplyDrag()
                             }
                         },
                 ) {
