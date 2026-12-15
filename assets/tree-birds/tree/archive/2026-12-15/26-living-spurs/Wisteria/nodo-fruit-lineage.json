@@ -1,0 +1,12 @@
+{
+  "master_sha256": "41ad44ccc679e07ebb8103f3991e6566eac8794df982b0c8b61804b1c7fe5776",
+  "digest": "48f96048829e24ca23795452a81ccc9de9daa3c46d896630132d5a6d5bb43ec9",
+  "count": {
+    "live pods": 68,
+    "seed kernels": 204,
+    "spent husks": 68,
+    "fruit stalk marks": 68
+  },
+  "evaluation_frame": 726,
+  "scope": "Fruit/seed/rest old mark objects, their stored basis and shape positions, original animation curves, parent pivots and constraint switches, named materials and editable modifier inputs. Not a surface collision or runtime check."
+}

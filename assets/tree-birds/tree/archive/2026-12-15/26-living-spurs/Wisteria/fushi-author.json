@@ -1,0 +1,3972 @@
+{
+  "Axil · stem/n4": {
+    "root_mm": 2.5999997140358255,
+    "distal_mm": 1.5599999194965228,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.5999997140358255,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Whip · arm0": {
+    "root_mm": 2.849999832289824,
+    "distal_mm": 0.41000406552903196,
+    "shift_mm": 0.0,
+    "wood_vertices": 132,
+    "new_control_heel_mm": 2.849999832289824,
+    "nonwood_vertices": 105,
+    "rows": 22,
+    "sides": 6
+  },
+  "Whip · arm1": {
+    "root_mm": 2.8500001772190484,
+    "distal_mm": 0.41000520521937506,
+    "shift_mm": 0.0,
+    "wood_vertices": 132,
+    "new_control_heel_mm": 2.8500001772190484,
+    "nonwood_vertices": 105,
+    "rows": 22,
+    "sides": 6
+  },
+  "Whip · arm3": {
+    "root_mm": 2.850000133879546,
+    "distal_mm": 0.4100012607632642,
+    "shift_mm": 0.0,
+    "wood_vertices": 132,
+    "new_control_heel_mm": 2.850000133879546,
+    "nonwood_vertices": 105,
+    "rows": 22,
+    "sides": 6
+  },
+  "Whip · arm4": {
+    "root_mm": 2.850000082137609,
+    "distal_mm": 0.4100005382533913,
+    "shift_mm": 0.0,
+    "wood_vertices": 132,
+    "new_control_heel_mm": 2.850000082137609,
+    "nonwood_vertices": 105,
+    "rows": 22,
+    "sides": 6
+  },
+  "Axil · arm0.side0/n0": {
+    "root_mm": 2.5999999300840044,
+    "distal_mm": 1.5599998840998315,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.5999999300840044,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side0/n1": {
+    "root_mm": 2.600000166766373,
+    "distal_mm": 1.5599998093827976,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.600000166766373,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side0/n2": {
+    "root_mm": 2.600000172261355,
+    "distal_mm": 1.5600000984021578,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.600000172261355,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side0/n3": {
+    "root_mm": 2.6000001656962435,
+    "distal_mm": 1.5599999302731777,
+    "shift_mm": 0.2045454545454545,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000001656962435,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side0/n4": {
+    "root_mm": 2.600000178450356,
+    "distal_mm": 1.5600000800046403,
+    "shift_mm": 0.40909090909090906,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.600000178450356,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side0/n5": {
+    "root_mm": 2.5999998901409085,
+    "distal_mm": 1.5599999404084472,
+    "shift_mm": 0.5113636363636364,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.5999998901409085,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side0/n6": {
+    "root_mm": 2.5999999442777226,
+    "distal_mm": 1.5600001516130209,
+    "shift_mm": 0.20454545454545453,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.4476122117210886,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side1/n0": {
+    "root_mm": 2.5999999306786776,
+    "distal_mm": 1.5599999125099757,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.5999999306786776,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side1/n1": {
+    "root_mm": 2.6000000538010397,
+    "distal_mm": 1.559999856037895,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000000538010397,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side1/n2": {
+    "root_mm": 2.599999911415303,
+    "distal_mm": 1.5599998634602046,
+    "shift_mm": 0.10227272727272725,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.599999911415303,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side1/n3": {
+    "root_mm": 2.6000000308882765,
+    "distal_mm": 1.5599999938711346,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000000308882765,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0/n0": {
+    "root_mm": 2.5999999353629235,
+    "distal_mm": 1.5599999695401774,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.5999999353629235,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0/n1": {
+    "root_mm": 2.6000001951651712,
+    "distal_mm": 1.560000089596388,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000001951651712,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0/n2": {
+    "root_mm": 2.5999999932730136,
+    "distal_mm": 1.5600001221292852,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.5999999932730136,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0/n3": {
+    "root_mm": 2.599999875013372,
+    "distal_mm": 1.5600000847759545,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.599999875013372,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0/n4": {
+    "root_mm": 2.600000084560351,
+    "distal_mm": 1.5600000261709843,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.600000084560351,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0/n5": {
+    "root_mm": 2.6000001204763676,
+    "distal_mm": 1.5600001833232477,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000001204763676,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0/n6": {
+    "root_mm": 2.600000045433486,
+    "distal_mm": 1.5599998769882215,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.600000045433486,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side0/n0": {
+    "root_mm": 2.600000002511263,
+    "distal_mm": 1.5600002907627832,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.600000002511263,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side0/n1": {
+    "root_mm": 2.599999826070585,
+    "distal_mm": 1.560000216654819,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.599999826070585,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side0/n2": {
+    "root_mm": 2.600000084461459,
+    "distal_mm": 1.5600000937767131,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.600000084461459,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side0/n3": {
+    "root_mm": 2.599999973022318,
+    "distal_mm": 1.5599999044081967,
+    "shift_mm": 0.10227272727272727,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.599999973022318,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side0/n4": {
+    "root_mm": 2.599999844594982,
+    "distal_mm": 1.559999936051373,
+    "shift_mm": 0.20454545454545447,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.599999844594982,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side0/n5": {
+    "root_mm": 2.5999999388270933,
+    "distal_mm": 1.559999760234686,
+    "shift_mm": 0.20454545454545453,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.5999999388270933,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side0/n6": {
+    "root_mm": 2.6000003250973527,
+    "distal_mm": 1.5600000868964052,
+    "shift_mm": 0.20454545454545456,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.364206142468693,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side1/n0": {
+    "root_mm": 2.6000000758346204,
+    "distal_mm": 1.5600001516444106,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000000758346204,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side1/n1": {
+    "root_mm": 2.600000086574767,
+    "distal_mm": 1.5600001576942015,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.600000086574767,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side1/n2": {
+    "root_mm": 2.600000211544103,
+    "distal_mm": 1.560000126628592,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.600000211544103,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side1/n3": {
+    "root_mm": 2.6000000123585267,
+    "distal_mm": 1.5599998137282203,
+    "shift_mm": 0.3068181818181819,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000000123585267,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side1/n4": {
+    "root_mm": 2.600000062786565,
+    "distal_mm": 1.5600003439780668,
+    "shift_mm": 0.3068181818181818,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.600000062786565,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side1/n5": {
+    "root_mm": 2.6000001274463167,
+    "distal_mm": 1.5599999245090586,
+    "shift_mm": 0.20454545454545453,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000001274463167,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side2/n0": {
+    "root_mm": 2.600000313391164,
+    "distal_mm": 1.5599998953333967,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.600000313391164,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side2/n1": {
+    "root_mm": 2.6000002268416913,
+    "distal_mm": 1.5600001470411455,
+    "shift_mm": 0.10227272727272728,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000002268416913,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1/n0": {
+    "root_mm": 2.599999917394171,
+    "distal_mm": 1.5599995944583465,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.599999917394171,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1/n1": {
+    "root_mm": 2.5999999944790124,
+    "distal_mm": 1.560000454553879,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.5999999944790124,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1/n2": {
+    "root_mm": 2.599999968543035,
+    "distal_mm": 1.5600001048240941,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.599999968543035,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1/n3": {
+    "root_mm": 2.6000001691943955,
+    "distal_mm": 1.5600002568627074,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000001691943955,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1/n4": {
+    "root_mm": 2.600000119831856,
+    "distal_mm": 1.5600001431537789,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.600000119831856,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1/n5": {
+    "root_mm": 2.5999998226213457,
+    "distal_mm": 1.5600000697501706,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.5999998226213457,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1/n6": {
+    "root_mm": 2.5999998988530266,
+    "distal_mm": 1.5600001260544856,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.5999998988530266,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side0/n0": {
+    "root_mm": 2.600000065332749,
+    "distal_mm": 1.5599999399716387,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.600000065332749,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side0/n1": {
+    "root_mm": 2.5999998750448916,
+    "distal_mm": 1.5600000485864394,
+    "shift_mm": 2.1477272727272725,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.5999998750448916,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side0/n0": {
+    "root_mm": 2.599999812722092,
+    "distal_mm": 1.5600002833574453,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.599999812722092,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side0/n1": {
+    "root_mm": 2.6000000684058793,
+    "distal_mm": 1.5599999351416092,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000000684058793,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side0/n2": {
+    "root_mm": 2.600000159000335,
+    "distal_mm": 1.5600001553659495,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.600000159000335,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side0/n3": {
+    "root_mm": 2.60000019315488,
+    "distal_mm": 1.5599999799386441,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.60000019315488,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side0/n4": {
+    "root_mm": 2.6000000606057965,
+    "distal_mm": 1.5599998151011985,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000000606057965,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side0/n5": {
+    "root_mm": 2.60000005042925,
+    "distal_mm": 1.5600001346540215,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.5881061027749714,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side0/n6": {
+    "root_mm": 2.6000001024095223,
+    "distal_mm": 1.559999865684022,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.0623112544792077,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side1/n0": {
+    "root_mm": 2.6000001424326635,
+    "distal_mm": 1.5599999679998156,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000001424326635,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side1/n1": {
+    "root_mm": 2.6000001211509196,
+    "distal_mm": 1.5599999954487767,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000001211509196,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side1/n2": {
+    "root_mm": 2.600000201956941,
+    "distal_mm": 1.5600002100709514,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.600000201956941,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side1/n3": {
+    "root_mm": 2.600000129779319,
+    "distal_mm": 1.5600000243789807,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.600000129779319,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side1/n4": {
+    "root_mm": 2.6000000104319754,
+    "distal_mm": 1.560000067251578,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000000104319754,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side1/n5": {
+    "root_mm": 2.6000001044089376,
+    "distal_mm": 1.5599999941666156,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.3470033164281867,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side2/n0": {
+    "root_mm": 2.600000103354958,
+    "distal_mm": 1.560000198283136,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.600000103354958,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3/n0": {
+    "root_mm": 2.6000001250742475,
+    "distal_mm": 1.5599998169413616,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000001250742475,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3/n1": {
+    "root_mm": 2.6000000825241054,
+    "distal_mm": 1.5599997601459539,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000000825241054,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3/n2": {
+    "root_mm": 2.600000048425844,
+    "distal_mm": 1.5600001818845886,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.600000048425844,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3/n3": {
+    "root_mm": 2.6000001434751456,
+    "distal_mm": 1.5600001541603123,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000001434751456,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3/n4": {
+    "root_mm": 2.599999959106431,
+    "distal_mm": 1.5599998723406518,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.599999959106431,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3/n5": {
+    "root_mm": 2.599999829008031,
+    "distal_mm": 1.559999828562647,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.599999829008031,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3/n6": {
+    "root_mm": 2.5999999690724658,
+    "distal_mm": 1.5600000225741382,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.5999999690724658,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side0/n0": {
+    "root_mm": 2.599999854021093,
+    "distal_mm": 1.5600000555046176,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.599999854021093,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side0/n1": {
+    "root_mm": 2.599999812218852,
+    "distal_mm": 1.5600001830922954,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.599999812218852,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side0/n2": {
+    "root_mm": 2.599999927969992,
+    "distal_mm": 1.559999860521614,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.599999927969992,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side0/n3": {
+    "root_mm": 2.600000121887017,
+    "distal_mm": 1.5599999869097094,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.600000121887017,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side0/n4": {
+    "root_mm": 2.6000001616707498,
+    "distal_mm": 1.5600000621776482,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000001616707498,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side0/n5": {
+    "root_mm": 2.599999897760121,
+    "distal_mm": 1.559999794439292,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.2550676791196995,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side0/n6": {
+    "root_mm": 2.6000002004246743,
+    "distal_mm": 1.5600000705697332,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.7969513161412196,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side1/n0": {
+    "root_mm": 2.6000002054121483,
+    "distal_mm": 1.559999948041779,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000002054121483,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side1/n1": {
+    "root_mm": 2.599999782158682,
+    "distal_mm": 1.559999920139131,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.599999782158682,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side1/n2": {
+    "root_mm": 2.6000001315023002,
+    "distal_mm": 1.5600000551258322,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000001315023002,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side1/n3": {
+    "root_mm": 2.6000000484125354,
+    "distal_mm": 1.5600000945302979,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000000484125354,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4/n0": {
+    "root_mm": 2.5999998223791705,
+    "distal_mm": 1.560000036185922,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.5999998223791705,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4/n1": {
+    "root_mm": 2.5999999175227475,
+    "distal_mm": 1.5600000842055228,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.5999999175227475,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4/n2": {
+    "root_mm": 2.600000177296161,
+    "distal_mm": 1.5600000293466765,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.600000177296161,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4/n3": {
+    "root_mm": 2.6000001530493306,
+    "distal_mm": 1.5600000668901353,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000001530493306,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4/n4": {
+    "root_mm": 2.6000001685893905,
+    "distal_mm": 1.5600001994546147,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000001685893905,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4/n5": {
+    "root_mm": 2.6000001813993565,
+    "distal_mm": 1.5600000304515764,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000001813993565,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4/n6": {
+    "root_mm": 2.599999919297144,
+    "distal_mm": 1.560000047696472,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.599999919297144,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm5/n0": {
+    "root_mm": 2.6000000248274655,
+    "distal_mm": 1.5599997689727187,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000000248274655,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Whip · arm0.side0.shoot0": {
+    "root_mm": 2.8500001733531675,
+    "distal_mm": 0.409994391414257,
+    "shift_mm": 0.0,
+    "wood_vertices": 132,
+    "new_control_heel_mm": 0.8334095038009267,
+    "nonwood_vertices": 105,
+    "rows": 22,
+    "sides": 6
+  },
+  "Whip · arm0.side0.shoot1": {
+    "root_mm": 2.8500000615955554,
+    "distal_mm": 0.4100013098258715,
+    "shift_mm": 0.0,
+    "wood_vertices": 132,
+    "new_control_heel_mm": 0.7631006881353275,
+    "nonwood_vertices": 105,
+    "rows": 22,
+    "sides": 6
+  },
+  "Whip · arm0.side1.shoot0": {
+    "root_mm": 2.850000141398603,
+    "distal_mm": 0.4099971709672344,
+    "shift_mm": 0.0,
+    "wood_vertices": 132,
+    "new_control_heel_mm": 0.5920168707819203,
+    "nonwood_vertices": 105,
+    "rows": 22,
+    "sides": 6
+  },
+  "Whip · arm0.side1.shoot1": {
+    "root_mm": 2.850000053480305,
+    "distal_mm": 0.41000336402714194,
+    "shift_mm": 0.0,
+    "wood_vertices": 132,
+    "new_control_heel_mm": 0.7626347081812755,
+    "nonwood_vertices": 105,
+    "rows": 22,
+    "sides": 6
+  },
+  "Whip · arm0.side2.shoot0": {
+    "root_mm": 2.849999896484905,
+    "distal_mm": 0.4100056220110563,
+    "shift_mm": 0.0,
+    "wood_vertices": 132,
+    "new_control_heel_mm": 0.5203083389560402,
+    "nonwood_vertices": 105,
+    "rows": 22,
+    "sides": 6
+  },
+  "Whip · arm0.side2.shoot1": {
+    "root_mm": 2.8500001772559704,
+    "distal_mm": 0.4099958751963315,
+    "shift_mm": 0.0,
+    "wood_vertices": 132,
+    "new_control_heel_mm": 0.5880195333214852,
+    "nonwood_vertices": 105,
+    "rows": 22,
+    "sides": 6
+  },
+  "Whip · arm1.side0.shoot0": {
+    "root_mm": 2.8499999995372227,
+    "distal_mm": 0.4099924656812931,
+    "shift_mm": 0.0,
+    "wood_vertices": 132,
+    "new_control_heel_mm": 0.6538013935934432,
+    "nonwood_vertices": 105,
+    "rows": 22,
+    "sides": 6
+  },
+  "Whip · arm1.side0.shoot1": {
+    "root_mm": 2.8500002566177183,
+    "distal_mm": 0.4100022864449079,
+    "shift_mm": 0.0,
+    "wood_vertices": 132,
+    "new_control_heel_mm": 0.6798835967792412,
+    "nonwood_vertices": 105,
+    "rows": 22,
+    "sides": 6
+  },
+  "Whip · arm1.side1.shoot0": {
+    "root_mm": 2.850000255740004,
+    "distal_mm": 0.4099985541147579,
+    "shift_mm": 0.0,
+    "wood_vertices": 132,
+    "new_control_heel_mm": 0.644009510863583,
+    "nonwood_vertices": 105,
+    "rows": 22,
+    "sides": 6
+  },
+  "Whip · arm1.side1.shoot1": {
+    "root_mm": 2.849999996242291,
+    "distal_mm": 0.4099995247811419,
+    "shift_mm": 0.0,
+    "wood_vertices": 132,
+    "new_control_heel_mm": 0.7655063878771082,
+    "nonwood_vertices": 105,
+    "rows": 22,
+    "sides": 6
+  },
+  "Whip · arm1.side2.shoot0": {
+    "root_mm": 2.84999994583255,
+    "distal_mm": 0.41000398537081945,
+    "shift_mm": 0.0,
+    "wood_vertices": 132,
+    "new_control_heel_mm": 0.6816096976098716,
+    "nonwood_vertices": 105,
+    "rows": 22,
+    "sides": 6
+  },
+  "Whip · arm1.side2.shoot1": {
+    "root_mm": 2.850000287545465,
+    "distal_mm": 0.41000356524813625,
+    "shift_mm": 0.0,
+    "wood_vertices": 132,
+    "new_control_heel_mm": 0.5536806572517304,
+    "nonwood_vertices": 105,
+    "rows": 22,
+    "sides": 6
+  },
+  "Whip · arm2.side0.shoot0": {
+    "root_mm": 2.8499999173093955,
+    "distal_mm": 0.4099946970083544,
+    "shift_mm": 0.0,
+    "wood_vertices": 132,
+    "new_control_heel_mm": 0.850336526106444,
+    "nonwood_vertices": 105,
+    "rows": 22,
+    "sides": 6
+  },
+  "Whip · arm2.side0.shoot1": {
+    "root_mm": 2.8500001872321152,
+    "distal_mm": 0.41000311347879037,
+    "shift_mm": 0.0,
+    "wood_vertices": 132,
+    "new_control_heel_mm": 0.8007281292918874,
+    "nonwood_vertices": 105,
+    "rows": 22,
+    "sides": 6
+  },
+  "Whip · arm2.side1.shoot0": {
+    "root_mm": 2.850000226884217,
+    "distal_mm": 0.4099967887734475,
+    "shift_mm": 0.0,
+    "wood_vertices": 132,
+    "new_control_heel_mm": 0.6590416875020138,
+    "nonwood_vertices": 105,
+    "rows": 22,
+    "sides": 6
+  },
+  "Whip · arm2.side1.shoot1": {
+    "root_mm": 2.8499998414455443,
+    "distal_mm": 0.4099957341778033,
+    "shift_mm": 0.0,
+    "wood_vertices": 132,
+    "new_control_heel_mm": 0.568677975850677,
+    "nonwood_vertices": 105,
+    "rows": 22,
+    "sides": 6
+  },
+  "Whip · arm2.side2.shoot0": {
+    "root_mm": 2.850000006483359,
+    "distal_mm": 0.4100000770722323,
+    "shift_mm": 0.0,
+    "wood_vertices": 132,
+    "new_control_heel_mm": 0.6092560920623206,
+    "nonwood_vertices": 105,
+    "rows": 22,
+    "sides": 6
+  },
+  "Whip · arm2.side2.shoot1": {
+    "root_mm": 2.8500001197795544,
+    "distal_mm": 0.4100006975656082,
+    "shift_mm": 0.0,
+    "wood_vertices": 132,
+    "new_control_heel_mm": 0.5384121137213149,
+    "nonwood_vertices": 105,
+    "rows": 22,
+    "sides": 6
+  },
+  "Whip · arm3.side0.shoot0": {
+    "root_mm": 2.849999963352092,
+    "distal_mm": 0.4100045229652885,
+    "shift_mm": 0.0,
+    "wood_vertices": 132,
+    "new_control_heel_mm": 0.6228539265312684,
+    "nonwood_vertices": 105,
+    "rows": 22,
+    "sides": 6
+  },
+  "Whip · arm3.side0.shoot1": {
+    "root_mm": 2.849999979685674,
+    "distal_mm": 0.4100008522615905,
+    "shift_mm": 0.0,
+    "wood_vertices": 132,
+    "new_control_heel_mm": 0.7195104754455721,
+    "nonwood_vertices": 105,
+    "rows": 22,
+    "sides": 6
+  },
+  "Whip · arm3.side1.shoot0": {
+    "root_mm": 2.850000122479256,
+    "distal_mm": 0.409993973862738,
+    "shift_mm": 0.0,
+    "wood_vertices": 132,
+    "new_control_heel_mm": 0.4625314681445964,
+    "nonwood_vertices": 105,
+    "rows": 22,
+    "sides": 6
+  },
+  "Whip · arm3.side1.shoot1": {
+    "root_mm": 2.850000050255829,
+    "distal_mm": 0.4100040731794933,
+    "shift_mm": 0.0,
+    "wood_vertices": 132,
+    "new_control_heel_mm": 0.469106016518412,
+    "nonwood_vertices": 105,
+    "rows": 22,
+    "sides": 6
+  },
+  "Whip · arm3.side2.shoot0": {
+    "root_mm": 2.8500001423682195,
+    "distal_mm": 0.41000039570368907,
+    "shift_mm": 0.0,
+    "wood_vertices": 132,
+    "new_control_heel_mm": 0.6532052891959926,
+    "nonwood_vertices": 105,
+    "rows": 22,
+    "sides": 6
+  },
+  "Whip · arm4.side0.shoot0": {
+    "root_mm": 2.8500000655139375,
+    "distal_mm": 0.4100026449539313,
+    "shift_mm": 0.0,
+    "wood_vertices": 132,
+    "new_control_heel_mm": 0.5017965660563525,
+    "nonwood_vertices": 105,
+    "rows": 22,
+    "sides": 6
+  },
+  "Whip · arm4.side0.shoot1": {
+    "root_mm": 2.849999978673278,
+    "distal_mm": 0.4100036757576343,
+    "shift_mm": 0.0,
+    "wood_vertices": 132,
+    "new_control_heel_mm": 0.6369803248016718,
+    "nonwood_vertices": 105,
+    "rows": 22,
+    "sides": 6
+  },
+  "Whip · arm4.side1.shoot0": {
+    "root_mm": 2.850000189779766,
+    "distal_mm": 0.41000236068885576,
+    "shift_mm": 0.0,
+    "wood_vertices": 132,
+    "new_control_heel_mm": 0.5038773201311325,
+    "nonwood_vertices": 105,
+    "rows": 22,
+    "sides": 6
+  },
+  "Whip · arm5": {
+    "root_mm": 2.8500001041323864,
+    "distal_mm": 0.40999543144186623,
+    "shift_mm": 0.0,
+    "wood_vertices": 132,
+    "new_control_heel_mm": 2.8500001041323864,
+    "nonwood_vertices": 105,
+    "rows": 22,
+    "sides": 6
+  },
+  "Axil · arm0.side0.shoot0/n0": {
+    "root_mm": 2.6000002700057796,
+    "distal_mm": 1.5600000184157843,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.05226452698241,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side0.shoot0/n1": {
+    "root_mm": 2.600000099633099,
+    "distal_mm": 1.5600000046482259,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.849536487213789,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side0.shoot0/n2": {
+    "root_mm": 2.6000000518494804,
+    "distal_mm": 1.5599998213175,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.6467079121289907,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side0.shoot0/n3": {
+    "root_mm": 2.6000002044859856,
+    "distal_mm": 1.5600001436371678,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.4439858989743959,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side0.shoot0/n4": {
+    "root_mm": 2.599999910204488,
+    "distal_mm": 1.5599999922284118,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.2412730945742199,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side0.shoot0/n5": {
+    "root_mm": 2.6000000020043466,
+    "distal_mm": 1.5600001291005299,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.0384174291484762,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side0.shoot0/n6": {
+    "root_mm": 2.6000001701770254,
+    "distal_mm": 1.5599998892831015,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.8356740031408363,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side0.shoot1/n0": {
+    "root_mm": 2.599999898622512,
+    "distal_mm": 1.5599999255859767,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.8433941928521733,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side0.shoot1/n1": {
+    "root_mm": 2.6000001264961137,
+    "distal_mm": 1.5600001456307135,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.6612613542208536,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side0.shoot1/n2": {
+    "root_mm": 2.599999933719063,
+    "distal_mm": 1.5600000035066168,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.479139816543251,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side0.shoot1/n3": {
+    "root_mm": 2.6000000854183956,
+    "distal_mm": 1.560000031854795,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.2970051287624702,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side0.shoot1/n4": {
+    "root_mm": 2.6000000802218732,
+    "distal_mm": 1.5600001374467714,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.1148490324978608,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side0.shoot1/n5": {
+    "root_mm": 2.600000163984969,
+    "distal_mm": 1.56000030709793,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.9327631491524536,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side0.shoot1/n6": {
+    "root_mm": 2.6000000892132245,
+    "distal_mm": 1.5600001221471362,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.7505979362406824,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side1.shoot0/n0": {
+    "root_mm": 2.5999998821901626,
+    "distal_mm": 1.5599999415534347,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.8301438152243217,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side1.shoot0/n1": {
+    "root_mm": 2.5999999206426936,
+    "distal_mm": 1.5600001285190543,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.6493306530806096,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side1.shoot0/n2": {
+    "root_mm": 2.599999846948894,
+    "distal_mm": 1.5600001433274038,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.4684926749248957,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side1.shoot0/n3": {
+    "root_mm": 2.6000002056025617,
+    "distal_mm": 1.5600000544239705,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.2876551959767968,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side1.shoot0/n4": {
+    "root_mm": 2.59999972843886,
+    "distal_mm": 1.560000132687616,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.1068612488774694,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side1.shoot0/n5": {
+    "root_mm": 2.6000000884327847,
+    "distal_mm": 1.5600001197759612,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.9260213026488824,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side1.shoot0/n6": {
+    "root_mm": 2.599999951082539,
+    "distal_mm": 1.5600000133938488,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.7452113520739778,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side1.shoot1/n0": {
+    "root_mm": 2.5999998725758826,
+    "distal_mm": 1.5599999034592535,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.6353909221603475,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side1.shoot1/n1": {
+    "root_mm": 2.5999999463804695,
+    "distal_mm": 1.559999762231407,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.4738364254374834,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side1.shoot1/n2": {
+    "root_mm": 2.59999984734039,
+    "distal_mm": 1.5600003176346178,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.312292900426898,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side1.shoot1/n3": {
+    "root_mm": 2.599999959264238,
+    "distal_mm": 1.5599998989257444,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.150678124548913,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side1.shoot1/n4": {
+    "root_mm": 2.6000003610964857,
+    "distal_mm": 1.5600001688704068,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.9891000519937563,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side1.shoot1/n5": {
+    "root_mm": 2.599999943725982,
+    "distal_mm": 1.5600000835459928,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.8274976658155706,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side1.shoot1/n6": {
+    "root_mm": 2.5999999888399885,
+    "distal_mm": 1.5599999664863717,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.6659073289432901,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side1/n4": {
+    "root_mm": 2.600000021402325,
+    "distal_mm": 1.5600002348459217,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.600000021402325,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side1/n5": {
+    "root_mm": 2.5999997512003272,
+    "distal_mm": 1.5600000936471785,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.5999997512003272,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side1/n6": {
+    "root_mm": 2.599999953351322,
+    "distal_mm": 1.5599999655479264,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.273245187507603,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side2.shoot0/n0": {
+    "root_mm": 2.600000249830907,
+    "distal_mm": 1.5600001141923436,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.6233984985823207,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side2.shoot0/n1": {
+    "root_mm": 2.60000025833819,
+    "distal_mm": 1.5600000544600905,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.4629967969448507,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side2.shoot0/n2": {
+    "root_mm": 2.599999920815084,
+    "distal_mm": 1.5599999093602763,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.3025891974910067,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side2.shoot0/n3": {
+    "root_mm": 2.6000001399569586,
+    "distal_mm": 1.5600001094746858,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.1421615747175957,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side2.shoot0/n4": {
+    "root_mm": 2.5999999726246577,
+    "distal_mm": 1.560000115010613,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.981791386404033,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side2.shoot0/n5": {
+    "root_mm": 2.5999999133163403,
+    "distal_mm": 1.5599999519895356,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.8214446210303249,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side2.shoot0/n6": {
+    "root_mm": 2.5999998756454876,
+    "distal_mm": 1.5600000089219614,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.6610141676962141,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side2.shoot1/n0": {
+    "root_mm": 2.5999999943602012,
+    "distal_mm": 1.5600002740258565,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.4513197196411427,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side2.shoot1/n1": {
+    "root_mm": 2.600000073634304,
+    "distal_mm": 1.5599999970690366,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.3079308453472194,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side2.shoot1/n2": {
+    "root_mm": 2.600000124435728,
+    "distal_mm": 1.5599999976744812,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.1645583434276405,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side2.shoot1/n3": {
+    "root_mm": 2.600000024481829,
+    "distal_mm": 1.560000026020227,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.021153844837496,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side2.shoot1/n4": {
+    "root_mm": 2.6000002431581817,
+    "distal_mm": 1.5600000446993685,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.8777768718130083,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side2.shoot1/n5": {
+    "root_mm": 2.6000000258534484,
+    "distal_mm": 1.5599999936942985,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.7343526029198765,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side2.shoot1/n6": {
+    "root_mm": 2.6000001627508444,
+    "distal_mm": 1.5600000232271194,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.5909723435499561,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side2/n0": {
+    "root_mm": 2.5999999418360673,
+    "distal_mm": 1.560000222164146,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.5999999418360673,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side2/n1": {
+    "root_mm": 2.5999999473606583,
+    "distal_mm": 1.5599997549851055,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.5999999473606583,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side2/n2": {
+    "root_mm": 2.599999890680615,
+    "distal_mm": 1.5600000129561067,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.599999890680615,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side2/n3": {
+    "root_mm": 2.6000000964426775,
+    "distal_mm": 1.5599999449845863,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000000964426775,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side2/n4": {
+    "root_mm": 2.6000001216812527,
+    "distal_mm": 1.56000017518776,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000001216812527,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side2/n5": {
+    "root_mm": 2.600000076096633,
+    "distal_mm": 1.5600001307659157,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.600000076096633,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm0.side2/n6": {
+    "root_mm": 2.600000105793647,
+    "distal_mm": 1.559999812596093,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.086689196648532,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side0.shoot0/n0": {
+    "root_mm": 2.6000001151528447,
+    "distal_mm": 1.5599999578031032,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.9466700505713572,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side0.shoot0/n1": {
+    "root_mm": 2.600000050492103,
+    "distal_mm": 1.5600000035296893,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.7543547974708973,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side0.shoot0/n2": {
+    "root_mm": 2.5999999420567517,
+    "distal_mm": 1.5599999525492598,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.5619691439703314,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side0.shoot0/n3": {
+    "root_mm": 2.6000002089463647,
+    "distal_mm": 1.5600000991247989,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.36967307123964,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side0.shoot0/n4": {
+    "root_mm": 2.6000000050363696,
+    "distal_mm": 1.559999950021771,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.1773134856943368,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side0.shoot0/n5": {
+    "root_mm": 2.600000016865478,
+    "distal_mm": 1.56000009133049,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.9850062081284997,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side0.shoot0/n6": {
+    "root_mm": 2.599999928455944,
+    "distal_mm": 1.5599999577028318,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.7926769827893648,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side0.shoot1/n0": {
+    "root_mm": 2.60000007425796,
+    "distal_mm": 1.5600001367396303,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.743367661729763,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side0.shoot1/n1": {
+    "root_mm": 2.6000002678368177,
+    "distal_mm": 1.5599999034054841,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.5711429580942733,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side0.shoot1/n2": {
+    "root_mm": 2.6000003814586004,
+    "distal_mm": 1.5600000389441524,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.3988464273330499,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side0.shoot1/n3": {
+    "root_mm": 2.600000205710306,
+    "distal_mm": 1.560000006925315,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.2266408618162805,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side0.shoot1/n4": {
+    "root_mm": 2.600000144416673,
+    "distal_mm": 1.5600000654446005,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.0543677261772597,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side0.shoot1/n5": {
+    "root_mm": 2.600000193038292,
+    "distal_mm": 1.560000196425909,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.882120333928173,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side0.shoot1/n6": {
+    "root_mm": 2.599999848237111,
+    "distal_mm": 1.5599998584709314,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.7098905305373454,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side1.shoot0/n0": {
+    "root_mm": 2.5999999645899465,
+    "distal_mm": 1.559999952585428,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.7306284021391616,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side1.shoot0/n1": {
+    "root_mm": 2.600000165423004,
+    "distal_mm": 1.559999877260312,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.5596279671100413,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side1.shoot0/n2": {
+    "root_mm": 2.599999979343551,
+    "distal_mm": 1.560000019636761,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.3886283808964712,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side1.shoot0/n3": {
+    "root_mm": 2.6000001473108183,
+    "distal_mm": 1.5600002441010223,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.2176520145231307,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side1.shoot0/n4": {
+    "root_mm": 2.600000187285755,
+    "distal_mm": 1.5600000972500885,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.046646812227493,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side1.shoot0/n5": {
+    "root_mm": 2.6000000080800327,
+    "distal_mm": 1.5600000346264569,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.8756728178132006,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side1.shoot0/n6": {
+    "root_mm": 2.5999999546823416,
+    "distal_mm": 1.5599999113015972,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.7046973904432405,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side1.shoot1/n0": {
+    "root_mm": 2.6000002078173274,
+    "distal_mm": 1.5600000010915922,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.5454844568480213,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side1.shoot1/n1": {
+    "root_mm": 2.6000000811126225,
+    "distal_mm": 1.5600001583748628,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.3927730481727165,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side1.shoot1/n2": {
+    "root_mm": 2.6000000414032653,
+    "distal_mm": 1.5600002223998897,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.2401208575488285,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side1.shoot1/n3": {
+    "root_mm": 2.6000000467508677,
+    "distal_mm": 1.5600001112232946,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.0873763894456323,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side1.shoot1/n4": {
+    "root_mm": 2.6000000686652385,
+    "distal_mm": 1.559999981552897,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.9347190018067214,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side1.shoot1/n5": {
+    "root_mm": 2.5999998710331162,
+    "distal_mm": 1.5599999470480654,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.7819994942012757,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side1.shoot1/n6": {
+    "root_mm": 2.599999845907636,
+    "distal_mm": 1.5600002908921808,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.629326074857755,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side1/n6": {
+    "root_mm": 2.6000002032910787,
+    "distal_mm": 1.5600000402427139,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.1830580024168316,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side2.shoot0/n0": {
+    "root_mm": 2.599999768173278,
+    "distal_mm": 1.5600001877372218,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.5342045851627515,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side2.shoot0/n1": {
+    "root_mm": 2.5999999034757004,
+    "distal_mm": 1.5599996770590674,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.3825924450127858,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side2.shoot0/n2": {
+    "root_mm": 2.600000040288173,
+    "distal_mm": 1.559999999741435,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.2310318836085186,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side2.shoot0/n3": {
+    "root_mm": 2.600000054740652,
+    "distal_mm": 1.5599998917661095,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.079451778072397,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side2.shoot0/n4": {
+    "root_mm": 2.600000075465811,
+    "distal_mm": 1.5599999854171813,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.9278869081742764,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side2.shoot0/n5": {
+    "root_mm": 2.5999999556771143,
+    "distal_mm": 1.5599999106946438,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.7762756275987771,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side2.shoot0/n6": {
+    "root_mm": 2.6000002306304184,
+    "distal_mm": 1.559999869038582,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.624719227439791,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side2.shoot1/n0": {
+    "root_mm": 2.6000002338954316,
+    "distal_mm": 1.5600002290823296,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.3756630977165574,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side2.shoot1/n1": {
+    "root_mm": 2.5999999755467056,
+    "distal_mm": 1.5600002857532098,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.2397309606205573,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side2.shoot1/n2": {
+    "root_mm": 2.5999999830495177,
+    "distal_mm": 1.5599997579904403,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.1038018625597301,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side2.shoot1/n3": {
+    "root_mm": 2.6000002125574557,
+    "distal_mm": 1.5600001817746416,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.9679195295137244,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side2.shoot1/n4": {
+    "root_mm": 2.5999999786901857,
+    "distal_mm": 1.5599997685810292,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.8319918815229306,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side2.shoot1/n5": {
+    "root_mm": 2.5999999789238357,
+    "distal_mm": 1.5600000094843585,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.6960610565054358,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side2.shoot1/n6": {
+    "root_mm": 2.6000000602804714,
+    "distal_mm": 1.5599998897748244,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.560158145210181,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side2/n2": {
+    "root_mm": 2.599999945296747,
+    "distal_mm": 1.5599999144578947,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.599999945296747,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side2/n3": {
+    "root_mm": 2.6000000755835004,
+    "distal_mm": 1.5599997471649478,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000000755835004,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side2/n4": {
+    "root_mm": 2.5999998852121973,
+    "distal_mm": 1.5600003274987713,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.5999998852121973,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side2/n5": {
+    "root_mm": 2.600000127365319,
+    "distal_mm": 1.5600000218014298,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.501087752589163,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm1.side2/n6": {
+    "root_mm": 2.6000000839799804,
+    "distal_mm": 1.560000282492646,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.9929977647699295,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.bridge.spur/n0": {
+    "root_mm": 2.6000001399809443,
+    "distal_mm": 1.560000050028032,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.6502404280426588,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.bridge.spur/n1": {
+    "root_mm": 2.6000000824878553,
+    "distal_mm": 1.5600001058886384,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.5142929601940844,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.bridge.spur/n2": {
+    "root_mm": 2.5999997739635075,
+    "distal_mm": 1.560000089922312,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.3784054078265586,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.bridge.spur/n3": {
+    "root_mm": 2.5999998317287427,
+    "distal_mm": 1.559999960768763,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.2425008987768837,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.bridge.spur/n4": {
+    "root_mm": 2.5999998563410314,
+    "distal_mm": 1.5599998443435108,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.1065926782082698,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.bridge.spur/n5": {
+    "root_mm": 2.599999960487872,
+    "distal_mm": 1.5600000929811952,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.970661053336256,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.bridge.spur/n6": {
+    "root_mm": 2.600000082966751,
+    "distal_mm": 1.5600000547557897,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.8347288172889109,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side0.shoot0/n0": {
+    "root_mm": 2.599999889874476,
+    "distal_mm": 1.5599998741727075,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.8125405693982974,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side0.shoot0/n1": {
+    "root_mm": 2.6000000115973205,
+    "distal_mm": 1.5600002476369212,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.6334409856182843,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side0.shoot0/n2": {
+    "root_mm": 2.6000001039404648,
+    "distal_mm": 1.5600000408407202,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.4544151510031869,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side0.shoot0/n3": {
+    "root_mm": 2.6000000397187484,
+    "distal_mm": 1.5600000661011413,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.275275662321368,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side0.shoot0/n4": {
+    "root_mm": 2.6000002295502282,
+    "distal_mm": 1.5600002343618196,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.0962101802101207,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side0.shoot0/n5": {
+    "root_mm": 2.6000001424000043,
+    "distal_mm": 1.5600000869491493,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.917165453855262,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side0.shoot0/n6": {
+    "root_mm": 2.600000069104512,
+    "distal_mm": 1.5600000148184991,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.7380544780573225,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side0.shoot1/n0": {
+    "root_mm": 2.5999998903079744,
+    "distal_mm": 1.559999899918822,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.6194093119241688,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side0.shoot1/n1": {
+    "root_mm": 2.6000001907581565,
+    "distal_mm": 1.5599999953320614,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.4593815090550424,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side0.shoot1/n2": {
+    "root_mm": 2.59999980008244,
+    "distal_mm": 1.5599998528845025,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.2994048497576518,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side0.shoot1/n3": {
+    "root_mm": 2.600000084908818,
+    "distal_mm": 1.5600001846754932,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.1394021466722306,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side0.shoot1/n4": {
+    "root_mm": 2.599999975492875,
+    "distal_mm": 1.5600002265704151,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.9793787614533899,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side0.shoot1/n5": {
+    "root_mm": 2.6000000553294407,
+    "distal_mm": 1.560000038062769,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.8194024097132275,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side0.shoot1/n6": {
+    "root_mm": 2.5999999896001644,
+    "distal_mm": 1.5600001242979658,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.6594225608873631,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side0/n2": {
+    "root_mm": 2.599999760611018,
+    "distal_mm": 1.5600000604361235,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.599999760611018,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side0/n3": {
+    "root_mm": 2.5999998476096593,
+    "distal_mm": 1.5599999584747748,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.5999998476096593,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side0/n4": {
+    "root_mm": 2.60000025971985,
+    "distal_mm": 1.5600001458184087,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.60000025971985,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side0/n5": {
+    "root_mm": 2.5999998886292497,
+    "distal_mm": 1.5599998719537147,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.5999998886292497,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side0/n6": {
+    "root_mm": 2.6000002940900155,
+    "distal_mm": 1.5600000482828902,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.249966500796457,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side1.shoot0/n0": {
+    "root_mm": 2.600000022659927,
+    "distal_mm": 1.5600000348440022,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.6074601726966113,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side1.shoot0/n1": {
+    "root_mm": 2.600000247423936,
+    "distal_mm": 1.559999916303174,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.4486464275290611,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side1.shoot0/n2": {
+    "root_mm": 2.600000114682813,
+    "distal_mm": 1.5600000019797138,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.2898080482917942,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side1.shoot0/n3": {
+    "root_mm": 2.599999879713777,
+    "distal_mm": 1.5599998355816835,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.130983286922148,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side1.shoot0/n4": {
+    "root_mm": 2.6000001104833035,
+    "distal_mm": 1.5600001401069374,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.9721750418839022,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side1.shoot0/n5": {
+    "root_mm": 2.599999965072598,
+    "distal_mm": 1.5599999695063196,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.8133674976831525,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side1.shoot0/n6": {
+    "root_mm": 2.599999992343147,
+    "distal_mm": 1.5600000060140662,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.6545191122775056,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side1.shoot1/n0": {
+    "root_mm": 2.600000095216638,
+    "distal_mm": 1.5600000531192377,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.4376348968038553,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side1.shoot1/n1": {
+    "root_mm": 2.599999707555347,
+    "distal_mm": 1.5600000644261816,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.2955527844768506,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side1.shoot1/n2": {
+    "root_mm": 2.5999999596311034,
+    "distal_mm": 1.5600000765844704,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.1535311500148477,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side1.shoot1/n3": {
+    "root_mm": 2.6000002720562216,
+    "distal_mm": 1.5600002178166086,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.011519503126906,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side1.shoot1/n4": {
+    "root_mm": 2.5999999408265686,
+    "distal_mm": 1.5600000259130185,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.8694569457616766,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side1.shoot1/n5": {
+    "root_mm": 2.600000111425528,
+    "distal_mm": 1.5600000658657185,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.7274382666470075,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side1.shoot1/n6": {
+    "root_mm": 2.599999996473953,
+    "distal_mm": 1.5599999938701479,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.5853594202052,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side2.shoot0/n0": {
+    "root_mm": 2.5999999610321276,
+    "distal_mm": 1.5600000130782028,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.4274548497280517,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side2.shoot0/n1": {
+    "root_mm": 2.5999998840265177,
+    "distal_mm": 1.559999959354847,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.2864513043832995,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side2.shoot0/n2": {
+    "root_mm": 2.6000002015106056,
+    "distal_mm": 1.5600000619029537,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.1454438083073277,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side2.shoot0/n3": {
+    "root_mm": 2.600000321474432,
+    "distal_mm": 1.56000020943143,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.0043725404758108,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side2.shoot0/n4": {
+    "root_mm": 2.599999902602165,
+    "distal_mm": 1.5600000546377897,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.8633203025774324,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side2.shoot0/n5": {
+    "root_mm": 2.599999870822355,
+    "distal_mm": 1.5600002858460245,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.722311973065078,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side2.shoot0/n6": {
+    "root_mm": 2.6000000629438498,
+    "distal_mm": 1.5599999466885581,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.5812053481927509,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side2.shoot1/n0": {
+    "root_mm": 2.6000000592646155,
+    "distal_mm": 1.5599999080702345,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.2893756531452747,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side2.shoot1/n1": {
+    "root_mm": 2.59999994529293,
+    "distal_mm": 1.5600000267902008,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.161970320521089,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side2.shoot1/n2": {
+    "root_mm": 2.6000000131835863,
+    "distal_mm": 1.5599998773248747,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.034596751672944,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side2.shoot1/n3": {
+    "root_mm": 2.6000000933974605,
+    "distal_mm": 1.5600000888424883,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.9072052101767344,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side2.shoot1/n4": {
+    "root_mm": 2.6000000507463423,
+    "distal_mm": 1.559999970638824,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.7798223570324316,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side2.shoot1/n5": {
+    "root_mm": 2.600000059441361,
+    "distal_mm": 1.5600000191202257,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.6524171521788307,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side2.shoot1/n6": {
+    "root_mm": 2.600000037607996,
+    "distal_mm": 1.560000092302503,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.5250124164020405,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side2/n0": {
+    "root_mm": 2.600000218124456,
+    "distal_mm": 1.5599999111469998,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.600000218124456,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side2/n1": {
+    "root_mm": 2.6000001207087533,
+    "distal_mm": 1.5600001738470413,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000001207087533,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side2/n2": {
+    "root_mm": 2.6000000477225504,
+    "distal_mm": 1.560000160492551,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000000477225504,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side2/n3": {
+    "root_mm": 2.600000094914764,
+    "distal_mm": 1.560000103233992,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.600000094914764,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side2/n4": {
+    "root_mm": 2.600000141326139,
+    "distal_mm": 1.5600000236790146,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.600000141326139,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side2/n5": {
+    "root_mm": 2.600000295100013,
+    "distal_mm": 1.5599999707603547,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.347004200468183,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm2.side2/n6": {
+    "root_mm": 2.600000131131607,
+    "distal_mm": 1.5600001747073307,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.8702129905027696,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.inflex/n0": {
+    "root_mm": 2.6000002095503456,
+    "distal_mm": 1.5600001110753785,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000002095503456,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.inflex/n1": {
+    "root_mm": 2.600000156564513,
+    "distal_mm": 1.560000058416514,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.600000156564513,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.inflex/n2": {
+    "root_mm": 2.599999905886382,
+    "distal_mm": 1.55999987145616,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.599999905886382,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.inflex/n3": {
+    "root_mm": 2.6000002083060014,
+    "distal_mm": 1.560000094653122,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000002083060014,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.inflex/n4": {
+    "root_mm": 2.5999999815063246,
+    "distal_mm": 1.559999777545285,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.5999999815063246,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.inflex/n5": {
+    "root_mm": 2.59999998106316,
+    "distal_mm": 1.5600002001300852,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.4244162767305975,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.inflex/n6": {
+    "root_mm": 2.5999998799541326,
+    "distal_mm": 1.559999973312361,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.917670774751355,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side0.shoot0/n0": {
+    "root_mm": 2.600000239607091,
+    "distal_mm": 1.5600000858976737,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.6154251986693586,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side0.shoot0/n1": {
+    "root_mm": 2.600000234183106,
+    "distal_mm": 1.560000113494365,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.455806477430199,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side0.shoot0/n2": {
+    "root_mm": 2.6000001995047555,
+    "distal_mm": 1.559999781647645,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.2961854346389752,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side0.shoot0/n3": {
+    "root_mm": 2.5999999106583,
+    "distal_mm": 1.559999991770816,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.1366016973069732,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side0.shoot0/n4": {
+    "root_mm": 2.600000228686761,
+    "distal_mm": 1.559999832597419,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.9769949412600134,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side0.shoot0/n5": {
+    "root_mm": 2.5999999208192097,
+    "distal_mm": 1.5600000385136106,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.817388102318303,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side0.shoot0/n6": {
+    "root_mm": 2.6000000674899493,
+    "distal_mm": 1.560000057858628,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.6577716293633055,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side0.shoot1/n0": {
+    "root_mm": 2.600000083669844,
+    "distal_mm": 1.5600001738935414,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.4444174464265618,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side0.shoot1/n1": {
+    "root_mm": 2.599999800009431,
+    "distal_mm": 1.5599999082076836,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.3017418451906617,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side0.shoot1/n2": {
+    "root_mm": 2.6000001530604804,
+    "distal_mm": 1.5600001579651839,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.1590003588407802,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side0.shoot1/n3": {
+    "root_mm": 2.5999999136485936,
+    "distal_mm": 1.5599999281383625,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.0163217014584907,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side0.shoot1/n4": {
+    "root_mm": 2.5999999784553234,
+    "distal_mm": 1.560000004685477,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.873569834354236,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side0.shoot1/n5": {
+    "root_mm": 2.599999919060072,
+    "distal_mm": 1.5600001934339234,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.7308850547370359,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side0.shoot1/n6": {
+    "root_mm": 2.6000002096826664,
+    "distal_mm": 1.5600002076191848,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.5881579962988486,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side1.shoot0/n0": {
+    "root_mm": 2.599999946234822,
+    "distal_mm": 1.5599998582162389,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.4342175929204792,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side1.shoot0/n1": {
+    "root_mm": 2.5999999853678974,
+    "distal_mm": 1.5600000022451326,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.2925216928196006,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side1.shoot0/n2": {
+    "root_mm": 2.6000000485193393,
+    "distal_mm": 1.5600000185493688,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.150810679312187,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side1.shoot0/n3": {
+    "root_mm": 2.5999999109019956,
+    "distal_mm": 1.5599998597988933,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.0091345305058657,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side1.shoot0/n4": {
+    "root_mm": 2.5999997948620948,
+    "distal_mm": 1.5600000359228994,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.8673794467598933,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side1.shoot0/n5": {
+    "root_mm": 2.6000001961162384,
+    "distal_mm": 1.560000083564494,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.7257088119515909,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side1.shoot0/n6": {
+    "root_mm": 2.6000000006312805,
+    "distal_mm": 1.5600000930443052,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.5839863045685876,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side1.shoot1/n0": {
+    "root_mm": 2.600000141283876,
+    "distal_mm": 1.5599999431432412,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.2946440291687136,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side1.shoot1/n1": {
+    "root_mm": 2.6000001765113994,
+    "distal_mm": 1.5600001092484508,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.166758065869899,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side1.shoot1/n2": {
+    "root_mm": 2.599999844731338,
+    "distal_mm": 1.5599999425321864,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.0388188500257751,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side1.shoot1/n3": {
+    "root_mm": 2.5999998757821703,
+    "distal_mm": 1.5599999385975523,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.9109198143168935,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side1.shoot1/n4": {
+    "root_mm": 2.5999998612472472,
+    "distal_mm": 1.5599997411616016,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.7829968907988135,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side1.shoot1/n5": {
+    "root_mm": 2.6000000521363718,
+    "distal_mm": 1.5599999952277186,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.655094015767028,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side1.shoot1/n6": {
+    "root_mm": 2.600000045282942,
+    "distal_mm": 1.559999809569589,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.5271307608044544,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side1/n6": {
+    "root_mm": 2.600000017035145,
+    "distal_mm": 1.5600000930740061,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.8702083561124747,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side2.shoot0/n0": {
+    "root_mm": 2.600000082917837,
+    "distal_mm": 1.5600001789769853,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.2867604970477777,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side2.shoot0/n1": {
+    "root_mm": 2.5999998696941193,
+    "distal_mm": 1.5600001029732498,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.1596556329749104,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side2.shoot0/n2": {
+    "root_mm": 2.600000021074564,
+    "distal_mm": 1.5599999731548726,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.0324960699909995,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side2.shoot0/n3": {
+    "root_mm": 2.5999999909930684,
+    "distal_mm": 1.5600000502670957,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.9053383080809492,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side2.shoot0/n4": {
+    "root_mm": 2.6000002554718735,
+    "distal_mm": 1.559999900973303,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.778245580148029,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side2.shoot0/n5": {
+    "root_mm": 2.6000000865694566,
+    "distal_mm": 1.56000012893358,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.6511084335166131,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side2.shoot0/n6": {
+    "root_mm": 2.5999999708436654,
+    "distal_mm": 1.5600000255357576,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.5239427016575745,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side2.shoot1/n0": {
+    "root_mm": 2.600000052120073,
+    "distal_mm": 1.5600000010600514,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.187082131319478,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side2.shoot1/n1": {
+    "root_mm": 2.5999999807626493,
+    "distal_mm": 1.5599999547080539,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.0697655833637016,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side2.shoot1/n2": {
+    "root_mm": 2.600000198698598,
+    "distal_mm": 1.5600001707634452,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.9524948626242894,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side2/n1": {
+    "root_mm": 2.5999999913772656,
+    "distal_mm": 1.560000079524401,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.5999999913772656,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side2/n2": {
+    "root_mm": 2.599999999738771,
+    "distal_mm": 1.559999894968668,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.599999999738771,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side2/n3": {
+    "root_mm": 2.599999949693809,
+    "distal_mm": 1.560000069622772,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.599999949693809,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side2/n4": {
+    "root_mm": 2.5999999381789336,
+    "distal_mm": 1.5600000156772749,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.537617183461939,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side2/n5": {
+    "root_mm": 2.60000012649777,
+    "distal_mm": 1.5600002797417098,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.1091128107629884,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side2/n6": {
+    "root_mm": 2.6000001146408054,
+    "distal_mm": 1.5600001896236628,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.6806608279514366,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side0.shoot0/n0": {
+    "root_mm": 2.600000235905529,
+    "distal_mm": 1.5600002148971164,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.3819391093935272,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side0.shoot0/n1": {
+    "root_mm": 2.5999999326397956,
+    "distal_mm": 1.560000057053994,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.2454224957051534,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side0.shoot0/n2": {
+    "root_mm": 2.6000002119631134,
+    "distal_mm": 1.560000135833891,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.1088579971550467,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side0.shoot0/n3": {
+    "root_mm": 2.6000000194228163,
+    "distal_mm": 1.560000131008804,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.9723009104609612,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side0.shoot0/n4": {
+    "root_mm": 2.5999998069542514,
+    "distal_mm": 1.5600002750728301,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.835766413024986,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side0.shoot0/n5": {
+    "root_mm": 2.600000265688074,
+    "distal_mm": 1.5600001051212131,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.6992416364885348,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side0.shoot0/n6": {
+    "root_mm": 2.6000000118818303,
+    "distal_mm": 1.5599998843607623,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.5627045514821775,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side0.shoot1/n0": {
+    "root_mm": 2.5999998012893717,
+    "distal_mm": 1.5600000770464515,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.2544491057178588,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side0.shoot1/n1": {
+    "root_mm": 2.599999889485285,
+    "distal_mm": 1.5599999339545096,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.1305027703678208,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side0.shoot1/n2": {
+    "root_mm": 2.6000000266403247,
+    "distal_mm": 1.5600000231342934,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.0065775259009428,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side0.shoot1/n3": {
+    "root_mm": 2.6000001750918464,
+    "distal_mm": 1.559999935168635,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.8826615236370053,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side0.shoot1/n4": {
+    "root_mm": 2.6000001613811055,
+    "distal_mm": 1.5600002134762962,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.7586837902715099,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side0.shoot1/n5": {
+    "root_mm": 2.6000000578226174,
+    "distal_mm": 1.560000074990969,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.6347241795752432,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side0.shoot1/n6": {
+    "root_mm": 2.599999845351909,
+    "distal_mm": 1.559999935141308,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.5107892044705237,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side1.shoot0/n0": {
+    "root_mm": 2.599999848555227,
+    "distal_mm": 1.5599999440891235,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.2474311209986504,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side1.shoot0/n1": {
+    "root_mm": 2.599999747859831,
+    "distal_mm": 1.5600000856160587,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.1241681429302584,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side1.shoot0/n2": {
+    "root_mm": 2.6000000231203577,
+    "distal_mm": 1.5599998708783196,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.0009472745754187,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side1.shoot0/n3": {
+    "root_mm": 2.6000000263850844,
+    "distal_mm": 1.559999931187491,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.8777119562999766,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side1.shoot0/n4": {
+    "root_mm": 2.600000016374991,
+    "distal_mm": 1.5600000643710927,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.7544139588409433,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side1.shoot0/n5": {
+    "root_mm": 2.6000001234127748,
+    "distal_mm": 1.5600000897727464,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.631193240185432,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side1.shoot0/n6": {
+    "root_mm": 2.600000082129708,
+    "distal_mm": 1.5600000657575046,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.507947160162452,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side1.shoot1/n0": {
+    "root_mm": 2.6000001252959444,
+    "distal_mm": 1.5600000320106304,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.1625415013502782,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side1.shoot1/n1": {
+    "root_mm": 2.600000099637056,
+    "distal_mm": 1.560000093368009,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.0476651585878662,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side1/n4": {
+    "root_mm": 2.599999940069135,
+    "distal_mm": 1.5599999669951754,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.4311521833206484,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side1/n5": {
+    "root_mm": 2.600000234027527,
+    "distal_mm": 1.5600001388984106,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.020643439165902,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side1/n6": {
+    "root_mm": 2.6000000490290414,
+    "distal_mm": 1.560000106554046,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.6101730081422911,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side2.shoot0/n0": {
+    "root_mm": 2.6000001025266566,
+    "distal_mm": 1.5600000537948244,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.1585951505653607,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side2.shoot0/n1": {
+    "root_mm": 2.599999811709707,
+    "distal_mm": 1.5599999571400507,
+    "shift_mm": 0.5113636363636362,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.0441203782292872,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side2/n0": {
+    "root_mm": 2.600000019742769,
+    "distal_mm": 1.5600001046422636,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.600000019742769,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side2/n1": {
+    "root_mm": 2.6000001681292364,
+    "distal_mm": 1.5600001359135687,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000001681292364,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side2/n2": {
+    "root_mm": 2.599999966470697,
+    "distal_mm": 1.5599999018699129,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.599999966470697,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side2/n3": {
+    "root_mm": 2.60000017902816,
+    "distal_mm": 1.560000100787872,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.5334015993798937,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side2/n4": {
+    "root_mm": 2.599999819499879,
+    "distal_mm": 1.5600000218547754,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.1674195442303854,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side2/n5": {
+    "root_mm": 2.6000000924855344,
+    "distal_mm": 1.5600001654742102,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.8014370997824785,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side2/n6": {
+    "root_mm": 2.600000196163031,
+    "distal_mm": 1.5600000490082482,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.4354911560058428,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm5.side0.shoot0/n0": {
+    "root_mm": 2.5999999954695734,
+    "distal_mm": 1.5599998977391634,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.1585584403149394,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm5.side0/n0": {
+    "root_mm": 2.6000000695105143,
+    "distal_mm": 1.5599999222421979,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000000695105143,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm5.side0/n1": {
+    "root_mm": 2.5999999025744573,
+    "distal_mm": 1.5600000459204613,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.5999999025744573,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm5.side0/n2": {
+    "root_mm": 2.600000116136463,
+    "distal_mm": 1.5600001458553066,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.600000116136463,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm5.side0/n3": {
+    "root_mm": 2.60000022661465,
+    "distal_mm": 1.5600000414911335,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.508532325517913,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm5.side0/n4": {
+    "root_mm": 2.6000002521931385,
+    "distal_mm": 1.5600002324693054,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.1461771236119356,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm5.side0/n5": {
+    "root_mm": 2.60000020089408,
+    "distal_mm": 1.5600001314375103,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.7837857460623405,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm5.side0/n6": {
+    "root_mm": 2.599999907069275,
+    "distal_mm": 1.5599998906570731,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.421417160732334,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm5.side1/n0": {
+    "root_mm": 2.599999991158988,
+    "distal_mm": 1.559999885522827,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.599999991158988,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm5.side1/n1": {
+    "root_mm": 2.6000002192190395,
+    "distal_mm": 1.5600002296390691,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000002192190395,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm5.side1/n2": {
+    "root_mm": 2.6000002182212727,
+    "distal_mm": 1.5599998736234195,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.5605254527177466,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm5.side1/n3": {
+    "root_mm": 2.6000000963347776,
+    "distal_mm": 1.5600000969696008,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.2373282528957334,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm5.side1/n4": {
+    "root_mm": 2.6000001041855687,
+    "distal_mm": 1.5600000596339685,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.9141091067882865,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm5.side1/n5": {
+    "root_mm": 2.600000118282992,
+    "distal_mm": 1.5599999971193657,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.5909520658836895,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm5.side1/n6": {
+    "root_mm": 2.599999780930403,
+    "distal_mm": 1.5599998591996298,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.2677541283172946,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm5.side2/n0": {
+    "root_mm": 2.6000002552953654,
+    "distal_mm": 1.5600001128609713,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000002552953654,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm5.side2/n1": {
+    "root_mm": 2.6000001644283954,
+    "distal_mm": 1.5600000385991442,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.594554139561476,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm5.side2/n2": {
+    "root_mm": 2.600000230303466,
+    "distal_mm": 1.5599997670886705,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.3037784566093293,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm5.side2/n3": {
+    "root_mm": 2.5999999525606197,
+    "distal_mm": 1.5600000083817143,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.012997118741772,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm5.side2/n4": {
+    "root_mm": 2.599999971849384,
+    "distal_mm": 1.5599999430934766,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.7222195672096186,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm5.side2/n5": {
+    "root_mm": 2.59999990883906,
+    "distal_mm": 1.5600000648012744,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.4314282085276024,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm5/n1": {
+    "root_mm": 2.6000000731312034,
+    "distal_mm": 1.5600000800980247,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000000731312034,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm5/n2": {
+    "root_mm": 2.6000000893903747,
+    "distal_mm": 1.5600000210609293,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000000893903747,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm5/n3": {
+    "root_mm": 2.6000001345415176,
+    "distal_mm": 1.5600001410926356,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000001345415176,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm5/n4": {
+    "root_mm": 2.5999996799166025,
+    "distal_mm": 1.5600000817925097,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.5999996799166025,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm5/n5": {
+    "root_mm": 2.599999859772589,
+    "distal_mm": 1.5600001081235126,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.599999859772589,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm5/n6": {
+    "root_mm": 2.6000002355042615,
+    "distal_mm": 1.5600001496043283,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 2.6000002355042615,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Whip · arm3.side2.shoot1": {
+    "root_mm": 2.8500000050796865,
+    "distal_mm": 0.41000051057632997,
+    "shift_mm": 0.0,
+    "wood_vertices": 132,
+    "new_control_heel_mm": 0.7030205190635936,
+    "nonwood_vertices": 105,
+    "rows": 22,
+    "sides": 6
+  },
+  "Axil · arm3.side2.shoot1/n3": {
+    "root_mm": 2.5999999679389836,
+    "distal_mm": 1.5600001311249991,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.8351833277868623,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm3.side2.shoot1/n4": {
+    "root_mm": 2.599999891532825,
+    "distal_mm": 1.5599998569886302,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.7179174537038374,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side1.shoot1/n2": {
+    "root_mm": 2.599999975325384,
+    "distal_mm": 1.5600000216072714,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.9328475434865978,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm4.side2.shoot0/n2": {
+    "root_mm": 2.5999999654692387,
+    "distal_mm": 1.560000002483621,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.9296573494411846,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm5.side0.shoot0/n1": {
+    "root_mm": 2.5999998257295607,
+    "distal_mm": 1.5599998526952195,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.0441158996306883,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm5.side0.shoot0/n2": {
+    "root_mm": 2.5999997964880235,
+    "distal_mm": 1.5599999665838562,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 0.9296381723615172,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  },
+  "Axil · arm5.side2/n6": {
+    "root_mm": 2.6000001957634997,
+    "distal_mm": 1.560000132768538,
+    "shift_mm": 0.0,
+    "wood_vertices": 15,
+    "new_control_heel_mm": 1.1406479722867622,
+    "nonwood_vertices": 24,
+    "rows": 3,
+    "sides": 5
+  }
+}

@@ -1,0 +1,283 @@
+{
+  "master_sha256": "53346a2e9086add610a6493340f6eb020f14b1bbcaab4e668bbebd8ee18ace92",
+  "parent_sha256": "41ad44ccc679e07ebb8103f3991e6566eac8794df982b0c8b61804b1c7fe5776",
+  "same_lineage": {
+    "identities": "d3a1363230ce92fb387c432d78ca8ff57fee01b896858c60496f998df6ce34cb",
+    "structure": "a86d0ec2a7511211f782e4b4d9c9fb233e76e55623944ecd2ff61eee8757a96e",
+    "leaves": "07b0df642be35d49a67b778b948308a140ffd23f80c359f26d98b913ef5e4160",
+    "flowers": "70f3725d1d1d46f43b1088369ba3c447856676714b13676ebaf450fbebbd8f08",
+    "nodes": "390be9ecd5c2b6017e7d7a7eda7fab58cb41919558640ba658ff2ca96d57b608",
+    "archive": "a88f33038302991e58d027767e4e54b5952ce4d5a9f5a2b28218a0c6bc640a95"
+  },
+  "measured_specimen_dates": 155,
+  "retained_fruiting_digest": "48f96048829e24ca23795452a81ccc9de9daa3c46d896630132d5a6d5bb43ec9",
+  "same_orchard_gauge_sha256": "14f140c040425b71f1b365705b04a1acee23b8f9ace1a104647e6d937a3e7f13",
+  "matched_frame_fields": [
+    "visible_seeds",
+    "visible_husks",
+    "visible_stalk_scars",
+    "counts",
+    "crown_arms",
+    "training_laterals_before_cut",
+    "compound_leaves",
+    "primary_diameter_mm_at_84mm"
+  ],
+  "changed_profile_text_hit_dates": {},
+  "native_stills": {
+    "Fushi-Pod-Seat": {
+      "frame": 966,
+      "camera": 82,
+      "samples": 7,
+      "size": [
+        870,
+        693
+      ],
+      "sha256": "1f67892113abdeef64c2ba272979fc493201d6f0062929c464c96934e6945dc8"
+    },
+    "Fushi-Cork-Heel": {
+      "frame": 991,
+      "camera": 83,
+      "samples": 8,
+      "size": [
+        986,
+        785
+      ],
+      "sha256": "72a234978d52c3402ca73ca85b135f8fa3f030d49d2d42199c6c0a928fa9c9db"
+    },
+    "Fushi-Return-Seat": {
+      "frame": 1068,
+      "camera": 83,
+      "samples": 8,
+      "size": [
+        986,
+        785
+      ],
+      "sha256": "b09066f3e8f1f458ac6c43b25a986e3725ea5f5f66667eb14b465c621a9af941"
+    },
+    "Fushi-First-Cutting": {
+      "frame": 4,
+      "camera": 34,
+      "samples": 6,
+      "size": [
+        913,
+        685
+      ],
+      "sha256": "c4d98b4fcfcf795c73028091df709e3361f1470331aa915a99fe08a00179b9d1"
+    },
+    "Fushi-First-Cane": {
+      "frame": 93,
+      "camera": 43,
+      "samples": 6,
+      "size": [
+        627,
+        835
+      ],
+      "sha256": "bf75dbf025450f07a823a9e4e3135384d6f85632d391071c3c6cc9d5414d5a41"
+    },
+    "Fushi-Living-Wood": {
+      "frame": 620,
+      "camera": 72,
+      "samples": 7,
+      "size": [
+        828,
+        745
+      ],
+      "sha256": "88c5413b3f5ec602f60c46905dadc0e82ad0a7b64a5f4136215aa21538c54d29"
+    },
+    "Fushi-Flowering": {
+      "frame": 706,
+      "camera": 64,
+      "samples": 6,
+      "size": [
+        766,
+        684
+      ],
+      "sha256": "09123f806b5c3b52f8c67dc5753f7e010e0b9208d3992cf83766b6f2a73c6405"
+    },
+    "Fushi-Leaf-Turning": {
+      "frame": 902,
+      "camera": 81,
+      "samples": 7,
+      "size": [
+        800,
+        704
+      ],
+      "sha256": "cf31234b8aaf7e0757fa8a4c913b4fb15275e37797da802afc29e3514f305f50"
+    },
+    "Fushi-On-Valve": {
+      "frame": 947,
+      "camera": 77,
+      "samples": 7,
+      "size": [
+        843,
+        728
+      ],
+      "sha256": "062f8f0aaa4a21c3ee5baa4831f08877a62e53d2115ba30113f3dfc7f22722a8"
+    },
+    "Nodo-Pod-Seat-Control": {
+      "frame": 966,
+      "camera": 82,
+      "samples": 7,
+      "size": [
+        870,
+        693
+      ],
+      "sha256": "dd97e1e24023c1b0debbc396585b43fc57af778a0b0b88812d877ab3f9ac6a37"
+    },
+    "Nodo-Cork-Heel-Control": {
+      "frame": 991,
+      "camera": 83,
+      "samples": 8,
+      "size": [
+        986,
+        785
+      ],
+      "sha256": "f97ba7e2c5b281834fae72f549b31ad5a5a2f6f0d63d81c0cc17453ff6fae237"
+    },
+    "Nodo-Return-Seat-Control": {
+      "frame": 1068,
+      "camera": 83,
+      "samples": 8,
+      "size": [
+        986,
+        785
+      ],
+      "sha256": "fa069dc69e75f7ef58298f4f73de164a160e31a91b0b9d0ffc4423088a091e6d"
+    },
+    "Fushi-Profile": {
+      "frame": 726,
+      "camera": 21,
+      "samples": 7,
+      "size": [
+        631,
+        1245
+      ],
+      "sha256": "9c0bee9b209aaac5a92fb7e81983168b7b71e0da8edbe196982c58c263583c48"
+    },
+    "Fushi-Autumn-Profile": {
+      "frame": 886,
+      "camera": 21,
+      "samples": 6,
+      "size": [
+        631,
+        1245
+      ],
+      "sha256": "7e86bb537accf26c02b5baca7bde1876f55dc878589a487fa046f722ef5a5e91"
+    },
+    "Fushi-Winter-Profile": {
+      "frame": 978,
+      "camera": 21,
+      "samples": 6,
+      "size": [
+        631,
+        1245
+      ],
+      "sha256": "4cf679c3446d7fea9952a739dd2617b35a06276d90e2c8d9328b920be6434ac8"
+    }
+  },
+  "matched_pairs": {
+    "Pod-Seat": {
+      "size": [
+        870,
+        693
+      ],
+      "prior_sha256": "dd97e1e24023c1b0debbc396585b43fc57af778a0b0b88812d877ab3f9ac6a37",
+      "new_sha256": "1f67892113abdeef64c2ba272979fc493201d6f0062929c464c96934e6945dc8",
+      "native_pixel_delta_20": 18564,
+      "mean_rgb_delta": 2.8144283558076664
+    },
+    "Cork-Heel": {
+      "size": [
+        986,
+        785
+      ],
+      "prior_sha256": "f97ba7e2c5b281834fae72f549b31ad5a5a2f6f0d63d81c0cc17453ff6fae237",
+      "new_sha256": "72a234978d52c3402ca73ca85b135f8fa3f030d49d2d42199c6c0a928fa9c9db",
+      "native_pixel_delta_20": 138022,
+      "mean_rgb_delta": 14.733316968342356
+    },
+    "Return-Seat": {
+      "size": [
+        986,
+        785
+      ],
+      "prior_sha256": "fa069dc69e75f7ef58298f4f73de164a160e31a91b0b9d0ffc4423088a091e6d",
+      "new_sha256": "b09066f3e8f1f458ac6c43b25a986e3725ea5f5f66667eb14b465c621a9af941",
+      "native_pixel_delta_20": 108448,
+      "mean_rgb_delta": 9.778383569549058
+    }
+  },
+  "same_calendar_intervals": [
+    {
+      "strip": "01 \u00b7 Rooted cutting through spring return",
+      "saved_source": "Fushi \u2022 Japanese wisteria",
+      "review_dates": [
+        1,
+        1090
+      ],
+      "source_dates": [
+        1,
+        1090
+      ],
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "kind": "SCENE"
+    },
+    {
+      "strip": "02 \u00b7 Flowering through another winter",
+      "saved_source": "Fushi \u2022 Japanese wisteria",
+      "review_dates": [
+        1091,
+        1451
+      ],
+      "source_dates": [
+        729,
+        1089
+      ],
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "kind": "SCENE"
+    },
+    {
+      "strip": "03 \u00b7 One more turn of the old vine",
+      "saved_source": "Fushi \u2022 Japanese wisteria",
+      "review_dates": [
+        1452,
+        1815
+      ],
+      "source_dates": [
+        729,
+        1092
+      ],
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "kind": "SCENE"
+    }
+  ],
+  "native_wood_sites": 397,
+  "native_wood_site_dates": 4439,
+  "untouched_bud_vertex_samples": 135291,
+  "smoothed_heel_inspections": {
+    "formerly_has_outward_samples_now_none": 1187,
+    "formerly_none_now_some": 4
+  },
+  "hero_site": "Whip \u00b7 arm2.side2.shoot1",
+  "hero_winter_mm": [
+    [
+      0.8188486208382528,
+      2.3230099541251548
+    ],
+    [
+      -0.45180311281001195,
+      0.07215123855530692
+    ]
+  ],
+  "hero_spring_mm": [
+    [
+      0.8190186399588129,
+      2.3228781265061116
+    ],
+    [
+      -0.4513996063906234,
+      0.07212088684127593
+    ]
+  ],
+  "scope": "Current calendared native observations of selected wood heels. Nearest original support signed-side probes, not a general collision certificate, or new independently simulated specimen years. Original bud/leaf/flower/seed animations are not replaced; material/wood surfaces themselves do change."
+}
