@@ -1,13 +1,17 @@
 # Local-time profile light
 
-The two native time covers share a small original transparent cirrus plate. It is a projection through a wind-sheared three-dimensional density field, authored offline in Blender Python. Eleven depth slices are integrated per ray. No stock textures, scene tracking, downloaded weather, profile data, native video decoder or browser engine are involved.
+Wind Feather is the original transparent optical-depth cirrus plate used by both native profile covers. It replaces two wide banks with separated, wind-sheared ice-cloud feathers: denser tapered heads, torn lower fallstreaks, quieter upper wisps, and gaps of clear sky. Six differently placed cloud banks are authored as a three-dimensional density field; an orthographic ray samples 21 possible depths. A transmittance curve and transparent perimeter leave the color and drift to the app. It is an illustration, not a forecast, geographic sky map or astronomical model.
 
-Reproduce the 768 × 192 gray/alpha PNG with Blender 4.3.2:
+Reproduce with Blender 4.3.2:
 
-    blender -b --factory-startup -P tools/artwork/profile-cirrus/render.py -- /tmp/profile-cirrus.png
+    blender -b --factory-startup -t 1 -P tools/artwork/profile-cirrus/render_wind_feather.py -- /tmp/profile-cirrus.png
 
-The committed Android drawable and iOS image-set PNG are byte-identical:
-`e5e97a62eeaa57067dcd8d2e39da7ebed2bc9d0e95ff93e821c094f79d7d0ca9`.
-The native renderer supplies the color. Behind the sun/moon it draws a soft falloff; over the celestial layer it composites the cirrus; opaque land remains in front. The projection keeps its aspect ratio and adds no touch target. Uploaded cover photos bypass the scene as before.
+The Android drawable and iOS image-set PNG are byte-identical 768 × 192, 8-bit grayscale+alpha, 19,521 bytes:
 
-Motion has two independent cues: a 1.15 s opening tint/displacement with matching start and end poses, and a low-amplitude idle driven only while the cover is active and visible. Still settings paint a stable celestial frame. The opening is consumed once per mounted presentation, not replayed by redraws, clock changes, scrolling back into view, or resuming from suspension. Raised contrast omits the extra optical layers. The viewing device's local hour chooses the palette (07:00 morning, 10:00 daylight, 17:00 dusk, 20:00 night); the monotonic motion clock does not choose a time of day.
+    ec3e76d5348166947476efc88434fa2e3ae7c2b9a0d719ebcf192373ab434a12
+
+The retained original source, render.py, reproduces the older 24,112-byte two-bank plate (SHA-256 e5e97a62eeaa57067dcd8d2e39da7ebed2bc9d0e95ff93e821c094f79d7d0ca9). Wind Feather uses no stock texture, brand/media asset, downloaded weather or user input. No Blender, Python, location permission, motion decoder or new runtime dependency ships in the app.
+
+Under the existing native compositor, the plate maintains its 4:1 projection and original data interface. Dawn/day/dusk/night receive the existing palette and opacity. At a matched 390 × 176 rest projection, average 8-bit cloud alpha drops from 14.01 to 4.24 by day and from 7.93 to 2.39 by night, leaving the light and stars readable while the tapered crests retain visible contrast. The comparison is an offline artwork readback with native positioning and tint, not a phone capture.
+
+The renderer still supplies the opening and idle drift, pauses animations offscreen, respects reduced motion, and omits extra optics at raised contrast. Uploaded cover photos take the existing protected path and bypass the live scene. No renderer, profile eligibility, cover audience, motion control or time behavior changes here. The viewing device's live clock still selects Morning from 05:00, Daylight from 10:00, Dusk from 17:00 and Night from 21:00; 20:00 is dusk. This artwork does not interpolate palettes, animate separate physical weather layers, or change the moon path.
