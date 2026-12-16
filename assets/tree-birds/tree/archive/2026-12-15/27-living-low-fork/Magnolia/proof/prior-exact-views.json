@@ -1,0 +1,26 @@
+{
+  "Pioneer": {
+    "frame": 978,
+    "exact_reference_SHA256": "118ca0f32a567e84bc14672a2c34744f71b558365f459d6d9088fbd1c6c5cba5",
+    "source_master_SHA256": "96042095f7d9685d19d7ef55b5e44ddec526a638c0296aee92f39d95c13266a2",
+    "source_commit": "4c3d1886f118de1e451346cc5fddfa7affdfe2dd",
+    "source_archive": "assets/tree-birds/tree/archive/2026-12-15/26-reproductive-joins/Magnolia",
+    "scope": "The exact, separately animated first-shoot stock plate."
+  },
+  "Phone-Begin": {
+    "frame": 989,
+    "exact_reference_SHA256": "24ddb3a3e9f7024126db6e5cb78bb22bacda757c8b53fd94616bebd8e7dec8ee",
+    "source_master_SHA256": "96042095f7d9685d19d7ef55b5e44ddec526a638c0296aee92f39d95c13266a2",
+    "source_commit": "4c3d1886f118de1e451346cc5fddfa7affdfe2dd",
+    "source_archive": "assets/tree-birds/tree/archive/2026-12-15/26-reproductive-joins/Magnolia",
+    "scope": "The exact, separately animated first-shoot stock plate."
+  },
+  "Verge-Front": {
+    "frame": null,
+    "exact_reference_SHA256": "17760f309e28961a006dab7cf025970c35f5d3c008ae379e7f84dffc39ecffa2",
+    "source_master_SHA256": "96042095f7d9685d19d7ef55b5e44ddec526a638c0296aee92f39d95c13266a2",
+    "source_commit": "4c3d1886f118de1e451346cc5fddfa7affdfe2dd",
+    "source_archive": "assets/tree-birds/tree/archive/2026-12-15/26-reproductive-joins/Magnolia",
+    "scope": "The inherited exact mature foreground grass for the phone illustration."
+  }
+}

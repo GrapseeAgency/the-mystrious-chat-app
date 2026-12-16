@@ -1,0 +1,20 @@
+# Magnolia · Forkline
+
+The same editable saucer magnolia (*Magnolia × soulangeana*) continues from **Budwood**. This pass works on the original left skirt branch where it joins the trunk. The widened supporting shoulder and quieter inner crease help the old branch read as a continuation of the wood rather than a separate plug. It keeps the existing growth axis, the original bark palette, buds, foliage and season marks.
+
+- [Magnolia-Forkline.blend](Magnolia-Forkline.blend): the packed Blender 4.3.2 master.
+- [The fork in the same tree](Same-Fork.png) and [The wood meets here](Where-Wood-Meets.png): the original and refined union at matched native positions and age landmarks.
+- [Years around the fork](Around-the-Fork.png) and [Magnolia-Forkline.mp4](Magnolia-Forkline.mp4): the same plant from its first small shoot to established branches and the mature seasons. The short film holds named Blender images; it is not live or continuous capture.
+- [Forkline Profile](Forkline-Profile.png): the original early support and the mature trained form in a phone mockup, with the approved Verge foreground. This is not a live device or app result.
+
+## Two sides of the same original join
+
+The native **left skirt** is present from the orchard's sixth sampled year and the alternative trained form's tenth. The former shoulder and trunk support networks remain in the file, and the editable fork carries derived copies of only those groups. The old guide stem supplies the nearby bark direction, and the top-level shoulder has a softer falloff on both sides. A local normal blend feeds the same silver bark relief near this join. The live shoulder scales from the original, evaluated heel ring rather than giving a small branch its adult flare. Remote parts of the existing branch are untouched, and all other supporting contributions to the original trunk stay in place. The source meshes, original cage topology, growth keyframes, cameras and season clocks remain the same.
+
+[NC State Extension](https://plants.ces.ncsu.edu/plants/magnolia-x-soulangeana/) identifies the saucer magnolia's frequent low main branches, rounded habit, and smooth gray bark. [Colorado State University Extension](https://extension.colostate.edu/resource/pruning-cuts/) describes the overlap of annual tissues at the branch collar and higher bark ridge. The modeled width and surface blending are local, illustrative choices, not species growth data or a branch strength measurement. The phone and orchard are inherited alternative planting forms, not two cameras on identical geometry.
+
+The exact parent is [Budwood at 4c3d1886f118de1e451346cc5fddfa7affdfe2dd](https://github.com/GrapseeAgency/the-mystrious-chat-app/commit/4c3d1886f118de1e451346cc5fddfa7affdfe2dd), archive `assets/tree-birds/tree/archive/2026-12-15/26-reproductive-joins/Magnolia`, master SHA-256 `96042095f7d9685d19d7ef55b5e44ddec526a638c0296aee92f39d95c13266a2`. Inherited Poly Haven CC0 assets remain packed.
+
+[Native fork readback](proof/native-fork-readback.json) documents the verified original controls and bounded evaluated surface changes in both forms. Across 28 reopened date/pose cases, the distal limb and all other indexed woody axes are exact. At the orchard fork the live heel gauge was **6.67 mm radius** in the early sample at 2786, and **96.99 mm** at the mature winter 9904. Peak changed skin position was **10.19 mm** across the finite check, without losing any previously sampled connection. These are gauged model dimensions, not specimen measurements. The pinned camera file locks the old lens positions so the original and revised framing cannot drift with a thicker shoulder. [The renderer evidence](media-proof.json) records renders, image identity and the decoded film. See [source notes](source/REPRODUCE.md).
+
+This is one targeted improvement, not a claim that every crotch and leaf stalk is refined or that the editable tree is a mechanically welded solid. The same closed surfaces still overlap at the join and minor contour seams can remain under another angle. No branch mechanics, growth-rate calibration, runtime integration or device testing is represented.

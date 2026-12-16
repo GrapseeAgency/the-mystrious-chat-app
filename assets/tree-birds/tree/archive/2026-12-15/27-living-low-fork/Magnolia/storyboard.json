@@ -1,0 +1,13 @@
+[
+  {"image":"Pioneer","caption":"The first shoot emerges","hold":22,"source":"Budwood"},
+  {"image":"Year2","caption":"The same young trunk","hold":17,"source":"Forkline"},
+  {"image":"Early-Flower","caption":"First bloom on the younger tree","hold":20,"source":"Forkline"},
+  {"image":"Young-Join","caption":"The original side branch takes shape","hold":24,"source":"Forkline"},
+  {"image":"Established-Join","caption":"The same fork thickens with age","hold":23,"source":"Forkline"},
+  {"image":"Old-Join","caption":"Mature wood at the same joint","hold":27,"source":"Forkline"},
+  {"image":"Bloom","caption":"Flower before leaf","hold":20,"source":"Forkline"},
+  {"image":"Summer","caption":"A full summer canopy","hold":20,"source":"Forkline"},
+  {"image":"Autumn","caption":"Ochre leaves begin falling","hold":20,"source":"Forkline"},
+  {"image":"Winter","caption":"Bare branches and resting buds","hold":24,"source":"Forkline"},
+  {"image":"Grove-Join","caption":"A higher living fork in the phone form","hold":24,"source":"Forkline"}
+]

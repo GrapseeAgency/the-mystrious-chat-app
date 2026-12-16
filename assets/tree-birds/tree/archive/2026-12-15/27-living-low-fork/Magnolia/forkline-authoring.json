@@ -1,0 +1,217 @@
+{
+  "input_SHA256": "96042095f7d9685d19d7ef55b5e44ddec526a638c0296aee92f39d95c13266a2",
+  "master_SHA256": "061577bf4fed25ef280e721e75fe1d283b9f5c08badbe226250df0f0574d21b3",
+  "records": [
+    {
+      "pose": "01",
+      "branch": "trunk-lateSkirtLeft",
+      "trunk": "trunk",
+      "first_original_branch_year": 6,
+      "unchanged_dimensions": {
+        "branch_ring_nodes": 144,
+        "trunk_ring_nodes": 336,
+        "stored_branch_radius_m": 0.13877750933170319
+      },
+      "original_child_group": "Circlet / trunk-lateSkirtLeft",
+      "original_parent_group": "Axil / 01 / a fork has two sides",
+      "child_group": "Forkline 01 • shoulder along the original fork",
+      "parent_group": "Forkline 01 • wider support from existing trunk",
+      "child_changes": [
+        {
+          "node": "Lower apron",
+          "socket": "Value",
+          "before": 0.7110000252723694,
+          "after": 0.775
+        },
+        {
+          "node": "Smooth shoulder",
+          "socket": "From Max",
+          "before": 1.9299999475479126,
+          "after": 2.435
+        },
+        {
+          "node": "Crown line",
+          "socket": "Value_001",
+          "before": 0.41600000858306885,
+          "after": 0.505
+        },
+        {
+          "node": "Cambial roll",
+          "socket": "From Max",
+          "before": 0.3160000145435333,
+          "after": 0.477
+        },
+        {
+          "node": "Swelling",
+          "socket": "Value",
+          "before": 0.16500000655651093,
+          "after": 0.196
+        },
+        {
+          "node": "Lip",
+          "socket": "Value",
+          "before": 0.08900000154972076,
+          "after": 0.047
+        },
+        {
+          "node": "A soft trough",
+          "socket": "From Min",
+          "before": 0.010999999940395355,
+          "after": 0.028
+        },
+        {
+          "node": "A soft trough",
+          "socket": "From Max",
+          "before": 0.21299999952316284,
+          "after": 0.328
+        },
+        {
+          "node": "Yield with the grain",
+          "socket": "To Min",
+          "before": 0.13300000131130219,
+          "after": 0.085
+        },
+        {
+          "node": "Yield with the grain",
+          "socket": "To Max",
+          "before": 0.2680000066757202,
+          "after": 0.157
+        }
+      ],
+      "parent_changes": [
+        {
+          "node": "trunk-lateSkirtLeft / load below",
+          "socket": "To Min",
+          "before": 0.7799999713897705,
+          "after": 0.775
+        },
+        {
+          "node": "trunk-lateSkirtLeft / load below",
+          "socket": "To Max",
+          "before": 1.3300000429153442,
+          "after": 1.396
+        },
+        {
+          "node": "trunk-lateSkirtLeft / union with parent",
+          "socket": "From Max",
+          "before": 1.0460000038146973,
+          "after": 1.252
+        },
+        {
+          "node": "trunk-lateSkirtLeft / local allowance",
+          "socket": "Value_001",
+          "before": 0.15700000524520874,
+          "after": 0.174
+        }
+      ],
+      "live_child_curve": "Smooth radius cap remeasured from the original first ring",
+      "parent_response": "Broader only as the actual branch fills"
+    },
+    {
+      "pose": "04",
+      "branch": "P / trunk-lateSkirtLeft",
+      "trunk": "P / trunk",
+      "first_original_branch_year": 10,
+      "unchanged_dimensions": {
+        "branch_ring_nodes": 144,
+        "trunk_ring_nodes": 336,
+        "stored_branch_radius_m": 0.16964921355247498
+      },
+      "original_child_group": "Circlet / P / trunk-lateSkirtLeft",
+      "original_parent_group": "Axil / 04 / a fork has two sides",
+      "child_group": "Forkline 04 • shoulder along the original fork",
+      "parent_group": "Forkline 04 • wider support from existing trunk",
+      "child_changes": [
+        {
+          "node": "Lower apron",
+          "socket": "Value",
+          "before": 0.7110000252723694,
+          "after": 0.775
+        },
+        {
+          "node": "Smooth shoulder",
+          "socket": "From Max",
+          "before": 1.9299999475479126,
+          "after": 2.435
+        },
+        {
+          "node": "Crown line",
+          "socket": "Value_001",
+          "before": 0.41600000858306885,
+          "after": 0.505
+        },
+        {
+          "node": "Cambial roll",
+          "socket": "From Max",
+          "before": 0.3160000145435333,
+          "after": 0.477
+        },
+        {
+          "node": "Swelling",
+          "socket": "Value",
+          "before": 0.16500000655651093,
+          "after": 0.196
+        },
+        {
+          "node": "Lip",
+          "socket": "Value",
+          "before": 0.08900000154972076,
+          "after": 0.047
+        },
+        {
+          "node": "A soft trough",
+          "socket": "From Min",
+          "before": 0.010999999940395355,
+          "after": 0.028
+        },
+        {
+          "node": "A soft trough",
+          "socket": "From Max",
+          "before": 0.21299999952316284,
+          "after": 0.328
+        },
+        {
+          "node": "Yield with the grain",
+          "socket": "To Min",
+          "before": 0.13300000131130219,
+          "after": 0.085
+        },
+        {
+          "node": "Yield with the grain",
+          "socket": "To Max",
+          "before": 0.2680000066757202,
+          "after": 0.157
+        }
+      ],
+      "parent_changes": [
+        {
+          "node": "trunk-lateSkirtLeft / load below",
+          "socket": "To Min",
+          "before": 0.7799999713897705,
+          "after": 0.775
+        },
+        {
+          "node": "trunk-lateSkirtLeft / load below",
+          "socket": "To Max",
+          "before": 1.3300000429153442,
+          "after": 1.396
+        },
+        {
+          "node": "trunk-lateSkirtLeft / union with parent",
+          "socket": "From Max",
+          "before": 1.0460000038146973,
+          "after": 1.252
+        },
+        {
+          "node": "trunk-lateSkirtLeft / local allowance",
+          "socket": "Value_001",
+          "before": 0.15700000524520874,
+          "after": 0.174
+        }
+      ],
+      "live_child_curve": "Smooth radius cap remeasured from the original first ring",
+      "parent_response": "Broader only as the actual branch fills"
+    }
+  ],
+  "scope": "Stock guide stem and live support references retained. Skin fairing changes a small part of the existing branch and its true parent; no new replacement geometry, raw mesh edits, or age/season changes."
+}

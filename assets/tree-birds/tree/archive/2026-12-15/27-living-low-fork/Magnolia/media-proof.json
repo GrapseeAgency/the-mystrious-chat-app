@@ -1,0 +1,176 @@
+{
+  "matched_macro": {
+    "Young-Join": {
+      "pixels_changed_over_4_255": 1207,
+      "mean_MAE_255": 0.0610383115708828,
+      "seat_roi_xyxy": [
+        258,
+        205,
+        452,
+        399
+      ],
+      "seat_roi_changed_over_4_255": 975,
+      "seat_roi_mean_MAE_255": 0.4507829248905182
+    },
+    "Old-Join": {
+      "pixels_changed_over_4_255": 51082,
+      "mean_MAE_255": 2.4112329483032227,
+      "seat_roi_xyxy": [
+        116,
+        171,
+        435,
+        490
+      ],
+      "seat_roi_changed_over_4_255": 14789,
+      "seat_roi_mean_MAE_255": 2.355217933654785
+    },
+    "Grove-Join": {
+      "pixels_changed_over_4_255": 67359,
+      "mean_MAE_255": 2.7641561031341553,
+      "seat_roi_xyxy": [
+        95,
+        102,
+        396,
+        403
+      ],
+      "seat_roi_changed_over_4_255": 13244,
+      "seat_roi_mean_MAE_255": 2.2570979595184326
+    }
+  },
+  "credited_early_plate_checks": {
+    "Pioneer": "The original separate prelude is visible; the amended mature stock is render-hidden or unchanged in the verified sample.",
+    "Phone-Begin": "Exactly matched saved prelude leader/lateral and organ-placement hash at this frame in the full native lineage comparison, with the original visibility actions."
+  },
+  "portrait_edges": {
+    "Phone-Begin": {
+      "left_px": 366,
+      "right_px": 176,
+      "top_px": 943,
+      "alpha_threshold": 16,
+      "source": "Exact unaffected prior plate"
+    },
+    "Phone-Bloom": {
+      "left_px": 19,
+      "right_px": 7,
+      "top_px": 300,
+      "alpha_threshold": 16,
+      "source": "New"
+    },
+    "Phone-Form": {
+      "left_px": 278,
+      "right_px": 74,
+      "top_px": 158,
+      "alpha_threshold": 16,
+      "source": "New"
+    },
+    "Phone-Winter": {
+      "left_px": 25,
+      "right_px": 16,
+      "top_px": 308,
+      "alpha_threshold": 16,
+      "source": "New"
+    }
+  },
+  "video": {
+    "video_SHA256": "25fc164fb83801587f386c74df848fa228111862e0723f55f4003e8f963da838",
+    "width": 540,
+    "height": 624,
+    "frames": 241,
+    "seconds": 20.083333,
+    "unique_native_images": 11,
+    "newly_rendered": 10,
+    "reused_exact_unchanged": 1,
+    "shots": [
+      {
+        "image": "Pioneer",
+        "caption": "The first shoot emerges",
+        "hold": 22,
+        "source": "Budwood",
+        "source_SHA256": "118ca0f32a567e84bc14672a2c34744f71b558365f459d6d9088fbd1c6c5cba5",
+        "max_MAE": 1.5040900707244873
+      },
+      {
+        "image": "Year2",
+        "caption": "The same young trunk",
+        "hold": 17,
+        "source": "Forkline",
+        "source_SHA256": "5d45ad069fd74d64b1914e49a136728006c83660b64ae502cf4cdec985a3b396",
+        "max_MAE": 1.8772953748703003
+      },
+      {
+        "image": "Early-Flower",
+        "caption": "First bloom on the younger tree",
+        "hold": 20,
+        "source": "Forkline",
+        "source_SHA256": "5fbb7ecffc93e52584a505eb95501c73e90a1f574a430af4980a4dbf123fc810",
+        "max_MAE": 1.624950885772705
+      },
+      {
+        "image": "Young-Join",
+        "caption": "The original side branch takes shape",
+        "hold": 24,
+        "source": "Forkline",
+        "source_SHA256": "fbe29e594e0223a16df77001a216f4003f6250ad35f94d5819d73551ebfa0460",
+        "max_MAE": 1.2657521963119507
+      },
+      {
+        "image": "Established-Join",
+        "caption": "The same fork thickens with age",
+        "hold": 23,
+        "source": "Forkline",
+        "source_SHA256": "b5e919991ed090a282e00e089724424d50d69827e469e0f4fcf203a7fd838923",
+        "max_MAE": 1.1708264350891113
+      },
+      {
+        "image": "Old-Join",
+        "caption": "Mature wood at the same joint",
+        "hold": 27,
+        "source": "Forkline",
+        "source_SHA256": "d85eff347ec92e142e563e523c743ed860b250d809ac302847b2de56762a7c5a",
+        "max_MAE": 1.1482807397842407
+      },
+      {
+        "image": "Bloom",
+        "caption": "Flower before leaf",
+        "hold": 20,
+        "source": "Forkline",
+        "source_SHA256": "69d56f57f7991e249a3567054ce2f0eb0522ccb98cd7ccb3c6c0386ed0882b94",
+        "max_MAE": 1.9187631607055664
+      },
+      {
+        "image": "Summer",
+        "caption": "A full summer canopy",
+        "hold": 20,
+        "source": "Forkline",
+        "source_SHA256": "0b2083774b680dd7ed36d87714718beb0eda1356fa658bb8349f3fa3a454bbeb",
+        "max_MAE": 2.060940742492676
+      },
+      {
+        "image": "Autumn",
+        "caption": "Ochre leaves begin falling",
+        "hold": 20,
+        "source": "Forkline",
+        "source_SHA256": "94a3b64da8cd5748e66280592c8511294f2e698bd23ace460950d30f33e62654",
+        "max_MAE": 2.6268391609191895
+      },
+      {
+        "image": "Winter",
+        "caption": "Bare branches and resting buds",
+        "hold": 24,
+        "source": "Forkline",
+        "source_SHA256": "9348151ec3d5efad22e8bf943f99dd32a6d11282665f6d9a002132c96d3bc240",
+        "max_MAE": 1.4328898191452026
+      },
+      {
+        "image": "Grove-Join",
+        "caption": "A higher living fork in the phone form",
+        "hold": 24,
+        "source": "Forkline",
+        "source_SHA256": "13b64c9bc9fd79a87f3469bb1e2633f39397abb9d778d8f404f167e55af978b1",
+        "max_MAE": 1.12819504737854
+      }
+    ]
+  },
+  "saved_SHA256": "061577bf4fed25ef280e721e75fe1d283b9f5c08badbe226250df0f0574d21b3",
+  "mode": "Selected held native views plus clearly credited unchanged juvenile Budwood view; no live app or physical simulation."
+}
