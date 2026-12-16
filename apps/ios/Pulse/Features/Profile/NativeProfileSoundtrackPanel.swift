@@ -80,6 +80,7 @@ struct NativeProfileSoundtrackPanel: View {
     @State private var playbackLease:PulseProfilePlaybackLease?
     @State private var player: AVAudioPlayer?
     @State private var playing = false
+    @State private var loopClip = false
     @State private var previewing = false
     @State private var previewAudible=false
 
@@ -110,6 +111,15 @@ struct NativeProfileSoundtrackPanel: View {
             if hasCurrentReview, let receipt, receipt.clip != nil || receipt.settings?.canUpload == true || receipt.settings?.hasRecording == true {
                 Text("Custom profile audio").font(.headline)
                 if let clip = receipt.clip {
+                    Toggle("Loop when I press Play", isOn: Binding(get: { loopClip }, set: { next in
+                        guard hasCurrentReview, scenePhase == .active, self.receipt?.clip == clip,
+                              playback == nil, action == nil, !previewing else { return }
+                        loopClip = next
+                    })).font(.caption).disabled(playback != nil || action != nil || previewing)
+                    if loopClip {
+                        Text("Repeats up to two minutes in this visit.")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
                     Button(playing ? "Stop audio" : playback != nil ? "Cancel loading" : "Play custom audio") {
                         if playback != nil { stopPlayback() } else { play(clip) }
                     }.disabled(action != nil || previewing)
@@ -194,7 +204,7 @@ struct NativeProfileSoundtrackPanel: View {
         }
         .modifier(PulseProfileOutputProtection(stop:stopPlayback))
         .onChange(of: scenePhase) { _, value in
-            if value != .active { removalRevision = nil; stopPlayback() }
+            if value != .active { removalRevision = nil; loopClip = false; stopPlayback() }
         }
         .onDisappear { reset() }
         .onChange(of: audioScope) { _, _ in reset(); loadGeneration = UUID() }
@@ -205,7 +215,10 @@ struct NativeProfileSoundtrackPanel: View {
         let next = try? await api.profileSoundtrack(subject: subject)
         guard current(epoch, api), scenePhase == .active, (action == nil || reconciling), receiptFence == fence else { return }
         if next?.settings?.revision != removalRevision { removalRevision = nil }
-        if !previewing && receipt?.clip != next?.clip{stopPlayback()}
+        if receipt?.clip != next?.clip {
+            loopClip = false
+            if !previewing { stopPlayback() }
+        }
         if candidate == nil && receipt?.settings?.revision != next?.settings?.revision {
             visibility = next?.settings?.visibility ?? "private"
         }
@@ -368,7 +381,9 @@ struct NativeProfileSoundtrackPanel: View {
 
     private func play(_ clip: ProfileSoundtrackReceipt.Clip) {
         let api = session.api, epoch = session.sessionGeneration
-        guard hasCurrentReview, let scope = audioScope, scenePhase == .active, playback == nil, action == nil else { return }
+        guard hasCurrentReview, let scope = audioScope, scenePhase == .active, playback == nil, action == nil,
+              receipt?.clip == clip else { return }
+        let wantsLoop = loopClip
         guard let lease=PulseProfilePlaybackLease.begin(onLoss:stopPlayback) else {error="Audio is in use.";return}
         playbackLease=lease
         error = nil
@@ -389,19 +404,24 @@ struct NativeProfileSoundtrackPanel: View {
                 guard access.allowsPlayback else{return}
                 let audio=try AVAudioPlayer(data:downloaded.bytes)
                 audio.volume = 0.65
-                guard audio.duration.isFinite, (0.5...15.1).contains(audio.duration), audio.play() else {
+                guard audio.duration.isFinite, (0.5...15.1).contains(audio.duration) else {
                     throw CocoaError(.fileReadUnknown)
                 }
+                let copies = wantsLoop ? min(8, max(1, Int(120 / audio.duration))) : 1
+                audio.numberOfLoops = copies - 1
+                guard access.allowsPlayback, audio.play() else { throw CocoaError(.fileReadUnknown) }
                 player = audio; playing = true
                 session.beginProfileActivityAudio(lease.id,generation:epoch)
+                let cap = ContinuousClock().now.advanced(by: .seconds(120))
                 while current(epoch, api: api), scenePhase == .active, playbackLease === lease,
-                      lease.active, receipt?.clip == clip, audio.isPlaying {
+                      lease.active, receipt?.clip == clip, audio.isPlaying, ContinuousClock().now < cap {
                     if !access.allowsPlayback{
                         audio.volume=0;audio.stop()
                         self.error="Playback stopped because access couldn’t be confirmed."
                         break
                     }
-                    headerAudio?.publish(id: lease.id, scope: scope, title: "Custom profile audio",
+                    headerAudio?.publish(id: lease.id, scope: scope,
+                                         title: wantsLoop ? "Custom profile audio · Loop" : "Custom profile audio",
                                          fraction: audio.currentTime / audio.duration,
                                          isAudible: { stillOwns() && access.allowsPlayback && audio.isPlaying },
                                          stop: { if playbackLease === lease { stopPlayback() } })
@@ -425,7 +445,7 @@ struct NativeProfileSoundtrackPanel: View {
     }
 
     private func reset() {
-        stopPlayback(); action?.cancel(); action = nil
+        stopPlayback(); loopClip = false; action?.cancel(); action = nil
         receipt=nil;reviewedScope=nil;candidate=nil;uploadKey=nil;pendingSave=nil;pickerScope=nil;recovery=nil
         receiptFence = UUID()
         visibility = "private"; pickerOpen = false; removalRevision = nil; error = nil

@@ -84,7 +84,7 @@ private suspend fun recordIntro(stop: AtomicBoolean, owns: () -> Boolean): ByteA
 
 internal suspend fun playCanonicalProfileAudio(
     outputLease: ProfileAudioOutput, bytes: ByteArray, activitySession: String? = null, owns: () -> Boolean,
-    onProgress: ((Float) -> Unit)? = null,
+    loopClip: Boolean = false, onProgress: ((Float) -> Unit)? = null,
 ) = withContext(Dispatchers.IO) {
     if (!owns()) return@withContext
     check(bytes.size in 16_044..480_044 && bytes.size % 2 == 0)
@@ -100,18 +100,25 @@ internal suspend fun playCanonicalProfileAudio(
             AudioFormat.ENCODING_PCM_16BIT, bytes.size - 44, AudioTrack.MODE_STATIC)
         output = track
         check(track.state == AudioTrack.STATE_INITIALIZED && track.write(frames, 0, frames.size) == frames.size)
+        val copies = if (loopClip) minOf(8, 120 * voiceRate / frames.size).coerceAtLeast(1) else 1
+        if (copies > 1) check(track.setLoopPoints(0, frames.size, copies - 1) == AudioTrack.SUCCESS) {
+            "This clip couldn’t loop on this device."
+        }
         currentCoroutineContext().ensureActive()
         if (!owns()) return@withContext
         outputLease.start(track,activitySession)
-        val end = SystemClock.elapsedRealtime() + (bytes.size - 44) * 1000L / (2 * voiceRate) + 200L
+        val totalFrames = frames.size.toLong() * copies
+        val withDrain = totalFrames * 1000L / voiceRate + 200L
+        val end = SystemClock.elapsedRealtime() + if (loopClip) minOf(withDrain, 120_000L) else withDrain
         while (owns() && outputLease.playing) {
             val remaining = end - SystemClock.elapsedRealtime()
             if (remaining <= 0) break
             if (onProgress != null) {
-                val played = track.playbackHeadPosition
-                if (played >= frames.size) break
+                val played = track.playbackHeadPosition.toLong() and 0xffff_ffffL
+                if (played >= totalFrames) break
+                val currentCycle = (played % frames.size).toFloat() / frames.size
                 withContext(Dispatchers.Main.immediate) {
-                    if (owns() && outputLease.playing) onProgress(played.toFloat() / frames.size)
+                    if (owns() && outputLease.playing) onProgress(currentCycle)
                 }
             }
             delay(minOf(remaining, 100L))
@@ -124,7 +131,8 @@ internal suspend fun playCanonicalProfileAudio(
 
 internal suspend fun playRenewableProfileAudio(
     output:ProfileAudioOutput,audio:app.pulse.protocol.AuthorizedProfileAudio,account:PulseRepository,
-    activitySession:String?=null,owns:()->Boolean,onProgress:((Float)->Unit)?=null,onAccessLost:()->Unit,
+    activitySession:String?=null,owns:()->Boolean,onProgress:((Float)->Unit)?=null,
+    loopClip:Boolean=false,onAccessLost:()->Unit,
 )=kotlinx.coroutines.coroutineScope {
     val deadline=java.util.concurrent.atomic.AtomicLong(audio.deadlineElapsedMs)
     fun allows()=owns()&&deadline.get()>SystemClock.elapsedRealtime()
@@ -142,7 +150,7 @@ internal suspend fun playRenewableProfileAudio(
         }
     }
     try{
-        playCanonicalProfileAudio(output,audio.bytes,activitySession,::allows,onProgress)
+        playCanonicalProfileAudio(output,audio.bytes,activitySession,::allows,loopClip,onProgress)
         if(owns()&&deadline.get()<=SystemClock.elapsedRealtime())onAccessLost()
     }finally{renewal.cancel()}
 }

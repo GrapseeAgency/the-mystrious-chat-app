@@ -13,11 +13,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -69,6 +73,7 @@ internal fun NativeProfileSoundtrackPanel(
     var action by remember(bound, subject, epoch) { mutableStateOf<Job?>(null) }
     var playback by remember(bound, subject, epoch) { mutableStateOf<Job?>(null) }
     var playing by remember(bound, subject, epoch) { mutableStateOf(false) }
+    var loopClip by remember(bound, subject, epoch) { mutableStateOf(false) }
     var previewing by remember(bound, subject, epoch) { mutableStateOf(false) }
     var previewAudible by remember(bound,subject,epoch){mutableStateOf(false)}
     var pickerEpoch by remember(bound, subject, epoch) { mutableStateOf<String?>(null) }
@@ -108,7 +113,10 @@ internal fun NativeProfileSoundtrackPanel(
         currentCoroutineContext().ensureActive()
         if (!foreground() || (action != null && !reconciling) || receiptFence != fence) return
         if (fresh?.settings?.revision != removalRevision) removalRevision = null
-        if(!previewing&&receipt?.clip!=fresh?.clip)stopPlayback()
+        if (receipt?.clip != fresh?.clip) {
+            loopClip = false
+            if (!previewing) stopPlayback()
+        }
         if (candidate == null && receipt?.settings?.revision != fresh?.settings?.revision) {
             visibility = fresh?.settings?.visibility ?: "private"
         }
@@ -235,6 +243,7 @@ internal fun NativeProfileSoundtrackPanel(
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_PAUSE) {
                 removalRevision = null
+                loopClip = false
                 stopPlayback()
             }
         }
@@ -259,9 +268,23 @@ internal fun NativeProfileSoundtrackPanel(
         Text("Custom profile audio", style = MaterialTheme.typography.titleMedium, color = BotanicalChrome.text)
 
         if (clip != null) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text("Loop when I press Play", Modifier.weight(1f),
+                    color = MirrorArt.TextSoft, style = MaterialTheme.typography.bodySmall)
+                Switch(checked = loopClip, enabled = playback == null && action == null && !previewing,
+                    modifier = Modifier.semantics { contentDescription = "Loop when I press Play" },
+                    onCheckedChange = { enabled ->
+                        if (foreground() && receipt?.clip == clip && playback == null && action == null && !previewing) {
+                            loopClip = enabled
+                        }
+                    })
+            }
+            if (loopClip) Text("When you press Play, repeats up to two minutes in this visit.",
+                style = MaterialTheme.typography.bodySmall, color = MirrorArt.TextSoft)
             TextButton(enabled = action == null && !previewing, onClick = {
                 if (playback != null) { stopPlayback(); return@TextButton }
-                if (!foreground()) return@TextButton
+                if (!foreground() || receipt?.clip != clip) return@TextButton
+                val wantsLoop = loopClip
                 playback = scope.launch {
                     try {
                         withProfileAudioOutput(context){output->
@@ -272,8 +295,8 @@ internal fun NativeProfileSoundtrackPanel(
                                     playRenewableProfileAudio(output,downloaded,bound,activitySession=epoch,owns=::authorized,
                                         onProgress={progress->
                                             if(progress>0f)playing=true
-                                            headerAudio?.publish(output,"Custom profile audio",progress,::authorized)
-                                        },onAccessLost={error="Playback stopped because access couldn’t be confirmed."})
+                                            headerAudio?.publish(output,if (wantsLoop) "Custom profile audio · Loop" else "Custom profile audio",progress,::authorized)
+                                        },loopClip=wantsLoop,onAccessLost={error="Playback stopped because access couldn’t be confirmed."})
                                 } finally { headerAudio?.clear(output) }
                             }
                         }
