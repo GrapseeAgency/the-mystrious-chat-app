@@ -1,0 +1,238 @@
+{
+  "master_sha256": "9c094f5ba6e1f9d8b442a5d1abc7cd92dd98f13dcd68d16141dd253aebad098d",
+  "original_editable_scene_frames": [
+    1,
+    1092
+  ],
+  "review_frame_range": [
+    1,
+    1815
+  ],
+  "target_fps": 30,
+  "scene_strips": [
+    {
+      "strip": "01 \u00b7 Rooted cutting through spring return",
+      "saved_source": "Fusa \u2022 Japanese wisteria",
+      "review_dates": [
+        1,
+        1090
+      ],
+      "source_dates": [
+        1,
+        1090
+      ],
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "kind": "SCENE"
+    },
+    {
+      "strip": "02 \u00b7 Flowering through another winter",
+      "saved_source": "Fusa \u2022 Japanese wisteria",
+      "review_dates": [
+        1091,
+        1451
+      ],
+      "source_dates": [
+        729,
+        1089
+      ],
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "kind": "SCENE"
+    },
+    {
+      "strip": "03 \u00b7 One more turn of the old vine",
+      "saved_source": "Fusa \u2022 Japanese wisteria",
+      "review_dates": [
+        1452,
+        1815
+      ],
+      "source_dates": [
+        729,
+        1092
+      ],
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "kind": "SCENE"
+    }
+  ],
+  "linked_native_materials": {
+    "06 \u00b7 Chlorophyll \u2192 straw \u00b7 individual timing": {
+      "Base Color": {
+        "nodes": 0,
+        "native_fields": [
+          "Mizue \u00b7 blade"
+        ]
+      },
+      "Roughness": {
+        "nodes": 11,
+        "native_fields": [
+          "Mizue \u00b7 blade"
+        ]
+      },
+      "Specular IOR Level": {
+        "nodes": 4,
+        "native_fields": []
+      }
+    },
+    "06B \u00b7 Veined juvenile leaf \u2022 bronze to gold": {
+      "Base Color": {
+        "nodes": 0,
+        "native_fields": [
+          "Mizue \u00b7 blade"
+        ]
+      },
+      "Roughness": {
+        "nodes": 11,
+        "native_fields": [
+          "Mizue \u00b7 blade"
+        ]
+      },
+      "Specular IOR Level": {
+        "nodes": 4,
+        "native_fields": []
+      }
+    },
+    "10 \u00b7 Reflexed standard": {
+      "Base Color": {
+        "nodes": 0,
+        "native_fields": [
+          "Aoba \u00b7 tone",
+          "Lamina",
+          "silk_age"
+        ]
+      },
+      "Roughness": {
+        "nodes": 8,
+        "native_fields": [
+          "Lamina",
+          "silk_age"
+        ]
+      },
+      "Specular IOR Level": {
+        "nodes": 1,
+        "native_fields": [
+          "silk_age"
+        ]
+      }
+    },
+    "11 \u00b7 Wings": {
+      "Base Color": {
+        "nodes": 0,
+        "native_fields": [
+          "Aoba \u00b7 tone",
+          "Lamina",
+          "silk_age"
+        ]
+      },
+      "Roughness": {
+        "nodes": 8,
+        "native_fields": [
+          "Lamina",
+          "silk_age"
+        ]
+      },
+      "Specular IOR Level": {
+        "nodes": 1,
+        "native_fields": [
+          "silk_age"
+        ]
+      }
+    },
+    "12 \u00b7 Keel": {
+      "Base Color": {
+        "nodes": 0,
+        "native_fields": [
+          "Aoba \u00b7 tone",
+          "Lamina",
+          "silk_age"
+        ]
+      },
+      "Roughness": {
+        "nodes": 8,
+        "native_fields": [
+          "Lamina",
+          "silk_age"
+        ]
+      },
+      "Specular IOR Level": {
+        "nodes": 1,
+        "native_fields": [
+          "silk_age"
+        ]
+      }
+    },
+    "Fuyume \u2022 sap through silvered grain": {
+      "Base Color": {
+        "nodes": 0,
+        "native_fields": [
+          "Fuyume \u2022 current",
+          "Fuyume \u2022 lift",
+          "Kioku \u2022 face",
+          "Kioku \u2022 pith coordinates",
+          "Kioku \u2022 station set"
+        ]
+      },
+      "Roughness": {
+        "nodes": 8,
+        "native_fields": [
+          "Kioku \u2022 pith coordinates",
+          "Kioku \u2022 station set"
+        ]
+      },
+      "Specular IOR Level": {
+        "nodes": 1,
+        "native_fields": [
+          "Kioku \u2022 station set"
+        ]
+      }
+    },
+    "Fuyume \u2022 tender cane aging into wood": {
+      "Base Color": {
+        "nodes": 0,
+        "native_fields": [
+          "Fuyume \u2022 current",
+          "Fuyume \u2022 lift",
+          "Kioku \u2022 face",
+          "Kioku \u2022 pith coordinates",
+          "Kioku \u2022 station set"
+        ]
+      },
+      "Roughness": {
+        "nodes": 8,
+        "native_fields": [
+          "Kioku \u2022 pith coordinates",
+          "Kioku \u2022 station set"
+        ]
+      },
+      "Specular IOR Level": {
+        "nodes": 1,
+        "native_fields": [
+          "Kioku \u2022 station set"
+        ]
+      }
+    },
+    "Kioku \u2022 sap through silvered grain": {
+      "Base Color": {
+        "nodes": 0,
+        "native_fields": [
+          "Kioku \u2022 face",
+          "Kioku \u2022 pith coordinates",
+          "Kioku \u2022 station set"
+        ]
+      },
+      "Roughness": {
+        "nodes": 8,
+        "native_fields": [
+          "Kioku \u2022 pith coordinates",
+          "Kioku \u2022 station set"
+        ]
+      },
+      "Specular IOR Level": {
+        "nodes": 1,
+        "native_fields": [
+          "Kioku \u2022 station set"
+        ]
+      }
+    }
+  },
+  "opening_scene": "Fusa \u2022 Japanese wisteria",
+  "scope": "Three overlapping source intervals trim the same actual scene. Not baked clips, copies of the vine, new per-year tree growth, or runtime seasons. Readback checks native references, not visual identity at the two editorial joins."
+}

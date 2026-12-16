@@ -1,0 +1,251 @@
+{
+  "master_sha256": "9c094f5ba6e1f9d8b442a5d1abc7cd92dd98f13dcd68d16141dd253aebad098d",
+  "parent_sha256": "bbcf1b26f9d49a11f4a0aeac9ba9fb5b95ae613bf4a44c7b26ae806c8f3be0c6",
+  "six_lineage_domains": {
+    "identities": "d3a1363230ce92fb387c432d78ca8ff57fee01b896858c60496f998df6ce34cb",
+    "structure": "a86d0ec2a7511211f782e4b4d9c9fb233e76e55623944ecd2ff61eee8757a96e",
+    "leaves": "07b0df642be35d49a67b778b948308a140ffd23f80c359f26d98b913ef5e4160",
+    "flowers": "70f3725d1d1d46f43b1088369ba3c447856676714b13676ebaf450fbebbd8f08",
+    "nodes": "390be9ecd5c2b6017e7d7a7eda7fab58cb41919558640ba658ff2ca96d57b608",
+    "archive": "a88f33038302991e58d027767e4e54b5952ce4d5a9f5a2b28218a0c6bc640a95"
+  },
+  "counts_fruit_lineage": {
+    "live pods": 68,
+    "seed kernels": 204,
+    "spent husks": 68,
+    "fruit stalk marks": 68
+  },
+  "existing_wood_and_raceme_seats": {
+    "master_sha256": "9c094f5ba6e1f9d8b442a5d1abc7cd92dd98f13dcd68d16141dd253aebad098d",
+    "retained_raceme_collars": 138,
+    "record_hash": "e6fd5c990ea529188aa96196980f633192c4e33366eac17c8941c7d8435b0ce8",
+    "scope": "Original 138 Musubi stalk roots, local offset vectors, modifier group and named wood seats preserved."
+  },
+  "same_growth_gauge_sha256": "14f140c040425b71f1b365705b04a1acee23b8f9ace1a104647e6d937a3e7f13",
+  "calendar_scene_strips": [
+    {
+      "strip": "01 \u00b7 Rooted cutting through spring return",
+      "saved_source": "Fusa \u2022 Japanese wisteria",
+      "review_dates": [
+        1,
+        1090
+      ],
+      "source_dates": [
+        1,
+        1090
+      ],
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "kind": "SCENE"
+    },
+    {
+      "strip": "02 \u00b7 Flowering through another winter",
+      "saved_source": "Fusa \u2022 Japanese wisteria",
+      "review_dates": [
+        1091,
+        1451
+      ],
+      "source_dates": [
+        729,
+        1089
+      ],
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "kind": "SCENE"
+    },
+    {
+      "strip": "03 \u00b7 One more turn of the old vine",
+      "saved_source": "Fusa \u2022 Japanese wisteria",
+      "review_dates": [
+        1452,
+        1815
+      ],
+      "source_dates": [
+        729,
+        1092
+      ],
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "kind": "SCENE"
+    }
+  ],
+  "whole_specimen_dates": 155,
+  "changed_profile_text_hit_dates": {},
+  "native_readback_summary": {
+    "master_sha256": "3375b2596d7b9437b70d07c5fbcd1fbb1f296a2ffd1fab540a00ff6587b10d4c",
+    "authored_pedicels": 2200,
+    "sampled_stalks": 238,
+    "whole_date_observations": 3665,
+    "held_base_and_calyx_samples": 29320,
+    "unchanged_petal_and_calyx_samples": 531425,
+    "largest_sampled_skin_radius_error_mm": 1.2046762158787402e-06,
+    "worst_pin_delta_mm": 3.725290298461914e-06,
+    "worst_rest_delta_mm": 4.267856290596228e-06,
+    "observed_native_frame_counts": {
+      "646": 152,
+      "660": 238,
+      "668": 238,
+      "679": 238,
+      "696": 238,
+      "704": 238,
+      "718": 238,
+      "730": 238,
+      "749": 204,
+      "770": 9,
+      "1006": 206,
+      "1024": 238,
+      "1040": 238,
+      "1054": 238,
+      "1068": 238,
+      "1083": 238,
+      "1092": 238
+    },
+    "scope": "Maximum adjacent section turn and actual inner station radii in the evaluated tube, with the original cage evaluated on its preserved bud shape clock. The original root and calyx sections must have their old points. Composition and numbers are sampled, not a full collision solver or new seasonal flowering."
+  },
+  "prior_median_local_bend_deg": 45.06459262944401,
+  "new_median_local_bend_deg": 21.659070763086735,
+  "smaller_measured_corner": 3665,
+  "larger_measured_corner": 0,
+  "matched_stills": {
+    "Fusa-Early-Flower": {
+      "before_sha256": "5e4ac2b287296571d0ea961a419dad00a0c144809a61d11b45519662a10dde52",
+      "after_sha256": "febd3d3d029df8cb1447500f6abc7ea92e031adad941b004bd340d766c1964cf",
+      "pixels_with_delta20": 2581,
+      "mean_rgb_change": 0.29465938292721217,
+      "size": [
+        904,
+        714
+      ]
+    },
+    "Fusa-Open-Pedicel": {
+      "before_sha256": "8ba368ab40023e03a976792ba74b172b456d323dbb37999ad1c8d3a923d94f1f",
+      "after_sha256": "c34abb7467a0e42ce018d82b21a8f1d495a6a4f144b5e2bd18cc55e66681aa04",
+      "pixels_with_delta20": 11491,
+      "mean_rgb_change": 1.1836272857225487,
+      "size": [
+        904,
+        714
+      ]
+    },
+    "Fusa-Return-Seat": {
+      "before_sha256": "bbbc57171c9878d8e9d27cc36bcbaaa7d794b773fb1eaf5541630d6dd01a3c1b",
+      "after_sha256": "bd7e265585bf52e27b794dcebb5bf55b7e56ff95d70bc5a462564fc8f407fdfe",
+      "pixels_with_delta20": 1964,
+      "mean_rgb_change": 0.3326619380455894,
+      "size": [
+        986,
+        785
+      ]
+    }
+  },
+  "stills": {
+    "Fusa-Cutting": {
+      "frame": 4,
+      "camera": 34,
+      "samples": 6,
+      "size": [
+        913,
+        685
+      ],
+      "sha256": "0999f73761c6682e85c8a9087e9843c078c912abefe50a31991ed992a1dddf89"
+    },
+    "Fusa-Young-Cane": {
+      "frame": 93,
+      "camera": 43,
+      "samples": 6,
+      "size": [
+        627,
+        835
+      ],
+      "sha256": "db2efe1b191aef5a7c5efd8a73f2bcc7cc1c8ac622ac797e4589e0a3249baabe"
+    },
+    "Fusa-Old-Wood": {
+      "frame": 620,
+      "camera": 72,
+      "samples": 7,
+      "size": [
+        828,
+        745
+      ],
+      "sha256": "39634c24e7a86008edd39c3df65334abe10c838a9d412eafc53d99b47f1d21b7"
+    },
+    "Fusa-Early-Flower": {
+      "frame": 668,
+      "camera": 84,
+      "samples": 6,
+      "size": [
+        904,
+        714
+      ],
+      "sha256": "febd3d3d029df8cb1447500f6abc7ea92e031adad941b004bd340d766c1964cf"
+    },
+    "Fusa-Open-Pedicel": {
+      "frame": 696,
+      "camera": 84,
+      "samples": 7,
+      "size": [
+        904,
+        714
+      ],
+      "sha256": "c34abb7467a0e42ce018d82b21a8f1d495a6a4f144b5e2bd18cc55e66681aa04"
+    },
+    "Fusa-Return-Seat": {
+      "frame": 1068,
+      "camera": 83,
+      "samples": 8,
+      "size": [
+        986,
+        785
+      ],
+      "sha256": "bd7e265585bf52e27b794dcebb5bf55b7e56ff95d70bc5a462564fc8f407fdfe"
+    },
+    "Fusa-Turning-Leaf": {
+      "frame": 902,
+      "camera": 81,
+      "samples": 7,
+      "size": [
+        800,
+        704
+      ],
+      "sha256": "931ccb7f2846099a869acf4baa0f6733dffeea43b0ddc198fb089b88a290ef98"
+    },
+    "Fusa-Opening-Valve": {
+      "frame": 947,
+      "camera": 77,
+      "samples": 7,
+      "size": [
+        843,
+        728
+      ],
+      "sha256": "9b0f3b0728d12e37fbf31542e129e29f952d7eb92145a778582bd5642728d890"
+    },
+    "Fusa-Profile": {
+      "frame": 726,
+      "camera": 21,
+      "samples": 7,
+      "size": [
+        631,
+        1245
+      ],
+      "sha256": "cbd558d1d0a7bccd62233c92e57e768c5faab556b81259ca1667e7afb450159f"
+    },
+    "Fusa-Autumn-Profile": {
+      "frame": 886,
+      "camera": 21,
+      "samples": 6,
+      "size": [
+        631,
+        1245
+      ],
+      "sha256": "74fe29a6f5dce9bf569f8408693e17aecc9b5112f2d39fc66c16b2f4b275da09"
+    },
+    "Fusa-Winter-Profile": {
+      "frame": 978,
+      "camera": 21,
+      "samples": 6,
+      "size": [
+        631,
+        1245
+      ],
+      "sha256": "7d7d4072864d3343e30bd797843af3d13466442d1d6caf74e5a20e01cfe4697e"
+    }
+  },
+  "scope": "Evaluated tapered tubes from the living flower stalks, with exact original root and calyx rim points. Previous crown geometry, bloom schedule and authored seasonal return remain. Offline native proof only."
+}
