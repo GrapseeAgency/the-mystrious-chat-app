@@ -1,0 +1,203 @@
+import SwiftUI
+
+private let scenePackLimit = 1_536
+
+private struct PrivateScenePack {
+    struct Paint {
+        let stroke: String
+        let x, y, diameter, color, opacity, depth: Int
+    }
+    let setting, atmosphere: String
+    let wash, washOpacity: Int
+    let marks: [Paint]
+}
+
+private struct ScenePackFormat: Error {
+    let message: String
+}
+
+private func parseScenePack(_ text: String) throws -> PrivateScenePack {
+    func issue(_ line: Int) -> ScenePackFormat { ScenePackFormat(message: "Check the format on line \(line).") }
+    guard text.utf8.prefix(scenePackLimit + 1).count <= scenePackLimit else {
+        throw ScenePackFormat(message: "A scene pack can be at most 1,536 ASCII characters.")
+    }
+    var clean = text.replacingOccurrences(of: "\r\n", with: "\n")
+    if clean.hasSuffix("\n") { clean.removeLast() }
+    guard clean.utf8.allSatisfy({ $0 == 10 || (32...126).contains($0) }) else {
+        throw ScenePackFormat(message: "Use ASCII text and ordinary spaces.")
+    }
+    let lines = clean.split(separator: "\n", omittingEmptySubsequences: false)
+    guard (4...11).contains(lines.count) else {
+        throw ScenePackFormat(message: "Use three header lines followed by one to eight paint lines.")
+    }
+    guard lines[0] == "ANUXEVE-SCENE/1" else { throw issue(1) }
+    func fields(_ index: Int, _ count: Int) throws -> [Substring] {
+        let result = lines[index].split(separator: " ", omittingEmptySubsequences: false)
+        guard lines[index].utf8.count <= 80, result.count == count, result.allSatisfy({ !$0.isEmpty }) else {
+            throw issue(index + 1)
+        }
+        return result
+    }
+    func number(_ text: Substring, _ range: ClosedRange<Int>, _ line: Int) throws -> Int {
+        guard (1...4).contains(text.count), text.utf8.allSatisfy({ (48...57).contains($0) }),
+              text.count == 1 || text.first != "0", let value = Int(text), range.contains(value) else { throw issue(line) }
+        return value
+    }
+    func color(_ text: Substring, _ line: Int) throws -> Int {
+        guard text.count == 6, text.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) }),
+              let value = Int(text, radix: 16) else { throw issue(line) }
+        return value
+    }
+    let world = try fields(1, 3)
+    guard world[0] == "world", ["classic", "forest", "ocean", "city"].contains(String(world[1])),
+          ["natural", "mist", "honey", "moonlit"].contains(String(world[2])) else { throw issue(2) }
+    let wash = try fields(2, 3)
+    guard wash[0] == "wash" else { throw issue(3) }
+    let washColor = try color(wash[1], 3), washOpacity = try number(wash[2], 0...30, 3)
+    var marks: [PrivateScenePack.Paint] = []
+    for index in 3..<lines.count {
+        let p = try fields(index, 8)
+        let line = index + 1
+        guard p[0] == "paint", ["halo", "ridge", "ribbon", "stars"].contains(String(p[1])) else { throw issue(line) }
+        let x = try number(p[2], 0...1_000, line), y = try number(p[3], 0...1_000, line)
+        let diameter = try number(p[4], 15...300, line), tint = try color(p[5], line)
+        let opacity = try number(p[6], 5...65, line), depth = try number(p[7], 0...2, line)
+        marks.append(.init(stroke: String(p[1]), x: x, y: y, diameter: diameter, color: tint, opacity: opacity, depth: depth))
+    }
+    let ordered = marks.enumerated().sorted {
+        $0.element.depth == $1.element.depth ? $0.offset < $1.offset : $0.element.depth < $1.element.depth
+    }.map { $0.element }
+    return PrivateScenePack(setting: String(world[1]), atmosphere: String(world[2]), wash: washColor,
+                            washOpacity: washOpacity, marks: ordered)
+}
+
+/// Ephemeral editor. It has no app storage, media, sharing, upload, or Save callback.
+@MainActor
+struct ProfileScenePackPreview: View {
+    let close: () -> Void
+    @State private var source = ""
+    @State private var pack: PrivateScenePack?
+    @State private var problem: String?
+    @State private var pan = 0.0
+    @State private var compare = false
+    @State private var showExample = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Private pack preview").font(.headline)
+            Text("Paste a Scene Pack v1 recipe. Nothing here is saved, shared or uploaded.")
+                .font(.caption).foregroundStyle(.secondary)
+            TextEditor(text: Binding(get: { source }, set: { text in
+                if text.utf8.prefix(scenePackLimit + 1).count <= scenePackLimit { source = text; problem = nil; pack = nil }
+                else { problem = "Paste no more than 1,536 ASCII characters." }
+            }))
+            .font(.system(.body, design: .monospaced))
+            .autocorrectionDisabled()
+            .textInputAutocapitalization(.never)
+            .frame(minHeight: 104, maxHeight: 136)
+            .border(Color.secondary.opacity(0.35))
+            .accessibilityLabel("Scene pack recipe")
+            .privacySensitive()
+            DisclosureGroup("Recipe format and example", isExpanded: $showExample) {
+                Text("One world, one color wash, and up to eight paint lines: shape, x, y, size, RGB, opacity, depth.")
+                    .font(.caption).foregroundStyle(.secondary)
+                Text("""
+                ANUXEVE-SCENE/1
+                world forest mist
+                wash 233446 15
+                paint halo 285 250 240 e8c19c 45 0
+                paint ribbon 670 535 220 b7c8bd 31 1
+                paint ridge 765 850 300 355447 60 2
+                """).font(.system(.caption, design: .monospaced)).textSelection(.enabled)
+            }
+            HStack {
+                Button("Preview pack", action: preview).buttonStyle(.borderedProminent)
+                    .disabled(source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                Button("Clear recipe") { source = ""; pack = nil; problem = nil; pan = 0; compare = false }
+                    .buttonStyle(.borderless).disabled(source.isEmpty && problem == nil)
+            }
+            if let problem { Text(problem).font(.caption).foregroundStyle(.red) }
+            if let pack {
+                AnuxeveProfileScene(theme: pack.setting, atmosphere: pack.atmosphere)
+                    .id([pack.setting, pack.atmosphere])
+                    .overlay { if !compare { paint(pack, pan: pan).allowsHitTesting(false).accessibilityHidden(true) } }
+                    .frame(height: 204)
+                    .clipShape(RoundedRectangle(cornerRadius: 16))
+                Text(compare ? "Unchanged base scene" : "Recipe painted over the live local-time scene")
+                    .font(.caption).foregroundStyle(.secondary)
+                Button(compare ? "Show recipe" : "Compare base scene") { compare.toggle() }.buttonStyle(.borderless)
+                if !compare {
+                    Text("Pan pack layers").font(.caption.weight(.medium))
+                    Slider(value: $pan, in: -1...1) { Text("Pan pack layers") }
+                }
+            }
+            Button("Close and discard pack", action: close).buttonStyle(.borderless)
+        }
+        .onDisappear { source = ""; pack = nil; problem = nil; pan = 0; compare = false }
+    }
+
+    private func preview() {
+        do {
+            pack = try parseScenePack(source)
+            pan = 0; compare = false; problem = nil
+        } catch let error as ScenePackFormat {
+            pack = nil; problem = error.message
+        } catch {
+            pack = nil; problem = "Couldn’t read this Scene Pack v1 recipe."
+        }
+    }
+
+    private func paint(_ pack: PrivateScenePack, pan: Double) -> some View {
+        Canvas { context, size in
+            guard size.width > 0, size.height > 0 else { return }
+            func pigment(_ rgb: Int, _ alpha: Double) -> Color {
+                Color(red: Double((rgb >> 16) & 255) / 255, green: Double((rgb >> 8) & 255) / 255,
+                      blue: Double(rgb & 255) / 255, opacity: alpha)
+            }
+            if pack.washOpacity > 0 {
+                context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(pigment(pack.wash, Double(pack.washOpacity) / 100)))
+            }
+            for mark in pack.marks {
+                let d = min(size.width, size.height) * CGFloat(mark.diameter) / 1_000
+                let shift = CGFloat(mark.depth + 1) * size.width * 0.026 * CGFloat(pan)
+                let center = CGPoint(x: size.width * CGFloat(mark.x) / 1_000 + shift,
+                                     y: size.height * CGFloat(mark.y) / 1_000)
+                let opacity = Double(mark.opacity) / 100
+                let color = pigment(mark.color, opacity)
+                func at(_ x: CGFloat, _ y: CGFloat) -> CGPoint { .init(x: center.x + d * x, y: center.y + d * y) }
+                switch mark.stroke {
+                case "halo":
+                    guard d > 0 else { continue }
+                    let ring = Path(ellipseIn: CGRect(x: center.x - d * 0.5, y: center.y - d * 0.5, width: d, height: d))
+                    context.fill(ring, with: .radialGradient(Gradient(colors: [color, pigment(mark.color, 0)]),
+                                             center: center, startRadius: 0, endRadius: d * 0.5))
+                case "ridge":
+                    var ridge = Path()
+                    ridge.move(to: at(-0.72, 0.47))
+                    ridge.addCurve(to: at(-0.09, -0.31), control1: at(-0.40, 0.39), control2: at(-0.27, -0.59))
+                    ridge.addCurve(to: at(0.30, -0.14), control1: at(0.05, -0.12), control2: at(0.18, -0.06))
+                    ridge.addCurve(to: at(0.77, 0.39), control1: at(0.50, -0.27), control2: at(0.63, 0.12))
+                    ridge.addLine(to: at(0.77, 0.64)); ridge.addLine(to: at(-0.72, 0.64)); ridge.closeSubpath()
+                    context.fill(ridge, with: .color(color))
+                case "ribbon":
+                    var arc = Path()
+                    arc.move(to: at(-0.61, 0.30))
+                    arc.addCurve(to: at(0.11, -0.12), control1: at(-0.35, 0.36), control2: at(-0.17, -0.50))
+                    arc.addCurve(to: at(0.64, -0.29), control1: at(0.25, 0.09), control2: at(0.47, 0.10))
+                    context.stroke(arc, with: .color(pigment(mark.color, opacity * 0.32)),
+                                   style: StrokeStyle(lineWidth: d * 0.19, lineCap: .round))
+                    context.stroke(arc, with: .color(color), style: StrokeStyle(lineWidth: d * 0.034, lineCap: .round))
+                case "stars":
+                    let stars: [(CGFloat, CGFloat, CGFloat)] = [(-0.29, 0.06, 0.107), (0.04, -0.17, 0.15), (0.29, 0.14, 0.083)]
+                    for (dx, dy, r) in stars {
+                        var diamond = Path()
+                        diamond.move(to: at(dx, dy - r)); diamond.addLine(to: at(dx + r * 0.50, dy))
+                        diamond.addLine(to: at(dx, dy + r)); diamond.addLine(to: at(dx - r * 0.50, dy)); diamond.closeSubpath()
+                        context.fill(diamond, with: .color(color))
+                    }
+                default: break
+                }
+            }
+        }
+    }
+}

@@ -43,13 +43,14 @@ internal fun ProfileSceneWorkshop(repository: PulseRepository, subject: String, 
     var draft by remember(epoch, subject) { mutableStateOf<AnuxeveSceneSettings?>(null) }
     var viewingSaved by remember(epoch, subject) { mutableStateOf(false) }
     var status by remember(epoch, subject) { mutableStateOf<String?>(null) }
+    var packOpen by remember(epoch, subject) { mutableStateOf(false) }
 
     fun current() = parentEnabled && epoch != null && repository.viewerId == subject &&
         repository.attachmentSessionKey() == epoch && account?.attachmentSessionKey() == epoch &&
         lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
 
     fun close() {
-        opened = false; command = null; receipt = null; draft = null; viewingSaved = false; status = null
+        opened = false; packOpen = false; command = null; receipt = null; draft = null; viewingSaved = false; status = null
     }
 
     DisposableEffect(epoch, account, subject, lifecycle) {
@@ -89,7 +90,7 @@ internal fun ProfileSceneWorkshop(repository: PulseRepository, subject: String, 
         val expected = receipt.editableScene(subject) ?: return
         val original = expected.scene ?: return
         val choice = draft ?: return
-        if (!current() || !opened || command != null || choice == original || choice.visibility != original.visibility) return
+        if (!current() || !opened || packOpen || command != null || choice == original || choice.visibility != original.visibility) return
         val id = Any()
         command = id
         status = null
@@ -136,7 +137,9 @@ internal fun ProfileSceneWorkshop(repository: PulseRepository, subject: String, 
         Text("Scene workshop", style = MaterialTheme.typography.titleMedium)
         val saved = receipt.editableScene(subject)?.scene
         val preview = draft
-        if (saved != null && preview != null) {
+        if (packOpen && saved != null) {
+            ProfileScenePackPreview(onClose = { packOpen = false })
+        } else if (saved != null && preview != null) {
             val showing = if (viewingSaved) saved else preview
             val label = if (viewingSaved) "Saved scene" else "Draft scene"
             Text(label, style = MaterialTheme.typography.labelLarge)
@@ -161,6 +164,9 @@ internal fun ProfileSceneWorkshop(repository: PulseRepository, subject: String, 
             val audience = if (saved.visibility == "connections") "Connections" else "Only me"
             Text("Current audience: $audience. An uploaded cover can take precedence.", style = MaterialTheme.typography.bodySmall)
             Button(onClick = ::save, enabled = command == null && draft != saved) { Text("Save scene · $audience") }
+            TextButton(onClick = { if (current() && command == null) packOpen = true }, enabled = command == null) {
+                Text("Preview a scene pack")
+            }
         } else if (command != null) {
             Text("Checking scene access…")
         } else if (receipt == null) {

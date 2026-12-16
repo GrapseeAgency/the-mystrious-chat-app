@@ -16,6 +16,7 @@ struct ProfileSceneWorkshop: View {
     @State private var draft: AnuxeveSceneSettings?
     @State private var viewingSaved = false
     @State private var status: String?
+    @State private var packOpen = false
 
     private let themes = [("classic", "Classic"), ("forest", "Forest"), ("ocean", "Ocean"), ("city", "City")]
     private let atmospheres = [("natural", "Natural"), ("mist", "Mist"), ("honey", "Honey"), ("moonlit", "Moonlit")]
@@ -43,7 +44,9 @@ struct ProfileSceneWorkshop: View {
                         readScene()
                     }.disabled(!enabled)
                 } else {
-                    if let saved = editable(receipt)?.scene, let draft {
+                    if packOpen && editable(receipt)?.scene != nil {
+                        ProfileScenePackPreview(close: { packOpen = false })
+                    } else if let saved = editable(receipt)?.scene, let draft {
                         let showing = viewingSaved ? saved : draft
                         Text(viewingSaved ? "Saved scene" : "Draft scene").font(.headline)
                         AnuxeveProfileScene(theme: showing.theme, interactive: true, atmosphere: showing.atmosphere ?? "natural")
@@ -71,6 +74,9 @@ struct ProfileSceneWorkshop: View {
                             .font(.caption).foregroundStyle(.secondary)
                         Button("Save scene · \(audience)", action: save)
                             .disabled(command != nil || draft == saved || !enabled)
+                        Button("Preview a scene pack") {
+                            if command == nil && enabled && phase == .active { packOpen = true }
+                        }.disabled(command != nil || !enabled)
                     } else if command != nil {
                         ProgressView("Checking scene access…")
                     } else if receipt == nil {
@@ -106,7 +112,7 @@ struct ProfileSceneWorkshop: View {
         operation?.cancel()
         operation = nil
         command = nil
-        opened = false
+        opened = false; packOpen = false
         receipt = nil; draft = nil; viewingSaved = false; status = nil
     }
 
@@ -144,7 +150,7 @@ struct ProfileSceneWorkshop: View {
     }
 
     private func save() {
-        guard opened, enabled, phase == .active, command == nil, let authority,
+        guard opened, !packOpen, enabled, phase == .active, command == nil, let authority,
               let expected = editable(receipt), let saved = expected.scene,
               let choice = draft, choice != saved, choice.visibility == saved.visibility else { return }
         let api = session.api, id = UUID()
