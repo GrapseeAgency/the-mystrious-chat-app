@@ -1152,6 +1152,8 @@ struct AnuxeveProfileScene: View {
         let settled = pan
         let moving = drag
         let dayPart = DayPhase.at(sceneDate)
+        let local = Calendar.autoupdatingCurrent.dateComponents([.hour, .minute], from: sceneDate)
+        let wallMinute = (local.hour ?? 0) * 60 + (local.minute ?? 0)
         let clockKey = SceneClockKey(active: scenePhase == .active && sceneVisible, revision: clockRevision)
         let animated = allowsMotion && sceneMotion
         let softLight = !raisedContrast && systemContrast != .increased && !reduceTransparency
@@ -1188,9 +1190,10 @@ struct AnuxeveProfileScene: View {
                         case .daylight: return pt(0.5,0.182)
                         case .dusk: return pt(0.667,0.568)
                         case .night:
-                            let moon = pt(0.675,0.235)
-                            return CGPoint(x:moon.x + CGFloat(sin(phase * 0.38)) * 3 * scale,
-                                           y:moon.y + CGFloat(sin(phase * 0.59)) * 2 * scale)
+                            // An illustrated westward arc, using only the viewing device’s clock.
+                            let nightAge = Double((wallMinute - 20 * 60 + 1440) % 1440)
+                            let fraction = min(1, max(0, nightAge / 660))
+                            return pt(CGFloat(0.24 + 0.53 * fraction), CGFloat(0.376 - 0.205 * sin(.pi * fraction)))
                         }
                     }()
                     func circle(_ center: CGPoint, _ radius: CGFloat) -> Path {
@@ -1202,8 +1205,14 @@ struct AnuxeveProfileScene: View {
                     }
                     if night {
                         for (index, star) in [(0.067,0.14),(0.15,0.30),(0.24,0.11),(0.35,0.25),(0.43,0.10),(0.52,0.36),(0.77,0.15),(0.87,0.32),(0.94,0.09)].enumerated() {
-                            let alpha = animated ? 0.63 + 0.23 * sin(phase * 1.20 + Double(index) * 1.61) : 0.78
-                            context.fill(circle(pt(CGFloat(star.0),CGFloat(star.1)),1.15), with: .color(light.opacity(alpha)))
+                            let i = Double(index)
+                            let bright = 0.60 + 0.23 * sin(phase * (0.48 + i * 0.037) + i * 2.39996)
+                                + 0.09 * sin(phase * 0.29 + i * 1.08)
+                            let alpha = !softLight ? 0.95 : animated ? bright : 0.74
+                            let point = pt(CGFloat(star.0), CGFloat(star.1))
+                            if hypot(point.x - center.x, point.y - center.y) > 23 * scale {
+                                context.fill(circle(point, index % 3 == 0 ? 1.28 : 0.82), with: .color(light.opacity(alpha)))
+                            }
                         }
                         var moon = Path()
                         moon.move(to: CGPoint(x:center.x+8*scale,y:center.y-17*scale))
@@ -1213,18 +1222,8 @@ struct AnuxeveProfileScene: View {
                         context.fill(moon, with: .color(light))
                     } else {
                         context.fill(circle(center,17), with: .color(light))
-                        var birds = Path()
-                        for (index, bird) in [(0.106,0.26),(0.272,0.364)].enumerated() {
-                            let i = Double(index)
-                            let drift = animated ? 0.031 * sin(phase * 0.52 + i * 0.8) : 0
-                            let lift = animated ? 0.015 * sin(phase * 0.77 + i) : 0
-                            let wing = CGFloat(0.056 + (animated ? 0.016 * sin(phase * 3.2 + i) : 0))
-                            let x = CGFloat(bird.0 + drift), y = CGFloat(bird.1 + lift)
-                            birds.move(to:pt(x - 0.055,y))
-                            birds.addQuadCurve(to:pt(x,y),control:pt(x - 0.028,y - wing))
-                            birds.addQuadCurve(to:pt(x + 0.055,y),control:pt(x + 0.028,y - wing))
-                        }
-                        context.stroke(birds, with:.color(color(palette[3]).opacity(0.7)), style:StrokeStyle(lineWidth:1.4*scale,lineCap:.round))
+                        drawProfileSwallows(into: context, size: size, scale: scale, phase: phase, moving: animated,
+                            ink: color(palette[3]), solid: !softLight)
                     }
                     if softLight {
                         ProfileSkyLight.cirrus(context, size: size, tone: light, night: night, phase: phase, opening: sample.opening)
@@ -1276,7 +1275,8 @@ struct AnuxeveProfileScene: View {
                 let now = Date()
                 sceneDate = now
                 let seconds = DayPhase.nextBoundary(after: now)?.timeIntervalSince(now) ?? 60
-                do { try await Task.sleep(nanoseconds: UInt64(max(0.001, min(seconds, 86_400)) * 1_000_000_000)) }
+                let minute = Calendar.autoupdatingCurrent.dateInterval(of: .minute, for: now)?.end.timeIntervalSince(now) ?? 60
+                do { try await Task.sleep(nanoseconds: UInt64(max(0.001, min(seconds, minute)) * 1_000_000_000)) }
                 catch { return }
             }
         }
@@ -3113,5 +3113,38 @@ private struct ProfileMoodAvatarMark: View {
                 if moves && fresh { withAnimation(.easeOut(duration: 0.58)) { edge = 0 } }
             }
         }
+    }
+}
+
+/// Three original local vector silhouettes. Their flight never depends on a server or the viewer’s location.
+private func drawProfileSwallows(into context: GraphicsContext, size: CGSize, scale: CGFloat,
+                                 phase: Double, moving: Bool, ink: Color, solid: Bool) {
+    for index in 0..<3 {
+        let i = Double(index)
+        let period = index == 2 ? 34.0 : 26.0
+        let elapsed = phase + 4 + i * 3.15
+        let t = moving ? elapsed.truncatingRemainder(dividingBy: period) / period : 0.25 - i * 0.081
+        let x = CGFloat(-0.10 + 1.20 * t) * size.width
+        let y = CGFloat(0.365 + i * 0.047 - 0.114 * sin(.pi * t)) * size.height
+        let beat = moving ? sin(phase * (5.6 + i * 0.78) + i * 0.91) : 0.46
+        let f = CGFloat(2.2 * beat)
+        let distance = scale * CGFloat(1 - i * 0.15)
+        func mark(_ dx: CGFloat, _ dy: CGFloat) -> CGPoint {
+            CGPoint(x: x + dx * distance, y: y + dy * distance)
+        }
+        var bird = Path()
+        bird.move(to: mark(8, -0.45))
+        bird.addQuadCurve(to: mark(1.1, -1.35), control: mark(4, -2.2))
+        bird.addQuadCurve(to: mark(-7.8, -6.1 + f), control: mark(-2.1, -5.1 + f))
+        bird.addQuadCurve(to: mark(-2.9, -0.45), control: mark(-3.4, -2.7 + f * 0.45))
+        bird.addLine(to: mark(-9.7, 2.9))
+        bird.addLine(to: mark(-5.6, 2))
+        bird.addLine(to: mark(-8.6, 5.2))
+        bird.addQuadCurve(to: mark(-0.8, 1.8), control: mark(-3.9, 3.7))
+        bird.addQuadCurve(to: mark(5.8, 5.6 - f), control: mark(2.7, 4.9 - f))
+        bird.addQuadCurve(to: mark(3.4, 0.65), control: mark(4.5, 2.1 - f * 0.44))
+        bird.addQuadCurve(to: mark(8, -0.45), control: mark(6, 0.06))
+        bird.closeSubpath()
+        context.fill(bird, with: .color(ink.opacity(solid ? 0.96 : 0.79 - i * 0.15)))
     }
 }

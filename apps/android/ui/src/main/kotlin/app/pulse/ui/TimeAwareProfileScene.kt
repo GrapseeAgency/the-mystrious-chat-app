@@ -54,7 +54,10 @@ fun TimeAwareProfileScene(theme: String = "classic", allowsMotion: Boolean = tru
     val raisedContrast = LocalPulseHighContrast.current
     val cirrus = if (raisedContrast) null else ImageBitmap.imageResource(R.drawable.profile_cirrus)
     val context = LocalContext.current
-    var phaseOfDay by remember { mutableStateOf(ProfileDayPhase.forHour(java.time.LocalTime.now().hour)) }
+    var wallMinute by remember {
+        mutableStateOf(java.time.LocalTime.now().let { it.hour * 60 + it.minute })
+    }
+    val phaseOfDay = ProfileDayPhase.forHour(wallMinute / 60)
     var systemClockChange by remember { mutableStateOf(0L) }
     var frameSeconds by remember { mutableStateOf(0.0) }
     var onScreen by remember { mutableStateOf(false) }
@@ -77,8 +80,10 @@ fun TimeAwareProfileScene(theme: String = "classic", allowsMotion: Boolean = tru
         if (!visibleClock) return@LaunchedEffect
         while (true) {
             val now = java.time.ZonedDateTime.now()
-            phaseOfDay = ProfileDayPhase.forHour(now.hour)
-            kotlinx.coroutines.delay(ProfileDayPhase.millisUntilNext(now))
+            wallMinute = now.hour * 60 + now.minute
+            // Wake on a local-clock minute only while the scene is visible.
+            val toMinute = 60_000L - now.second * 1_000L - now.nano / 1_000_000
+            kotlinx.coroutines.delay(minOf(toMinute, ProfileDayPhase.millisUntilNext(now)).coerceAtLeast(1L))
         }
     }
     val animate = allowsMotion && !reduceMotion && resumed && onScreen
@@ -154,14 +159,26 @@ fun TimeAwareProfileScene(theme: String = "classic", allowsMotion: Boolean = tru
             ProfileDayPhase.Morning -> Offset(w * .306f, h * .447f)
             ProfileDayPhase.Daylight -> Offset(w * .5f, h * .182f)
             ProfileDayPhase.Dusk -> Offset(w * .667f, h * .568f)
-            ProfileDayPhase.Night -> Offset(w * .675f + scale * 3f * kotlin.math.sin(phase * .38).toFloat(),
-                h * .235f + scale * 2f * kotlin.math.sin(phase * .59).toFloat())
+            ProfileDayPhase.Night -> {
+                // An illustrated westward arc from 20:00 to 07:00, not location or astronomical data.
+                val fraction = ((wallMinute - 20 * 60 + 1440) % 1440 / 660f).coerceIn(0f, 1f)
+                Offset(w * (.24f + .53f * fraction), h * (.376f - .205f * kotlin.math.sin(Math.PI * fraction).toFloat()))
+            }
         }
         if (cirrus != null) drawProfileHalo(center, scale, scene[4], night, opening)
         if (night) {
             listOf(.067f to .14f, .15f to .30f, .24f to .11f, .35f to .25f, .43f to .10f, .52f to .36f, .77f to .15f, .87f to .32f, .94f to .09f).forEachIndexed { index, (x, y) ->
-                val alpha = if (!animate) .78f else .63f + .23f * kotlin.math.sin(phase * 1.20 + index * 1.61).toFloat()
-                drawCircle(scene[4].copy(alpha = alpha), 1.15f * scale, Offset(x * w, y * h))
+                val bright = .60 + .23 * kotlin.math.sin(phase * (.48 + index * .037) + index * 2.39996) +
+                    .09 * kotlin.math.sin(phase * .29 + index * 1.08)
+                val alpha = if (raisedContrast) .95f else if (!animate) .74f else bright.toFloat()
+                val radius = (if (index % 3 == 0) 1.28f else .82f) * scale
+                val point = Offset(x * w, y * h)
+                // Move the arc in front of the star field, not through it.
+                val dx = point.x - center.x
+                val dy = point.y - center.y
+                val haloRadius = 23f * scale
+                if (dx * dx + dy * dy > haloRadius * haloRadius)
+                    drawCircle(scene[4].copy(alpha = alpha), radius, point)
             }
             val moon = androidx.compose.ui.graphics.Path().apply {
                 moveTo(center.x + 8f * scale, center.y - 17f * scale)
@@ -172,19 +189,34 @@ fun TimeAwareProfileScene(theme: String = "classic", allowsMotion: Boolean = tru
             drawPath(moon, scene[4])
         } else {
             drawCircle(scene[4], 17f * scale, center)
-            val birds = androidx.compose.ui.graphics.Path().apply {
-                listOf(.106f to .26f, .272f to .364f).forEachIndexed { i, (x, y) ->
-                    val drift = if (!animate) 0f else .031f * kotlin.math.sin(phase * .52 + i * .8).toFloat()
-                    val lift = if (!animate) 0f else .015f * kotlin.math.sin(phase * .77 + i).toFloat()
-                    val wing = .056f + (if (!animate) 0f else .016f * kotlin.math.sin(phase * 3.2 + i).toFloat())
-                    val cx = w * (x + drift)
-                    val cy = h * (y + lift)
-                    moveTo(cx - .055f * w, cy)
-                    quadraticBezierTo(cx - .028f * w, cy - wing * h, cx, cy)
-                    quadraticBezierTo(cx + .028f * w, cy - wing * h, cx + .055f * w, cy)
+            repeat(3) { i ->
+                val crossing = if (i == 2) 34.0 else 26.0
+                val t = if (animate) ((phase + 4.0 + i * 3.15) % crossing) / crossing else .25 - i * .081
+                val crest = kotlin.math.sin(Math.PI * t).toFloat()
+                val x = w * (-.10f + 1.20f * t.toFloat())
+                val y = h * (.365f + i * .047f - .114f * crest)
+                val stroke = if (animate) kotlin.math.sin(phase * (5.6 + i * .78) + i * .91).toFloat() else .46f
+                val feather = stroke * 2.2f
+                val distance = scale * (1f - i * .15f)
+                val bird = androidx.compose.ui.graphics.Path().apply {
+                    fun p(px: Float, py: Float) = Offset(x + px * distance, y + py * distance)
+                    fun at(px: Float, py: Float) { val q = p(px, py); moveTo(q.x, q.y) }
+                    fun line(px: Float, py: Float) { val q = p(px, py); lineTo(q.x, q.y) }
+                    fun curve(cx: Float, cy: Float, px: Float, py: Float) {
+                        val c = p(cx, cy); val q = p(px, py)
+                        quadraticBezierTo(c.x, c.y, q.x, q.y)
+                    }
+                    at(8f, -.45f); curve(4f, -2.2f, 1.1f, -1.35f)
+                    curve(-2.1f, -5.1f + feather, -7.8f, -6.1f + feather)
+                    curve(-3.4f, -2.7f + feather * .45f, -2.9f, -.45f)
+                    line(-9.7f, 2.9f); line(-5.6f, 2f); line(-8.6f, 5.2f)
+                    curve(-3.9f, 3.7f, -.8f, 1.8f)
+                    curve(2.7f, 4.9f - feather, 5.8f, 5.6f - feather)
+                    curve(4.5f, 2.1f - feather * .44f, 3.4f, .65f)
+                    curve(6f, .06f, 8f, -.45f); close()
                 }
+                drawPath(bird, scene[3].copy(alpha = if (raisedContrast) .96f else .79f - i * .15f))
             }
-            drawPath(birds, scene[3].copy(alpha=.7f), style=androidx.compose.ui.graphics.drawscope.Stroke(width=1.4f*scale, cap=androidx.compose.ui.graphics.StrokeCap.Round))
         }
         // Painter order: sky and halo, celestial body, translucent cloud, opaque landscape.
         if (cirrus != null) drawProfileCirrus(cirrus, tone, night, phase, opening)
