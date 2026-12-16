@@ -4,18 +4,37 @@ import Combine
 import PhotosUI
 import UIKit
 
+/// Each mounted room supplies its own live named-action state; a thread
+/// never constructs or owns a second room composer or Mask model.
+enum ThreadNamedActionState {
+    case ready, maskNeedsReview, maskActive, unavailable
+
+    var holdMessage: String? {
+        switch self {
+        case .ready: return nil
+        case .maskNeedsReview:
+            return "Confirm your mask status in the chat before sending a thread reply. Your draft is kept."
+        case .maskActive:
+            return "Thread replies use your name. End your mask in the chat before replying. Your draft is kept."
+        case .unavailable:
+            return "Return to this thread before replying. Your draft is kept."
+        }
+    }
+}
+
 /// Wave 1 thread surface - the web ThreadSheet outcome natively: parent card
 /// on top, replies asc below, composer that sends `parentId` (spec §1.1 -
 /// the thread-ROOT id, NEVER the inline-quote replyToId). Optimistic temp
 /// rows swap on send exactly like the river; realtime appends arrive via the
 /// session signal stream; every landed row persists through the GRDB cache.
 /// Replies use the same durable operation identity and outbox as the main room.
-struct ThreadView: View {
+@MainActor
+struct ThreadView<RoomOwner: ObservableObject>: View {
     let conversation: WireConversationSummary
     let root: WireChatMessage
     @ObservedObject var session: PulseSession
-    // Use the live room's Mask state, not a value captured when the sheet opened.
-    @ObservedObject var roomViewModel: RoomViewModel
+    @ObservedObject var maskOwner: RoomOwner
+    let namedActionState: @MainActor (RoomOwner) -> ThreadNamedActionState
     var initialJumpMessageId: String? = nil
 
     enum Phase: Equatable { case loading, loaded, failed(String) }
@@ -173,15 +192,8 @@ struct ThreadView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var viewerId: String { session.viewer?.id ?? "" }
-    private var holdsNamedThreadActions: Bool {
-        conversation.isGroup && roomViewModel.maskTransmissionHeld
-    }
-    private var threadMaskHoldMessage: String {
-        if roomViewModel.maskNeedsRefresh || roomViewModel.maskBusy {
-            return "Confirm your mask status in the chat before sending a thread reply. Your draft is kept."
-        }
-        return "Thread replies use your name. End your mask in the chat before replying. Your draft is kept."
-    }
+    private var threadMaskHoldMessage: String? { namedActionState(maskOwner).holdMessage }
+    private var holdsNamedThreadActions: Bool { threadMaskHoldMessage != nil }
     private var mayPost: Bool {
         guard !holdsNamedThreadActions, !viewerId.isEmpty, !conversation.dmBlockedNow else { return false }
         return conversation.broadcastMode != true || conversation.members.first(where: { $0.id == viewerId })?.role == "admin"
@@ -420,7 +432,7 @@ struct ThreadView: View {
                 }
                 if rootUnavailable {
                     Text("This thread is no longer available. Your draft is kept.").font(.footnote).padding()
-                } else if holdsNamedThreadActions {
+                } else if let threadMaskHoldMessage {
                     Label(threadMaskHoldMessage, systemImage: "lock").font(.footnote).padding(12)
                 } else if !mayPost {
                     Label("This thread is read-only for you.", systemImage: "lock").font(.footnote).padding(12)
@@ -1495,7 +1507,7 @@ struct ThreadView: View {
                         }), axis: .vertical).lineLimit(1...4).disabled(attachmentCaptionConflict)
                         if let errorText { Text(errorText).font(.caption).foregroundStyle(.secondary) }
                     } else {
-                        Text(holdsNamedThreadActions ? threadMaskHoldMessage : "Return to this thread to review the attachment.")
+                        Text(threadMaskHoldMessage ?? "Return to this thread to review the attachment.")
                     }
                 }
             }

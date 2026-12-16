@@ -1256,8 +1256,11 @@ private struct RoomContent: View {
             }
         }
         .sheet(item: $threadRoot, onDismiss: { threadJumpMessageId = nil }) { root in
-            ThreadView(conversation: conversation, root: root, session: session, roomViewModel: viewModel,
-                initialJumpMessageId: threadJumpMessageId, readAuthority: threadReadAuthority)
+            ThreadView(conversation: conversation, root: root, session: session, maskOwner: viewModel,
+                namedActionState: { model in
+                    guard conversation.isGroup, model.maskTransmissionHeld else { return .ready }
+                    return model.maskNeedsRefresh || model.maskBusy ? .maskNeedsReview : .maskActive
+                }, initialJumpMessageId: threadJumpMessageId, readAuthority: threadReadAuthority)
                 .id(threadReadAuthority.id)
         }
         .sheet(item: $retainedThreadRoot) { root in

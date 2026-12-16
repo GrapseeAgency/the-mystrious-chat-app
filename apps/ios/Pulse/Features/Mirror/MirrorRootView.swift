@@ -3161,7 +3161,8 @@ struct MirrorRoomView: View {
         }
         .sheet(item: $threadPresentation) { target in
             if target.scope.currentStore(session) != nil {
-                ThreadView(conversation: target.room, root: target.root, session: session,
+                ThreadView(conversation: target.room, root: target.root, session: session, maskOwner: session,
+                           namedActionState: { observed in mirrorThreadNamedState(target, session: observed) },
                            initialJumpMessageId: target.initialReply, readAuthority: target.authority)
                     .id(target.authority.id)
             }
@@ -3694,6 +3695,36 @@ struct MirrorRoomView: View {
                 Image(systemName: "xmark").frame(width: 44, height: 44)
             }.buttonStyle(.plain).accessibilityLabel("Remove reply")
         }.padding(.horizontal, 12).modifier(PulseBotanicalPanelChrome()).padding(.horizontal, 12)
+    }
+
+    private func mirrorThreadNamedState(_ target: MirrorThreadDestination, session observed: PulseSession) -> ThreadNamedActionState {
+        let scope = target.scope, room = row.id
+        guard observed === session, threadPresentation?.id == target.id,
+              scope.room == room, scope.visit == readVisitID, target.room.id == room, target.room.isGroup == row.isGroup,
+              target.root.conversationId == room, observed.activeRoomId == room,
+              observed.isForeground, scenePhase == .active, !dmRetired, !recording,
+              activeSheet == nil, !cameraOpen, !docPickerOpen, !photoPickerOpen,
+              cameraReview == nil, fileReview == nil, photoReview == nil, deleteOwnTarget == nil,
+              quoteDestination == nil, quoteOpenRequest == nil, roomThemeReview == nil, pendingRoomTheme == nil,
+              oneTimeTarget == nil, oneTimeRequest == nil,
+              let store = scope.currentStore(observed, requireVisible: true), store.composerOwner == scope.signed.owner,
+              observed.ownsSignedRoomRead(observed.api, generation: scope.signed.epoch, store: store),
+              !observed.threadAccessDenied(rootId: target.root.id) else { return .unavailable }
+        // Both Mask transactions only apply to native g_ rooms; a signed
+        // legacy group has no durable Mask and keeps normal named replies.
+        guard room.hasPrefix("g_") else { return .ready }
+        guard row.isGroup else { return .unavailable }
+        guard maskReview == nil, maskDecision == nil else { return .maskNeedsReview }
+        do {
+            // The Mirror composer already owns these exact durable holds. Do
+            // not create a parallel RoomViewModel or trust a cached open flag.
+            if try store.hasPendingMaskStart(room: room) { return .maskNeedsReview }
+            if try store.hasKnownOwnMaskHold(owner: scope.signed.owner, room: room) { return .maskActive }
+            if try store.hasPendingMaskStart(room: room) || maskHeldHere { return .maskNeedsReview }
+            // Enqueue/retry still checks pending and active atomically; this
+            // is only the local presenter, not proof of remote Mask state.
+            return .ready
+        } catch { return .maskNeedsReview }
     }
 
     private func canOpenMirrorThread(_ message: WireChatMessage) -> Bool {
