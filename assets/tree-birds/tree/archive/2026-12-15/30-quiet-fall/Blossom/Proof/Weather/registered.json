@@ -1,0 +1,10 @@
+{
+  "frame": 1538,
+  "editable": "Yoshino-The-Quiet-Fall.blend",
+  "source_sha256": "1ae93fd1603b3ee485c0b40cba2cab1513f34935681a3762a873fc51ff54ad48",
+  "iso_pixel_sha256": {
+    "simulated-maturity": "a70915d0c676e58d5029e6e5408db6073688b6ae326cc25156f501bb4b673694",
+    "no-settled-leaf-toning": "9645ed7b902b15866259826de9d43bb6bc3dc61c708c4cac178fd693680b4e89"
+  },
+  "difference": "Only the settled-leaf-only weathering factor is temporarily disconnected in the second in-memory exposure. Scene positions, camera, lights and sampling are unchanged. Neither state is saved."
+}

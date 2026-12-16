@@ -1,0 +1,212 @@
+{
+  "registered": [
+    {
+      "view": "wall",
+      "frame": 1514,
+      "dimensions": [
+        560,
+        670
+      ],
+      "before": "Before/wall-1514.png",
+      "after": "Studio/wall-1514.png",
+      "rgb_rmse": 11.121600763993476,
+      "changed_rgb_pixel_count": 203429
+    },
+    {
+      "view": "wall",
+      "frame": 1522,
+      "dimensions": [
+        560,
+        670
+      ],
+      "before": "Before/wall-1522.png",
+      "after": "Studio/wall-1522.png",
+      "rgb_rmse": 11.367712447228394,
+      "changed_rgb_pixel_count": 202988
+    },
+    {
+      "view": "wall",
+      "frame": 1528,
+      "dimensions": [
+        560,
+        670
+      ],
+      "before": "Before/wall-1528.png",
+      "after": "Studio/wall-1528.png",
+      "rgb_rmse": 11.13547140212519,
+      "changed_rgb_pixel_count": 202920
+    },
+    {
+      "view": "wall",
+      "frame": 1536,
+      "dimensions": [
+        560,
+        670
+      ],
+      "before": "Before/wall-1536.png",
+      "after": "Studio/wall-1536.png",
+      "rgb_rmse": 11.114536397525175,
+      "changed_rgb_pixel_count": 200245
+    },
+    {
+      "view": "wall",
+      "frame": 1545,
+      "dimensions": [
+        560,
+        670
+      ],
+      "before": "Before/wall-1545.png",
+      "after": "Studio/wall-1545.png",
+      "rgb_rmse": 10.269455334351973,
+      "changed_rgb_pixel_count": 192493
+    },
+    {
+      "view": "near",
+      "frame": 1522,
+      "dimensions": [
+        704,
+        528
+      ],
+      "before": "Before/near-1522.png",
+      "after": "Studio/near-1522.png",
+      "rgb_rmse": 16.282946173250718,
+      "changed_rgb_pixel_count": 281337
+    },
+    {
+      "view": "ground",
+      "frame": 1522,
+      "dimensions": [
+        704,
+        528
+      ],
+      "before": "Before/ground-1522.png",
+      "after": "Studio/ground-1522.png",
+      "rgb_rmse": 12.398483118410553,
+      "changed_rgb_pixel_count": 330352
+    },
+    {
+      "view": "ground",
+      "frame": 1536,
+      "dimensions": [
+        704,
+        528
+      ],
+      "before": "Before/ground-1536.png",
+      "after": "Studio/ground-1536.png",
+      "rgb_rmse": 13.611752306349214,
+      "changed_rgb_pixel_count": 331145
+    },
+    {
+      "view": "litter",
+      "frame": 1538,
+      "dimensions": [
+        704,
+        528
+      ],
+      "before": "Before/litter-1538.png",
+      "after": "Studio/litter-1538.png",
+      "rgb_rmse": 16.002919080550804,
+      "changed_rgb_pixel_count": 350151
+    },
+    {
+      "view": "phone",
+      "frame": 1514,
+      "dimensions": [
+        390,
+        844
+      ],
+      "before": "Phone-Before/phone-1514.png",
+      "after": "Portrait/phone-1514.png",
+      "rgb_rmse": 25.528158208262024,
+      "changed_rgb_pixel_count": 207689
+    },
+    {
+      "view": "phone",
+      "frame": 1522,
+      "dimensions": [
+        390,
+        844
+      ],
+      "before": "Phone-Before/phone-1522.png",
+      "after": "Portrait/phone-1522.png",
+      "rgb_rmse": 24.776209520193362,
+      "changed_rgb_pixel_count": 210726
+    },
+    {
+      "view": "phone",
+      "frame": 1528,
+      "dimensions": [
+        390,
+        844
+      ],
+      "before": "Phone-Before/phone-1528.png",
+      "after": "Portrait/phone-1528.png",
+      "rgb_rmse": 23.98625190206829,
+      "changed_rgb_pixel_count": 208272
+    },
+    {
+      "view": "phone",
+      "frame": 1536,
+      "dimensions": [
+        390,
+        844
+      ],
+      "before": "Phone-Before/phone-1536.png",
+      "after": "Portrait/phone-1536.png",
+      "rgb_rmse": 24.11675911559008,
+      "changed_rgb_pixel_count": 210284
+    }
+  ],
+  "exact_control_pixels": [
+    {
+      "view": "wall",
+      "frame": 1456,
+      "prior_sha256": "f580e5c3d67fc3b74adb95ed62db4adb9aafa8f76ef15badd21adb4f57c17991",
+      "current_sha256": "5730996f5dfd097c62c61f1e28764df47b7e5ad026730dc4b94a7eceb9ac1079",
+      "identical_rgb": true
+    },
+    {
+      "view": "wall",
+      "frame": 1567,
+      "prior_sha256": "671ae61a4b0ff13bfde582a35a20ad52961e77ed902181455c9910aee8fa01a8",
+      "current_sha256": "2cddac7af7260abe386b4405dd98075d63906f5e9dad5bf5c8726770f4365a0e",
+      "identical_rgb": true
+    },
+    {
+      "view": "wall",
+      "frame": 1623,
+      "prior_sha256": "898c2f49c72bd7840b306023cacdcc7240767f4067cfc68cde37c1cf5d07b377",
+      "current_sha256": "f35865322c268874d7aef977f4ea26ad4ae56d429394ef970a68e104195718ba",
+      "identical_rgb": true
+    },
+    {
+      "view": "wall",
+      "frame": 1702,
+      "prior_sha256": "b5e562419fdcd5b533acb5a5ee87d948054bd7f3c567af3398258d0bde646dbb",
+      "current_sha256": "af8b0be77c6cc0c3163ef029c102886eafa7f1e0c40a3de6b06cacc1cd885b52",
+      "identical_rgb": true
+    },
+    {
+      "view": "phone",
+      "frame": 1456,
+      "prior_sha256": "50e2f7353709b1c5492f0d50d0ba4a2f43fcb5096130aab10de00055a1a353f2",
+      "current_sha256": "1c9e54c23f8f80457b674ba189f6f2c57514bc66aa163ec165320b48f45463bf",
+      "identical_rgb": true
+    },
+    {
+      "view": "phone",
+      "frame": 1567,
+      "prior_sha256": "67ea5da3d838663e84129d57adb199dfda81d7013691b76bffdaab3dcd973273",
+      "current_sha256": "dc6305d187cd045c40d09474f2e866fb177822c9bff5868fc14246e226b781b4",
+      "identical_rgb": true
+    },
+    {
+      "view": "phone",
+      "frame": 1702,
+      "prior_sha256": "efd6e83865cc109a8a81ce9ff4081020f2f273932352a92c52dc68099edf6d55",
+      "current_sha256": "ff78e0c5a46fa4e28f2136a59f09aa3a42d5bba5236d5b0f67d6a8930b1cad7c",
+      "identical_rgb": true
+    }
+  ],
+  "scope": "Camera transforms, lens, focus, sample counts and output dimensions registered before computing RGB difference. Difference includes cast shadows and foreground transparency, not a physical leaf count."
+}

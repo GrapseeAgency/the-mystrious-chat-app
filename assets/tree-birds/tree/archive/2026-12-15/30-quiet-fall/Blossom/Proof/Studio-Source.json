@@ -1,0 +1,36 @@
+{
+  "parent": "Opening Canopy, exact sealed cloud archive",
+  "source": "Yoshino-Opening-Canopy.blend",
+  "source_sha256": "09d9b3987b21b5d041c2e9f47d94e0c1a135db4f080beb0303d74d94c415c2fc",
+  "output": "Yoshino-The-Quiet-Fall.blend",
+  "raw_sha256": "1ae93fd1603b3ee485c0b40cba2cab1513f34935681a3762a873fc51ff54ad48",
+  "banks": [
+    "04 • Leaf fans",
+    "Fan | alternate blades"
+  ],
+  "variant": "C",
+  "leaf_age_gate_start": 1480,
+  "duration_fraction_parameters": [
+    0.39,
+    0.2,
+    0.12
+  ],
+  "vertical_easing_exponent": 1.15,
+  "aged_litter_skin_materials": [
+    "Yoshino | leaf flush 00",
+    "Yoshino | leaf flush 01",
+    "Yoshino | leaf flush 02",
+    "Yoshino | leaf flush 03",
+    "Yoshino | leaf flush 04",
+    "Yoshino | leaf flush 05",
+    "Yoshino | leaf flush 06",
+    "Yoshino | leaf flush 07",
+    "Yoshino | leaf flush 08",
+    "Yoshino | leaf flush 09"
+  ],
+  "prior_graph": "Yoshino • 04 • Leaf fans",
+  "transport_graph": "Quiet Fall | earlier landing on the original Yoshino paths",
+  "old_clock": "Yoshino • 04 • Leaf fansAction",
+  "new_clock": "Yoshino • 04 • Leaf fansAction",
+  "output_sha256": "1ae93fd1603b3ee485c0b40cba2cab1513f34935681a3762a873fc51ff54ad48"
+}

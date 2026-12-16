@@ -1,0 +1,168 @@
+{
+  "file": "Yoshino-At-the-Grass-Line.mp4",
+  "sha256": "7056a0069af43b72678d5f3f137109f4651cf5e85b39e0c0fcb4b047e61aa51d",
+  "encoding": {
+    "codec_name": "h264",
+    "width": 488,
+    "height": 366,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "4/1",
+    "duration": "2.500000",
+    "nb_frames": "10"
+  },
+  "native": [
+    {
+      "index": 0,
+      "frame": 1507,
+      "source_file": "pose-000.png",
+      "source_sha256": "88ff26b5f61a5f92117fcfe2567e51be35d79ce5a5331a627ab4e2bd30bd8b5e",
+      "source_model_sha256": "1ae93fd1603b3ee485c0b40cba2cab1513f34935681a3762a873fc51ff54ad48",
+      "source_kind": "direct native lower-camera capture",
+      "native_dimensions": [
+        488,
+        366
+      ],
+      "encode_input_sha256": "88ff26b5f61a5f92117fcfe2567e51be35d79ce5a5331a627ab4e2bd30bd8b5e",
+      "view": "ground"
+    },
+    {
+      "index": 1,
+      "frame": 1514,
+      "source_file": "pose-001.png",
+      "source_sha256": "131c29ad2707aab2a57494d1be1999439a0399705f3a0dc34aed76a4232e95ea",
+      "source_model_sha256": "1ae93fd1603b3ee485c0b40cba2cab1513f34935681a3762a873fc51ff54ad48",
+      "source_kind": "direct native lower-camera capture",
+      "native_dimensions": [
+        488,
+        366
+      ],
+      "encode_input_sha256": "131c29ad2707aab2a57494d1be1999439a0399705f3a0dc34aed76a4232e95ea",
+      "view": "ground"
+    },
+    {
+      "index": 2,
+      "frame": 1518,
+      "source_file": "pose-002.png",
+      "source_sha256": "4c2489f229f4de67afe45ed4f7391832eafa0e3928d9a6b49d89ec43cdc3f240",
+      "source_model_sha256": "1ae93fd1603b3ee485c0b40cba2cab1513f34935681a3762a873fc51ff54ad48",
+      "source_kind": "direct native lower-camera capture",
+      "native_dimensions": [
+        488,
+        366
+      ],
+      "encode_input_sha256": "4c2489f229f4de67afe45ed4f7391832eafa0e3928d9a6b49d89ec43cdc3f240",
+      "view": "ground"
+    },
+    {
+      "index": 3,
+      "frame": 1522,
+      "source_file": "pose-003.png",
+      "source_sha256": "0ada94bc909a0f0fd8a6cb2f2f719a6dd66e8267455eec9a09934c8c951b9c13",
+      "source_model_sha256": "1ae93fd1603b3ee485c0b40cba2cab1513f34935681a3762a873fc51ff54ad48",
+      "source_kind": "direct native lower-camera capture",
+      "native_dimensions": [
+        488,
+        366
+      ],
+      "encode_input_sha256": "0ada94bc909a0f0fd8a6cb2f2f719a6dd66e8267455eec9a09934c8c951b9c13",
+      "view": "ground"
+    },
+    {
+      "index": 4,
+      "frame": 1526,
+      "source_file": "pose-004.png",
+      "source_sha256": "2638e2a02a81ec6d00b0cfda4ed382eec5956e1e585c43ec2a46dabc2ae3b49d",
+      "source_model_sha256": "1ae93fd1603b3ee485c0b40cba2cab1513f34935681a3762a873fc51ff54ad48",
+      "source_kind": "direct native lower-camera capture",
+      "native_dimensions": [
+        488,
+        366
+      ],
+      "encode_input_sha256": "2638e2a02a81ec6d00b0cfda4ed382eec5956e1e585c43ec2a46dabc2ae3b49d",
+      "view": "ground"
+    },
+    {
+      "index": 5,
+      "frame": 1528,
+      "source_file": "pose-005.png",
+      "source_sha256": "7e9ec37726e26b6630f76177f22d0b8f6511faf766d9ef7d13717322ac35421a",
+      "source_model_sha256": "1ae93fd1603b3ee485c0b40cba2cab1513f34935681a3762a873fc51ff54ad48",
+      "source_kind": "direct native lower-camera capture",
+      "native_dimensions": [
+        488,
+        366
+      ],
+      "encode_input_sha256": "7e9ec37726e26b6630f76177f22d0b8f6511faf766d9ef7d13717322ac35421a",
+      "view": "ground"
+    },
+    {
+      "index": 6,
+      "frame": 1532,
+      "source_file": "pose-006.png",
+      "source_sha256": "37cc66c7cf9356b67ffbf602548520ceaff16da9f63bcee5efbf9e944fb8c956",
+      "source_model_sha256": "1ae93fd1603b3ee485c0b40cba2cab1513f34935681a3762a873fc51ff54ad48",
+      "source_kind": "direct native lower-camera capture",
+      "native_dimensions": [
+        488,
+        366
+      ],
+      "encode_input_sha256": "37cc66c7cf9356b67ffbf602548520ceaff16da9f63bcee5efbf9e944fb8c956",
+      "view": "ground"
+    },
+    {
+      "index": 7,
+      "frame": 1536,
+      "source_file": "pose-007.png",
+      "source_sha256": "98664c874555619e740ad38406b8b8a15beb9276eda2999ef119723e8ecd07dd",
+      "source_model_sha256": "1ae93fd1603b3ee485c0b40cba2cab1513f34935681a3762a873fc51ff54ad48",
+      "source_kind": "direct native lower-camera capture",
+      "native_dimensions": [
+        488,
+        366
+      ],
+      "encode_input_sha256": "98664c874555619e740ad38406b8b8a15beb9276eda2999ef119723e8ecd07dd",
+      "view": "ground"
+    },
+    {
+      "index": 8,
+      "frame": 1542,
+      "source_file": "pose-008.png",
+      "source_sha256": "1e0ccb619881164933da1c2956d8cbfc5ab75bc171536ac4f3f482fd1acd99f8",
+      "source_model_sha256": "1ae93fd1603b3ee485c0b40cba2cab1513f34935681a3762a873fc51ff54ad48",
+      "source_kind": "direct native lower-camera capture",
+      "native_dimensions": [
+        488,
+        366
+      ],
+      "encode_input_sha256": "1e0ccb619881164933da1c2956d8cbfc5ab75bc171536ac4f3f482fd1acd99f8",
+      "view": "ground"
+    },
+    {
+      "index": 9,
+      "frame": 1549,
+      "source_file": "pose-009.png",
+      "source_sha256": "b51a19643aa37733c13f91912dc8e347e6a04764aa13f93a8a798850e2d5f245",
+      "source_model_sha256": "1ae93fd1603b3ee485c0b40cba2cab1513f34935681a3762a873fc51ff54ad48",
+      "source_kind": "direct native lower-camera capture",
+      "native_dimensions": [
+        488,
+        366
+      ],
+      "encode_input_sha256": "b51a19643aa37733c13f91912dc8e347e6a04764aa13f93a8a798850e2d5f245",
+      "view": "ground"
+    }
+  ],
+  "decoded_frames": [
+    "6f5f16f5e30cb17e4a7feb0017ac8083",
+    "71ac4ed292eba7252a52b7e084d91a8c",
+    "ee5aff83ff704f1f5a54315d16f7140a",
+    "96381635d0143e264f256ee83f578a47",
+    "e6181bdbd2987727eaecc871738f84b6",
+    "fb8350c411e3ab1dff484e3bc8030e27",
+    "fd5be044a746d570e2dbf8666ed6ef87",
+    "09d1e4b24478b849c165caf412079467",
+    "d7e772210493677c4ad319d102a121ec",
+    "906172d4d710377f71d154b792ef3b29"
+  ],
+  "scope": "Original native Blender exposures in their own simulated date order; same-tree age and early-season views carry their exact Opening Canopy source checksums, later selected captures are new. Spatial resize only if needed; never synthesized frame interpolation."
+}

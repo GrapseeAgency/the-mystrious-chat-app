@@ -1,0 +1,333 @@
+{
+  "file": "Yoshino-The-Quiet-Fall-Profile.mp4",
+  "sha256": "ed032b67dc924c67c3e394ab5f43c519994c498f8e50b9051e822202a3156a7c",
+  "encoding": {
+    "codec_name": "h264",
+    "width": 390,
+    "height": 844,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "3/1",
+    "duration": "7.000000",
+    "nb_frames": "21"
+  },
+  "native": [
+    {
+      "index": 0,
+      "frame": 1,
+      "source_file": "phone-0001.png",
+      "source_sha256": "b044a2d22ee43f658acdac90ccd637d8eeefa8bd006bf0b173df6d109fe99ee5",
+      "source_model_sha256": "963fb4964c8c2278341f266c9cac484e2933ce6e3c3547d7a33811eaa7a9ef73",
+      "source_kind": "exact inherited Opening Canopy frame",
+      "native_dimensions": [
+        390,
+        844
+      ],
+      "encode_input_sha256": "b044a2d22ee43f658acdac90ccd637d8eeefa8bd006bf0b173df6d109fe99ee5",
+      "view": "phone"
+    },
+    {
+      "index": 1,
+      "frame": 104,
+      "source_file": "phone-0104.png",
+      "source_sha256": "581022703db276ddc131bd4db6f2067a56906da7f42ec1e8191a787eb7caa963",
+      "source_model_sha256": "963fb4964c8c2278341f266c9cac484e2933ce6e3c3547d7a33811eaa7a9ef73",
+      "source_kind": "exact inherited Opening Canopy frame",
+      "native_dimensions": [
+        390,
+        844
+      ],
+      "encode_input_sha256": "581022703db276ddc131bd4db6f2067a56906da7f42ec1e8191a787eb7caa963",
+      "view": "phone"
+    },
+    {
+      "index": 2,
+      "frame": 533,
+      "source_file": "phone-0533.png",
+      "source_sha256": "739d471d55de0ca0d343078481a7b8720ca0f73d0183e34fd3f8501d2063895b",
+      "source_model_sha256": "963fb4964c8c2278341f266c9cac484e2933ce6e3c3547d7a33811eaa7a9ef73",
+      "source_kind": "exact inherited Opening Canopy frame",
+      "native_dimensions": [
+        390,
+        844
+      ],
+      "encode_input_sha256": "739d471d55de0ca0d343078481a7b8720ca0f73d0183e34fd3f8501d2063895b",
+      "view": "phone"
+    },
+    {
+      "index": 3,
+      "frame": 843,
+      "source_file": "phone-0843.png",
+      "source_sha256": "e75724bfa71cb3c69b8371d902066e445ffd771db5e04937a7201c1cce276163",
+      "source_model_sha256": "963fb4964c8c2278341f266c9cac484e2933ce6e3c3547d7a33811eaa7a9ef73",
+      "source_kind": "exact inherited Opening Canopy frame",
+      "native_dimensions": [
+        390,
+        844
+      ],
+      "encode_input_sha256": "e75724bfa71cb3c69b8371d902066e445ffd771db5e04937a7201c1cce276163",
+      "view": "phone"
+    },
+    {
+      "index": 4,
+      "frame": 949,
+      "source_file": "phone-0949.png",
+      "source_sha256": "8f5405ba670e363abf358e9f7790f671454b995aaf2c4398acaf019468f30f7d",
+      "source_model_sha256": "963fb4964c8c2278341f266c9cac484e2933ce6e3c3547d7a33811eaa7a9ef73",
+      "source_kind": "exact inherited Opening Canopy frame",
+      "native_dimensions": [
+        390,
+        844
+      ],
+      "encode_input_sha256": "8f5405ba670e363abf358e9f7790f671454b995aaf2c4398acaf019468f30f7d",
+      "view": "phone"
+    },
+    {
+      "index": 5,
+      "frame": 967,
+      "source_file": "phone-0967.png",
+      "source_sha256": "9069add4d1568683da76f77987ab421699ba45be15497a5a504643f0bda730e5",
+      "source_model_sha256": "963fb4964c8c2278341f266c9cac484e2933ce6e3c3547d7a33811eaa7a9ef73",
+      "source_kind": "exact inherited Opening Canopy frame",
+      "native_dimensions": [
+        390,
+        844
+      ],
+      "encode_input_sha256": "9069add4d1568683da76f77987ab421699ba45be15497a5a504643f0bda730e5",
+      "view": "phone"
+    },
+    {
+      "index": 6,
+      "frame": 1382,
+      "source_file": "phone-1382.png",
+      "source_sha256": "10bc4d854aaf7446d17708c3f0690a40d01d10d6d30a5881985b5c5a0c0d9b3d",
+      "source_model_sha256": "963fb4964c8c2278341f266c9cac484e2933ce6e3c3547d7a33811eaa7a9ef73",
+      "source_kind": "exact inherited Opening Canopy frame",
+      "native_dimensions": [
+        390,
+        844
+      ],
+      "encode_input_sha256": "10bc4d854aaf7446d17708c3f0690a40d01d10d6d30a5881985b5c5a0c0d9b3d",
+      "view": "phone"
+    },
+    {
+      "index": 7,
+      "frame": 1456,
+      "source_file": "phone-1456.png",
+      "source_sha256": "1c9e54c23f8f80457b674ba189f6f2c57514bc66aa163ec165320b48f45463bf",
+      "source_model_sha256": "9f645dc91460e0115c00fbdaa56022a7f7dbf7264f391640c09a10cb2764a6ac",
+      "source_kind": "authored archive",
+      "native_dimensions": [
+        390,
+        844
+      ],
+      "encode_input_sha256": "1c9e54c23f8f80457b674ba189f6f2c57514bc66aa163ec165320b48f45463bf",
+      "view": "phone"
+    },
+    {
+      "index": 8,
+      "frame": 1507,
+      "source_file": "phone-1507.png",
+      "source_sha256": "f29134f1909f6a790e5a98f0a6edf80979003e3e691c6d8e7471ddeb1f378e2c",
+      "source_model_sha256": "9f645dc91460e0115c00fbdaa56022a7f7dbf7264f391640c09a10cb2764a6ac",
+      "source_kind": "authored archive",
+      "native_dimensions": [
+        390,
+        844
+      ],
+      "encode_input_sha256": "f29134f1909f6a790e5a98f0a6edf80979003e3e691c6d8e7471ddeb1f378e2c",
+      "view": "phone"
+    },
+    {
+      "index": 9,
+      "frame": 1514,
+      "source_file": "phone-1514.png",
+      "source_sha256": "721096ac7893df4c73ec77582252f6a5ab9356d2101d46b1d550ddf166ac8972",
+      "source_model_sha256": "9f645dc91460e0115c00fbdaa56022a7f7dbf7264f391640c09a10cb2764a6ac",
+      "source_kind": "authored archive",
+      "native_dimensions": [
+        390,
+        844
+      ],
+      "encode_input_sha256": "721096ac7893df4c73ec77582252f6a5ab9356d2101d46b1d550ddf166ac8972",
+      "view": "phone"
+    },
+    {
+      "index": 10,
+      "frame": 1518,
+      "source_file": "phone-1518.png",
+      "source_sha256": "8aca792625d188aae201f089d71f03c4209efb49af76f9affaf2db6d801092e7",
+      "source_model_sha256": "9f645dc91460e0115c00fbdaa56022a7f7dbf7264f391640c09a10cb2764a6ac",
+      "source_kind": "authored archive",
+      "native_dimensions": [
+        390,
+        844
+      ],
+      "encode_input_sha256": "8aca792625d188aae201f089d71f03c4209efb49af76f9affaf2db6d801092e7",
+      "view": "phone"
+    },
+    {
+      "index": 11,
+      "frame": 1522,
+      "source_file": "phone-1522.png",
+      "source_sha256": "569db8d369fa352061b0fc3fb3bb4a2c76547ed6a5735d4437b5475de13a7ccf",
+      "source_model_sha256": "9f645dc91460e0115c00fbdaa56022a7f7dbf7264f391640c09a10cb2764a6ac",
+      "source_kind": "authored archive",
+      "native_dimensions": [
+        390,
+        844
+      ],
+      "encode_input_sha256": "569db8d369fa352061b0fc3fb3bb4a2c76547ed6a5735d4437b5475de13a7ccf",
+      "view": "phone"
+    },
+    {
+      "index": 12,
+      "frame": 1526,
+      "source_file": "phone-1526.png",
+      "source_sha256": "859ea3d882b292f414721b7673f5b9a6a9fa940d61f538c062bfdf29e251f4ca",
+      "source_model_sha256": "9f645dc91460e0115c00fbdaa56022a7f7dbf7264f391640c09a10cb2764a6ac",
+      "source_kind": "authored archive",
+      "native_dimensions": [
+        390,
+        844
+      ],
+      "encode_input_sha256": "859ea3d882b292f414721b7673f5b9a6a9fa940d61f538c062bfdf29e251f4ca",
+      "view": "phone"
+    },
+    {
+      "index": 13,
+      "frame": 1528,
+      "source_file": "phone-1528.png",
+      "source_sha256": "37f92fba4bdc4ed7270cbc6241cd99a26572840925d8554e83273300565f6db3",
+      "source_model_sha256": "9f645dc91460e0115c00fbdaa56022a7f7dbf7264f391640c09a10cb2764a6ac",
+      "source_kind": "authored archive",
+      "native_dimensions": [
+        390,
+        844
+      ],
+      "encode_input_sha256": "37f92fba4bdc4ed7270cbc6241cd99a26572840925d8554e83273300565f6db3",
+      "view": "phone"
+    },
+    {
+      "index": 14,
+      "frame": 1532,
+      "source_file": "phone-1532.png",
+      "source_sha256": "9100cd287c9eef2e6c8d6f5b326b1cb16bc6fe3511c261d398a1f608a7c12fc9",
+      "source_model_sha256": "9f645dc91460e0115c00fbdaa56022a7f7dbf7264f391640c09a10cb2764a6ac",
+      "source_kind": "authored archive",
+      "native_dimensions": [
+        390,
+        844
+      ],
+      "encode_input_sha256": "9100cd287c9eef2e6c8d6f5b326b1cb16bc6fe3511c261d398a1f608a7c12fc9",
+      "view": "phone"
+    },
+    {
+      "index": 15,
+      "frame": 1536,
+      "source_file": "phone-1536.png",
+      "source_sha256": "9f1f10aab3a01e596855860c1006c588ef657edea431bab98ec7af63cbeb9b3f",
+      "source_model_sha256": "9f645dc91460e0115c00fbdaa56022a7f7dbf7264f391640c09a10cb2764a6ac",
+      "source_kind": "authored archive",
+      "native_dimensions": [
+        390,
+        844
+      ],
+      "encode_input_sha256": "9f1f10aab3a01e596855860c1006c588ef657edea431bab98ec7af63cbeb9b3f",
+      "view": "phone"
+    },
+    {
+      "index": 16,
+      "frame": 1545,
+      "source_file": "phone-1545.png",
+      "source_sha256": "72a4f403077ffb33a8426c723998d8f1af9c23323acc239ee5acef0d760c1228",
+      "source_model_sha256": "9f645dc91460e0115c00fbdaa56022a7f7dbf7264f391640c09a10cb2764a6ac",
+      "source_kind": "authored archive",
+      "native_dimensions": [
+        390,
+        844
+      ],
+      "encode_input_sha256": "72a4f403077ffb33a8426c723998d8f1af9c23323acc239ee5acef0d760c1228",
+      "view": "phone"
+    },
+    {
+      "index": 17,
+      "frame": 1553,
+      "source_file": "phone-1553.png",
+      "source_sha256": "21f47ca24fea1323c41807e57e0c9a69b96a38a7281b508d63a696e4617535b6",
+      "source_model_sha256": "9f645dc91460e0115c00fbdaa56022a7f7dbf7264f391640c09a10cb2764a6ac",
+      "source_kind": "authored archive",
+      "native_dimensions": [
+        390,
+        844
+      ],
+      "encode_input_sha256": "21f47ca24fea1323c41807e57e0c9a69b96a38a7281b508d63a696e4617535b6",
+      "view": "phone"
+    },
+    {
+      "index": 18,
+      "frame": 1567,
+      "source_file": "phone-1567.png",
+      "source_sha256": "dc6305d187cd045c40d09474f2e866fb177822c9bff5868fc14246e226b781b4",
+      "source_model_sha256": "9f645dc91460e0115c00fbdaa56022a7f7dbf7264f391640c09a10cb2764a6ac",
+      "source_kind": "authored archive",
+      "native_dimensions": [
+        390,
+        844
+      ],
+      "encode_input_sha256": "dc6305d187cd045c40d09474f2e866fb177822c9bff5868fc14246e226b781b4",
+      "view": "phone"
+    },
+    {
+      "index": 19,
+      "frame": 1623,
+      "source_file": "phone-1623.png",
+      "source_sha256": "15ee581d6f481ecc3682a1a018464c5c92ea76a9de17b0cefe54848d4463699e",
+      "source_model_sha256": "9f645dc91460e0115c00fbdaa56022a7f7dbf7264f391640c09a10cb2764a6ac",
+      "source_kind": "authored archive",
+      "native_dimensions": [
+        390,
+        844
+      ],
+      "encode_input_sha256": "15ee581d6f481ecc3682a1a018464c5c92ea76a9de17b0cefe54848d4463699e",
+      "view": "phone"
+    },
+    {
+      "index": 20,
+      "frame": 1702,
+      "source_file": "phone-1702.png",
+      "source_sha256": "ff78e0c5a46fa4e28f2136a59f09aa3a42d5bba5236d5b0f67d6a8930b1cad7c",
+      "source_model_sha256": "9f645dc91460e0115c00fbdaa56022a7f7dbf7264f391640c09a10cb2764a6ac",
+      "source_kind": "authored archive",
+      "native_dimensions": [
+        390,
+        844
+      ],
+      "encode_input_sha256": "ff78e0c5a46fa4e28f2136a59f09aa3a42d5bba5236d5b0f67d6a8930b1cad7c",
+      "view": "phone"
+    }
+  ],
+  "decoded_frames": [
+    "f07ca7545711022d138757ab6dcf6dee",
+    "b95057ea13fd4cc3b07379fa812668d2",
+    "f7273ceb74afa09cbac8ad10cee82380",
+    "40b9f35c24f5acf63b59e529e9939215",
+    "759e19b252c6fc99db0589600a7ffae0",
+    "3548ccd1a96ecbe4d10bbbeee2e15cff",
+    "7514b8d4e8b328b04fd57e59bcff2b8e",
+    "e755167a59f95423aad70ba08839e840",
+    "ccf8e6c8285be85224aefb9aac88b926",
+    "9e95639adeaffa50eca874226d0323fa",
+    "98b8ece671c9b708d77a1a74cc9c50a3",
+    "ca1de3aeadc1a3c81e36fe9b6af7608f",
+    "7474699df01524f2f53efbd219ad5bcc",
+    "61c6ed004245f13c2e5d0f0e84bdc48c",
+    "e334626f081d1b9dad7b890da3cf5751",
+    "3c1e448cc10c96c1987a1ef7e6a4d7fb",
+    "eaac47992f0fb461833be1c5d7de56bc",
+    "beeeeb0c93b2cf627fc3df94e738c1a8",
+    "688dccee5d79c81fe7482f365d31270b",
+    "5463abf419e334d9c1007125a3b07c17",
+    "e6c95ddf107622168f05e22c00bece43"
+  ],
+  "scope": "Original native Blender exposures in their own simulated date order; same-tree age and early-season views carry their exact Opening Canopy source checksums, later selected captures are new. Spatial resize only if needed; never synthesized frame interpolation."
+}

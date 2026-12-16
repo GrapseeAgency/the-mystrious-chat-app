@@ -1,0 +1,378 @@
+{
+  "file": "Yoshino-The-Quiet-Fall.mp4",
+  "sha256": "4385a945dc795c1ee01c07855189d4fa1110593fb9d68043dcf17e03e2c071fb",
+  "encoding": {
+    "codec_name": "h264",
+    "width": 374,
+    "height": 448,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "4/1",
+    "duration": "6.000000",
+    "nb_frames": "24"
+  },
+  "native": [
+    {
+      "index": 0,
+      "frame": 1,
+      "source_file": "wall-0001.png",
+      "source_sha256": "2ba85739a20966b9bd5ec6a3a86eab3b48d4ea24ad0dadc78b469478cf6a2dc9",
+      "source_model_sha256": "1ae93fd1603b3ee485c0b40cba2cab1513f34935681a3762a873fc51ff54ad48",
+      "source_kind": "authored archive",
+      "native_dimensions": [
+        560,
+        670
+      ],
+      "encode_input_sha256": "d9dfa1e923e048b67ea32c9c396823dc8cc85be84853c5f8ac06240d825ac4ed",
+      "view": "wall"
+    },
+    {
+      "index": 1,
+      "frame": 22,
+      "source_file": "wall-0022.png",
+      "source_sha256": "a5fec0f91a152932cb6d57110eb1a48578cfe91e65a6ae9933a98d5be41fef7b",
+      "source_model_sha256": "09d9b3987b21b5d041c2e9f47d94e0c1a135db4f080beb0303d74d94c415c2fc",
+      "source_kind": "exact inherited Opening Canopy frame",
+      "native_dimensions": [
+        560,
+        670
+      ],
+      "encode_input_sha256": "7ea327e82961a5d6159ef22dadbc7e60d0a12700c340cd865c057d8cf6e3081e",
+      "view": "wall"
+    },
+    {
+      "index": 2,
+      "frame": 104,
+      "source_file": "wall-0104.png",
+      "source_sha256": "9b8fd07db0111d85a3a851317e55af8a2ed1d935023c1ac0acecbc7244844104",
+      "source_model_sha256": "09d9b3987b21b5d041c2e9f47d94e0c1a135db4f080beb0303d74d94c415c2fc",
+      "source_kind": "exact inherited Opening Canopy frame",
+      "native_dimensions": [
+        560,
+        670
+      ],
+      "encode_input_sha256": "c73fecf2a7a28bbb685291ffa402fac77abe3c5beee016d815ecc5cb3ed00786",
+      "view": "wall"
+    },
+    {
+      "index": 3,
+      "frame": 217,
+      "source_file": "wall-0217.png",
+      "source_sha256": "3b76b953171c07b8b6578ae89286aea76c4e6a5c97f78145f13f3a188ee4ff1f",
+      "source_model_sha256": "09d9b3987b21b5d041c2e9f47d94e0c1a135db4f080beb0303d74d94c415c2fc",
+      "source_kind": "exact inherited Opening Canopy frame",
+      "native_dimensions": [
+        560,
+        670
+      ],
+      "encode_input_sha256": "a8499ceec7fc85151929a5eef8f3beaf073f2ef7e1e1f966f79cd5ae58d67ae5",
+      "view": "wall"
+    },
+    {
+      "index": 4,
+      "frame": 533,
+      "source_file": "wall-0533.png",
+      "source_sha256": "8b78784240e881be0b5e82ce0db1a239dc6423b958cb298fe92c8469fbe745ac",
+      "source_model_sha256": "09d9b3987b21b5d041c2e9f47d94e0c1a135db4f080beb0303d74d94c415c2fc",
+      "source_kind": "exact inherited Opening Canopy frame",
+      "native_dimensions": [
+        560,
+        670
+      ],
+      "encode_input_sha256": "9e59932c76ef7fe29393c46bf9d211c08c5beb8ca959e3d1e1218b6823d9250d",
+      "view": "wall"
+    },
+    {
+      "index": 5,
+      "frame": 843,
+      "source_file": "wall-0843.png",
+      "source_sha256": "c964e2329fb77eea9a4cd3e14bd8f5814921476fc41b6c20e3bd7627056a1184",
+      "source_model_sha256": "09d9b3987b21b5d041c2e9f47d94e0c1a135db4f080beb0303d74d94c415c2fc",
+      "source_kind": "exact inherited Opening Canopy frame",
+      "native_dimensions": [
+        560,
+        670
+      ],
+      "encode_input_sha256": "63a7b4a4d9bb64160ee53c10d37f8c8377e31954834875961663fc7aaa275f31",
+      "view": "wall"
+    },
+    {
+      "index": 6,
+      "frame": 949,
+      "source_file": "wall-0949.png",
+      "source_sha256": "3e162ce05baee9ca5c35399aff14b908f3f1f6329fd0933c98b6717c456b54ad",
+      "source_model_sha256": "09d9b3987b21b5d041c2e9f47d94e0c1a135db4f080beb0303d74d94c415c2fc",
+      "source_kind": "exact inherited Opening Canopy frame",
+      "native_dimensions": [
+        560,
+        670
+      ],
+      "encode_input_sha256": "5ec1a622544280c208ac1a9a33c4d0f89d1553e9c66d02a3a48da5dd610873c5",
+      "view": "wall"
+    },
+    {
+      "index": 7,
+      "frame": 1327,
+      "source_file": "wall-1327.png",
+      "source_sha256": "c3017e231d82d5bd870fb9cbac0c935991d3bdcbd2ccdcbf6a5c013ff56083f1",
+      "source_model_sha256": "09d9b3987b21b5d041c2e9f47d94e0c1a135db4f080beb0303d74d94c415c2fc",
+      "source_kind": "exact inherited Opening Canopy frame",
+      "native_dimensions": [
+        560,
+        670
+      ],
+      "encode_input_sha256": "a690cbf1b3c6f89a4853e699f74a37e7b87ff7707f9adc6c475d73ef311a13f3",
+      "view": "wall"
+    },
+    {
+      "index": 8,
+      "frame": 1382,
+      "source_file": "wall-1382.png",
+      "source_sha256": "faf6ca3552d02d6e368c802a615844a9f75537f21cc6d6596fe7f501342c8d42",
+      "source_model_sha256": "09d9b3987b21b5d041c2e9f47d94e0c1a135db4f080beb0303d74d94c415c2fc",
+      "source_kind": "exact inherited Opening Canopy frame",
+      "native_dimensions": [
+        560,
+        670
+      ],
+      "encode_input_sha256": "14410ea76788c91ab45b532328c69ffaff9dfdd1be26f24fe225eadc7495bb13",
+      "view": "wall"
+    },
+    {
+      "index": 9,
+      "frame": 1456,
+      "source_file": "wall-1456.png",
+      "source_sha256": "5730996f5dfd097c62c61f1e28764df47b7e5ad026730dc4b94a7eceb9ac1079",
+      "source_model_sha256": "1ae93fd1603b3ee485c0b40cba2cab1513f34935681a3762a873fc51ff54ad48",
+      "source_kind": "authored archive",
+      "native_dimensions": [
+        560,
+        670
+      ],
+      "encode_input_sha256": "7d6f50eb582585e1eb53be6976b757089fb67f4d57e45d26769011d348105a8b",
+      "view": "wall"
+    },
+    {
+      "index": 10,
+      "frame": 1498,
+      "source_file": "wall-1498.png",
+      "source_sha256": "ccb20b34daef7dcd0e7d5b1761701e6021496e64f944a5a79ef8310b1580bd0f",
+      "source_model_sha256": "1ae93fd1603b3ee485c0b40cba2cab1513f34935681a3762a873fc51ff54ad48",
+      "source_kind": "authored archive",
+      "native_dimensions": [
+        560,
+        670
+      ],
+      "encode_input_sha256": "74242ec6b080f0b8bd26d158f46f90dfb461a4eac73bbf84d3e5dd109567a322",
+      "view": "wall"
+    },
+    {
+      "index": 11,
+      "frame": 1507,
+      "source_file": "wall-1507.png",
+      "source_sha256": "d61c3842c54e290743908468d3b9e735ae47b2b88242cb0265ab05d53115b67f",
+      "source_model_sha256": "1ae93fd1603b3ee485c0b40cba2cab1513f34935681a3762a873fc51ff54ad48",
+      "source_kind": "authored archive",
+      "native_dimensions": [
+        560,
+        670
+      ],
+      "encode_input_sha256": "7e290851fae4efbcbc42de17848d7a2898edd83adb0cbd2d3908eb5818d5bc0f",
+      "view": "wall"
+    },
+    {
+      "index": 12,
+      "frame": 1514,
+      "source_file": "wall-1514.png",
+      "source_sha256": "1d43e6bb0c61fcdb823ca7a6c1338e2c75af176e6bc5e44c61e1648d7015146b",
+      "source_model_sha256": "1ae93fd1603b3ee485c0b40cba2cab1513f34935681a3762a873fc51ff54ad48",
+      "source_kind": "authored archive",
+      "native_dimensions": [
+        560,
+        670
+      ],
+      "encode_input_sha256": "aaf83419783dddc0b42fc69814e4418c1ed77d36a1e0dd7937a669a0bd34a59f",
+      "view": "wall"
+    },
+    {
+      "index": 13,
+      "frame": 1518,
+      "source_file": "wall-1518.png",
+      "source_sha256": "bf9905c2effefeaa24465a28c63206513b34846a6482f9e0cc0e8f7adb989225",
+      "source_model_sha256": "1ae93fd1603b3ee485c0b40cba2cab1513f34935681a3762a873fc51ff54ad48",
+      "source_kind": "authored archive",
+      "native_dimensions": [
+        560,
+        670
+      ],
+      "encode_input_sha256": "373b62dca461e5c823daee372a8b6fe0c2ff37b0935ef27fd36877b4eae64622",
+      "view": "wall"
+    },
+    {
+      "index": 14,
+      "frame": 1522,
+      "source_file": "wall-1522.png",
+      "source_sha256": "8252980caeb517b00440b40b8507d5362fa9b69136eafd2adbabc36b489b5ffe",
+      "source_model_sha256": "1ae93fd1603b3ee485c0b40cba2cab1513f34935681a3762a873fc51ff54ad48",
+      "source_kind": "authored archive",
+      "native_dimensions": [
+        560,
+        670
+      ],
+      "encode_input_sha256": "3294de00142e893c360deb5cdb9fe56544613445a2864fc695c2fec1aad7591b",
+      "view": "wall"
+    },
+    {
+      "index": 15,
+      "frame": 1526,
+      "source_file": "wall-1526.png",
+      "source_sha256": "269e6b51bbafb91c12316675755db1fff5699f02f976365ec0307605ee1e98cb",
+      "source_model_sha256": "1ae93fd1603b3ee485c0b40cba2cab1513f34935681a3762a873fc51ff54ad48",
+      "source_kind": "authored archive",
+      "native_dimensions": [
+        560,
+        670
+      ],
+      "encode_input_sha256": "e3e8a100b33214ac02773e90f76e16adf59cd6c4dcdab61dfb1a6354d4e7ca80",
+      "view": "wall"
+    },
+    {
+      "index": 16,
+      "frame": 1528,
+      "source_file": "wall-1528.png",
+      "source_sha256": "82a7795488f20e9bd3e0f88b2064ef9802b10f39fc185db359d91e420ef0982f",
+      "source_model_sha256": "1ae93fd1603b3ee485c0b40cba2cab1513f34935681a3762a873fc51ff54ad48",
+      "source_kind": "authored archive",
+      "native_dimensions": [
+        560,
+        670
+      ],
+      "encode_input_sha256": "6cfc0d1a8accae6d602dae0ab5144a76e3f4f61e2487f31900d6befbf1af4968",
+      "view": "wall"
+    },
+    {
+      "index": 17,
+      "frame": 1532,
+      "source_file": "wall-1532.png",
+      "source_sha256": "2170dcc9b6c224c5c88c24ddb87c82bfe2c26c79fdb805de3f09767eac443c82",
+      "source_model_sha256": "1ae93fd1603b3ee485c0b40cba2cab1513f34935681a3762a873fc51ff54ad48",
+      "source_kind": "authored archive",
+      "native_dimensions": [
+        560,
+        670
+      ],
+      "encode_input_sha256": "02a514cc959d05678ae399da23119e6aba8d5ed2fa4a5f09d7b81a8844457db8",
+      "view": "wall"
+    },
+    {
+      "index": 18,
+      "frame": 1536,
+      "source_file": "wall-1536.png",
+      "source_sha256": "593b4ecd6cb251bc100f9c4075603a8e6ff0f9201260956365738e85ddf7a6f4",
+      "source_model_sha256": "1ae93fd1603b3ee485c0b40cba2cab1513f34935681a3762a873fc51ff54ad48",
+      "source_kind": "authored archive",
+      "native_dimensions": [
+        560,
+        670
+      ],
+      "encode_input_sha256": "54137f97c7981935710a8569505c78a07733504d17b60741f672eb7b054dbba7",
+      "view": "wall"
+    },
+    {
+      "index": 19,
+      "frame": 1545,
+      "source_file": "wall-1545.png",
+      "source_sha256": "bb23c0b1a7c06e36c9ca2ab5d55339cbcf43cf696456ac787afe66f66606e05d",
+      "source_model_sha256": "1ae93fd1603b3ee485c0b40cba2cab1513f34935681a3762a873fc51ff54ad48",
+      "source_kind": "authored archive",
+      "native_dimensions": [
+        560,
+        670
+      ],
+      "encode_input_sha256": "b7da5440967c6a539dd321320a9c0d270f48756a31c1b612011b0727519af1bd",
+      "view": "wall"
+    },
+    {
+      "index": 20,
+      "frame": 1553,
+      "source_file": "wall-1553.png",
+      "source_sha256": "e1c33a6d4906c71d67d52aa19e4be7cb8430459cce22b0ba7f7ca8348dbf81e8",
+      "source_model_sha256": "1ae93fd1603b3ee485c0b40cba2cab1513f34935681a3762a873fc51ff54ad48",
+      "source_kind": "authored archive",
+      "native_dimensions": [
+        560,
+        670
+      ],
+      "encode_input_sha256": "12af55acb2c0cdab2c61fe4a6c70e0eeb4bca1189a420347c922f6c53cf89d1b",
+      "view": "wall"
+    },
+    {
+      "index": 21,
+      "frame": 1567,
+      "source_file": "wall-1567.png",
+      "source_sha256": "2cddac7af7260abe386b4405dd98075d63906f5e9dad5bf5c8726770f4365a0e",
+      "source_model_sha256": "1ae93fd1603b3ee485c0b40cba2cab1513f34935681a3762a873fc51ff54ad48",
+      "source_kind": "authored archive",
+      "native_dimensions": [
+        560,
+        670
+      ],
+      "encode_input_sha256": "840ce64ce7ab915c564ccc21b7a8fc1f60e6eea3d7ee4c495356364ec7425005",
+      "view": "wall"
+    },
+    {
+      "index": 22,
+      "frame": 1623,
+      "source_file": "wall-1623.png",
+      "source_sha256": "f35865322c268874d7aef977f4ea26ad4ae56d429394ef970a68e104195718ba",
+      "source_model_sha256": "1ae93fd1603b3ee485c0b40cba2cab1513f34935681a3762a873fc51ff54ad48",
+      "source_kind": "authored archive",
+      "native_dimensions": [
+        560,
+        670
+      ],
+      "encode_input_sha256": "f8ea1eebdb05b4423533c54598fd73c47e33039045b4a9c90b4baf9d19b987a5",
+      "view": "wall"
+    },
+    {
+      "index": 23,
+      "frame": 1702,
+      "source_file": "wall-1702.png",
+      "source_sha256": "af8b0be77c6cc0c3163ef029c102886eafa7f1e0c40a3de6b06cacc1cd885b52",
+      "source_model_sha256": "1ae93fd1603b3ee485c0b40cba2cab1513f34935681a3762a873fc51ff54ad48",
+      "source_kind": "authored archive",
+      "native_dimensions": [
+        560,
+        670
+      ],
+      "encode_input_sha256": "2844e192121e3975ca8a84995a07e682210bc8ea17a6e9f4d02d38e30fdea3db",
+      "view": "wall"
+    }
+  ],
+  "decoded_frames": [
+    "0e27d82ae856c2ffd7604d1792de0e0d",
+    "287657d5c476a0cd418100f9cf766243",
+    "ed5bea9c0a4d467071983961217c33f1",
+    "bd5b3e473f9fab3d7c3e5491a828a833",
+    "db60aa684fe051c320cf8a25812a9a3d",
+    "3d97042d97032b2a3a51de84548a810e",
+    "d615eefd735fed7379e2a0a4461acbea",
+    "f0d1973bd001b7432af732d6c89fed4a",
+    "666aaf8606c04f88e037cca05ce21339",
+    "d49b6f64a92ba5ffe69b47681d3e732e",
+    "78ff206c71e9563867086da5947cb68b",
+    "eca2cc4565f91dd777afcd5c5feb87e2",
+    "70c077acda3336c98e1140bd5d289759",
+    "559169d15576b4c2c5a73cc751686ffb",
+    "19c16f293fe8acc77b3b1ad595ba3d15",
+    "b1bfe243f216238449ee21b9a062a43d",
+    "1500bc2f9b778030517b29dba8aa6079",
+    "38dea5deb3132048298519d796b7fa74",
+    "fdaf70d153b252a1a6c57793682f29d6",
+    "1e70ee127369617435d5632f383e3de0",
+    "77f51d273dbd7601f6b99ba71d5a0be1",
+    "39f91473c3039f436423e8d59270040d",
+    "789104c9432a03994174597bbf12a02b",
+    "68d99c20de2059e2551521489a0808ac"
+  ],
+  "scope": "Original native Blender exposures in their own simulated date order; same-tree age and early-season views carry their exact Opening Canopy source checksums, later selected captures are new. Spatial resize only if needed; never synthesized frame interpolation."
+}
