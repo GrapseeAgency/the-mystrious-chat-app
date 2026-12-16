@@ -1,0 +1,11 @@
+{
+  "previous_main": "f58289105c3c11dc1808a7af9ccf87d1d0b20bda",
+  "previous_publication_manifest_sha256": "f16ca4bc86d18b3adf62d112c6977bb57b8f5901260f0909b92c08c7b9d19880",
+  "previous_publication_proof": "assets/tree-birds/tree/archive/2026-12-16/32-a-quieter-fall/Maple/Proof/outcome/outcome-01-MC3004.png",
+  "previous_publication_camera_receipt": "assets/tree-birds/tree/archive/2026-12-16/32-a-quieter-fall/Maple/Proof/outcome/outcome-01-MC3004.json",
+  "archived_current_paths": {
+    "Proof/Unchanged-Winter/cycle-03-MC3004.json": "d28894342e7c12687532f8178fc1811324e6692c8a7153666645676de46216c4",
+    "Proof/Unchanged-Winter/cycle-03-MC3004.png": "7323658bd3b903e1d8928cb39620eb0fbf6daeca0bc74c1581833edfaf0d321e"
+  },
+  "note": "Both old files are byte-exact from the original previous native proof, verified against that complete published manifest. This is not an emulated reference. The new Blender render is compared with these unchanged files, and the reopened camera curves and render registrations independently match."
+}

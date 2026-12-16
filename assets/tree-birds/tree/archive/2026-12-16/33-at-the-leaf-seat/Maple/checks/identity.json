@@ -1,0 +1,448 @@
+{
+  "early_bank_offset_m": {
+    "Under the keys | moss hummocks": {
+      "1": -0.057999998331069946,
+      "1260": -0.057999998331069946,
+      "1390": -0.02199999988079071,
+      "1510": -0.012000000104308128,
+      "1610": -0.00559999980032444,
+      "1710": 0.0,
+      "2596": 0.0
+    },
+    "Under the keys | fine grass": {
+      "1": -0.057999998331069946,
+      "1260": -0.057999998331069946,
+      "1390": -0.02199999988079071,
+      "1510": -0.012000000104308128,
+      "1610": -0.00559999980032444,
+      "1710": 0.0,
+      "2596": 0.0
+    }
+  },
+  "source_sha256": "50e002333bcd8e8dfc075a05ff527bd282aa1b87ffe1372d4cd68db033de06b2",
+  "output_sha256": "81a62227d461f258da8fa24b2ef9b841c7944e4bc23a4ba8f18cee4d5fb362dd",
+  "comparison": "Object names and source IDs, parent IDs, world matrices at source frame 1 vs new frame 1 following the same late summer (2720) evaluation to refresh hidden objects, base mesh positions and vertex loop indices. Also checks original B-profile camera location, rotation, optical span and anchor. Also checks former live leaf, litter and floret shape-key positions, including Side Veins. Excludes animation curves, modifiers, point attributes, material nodes and cameras other than F and B.",
+  "identical": true,
+  "previous": {
+    "tree_root_id": "1c73bbb2b483902c68e1709e",
+    "source_day": 1800,
+    "collections": {
+      "Source woody axes": {
+        "count": 2889,
+        "sha256": "0e2fe7cc4235a3e23b8c16c1bfff0813b8c0519208a02c7fae53d3ff73688184",
+        "world_transform_sha256": "1c554b8ad89780ebad996304d963a90951f175b4203ba07c96ddace2d879b98d"
+      },
+      "Editable leaf organs": {
+        "count": 3678,
+        "sha256": "230364581542d4e17e5d861f6a4ba101a0688f1158917ce252d89c8662082a69",
+        "world_transform_sha256": "c32487ccd5ed9147276f10c53694b46f4cec62b4420bf94713fb22d894799280"
+      },
+      "Recorded compact buds": {
+        "count": 425,
+        "sha256": "7f885a74bd83bdcc2cc83db0837dd6236258a73d796f9433be10acefc73d49e1",
+        "world_transform_sha256": "895539c36cdbedcf1fd31d39717e76c3ec59a16a4405d26bea1a0b1212171150"
+      },
+      "Permanent leaf scars": {
+        "count": 11200,
+        "sha256": "eef1ba6e4ca2ecc7ae2152d573c0890d29737736042b598c4b9ea90f4b740d86",
+        "world_transform_sha256": "9a4e775703c351484029c084517b57263bdb79469d6575d861e1bc0cf03a2deb"
+      },
+      "05 | Annual extensions · four flushes": {
+        "count": 5,
+        "sha256": "76dce0163c664b7fc8413bdf73bd8c9d26fc762a77d7b96b92bfd960cc4d17f2",
+        "world_transform_sha256": "316ca83021bd4111957681084ab1db236b2713dd18765869a61a243c5a94e276"
+      },
+      "06 | Leaf stations · select by point": {
+        "count": 5,
+        "sha256": "357001efb3eceaacb613ad1f3a76df032f77601185080c142c2de539f133998e",
+        "world_transform_sha256": "316ca83021bd4111957681084ab1db236b2713dd18765869a61a243c5a94e276"
+      },
+      "07 | Inherited leaf palette · hidden in scene": {
+        "count": 19,
+        "sha256": "5597554c60e7290385eccce64fc946365c9bfa94232eba0260806847dc80831f",
+        "world_transform_sha256": "88d35a64c789a929cbc744f195872519d654f533a3c9af4aee8b7890798b76e3"
+      },
+      "10 | Bole and pendant bough": {
+        "count": 3,
+        "sha256": "3d6e2e8ca144b622fae61d339d48703aa1a5d0fbd4344e7acae653dbd700bdae",
+        "world_transform_sha256": "cb8bfe8dd0ac1a0a9b5b974d5fa67619ff726bb31c2cf6c590e92d3904128a47"
+      },
+      "12 | Garden · the moss under the collar": {
+        "count": 2,
+        "sha256": "e71187e4e6546539a18aa4d88c34409b10b7062c99a2d43fa37a3e0f4725bace",
+        "world_transform_sha256": "59160118b6ec92c768dbf108f969dc12d786fa19935201e3a3755ee1a000ff74"
+      },
+      "13 | Scaffold · silver bark and sheltered forks": {
+        "count": 6,
+        "sha256": "0c76d6441ffdccfaf6f60d65faa587274939ac0a1a33a165a80b6ff112452bc8",
+        "world_transform_sha256": "25f380df903f9659d181e3d2628b4450818bd668930adecc15e73d7e36b3a1ae"
+      },
+      "14 | Clearing · moss, sedge and distance": {
+        "count": 1,
+        "sha256": "f731b33d2c6b78b36dd7532d5d3ffd7074d9094e89f666a203c3588b453d4137",
+        "world_transform_sha256": "5998e9d1dd9bf48af6af87a1ef8c7783b818ac8329637ada08cc5fb329042376"
+      },
+      "15 | Nursery · ten springs before the clearing": {
+        "count": 1,
+        "sha256": "61ded56368a186eb2b8f442d65fc818ee2b7043073995064b34f8b4dc74ab556",
+        "world_transform_sha256": "5998e9d1dd9bf48af6af87a1ef8c7783b818ac8329637ada08cc5fb329042376"
+      },
+      "16 | Leaf load, buds and close study": {
+        "count": 866,
+        "sha256": "9479b14a9a736af84f7dcffa011b2c64715de8aa321504f784bbee41c42be91e",
+        "world_transform_sha256": "611d0738b1e22da73e57698aa8580b72c1538349eb4004ed8cad3d02037fa19b"
+      },
+      "17 | Laterals in the light": {
+        "count": 493,
+        "sha256": "194593e857a5341e218076e25c0df2cd5a310e8fe0d88082673f846ad70e8432",
+        "world_transform_sha256": "b29439bca6d4cc09a81779f0594aee938fd303c9056aff3ee24ba49aec2c012d"
+      },
+      "18 | Under the leaves · bloom and flight": {
+        "count": 298,
+        "sha256": "6ec4f0ca30d22a7966670d8eab486b836eea373a2b7e4780175e50ac5220e741",
+        "world_transform_sha256": "380111e06bf88c9c053fd0593dcb1fd12f9cd4b2fef031c467c242af465eca7c"
+      },
+      "19 | Rootward · open garden": {
+        "count": 2,
+        "sha256": "d50b0fc62c62b4e3a499416ecd4f3213b21c45812a5a41b1bcd1c498856ce503",
+        "world_transform_sha256": "d19dfe626af7663f1bd2937e959cb1e44925904e8eb5ea55a0e1571d2c5ad40f"
+      },
+      "21 | In the litter · nineteen folded fans": {
+        "count": 19,
+        "sha256": "b3c647e7790bc28ed4928add042e79c1709d06b7731b2fb21b5e41cecf980dd0",
+        "world_transform_sha256": "88d35a64c789a929cbc744f195872519d654f533a3c9af4aee8b7890798b76e3"
+      },
+      "22 | First green · extension and return": {
+        "count": 2,
+        "sha256": "79de849dfaf6a57330b613b920baf6bef6e20b4cfa73c1e6601357d61342e6b2",
+        "world_transform_sha256": "59160118b6ec92c768dbf108f969dc12d786fa19935201e3a3755ee1a000ff74"
+      },
+      "23 | First green · Outer leaves of the bud": {
+        "count": 3,
+        "sha256": "2cc6127a86f3efd04180529610e0c095d41c893000060f5da536c507802ca80c",
+        "world_transform_sha256": "cb8bfe8dd0ac1a0a9b5b974d5fa67619ff726bb31c2cf6c590e92d3904128a47"
+      },
+      "23 | First green · Lower leaves of the bud": {
+        "count": 3,
+        "sha256": "c63871e884ece0e95264033e99eed29eb82bab9c13254105256f3283f231f8f5",
+        "world_transform_sha256": "cb8bfe8dd0ac1a0a9b5b974d5fa67619ff726bb31c2cf6c590e92d3904128a47"
+      },
+      "24 | Side Veins · shared stencils": {
+        "count": 2,
+        "sha256": "9f97cc699cd48eefefb70839bc3b69be2d5a09694dd3a9201e69a64bfe8e2e37",
+        "world_transform_sha256": "59160118b6ec92c768dbf108f969dc12d786fa19935201e3a3755ee1a000ff74"
+      },
+      "26 | Opposite · where the twig thickens": {
+        "count": 16,
+        "sha256": "322915de878ef9e7305c68b87c1a2f0b9168c4b9b73d01faba8e85cd54afd697",
+        "world_transform_sha256": "13936648949335cdc8c376b5ee0fde0b62d056667ca865ad5cfa456aa14d034d"
+      },
+      "27 | Opposite · scale and node masters": {
+        "count": 4,
+        "sha256": "5e56c648d85c611c25c5a52b07cc98d4c4378986547f0469b42348376da73623",
+        "world_transform_sha256": "f14cf4d3ae4b4c748de9e3de66face045bc557b43bd7d5e3ca63d6146a049a82"
+      },
+      "29 | After the Rain · wood from last year’s buds": {
+        "count": 4,
+        "sha256": "713beab79a401a2bb36f029b386c6f3302fd96a400eaebf2868ee1b07ade104b",
+        "world_transform_sha256": "f14cf4d3ae4b4c748de9e3de66face045bc557b43bd7d5e3ca63d6146a049a82"
+      },
+      "30 | After the Rain · source scales and scars": {
+        "count": 7,
+        "sha256": "91d91f6a84df4e33a48060f3cef1dd4e0849c197d51b2b68258c4347cbca059d",
+        "world_transform_sha256": "b921a2dec1f788e32144e4d12cf8892a1acd3c0976cc66d6d727d8dab06e043a"
+      },
+      "32 | Under Silver Wood · the next branch order": {
+        "count": 4,
+        "sha256": "f87859dd1082370b94927017ec5c2befa11132b1bbdc6e2d67b9ad94cbd4902e",
+        "world_transform_sha256": "f14cf4d3ae4b4c748de9e3de66face045bc557b43bd7d5e3ca63d6146a049a82"
+      },
+      "33 | Under Silver Wood · native tissue forms": {
+        "count": 7,
+        "sha256": "5912c433191b19f46851a2fe4451fce633ede4378966382cb88d19bf93cb0b41",
+        "world_transform_sha256": "b921a2dec1f788e32144e4d12cf8892a1acd3c0976cc66d6d727d8dab06e043a"
+      },
+      "35 | Between the Lobes · tissue stencil": {
+        "count": 2,
+        "sha256": "fe31de8079029d42576ad3ff744f4bac8c555e30e861d06be3072d88ec1050d7",
+        "world_transform_sha256": "59160118b6ec92c768dbf108f969dc12d786fa19935201e3a3755ee1a000ff74"
+      }
+    },
+    "retained_leaf_flower_and_extension_keys": "1218bf7e660e903fb0f870f91e7850aa956c7e606cd38884bb499c5eeb97d4cc",
+    "original_calendar": [
+      "b1dea77bb2ef758caaa4c4a415f393420440bf0f10580b685c825baca788f66e",
+      "2579b0f1515e66d190ba3cb16b0a9019d87ebd4d38b2a3650a61b2ee9b0bfd46"
+    ],
+    "profile_registration": [
+      {
+        "name": "B · Profile 360 × 640",
+        "location": [
+          14.431285858154297,
+          -2.5500097274780273,
+          1.6247875690460205
+        ],
+        "rotation": [
+          0.5444814562797546,
+          0.5226151943206787,
+          0.4543024003505707,
+          0.4733105003833771
+        ],
+        "optical_span": 2.509999990463257,
+        "root_xy": [
+          311.76,
+          580.96
+        ]
+      },
+      {
+        "name": "B · Profile 390 × 844",
+        "location": [
+          14.442447662353516,
+          -2.4584248065948486,
+          1.6660873889923096
+        ],
+        "rotation": [
+          0.5444814562797546,
+          0.5226151943206787,
+          0.4543024003505707,
+          0.4733105003833771
+        ],
+        "optical_span": 2.509999990463257,
+        "root_xy": [
+          337.74,
+          780.04
+        ]
+      },
+      {
+        "name": "B · Profile 430 × 932",
+        "location": [
+          14.442526817321777,
+          -2.457775592803955,
+          1.6663804054260254
+        ],
+        "rotation": [
+          0.5444814562797546,
+          0.5226151943206787,
+          0.4543024003505707,
+          0.4733105003833771
+        ],
+        "optical_span": 2.509999990463257,
+        "root_xy": [
+          372.38,
+          861.48
+        ]
+      }
+    ],
+    "tracking_camera": "055e57ac4f4371e0f47d5ad921f5caf0d4aefa38019a1916f460ae2bcee78e1d"
+  },
+  "current": {
+    "tree_root_id": "1c73bbb2b483902c68e1709e",
+    "source_day": 1800,
+    "collections": {
+      "Source woody axes": {
+        "count": 2889,
+        "sha256": "0e2fe7cc4235a3e23b8c16c1bfff0813b8c0519208a02c7fae53d3ff73688184",
+        "world_transform_sha256": "1c554b8ad89780ebad996304d963a90951f175b4203ba07c96ddace2d879b98d"
+      },
+      "Editable leaf organs": {
+        "count": 3678,
+        "sha256": "230364581542d4e17e5d861f6a4ba101a0688f1158917ce252d89c8662082a69",
+        "world_transform_sha256": "c32487ccd5ed9147276f10c53694b46f4cec62b4420bf94713fb22d894799280"
+      },
+      "Recorded compact buds": {
+        "count": 425,
+        "sha256": "7f885a74bd83bdcc2cc83db0837dd6236258a73d796f9433be10acefc73d49e1",
+        "world_transform_sha256": "895539c36cdbedcf1fd31d39717e76c3ec59a16a4405d26bea1a0b1212171150"
+      },
+      "Permanent leaf scars": {
+        "count": 11200,
+        "sha256": "eef1ba6e4ca2ecc7ae2152d573c0890d29737736042b598c4b9ea90f4b740d86",
+        "world_transform_sha256": "9a4e775703c351484029c084517b57263bdb79469d6575d861e1bc0cf03a2deb"
+      },
+      "05 | Annual extensions · four flushes": {
+        "count": 5,
+        "sha256": "76dce0163c664b7fc8413bdf73bd8c9d26fc762a77d7b96b92bfd960cc4d17f2",
+        "world_transform_sha256": "316ca83021bd4111957681084ab1db236b2713dd18765869a61a243c5a94e276"
+      },
+      "06 | Leaf stations · select by point": {
+        "count": 5,
+        "sha256": "357001efb3eceaacb613ad1f3a76df032f77601185080c142c2de539f133998e",
+        "world_transform_sha256": "316ca83021bd4111957681084ab1db236b2713dd18765869a61a243c5a94e276"
+      },
+      "07 | Inherited leaf palette · hidden in scene": {
+        "count": 19,
+        "sha256": "5597554c60e7290385eccce64fc946365c9bfa94232eba0260806847dc80831f",
+        "world_transform_sha256": "88d35a64c789a929cbc744f195872519d654f533a3c9af4aee8b7890798b76e3"
+      },
+      "10 | Bole and pendant bough": {
+        "count": 3,
+        "sha256": "3d6e2e8ca144b622fae61d339d48703aa1a5d0fbd4344e7acae653dbd700bdae",
+        "world_transform_sha256": "cb8bfe8dd0ac1a0a9b5b974d5fa67619ff726bb31c2cf6c590e92d3904128a47"
+      },
+      "12 | Garden · the moss under the collar": {
+        "count": 2,
+        "sha256": "e71187e4e6546539a18aa4d88c34409b10b7062c99a2d43fa37a3e0f4725bace",
+        "world_transform_sha256": "59160118b6ec92c768dbf108f969dc12d786fa19935201e3a3755ee1a000ff74"
+      },
+      "13 | Scaffold · silver bark and sheltered forks": {
+        "count": 6,
+        "sha256": "0c76d6441ffdccfaf6f60d65faa587274939ac0a1a33a165a80b6ff112452bc8",
+        "world_transform_sha256": "25f380df903f9659d181e3d2628b4450818bd668930adecc15e73d7e36b3a1ae"
+      },
+      "14 | Clearing · moss, sedge and distance": {
+        "count": 1,
+        "sha256": "f731b33d2c6b78b36dd7532d5d3ffd7074d9094e89f666a203c3588b453d4137",
+        "world_transform_sha256": "5998e9d1dd9bf48af6af87a1ef8c7783b818ac8329637ada08cc5fb329042376"
+      },
+      "15 | Nursery · ten springs before the clearing": {
+        "count": 1,
+        "sha256": "61ded56368a186eb2b8f442d65fc818ee2b7043073995064b34f8b4dc74ab556",
+        "world_transform_sha256": "5998e9d1dd9bf48af6af87a1ef8c7783b818ac8329637ada08cc5fb329042376"
+      },
+      "16 | Leaf load, buds and close study": {
+        "count": 866,
+        "sha256": "9479b14a9a736af84f7dcffa011b2c64715de8aa321504f784bbee41c42be91e",
+        "world_transform_sha256": "611d0738b1e22da73e57698aa8580b72c1538349eb4004ed8cad3d02037fa19b"
+      },
+      "17 | Laterals in the light": {
+        "count": 493,
+        "sha256": "194593e857a5341e218076e25c0df2cd5a310e8fe0d88082673f846ad70e8432",
+        "world_transform_sha256": "b29439bca6d4cc09a81779f0594aee938fd303c9056aff3ee24ba49aec2c012d"
+      },
+      "18 | Under the leaves · bloom and flight": {
+        "count": 298,
+        "sha256": "6ec4f0ca30d22a7966670d8eab486b836eea373a2b7e4780175e50ac5220e741",
+        "world_transform_sha256": "380111e06bf88c9c053fd0593dcb1fd12f9cd4b2fef031c467c242af465eca7c"
+      },
+      "19 | Rootward · open garden": {
+        "count": 2,
+        "sha256": "d50b0fc62c62b4e3a499416ecd4f3213b21c45812a5a41b1bcd1c498856ce503",
+        "world_transform_sha256": "d19dfe626af7663f1bd2937e959cb1e44925904e8eb5ea55a0e1571d2c5ad40f"
+      },
+      "21 | In the litter · nineteen folded fans": {
+        "count": 19,
+        "sha256": "b3c647e7790bc28ed4928add042e79c1709d06b7731b2fb21b5e41cecf980dd0",
+        "world_transform_sha256": "88d35a64c789a929cbc744f195872519d654f533a3c9af4aee8b7890798b76e3"
+      },
+      "22 | First green · extension and return": {
+        "count": 2,
+        "sha256": "79de849dfaf6a57330b613b920baf6bef6e20b4cfa73c1e6601357d61342e6b2",
+        "world_transform_sha256": "59160118b6ec92c768dbf108f969dc12d786fa19935201e3a3755ee1a000ff74"
+      },
+      "23 | First green · Outer leaves of the bud": {
+        "count": 3,
+        "sha256": "2cc6127a86f3efd04180529610e0c095d41c893000060f5da536c507802ca80c",
+        "world_transform_sha256": "cb8bfe8dd0ac1a0a9b5b974d5fa67619ff726bb31c2cf6c590e92d3904128a47"
+      },
+      "23 | First green · Lower leaves of the bud": {
+        "count": 3,
+        "sha256": "c63871e884ece0e95264033e99eed29eb82bab9c13254105256f3283f231f8f5",
+        "world_transform_sha256": "cb8bfe8dd0ac1a0a9b5b974d5fa67619ff726bb31c2cf6c590e92d3904128a47"
+      },
+      "24 | Side Veins · shared stencils": {
+        "count": 2,
+        "sha256": "9f97cc699cd48eefefb70839bc3b69be2d5a09694dd3a9201e69a64bfe8e2e37",
+        "world_transform_sha256": "59160118b6ec92c768dbf108f969dc12d786fa19935201e3a3755ee1a000ff74"
+      },
+      "26 | Opposite · where the twig thickens": {
+        "count": 16,
+        "sha256": "322915de878ef9e7305c68b87c1a2f0b9168c4b9b73d01faba8e85cd54afd697",
+        "world_transform_sha256": "13936648949335cdc8c376b5ee0fde0b62d056667ca865ad5cfa456aa14d034d"
+      },
+      "27 | Opposite · scale and node masters": {
+        "count": 4,
+        "sha256": "5e56c648d85c611c25c5a52b07cc98d4c4378986547f0469b42348376da73623",
+        "world_transform_sha256": "f14cf4d3ae4b4c748de9e3de66face045bc557b43bd7d5e3ca63d6146a049a82"
+      },
+      "29 | After the Rain · wood from last year’s buds": {
+        "count": 4,
+        "sha256": "713beab79a401a2bb36f029b386c6f3302fd96a400eaebf2868ee1b07ade104b",
+        "world_transform_sha256": "f14cf4d3ae4b4c748de9e3de66face045bc557b43bd7d5e3ca63d6146a049a82"
+      },
+      "30 | After the Rain · source scales and scars": {
+        "count": 7,
+        "sha256": "91d91f6a84df4e33a48060f3cef1dd4e0849c197d51b2b68258c4347cbca059d",
+        "world_transform_sha256": "b921a2dec1f788e32144e4d12cf8892a1acd3c0976cc66d6d727d8dab06e043a"
+      },
+      "32 | Under Silver Wood · the next branch order": {
+        "count": 4,
+        "sha256": "f87859dd1082370b94927017ec5c2befa11132b1bbdc6e2d67b9ad94cbd4902e",
+        "world_transform_sha256": "f14cf4d3ae4b4c748de9e3de66face045bc557b43bd7d5e3ca63d6146a049a82"
+      },
+      "33 | Under Silver Wood · native tissue forms": {
+        "count": 7,
+        "sha256": "5912c433191b19f46851a2fe4451fce633ede4378966382cb88d19bf93cb0b41",
+        "world_transform_sha256": "b921a2dec1f788e32144e4d12cf8892a1acd3c0976cc66d6d727d8dab06e043a"
+      },
+      "35 | Between the Lobes · tissue stencil": {
+        "count": 2,
+        "sha256": "fe31de8079029d42576ad3ff744f4bac8c555e30e861d06be3072d88ec1050d7",
+        "world_transform_sha256": "59160118b6ec92c768dbf108f969dc12d786fa19935201e3a3755ee1a000ff74"
+      }
+    },
+    "retained_leaf_flower_and_extension_keys": "1218bf7e660e903fb0f870f91e7850aa956c7e606cd38884bb499c5eeb97d4cc",
+    "original_calendar": [
+      "b1dea77bb2ef758caaa4c4a415f393420440bf0f10580b685c825baca788f66e",
+      "2579b0f1515e66d190ba3cb16b0a9019d87ebd4d38b2a3650a61b2ee9b0bfd46"
+    ],
+    "profile_registration": [
+      {
+        "name": "B · Profile 360 × 640",
+        "location": [
+          14.431285858154297,
+          -2.5500097274780273,
+          1.6247875690460205
+        ],
+        "rotation": [
+          0.5444814562797546,
+          0.5226151943206787,
+          0.4543024003505707,
+          0.4733105003833771
+        ],
+        "optical_span": 2.509999990463257,
+        "root_xy": [
+          311.76,
+          580.96
+        ]
+      },
+      {
+        "name": "B · Profile 390 × 844",
+        "location": [
+          14.442447662353516,
+          -2.4584248065948486,
+          1.6660873889923096
+        ],
+        "rotation": [
+          0.5444814562797546,
+          0.5226151943206787,
+          0.4543024003505707,
+          0.4733105003833771
+        ],
+        "optical_span": 2.509999990463257,
+        "root_xy": [
+          337.74,
+          780.04
+        ]
+      },
+      {
+        "name": "B · Profile 430 × 932",
+        "location": [
+          14.442526817321777,
+          -2.457775592803955,
+          1.6663804054260254
+        ],
+        "rotation": [
+          0.5444814562797546,
+          0.5226151943206787,
+          0.4543024003505707,
+          0.4733105003833771
+        ],
+        "optical_span": 2.509999990463257,
+        "root_xy": [
+          372.38,
+          861.48
+        ]
+      }
+    ],
+    "tracking_camera": "055e57ac4f4371e0f47d5ad921f5caf0d4aefa38019a1916f460ae2bcee78e1d"
+  }
+}

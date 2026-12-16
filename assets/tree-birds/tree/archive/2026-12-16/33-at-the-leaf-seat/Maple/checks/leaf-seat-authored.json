@@ -1,0 +1,55 @@
+{
+  "previous_main": "f58289105c3c11dc1808a7af9ccf87d1d0b20bda",
+  "source_sha256": "50e002333bcd8e8dfc075a05ff527bd282aa1b87ffe1372d4cd68db033de06b2",
+  "objects": [
+    "Leaf · seven lobes · 00",
+    "Leaf · seven lobes · 01",
+    "Leaf · seven lobes · 02",
+    "Leaf · seven lobes · 03",
+    "Leaf · seven lobes · 04",
+    "Leaf · seven lobes · 05",
+    "Leaf · seven lobes · 06",
+    "Leaf · seven lobes · 07",
+    "Leaf · seven lobes · 08",
+    "Leaf · seven lobes · 09",
+    "Leaf · seven lobes · 10",
+    "Leaf · seven lobes · 11",
+    "Leaf · seven lobes · 12",
+    "Leaf · seven lobes · 13",
+    "Leaf · seven lobes · 14",
+    "Leaf · seven lobes · 15",
+    "Leaf · seven lobes · 16",
+    "Leaf · seven lobes · 17",
+    "Leaf · seven lobes · 18"
+  ],
+  "old_group": "Between the Lobes | An old leaf, a continuous petiole",
+  "new_group": "Maple | At the Leaf Seat · One continuous petiole",
+  "dry_group_untouched": "Between the Lobes | Time in fallen leaves",
+  "materials": [
+    "Maple | At the Leaf Seat · Herbaceous stalk cuticle",
+    "Maple | At the Leaf Seat · Lamina at the vascular fan"
+  ],
+  "source_scenes": [
+    [
+      "Maple | Between the Lobes",
+      3120,
+      1,
+      "F · From the first fork"
+    ],
+    [
+      "Maple | One continuous life",
+      3287,
+      1,
+      null
+    ],
+    [
+      "Maple | Where the Wing Fell · origin",
+      168,
+      1,
+      "Where the Wing Fell | OA · Lift from the seedbed"
+    ]
+  ],
+  "vertical_season_rotation": "same existing frame+51 mod 180, observed only by pigmentation",
+  "scope": "Only 19 native living leaf templates on the established plant. No woody geometry, original socket, dry-leaf touchpoints, camera, age, origin, season, wind or previous fall graph is moved.",
+  "native_anchors": "Exact t=0,t=1 rings and every existing meridian centre; only the little proximal and distal relief with thin-tissue tone."
+}

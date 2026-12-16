@@ -1,0 +1,43 @@
+{
+  "scene": "Maple | Between the Lobes",
+  "layer": "Maple portrait \u00b7 first fork to crown",
+  "frame": 760,
+  "camera": "MC",
+  "world": [
+    [
+      0.9986295104026794,
+      -0.012351532466709614,
+      0.05085756629705429,
+      1.2547272443771362
+    ],
+    [
+      0.0523359552025795,
+      0.23568123579025269,
+      -0.970420241355896,
+      -21.379714965820312
+    ],
+    [
+      -1.0895147006806383e-09,
+      0.9717519879341125,
+      0.23600468039512634,
+      6.922322750091553
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "width": 390,
+  "height": 844,
+  "samples": 7,
+  "focus": 10.0,
+  "fstop": 2.799999952316284,
+  "shift_x": 0.0,
+  "shift_y": 0.0,
+  "lens": 62.0,
+  "scale": 3.972181797027588,
+  "exposure": -0.18000000715255737,
+  "trim_scope": "Only the transient proof process removes the two dormant editor collections and unused alternative view layers."
+}
