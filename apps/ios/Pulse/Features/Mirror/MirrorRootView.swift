@@ -2570,6 +2570,17 @@ struct MirrorRoomView: View {
             oneTimeTarget == nil && threadPresentation == nil && quoteDestination == nil && quoteOpenRequest == nil &&
             !roomOperations.pending.contains("open-thread") && deleteOwnTarget == nil && maskReview == nil && maskDecision == nil
     }
+    private var roomSoundWord: SoundWordPlaybackScope {
+        let scope = ReviewedRoomMediaScope(session: session, room: row.id, visit: readVisitID)
+        return SoundWordPlaybackScope(
+            allowsControls: scope != nil && roomThemeVisible && !menuOpen && !trayOpen &&
+                roomThemeReview == nil && pendingRoomTheme == nil,
+            stillCurrent: {
+                scope?.currentStore(session, requireVisible: true) != nil && roomThemeVisible &&
+                    !menuOpen && !trayOpen && roomThemeReview == nil && pendingRoomTheme == nil &&
+                    session.ownsSoundWordPresentation(roomId: row.id, presentationId: readVisitID)
+            })
+    }
     @State private var receiptMembersRefresh = PulseCoalescedRefresh()
     @StateObject private var privacyEvidence = PulseRoomPrivacyEvidence()
     @State private var oneTimeTarget: MediaLightboxTarget?
@@ -2874,6 +2885,7 @@ struct MirrorRoomView: View {
                                 .modifier(RoomDeliveryInk(cue:message.allowsOrdinaryRoomMotion ?
                                     deliveryMotion.cue(for:message.id,scope:motionScope):nil))
                                 .environment(\.roomConfirmationScope,motionScope)
+                                .environment(\.soundWordPlaybackScope, roomSoundWord)
                                 .environment(\.roomOwnDeleteCue,ownDeletion.cue)
                                 .padding(.top, head ? 10 : 2)
                                 .overlay {
@@ -4450,13 +4462,14 @@ struct MirrorRoomView: View {
     }
 
     @ViewBuilder private var mirrorSoundPreview: some View {
-        if mirrorMayPreviewSoundWord, let marker = savedTreatment, marker.effect == "soundword",
+        let presentation = roomSoundWord
+        if presentation.allowsControls, mirrorMayPreviewSoundWord, let marker = savedTreatment, marker.effect == "soundword",
            let receipt = draftJournal?.captureReceipt() {
             let exact = draft.trimmingCharacters(in: .whitespacesAndNewlines)
             if !exact.isEmpty {
                 SoundWordBubble(content: exact, expiresAt: nil, allowWordTones: false, draftPreview: true,
                                 ownsPlayback: {
-                                    mirrorMayPreviewSoundWord && savedTreatment == marker &&
+                                    mirrorMayPreviewSoundWord && presentation.stillCurrent() && savedTreatment == marker &&
                                     draftJournal?.matches(receipt) == true &&
                                     draft.trimmingCharacters(in: .whitespacesAndNewlines) == exact
                                 })

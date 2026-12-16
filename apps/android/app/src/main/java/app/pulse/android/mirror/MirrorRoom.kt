@@ -2721,6 +2721,13 @@ internal fun MirrorRoom(
         catch (cancelled: CancellationException) { throw cancelled }
         catch (_: Exception) { /* Keep the last confirmed personal theme while offline. */ }
     }
+    // Listening does not require a network connection or motion effects. It
+    // does require the original, uncovered chat, even in the same window.
+    fun ownsRoomSound(): Boolean =
+        mediaSession != null && roomActionsLive.get() && readingEnabled && !roomCovered &&
+            !nativeReadMenus.value.obscured && visualThemePreview == null && !expressionMenuOpen &&
+            removeEffectReview == null && !maskOpen && maskReveal == null && !recording && !voiceBusy &&
+            repository.viewerId == viewerId && repository.attachmentSessionKey() == mediaSession
     val roomTheme = convThemes[groupId]
     val roomWallpaper = roomTheme?.wallpaper ?: (globalPrefs.wallpaper ?: "none")
     val roomTint = roomTheme?.tint
@@ -3046,6 +3053,7 @@ internal fun MirrorRoom(
                                     showReadBy = showReadBy,
                                     confirmationScope = motionKey.takeIf { roomMotionActive },
                                     visualReview = visualThemePreview != null,
+                                    soundPlaybackAllowed = { ownsRoomSound() },
                                     ownDeleteCue = ownDeletion.cue?.takeIf { visualThemePreview == null && it.id==entry.message.id },
                                     deliveryCue = deliveryMotion.forMessage(entry.message.id).takeIf {
                                         visualThemePreview == null && entry.message.allowsOrdinaryRoomMotion()
@@ -3259,7 +3267,8 @@ internal fun MirrorRoom(
                             if (token != null) androidx.compose.runtime.key(choice, token, revision) {
                                 app.pulse.ui.media.SoundWordMessage(exact, BotanicalChrome.muted, null,
                                     allowWordTones = false, draftPreview = true, playbackAllowed = {
-                                        ownsTreatment(treatmentScope) && !sending && !treatmentBusy && treatmentLoaded &&
+                                        ownsRoomSound() && ownsTreatment(treatmentScope) &&
+                                            !sending && !treatmentBusy && treatmentLoaded &&
                                             !needsTreatmentReview && pendingEffect == armed && savedTreatment == choice &&
                                             composerDraft.revision == revision && repository.captureDraftToken(groupId) == token &&
                                             !recording && !voiceBusy && !maskHoldsComposer() && !anonNext && editing == null
@@ -5348,6 +5357,7 @@ private fun MirrorBubbleRow(
     deliveryCue: app.pulse.ui.RoomMotionCue?,
     confirmationScope: String?,
     visualReview: Boolean,
+    soundPlaybackAllowed: () -> Boolean,
     ownDeleteCue: app.pulse.ui.OwnDeleteCue?,
     onOpenMenu: () -> Unit,
     onViewOnce: () -> Unit,
@@ -5868,7 +5878,8 @@ private fun MirrorBubbleRow(
                             interactiveEffect == "soundword" || interactiveEffect == "emoji_pop" -> {
                                 androidx.compose.runtime.key(viewerId, message.conversationId, message.id, message.editedAt) {
                                     if (interactiveEffect == "soundword") app.pulse.ui.media.SoundWordMessage(
-                                        message.body, if (mine) outgoingInk else incomingInk, message.expiresAtEpochMs
+                                        message.body, if (mine) outgoingInk else incomingInk, message.expiresAtEpochMs,
+                                        playbackAllowed = soundPlaybackAllowed,
                                     ) else app.pulse.ui.media.ExplosiveEmoji(message.body, if (mine) outgoingInk else incomingInk, message.expiresAtEpochMs)
                                 }
                             }

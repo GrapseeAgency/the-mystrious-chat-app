@@ -1,6 +1,24 @@
 import AVFoundation
 import SwiftUI
 
+/// A live room or thread opts in with its own visible presentation. Drafts
+/// instead carry the existing account + exact-revision review closure.
+struct SoundWordPlaybackScope {
+    let allowsControls: Bool
+    let stillCurrent: @MainActor () -> Bool
+}
+
+private struct SoundWordPlaybackScopeKey: EnvironmentKey {
+    static let defaultValue: SoundWordPlaybackScope? = nil
+}
+
+extension EnvironmentValues {
+    var soundWordPlaybackScope: SoundWordPlaybackScope? {
+        get { self[SoundWordPlaybackScopeKey.self] }
+        set { self[SoundWordPlaybackScopeKey.self] = newValue }
+    }
+}
+
 private struct SoundWordRequest: Equatable {
     let at: Int
     let sequence: Bool
@@ -23,9 +41,12 @@ private final class SoundWordPlayer: NSObject, ObservableObject, AVAudioPlayerDe
     private var audio: AVAudioPlayer?
     private var next: (() -> Void)?
     private var output: PulseProfilePlaybackLease?
+    private var visibilityWatch: Task<Void, Never>?
 
     func stop() {
         if Self.active === self { Self.active = nil }
+        visibilityWatch?.cancel()
+        visibilityWatch = nil
         audio?.delegate = nil
         audio?.stop()
         audio = nil
@@ -54,21 +75,34 @@ private final class SoundWordPlayer: NSObject, ObservableObject, AVAudioPlayerDe
     }
 
     func play(_ score: [SoundWordScore.Cue], exact: SoundWordRequest, expiry: Date?,
-              ownsPlayback: @escaping () -> Bool) {
+              ownsPlayback: @escaping @MainActor () -> Bool) {
         guard ownsPlayback(), score.indices.contains(exact.at), (expiry ?? .distantFuture) > Date() else { return }
         Self.active?.stop()
         request = exact
         failure = nil
+        // Never change the shared session category or force other apps to stop.
+        guard !AVAudioSession.sharedInstance().isOtherAudioPlaying else { fail("Other audio is playing"); return }
         guard let lease = PulseProfilePlaybackLease.begin(onLoss: { [weak self] in self?.interrupt("Playback interrupted") })
         else { fail("Audio is in use"); return }
         output = lease
         Self.active = self
         playCue(score, at: exact.at, sequence: exact.sequence, expiry: expiry,
                 from: exact.from, ownsPlayback: ownsPlayback)
+        guard Self.active === self else { return }
+        // Native covers can leave SwiftUI's underlying view mounted. Recheck
+        // ownership while a real cue is sounding, not just between words.
+        visibilityWatch = Task { @MainActor [weak self] in
+            while !Task.isCancelled {
+                do { try await Task.sleep(for: .milliseconds(50)) } catch { return }
+                guard !Task.isCancelled, let self, self.output === lease else { return }
+                guard ownsPlayback(), (expiry ?? .distantFuture) > Date() else { self.stop(); return }
+                if AVAudioSession.sharedInstance().isOtherAudioPlaying { self.interrupt("Other audio started"); return }
+            }
+        }
     }
 
     private func playCue(_ score: [SoundWordScore.Cue], at i: Int, sequence: Bool, expiry: Date?,
-                         from: Double = 0, ownsPlayback: @escaping () -> Bool) {
+                         from: Double = 0, ownsPlayback: @escaping @MainActor () -> Bool) {
         guard Self.active === self, output?.active == true, ownsPlayback(),
               score.indices.contains(i), (expiry ?? .distantFuture) > Date() else {
             stop()
@@ -109,12 +143,14 @@ private final class SoundWordPlayer: NSObject, ObservableObject, AVAudioPlayerDe
     }
 }
 
+@MainActor
 struct SoundWordBubble: View {
     let content: String
     let expiresAt: String?
     let allowWordTones: Bool
     let draftPreview: Bool
-    let ownsPlayback: () -> Bool
+    let ownsPlayback: (@MainActor () -> Bool)?
+    @Environment(\.soundWordPlaybackScope) private var presentation
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var systemReduced
     @Environment(\.pulseAnimationIntensity) private var intensity
@@ -131,7 +167,7 @@ struct SoundWordBubble: View {
     private let expiry: Date?
 
     init(content: String, expiresAt: String?, allowWordTones: Bool = true, draftPreview: Bool = false,
-         ownsPlayback: @escaping () -> Bool = { true }) {
+         ownsPlayback: (@MainActor () -> Bool)? = nil) {
         self.content = content
         self.expiresAt = expiresAt
         self.allowWordTones = allowWordTones
@@ -162,7 +198,10 @@ struct SoundWordBubble: View {
     private var track: String { isToneTrack ? "tones" : "sounds" }
     private var maySwitch: Bool { allowWordTones && !original.isEmpty && (isToneTrack || original != foley) }
     private var selected: Int { min(max(0, player.index ?? chosen), max(0, score.count - 1)) }
-    private var canPlay: Bool { scenePhase == .active && !expired && (expiry ?? .distantFuture) > Date() && ownsPlayback() }
+    private var canPlay: Bool {
+        scenePhase == .active && !expired && (expiry ?? .distantFuture) > Date() &&
+            (ownsPlayback?() ?? presentation?.allowsControls ?? false)
+    }
     private var trackMoves: Bool { !systemReduced && !appReduced && intensity != .still && canPlay }
 
     private var highlighted: AttributedString {
@@ -182,7 +221,7 @@ struct SoundWordBubble: View {
             } else if draftPreview {
                 draftTransport
             } else {
-                Text(highlighted)
+                Text(canPlay ? highlighted : AttributedString(content))
                     .tint(.primary)
                     .fixedSize(horizontal: false, vertical: true)
                     .environment(\.openURL, OpenURLAction { url in
@@ -287,6 +326,7 @@ struct SoundWordBubble: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .disabled(!canPlay)
     }
 
     private var inkPanel: some View {
@@ -379,7 +419,8 @@ struct SoundWordBubble: View {
         guard canPlay, score.indices.contains(exact.at) else { return }
         chosen = exact.at
         seek = exact.from
-        player.play(score, exact: exact, expiry: expiry, ownsPlayback: ownsPlayback)
+        guard let isCurrent = ownsPlayback ?? presentation?.stillCurrent else { return }
+        player.play(score, exact: exact, expiry: expiry, ownsPlayback: isCurrent)
     }
 
     private func cueTitle(_ clip: String) -> String {

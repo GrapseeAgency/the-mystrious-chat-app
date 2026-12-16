@@ -235,7 +235,7 @@ private fun requestSoundWordFocus(manager: AudioManager, attributes: AudioAttrib
                                     listener: AudioManager.OnAudioFocusChangeListener): (() -> Unit)? {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) return SoundWordFocus26.request(manager, attributes, listener)
     return if (manager.requestAudioFocus(listener, AudioManager.STREAM_MUSIC,
-        AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
+        AudioManager.AUDIOFOCUS_GAIN_TRANSIENT) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
         { manager.abandonAudioFocus(listener); Unit }
     } else null
 }
@@ -244,7 +244,7 @@ private fun requestSoundWordFocus(manager: AudioManager, attributes: AudioAttrib
 private object SoundWordFocus26 {
     fun request(manager: AudioManager, attributes: AudioAttributes,
                 listener: AudioManager.OnAudioFocusChangeListener): (() -> Unit)? {
-        val intent = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+        val intent = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
             .setAudioAttributes(attributes)
             .setAcceptsDelayedFocusGain(false)
             .setWillPauseWhenDucked(true)
@@ -313,6 +313,11 @@ fun SoundWordMessage(
         }
     }
     if (expired) { Text("SoundWord unavailable", color = color); return }
+    if (!permitted && !draftPreview) {
+        // Covering the chat changes audio ownership, not the text it shows.
+        Text(body, color = color, fontSize = 16.sp, lineHeight = 23.sp)
+        return
+    }
     fun canPlay() = playStillOwned() &&
         (expiresAtMs == null || expiresAtMs > System.currentTimeMillis())
     fun present(exact: WordPlaybackRequest) {

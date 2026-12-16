@@ -910,12 +910,17 @@ internal fun MirrorThreadSheet(
             privateConversationId == room,
         )
         var expressionReview by remember(presented) { mutableStateOf<ThreadExpressionReview?>(null) }
-        fun ownsThreadExpression(): Boolean =
-            presented.get() && namedActionsAllowed && epoch != null &&
+        val soundSurfaceVisible by androidx.compose.runtime.rememberUpdatedState(
+            readingEnabled && viewOnceGrant == null && photoTarget == null && discardConfirm == null &&
+                !threadPollComposer && closingPoll == null && !recoveryBusy,
+        )
+        fun ownsThreadSoundSurface(): Boolean =
+            presented.get() && soundSurfaceVisible && epoch != null &&
                 threadRepository.viewerId == viewerId && threadRepository.attachmentSessionKey() == epoch &&
                 repository.viewerId == viewerId && repository.attachmentSessionKey() == epoch &&
                 revealLifecycle.lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) &&
                 window.isWindowFocused && !denied && threadRootAvailable(currentRoot, room, rootId)
+        fun ownsThreadExpression(): Boolean = namedActionsAllowed && ownsThreadSoundSurface()
         val mayOfferExpressions = available && threadLifecycle.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) &&
             ownsThreadExpression()
         LaunchedEffect(mayOfferExpressions) {
@@ -1004,7 +1009,9 @@ internal fun MirrorThreadSheet(
                 LazyColumn(state = listState, modifier = Modifier.weight(1f, fill = false).heightIn(max = 340.dp)) {
                     item(key = "thread-parent") {
                         currentRoot?.let { parent -> MirrorThreadTextBubble(parent, parent.authorId == viewerId, viewerId, privateConversationId, onViewOnce = { openViewOnce(parent) },
-                                mayOpen = mediaVisible(parent), onPhoto = { if (mediaVisible(parent)) photoTarget = parent },
+                                mayOpen = mediaVisible(parent),
+                                soundPlaybackAllowed = { expressionReview == null && ownsThreadSoundSurface() && mediaVisible(parent) },
+                                onPhoto = { if (mediaVisible(parent)) photoTarget = parent },
                                 onDocument = { openThreadDocument(parent) },
                                 onPollVote = if (pollingAllowed && pollJob == null) { option -> updateThreadPoll(parent, option) } else null,
                                 onPollClose = if (pollingAllowed && pollJob == null && parent.authorId == viewerId)
@@ -1019,7 +1026,9 @@ internal fun MirrorThreadSheet(
                         Box(Modifier.fillMaxWidth().then(if (flashId == reply.id)
                             Modifier.border(1.dp, MirrorArt.Accent, androidx.compose.foundation.shape.RoundedCornerShape(12.dp)) else Modifier)) {
                             MirrorThreadTextBubble(reply, reply.authorId == viewerId, viewerId, privateConversationId, onViewOnce = { openViewOnce(reply) },
-                                mayOpen = mediaVisible(reply), onPhoto = { if (mediaVisible(reply)) photoTarget = reply },
+                                mayOpen = mediaVisible(reply),
+                                soundPlaybackAllowed = { expressionReview == null && ownsThreadSoundSurface() && mediaVisible(reply) },
+                                onPhoto = { if (mediaVisible(reply)) photoTarget = reply },
                                 onDocument = { openThreadDocument(reply) },
                                 onPollVote = if (pollingAllowed && pollJob == null) { option -> updateThreadPoll(reply, option) } else null,
                                 onPollClose = if (pollingAllowed && pollJob == null && reply.authorId == viewerId)
@@ -1159,7 +1168,8 @@ internal fun MirrorThreadSheet(
 
 @Composable
 private fun MirrorThreadTextBubble(message: Message, mine: Boolean, viewerId: String, privateConversationId: String?, onViewOnce: () -> Unit,
-                                   mayOpen: Boolean, onPhoto: () -> Unit, onDocument: () -> Unit,
+                                   mayOpen: Boolean, soundPlaybackAllowed: () -> Boolean,
+                                   onPhoto: () -> Unit, onDocument: () -> Unit,
                                    onPollVote: ((String) -> Unit)?, onPollClose: (() -> Unit)?) {
     Row(Modifier.fillMaxWidth().padding(vertical = 2.dp),
         horizontalArrangement = if (mine) Arrangement.End else Arrangement.Start) {
@@ -1212,7 +1222,9 @@ private fun MirrorThreadTextBubble(message: Message, mine: Boolean, viewerId: St
                     Text(threadMessageLabel(message), color = ink, fontSize = 13.sp)
                 } else androidx.compose.runtime.key(viewerId, message.conversationId, message.id, message.editedAt, message.expiresAtEpochMs) {
                     when (effect) {
-                        "soundword" -> app.pulse.ui.media.SoundWordMessage(message.body, ink, message.expiresAtEpochMs)
+                        "soundword" -> app.pulse.ui.media.SoundWordMessage(
+                            message.body, ink, message.expiresAtEpochMs, playbackAllowed = soundPlaybackAllowed,
+                        )
                         "emoji_pop" -> app.pulse.ui.media.ExplosiveEmoji(message.body, ink, message.expiresAtEpochMs)
                         "explosive", "magic" -> AnuxeveInteractiveMessage(message.id, message.body,
                             effect == "magic", ink, mine, expiresAtMs = message.expiresAtEpochMs, compactThread = true)

@@ -1348,6 +1348,13 @@ public final class PulseSession: ObservableObject {
             readSurfaces.isObscured(shellPresented: shellObscuresReading, pipOpen: pip.isOpen)
     }
 
+    /// Match the native visible room or thread, not just the conversation ID
+    /// (which is shared by both). SoundWord does not require a network connection.
+    func ownsSoundWordPresentation(roomId: String, presentationId: UUID) -> Bool {
+        ready && isForeground && !hasRejectedCurrentSignIn && activeRoomId == roomId &&
+            presentationId == (readSurfaces.owner?.id ?? roomReadVisit.owner?.entryID) && !readAttentionBlocked
+    }
+
     private func restartReadAttention() {
         nativePresentationBlocked = nativePresentationBlockedNow
         readReceiptTask?.cancel()

@@ -710,6 +710,19 @@ private struct RoomContent: View {
             maskRevealTarget == nil && maskEndTarget == nil
     }
 
+    private var roomSoundWord: SoundWordPlaybackScope {
+        let signed = PulseProfileSignedScope(session.sessionGeneration, session.api,
+                                             viewer: session.viewer?.id, subject: conversation.id)
+        return SoundWordPlaybackScope(
+            allowsControls: signed != nil && roomThemeVisible && !readSurfaceObscured && !viewModel.dmBlocked,
+            stillCurrent: {
+                guard let signed, signed == PulseProfileSignedScope(session.sessionGeneration, session.api,
+                        viewer: session.viewer?.id, subject: conversation.id) else { return false }
+                return roomThemeVisible && !readSurfaceObscured && !viewModel.dmBlocked &&
+                    session.ownsSoundWordPresentation(roomId: conversation.id, presentationId: readVisitID)
+            })
+    }
+
     private var readSurfaceObscured: Bool {
         otherReadSurfaceObscured || roomThemeReview != nil || pendingRoomTheme != nil
     }
@@ -2131,6 +2144,7 @@ private struct RoomContent: View {
                                     },
                                 )
                                 .environment(\.roomConfirmationScope,motionScope)
+                                .environment(\.soundWordPlaybackScope, roomSoundWord)
                                 .environment(\.roomOwnDeleteCue,ownDeletion.cue)
                                 .background(GeometryReader { geometry in
                                     Color.clear.preference(key: PulseRoomViewportKey.self,
@@ -2776,9 +2790,13 @@ private struct RoomContent: View {
         }
         if let armed = viewModel.armedInteraction, viewModel.treatmentReady {
             armedInteractionBar(armed)
-            if armed == .soundword, removeEffectReview == nil, let preview = viewModel.soundWordDraftPreview() {
+            let presentation = roomSoundWord
+            if armed == .soundword, removeEffectReview == nil, presentation.allowsControls,
+               let preview = viewModel.soundWordDraftPreview() {
                 SoundWordBubble(content: preview.text, expiresAt: nil, allowWordTones: false,
-                                draftPreview: true, ownsPlayback: preview.owns)
+                                draftPreview: true, ownsPlayback: {
+                                    removeEffectReview == nil && presentation.stillCurrent() && preview.owns()
+                                })
                     .id(preview.revision).id(preview.choice)
                     .padding(.horizontal, 8)
             }

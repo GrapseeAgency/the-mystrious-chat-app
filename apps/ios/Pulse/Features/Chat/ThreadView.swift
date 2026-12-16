@@ -194,6 +194,29 @@ struct ThreadView: View {
         return "\(session.sessionGeneration)|\(conversation.id)|\(root.id)|\(readOwner.id)"
     }
 
+    private var showsThreadSoundWord: Bool {
+        scopeVisible && phase == .loaded && !rootUnavailable && readScenePhase == .active && expressionReview == nil &&
+        lightbox == nil && viewOnceTask == nil && discardReply == nil && !showPollComposer && closePollCandidate == nil &&
+        attachmentIntent == nil && attachmentReview == nil && !photoPicker && !cameraPicker && !documentPicker
+    }
+
+    private var threadSoundWord: SoundWordPlaybackScope {
+        let signed = PulseProfileSignedScope(session.sessionGeneration, session.api,
+                                             viewer: session.viewer?.id, subject: conversation.id)
+        let visit = readOwner?.id
+        return SoundWordPlaybackScope(
+            allowsControls: signed != nil && visit != nil && showsThreadSoundWord,
+            stillCurrent: {
+                guard let signed, let visit, visit == readOwner?.id,
+                      signed == PulseProfileSignedScope(session.sessionGeneration, session.api,
+                        viewer: session.viewer?.id, subject: conversation.id),
+                      showsThreadSoundWord, !session.threadAccessDenied(rootId: root.id),
+                      PulseRemediationLogic.threadRootAvailable(parent ?? root, roomId: conversation.id, rootId: root.id)
+                else { return false }
+                return session.ownsSoundWordPresentation(roomId: conversation.id, presentationId: visit)
+            })
+    }
+
     private var allowsThreadWhisperline: Bool { !conversation.isGroup && conversation.isSelf != true }
 
     // Unlike poll mutation or a remote action, an explicitly reviewed send
@@ -636,6 +659,7 @@ struct ThreadView: View {
                     gifSession: session
                 )
                 .environment(\.roomConfirmationScope,confirmationScope)
+                .environment(\.soundWordPlaybackScope, threadSoundWord)
                 .padding(.bottom, 4)
                 .background(GeometryReader { geometry in
                     Color.clear.preference(key: PulseRoomViewportKey.self,
@@ -691,6 +715,7 @@ struct ThreadView: View {
                         gifSession: session
                     )
                     .environment(\.roomConfirmationScope,confirmationScope)
+                    .environment(\.soundWordPlaybackScope, threadSoundWord)
                     .id(reply.id)
                     .background(GeometryReader { geometry in
                         Color.clear.preference(key: PulseRoomViewportKey.self,
