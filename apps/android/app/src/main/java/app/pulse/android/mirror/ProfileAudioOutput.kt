@@ -7,11 +7,21 @@ import android.content.IntentFilter
 import android.media.AudioManager
 import android.media.AudioTrack
 import androidx.core.content.ContextCompat
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
@@ -122,9 +132,9 @@ internal class ProfileHeaderAudio {
         val shown = entry?.takeIf { it.output.playing && it.stillVisible() } ?: return
         if (!phase.isAtLeast(Lifecycle.State.RESUMED)) return
         Column(modifier.widthIn(max = 220.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text("Now playing · " + shown.title, style = MaterialTheme.typography.labelMedium, color = BotanicalChrome.text)
-            LinearProgressIndicator(progress = { shown.progress }, modifier = Modifier.fillMaxWidth(),
-                color = BotanicalChrome.accent, trackColor = BotanicalChrome.field)
+            Text("Now playing", style = MaterialTheme.typography.labelSmall, color = BotanicalChrome.muted)
+            Text(shown.title, style = MaterialTheme.typography.labelMedium, color = BotanicalChrome.text)
+            ProfilePlaybackRail(shown.progress)
             TextButton(onClick = {
                 if (entry?.output === shown.output && shown.output.playing && shown.stillVisible()) {
                     clear(shown.output)
@@ -132,5 +142,40 @@ internal class ProfileHeaderAudio {
                 }
             }) { Text("Stop profile audio", color = BotanicalChrome.accent) }
         }
+    }
+}
+
+/** A listening position, not decorative waveform or inferred beat. */
+@Composable
+private fun ProfilePlaybackRail(position: Float) {
+    val still = app.pulse.ui.LocalPulseReducedMotion.current || app.pulse.ui.PulseMotionGate.quiet
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val ink = BotanicalChrome.accent
+    val quietInk = BotanicalChrome.muted
+    Canvas(Modifier.fillMaxWidth().height(22.dp).semantics {
+        contentDescription = "Playback position"
+        progressBarRangeInfo = ProgressBarRangeInfo(position, 0f..1f)
+    }) {
+        val inset = 8.dp.toPx()
+        if (size.width <= inset * 2) return@Canvas
+        val y = center.y
+        fun x(fraction: Float) = inset + (size.width - inset * 2) * (if (rtl) 1f - fraction else fraction)
+        fun point(fraction: Float) = Offset(x(fraction), y)
+        drawLine(quietInk.copy(alpha = .35f), point(0f), point(1f), strokeWidth = 1.dp.toPx(), cap = StrokeCap.Round)
+        if (position > 0f) drawLine(ink, point(0f), point(position), strokeWidth = 1.3.dp.toPx(), cap = StrokeCap.Round)
+        for (mark in 0..16) {
+            val fraction = mark / 16f
+            val tick = if (mark % 4 == 0) 5.dp.toPx() else 2.5.dp.toPx()
+            val px = x(fraction)
+            val tint = if (fraction <= position) ink else quietInk.copy(alpha = .46f)
+            drawLine(tint, Offset(px, y + 2.dp.toPx()), Offset(px, y + 2.dp.toPx() + tick),
+                strokeWidth = 1.dp.toPx(), cap = StrokeCap.Round)
+        }
+        val head = point(position)
+        if (!still) {
+            drawCircle(ink.copy(alpha = .16f), 6.dp.toPx(), head)
+            drawCircle(ink.copy(alpha = .60f), 4.1.dp.toPx(), head, style = Stroke(1.dp.toPx()))
+        }
+        drawCircle(ink, 2.1.dp.toPx(), head)
     }
 }

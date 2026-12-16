@@ -42,16 +42,64 @@ struct ProfileHeaderAudioBar: View {
     var body: some View {
         if phase == .active, let scope, let playing = audio.playing, playing.scope == scope, playing.isAudible() {
             VStack(alignment: .leading, spacing: 2) {
-                ProgressView(value: playing.fraction) {
-                    Text("Now playing · " + playing.title)
-                        .font(.caption.weight(.semibold))
-                }.tint(PulseTheme.textTertiary)
+                Text("Now playing").font(.caption2.weight(.medium)).foregroundStyle(.secondary)
+                Text(playing.title).font(.caption.weight(.semibold))
+                ProfilePlaybackRail(position: playing.fraction)
                 Button("Stop profile audio") { audio.stop(id: playing.id, scope: scope) }
                     .font(.caption.weight(.semibold))
                     .frame(minHeight: 44)
             }
             .frame(maxWidth: 220, alignment: .leading)
             .transaction { $0.animation = nil }
+        }
+    }
+}
+
+/// A listening position, not decorative waveform or inferred beat.
+private struct ProfilePlaybackRail: View {
+    let position: Double
+    @Environment(\.layoutDirection) private var direction
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.pulseAnimationIntensity) private var intensity
+
+    var body: some View {
+        Canvas { context, size in
+            let inset: CGFloat = 8
+            guard size.width > inset * 2 else { return }
+            let y = size.height / 2
+            let active = PulseTheme.textSecondary
+            let rest = PulseTheme.textTertiary
+            func x(_ value: Double) -> CGFloat {
+                inset + (size.width - inset * 2) * CGFloat(direction == .rightToLeft ? 1 - value : value)
+            }
+            func stroke(_ from: CGPoint, _ to: CGPoint, _ shade: Color, _ width: CGFloat) {
+                var path = Path()
+                path.move(to: from)
+                path.addLine(to: to)
+                context.stroke(path, with: .color(shade), style: StrokeStyle(lineWidth: width, lineCap: .round))
+            }
+            func disc(_ radius: CGFloat) -> Path {
+                Path(ellipseIn: CGRect(x: x(position) - radius, y: y - radius,
+                                       width: radius * 2, height: radius * 2))
+            }
+            let origin = CGPoint(x: x(0), y: y)
+            stroke(origin, CGPoint(x: x(1), y: y), rest.opacity(0.35), 1)
+            if position > 0 { stroke(origin, CGPoint(x: x(position), y: y), active, 1.3) }
+            for mark in 0...16 {
+                let fraction = Double(mark) / 16
+                let length: CGFloat = mark.isMultiple(of: 4) ? 5 : 2.5
+                stroke(CGPoint(x: x(fraction), y: y + 2), CGPoint(x: x(fraction), y: y + 2 + length),
+                       fraction <= position ? active : rest.opacity(0.46), 1)
+            }
+            if !reduceMotion && !PulseMotion.reduceMotion && intensity != .still {
+                context.fill(disc(6), with: .color(active.opacity(0.16)))
+                context.stroke(disc(4.1), with: .color(active.opacity(0.6)), lineWidth: 1)
+            }
+            context.fill(disc(2.1), with: .color(active))
+        }
+        .frame(height: 22)
+        .accessibilityRepresentation {
+            ProgressView(value: position) { Text("Playback position") }
         }
     }
 }
