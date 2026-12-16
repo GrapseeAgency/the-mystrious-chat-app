@@ -140,6 +140,11 @@ struct ProfileEditView: View {
                         .listRowBackground(formRowMaterial)
                     colorSection
                         .listRowBackground(formRowMaterial)
+                    if let owner = editorOwner, session.viewer?.id == owner.userId {
+                        ProfileSceneWorkshop(session: session, subject: owner.userId,
+                                             enabled: !saving && operationTask == nil && !reviewConflict &&
+                                                !avatarUploading && !coverUploading)
+                    }
                     handleSection
                         .listRowBackground(formRowMaterial)
                     if !savedDraftFields.isEmpty {

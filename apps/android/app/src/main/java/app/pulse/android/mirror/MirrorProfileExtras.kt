@@ -722,6 +722,7 @@ internal fun MirrorEditProfilePage(
                 statusGlyph = restore.statusEmoji ?: statusGlyph; statusText = restore.statusText ?: statusText
                 proposedDraft = null
             }) { Text("Restore my draft") }
+            ProfileSceneWorkshop(repository, viewerId, enabled = !saving && !photoBusy && !handleOpen && !reviewConflict)
             // avatar editor block
             Column(
                 Modifier
