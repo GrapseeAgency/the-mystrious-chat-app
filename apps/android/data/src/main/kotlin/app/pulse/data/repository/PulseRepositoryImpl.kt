@@ -11754,6 +11754,12 @@ class PulseRepositoryImpl constructor(
         return object : PulseRepository by this@PulseRepositoryImpl {
             override fun attachmentSessionKey(): String? = scope.account.epoch.takeIf { signedGatewayCurrent(scope) }
             override fun boundProfileWorld(): PulseRepository? = this.takeIf { signedGatewayCurrent(scope) }
+            override suspend fun privateScenePack(): Result<app.pulse.protocol.PrivateScenePackReceipt?> =
+                anuxevePreview(inSignedGateway(scope) { it.privateScenePack(owner, owns = { signedGatewayCurrent(scope) }) })
+            override suspend fun writePrivateScenePack(write: app.pulse.protocol.PrivateScenePackWrite, owns: () -> Boolean):
+                Result<app.pulse.protocol.PrivateScenePackReceipt> = signedGatewayResult(inSignedGateway(scope) {
+                    it.privateScenePack(owner, write) { owns() && signedGatewayCurrent(scope) }
+                })
             override suspend fun anuxeveWorld(subject: String): Result<app.pulse.protocol.AnuxeveWorldReceipt?> =
                 anuxevePreview(inSignedGateway(scope) { it.anuxeveWorld(owner, subject) })
             override suspend fun renewAmbientProfileMusic(subject:String,music:String,adaptive:Boolean,atmosphere:String,musicReview:String?):Result<Long> =

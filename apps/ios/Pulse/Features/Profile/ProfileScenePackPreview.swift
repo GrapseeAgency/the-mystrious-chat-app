@@ -1,3 +1,4 @@
+import CryptoKit
 import SwiftUI
 
 private let scenePackLimit = 1_536
@@ -71,72 +72,178 @@ private func parseScenePack(_ text: String) throws -> PrivateScenePack {
                             washOpacity: washOpacity, marks: ordered)
 }
 
-/// Ephemeral editor. It has no app storage, media, sharing, upload, or Save callback.
+private func canonicalPackRecipe(_ pack: PrivateScenePack) -> String {
+    func rgb(_ value: Int) -> String { String(format: "%06x", UInt32(value)) }
+    let header = ["ANUXEVE-SCENE/1", "world \(pack.setting) \(pack.atmosphere)", "wash \(rgb(pack.wash)) \(pack.washOpacity)"]
+    let marks = pack.marks.map { mark in
+        "paint \(mark.stroke) \(mark.x) \(mark.y) \(mark.diameter) \(rgb(mark.color)) \(mark.opacity) \(mark.depth)"
+    }
+    return (header + marks).joined(separator: "\n") + "\n"
+}
+
+private func checkedPackReceipt(_ receipt: PrivateScenePackReceipt, owner: String) throws -> PrivateScenePackReceipt {
+    guard receipt.confirmed(owner: owner) else { throw CocoaError(.coderInvalidValue) }
+    if let pack = receipt.pack {
+        let parsed = try parseScenePack(pack.recipe)
+        let digest = SHA256.hash(data: Data(pack.recipe.utf8)).map { String(format: "%02x", $0) }.joined()
+        guard canonicalPackRecipe(parsed) == pack.recipe, digest == pack.sha256 else {
+            throw CocoaError(.coderInvalidValue)
+        }
+    }
+    return receipt
+}
+
+/// The authenticated private slot is separate from the active profile scene.
 @MainActor
 struct ProfileScenePackPreview: View {
+    @ObservedObject var session: PulseSession
+    let subject: String
+    let scenePreviewAllowed: Bool
+    let enabled: Bool
     let close: () -> Void
+    @Environment(\.scenePhase) private var phase
+
     @State private var source = ""
     @State private var pack: PrivateScenePack?
     @State private var problem: String?
     @State private var pan = 0.0
     @State private var compare = false
     @State private var showExample = false
+    @State private var stored: PrivateScenePackReceipt?
+    @State private var pending: PrivateScenePackWrite?
+    @State private var command: UUID?
+    @State private var work: Task<Void, Never>?
+    @State private var status: String?
+    @State private var deleteReview: Int?
+    @State private var openedSaved = false
+
+    private var authority: PulseProfileSignedScope? {
+        let api = session.api
+        guard subject == api.userId else { return nil }
+        return PulseProfileSignedScope(session.sessionGeneration, api, viewer: session.viewer?.id, subject: subject)
+    }
+
+    private var editing: Bool { enabled && command == nil && pending == nil && phase == .active && authority != nil }
+    private var localPreview: Bool { scenePreviewAllowed || stored?.canSave == true }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Private pack preview").font(.headline)
-            Text("Paste a Scene Pack v1 recipe. Nothing here is saved, shared or uploaded.")
+            Text("Private scene pack").font(.headline)
+            Text("Save stores one pack on your account only. It never appears on your profile or to connections.")
                 .font(.caption).foregroundStyle(.secondary)
-            TextEditor(text: Binding(get: { source }, set: { text in
-                if text.utf8.prefix(scenePackLimit + 1).count <= scenePackLimit { source = text; problem = nil; pack = nil }
-                else { problem = "Paste no more than 1,536 ASCII characters." }
-            }))
-            .font(.system(.body, design: .monospaced))
-            .autocorrectionDisabled()
-            .textInputAutocapitalization(.never)
-            .frame(minHeight: 104, maxHeight: 136)
-            .border(Color.secondary.opacity(0.35))
-            .accessibilityLabel("Scene pack recipe")
-            .privacySensitive()
-            DisclosureGroup("Recipe format and example", isExpanded: $showExample) {
-                Text("One world, one color wash, and up to eight paint lines: shape, x, y, size, RGB, opacity, depth.")
-                    .font(.caption).foregroundStyle(.secondary)
-                Text("""
-                ANUXEVE-SCENE/1
-                world forest mist
-                wash 233446 15
-                paint halo 285 250 240 e8c19c 45 0
-                paint ribbon 670 535 220 b7c8bd 31 1
-                paint ridge 765 850 300 355447 60 2
-                """).font(.system(.caption, design: .monospaced)).textSelection(.enabled)
+            if let snapshot = stored, snapshot.hasPack {
+                if let saved = snapshot.pack {
+                    Button("Open saved pack") {
+                        guard editing, stored?.revision == snapshot.revision else { return }
+                        source = saved.recipe
+                        pack = try? parseScenePack(saved.recipe)
+                        openedSaved = true; pan = 0; compare = false; problem = nil
+                    }.buttonStyle(.borderless).disabled(!editing)
+                }
+                Button("Delete saved pack", role: .destructive) {
+                    if editing && stored?.revision == snapshot.revision { deleteReview = snapshot.revision }
+                }.buttonStyle(.borderless).disabled(!editing || !snapshot.canDelete)
             }
+            if localPreview { editor }
+            if let status { Text(status).font(.caption).foregroundStyle(.secondary) }
+            if command != nil { ProgressView("Checking your private pack…") }
             HStack {
-                Button("Preview pack", action: preview).buttonStyle(.borderedProminent)
-                    .disabled(source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                Button("Clear recipe") { source = ""; pack = nil; problem = nil; pan = 0; compare = false }
-                    .buttonStyle(.borderless).disabled(source.isEmpty && problem == nil)
-            }
-            if let problem { Text(problem).font(.caption).foregroundStyle(.red) }
-            if let pack {
-                AnuxeveProfileScene(theme: pack.setting, atmosphere: pack.atmosphere)
-                    .id([pack.setting, pack.atmosphere])
-                    .overlay { if !compare { paint(pack, pan: pan).allowsHitTesting(false).accessibilityHidden(true) } }
-                    .frame(height: 204)
-                    .clipShape(RoundedRectangle(cornerRadius: 16))
-                Text(compare ? "Unchanged base scene" : "Recipe painted over the live local-time scene")
-                    .font(.caption).foregroundStyle(.secondary)
-                Button(compare ? "Show recipe" : "Compare base scene") { compare.toggle() }.buttonStyle(.borderless)
-                if !compare {
-                    Text("Pan pack layers").font(.caption.weight(.medium))
-                    Slider(value: $pan, in: -1...1) { Text("Pan pack layers") }
+                Button("Refresh saved pack") { runCommand() }.buttonStyle(.borderless)
+                    .disabled(!enabled || command != nil)
+                if let pending {
+                    Button("Retry same request") { runCommand(pending) }.buttonStyle(.borderless)
+                        .disabled(!enabled || command != nil)
                 }
             }
-            Button("Close and discard pack", action: close).buttonStyle(.borderless)
+            Button("Close pack editor", action: close).buttonStyle(.borderless).disabled(command != nil)
         }
-        .onDisappear { source = ""; pack = nil; problem = nil; pan = 0; compare = false }
+        .task(id: authority) { if enabled && phase == .active { runCommand() } }
+        .onChange(of: authority) { _, _ in reset() }
+        .onChange(of: enabled) { _, value in if !value { reset() } }
+        .onChange(of: phase) { _, value in if value != .active { reset() } }
+        .onDisappear(perform: reset)
+        .alert("Delete saved private pack?", isPresented: Binding(
+            get: { deleteReview != nil }, set: { if !$0 { deleteReview = nil } }
+        ), presenting: deleteReview) { reviewed in
+            Button("Keep pack", role: .cancel) { deleteReview = nil }
+            Button("Delete saved pack", role: .destructive) {
+                deleteReview = nil
+                if editing, let latest = stored, latest.revision == reviewed, latest.canDelete {
+                    runCommand(.init(operationId: UUID().uuidString.lowercased(), expectedRevision: reviewed, recipe: nil))
+                }
+            }
+        } message: { _ in
+            Text("This removes it from your account across devices. Your displayed profile scene won’t change.")
+        }
+    }
+
+    @ViewBuilder
+    private var editor: some View {
+        Text("Paste a Scene Pack v1 recipe to preview it. Edits stay here until you press Save private pack.")
+            .font(.caption).foregroundStyle(.secondary)
+        TextEditor(text: Binding(get: { source }, set: { text in
+            if text.utf8.prefix(scenePackLimit + 1).count <= scenePackLimit {
+                source = text; problem = nil; pack = nil; openedSaved = false
+            } else { problem = "Paste no more than 1,536 ASCII characters." }
+        }))
+        .font(.system(.body, design: .monospaced))
+        .autocorrectionDisabled().textInputAutocapitalization(.never)
+        .frame(minHeight: 104, maxHeight: 136)
+        .border(Color.secondary.opacity(0.35))
+        .accessibilityLabel("Scene pack recipe")
+        .privacySensitive().disabled(!editing)
+        DisclosureGroup("Recipe format and example", isExpanded: $showExample) {
+            Text("One world, one color wash, and up to eight paint lines: shape, x, y, size, RGB, opacity, depth.")
+                .font(.caption).foregroundStyle(.secondary)
+            Text("""
+            ANUXEVE-SCENE/1
+            world forest mist
+            wash 233446 15
+            paint halo 285 250 240 e8c19c 45 0
+            paint ribbon 670 535 220 b7c8bd 31 1
+            paint ridge 765 850 300 355447 60 2
+            """).font(.system(.caption, design: .monospaced)).textSelection(.enabled)
+        }
+        HStack {
+            Button("Preview pack", action: preview).buttonStyle(.borderedProminent)
+                .disabled(!editing || source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            Button("Clear recipe", action: clearRecipe)
+                .buttonStyle(.borderless).disabled(!editing || (source.isEmpty && problem == nil))
+        }
+        if let problem { Text(problem).font(.caption).foregroundStyle(.red) }
+        if let pack {
+            AnuxeveProfileScene(theme: pack.setting, atmosphere: pack.atmosphere)
+                .id([pack.setting, pack.atmosphere])
+                .overlay { if !compare { paint(pack, pan: pan).allowsHitTesting(false).accessibilityHidden(true) } }
+                .frame(height: 204).clipShape(RoundedRectangle(cornerRadius: 16))
+            Text(compare ? "Unchanged base scene" : "Recipe painted over the live local-time scene")
+                .font(.caption).foregroundStyle(.secondary)
+            Button(compare ? "Show recipe" : "Compare base scene") { compare.toggle() }.buttonStyle(.borderless)
+            if !compare {
+                Text("Pan pack layers").font(.caption.weight(.medium))
+                Slider(value: $pan, in: -1...1) { Text("Pan pack layers") }
+            }
+            if let snapshot = stored, snapshot.canSave {
+                let canonical = canonicalPackRecipe(pack)
+                Button(snapshot.hasPack ? "Replace saved private pack" : "Save private pack") {
+                    guard editing, stored?.revision == snapshot.revision else { return }
+                    runCommand(.init(operationId: UUID().uuidString.lowercased(), expectedRevision: snapshot.revision, recipe: canonical))
+                }.buttonStyle(.borderedProminent).disabled(!editing || canonical == snapshot.pack?.recipe)
+            }
+        }
+    }
+
+    private func clearRecipe() {
+        source = ""; pack = nil; problem = nil; pan = 0; compare = false; openedSaved = false
+    }
+
+    private func reset() {
+        work?.cancel(); work = nil; command = nil
+        stored = nil; pending = nil; status = nil; deleteReview = nil; clearRecipe()
     }
 
     private func preview() {
+        guard editing else { return }
         do {
             pack = try parseScenePack(source)
             pan = 0; compare = false; problem = nil
@@ -144,6 +251,77 @@ struct ProfileScenePackPreview: View {
             pack = nil; problem = error.message
         } catch {
             pack = nil; problem = "Couldn’t read this Scene Pack v1 recipe."
+        }
+    }
+
+    private func observe(_ next: PrivateScenePackReceipt?, request: PrivateScenePackWrite?) {
+        let previous = stored
+        stored = next
+        if let request, next?.confirms(request) == true {
+            pending = nil
+            if let recipe = request.recipe {
+                source = recipe; openedSaved = true
+                status = "Saved to your account only."
+            } else {
+                if openedSaved { clearRecipe() }
+                status = "Saved private pack deleted."
+            }
+        } else if let request, let next, next.revision != request.expectedRevision {
+            pending = nil
+            openedSaved = false
+            status = "The pack changed elsewhere. Review the current saved pack before trying again."
+        } else if let request, let next, request.recipe != nil && !next.canSave {
+            pending = nil
+            status = "Private saving is unavailable. Nothing was confirmed."
+        } else if request != nil {
+            status = "Change not confirmed. Refresh or retry the same request."
+        } else if next?.canSave == true { status = nil }
+        else {
+            status = next?.hasPack == true ? "Saved pack inactive. You can still delete it."
+                : "Private storage isn’t available; eligible owners can still preview locally."
+        }
+        if openedSaved && (next?.canSave != true || (request == nil && next?.pack?.recipe != previous?.pack?.recipe)) {
+            clearRecipe()
+        }
+    }
+
+    private func runCommand(_ request: PrivateScenePackWrite? = nil) {
+        guard let signed = authority, enabled, phase == .active, command == nil else { return }
+        let api = session.api, id = UUID()
+        command = id
+        if let request { pending = request }
+        work = Task {
+            defer { if command == id { command = nil; work = nil } }
+            func valid() -> Bool {
+                !Task.isCancelled && enabled && phase == .active && authority == signed && command == id
+            }
+            do {
+                guard valid() else { return }
+                if let request {
+                    do {
+                        let reply = try await api.writePrivateScenePack(request, owns: valid)
+                        guard valid() else { return }
+                        let checked = try checkedPackReceipt(reply, owner: subject)
+                        guard checked.confirms(request) else { throw CocoaError(.coderInvalidValue) }
+                        observe(checked, request: request)
+                        return
+                    } catch {
+                        guard valid() else { return }
+                        // Ambiguous change: read current owner state, not a new write.
+                    }
+                }
+                let response = try await api.privateScenePack()
+                guard valid() else { return }
+                let next = try response.map { try checkedPackReceipt($0, owner: subject) }
+                observe(next, request: request ?? pending)
+            } catch {
+                if valid() {
+                    stored = nil
+                    if openedSaved { clearRecipe() }
+                    status = pending == nil ? "Couldn’t read your saved pack. Refresh to confirm."
+                        : "Change not confirmed. Refresh or retry the same request."
+                }
+            }
         }
     }
 

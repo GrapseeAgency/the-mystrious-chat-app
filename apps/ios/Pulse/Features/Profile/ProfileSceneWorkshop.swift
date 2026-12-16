@@ -44,8 +44,10 @@ struct ProfileSceneWorkshop: View {
                         readScene()
                     }.disabled(!enabled)
                 } else {
-                    if packOpen && editable(receipt)?.scene != nil {
-                        ProfileScenePackPreview(close: { packOpen = false })
+                    if packOpen {
+                        ProfileScenePackPreview(session: session, subject: subject,
+                                                scenePreviewAllowed: editable(receipt)?.scene != nil,
+                                                enabled: enabled && opened, close: { packOpen = false })
                     } else if let saved = editable(receipt)?.scene, let draft {
                         let showing = viewingSaved ? saved : draft
                         Text(viewingSaved ? "Saved scene" : "Draft scene").font(.headline)
@@ -74,13 +76,15 @@ struct ProfileSceneWorkshop: View {
                             .font(.caption).foregroundStyle(.secondary)
                         Button("Save scene · \(audience)", action: save)
                             .disabled(command != nil || draft == saved || !enabled)
-                        Button("Preview a scene pack") {
-                            if command == nil && enabled && phase == .active { packOpen = true }
-                        }.disabled(command != nil || !enabled)
                     } else if command != nil {
                         ProgressView("Checking scene access…")
                     } else if receipt == nil {
                         Button("Refresh verified scene", action: readScene).disabled(!enabled)
+                    }
+                    if !packOpen {
+                        Button("Manage private scene pack") {
+                            if command == nil && enabled && phase == .active && authority != nil { packOpen = true }
+                        }.disabled(command != nil || !enabled)
                     }
                     if let status { Text(status).font(.caption).foregroundStyle(.secondary) }
                     Button(draft != editable(receipt)?.scene ? "Close and discard scene draft" : "Close workshop", action: close)

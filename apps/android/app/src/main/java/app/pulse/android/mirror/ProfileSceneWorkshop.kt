@@ -137,8 +137,9 @@ internal fun ProfileSceneWorkshop(repository: PulseRepository, subject: String, 
         Text("Scene workshop", style = MaterialTheme.typography.titleMedium)
         val saved = receipt.editableScene(subject)?.scene
         val preview = draft
-        if (packOpen && saved != null) {
-            ProfileScenePackPreview(onClose = { packOpen = false })
+        if (packOpen) {
+            ProfileScenePackPreview(account, subject, scenePreviewAllowed = saved != null,
+                owns = { opened && packOpen && current() }, onClose = { packOpen = false })
         } else if (saved != null && preview != null) {
             val showing = if (viewingSaved) saved else preview
             val label = if (viewingSaved) "Saved scene" else "Draft scene"
@@ -164,13 +165,15 @@ internal fun ProfileSceneWorkshop(repository: PulseRepository, subject: String, 
             val audience = if (saved.visibility == "connections") "Connections" else "Only me"
             Text("Current audience: $audience. An uploaded cover can take precedence.", style = MaterialTheme.typography.bodySmall)
             Button(onClick = ::save, enabled = command == null && draft != saved) { Text("Save scene · $audience") }
-            TextButton(onClick = { if (current() && command == null) packOpen = true }, enabled = command == null) {
-                Text("Preview a scene pack")
-            }
         } else if (command != null) {
             Text("Checking scene access…")
         } else if (receipt == null) {
             TextButton(onClick = { refresh++ }) { Text("Refresh verified scene") }
+        }
+        if (!packOpen) {
+            TextButton(onClick = { if (current() && command == null) packOpen = true }, enabled = command == null) {
+                Text("Manage private scene pack")
+            }
         }
         status?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
         TextButton(onClick = ::close, enabled = command == null) { Text(if (draft != receipt.editableScene(subject)?.scene) "Close and discard scene draft" else "Close workshop") }

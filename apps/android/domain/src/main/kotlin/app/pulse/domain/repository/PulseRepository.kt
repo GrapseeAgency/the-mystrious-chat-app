@@ -1614,6 +1614,10 @@ interface PulseRepository {
         Result.failure(UnsupportedOperationException("Profile audio recovery unavailable"))
     suspend fun renewProfileAudio(audio:app.pulse.protocol.AuthorizedProfileAudio):Result<Long> =
         Result.failure(UnsupportedOperationException("Profile audio unavailable"))
+    suspend fun privateScenePack(): Result<app.pulse.protocol.PrivateScenePackReceipt?> = Result.success(null)
+    suspend fun writePrivateScenePack(write: app.pulse.protocol.PrivateScenePackWrite, owns: () -> Boolean):
+        Result<app.pulse.protocol.PrivateScenePackReceipt> =
+        Result.failure(UnsupportedOperationException("Private scene storage unavailable"))
     suspend fun anuxeveWorld(subject:String):Result<app.pulse.protocol.AnuxeveWorldReceipt?> = Result.success(null)
     suspend fun renewAmbientProfileMusic(subject:String,music:String,adaptive:Boolean,atmosphere:String,musicReview:String?=null):Result<Long> =
         Result.failure(IllegalStateException("Profile music access couldn’t be confirmed."))

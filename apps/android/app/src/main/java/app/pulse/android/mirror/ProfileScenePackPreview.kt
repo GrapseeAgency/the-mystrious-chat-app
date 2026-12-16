@@ -20,6 +20,15 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import app.pulse.domain.repository.PulseRepository
+import app.pulse.protocol.PrivateScenePackReceipt
+import app.pulse.protocol.PrivateScenePackWrite
+import java.security.MessageDigest
+import java.util.UUID
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.launch
 
 private const val PackLimit = 1_536
 private data class PrivateScenePack(
@@ -74,69 +83,230 @@ private fun parseScenePack(text: String): PrivateScenePack {
     return PrivateScenePack(world[1], world[2], washColor, washOpacity, decor.sortedBy { it.depth })
 }
 
-/** Deliberately separate from signed Scene Workshop draft, capture, and Save state. */
+private fun PrivateScenePack.canonicalRecipe(): String = buildString {
+    fun rgb(value: Int) = value.toString(16).padStart(6, '0')
+    appendLine("ANUXEVE-SCENE/1")
+    appendLine("world $setting $atmosphere")
+    appendLine("wash " + rgb(wash) + " " + washOpacity)
+    marks.forEach { paint ->
+        appendLine("paint ${paint.stroke} ${paint.x} ${paint.y} ${paint.diameter} " +
+            "${rgb(paint.color)} ${paint.opacity} ${paint.depth}")
+    }
+}
+
+private fun checkedPackReceipt(receipt: PrivateScenePackReceipt, owner: String): PrivateScenePackReceipt {
+    receipt.confirmed(owner)
+    receipt.pack?.let { pack ->
+        require(parseScenePack(pack.recipe).canonicalRecipe() == pack.recipe)
+        val digest = MessageDigest.getInstance("SHA-256").digest(pack.recipe.toByteArray(Charsets.US_ASCII))
+            .joinToString("") { (it.toInt() and 255).toString(16).padStart(2, '0') }
+        require(digest == pack.sha256)
+    }
+    return receipt
+}
+
+/** Owner storage is independent of the profile's displayed scene and its Save controls. */
 @Composable
-internal fun ProfileScenePackPreview(onClose: () -> Unit) {
+internal fun ProfileScenePackPreview(
+    account: PulseRepository, subject: String, scenePreviewAllowed: Boolean, owns: () -> Boolean, onClose: () -> Unit,
+) {
+    val current by rememberUpdatedState(owns)
+    val scope = rememberCoroutineScope()
     var source by remember { mutableStateOf("") }
     var pack by remember { mutableStateOf<PrivateScenePack?>(null) }
     var problem by remember { mutableStateOf<String?>(null) }
     var pan by remember { mutableFloatStateOf(0f) }
     var compare by remember { mutableStateOf(false) }
     var showExample by remember { mutableStateOf(false) }
-    Text("Private pack preview", style = MaterialTheme.typography.titleMedium)
-    Text("Paste a Scene Pack v1 recipe. Nothing here is saved, shared or uploaded.", style = MaterialTheme.typography.bodySmall)
-    OutlinedTextField(
-        value = source, onValueChange = { text ->
-            if (text.length <= PackLimit) { source = text; problem = null; pack = null }
-            else problem = "Paste no more than 1,536 ASCII characters."
-        },
-        label = { Text("Scene pack recipe") }, minLines = 4, maxLines = 6,
-        modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii, autoCorrectEnabled = false),
-    )
-    TextButton(onClick = { showExample = !showExample }) { Text(if (showExample) "Hide example recipe" else "Recipe format and example") }
-    if (showExample) {
-        Text("One world, one color wash, and up to eight paint lines: shape, x, y, size, RGB, opacity, depth.",
+    var stored by remember { mutableStateOf<PrivateScenePackReceipt?>(null) }
+    var pending by remember { mutableStateOf<PrivateScenePackWrite?>(null) }
+    var command by remember { mutableStateOf<Any?>(null) }
+    var status by remember { mutableStateOf<String?>(null) }
+    var deleteReview by remember { mutableStateOf<Long?>(null) }
+    var openedSaved by remember { mutableStateOf(false) }
+
+    fun clearRecipe() {
+        source = ""; pack = null; problem = null; pan = 0f; compare = false; openedSaved = false
+    }
+
+    fun observe(next: PrivateScenePackReceipt?, request: PrivateScenePackWrite?) {
+        val previous = stored
+        stored = next
+        if (request != null && next?.confirms(request) == true) {
+            pending = null
+            if (request.recipe == null) {
+                if (openedSaved) clearRecipe()
+                status = "Saved private pack deleted."
+            } else {
+                source = request.recipe
+                openedSaved = true
+                status = "Saved to your account only."
+            }
+        } else if (request != null && next != null && next.revision != request.expectedRevision) {
+            pending = null
+            status = "The pack changed elsewhere. Review the current saved pack before trying again."
+        } else if (request != null && next != null && request.recipe != null && !next.canSave) {
+            pending = null
+            status = "Private saving is unavailable. Nothing was confirmed."
+        } else if (request != null) {
+            status = "Change not confirmed. Refresh or retry the same request."
+        } else if (next?.canSave == true) {
+            status = null
+        } else {
+            status = if (next?.hasPack == true) "Saved pack inactive. You can still delete it."
+            else "Private storage isn’t available; eligible owners can still preview locally."
+        }
+        if (openedSaved && (next?.canSave != true || (request == null && next?.pack?.recipe != previous?.pack?.recipe))) {
+            clearRecipe()
+        }
+    }
+
+    fun runCommand(request: PrivateScenePackWrite? = null) {
+        if (!current() || command != null) return
+        val id = Any()
+        command = id
+        if (request != null) pending = request
+        scope.launch {
+            fun valid() = current() && command === id
+            try {
+                if (!valid()) return@launch
+                if (request != null) {
+                    val write = account.writePrivateScenePack(request, ::valid).getOrNull()
+                    currentCoroutineContext().ensureActive()
+                    if (!valid()) return@launch
+                    if (write != null) {
+                        val checked = runCatching { checkedPackReceipt(write, subject) }.getOrNull()
+                        if (checked?.confirms(request) == true) {
+                            observe(checked, request)
+                            return@launch
+                        }
+                    }
+                }
+                val next = account.privateScenePack().getOrThrow()?.let { checkedPackReceipt(it, subject) }
+                currentCoroutineContext().ensureActive()
+                if (valid()) observe(next, request ?: pending)
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) {
+                if (valid()) {
+                    stored = null
+                    if (openedSaved) clearRecipe()
+                    status = if (pending == null) "Couldn’t read your saved pack. Refresh to confirm."
+                    else "Change not confirmed. Refresh or retry the same request."
+                }
+            } finally { if (command === id) command = null }
+        }
+    }
+
+    LaunchedEffect(account, subject) { runCommand() }
+
+    val localPreview = scenePreviewAllowed || stored?.canSave == true
+    val editing = command == null && pending == null
+    Text("Private scene pack", style = MaterialTheme.typography.titleMedium)
+    Text("Save stores one pack on your account only. It never appears on your profile or to connections.",
+        style = MaterialTheme.typography.bodySmall)
+    val snapshot = stored
+    if (snapshot?.hasPack == true) {
+        if (snapshot.pack != null && editing) {
+            TextButton(onClick = {
+                val saved = snapshot.pack ?: return@TextButton
+                if (current() && stored == snapshot && command == null && pending == null) {
+                    source = saved.recipe; pack = parseScenePack(saved.recipe)
+                    openedSaved = true; pan = 0f; compare = false; problem = null
+                }
+            }) { Text("Open saved pack") }
+        }
+        TextButton(enabled = editing && snapshot.canDelete, onClick = {
+            if (current() && stored == snapshot) deleteReview = snapshot.revision
+        }) { Text("Delete saved pack") }
+    }
+    if (localPreview) {
+        Text("Paste a Scene Pack v1 recipe to preview it. Edits stay here until you press Save private pack.",
             style = MaterialTheme.typography.bodySmall)
-        SelectionContainer {
-            Text("""ANUXEVE-SCENE/1
+        OutlinedTextField(
+            value = source, onValueChange = { text ->
+                if (text.length <= PackLimit) { source = text; problem = null; pack = null; openedSaved = false }
+                else problem = "Paste no more than 1,536 ASCII characters."
+            },
+            enabled = editing, label = { Text("Scene pack recipe") }, minLines = 4, maxLines = 6,
+            modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii, autoCorrectEnabled = false),
+        )
+        TextButton(onClick = { showExample = !showExample }) { Text(if (showExample) "Hide example recipe" else "Recipe format and example") }
+        if (showExample) {
+            Text("One world, one color wash, and up to eight paint lines: shape, x, y, size, RGB, opacity, depth.",
+                style = MaterialTheme.typography.bodySmall)
+            SelectionContainer {
+                Text("""ANUXEVE-SCENE/1
 world forest mist
 wash 233446 15
 paint halo 285 250 240 e8c19c 45 0
 paint ribbon 670 535 220 b7c8bd 31 1
 paint ridge 765 850 300 355447 60 2""", fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall)
-        }
-    }
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Button(onClick = {
-            try {
-                pack = parseScenePack(source)
-                pan = 0f; compare = false; problem = null
-            } catch (invalid: ScenePackFormat) {
-                pack = null; problem = invalid.message
             }
-        }, enabled = source.isNotBlank()) { Text("Preview pack") }
-        TextButton(onClick = { source = ""; pack = null; problem = null; pan = 0f; compare = false },
-            enabled = source.isNotEmpty() || problem != null) { Text("Clear recipe") }
-    }
-    problem?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
-    pack?.let { design ->
-        Box(Modifier.fillMaxWidth().height(204.dp).clip(RoundedCornerShape(16.dp))) {
-            key(design.setting, design.atmosphere) {
-                AnuxeveProfileScene(theme = design.setting, atmosphere = design.atmosphere)
-            }
-            if (!compare) ScenePackPaint(design, pan, Modifier.matchParentSize())
         }
-        Text(if (compare) "Unchanged base scene" else "Recipe painted over the live local-time scene", style = MaterialTheme.typography.bodySmall)
-        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(onClick = {
+                try {
+                    pack = parseScenePack(source)
+                    pan = 0f; compare = false; problem = null
+                } catch (invalid: ScenePackFormat) {
+                    pack = null; problem = invalid.message
+                }
+            }, enabled = editing && source.isNotBlank()) { Text("Preview pack") }
+            TextButton(onClick = ::clearRecipe,
+                enabled = editing && (source.isNotEmpty() || problem != null)) { Text("Clear recipe") }
+        }
+        problem?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
+        pack?.let { design ->
+            Box(Modifier.fillMaxWidth().height(204.dp).clip(RoundedCornerShape(16.dp))) {
+                key(design.setting, design.atmosphere) {
+                    AnuxeveProfileScene(theme = design.setting, atmosphere = design.atmosphere)
+                }
+                if (!compare) ScenePackPaint(design, pan, Modifier.matchParentSize())
+            }
+            Text(if (compare) "Unchanged base scene" else "Recipe painted over the live local-time scene", style = MaterialTheme.typography.bodySmall)
             TextButton(onClick = { compare = !compare }) { Text(if (compare) "Show recipe" else "Compare base scene") }
-        }
-        if (!compare) {
-            Text("Pan pack layers", style = MaterialTheme.typography.labelMedium)
-            Slider(pan, onValueChange = { pan = it }, valueRange = -1f..1f,
-                modifier = Modifier.fillMaxWidth().semantics { contentDescription = "Pan pack layers" })
+            if (!compare) {
+                Text("Pan pack layers", style = MaterialTheme.typography.labelMedium)
+                Slider(pan, onValueChange = { pan = it }, valueRange = -1f..1f,
+                    modifier = Modifier.fillMaxWidth().semantics { contentDescription = "Pan pack layers" })
+            }
+            if (snapshot?.canSave == true) {
+                val canonical = design.canonicalRecipe()
+                Button(onClick = {
+                    if (current() && stored == snapshot && editing) {
+                        runCommand(PrivateScenePackWrite(UUID.randomUUID().toString(), snapshot.revision, canonical))
+                    }
+                }, enabled = editing && canonical != snapshot.pack?.recipe) {
+                    Text(if (snapshot.hasPack) "Replace saved private pack" else "Save private pack")
+                }
+            }
         }
     }
-    TextButton(onClick = onClose) { Text("Close and discard pack") }
+    status?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+    if (command != null) Text("Checking your private pack…", style = MaterialTheme.typography.bodySmall)
+    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        TextButton(onClick = { runCommand() }, enabled = command == null) { Text("Refresh saved pack") }
+        pending?.let { attempt ->
+            TextButton(onClick = { runCommand(attempt) }, enabled = command == null) { Text("Retry same request") }
+        }
+    }
+    TextButton(onClick = onClose, enabled = command == null) { Text("Close pack editor") }
+
+    deleteReview?.let { reviewed ->
+        AlertDialog(onDismissRequest = { deleteReview = null },
+            title = { Text("Delete saved private pack?") },
+            text = { Text("This removes it from your account across devices. Your displayed profile scene won’t change.") },
+            dismissButton = { TextButton(onClick = { deleteReview = null }) { Text("Keep pack") } },
+            confirmButton = {
+                TextButton(onClick = {
+                    deleteReview = null
+                    val latest = stored
+                    if (current() && editing && latest != null && latest.revision == reviewed && latest.canDelete) {
+                        runCommand(PrivateScenePackWrite(UUID.randomUUID().toString(), reviewed, null))
+                    }
+                }) { Text("Delete saved pack") }
+            })
+    }
 }
 
 @Composable

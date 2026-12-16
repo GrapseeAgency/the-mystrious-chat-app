@@ -4358,6 +4358,38 @@ class PulseApi(
             PulseResult.Success(deadline) else unavailable
     }
 
+    suspend fun privateScenePack(owner: String, write: app.pulse.protocol.PrivateScenePackWrite? = null,
+        owns: () -> Boolean = { true }): PulseResult<app.pulse.protocol.PrivateScenePackReceipt> {
+        val unconfirmed = PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Private scene couldn’t be confirmed.")
+        if (!owns() || (write != null && !write.valid()) || gateway().isBlank()) return unconfirmed
+        val path = url("/api/anuxeve/me/profile-scene-pack")
+        val transport = http.config { followRedirects = false }
+        return try {
+            val result = if (write == null) transport.get(path) {
+                authHeader()
+                header(HttpHeaders.CacheControl, "no-cache, no-store")
+            } else transport.patch(path) {
+                authHeader()
+                header(HttpHeaders.CacheControl, "no-cache, no-store")
+                contentType(ContentType.Application.Json)
+                setBody(buildJsonObject {
+                    put("operationId", write.operationId)
+                    put("expectedRevision", write.expectedRevision)
+                    put("recipe", write.recipe?.let { kotlinx.serialization.json.JsonPrimitive(it) } ?: kotlinx.serialization.json.JsonNull)
+                }.toString())
+            }
+            if (!owns()) return unconfirmed
+            val raw = result.bodyAsText()
+            if (raw.length > 8_192 || !owns()) return unconfirmed
+            if (!result.status.isSuccess()) return failureOf(result.status.value, raw,
+                result.headers[HttpHeaders.RetryAfter], result.headers[HttpHeaders.Date])
+            val receipt = PulseJson.decodeFromString(app.pulse.protocol.PrivateScenePackReceipt.serializer(), raw).confirmed(owner)
+            if (write != null && !receipt.confirms(write)) unconfirmed else PulseResult.Success(receipt)
+        } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+        catch (_: Exception) { unconfirmed }
+        finally { transport.close() }
+    }
+
     suspend fun anuxeveWorld(owner:String,subject:String):PulseResult<app.pulse.protocol.AnuxeveWorldReceipt> =
         get("/api/anuxeve/profile-world/"+anuxeveQuery(subject),fresh=true){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveWorldReceipt.serializer(),it).confirmed(owner,subject)}
 

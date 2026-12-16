@@ -3118,6 +3118,37 @@ public struct PulseAPIClient: Sendable {
         }
     }
 
+    func privateScenePack() async throws -> PrivateScenePackReceipt? {
+        do {
+            let response: PrivateScenePackReceipt = try await signedFreshRead("/api/anuxeve/me/profile-scene-pack")
+            guard response.confirmed(owner: userId) else { throw CocoaError(.coderInvalidValue) }
+            return response
+        } catch let failure as Failure where failure.kind == .notFound { return nil }
+    }
+
+    @MainActor
+    func writePrivateScenePack(_ write: PrivateScenePackWrite, owns: () -> Bool) async throws -> PrivateScenePackReceipt {
+        guard owns(), write.valid, authToken?.isEmpty == false else { throw CancellationError() }
+        var request = URLRequest(url: url("/api/anuxeve/me/profile-scene-pack"),
+                                 cachePolicy: .reloadIgnoringLocalCacheData)
+        request.httpMethod = "PATCH"
+        request.httpShouldHandleCookies = false
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
+        request.httpBody = try JSONSerialization.data(withJSONObject: [
+            "operationId": write.operationId, "expectedRevision": write.expectedRevision,
+            "recipe": write.recipe.map { $0 as Any } ?? NSNull()
+        ])
+        let bytes = try await send(request, timeoutCap: 8, rejectsRedirects: true)
+        guard owns() else { throw CancellationError() }
+        guard bytes.count <= 8192 else { throw CocoaError(.coderInvalidValue) }
+        let confirmed = try decoder.decode(PrivateScenePackReceipt.self, from: bytes)
+        guard confirmed.confirmed(owner: userId), confirmed.confirms(write) else {
+            throw CocoaError(.coderInvalidValue)
+        }
+        return confirmed
+    }
+
     public func anuxeveWorld(subject:String) async throws -> AnuxeveWorldReceipt? {
         do{
             let result:AnuxeveWorldReceipt=try await signedFreshRead("/api/anuxeve/profile-world/\(q(subject))")
