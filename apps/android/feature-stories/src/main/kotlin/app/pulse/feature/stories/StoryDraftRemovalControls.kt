@@ -33,8 +33,9 @@ import app.pulse.ui.LocalPulseGentleMotion
 import app.pulse.ui.LocalPulseReducedMotion
 import app.pulse.ui.PulseMotionGate
 
+/** Shared local-only review UI; the mounted composer owns the exact media identity and decision. */
 @Composable
-internal fun StoryDraftRemovalControls(photo: Boolean, reviewing: Boolean, onReview: () -> Unit,
+fun StoryDraftRemovalControls(photo: Boolean, reviewing: Boolean, onReview: () -> Unit,
                                       onKeep: () -> Unit, onRemove: () -> Unit) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(3.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {

@@ -1006,6 +1006,11 @@ internal fun MirrorStoryComposer(
     }
 }
 
+private class MirrorDraftRemoval(
+    val mode: ComposerState.Mode,
+    val media: Any,
+)
+
 @Composable
 private fun MirrorOwnedStoryComposer(repository: PulseRepository, account: PulseRepository, onDismiss: () -> Unit, onPosted: () -> Unit) {
     val actionScope = androidx.compose.runtime.rememberCoroutineScope()
@@ -1019,6 +1024,8 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, account: Pulse
     var draftVideo by remember { mutableStateOf<app.pulse.feature.stories.StoryVideoDraft?>(null) }
     var draftPhoto by remember { mutableStateOf<app.pulse.feature.stories.StoryPhotoDraft?>(null) }
     val lifecycle=LocalLifecycleOwner.current.lifecycle
+    val composerPhase by lifecycle.currentStateFlow.collectAsState()
+    var removal by remember(owner) { mutableStateOf<MirrorDraftRemoval?>(null) }
     var originalPhoto by remember { mutableStateOf<String?>(null) }
     var photoFilter by remember { mutableStateOf(PhotoFilter.ORIGINAL) }
     var photoSticker by remember { mutableStateOf(PhotoSticker.NONE) }
@@ -1028,15 +1035,60 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, account: Pulse
     var pickerOwner by remember { mutableStateOf<String?>(null) }
     var canPickVideo by remember { mutableStateOf(false) }
     fun ownsDraft() = owner != null && repository.attachmentSessionKey() == owner && account.attachmentSessionKey() == owner
+    fun activeRemovalMedia(): Any? {
+        if (!ownsDraft() || cs.posting || cs.uploading || pickerOwner != null ||
+            lifecycle.currentState != Lifecycle.State.RESUMED) return null
+        return when (cs.mode) {
+            ComposerState.Mode.PHOTO -> draftPhoto
+            ComposerState.Mode.VIDEO -> draftVideo
+            ComposerState.Mode.TEXT -> null
+        }
+    }
+    val visibleRemovalMedia = if (composerPhase == Lifecycle.State.RESUMED) activeRemovalMedia() else null
+    LaunchedEffect(visibleRemovalMedia, cs.mode) {
+        val intent = removal
+        if (intent != null && (intent.media !== visibleRemovalMedia || intent.mode != cs.mode)) removal = null
+    }
+    androidx.compose.runtime.DisposableEffect(lifecycle, owner) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) removal = null
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer) }
+    }
+    fun discardSelectedMedia(intent: MirrorDraftRemoval) {
+        if (removal !== intent || cs.mode != intent.mode || activeRemovalMedia() !== intent.media) return
+        previewAudio.stopPreview()
+        when (intent.mode) {
+            ComposerState.Mode.PHOTO -> {
+                draftPhoto = null
+                originalPhoto = null
+                photoFilter = PhotoFilter.ORIGINAL
+                photoSticker = PhotoSticker.NONE
+                stickerPlacement = StickerPlacement()
+                placementDraft = stickerPlacement
+                cs = cs.copy(imagePath = null, error = null)
+            }
+            ComposerState.Mode.VIDEO -> {
+                draftVideo = null
+                videoFilter = "original"
+                videoSticker = "none"
+                cs = cs.copy(videoPath = null, error = null)
+            }
+            ComposerState.Mode.TEXT -> return
+        }
+        removal = null
+    }
     fun hasPendingStickerPlacement() =
         cs.mode == ComposerState.Mode.PHOTO && photoSticker != PhotoSticker.NONE && placementDraft != stickerPlacement
     fun canPostDraft(): Boolean =
-        !cs.uploading && !cs.posting && pickerOwner == null && cs.caption.length <= ComposerState.CAPTION_MAX && when (cs.mode) {
+        removal == null && !cs.uploading && !cs.posting && pickerOwner == null &&
+            cs.caption.length <= ComposerState.CAPTION_MAX && when (cs.mode) {
             ComposerState.Mode.PHOTO -> draftPhoto != null && !hasPendingStickerPlacement()
             ComposerState.Mode.VIDEO -> draftVideo != null
             ComposerState.Mode.TEXT -> cs.canPost
         }
-    fun mayPreviewMusic() = ownsDraft() && pickerOwner == null && !cs.posting && !cs.uploading &&
+    fun mayPreviewMusic() = removal == null && ownsDraft() && pickerOwner == null && !cs.posting && !cs.uploading &&
         lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
     val audience = app.pulse.feature.stories.rememberStoryAudiencePrompt(owner) {
         if (ownsDraft()) account.storyPublicationAudience()
@@ -1117,7 +1169,7 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, account: Pulse
     ) {
         val source = originalPhoto ?: return
         val renderedPlacement = placement ?: stickerPlacement
-        if (!ownsDraft() || cs.mode != ComposerState.Mode.PHOTO || cs.uploading || cs.posting ||
+        if (removal != null || !ownsDraft() || cs.mode != ComposerState.Mode.PHOTO || cs.uploading || cs.posting ||
             (filter == photoFilter && sticker == photoSticker && renderedPlacement == stickerPlacement)) return
         previewAudio.stopPreview()
         cs = cs.withUploading(true).copy(error = null)
@@ -1142,7 +1194,7 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, account: Pulse
         }
     }
     fun openMediaPicker(mode: ComposerState.Mode) {
-        if (!ownsDraft() || pickerOwner != null || cs.posting || cs.uploading || cs.mode != mode) return
+        if (removal != null || !ownsDraft() || pickerOwner != null || cs.posting || cs.uploading || cs.mode != mode) return
         previewAudio.stopPreview()
         pickerOwner = owner
         val photo = mode == ComposerState.Mode.PHOTO
@@ -1157,7 +1209,7 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, account: Pulse
         }
     }
     fun selectMode(mode: ComposerState.Mode) {
-        if (!ownsDraft() || pickerOwner != null || cs.posting || cs.mode == mode) return
+        if (removal != null || !ownsDraft() || pickerOwner != null || cs.posting || cs.mode == mode) return
         cancelPhoto()
         cs = cs.withMode(mode)
         if ((mode == ComposerState.Mode.PHOTO && draftPhoto == null) ||
@@ -1165,7 +1217,7 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, account: Pulse
     }
     MirrorSheet(title = "New status", onDismiss = { cancelPhoto(); onDismiss() }) {
         MirrorSheetScroll {
-            app.pulse.feature.stories.StoryAudiencePrompt(audience, enabled = !cs.posting)
+            app.pulse.feature.stories.StoryAudiencePrompt(audience, enabled = !cs.posting && removal == null)
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 val modes = if (canPickVideo) ComposerState.Mode.entries else
                     listOf(ComposerState.Mode.TEXT, ComposerState.Mode.PHOTO)
@@ -1174,20 +1226,14 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, account: Pulse
                     Text(mode.name.lowercase().replaceFirstChar { it.uppercase() },
                         color = if (active) BotanicalChrome.accent else BotanicalChrome.muted,
                         modifier = Modifier.semantics { this.selected = active }
-                            .clickable(enabled = !cs.posting, role = Role.Button) { selectMode(mode) }
+                            .clickable(enabled = !cs.posting && removal == null, role = Role.Button) { selectMode(mode) }
                             .padding(vertical = 12.dp))
                 }
-                if (cs.mode == ComposerState.Mode.PHOTO && (draftPhoto != null || cs.uploading)) Text("Remove photo", color = SubPageInk.Rose400,
-                    modifier = Modifier.clickable(enabled = !cs.posting) {
-                        cancelPhoto()
-                        draftPhoto = null
-                        originalPhoto = null
-                        photoFilter = PhotoFilter.ORIGINAL
-                        photoSticker = PhotoSticker.NONE
-                        stickerPlacement = StickerPlacement()
-                        placementDraft = stickerPlacement
-                        cs = cs.withImage(null)
-                    }.padding(vertical = 8.dp))
+                if (cs.uploading && !cs.posting && pickerOwner == null) {
+                    androidx.compose.material3.TextButton(onClick = {
+                        if (ownsDraft() && cs.uploading && !cs.posting && pickerOwner == null) cancelPhoto()
+                    }) { Text("Cancel preparation") }
+                }
             }
             Box(Modifier.fillMaxWidth().height(180.dp).clip(RoundedCornerShape(18.dp))
                 .background(if (cs.mode == ComposerState.Mode.TEXT) Brush.verticalGradient(MirrorArt.avatarGradient(cs.background)) else SolidColor(BotanicalChrome.field)),
@@ -1201,13 +1247,16 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, account: Pulse
                 } else if (cs.mode == ComposerState.Mode.VIDEO) {
                     val selectedPath = draftVideo?.localId
                     val selectedBytes = draftVideo?.bytes
-                    if (!cs.uploading && selectedPath != null && selectedBytes != null) {
+                    if (removal == null && !cs.uploading && selectedPath != null && selectedBytes != null) {
                         app.pulse.feature.stories.StoryComposerVideoPreview(selectedPath, selectedBytes,
-                            videoFilter, videoSticker, enabled = !cs.posting && pickerOwner == null, owns = { ownsDraft() && pickerOwner == null },
-                            modifier = Modifier.fillMaxSize())
+                            videoFilter, videoSticker, enabled = !cs.posting && pickerOwner == null, owns = {
+                                removal == null && ownsDraft() && pickerOwner == null && !cs.posting && !cs.uploading &&
+                                    cs.mode == ComposerState.Mode.VIDEO && draftVideo?.localId == selectedPath &&
+                                    lifecycle.currentState == Lifecycle.State.RESUMED
+                            }, modifier = Modifier.fillMaxSize())
                     } else {
                         Text(if (cs.uploading) "Preparing video…" else if (selectedPath != null)
-                            "Choose video again to preview" else "Choose an MP4 up to 10 MiB", color = MirrorArt.Text)
+                            "Video selected" else "Choose an MP4 up to 10 MiB", color = MirrorArt.Text)
                     }
                 } else {
                     BasicTextField(value = cs.caption, onValueChange = { if (!cs.posting) cs = cs.withCaption(it) }, enabled = !cs.posting,
@@ -1216,7 +1265,7 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, account: Pulse
                     if (cs.caption.isEmpty()) Text("Type your status", color = Color.White.copy(alpha = 0.7f), fontSize = 18.sp)
                 }
             }
-            if (cs.mode != ComposerState.Mode.TEXT) {
+            if (cs.mode != ComposerState.Mode.TEXT && removal == null) {
                 val photo = cs.mode == ComposerState.Mode.PHOTO
                 val hasMedia = if (photo) draftPhoto != null else draftVideo != null
                 androidx.compose.material3.TextButton(
@@ -1225,6 +1274,22 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, account: Pulse
                 ) { Text(if (photo) { if (hasMedia) "Replace photo" else "Choose photo" }
                          else { if (hasMedia) "Replace video" else "Choose video" }) }
                 if (!photo && hasMedia) Text("Video preview is muted. Preview the soundtrack separately.", color = MirrorArt.Dim, fontSize = 12.sp)
+            }
+            if (visibleRemovalMedia != null) {
+                val mode = cs.mode
+                val intent = removal?.takeIf { it.mode == mode && it.media === visibleRemovalMedia }
+                app.pulse.feature.stories.StoryDraftRemovalControls(
+                    photo = mode == ComposerState.Mode.PHOTO,
+                    reviewing = intent != null,
+                    onReview = {
+                        if (removal == null && cs.mode == mode && activeRemovalMedia() === visibleRemovalMedia) {
+                            previewAudio.stopPreview()
+                            removal = MirrorDraftRemoval(mode, visibleRemovalMedia)
+                        }
+                    },
+                    onKeep = { if (intent != null && removal === intent) removal = null },
+                    onRemove = { if (intent != null) discardSelectedMedia(intent) },
+                )
             }
             Spacer(Modifier.height(12.dp))
             if (cs.mode != ComposerState.Mode.TEXT) {
@@ -1251,7 +1316,7 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, account: Pulse
                     app.pulse.feature.stories.StoryMusicPreview(storyMusic, audioPrivacy = previewAudio, draftPlaybackAllowed = ::mayPreviewMusic)
                 }
             }
-            if (cs.mode == ComposerState.Mode.PHOTO && originalPhoto != null) {
+            if (removal == null && cs.mode == ComposerState.Mode.PHOTO && originalPhoto != null) {
                 val enabled = !cs.uploading && !cs.posting
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     PhotoFilter.entries.forEach { filter ->
@@ -1300,7 +1365,7 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, account: Pulse
                     }
                 }
             }
-            if (cs.mode == ComposerState.Mode.VIDEO) {
+            if (removal == null && cs.mode == ComposerState.Mode.VIDEO) {
                 app.pulse.feature.stories.VideoStoryFilterSelector(videoFilter, enabled = !cs.posting, onSelect = { videoFilter = it })
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)) {
