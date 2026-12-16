@@ -8560,7 +8560,7 @@ class PulseRepositoryImpl constructor(
                 if (videoFilter != "original") put("videoFilter", kotlinx.serialization.json.JsonPrimitive(videoFilter))
                 if (music != "none") put("music", kotlinx.serialization.json.JsonPrimitive(music))
                 if (audience != null) put("audience",
-                    app.pulse.protocol.PulseJson.encodeToJsonElement(app.pulse.protocol.StoryAudienceReview.serializer(), audience.copy(musicCatalogVersion=null)))
+                    app.pulse.protocol.PulseJson.encodeToJsonElement(app.pulse.protocol.StoryAudienceReview.serializer(), audience.copy(musicCatalogVersion=null,videoStickerPlacementVersion=null)))
             })
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled
@@ -8754,7 +8754,8 @@ class PulseRepositoryImpl constructor(
             expiresAtIso = expiresAt,
             music = app.pulse.protocol.StorySoundtrackCatalog.playable(music),
             videoPath = videoPath?.takeIf { it == "/api/v2/stories/$id/media" && kind == "video" },
-            videoSticker = videoSticker?.takeIf { kind == "video" && it in setOf("star", "heart", "moon") },
+            videoSticker = videoSticker?.takeIf { kind == "video" && it in setOf("star", "heart", "moon") }
+                ?.let { app.pulse.protocol.StoryVideoSticker.style(it, videoStickerAnchor) },
             videoFilter = videoFilter?.takeIf { kind == "video" && it in setOf("warm", "cool", "mono") },
         )
     }

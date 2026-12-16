@@ -41,14 +41,32 @@ func nativeBackground(s string)string{
  switch s{case "dawn":return "amber";case "forest":return "emerald";case "ocean":return "teal";case "night":return "violet"}
  if oneOf(s,"emerald","rose","amber","violet","teal","orange","pink","cyan"){return s};return "emerald"
 }
+// Always keep videoSticker compatible with older viewers. A placement is
+// carried separately in reads, and supplied through the validated sticker key
+// on publication: an older server will reject, rather than silently drop, it.
+func videoStoryStickerParts(value string)(string,string,bool){
+ if value==""{return "none","",true}
+ kind,anchor,hasPlacement:=strings.Cut(value,":")
+ if !oneOf(kind,"none","star","heart","moon"){return "","",false}
+ if hasPlacement&&(kind=="none"||!oneOf(anchor,"top-left","center","bottom-left","bottom-right")){return "","",false}
+ return kind,anchor,true
+}
+
+func nativeStoryStickerPlacementReady(ctx context.Context,tx *sql.Tx)(bool,error){
+ var ready bool
+ err:=tx.QueryRowContext(ctx,`SELECT EXISTS(SELECT 1 FROM pg_attribute
+   WHERE attrelid=to_regclass('stories') AND attname='video_sticker_anchor'
+     AND atttypid='text'::regtype AND NOT attisdropped)`).Scan(&ready)
+ return ready,err
+}
 func nativeStoryItem(v story,count int64,mine bool)map[string]any{
- var image,video,videoSticker,videoFilter any;kind:="text";background:=nativeBackground(v.Background)
+ var image,video,videoSticker,videoFilter,videoStickerAnchor any;kind:="text";background:=nativeBackground(v.Background)
  if v.MediaType!=nil{
   path:="/api/v2/stories/"+v.ID+"/media"
   if strings.HasPrefix(*v.MediaType,"image/"){image=path;kind="image";background="emerald"}
-  if *v.MediaType=="video/mp4"{video=path;videoSticker=v.Sticker;videoFilter=v.Filter;kind="video";background="emerald"}
+  if *v.MediaType=="video/mp4"{video=path;videoSticker=v.Sticker;videoFilter=v.Filter;videoStickerAnchor=v.StickerAnchor;kind="video";background="emerald"}
  }
- return map[string]any{"id":v.ID,"kind":kind,"imagePath":image,"videoPath":video,"videoSticker":videoSticker,"videoFilter":videoFilter,"caption":strings.TrimSpace(v.Caption),"background":background,"createdAt":v.CreatedAt,"expiresAt":v.ExpiresAt,"viewCount":count,"viewedByMe":mine,"music":v.Music}
+ return map[string]any{"id":v.ID,"kind":kind,"imagePath":image,"videoPath":video,"videoSticker":videoSticker,"videoFilter":videoFilter,"videoStickerAnchor":videoStickerAnchor,"caption":strings.TrimSpace(v.Caption),"background":background,"createdAt":v.CreatedAt,"expiresAt":v.ExpiresAt,"viewCount":count,"viewedByMe":mine,"music":v.Music}
 }
 const receiptAudience=`u.story_receipts AND s.visibility IN ('connections','close') AND EXISTS(SELECT 1 FROM connections c WHERE c.state='accepted' AND ((c.low_id=s.author_id AND c.high_id=v.viewer_id) OR (c.high_id=s.author_id AND c.low_id=v.viewer_id))) AND (s.visibility='connections' OR EXISTS(SELECT 1 FROM close_friends f WHERE f.owner_id=s.author_id AND f.peer_id=v.viewer_id)) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=s.author_id AND b.blocked=v.viewer_id) OR (b.blocked=s.author_id AND b.blocker=v.viewer_id))`
 func nativeCount(ctx context.Context,tx *sql.Tx,storyID,viewer string)(int64,bool,error){
@@ -395,9 +413,11 @@ func(s *server) nativeStoryPublicationAudience(w http.ResponseWriter,r *http.Req
  state,err:=readNativeStoryAudience(ctx,tx,owner);if err!=nil{return err}
  expanded,err:=nativeStoryMusicCatalogReady(ctx,tx);if err!=nil{return err}
  catalog:=1;if expanded{catalog=2}
+ stickerPlacement,err:=nativeStoryStickerPlacementReady(ctx,tx);if err!=nil{return err}
+ stickerPlacementVersion:=0;if stickerPlacement{stickerPlacementVersion=1}
  if err=tx.Commit();err!=nil{return err}
  w.Header().Set("Cache-Control","private, no-store");w.Header().Set("Vary","Authorization")
- respond(w,200,map[string]any{"reviewVersion":1,"ownerId":owner,"mode":state.Mode,"revision":state.Revision,"musicCatalogVersion":catalog})
+ respond(w,200,map[string]any{"reviewVersion":1,"ownerId":owner,"mode":state.Mode,"revision":state.Revision,"musicCatalogVersion":catalog,"videoStickerPlacementVersion":stickerPlacementVersion})
  return nil
 }
 
@@ -405,6 +425,10 @@ func nativeStoryPublication(owner,clientID,uploadPath string,v story,count int64
  return map[string]any{"story":nativeStoryItem(v,count,mine),"replayed":replay,"publication":map[string]any{
   "version":1,"ownerId":owner,"clientId":clientID,"storyId":v.ID,"uploadPath":uploadPath,"visibility":v.Visibility,
  }}
+}
+func storyStickerAnchor(v story)string {
+ if v.StickerAnchor==nil{return ""}
+ return *v.StickerAnchor
 }
 func (s *server) nativePublishStory(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
@@ -416,10 +440,10 @@ func (s *server) nativePublishStory(w http.ResponseWriter,r *http.Request)error{
  if b.ImagePath!=""&&b.VideoPath!=""{return fail(400,"Choose either a photo or a video.")}
  uploadID,mediaPath:="",""
  video:=b.VideoPath!=""
- if b.VideoSticker==""{b.VideoSticker="none"}
+ sticker,anchor,validSticker:=videoStoryStickerParts(b.VideoSticker)
  if b.VideoFilter==""{b.VideoFilter="original"}
  if !oneOf(b.VideoFilter,"original","warm","cool","mono")||(!video&&b.VideoFilter!="original"){return fail(400,"Choose a valid video filter.")}
- if !oneOf(b.VideoSticker,"none","star","heart","moon")||(!video&&b.VideoSticker!="none"){return fail(400,"Choose a valid video sticker.")}
+ if !validSticker||(!video&&sticker!="none"){return fail(400,"Choose a valid video sticker.")}
  if video{
   mediaPath=strings.TrimPrefix(b.VideoPath,"/api/uploads/")
   if !nativeStoryVideoRE.MatchString(mediaPath){return fail(400,"Choose an MP4 uploaded by this account.")}
@@ -440,7 +464,7 @@ func (s *server) nativePublishStory(w http.ResponseWriter,r *http.Request)error{
   if !old.ExpiresAt.After(time.Now()){return fail(410,"Story expired.")}
   if b.Audience!=nil&&old.Visibility!=b.Audience.Mode{return fail(409,"The existing publication has a different audience.")}
   var linked string;if err=tx.QueryRowContext(ctx,"SELECT coalesce((SELECT id FROM native_story_uploads WHERE story_id=$1),'')",old.ID).Scan(&linked);err!=nil{return err}
-  if linked!=uploadID||strings.TrimSpace(old.Caption)!=b.Caption||old.Background!=b.Background||old.Music!=b.Music||(video&&(old.Sticker!=b.VideoSticker||old.Filter!=b.VideoFilter)){return fail(409,"Publication identity already used.")}
+  if linked!=uploadID||strings.TrimSpace(old.Caption)!=b.Caption||old.Background!=b.Background||old.Music!=b.Music||(video&&(old.Sticker!=sticker||storyStickerAnchor(old)!=anchor||old.Filter!=b.VideoFilter)){return fail(409,"Publication identity already used.")}
   if uploadID!=""&&(old.MediaType==nil||video!=(*old.MediaType=="video/mp4")||mediaPath!=uploadID+"."+nativeMediaExt(*old.MediaType)){
    return fail(409,"Publication identity already used for different media.")
   }
@@ -477,7 +501,12 @@ func (s *server) nativePublishStory(w http.ResponseWriter,r *http.Request)error{
   if video{bytes,err=stripStoryMP4UserMetadata(bytes);if err!=nil{return fail(415,"Choose a playable MP4 Story video.")}}
  }
  id,err:=randomHex(16);if err!=nil{return err};caption:=b.Caption;if caption==""{caption=" "}
- if _,err=tx.ExecContext(ctx,"INSERT INTO stories(id,author_id,client_id,caption,background,music,visibility,media_type,media_size,sticker,visual_filter) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)",id,owner,b.ClientID,caption,b.Background,b.Music,visibility,kind,size,b.VideoSticker,b.VideoFilter);err!=nil{return err}
+ if _,err=tx.ExecContext(ctx,"INSERT INTO stories(id,author_id,client_id,caption,background,music,visibility,media_type,media_size,sticker,visual_filter) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)",id,owner,b.ClientID,caption,b.Background,b.Music,visibility,kind,size,sticker,b.VideoFilter);err!=nil{return err}
+ if anchor!=""{
+  ready,e:=nativeStoryStickerPlacementReady(ctx,tx);if e!=nil{return e}
+  if !ready{return fail(409,"Sticker placement isn't available here.")}
+  if _,err=tx.ExecContext(ctx,"UPDATE stories SET video_sticker_anchor=$2 WHERE id=$1",id,anchor);err!=nil{return err}
+ }
  if uploadID!=""{
   if _,err=tx.ExecContext(ctx,"INSERT INTO story_media(story_id,media_type,payload,digest) VALUES($1,$2,$3,$4)",id,kind,bytes,digest);err!=nil{return err}
   if _,err=tx.ExecContext(ctx,"UPDATE native_story_uploads SET story_id=$2,payload=NULL WHERE id=$1",uploadID,id);err!=nil{return err}

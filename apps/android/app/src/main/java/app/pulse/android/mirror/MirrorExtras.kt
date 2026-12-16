@@ -1,6 +1,7 @@
 package app.pulse.android.mirror
 
 
+import app.pulse.protocol.StoryVideoSticker
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -947,6 +948,8 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, account: Pulse
         if (ownsDraft()) account.storyPublicationAudience()
         else Result.failure(IllegalStateException("The story session changed."))
     }
+    val canPositionVideoSticker = audience.reviewed?.videoStickerPlacementVersion == 1
+    val stickerReady = cs.mode != ComposerState.Mode.VIDEO || ':' !in videoSticker || canPositionVideoSticker
     val musicChoices = app.pulse.feature.stories.storySoundtrackChoices(audience.reviewed?.musicCatalogVersion)
     val soundtrackAvailable = storyMusic in musicChoices
     LaunchedEffect(owner) {
@@ -1208,11 +1211,14 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, account: Pulse
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("none", "star", "heart", "moon").forEach { sticker ->
-                        androidx.compose.material3.FilterChip(selected = videoSticker == sticker, enabled = !cs.posting,
-                            onClick = { videoSticker = sticker },
+                        androidx.compose.material3.FilterChip(selected = StoryVideoSticker.design(videoSticker) == sticker, enabled = !cs.posting,
+                            onClick = { videoSticker = StoryVideoSticker.style(sticker, StoryVideoSticker.placement(videoSticker)) },
                             label = { Text(if (sticker == "none") "No sticker" else sticker.replaceFirstChar { it.uppercase() }) })
                     }
-                    app.pulse.feature.stories.VideoStoryStickerArtwork(videoSticker, Modifier.size(48.dp))
+                    app.pulse.feature.stories.VideoStoryStickerArtwork(StoryVideoSticker.design(videoSticker), Modifier.size(48.dp))
+                }
+                app.pulse.feature.stories.StoryVideoStickerPositions(videoSticker, canPositionVideoSticker, !cs.posting) {
+                    videoSticker = it
                 }
             }
             Text("${cs.caption.length}/${ComposerState.CAPTION_MAX}", color = MirrorArt.Dim, fontSize = 11.sp,
@@ -1220,9 +1226,9 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, account: Pulse
             cs.error?.let { Text(it, color = SubPageInk.Rose400, fontSize = 12.sp, modifier = Modifier.padding(top = 10.dp)) }
             Spacer(Modifier.height(14.dp))
             Box(Modifier.fillMaxWidth().height(50.dp).clip(RoundedCornerShape(14.dp))
-                .background(if (canPostDraft() && audience.canPost && soundtrackAvailable) BotanicalChrome.accent else BotanicalChrome.field)
-                .clickable(enabled = canPostDraft() && audience.canPost && soundtrackAvailable && ownsDraft()) {
-                    if(!canPostDraft()||!ownsDraft()||!audience.canPost||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)||
+                .background(if (canPostDraft() && audience.canPost && soundtrackAvailable && stickerReady) BotanicalChrome.accent else BotanicalChrome.field)
+                .clickable(enabled = canPostDraft() && audience.canPost && soundtrackAvailable && ownsDraft() && stickerReady) {
+                    if(!canPostDraft()||!stickerReady||!ownsDraft()||!audience.canPost||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)||
                         storyMusic !in app.pulse.feature.stories.storySoundtrackChoices(audience.reviewed?.musicCatalogVersion))return@clickable
                     val reviewed = audience.reviewed
                     val submitted = cs
@@ -1273,7 +1279,7 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, account: Pulse
                         } finally { if (ownsDraft()) cs = cs.withPosting(false) }
                     }
                 }, contentAlignment = Alignment.Center) {
-                Text(if (cs.posting) "Sharing…" else "Share status", color = if (canPostDraft() && audience.canPost && soundtrackAvailable) app.pulse.ui.pulseInkOnAccent(BotanicalChrome.accent) else BotanicalChrome.muted,
+                Text(if (cs.posting) "Sharing…" else "Share status", color = if (canPostDraft() && audience.canPost && soundtrackAvailable && stickerReady) app.pulse.ui.pulseInkOnAccent(BotanicalChrome.accent) else BotanicalChrome.muted,
                     fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
             }
         }

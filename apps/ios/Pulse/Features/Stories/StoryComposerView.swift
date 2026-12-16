@@ -58,7 +58,7 @@ struct StoryComposerView: View {
               cs.caption.isEmpty || (captionOwner != nil && captionOwner == draftScope) else { return false }
         switch cs.mode{
         case .photo:return draftPhoto != nil && !hasPendingStickerPlacement
-        case .video:return draftVideo != nil
+        case .video:return draftVideo != nil && (!videoSticker.contains(":") || canPositionVideoSticker)
         case .text:return cs.canPost
         }
     }
@@ -101,6 +101,9 @@ struct StoryComposerView: View {
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
 
     @State private var storyAudience: StoryAudienceReview?
+    private var canPositionVideoSticker: Bool {
+        reviewedScope != nil && reviewedScope == draftScope && storyAudience?.videoStickerPlacementVersion == 1
+    }
     @State private var legacyAudience = false
     @State private var acceptedLegacyAudience = false
     @State private var audienceUnavailable = false
@@ -277,9 +280,10 @@ struct StoryComposerView: View {
                                 ForEach(["original", "warm", "cool", "mono"], id: \.self) { Text($0.capitalized).tag($0) }
                             }.pickerStyle(.segmented).disabled(cs.posting)
                             HStack {
-                                Picker("Video sticker", selection: Binding(get: { videoSticker }, set: { value in
-                                    if videoSticker != value {
-                                        videoSticker = value
+                                Picker("Video sticker", selection: Binding(get: { StoryVideoSticker.design(videoSticker) }, set: { value in
+                                    let next = StoryVideoSticker.style(value, placement: StoryVideoSticker.placement(videoSticker))
+                                    if videoSticker != next {
+                                        videoSticker = next
                                         cueEditorialGate()
                                     }
                                 })) {
@@ -287,8 +291,11 @@ struct StoryComposerView: View {
                                         Text($0.capitalized).tag($0)
                                     }
                                 }.pickerStyle(.segmented)
-                                VideoStoryStickerArtwork(sticker: videoSticker).frame(width: 42, height: 42)
+                                VideoStoryStickerArtwork(sticker: StoryVideoSticker.design(videoSticker)).frame(width: 42, height: 42)
                             }.disabled(cs.posting)
+                            if StoryVideoSticker.design(videoSticker) != "none" {
+                                videoStickerPositionControl
+                            }
                         }
                         if cs.mode == .text { swatches.disabled(cs.posting) }
                         else if removal == nil, cs.mode == .photo, originalPhoto != nil {
@@ -766,6 +773,29 @@ struct StoryComposerView: View {
         pickerOwner = nil
         operations.stop()
         cs = cs.withUploading(false)
+    }
+
+    @ViewBuilder
+    private var videoStickerPositionControl: some View {
+        if canPositionVideoSticker {
+            Picker("Sticker position", selection: Binding(get: { StoryVideoSticker.placement(videoSticker) }, set: { position in
+                let next = StoryVideoSticker.style(StoryVideoSticker.design(videoSticker), placement: position)
+                if next != videoSticker {
+                    videoSticker = next
+                    cueEditorialGate()
+                }
+            })) {
+                Text("Upper left").tag("top-left")
+                Text("Upper right").tag("top-right")
+                Text("Center").tag("center")
+                Text("Lower left").tag("bottom-left")
+                Text("Lower right").tag("bottom-right")
+            }.pickerStyle(.menu).disabled(cs.posting)
+        } else if videoSticker.contains(":") {
+            Text("Positioning isn't available here. Choose upper right or remove the sticker to post.")
+                .font(.footnote).foregroundStyle(.secondary)
+            Button("Use upper right") { videoSticker = StoryVideoSticker.design(videoSticker) }.disabled(cs.posting)
+        }
     }
 
     private func post() {

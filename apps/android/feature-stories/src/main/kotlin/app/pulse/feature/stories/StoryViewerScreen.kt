@@ -1146,8 +1146,15 @@ private fun StoryVideoPlayback(
                     val height = width / ratio
                     val diameter = minOf(width, height) * 0.16f
                     Box(Modifier.align(Alignment.Center).size(width, height)) {
-                        VideoStoryStickerArtwork(sticker,
-                            Modifier.align(Alignment.TopEnd).padding(diameter * 0.20f).size(diameter))
+                        val alignment = when (app.pulse.protocol.StoryVideoSticker.placement(sticker)) {
+                            "top-left" -> androidx.compose.ui.AbsoluteAlignment.TopLeft
+                            "center" -> Alignment.Center
+                            "bottom-left" -> androidx.compose.ui.AbsoluteAlignment.BottomLeft
+                            "bottom-right" -> androidx.compose.ui.AbsoluteAlignment.BottomRight
+                            else -> androidx.compose.ui.AbsoluteAlignment.TopRight
+                        }
+                        VideoStoryStickerArtwork(app.pulse.protocol.StoryVideoSticker.design(sticker),
+                            Modifier.align(alignment).padding(diameter * 0.20f).size(diameter))
                     }
                 }
             }

@@ -2860,7 +2860,9 @@ class PulseApi(
                 }
                 when {
                     videoPath != null -> require(story.kind == "video" && story.imagePath == null &&
-                        story.videoPath == mediaPath && (story.videoSticker ?: "none") == videoSticker &&
+                        story.videoPath == mediaPath &&
+                        (story.videoSticker ?: "none") == videoSticker.substringBefore(':') &&
+                        story.videoStickerAnchor == videoSticker.substringAfter(':', "").takeIf { it.isNotEmpty() } &&
                         (story.videoFilter ?: "original") == videoFilter) { "Video publication was not confirmed." }
                     imagePath != null -> require(story.kind == "image" && story.videoPath == null &&
                         (story.imagePath == mediaPath || story.imagePath?.removePrefix("/api/uploads/") == uploadPath)) {

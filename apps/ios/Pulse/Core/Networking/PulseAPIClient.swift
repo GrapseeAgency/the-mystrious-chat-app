@@ -4515,8 +4515,11 @@ public struct PulseAPIClient: Sendable {
                   receipt.uploadPath == uploadPath else { throw unconfirmed }
         }
         if videoPath != nil {
-            guard story.kind == "video", story.videoPath == mediaPath, story.imagePath == nil,
-                  (story.videoSticker ?? "none") == (videoSticker ?? "none"),
+            let sticker = (videoSticker ?? "none").split(separator: ":", maxSplits: 1, omittingEmptySubsequences: false)
+            let expectedAnchor: String? = sticker.count == 2 ? String(sticker[1]) : nil
+            guard let expectedDesign = sticker.first,
+                  story.kind == "video", story.videoPath == mediaPath, story.imagePath == nil,
+                  (story.videoSticker ?? "none") == String(expectedDesign), story.videoStickerAnchor == expectedAnchor,
                   (story.videoFilter ?? "original") == (videoFilter ?? "original") else { throw unconfirmed }
         } else if imagePath != nil {
             guard story.kind == "image", story.videoPath == nil,

@@ -1,6 +1,14 @@
 package app.pulse.feature.stories
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Text
+import androidx.compose.ui.unit.dp
+import app.pulse.protocol.StoryVideoSticker
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -55,5 +63,36 @@ fun VideoStoryStickerArtwork(sticker: String, modifier: Modifier = Modifier) {
         }
         path.close()
         scale(unit, unit, pivot = center) { drawPath(path, tint) }
+    }
+}
+
+/** Direct controls for the real video preview; the selected position is sent with the publication. */
+@Composable
+fun StoryVideoStickerPositions(style: String, supported: Boolean, enabled: Boolean, onChange: (String) -> Unit) {
+    val sticker = StoryVideoSticker.design(style)
+    if (sticker == "none") return
+    val position = StoryVideoSticker.placement(style)
+    if (!supported) {
+        if (position != "top-right") {
+            Text("Positioning isn't available here. Choose upper right or remove the sticker to post.")
+            androidx.compose.material3.TextButton(enabled = enabled, onClick = { onChange(sticker) }) {
+                Text("Use upper right")
+            }
+        }
+        return
+    }
+    Text("Sticker position")
+    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        StoryVideoSticker.placements.forEach { option ->
+            FilterChip(selected = position == option, enabled = enabled,
+                onClick = { onChange(StoryVideoSticker.style(sticker, option)) },
+                label = { Text(when (option) {
+                    "top-left" -> "Upper left"
+                    "top-right" -> "Upper right"
+                    "bottom-left" -> "Lower left"
+                    "bottom-right" -> "Lower right"
+                    else -> "Center"
+                }) })
+        }
     }
 }

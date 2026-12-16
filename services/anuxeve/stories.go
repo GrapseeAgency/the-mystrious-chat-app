@@ -7,9 +7,9 @@ import (
  "time"
  "unicode/utf8"
 )
-type story struct{ID string `json:"id"`;AuthorID string `json:"authorId"`;Name string `json:"name"`;Caption string `json:"caption"`;Background string `json:"background"`;Music string `json:"music"`;Visibility string `json:"visibility"`;CreatedAt time.Time `json:"createdAt"`;ExpiresAt time.Time `json:"expiresAt"`;MediaType *string `json:"mediaType,omitempty"`;MediaSize *int64 `json:"mediaSize,omitempty"`;Filter string `json:"filter"`;Sticker string `json:"sticker"`}
-func scanStory(row scanner)(story,error){var v story;err:=row.Scan(&v.ID,&v.AuthorID,&v.Name,&v.Caption,&v.Background,&v.Music,&v.Visibility,&v.CreatedAt,&v.ExpiresAt,&v.MediaType,&v.MediaSize,&v.Filter,&v.Sticker);v.Caption=strings.TrimSpace(v.Caption);return v,err}
-const storyColumns="s.id,s.author_id,a.name,s.caption,s.background,s.music,s.visibility,s.created_at,s.expires_at,s.media_type,s.media_size,s.visual_filter,s.sticker"
+type story struct{ID string `json:"id"`;AuthorID string `json:"authorId"`;Name string `json:"name"`;Caption string `json:"caption"`;Background string `json:"background"`;Music string `json:"music"`;Visibility string `json:"visibility"`;CreatedAt time.Time `json:"createdAt"`;ExpiresAt time.Time `json:"expiresAt"`;MediaType *string `json:"mediaType,omitempty"`;MediaSize *int64 `json:"mediaSize,omitempty"`;Filter string `json:"filter"`;StickerAnchor *string `json:"-"`;Sticker string `json:"sticker"`}
+func scanStory(row scanner)(story,error){var v story;err:=row.Scan(&v.ID,&v.AuthorID,&v.Name,&v.Caption,&v.Background,&v.Music,&v.Visibility,&v.CreatedAt,&v.ExpiresAt,&v.MediaType,&v.MediaSize,&v.Filter,&v.Sticker,&v.StickerAnchor);v.Caption=strings.TrimSpace(v.Caption);return v,err}
+const storyColumns="s.id,s.author_id,a.name,s.caption,s.background,s.music,s.visibility,s.created_at,s.expires_at,s.media_type,s.media_size,s.visual_filter,s.sticker,to_jsonb(s)->>'video_sticker_anchor'"
 func (s *server) stories(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err}
  ctx:=r.Context();tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()

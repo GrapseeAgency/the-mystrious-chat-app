@@ -599,6 +599,11 @@ ALTER TABLE stories ADD COLUMN IF NOT EXISTS media_type text;
 ALTER TABLE stories ADD COLUMN IF NOT EXISTS media_size bigint;
 ALTER TABLE stories ADD COLUMN IF NOT EXISTS visual_filter text NOT NULL DEFAULT 'original' CHECK(visual_filter IN ('original','warm','cool','mono'));
 ALTER TABLE stories ADD COLUMN IF NOT EXISTS sticker text NOT NULL DEFAULT 'none' CHECK(sticker IN ('none','star','heart','moon'));
+-- Optional video sticker placement. NULL is the original top-right layout.
+ALTER TABLE stories ADD COLUMN IF NOT EXISTS video_sticker_anchor text
+ CHECK (video_sticker_anchor IS NULL OR
+        (media_type IS NOT DISTINCT FROM 'video/mp4' AND sticker <> 'none' AND
+         video_sticker_anchor IN ('top-left','center','bottom-left','bottom-right')));
 CREATE TABLE IF NOT EXISTS story_views(
  story_id text NOT NULL REFERENCES stories(id) ON DELETE CASCADE,
  viewer_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,

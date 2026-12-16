@@ -891,6 +891,12 @@ public struct WireStoryItem: Codable, Hashable, Sendable {
     public var videoPath: String? = nil
     public var videoSticker: String? = nil
     public var videoFilter: String? = nil
+    public var videoStickerAnchor: String? = nil
+
+    public var arrangedVideoSticker: String? {
+        guard let videoSticker else { return nil }
+        return StoryVideoSticker.style(videoSticker, placement: videoStickerAnchor)
+    }
 }
 
 public struct WireStoryFeedScope: Codable, Sendable {
@@ -919,6 +925,7 @@ public struct StoryAudienceReview: Codable, Equatable, Sendable {
     public let mode: String
     public let revision: Int
     public var musicCatalogVersion: Int? = nil
+    public var videoStickerPlacementVersion: Int? = nil
 
     func confirmed(_ owner: String) -> Bool {
         reviewVersion == 1 && ownerId == owner && revision >= 0 && ["connections", "close", "private"].contains(mode)
@@ -1509,5 +1516,25 @@ public struct WireCallLogEnvelope: Codable, Hashable, Sendable {
             return item
         }
         return try JSONDecoder().decode(WireCallLogItem.self, from: data)
+    }
+}
+
+/// Signed arrangement for a native Story stamp; plain names retain the original upper-right location.
+enum StoryVideoSticker {
+    static let placements = ["top-left", "top-right", "center", "bottom-left", "bottom-right"]
+    static func style(_ sticker: String, placement: String?) -> String {
+        guard ["star", "heart", "moon"].contains(sticker) else { return "none" }
+        guard let placement, placement != "top-right", placements.contains(placement) else { return sticker }
+        return sticker + ":" + placement
+    }
+    static func design(_ style: String?) -> String {
+        guard let part = style?.split(separator: ":").first else { return "none" }
+        let name = String(part)
+        return ["star", "heart", "moon"].contains(name) ? name : "none"
+    }
+    static func placement(_ style: String?) -> String {
+        guard let style, let separator = style.firstIndex(of: ":") else { return "top-right" }
+        let choice = String(style[style.index(after: separator)...])
+        return placements.contains(choice) ? choice : "top-right"
     }
 }

@@ -482,7 +482,7 @@ struct StoryViewerView: View {
                 if let path = current.story.videoPath {
                     let api = ownerAPI
                     StoryVideoStage(storyID: current.id, paused: readerPaused || playbackBlocked || machine.state.paused,
-                                    soundtrack: current.story.music, videoSticker: current.story.videoSticker,
+                                    soundtrack: current.story.music, videoSticker: current.story.arrangedVideoSticker,
                                     videoFilter: current.story.videoFilter,audioPrivacy:audioPrivacy,
                                     load: {
                                         guard presentationCurrent, machine.state.current?.id==current.id,
@@ -1719,11 +1719,15 @@ struct StoryVideoStage: View {
                         let width = min(geometry.size.width, geometry.size.height * ratio)
                         let height = width / ratio
                         let diameter = min(width, height) * 0.16
-                        VideoStoryStickerArtwork(sticker: videoSticker)
+                        let inset = diameter * 0.70
+                        let position = StoryVideoSticker.placement(videoSticker)
+                        let left = (geometry.size.width - width) / 2
+                        let top = (geometry.size.height - height) / 2
+                        let x: CGFloat = position == "center" ? width / 2 : position.hasSuffix("left") ? inset : width - inset
+                        let y: CGFloat = position == "center" ? height / 2 : position.hasPrefix("bottom") ? height - inset : inset
+                        VideoStoryStickerArtwork(sticker: StoryVideoSticker.design(videoSticker))
                             .frame(width: diameter, height: diameter)
-                            .padding(diameter * 0.20)
-                            .frame(width: width, height: height, alignment: .topTrailing)
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .position(x: left + x, y: top + y)
                     }.allowsHitTesting(false)
                 }
                 if !paused && !muted {

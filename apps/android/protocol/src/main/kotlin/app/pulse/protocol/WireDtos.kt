@@ -576,6 +576,7 @@ data class StoryItemDto(
     val videoPath: String? = null,
     val videoSticker: String? = null,
     val videoFilter: String? = null,
+    val videoStickerAnchor: String? = null,
 )
 
 @Serializable
@@ -621,7 +622,7 @@ object StorySoundtrackCatalog {
 
 @Serializable
 data class StoryAudienceReview(val reviewVersion: Int, val ownerId: String, val mode: String, val revision: Long,
-    val musicCatalogVersion: Int? = null) {
+    val musicCatalogVersion: Int? = null, val videoStickerPlacementVersion: Int? = null) {
     fun confirmed(owner: String) = reviewVersion == 1 && ownerId == owner && revision >= 0 &&
         mode in setOf("connections", "close", "private")
 

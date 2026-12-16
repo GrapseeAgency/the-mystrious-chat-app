@@ -28,6 +28,7 @@ import android.graphics.BitmapFactory
 import android.graphics.Canvas as BitmapCanvas
 import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
+import app.pulse.protocol.StoryVideoSticker
 import android.graphics.Paint
 import java.io.ByteArrayOutputStream
 import kotlinx.coroutines.Dispatchers
@@ -275,6 +276,8 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
     val audience = rememberStoryAudiencePrompt(session?.owner) {
         session?.let { storiesVm.storyAudience(it) } ?: Result.failure(IllegalStateException("Sign in first."))
     }
+    val canPositionVideoSticker = audience.reviewed?.videoStickerPlacementVersion == 1
+    val stickerReady = cs.mode != ComposerState.Mode.VIDEO || ':' !in videoSticker || canPositionVideoSticker
     val musicChoices = storySoundtrackChoices(audience.reviewed?.musicCatalogVersion)
     val soundtrackAvailable = music in musicChoices
     var canPickVideo by remember { mutableStateOf(false) }
@@ -434,7 +437,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
     }
 
     fun post() {
-        if(!canPostDraft()||session==null||!storiesVm.acceptsComposer(session)||!audience.canPost||music !in storySoundtrackChoices(audience.reviewed?.musicCatalogVersion)||!lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED))return
+        if(!canPostDraft()||!stickerReady||session==null||!storiesVm.acceptsComposer(session)||!audience.canPost||music !in storySoundtrackChoices(audience.reviewed?.musicCatalogVersion)||!lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED))return
         val reviewed = audience.reviewed
         val submitted = cs
         val selectedPhoto=draftPhoto.takeIf{submitted.mode==ComposerState.Mode.PHOTO}
@@ -515,7 +518,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                         } else if (captionFocus == null) post()
                     },
                     enabled = if (finishingCaption) captionOwned && phase.isAtLeast(Lifecycle.State.RESUMED)
-                        else canPostDraft() && captionOwned && audience.canPost && soundtrackAvailable,
+                        else canPostDraft() && captionOwned && audience.canPost && soundtrackAvailable && stickerReady,
                     shape = RoundedCornerShape(999.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = Emerald600, contentColor = Color.White),
                 ) {
@@ -796,10 +799,16 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                     VideoStoryFilterSelector(videoFilter, enabled = !cs.posting, onSelect = { if (videoFilter != it) { videoFilter = it; editCue++ } })
                     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically) {
                         listOf("none", "star", "heart", "moon").forEach { sticker ->
-                            FilterChip(selected = videoSticker == sticker, onClick = { if (videoSticker != sticker) { videoSticker = sticker; editCue++ } },
+                            FilterChip(selected = StoryVideoSticker.design(videoSticker) == sticker, onClick = {
+                                val next = StoryVideoSticker.style(sticker, StoryVideoSticker.placement(videoSticker))
+                                if (videoSticker != next) { videoSticker = next; editCue++ }
+                            },
                                 enabled = !cs.posting, label = { Text(sticker.replaceFirstChar { it.uppercase() }) })
                         }
-                        VideoStoryStickerArtwork(videoSticker, Modifier.size(48.dp))
+                        VideoStoryStickerArtwork(StoryVideoSticker.design(videoSticker), Modifier.size(48.dp))
+                    }
+                    StoryVideoStickerPositions(videoSticker, canPositionVideoSticker, !cs.posting) { choice ->
+                        if (videoSticker != choice) { videoSticker = choice; editCue++ }
                     }
                 }
                 // The same authored caption follows all three modes; the remaining budget is in UTF-16 units.
