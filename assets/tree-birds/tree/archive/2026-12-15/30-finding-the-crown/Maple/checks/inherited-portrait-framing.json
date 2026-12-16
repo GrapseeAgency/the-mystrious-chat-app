@@ -1,0 +1,345 @@
+{
+  "checked_predecessor_sha256": "f44568fb2855278917e7b83a1bf79c59809f4753d3ed1fd46e3597f6555b0fb4",
+  "camera": "Still Under the Sky | PL \u00b7 The whole maple in portrait \u00b7 390 ",
+  "description": "Native survey of visible wood only, not foliage/framing or the app. Existing phone camera has not been refit in Finding the Crown.",
+  "original_native_poses": [
+    {
+      "frame": 1,
+      "height_m": 0.41141000553034246,
+      "visible_wood_axes": 7,
+      "ortho_scale": 1.1299999952316284,
+      "normalized_wood_bounds": [
+        0.4611764866283983,
+        0.3477962825637846,
+        0.556819484223714,
+        0.5117380188901417
+      ],
+      "fraction_of_frame_height_for_wood": 0.163942
+    },
+    {
+      "frame": 12,
+      "height_m": 0.5432167019546341,
+      "visible_wood_axes": 11,
+      "ortho_scale": 1.133924961090088,
+      "normalized_wood_bounds": [
+        0.4535210291613365,
+        0.34745733959653363,
+        0.5601359351862311,
+        0.5637410646580894
+      ],
+      "fraction_of_frame_height_for_wood": 0.216284
+    },
+    {
+      "frame": 18,
+      "height_m": 0.5580300751889808,
+      "visible_wood_axes": 16,
+      "ortho_scale": 1.1389095783233643,
+      "normalized_wood_bounds": [
+        0.3936752831458779,
+        0.34699079216399453,
+        0.5882539752459353,
+        0.5680475375644719
+      ],
+      "fraction_of_frame_height_for_wood": 0.221057
+    },
+    {
+      "frame": 30,
+      "height_m": 0.5559864703736821,
+      "visible_wood_axes": 38,
+      "ortho_scale": 1.153221607208252,
+      "normalized_wood_bounds": [
+        0.2935674255187888,
+        0.3454157209797544,
+        0.6190350979559429,
+        0.5628223391242304
+      ],
+      "fraction_of_frame_height_for_wood": 0.217407
+    },
+    {
+      "frame": 45,
+      "height_m": 0.5865568071285452,
+      "visible_wood_axes": 49,
+      "ortho_scale": 1.1756718158721924,
+      "normalized_wood_bounds": [
+        0.2378221698549514,
+        0.3422393267356298,
+        0.612961754237223,
+        0.5666762333863791
+      ],
+      "fraction_of_frame_height_for_wood": 0.224437
+    },
+    {
+      "frame": 64,
+      "height_m": 0.5935897289891727,
+      "visible_wood_axes": 55,
+      "ortho_scale": 1.203415870666504,
+      "normalized_wood_bounds": [
+        0.19797448205985585,
+        0.3361756316644877,
+        0.5646357619123001,
+        0.5579722697688947
+      ],
+      "fraction_of_frame_height_for_wood": 0.221797
+    },
+    {
+      "frame": 90,
+      "height_m": 0.5944845639598952,
+      "visible_wood_axes": 55,
+      "ortho_scale": 1.2213435173034668,
+      "normalized_wood_bounds": [
+        0.17538867680341613,
+        0.3234852804611253,
+        0.5415722050163727,
+        0.5423697606110878
+      ],
+      "fraction_of_frame_height_for_wood": 0.218884
+    },
+    {
+      "frame": 123,
+      "height_m": 0.5998260630713048,
+      "visible_wood_axes": 55,
+      "ortho_scale": 1.2213435173034668,
+      "normalized_wood_bounds": [
+        0.18079774299190607,
+        0.3075918640510241,
+        0.5498584977347384,
+        0.528415610625958
+      ],
+      "fraction_of_frame_height_for_wood": 0.220824
+    },
+    {
+      "frame": 150,
+      "height_m": 0.6026897974456915,
+      "visible_wood_axes": 57,
+      "ortho_scale": 1.2213435173034668,
+      "normalized_wood_bounds": [
+        0.18725028127873267,
+        0.29906986872761165,
+        0.5583071491939245,
+        0.5207923144381702
+      ],
+      "fraction_of_frame_height_for_wood": 0.221722
+    },
+    {
+      "frame": 180,
+      "height_m": 0.7884287076103647,
+      "visible_wood_axes": 120,
+      "ortho_scale": 1.2213435173034668,
+      "normalized_wood_bounds": [
+        0.19564997719683777,
+        0.2933218694198447,
+        0.6577254593168849,
+        0.5830263170958837
+      ],
+      "fraction_of_frame_height_for_wood": 0.289704
+    },
+    {
+      "frame": 220,
+      "height_m": 0.7878406006784644,
+      "visible_wood_axes": 163,
+      "ortho_scale": 1.2213435173034668,
+      "normalized_wood_bounds": [
+        0.14956728137799266,
+        0.29035892959369874,
+        0.7679504961519831,
+        0.5791963377211641
+      ],
+      "fraction_of_frame_height_for_wood": 0.288837
+    },
+    {
+      "frame": 260,
+      "height_m": 0.7897389158752048,
+      "visible_wood_axes": 163,
+      "ortho_scale": 1.2213435173034668,
+      "normalized_wood_bounds": [
+        0.16900103736533512,
+        0.2898251678266047,
+        0.7858829240952652,
+        0.5795131416851249
+      ],
+      "fraction_of_frame_height_for_wood": 0.289688
+    },
+    {
+      "frame": 365,
+      "height_m": 1.034729239938315,
+      "visible_wood_axes": 281,
+      "ortho_scale": 1.2213435173034668,
+      "normalized_wood_bounds": [
+        0.20735269934928113,
+        0.2697520392395807,
+        0.8273572274788067,
+        0.6495095674320229
+      ],
+      "fraction_of_frame_height_for_wood": 0.379758
+    },
+    {
+      "frame": 500,
+      "height_m": 1.083686023041082,
+      "visible_wood_axes": 309,
+      "ortho_scale": 1.2393118143081665,
+      "normalized_wood_bounds": [
+        0.1618098506357101,
+        0.23872311022264697,
+        0.8093830380975239,
+        0.6296068077033954
+      ],
+      "fraction_of_frame_height_for_wood": 0.390884
+    },
+    {
+      "frame": 610,
+      "height_m": 1.1863662599571398,
+      "visible_wood_axes": 492,
+      "ortho_scale": 1.8265836238861084,
+      "normalized_wood_bounds": [
+        0.0011744598392208682,
+        0.22528347324946635,
+        0.7704114620188289,
+        0.5165330669938886
+      ],
+      "fraction_of_frame_height_for_wood": 0.29125
+    },
+    {
+      "frame": 760,
+      "height_m": 2.1697927978093503,
+      "visible_wood_axes": 724,
+      "ortho_scale": 3.055394172668457,
+      "normalized_wood_bounds": [
+        0.1532935338881708,
+        0.24017707763053664,
+        0.8841613958935802,
+        0.5618513279427543
+      ],
+      "fraction_of_frame_height_for_wood": 0.321674
+    },
+    {
+      "frame": 900,
+      "height_m": 2.4741282292234246,
+      "visible_wood_axes": 988,
+      "ortho_scale": 3.6161234378814697,
+      "normalized_wood_bounds": [
+        0.07062430734439412,
+        0.25470454333474507,
+        0.897520286211675,
+        0.586203465756945
+      ],
+      "fraction_of_frame_height_for_wood": 0.331499
+    },
+    {
+      "frame": 1080,
+      "height_m": 2.6373409926891327,
+      "visible_wood_axes": 1347,
+      "ortho_scale": 3.83660888671875,
+      "normalized_wood_bounds": [
+        0.07635917099136355,
+        0.2652428354415701,
+        0.9153856191017953,
+        0.5809760135501377
+      ],
+      "fraction_of_frame_height_for_wood": 0.315733
+    },
+    {
+      "frame": 1260,
+      "height_m": 3.3836851716041565,
+      "visible_wood_axes": 1847,
+      "ortho_scale": 4.227632999420166,
+      "normalized_wood_bounds": [
+        0.09847998055139946,
+        0.24998199397335874,
+        0.8980575983468557,
+        0.6098708817460401
+      ],
+      "fraction_of_frame_height_for_wood": 0.359889
+    },
+    {
+      "frame": 1450,
+      "height_m": 3.5368212461471558,
+      "visible_wood_axes": 2410,
+      "ortho_scale": 4.948175430297852,
+      "normalized_wood_bounds": [
+        0.1057838944865278,
+        0.2636952349313884,
+        0.8719048353528315,
+        0.5975026867614487
+      ],
+      "fraction_of_frame_height_for_wood": 0.333807
+    },
+    {
+      "frame": 1620,
+      "height_m": 3.7023230753839016,
+      "visible_wood_axes": 2886,
+      "ortho_scale": 5.120033264160156,
+      "normalized_wood_bounds": [
+        0.10044815165100919,
+        0.26688711082668504,
+        0.9038739546426996,
+        0.5926598123314406
+      ],
+      "fraction_of_frame_height_for_wood": 0.325773
+    },
+    {
+      "frame": 1801,
+      "height_m": 3.8478894904255867,
+      "visible_wood_axes": 2889,
+      "ortho_scale": 5.172003269195557,
+      "normalized_wood_bounds": [
+        0.09312458013423974,
+        0.2674742546665045,
+        0.906787222043576,
+        0.591776700121903
+      ],
+      "fraction_of_frame_height_for_wood": 0.324302
+    },
+    {
+      "frame": 2400,
+      "height_m": 3.9302718868275406,
+      "visible_wood_axes": 2879,
+      "ortho_scale": 7.470147609710693,
+      "normalized_wood_bounds": [
+        0.22470983770434344,
+        0.27868153096752646,
+        0.7753336719696154,
+        0.5183389062531762
+      ],
+      "fraction_of_frame_height_for_wood": 0.239657
+    },
+    {
+      "frame": 2972,
+      "height_m": 4.138346498642932,
+      "visible_wood_axes": 2861,
+      "ortho_scale": 8.902050018310547,
+      "normalized_wood_bounds": [
+        0.25569214080049985,
+        0.31081971543764014,
+        0.7134631629262689,
+        0.5147488263404497
+      ],
+      "fraction_of_frame_height_for_wood": 0.203929
+    },
+    {
+      "frame": 3004,
+      "height_m": 4.216513073755777,
+      "visible_wood_axes": 2861,
+      "ortho_scale": 8.902050018310547,
+      "normalized_wood_bounds": [
+        0.25932399333801764,
+        0.31081972306271693,
+        0.7103651564298675,
+        0.5188663745251951
+      ],
+      "fraction_of_frame_height_for_wood": 0.208047
+    },
+    {
+      "frame": 3098,
+      "height_m": 4.122879694812582,
+      "visible_wood_axes": 2861,
+      "ortho_scale": 8.902050018310547,
+      "normalized_wood_bounds": [
+        0.25497353480619733,
+        0.3108195905759147,
+        0.7140761598724937,
+        0.5139340909416262
+      ],
+      "fraction_of_frame_height_for_wood": 0.203115
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "input_sha256": "2e53da577b79ce746abe923d332cdf5b70818ebe25120170409e5484523393e1",
+  "archive_sha256": "558748645441a06b3c8c50cb5750050656d5b76f3ef290146d06c38f43ca7eec",
+  "native_uncompressed_sha256": "1213481a54eb3cbc02df2fe56632fc9f50c0e0cab33ec3e22ddcbd2f1389b065",
+  "bytes": 100482363,
+  "compression_level": 16,
+  "chunk_target_mib": 32,
+  "frames": 14
+}

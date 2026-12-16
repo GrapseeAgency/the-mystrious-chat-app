@@ -1,0 +1,14 @@
+{
+  "frame": 353,
+  "scene": "Maple | One continuous life",
+  "label": "The same inherited tree in the next flush",
+  "camera": "VSE",
+  "resolution": [
+    480,
+    360
+  ],
+  "samples": 4,
+  "elapsed": 4.48,
+  "mapped_source": "Maple | Between the Lobes",
+  "mapped_native_frame": 186
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "shot": "KA0019",
+    "same_optics": true,
+    "before_sha256": "efbdfa285e3bb8b98ea2e6418a3684da2eaf8dcfea6375b769075ff24a5777db",
+    "after_sha256": "572096929ec0aa29e33423ed8aca394a4193849d2ae87425bb944b89201aeca7",
+    "mean_rgb_change": 0.2052340534979424
+  },
+  {
+    "shot": "KA0021",
+    "same_optics": true,
+    "before_sha256": "974a289e52be1b49de64c2b8bd195c904104de528be637aeaa536b10a4c9cf66",
+    "after_sha256": "63d04df7ec05ce70e45dcafedde307c277b3a5c3048df5f120652add4af0cc59",
+    "mean_rgb_change": 0.2893640350877193
+  },
+  {
+    "shot": "KB0184",
+    "same_optics": true,
+    "before_sha256": "71cd74bf76160130eeb9df3d2071dfb87e9c677ce3be6d196d312ecf5518233d",
+    "after_sha256": "4e7f93dcd20d0086a56b378956136f50c5c1b5b42f91d0acd311254e144a76cf",
+    "mean_rgb_change": 0.8981197205977907
+  },
+  {
+    "shot": "KB0186",
+    "same_optics": true,
+    "before_sha256": "1bf63bad054b3fd7a0193bed20d0570f4b892ad3eba08e00195f970001530e90",
+    "after_sha256": "1f241a8be76b83dc6b4e480619836deb313705b3195b79d487d1e6cf9358e244",
+    "mean_rgb_change": 0.9211318226120858
+  }
+]

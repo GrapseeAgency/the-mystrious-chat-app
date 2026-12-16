@@ -1,0 +1,235 @@
+{
+  "sealed_parent": "Maple | Through the Grain",
+  "sealed_parent_archive_sha256": "1ed758ace6ccf1309eb70371efa37d0b8e55bf69e6edb5291cb478d448c2c2d4",
+  "sealed_manifest_sha256": "b9cb9fa17214600ba064e28c3883846e1ae14505d54a8594df8fcefc2665a21c",
+  "unchanged": [
+    {
+      "original": "Proof/older/older-03-F2972.png",
+      "path": "Proof/ages/ages-05-F2972.png",
+      "sha256": "ebac32b1e013d1547a9e1233540d7b483ea45fc8f07e365e0d3d151555d75240",
+      "reason": "sealed mature season, outside the correction"
+    },
+    {
+      "original": "Proof/older/older-03-F2972.json",
+      "path": "Proof/ages/ages-05-F2972.json",
+      "sha256": "dadb5d18f5eb9996cecfeea118e761671d4582c3e8a54532d6bf0fa715c42b32",
+      "reason": "sealed mature season, outside the correction"
+    },
+    {
+      "original": "Proof/older/older-04-F3004.png",
+      "path": "Proof/ages/ages-06-F3004.png",
+      "sha256": "6a10a24711c8f2515d09e5b5a0215abec7c31ab9c01c1bacb7a2c2f3bb209bef",
+      "reason": "sealed mature season, outside the correction"
+    },
+    {
+      "original": "Proof/older/older-04-F3004.json",
+      "path": "Proof/ages/ages-06-F3004.json",
+      "sha256": "3215af82d72bd8be20375e9e1d91d6ed2ab20f35b67c9ecec623445d74b5e30c",
+      "reason": "sealed mature season, outside the correction"
+    },
+    {
+      "original": "Proof/older/older-05-F3098.png",
+      "path": "Proof/ages/ages-07-F3098.png",
+      "sha256": "d4db94a3413cc80ec953c3b9d58b392b2075ce71dbf63f0eff0466ab4aaf6e98",
+      "reason": "sealed mature season, outside the correction"
+    },
+    {
+      "original": "Proof/older/older-05-F3098.json",
+      "path": "Proof/ages/ages-07-F3098.json",
+      "sha256": "e34e1a3371704eac225866826ff7c872a8bc33c404387cd929050f81cc30fce5",
+      "reason": "sealed mature season, outside the correction"
+    },
+    {
+      "original": "Proof/phone/phone-00-PL0760.png",
+      "path": "Proof/phone/phone-03-PL0760.png",
+      "sha256": "71782fc1f83cf168af642c5e9bdcc42a68878eebba416f7522e91291897d1f2d",
+      "reason": "original phone at an unchanged late age"
+    },
+    {
+      "original": "Proof/phone/phone-00-PL0760.json",
+      "path": "Proof/phone/phone-03-PL0760.json",
+      "sha256": "e99835cbfd05edd6d131f40afe921f0e0bbbd98e83be590f7b9de6df0687505a",
+      "reason": "original phone at an unchanged late age"
+    },
+    {
+      "original": "Proof/phone/phone-01-PL1801.png",
+      "path": "Proof/phone/phone-04-PL1801.png",
+      "sha256": "aa9bbcc5db53b9bacc3f34baaac3f0f21e152841c47c7228e9be5799169412f9",
+      "reason": "original phone at an unchanged late age"
+    },
+    {
+      "original": "Proof/phone/phone-01-PL1801.json",
+      "path": "Proof/phone/phone-04-PL1801.json",
+      "sha256": "ef5c565400f282a119eb4f9ff35d058cfca13e72533af6a05cb0298b2acb8cd9",
+      "reason": "original phone at an unchanged late age"
+    },
+    {
+      "original": "Proof/phone/phone-02-PL2972.png",
+      "path": "Proof/phone/phone-05-PL2972.png",
+      "sha256": "27606a6f07760ac39a0f4b5c81996429a7dd97fee27ea767c0743dd23cc7dbf1",
+      "reason": "original phone at an unchanged late age"
+    },
+    {
+      "original": "Proof/phone/phone-02-PL2972.json",
+      "path": "Proof/phone/phone-05-PL2972.json",
+      "sha256": "7c26b0b8b9a40169267351fcedfc8abe2843ee2ac7f0042972924a4c5e1b15bd",
+      "reason": "original phone at an unchanged late age"
+    },
+    {
+      "original": "Proof/phone/phone-03-PL3004.png",
+      "path": "Proof/phone/phone-06-PL3004.png",
+      "sha256": "431434f7467504adc93a994e67905fdb662ad6f0649915f6ffd4bd286219d2d2",
+      "reason": "original phone at an unchanged late age"
+    },
+    {
+      "original": "Proof/phone/phone-03-PL3004.json",
+      "path": "Proof/phone/phone-06-PL3004.json",
+      "sha256": "c5225ba74e3b52b19b3a8973d505aef82d6770917f0d900d8de334332e77f901",
+      "reason": "original phone at an unchanged late age"
+    },
+    {
+      "original": "Proof/phone/phone-04-PL3098.png",
+      "path": "Proof/phone/phone-07-PL3098.png",
+      "sha256": "cd696bc40a15b678bf241b9d4591cfd48f49a2ef229e99a516309ba28ec6dec1",
+      "reason": "original phone at an unchanged late age"
+    },
+    {
+      "original": "Proof/phone/phone-04-PL3098.json",
+      "path": "Proof/phone/phone-07-PL3098.json",
+      "sha256": "ecfeb8879347753c6af06ce870ef0c6e6e797c54ac683eff4653080703825e36",
+      "reason": "original phone at an unchanged late age"
+    },
+    {
+      "original": "Proof/sequence/sequence-02-VSE3139.png",
+      "path": "Proof/sequence/sequence-03-VSE3139.png",
+      "sha256": "bde6e2ad0bd663cfffdea1db4638ed49409cabcde796da6c13bfa9711837422a",
+      "reason": "the same mature scene strip and native frame"
+    },
+    {
+      "original": "Proof/sequence/sequence-02-VSE3139.json",
+      "path": "Proof/sequence/sequence-03-VSE3139.json",
+      "sha256": "6a37004f59f1c2f3e850c7262d908c6560f6c91c6419dbe61a9e231fa1f61798",
+      "reason": "the same mature scene strip and native frame"
+    },
+    {
+      "original": "Proof/retained/retained-00-OA0001.png",
+      "path": "Proof/retained/retained-00-OA0001.png",
+      "sha256": "95fe9423b6d8cec2807282f06f107f49324c42a82114df0ff44bf38d49222a27",
+      "reason": "sealed prior witness"
+    },
+    {
+      "original": "Proof/retained/retained-00-OA0001.json",
+      "path": "Proof/retained/retained-00-OA0001.json",
+      "sha256": "71cb8c79cd5a74befd5bbdeda6ce563de77376fbfbe9a0f50e945267146bb9f2",
+      "reason": "sealed prior witness"
+    },
+    {
+      "original": "Proof/retained/retained-01-OC0032.png",
+      "path": "Proof/retained/retained-01-OC0032.png",
+      "sha256": "9642b18581c95f0d7b817816ecb31efa56b9b5efb288d6dcc5d2ff2ece0a0459",
+      "reason": "sealed prior witness"
+    },
+    {
+      "original": "Proof/retained/retained-01-OC0032.json",
+      "path": "Proof/retained/retained-01-OC0032.json",
+      "sha256": "9d8292f1a4766d9718cd8fff4013d4c6a266039a3a01346621fd96bb160b3225",
+      "reason": "sealed prior witness"
+    },
+    {
+      "original": "Proof/retained/retained-02-AP0066.png",
+      "path": "Proof/retained/retained-02-AP0066.png",
+      "sha256": "77524767a71661621cac77a5c38f4a2ea464ddc7b5f43366c152a83c252f41b1",
+      "reason": "sealed prior witness"
+    },
+    {
+      "original": "Proof/retained/retained-02-AP0066.json",
+      "path": "Proof/retained/retained-02-AP0066.json",
+      "sha256": "5e483b7789e34fb91b89159f99ecc47ba65134aef632ab17430d0566dfdcb909",
+      "reason": "sealed prior witness"
+    },
+    {
+      "original": "Proof/retained/retained-03-LA0099.png",
+      "path": "Proof/retained/retained-03-LA0099.png",
+      "sha256": "70524aa7e3e3768c97e7f8e141fa1cf3dab1b6a430a78e86bdda5b157c04003e",
+      "reason": "sealed prior witness"
+    },
+    {
+      "original": "Proof/retained/retained-03-LA0099.json",
+      "path": "Proof/retained/retained-03-LA0099.json",
+      "sha256": "3d8dc9da73c9905854b35af9bc2ae6bc66b509f83278ebc1b1e65404a889e328",
+      "reason": "sealed prior witness"
+    },
+    {
+      "original": "Proof/retained/retained-04-LB0124.png",
+      "path": "Proof/retained/retained-04-LB0124.png",
+      "sha256": "c4eec2765aaf6f886025ed57f8dc84e82707019709a4c5cee22c32c2ee500a4a",
+      "reason": "sealed prior witness"
+    },
+    {
+      "original": "Proof/retained/retained-04-LB0124.json",
+      "path": "Proof/retained/retained-04-LB0124.json",
+      "sha256": "7552458397c7622d55b06b7b8a9ad82fc9fad5ecf0b40b7a927d20d0ee32b428",
+      "reason": "sealed prior witness"
+    },
+    {
+      "original": "Proof/retained/retained-05-VSE0167.png",
+      "path": "Proof/retained/retained-05-VSE0167.png",
+      "sha256": "23e4afb8cbdd7abed13f1309d8f73a33c1a00310b82674e2005c9bacee812472",
+      "reason": "sealed prior witness"
+    },
+    {
+      "original": "Proof/retained/retained-05-VSE0167.json",
+      "path": "Proof/retained/retained-05-VSE0167.json",
+      "sha256": "6c8f1475775aef4aa2c151e6fdda400611731c0397e0d73943820c9dec0ad61f",
+      "reason": "sealed prior witness"
+    },
+    {
+      "original": "Proof/retained/retained-06-AG3026.png",
+      "path": "Proof/retained/retained-06-AG3026.png",
+      "sha256": "3aa4b31787fb66c7f5d4213a1118440c8b881c5628a37d2f1b37c9aa749130c6",
+      "reason": "sealed prior witness"
+    },
+    {
+      "original": "Proof/retained/retained-06-AG3026.json",
+      "path": "Proof/retained/retained-06-AG3026.json",
+      "sha256": "bd4f070e6bd92a0701ff2a1792cfbc9ce33649afc5302e71975ba54ed202cb72",
+      "reason": "sealed prior witness"
+    },
+    {
+      "original": "Proof/retained/retained-07-O3064.png",
+      "path": "Proof/retained/retained-07-O3064.png",
+      "sha256": "99553415559fcdd8e66beb5f77f0455be3eaec717f42b6b70ae8cca252df8b6f",
+      "reason": "sealed prior witness"
+    },
+    {
+      "original": "Proof/retained/retained-07-O3064.json",
+      "path": "Proof/retained/retained-07-O3064.json",
+      "sha256": "3f5755e2eeda56cd9ed8a5bf755336b4bf9e463696d82e73fbef954fbc0e2c9f",
+      "reason": "sealed prior witness"
+    },
+    {
+      "original": "Proof/retained/retained-08-PO0094.png",
+      "path": "Proof/retained/retained-08-PO0094.png",
+      "sha256": "c3c4883a9abee024b2e929b3ceb95c91a6211cd2c53664daca59ae2db685f2ca",
+      "reason": "sealed prior witness"
+    },
+    {
+      "original": "Proof/retained/retained-08-PO0094.json",
+      "path": "Proof/retained/retained-08-PO0094.json",
+      "sha256": "edba98ce1626a3a322a126d81a4cdd2c4f111a44a0a99d9a657da38aea6697e1",
+      "reason": "sealed prior witness"
+    },
+    {
+      "original": "Proof/retained/retained-09-PO0116.png",
+      "path": "Proof/retained/retained-09-PO0116.png",
+      "sha256": "3ac25a1f4c487635a59ccd258dac92e6fc3133d8eb56bf20106a0969c332696b",
+      "reason": "sealed prior witness"
+    },
+    {
+      "original": "Proof/retained/retained-09-PO0116.json",
+      "path": "Proof/retained/retained-09-PO0116.json",
+      "sha256": "2dac7891b55e46093aeb4a3f79c765f763ecfb356e98f166b96486252b101d03",
+      "reason": "sealed prior witness"
+    }
+  ]
+}

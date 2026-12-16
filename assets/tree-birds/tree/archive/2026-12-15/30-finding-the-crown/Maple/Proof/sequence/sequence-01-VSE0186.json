@@ -1,0 +1,14 @@
+{
+  "frame": 186,
+  "scene": "Maple | One continuous life",
+  "label": "First cohort appears on the original living strips",
+  "camera": "VSE",
+  "resolution": [
+    480,
+    360
+  ],
+  "samples": 4,
+  "elapsed": 4.05,
+  "mapped_source": "Maple | Between the Lobes",
+  "mapped_native_frame": 19
+}
