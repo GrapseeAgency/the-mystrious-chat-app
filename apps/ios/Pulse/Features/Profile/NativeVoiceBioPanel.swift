@@ -157,6 +157,7 @@ struct NativeVoiceBioPanel: View {
     @State private var reviewedScope: PulseProfileSignedScope?
     @State private var receipt: NativeVoiceBioReceipt?
     @State private var recorder: VoiceRecorder?
+    @State private var checkingCapture = false
     @State private var candidate: Data?
     @State private var uploadKey: String?
     @State private var pendingSave: PendingProfileAudioSave?
@@ -235,7 +236,8 @@ struct NativeVoiceBioPanel: View {
                 }
                 if let settings=receipt.settings,own {
                     if settings.hasRecording {
-                        Text(settings.visibility=="connections" ? "Saved intro: connections can listen." : "Saved intro: only you can listen.")
+                        Text(!settings.canRecord ? "Saved intro is inactive. It can’t be played."
+                             : settings.visibility == "connections" ? "Saved intro: connections can listen." : "Saved intro: only you can listen.")
                             .font(.caption).foregroundStyle(.secondary)
                     }
                     if settings.canRecord {
@@ -260,7 +262,7 @@ struct NativeVoiceBioPanel: View {
                             Text("Connections").tag("connections")
                         }
                         .disabled(action != nil)
-                        Button(recorder == nil ? "Record intro" : "Finish recording") {
+                        Button(checkingCapture ? "Checking recording access…" : recorder == nil ? "Record intro" : "Finish recording") {
                             if recorder != nil { finishCapture() }
                             else { beginCapture() }
                         }
@@ -269,7 +271,7 @@ struct NativeVoiceBioPanel: View {
                             if let signal { VoiceIntroCaptureFeedback(signal: signal, history: inputHistory) }
                             else { Text("Microphone inactive").font(.caption).foregroundStyle(.secondary) }
                         }
-                        if let candidate {
+                        if recorder == nil, let candidate {
                             Text(pendingSave != nil ? "Draft on this device · save not yet confirmed." : "Unsaved draft · local preview.")
                                 .font(.caption).foregroundStyle(.secondary)
                             let draft=playbackSource == .draft
@@ -289,7 +291,7 @@ struct NativeVoiceBioPanel: View {
                                 Button("Discard", role: .destructive) { candidate = nil; uploadKey = nil; candidateRevision = nil; pendingSave = nil }
                             }
                             .disabled(action != nil)
-                        } else if settings.hasRecording && settings.visibility != visibility {
+                        } else if recorder == nil && candidate == nil && settings.hasRecording && settings.visibility != visibility {
                             Button(visibility=="connections" ? "Share saved intro with connections":"Make saved intro private") { save(settings, remove: false, keep: true) }.disabled(action != nil)
                         }
                         Text("Up to 15 seconds. This intro starts recording only when you tap Record intro.")
@@ -301,7 +303,7 @@ struct NativeVoiceBioPanel: View {
                                 .disabled(action != nil)
                         }
                         Button("Remove voice bio", role: .destructive) { confirmRemoval = true }
-                            .disabled(action != nil)
+                            .disabled(action != nil || recorder != nil)
                             .confirmationDialog("Remove the voice bio?", isPresented: $confirmRemoval, titleVisibility: .visible) {
                                 Button("Remove", role: .destructive) { save(settings, remove: true, keep: false) }
                                 Button("Keep", role: .cancel) {}
@@ -312,6 +314,8 @@ struct NativeVoiceBioPanel: View {
             }
             .modifier(PulseBotanicalPanelChrome())
             .tint(botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop)
+        } else if own, scenePhase == .active, session.isForeground, let error {
+            Text(error).font(.caption).foregroundStyle(PulseTheme.textSecondary)
         }
     }
 
@@ -325,7 +329,10 @@ struct NativeVoiceBioPanel: View {
         do {
             let next = try await api.nativeVoiceBio(subject: subject)
             guard owns(epoch, api), scenePhase == .active, actionGeneration == generation else { return }
-            if next?.settings?.canRecord != true { stopCapture(discard: false) }
+            if next?.settings?.canRecord != true || (captureRevision != nil && next?.settings?.revision != captureRevision) {
+                if recorder != nil { error = "Recording access or the saved intro changed. The new take was not kept." }
+                stopCapture(discard: false)
+            }
             if next?.clip != receipt?.clip && playbackSource == .intro { cancelAction(); stopPlayback() }
             if (receipt == nil || receipt?.settings?.revision != next?.settings?.revision), candidate == nil,
                let serverVisibility = next?.settings?.visibility { visibility = serverVisibility }
@@ -349,32 +356,54 @@ struct NativeVoiceBioPanel: View {
             guard owns(epoch, api), scenePhase == .active, actionGeneration == generation else { return }
             receipt = nil; reviewedScope = nil
             if playbackSource == .intro{cancelAction();stopPlayback()}
+            if recorder != nil { error = "Couldn’t verify recording access. The new take was not kept." }
             stopCapture(discard:false)
         }
     }
 
     private func beginCapture() {
-        guard hasCurrentReview, own, action == nil, recorder == nil, scenePhase == .active,
+        guard hasCurrentReview, own, action == nil, recorder == nil, scenePhase == .active, session.isForeground,
               let settings = receipt?.settings, settings.canRecord else { return }
         let epoch = session.sessionGeneration, api = session.api
         error = nil
         let generation = UUID()
         actionGeneration = generation
+        checkingCapture = true
         action = Task {
-            defer { if actionGeneration == generation { action = nil } }
+            defer { if actionGeneration == generation { action = nil; checkingCapture = false } }
+            func stillHere() -> Bool {
+                owns(epoch, api) && scenePhase == .active && session.isForeground && actionGeneration == generation
+            }
+            let fresh: NativeVoiceBioReceipt?
+            do {
+                fresh = try await api.nativeVoiceBio(subject: subject)
+            } catch {
+                if stillHere() { self.error = "Couldn’t verify recording access. Tap Record intro to retry." }
+                return
+            }
+            guard stillHere() else { return }
+            guard let checked = fresh?.settings, checked.canRecord, checked.revision == settings.revision,
+                  receipt?.settings?.revision == settings.revision, receipt?.settings?.canRecord == true else {
+                if receipt?.settings?.revision == settings.revision {
+                    receipt = fresh; reviewedScope = audioScope
+                    if candidate == nil { visibility = fresh?.settings?.visibility ?? "private" }
+                }
+                error = fresh?.settings?.canRecord == true ? "The voice bio changed. Review it and tap Record intro again."
+                    : "Recording is no longer available. Nothing was recorded or changed."
+                return
+            }
+            receipt = fresh
             if AVAudioSession.sharedInstance().recordPermission != .granted {
                 let permission = await VoiceRecorder.requestPermission()
-                guard owns(epoch, api), scenePhase == .active, actionGeneration == generation else { return }
+                guard stillHere() else { return }
                 error = permission ? "Tap Record intro to start." : "Allow microphone access to record an intro."
                 return
             }
-            guard owns(epoch, api), scenePhase == .active, actionGeneration == generation,
-                  receipt?.settings?.revision == settings.revision else { return }
+            guard stillHere(), receipt?.settings?.canRecord == true, receipt?.settings?.revision == checked.revision else { return }
             do {
                 let recording = VoiceRecorder()
                 try recording.startProfileClip()
-                candidate = nil; uploadKey = nil; candidateRevision = nil
-                captureRevision = settings.revision; recorder = recording
+                captureRevision = checked.revision; recorder = recording
                 startMeter(recording, epoch: epoch, api: api)
                 recordDeadline = Task {
                     do { try await Task.sleep(nanoseconds: 15_000_000_000) } catch { return }
@@ -410,6 +439,11 @@ struct NativeVoiceBioPanel: View {
 
     private func finishCapture() {
         guard let recording = recorder, let revision = captureRevision else { return }
+        guard hasCurrentReview, own, scenePhase == .active, session.isForeground,
+              receipt?.settings?.canRecord == true, receipt?.settings?.revision == revision else {
+            stopCapture(discard: false)
+            return
+        }
         recordDeadline?.cancel(); recordDeadline = nil
         stopMeter()
         recording.stop()
@@ -562,6 +596,7 @@ struct NativeVoiceBioPanel: View {
         actionGeneration = UUID()
         action?.cancel()
         action = nil
+        checkingCapture = false
     }
 
     private func reset() {
