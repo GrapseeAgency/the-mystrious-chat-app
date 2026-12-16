@@ -1,0 +1,152 @@
+{
+  "old": "Yoshino-What-Winter-Keeps.blend",
+  "old_sha256": "825f153ba5362def4817dbf9cf2fe12007233d485c2919648f5d9b314cdc3177",
+  "new": "Yoshino-First-Leader-Studio.blend",
+  "new_sha256": "9f9fb4a1824517f5ef079bc231b21f4a448b62d6093769c91fac50755f76e765",
+  "stage": "growing",
+  "exact_inherited": {
+    "inherited_objects": 2243,
+    "mesh_count": 2194,
+    "vertex_count": 3176163,
+    "key_count": 11872,
+    "geometry": "ed81037516b6930a4240b8707ac3c4a71df452961ebada59fe617b8662f3dcb5",
+    "inherited_keys": "f064fc2bc9edf83c5a98138d003da146d16937228600ce11af7beba1d9e83e8c",
+    "wind_and_litter_graph": "c9001b85da27451a1c72324d1168fb323ea11f835f9e93060d416eef5c27c10a",
+    "inherited_cameras": "c18b2f462f9c00c20d4d5ce9c1d00d7ae5e4482f418e97286ed27758d22edb41"
+  },
+  "notes": "Evaluated tests at sampled times, not proof of cambial cell behavior. Contact is real triangle overlap at a shared old/new seat, not a watertight topology claim. Plant remains the same planted Yoshino.",
+  "rows": [
+    {
+      "frame": 113,
+      "age": 13.727500915527344,
+      "protected_wood": "3d836dafdcee74f7a54a6db7ba15e90d28e8dce209f571d4495df7ec8f8b5541",
+      "cohort_pose_hash": "38ab68d04ec59ee12d0a06f99abd6c25144aea528b850696c8093ec59b15f2d5",
+      "org_counts": {
+        "06 • Whip and scaffold foliage": 16,
+        "Nurse wood | alternating serrate blades": 41
+      },
+      "triangles": 1320,
+      "area_mm2": 252.13209371344192,
+      "stock_triangle_pairs": 192,
+      "scion_triangle_pairs": 130,
+      "support_radius_mm": 14.023366237677786,
+      "largest_scion_heel_motion_mm": 1.4504660637548101,
+      "unchanged_scion_upper_points": 55
+    },
+    {
+      "frame": 203,
+      "age": 17.68199920654297,
+      "protected_wood": "a771bf1e7d8504b1eba5f9e00dac3cb8496ccc04ce7c088f5371bc9338e82ff6",
+      "cohort_pose_hash": "6cc590e20ca48c6248a4275d54b771d88b9687919e4287c92e3fff88ff2d2667",
+      "org_counts": {
+        "06 • Whip and scaffold foliage": 13,
+        "Nurse wood | alternating serrate blades": 63
+      },
+      "triangles": 1320,
+      "area_mm2": 314.00450602347973,
+      "stock_triangle_pairs": 186,
+      "scion_triangle_pairs": 112,
+      "support_radius_mm": 15.989989741895975,
+      "largest_scion_heel_motion_mm": 1.5932995461777708,
+      "unchanged_scion_upper_points": 55
+    },
+    {
+      "frame": 337,
+      "age": 29.35041046142578,
+      "protected_wood": "daa5aba10829fe44fe24dcda9fd595c72a1ff7eff36d0c95ce34607110a4e9c5",
+      "cohort_pose_hash": "be9052eafc5f92ba28a166737044ceaedee75eeadfc56f701d9e4a7390b66693",
+      "org_counts": {
+        "06 • Whip and scaffold foliage": 23,
+        "Nurse wood | alternating serrate blades": 297
+      },
+      "triangles": 1320,
+      "area_mm2": 349.42425992312565,
+      "stock_triangle_pairs": 182,
+      "scion_triangle_pairs": 112,
+      "support_radius_mm": 12.660909650635896,
+      "largest_scion_heel_motion_mm": 2.099420597622372,
+      "unchanged_scion_upper_points": 55
+    },
+    {
+      "frame": 533,
+      "age": 49.037315368652344,
+      "protected_wood": "70d5d84989db1a6d5f0ea68aa96d8db07aebe1087b4e8ae75d851d752adf62af",
+      "cohort_pose_hash": "403caa66dc1cd4c49e5695ec40fcd6368c7bfc2c87f1c2441894c4566704ad53",
+      "org_counts": {
+        "06 • Whip and scaffold foliage": 62,
+        "Nurse wood | alternating serrate blades": 228
+      },
+      "triangles": 1320,
+      "area_mm2": 783.181255172849,
+      "stock_triangle_pairs": 179,
+      "scion_triangle_pairs": 113,
+      "support_radius_mm": 21.335400734759034,
+      "largest_scion_heel_motion_mm": 3.1066652778412536,
+      "unchanged_scion_upper_points": 55
+    },
+    {
+      "frame": 649,
+      "age": 70.00000762939453,
+      "protected_wood": "0f88613f38d345e4fbef163e2be266f8786e073902c02056d91edbf6686c0562",
+      "cohort_pose_hash": "4aa8d3bbcf7512f419462b57eaeef4760e480d8ace91efca36222505bf854ce3",
+      "org_counts": {
+        "06 • Whip and scaffold foliage": 323,
+        "04 • Leaf fans": 64,
+        "05 • Scattered petals": 2,
+        "Nurse wood | alternating serrate blades": 406
+      },
+      "triangles": 141,
+      "area_mm2": 3.91253524389162e-05,
+      "largest_scion_heel_motion_mm": 9.996002811937584e-05,
+      "unchanged_scion_upper_points": 55
+    },
+    {
+      "frame": 741,
+      "age": 70.00000762939453,
+      "protected_wood": "94092cc567fba3b4a1becb65753fed8687c3f5c1479c2cb8432efb8448e3c169",
+      "cohort_pose_hash": "07adca346a2a5fc48d49ec75bceda2166ee15a63a54580d45927f01724378fc7",
+      "org_counts": {
+        "06 • Whip and scaffold foliage": 893,
+        "04 • Leaf fans": 993,
+        "05 • Scattered petals": 273,
+        "Nurse wood | alternating serrate blades": 462
+      },
+      "triangles": 85,
+      "area_mm2": 3.0356644457820055e-05,
+      "largest_scion_heel_motion_mm": 0.0005004660971089204,
+      "unchanged_scion_upper_points": 55
+    },
+    {
+      "frame": 843,
+      "age": 70.00000762939453,
+      "protected_wood": "72d8f0c2642e94862ed12466a72c68faa457c0ced44aa040230e0bc0ef7243fd",
+      "cohort_pose_hash": "85c06d195c109d83e1c39a2b5da9ea5a2e70c2d21405d4cb55d422eb027a55a7",
+      "org_counts": {
+        "06 • Whip and scaffold foliage": 1364,
+        "03 • Axillary clusters": 23,
+        "04 • Leaf fans": 3264,
+        "05 • Scattered petals": 1083,
+        "Nurse wood | alternating serrate blades": 483
+      },
+      "triangles": 174,
+      "area_mm2": 3.711787898288759e-05,
+      "largest_scion_heel_motion_mm": 0.000970407733629044,
+      "unchanged_scion_upper_points": 55
+    },
+    {
+      "frame": 949,
+      "age": 70.00000762939453,
+      "protected_wood": "f58f8fbd88bb32d57ceab3be1b79660105a64eaff49ed2070363bcdd52034413",
+      "cohort_pose_hash": "4b0408423288e4765096c0006930ffa8ffc31e3c863d78ecf9b64a794b4e6618",
+      "org_counts": {
+        "03 • Axillary clusters": 248,
+        "04 • Leaf fans": 6947,
+        "05 • Scattered petals": 2085
+      },
+      "triangles": 143,
+      "area_mm2": 3.069506952622534e-05,
+      "largest_scion_heel_motion_mm": 0.0009702933189928356,
+      "unchanged_scion_upper_points": 55
+    }
+  ]
+}

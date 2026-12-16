@@ -1,0 +1,180 @@
+{
+  "incoming_sha256": "825f153ba5362def4817dbf9cf2fe12007233d485c2919648f5d9b314cdc3177",
+  "studied_commit": "32e9f50541782528caaa21d853642a24752f088b",
+  "original_trunk": "TRUNK",
+  "original_scion": "Scion | extending apical tip",
+  "contact": "Yoshino | first leader integration",
+  "scope": "terminal young leader, not the low root graft",
+  "added_bridge_vertices": 176,
+  "preserved_scion_vertices": 66,
+  "base_ring_points": 11,
+  "base_radius_gain": 0.5,
+  "older_surface": "Stem | scars of the first shoots",
+  "scion_edited_material": "Yoshino | first leader, older wood to fresh tip",
+  "joining_material": "Yoshino | first leader joining tissue",
+  "shared_rest_chart": "first_leader_rest_fibres",
+  "shared_cortex_graph": [
+    [
+      "Group Output",
+      "GROUP_OUTPUT"
+    ],
+    [
+      "Attribute",
+      "ATTRIBUTE"
+    ],
+    [
+      "Vector Math",
+      "VECT_MATH"
+    ],
+    [
+      "Noise Texture",
+      "TEX_NOISE"
+    ],
+    [
+      "Noise Texture.001",
+      "TEX_NOISE"
+    ],
+    [
+      "Vector Math.001",
+      "VECT_MATH"
+    ],
+    [
+      "Noise Texture.002",
+      "TEX_NOISE"
+    ],
+    [
+      "Map Range",
+      "MAP_RANGE"
+    ],
+    [
+      "Mix (Legacy)",
+      "MIX_RGB"
+    ],
+    [
+      "Mix (Legacy).001",
+      "MIX_RGB"
+    ],
+    [
+      "Separate XYZ",
+      "SEPXYZ"
+    ],
+    [
+      "Math",
+      "MATH"
+    ],
+    [
+      "Math.001",
+      "MATH"
+    ],
+    [
+      "Math.002",
+      "MATH"
+    ],
+    [
+      "Map Range.001",
+      "MAP_RANGE"
+    ],
+    [
+      "Mix (Legacy).002",
+      "MIX_RGB"
+    ],
+    [
+      "Map Range.002",
+      "MAP_RANGE"
+    ],
+    [
+      "Math.003",
+      "MATH"
+    ],
+    [
+      "Math.004",
+      "MATH"
+    ],
+    [
+      "Math.005",
+      "MATH"
+    ],
+    [
+      "Bump",
+      "BUMP"
+    ],
+    [
+      "Map Range.003",
+      "MAP_RANGE"
+    ]
+  ],
+  "original_action": "Scion | extending apical tip | tissue growthAction",
+  "copied_action_slot": null,
+  "bridge_shape_stations": [
+    {
+      "name": "Graft",
+      "shape_age": 0.0,
+      "active": true,
+      "host_radius_mm": 2.000000433046734,
+      "scion_radius_mm": 1.9600006918677666,
+      "axis_bend_deg": 14.68892070959244,
+      "after_extent_mm": 8.000001732186936
+    },
+    {
+      "name": "Station 013",
+      "shape_age": 10.0,
+      "active": true,
+      "host_radius_mm": 2.2999989209146467,
+      "scion_radius_mm": 2.2540002233832723,
+      "axis_bend_deg": 24.30188070610826,
+      "after_extent_mm": 9.199995683658587
+    },
+    {
+      "name": "Station 025",
+      "shape_age": 20.0,
+      "active": true,
+      "host_radius_mm": 2.749996737181445,
+      "scion_radius_mm": 2.6950016066597184,
+      "axis_bend_deg": 7.6398172154695345,
+      "after_extent_mm": 10.99998694872578
+    },
+    {
+      "name": "Station 037",
+      "shape_age": 30.000001907348633,
+      "active": true,
+      "host_radius_mm": 3.1999963940045775,
+      "scion_radius_mm": 3.13599092622478,
+      "axis_bend_deg": 3.357808329537588,
+      "after_extent_mm": 12.79998557601831
+    },
+    {
+      "name": "Station 049",
+      "shape_age": 40.0,
+      "active": true,
+      "host_radius_mm": 3.900009449578326,
+      "scion_radius_mm": 3.821983948726562,
+      "axis_bend_deg": 32.18839258266541,
+      "after_extent_mm": 15.345925586908287
+    },
+    {
+      "name": "Station 061",
+      "shape_age": 50.0,
+      "active": true,
+      "host_radius_mm": 4.759074508966543,
+      "scion_radius_mm": 4.663898295895281,
+      "axis_bend_deg": 26.596839035469365,
+      "after_extent_mm": 15.34603810872351
+    },
+    {
+      "name": "Station 073",
+      "shape_age": 60.000003814697266,
+      "active": true,
+      "host_radius_mm": 6.316604637944217,
+      "scion_radius_mm": 3.8015977935190906,
+      "axis_bend_deg": 24.161825056003295,
+      "after_extent_mm": 9.005613845700973
+    },
+    {
+      "name": "Station 085",
+      "shape_age": 70.00000762939453,
+      "active": false
+    }
+  ],
+  "output_sha256": "9f9fb4a1824517f5ef079bc231b21f4a448b62d6093769c91fac50755f76e765",
+  "output_bytes": 66019720
+}

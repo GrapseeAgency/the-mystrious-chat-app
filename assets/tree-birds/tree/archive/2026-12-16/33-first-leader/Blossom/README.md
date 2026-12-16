@@ -1,0 +1,13 @@
+# Yoshino · First Leader
+
+This is the same planted Yoshino (*Prunus × yedoensis*) from [What Winter Keeps](https://github.com/GrapseeAgency/the-mystrious-chat-app/tree/32e9f50541782528caaa21d853642a24752f088b/assets/tree-birds/tree/archive/2026-12-15/32-what-winter-keeps/Blossom). It is not a replacement model, a change to the low root graft or an app integration.
+
+The old first leader had a visible tan skirt under the terminal stock and a circular ledge above it. The advancing original shoot now seats into the stem, with a short, slightly asymmetric span of bark between the two. The original upper shoot, scaffold wood and roots keep their measured positions. The joining tissue has its own editable strip, follows the original shoot's age and rooted wind, and collapses below visible scale once the original transient apex has been carried into permanent wood. The crown, flowers, existing leaf flight, retained winter litter and annual return are not retimed.
+
+- **Studio:** use the original `Yoshino | from a single bud` at frame 1 for the visible join. Switch to `Yoshino | at the garden wall` to follow the original full growth and calendar.
+- **Profile:** the original 390 × 844 Blender lens, ground and framing stay in place. It is not a screenshot or proof of runtime behavior.
+- **Audit:** reopens the exact before/after Blender files to distinguish changed heel coordinates from preserved native cameras, living wood, original leaf/flower states and actual instanced litter poses. The build receipts record the original key stations. Both masters were reopened at 25 matching dates. The joining strip met both actual woody surfaces at all 13 active dates. The old heel moves about 1.05 mm at the opening pose; the other 55 old shoot points stay exact. The strip is below visible size by sampled frame 649. A small texture boundary can still be seen in the far-side loupe. These sampled contacts are not a claim of watertight union at every pose.
+
+The subtle texture follows the previous cork work. For biological context, see the Arnold Arboretum's [Japanese flowering cherries](https://arboretum.harvard.edu/arnoldia-stories/japanese-flowering-cherries-a-100-year-long-love-affair/) and its [cherry bark and lenticel notes](https://arboretum.harvard.edu/wp-content/uploads/2020/07/bark_for_all_seasons1.pdf#page=2). This is a visually informed reconstruction of the terminal join, not a measured model of cambial healing or a changed diagnosis of the root graft.
+
+Authoring and audit scripts are in `Source/`. Opening either master in Blender 4.3.2 does not require running Python or downloading textures. Temporary review exposures are not part of this archive.

@@ -1,0 +1,55 @@
+{
+  "views": {
+    "Studio": {
+      "sha256": "9f9fb4a1824517f5ef079bc231b21f4a448b62d6093769c91fac50755f76e765",
+      "bytes": 66019720,
+      "checked_dates": 25,
+      "inherited": {
+        "inherited_objects": 2243,
+        "mesh_count": 2194,
+        "vertex_count": 3176163,
+        "key_count": 11872,
+        "geometry": "ed81037516b6930a4240b8707ac3c4a71df452961ebada59fe617b8662f3dcb5",
+        "inherited_keys": "f064fc2bc9edf83c5a98138d003da146d16937228600ce11af7beba1d9e83e8c",
+        "wind_and_litter_graph": "c9001b85da27451a1c72324d1168fb323ea11f835f9e93060d416eef5c27c10a",
+        "inherited_cameras": "c18b2f462f9c00c20d4d5ce9c1d00d7ae5e4482f418e97286ed27758d22edb41"
+      },
+      "active_contacts": 13,
+      "first_sampled_invisible_join_frame": 649,
+      "max_sampled_residue_mm2": 5.609082298903647e-05,
+      "first_heel_adjustment_mm": 1.0495957122821105,
+      "winter_carry": {
+        "1549": 5850,
+        "1567": 5850,
+        "1623": 5846,
+        "1702": 883
+      }
+    },
+    "Profile": {
+      "sha256": "84e69f78d88e9d2b5ec7103578eb08ec53cd3a5c61efb55c2c5e0afd8499a525",
+      "bytes": 96164260,
+      "checked_dates": 25,
+      "inherited": {
+        "inherited_objects": 2269,
+        "mesh_count": 2254,
+        "vertex_count": 4363162,
+        "key_count": 11266,
+        "geometry": "3dd51caf2a2ff94a5d137f30e68fc193ffa6be8132fe31348ff1e9f61b98d710",
+        "inherited_keys": "fff23b88a6bed6394861af205833a4514edb1f7ca082df26fd60285d656e10a8",
+        "wind_and_litter_graph": "c9001b85da27451a1c72324d1168fb323ea11f835f9e93060d416eef5c27c10a",
+        "inherited_cameras": "2d814e5ec2cf842584c1a260dcb273a7db9dff0321fb63703eb0f1c552fc0bbf"
+      },
+      "active_contacts": 13,
+      "first_sampled_invisible_join_frame": 649,
+      "max_sampled_residue_mm2": 5.609082298903647e-05,
+      "first_heel_adjustment_mm": 1.0495957122821105,
+      "winter_carry": {
+        "1549": 5850,
+        "1567": 5850,
+        "1623": 5846,
+        "1702": 883
+      }
+    }
+  },
+  "native_matched_macro": true
+}

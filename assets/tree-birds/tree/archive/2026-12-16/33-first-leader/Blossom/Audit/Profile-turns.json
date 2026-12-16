@@ -1,0 +1,153 @@
+{
+  "old": "Yoshino-What-Winter-Keeps-Profile.blend",
+  "old_sha256": "ec9308e6bcc29f56342921b4060e4217a88a036cbec996b41cfb003bde3d6f82",
+  "new": "Yoshino-First-Leader-Profile.blend",
+  "new_sha256": "84e69f78d88e9d2b5ec7103578eb08ec53cd3a5c61efb55c2c5e0afd8499a525",
+  "stage": "turns",
+  "exact_inherited": {
+    "inherited_objects": 2269,
+    "mesh_count": 2254,
+    "vertex_count": 4363162,
+    "key_count": 11266,
+    "geometry": "3dd51caf2a2ff94a5d137f30e68fc193ffa6be8132fe31348ff1e9f61b98d710",
+    "inherited_keys": "fff23b88a6bed6394861af205833a4514edb1f7ca082df26fd60285d656e10a8",
+    "wind_and_litter_graph": "c9001b85da27451a1c72324d1168fb323ea11f835f9e93060d416eef5c27c10a",
+    "inherited_cameras": "2d814e5ec2cf842584c1a260dcb273a7db9dff0321fb63703eb0f1c552fc0bbf"
+  },
+  "notes": "Evaluated tests at sampled times, not proof of cambial cell behavior. Contact is real triangle overlap at a shared old/new seat, not a watertight topology claim. Plant remains the same planted Yoshino.",
+  "rows": [
+    {
+      "frame": 1282,
+      "age": 70.00000762939453,
+      "protected_wood": "d4adbd134c6a508406baf2d281dacd6b152cd7316a12834ec8e679f1b5d6e701",
+      "cohort_pose_hash": "e687631f08a9c70439bdbe0b84c44f7d434824b810f88594eda305743635c5d0",
+      "org_counts": {
+        "03 • Axillary clusters": 1251,
+        "04 • Leaf fans": 32713,
+        "05 • Scattered petals": 4,
+        "Fan | clustered flowers": 270,
+        "Fan | alternate blades": 8972
+      },
+      "triangles": 177,
+      "area_mm2": 3.9498228481973745e-05,
+      "largest_scion_heel_motion_mm": 0.0009713225655396141,
+      "unchanged_scion_upper_points": 55
+    },
+    {
+      "frame": 1382,
+      "age": 70.00000762939453,
+      "protected_wood": "0b6b7fdc104940d497b6257611f835f89762aa130d4937de3eda155632b83e9f",
+      "cohort_pose_hash": "ad07d51c5591b11e4364077a5e5ef88965ca3c5a2629b46545681e226c714ea1",
+      "org_counts": {
+        "03 • Axillary clusters": 19824,
+        "04 • Leaf fans": 352,
+        "05 • Scattered petals": 383,
+        "Fan | clustered flowers": 4483,
+        "Fan | alternate blades": 226
+      },
+      "triangles": 192,
+      "area_mm2": 5.609082298903647e-05,
+      "largest_scion_heel_motion_mm": 0.0004890215123123508,
+      "unchanged_scion_upper_points": 55
+    },
+    {
+      "frame": 1456,
+      "age": 70.00000762939453,
+      "protected_wood": "4d3c95a4c74814c62d1123225668b387ab31f4dd0e66df5e3254e83f75f63a68",
+      "cohort_pose_hash": "4dced30cab382e39f93eb6ad7ee944634862deef4e86fbda38d4adfda6214330",
+      "org_counts": {
+        "03 • Axillary clusters": 1367,
+        "04 • Leaf fans": 35521,
+        "05 • Scattered petals": 2100,
+        "Fan | clustered flowers": 272,
+        "Fan | alternate blades": 8972,
+        "Renewal | petioles and blades": 1957
+      },
+      "triangles": 148,
+      "area_mm2": 3.92079196359803e-05,
+      "largest_scion_heel_motion_mm": 0.0005092623081992584,
+      "unchanged_scion_upper_points": 55
+    },
+    {
+      "frame": 1522,
+      "age": 70.00000762939453,
+      "protected_wood": "ba54942ede60aaf2491f96e03857feec035c008ab04704ada1fd7e0e47b8ae21",
+      "cohort_pose_hash": "3f335870cd69d136065234154e68b8ea14fd857a84b7886a6a4be9c643eb1f71",
+      "org_counts": {
+        "04 • Leaf fans": 35337,
+        "Fan | alternate blades": 8891,
+        "Renewal | petioles and blades": 1956
+      },
+      "triangles": 192,
+      "area_mm2": 3.628263857232057e-05,
+      "largest_scion_heel_motion_mm": 0.0004995779578161303,
+      "unchanged_scion_upper_points": 55
+    },
+    {
+      "frame": 1549,
+      "age": 70.00000762939453,
+      "protected_wood": "d842490cd5768c3512194af7c8972ef14acef78da64c1437adcab02b5888eddc",
+      "cohort_pose_hash": "c5ad7c3b617abd7f01a571b111dff18d18e564166f740f254e4fbe507ae17a4e",
+      "org_counts": {
+        "04 • Leaf fans": 13979,
+        "Fan | alternate blades": 3421,
+        "Renewal | petioles and blades": 1002,
+        "Original autumn leaves | What Winter Keeps": 5850
+      },
+      "triangles": 156,
+      "area_mm2": 2.9397748230594524e-05,
+      "largest_scion_heel_motion_mm": 0.0002240135726090209,
+      "unchanged_scion_upper_points": 55
+    },
+    {
+      "frame": 1567,
+      "age": 70.00000762939453,
+      "protected_wood": "5e5e3e4cbdea203d832b7264d13f169423f51c0427bed69b802d9415188fdf6b",
+      "cohort_pose_hash": "5fca6499c93572b9f722d1146f76dedbbfdc0bfc6efb44816eb9c0e83b86fc87",
+      "org_counts": {
+        "Original autumn leaves | What Winter Keeps": 5850
+      },
+      "triangles": 165,
+      "area_mm2": 3.741469033564568e-05,
+      "largest_scion_heel_motion_mm": 0.0009631730682368464,
+      "unchanged_scion_upper_points": 55
+    },
+    {
+      "frame": 1623,
+      "age": 70.00000762939453,
+      "protected_wood": "f35a788ed60ada5de661d70dace0f05b97204d6d5d2517d5b7c1555485e5b85a",
+      "cohort_pose_hash": "e325dfad2ef1f3c9dbeb9a133d19712d1cd88a822937d9f23180b080a62f36d0",
+      "org_counts": {
+        "03 • Axillary clusters": 19824,
+        "04 • Leaf fans": 352,
+        "05 • Scattered petals": 383,
+        "Fan | clustered flowers": 4483,
+        "Fan | alternate blades": 226,
+        "Original autumn leaves | What Winter Keeps": 5846
+      },
+      "triangles": 144,
+      "area_mm2": 3.5271164703588247e-05,
+      "largest_scion_heel_motion_mm": 0.0004998001405968792,
+      "unchanged_scion_upper_points": 55
+    },
+    {
+      "frame": 1702,
+      "age": 70.00000762939453,
+      "protected_wood": "f9f2e1b145e416daa7eb732e45eb90e03c921bccaff1558575ffc8c2cc6cf4e8",
+      "cohort_pose_hash": "12acddf93d228089b271928ee39670d2615925cf26e5703e5a09c3d40746cdba",
+      "org_counts": {
+        "03 • Axillary clusters": 1367,
+        "04 • Leaf fans": 35521,
+        "05 • Scattered petals": 280,
+        "Fan | clustered flowers": 272,
+        "Fan | alternate blades": 8972,
+        "Renewal | petioles and blades": 4390,
+        "Original autumn leaves | What Winter Keeps": 883
+      },
+      "triangles": 145,
+      "area_mm2": 3.9307071198591654e-05,
+      "largest_scion_heel_motion_mm": 0.0005004660971089204,
+      "unchanged_scion_upper_points": 55
+    }
+  ]
+}
