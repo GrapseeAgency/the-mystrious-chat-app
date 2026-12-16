@@ -202,6 +202,11 @@ final class StoryViewerMachine: ObservableObject {
         var attempt: Int = 0
     }
 
+    struct StarlinkOrigin: Equatable {
+        let id: String
+        let author: String
+    }
+
     struct State: Equatable {
         var flat: [FlatStory] = []
         var index = 0
@@ -213,7 +218,12 @@ final class StoryViewerMachine: ObservableObject {
         var revision = 0
 
         var linkedOnly: FlatStory?
+        var starlinkOrigin: StarlinkOrigin?
         var current: FlatStory? { linkedOnly ?? (flat.indices.contains(index) ? flat[index] : nil) }
+        var canReturnFromStarlink: Bool {
+            guard !dismissed, let origin = starlinkOrigin, current?.userId == origin.author, current?.id != origin.id else { return false }
+            return flat.contains { $0.id == origin.id && $0.userId == origin.author }
+        }
         /// 0...1 of the CURRENT story's progress bar.
         var progress: Double { min(1, max(0, Double(elapsedMs) / Double(StoryViewerMachine.durationMs))) }
     }
@@ -280,21 +290,45 @@ final class StoryViewerMachine: ObservableObject {
         var next = bump()
         guard !next.dismissed, let current = next.current, current.id == root, current.userId == author,
               let id = item.id, id != root, storyEpochMs(item.expiresAt) > nowMs else { return }
+        let prior: StarlinkOrigin? = next.starlinkOrigin.flatMap { origin in
+            next.flat.contains { $0.id == origin.id && $0.userId == origin.author && storyEpochMs($0.story.expiresAt) > nowMs }
+                ? origin : nil
+        }
+        let feed = next.flat.indices.contains(next.index) ? next.flat[next.index] : nil
+        let origin: StarlinkOrigin? = prior ?? feed.flatMap { entry in
+            entry.userId == author && storyEpochMs(entry.story.expiresAt) > nowMs
+                ? StarlinkOrigin(id: entry.id, author: author) : nil
+        }
+        let entry = origin?.id == id ? nil : origin
         if let index = next.flat.firstIndex(where: { $0.id == id && $0.userId == author }) {
             next.flat[index] = replacingStory(of: next.flat[index], with: item)
-            apply(go(to: index, from: next))
+            var linked = go(to: index, from: next)
+            linked.starlinkOrigin = entry
+            apply(linked)
         } else {
             lastTickAt = nil
             next.linkedOnly = replacingStory(of: current, with: item)
+            next.starlinkOrigin = entry
             next.elapsedMs = 0
             next.pendingMark = pendingMark(for: next)
             state = next
         }
     }
 
+    func returnFromStarlink(visibleID: String, author: String, nowMs: Int64) {
+        var next = bump()
+        guard next.canReturnFromStarlink, let current = next.current, current.id == visibleID, current.userId == author,
+              storyEpochMs(current.story.expiresAt) > nowMs, let origin = next.starlinkOrigin else { return }
+        guard let destination = next.flat.firstIndex(where: {
+            $0.id == origin.id && $0.userId == origin.author && storyEpochMs($0.story.expiresAt) > nowMs
+        }) else { next.starlinkOrigin = nil; apply(next); return }
+        apply(go(to: destination, from: next))
+    }
+
     func leaveOffFeedStory() {
-        let next = bump()
+        var next = bump()
         if next.linkedOnly != nil { apply(go(to: next.index, from: next)) }
+        else if next.starlinkOrigin != nil { next.starlinkOrigin = nil; apply(next) }
     }
 
     private func replacingStory(of existing: FlatStory, with story: WireStoryItem) -> FlatStory {
@@ -321,7 +355,7 @@ final class StoryViewerMachine: ObservableObject {
         state = next
     }
 
-    func dragDismiss() { var next = bump(); next.dismissed = true; next.linkedOnly = nil; next.pendingMark = nil; state = next }
+    func dragDismiss() { var next = bump(); next.dismissed = true; next.linkedOnly = nil; next.starlinkOrigin = nil; next.pendingMark = nil; state = next }
 
     /// Feed update - start-position pick, D2 expiry re-filter and D3 vanish
     /// reconciliation all flow through this one door.
@@ -361,6 +395,9 @@ final class StoryViewerMachine: ObservableObject {
             return
         }
 
+        if let origin = next.starlinkOrigin, !flat.contains(where: { $0.id == origin.id && $0.userId == origin.author }) {
+            next.starlinkOrigin = nil
+        }
         if let linked = next.linkedOnly {
             let baseId = next.flat.indices.contains(next.index) ? next.flat[next.index].id : ""
             let baseIndex = flat.firstIndex { $0.id == baseId && $0.userId == linked.userId }
@@ -384,6 +421,7 @@ final class StoryViewerMachine: ObservableObject {
         let found = currentId.flatMap { id in flat.firstIndex { $0.id == id } } ?? -1
         if found < 0 {
             // D3: nearest survivor (position clamped), or close when empty.
+            next.starlinkOrigin = nil
             if flat.isEmpty {
                 next.flat = flat
                 next.pendingMark = nil
@@ -447,10 +485,11 @@ final class StoryViewerMachine: ObservableObject {
     private func go(to target: Int, from next: State) -> State {
         var out = next
         if out.dismissed { return out }
-        if target >= out.flat.count { out.dismissed = true; out.linkedOnly = nil; out.pendingMark = nil; return out }
+        if target >= out.flat.count { out.dismissed = true; out.linkedOnly = nil; out.starlinkOrigin = nil; out.pendingMark = nil; return out }
         guard target >= 0 else { return out }
         lastTickAt = nil
         out.linkedOnly = nil
+        out.starlinkOrigin = nil
         out.index = target
         out.elapsedMs = 0
         out.pendingMark = pendingMark(for: out)

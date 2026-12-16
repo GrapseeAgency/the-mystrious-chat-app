@@ -723,6 +723,20 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
                 }
             }
         }
+        if (story != null && canPlay && state.canReturnFromStarlink) {
+            val visibleId = story.id
+            val authorId = state.current?.userId
+            androidx.compose.material3.TextButton(
+                modifier = Modifier.align(Alignment.TopStart).statusBarsPadding().padding(start = 12.dp, top = 62.dp)
+                    .background(Color.Black.copy(alpha = 0.68f), RoundedCornerShape(20.dp)),
+                onClick = {
+                    if (authorId != null && access.currentNow() && ownsVideo() &&
+                        lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                        machine.on(StoryViewerInput.ReturnFromStarlink(visibleId, authorId, System.currentTimeMillis()))
+                    }
+                },
+            ) { Text("Return to starting story", color = Color.White) }
+        }
         // progress bars - one segment per story, the ACTIVE one fills with
         // the real elapsed fraction (web rAF parity)
         Row(

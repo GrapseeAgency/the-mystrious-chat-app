@@ -39,6 +39,7 @@ sealed interface StoryViewerInput {
     data object LeaveOffFeedStory : StoryViewerInput
     data class JumpTo(val storyId:String):StoryViewerInput
     data class OpenLinked(val rootId:String,val authorId:String,val item:StoryItem,val nowMs:Long):StoryViewerInput
+    data class ReturnFromStarlink(val visibleId: String, val authorId: String, val nowMs: Long): StoryViewerInput
     data class HoldStart(val nowMs: Long) : StoryViewerInput
     data class HoldEnd(val nowMs: Long) : StoryViewerInput
     data class PlaybackBlocked(val blocked: Boolean, val nowMs: Long) : StoryViewerInput
@@ -54,6 +55,7 @@ class StoryViewerStateMachine(
 ) {
 
     data class PendingViewMark(val storyId: String, val attempt: Int)
+    data class StarlinkOrigin(val id: String, val author: String)
 
     data class FlatStory(
         val userId: String,
@@ -77,8 +79,13 @@ class StoryViewerStateMachine(
         /** Monotonic counter - screens key effects off it instead of data classes. */
         val revision: Long = 0L,
         val linkedOnly: FlatStory? = null,
+        val starlinkOrigin: StarlinkOrigin? = null,
     ) {
         val current: FlatStory? get() = linkedOnly ?: flat.getOrNull(index)
+        val canReturnFromStarlink: Boolean get() = starlinkOrigin?.let { origin ->
+            !dismissed && current?.userId == origin.author && current?.story?.id != origin.id &&
+                flat.any { it.userId == origin.author && it.story.id == origin.id }
+        } == true
         /** 0f..1f of the CURRENT story's progress bar. */
         val progress: Float get() = (elapsedMs.toFloat() / DURATION_MS).coerceIn(0f, 1f)
 
@@ -113,8 +120,9 @@ class StoryViewerStateMachine(
             is StoryViewerInput.TapPrev -> if (base.linkedOnly != null) goTo(base, base.index)
                 else if (base.index > 0) goTo(base, base.index - 1) else base
             is StoryViewerInput.JumpTo -> base.flat.indexOfFirst{it.story.id==input.storyId && it.userId==base.current?.userId}.let{if(it>=0 && !base.dismissed) goTo(base,it) else base}
-            is StoryViewerInput.LeaveOffFeedStory -> if(base.linkedOnly!=null)goTo(base,base.index) else base
+            is StoryViewerInput.LeaveOffFeedStory -> if(base.linkedOnly!=null)goTo(base,base.index) else base.copy(starlinkOrigin = null)
             is StoryViewerInput.OpenLinked -> openLinked(base,input)
+            is StoryViewerInput.ReturnFromStarlink -> returnFromStarlink(base, input)
             is StoryViewerInput.HoldStart -> {
                 held = true
                 base.copy(paused = true).also { lastTickAt = input.nowMs }
@@ -127,7 +135,7 @@ class StoryViewerStateMachine(
                 blocked = input.blocked
                 base.copy(paused = held || blocked).also { lastTickAt = input.nowMs }
             }
-            is StoryViewerInput.DragDismiss -> base.copy(dismissed = true, linkedOnly = null, pendingMark = null)
+            is StoryViewerInput.DragDismiss -> base.copy(dismissed = true, linkedOnly = null, starlinkOrigin = null, pendingMark = null)
             is StoryViewerInput.GroupsUpdated -> onGroupsUpdated(base, input.groups, input.nowMs)
             is StoryViewerInput.ViewMarkOk -> onViewMarkOk(base, input.storyId, input.viewCount)
             is StoryViewerInput.ViewMarkFailed -> onViewMarkFailed(base, input.storyId)
@@ -138,16 +146,33 @@ class StoryViewerStateMachine(
         val anchor=state.current ?: return state
         if(state.dismissed || anchor.story.id!=input.rootId || anchor.userId!=input.authorId ||
             input.item.id==input.rootId || input.item.expiresAtEpochMs<=input.nowMs)return state
+        val origin = state.starlinkOrigin?.takeIf { prior -> state.flat.any {
+            it.story.id == prior.id && it.userId == prior.author && it.story.expiresAtEpochMs > input.nowMs
+        } } ?: state.flat.getOrNull(state.index)?.takeIf {
+            it.userId == anchor.userId && it.story.expiresAtEpochMs > input.nowMs
+        }?.let { StarlinkOrigin(it.story.id, it.userId) }
+        val entry = origin?.takeUnless { it.id == input.item.id }
         val index=state.flat.indexOfFirst{it.story.id==input.item.id && it.userId==input.authorId}
         if(index>=0){
             val fresh=state.flat.mapIndexed{i,entry->if(i==index)entry.copy(story=input.item) else entry}
-            return goTo(state.copy(flat=fresh),index)
+            return goTo(state.copy(flat=fresh),index).copy(starlinkOrigin = entry)
         }
         // Keep an off-page link only while it is the current presentation.
         // The loaded feed is the return point, not a cache for this story.
         lastTickAt=null
-        val shown=state.copy(linkedOnly=anchor.copy(story=input.item),elapsedMs=0L)
+        val shown=state.copy(linkedOnly=anchor.copy(story=input.item),elapsedMs=0L,starlinkOrigin=entry)
         return shown.copy(pendingMark=pendingMarkFor(shown))
+    }
+
+    private fun returnFromStarlink(state: State, input: StoryViewerInput.ReturnFromStarlink): State {
+        val showing = state.current ?: return state
+        val origin = state.starlinkOrigin ?: return state
+        if (state.dismissed || showing.story.id != input.visibleId || showing.userId != input.authorId ||
+            showing.story.expiresAtEpochMs <= input.nowMs || !state.canReturnFromStarlink) return state
+        val index = state.flat.indexOfFirst {
+            it.userId == origin.author && it.story.id == origin.id && it.story.expiresAtEpochMs > input.nowMs
+        }
+        return if (index >= 0) goTo(state, index) else state.copy(starlinkOrigin = null)
     }
 
     private fun onTick(state: State, nowMs: Long): State {
@@ -166,20 +191,22 @@ class StoryViewerStateMachine(
     /** Move to a flat index; past-the-end closes the viewer (web `next()` semantics). */
     private fun goTo(state: State, target: Int): State {
         if (state.dismissed) return state
-        if (target >= state.flat.size) return state.copy(dismissed = true, linkedOnly = null, pendingMark = null)
+        if (target >= state.flat.size) return state.copy(dismissed = true, linkedOnly = null, starlinkOrigin = null, pendingMark = null)
         if (target < 0) return state
         lastTickAt = null
-        val next = state.copy(index = target, elapsedMs = 0L, linkedOnly = null)
+        val next = state.copy(index = target, elapsedMs = 0L, linkedOnly = null, starlinkOrigin = null)
         return next.copy(pendingMark = pendingMarkFor(next))
     }
 
-    private fun onGroupsUpdated(state: State, rawGroups: List<StoryGroup>, nowMs: Long): State {
+    private fun onGroupsUpdated(previous: State, rawGroups: List<StoryGroup>, nowMs: Long): State {
         // D2: drop expired BEFORE flattening (offline arithmetic, no network).
         val groups = rawGroups.mapNotNull { g ->
             val stories = g.stories.filter { it.expiresAtEpochMs > nowMs }
             if (stories.isEmpty() || g.user == null) null else g.copy(stories = stories, allSeen = stories.all { it.viewedByMe })
         }
         val flat = flatten(groups)
+        val origin = previous.starlinkOrigin?.takeIf { mark -> flat.any { it.userId == mark.author && it.story.id == mark.id } }
+        val state = if (origin == previous.starlinkOrigin) previous else previous.copy(starlinkOrigin = origin)
 
         if (!started) {
             if (flat.isEmpty()) return state.copy(dismissed = true) // nothing live → auto-close
@@ -214,7 +241,7 @@ class StoryViewerStateMachine(
             // clamped), or close when nothing survived.
             found < 0 -> {
                 if (flat.isEmpty()) {
-                    state.copy(groups = groups, flat = flat, dismissed = true, pendingMark = null)
+                    state.copy(groups = groups, flat = flat, dismissed = true, starlinkOrigin = null, pendingMark = null)
                 } else {
                     lastTickAt = null
                     val next = state.copy(
@@ -222,6 +249,7 @@ class StoryViewerStateMachine(
                         flat = flat,
                         index = state.index.coerceAtMost(flat.lastIndex),
                         elapsedMs = 0L,
+                        starlinkOrigin = null,
                     )
                     next.copy(pendingMark = pendingMarkFor(next))
                 }

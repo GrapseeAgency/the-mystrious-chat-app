@@ -555,6 +555,13 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
                     onClose = onClose,
                 )
                 if (!blocked && phase.isAtLeast(Lifecycle.State.RESUMED)) {
+                    if (state.canReturnFromStarlink && displayedId == current.story.id) {
+                        TextButton(enabled = !bodyContact, onClick = {
+                            if (!bodyContact && exactBody(current.story.id)) machine.on(
+                                StoryViewerInput.ReturnFromStarlink(current.story.id, current.userId, System.currentTimeMillis())
+                            )
+                        }) { Text("Return to starting story", color = Color.White) }
+                    }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         if (readerPaused || displayedId == current.story.id) {
                             val expected = readerPaused

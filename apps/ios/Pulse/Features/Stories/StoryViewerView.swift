@@ -691,6 +691,19 @@ struct StoryViewerView: View {
                 }
             }
             if !playbackBlocked {
+                if machine.state.canReturnFromStarlink, displayedStoryID == current.id {
+                    Button {
+                        guard !bodyContact, gestureStory == nil, !playbackBlocked,
+                              machine.state.current?.id == current.id else { return }
+                        machine.returnFromStarlink(visibleID: current.id, author: current.userId,
+                            nowMs: Int64(Date().timeIntervalSince1970 * 1000))
+                    } label: {
+                        Label("Return to starting story", systemImage: "arrow.uturn.backward")
+                            .font(.caption.weight(.semibold)).frame(minHeight: 44)
+                            .foregroundStyle(.white).padding(.horizontal, 12)
+                            .background(.black.opacity(0.66), in: Capsule())
+                    }.buttonStyle(.plain).disabled(bodyContact)
+                }
                 HStack(spacing: 10) {
                     if readerPaused || displayedStoryID == current.id {
                         let expected = readerPaused
