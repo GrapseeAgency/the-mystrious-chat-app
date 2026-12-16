@@ -1,0 +1,14 @@
+{
+  "frame": 168,
+  "scene": "Maple | One continuous life",
+  "label": "The exact established first frame",
+  "camera": "VSE",
+  "resolution": [
+    480,
+    360
+  ],
+  "samples": 4,
+  "elapsed": 4.26,
+  "mapped_source": "Maple | Between the Lobes",
+  "mapped_native_frame": 1
+}

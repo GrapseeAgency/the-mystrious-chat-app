@@ -1,0 +1,308 @@
+[
+  {
+    "tag": "G00365",
+    "frame": 365,
+    "same_optics": true,
+    "before_sha256": "643061d7ceb8dc3db1618d2ac19a67006063b44ce14111747a2ec7bdd5ae71b6",
+    "after_sha256": "4ec60a227bb6f8374d850ff6ff507fe2bb98c55fd9511f5905f8e1a6acbf9680",
+    "mean_rgb_change": 1.2919935834957765,
+    "mature_covered_control": false,
+    "optics": {
+      "frame": 365,
+      "scene": "Maple | Between the Lobes",
+      "label": "Same lower trunk at the young age",
+      "camera": "G0",
+      "resolution": [
+        810,
+        608
+      ],
+      "samples": 6,
+      "elapsed": 9.93,
+      "world": [
+        [
+          0.97072833776474,
+          -0.0167840626090765,
+          0.23959307372570038,
+          0.055064767599105835
+        ],
+        [
+          0.24018023908138275,
+          0.06783559918403625,
+          -0.9683551788330078,
+          -0.2285950928926468
+        ],
+        [
+          -5.0201158785512234e-09,
+          0.9975553154945374,
+          0.0698811411857605,
+          0.1433522254228592
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 81.0,
+      "focus": 0.23399996757507324,
+      "exposure": -0.18000000715255737,
+      "ortho_scale": 6.0
+    }
+  },
+  {
+    "tag": "JA0365",
+    "frame": 365,
+    "same_optics": true,
+    "before_sha256": "cf762e0336a0c840ff3821c26c993f50421ef8a502af8d3f371682a55dc06620",
+    "after_sha256": "2bc98c91301c582dc8ab263a33cf789bd0be2bdf602bda5c8c7c0d6134ecd464",
+    "mean_rgb_change": 0.6398513645224172,
+    "mature_covered_control": false,
+    "optics": {
+      "frame": 365,
+      "scene": "Maple | Between the Lobes",
+      "label": "Lower fork in the young seasons",
+      "camera": "JA",
+      "resolution": [
+        810,
+        608
+      ],
+      "samples": 6,
+      "elapsed": 13.56,
+      "world": [
+        [
+          0.9333456158638,
+          0.07901491969823837,
+          -0.3501751124858856,
+          -0.10239570587873459
+        ],
+        [
+          -0.35897907614707947,
+          0.20543882250785828,
+          -0.9104553461074829,
+          -0.2396288514137268
+        ],
+        [
+          1.0521702620280848e-08,
+          0.975475013256073,
+          0.22011011838912964,
+          0.27244871854782104
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 81.0,
+      "focus": 0.26100000739097595,
+      "exposure": -0.18000000715255737,
+      "ortho_scale": 6.0
+    }
+  },
+  {
+    "tag": "G10760",
+    "frame": 760,
+    "same_optics": true,
+    "before_sha256": "687c0ade9dd282dc72c939422afd4708d10ff473527b27af2188607fd7b1afb7",
+    "after_sha256": "f9b4e2fc0bcdcbfa463ae37a2c8774255d173f00ca3bef8e095b2926d06bc80c",
+    "mean_rgb_change": 0.9659925276153346,
+    "mature_covered_control": false,
+    "optics": {
+      "frame": 760,
+      "scene": "Maple | Between the Lobes",
+      "label": "Same young silver wood growing",
+      "camera": "G1",
+      "resolution": [
+        810,
+        608
+      ],
+      "samples": 6,
+      "elapsed": 14.27,
+      "world": [
+        [
+          0.9817194938659668,
+          0.015204669907689095,
+          -0.18972505629062653,
+          -0.05860533192753792
+        ],
+        [
+          -0.19033333659172058,
+          0.07842406630516052,
+          -0.9785820841789246,
+          -0.33106961846351624
+        ],
+        [
+          -6.928220663837692e-09,
+          0.9968041181564331,
+          0.07988439500331879,
+          0.2347811907529831
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 81.0,
+      "focus": 0.33524999022483826,
+      "exposure": -0.18000000715255737,
+      "ortho_scale": 6.0
+    }
+  },
+  {
+    "tag": "G20760",
+    "frame": 760,
+    "same_optics": true,
+    "before_sha256": "b2f0d47dc402d19fbcf4b003c5eb93de1c2417513ef2f40f343499be196fa7dd",
+    "after_sha256": "2915fb18ef1c56374b7868fb0b6eb444a1fbce201ab34b54555a082f1896bc30",
+    "mean_rgb_change": 0.5023852068442712,
+    "mature_covered_control": false,
+    "optics": {
+      "frame": 760,
+      "scene": "Maple | Between the Lobes",
+      "label": "An unchanged higher trunk section",
+      "camera": "G2",
+      "resolution": [
+        810,
+        608
+      ],
+      "samples": 6,
+      "elapsed": 13.98,
+      "world": [
+        [
+          0.949688732624054,
+          0.049978937953710556,
+          -0.3091818690299988,
+          -0.12569691240787506
+        ],
+        [
+          -0.3131953477859497,
+          0.15154895186424255,
+          -0.937518835067749,
+          -0.4012422263622284
+        ],
+        [
+          -5.133955482961028e-09,
+          0.9871854186058044,
+          0.15957750380039215,
+          0.34142422676086426
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 81.0,
+      "focus": 0.41624999046325684,
+      "exposure": -0.18000000715255737,
+      "ortho_scale": 6.0
+    }
+  },
+  {
+    "tag": "G11260",
+    "frame": 1260,
+    "same_optics": true,
+    "before_sha256": "d21594bdf171ce303c870b760d5c05cb32b9a050688babea68b662e0381fd212",
+    "after_sha256": "b2c2f4ca9173fe8d45f1065cb2d9847129faa229b7eea05d036ad3cf22addb85",
+    "mean_rgb_change": 0.3245607266623349,
+    "mature_covered_control": false,
+    "optics": {
+      "frame": 1260,
+      "scene": "Maple | Between the Lobes",
+      "label": "The developing bole",
+      "camera": "G1",
+      "resolution": [
+        810,
+        608
+      ],
+      "samples": 6,
+      "elapsed": 17.91,
+      "world": [
+        [
+          0.9817194938659668,
+          0.015204669907689095,
+          -0.18972505629062653,
+          -0.05860533192753792
+        ],
+        [
+          -0.19033333659172058,
+          0.07842406630516052,
+          -0.9785820841789246,
+          -0.33106961846351624
+        ],
+        [
+          -6.928220663837692e-09,
+          0.9968041181564331,
+          0.07988439500331879,
+          0.2347811907529831
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 81.0,
+      "focus": 0.33524999022483826,
+      "exposure": -0.18000000715255737,
+      "ortho_scale": 6.0
+    }
+  },
+  {
+    "tag": "G31801",
+    "frame": 1801,
+    "same_optics": true,
+    "before_sha256": "024e216efb06f9902ea6ba1ea0a5f763c0f8ba46ad8b875e4fbd190aa1046c35",
+    "after_sha256": "a71e4e5c57154c3d83a38c6bc8b108d341b5fbff1c8a22ceb157fc15efaf2b53",
+    "mean_rgb_change": 0.0,
+    "mature_covered_control": true,
+    "optics": {
+      "frame": 1801,
+      "scene": "Maple | Between the Lobes",
+      "label": "An older living core of the trunk",
+      "camera": "G3",
+      "resolution": [
+        810,
+        608
+      ],
+      "samples": 6,
+      "elapsed": 16.68,
+      "world": [
+        [
+          0.9764282703399658,
+          -0.04346059635281563,
+          0.21142129600048065,
+          0.150671124458313
+        ],
+        [
+          0.21584205329418182,
+          0.19660739600658417,
+          -0.956429660320282,
+          -0.6147026419639587
+        ],
+        [
+          1.595235943341322e-08,
+          0.9795185923576355,
+          0.20135363936424255,
+          0.46230584383010864
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 81.0,
+      "focus": 0.6322499513626099,
+      "exposure": -0.18000000715255737,
+      "ortho_scale": 6.0
+    }
+  }
+]

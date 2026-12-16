@@ -1,0 +1,15 @@
+{
+  "source": "Sealed Maple | The Same Fork",
+  "exact_same_camera_reference": [
+    {
+      "source": "Proof/season/season-00-JA0365.png",
+      "proof": "Proof/control/control-01-JA0365.png",
+      "sha256": "cf762e0336a0c840ff3821c26c993f50421ef8a502af8d3f371682a55dc06620"
+    },
+    {
+      "source": "Proof/season/season-00-JA0365.json",
+      "proof": "Proof/control/control-01-JA0365.json",
+      "sha256": "579e5d6ce563b30e028df5bb3c82ccc2cbd3d61366e58cef8df4364e0a71c647"
+    }
+  ]
+}

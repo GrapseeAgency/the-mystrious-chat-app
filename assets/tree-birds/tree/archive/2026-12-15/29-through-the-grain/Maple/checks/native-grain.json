@@ -1,0 +1,1685 @@
+{
+  "parent_sha256": "4a8142523de5fdbf1d3586d62f3c1bc8519172e9501e0745ea9d3367041a24a4",
+  "master_sha256": "f44568fb2855278917e7b83a1bf79c59809f4753d3ed1fd46e3597f6555b0fb4",
+  "original_scene_strips": [
+    3287,
+    [
+      [
+        "Maple | Where the Wing Fell · origin",
+        "Where the Wing Fell | OA · Lift from the seedbed",
+        1,
+        168
+      ],
+      [
+        "Maple | Between the Lobes",
+        "F · From the first fork",
+        168,
+        3288
+      ]
+    ]
+  ],
+  "dates": [
+    {
+      "frame": 1,
+      "joints": [
+        {
+          "parent": "Wood 1c73bbb2b483902c68e1709e",
+          "continuation": "Wood 7928c7472851f08047bb4eff",
+          "before_max_vertex_gap_mm": 0.08460778563230628,
+          "after_max_vertex_gap_mm": 0.08460778563230628,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 2.2900009155273438
+            },
+            "bark_light": {
+              "before": 0.001172184944152832,
+              "after": 0.001172184944152832
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.03129906009815208,
+          "after_radial_tangent_disagreement": 0.03129906009815208
+        },
+        {
+          "parent": "Wood 7928c7472851f08047bb4eff",
+          "continuation": "Wood 69992a4c7c551935773bc78c",
+          "before_max_vertex_gap_mm": 0.06219825020202827,
+          "after_max_vertex_gap_mm": 0.06219825020202827,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 2.2900009155273438
+            },
+            "bark_light": {
+              "before": 0.08124542236328125,
+              "after": 0.08124542236328125
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.03539635104799703,
+          "after_radial_tangent_disagreement": 0.03539635104799703
+        },
+        {
+          "parent": "Wood 69992a4c7c551935773bc78c",
+          "continuation": "Wood 21eb96442b45c2013317a22b",
+          "before_max_vertex_gap_mm": 0.06158240878174033,
+          "after_max_vertex_gap_mm": 0.06158240878174033,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 2.2900009155273438
+            },
+            "bark_light": {
+              "before": 0.03901100158691406,
+              "after": 0.03901100158691406
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.02738634144585074,
+          "after_radial_tangent_disagreement": 0.02738634144585074
+        },
+        {
+          "parent": "Wood 21eb96442b45c2013317a22b",
+          "continuation": "Wood 2e31c1cfebe2b7ef5cd29819",
+          "before_max_vertex_gap_mm": 0.11503343914276377,
+          "after_max_vertex_gap_mm": 0.11503343914276377,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 9.579994201660156,
+              "after": 9.579994201660156
+            },
+            "bark_light": {
+              "before": 0.034322381019592285,
+              "after": 0.034322381019592285
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 3.725290298461914e-09,
+              "after": 3.725290298461914e-09
+            }
+          },
+          "before_radial_tangent_disagreement": 0.015716201223632993,
+          "after_radial_tangent_disagreement": 0.015716201223632993
+        }
+      ],
+      "suppressed_inner_caps": 0
+    },
+    {
+      "frame": 18,
+      "joints": [
+        {
+          "parent": "Wood 1c73bbb2b483902c68e1709e",
+          "continuation": "Wood 7928c7472851f08047bb4eff",
+          "before_max_vertex_gap_mm": 0.08497527042671128,
+          "after_max_vertex_gap_mm": 0.08497527042671128,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 2.2900009155273438
+            },
+            "bark_light": {
+              "before": 0.001172184944152832,
+              "after": 0.001172184944152832
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.03380778116195169,
+          "after_radial_tangent_disagreement": 0.03380778116195169
+        },
+        {
+          "parent": "Wood 7928c7472851f08047bb4eff",
+          "continuation": "Wood 69992a4c7c551935773bc78c",
+          "before_max_vertex_gap_mm": 0.0625852241718565,
+          "after_max_vertex_gap_mm": 0.0625852241718565,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 2.2900009155273438
+            },
+            "bark_light": {
+              "before": 0.08124542236328125,
+              "after": 0.08124542236328125
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.03843563092068221,
+          "after_radial_tangent_disagreement": 0.03843563092068221
+        },
+        {
+          "parent": "Wood 69992a4c7c551935773bc78c",
+          "continuation": "Wood 21eb96442b45c2013317a22b",
+          "before_max_vertex_gap_mm": 0.06212124375002099,
+          "after_max_vertex_gap_mm": 0.06212124375002099,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 2.2900009155273438
+            },
+            "bark_light": {
+              "before": 0.03901100158691406,
+              "after": 0.03901100158691406
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.029735256610051712,
+          "after_radial_tangent_disagreement": 0.029735256610051712
+        },
+        {
+          "parent": "Wood 21eb96442b45c2013317a22b",
+          "continuation": "Wood 2e31c1cfebe2b7ef5cd29819",
+          "before_max_vertex_gap_mm": 0.11647380318562436,
+          "after_max_vertex_gap_mm": 0.11647380318562436,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 9.579994201660156,
+              "after": 9.579994201660156
+            },
+            "bark_light": {
+              "before": 0.034322381019592285,
+              "after": 0.034322381019592285
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 3.725290298461914e-09,
+              "after": 3.725290298461914e-09
+            }
+          },
+          "before_radial_tangent_disagreement": 0.017183266919904093,
+          "after_radial_tangent_disagreement": 0.017183266919904093
+        }
+      ],
+      "suppressed_inner_caps": 0
+    },
+    {
+      "frame": 48,
+      "joints": [
+        {
+          "parent": "Wood 1c73bbb2b483902c68e1709e",
+          "continuation": "Wood 7928c7472851f08047bb4eff",
+          "before_max_vertex_gap_mm": 0.08561089731656149,
+          "after_max_vertex_gap_mm": 0.0671190218507852,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 1.7953643798828125
+            },
+            "bark_light": {
+              "before": 0.001172184944152832,
+              "after": 0.0009189844131469727
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.038225501467872285,
+          "after_radial_tangent_disagreement": 0.029968876687392326
+        },
+        {
+          "parent": "Wood 7928c7472851f08047bb4eff",
+          "continuation": "Wood 69992a4c7c551935773bc78c",
+          "before_max_vertex_gap_mm": 0.0632860720977292,
+          "after_max_vertex_gap_mm": 0.049616334999070213,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 1.7953567504882812
+            },
+            "bark_light": {
+              "before": 0.08124542236328125,
+              "after": 0.06369638442993164
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.04338949660971485,
+          "after_radial_tangent_disagreement": 0.03401780859886871
+        },
+        {
+          "parent": "Wood 69992a4c7c551935773bc78c",
+          "continuation": "Wood 21eb96442b45c2013317a22b",
+          "before_max_vertex_gap_mm": 0.06308595191190265,
+          "after_max_vertex_gap_mm": 0.04945940854203002,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 1.7953567504882812
+            },
+            "bark_light": {
+              "before": 0.03901100158691406,
+              "after": 0.030584633350372314
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.03395601002060399,
+          "after_radial_tangent_disagreement": 0.026621259316882678
+        },
+        {
+          "parent": "Wood 21eb96442b45c2013317a22b",
+          "continuation": "Wood 2e31c1cfebe2b7ef5cd29819",
+          "before_max_vertex_gap_mm": 0.11946758818747934,
+          "after_max_vertex_gap_mm": 0.09366190733585336,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 9.579994201660156,
+              "after": 7.510719299316406
+            },
+            "bark_light": {
+              "before": 0.034322381019592285,
+              "after": 0.0269087553024292
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 3.725290298461914e-09,
+              "after": 3.725290298461914e-09
+            }
+          },
+          "before_radial_tangent_disagreement": 0.019677993827516872,
+          "after_radial_tangent_disagreement": 0.015427551586874848
+        }
+      ],
+      "suppressed_inner_caps": 0
+    },
+    {
+      "frame": 90,
+      "joints": [
+        {
+          "parent": "Wood 1c73bbb2b483902c68e1709e",
+          "continuation": "Wood 7928c7472851f08047bb4eff",
+          "before_max_vertex_gap_mm": 0.08562883168844476,
+          "after_max_vertex_gap_mm": 0.006949529494192154,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.18584442138671875
+            },
+            "bark_light": {
+              "before": 0.001172184944152832,
+              "after": 9.512901306152344e-05
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.038370908300312145,
+          "after_radial_tangent_disagreement": 0.0031141407461583864
+        },
+        {
+          "parent": "Wood 7928c7472851f08047bb4eff",
+          "continuation": "Wood 69992a4c7c551935773bc78c",
+          "before_max_vertex_gap_mm": 0.0633115825639837,
+          "after_max_vertex_gap_mm": 0.005138346704392087,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.18584442138671875
+            },
+            "bark_light": {
+              "before": 0.08124542236328125,
+              "after": 0.006593585014343262
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.04310422846997443,
+          "after_radial_tangent_disagreement": 0.0034982263485637977
+        },
+        {
+          "parent": "Wood 69992a4c7c551935773bc78c",
+          "continuation": "Wood 21eb96442b45c2013317a22b",
+          "before_max_vertex_gap_mm": 0.06309999361108654,
+          "after_max_vertex_gap_mm": 0.005121529846510379,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.18584442138671875
+            },
+            "bark_light": {
+              "before": 0.03901100158691406,
+              "after": 0.003166019916534424
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.034164682426456414,
+          "after_radial_tangent_disagreement": 0.002772798123721937
+        },
+        {
+          "parent": "Wood 21eb96442b45c2013317a22b",
+          "continuation": "Wood 2e31c1cfebe2b7ef5cd29819",
+          "before_max_vertex_gap_mm": 0.11964269318331754,
+          "after_max_vertex_gap_mm": 0.00971006319971038,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 9.579994201660156,
+              "after": 0.7774734497070312
+            },
+            "bark_light": {
+              "before": 0.034322381019592285,
+              "after": 0.00278550386428833
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 3.725290298461914e-09,
+              "after": 3.725290298461914e-09
+            }
+          },
+          "before_radial_tangent_disagreement": 0.019728649210685744,
+          "after_radial_tangent_disagreement": 0.0016013010311707507
+        }
+      ],
+      "suppressed_inner_caps": 0
+    },
+    {
+      "frame": 104,
+      "joints": [
+        {
+          "parent": "Wood 1c73bbb2b483902c68e1709e",
+          "continuation": "Wood 7928c7472851f08047bb4eff",
+          "before_max_vertex_gap_mm": 0.08562719837202797,
+          "after_max_vertex_gap_mm": 5.362380761653185e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.001172184944152832,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.03837752199010596,
+          "after_radial_tangent_disagreement": 9.600703926887482e-07
+        },
+        {
+          "parent": "Wood 7928c7472851f08047bb4eff",
+          "continuation": "Wood 69992a4c7c551935773bc78c",
+          "before_max_vertex_gap_mm": 0.06329405470275835,
+          "after_max_vertex_gap_mm": 4.894486446245708e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.08124542236328125,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.04298312591369632,
+          "after_radial_tangent_disagreement": 8.75468276431961e-07
+        },
+        {
+          "parent": "Wood 69992a4c7c551935773bc78c",
+          "continuation": "Wood 21eb96442b45c2013317a22b",
+          "before_max_vertex_gap_mm": 0.06306396815569436,
+          "after_max_vertex_gap_mm": 5.6650140604919006e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.03901100158691406,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.03417759709049306,
+          "after_radial_tangent_disagreement": 7.233989646372889e-07
+        },
+        {
+          "parent": "Wood 21eb96442b45c2013317a22b",
+          "continuation": "Wood 2e31c1cfebe2b7ef5cd29819",
+          "before_max_vertex_gap_mm": 0.11952658651369047,
+          "after_max_vertex_gap_mm": 5.3551048040390015e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 9.579994201660156,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.034322381019592285,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 3.725290298461914e-09,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.019733520986300376,
+          "after_radial_tangent_disagreement": 7.918547651712551e-07
+        }
+      ],
+      "suppressed_inner_caps": 8
+    },
+    {
+      "frame": 180,
+      "joints": [
+        {
+          "parent": "Wood 1c73bbb2b483902c68e1709e",
+          "continuation": "Wood 7928c7472851f08047bb4eff",
+          "before_max_vertex_gap_mm": 0.47812223372368823,
+          "after_max_vertex_gap_mm": 4.1254679672420025e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.001172184944152832,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.06938990025806671,
+          "after_radial_tangent_disagreement": 6.271722480594137e-07
+        },
+        {
+          "parent": "Wood 7928c7472851f08047bb4eff",
+          "continuation": "Wood 69992a4c7c551935773bc78c",
+          "before_max_vertex_gap_mm": 0.22250963640407348,
+          "after_max_vertex_gap_mm": 5.243860943967108e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.08124542236328125,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.06491310303187689,
+          "after_radial_tangent_disagreement": 7.03930763327369e-07
+        },
+        {
+          "parent": "Wood 69992a4c7c551935773bc78c",
+          "continuation": "Wood 21eb96442b45c2013317a22b",
+          "before_max_vertex_gap_mm": 0.17496630009131695,
+          "after_max_vertex_gap_mm": 5.04764807146946e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.03901100158691406,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.06454736703831745,
+          "after_radial_tangent_disagreement": 6.486626511849676e-07
+        },
+        {
+          "parent": "Wood 21eb96442b45c2013317a22b",
+          "continuation": "Wood 2e31c1cfebe2b7ef5cd29819",
+          "before_max_vertex_gap_mm": 0.4643779040278011,
+          "after_max_vertex_gap_mm": 5.707913391353219e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 9.579994201660156,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.034322381019592285,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 3.725290298461914e-09,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.03659670973605094,
+          "after_radial_tangent_disagreement": 7.860844778444373e-07
+        }
+      ],
+      "suppressed_inner_caps": 8
+    },
+    {
+      "frame": 365,
+      "joints": [
+        {
+          "parent": "Wood 1c73bbb2b483902c68e1709e",
+          "continuation": "Wood 7928c7472851f08047bb4eff",
+          "before_max_vertex_gap_mm": 1.454044701316555,
+          "after_max_vertex_gap_mm": 5.296897143125534e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.001172184944152832,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.12742660057728725,
+          "after_radial_tangent_disagreement": 7.911695377560954e-07
+        },
+        {
+          "parent": "Wood 7928c7472851f08047bb4eff",
+          "continuation": "Wood 69992a4c7c551935773bc78c",
+          "before_max_vertex_gap_mm": 0.5476061777660536,
+          "after_max_vertex_gap_mm": 5.472758446607347e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.08124542236328125,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.10706757372127695,
+          "after_radial_tangent_disagreement": 7.329292581858164e-07
+        },
+        {
+          "parent": "Wood 69992a4c7c551935773bc78c",
+          "continuation": "Wood 21eb96442b45c2013317a22b",
+          "before_max_vertex_gap_mm": 0.619869826350698,
+          "after_max_vertex_gap_mm": 5.4333039927567894e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.03901100158691406,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.12037742532330441,
+          "after_radial_tangent_disagreement": 9.520940589194762e-07
+        },
+        {
+          "parent": "Wood 21eb96442b45c2013317a22b",
+          "continuation": "Wood 2e31c1cfebe2b7ef5cd29819",
+          "before_max_vertex_gap_mm": 0.9546535525266724,
+          "after_max_vertex_gap_mm": 5.685312415973646e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 9.579994201660156,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.034322381019592285,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 3.725290298461914e-09,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.0699541903462848,
+          "after_radial_tangent_disagreement": 9.403362369011594e-07
+        }
+      ],
+      "suppressed_inner_caps": 8
+    },
+    {
+      "frame": 500,
+      "joints": [
+        {
+          "parent": "Wood 1c73bbb2b483902c68e1709e",
+          "continuation": "Wood 7928c7472851f08047bb4eff",
+          "before_max_vertex_gap_mm": 1.7828482795176155,
+          "after_max_vertex_gap_mm": 4.94765117764473e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.001172184944152832,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.150825406240583,
+          "after_radial_tangent_disagreement": 6.789927740637195e-07
+        },
+        {
+          "parent": "Wood 7928c7472851f08047bb4eff",
+          "continuation": "Wood 69992a4c7c551935773bc78c",
+          "before_max_vertex_gap_mm": 0.684822563153541,
+          "after_max_vertex_gap_mm": 5.413312464952469e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.08124542236328125,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.12519075103142627,
+          "after_radial_tangent_disagreement": 7.604126354704766e-07
+        },
+        {
+          "parent": "Wood 69992a4c7c551935773bc78c",
+          "continuation": "Wood 21eb96442b45c2013317a22b",
+          "before_max_vertex_gap_mm": 0.7811459223175417,
+          "after_max_vertex_gap_mm": 5.669796681909785e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.03901100158691406,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.14261644488337555,
+          "after_radial_tangent_disagreement": 1.0504558219379286e-06
+        },
+        {
+          "parent": "Wood 21eb96442b45c2013317a22b",
+          "continuation": "Wood 2e31c1cfebe2b7ef5cd29819",
+          "before_max_vertex_gap_mm": 1.0686533272200966,
+          "after_max_vertex_gap_mm": 6.731987136789114e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 9.579994201660156,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.034322381019592285,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 3.725290298461914e-09,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.08374489676685477,
+          "after_radial_tangent_disagreement": 9.520081017635356e-07
+        }
+      ],
+      "suppressed_inner_caps": 8
+    },
+    {
+      "frame": 760,
+      "joints": [
+        {
+          "parent": "Wood 1c73bbb2b483902c68e1709e",
+          "continuation": "Wood 7928c7472851f08047bb4eff",
+          "before_max_vertex_gap_mm": 3.2683468297059637,
+          "after_max_vertex_gap_mm": 5.3551048040390015e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.001172184944152832,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.2460217011307006,
+          "after_radial_tangent_disagreement": 6.397296677306688e-07
+        },
+        {
+          "parent": "Wood 7928c7472851f08047bb4eff",
+          "continuation": "Wood 69992a4c7c551935773bc78c",
+          "before_max_vertex_gap_mm": 1.710257355605219,
+          "after_max_vertex_gap_mm": 5.589147975741794e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.08124542236328125,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.18917812093743885,
+          "after_radial_tangent_disagreement": 7.32303431744792e-07
+        },
+        {
+          "parent": "Wood 69992a4c7c551935773bc78c",
+          "continuation": "Wood 21eb96442b45c2013317a22b",
+          "before_max_vertex_gap_mm": 1.298370269337536,
+          "after_max_vertex_gap_mm": 5.6650140604919006e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.03901100158691406,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.22339312802121108,
+          "after_radial_tangent_disagreement": 6.684946407790087e-07
+        },
+        {
+          "parent": "Wood 21eb96442b45c2013317a22b",
+          "continuation": "Wood 2e31c1cfebe2b7ef5cd29819",
+          "before_max_vertex_gap_mm": 1.7419393177149591,
+          "after_max_vertex_gap_mm": 6.075943052163296e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 9.579994201660156,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.034322381019592285,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 3.725290298461914e-09,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.13155179745925777,
+          "after_radial_tangent_disagreement": 9.34289592896687e-07
+        }
+      ],
+      "suppressed_inner_caps": 8
+    },
+    {
+      "frame": 1260,
+      "joints": [
+        {
+          "parent": "Wood 1c73bbb2b483902c68e1709e",
+          "continuation": "Wood 7928c7472851f08047bb4eff",
+          "before_max_vertex_gap_mm": 8.123563275264901,
+          "after_max_vertex_gap_mm": 5.3551048040390015e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.001172184944152832,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.5205556674381345,
+          "after_radial_tangent_disagreement": 9.187788948138787e-07
+        },
+        {
+          "parent": "Wood 7928c7472851f08047bb4eff",
+          "continuation": "Wood 69992a4c7c551935773bc78c",
+          "before_max_vertex_gap_mm": 2.417577892462675,
+          "after_max_vertex_gap_mm": 4.822461674271147e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.08124542236328125,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.3996311357145975,
+          "after_radial_tangent_disagreement": 1.0629450294546746e-06
+        },
+        {
+          "parent": "Wood 69992a4c7c551935773bc78c",
+          "continuation": "Wood 21eb96442b45c2013317a22b",
+          "before_max_vertex_gap_mm": 3.8676471646306325,
+          "after_max_vertex_gap_mm": 5.6650140604919006e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.03901100158691406,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.5114695635286493,
+          "after_radial_tangent_disagreement": 7.500069779195084e-07
+        },
+        {
+          "parent": "Wood 21eb96442b45c2013317a22b",
+          "continuation": "Wood 2e31c1cfebe2b7ef5cd29819",
+          "before_max_vertex_gap_mm": 2.414130743367212,
+          "after_max_vertex_gap_mm": 5.268356063861754e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 9.579994201660156,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.034322381019592285,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 3.725290298461914e-09,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.3330026130462112,
+          "after_radial_tangent_disagreement": 8.817608040271906e-07
+        }
+      ],
+      "suppressed_inner_caps": 8
+    },
+    {
+      "frame": 1801,
+      "joints": [
+        {
+          "parent": "Wood 1c73bbb2b483902c68e1709e",
+          "continuation": "Wood 7928c7472851f08047bb4eff",
+          "before_max_vertex_gap_mm": 12.49742155034985,
+          "after_max_vertex_gap_mm": 5.122274160385132e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.001172184944152832,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.8669017680579592,
+          "after_radial_tangent_disagreement": 6.3768608750872e-07
+        },
+        {
+          "parent": "Wood 7928c7472851f08047bb4eff",
+          "continuation": "Wood 69992a4c7c551935773bc78c",
+          "before_max_vertex_gap_mm": 6.548010390525696,
+          "after_max_vertex_gap_mm": 5.587935447692871e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.08124542236328125,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.713019424803778,
+          "after_radial_tangent_disagreement": 7.200604885478237e-07
+        },
+        {
+          "parent": "Wood 69992a4c7c551935773bc78c",
+          "continuation": "Wood 21eb96442b45c2013317a22b",
+          "before_max_vertex_gap_mm": 6.685589185430538,
+          "after_max_vertex_gap_mm": 5.587935447692871e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.03901100158691406,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.9284310462548225,
+          "after_radial_tangent_disagreement": 1.197470973541878e-06
+        },
+        {
+          "parent": "Wood 21eb96442b45c2013317a22b",
+          "continuation": "Wood 2e31c1cfebe2b7ef5cd29819",
+          "before_max_vertex_gap_mm": 5.631552148067314,
+          "after_max_vertex_gap_mm": 1.133959336381957e-05,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 9.579994201660156,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.034322381019592285,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 3.725290298461914e-09,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.6292158867355305,
+          "after_radial_tangent_disagreement": 1.072213739380862e-06
+        }
+      ],
+      "suppressed_inner_caps": 8
+    },
+    {
+      "frame": 2450,
+      "joints": [
+        {
+          "parent": "Wood 1c73bbb2b483902c68e1709e",
+          "continuation": "Wood 7928c7472851f08047bb4eff",
+          "before_max_vertex_gap_mm": 3.7703582296754434,
+          "after_max_vertex_gap_mm": 4.656612873077393e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.001172184944152832,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 1.2522456774857091,
+          "after_radial_tangent_disagreement": 1.4382957034324468e-06
+        },
+        {
+          "parent": "Wood 7928c7472851f08047bb4eff",
+          "continuation": "Wood 69992a4c7c551935773bc78c",
+          "before_max_vertex_gap_mm": 1.9786040673793834,
+          "after_max_vertex_gap_mm": 9.497663962827594e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.08124542236328125,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 1.1688216751982545,
+          "after_radial_tangent_disagreement": 1.82108991986984e-06
+        },
+        {
+          "parent": "Wood 69992a4c7c551935773bc78c",
+          "continuation": "Wood 21eb96442b45c2013317a22b",
+          "before_max_vertex_gap_mm": 2.0341668048705466,
+          "after_max_vertex_gap_mm": 8.33000234328132e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.03901100158691406,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 1.4614330070700599,
+          "after_radial_tangent_disagreement": 1.2836490725462708e-06
+        },
+        {
+          "parent": "Wood 21eb96442b45c2013317a22b",
+          "continuation": "Wood 2e31c1cfebe2b7ef5cd29819",
+          "before_max_vertex_gap_mm": 1.7098614310154596,
+          "after_max_vertex_gap_mm": 1.1926748300777466e-05,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 9.579994201660156,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.034322381019592285,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 3.725290298461914e-09,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 0.9538034881055926,
+          "after_radial_tangent_disagreement": 1.4125590848877738e-06
+        }
+      ],
+      "suppressed_inner_caps": 8
+    },
+    {
+      "frame": 2972,
+      "joints": [
+        {
+          "parent": "Wood 1c73bbb2b483902c68e1709e",
+          "continuation": "Wood 7928c7472851f08047bb4eff",
+          "before_max_vertex_gap_mm": 1.3504177331924438e-05,
+          "after_max_vertex_gap_mm": 4.656612873077393e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.001172184944152832,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 1.4628014224158092,
+          "after_radial_tangent_disagreement": 1.219178267934134e-06
+        },
+        {
+          "parent": "Wood 7928c7472851f08047bb4eff",
+          "continuation": "Wood 69992a4c7c551935773bc78c",
+          "before_max_vertex_gap_mm": 2.1821585509665274e-05,
+          "after_max_vertex_gap_mm": 1.148211584048155e-05,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.08124542236328125,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 1.3732615075406018,
+          "after_radial_tangent_disagreement": 1.3389757338654428e-06
+        },
+        {
+          "parent": "Wood 69992a4c7c551935773bc78c",
+          "continuation": "Wood 21eb96442b45c2013317a22b",
+          "before_max_vertex_gap_mm": 5.3150702541248034e-05,
+          "after_max_vertex_gap_mm": 8.33000234328132e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.03901100158691406,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 1.7076943052399465,
+          "after_radial_tangent_disagreement": 1.467475936197916e-06
+        },
+        {
+          "parent": "Wood 21eb96442b45c2013317a22b",
+          "continuation": "Wood 2e31c1cfebe2b7ef5cd29819",
+          "before_max_vertex_gap_mm": 4.5320112483935204e-05,
+          "after_max_vertex_gap_mm": 1.2529663785429402e-05,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 9.579994201660156,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.034322381019592285,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 3.725290298461914e-09,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 1.1042005739983651,
+          "after_radial_tangent_disagreement": 1.252199610168118e-06
+        }
+      ],
+      "suppressed_inner_caps": 8
+    },
+    {
+      "frame": 3004,
+      "joints": [
+        {
+          "parent": "Wood 1c73bbb2b483902c68e1709e",
+          "continuation": "Wood 7928c7472851f08047bb4eff",
+          "before_max_vertex_gap_mm": 2.421438694000244e-05,
+          "after_max_vertex_gap_mm": 5.587935447692871e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.001172184944152832,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 1.4627494804576935,
+          "after_radial_tangent_disagreement": 1.2779041806579352e-06
+        },
+        {
+          "parent": "Wood 7928c7472851f08047bb4eff",
+          "continuation": "Wood 69992a4c7c551935773bc78c",
+          "before_max_vertex_gap_mm": 3.378532295528251e-05,
+          "after_max_vertex_gap_mm": 1.208029852348645e-05,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.08124542236328125,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 1.3734200125825962,
+          "after_radial_tangent_disagreement": 1.8553211291093824e-06
+        },
+        {
+          "parent": "Wood 69992a4c7c551935773bc78c",
+          "continuation": "Wood 21eb96442b45c2013317a22b",
+          "before_max_vertex_gap_mm": 5.385589709431291e-05,
+          "after_max_vertex_gap_mm": 1.1175870895385742e-05,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.03901100158691406,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 1.7076179744308664,
+          "after_radial_tangent_disagreement": 1.946687380141115e-06
+        },
+        {
+          "parent": "Wood 21eb96442b45c2013317a22b",
+          "continuation": "Wood 2e31c1cfebe2b7ef5cd29819",
+          "before_max_vertex_gap_mm": 6.969379981558662e-05,
+          "after_max_vertex_gap_mm": 1.249500351492198e-05,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 9.579994201660156,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.034322381019592285,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 3.725290298461914e-09,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 1.1046133370716467,
+          "after_radial_tangent_disagreement": 1.128504241514335e-06
+        }
+      ],
+      "suppressed_inner_caps": 8
+    },
+    {
+      "frame": 3098,
+      "joints": [
+        {
+          "parent": "Wood 1c73bbb2b483902c68e1709e",
+          "continuation": "Wood 7928c7472851f08047bb4eff",
+          "before_max_vertex_gap_mm": 2.7241185307502747e-05,
+          "after_max_vertex_gap_mm": 5.122274160385132e-06,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.001172184944152832,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 1.4670275177155463,
+          "after_radial_tangent_disagreement": 1.3012788312620577e-06
+        },
+        {
+          "parent": "Wood 7928c7472851f08047bb4eff",
+          "continuation": "Wood 69992a4c7c551935773bc78c",
+          "before_max_vertex_gap_mm": 3.93366666174361e-05,
+          "after_max_vertex_gap_mm": 1.5274825940706514e-05,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.08124542236328125,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 1.377428799214116,
+          "after_radial_tangent_disagreement": 1.4454197670001158e-06
+        },
+        {
+          "parent": "Wood 69992a4c7c551935773bc78c",
+          "continuation": "Wood 21eb96442b45c2013317a22b",
+          "before_max_vertex_gap_mm": 5.6468031569020254e-05,
+          "after_max_vertex_gap_mm": 1.0536712127723508e-05,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 2.2900009155273438,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.03901100158691406,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 0.0,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 1.713395788134466,
+          "after_radial_tangent_disagreement": 2.081347630911529e-06
+        },
+        {
+          "parent": "Wood 21eb96442b45c2013317a22b",
+          "continuation": "Wood 2e31c1cfebe2b7ef5cd29819",
+          "before_max_vertex_gap_mm": 5.8682560784686786e-05,
+          "after_max_vertex_gap_mm": 1.2355390155149251e-05,
+          "shader_channel_gap": {
+            "bark_birth": {
+              "before": 9.579994201660156,
+              "after": 0.0
+            },
+            "bark_light": {
+              "before": 0.034322381019592285,
+              "after": 0.0
+            },
+            "grey_branch": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "outer_grain": {
+              "before": 3.725290298461914e-09,
+              "after": 0.0
+            }
+          },
+          "before_radial_tangent_disagreement": 1.1076799505422223,
+          "after_radial_tangent_disagreement": 1.2584037019354247e-06
+        }
+      ],
+      "suppressed_inner_caps": 8
+    }
+  ],
+  "material_fields": [
+    "bark_birth",
+    "bark_light",
+    "grey_branch",
+    "outer_grain"
+  ],
+  "original_reference_pose_comparisons": 75,
+  "original_reference_max_mm": 0.0,
+  "origin_pose_comparisons": 17,
+  "original_origin_axis_max_mm": 0.0,
+  "maximum_centreline_shift_mm": 0.001230643854484155,
+  "old_hidden_ghosts_are_never_rendered": true
+}

@@ -1,0 +1,14 @@
+{
+  "frame": 927,
+  "scene": "Maple | One continuous life",
+  "label": "The same young tree in the native reading",
+  "camera": "VSE",
+  "resolution": [
+    480,
+    360
+  ],
+  "samples": 4,
+  "elapsed": 4.44,
+  "mapped_source": "Maple | Between the Lobes",
+  "mapped_native_frame": 760
+}

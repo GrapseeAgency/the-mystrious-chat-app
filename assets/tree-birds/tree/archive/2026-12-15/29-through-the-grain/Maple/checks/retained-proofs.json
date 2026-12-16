@@ -1,0 +1,107 @@
+{
+  "parent": "Sealed cloud Maple | The Same Fork",
+  "sealed_bundle_sha256": "833d5a901417cb5da067a8576406ea6f92ce0aa14f14d9b1341a848ed2228d84",
+  "sealed_manifest_sha256": "6dfa42741f323683d586c1d14308ea91e26c7f8e7181f0d3c70b26ef6d7c0d24",
+  "unchanged": [
+    {
+      "original": "Proof/retained/retained-00-OA0001.png",
+      "local": "Proof/retained/retained-00-OA0001.png",
+      "sha256": "95fe9423b6d8cec2807282f06f107f49324c42a82114df0ff44bf38d49222a27"
+    },
+    {
+      "original": "Proof/retained/retained-00-OA0001.json",
+      "local": "Proof/retained/retained-00-OA0001.json",
+      "sha256": "71cb8c79cd5a74befd5bbdeda6ce563de77376fbfbe9a0f50e945267146bb9f2"
+    },
+    {
+      "original": "Proof/retained/retained-01-OC0032.png",
+      "local": "Proof/retained/retained-01-OC0032.png",
+      "sha256": "9642b18581c95f0d7b817816ecb31efa56b9b5efb288d6dcc5d2ff2ece0a0459"
+    },
+    {
+      "original": "Proof/retained/retained-01-OC0032.json",
+      "local": "Proof/retained/retained-01-OC0032.json",
+      "sha256": "9d8292f1a4766d9718cd8fff4013d4c6a266039a3a01346621fd96bb160b3225"
+    },
+    {
+      "original": "Proof/retained/retained-02-AP0066.png",
+      "local": "Proof/retained/retained-02-AP0066.png",
+      "sha256": "77524767a71661621cac77a5c38f4a2ea464ddc7b5f43366c152a83c252f41b1"
+    },
+    {
+      "original": "Proof/retained/retained-02-AP0066.json",
+      "local": "Proof/retained/retained-02-AP0066.json",
+      "sha256": "5e483b7789e34fb91b89159f99ecc47ba65134aef632ab17430d0566dfdcb909"
+    },
+    {
+      "original": "Proof/close/close-02-LA0099.png",
+      "local": "Proof/retained/retained-03-LA0099.png",
+      "sha256": "70524aa7e3e3768c97e7f8e141fa1cf3dab1b6a430a78e86bdda5b157c04003e"
+    },
+    {
+      "original": "Proof/close/close-02-LA0099.json",
+      "local": "Proof/retained/retained-03-LA0099.json",
+      "sha256": "3d8dc9da73c9905854b35af9bc2ae6bc66b509f83278ebc1b1e65404a889e328"
+    },
+    {
+      "original": "Proof/close/close-06-LB0124.png",
+      "local": "Proof/retained/retained-04-LB0124.png",
+      "sha256": "c4eec2765aaf6f886025ed57f8dc84e82707019709a4c5cee22c32c2ee500a4a"
+    },
+    {
+      "original": "Proof/close/close-06-LB0124.json",
+      "local": "Proof/retained/retained-04-LB0124.json",
+      "sha256": "7552458397c7622d55b06b7b8a9ad82fc9fad5ecf0b40b7a927d20d0ee32b428"
+    },
+    {
+      "original": "Proof/sequence/sequence-01-VSE0167.png",
+      "local": "Proof/retained/retained-05-VSE0167.png",
+      "sha256": "23e4afb8cbdd7abed13f1309d8f73a33c1a00310b82674e2005c9bacee812472"
+    },
+    {
+      "original": "Proof/sequence/sequence-01-VSE0167.json",
+      "local": "Proof/retained/retained-05-VSE0167.json",
+      "sha256": "6c8f1475775aef4aa2c151e6fdda400611731c0397e0d73943820c9dec0ad61f"
+    },
+    {
+      "original": "Proof/retained/retained-03-AG3026.png",
+      "local": "Proof/retained/retained-06-AG3026.png",
+      "sha256": "3aa4b31787fb66c7f5d4213a1118440c8b881c5628a37d2f1b37c9aa749130c6"
+    },
+    {
+      "original": "Proof/retained/retained-03-AG3026.json",
+      "local": "Proof/retained/retained-06-AG3026.json",
+      "sha256": "bd4f070e6bd92a0701ff2a1792cfbc9ce33649afc5302e71975ba54ed202cb72"
+    },
+    {
+      "original": "Proof/retained/retained-04-O3064.png",
+      "local": "Proof/retained/retained-07-O3064.png",
+      "sha256": "99553415559fcdd8e66beb5f77f0455be3eaec717f42b6b70ae8cca252df8b6f"
+    },
+    {
+      "original": "Proof/retained/retained-04-O3064.json",
+      "local": "Proof/retained/retained-07-O3064.json",
+      "sha256": "3f5755e2eeda56cd9ed8a5bf755336b4bf9e463696d82e73fbef954fbc0e2c9f"
+    },
+    {
+      "original": "Proof/phone/phone-00-PO0094.png",
+      "local": "Proof/retained/retained-08-PO0094.png",
+      "sha256": "c3c4883a9abee024b2e929b3ceb95c91a6211cd2c53664daca59ae2db685f2ca"
+    },
+    {
+      "original": "Proof/phone/phone-00-PO0094.json",
+      "local": "Proof/retained/retained-08-PO0094.json",
+      "sha256": "edba98ce1626a3a322a126d81a4cdd2c4f111a44a0a99d9a657da38aea6697e1"
+    },
+    {
+      "original": "Proof/phone/phone-01-PO0116.png",
+      "local": "Proof/retained/retained-09-PO0116.png",
+      "sha256": "3ac25a1f4c487635a59ccd258dac92e6fc3133d8eb56bf20106a0969c332696b"
+    },
+    {
+      "original": "Proof/phone/phone-01-PO0116.json",
+      "local": "Proof/retained/retained-09-PO0116.json",
+      "sha256": "2dac7891b55e46093aeb4a3f79c765f763ecfb356e98f166b96486252b101d03"
+    }
+  ]
+}
