@@ -1,0 +1,1447 @@
+{
+  "exact_parent_sha256": "0073adb300135603a6650c880cd1eae89317bc802410f1e38221ac01169a21ed",
+  "roles": [
+    {
+      "flier": "Aoba • on air 002",
+      "source": "A · arm2.side0.shoot0__n5__raceme__9__fl10",
+      "control": "Hirari · release relief 001",
+      "first": 756,
+      "rejoins_exact_original_at": 765
+    },
+    {
+      "flier": "Aoba • on air 003",
+      "source": "A · arm2.side0.shoot0__n5__raceme__9__fl11",
+      "control": "Hirari · release relief 002",
+      "first": 755,
+      "rejoins_exact_original_at": 764
+    },
+    {
+      "flier": "Aoba • on air 004",
+      "source": "A · arm2.side0.shoot0__n5__raceme__9__fl12",
+      "control": "Hirari · release relief 003",
+      "first": 758,
+      "rejoins_exact_original_at": 767
+    },
+    {
+      "flier": "Aoba • on air 005",
+      "source": "A · arm2.side0.shoot0__n5__raceme__9__fl13",
+      "control": "Hirari · release relief 004",
+      "first": 759,
+      "rejoins_exact_original_at": 768
+    },
+    {
+      "flier": "Aoba • on air 007",
+      "source": "A · arm2.side0.shoot0__n5__raceme__9__fl15",
+      "control": "Hirari · release relief 005",
+      "first": 758,
+      "rejoins_exact_original_at": 767
+    },
+    {
+      "flier": "Aoba • on air 008",
+      "source": "A · arm2.side0.shoot0__n5__raceme__9__fl2",
+      "control": "Hirari · release relief 006",
+      "first": 745,
+      "rejoins_exact_original_at": 754
+    },
+    {
+      "flier": "Aoba • on air 010",
+      "source": "A · arm2.side0.shoot0__n5__raceme__9__fl4",
+      "control": "Hirari · release relief 007",
+      "first": 747,
+      "rejoins_exact_original_at": 756
+    },
+    {
+      "flier": "Aoba • on air 011",
+      "source": "A · arm2.side0.shoot0__n5__raceme__9__fl5",
+      "control": "Hirari · release relief 008",
+      "first": 748,
+      "rejoins_exact_original_at": 757
+    },
+    {
+      "flier": "Aoba • on air 012",
+      "source": "A · arm2.side0.shoot0__n5__raceme__9__fl6",
+      "control": "Hirari · release relief 009",
+      "first": 749,
+      "rejoins_exact_original_at": 758
+    },
+    {
+      "flier": "Aoba • on air 013",
+      "source": "A · arm2.side0.shoot0__n5__raceme__9__fl7",
+      "control": "Hirari · release relief 010",
+      "first": 752,
+      "rejoins_exact_original_at": 761
+    },
+    {
+      "flier": "Aoba • on air 015",
+      "source": "A · arm2.side0.shoot0__n5__raceme__9__fl9",
+      "control": "Hirari · release relief 011",
+      "first": 754,
+      "rejoins_exact_original_at": 763
+    },
+    {
+      "flier": "Aoba • on air 016",
+      "source": "A · arm2.side0.shoot0__n6__raceme__9__fl1",
+      "control": "Hirari · release relief 012",
+      "first": 751,
+      "rejoins_exact_original_at": 760
+    },
+    {
+      "flier": "Aoba • on air 017",
+      "source": "A · arm2.side0.shoot0__n6__raceme__9__fl10",
+      "control": "Hirari · release relief 013",
+      "first": 762,
+      "rejoins_exact_original_at": 771
+    },
+    {
+      "flier": "Aoba • on air 018",
+      "source": "A · arm2.side0.shoot0__n6__raceme__9__fl11",
+      "control": "Hirari · release relief 014",
+      "first": 767,
+      "rejoins_exact_original_at": 776
+    },
+    {
+      "flier": "Aoba • on air 019",
+      "source": "A · arm2.side0.shoot0__n6__raceme__9__fl12",
+      "control": "Hirari · release relief 015",
+      "first": 764,
+      "rejoins_exact_original_at": 773
+    },
+    {
+      "flier": "Aoba • on air 020",
+      "source": "A · arm2.side0.shoot0__n6__raceme__9__fl13",
+      "control": "Hirari · release relief 016",
+      "first": 765,
+      "rejoins_exact_original_at": 774
+    },
+    {
+      "flier": "Aoba • on air 021",
+      "source": "A · arm2.side0.shoot0__n6__raceme__9__fl14",
+      "control": "Hirari · release relief 017",
+      "first": 768,
+      "rejoins_exact_original_at": 777
+    },
+    {
+      "flier": "Aoba • on air 022",
+      "source": "A · arm2.side0.shoot0__n6__raceme__9__fl2",
+      "control": "Hirari · release relief 018",
+      "first": 754,
+      "rejoins_exact_original_at": 763
+    },
+    {
+      "flier": "Aoba • on air 023",
+      "source": "A · arm2.side0.shoot0__n6__raceme__9__fl3",
+      "control": "Hirari · release relief 019",
+      "first": 755,
+      "rejoins_exact_original_at": 764
+    },
+    {
+      "flier": "Aoba • on air 024",
+      "source": "A · arm2.side0.shoot0__n6__raceme__9__fl4",
+      "control": "Hirari · release relief 020",
+      "first": 756,
+      "rejoins_exact_original_at": 765
+    },
+    {
+      "flier": "Aoba • on air 025",
+      "source": "A · arm2.side0.shoot0__n6__raceme__9__fl5",
+      "control": "Hirari · release relief 021",
+      "first": 757,
+      "rejoins_exact_original_at": 766
+    },
+    {
+      "flier": "Aoba • on air 026",
+      "source": "A · arm2.side0.shoot0__n6__raceme__9__fl6",
+      "control": "Hirari · release relief 022",
+      "first": 758,
+      "rejoins_exact_original_at": 767
+    },
+    {
+      "flier": "Aoba • on air 027",
+      "source": "A · arm2.side0.shoot0__n6__raceme__9__fl7",
+      "control": "Hirari · release relief 023",
+      "first": 757,
+      "rejoins_exact_original_at": 766
+    },
+    {
+      "flier": "Aoba • on air 028",
+      "source": "A · arm2.side0.shoot0__n6__raceme__9__fl8",
+      "control": "Hirari · release relief 024",
+      "first": 761,
+      "rejoins_exact_original_at": 770
+    },
+    {
+      "flier": "Aoba • on air 029",
+      "source": "A · arm2.side0.shoot0__n6__raceme__9__fl9",
+      "control": "Hirari · release relief 025",
+      "first": 761,
+      "rejoins_exact_original_at": 770
+    },
+    {
+      "flier": "Aoba • on air 030",
+      "source": "A · arm2.side2.shoot0__n5__raceme__9__fl0",
+      "control": "Hirari · release relief 026",
+      "first": 740,
+      "rejoins_exact_original_at": 749
+    },
+    {
+      "flier": "Aoba • on air 031",
+      "source": "A · arm2.side2.shoot0__n5__raceme__9__fl1",
+      "control": "Hirari · release relief 027",
+      "first": 741,
+      "rejoins_exact_original_at": 750
+    },
+    {
+      "flier": "Aoba • on air 032",
+      "source": "A · arm2.side2.shoot0__n5__raceme__9__fl10",
+      "control": "Hirari · release relief 028",
+      "first": 754,
+      "rejoins_exact_original_at": 763
+    },
+    {
+      "flier": "Aoba • on air 033",
+      "source": "A · arm2.side2.shoot0__n5__raceme__9__fl11",
+      "control": "Hirari · release relief 029",
+      "first": 751,
+      "rejoins_exact_original_at": 760
+    },
+    {
+      "flier": "Aoba • on air 034",
+      "source": "A · arm2.side2.shoot0__n5__raceme__9__fl12",
+      "control": "Hirari · release relief 030",
+      "first": 754,
+      "rejoins_exact_original_at": 763
+    },
+    {
+      "flier": "Aoba • on air 035",
+      "source": "A · arm2.side2.shoot0__n5__raceme__9__fl13",
+      "control": "Hirari · release relief 031",
+      "first": 757,
+      "rejoins_exact_original_at": 766
+    },
+    {
+      "flier": "Aoba • on air 036",
+      "source": "A · arm2.side2.shoot0__n5__raceme__9__fl14",
+      "control": "Hirari · release relief 032",
+      "first": 755,
+      "rejoins_exact_original_at": 764
+    },
+    {
+      "flier": "Aoba • on air 037",
+      "source": "A · arm2.side2.shoot0__n5__raceme__9__fl15",
+      "control": "Hirari · release relief 033",
+      "first": 756,
+      "rejoins_exact_original_at": 765
+    },
+    {
+      "flier": "Aoba • on air 038",
+      "source": "A · arm2.side2.shoot0__n5__raceme__9__fl16",
+      "control": "Hirari · release relief 034",
+      "first": 758,
+      "rejoins_exact_original_at": 767
+    },
+    {
+      "flier": "Aoba • on air 039",
+      "source": "A · arm2.side2.shoot0__n5__raceme__9__fl2",
+      "control": "Hirari · release relief 035",
+      "first": 742,
+      "rejoins_exact_original_at": 751
+    },
+    {
+      "flier": "Aoba • on air 040",
+      "source": "A · arm2.side2.shoot0__n5__raceme__9__fl3",
+      "control": "Hirari · release relief 036",
+      "first": 744,
+      "rejoins_exact_original_at": 753
+    },
+    {
+      "flier": "Aoba • on air 041",
+      "source": "A · arm2.side2.shoot0__n5__raceme__9__fl4",
+      "control": "Hirari · release relief 037",
+      "first": 743,
+      "rejoins_exact_original_at": 752
+    },
+    {
+      "flier": "Aoba • on air 042",
+      "source": "A · arm2.side2.shoot0__n5__raceme__9__fl5",
+      "control": "Hirari · release relief 038",
+      "first": 746,
+      "rejoins_exact_original_at": 755
+    },
+    {
+      "flier": "Aoba • on air 043",
+      "source": "A · arm2.side2.shoot0__n5__raceme__9__fl6",
+      "control": "Hirari · release relief 039",
+      "first": 747,
+      "rejoins_exact_original_at": 756
+    },
+    {
+      "flier": "Aoba • on air 044",
+      "source": "A · arm2.side2.shoot0__n5__raceme__9__fl7",
+      "control": "Hirari · release relief 040",
+      "first": 749,
+      "rejoins_exact_original_at": 758
+    },
+    {
+      "flier": "Aoba • on air 045",
+      "source": "A · arm2.side2.shoot0__n5__raceme__9__fl9",
+      "control": "Hirari · release relief 041",
+      "first": 750,
+      "rejoins_exact_original_at": 759
+    },
+    {
+      "flier": "Aoba • on air 046",
+      "source": "A · arm2.side2.shoot0__n6__raceme__9__fl0",
+      "control": "Hirari · release relief 042",
+      "first": 737,
+      "rejoins_exact_original_at": 746
+    },
+    {
+      "flier": "Aoba • on air 047",
+      "source": "A · arm2.side2.shoot0__n6__raceme__9__fl1",
+      "control": "Hirari · release relief 043",
+      "first": 740,
+      "rejoins_exact_original_at": 749
+    },
+    {
+      "flier": "Aoba • on air 048",
+      "source": "A · arm2.side2.shoot0__n6__raceme__9__fl10",
+      "control": "Hirari · release relief 044",
+      "first": 746,
+      "rejoins_exact_original_at": 755
+    },
+    {
+      "flier": "Aoba • on air 049",
+      "source": "A · arm2.side2.shoot0__n6__raceme__9__fl11",
+      "control": "Hirari · release relief 045",
+      "first": 748,
+      "rejoins_exact_original_at": 757
+    },
+    {
+      "flier": "Aoba • on air 050",
+      "source": "A · arm2.side2.shoot0__n6__raceme__9__fl12",
+      "control": "Hirari · release relief 046",
+      "first": 747,
+      "rejoins_exact_original_at": 756
+    },
+    {
+      "flier": "Aoba • on air 051",
+      "source": "A · arm2.side2.shoot0__n6__raceme__9__fl13",
+      "control": "Hirari · release relief 047",
+      "first": 749,
+      "rejoins_exact_original_at": 758
+    },
+    {
+      "flier": "Aoba • on air 052",
+      "source": "A · arm2.side2.shoot0__n6__raceme__9__fl14",
+      "control": "Hirari · release relief 048",
+      "first": 751,
+      "rejoins_exact_original_at": 760
+    },
+    {
+      "flier": "Aoba • on air 053",
+      "source": "A · arm2.side2.shoot0__n6__raceme__9__fl15",
+      "control": "Hirari · release relief 049",
+      "first": 753,
+      "rejoins_exact_original_at": 762
+    },
+    {
+      "flier": "Aoba • on air 054",
+      "source": "A · arm2.side2.shoot0__n6__raceme__9__fl16",
+      "control": "Hirari · release relief 050",
+      "first": 753,
+      "rejoins_exact_original_at": 762
+    },
+    {
+      "flier": "Aoba • on air 055",
+      "source": "A · arm2.side2.shoot0__n6__raceme__9__fl17",
+      "control": "Hirari · release relief 051",
+      "first": 756,
+      "rejoins_exact_original_at": 765
+    },
+    {
+      "flier": "Aoba • on air 056",
+      "source": "A · arm2.side2.shoot0__n6__raceme__9__fl18",
+      "control": "Hirari · release relief 052",
+      "first": 753,
+      "rejoins_exact_original_at": 762
+    },
+    {
+      "flier": "Aoba • on air 057",
+      "source": "A · arm2.side2.shoot0__n6__raceme__9__fl19",
+      "control": "Hirari · release relief 053",
+      "first": 757,
+      "rejoins_exact_original_at": 766
+    },
+    {
+      "flier": "Aoba • on air 058",
+      "source": "A · arm2.side2.shoot0__n6__raceme__9__fl2",
+      "control": "Hirari · release relief 054",
+      "first": 743,
+      "rejoins_exact_original_at": 752
+    },
+    {
+      "flier": "Aoba • on air 059",
+      "source": "A · arm2.side2.shoot0__n6__raceme__9__fl20",
+      "control": "Hirari · release relief 055",
+      "first": 757,
+      "rejoins_exact_original_at": 766
+    },
+    {
+      "flier": "Aoba • on air 060",
+      "source": "A · arm2.side2.shoot0__n6__raceme__9__fl3",
+      "control": "Hirari · release relief 056",
+      "first": 743,
+      "rejoins_exact_original_at": 752
+    },
+    {
+      "flier": "Aoba • on air 061",
+      "source": "A · arm2.side2.shoot0__n6__raceme__9__fl4",
+      "control": "Hirari · release relief 057",
+      "first": 744,
+      "rejoins_exact_original_at": 753
+    },
+    {
+      "flier": "Aoba • on air 062",
+      "source": "A · arm2.side2.shoot0__n6__raceme__9__fl5",
+      "control": "Hirari · release relief 058",
+      "first": 743,
+      "rejoins_exact_original_at": 752
+    },
+    {
+      "flier": "Aoba • on air 063",
+      "source": "A · arm2.side2.shoot0__n6__raceme__9__fl6",
+      "control": "Hirari · release relief 059",
+      "first": 743,
+      "rejoins_exact_original_at": 752
+    },
+    {
+      "flier": "Aoba • on air 064",
+      "source": "A · arm2.side2.shoot0__n6__raceme__9__fl7",
+      "control": "Hirari · release relief 060",
+      "first": 746,
+      "rejoins_exact_original_at": 755
+    },
+    {
+      "flier": "Aoba • on air 065",
+      "source": "A · arm2.side2.shoot0__n6__raceme__9__fl8",
+      "control": "Hirari · release relief 061",
+      "first": 746,
+      "rejoins_exact_original_at": 755
+    },
+    {
+      "flier": "Aoba • on air 066",
+      "source": "A · arm2.side2.shoot0__n6__raceme__9__fl9",
+      "control": "Hirari · release relief 062",
+      "first": 745,
+      "rejoins_exact_original_at": 754
+    },
+    {
+      "flier": "Aoba • on air 107",
+      "source": "A · arm5.side2__n4__raceme__9__fl0",
+      "control": "Hirari · release relief 063",
+      "first": 752,
+      "rejoins_exact_original_at": 761
+    },
+    {
+      "flier": "Aoba • on air 108",
+      "source": "A · arm5.side2__n4__raceme__9__fl10",
+      "control": "Hirari · release relief 064",
+      "first": 760,
+      "rejoins_exact_original_at": 769
+    },
+    {
+      "flier": "Aoba • on air 109",
+      "source": "A · arm5.side2__n4__raceme__9__fl11",
+      "control": "Hirari · release relief 065",
+      "first": 762,
+      "rejoins_exact_original_at": 771
+    },
+    {
+      "flier": "Aoba • on air 110",
+      "source": "A · arm5.side2__n4__raceme__9__fl12",
+      "control": "Hirari · release relief 066",
+      "first": 764,
+      "rejoins_exact_original_at": 773
+    },
+    {
+      "flier": "Aoba • on air 111",
+      "source": "A · arm5.side2__n4__raceme__9__fl13",
+      "control": "Hirari · release relief 067",
+      "first": 763,
+      "rejoins_exact_original_at": 772
+    },
+    {
+      "flier": "Aoba • on air 112",
+      "source": "A · arm5.side2__n4__raceme__9__fl14",
+      "control": "Hirari · release relief 068",
+      "first": 767,
+      "rejoins_exact_original_at": 776
+    },
+    {
+      "flier": "Aoba • on air 113",
+      "source": "A · arm5.side2__n4__raceme__9__fl15",
+      "control": "Hirari · release relief 069",
+      "first": 767,
+      "rejoins_exact_original_at": 776
+    },
+    {
+      "flier": "Aoba • on air 114",
+      "source": "A · arm5.side2__n4__raceme__9__fl16",
+      "control": "Hirari · release relief 070",
+      "first": 768,
+      "rejoins_exact_original_at": 777
+    },
+    {
+      "flier": "Aoba • on air 115",
+      "source": "A · arm5.side2__n4__raceme__9__fl17",
+      "control": "Hirari · release relief 071",
+      "first": 767,
+      "rejoins_exact_original_at": 776
+    },
+    {
+      "flier": "Aoba • on air 116",
+      "source": "A · arm5.side2__n4__raceme__9__fl18",
+      "control": "Hirari · release relief 072",
+      "first": 769,
+      "rejoins_exact_original_at": 778
+    },
+    {
+      "flier": "Aoba • on air 117",
+      "source": "A · arm5.side2__n4__raceme__9__fl19",
+      "control": "Hirari · release relief 073",
+      "first": 770,
+      "rejoins_exact_original_at": 779
+    },
+    {
+      "flier": "Aoba • on air 118",
+      "source": "A · arm5.side2__n4__raceme__9__fl2",
+      "control": "Hirari · release relief 074",
+      "first": 754,
+      "rejoins_exact_original_at": 763
+    },
+    {
+      "flier": "Aoba • on air 119",
+      "source": "A · arm5.side2__n4__raceme__9__fl20",
+      "control": "Hirari · release relief 075",
+      "first": 770,
+      "rejoins_exact_original_at": 779
+    },
+    {
+      "flier": "Aoba • on air 120",
+      "source": "A · arm5.side2__n4__raceme__9__fl3",
+      "control": "Hirari · release relief 076",
+      "first": 756,
+      "rejoins_exact_original_at": 765
+    },
+    {
+      "flier": "Aoba • on air 121",
+      "source": "A · arm5.side2__n4__raceme__9__fl4",
+      "control": "Hirari · release relief 077",
+      "first": 755,
+      "rejoins_exact_original_at": 764
+    },
+    {
+      "flier": "Aoba • on air 122",
+      "source": "A · arm5.side2__n4__raceme__9__fl5",
+      "control": "Hirari · release relief 078",
+      "first": 759,
+      "rejoins_exact_original_at": 768
+    },
+    {
+      "flier": "Aoba • on air 123",
+      "source": "A · arm5.side2__n4__raceme__9__fl6",
+      "control": "Hirari · release relief 079",
+      "first": 759,
+      "rejoins_exact_original_at": 768
+    },
+    {
+      "flier": "Aoba • on air 124",
+      "source": "A · arm5.side2__n4__raceme__9__fl7",
+      "control": "Hirari · release relief 080",
+      "first": 757,
+      "rejoins_exact_original_at": 766
+    },
+    {
+      "flier": "Aoba • on air 125",
+      "source": "A · arm5.side2__n4__raceme__9__fl8",
+      "control": "Hirari · release relief 081",
+      "first": 759,
+      "rejoins_exact_original_at": 768
+    },
+    {
+      "flier": "Aoba • on air 126",
+      "source": "A · arm5.side2__n4__raceme__9__fl9",
+      "control": "Hirari · release relief 082",
+      "first": 763,
+      "rejoins_exact_original_at": 772
+    },
+    {
+      "flier": "Aoba • on air 127",
+      "source": "A · arm5.side2__n5__raceme__9__fl0",
+      "control": "Hirari · release relief 083",
+      "first": 748,
+      "rejoins_exact_original_at": 757
+    },
+    {
+      "flier": "Aoba • on air 128",
+      "source": "A · arm5.side2__n5__raceme__9__fl1",
+      "control": "Hirari · release relief 084",
+      "first": 746,
+      "rejoins_exact_original_at": 755
+    },
+    {
+      "flier": "Aoba • on air 129",
+      "source": "A · arm5.side2__n5__raceme__9__fl10",
+      "control": "Hirari · release relief 085",
+      "first": 755,
+      "rejoins_exact_original_at": 764
+    },
+    {
+      "flier": "Aoba • on air 130",
+      "source": "A · arm5.side2__n5__raceme__9__fl11",
+      "control": "Hirari · release relief 086",
+      "first": 756,
+      "rejoins_exact_original_at": 765
+    },
+    {
+      "flier": "Aoba • on air 131",
+      "source": "A · arm5.side2__n5__raceme__9__fl12",
+      "control": "Hirari · release relief 087",
+      "first": 760,
+      "rejoins_exact_original_at": 769
+    },
+    {
+      "flier": "Aoba • on air 132",
+      "source": "A · arm5.side2__n5__raceme__9__fl13",
+      "control": "Hirari · release relief 088",
+      "first": 758,
+      "rejoins_exact_original_at": 767
+    },
+    {
+      "flier": "Aoba • on air 133",
+      "source": "A · arm5.side2__n5__raceme__9__fl14",
+      "control": "Hirari · release relief 089",
+      "first": 761,
+      "rejoins_exact_original_at": 770
+    },
+    {
+      "flier": "Aoba • on air 134",
+      "source": "A · arm5.side2__n5__raceme__9__fl15",
+      "control": "Hirari · release relief 090",
+      "first": 762,
+      "rejoins_exact_original_at": 771
+    },
+    {
+      "flier": "Aoba • on air 135",
+      "source": "A · arm5.side2__n5__raceme__9__fl16",
+      "control": "Hirari · release relief 091",
+      "first": 761,
+      "rejoins_exact_original_at": 770
+    },
+    {
+      "flier": "Aoba • on air 136",
+      "source": "A · arm5.side2__n5__raceme__9__fl17",
+      "control": "Hirari · release relief 092",
+      "first": 761,
+      "rejoins_exact_original_at": 770
+    },
+    {
+      "flier": "Aoba • on air 137",
+      "source": "A · arm5.side2__n5__raceme__9__fl18",
+      "control": "Hirari · release relief 093",
+      "first": 762,
+      "rejoins_exact_original_at": 771
+    },
+    {
+      "flier": "Aoba • on air 138",
+      "source": "A · arm5.side2__n5__raceme__9__fl2",
+      "control": "Hirari · release relief 094",
+      "first": 748,
+      "rejoins_exact_original_at": 757
+    },
+    {
+      "flier": "Aoba • on air 139",
+      "source": "A · arm5.side2__n5__raceme__9__fl3",
+      "control": "Hirari · release relief 095",
+      "first": 748,
+      "rejoins_exact_original_at": 757
+    },
+    {
+      "flier": "Aoba • on air 140",
+      "source": "A · arm5.side2__n5__raceme__9__fl4",
+      "control": "Hirari · release relief 096",
+      "first": 749,
+      "rejoins_exact_original_at": 758
+    },
+    {
+      "flier": "Aoba • on air 141",
+      "source": "A · arm5.side2__n5__raceme__9__fl5",
+      "control": "Hirari · release relief 097",
+      "first": 751,
+      "rejoins_exact_original_at": 760
+    },
+    {
+      "flier": "Aoba • on air 142",
+      "source": "A · arm5.side2__n5__raceme__9__fl6",
+      "control": "Hirari · release relief 098",
+      "first": 751,
+      "rejoins_exact_original_at": 760
+    },
+    {
+      "flier": "Aoba • on air 143",
+      "source": "A · arm5.side2__n5__raceme__9__fl7",
+      "control": "Hirari · release relief 099",
+      "first": 756,
+      "rejoins_exact_original_at": 765
+    },
+    {
+      "flier": "Aoba • on air 144",
+      "source": "A · arm5.side2__n5__raceme__9__fl9",
+      "control": "Hirari · release relief 100",
+      "first": 753,
+      "rejoins_exact_original_at": 762
+    },
+    {
+      "flier": "Aoba • on air 145",
+      "source": "K • 000.00",
+      "control": "Hirari · release relief 101",
+      "first": 748,
+      "rejoins_exact_original_at": 757
+    },
+    {
+      "flier": "Aoba • on air 146",
+      "source": "K • 000.01",
+      "control": "Hirari · release relief 102",
+      "first": 746,
+      "rejoins_exact_original_at": 755
+    },
+    {
+      "flier": "Aoba • on air 147",
+      "source": "K • 000.02",
+      "control": "Hirari · release relief 103",
+      "first": 748,
+      "rejoins_exact_original_at": 757
+    },
+    {
+      "flier": "Aoba • on air 148",
+      "source": "K • 000.03",
+      "control": "Hirari · release relief 104",
+      "first": 748,
+      "rejoins_exact_original_at": 757
+    },
+    {
+      "flier": "Aoba • on air 149",
+      "source": "K • 000.04",
+      "control": "Hirari · release relief 105",
+      "first": 749,
+      "rejoins_exact_original_at": 758
+    },
+    {
+      "flier": "Aoba • on air 150",
+      "source": "K • 000.05",
+      "control": "Hirari · release relief 106",
+      "first": 751,
+      "rejoins_exact_original_at": 760
+    },
+    {
+      "flier": "Aoba • on air 152",
+      "source": "K • 000.07",
+      "control": "Hirari · release relief 107",
+      "first": 756,
+      "rejoins_exact_original_at": 765
+    },
+    {
+      "flier": "Aoba • on air 153",
+      "source": "K • 000.08",
+      "control": "Hirari · release relief 108",
+      "first": 757,
+      "rejoins_exact_original_at": 766
+    },
+    {
+      "flier": "Aoba • on air 154",
+      "source": "K • 000.09",
+      "control": "Hirari · release relief 109",
+      "first": 753,
+      "rejoins_exact_original_at": 762
+    },
+    {
+      "flier": "Aoba • on air 155",
+      "source": "K • 000.10",
+      "control": "Hirari · release relief 110",
+      "first": 755,
+      "rejoins_exact_original_at": 764
+    },
+    {
+      "flier": "Aoba • on air 156",
+      "source": "K • 000.11",
+      "control": "Hirari · release relief 111",
+      "first": 756,
+      "rejoins_exact_original_at": 765
+    },
+    {
+      "flier": "Aoba • on air 157",
+      "source": "K • 000.12",
+      "control": "Hirari · release relief 112",
+      "first": 760,
+      "rejoins_exact_original_at": 769
+    },
+    {
+      "flier": "Aoba • on air 158",
+      "source": "K • 000.13",
+      "control": "Hirari · release relief 113",
+      "first": 758,
+      "rejoins_exact_original_at": 767
+    },
+    {
+      "flier": "Aoba • on air 159",
+      "source": "K • 000.14",
+      "control": "Hirari · release relief 114",
+      "first": 761,
+      "rejoins_exact_original_at": 770
+    },
+    {
+      "flier": "Aoba • on air 160",
+      "source": "K • 000.15",
+      "control": "Hirari · release relief 115",
+      "first": 762,
+      "rejoins_exact_original_at": 771
+    },
+    {
+      "flier": "Aoba • on air 161",
+      "source": "K • 000.16",
+      "control": "Hirari · release relief 116",
+      "first": 761,
+      "rejoins_exact_original_at": 770
+    },
+    {
+      "flier": "Aoba • on air 162",
+      "source": "K • 000.17",
+      "control": "Hirari · release relief 117",
+      "first": 761,
+      "rejoins_exact_original_at": 770
+    },
+    {
+      "flier": "Aoba • on air 163",
+      "source": "K • 000.18",
+      "control": "Hirari · release relief 118",
+      "first": 762,
+      "rejoins_exact_original_at": 771
+    },
+    {
+      "flier": "Aoba • on air 164",
+      "source": "K • 001.00",
+      "control": "Hirari · release relief 119",
+      "first": 752,
+      "rejoins_exact_original_at": 761
+    },
+    {
+      "flier": "Aoba • on air 165",
+      "source": "K • 001.01",
+      "control": "Hirari · release relief 120",
+      "first": 752,
+      "rejoins_exact_original_at": 761
+    },
+    {
+      "flier": "Aoba • on air 166",
+      "source": "K • 001.02",
+      "control": "Hirari · release relief 121",
+      "first": 754,
+      "rejoins_exact_original_at": 763
+    },
+    {
+      "flier": "Aoba • on air 167",
+      "source": "K • 001.03",
+      "control": "Hirari · release relief 122",
+      "first": 756,
+      "rejoins_exact_original_at": 765
+    },
+    {
+      "flier": "Aoba • on air 168",
+      "source": "K • 001.04",
+      "control": "Hirari · release relief 123",
+      "first": 755,
+      "rejoins_exact_original_at": 764
+    },
+    {
+      "flier": "Aoba • on air 169",
+      "source": "K • 001.05",
+      "control": "Hirari · release relief 124",
+      "first": 759,
+      "rejoins_exact_original_at": 768
+    },
+    {
+      "flier": "Aoba • on air 170",
+      "source": "K • 001.06",
+      "control": "Hirari · release relief 125",
+      "first": 759,
+      "rejoins_exact_original_at": 768
+    },
+    {
+      "flier": "Aoba • on air 171",
+      "source": "K • 001.07",
+      "control": "Hirari · release relief 126",
+      "first": 757,
+      "rejoins_exact_original_at": 766
+    },
+    {
+      "flier": "Aoba • on air 172",
+      "source": "K • 001.08",
+      "control": "Hirari · release relief 127",
+      "first": 759,
+      "rejoins_exact_original_at": 768
+    },
+    {
+      "flier": "Aoba • on air 173",
+      "source": "K • 001.09",
+      "control": "Hirari · release relief 128",
+      "first": 763,
+      "rejoins_exact_original_at": 772
+    },
+    {
+      "flier": "Aoba • on air 174",
+      "source": "K • 001.10",
+      "control": "Hirari · release relief 129",
+      "first": 760,
+      "rejoins_exact_original_at": 769
+    },
+    {
+      "flier": "Aoba • on air 175",
+      "source": "K • 001.11",
+      "control": "Hirari · release relief 130",
+      "first": 762,
+      "rejoins_exact_original_at": 771
+    },
+    {
+      "flier": "Aoba • on air 176",
+      "source": "K • 001.12",
+      "control": "Hirari · release relief 131",
+      "first": 764,
+      "rejoins_exact_original_at": 773
+    },
+    {
+      "flier": "Aoba • on air 177",
+      "source": "K • 001.13",
+      "control": "Hirari · release relief 132",
+      "first": 763,
+      "rejoins_exact_original_at": 772
+    },
+    {
+      "flier": "Aoba • on air 178",
+      "source": "K • 001.14",
+      "control": "Hirari · release relief 133",
+      "first": 767,
+      "rejoins_exact_original_at": 776
+    },
+    {
+      "flier": "Aoba • on air 179",
+      "source": "K • 001.15",
+      "control": "Hirari · release relief 134",
+      "first": 767,
+      "rejoins_exact_original_at": 776
+    },
+    {
+      "flier": "Aoba • on air 180",
+      "source": "K • 001.16",
+      "control": "Hirari · release relief 135",
+      "first": 768,
+      "rejoins_exact_original_at": 777
+    },
+    {
+      "flier": "Aoba • on air 181",
+      "source": "K • 001.17",
+      "control": "Hirari · release relief 136",
+      "first": 767,
+      "rejoins_exact_original_at": 776
+    },
+    {
+      "flier": "Aoba • on air 182",
+      "source": "K • 001.18",
+      "control": "Hirari · release relief 137",
+      "first": 769,
+      "rejoins_exact_original_at": 778
+    },
+    {
+      "flier": "Aoba • on air 183",
+      "source": "K • 001.19",
+      "control": "Hirari · release relief 138",
+      "first": 770,
+      "rejoins_exact_original_at": 779
+    },
+    {
+      "flier": "Aoba • on air 184",
+      "source": "K • 001.20",
+      "control": "Hirari · release relief 139",
+      "first": 770,
+      "rejoins_exact_original_at": 779
+    },
+    {
+      "flier": "Aoba • on air 185",
+      "source": "K • 002.00",
+      "control": "Hirari · release relief 140",
+      "first": 749,
+      "rejoins_exact_original_at": 758
+    },
+    {
+      "flier": "Aoba • on air 186",
+      "source": "K • 002.01",
+      "control": "Hirari · release relief 141",
+      "first": 751,
+      "rejoins_exact_original_at": 760
+    },
+    {
+      "flier": "Aoba • on air 187",
+      "source": "K • 002.02",
+      "control": "Hirari · release relief 142",
+      "first": 754,
+      "rejoins_exact_original_at": 763
+    },
+    {
+      "flier": "Aoba • on air 188",
+      "source": "K • 002.03",
+      "control": "Hirari · release relief 143",
+      "first": 755,
+      "rejoins_exact_original_at": 764
+    },
+    {
+      "flier": "Aoba • on air 189",
+      "source": "K • 002.04",
+      "control": "Hirari · release relief 144",
+      "first": 756,
+      "rejoins_exact_original_at": 765
+    },
+    {
+      "flier": "Aoba • on air 190",
+      "source": "K • 002.05",
+      "control": "Hirari · release relief 145",
+      "first": 757,
+      "rejoins_exact_original_at": 766
+    },
+    {
+      "flier": "Aoba • on air 191",
+      "source": "K • 002.06",
+      "control": "Hirari · release relief 146",
+      "first": 758,
+      "rejoins_exact_original_at": 767
+    },
+    {
+      "flier": "Aoba • on air 192",
+      "source": "K • 002.07",
+      "control": "Hirari · release relief 147",
+      "first": 757,
+      "rejoins_exact_original_at": 766
+    },
+    {
+      "flier": "Aoba • on air 193",
+      "source": "K • 002.08",
+      "control": "Hirari · release relief 148",
+      "first": 761,
+      "rejoins_exact_original_at": 770
+    },
+    {
+      "flier": "Aoba • on air 194",
+      "source": "K • 002.09",
+      "control": "Hirari · release relief 149",
+      "first": 761,
+      "rejoins_exact_original_at": 770
+    },
+    {
+      "flier": "Aoba • on air 195",
+      "source": "K • 002.10",
+      "control": "Hirari · release relief 150",
+      "first": 762,
+      "rejoins_exact_original_at": 771
+    },
+    {
+      "flier": "Aoba • on air 196",
+      "source": "K • 002.11",
+      "control": "Hirari · release relief 151",
+      "first": 767,
+      "rejoins_exact_original_at": 776
+    },
+    {
+      "flier": "Aoba • on air 197",
+      "source": "K • 002.12",
+      "control": "Hirari · release relief 152",
+      "first": 764,
+      "rejoins_exact_original_at": 773
+    },
+    {
+      "flier": "Aoba • on air 198",
+      "source": "K • 002.13",
+      "control": "Hirari · release relief 153",
+      "first": 765,
+      "rejoins_exact_original_at": 774
+    },
+    {
+      "flier": "Aoba • on air 199",
+      "source": "K • 002.14",
+      "control": "Hirari · release relief 154",
+      "first": 768,
+      "rejoins_exact_original_at": 777
+    },
+    {
+      "flier": "Aoba • on air 200",
+      "source": "K • 003.00",
+      "control": "Hirari · release relief 155",
+      "first": 737,
+      "rejoins_exact_original_at": 746
+    },
+    {
+      "flier": "Aoba • on air 201",
+      "source": "K • 003.01",
+      "control": "Hirari · release relief 156",
+      "first": 740,
+      "rejoins_exact_original_at": 749
+    },
+    {
+      "flier": "Aoba • on air 202",
+      "source": "K • 003.02",
+      "control": "Hirari · release relief 157",
+      "first": 743,
+      "rejoins_exact_original_at": 752
+    },
+    {
+      "flier": "Aoba • on air 203",
+      "source": "K • 003.03",
+      "control": "Hirari · release relief 158",
+      "first": 743,
+      "rejoins_exact_original_at": 752
+    },
+    {
+      "flier": "Aoba • on air 204",
+      "source": "K • 003.04",
+      "control": "Hirari · release relief 159",
+      "first": 744,
+      "rejoins_exact_original_at": 753
+    },
+    {
+      "flier": "Aoba • on air 205",
+      "source": "K • 003.05",
+      "control": "Hirari · release relief 160",
+      "first": 743,
+      "rejoins_exact_original_at": 752
+    },
+    {
+      "flier": "Aoba • on air 206",
+      "source": "K • 003.06",
+      "control": "Hirari · release relief 161",
+      "first": 743,
+      "rejoins_exact_original_at": 752
+    },
+    {
+      "flier": "Aoba • on air 207",
+      "source": "K • 003.07",
+      "control": "Hirari · release relief 162",
+      "first": 746,
+      "rejoins_exact_original_at": 755
+    },
+    {
+      "flier": "Aoba • on air 208",
+      "source": "K • 003.08",
+      "control": "Hirari · release relief 163",
+      "first": 746,
+      "rejoins_exact_original_at": 755
+    },
+    {
+      "flier": "Aoba • on air 209",
+      "source": "K • 003.09",
+      "control": "Hirari · release relief 164",
+      "first": 745,
+      "rejoins_exact_original_at": 754
+    },
+    {
+      "flier": "Aoba • on air 210",
+      "source": "K • 003.10",
+      "control": "Hirari · release relief 165",
+      "first": 746,
+      "rejoins_exact_original_at": 755
+    },
+    {
+      "flier": "Aoba • on air 211",
+      "source": "K • 003.11",
+      "control": "Hirari · release relief 166",
+      "first": 748,
+      "rejoins_exact_original_at": 757
+    },
+    {
+      "flier": "Aoba • on air 212",
+      "source": "K • 003.12",
+      "control": "Hirari · release relief 167",
+      "first": 747,
+      "rejoins_exact_original_at": 756
+    },
+    {
+      "flier": "Aoba • on air 213",
+      "source": "K • 003.13",
+      "control": "Hirari · release relief 168",
+      "first": 749,
+      "rejoins_exact_original_at": 758
+    },
+    {
+      "flier": "Aoba • on air 214",
+      "source": "K • 003.14",
+      "control": "Hirari · release relief 169",
+      "first": 751,
+      "rejoins_exact_original_at": 760
+    },
+    {
+      "flier": "Aoba • on air 215",
+      "source": "K • 003.15",
+      "control": "Hirari · release relief 170",
+      "first": 753,
+      "rejoins_exact_original_at": 762
+    },
+    {
+      "flier": "Aoba • on air 216",
+      "source": "K • 003.16",
+      "control": "Hirari · release relief 171",
+      "first": 753,
+      "rejoins_exact_original_at": 762
+    },
+    {
+      "flier": "Aoba • on air 217",
+      "source": "K • 003.17",
+      "control": "Hirari · release relief 172",
+      "first": 756,
+      "rejoins_exact_original_at": 765
+    },
+    {
+      "flier": "Aoba • on air 218",
+      "source": "K • 003.18",
+      "control": "Hirari · release relief 173",
+      "first": 753,
+      "rejoins_exact_original_at": 762
+    },
+    {
+      "flier": "Aoba • on air 219",
+      "source": "K • 003.19",
+      "control": "Hirari · release relief 174",
+      "first": 757,
+      "rejoins_exact_original_at": 766
+    },
+    {
+      "flier": "Aoba • on air 220",
+      "source": "K • 003.20",
+      "control": "Hirari · release relief 175",
+      "first": 757,
+      "rejoins_exact_original_at": 766
+    },
+    {
+      "flier": "Aoba • on air 221",
+      "source": "K • 003.21",
+      "control": "Hirari · release relief 176",
+      "first": 757,
+      "rejoins_exact_original_at": 766
+    },
+    {
+      "flier": "Aoba • on air 222",
+      "source": "K • 004.00",
+      "control": "Hirari · release relief 177",
+      "first": 741,
+      "rejoins_exact_original_at": 750
+    },
+    {
+      "flier": "Aoba • on air 223",
+      "source": "K • 004.01",
+      "control": "Hirari · release relief 178",
+      "first": 744,
+      "rejoins_exact_original_at": 753
+    },
+    {
+      "flier": "Aoba • on air 224",
+      "source": "K • 004.02",
+      "control": "Hirari · release relief 179",
+      "first": 745,
+      "rejoins_exact_original_at": 754
+    },
+    {
+      "flier": "Aoba • on air 226",
+      "source": "K • 004.04",
+      "control": "Hirari · release relief 180",
+      "first": 747,
+      "rejoins_exact_original_at": 756
+    },
+    {
+      "flier": "Aoba • on air 227",
+      "source": "K • 004.05",
+      "control": "Hirari · release relief 181",
+      "first": 748,
+      "rejoins_exact_original_at": 757
+    },
+    {
+      "flier": "Aoba • on air 229",
+      "source": "K • 004.07",
+      "control": "Hirari · release relief 182",
+      "first": 752,
+      "rejoins_exact_original_at": 761
+    },
+    {
+      "flier": "Aoba • on air 230",
+      "source": "K • 004.08",
+      "control": "Hirari · release relief 183",
+      "first": 749,
+      "rejoins_exact_original_at": 758
+    },
+    {
+      "flier": "Aoba • on air 231",
+      "source": "K • 004.09",
+      "control": "Hirari · release relief 184",
+      "first": 754,
+      "rejoins_exact_original_at": 763
+    },
+    {
+      "flier": "Aoba • on air 232",
+      "source": "K • 004.10",
+      "control": "Hirari · release relief 185",
+      "first": 756,
+      "rejoins_exact_original_at": 765
+    },
+    {
+      "flier": "Aoba • on air 234",
+      "source": "K • 004.12",
+      "control": "Hirari · release relief 186",
+      "first": 758,
+      "rejoins_exact_original_at": 767
+    },
+    {
+      "flier": "Aoba • on air 235",
+      "source": "K • 004.13",
+      "control": "Hirari · release relief 187",
+      "first": 759,
+      "rejoins_exact_original_at": 768
+    },
+    {
+      "flier": "Aoba • on air 236",
+      "source": "K • 004.14",
+      "control": "Hirari · release relief 188",
+      "first": 760,
+      "rejoins_exact_original_at": 769
+    },
+    {
+      "flier": "Aoba • on air 237",
+      "source": "K • 004.15",
+      "control": "Hirari · release relief 189",
+      "first": 758,
+      "rejoins_exact_original_at": 767
+    },
+    {
+      "flier": "Aoba • on air 258",
+      "source": "K • 006.00",
+      "control": "Hirari · release relief 190",
+      "first": 740,
+      "rejoins_exact_original_at": 749
+    },
+    {
+      "flier": "Aoba • on air 259",
+      "source": "K • 006.01",
+      "control": "Hirari · release relief 191",
+      "first": 741,
+      "rejoins_exact_original_at": 750
+    },
+    {
+      "flier": "Aoba • on air 260",
+      "source": "K • 006.02",
+      "control": "Hirari · release relief 192",
+      "first": 742,
+      "rejoins_exact_original_at": 751
+    },
+    {
+      "flier": "Aoba • on air 261",
+      "source": "K • 006.03",
+      "control": "Hirari · release relief 193",
+      "first": 744,
+      "rejoins_exact_original_at": 753
+    },
+    {
+      "flier": "Aoba • on air 262",
+      "source": "K • 006.04",
+      "control": "Hirari · release relief 194",
+      "first": 743,
+      "rejoins_exact_original_at": 752
+    },
+    {
+      "flier": "Aoba • on air 263",
+      "source": "K • 006.05",
+      "control": "Hirari · release relief 195",
+      "first": 746,
+      "rejoins_exact_original_at": 755
+    },
+    {
+      "flier": "Aoba • on air 264",
+      "source": "K • 006.06",
+      "control": "Hirari · release relief 196",
+      "first": 747,
+      "rejoins_exact_original_at": 756
+    },
+    {
+      "flier": "Aoba • on air 265",
+      "source": "K • 006.07",
+      "control": "Hirari · release relief 197",
+      "first": 749,
+      "rejoins_exact_original_at": 758
+    },
+    {
+      "flier": "Aoba • on air 266",
+      "source": "K • 006.08",
+      "control": "Hirari · release relief 198",
+      "first": 749,
+      "rejoins_exact_original_at": 758
+    },
+    {
+      "flier": "Aoba • on air 267",
+      "source": "K • 006.09",
+      "control": "Hirari · release relief 199",
+      "first": 750,
+      "rejoins_exact_original_at": 759
+    },
+    {
+      "flier": "Aoba • on air 268",
+      "source": "K • 006.10",
+      "control": "Hirari · release relief 200",
+      "first": 754,
+      "rejoins_exact_original_at": 763
+    },
+    {
+      "flier": "Aoba • on air 269",
+      "source": "K • 006.11",
+      "control": "Hirari · release relief 201",
+      "first": 751,
+      "rejoins_exact_original_at": 760
+    },
+    {
+      "flier": "Aoba • on air 270",
+      "source": "K • 006.12",
+      "control": "Hirari · release relief 202",
+      "first": 754,
+      "rejoins_exact_original_at": 763
+    },
+    {
+      "flier": "Aoba • on air 271",
+      "source": "K • 006.13",
+      "control": "Hirari · release relief 203",
+      "first": 757,
+      "rejoins_exact_original_at": 766
+    },
+    {
+      "flier": "Aoba • on air 272",
+      "source": "K • 006.14",
+      "control": "Hirari · release relief 204",
+      "first": 755,
+      "rejoins_exact_original_at": 764
+    },
+    {
+      "flier": "Aoba • on air 273",
+      "source": "K • 006.15",
+      "control": "Hirari · release relief 205",
+      "first": 756,
+      "rejoins_exact_original_at": 765
+    },
+    {
+      "flier": "Aoba • on air 274",
+      "source": "K • 006.16",
+      "control": "Hirari · release relief 206",
+      "first": 758,
+      "rejoins_exact_original_at": 767
+    }
+  ]
+}

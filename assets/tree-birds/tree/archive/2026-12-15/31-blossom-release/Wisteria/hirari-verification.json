@@ -1,0 +1,1870 @@
+{
+  "master_sha256": "a94a496bdeb3d2d581d29af6227dbee796468617743ba5918da25d86a6554b9b",
+  "parent_sha256": "0073adb300135603a6650c880cd1eae89317bc802410f1e38221ac01169a21ed",
+  "unchanged_native_growth_gauge_hash": "14f140c040425b71f1b365705b04a1acee23b8f9ace1a104647e6d937a3e7f13",
+  "all_existing_camera_study_dates": {
+    "1": 0.06411,
+    "2": 0.06171,
+    "4": 0.06083,
+    "5": 0.06095,
+    "6": 0.06109,
+    "7": 0.06125,
+    "8": 0.0614,
+    "9": 0.06156,
+    "12": 0.06198,
+    "15": 0.06225,
+    "16": 0.06225,
+    "17": 0.06222,
+    "19": 0.06216,
+    "21": 0.06199,
+    "26": 0.06195,
+    "27": 0.06197,
+    "31": 0.06196,
+    "34": 0.06184,
+    "38": 0.06106,
+    "42": 0.0557,
+    "44": 0.05433,
+    "50": 0.05355,
+    "53": 0.05162,
+    "63": 0.04611,
+    "65": 0.04333,
+    "69": 0.0392,
+    "72": 0.03812,
+    "77": 0.03799,
+    "88": 0.04087,
+    "93": 0.04127,
+    "99": 0.04086,
+    "104": 0.03549,
+    "107": 0.03386,
+    "110": 0.03513,
+    "116": 0.02947,
+    "117": 0.02745,
+    "119": 0.03713,
+    "121": 0.04208,
+    "123": 0.029,
+    "125": 0.0375,
+    "127": 0.05467,
+    "130": 0.05826,
+    "132": 0.05841,
+    "135": 0.05529,
+    "137": 0.0553,
+    "140": 0.05533,
+    "142": 0.05537,
+    "146": 0.05262,
+    "149": 0.05078,
+    "150": 0.05024,
+    "151": 0.04976,
+    "152": 0.04928,
+    "155": 0.04779,
+    "162": 0.04528,
+    "163": 0.04537,
+    "170": 0.04848,
+    "177": 0.05456,
+    "178": 0.04272,
+    "185": 0.03348,
+    "186": 0.03358,
+    "190": 0.03293,
+    "192": 0.03199,
+    "195": 0.03083,
+    "201": 0.03131,
+    "211": 0.03451,
+    "221": 0.03325,
+    "225": 0.03115,
+    "230": 0.02826,
+    "233": 0.03169,
+    "239": 0.03165,
+    "243": 0.02509,
+    "245": 0.02355,
+    "252": 0.01965,
+    "257": 0.01642,
+    "262": 0.01749,
+    "265": 0.01709,
+    "269": 0.01596,
+    "273": 0.01483,
+    "275": 0.01475,
+    "280": 0.01367,
+    "284": 0.01353,
+    "286": 0.01399,
+    "291": 0.01221,
+    "295": 0.01511,
+    "301": 0.02131,
+    "309": 0.01846,
+    "316": 0.01347,
+    "318": 0.01265,
+    "327": 0.01458,
+    "334": 0.02026,
+    "341": 0.02259,
+    "350": 0.0176,
+    "352": 0.01614,
+    "356": 0.01429,
+    "360": 0.01405,
+    "370": 0.02022,
+    "372": 0.02182,
+    "379": 0.02724,
+    "384": 0.03117,
+    "392": 0.03833,
+    "397": 0.04168,
+    "399": 0.043,
+    "410": 0.04728,
+    "425": 0.04813,
+    "433": 0.04831,
+    "440": 0.04863,
+    "456": 0.04819,
+    "471": 0.04485,
+    "489": 0.04233,
+    "504": 0.04057,
+    "518": 0.03926,
+    "524": 0.03895,
+    "525": 0.0389,
+    "526": 0.03885,
+    "527": 0.0388,
+    "528": 0.03875,
+    "539": 0.03527,
+    "560": 0.03024,
+    "575": 0.03104,
+    "590": 0.03814,
+    "599": 0.01895,
+    "624": 0.03814,
+    "644": 0.03814,
+    "661": 0.03814,
+    "676": 0.03814,
+    "685": 0.03814,
+    "691": 0.03814,
+    "704": 0.03427,
+    "715": 0.03126,
+    "726": 0.02963,
+    "735": 0.02822,
+    "744": 0.02921,
+    "747": 0.02948,
+    "752": 0.0314,
+    "758": 0.03315,
+    "765": 0.0322,
+    "774": 0.03207,
+    "786": 0.02737,
+    "801": 0.02968,
+    "832": 0.02731,
+    "886": 0.0303,
+    "904": 0.03302,
+    "911": 0.03449,
+    "920": 0.03433,
+    "927": 0.03056,
+    "934": 0.03045,
+    "942": 0.02985,
+    "950": 0.03814,
+    "961": 0.03814,
+    "978": 0.03814,
+    "1003": 0.03814,
+    "1018": 0.03814,
+    "1045": 0.03552,
+    "1084": 0.03208,
+    "1092": 0.03141
+  },
+  "smallest_conservative_inset": 0.01221,
+  "native_calendar": {
+    "master_sha256": "a94a496bdeb3d2d581d29af6227dbee796468617743ba5918da25d86a6554b9b",
+    "original_editable_scene_frames": [
+      1,
+      1092
+    ],
+    "review_frame_range": [
+      1,
+      1815
+    ],
+    "target_fps": 30,
+    "scene_strips": [
+      {
+        "strip": "01 \u00b7 Rooted cutting through spring return",
+        "saved_source": "Hirari \u2022 Japanese wisteria",
+        "review_dates": [
+          1,
+          1090
+        ],
+        "source_dates": [
+          1,
+          1090
+        ],
+        "camera": "20 \u00b7 Wisteria | full specimen",
+        "kind": "SCENE"
+      },
+      {
+        "strip": "02 \u00b7 Flowering through another winter",
+        "saved_source": "Hirari \u2022 Japanese wisteria",
+        "review_dates": [
+          1091,
+          1451
+        ],
+        "source_dates": [
+          729,
+          1089
+        ],
+        "camera": "20 \u00b7 Wisteria | full specimen",
+        "kind": "SCENE"
+      },
+      {
+        "strip": "03 \u00b7 One more turn of the old vine",
+        "saved_source": "Hirari \u2022 Japanese wisteria",
+        "review_dates": [
+          1452,
+          1815
+        ],
+        "source_dates": [
+          729,
+          1092
+        ],
+        "camera": "20 \u00b7 Wisteria | full specimen",
+        "kind": "SCENE"
+      }
+    ],
+    "linked_native_materials": {
+      "06 \u00b7 Chlorophyll \u2192 straw \u00b7 individual timing": {
+        "Base Color": {
+          "nodes": 0,
+          "native_fields": [
+            "Mizue \u00b7 blade"
+          ]
+        },
+        "Roughness": {
+          "nodes": 11,
+          "native_fields": [
+            "Mizue \u00b7 blade"
+          ]
+        },
+        "Specular IOR Level": {
+          "nodes": 4,
+          "native_fields": []
+        }
+      },
+      "06B \u00b7 Veined juvenile leaf \u2022 bronze to gold": {
+        "Base Color": {
+          "nodes": 0,
+          "native_fields": [
+            "Mizue \u00b7 blade"
+          ]
+        },
+        "Roughness": {
+          "nodes": 11,
+          "native_fields": [
+            "Mizue \u00b7 blade"
+          ]
+        },
+        "Specular IOR Level": {
+          "nodes": 4,
+          "native_fields": []
+        }
+      },
+      "10 \u00b7 Reflexed standard": {
+        "Base Color": {
+          "nodes": 0,
+          "native_fields": [
+            "Aoba \u00b7 tone",
+            "Lamina",
+            "silk_age"
+          ]
+        },
+        "Roughness": {
+          "nodes": 8,
+          "native_fields": [
+            "Lamina",
+            "silk_age"
+          ]
+        },
+        "Specular IOR Level": {
+          "nodes": 1,
+          "native_fields": [
+            "silk_age"
+          ]
+        }
+      },
+      "11 \u00b7 Wings": {
+        "Base Color": {
+          "nodes": 0,
+          "native_fields": [
+            "Aoba \u00b7 tone",
+            "Lamina",
+            "silk_age"
+          ]
+        },
+        "Roughness": {
+          "nodes": 8,
+          "native_fields": [
+            "Lamina",
+            "silk_age"
+          ]
+        },
+        "Specular IOR Level": {
+          "nodes": 1,
+          "native_fields": [
+            "silk_age"
+          ]
+        }
+      },
+      "12 \u00b7 Keel": {
+        "Base Color": {
+          "nodes": 0,
+          "native_fields": [
+            "Aoba \u00b7 tone",
+            "Lamina",
+            "silk_age"
+          ]
+        },
+        "Roughness": {
+          "nodes": 8,
+          "native_fields": [
+            "Lamina",
+            "silk_age"
+          ]
+        },
+        "Specular IOR Level": {
+          "nodes": 1,
+          "native_fields": [
+            "silk_age"
+          ]
+        }
+      },
+      "Fuyume \u2022 sap through silvered grain": {
+        "Base Color": {
+          "nodes": 0,
+          "native_fields": [
+            "Fuyume \u2022 current",
+            "Fuyume \u2022 lift",
+            "Kioku \u2022 face",
+            "Kioku \u2022 pith coordinates",
+            "Kioku \u2022 station set"
+          ]
+        },
+        "Roughness": {
+          "nodes": 8,
+          "native_fields": [
+            "Kioku \u2022 pith coordinates",
+            "Kioku \u2022 station set"
+          ]
+        },
+        "Specular IOR Level": {
+          "nodes": 1,
+          "native_fields": [
+            "Kioku \u2022 station set"
+          ]
+        }
+      },
+      "Fuyume \u2022 tender cane aging into wood": {
+        "Base Color": {
+          "nodes": 0,
+          "native_fields": [
+            "Fuyume \u2022 current",
+            "Fuyume \u2022 lift",
+            "Kioku \u2022 face",
+            "Kioku \u2022 pith coordinates",
+            "Kioku \u2022 station set"
+          ]
+        },
+        "Roughness": {
+          "nodes": 8,
+          "native_fields": [
+            "Kioku \u2022 pith coordinates",
+            "Kioku \u2022 station set"
+          ]
+        },
+        "Specular IOR Level": {
+          "nodes": 1,
+          "native_fields": [
+            "Kioku \u2022 station set"
+          ]
+        }
+      },
+      "Kioku \u2022 sap through silvered grain": {
+        "Base Color": {
+          "nodes": 0,
+          "native_fields": [
+            "Kioku \u2022 face",
+            "Kioku \u2022 pith coordinates",
+            "Kioku \u2022 station set"
+          ]
+        },
+        "Roughness": {
+          "nodes": 8,
+          "native_fields": [
+            "Kioku \u2022 pith coordinates",
+            "Kioku \u2022 station set"
+          ]
+        },
+        "Specular IOR Level": {
+          "nodes": 1,
+          "native_fields": [
+            "Kioku \u2022 station set"
+          ]
+        }
+      }
+    },
+    "opening_scene": "Hirari \u2022 Japanese wisteria",
+    "scope": "Three overlapping source intervals trim the same actual scene. Not baked clips, copies of the vine, new per-year tree growth, or runtime seasons. Readback checks native references, not visual identity at the two editorial joins."
+  },
+  "flower_releases": {
+    "master_sha256": "ee8cbf43d8df9c4f40972fc0a0caf3e2f1faf6ca9fd477ed696645f96e5dbac7",
+    "parent_sha256": "0073adb300135603a6650c880cd1eae89317bc802410f1e38221ac01169a21ed",
+    "fully_original_release_action_hashes": 296,
+    "retained_old_macro_target_without_controls": "Aoba \u2022 on air 151",
+    "adjusted_native_flights": 206,
+    "all_actual_pose_checks": 2598,
+    "independent_native_subframe_checks": 126,
+    "minimum_floor_margin_mm": 0.3099941670590307,
+    "minimum_full_view_inset": 0.040518156957787266,
+    "max_rejoined_old_route_error_mm": 0.0,
+    "old_step_median_mm": 46.09731675876924,
+    "corrected_step_median_mm": 6.220141274358133,
+    "old_attached_to_free_step_jump_median_mm": 47.99867584147099,
+    "corrected_attached_to_free_step_jump_median_mm": 4.700016486064598,
+    "scope": "Model-space millimetres and integer timeline poses. All original shifts, turns, shape controls and visibility actions remain stored; only a limited additive early departure translation changes. Optical and studio-floor checks are not a collision solver, newly modeled seasons or an installed profile.",
+    "independent_native_first_steps": [
+      {
+        "flying": "Aoba \u2022 on air 002",
+        "old_first_step_mm": 30.19569145484438,
+        "new_first_step_mm": 7.375355411547749,
+        "old_velocity_jump_mm_per_frame": 33.368094648319364,
+        "new_velocity_jump_mm_per_frame": 4.700073643365846
+      },
+      {
+        "flying": "Aoba \u2022 on air 003",
+        "old_first_step_mm": 41.071441279735716,
+        "new_first_step_mm": 8.312743018294285,
+        "old_velocity_jump_mm_per_frame": 45.156187442187395,
+        "new_velocity_jump_mm_per_frame": 4.699877376935808
+      },
+      {
+        "flying": "Aoba \u2022 on air 004",
+        "old_first_step_mm": 30.420480218033983,
+        "new_first_step_mm": 6.8383810883992675,
+        "old_velocity_jump_mm_per_frame": 33.13033849252622,
+        "new_velocity_jump_mm_per_frame": 4.700068535987036
+      },
+      {
+        "flying": "Aoba \u2022 on air 005",
+        "old_first_step_mm": 36.428826273311046,
+        "new_first_step_mm": 5.926601119371361,
+        "old_velocity_jump_mm_per_frame": 37.94702577489136,
+        "new_velocity_jump_mm_per_frame": 4.700042904971513
+      },
+      {
+        "flying": "Aoba \u2022 on air 007",
+        "old_first_step_mm": 36.08987117593521,
+        "new_first_step_mm": 6.8990915691483226,
+        "old_velocity_jump_mm_per_frame": 39.082108815555834,
+        "new_velocity_jump_mm_per_frame": 4.699821892147916
+      },
+      {
+        "flying": "Aoba \u2022 on air 008",
+        "old_first_step_mm": 30.798615947024853,
+        "new_first_step_mm": 6.172096388571201,
+        "old_velocity_jump_mm_per_frame": 30.106973965350996,
+        "new_velocity_jump_mm_per_frame": 4.700124514991946
+      },
+      {
+        "flying": "Aoba \u2022 on air 010",
+        "old_first_step_mm": 30.19592441567919,
+        "new_first_step_mm": 6.761306624229216,
+        "old_velocity_jump_mm_per_frame": 30.252512858734406,
+        "new_velocity_jump_mm_per_frame": 4.700057385284144
+      },
+      {
+        "flying": "Aoba \u2022 on air 011",
+        "old_first_step_mm": 39.51712584849148,
+        "new_first_step_mm": 6.8684868587703,
+        "old_velocity_jump_mm_per_frame": 40.07889982312753,
+        "new_velocity_jump_mm_per_frame": 4.700007303507174
+      },
+      {
+        "flying": "Aoba \u2022 on air 012",
+        "old_first_step_mm": 41.103562540105564,
+        "new_first_step_mm": 7.663942215785416,
+        "old_velocity_jump_mm_per_frame": 42.41157925661133,
+        "new_velocity_jump_mm_per_frame": 4.699911697537112
+      },
+      {
+        "flying": "Aoba \u2022 on air 013",
+        "old_first_step_mm": 41.64477334793353,
+        "new_first_step_mm": 7.998009522164387,
+        "old_velocity_jump_mm_per_frame": 43.55339015373822,
+        "new_velocity_jump_mm_per_frame": 4.700146849878439
+      },
+      {
+        "flying": "Aoba \u2022 on air 015",
+        "old_first_step_mm": 28.205167001216715,
+        "new_first_step_mm": 8.527850795368174,
+        "old_velocity_jump_mm_per_frame": 31.712970329218688,
+        "new_velocity_jump_mm_per_frame": 4.700010040664309
+      },
+      {
+        "flying": "Aoba \u2022 on air 016",
+        "old_first_step_mm": 36.31343209084038,
+        "new_first_step_mm": 7.294891910609465,
+        "old_velocity_jump_mm_per_frame": 35.979244039066145,
+        "new_velocity_jump_mm_per_frame": 4.700159527536094
+      },
+      {
+        "flying": "Aoba \u2022 on air 017",
+        "old_first_step_mm": 40.01264346713342,
+        "new_first_step_mm": 5.748764255161166,
+        "old_velocity_jump_mm_per_frame": 41.260095483901154,
+        "new_velocity_jump_mm_per_frame": 4.700117151165985
+      },
+      {
+        "flying": "Aoba \u2022 on air 018",
+        "old_first_step_mm": 34.499189458517236,
+        "new_first_step_mm": 5.581429771195392,
+        "old_velocity_jump_mm_per_frame": 32.89520945799647,
+        "new_velocity_jump_mm_per_frame": 4.699839582196006
+      },
+      {
+        "flying": "Aoba \u2022 on air 019",
+        "old_first_step_mm": 51.725630885099385,
+        "new_first_step_mm": 5.5860017776643405,
+        "old_velocity_jump_mm_per_frame": 51.353621168393715,
+        "new_velocity_jump_mm_per_frame": 4.700180778097434
+      },
+      {
+        "flying": "Aoba \u2022 on air 020",
+        "old_first_step_mm": 37.47172487068746,
+        "new_first_step_mm": 5.69989415605314,
+        "old_velocity_jump_mm_per_frame": 37.65641787110028,
+        "new_velocity_jump_mm_per_frame": 4.70000274482205
+      },
+      {
+        "flying": "Aoba \u2022 on air 021",
+        "old_first_step_mm": 32.10741678577295,
+        "new_first_step_mm": 6.269261640875865,
+        "old_velocity_jump_mm_per_frame": 29.721180570534624,
+        "new_velocity_jump_mm_per_frame": 4.70012272551163
+      },
+      {
+        "flying": "Aoba \u2022 on air 022",
+        "old_first_step_mm": 33.26451895805438,
+        "new_first_step_mm": 6.953076019583825,
+        "old_velocity_jump_mm_per_frame": 33.423790702526084,
+        "new_velocity_jump_mm_per_frame": 4.700004325562055
+      },
+      {
+        "flying": "Aoba \u2022 on air 023",
+        "old_first_step_mm": 37.117293484675535,
+        "new_first_step_mm": 7.045202627058305,
+        "old_velocity_jump_mm_per_frame": 37.94752155591992,
+        "new_velocity_jump_mm_per_frame": 4.7000255876655865
+      },
+      {
+        "flying": "Aoba \u2022 on air 024",
+        "old_first_step_mm": 30.8487441776501,
+        "new_first_step_mm": 6.583927309932106,
+        "old_velocity_jump_mm_per_frame": 31.083936893414528,
+        "new_velocity_jump_mm_per_frame": 4.699771017618458
+      },
+      {
+        "flying": "Aoba \u2022 on air 025",
+        "old_first_step_mm": 33.0006229508901,
+        "new_first_step_mm": 6.779212352793631,
+        "old_velocity_jump_mm_per_frame": 34.2372215379073,
+        "new_velocity_jump_mm_per_frame": 4.700193518216948
+      },
+      {
+        "flying": "Aoba \u2022 on air 026",
+        "old_first_step_mm": 34.3393325413458,
+        "new_first_step_mm": 6.065252786724335,
+        "old_velocity_jump_mm_per_frame": 35.332192501016095,
+        "new_velocity_jump_mm_per_frame": 4.700042130002996
+      },
+      {
+        "flying": "Aoba \u2022 on air 027",
+        "old_first_step_mm": 32.38256909805304,
+        "new_first_step_mm": 6.3352538728455645,
+        "old_velocity_jump_mm_per_frame": 33.52585478655817,
+        "new_velocity_jump_mm_per_frame": 4.700034239573499
+      },
+      {
+        "flying": "Aoba \u2022 on air 028",
+        "old_first_step_mm": 28.968295998192257,
+        "new_first_step_mm": 5.758375543529912,
+        "old_velocity_jump_mm_per_frame": 30.42293960622523,
+        "new_velocity_jump_mm_per_frame": 4.700055956029888
+      },
+      {
+        "flying": "Aoba \u2022 on air 029",
+        "old_first_step_mm": 27.00293297421769,
+        "new_first_step_mm": 5.537171203364179,
+        "old_velocity_jump_mm_per_frame": 27.540789857003926,
+        "new_velocity_jump_mm_per_frame": 4.700162618521409
+      },
+      {
+        "flying": "Aoba \u2022 on air 030",
+        "old_first_step_mm": 60.350248814682544,
+        "new_first_step_mm": 5.2517138739035225,
+        "old_velocity_jump_mm_per_frame": 60.01252709156159,
+        "new_velocity_jump_mm_per_frame": 4.700181240096922
+      },
+      {
+        "flying": "Aoba \u2022 on air 031",
+        "old_first_step_mm": 46.7256088347251,
+        "new_first_step_mm": 5.555167489534714,
+        "old_velocity_jump_mm_per_frame": 46.48489639078569,
+        "new_velocity_jump_mm_per_frame": 4.700041782443893
+      },
+      {
+        "flying": "Aoba \u2022 on air 032",
+        "old_first_step_mm": 65.37216313647264,
+        "new_first_step_mm": 7.5951868802103615,
+        "old_velocity_jump_mm_per_frame": 66.69627986571776,
+        "new_velocity_jump_mm_per_frame": 4.700216456930454
+      },
+      {
+        "flying": "Aoba \u2022 on air 033",
+        "old_first_step_mm": 56.2900849822983,
+        "new_first_step_mm": 8.134694646044233,
+        "old_velocity_jump_mm_per_frame": 57.73117408977756,
+        "new_velocity_jump_mm_per_frame": 4.699859298626311
+      },
+      {
+        "flying": "Aoba \u2022 on air 034",
+        "old_first_step_mm": 55.78407432821568,
+        "new_first_step_mm": 7.867509792517192,
+        "old_velocity_jump_mm_per_frame": 57.42194337466463,
+        "new_velocity_jump_mm_per_frame": 4.700019050831635
+      },
+      {
+        "flying": "Aoba \u2022 on air 035",
+        "old_first_step_mm": 64.86029055607038,
+        "new_first_step_mm": 6.821396326576486,
+        "old_velocity_jump_mm_per_frame": 66.82908860282936,
+        "new_velocity_jump_mm_per_frame": 4.7000705036661685
+      },
+      {
+        "flying": "Aoba \u2022 on air 036",
+        "old_first_step_mm": 58.666415322526994,
+        "new_first_step_mm": 7.798624275840324,
+        "old_velocity_jump_mm_per_frame": 61.09126504153582,
+        "new_velocity_jump_mm_per_frame": 4.699937618468453
+      },
+      {
+        "flying": "Aoba \u2022 on air 037",
+        "old_first_step_mm": 62.55202148150679,
+        "new_first_step_mm": 7.282319172632088,
+        "old_velocity_jump_mm_per_frame": 64.85684147478686,
+        "new_velocity_jump_mm_per_frame": 4.699822540880488
+      },
+      {
+        "flying": "Aoba \u2022 on air 038",
+        "old_first_step_mm": 53.283456241865785,
+        "new_first_step_mm": 7.380389584561312,
+        "old_velocity_jump_mm_per_frame": 56.078681515826986,
+        "new_velocity_jump_mm_per_frame": 4.699912791054887
+      },
+      {
+        "flying": "Aoba \u2022 on air 039",
+        "old_first_step_mm": 71.08140046247333,
+        "new_first_step_mm": 7.058338710524879,
+        "old_velocity_jump_mm_per_frame": 70.61854465521199,
+        "new_velocity_jump_mm_per_frame": 6.166763053813473
+      },
+      {
+        "flying": "Aoba \u2022 on air 040",
+        "old_first_step_mm": 55.42782693019201,
+        "new_first_step_mm": 6.222712422402854,
+        "old_velocity_jump_mm_per_frame": 55.28925927327386,
+        "new_velocity_jump_mm_per_frame": 4.699826389214915
+      },
+      {
+        "flying": "Aoba \u2022 on air 041",
+        "old_first_step_mm": 45.15829192876222,
+        "new_first_step_mm": 5.833315024388158,
+        "old_velocity_jump_mm_per_frame": 44.83337453309942,
+        "new_velocity_jump_mm_per_frame": 4.699962833874659
+      },
+      {
+        "flying": "Aoba \u2022 on air 042",
+        "old_first_step_mm": 58.739705596497494,
+        "new_first_step_mm": 6.67897455872526,
+        "old_velocity_jump_mm_per_frame": 58.60417391298044,
+        "new_velocity_jump_mm_per_frame": 4.699925200818244
+      },
+      {
+        "flying": "Aoba \u2022 on air 043",
+        "old_first_step_mm": 65.72555221950924,
+        "new_first_step_mm": 7.188901705416439,
+        "old_velocity_jump_mm_per_frame": 65.73397934602465,
+        "new_velocity_jump_mm_per_frame": 4.6998986945149674
+      },
+      {
+        "flying": "Aoba \u2022 on air 044",
+        "old_first_step_mm": 57.943200094442176,
+        "new_first_step_mm": 7.602835731708547,
+        "old_velocity_jump_mm_per_frame": 58.09276375665922,
+        "new_velocity_jump_mm_per_frame": 4.699891961741401
+      },
+      {
+        "flying": "Aoba \u2022 on air 045",
+        "old_first_step_mm": 55.10655255533124,
+        "new_first_step_mm": 7.9039036732284265,
+        "old_velocity_jump_mm_per_frame": 55.86241619200117,
+        "new_velocity_jump_mm_per_frame": 4.70005542750753
+      },
+      {
+        "flying": "Aoba \u2022 on air 046",
+        "old_first_step_mm": 62.08200105717298,
+        "new_first_step_mm": 5.364008398004817,
+        "old_velocity_jump_mm_per_frame": 62.022717323965814,
+        "new_velocity_jump_mm_per_frame": 4.699848153914674
+      },
+      {
+        "flying": "Aoba \u2022 on air 047",
+        "old_first_step_mm": 61.04602488276145,
+        "new_first_step_mm": 5.463214487869148,
+        "old_velocity_jump_mm_per_frame": 60.51468802077342,
+        "new_velocity_jump_mm_per_frame": 4.700159936531974
+      },
+      {
+        "flying": "Aoba \u2022 on air 048",
+        "old_first_step_mm": 66.33993487501206,
+        "new_first_step_mm": 7.075893507939307,
+        "old_velocity_jump_mm_per_frame": 68.51500476462465,
+        "new_velocity_jump_mm_per_frame": 5.042745574913274
+      },
+      {
+        "flying": "Aoba \u2022 on air 049",
+        "old_first_step_mm": 51.537742909298196,
+        "new_first_step_mm": 7.892378523740249,
+        "old_velocity_jump_mm_per_frame": 54.104937109587624,
+        "new_velocity_jump_mm_per_frame": 4.699810217816171
+      },
+      {
+        "flying": "Aoba \u2022 on air 050",
+        "old_first_step_mm": 56.36875911137257,
+        "new_first_step_mm": 7.473468752617419,
+        "old_velocity_jump_mm_per_frame": 58.603900903081694,
+        "new_velocity_jump_mm_per_frame": 4.699855518807046
+      },
+      {
+        "flying": "Aoba \u2022 on air 051",
+        "old_first_step_mm": 46.25533839235746,
+        "new_first_step_mm": 8.019214035254766,
+        "old_velocity_jump_mm_per_frame": 48.69899458906622,
+        "new_velocity_jump_mm_per_frame": 4.6999538800993435
+      },
+      {
+        "flying": "Aoba \u2022 on air 052",
+        "old_first_step_mm": 51.38422647484805,
+        "new_first_step_mm": 7.634575335173872,
+        "old_velocity_jump_mm_per_frame": 52.62828269419277,
+        "new_velocity_jump_mm_per_frame": 4.700133820577524
+      },
+      {
+        "flying": "Aoba \u2022 on air 053",
+        "old_first_step_mm": 57.8229111506069,
+        "new_first_step_mm": 7.478789672991271,
+        "old_velocity_jump_mm_per_frame": 57.43952555423687,
+        "new_velocity_jump_mm_per_frame": 4.699963707020686
+      },
+      {
+        "flying": "Aoba \u2022 on air 054",
+        "old_first_step_mm": 54.25760625484169,
+        "new_first_step_mm": 7.489747345472573,
+        "old_velocity_jump_mm_per_frame": 53.78952120759033,
+        "new_velocity_jump_mm_per_frame": 4.699973781113327
+      },
+      {
+        "flying": "Aoba \u2022 on air 055",
+        "old_first_step_mm": 66.20162534967287,
+        "new_first_step_mm": 7.034123368387859,
+        "old_velocity_jump_mm_per_frame": 65.13515784017487,
+        "new_velocity_jump_mm_per_frame": 4.699889901164945
+      },
+      {
+        "flying": "Aoba \u2022 on air 056",
+        "old_first_step_mm": 70.31305394159489,
+        "new_first_step_mm": 8.214261746984505,
+        "old_velocity_jump_mm_per_frame": 69.87652978267029,
+        "new_velocity_jump_mm_per_frame": 5.727582030426868
+      },
+      {
+        "flying": "Aoba \u2022 on air 057",
+        "old_first_step_mm": 61.210959990296736,
+        "new_first_step_mm": 6.719731869512961,
+        "old_velocity_jump_mm_per_frame": 60.238499781241075,
+        "new_velocity_jump_mm_per_frame": 4.7001845208451165
+      },
+      {
+        "flying": "Aoba \u2022 on air 058",
+        "old_first_step_mm": 53.37227819855361,
+        "new_first_step_mm": 5.9708016891385025,
+        "old_velocity_jump_mm_per_frame": 53.477048878986864,
+        "new_velocity_jump_mm_per_frame": 4.699824404324505
+      },
+      {
+        "flying": "Aoba \u2022 on air 059",
+        "old_first_step_mm": 64.4774588415482,
+        "new_first_step_mm": 7.248022290545796,
+        "old_velocity_jump_mm_per_frame": 63.249441961849506,
+        "new_velocity_jump_mm_per_frame": 4.699978668389208
+      },
+      {
+        "flying": "Aoba \u2022 on air 060",
+        "old_first_step_mm": 56.03621902146664,
+        "new_first_step_mm": 6.071611234313079,
+        "old_velocity_jump_mm_per_frame": 56.35338866155313,
+        "new_velocity_jump_mm_per_frame": 4.700192515353119
+      },
+      {
+        "flying": "Aoba \u2022 on air 061",
+        "old_first_step_mm": 51.508292990602556,
+        "new_first_step_mm": 5.951205132259553,
+        "old_velocity_jump_mm_per_frame": 51.95158190475673,
+        "new_velocity_jump_mm_per_frame": 4.699907867269414
+      },
+      {
+        "flying": "Aoba \u2022 on air 062",
+        "old_first_step_mm": 60.77206819040148,
+        "new_first_step_mm": 6.2175701263134115,
+        "old_velocity_jump_mm_per_frame": 61.39928111868411,
+        "new_velocity_jump_mm_per_frame": 4.699992992384601
+      },
+      {
+        "flying": "Aoba \u2022 on air 063",
+        "old_first_step_mm": 62.69889517303122,
+        "new_first_step_mm": 6.249994927396536,
+        "old_velocity_jump_mm_per_frame": 63.11943213574608,
+        "new_velocity_jump_mm_per_frame": 4.700109033368554
+      },
+      {
+        "flying": "Aoba \u2022 on air 064",
+        "old_first_step_mm": 47.27819985183698,
+        "new_first_step_mm": 6.649038800268453,
+        "old_velocity_jump_mm_per_frame": 48.53202524849805,
+        "new_velocity_jump_mm_per_frame": 4.6998991095507705
+      },
+      {
+        "flying": "Aoba \u2022 on air 065",
+        "old_first_step_mm": 49.37182373454134,
+        "new_first_step_mm": 7.326295887173175,
+        "old_velocity_jump_mm_per_frame": 51.12809261091404,
+        "new_velocity_jump_mm_per_frame": 4.69999576769405
+      },
+      {
+        "flying": "Aoba \u2022 on air 066",
+        "old_first_step_mm": 48.995974431853895,
+        "new_first_step_mm": 6.525116296015433,
+        "old_velocity_jump_mm_per_frame": 50.44243087039814,
+        "new_velocity_jump_mm_per_frame": 4.700167381410356
+      },
+      {
+        "flying": "Aoba \u2022 on air 107",
+        "old_first_step_mm": 43.591950344239294,
+        "new_first_step_mm": 2.835056456615781,
+        "old_velocity_jump_mm_per_frame": 46.88323707993853,
+        "new_velocity_jump_mm_per_frame": 4.699799763022227
+      },
+      {
+        "flying": "Aoba \u2022 on air 108",
+        "old_first_step_mm": 44.83171948996122,
+        "new_first_step_mm": 5.559814619987736,
+        "old_velocity_jump_mm_per_frame": 45.135165551531315,
+        "new_velocity_jump_mm_per_frame": 4.700183807168909
+      },
+      {
+        "flying": "Aoba \u2022 on air 109",
+        "old_first_step_mm": 37.359530704771835,
+        "new_first_step_mm": 5.658136743976278,
+        "old_velocity_jump_mm_per_frame": 37.29163250378341,
+        "new_velocity_jump_mm_per_frame": 4.699785218144202
+      },
+      {
+        "flying": "Aoba \u2022 on air 110",
+        "old_first_step_mm": 30.494410568516358,
+        "new_first_step_mm": 6.032525450284241,
+        "old_velocity_jump_mm_per_frame": 29.153829596676204,
+        "new_velocity_jump_mm_per_frame": 4.699955847288778
+      },
+      {
+        "flying": "Aoba \u2022 on air 111",
+        "old_first_step_mm": 37.72489402398314,
+        "new_first_step_mm": 5.86100408686751,
+        "old_velocity_jump_mm_per_frame": 36.88796524092757,
+        "new_velocity_jump_mm_per_frame": 4.700134177231688
+      },
+      {
+        "flying": "Aoba \u2022 on air 112",
+        "old_first_step_mm": 35.54033760748857,
+        "new_first_step_mm": 6.083475847001501,
+        "old_velocity_jump_mm_per_frame": 33.73143741903827,
+        "new_velocity_jump_mm_per_frame": 4.699948974365777
+      },
+      {
+        "flying": "Aoba \u2022 on air 113",
+        "old_first_step_mm": 45.3054222300218,
+        "new_first_step_mm": 6.398024019998449,
+        "old_velocity_jump_mm_per_frame": 42.91696466411841,
+        "new_velocity_jump_mm_per_frame": 4.700041308666619
+      },
+      {
+        "flying": "Aoba \u2022 on air 114",
+        "old_first_step_mm": 41.59682915501037,
+        "new_first_step_mm": 6.518268202020923,
+        "old_velocity_jump_mm_per_frame": 39.12197096782032,
+        "new_velocity_jump_mm_per_frame": 4.700221897089919
+      },
+      {
+        "flying": "Aoba \u2022 on air 115",
+        "old_first_step_mm": 55.046122809029036,
+        "new_first_step_mm": 6.261967958993971,
+        "old_velocity_jump_mm_per_frame": 52.6466435038905,
+        "new_velocity_jump_mm_per_frame": 4.7001518063144605
+      },
+      {
+        "flying": "Aoba \u2022 on air 116",
+        "old_first_step_mm": 42.77484982848443,
+        "new_first_step_mm": 6.63653759211159,
+        "old_velocity_jump_mm_per_frame": 39.80724766379951,
+        "new_velocity_jump_mm_per_frame": 4.700176887230791
+      },
+      {
+        "flying": "Aoba \u2022 on air 117",
+        "old_first_step_mm": 51.83896847290527,
+        "new_first_step_mm": 6.227331174796327,
+        "old_velocity_jump_mm_per_frame": 49.13795130430049,
+        "new_velocity_jump_mm_per_frame": 4.700097645877311
+      },
+      {
+        "flying": "Aoba \u2022 on air 118",
+        "old_first_step_mm": 51.37594247652786,
+        "new_first_step_mm": 2.5869965000786594,
+        "old_velocity_jump_mm_per_frame": 54.2524933572189,
+        "new_velocity_jump_mm_per_frame": 4.700203930267759
+      },
+      {
+        "flying": "Aoba \u2022 on air 119",
+        "old_first_step_mm": 52.875267207762114,
+        "new_first_step_mm": 7.274356457467378,
+        "old_velocity_jump_mm_per_frame": 49.22670905146122,
+        "new_velocity_jump_mm_per_frame": 4.700010734845674
+      },
+      {
+        "flying": "Aoba \u2022 on air 120",
+        "old_first_step_mm": 47.726420478822554,
+        "new_first_step_mm": 3.469145367236216,
+        "old_velocity_jump_mm_per_frame": 50.27935013001895,
+        "new_velocity_jump_mm_per_frame": 4.7001849080152995
+      },
+      {
+        "flying": "Aoba \u2022 on air 121",
+        "old_first_step_mm": 53.66653416896045,
+        "new_first_step_mm": 3.389634597782194,
+        "old_velocity_jump_mm_per_frame": 56.89390542426227,
+        "new_velocity_jump_mm_per_frame": 4.699916407297891
+      },
+      {
+        "flying": "Aoba \u2022 on air 122",
+        "old_first_step_mm": 37.23342394187528,
+        "new_first_step_mm": 5.472241197326983,
+        "old_velocity_jump_mm_per_frame": 37.12518908793563,
+        "new_velocity_jump_mm_per_frame": 4.700183454939424
+      },
+      {
+        "flying": "Aoba \u2022 on air 123",
+        "old_first_step_mm": 50.83546807481951,
+        "new_first_step_mm": 5.4793184499200045,
+        "old_velocity_jump_mm_per_frame": 51.82773859714167,
+        "new_velocity_jump_mm_per_frame": 4.700234650823227
+      },
+      {
+        "flying": "Aoba \u2022 on air 124",
+        "old_first_step_mm": 38.69369586105445,
+        "new_first_step_mm": 4.30532362278941,
+        "old_velocity_jump_mm_per_frame": 40.748806123202364,
+        "new_velocity_jump_mm_per_frame": 4.699922371151976
+      },
+      {
+        "flying": "Aoba \u2022 on air 125",
+        "old_first_step_mm": 48.81555233394781,
+        "new_first_step_mm": 5.334533606799458,
+        "old_velocity_jump_mm_per_frame": 49.88999737639641,
+        "new_velocity_jump_mm_per_frame": 4.700127331237017
+      },
+      {
+        "flying": "Aoba \u2022 on air 126",
+        "old_first_step_mm": 61.21548885199089,
+        "new_first_step_mm": 5.711693616921161,
+        "old_velocity_jump_mm_per_frame": 60.67340788258088,
+        "new_velocity_jump_mm_per_frame": 4.699927219101865
+      },
+      {
+        "flying": "Aoba \u2022 on air 127",
+        "old_first_step_mm": 35.12695720239363,
+        "new_first_step_mm": 3.9652717297644755,
+        "old_velocity_jump_mm_per_frame": 37.956605288064125,
+        "new_velocity_jump_mm_per_frame": 4.700031742502044
+      },
+      {
+        "flying": "Aoba \u2022 on air 128",
+        "old_first_step_mm": 37.498229066516416,
+        "new_first_step_mm": 4.5922592256090695,
+        "old_velocity_jump_mm_per_frame": 38.88623854270973,
+        "new_velocity_jump_mm_per_frame": 4.69998554443654
+      },
+      {
+        "flying": "Aoba \u2022 on air 129",
+        "old_first_step_mm": 50.69545125848379,
+        "new_first_step_mm": 4.053494997065494,
+        "old_velocity_jump_mm_per_frame": 55.26937015897141,
+        "new_velocity_jump_mm_per_frame": 4.7000699102032
+      },
+      {
+        "flying": "Aoba \u2022 on air 130",
+        "old_first_step_mm": 53.37352325100039,
+        "new_first_step_mm": 3.9890990604943495,
+        "old_velocity_jump_mm_per_frame": 57.198450385344294,
+        "new_velocity_jump_mm_per_frame": 4.699772119059663
+      },
+      {
+        "flying": "Aoba \u2022 on air 131",
+        "old_first_step_mm": 40.401302555822284,
+        "new_first_step_mm": 5.432716412481833,
+        "old_velocity_jump_mm_per_frame": 40.63140495864441,
+        "new_velocity_jump_mm_per_frame": 4.700125982820622
+      },
+      {
+        "flying": "Aoba \u2022 on air 132",
+        "old_first_step_mm": 38.46508847742612,
+        "new_first_step_mm": 5.176929088844305,
+        "old_velocity_jump_mm_per_frame": 40.51063280855315,
+        "new_velocity_jump_mm_per_frame": 4.70008185127025
+      },
+      {
+        "flying": "Aoba \u2022 on air 133",
+        "old_first_step_mm": 36.33131657130818,
+        "new_first_step_mm": 5.639950565966545,
+        "old_velocity_jump_mm_per_frame": 36.41054640985551,
+        "new_velocity_jump_mm_per_frame": 4.699933584936152
+      },
+      {
+        "flying": "Aoba \u2022 on air 134",
+        "old_first_step_mm": 49.95289786562493,
+        "new_first_step_mm": 6.011041289029483,
+        "old_velocity_jump_mm_per_frame": 49.536605038593116,
+        "new_velocity_jump_mm_per_frame": 4.699818845736476
+      },
+      {
+        "flying": "Aoba \u2022 on air 135",
+        "old_first_step_mm": 48.83030022383632,
+        "new_first_step_mm": 5.5822184471557055,
+        "old_velocity_jump_mm_per_frame": 49.394222583066046,
+        "new_velocity_jump_mm_per_frame": 4.699843159625007
+      },
+      {
+        "flying": "Aoba \u2022 on air 136",
+        "old_first_step_mm": 58.67352530934494,
+        "new_first_step_mm": 5.613133117411735,
+        "old_velocity_jump_mm_per_frame": 58.89442502493336,
+        "new_velocity_jump_mm_per_frame": 4.70014605033967
+      },
+      {
+        "flying": "Aoba \u2022 on air 137",
+        "old_first_step_mm": 55.37316999200981,
+        "new_first_step_mm": 5.948660606697654,
+        "old_velocity_jump_mm_per_frame": 55.371591960775156,
+        "new_velocity_jump_mm_per_frame": 4.699777732872402
+      },
+      {
+        "flying": "Aoba \u2022 on air 138",
+        "old_first_step_mm": 38.46169577265603,
+        "new_first_step_mm": 3.842512453442251,
+        "old_velocity_jump_mm_per_frame": 41.810374351107775,
+        "new_velocity_jump_mm_per_frame": 4.700112400673292
+      },
+      {
+        "flying": "Aoba \u2022 on air 139",
+        "old_first_step_mm": 31.37534422471111,
+        "new_first_step_mm": 4.1253859522859395,
+        "old_velocity_jump_mm_per_frame": 35.05088027853197,
+        "new_velocity_jump_mm_per_frame": 4.700060372838484
+      },
+      {
+        "flying": "Aoba \u2022 on air 140",
+        "old_first_step_mm": 42.71017616279088,
+        "new_first_step_mm": 3.525729279298398,
+        "old_velocity_jump_mm_per_frame": 47.101770017918014,
+        "new_velocity_jump_mm_per_frame": 4.700084480849505
+      },
+      {
+        "flying": "Aoba \u2022 on air 141",
+        "old_first_step_mm": 41.382069157889,
+        "new_first_step_mm": 4.7051629386646106,
+        "old_velocity_jump_mm_per_frame": 46.963945765249846,
+        "new_velocity_jump_mm_per_frame": 4.700161988943789
+      },
+      {
+        "flying": "Aoba \u2022 on air 142",
+        "old_first_step_mm": 34.26116011436329,
+        "new_first_step_mm": 4.427765957105001,
+        "old_velocity_jump_mm_per_frame": 40.000342639219404,
+        "new_velocity_jump_mm_per_frame": 4.699787430687512
+      },
+      {
+        "flying": "Aoba \u2022 on air 143",
+        "old_first_step_mm": 40.68320788072015,
+        "new_first_step_mm": 3.2284777339235213,
+        "old_velocity_jump_mm_per_frame": 43.542924144532876,
+        "new_velocity_jump_mm_per_frame": 4.699920264897965
+      },
+      {
+        "flying": "Aoba \u2022 on air 144",
+        "old_first_step_mm": 62.1965302187959,
+        "new_first_step_mm": 4.221437220711178,
+        "old_velocity_jump_mm_per_frame": 67.41911694447747,
+        "new_velocity_jump_mm_per_frame": 4.6999153997319825
+      },
+      {
+        "flying": "Aoba \u2022 on air 145",
+        "old_first_step_mm": 46.076835294083416,
+        "new_first_step_mm": 2.9407824524344246,
+        "old_velocity_jump_mm_per_frame": 48.92072934222343,
+        "new_velocity_jump_mm_per_frame": 4.700133139706796
+      },
+      {
+        "flying": "Aoba \u2022 on air 146",
+        "old_first_step_mm": 48.94292011207299,
+        "new_first_step_mm": 4.984815403346535,
+        "old_velocity_jump_mm_per_frame": 50.69235790183571,
+        "new_velocity_jump_mm_per_frame": 4.699813789812484
+      },
+      {
+        "flying": "Aoba \u2022 on air 147",
+        "old_first_step_mm": 45.56319670695301,
+        "new_first_step_mm": 4.07070502236522,
+        "old_velocity_jump_mm_per_frame": 48.90283354218053,
+        "new_velocity_jump_mm_per_frame": 4.700098148234215
+      },
+      {
+        "flying": "Aoba \u2022 on air 148",
+        "old_first_step_mm": 44.69788289912903,
+        "new_first_step_mm": 3.6166023316174556,
+        "old_velocity_jump_mm_per_frame": 48.57854600548646,
+        "new_velocity_jump_mm_per_frame": 4.699775409826628
+      },
+      {
+        "flying": "Aoba \u2022 on air 149",
+        "old_first_step_mm": 47.410447352401334,
+        "new_first_step_mm": 4.881001240976735,
+        "old_velocity_jump_mm_per_frame": 52.62771653320007,
+        "new_velocity_jump_mm_per_frame": 4.699973986399685
+      },
+      {
+        "flying": "Aoba \u2022 on air 150",
+        "old_first_step_mm": 37.7482863382878,
+        "new_first_step_mm": 4.115630658359478,
+        "old_velocity_jump_mm_per_frame": 43.15512293105287,
+        "new_velocity_jump_mm_per_frame": 4.69993347245824
+      },
+      {
+        "flying": "Aoba \u2022 on air 152",
+        "old_first_step_mm": 45.65449645933104,
+        "new_first_step_mm": 3.6149021960968586,
+        "old_velocity_jump_mm_per_frame": 48.79589027206288,
+        "new_velocity_jump_mm_per_frame": 4.699895430826467
+      },
+      {
+        "flying": "Aoba \u2022 on air 153",
+        "old_first_step_mm": 64.03885515709594,
+        "new_first_step_mm": 3.8537078853559583,
+        "old_velocity_jump_mm_per_frame": 65.79559658200589,
+        "new_velocity_jump_mm_per_frame": 4.699892914894553
+      },
+      {
+        "flying": "Aoba \u2022 on air 154",
+        "old_first_step_mm": 46.1071023735769,
+        "new_first_step_mm": 5.757763139037177,
+        "old_velocity_jump_mm_per_frame": 52.872308267145414,
+        "new_velocity_jump_mm_per_frame": 4.700120619077049
+      },
+      {
+        "flying": "Aoba \u2022 on air 155",
+        "old_first_step_mm": 32.39073198995916,
+        "new_first_step_mm": 4.08533553629921,
+        "old_velocity_jump_mm_per_frame": 36.96325765805153,
+        "new_velocity_jump_mm_per_frame": 4.7001394276106625
+      },
+      {
+        "flying": "Aoba \u2022 on air 156",
+        "old_first_step_mm": 56.45254705613261,
+        "new_first_step_mm": 3.9205014626379415,
+        "old_velocity_jump_mm_per_frame": 60.25186992342374,
+        "new_velocity_jump_mm_per_frame": 4.700155427663153
+      },
+      {
+        "flying": "Aoba \u2022 on air 157",
+        "old_first_step_mm": 56.869243517031855,
+        "new_first_step_mm": 5.379469442880065,
+        "old_velocity_jump_mm_per_frame": 57.62685289198645,
+        "new_velocity_jump_mm_per_frame": 4.7000315155377175
+      },
+      {
+        "flying": "Aoba \u2022 on air 158",
+        "old_first_step_mm": 63.51174417332556,
+        "new_first_step_mm": 4.811531079656352,
+        "old_velocity_jump_mm_per_frame": 64.32125360818826,
+        "new_velocity_jump_mm_per_frame": 4.699811273332746
+      },
+      {
+        "flying": "Aoba \u2022 on air 159",
+        "old_first_step_mm": 38.04653699967015,
+        "new_first_step_mm": 5.564633310143284,
+        "old_velocity_jump_mm_per_frame": 38.306658675895704,
+        "new_velocity_jump_mm_per_frame": 4.700059258236777
+      },
+      {
+        "flying": "Aoba \u2022 on air 160",
+        "old_first_step_mm": 54.75761672738407,
+        "new_first_step_mm": 5.851415296075297,
+        "old_velocity_jump_mm_per_frame": 54.42584660139526,
+        "new_velocity_jump_mm_per_frame": 4.70000985811387
+      },
+      {
+        "flying": "Aoba \u2022 on air 161",
+        "old_first_step_mm": 45.58945086953329,
+        "new_first_step_mm": 5.6008001069507385,
+        "old_velocity_jump_mm_per_frame": 45.96167419986222,
+        "new_velocity_jump_mm_per_frame": 4.700076655787728
+      },
+      {
+        "flying": "Aoba \u2022 on air 162",
+        "old_first_step_mm": 52.294740874836364,
+        "new_first_step_mm": 5.602541750764934,
+        "old_velocity_jump_mm_per_frame": 53.02496789331114,
+        "new_velocity_jump_mm_per_frame": 4.7001411543357605
+      },
+      {
+        "flying": "Aoba \u2022 on air 163",
+        "old_first_step_mm": 40.93965557418319,
+        "new_first_step_mm": 5.973340954879255,
+        "old_velocity_jump_mm_per_frame": 40.320593590542956,
+        "new_velocity_jump_mm_per_frame": 4.699873494994942
+      },
+      {
+        "flying": "Aoba \u2022 on air 164",
+        "old_first_step_mm": 44.253326786272254,
+        "new_first_step_mm": 2.794531789447295,
+        "old_velocity_jump_mm_per_frame": 47.61230494931629,
+        "new_velocity_jump_mm_per_frame": 4.700092692903878
+      },
+      {
+        "flying": "Aoba \u2022 on air 165",
+        "old_first_step_mm": 42.33526542359299,
+        "new_first_step_mm": 3.031167097123279,
+        "old_velocity_jump_mm_per_frame": 45.861490699732244,
+        "new_velocity_jump_mm_per_frame": 4.700177505826522
+      },
+      {
+        "flying": "Aoba \u2022 on air 166",
+        "old_first_step_mm": 39.47331387368916,
+        "new_first_step_mm": 4.076175407078729,
+        "old_velocity_jump_mm_per_frame": 43.747562392455784,
+        "new_velocity_jump_mm_per_frame": 4.700157223241135
+      },
+      {
+        "flying": "Aoba \u2022 on air 167",
+        "old_first_step_mm": 39.33992054159638,
+        "new_first_step_mm": 3.4318910706591095,
+        "old_velocity_jump_mm_per_frame": 41.830523631602034,
+        "new_velocity_jump_mm_per_frame": 4.7002001287446875
+      },
+      {
+        "flying": "Aoba \u2022 on air 168",
+        "old_first_step_mm": 56.71891228614955,
+        "new_first_step_mm": 3.6339484351741604,
+        "old_velocity_jump_mm_per_frame": 60.326363456152,
+        "new_velocity_jump_mm_per_frame": 4.700125130283364
+      },
+      {
+        "flying": "Aoba \u2022 on air 169",
+        "old_first_step_mm": 45.266340046841705,
+        "new_first_step_mm": 5.791444006501523,
+        "old_velocity_jump_mm_per_frame": 46.494474159593025,
+        "new_velocity_jump_mm_per_frame": 4.700104957081947
+      },
+      {
+        "flying": "Aoba \u2022 on air 170",
+        "old_first_step_mm": 43.87723144272508,
+        "new_first_step_mm": 5.286079494982347,
+        "old_velocity_jump_mm_per_frame": 44.20095560354667,
+        "new_velocity_jump_mm_per_frame": 4.699769047422511
+      },
+      {
+        "flying": "Aoba \u2022 on air 171",
+        "old_first_step_mm": 44.397985999007496,
+        "new_first_step_mm": 4.5797680014312965,
+        "old_velocity_jump_mm_per_frame": 46.888458062845956,
+        "new_velocity_jump_mm_per_frame": 4.700144191793664
+      },
+      {
+        "flying": "Aoba \u2022 on air 172",
+        "old_first_step_mm": 37.06197980640576,
+        "new_first_step_mm": 5.414328749892808,
+        "old_velocity_jump_mm_per_frame": 38.043848880722905,
+        "new_velocity_jump_mm_per_frame": 4.699951783102985
+      },
+      {
+        "flying": "Aoba \u2022 on air 173",
+        "old_first_step_mm": 46.08753114396158,
+        "new_first_step_mm": 5.912488123837493,
+        "old_velocity_jump_mm_per_frame": 45.10536219724326,
+        "new_velocity_jump_mm_per_frame": 4.7001967901796
+      },
+      {
+        "flying": "Aoba \u2022 on air 174",
+        "old_first_step_mm": 46.3992498500691,
+        "new_first_step_mm": 5.760985557875023,
+        "old_velocity_jump_mm_per_frame": 47.88474110830815,
+        "new_velocity_jump_mm_per_frame": 4.70014192636638
+      },
+      {
+        "flying": "Aoba \u2022 on air 175",
+        "old_first_step_mm": 44.51096276775278,
+        "new_first_step_mm": 5.779256962696298,
+        "old_velocity_jump_mm_per_frame": 44.0927432912969,
+        "new_velocity_jump_mm_per_frame": 4.700013921297561
+      },
+      {
+        "flying": "Aoba \u2022 on air 176",
+        "old_first_step_mm": 47.56447329845709,
+        "new_first_step_mm": 6.071941874279306,
+        "old_velocity_jump_mm_per_frame": 46.368380443971745,
+        "new_velocity_jump_mm_per_frame": 4.6998863504336414
+      },
+      {
+        "flying": "Aoba \u2022 on air 177",
+        "old_first_step_mm": 34.14213051134354,
+        "new_first_step_mm": 5.703319993861235,
+        "old_velocity_jump_mm_per_frame": 33.534661135648555,
+        "new_velocity_jump_mm_per_frame": 4.7001602663482975
+      },
+      {
+        "flying": "Aoba \u2022 on air 178",
+        "old_first_step_mm": 34.846970812171406,
+        "new_first_step_mm": 6.614618395974822,
+        "old_velocity_jump_mm_per_frame": 32.12065227641369,
+        "new_velocity_jump_mm_per_frame": 4.699912979764594
+      },
+      {
+        "flying": "Aoba \u2022 on air 179",
+        "old_first_step_mm": 38.316917015500394,
+        "new_first_step_mm": 6.1345539718940945,
+        "old_velocity_jump_mm_per_frame": 36.08342307417707,
+        "new_velocity_jump_mm_per_frame": 4.700058750145837
+      },
+      {
+        "flying": "Aoba \u2022 on air 180",
+        "old_first_step_mm": 39.4072313774579,
+        "new_first_step_mm": 6.478151804582975,
+        "old_velocity_jump_mm_per_frame": 36.754666121221646,
+        "new_velocity_jump_mm_per_frame": 4.70002137148658
+      },
+      {
+        "flying": "Aoba \u2022 on air 181",
+        "old_first_step_mm": 34.31234797228634,
+        "new_first_step_mm": 6.446704956335089,
+        "old_velocity_jump_mm_per_frame": 31.600438952947904,
+        "new_velocity_jump_mm_per_frame": 4.699939386183537
+      },
+      {
+        "flying": "Aoba \u2022 on air 182",
+        "old_first_step_mm": 39.759877034338345,
+        "new_first_step_mm": 6.2796589611277875,
+        "old_velocity_jump_mm_per_frame": 37.00270765827183,
+        "new_velocity_jump_mm_per_frame": 4.699861703979035
+      },
+      {
+        "flying": "Aoba \u2022 on air 183",
+        "old_first_step_mm": 40.466763015223144,
+        "new_first_step_mm": 6.535188651827741,
+        "old_velocity_jump_mm_per_frame": 37.27784181222837,
+        "new_velocity_jump_mm_per_frame": 4.700128090753656
+      },
+      {
+        "flying": "Aoba \u2022 on air 184",
+        "old_first_step_mm": 36.60623682497219,
+        "new_first_step_mm": 6.801334148871926,
+        "old_velocity_jump_mm_per_frame": 33.740816470080865,
+        "new_velocity_jump_mm_per_frame": 4.700147405852772
+      },
+      {
+        "flying": "Aoba \u2022 on air 185",
+        "old_first_step_mm": 34.37533809590614,
+        "new_first_step_mm": 6.707284259130866,
+        "old_velocity_jump_mm_per_frame": 34.38627816443624,
+        "new_velocity_jump_mm_per_frame": 4.700008352855484
+      },
+      {
+        "flying": "Aoba \u2022 on air 186",
+        "old_first_step_mm": 38.32865570402658,
+        "new_first_step_mm": 7.214647230139209,
+        "old_velocity_jump_mm_per_frame": 39.10313057414251,
+        "new_velocity_jump_mm_per_frame": 4.699816034069637
+      },
+      {
+        "flying": "Aoba \u2022 on air 187",
+        "old_first_step_mm": 45.103691396660174,
+        "new_first_step_mm": 7.192469500995013,
+        "old_velocity_jump_mm_per_frame": 45.840326914429646,
+        "new_velocity_jump_mm_per_frame": 4.700092052614368
+      },
+      {
+        "flying": "Aoba \u2022 on air 188",
+        "old_first_step_mm": 30.058819582532983,
+        "new_first_step_mm": 6.693401899768415,
+        "old_velocity_jump_mm_per_frame": 30.098769221068604,
+        "new_velocity_jump_mm_per_frame": 4.699918832677794
+      },
+      {
+        "flying": "Aoba \u2022 on air 189",
+        "old_first_step_mm": 35.50071371545449,
+        "new_first_step_mm": 7.085128398461719,
+        "old_velocity_jump_mm_per_frame": 37.48828216743967,
+        "new_velocity_jump_mm_per_frame": 4.699869440873487
+      },
+      {
+        "flying": "Aoba \u2022 on air 190",
+        "old_first_step_mm": 39.79504672239832,
+        "new_first_step_mm": 6.374863310113583,
+        "old_velocity_jump_mm_per_frame": 39.91921913449574,
+        "new_velocity_jump_mm_per_frame": 4.700228837557232
+      },
+      {
+        "flying": "Aoba \u2022 on air 191",
+        "old_first_step_mm": 35.02694397763739,
+        "new_first_step_mm": 6.08056957628862,
+        "old_velocity_jump_mm_per_frame": 36.088273677059455,
+        "new_velocity_jump_mm_per_frame": 4.700083134953377
+      },
+      {
+        "flying": "Aoba \u2022 on air 192",
+        "old_first_step_mm": 34.04901854378174,
+        "new_first_step_mm": 6.319556530516226,
+        "old_velocity_jump_mm_per_frame": 35.59279175868638,
+        "new_velocity_jump_mm_per_frame": 4.69983276908331
+      },
+      {
+        "flying": "Aoba \u2022 on air 193",
+        "old_first_step_mm": 36.92792584529493,
+        "new_first_step_mm": 5.57926146013342,
+        "old_velocity_jump_mm_per_frame": 37.50739106350362,
+        "new_velocity_jump_mm_per_frame": 4.69982002200736
+      },
+      {
+        "flying": "Aoba \u2022 on air 194",
+        "old_first_step_mm": 35.179186437478606,
+        "new_first_step_mm": 5.692214391219753,
+        "old_velocity_jump_mm_per_frame": 36.626355429641066,
+        "new_velocity_jump_mm_per_frame": 4.699839151313707
+      },
+      {
+        "flying": "Aoba \u2022 on air 195",
+        "old_first_step_mm": 47.486800601448486,
+        "new_first_step_mm": 5.396523296798333,
+        "old_velocity_jump_mm_per_frame": 47.90232948672684,
+        "new_velocity_jump_mm_per_frame": 4.700196948952388
+      },
+      {
+        "flying": "Aoba \u2022 on air 196",
+        "old_first_step_mm": 40.96823323316761,
+        "new_first_step_mm": 6.125346119913001,
+        "old_velocity_jump_mm_per_frame": 38.97506736394681,
+        "new_velocity_jump_mm_per_frame": 4.6999399272210285
+      },
+      {
+        "flying": "Aoba \u2022 on air 197",
+        "old_first_step_mm": 39.56231080266286,
+        "new_first_step_mm": 5.364261803431517,
+        "old_velocity_jump_mm_per_frame": 39.70405309614831,
+        "new_velocity_jump_mm_per_frame": 4.700172739697282
+      },
+      {
+        "flying": "Aoba \u2022 on air 198",
+        "old_first_step_mm": 34.09745735369533,
+        "new_first_step_mm": 5.873877400698023,
+        "old_velocity_jump_mm_per_frame": 33.14231991634283,
+        "new_velocity_jump_mm_per_frame": 4.699829564123107
+      },
+      {
+        "flying": "Aoba \u2022 on air 199",
+        "old_first_step_mm": 44.07793261938424,
+        "new_first_step_mm": 6.404767876814855,
+        "old_velocity_jump_mm_per_frame": 42.542439286497064,
+        "new_velocity_jump_mm_per_frame": 4.699936559480013
+      },
+      {
+        "flying": "Aoba \u2022 on air 200",
+        "old_first_step_mm": 52.526149673448955,
+        "new_first_step_mm": 5.440367052748957,
+        "old_velocity_jump_mm_per_frame": 51.3054427394575,
+        "new_velocity_jump_mm_per_frame": 4.7001872334017305
+      },
+      {
+        "flying": "Aoba \u2022 on air 201",
+        "old_first_step_mm": 52.97059821097149,
+        "new_first_step_mm": 5.567373703619837,
+        "old_velocity_jump_mm_per_frame": 53.035005700392155,
+        "new_velocity_jump_mm_per_frame": 4.700221309732623
+      },
+      {
+        "flying": "Aoba \u2022 on air 202",
+        "old_first_step_mm": 64.28052060082467,
+        "new_first_step_mm": 6.1233215884555685,
+        "old_velocity_jump_mm_per_frame": 64.3594934474129,
+        "new_velocity_jump_mm_per_frame": 4.699809899818966
+      },
+      {
+        "flying": "Aoba \u2022 on air 203",
+        "old_first_step_mm": 54.223428966713854,
+        "new_first_step_mm": 5.718010045615191,
+        "old_velocity_jump_mm_per_frame": 54.18833597246964,
+        "new_velocity_jump_mm_per_frame": 4.6999848401451265
+      },
+      {
+        "flying": "Aoba \u2022 on air 204",
+        "old_first_step_mm": 66.7542265181941,
+        "new_first_step_mm": 6.372101798984657,
+        "old_velocity_jump_mm_per_frame": 67.33434167945185,
+        "new_velocity_jump_mm_per_frame": 4.709870040488134
+      },
+      {
+        "flying": "Aoba \u2022 on air 205",
+        "old_first_step_mm": 60.48669220913792,
+        "new_first_step_mm": 5.918220868438842,
+        "old_velocity_jump_mm_per_frame": 60.91979462405412,
+        "new_velocity_jump_mm_per_frame": 4.6998140632530045
+      },
+      {
+        "flying": "Aoba \u2022 on air 206",
+        "old_first_step_mm": 63.41164311592293,
+        "new_first_step_mm": 6.059317833827337,
+        "old_velocity_jump_mm_per_frame": 63.98645697150666,
+        "new_velocity_jump_mm_per_frame": 4.699967332984684
+      },
+      {
+        "flying": "Aoba \u2022 on air 207",
+        "old_first_step_mm": 53.324163215194716,
+        "new_first_step_mm": 7.248379060711081,
+        "old_velocity_jump_mm_per_frame": 54.92343558282674,
+        "new_velocity_jump_mm_per_frame": 4.700148910182212
+      },
+      {
+        "flying": "Aoba \u2022 on air 208",
+        "old_first_step_mm": 59.300975515068956,
+        "new_first_step_mm": 6.790100195379305,
+        "old_velocity_jump_mm_per_frame": 61.193580183179286,
+        "new_velocity_jump_mm_per_frame": 4.699949744484337
+      },
+      {
+        "flying": "Aoba \u2022 on air 209",
+        "old_first_step_mm": 49.207970718223415,
+        "new_first_step_mm": 6.9171250387279315,
+        "old_velocity_jump_mm_per_frame": 50.93420341253531,
+        "new_velocity_jump_mm_per_frame": 4.699936714925816
+      },
+      {
+        "flying": "Aoba \u2022 on air 210",
+        "old_first_step_mm": 54.83989008651611,
+        "new_first_step_mm": 7.3022458696528005,
+        "old_velocity_jump_mm_per_frame": 56.916184012357895,
+        "new_velocity_jump_mm_per_frame": 4.699935254467834
+      },
+      {
+        "flying": "Aoba \u2022 on air 211",
+        "old_first_step_mm": 49.30728735601947,
+        "new_first_step_mm": 7.632673131073514,
+        "old_velocity_jump_mm_per_frame": 51.671942049722766,
+        "new_velocity_jump_mm_per_frame": 4.699803037634744
+      },
+      {
+        "flying": "Aoba \u2022 on air 212",
+        "old_first_step_mm": 54.67558657707527,
+        "new_first_step_mm": 8.226009507199091,
+        "old_velocity_jump_mm_per_frame": 57.826908974449026,
+        "new_velocity_jump_mm_per_frame": 4.699885113041546
+      },
+      {
+        "flying": "Aoba \u2022 on air 213",
+        "old_first_step_mm": 60.833254284213446,
+        "new_first_step_mm": 7.81074384420649,
+        "old_velocity_jump_mm_per_frame": 63.402508513347094,
+        "new_velocity_jump_mm_per_frame": 4.700070682964407
+      },
+      {
+        "flying": "Aoba \u2022 on air 214",
+        "old_first_step_mm": 72.46218445593021,
+        "new_first_step_mm": 9.483822914611348,
+        "old_velocity_jump_mm_per_frame": 73.68537192166797,
+        "new_velocity_jump_mm_per_frame": 8.509295754303949
+      },
+      {
+        "flying": "Aoba \u2022 on air 215",
+        "old_first_step_mm": 72.76903283372194,
+        "new_first_step_mm": 9.558673630933328,
+        "old_velocity_jump_mm_per_frame": 72.35107068151996,
+        "new_velocity_jump_mm_per_frame": 7.4286987070062995
+      },
+      {
+        "flying": "Aoba \u2022 on air 216",
+        "old_first_step_mm": 50.47638408884909,
+        "new_first_step_mm": 7.453821783637209,
+        "old_velocity_jump_mm_per_frame": 49.89249607199811,
+        "new_velocity_jump_mm_per_frame": 4.699804800872048
+      },
+      {
+        "flying": "Aoba \u2022 on air 217",
+        "old_first_step_mm": 41.836306014970624,
+        "new_first_step_mm": 6.895139216961266,
+        "old_velocity_jump_mm_per_frame": 41.32623770758721,
+        "new_velocity_jump_mm_per_frame": 4.700066151479832
+      },
+      {
+        "flying": "Aoba \u2022 on air 218",
+        "old_first_step_mm": 54.93415452230303,
+        "new_first_step_mm": 7.463306732575897,
+        "old_velocity_jump_mm_per_frame": 54.2684927667068,
+        "new_velocity_jump_mm_per_frame": 4.699974736739045
+      },
+      {
+        "flying": "Aoba \u2022 on air 219",
+        "old_first_step_mm": 58.3869763257851,
+        "new_first_step_mm": 6.867293108061,
+        "old_velocity_jump_mm_per_frame": 57.81902213229069,
+        "new_velocity_jump_mm_per_frame": 4.700112827367008
+      },
+      {
+        "flying": "Aoba \u2022 on air 220",
+        "old_first_step_mm": 44.54734595760192,
+        "new_first_step_mm": 6.85041626260717,
+        "old_velocity_jump_mm_per_frame": 44.35630497021784,
+        "new_velocity_jump_mm_per_frame": 4.700161050176157
+      },
+      {
+        "flying": "Aoba \u2022 on air 221",
+        "old_first_step_mm": 68.15060433782088,
+        "new_first_step_mm": 7.130444660637869,
+        "old_velocity_jump_mm_per_frame": 65.8706694991108,
+        "new_velocity_jump_mm_per_frame": 4.699887093199464
+      },
+      {
+        "flying": "Aoba \u2022 on air 222",
+        "old_first_step_mm": 28.566102615239235,
+        "new_first_step_mm": 5.7677532712750255,
+        "old_velocity_jump_mm_per_frame": 28.469524867257867,
+        "new_velocity_jump_mm_per_frame": 4.700160164526401
+      },
+      {
+        "flying": "Aoba \u2022 on air 223",
+        "old_first_step_mm": 34.60126200270844,
+        "new_first_step_mm": 5.778206494579424,
+        "old_velocity_jump_mm_per_frame": 33.89322472889176,
+        "new_velocity_jump_mm_per_frame": 4.700155652568093
+      },
+      {
+        "flying": "Aoba \u2022 on air 224",
+        "old_first_step_mm": 33.26219401306763,
+        "new_first_step_mm": 6.525286167559989,
+        "old_velocity_jump_mm_per_frame": 33.70806263306862,
+        "new_velocity_jump_mm_per_frame": 4.6999112637944895
+      },
+      {
+        "flying": "Aoba \u2022 on air 226",
+        "old_first_step_mm": 42.11927076661011,
+        "new_first_step_mm": 6.705400129649696,
+        "old_velocity_jump_mm_per_frame": 42.37889151330291,
+        "new_velocity_jump_mm_per_frame": 4.699899490853294
+      },
+      {
+        "flying": "Aoba \u2022 on air 227",
+        "old_first_step_mm": 39.83122879720633,
+        "new_first_step_mm": 7.1977958705549065,
+        "old_velocity_jump_mm_per_frame": 40.93971706115302,
+        "new_velocity_jump_mm_per_frame": 4.699789826852695
+      },
+      {
+        "flying": "Aoba \u2022 on air 229",
+        "old_first_step_mm": 36.49342699321068,
+        "new_first_step_mm": 8.380160000835646,
+        "old_velocity_jump_mm_per_frame": 39.38142648750144,
+        "new_velocity_jump_mm_per_frame": 4.70012785013542
+      },
+      {
+        "flying": "Aoba \u2022 on air 230",
+        "old_first_step_mm": 29.39155505416644,
+        "new_first_step_mm": 7.750049486709335,
+        "old_velocity_jump_mm_per_frame": 31.259161406869048,
+        "new_velocity_jump_mm_per_frame": 4.699963806199535
+      },
+      {
+        "flying": "Aoba \u2022 on air 231",
+        "old_first_step_mm": 48.84567171195316,
+        "new_first_step_mm": 7.840978147431654,
+        "old_velocity_jump_mm_per_frame": 51.926972414755525,
+        "new_velocity_jump_mm_per_frame": 4.700184113769582
+      },
+      {
+        "flying": "Aoba \u2022 on air 232",
+        "old_first_step_mm": 38.4262590934164,
+        "new_first_step_mm": 8.005435066803647,
+        "old_velocity_jump_mm_per_frame": 42.591514702958925,
+        "new_velocity_jump_mm_per_frame": 4.700073789716
+      },
+      {
+        "flying": "Aoba \u2022 on air 234",
+        "old_first_step_mm": 38.37090866119058,
+        "new_first_step_mm": 6.653782557535153,
+        "old_velocity_jump_mm_per_frame": 41.8671675858384,
+        "new_velocity_jump_mm_per_frame": 4.699962971531848
+      },
+      {
+        "flying": "Aoba \u2022 on air 235",
+        "old_first_step_mm": 39.15978561341585,
+        "new_first_step_mm": 6.690230119587464,
+        "old_velocity_jump_mm_per_frame": 42.27141392230735,
+        "new_velocity_jump_mm_per_frame": 4.6997754855302745
+      },
+      {
+        "flying": "Aoba \u2022 on air 236",
+        "old_first_step_mm": 34.30418139470087,
+        "new_first_step_mm": 5.512759390558085,
+        "old_velocity_jump_mm_per_frame": 34.505201586245704,
+        "new_velocity_jump_mm_per_frame": 4.700054049841184
+      },
+      {
+        "flying": "Aoba \u2022 on air 237",
+        "old_first_step_mm": 37.053687488975406,
+        "new_first_step_mm": 7.071639113486863,
+        "old_velocity_jump_mm_per_frame": 40.98254914943764,
+        "new_velocity_jump_mm_per_frame": 4.700076476427628
+      },
+      {
+        "flying": "Aoba \u2022 on air 258",
+        "old_first_step_mm": 57.30376990917737,
+        "new_first_step_mm": 5.438903461532799,
+        "old_velocity_jump_mm_per_frame": 56.996872277210564,
+        "new_velocity_jump_mm_per_frame": 4.700068074180774
+      },
+      {
+        "flying": "Aoba \u2022 on air 259",
+        "old_first_step_mm": 55.03807264355908,
+        "new_first_step_mm": 5.3922517655773206,
+        "old_velocity_jump_mm_per_frame": 54.62398093310183,
+        "new_velocity_jump_mm_per_frame": 4.69982297366088
+      },
+      {
+        "flying": "Aoba \u2022 on air 260",
+        "old_first_step_mm": 61.4957480496517,
+        "new_first_step_mm": 5.686586803387243,
+        "old_velocity_jump_mm_per_frame": 61.35476423203586,
+        "new_velocity_jump_mm_per_frame": 4.699775535021428
+      },
+      {
+        "flying": "Aoba \u2022 on air 261",
+        "old_first_step_mm": 69.26649892498432,
+        "new_first_step_mm": 6.570051085318049,
+        "old_velocity_jump_mm_per_frame": 68.64132944931806,
+        "new_velocity_jump_mm_per_frame": 5.0834349166992885
+      },
+      {
+        "flying": "Aoba \u2022 on air 262",
+        "old_first_step_mm": 55.51753265607494,
+        "new_first_step_mm": 5.792788699128126,
+        "old_velocity_jump_mm_per_frame": 55.19824684942662,
+        "new_velocity_jump_mm_per_frame": 4.699939627024514
+      },
+      {
+        "flying": "Aoba \u2022 on air 263",
+        "old_first_step_mm": 44.275806058487206,
+        "new_first_step_mm": 6.817648888371751,
+        "old_velocity_jump_mm_per_frame": 44.20043543542425,
+        "new_velocity_jump_mm_per_frame": 4.700193561060317
+      },
+      {
+        "flying": "Aoba \u2022 on air 264",
+        "old_first_step_mm": 48.602511979450775,
+        "new_first_step_mm": 7.030057389318218,
+        "old_velocity_jump_mm_per_frame": 48.09502219621514,
+        "new_velocity_jump_mm_per_frame": 4.699933540026939
+      },
+      {
+        "flying": "Aoba \u2022 on air 265",
+        "old_first_step_mm": 47.67260770570832,
+        "new_first_step_mm": 7.757925935636918,
+        "old_velocity_jump_mm_per_frame": 48.14477080488798,
+        "new_velocity_jump_mm_per_frame": 4.699763717734858
+      },
+      {
+        "flying": "Aoba \u2022 on air 266",
+        "old_first_step_mm": 58.900817807933926,
+        "new_first_step_mm": 7.533938327721048,
+        "old_velocity_jump_mm_per_frame": 59.18879587669344,
+        "new_velocity_jump_mm_per_frame": 4.700078344637404
+      },
+      {
+        "flying": "Aoba \u2022 on air 267",
+        "old_first_step_mm": 50.85816980333421,
+        "new_first_step_mm": 7.845231315751062,
+        "old_velocity_jump_mm_per_frame": 50.944236790127796,
+        "new_velocity_jump_mm_per_frame": 4.699938394811444
+      },
+      {
+        "flying": "Aoba \u2022 on air 268",
+        "old_first_step_mm": 54.93955269953829,
+        "new_first_step_mm": 7.862364783172666,
+        "old_velocity_jump_mm_per_frame": 56.79481603346721,
+        "new_velocity_jump_mm_per_frame": 4.699841622384113
+      },
+      {
+        "flying": "Aoba \u2022 on air 269",
+        "old_first_step_mm": 62.430002987717714,
+        "new_first_step_mm": 7.864188655970635,
+        "old_velocity_jump_mm_per_frame": 63.28109796613203,
+        "new_velocity_jump_mm_per_frame": 4.699996957466284
+      },
+      {
+        "flying": "Aoba \u2022 on air 270",
+        "old_first_step_mm": 64.91627536842871,
+        "new_first_step_mm": 7.911799062726675,
+        "old_velocity_jump_mm_per_frame": 66.96867895981586,
+        "new_velocity_jump_mm_per_frame": 4.699952027828266
+      },
+      {
+        "flying": "Aoba \u2022 on air 271",
+        "old_first_step_mm": 53.52683070046208,
+        "new_first_step_mm": 6.917006761855609,
+        "old_velocity_jump_mm_per_frame": 55.60682187277797,
+        "new_velocity_jump_mm_per_frame": 4.69986874918331
+      },
+      {
+        "flying": "Aoba \u2022 on air 272",
+        "old_first_step_mm": 50.2281103538501,
+        "new_first_step_mm": 7.558246261710304,
+        "old_velocity_jump_mm_per_frame": 52.28830480195126,
+        "new_velocity_jump_mm_per_frame": 4.6999499539712986
+      },
+      {
+        "flying": "Aoba \u2022 on air 273",
+        "old_first_step_mm": 68.88070837762358,
+        "new_first_step_mm": 7.395107565510252,
+        "old_velocity_jump_mm_per_frame": 71.50896092421156,
+        "new_velocity_jump_mm_per_frame": 6.787183145285795
+      },
+      {
+        "flying": "Aoba \u2022 on air 274",
+        "old_first_step_mm": 57.771460329630294,
+        "new_first_step_mm": 6.8747541218887225,
+        "old_velocity_jump_mm_per_frame": 59.62419958683424,
+        "new_velocity_jump_mm_per_frame": 4.700101251832883
+      }
+    ]
+  },
+  "retained_musubi_seats": 138,
+  "retained_fruit": {
+    "live pods": 68,
+    "seed kernels": 204,
+    "spent husks": 68,
+    "fruit stalk marks": 68
+  },
+  "scope": "A small motion splice on the original Aoba tracks. Other full plant and phone framing is the prior retained native envelope. Same authored life and review, not a new independent biological simulation or a device result."
+}

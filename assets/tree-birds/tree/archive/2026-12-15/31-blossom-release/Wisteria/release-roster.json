@@ -1,0 +1,4751 @@
+{
+  "parent_sha256": "0073adb300135603a6650c880cd1eae89317bc802410f1e38221ac01169a21ed",
+  "existing_release_lens": {
+    "camera": "67 · The spent flower",
+    "actor": "K • 000.06",
+    "air": "Aoba • on air 151",
+    "first": 751,
+    "land": 785
+  },
+  "native_release_count": 296,
+  "candidates_for_same_surface": 0,
+  "event_roster": [
+    {
+      "attached": "A · arm2.side0.shoot0__n5__raceme__9__fl1",
+      "flying": "Aoba • on air 001",
+      "original_cluster": "A · arm2.side0.shoot0__n5__raceme__9",
+      "mesh": "Corolla • A · arm2.side0.shoot0__n5__raceme__9__fl1",
+      "launch": 744,
+      "land": 784,
+      "last": 808,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side0.shoot0__n5__raceme__9__fl10",
+      "flying": "Aoba • on air 002",
+      "original_cluster": "A · arm2.side0.shoot0__n5__raceme__9",
+      "mesh": "Corolla • A · arm2.side0.shoot0__n5__raceme__9__fl10",
+      "launch": 756,
+      "land": 792,
+      "last": 817,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side0.shoot0__n5__raceme__9__fl11",
+      "flying": "Aoba • on air 003",
+      "original_cluster": "A · arm2.side0.shoot0__n5__raceme__9",
+      "mesh": "Corolla • A · arm2.side0.shoot0__n5__raceme__9__fl11",
+      "launch": 755,
+      "land": 786,
+      "last": 802,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side0.shoot0__n5__raceme__9__fl12",
+      "flying": "Aoba • on air 004",
+      "original_cluster": "A · arm2.side0.shoot0__n5__raceme__9",
+      "mesh": "Corolla • A · arm2.side0.shoot0__n5__raceme__9__fl12",
+      "launch": 758,
+      "land": 794,
+      "last": 811,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side0.shoot0__n5__raceme__9__fl13",
+      "flying": "Aoba • on air 005",
+      "original_cluster": "A · arm2.side0.shoot0__n5__raceme__9",
+      "mesh": "Corolla • A · arm2.side0.shoot0__n5__raceme__9__fl13",
+      "launch": 759,
+      "land": 790,
+      "last": 815,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side0.shoot0__n5__raceme__9__fl14",
+      "flying": "Aoba • on air 006",
+      "original_cluster": "A · arm2.side0.shoot0__n5__raceme__9",
+      "mesh": "Corolla • A · arm2.side0.shoot0__n5__raceme__9__fl14",
+      "launch": 760,
+      "land": 799,
+      "last": 816,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side0.shoot0__n5__raceme__9__fl15",
+      "flying": "Aoba • on air 007",
+      "original_cluster": "A · arm2.side0.shoot0__n5__raceme__9",
+      "mesh": "Corolla • A · arm2.side0.shoot0__n5__raceme__9__fl15",
+      "launch": 758,
+      "land": 797,
+      "last": 813,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side0.shoot0__n5__raceme__9__fl2",
+      "flying": "Aoba • on air 008",
+      "original_cluster": "A · arm2.side0.shoot0__n5__raceme__9",
+      "mesh": "Corolla • A · arm2.side0.shoot0__n5__raceme__9__fl2",
+      "launch": 745,
+      "land": 777,
+      "last": 802,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side0.shoot0__n5__raceme__9__fl3",
+      "flying": "Aoba • on air 009",
+      "original_cluster": "A · arm2.side0.shoot0__n5__raceme__9",
+      "mesh": "Corolla • A · arm2.side0.shoot0__n5__raceme__9__fl3",
+      "launch": 748,
+      "land": 787,
+      "last": 805,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side0.shoot0__n5__raceme__9__fl4",
+      "flying": "Aoba • on air 010",
+      "original_cluster": "A · arm2.side0.shoot0__n5__raceme__9",
+      "mesh": "Corolla • A · arm2.side0.shoot0__n5__raceme__9__fl4",
+      "launch": 747,
+      "land": 779,
+      "last": 796,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side0.shoot0__n5__raceme__9__fl5",
+      "flying": "Aoba • on air 011",
+      "original_cluster": "A · arm2.side0.shoot0__n5__raceme__9",
+      "mesh": "Corolla • A · arm2.side0.shoot0__n5__raceme__9__fl5",
+      "launch": 748,
+      "land": 785,
+      "last": 800,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side0.shoot0__n5__raceme__9__fl6",
+      "flying": "Aoba • on air 012",
+      "original_cluster": "A · arm2.side0.shoot0__n5__raceme__9",
+      "mesh": "Corolla • A · arm2.side0.shoot0__n5__raceme__9__fl6",
+      "launch": 749,
+      "land": 783,
+      "last": 807,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side0.shoot0__n5__raceme__9__fl7",
+      "flying": "Aoba • on air 013",
+      "original_cluster": "A · arm2.side0.shoot0__n5__raceme__9",
+      "mesh": "Corolla • A · arm2.side0.shoot0__n5__raceme__9__fl7",
+      "launch": 752,
+      "land": 789,
+      "last": 810,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side0.shoot0__n5__raceme__9__fl8",
+      "flying": "Aoba • on air 014",
+      "original_cluster": "A · arm2.side0.shoot0__n5__raceme__9",
+      "mesh": "Corolla • A · arm2.side0.shoot0__n5__raceme__9__fl8",
+      "launch": 749,
+      "land": 786,
+      "last": 809,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side0.shoot0__n5__raceme__9__fl9",
+      "flying": "Aoba • on air 015",
+      "original_cluster": "A · arm2.side0.shoot0__n5__raceme__9",
+      "mesh": "Corolla • A · arm2.side0.shoot0__n5__raceme__9__fl9",
+      "launch": 754,
+      "land": 793,
+      "last": 809,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side0.shoot0__n6__raceme__9__fl1",
+      "flying": "Aoba • on air 016",
+      "original_cluster": "A · arm2.side0.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side0.shoot0__n6__raceme__9__fl1",
+      "launch": 751,
+      "land": 784,
+      "last": 804,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side0.shoot0__n6__raceme__9__fl10",
+      "flying": "Aoba • on air 017",
+      "original_cluster": "A · arm2.side0.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side0.shoot0__n6__raceme__9__fl10",
+      "launch": 762,
+      "land": 798,
+      "last": 821,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side0.shoot0__n6__raceme__9__fl11",
+      "flying": "Aoba • on air 018",
+      "original_cluster": "A · arm2.side0.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side0.shoot0__n6__raceme__9__fl11",
+      "launch": 767,
+      "land": 799,
+      "last": 816,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side0.shoot0__n6__raceme__9__fl12",
+      "flying": "Aoba • on air 019",
+      "original_cluster": "A · arm2.side0.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side0.shoot0__n6__raceme__9__fl12",
+      "launch": 764,
+      "land": 796,
+      "last": 810,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side0.shoot0__n6__raceme__9__fl13",
+      "flying": "Aoba • on air 020",
+      "original_cluster": "A · arm2.side0.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side0.shoot0__n6__raceme__9__fl13",
+      "launch": 765,
+      "land": 803,
+      "last": 824,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side0.shoot0__n6__raceme__9__fl14",
+      "flying": "Aoba • on air 021",
+      "original_cluster": "A · arm2.side0.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side0.shoot0__n6__raceme__9__fl14",
+      "launch": 768,
+      "land": 803,
+      "last": 825,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side0.shoot0__n6__raceme__9__fl2",
+      "flying": "Aoba • on air 022",
+      "original_cluster": "A · arm2.side0.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side0.shoot0__n6__raceme__9__fl2",
+      "launch": 754,
+      "land": 789,
+      "last": 806,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side0.shoot0__n6__raceme__9__fl3",
+      "flying": "Aoba • on air 023",
+      "original_cluster": "A · arm2.side0.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side0.shoot0__n6__raceme__9__fl3",
+      "launch": 755,
+      "land": 786,
+      "last": 805,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side0.shoot0__n6__raceme__9__fl4",
+      "flying": "Aoba • on air 024",
+      "original_cluster": "A · arm2.side0.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side0.shoot0__n6__raceme__9__fl4",
+      "launch": 756,
+      "land": 793,
+      "last": 811,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side0.shoot0__n6__raceme__9__fl5",
+      "flying": "Aoba • on air 025",
+      "original_cluster": "A · arm2.side0.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side0.shoot0__n6__raceme__9__fl5",
+      "launch": 757,
+      "land": 789,
+      "last": 807,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side0.shoot0__n6__raceme__9__fl6",
+      "flying": "Aoba • on air 026",
+      "original_cluster": "A · arm2.side0.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side0.shoot0__n6__raceme__9__fl6",
+      "launch": 758,
+      "land": 792,
+      "last": 814,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side0.shoot0__n6__raceme__9__fl7",
+      "flying": "Aoba • on air 027",
+      "original_cluster": "A · arm2.side0.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side0.shoot0__n6__raceme__9__fl7",
+      "launch": 757,
+      "land": 797,
+      "last": 814,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side0.shoot0__n6__raceme__9__fl8",
+      "flying": "Aoba • on air 028",
+      "original_cluster": "A · arm2.side0.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side0.shoot0__n6__raceme__9__fl8",
+      "launch": 761,
+      "land": 800,
+      "last": 814,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side0.shoot0__n6__raceme__9__fl9",
+      "flying": "Aoba • on air 029",
+      "original_cluster": "A · arm2.side0.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side0.shoot0__n6__raceme__9__fl9",
+      "launch": 761,
+      "land": 800,
+      "last": 819,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n5__raceme__9__fl0",
+      "flying": "Aoba • on air 030",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n5__raceme__9__fl0",
+      "launch": 740,
+      "land": 773,
+      "last": 797,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n5__raceme__9__fl1",
+      "flying": "Aoba • on air 031",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n5__raceme__9__fl1",
+      "launch": 741,
+      "land": 773,
+      "last": 792,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n5__raceme__9__fl10",
+      "flying": "Aoba • on air 032",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n5__raceme__9__fl10",
+      "launch": 754,
+      "land": 790,
+      "last": 804,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n5__raceme__9__fl11",
+      "flying": "Aoba • on air 033",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n5__raceme__9__fl11",
+      "launch": 751,
+      "land": 788,
+      "last": 804,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n5__raceme__9__fl12",
+      "flying": "Aoba • on air 034",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n5__raceme__9__fl12",
+      "launch": 754,
+      "land": 790,
+      "last": 804,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n5__raceme__9__fl13",
+      "flying": "Aoba • on air 035",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n5__raceme__9__fl13",
+      "launch": 757,
+      "land": 791,
+      "last": 808,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n5__raceme__9__fl14",
+      "flying": "Aoba • on air 036",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n5__raceme__9__fl14",
+      "launch": 755,
+      "land": 788,
+      "last": 806,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n5__raceme__9__fl15",
+      "flying": "Aoba • on air 037",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n5__raceme__9__fl15",
+      "launch": 756,
+      "land": 789,
+      "last": 803,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n5__raceme__9__fl16",
+      "flying": "Aoba • on air 038",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n5__raceme__9__fl16",
+      "launch": 758,
+      "land": 794,
+      "last": 811,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n5__raceme__9__fl2",
+      "flying": "Aoba • on air 039",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n5__raceme__9__fl2",
+      "launch": 742,
+      "land": 775,
+      "last": 797,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n5__raceme__9__fl3",
+      "flying": "Aoba • on air 040",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n5__raceme__9__fl3",
+      "launch": 744,
+      "land": 783,
+      "last": 803,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n5__raceme__9__fl4",
+      "flying": "Aoba • on air 041",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n5__raceme__9__fl4",
+      "launch": 743,
+      "land": 781,
+      "last": 798,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n5__raceme__9__fl5",
+      "flying": "Aoba • on air 042",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n5__raceme__9__fl5",
+      "launch": 746,
+      "land": 786,
+      "last": 808,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n5__raceme__9__fl6",
+      "flying": "Aoba • on air 043",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n5__raceme__9__fl6",
+      "launch": 747,
+      "land": 779,
+      "last": 793,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n5__raceme__9__fl7",
+      "flying": "Aoba • on air 044",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n5__raceme__9__fl7",
+      "launch": 749,
+      "land": 788,
+      "last": 813,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n5__raceme__9__fl9",
+      "flying": "Aoba • on air 045",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n5__raceme__9__fl9",
+      "launch": 750,
+      "land": 788,
+      "last": 807,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n6__raceme__9__fl0",
+      "flying": "Aoba • on air 046",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n6__raceme__9__fl0",
+      "launch": 737,
+      "land": 770,
+      "last": 789,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n6__raceme__9__fl1",
+      "flying": "Aoba • on air 047",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n6__raceme__9__fl1",
+      "launch": 740,
+      "land": 774,
+      "last": 795,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n6__raceme__9__fl10",
+      "flying": "Aoba • on air 048",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n6__raceme__9__fl10",
+      "launch": 746,
+      "land": 777,
+      "last": 801,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n6__raceme__9__fl11",
+      "flying": "Aoba • on air 049",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n6__raceme__9__fl11",
+      "launch": 748,
+      "land": 783,
+      "last": 797,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n6__raceme__9__fl12",
+      "flying": "Aoba • on air 050",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n6__raceme__9__fl12",
+      "launch": 747,
+      "land": 784,
+      "last": 800,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n6__raceme__9__fl13",
+      "flying": "Aoba • on air 051",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n6__raceme__9__fl13",
+      "launch": 749,
+      "land": 788,
+      "last": 805,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n6__raceme__9__fl14",
+      "flying": "Aoba • on air 052",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n6__raceme__9__fl14",
+      "launch": 751,
+      "land": 789,
+      "last": 804,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n6__raceme__9__fl15",
+      "flying": "Aoba • on air 053",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n6__raceme__9__fl15",
+      "launch": 753,
+      "land": 788,
+      "last": 808,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n6__raceme__9__fl16",
+      "flying": "Aoba • on air 054",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n6__raceme__9__fl16",
+      "launch": 753,
+      "land": 788,
+      "last": 812,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n6__raceme__9__fl17",
+      "flying": "Aoba • on air 055",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n6__raceme__9__fl17",
+      "launch": 756,
+      "land": 787,
+      "last": 810,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n6__raceme__9__fl18",
+      "flying": "Aoba • on air 056",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n6__raceme__9__fl18",
+      "launch": 753,
+      "land": 787,
+      "last": 810,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n6__raceme__9__fl19",
+      "flying": "Aoba • on air 057",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n6__raceme__9__fl19",
+      "launch": 757,
+      "land": 789,
+      "last": 805,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n6__raceme__9__fl2",
+      "flying": "Aoba • on air 058",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n6__raceme__9__fl2",
+      "launch": 743,
+      "land": 782,
+      "last": 804,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n6__raceme__9__fl20",
+      "flying": "Aoba • on air 059",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n6__raceme__9__fl20",
+      "launch": 757,
+      "land": 789,
+      "last": 804,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n6__raceme__9__fl3",
+      "flying": "Aoba • on air 060",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n6__raceme__9__fl3",
+      "launch": 743,
+      "land": 776,
+      "last": 800,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n6__raceme__9__fl4",
+      "flying": "Aoba • on air 061",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n6__raceme__9__fl4",
+      "launch": 744,
+      "land": 781,
+      "last": 796,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n6__raceme__9__fl5",
+      "flying": "Aoba • on air 062",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n6__raceme__9__fl5",
+      "launch": 743,
+      "land": 777,
+      "last": 798,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n6__raceme__9__fl6",
+      "flying": "Aoba • on air 063",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n6__raceme__9__fl6",
+      "launch": 743,
+      "land": 775,
+      "last": 796,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n6__raceme__9__fl7",
+      "flying": "Aoba • on air 064",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n6__raceme__9__fl7",
+      "launch": 746,
+      "land": 784,
+      "last": 806,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n6__raceme__9__fl8",
+      "flying": "Aoba • on air 065",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n6__raceme__9__fl8",
+      "launch": 746,
+      "land": 783,
+      "last": 799,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm2.side2.shoot0__n6__raceme__9__fl9",
+      "flying": "Aoba • on air 066",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm2.side2.shoot0__n6__raceme__9__fl9",
+      "launch": 745,
+      "land": 783,
+      "last": 808,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n4__raceme__9__fl0",
+      "flying": "Aoba • on air 067",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n4__raceme__9__fl0",
+      "launch": 747,
+      "land": 780,
+      "last": 797,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n4__raceme__9__fl1",
+      "flying": "Aoba • on air 068",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n4__raceme__9__fl1",
+      "launch": 750,
+      "land": 781,
+      "last": 806,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n4__raceme__9__fl10",
+      "flying": "Aoba • on air 069",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n4__raceme__9__fl10",
+      "launch": 756,
+      "land": 789,
+      "last": 813,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n4__raceme__9__fl11",
+      "flying": "Aoba • on air 070",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n4__raceme__9__fl11",
+      "launch": 757,
+      "land": 790,
+      "last": 812,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n4__raceme__9__fl12",
+      "flying": "Aoba • on air 071",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n4__raceme__9__fl12",
+      "launch": 760,
+      "land": 799,
+      "last": 817,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n4__raceme__9__fl13",
+      "flying": "Aoba • on air 072",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n4__raceme__9__fl13",
+      "launch": 758,
+      "land": 793,
+      "last": 809,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n4__raceme__9__fl14",
+      "flying": "Aoba • on air 073",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n4__raceme__9__fl14",
+      "launch": 758,
+      "land": 794,
+      "last": 812,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n4__raceme__9__fl15",
+      "flying": "Aoba • on air 074",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n4__raceme__9__fl15",
+      "launch": 762,
+      "land": 794,
+      "last": 811,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n4__raceme__9__fl16",
+      "flying": "Aoba • on air 075",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n4__raceme__9__fl16",
+      "launch": 761,
+      "land": 795,
+      "last": 813,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n4__raceme__9__fl17",
+      "flying": "Aoba • on air 076",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n4__raceme__9__fl17",
+      "launch": 762,
+      "land": 793,
+      "last": 811,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n4__raceme__9__fl18",
+      "flying": "Aoba • on air 077",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n4__raceme__9__fl18",
+      "launch": 765,
+      "land": 802,
+      "last": 825,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n4__raceme__9__fl19",
+      "flying": "Aoba • on air 078",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n4__raceme__9__fl19",
+      "launch": 765,
+      "land": 796,
+      "last": 816,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n4__raceme__9__fl20",
+      "flying": "Aoba • on air 079",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n4__raceme__9__fl20",
+      "launch": 765,
+      "land": 799,
+      "last": 815,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n4__raceme__9__fl21",
+      "flying": "Aoba • on air 080",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n4__raceme__9__fl21",
+      "launch": 766,
+      "land": 798,
+      "last": 821,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n4__raceme__9__fl3",
+      "flying": "Aoba • on air 081",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n4__raceme__9__fl3",
+      "launch": 750,
+      "land": 782,
+      "last": 807,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n4__raceme__9__fl4",
+      "flying": "Aoba • on air 082",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n4__raceme__9__fl4",
+      "launch": 753,
+      "land": 790,
+      "last": 806,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n4__raceme__9__fl5",
+      "flying": "Aoba • on air 083",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n4__raceme__9__fl5",
+      "launch": 755,
+      "land": 794,
+      "last": 819,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n4__raceme__9__fl6",
+      "flying": "Aoba • on air 084",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n4__raceme__9__fl6",
+      "launch": 753,
+      "land": 790,
+      "last": 807,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n4__raceme__9__fl7",
+      "flying": "Aoba • on air 085",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n4__raceme__9__fl7",
+      "launch": 752,
+      "land": 791,
+      "last": 806,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n4__raceme__9__fl8",
+      "flying": "Aoba • on air 086",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n4__raceme__9__fl8",
+      "launch": 757,
+      "land": 794,
+      "last": 816,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n4__raceme__9__fl9",
+      "flying": "Aoba • on air 087",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n4__raceme__9__fl9",
+      "launch": 754,
+      "land": 787,
+      "last": 803,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n6__raceme__9__fl0",
+      "flying": "Aoba • on air 088",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n6__raceme__9__fl0",
+      "launch": 751,
+      "land": 787,
+      "last": 810,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n6__raceme__9__fl1",
+      "flying": "Aoba • on air 089",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n6__raceme__9__fl1",
+      "launch": 750,
+      "land": 781,
+      "last": 805,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n6__raceme__9__fl10",
+      "flying": "Aoba • on air 090",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n6__raceme__9__fl10",
+      "launch": 760,
+      "land": 791,
+      "last": 814,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n6__raceme__9__fl11",
+      "flying": "Aoba • on air 091",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n6__raceme__9__fl11",
+      "launch": 762,
+      "land": 794,
+      "last": 817,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n6__raceme__9__fl12",
+      "flying": "Aoba • on air 092",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n6__raceme__9__fl12",
+      "launch": 761,
+      "land": 797,
+      "last": 821,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n6__raceme__9__fl13",
+      "flying": "Aoba • on air 093",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n6__raceme__9__fl13",
+      "launch": 764,
+      "land": 799,
+      "last": 823,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n6__raceme__9__fl14",
+      "flying": "Aoba • on air 094",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n6__raceme__9__fl14",
+      "launch": 764,
+      "land": 797,
+      "last": 820,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n6__raceme__9__fl15",
+      "flying": "Aoba • on air 095",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n6__raceme__9__fl15",
+      "launch": 762,
+      "land": 795,
+      "last": 813,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n6__raceme__9__fl17",
+      "flying": "Aoba • on air 096",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n6__raceme__9__fl17",
+      "launch": 765,
+      "land": 798,
+      "last": 814,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n6__raceme__9__fl18",
+      "flying": "Aoba • on air 097",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n6__raceme__9__fl18",
+      "launch": 765,
+      "land": 804,
+      "last": 827,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n6__raceme__9__fl19",
+      "flying": "Aoba • on air 098",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n6__raceme__9__fl19",
+      "launch": 767,
+      "land": 802,
+      "last": 825,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n6__raceme__9__fl2",
+      "flying": "Aoba • on air 099",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n6__raceme__9__fl2",
+      "launch": 752,
+      "land": 791,
+      "last": 811,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n6__raceme__9__fl3",
+      "flying": "Aoba • on air 100",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n6__raceme__9__fl3",
+      "launch": 755,
+      "land": 792,
+      "last": 815,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n6__raceme__9__fl4",
+      "flying": "Aoba • on air 101",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n6__raceme__9__fl4",
+      "launch": 752,
+      "land": 790,
+      "last": 805,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n6__raceme__9__fl5",
+      "flying": "Aoba • on air 102",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n6__raceme__9__fl5",
+      "launch": 757,
+      "land": 791,
+      "last": 809,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n6__raceme__9__fl6",
+      "flying": "Aoba • on air 103",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n6__raceme__9__fl6",
+      "launch": 753,
+      "land": 786,
+      "last": 810,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n6__raceme__9__fl7",
+      "flying": "Aoba • on air 104",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n6__raceme__9__fl7",
+      "launch": 757,
+      "land": 788,
+      "last": 806,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n6__raceme__9__fl8",
+      "flying": "Aoba • on air 105",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n6__raceme__9__fl8",
+      "launch": 755,
+      "land": 788,
+      "last": 809,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm3.side2.shoot0__n6__raceme__9__fl9",
+      "flying": "Aoba • on air 106",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • A · arm3.side2.shoot0__n6__raceme__9__fl9",
+      "launch": 756,
+      "land": 795,
+      "last": 818,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n4__raceme__9__fl0",
+      "flying": "Aoba • on air 107",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n4__raceme__9__fl0",
+      "launch": 752,
+      "land": 788,
+      "last": 807,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n4__raceme__9__fl10",
+      "flying": "Aoba • on air 108",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n4__raceme__9__fl10",
+      "launch": 760,
+      "land": 797,
+      "last": 820,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n4__raceme__9__fl11",
+      "flying": "Aoba • on air 109",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n4__raceme__9__fl11",
+      "launch": 762,
+      "land": 800,
+      "last": 823,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n4__raceme__9__fl12",
+      "flying": "Aoba • on air 110",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n4__raceme__9__fl12",
+      "launch": 764,
+      "land": 802,
+      "last": 827,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n4__raceme__9__fl13",
+      "flying": "Aoba • on air 111",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n4__raceme__9__fl13",
+      "launch": 763,
+      "land": 801,
+      "last": 823,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n4__raceme__9__fl14",
+      "flying": "Aoba • on air 112",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n4__raceme__9__fl14",
+      "launch": 767,
+      "land": 806,
+      "last": 823,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n4__raceme__9__fl15",
+      "flying": "Aoba • on air 113",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n4__raceme__9__fl15",
+      "launch": 767,
+      "land": 804,
+      "last": 822,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n4__raceme__9__fl16",
+      "flying": "Aoba • on air 114",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n4__raceme__9__fl16",
+      "launch": 768,
+      "land": 806,
+      "last": 826,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n4__raceme__9__fl17",
+      "flying": "Aoba • on air 115",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n4__raceme__9__fl17",
+      "launch": 767,
+      "land": 799,
+      "last": 821,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n4__raceme__9__fl18",
+      "flying": "Aoba • on air 116",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n4__raceme__9__fl18",
+      "launch": 769,
+      "land": 809,
+      "last": 833,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n4__raceme__9__fl19",
+      "flying": "Aoba • on air 117",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n4__raceme__9__fl19",
+      "launch": 770,
+      "land": 805,
+      "last": 830,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n4__raceme__9__fl2",
+      "flying": "Aoba • on air 118",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n4__raceme__9__fl2",
+      "launch": 754,
+      "land": 788,
+      "last": 802,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n4__raceme__9__fl20",
+      "flying": "Aoba • on air 119",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n4__raceme__9__fl20",
+      "launch": 770,
+      "land": 805,
+      "last": 824,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n4__raceme__9__fl3",
+      "flying": "Aoba • on air 120",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n4__raceme__9__fl3",
+      "launch": 756,
+      "land": 790,
+      "last": 812,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n4__raceme__9__fl4",
+      "flying": "Aoba • on air 121",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n4__raceme__9__fl4",
+      "launch": 755,
+      "land": 787,
+      "last": 801,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n4__raceme__9__fl5",
+      "flying": "Aoba • on air 122",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n4__raceme__9__fl5",
+      "launch": 759,
+      "land": 794,
+      "last": 816,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n4__raceme__9__fl6",
+      "flying": "Aoba • on air 123",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n4__raceme__9__fl6",
+      "launch": 759,
+      "land": 795,
+      "last": 818,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n4__raceme__9__fl7",
+      "flying": "Aoba • on air 124",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n4__raceme__9__fl7",
+      "launch": 757,
+      "land": 793,
+      "last": 817,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n4__raceme__9__fl8",
+      "flying": "Aoba • on air 125",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n4__raceme__9__fl8",
+      "launch": 759,
+      "land": 796,
+      "last": 820,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n4__raceme__9__fl9",
+      "flying": "Aoba • on air 126",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n4__raceme__9__fl9",
+      "launch": 763,
+      "land": 795,
+      "last": 813,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n5__raceme__9__fl0",
+      "flying": "Aoba • on air 127",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n5__raceme__9__fl0",
+      "launch": 748,
+      "land": 788,
+      "last": 803,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n5__raceme__9__fl1",
+      "flying": "Aoba • on air 128",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n5__raceme__9__fl1",
+      "launch": 746,
+      "land": 786,
+      "last": 808,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n5__raceme__9__fl10",
+      "flying": "Aoba • on air 129",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n5__raceme__9__fl10",
+      "launch": 755,
+      "land": 788,
+      "last": 810,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n5__raceme__9__fl11",
+      "flying": "Aoba • on air 130",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n5__raceme__9__fl11",
+      "launch": 756,
+      "land": 787,
+      "last": 811,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n5__raceme__9__fl12",
+      "flying": "Aoba • on air 131",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n5__raceme__9__fl12",
+      "launch": 760,
+      "land": 795,
+      "last": 814,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n5__raceme__9__fl13",
+      "flying": "Aoba • on air 132",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n5__raceme__9__fl13",
+      "launch": 758,
+      "land": 797,
+      "last": 818,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n5__raceme__9__fl14",
+      "flying": "Aoba • on air 133",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n5__raceme__9__fl14",
+      "launch": 761,
+      "land": 801,
+      "last": 826,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n5__raceme__9__fl15",
+      "flying": "Aoba • on air 134",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n5__raceme__9__fl15",
+      "launch": 762,
+      "land": 798,
+      "last": 817,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n5__raceme__9__fl16",
+      "flying": "Aoba • on air 135",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n5__raceme__9__fl16",
+      "launch": 761,
+      "land": 801,
+      "last": 825,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n5__raceme__9__fl17",
+      "flying": "Aoba • on air 136",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n5__raceme__9__fl17",
+      "launch": 761,
+      "land": 794,
+      "last": 815,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n5__raceme__9__fl18",
+      "flying": "Aoba • on air 137",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n5__raceme__9__fl18",
+      "launch": 762,
+      "land": 796,
+      "last": 811,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n5__raceme__9__fl2",
+      "flying": "Aoba • on air 138",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n5__raceme__9__fl2",
+      "launch": 748,
+      "land": 786,
+      "last": 811,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n5__raceme__9__fl3",
+      "flying": "Aoba • on air 139",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n5__raceme__9__fl3",
+      "launch": 748,
+      "land": 788,
+      "last": 810,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n5__raceme__9__fl4",
+      "flying": "Aoba • on air 140",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n5__raceme__9__fl4",
+      "launch": 749,
+      "land": 787,
+      "last": 809,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n5__raceme__9__fl5",
+      "flying": "Aoba • on air 141",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n5__raceme__9__fl5",
+      "launch": 751,
+      "land": 789,
+      "last": 803,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n5__raceme__9__fl6",
+      "flying": "Aoba • on air 142",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n5__raceme__9__fl6",
+      "launch": 751,
+      "land": 790,
+      "last": 806,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n5__raceme__9__fl7",
+      "flying": "Aoba • on air 143",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n5__raceme__9__fl7",
+      "launch": 756,
+      "land": 789,
+      "last": 805,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "A · arm5.side2__n5__raceme__9__fl9",
+      "flying": "Aoba • on air 144",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • A · arm5.side2__n5__raceme__9__fl9",
+      "launch": 753,
+      "land": 785,
+      "last": 806,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 000.00",
+      "flying": "Aoba • on air 145",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • K • 000.00",
+      "launch": 748,
+      "land": 783,
+      "last": 798,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 000.01",
+      "flying": "Aoba • on air 146",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • K • 000.01",
+      "launch": 746,
+      "land": 778,
+      "last": 795,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 000.02",
+      "flying": "Aoba • on air 147",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • K • 000.02",
+      "launch": 748,
+      "land": 787,
+      "last": 810,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 000.03",
+      "flying": "Aoba • on air 148",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • K • 000.03",
+      "launch": 748,
+      "land": 787,
+      "last": 805,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 000.04",
+      "flying": "Aoba • on air 149",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • K • 000.04",
+      "launch": 749,
+      "land": 784,
+      "last": 799,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 000.05",
+      "flying": "Aoba • on air 150",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • K • 000.05",
+      "launch": 751,
+      "land": 789,
+      "last": 803,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 000.06",
+      "flying": "Aoba • on air 151",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • K • 000.06",
+      "launch": 751,
+      "land": 785,
+      "last": 810,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 000.07",
+      "flying": "Aoba • on air 152",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • K • 000.07",
+      "launch": 756,
+      "land": 791,
+      "last": 806,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 000.08",
+      "flying": "Aoba • on air 153",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • K • 000.08",
+      "launch": 757,
+      "land": 788,
+      "last": 806,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 000.09",
+      "flying": "Aoba • on air 154",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • K • 000.09",
+      "launch": 753,
+      "land": 789,
+      "last": 811,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 000.10",
+      "flying": "Aoba • on air 155",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • K • 000.10",
+      "launch": 755,
+      "land": 795,
+      "last": 816,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 000.11",
+      "flying": "Aoba • on air 156",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • K • 000.11",
+      "launch": 756,
+      "land": 788,
+      "last": 802,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 000.12",
+      "flying": "Aoba • on air 157",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • K • 000.12",
+      "launch": 760,
+      "land": 793,
+      "last": 814,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 000.13",
+      "flying": "Aoba • on air 158",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • K • 000.13",
+      "launch": 758,
+      "land": 789,
+      "last": 805,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 000.14",
+      "flying": "Aoba • on air 159",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • K • 000.14",
+      "launch": 761,
+      "land": 800,
+      "last": 818,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 000.15",
+      "flying": "Aoba • on air 160",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • K • 000.15",
+      "launch": 762,
+      "land": 794,
+      "last": 813,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 000.16",
+      "flying": "Aoba • on air 161",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • K • 000.16",
+      "launch": 761,
+      "land": 801,
+      "last": 815,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 000.17",
+      "flying": "Aoba • on air 162",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • K • 000.17",
+      "launch": 761,
+      "land": 795,
+      "last": 817,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 000.18",
+      "flying": "Aoba • on air 163",
+      "original_cluster": "A · arm5.side2__n5__raceme__9",
+      "mesh": "Corolla • K • 000.18",
+      "launch": 762,
+      "land": 797,
+      "last": 811,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 001.00",
+      "flying": "Aoba • on air 164",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • K • 001.00",
+      "launch": 752,
+      "land": 790,
+      "last": 812,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 001.01",
+      "flying": "Aoba • on air 165",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • K • 001.01",
+      "launch": 752,
+      "land": 791,
+      "last": 810,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 001.02",
+      "flying": "Aoba • on air 166",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • K • 001.02",
+      "launch": 754,
+      "land": 788,
+      "last": 808,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 001.03",
+      "flying": "Aoba • on air 167",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • K • 001.03",
+      "launch": 756,
+      "land": 795,
+      "last": 818,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 001.04",
+      "flying": "Aoba • on air 168",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • K • 001.04",
+      "launch": 755,
+      "land": 790,
+      "last": 804,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 001.05",
+      "flying": "Aoba • on air 169",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • K • 001.05",
+      "launch": 759,
+      "land": 794,
+      "last": 809,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 001.06",
+      "flying": "Aoba • on air 170",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • K • 001.06",
+      "launch": 759,
+      "land": 790,
+      "last": 811,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 001.07",
+      "flying": "Aoba • on air 171",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • K • 001.07",
+      "launch": 757,
+      "land": 791,
+      "last": 813,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 001.08",
+      "flying": "Aoba • on air 172",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • K • 001.08",
+      "launch": 759,
+      "land": 794,
+      "last": 809,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 001.09",
+      "flying": "Aoba • on air 173",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • K • 001.09",
+      "launch": 763,
+      "land": 795,
+      "last": 813,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 001.10",
+      "flying": "Aoba • on air 174",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • K • 001.10",
+      "launch": 760,
+      "land": 799,
+      "last": 813,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 001.11",
+      "flying": "Aoba • on air 175",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • K • 001.11",
+      "launch": 762,
+      "land": 800,
+      "last": 815,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 001.12",
+      "flying": "Aoba • on air 176",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • K • 001.12",
+      "launch": 764,
+      "land": 799,
+      "last": 823,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 001.13",
+      "flying": "Aoba • on air 177",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • K • 001.13",
+      "launch": 763,
+      "land": 802,
+      "last": 817,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 001.14",
+      "flying": "Aoba • on air 178",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • K • 001.14",
+      "launch": 767,
+      "land": 800,
+      "last": 821,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 001.15",
+      "flying": "Aoba • on air 179",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • K • 001.15",
+      "launch": 767,
+      "land": 805,
+      "last": 824,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 001.16",
+      "flying": "Aoba • on air 180",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • K • 001.16",
+      "launch": 768,
+      "land": 805,
+      "last": 830,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 001.17",
+      "flying": "Aoba • on air 181",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • K • 001.17",
+      "launch": 767,
+      "land": 805,
+      "last": 825,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 001.18",
+      "flying": "Aoba • on air 182",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • K • 001.18",
+      "launch": 769,
+      "land": 807,
+      "last": 828,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 001.19",
+      "flying": "Aoba • on air 183",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • K • 001.19",
+      "launch": 770,
+      "land": 805,
+      "last": 821,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 001.20",
+      "flying": "Aoba • on air 184",
+      "original_cluster": "A · arm5.side2__n4__raceme__9",
+      "mesh": "Corolla • K • 001.20",
+      "launch": 770,
+      "land": 809,
+      "last": 824,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 002.00",
+      "flying": "Aoba • on air 185",
+      "original_cluster": "A · arm2.side0.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 002.00",
+      "launch": 749,
+      "land": 781,
+      "last": 797,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 002.01",
+      "flying": "Aoba • on air 186",
+      "original_cluster": "A · arm2.side0.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 002.01",
+      "launch": 751,
+      "land": 784,
+      "last": 798,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 002.02",
+      "flying": "Aoba • on air 187",
+      "original_cluster": "A · arm2.side0.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 002.02",
+      "launch": 754,
+      "land": 787,
+      "last": 806,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 002.03",
+      "flying": "Aoba • on air 188",
+      "original_cluster": "A · arm2.side0.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 002.03",
+      "launch": 755,
+      "land": 789,
+      "last": 807,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 002.04",
+      "flying": "Aoba • on air 189",
+      "original_cluster": "A · arm2.side0.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 002.04",
+      "launch": 756,
+      "land": 789,
+      "last": 807,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 002.05",
+      "flying": "Aoba • on air 190",
+      "original_cluster": "A · arm2.side0.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 002.05",
+      "launch": 757,
+      "land": 788,
+      "last": 810,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 002.06",
+      "flying": "Aoba • on air 191",
+      "original_cluster": "A · arm2.side0.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 002.06",
+      "launch": 758,
+      "land": 793,
+      "last": 813,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 002.07",
+      "flying": "Aoba • on air 192",
+      "original_cluster": "A · arm2.side0.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 002.07",
+      "launch": 757,
+      "land": 792,
+      "last": 807,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 002.08",
+      "flying": "Aoba • on air 193",
+      "original_cluster": "A · arm2.side0.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 002.08",
+      "launch": 761,
+      "land": 797,
+      "last": 815,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 002.09",
+      "flying": "Aoba • on air 194",
+      "original_cluster": "A · arm2.side0.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 002.09",
+      "launch": 761,
+      "land": 794,
+      "last": 811,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 002.10",
+      "flying": "Aoba • on air 195",
+      "original_cluster": "A · arm2.side0.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 002.10",
+      "launch": 762,
+      "land": 797,
+      "last": 815,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 002.11",
+      "flying": "Aoba • on air 196",
+      "original_cluster": "A · arm2.side0.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 002.11",
+      "launch": 767,
+      "land": 801,
+      "last": 819,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 002.12",
+      "flying": "Aoba • on air 197",
+      "original_cluster": "A · arm2.side0.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 002.12",
+      "launch": 764,
+      "land": 798,
+      "last": 813,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 002.13",
+      "flying": "Aoba • on air 198",
+      "original_cluster": "A · arm2.side0.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 002.13",
+      "launch": 765,
+      "land": 800,
+      "last": 822,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 002.14",
+      "flying": "Aoba • on air 199",
+      "original_cluster": "A · arm2.side0.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 002.14",
+      "launch": 768,
+      "land": 799,
+      "last": 815,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 003.00",
+      "flying": "Aoba • on air 200",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 003.00",
+      "launch": 737,
+      "land": 775,
+      "last": 798,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 003.01",
+      "flying": "Aoba • on air 201",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 003.01",
+      "launch": 740,
+      "land": 774,
+      "last": 797,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 003.02",
+      "flying": "Aoba • on air 202",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 003.02",
+      "launch": 743,
+      "land": 774,
+      "last": 792,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 003.03",
+      "flying": "Aoba • on air 203",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 003.03",
+      "launch": 743,
+      "land": 780,
+      "last": 799,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 003.04",
+      "flying": "Aoba • on air 204",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 003.04",
+      "launch": 744,
+      "land": 775,
+      "last": 800,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 003.05",
+      "flying": "Aoba • on air 205",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 003.05",
+      "launch": 743,
+      "land": 780,
+      "last": 798,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 003.06",
+      "flying": "Aoba • on air 206",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 003.06",
+      "launch": 743,
+      "land": 778,
+      "last": 800,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 003.07",
+      "flying": "Aoba • on air 207",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 003.07",
+      "launch": 746,
+      "land": 783,
+      "last": 806,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 003.08",
+      "flying": "Aoba • on air 208",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 003.08",
+      "launch": 746,
+      "land": 782,
+      "last": 806,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 003.09",
+      "flying": "Aoba • on air 209",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 003.09",
+      "launch": 745,
+      "land": 785,
+      "last": 803,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 003.10",
+      "flying": "Aoba • on air 210",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 003.10",
+      "launch": 746,
+      "land": 779,
+      "last": 800,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 003.11",
+      "flying": "Aoba • on air 211",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 003.11",
+      "launch": 748,
+      "land": 784,
+      "last": 803,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 003.12",
+      "flying": "Aoba • on air 212",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 003.12",
+      "launch": 747,
+      "land": 783,
+      "last": 801,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 003.13",
+      "flying": "Aoba • on air 213",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 003.13",
+      "launch": 749,
+      "land": 786,
+      "last": 806,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 003.14",
+      "flying": "Aoba • on air 214",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 003.14",
+      "launch": 751,
+      "land": 782,
+      "last": 805,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 003.15",
+      "flying": "Aoba • on air 215",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 003.15",
+      "launch": 753,
+      "land": 784,
+      "last": 809,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 003.16",
+      "flying": "Aoba • on air 216",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 003.16",
+      "launch": 753,
+      "land": 793,
+      "last": 813,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 003.17",
+      "flying": "Aoba • on air 217",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 003.17",
+      "launch": 756,
+      "land": 795,
+      "last": 813,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 003.18",
+      "flying": "Aoba • on air 218",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 003.18",
+      "launch": 753,
+      "land": 792,
+      "last": 806,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 003.19",
+      "flying": "Aoba • on air 219",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 003.19",
+      "launch": 757,
+      "land": 797,
+      "last": 822,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 003.20",
+      "flying": "Aoba • on air 220",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 003.20",
+      "launch": 757,
+      "land": 797,
+      "last": 820,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 003.21",
+      "flying": "Aoba • on air 221",
+      "original_cluster": "A · arm2.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 003.21",
+      "launch": 757,
+      "land": 788,
+      "last": 812,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 004.00",
+      "flying": "Aoba • on air 222",
+      "original_cluster": "A · arm2.side0.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 004.00",
+      "launch": 741,
+      "land": 779,
+      "last": 796,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 004.01",
+      "flying": "Aoba • on air 223",
+      "original_cluster": "A · arm2.side0.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 004.01",
+      "launch": 744,
+      "land": 782,
+      "last": 800,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 004.02",
+      "flying": "Aoba • on air 224",
+      "original_cluster": "A · arm2.side0.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 004.02",
+      "launch": 745,
+      "land": 781,
+      "last": 805,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 004.03",
+      "flying": "Aoba • on air 225",
+      "original_cluster": "A · arm2.side0.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 004.03",
+      "launch": 748,
+      "land": 781,
+      "last": 798,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 004.04",
+      "flying": "Aoba • on air 226",
+      "original_cluster": "A · arm2.side0.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 004.04",
+      "launch": 747,
+      "land": 778,
+      "last": 793,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 004.05",
+      "flying": "Aoba • on air 227",
+      "original_cluster": "A · arm2.side0.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 004.05",
+      "launch": 748,
+      "land": 784,
+      "last": 809,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 004.06",
+      "flying": "Aoba • on air 228",
+      "original_cluster": "A · arm2.side0.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 004.06",
+      "launch": 749,
+      "land": 787,
+      "last": 811,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 004.07",
+      "flying": "Aoba • on air 229",
+      "original_cluster": "A · arm2.side0.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 004.07",
+      "launch": 752,
+      "land": 787,
+      "last": 810,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 004.08",
+      "flying": "Aoba • on air 230",
+      "original_cluster": "A · arm2.side0.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 004.08",
+      "launch": 749,
+      "land": 789,
+      "last": 803,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 004.09",
+      "flying": "Aoba • on air 231",
+      "original_cluster": "A · arm2.side0.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 004.09",
+      "launch": 754,
+      "land": 785,
+      "last": 807,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 004.10",
+      "flying": "Aoba • on air 232",
+      "original_cluster": "A · arm2.side0.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 004.10",
+      "launch": 756,
+      "land": 796,
+      "last": 814,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 004.11",
+      "flying": "Aoba • on air 233",
+      "original_cluster": "A · arm2.side0.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 004.11",
+      "launch": 755,
+      "land": 794,
+      "last": 814,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 004.12",
+      "flying": "Aoba • on air 234",
+      "original_cluster": "A · arm2.side0.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 004.12",
+      "launch": 758,
+      "land": 797,
+      "last": 822,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 004.13",
+      "flying": "Aoba • on air 235",
+      "original_cluster": "A · arm2.side0.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 004.13",
+      "launch": 759,
+      "land": 793,
+      "last": 814,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 004.14",
+      "flying": "Aoba • on air 236",
+      "original_cluster": "A · arm2.side0.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 004.14",
+      "launch": 760,
+      "land": 795,
+      "last": 817,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 004.15",
+      "flying": "Aoba • on air 237",
+      "original_cluster": "A · arm2.side0.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 004.15",
+      "launch": 758,
+      "land": 790,
+      "last": 806,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 005.00",
+      "flying": "Aoba • on air 238",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 005.00",
+      "launch": 751,
+      "land": 790,
+      "last": 808,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 005.01",
+      "flying": "Aoba • on air 239",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 005.01",
+      "launch": 750,
+      "land": 784,
+      "last": 809,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 005.02",
+      "flying": "Aoba • on air 240",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 005.02",
+      "launch": 752,
+      "land": 786,
+      "last": 807,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 005.03",
+      "flying": "Aoba • on air 241",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 005.03",
+      "launch": 755,
+      "land": 792,
+      "last": 807,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 005.04",
+      "flying": "Aoba • on air 242",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 005.04",
+      "launch": 752,
+      "land": 783,
+      "last": 805,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 005.05",
+      "flying": "Aoba • on air 243",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 005.05",
+      "launch": 757,
+      "land": 791,
+      "last": 805,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 005.06",
+      "flying": "Aoba • on air 244",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 005.06",
+      "launch": 753,
+      "land": 789,
+      "last": 811,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 005.07",
+      "flying": "Aoba • on air 245",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 005.07",
+      "launch": 757,
+      "land": 794,
+      "last": 817,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 005.08",
+      "flying": "Aoba • on air 246",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 005.08",
+      "launch": 755,
+      "land": 793,
+      "last": 818,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 005.09",
+      "flying": "Aoba • on air 247",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 005.09",
+      "launch": 756,
+      "land": 793,
+      "last": 818,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 005.10",
+      "flying": "Aoba • on air 248",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 005.10",
+      "launch": 760,
+      "land": 793,
+      "last": 807,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 005.11",
+      "flying": "Aoba • on air 249",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 005.11",
+      "launch": 762,
+      "land": 793,
+      "last": 810,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 005.12",
+      "flying": "Aoba • on air 250",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 005.12",
+      "launch": 761,
+      "land": 797,
+      "last": 811,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 005.13",
+      "flying": "Aoba • on air 251",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 005.13",
+      "launch": 764,
+      "land": 804,
+      "last": 822,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 005.14",
+      "flying": "Aoba • on air 252",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 005.14",
+      "launch": 764,
+      "land": 801,
+      "last": 815,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 005.15",
+      "flying": "Aoba • on air 253",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 005.15",
+      "launch": 762,
+      "land": 799,
+      "last": 817,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 005.16",
+      "flying": "Aoba • on air 254",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 005.16",
+      "launch": 764,
+      "land": 799,
+      "last": 816,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 005.17",
+      "flying": "Aoba • on air 255",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 005.17",
+      "launch": 765,
+      "land": 796,
+      "last": 814,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 005.18",
+      "flying": "Aoba • on air 256",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 005.18",
+      "launch": 765,
+      "land": 797,
+      "last": 822,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 005.19",
+      "flying": "Aoba • on air 257",
+      "original_cluster": "A · arm3.side2.shoot0__n6__raceme__9",
+      "mesh": "Corolla • K • 005.19",
+      "launch": 767,
+      "land": 807,
+      "last": 822,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 006.00",
+      "flying": "Aoba • on air 258",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 006.00",
+      "launch": 740,
+      "land": 772,
+      "last": 786,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 006.01",
+      "flying": "Aoba • on air 259",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 006.01",
+      "launch": 741,
+      "land": 778,
+      "last": 795,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 006.02",
+      "flying": "Aoba • on air 260",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 006.02",
+      "launch": 742,
+      "land": 776,
+      "last": 801,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 006.03",
+      "flying": "Aoba • on air 261",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 006.03",
+      "launch": 744,
+      "land": 775,
+      "last": 795,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 006.04",
+      "flying": "Aoba • on air 262",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 006.04",
+      "launch": 743,
+      "land": 775,
+      "last": 790,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 006.05",
+      "flying": "Aoba • on air 263",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 006.05",
+      "launch": 746,
+      "land": 785,
+      "last": 808,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 006.06",
+      "flying": "Aoba • on air 264",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 006.06",
+      "launch": 747,
+      "land": 780,
+      "last": 802,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 006.07",
+      "flying": "Aoba • on air 265",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 006.07",
+      "launch": 749,
+      "land": 787,
+      "last": 810,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 006.08",
+      "flying": "Aoba • on air 266",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 006.08",
+      "launch": 749,
+      "land": 782,
+      "last": 801,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 006.09",
+      "flying": "Aoba • on air 267",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 006.09",
+      "launch": 750,
+      "land": 783,
+      "last": 807,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 006.10",
+      "flying": "Aoba • on air 268",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 006.10",
+      "launch": 754,
+      "land": 792,
+      "last": 814,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 006.11",
+      "flying": "Aoba • on air 269",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 006.11",
+      "launch": 751,
+      "land": 786,
+      "last": 809,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 006.12",
+      "flying": "Aoba • on air 270",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 006.12",
+      "launch": 754,
+      "land": 786,
+      "last": 805,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 006.13",
+      "flying": "Aoba • on air 271",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 006.13",
+      "launch": 757,
+      "land": 794,
+      "last": 808,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 006.14",
+      "flying": "Aoba • on air 272",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 006.14",
+      "launch": 755,
+      "land": 790,
+      "last": 807,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 006.15",
+      "flying": "Aoba • on air 273",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 006.15",
+      "launch": 756,
+      "land": 787,
+      "last": 810,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 006.16",
+      "flying": "Aoba • on air 274",
+      "original_cluster": "A · arm2.side2.shoot0__n5__raceme__9",
+      "mesh": "Corolla • K • 006.16",
+      "launch": 758,
+      "land": 791,
+      "last": 807,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 007.00",
+      "flying": "Aoba • on air 275",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • K • 007.00",
+      "launch": 747,
+      "land": 782,
+      "last": 801,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 007.01",
+      "flying": "Aoba • on air 276",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • K • 007.01",
+      "launch": 750,
+      "land": 789,
+      "last": 811,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 007.02",
+      "flying": "Aoba • on air 277",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • K • 007.02",
+      "launch": 751,
+      "land": 787,
+      "last": 801,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 007.03",
+      "flying": "Aoba • on air 278",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • K • 007.03",
+      "launch": 750,
+      "land": 782,
+      "last": 806,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 007.04",
+      "flying": "Aoba • on air 279",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • K • 007.04",
+      "launch": 753,
+      "land": 793,
+      "last": 813,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 007.05",
+      "flying": "Aoba • on air 280",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • K • 007.05",
+      "launch": 755,
+      "land": 794,
+      "last": 819,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 007.06",
+      "flying": "Aoba • on air 281",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • K • 007.06",
+      "launch": 753,
+      "land": 792,
+      "last": 816,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 007.07",
+      "flying": "Aoba • on air 282",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • K • 007.07",
+      "launch": 752,
+      "land": 783,
+      "last": 805,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 007.08",
+      "flying": "Aoba • on air 283",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • K • 007.08",
+      "launch": 757,
+      "land": 788,
+      "last": 810,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 007.09",
+      "flying": "Aoba • on air 284",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • K • 007.09",
+      "launch": 754,
+      "land": 788,
+      "last": 812,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 007.10",
+      "flying": "Aoba • on air 285",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • K • 007.10",
+      "launch": 756,
+      "land": 793,
+      "last": 807,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 007.11",
+      "flying": "Aoba • on air 286",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • K • 007.11",
+      "launch": 757,
+      "land": 794,
+      "last": 810,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 007.12",
+      "flying": "Aoba • on air 287",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • K • 007.12",
+      "launch": 760,
+      "land": 791,
+      "last": 807,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 007.13",
+      "flying": "Aoba • on air 288",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • K • 007.13",
+      "launch": 758,
+      "land": 789,
+      "last": 808,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 007.14",
+      "flying": "Aoba • on air 289",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • K • 007.14",
+      "launch": 758,
+      "land": 795,
+      "last": 818,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 007.15",
+      "flying": "Aoba • on air 290",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • K • 007.15",
+      "launch": 762,
+      "land": 796,
+      "last": 815,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 007.16",
+      "flying": "Aoba • on air 291",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • K • 007.16",
+      "launch": 761,
+      "land": 798,
+      "last": 815,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 007.17",
+      "flying": "Aoba • on air 292",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • K • 007.17",
+      "launch": 762,
+      "land": 799,
+      "last": 816,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 007.18",
+      "flying": "Aoba • on air 293",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • K • 007.18",
+      "launch": 765,
+      "land": 803,
+      "last": 824,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 007.19",
+      "flying": "Aoba • on air 294",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • K • 007.19",
+      "launch": 765,
+      "land": 799,
+      "last": 822,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 007.20",
+      "flying": "Aoba • on air 295",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • K • 007.20",
+      "launch": 765,
+      "land": 805,
+      "last": 830,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    },
+    {
+      "attached": "K • 007.21",
+      "flying": "Aoba • on air 296",
+      "original_cluster": "A · arm3.side2.shoot0__n4__raceme__9",
+      "mesh": "Corolla • K • 007.21",
+      "launch": 766,
+      "land": 806,
+      "last": 824,
+      "attached_modifiers": [
+        "Petal fold • non-destructive"
+      ],
+      "existing_air_modifiers": [
+        "Aoba • same folds"
+      ],
+      "study_fusa_uke_stack": []
+    }
+  ],
+  "scope": "Earlier native Aoba flying twins of the actual live florets. No scene changes; only exact parent surface treatment, shared mesh identity and existing release dates."
+}
