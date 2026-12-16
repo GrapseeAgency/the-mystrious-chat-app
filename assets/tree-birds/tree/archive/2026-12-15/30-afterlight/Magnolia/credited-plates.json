@@ -1,0 +1,23 @@
+{
+  "Pioneer": {
+    "PNG_SHA256": "118ca0f32a567e84bc14672a2c34744f71b558365f459d6d9088fbd1c6c5cba5",
+    "source_master_SHA256": "061577bf4fed25ef280e721e75fe1d283b9f5c08badbe226250df0f0574d21b3",
+    "scene_pose": "01",
+    "frame": 978,
+    "reason": "Exact sealed Forkline reference pixels. New first and annual residue are inactive; original wood and reproduction/leaf placements match in reopened lineage at this pose."
+  },
+  "Last-Autumn": {
+    "PNG_SHA256": "94a3b64da8cd5748e66280592c8511294f2e698bd23ace460950d30f33e62654",
+    "source_master_SHA256": "061577bf4fed25ef280e721e75fe1d283b9f5c08badbe226250df0f0574d21b3",
+    "scene_pose": "01",
+    "frame": 9826,
+    "reason": "Exact sealed Forkline reference pixels. New first and annual residue are inactive; original wood and reproduction/leaf placements match in reopened lineage at this pose."
+  },
+  "Phone-first": {
+    "PNG_SHA256": "24ddb3a3e9f7024126db6e5cb78bb22bacda757c8b53fd94616bebd8e7dec8ee",
+    "source_master_SHA256": "061577bf4fed25ef280e721e75fe1d283b9f5c08badbe226250df0f0574d21b3",
+    "scene_pose": "04",
+    "frame": 989,
+    "reason": "Exact sealed Forkline reference pixels. New first and annual residue are inactive; original wood and reproduction/leaf placements match in reopened lineage at this pose."
+  }
+}

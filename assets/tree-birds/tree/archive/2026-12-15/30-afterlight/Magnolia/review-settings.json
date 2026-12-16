@@ -1,0 +1,371 @@
+{
+  "boards": [
+    {
+      "name": "The-First-Winter",
+      "title": "The first winter",
+      "sub": "Same orchard and lens  /  The first little leaves stay near their stem.",
+      "cols": 3,
+      "w": 348,
+      "cells": [
+        [
+          "renders/First-fall-tree",
+          "The first leaves fall"
+        ],
+        [
+          "baseline/First-winter-tree",
+          "Before  /  forkline in winter"
+        ],
+        [
+          "renders/First-winter-tree",
+          "After  /  the same first winter"
+        ],
+        [
+          "renders/Late-settling",
+          "Settled from the first fall"
+        ],
+        [
+          "renders/Second-day",
+          "Year two. Same ground."
+        ],
+        [
+          "renders/New-stalk",
+          "Old leaves beneath new growth"
+        ]
+      ]
+    },
+    {
+      "name": "Leaves-from-Last-Season",
+      "title": "Leaves from last season",
+      "sub": "The mature orchard  /  A few exact leaves remain after the crown turns bare.",
+      "cols": 3,
+      "w": 348,
+      "cells": [
+        [
+          "baseline/Mature-rest",
+          "The earlier winter floor"
+        ],
+        [
+          "renders/Mature-rest",
+          "The new winter floor"
+        ],
+        [
+          "renders/Mature-wake",
+          "The first day of the next season"
+        ],
+        [
+          "renders/Mature-bloom-ground",
+          "Still there beneath the first flowers"
+        ],
+        [
+          "renders/Mature-bloom",
+          "The same tree in flower"
+        ],
+        [
+          "renders/Winter-ground",
+          "Another winter after another fall"
+        ]
+      ]
+    },
+    {
+      "name": "Springs-Leaving",
+      "title": "The same tree, more than one spring",
+      "sub": "Young growth to the mature orchard  /  Camera distance follows the size of the tree.",
+      "cols": 5,
+      "w": 244,
+      "cells": [
+        [
+          "renders/Pioneer",
+          "First small shoot"
+        ],
+        [
+          "renders/July",
+          "Its first full leaf"
+        ],
+        [
+          "renders/First-winter-tree",
+          "First year at rest"
+        ],
+        [
+          "renders/Year2",
+          "Second summer"
+        ],
+        [
+          "renders/Year8",
+          "Year 8 · the crown spreads"
+        ],
+        [
+          "renders/Year16",
+          "Year 16 · thicker scaffold"
+        ],
+        [
+          "renders/Mature-bloom",
+          "Mature flower before leaf"
+        ],
+        [
+          "renders/Last-Summer",
+          "Full summer crown"
+        ],
+        [
+          "renders/Last-Autumn",
+          "Leaves in flight"
+        ],
+        [
+          "renders/Last-Winter",
+          "Bare wood and resting buds"
+        ]
+      ]
+    },
+    {
+      "name": "Afterlight-Profile",
+      "title": "From small shoot to full crown",
+      "sub": "Native portrait art  /  A mock profile, not a running app.",
+      "cols": 5,
+      "w": 245,
+      "portrait": true,
+      "cells": [
+        [
+          "Magnolia-Profile-First",
+          "First shoot"
+        ],
+        [
+          "Magnolia-Profile-Summer",
+          "Second summer"
+        ],
+        [
+          "Magnolia-Profile-Bloom",
+          "Flowers first"
+        ],
+        [
+          "Magnolia-Profile-Autumn",
+          "The fall"
+        ],
+        [
+          "Magnolia-Profile-Winter",
+          "Bare and resting"
+        ]
+      ]
+    }
+  ],
+  "story": [
+    {
+      "image": "Pioneer",
+      "caption": "This is the first shoot.",
+      "hold": 21,
+      "cue": "01  /  FIRST GROWTH"
+    },
+    {
+      "image": "July",
+      "caption": "First leaves, first summer.",
+      "hold": 26,
+      "cue": "02  /  SUMMER"
+    },
+    {
+      "image": "First-fall-tree",
+      "caption": "The brown leaves let go.",
+      "hold": 22,
+      "cue": "03  /  AUTUMN"
+    },
+    {
+      "image": "Stay-1099",
+      "caption": "Where the first leaves land.",
+      "hold": 2,
+      "cue": "03  /  AUTUMN"
+    },
+    {
+      "image": "Stay-1100",
+      "caption": "Where the first leaves land.",
+      "hold": 2,
+      "cue": "03  /  AUTUMN"
+    },
+    {
+      "image": "Stay-1101",
+      "caption": "Where the first leaves land.",
+      "hold": 2,
+      "cue": "03  /  AUTUMN"
+    },
+    {
+      "image": "Stay-1102",
+      "caption": "Where the first leaves land.",
+      "hold": 2,
+      "cue": "03  /  AUTUMN"
+    },
+    {
+      "image": "Stay-1103",
+      "caption": "Where the first leaves land.",
+      "hold": 2,
+      "cue": "03  /  AUTUMN"
+    },
+    {
+      "image": "Stay-1104",
+      "caption": "Where the first leaves land.",
+      "hold": 2,
+      "cue": "03  /  AUTUMN"
+    },
+    {
+      "image": "Stay-1105",
+      "caption": "Where the first leaves land.",
+      "hold": 2,
+      "cue": "03  /  AUTUMN"
+    },
+    {
+      "image": "Stay-1106",
+      "caption": "Where the first leaves land.",
+      "hold": 2,
+      "cue": "03  /  AUTUMN"
+    },
+    {
+      "image": "Stay-1107",
+      "caption": "Where the first leaves land.",
+      "hold": 2,
+      "cue": "03  /  AUTUMN"
+    },
+    {
+      "image": "Stay-1108",
+      "caption": "Where the first leaves land.",
+      "hold": 2,
+      "cue": "03  /  AUTUMN"
+    },
+    {
+      "image": "Stay-1109",
+      "caption": "Where the first leaves land.",
+      "hold": 2,
+      "cue": "03  /  AUTUMN"
+    },
+    {
+      "image": "Stay-1110",
+      "caption": "Where the first leaves land.",
+      "hold": 2,
+      "cue": "03  /  AUTUMN"
+    },
+    {
+      "image": "Stay-1111",
+      "caption": "Where the first leaves land.",
+      "hold": 2,
+      "cue": "03  /  AUTUMN"
+    },
+    {
+      "image": "Stay-1112",
+      "caption": "Where the first leaves land.",
+      "hold": 2,
+      "cue": "03  /  AUTUMN"
+    },
+    {
+      "image": "Stay-1113",
+      "caption": "Where the first leaves land.",
+      "hold": 2,
+      "cue": "03  /  AUTUMN"
+    },
+    {
+      "image": "Stay-1114",
+      "caption": "Where the first leaves land.",
+      "hold": 2,
+      "cue": "03  /  AUTUMN"
+    },
+    {
+      "image": "Late-settling",
+      "caption": "The leaves settle.",
+      "hold": 18,
+      "cue": "04  /  THE GROUND"
+    },
+    {
+      "image": "First-winter-tree",
+      "caption": "Winter leaves a trace.",
+      "hold": 24,
+      "cue": "05  /  WINTER"
+    },
+    {
+      "image": "Second-day",
+      "caption": "Year two. The same ground.",
+      "hold": 20,
+      "cue": "06  /  RENEWAL"
+    },
+    {
+      "image": "New-stalk",
+      "caption": "New growth above the old leaves.",
+      "hold": 24,
+      "cue": "07  /  SPRING"
+    },
+    {
+      "image": "Year2",
+      "caption": "The canopy is still learning its shape.",
+      "hold": 24,
+      "cue": "08  /  YOUNG TREE"
+    },
+    {
+      "image": "Year8",
+      "caption": "The young crown grows wider.",
+      "hold": 20,
+      "cue": "08  /  YEAR EIGHT"
+    },
+    {
+      "image": "Year16",
+      "caption": "The main branches thicken.",
+      "hold": 20,
+      "cue": "08  /  YEAR SIXTEEN"
+    },
+    {
+      "image": "Mature-rest",
+      "caption": "The orchard floor remembers.",
+      "hold": 23,
+      "cue": "09  /  MATURE WINTER"
+    },
+    {
+      "image": "Mature-bloom",
+      "caption": "Blooms return before the leaves.",
+      "hold": 24,
+      "cue": "10  /  MATURE SPRING"
+    },
+    {
+      "image": "Last-Summer",
+      "caption": "Full summer cloak.",
+      "hold": 21,
+      "cue": "11  /  MATURE SUMMER"
+    },
+    {
+      "image": "Last-Autumn",
+      "caption": "One more autumn, on the same tree.",
+      "hold": 22,
+      "cue": "12  /  MATURE AUTUMN"
+    },
+    {
+      "image": "Last-Winter",
+      "caption": "Bare branches. The cycle continues.",
+      "hold": 26,
+      "cue": "13  /  MATURE WINTER"
+    }
+  ],
+  "portraits": [
+    "first",
+    "season2",
+    "spring",
+    "autumn",
+    "winter"
+  ],
+  "matched": [
+    "First-winter-tree",
+    "Mature-rest"
+  ],
+  "unaffected_original": {
+    "Pioneer": {
+      "PNG_SHA256": "118ca0f32a567e84bc14672a2c34744f71b558365f459d6d9088fbd1c6c5cba5",
+      "source_master_SHA256": "061577bf4fed25ef280e721e75fe1d283b9f5c08badbe226250df0f0574d21b3",
+      "scene_pose": "01",
+      "frame": 978,
+      "reason": "Exact sealed Forkline reference pixels. New first and annual residue are inactive; original wood and reproduction/leaf placements match in reopened lineage at this pose."
+    },
+    "Last-Autumn": {
+      "PNG_SHA256": "94a3b64da8cd5748e66280592c8511294f2e698bd23ace460950d30f33e62654",
+      "source_master_SHA256": "061577bf4fed25ef280e721e75fe1d283b9f5c08badbe226250df0f0574d21b3",
+      "scene_pose": "01",
+      "frame": 9826,
+      "reason": "Exact sealed Forkline reference pixels. New first and annual residue are inactive; original wood and reproduction/leaf placements match in reopened lineage at this pose."
+    },
+    "Phone-first": {
+      "PNG_SHA256": "24ddb3a3e9f7024126db6e5cb78bb22bacda757c8b53fd94616bebd8e7dec8ee",
+      "source_master_SHA256": "061577bf4fed25ef280e721e75fe1d283b9f5c08badbe226250df0f0574d21b3",
+      "scene_pose": "04",
+      "frame": 989,
+      "reason": "Exact sealed Forkline reference pixels. New first and annual residue are inactive; original wood and reproduction/leaf placements match in reopened lineage at this pose."
+    }
+  }
+}

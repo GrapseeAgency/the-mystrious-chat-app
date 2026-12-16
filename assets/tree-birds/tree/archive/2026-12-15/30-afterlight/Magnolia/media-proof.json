@@ -1,0 +1,422 @@
+{
+  "master_SHA256": "0825f34d2b37da193d482f3b0e9da09aa706a8937dbc961bba40e41d3f66a92a",
+  "native_fall_interval": {
+    "direct_consecutive_frames": 16,
+    "adjacent": [
+      {
+        "left": 1099,
+        "right": 1100,
+        "pixels_changed_gt4": 23506,
+        "mean_absolute_255": 2.7890419960021973
+      },
+      {
+        "left": 1100,
+        "right": 1101,
+        "pixels_changed_gt4": 31551,
+        "mean_absolute_255": 3.045563220977783
+      },
+      {
+        "left": 1101,
+        "right": 1102,
+        "pixels_changed_gt4": 39751,
+        "mean_absolute_255": 3.7130517959594727
+      },
+      {
+        "left": 1102,
+        "right": 1103,
+        "pixels_changed_gt4": 46742,
+        "mean_absolute_255": 4.30742073059082
+      },
+      {
+        "left": 1103,
+        "right": 1104,
+        "pixels_changed_gt4": 51006,
+        "mean_absolute_255": 4.7437567710876465
+      },
+      {
+        "left": 1104,
+        "right": 1105,
+        "pixels_changed_gt4": 53986,
+        "mean_absolute_255": 5.130856037139893
+      },
+      {
+        "left": 1105,
+        "right": 1106,
+        "pixels_changed_gt4": 58757,
+        "mean_absolute_255": 6.988595962524414
+      },
+      {
+        "left": 1106,
+        "right": 1107,
+        "pixels_changed_gt4": 57925,
+        "mean_absolute_255": 7.985842704772949
+      },
+      {
+        "left": 1107,
+        "right": 1108,
+        "pixels_changed_gt4": 52947,
+        "mean_absolute_255": 6.8248395919799805
+      },
+      {
+        "left": 1108,
+        "right": 1109,
+        "pixels_changed_gt4": 41040,
+        "mean_absolute_255": 4.606473922729492
+      },
+      {
+        "left": 1109,
+        "right": 1110,
+        "pixels_changed_gt4": 31476,
+        "mean_absolute_255": 3.2688283920288086
+      },
+      {
+        "left": 1110,
+        "right": 1111,
+        "pixels_changed_gt4": 24511,
+        "mean_absolute_255": 2.5949716567993164
+      },
+      {
+        "left": 1111,
+        "right": 1112,
+        "pixels_changed_gt4": 21229,
+        "mean_absolute_255": 2.3438076972961426
+      },
+      {
+        "left": 1112,
+        "right": 1113,
+        "pixels_changed_gt4": 29841,
+        "mean_absolute_255": 2.949610710144043
+      },
+      {
+        "left": 1113,
+        "right": 1114,
+        "pixels_changed_gt4": 31406,
+        "mean_absolute_255": 2.603057384490967
+      }
+    ],
+    "scope": "Native first-autumn close camera. Nonzero pixel differences include visible moving leaves and lighting/denoising variation; this is not a physical collision test."
+  },
+  "matched_native_views": {
+    "First-winter-tree": {
+      "different_pixels_over_4_255": 18612,
+      "MAE_255": 1.5848469734191895
+    },
+    "Mature-rest": {
+      "different_pixels_over_4_255": 39615,
+      "MAE_255": 2.6948904991149902
+    }
+  },
+  "portrait_edges": {
+    "first": {
+      "left_px": 366,
+      "right_px": 176,
+      "top_px": 943,
+      "alpha_threshold": 16
+    },
+    "season2": {
+      "left_px": 292,
+      "right_px": 104,
+      "top_px": 835,
+      "alpha_threshold": 16
+    },
+    "spring": {
+      "left_px": 19,
+      "right_px": 7,
+      "top_px": 299,
+      "alpha_threshold": 16
+    },
+    "autumn": {
+      "left_px": 33,
+      "right_px": 7,
+      "top_px": 308,
+      "alpha_threshold": 16
+    },
+    "winter": {
+      "left_px": 25,
+      "right_px": 16,
+      "top_px": 308,
+      "alpha_threshold": 16
+    }
+  },
+  "checked_native_stills": 36,
+  "unaffected_original": {
+    "Pioneer": {
+      "PNG_SHA256": "118ca0f32a567e84bc14672a2c34744f71b558365f459d6d9088fbd1c6c5cba5",
+      "source_master_SHA256": "061577bf4fed25ef280e721e75fe1d283b9f5c08badbe226250df0f0574d21b3",
+      "scene_pose": "01",
+      "frame": 978,
+      "reason": "Exact sealed Forkline reference pixels. New first and annual residue are inactive; original wood and reproduction/leaf placements match in reopened lineage at this pose."
+    },
+    "Last-Autumn": {
+      "PNG_SHA256": "94a3b64da8cd5748e66280592c8511294f2e698bd23ace460950d30f33e62654",
+      "source_master_SHA256": "061577bf4fed25ef280e721e75fe1d283b9f5c08badbe226250df0f0574d21b3",
+      "scene_pose": "01",
+      "frame": 9826,
+      "reason": "Exact sealed Forkline reference pixels. New first and annual residue are inactive; original wood and reproduction/leaf placements match in reopened lineage at this pose."
+    },
+    "Phone-first": {
+      "PNG_SHA256": "24ddb3a3e9f7024126db6e5cb78bb22bacda757c8b53fd94616bebd8e7dec8ee",
+      "source_master_SHA256": "061577bf4fed25ef280e721e75fe1d283b9f5c08badbe226250df0f0574d21b3",
+      "scene_pose": "04",
+      "frame": 989,
+      "reason": "Exact sealed Forkline reference pixels. New first and annual residue are inactive; original wood and reproduction/leaf placements match in reopened lineage at this pose."
+    }
+  },
+  "film": {
+    "SHA256": "06dd12dca85a796e470befd5330ba02b4b1f7195841d876f9f8855e9aae86918",
+    "duration_s": 30.583333,
+    "fps": 12,
+    "decoded_frames": 367,
+    "distinct_native_images": 31,
+    "shots": [
+      {
+        "image": "Pioneer",
+        "caption": "This is the first shoot.",
+        "hold": 21,
+        "cue": "01  /  FIRST GROWTH",
+        "PNG_SHA256": "118ca0f32a567e84bc14672a2c34744f71b558365f459d6d9088fbd1c6c5cba5",
+        "maximum_decoded_MAE": 1.5034910440444946
+      },
+      {
+        "image": "July",
+        "caption": "First leaves, first summer.",
+        "hold": 26,
+        "cue": "02  /  SUMMER",
+        "PNG_SHA256": "aacfcbcab7f77f1d3154e5f3ff9641abbce7f6028c9784aa7b7eb81b9fca0634",
+        "maximum_decoded_MAE": 1.6022542715072632
+      },
+      {
+        "image": "First-fall-tree",
+        "caption": "The brown leaves let go.",
+        "hold": 22,
+        "cue": "03  /  AUTUMN",
+        "PNG_SHA256": "66b05d03254e7bb8616b790349a1c6ca465214aeef691e1abe118c47bab4d5fa",
+        "maximum_decoded_MAE": 1.6773159503936768
+      },
+      {
+        "image": "Stay-1099",
+        "caption": "Where the first leaves land.",
+        "hold": 2,
+        "cue": "03  /  AUTUMN",
+        "PNG_SHA256": "01203fe30f55b3eac4a78bf16369997952ae92b06ba28be9db5bff573777bb0c",
+        "maximum_decoded_MAE": 1.6576051712036133
+      },
+      {
+        "image": "Stay-1100",
+        "caption": "Where the first leaves land.",
+        "hold": 2,
+        "cue": "03  /  AUTUMN",
+        "PNG_SHA256": "689b8cb7cd6fcb46e82efa683a2a1c88efc67546876ee2bbf6c8b8510af5d9bf",
+        "maximum_decoded_MAE": 1.7985424995422363
+      },
+      {
+        "image": "Stay-1101",
+        "caption": "Where the first leaves land.",
+        "hold": 2,
+        "cue": "03  /  AUTUMN",
+        "PNG_SHA256": "74d4d028edcdf46c7afc49325f7b3b46937dd2fb9c2a86585c9a2ecfb442e992",
+        "maximum_decoded_MAE": 1.8010528087615967
+      },
+      {
+        "image": "Stay-1102",
+        "caption": "Where the first leaves land.",
+        "hold": 2,
+        "cue": "03  /  AUTUMN",
+        "PNG_SHA256": "1db9a8a008730a272868085caa1e7103e1d2070e2dc0b073a7b2e09e22337124",
+        "maximum_decoded_MAE": 1.8260881900787354
+      },
+      {
+        "image": "Stay-1103",
+        "caption": "Where the first leaves land.",
+        "hold": 2,
+        "cue": "03  /  AUTUMN",
+        "PNG_SHA256": "1ccb6038155c79cd1d94dab2a97da7aa2471daf929c8d202c1745b38a30fbb26",
+        "maximum_decoded_MAE": 1.8411591053009033
+      },
+      {
+        "image": "Stay-1104",
+        "caption": "Where the first leaves land.",
+        "hold": 2,
+        "cue": "03  /  AUTUMN",
+        "PNG_SHA256": "3caacdc20c3dee45fd1465b029e3ac60d80bae745b9b0621a521d56184aa3b9f",
+        "maximum_decoded_MAE": 1.878057837486267
+      },
+      {
+        "image": "Stay-1105",
+        "caption": "Where the first leaves land.",
+        "hold": 2,
+        "cue": "03  /  AUTUMN",
+        "PNG_SHA256": "34097cf77c4883e798b6a3525491db8fee4270731ebee10f8ce171ab30e92422",
+        "maximum_decoded_MAE": 1.8605074882507324
+      },
+      {
+        "image": "Stay-1106",
+        "caption": "Where the first leaves land.",
+        "hold": 2,
+        "cue": "03  /  AUTUMN",
+        "PNG_SHA256": "fcd99dbc71e89fa0862e16679648b84d4c4aa25ce48b55a2719c9234fdb77c81",
+        "maximum_decoded_MAE": 1.8806241750717163
+      },
+      {
+        "image": "Stay-1107",
+        "caption": "Where the first leaves land.",
+        "hold": 2,
+        "cue": "03  /  AUTUMN",
+        "PNG_SHA256": "dc272e358bb1e7594e0d7a7743172d026dd3f3254a10bd02400787a1ceef9c8f",
+        "maximum_decoded_MAE": 1.8493860960006714
+      },
+      {
+        "image": "Stay-1108",
+        "caption": "Where the first leaves land.",
+        "hold": 2,
+        "cue": "03  /  AUTUMN",
+        "PNG_SHA256": "9fb79700b8a8562d65f51758874b6e246eb7536b6a5909cde7596e3dead0f2be",
+        "maximum_decoded_MAE": 1.9054583311080933
+      },
+      {
+        "image": "Stay-1109",
+        "caption": "Where the first leaves land.",
+        "hold": 2,
+        "cue": "03  /  AUTUMN",
+        "PNG_SHA256": "9488d4831f01a1b8f0019e0af8b3b3d21579c4f71cea583130cc0d532f746287",
+        "maximum_decoded_MAE": 1.8502057790756226
+      },
+      {
+        "image": "Stay-1110",
+        "caption": "Where the first leaves land.",
+        "hold": 2,
+        "cue": "03  /  AUTUMN",
+        "PNG_SHA256": "f1df8133698428b6d944b7f3f1b8ae229ae6fb6d2d9dbe511eb4ba13c35f8ee3",
+        "maximum_decoded_MAE": 1.8997085094451904
+      },
+      {
+        "image": "Stay-1111",
+        "caption": "Where the first leaves land.",
+        "hold": 2,
+        "cue": "03  /  AUTUMN",
+        "PNG_SHA256": "7c5ab244a95deb8de4ef3b6b797eeb201bdf2dd7d97c7e79612a73a820c9791a",
+        "maximum_decoded_MAE": 1.8530452251434326
+      },
+      {
+        "image": "Stay-1112",
+        "caption": "Where the first leaves land.",
+        "hold": 2,
+        "cue": "03  /  AUTUMN",
+        "PNG_SHA256": "9034ddb48f0d64fa8ad5b709e5e6f92a06c83fdf3645130ab39f083d5a9d937f",
+        "maximum_decoded_MAE": 1.8738831281661987
+      },
+      {
+        "image": "Stay-1113",
+        "caption": "Where the first leaves land.",
+        "hold": 2,
+        "cue": "03  /  AUTUMN",
+        "PNG_SHA256": "52c691ea46d002223588b64ba8e35470115ebb4d669d934eca83f52b9baa4b6d",
+        "maximum_decoded_MAE": 1.8615981340408325
+      },
+      {
+        "image": "Stay-1114",
+        "caption": "Where the first leaves land.",
+        "hold": 2,
+        "cue": "03  /  AUTUMN",
+        "PNG_SHA256": "ec3ad042b32b4d8417b4a171232f777710e7b95cdb60456ce4f0879c29630cf9",
+        "maximum_decoded_MAE": 1.9759864807128906
+      },
+      {
+        "image": "Late-settling",
+        "caption": "The leaves settle.",
+        "hold": 18,
+        "cue": "04  /  THE GROUND",
+        "PNG_SHA256": "6a445f4b966564bceaec2294c502abd3bfd4825a63d3459b5fc365ccf8af1e7b",
+        "maximum_decoded_MAE": 1.7588579654693604
+      },
+      {
+        "image": "First-winter-tree",
+        "caption": "Winter leaves a trace.",
+        "hold": 24,
+        "cue": "05  /  WINTER",
+        "PNG_SHA256": "d19756dc6d27d52e4534395065ae3ae315c05780662a6388909628e5061359c2",
+        "maximum_decoded_MAE": 1.580841302871704
+      },
+      {
+        "image": "Second-day",
+        "caption": "Year two. The same ground.",
+        "hold": 20,
+        "cue": "06  /  RENEWAL",
+        "PNG_SHA256": "1219123ddfb507c8cc63d8c045a8bfb0007de2739277f04f7135f5fe7990a13b",
+        "maximum_decoded_MAE": 1.6232155561447144
+      },
+      {
+        "image": "New-stalk",
+        "caption": "New growth above the old leaves.",
+        "hold": 24,
+        "cue": "07  /  SPRING",
+        "PNG_SHA256": "dacedc3c0de378df9b01f9f650c114a69a6127e18deef759021b9834ce398d23",
+        "maximum_decoded_MAE": 1.9997633695602417
+      },
+      {
+        "image": "Year2",
+        "caption": "The canopy is still learning its shape.",
+        "hold": 24,
+        "cue": "08  /  YOUNG TREE",
+        "PNG_SHA256": "143cf69e8872563c5edc461c76f6f966051334c9295b3bb387ddd8ea2a2e1c66",
+        "maximum_decoded_MAE": 1.8683710098266602
+      },
+      {
+        "image": "Year8",
+        "caption": "The young crown grows wider.",
+        "hold": 20,
+        "cue": "08  /  YEAR EIGHT",
+        "PNG_SHA256": "3a88c9884187e3b9b4615a672beca4bc728a2756ab904670c22b44e25587af2f",
+        "maximum_decoded_MAE": 1.7675342559814453
+      },
+      {
+        "image": "Year16",
+        "caption": "The main branches thicken.",
+        "hold": 20,
+        "cue": "08  /  YEAR SIXTEEN",
+        "PNG_SHA256": "e4e416672ba47739accb3dd2979971ca4f8f2e9d6ac684a14d028e2af9773d0b",
+        "maximum_decoded_MAE": 1.745804786682129
+      },
+      {
+        "image": "Mature-rest",
+        "caption": "The orchard floor remembers.",
+        "hold": 23,
+        "cue": "09  /  MATURE WINTER",
+        "PNG_SHA256": "423c1f3375b50d9e8683da37ca19cd1cee0a18a2b17eb2bb19377c8d121fc0f9",
+        "maximum_decoded_MAE": 1.6049073934555054
+      },
+      {
+        "image": "Mature-bloom",
+        "caption": "Blooms return before the leaves.",
+        "hold": 24,
+        "cue": "10  /  MATURE SPRING",
+        "PNG_SHA256": "a6bf396c9f021587cad653ad6c2a3c2740ab31878b24d612bcb189231cf5a16f",
+        "maximum_decoded_MAE": 1.9241151809692383
+      },
+      {
+        "image": "Last-Summer",
+        "caption": "Full summer cloak.",
+        "hold": 21,
+        "cue": "11  /  MATURE SUMMER",
+        "PNG_SHA256": "6831fac2e9a20fda335e04a59508aae621f07bc80adaa2998394f22910dc31f9",
+        "maximum_decoded_MAE": 2.041228771209717
+      },
+      {
+        "image": "Last-Autumn",
+        "caption": "One more autumn, on the same tree.",
+        "hold": 22,
+        "cue": "12  /  MATURE AUTUMN",
+        "PNG_SHA256": "94a3b64da8cd5748e66280592c8511294f2e698bd23ace460950d30f33e62654",
+        "maximum_decoded_MAE": 2.6238293647766113
+      },
+      {
+        "image": "Last-Winter",
+        "caption": "Bare branches. The cycle continues.",
+        "hold": 26,
+        "cue": "13  /  MATURE WINTER",
+        "PNG_SHA256": "79370f33075c67ea4853309b423204830ef00d7a2a1ccb1cc24c47d789260c3c",
+        "maximum_decoded_MAE": 1.4305120706558228
+      }
+    ]
+  }
+}

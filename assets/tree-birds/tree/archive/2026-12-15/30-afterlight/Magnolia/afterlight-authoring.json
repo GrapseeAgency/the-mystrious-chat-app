@@ -1,0 +1,2663 @@
+{
+  "parent_SHA256": "061577bf4fed25ef280e721e75fe1d283b9f5c08badbe226250df0f0574d21b3",
+  "master_SHA256": "0825f34d2b37da193d482f3b0e9da09aa706a8937dbc961bba40e41d3f66a92a",
+  "first_only": false,
+  "scenes": {
+    "01 • Magnolia | Orchard": {
+      "first_year": [
+        {
+          "original": "01 / First Wood / Leaf 00",
+          "new": "01 · Afterlight / settled blade 1",
+          "match_frame": 1104,
+          "new_start": 1105,
+          "retire_frame": 1309,
+          "vertices": 15139,
+          "matrix": [
+            [
+              -0.08875671029090881,
+              0.1520715057849884,
+              0.0,
+              -0.03430213779211044
+            ],
+            [
+              -0.21509405970573425,
+              -0.06275099515914917,
+              0.0,
+              -0.0002629996743053198
+            ],
+            [
+              0.0,
+              0.0,
+              0.19778390228748322,
+              0.01184058841317892
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "handeval_equal": true,
+          "original_materials": [
+            "First Wood / 00 / Blade 05 • chlorophyll to ochre.001",
+            "First Wood / 00 / Petioles • olive.001",
+            "First Wood / 00 / Midrib • pale sap.001",
+            "Unfurl • indumentum"
+          ],
+          "sampled_ground_rays": 410,
+          "xy_m": [
+            -0.03430213779211044,
+            -0.0002629996743053198
+          ],
+          "maximum_authored_curl_mm": 1.2
+        },
+        {
+          "original": "01 / First Wood / Leaf 01",
+          "new": "01 · Afterlight / settled blade 2",
+          "match_frame": 1110,
+          "new_start": 1111,
+          "retire_frame": 1315,
+          "vertices": 15139,
+          "matrix": [
+            [
+              0.26198887825012207,
+              0.07661884278059006,
+              8.903760395639893e-09,
+              0.03957195207476616
+            ],
+            [
+              0.11982016265392303,
+              -0.167528435587883,
+              -1.9468226142294043e-08,
+              -0.016807876527309418
+            ],
+            [
+              1.286843820157561e-16,
+              1.610483835179366e-08,
+              -0.24487531185150146,
+              0.008982744999229908
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "handeval_equal": true,
+          "original_materials": [
+            "First Wood / 01 / Blade 03 • chlorophyll to ochre.001",
+            "First Wood / 01 / Petioles • olive.001",
+            "First Wood / 01 / Midrib • pale sap.001",
+            "Unfurl • indumentum"
+          ],
+          "sampled_ground_rays": 410,
+          "xy_m": [
+            0.03957195207476616,
+            -0.016807876527309418
+          ],
+          "maximum_authored_curl_mm": 2.6499999999999995
+        },
+        {
+          "original": "01 / First Wood / Leaf 02",
+          "new": "01 · Afterlight / settled blade 3",
+          "match_frame": 1116,
+          "new_start": 1117,
+          "retire_frame": 1321,
+          "vertices": 15139,
+          "matrix": [
+            [
+              -0.3394957482814789,
+              -0.06587478518486023,
+              0.0,
+              -0.022432314231991768
+            ],
+            [
+              0.08102381974458694,
+              -0.2760201692581177,
+              0.0,
+              0.05728746950626373
+            ],
+            [
+              0.0,
+              0.0,
+              0.2966758608818054,
+              0.010792659595608711
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "handeval_equal": true,
+          "original_materials": [
+            "First Wood / 02 / Blade 15 • chlorophyll to ochre.001",
+            "First Wood / 02 / Petioles • olive.001",
+            "First Wood / 02 / Midrib • pale sap.001",
+            "Unfurl • indumentum"
+          ],
+          "sampled_ground_rays": 410,
+          "xy_m": [
+            -0.022432314231991768,
+            0.05728746950626373
+          ],
+          "maximum_authored_curl_mm": 4.1
+        },
+        {
+          "original": "01 / First Wood / Leaf 03",
+          "new": "01 · Afterlight / settled blade 4",
+          "match_frame": 1107,
+          "new_start": 1108,
+          "retire_frame": 1327,
+          "vertices": 15139,
+          "matrix": [
+            [
+              0.2509058713912964,
+              -0.20562489330768585,
+              -2.5126182023882393e-08,
+              -0.020008038729429245
+            ],
+            [
+              -0.338129460811615,
+              -0.152582049369812,
+              -1.8644653820842905e-08,
+              -0.034217510372400284
+            ],
+            [
+              6.921574197718246e-16,
+              2.2384819331477956e-08,
+              -0.3578946888446808,
+              0.012112798169255257
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "handeval_equal": true,
+          "original_materials": [
+            "First Wood / 03 / Blade 10 • chlorophyll to ochre.001",
+            "First Wood / 03 / Petioles • olive.001",
+            "First Wood / 03 / Midrib • pale sap.001",
+            "Unfurl • indumentum"
+          ],
+          "sampled_ground_rays": 410,
+          "xy_m": [
+            -0.020008038729429245,
+            -0.034217510372400284
+          ],
+          "maximum_authored_curl_mm": 1.2
+        },
+        {
+          "original": "01 / First Wood / Leaf 04",
+          "new": "01 · Afterlight / settled blade 5",
+          "match_frame": 1117,
+          "new_start": 1118,
+          "retire_frame": 1313,
+          "vertices": 15139,
+          "matrix": [
+            [
+              0.0502019040286541,
+              -0.3372023403644562,
+              0.0,
+              0.029771838337183
+            ],
+            [
+              0.4459365904331207,
+              0.03796100243926048,
+              0.0,
+              0.017927734181284904
+            ],
+            [
+              0.0,
+              0.0,
+              0.3814403712749481,
+              0.009741593152284622
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "handeval_equal": true,
+          "original_materials": [
+            "First Wood / 04 / Blade 12 • chlorophyll to ochre.001",
+            "First Wood / 04 / Petioles • olive.001",
+            "First Wood / 04 / Midrib • pale sap.001",
+            "Unfurl • indumentum"
+          ],
+          "sampled_ground_rays": 410,
+          "xy_m": [
+            0.029771838337183,
+            0.017927734181284904
+          ],
+          "maximum_authored_curl_mm": 2.6499999999999995
+        },
+        {
+          "original": "01 / First Wood / Leaf 05",
+          "new": "01 · Afterlight / settled blade 6",
+          "match_frame": 1122,
+          "new_start": 1123,
+          "retire_frame": 1319,
+          "vertices": 15139,
+          "matrix": [
+            [
+              -0.33131343126296997,
+              -0.255097895860672,
+              -2.601358239928686e-08,
+              -0.07008937746286392
+            ],
+            [
+              -0.35007143020629883,
+              0.2414289265871048,
+              2.46196893982642e-08,
+              -0.0023093174677342176
+            ],
+            [
+              -1.9088272601668863e-16,
+              3.070554654982516e-08,
+              -0.40969526767730713,
+              0.007487447001039982
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "handeval_equal": true,
+          "original_materials": [
+            "First Wood / 05 / Blade 14 • chlorophyll to ochre.001",
+            "First Wood / 05 / Petioles • olive.001",
+            "First Wood / 05 / Midrib • pale sap.001",
+            "Unfurl • indumentum"
+          ],
+          "sampled_ground_rays": 410,
+          "xy_m": [
+            -0.07008937746286392,
+            -0.0023093174677342176
+          ],
+          "maximum_authored_curl_mm": 4.1
+        },
+        {
+          "original": "01 / First Wood / Leaf 06",
+          "new": "01 · Afterlight / settled blade 7",
+          "match_frame": 1122,
+          "new_start": 1123,
+          "retire_frame": 1325,
+          "vertices": 15139,
+          "matrix": [
+            [
+              0.39877280592918396,
+              0.05936465412378311,
+              0.0,
+              -0.039557505398988724
+            ],
+            [
+              -0.09517090022563934,
+              0.24874208867549896,
+              0.0,
+              -0.055610086768865585
+            ],
+            [
+              0.0,
+              0.0,
+              0.3484764099121094,
+              0.005764981731772423
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "handeval_equal": true,
+          "original_materials": [
+            "First Wood / 06 / Blade 11 • chlorophyll to ochre.001",
+            "First Wood / 06 / Petioles • olive.001",
+            "First Wood / 06 / Midrib • pale sap.001",
+            "Unfurl • indumentum"
+          ],
+          "sampled_ground_rays": 410,
+          "xy_m": [
+            -0.039557505398988724,
+            -0.055610086768865585
+          ],
+          "maximum_authored_curl_mm": 1.2
+        },
+        {
+          "original": "01 / First Wood / Leaf 07",
+          "new": "01 · Afterlight / settled blade 8",
+          "match_frame": 1128,
+          "new_start": 1129,
+          "retire_frame": 1331,
+          "vertices": 15139,
+          "matrix": [
+            [
+              -0.21065521240234375,
+              0.24937205016613007,
+              2.2710867852993033e-08,
+              -0.03799984231591225
+            ],
+            [
+              0.30562594532966614,
+              0.17188188433647156,
+              1.565366147815439e-08,
+              0.018541483208537102
+            ],
+            [
+              5.056410824237829e-16,
+              2.647766983443489e-08,
+              -0.3155125677585602,
+              0.00513861607760191
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "handeval_equal": true,
+          "original_materials": [
+            "First Wood / 07 / Blade 06 • chlorophyll to ochre.001",
+            "First Wood / 07 / Petioles • olive.001",
+            "First Wood / 07 / Midrib • pale sap.001",
+            "Unfurl • indumentum"
+          ],
+          "sampled_ground_rays": 410,
+          "xy_m": [
+            -0.03799984231591225,
+            0.018541483208537102
+          ],
+          "maximum_authored_curl_mm": 2.6499999999999995
+        }
+      ],
+      "annual_rest": {
+        "station_count": 2875,
+        "coverage": [
+          {
+            "year": 11,
+            "available_original_settled": 2863,
+            "preserved_stations": 154,
+            "dates": [
+              {
+                "frame": 4742,
+                "carrier_counts": {
+                  "Leaf • living calendar": 655,
+                  "Field / Soft terminal leaves": 7,
+                  "Field / Nursery flush": 2411
+                }
+              },
+              {
+                "frame": 4752,
+                "carrier_counts": {
+                  "Leaf • living calendar": 312,
+                  "Field / Soft terminal leaves": 6,
+                  "Field / Nursery flush": 2170
+                }
+              },
+              {
+                "frame": 4762,
+                "carrier_counts": {
+                  "Leaf • living calendar": 69,
+                  "Field / Soft terminal leaves": 1,
+                  "Field / Nursery flush": 1568
+                }
+              },
+              {
+                "frame": 4774,
+                "carrier_counts": {
+                  "Leaf • living calendar": 1,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 820
+                }
+              }
+            ]
+          },
+          {
+            "year": 12,
+            "available_original_settled": 3726,
+            "preserved_stations": 156,
+            "dates": [
+              {
+                "frame": 5107,
+                "carrier_counts": {
+                  "Leaf • living calendar": 843,
+                  "Field / Soft terminal leaves": 16,
+                  "Field / Nursery flush": 3231
+                }
+              },
+              {
+                "frame": 5117,
+                "carrier_counts": {
+                  "Leaf • living calendar": 296,
+                  "Field / Soft terminal leaves": 7,
+                  "Field / Nursery flush": 2560
+                }
+              },
+              {
+                "frame": 5127,
+                "carrier_counts": {
+                  "Leaf • living calendar": 25,
+                  "Field / Soft terminal leaves": 3,
+                  "Field / Nursery flush": 1717
+                }
+              },
+              {
+                "frame": 5139,
+                "carrier_counts": {
+                  "Leaf • living calendar": 0,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 866
+                }
+              }
+            ]
+          },
+          {
+            "year": 13,
+            "available_original_settled": 5776,
+            "preserved_stations": 156,
+            "dates": [
+              {
+                "frame": 5472,
+                "carrier_counts": {
+                  "Leaf • living calendar": 2230,
+                  "Field / Soft terminal leaves": 75,
+                  "Field / Nursery flush": 3962
+                }
+              },
+              {
+                "frame": 5482,
+                "carrier_counts": {
+                  "Leaf • living calendar": 1297,
+                  "Field / Soft terminal leaves": 45,
+                  "Field / Nursery flush": 3818
+                }
+              },
+              {
+                "frame": 5492,
+                "carrier_counts": {
+                  "Leaf • living calendar": 415,
+                  "Field / Soft terminal leaves": 18,
+                  "Field / Nursery flush": 3018
+                }
+              },
+              {
+                "frame": 5504,
+                "carrier_counts": {
+                  "Leaf • living calendar": 5,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 1708
+                }
+              }
+            ]
+          },
+          {
+            "year": 14,
+            "available_original_settled": 5449,
+            "preserved_stations": 156,
+            "dates": [
+              {
+                "frame": 5837,
+                "carrier_counts": {
+                  "Leaf • living calendar": 1488,
+                  "Field / Soft terminal leaves": 71,
+                  "Field / Nursery flush": 4517
+                }
+              },
+              {
+                "frame": 5847,
+                "carrier_counts": {
+                  "Leaf • living calendar": 315,
+                  "Field / Soft terminal leaves": 20,
+                  "Field / Nursery flush": 3360
+                }
+              },
+              {
+                "frame": 5857,
+                "carrier_counts": {
+                  "Leaf • living calendar": 12,
+                  "Field / Soft terminal leaves": 2,
+                  "Field / Nursery flush": 2251
+                }
+              },
+              {
+                "frame": 5869,
+                "carrier_counts": {
+                  "Leaf • living calendar": 0,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 1070
+                }
+              }
+            ]
+          },
+          {
+            "year": 15,
+            "available_original_settled": 9980,
+            "preserved_stations": 156,
+            "dates": [
+              {
+                "frame": 6202,
+                "carrier_counts": {
+                  "Leaf • living calendar": 4526,
+                  "Field / Soft terminal leaves": 329,
+                  "Field / Nursery flush": 5730
+                }
+              },
+              {
+                "frame": 6212,
+                "carrier_counts": {
+                  "Leaf • living calendar": 2187,
+                  "Field / Soft terminal leaves": 142,
+                  "Field / Nursery flush": 5149
+                }
+              },
+              {
+                "frame": 6222,
+                "carrier_counts": {
+                  "Leaf • living calendar": 431,
+                  "Field / Soft terminal leaves": 37,
+                  "Field / Nursery flush": 3755
+                }
+              },
+              {
+                "frame": 6234,
+                "carrier_counts": {
+                  "Leaf • living calendar": 2,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 1949
+                }
+              }
+            ]
+          },
+          {
+            "year": 16,
+            "available_original_settled": 12803,
+            "preserved_stations": 156,
+            "dates": [
+              {
+                "frame": 6567,
+                "carrier_counts": {
+                  "Leaf • living calendar": 6848,
+                  "Field / Soft terminal leaves": 751,
+                  "Field / Nursery flush": 5955
+                }
+              },
+              {
+                "frame": 6577,
+                "carrier_counts": {
+                  "Leaf • living calendar": 3482,
+                  "Field / Soft terminal leaves": 354,
+                  "Field / Nursery flush": 5429
+                }
+              },
+              {
+                "frame": 6587,
+                "carrier_counts": {
+                  "Leaf • living calendar": 790,
+                  "Field / Soft terminal leaves": 76,
+                  "Field / Nursery flush": 4059
+                }
+              },
+              {
+                "frame": 6599,
+                "carrier_counts": {
+                  "Leaf • living calendar": 2,
+                  "Field / Soft terminal leaves": 1,
+                  "Field / Nursery flush": 2174
+                }
+              }
+            ]
+          },
+          {
+            "year": 17,
+            "available_original_settled": 11155,
+            "preserved_stations": 156,
+            "dates": [
+              {
+                "frame": 6932,
+                "carrier_counts": {
+                  "Leaf • living calendar": 5640,
+                  "Field / Soft terminal leaves": 920,
+                  "Field / Nursery flush": 5459
+                }
+              },
+              {
+                "frame": 6942,
+                "carrier_counts": {
+                  "Leaf • living calendar": 1783,
+                  "Field / Soft terminal leaves": 265,
+                  "Field / Nursery flush": 4306
+                }
+              },
+              {
+                "frame": 6952,
+                "carrier_counts": {
+                  "Leaf • living calendar": 111,
+                  "Field / Soft terminal leaves": 29,
+                  "Field / Nursery flush": 2930
+                }
+              },
+              {
+                "frame": 6964,
+                "carrier_counts": {
+                  "Leaf • living calendar": 0,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 1442
+                }
+              }
+            ]
+          },
+          {
+            "year": 18,
+            "available_original_settled": 21086,
+            "preserved_stations": 156,
+            "dates": [
+              {
+                "frame": 7297,
+                "carrier_counts": {
+                  "Leaf • living calendar": 13285,
+                  "Field / Soft terminal leaves": 3206,
+                  "Field / Nursery flush": 5546
+                }
+              },
+              {
+                "frame": 7307,
+                "carrier_counts": {
+                  "Leaf • living calendar": 8166,
+                  "Field / Soft terminal leaves": 1976,
+                  "Field / Nursery flush": 5474
+                }
+              },
+              {
+                "frame": 7317,
+                "carrier_counts": {
+                  "Leaf • living calendar": 3291,
+                  "Field / Soft terminal leaves": 756,
+                  "Field / Nursery flush": 4589
+                }
+              },
+              {
+                "frame": 7329,
+                "carrier_counts": {
+                  "Leaf • living calendar": 115,
+                  "Field / Soft terminal leaves": 40,
+                  "Field / Nursery flush": 2850
+                }
+              }
+            ]
+          },
+          {
+            "year": 19,
+            "available_original_settled": 15201,
+            "preserved_stations": 156,
+            "dates": [
+              {
+                "frame": 7662,
+                "carrier_counts": {
+                  "Leaf • living calendar": 8414,
+                  "Field / Soft terminal leaves": 2884,
+                  "Field / Nursery flush": 4845
+                }
+              },
+              {
+                "frame": 7672,
+                "carrier_counts": {
+                  "Leaf • living calendar": 3108,
+                  "Field / Soft terminal leaves": 1039,
+                  "Field / Nursery flush": 3931
+                }
+              },
+              {
+                "frame": 7682,
+                "carrier_counts": {
+                  "Leaf • living calendar": 280,
+                  "Field / Soft terminal leaves": 111,
+                  "Field / Nursery flush": 2764
+                }
+              },
+              {
+                "frame": 7694,
+                "carrier_counts": {
+                  "Leaf • living calendar": 0,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 1414
+                }
+              }
+            ]
+          },
+          {
+            "year": 20,
+            "available_original_settled": 18078,
+            "preserved_stations": 156,
+            "dates": [
+              {
+                "frame": 8027,
+                "carrier_counts": {
+                  "Leaf • living calendar": 10586,
+                  "Field / Soft terminal leaves": 4856,
+                  "Field / Nursery flush": 3637
+                }
+              },
+              {
+                "frame": 8037,
+                "carrier_counts": {
+                  "Leaf • living calendar": 4780,
+                  "Field / Soft terminal leaves": 2248,
+                  "Field / Nursery flush": 3184
+                }
+              },
+              {
+                "frame": 8047,
+                "carrier_counts": {
+                  "Leaf • living calendar": 769,
+                  "Field / Soft terminal leaves": 398,
+                  "Field / Nursery flush": 2313
+                }
+              },
+              {
+                "frame": 8059,
+                "carrier_counts": {
+                  "Leaf • living calendar": 1,
+                  "Field / Soft terminal leaves": 1,
+                  "Field / Nursery flush": 1165
+                }
+              }
+            ]
+          },
+          {
+            "year": 21,
+            "available_original_settled": 22508,
+            "preserved_stations": 156,
+            "dates": [
+              {
+                "frame": 8392,
+                "carrier_counts": {
+                  "Leaf • living calendar": 13483,
+                  "Field / Soft terminal leaves": 7750,
+                  "Field / Nursery flush": 2406
+                }
+              },
+              {
+                "frame": 8402,
+                "carrier_counts": {
+                  "Leaf • living calendar": 7346,
+                  "Field / Soft terminal leaves": 4307,
+                  "Field / Nursery flush": 2261
+                }
+              },
+              {
+                "frame": 8412,
+                "carrier_counts": {
+                  "Leaf • living calendar": 2023,
+                  "Field / Soft terminal leaves": 1222,
+                  "Field / Nursery flush": 1733
+                }
+              },
+              {
+                "frame": 8424,
+                "carrier_counts": {
+                  "Leaf • living calendar": 8,
+                  "Field / Soft terminal leaves": 10,
+                  "Field / Nursery flush": 957
+                }
+              }
+            ]
+          },
+          {
+            "year": 22,
+            "available_original_settled": 10785,
+            "preserved_stations": 156,
+            "dates": [
+              {
+                "frame": 8757,
+                "carrier_counts": {
+                  "Leaf • living calendar": 6172,
+                  "Field / Soft terminal leaves": 4437,
+                  "Field / Nursery flush": 1112
+                }
+              },
+              {
+                "frame": 8767,
+                "carrier_counts": {
+                  "Leaf • living calendar": 1314,
+                  "Field / Soft terminal leaves": 1000,
+                  "Field / Nursery flush": 831
+                }
+              },
+              {
+                "frame": 8777,
+                "carrier_counts": {
+                  "Leaf • living calendar": 47,
+                  "Field / Soft terminal leaves": 60,
+                  "Field / Nursery flush": 551
+                }
+              },
+              {
+                "frame": 8789,
+                "carrier_counts": {
+                  "Leaf • living calendar": 0,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 270
+                }
+              }
+            ]
+          },
+          {
+            "year": 23,
+            "available_original_settled": 23585,
+            "preserved_stations": 156,
+            "dates": [
+              {
+                "frame": 9122,
+                "carrier_counts": {
+                  "Leaf • living calendar": 13682,
+                  "Field / Soft terminal leaves": 10744,
+                  "Field / Nursery flush": 404
+                }
+              },
+              {
+                "frame": 9132,
+                "carrier_counts": {
+                  "Leaf • living calendar": 7464,
+                  "Field / Soft terminal leaves": 6017,
+                  "Field / Nursery flush": 387
+                }
+              },
+              {
+                "frame": 9142,
+                "carrier_counts": {
+                  "Leaf • living calendar": 2040,
+                  "Field / Soft terminal leaves": 1690,
+                  "Field / Nursery flush": 301
+                }
+              },
+              {
+                "frame": 9154,
+                "carrier_counts": {
+                  "Leaf • living calendar": 8,
+                  "Field / Soft terminal leaves": 11,
+                  "Field / Nursery flush": 176
+                }
+              }
+            ]
+          },
+          {
+            "year": 2,
+            "available_original_settled": 17,
+            "preserved_stations": 10,
+            "dates": [
+              {
+                "frame": 1457,
+                "carrier_counts": {
+                  "Leaf • living calendar": 2,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 16
+                }
+              },
+              {
+                "frame": 1467,
+                "carrier_counts": {
+                  "Leaf • living calendar": 1,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 15
+                }
+              },
+              {
+                "frame": 1477,
+                "carrier_counts": {
+                  "Leaf • living calendar": 0,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 14
+                }
+              },
+              {
+                "frame": 1489,
+                "carrier_counts": {
+                  "Leaf • living calendar": 0,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 6
+                }
+              }
+            ]
+          },
+          {
+            "year": 24,
+            "available_original_settled": 16583,
+            "preserved_stations": 156,
+            "dates": [
+              {
+                "frame": 9487,
+                "carrier_counts": {
+                  "Leaf • living calendar": 9349,
+                  "Field / Soft terminal leaves": 8247,
+                  "Field / Nursery flush": 0
+                }
+              },
+              {
+                "frame": 9497,
+                "carrier_counts": {
+                  "Leaf • living calendar": 3376,
+                  "Field / Soft terminal leaves": 3041,
+                  "Field / Nursery flush": 0
+                }
+              },
+              {
+                "frame": 9507,
+                "carrier_counts": {
+                  "Leaf • living calendar": 292,
+                  "Field / Soft terminal leaves": 291,
+                  "Field / Nursery flush": 0
+                }
+              },
+              {
+                "frame": 9519,
+                "carrier_counts": {
+                  "Leaf • living calendar": 0,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 0
+                }
+              }
+            ]
+          },
+          {
+            "year": 25,
+            "available_original_settled": 21370,
+            "preserved_stations": 156,
+            "dates": [
+              {
+                "frame": 9852,
+                "carrier_counts": {
+                  "Leaf • living calendar": 11193,
+                  "Field / Soft terminal leaves": 11383,
+                  "Field / Nursery flush": 0
+                }
+              },
+              {
+                "frame": 9862,
+                "carrier_counts": {
+                  "Leaf • living calendar": 5037,
+                  "Field / Soft terminal leaves": 5180,
+                  "Field / Nursery flush": 0
+                }
+              },
+              {
+                "frame": 9872,
+                "carrier_counts": {
+                  "Leaf • living calendar": 802,
+                  "Field / Soft terminal leaves": 868,
+                  "Field / Nursery flush": 0
+                }
+              },
+              {
+                "frame": 9884,
+                "carrier_counts": {
+                  "Leaf • living calendar": 1,
+                  "Field / Soft terminal leaves": 1,
+                  "Field / Nursery flush": 0
+                }
+              }
+            ]
+          },
+          {
+            "year": 3,
+            "available_original_settled": 53,
+            "preserved_stations": 18,
+            "dates": [
+              {
+                "frame": 1822,
+                "carrier_counts": {
+                  "Leaf • living calendar": 4,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 55
+                }
+              },
+              {
+                "frame": 1832,
+                "carrier_counts": {
+                  "Leaf • living calendar": 3,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 54
+                }
+              },
+              {
+                "frame": 1842,
+                "carrier_counts": {
+                  "Leaf • living calendar": 0,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 46
+                }
+              },
+              {
+                "frame": 1854,
+                "carrier_counts": {
+                  "Leaf • living calendar": 0,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 22
+                }
+              }
+            ]
+          },
+          {
+            "year": 4,
+            "available_original_settled": 105,
+            "preserved_stations": 26,
+            "dates": [
+              {
+                "frame": 2187,
+                "carrier_counts": {
+                  "Leaf • living calendar": 3,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 116
+                }
+              },
+              {
+                "frame": 2197,
+                "carrier_counts": {
+                  "Leaf • living calendar": 0,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 95
+                }
+              },
+              {
+                "frame": 2207,
+                "carrier_counts": {
+                  "Leaf • living calendar": 0,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 60
+                }
+              },
+              {
+                "frame": 2219,
+                "carrier_counts": {
+                  "Leaf • living calendar": 0,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 29
+                }
+              }
+            ]
+          },
+          {
+            "year": 5,
+            "available_original_settled": 239,
+            "preserved_stations": 40,
+            "dates": [
+              {
+                "frame": 2552,
+                "carrier_counts": {
+                  "Leaf • living calendar": 4,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 253
+                }
+              },
+              {
+                "frame": 2562,
+                "carrier_counts": {
+                  "Leaf • living calendar": 2,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 250
+                }
+              },
+              {
+                "frame": 2572,
+                "carrier_counts": {
+                  "Leaf • living calendar": 0,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 191
+                }
+              },
+              {
+                "frame": 2584,
+                "carrier_counts": {
+                  "Leaf • living calendar": 0,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 99
+                }
+              }
+            ]
+          },
+          {
+            "year": 6,
+            "available_original_settled": 419,
+            "preserved_stations": 55,
+            "dates": [
+              {
+                "frame": 2917,
+                "carrier_counts": {
+                  "Leaf • living calendar": 2,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 458
+                }
+              },
+              {
+                "frame": 2927,
+                "carrier_counts": {
+                  "Leaf • living calendar": 0,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 354
+                }
+              },
+              {
+                "frame": 2937,
+                "carrier_counts": {
+                  "Leaf • living calendar": 0,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 230
+                }
+              },
+              {
+                "frame": 2949,
+                "carrier_counts": {
+                  "Leaf • living calendar": 0,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 105
+                }
+              }
+            ]
+          },
+          {
+            "year": 7,
+            "available_original_settled": 678,
+            "preserved_stations": 71,
+            "dates": [
+              {
+                "frame": 3282,
+                "carrier_counts": {
+                  "Leaf • living calendar": 1,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 719
+                }
+              },
+              {
+                "frame": 3292,
+                "carrier_counts": {
+                  "Leaf • living calendar": 0,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 605
+                }
+              },
+              {
+                "frame": 3302,
+                "carrier_counts": {
+                  "Leaf • living calendar": 0,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 418
+                }
+              },
+              {
+                "frame": 3314,
+                "carrier_counts": {
+                  "Leaf • living calendar": 0,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 205
+                }
+              }
+            ]
+          },
+          {
+            "year": 8,
+            "available_original_settled": 981,
+            "preserved_stations": 87,
+            "dates": [
+              {
+                "frame": 3647,
+                "carrier_counts": {
+                  "Leaf • living calendar": 13,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 1055
+                }
+              },
+              {
+                "frame": 3657,
+                "carrier_counts": {
+                  "Leaf • living calendar": 8,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 1042
+                }
+              },
+              {
+                "frame": 3667,
+                "carrier_counts": {
+                  "Leaf • living calendar": 5,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 830
+                }
+              },
+              {
+                "frame": 3679,
+                "carrier_counts": {
+                  "Leaf • living calendar": 1,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 476
+                }
+              }
+            ]
+          },
+          {
+            "year": 9,
+            "available_original_settled": 1278,
+            "preserved_stations": 100,
+            "dates": [
+              {
+                "frame": 4012,
+                "carrier_counts": {
+                  "Leaf • living calendar": 99,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 1314
+                }
+              },
+              {
+                "frame": 4022,
+                "carrier_counts": {
+                  "Leaf • living calendar": 38,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 1039
+                }
+              },
+              {
+                "frame": 4032,
+                "carrier_counts": {
+                  "Leaf • living calendar": 5,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 697
+                }
+              },
+              {
+                "frame": 4044,
+                "carrier_counts": {
+                  "Leaf • living calendar": 0,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 352
+                }
+              }
+            ]
+          },
+          {
+            "year": 10,
+            "available_original_settled": 2074,
+            "preserved_stations": 130,
+            "dates": [
+              {
+                "frame": 4377,
+                "carrier_counts": {
+                  "Leaf • living calendar": 472,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 1753
+                }
+              },
+              {
+                "frame": 4387,
+                "carrier_counts": {
+                  "Leaf • living calendar": 295,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 1723
+                }
+              },
+              {
+                "frame": 4397,
+                "carrier_counts": {
+                  "Leaf • living calendar": 112,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 1408
+                }
+              },
+              {
+                "frame": 4409,
+                "carrier_counts": {
+                  "Leaf • living calendar": 4,
+                  "Field / Soft terminal leaves": 0,
+                  "Field / Nursery flush": 815
+                }
+              }
+            ]
+          }
+        ],
+        "data_bank": "01 · Afterlight / annual floor record",
+        "switched_carriers": [
+          "Field / Nursery flush",
+          "Field / Soft terminal leaves",
+          "Leaf • living calendar"
+        ],
+        "starts_at_exact_sample_plus_one": true
+      }
+    },
+    "04 • Anuxeve | Light-trained form": {
+      "first_year": [
+        {
+          "original": "04 / First Wood / Leaf 00",
+          "new": "04 · Afterlight / settled blade 1",
+          "match_frame": 1104,
+          "new_start": 1105,
+          "retire_frame": 1309,
+          "vertices": 15139,
+          "matrix": [
+            [
+              -0.08875671029090881,
+              0.1520715057849884,
+              0.0,
+              -0.03467746824026108
+            ],
+            [
+              -0.21509405970573425,
+              -0.06275099515914917,
+              0.0,
+              -0.001066599739715457
+            ],
+            [
+              0.0,
+              0.0,
+              0.19778390228748322,
+              -0.032159410417079926
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "handeval_equal": true,
+          "original_materials": [
+            "First Wood / 00 / Blade 05 • chlorophyll to ochre.001",
+            "First Wood / 00 / Petioles • olive.001",
+            "First Wood / 00 / Midrib • pale sap.001",
+            "Unfurl • indumentum"
+          ],
+          "sampled_ground_rays": 0,
+          "xy_m": [
+            -0.03467746824026108,
+            -0.001066599739715457
+          ],
+          "maximum_authored_curl_mm": 1.2
+        },
+        {
+          "original": "04 / First Wood / Leaf 01",
+          "new": "04 · Afterlight / settled blade 2",
+          "match_frame": 1110,
+          "new_start": 1111,
+          "retire_frame": 1315,
+          "vertices": 15139,
+          "matrix": [
+            [
+              0.26198887825012207,
+              0.07661884278059006,
+              8.903760395639893e-09,
+              0.03807446360588074
+            ],
+            [
+              0.11982016265392303,
+              -0.167528435587883,
+              -1.9468226142294043e-08,
+              -0.020198239013552666
+            ],
+            [
+              1.286843820157561e-16,
+              1.610483835179366e-08,
+              -0.24487531185150146,
+              -0.03501725569367409
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "handeval_equal": true,
+          "original_materials": [
+            "First Wood / 01 / Blade 03 • chlorophyll to ochre.001",
+            "First Wood / 01 / Petioles • olive.001",
+            "First Wood / 01 / Midrib • pale sap.001",
+            "Unfurl • indumentum"
+          ],
+          "sampled_ground_rays": 0,
+          "xy_m": [
+            0.03807446360588074,
+            -0.020198239013552666
+          ],
+          "maximum_authored_curl_mm": 2.6499999999999995
+        },
+        {
+          "original": "04 / First Wood / Leaf 02",
+          "new": "04 · Afterlight / settled blade 3",
+          "match_frame": 1116,
+          "new_start": 1117,
+          "retire_frame": 1321,
+          "vertices": 15139,
+          "matrix": [
+            [
+              -0.3394957482814789,
+              -0.06587478518486023,
+              0.0,
+              -0.024753663688898087
+            ],
+            [
+              0.08102381974458694,
+              -0.2760201692581177,
+              0.0,
+              0.05071476101875305
+            ],
+            [
+              0.0,
+              0.0,
+              0.2966758608818054,
+              -0.03320734202861786
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "handeval_equal": true,
+          "original_materials": [
+            "First Wood / 02 / Blade 15 • chlorophyll to ochre.001",
+            "First Wood / 02 / Petioles • olive.001",
+            "First Wood / 02 / Midrib • pale sap.001",
+            "Unfurl • indumentum"
+          ],
+          "sampled_ground_rays": 0,
+          "xy_m": [
+            -0.024753663688898087,
+            0.05071476101875305
+          ],
+          "maximum_authored_curl_mm": 4.1
+        },
+        {
+          "original": "04 / First Wood / Leaf 03",
+          "new": "04 · Afterlight / settled blade 4",
+          "match_frame": 1107,
+          "new_start": 1108,
+          "retire_frame": 1327,
+          "vertices": 15139,
+          "matrix": [
+            [
+              0.2509058713912964,
+              -0.20562489330768585,
+              -2.5126182023882393e-08,
+              -0.023328345268964767
+            ],
+            [
+              -0.338129460811615,
+              -0.152582049369812,
+              -1.8644653820842905e-08,
+              -0.042882803827524185
+            ],
+            [
+              6.921574197718246e-16,
+              2.2384819331477956e-08,
+              -0.3578946888446808,
+              -0.031887203454971313
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "handeval_equal": true,
+          "original_materials": [
+            "First Wood / 03 / Blade 10 • chlorophyll to ochre.001",
+            "First Wood / 03 / Petioles • olive.001",
+            "First Wood / 03 / Midrib • pale sap.001",
+            "Unfurl • indumentum"
+          ],
+          "sampled_ground_rays": 0,
+          "xy_m": [
+            -0.023328345268964767,
+            -0.042882803827524185
+          ],
+          "maximum_authored_curl_mm": 1.2
+        },
+        {
+          "original": "04 / First Wood / Leaf 04",
+          "new": "04 · Afterlight / settled blade 5",
+          "match_frame": 1117,
+          "new_start": 1118,
+          "retire_frame": 1313,
+          "vertices": 15139,
+          "matrix": [
+            [
+              0.0502019040286541,
+              -0.3372023403644562,
+              0.0,
+              0.02564981020987034
+            ],
+            [
+              0.4459365904331207,
+              0.03796100243926048,
+              0.0,
+              0.007441585883498192
+            ],
+            [
+              0.0,
+              0.0,
+              0.3814403712749481,
+              -0.0342584066092968
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "handeval_equal": true,
+          "original_materials": [
+            "First Wood / 04 / Blade 12 • chlorophyll to ochre.001",
+            "First Wood / 04 / Petioles • olive.001",
+            "First Wood / 04 / Midrib • pale sap.001",
+            "Unfurl • indumentum"
+          ],
+          "sampled_ground_rays": 0,
+          "xy_m": [
+            0.02564981020987034,
+            0.007441585883498192
+          ],
+          "maximum_authored_curl_mm": 2.6499999999999995
+        },
+        {
+          "original": "04 / First Wood / Leaf 05",
+          "new": "04 · Afterlight / settled blade 6",
+          "match_frame": 1122,
+          "new_start": 1123,
+          "retire_frame": 1319,
+          "vertices": 15139,
+          "matrix": [
+            [
+              -0.33131343126296997,
+              -0.255097895860672,
+              -2.601358239928686e-08,
+              -0.07243337482213974
+            ],
+            [
+              -0.35007143020629883,
+              0.2414289265871048,
+              2.46196893982642e-08,
+              -0.01127704605460167
+            ],
+            [
+              -1.9088272601668863e-16,
+              3.070554654982516e-08,
+              -0.40969526767730713,
+              -0.036512553691864014
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "handeval_equal": true,
+          "original_materials": [
+            "First Wood / 05 / Blade 14 • chlorophyll to ochre.001",
+            "First Wood / 05 / Petioles • olive.001",
+            "First Wood / 05 / Midrib • pale sap.001",
+            "Unfurl • indumentum"
+          ],
+          "sampled_ground_rays": 0,
+          "xy_m": [
+            -0.07243337482213974,
+            -0.01127704605460167
+          ],
+          "maximum_authored_curl_mm": 4.1
+        },
+        {
+          "original": "04 / First Wood / Leaf 06",
+          "new": "04 · Afterlight / settled blade 7",
+          "match_frame": 1122,
+          "new_start": 1123,
+          "retire_frame": 1325,
+          "vertices": 15139,
+          "matrix": [
+            [
+              0.39877280592918396,
+              0.05936465412378311,
+              0.0,
+              -0.05022036284208298
+            ],
+            [
+              -0.09517090022563934,
+              0.24874208867549896,
+              0.0,
+              -0.04909403622150421
+            ],
+            [
+              0.0,
+              0.0,
+              0.3484764099121094,
+              -0.03823501616716385
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "handeval_equal": true,
+          "original_materials": [
+            "First Wood / 06 / Blade 11 • chlorophyll to ochre.001",
+            "First Wood / 06 / Petioles • olive.001",
+            "First Wood / 06 / Midrib • pale sap.001",
+            "Unfurl • indumentum"
+          ],
+          "sampled_ground_rays": 0,
+          "xy_m": [
+            -0.05022036284208298,
+            -0.04909403622150421
+          ],
+          "maximum_authored_curl_mm": 1.2
+        },
+        {
+          "original": "04 / First Wood / Leaf 07",
+          "new": "04 · Afterlight / settled blade 8",
+          "match_frame": 1128,
+          "new_start": 1129,
+          "retire_frame": 1331,
+          "vertices": 15139,
+          "matrix": [
+            [
+              -0.21065521240234375,
+              0.24937205016613007,
+              2.2710867852993033e-08,
+              -0.04902970418334007
+            ],
+            [
+              0.30562594532966614,
+              0.17188188433647156,
+              1.565366147815439e-08,
+              0.02448931895196438
+            ],
+            [
+              5.056410824237829e-16,
+              2.647766983443489e-08,
+              -0.3155125677585602,
+              -0.03886138275265694
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "handeval_equal": true,
+          "original_materials": [
+            "First Wood / 07 / Blade 06 • chlorophyll to ochre.001",
+            "First Wood / 07 / Petioles • olive.001",
+            "First Wood / 07 / Midrib • pale sap.001",
+            "Unfurl • indumentum"
+          ],
+          "sampled_ground_rays": 0,
+          "xy_m": [
+            -0.04902970418334007,
+            0.02448931895196438
+          ],
+          "maximum_authored_curl_mm": 2.6499999999999995
+        }
+      ],
+      "annual_rest": {
+        "station_count": 2505,
+        "coverage": [
+          {
+            "year": 10,
+            "available_original_settled": 1741,
+            "preserved_stations": 118,
+            "dates": [
+              {
+                "frame": 4377,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 1811
+                }
+              },
+              {
+                "frame": 4387,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 1785
+                }
+              },
+              {
+                "frame": 4397,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 1450
+                }
+              },
+              {
+                "frame": 4409,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 843
+                }
+              }
+            ]
+          },
+          {
+            "year": 11,
+            "available_original_settled": 1713,
+            "preserved_stations": 117,
+            "dates": [
+              {
+                "frame": 4742,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 3,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 1840
+                }
+              },
+              {
+                "frame": 4752,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 1641
+                }
+              },
+              {
+                "frame": 4762,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 1188
+                }
+              },
+              {
+                "frame": 4774,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 604
+                }
+              }
+            ]
+          },
+          {
+            "year": 12,
+            "available_original_settled": 1426,
+            "preserved_stations": 106,
+            "dates": [
+              {
+                "frame": 5107,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 4,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 1557
+                }
+              },
+              {
+                "frame": 5117,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 1226
+                }
+              },
+              {
+                "frame": 5127,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 798
+                }
+              },
+              {
+                "frame": 5139,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 363
+                }
+              }
+            ]
+          },
+          {
+            "year": 13,
+            "available_original_settled": 1474,
+            "preserved_stations": 108,
+            "dates": [
+              {
+                "frame": 5472,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 134,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 1641
+                }
+              },
+              {
+                "frame": 5482,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 17,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 1567
+                }
+              },
+              {
+                "frame": 5492,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 1209
+                }
+              },
+              {
+                "frame": 5504,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 658
+                }
+              }
+            ]
+          },
+          {
+            "year": 14,
+            "available_original_settled": 1579,
+            "preserved_stations": 112,
+            "dates": [
+              {
+                "frame": 5837,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 17,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 1803
+                }
+              },
+              {
+                "frame": 5847,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 1347
+                }
+              },
+              {
+                "frame": 5857,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 862
+                }
+              },
+              {
+                "frame": 5869,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 382
+                }
+              }
+            ]
+          },
+          {
+            "year": 15,
+            "available_original_settled": 2477,
+            "preserved_stations": 143,
+            "dates": [
+              {
+                "frame": 6202,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 484,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 2543
+                }
+              },
+              {
+                "frame": 6212,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 24,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 2231
+                }
+              },
+              {
+                "frame": 6222,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 1595
+                }
+              },
+              {
+                "frame": 6234,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 812
+                }
+              }
+            ]
+          },
+          {
+            "year": 16,
+            "available_original_settled": 3541,
+            "preserved_stations": 156,
+            "dates": [
+              {
+                "frame": 6567,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 1114,
+                  "Profile / Soft terminal leaves": 9,
+                  "Profile / Nursery flush": 3511
+                }
+              },
+              {
+                "frame": 6577,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 66,
+                  "Profile / Soft terminal leaves": 1,
+                  "Profile / Nursery flush": 3098
+                }
+              },
+              {
+                "frame": 6587,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 2241
+                }
+              },
+              {
+                "frame": 6599,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 1134
+                }
+              }
+            ]
+          },
+          {
+            "year": 17,
+            "available_original_settled": 4057,
+            "preserved_stations": 156,
+            "dates": [
+              {
+                "frame": 6932,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 336,
+                  "Profile / Soft terminal leaves": 11,
+                  "Profile / Nursery flush": 4317
+                }
+              },
+              {
+                "frame": 6942,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 3307
+                }
+              },
+              {
+                "frame": 6952,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 2160
+                }
+              },
+              {
+                "frame": 6964,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 968
+                }
+              }
+            ]
+          },
+          {
+            "year": 18,
+            "available_original_settled": 6368,
+            "preserved_stations": 156,
+            "dates": [
+              {
+                "frame": 7297,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 4536,
+                  "Profile / Soft terminal leaves": 200,
+                  "Profile / Nursery flush": 5741
+                }
+              },
+              {
+                "frame": 7307,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 1076,
+                  "Profile / Soft terminal leaves": 39,
+                  "Profile / Nursery flush": 5626
+                }
+              },
+              {
+                "frame": 7317,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 4489
+                }
+              },
+              {
+                "frame": 7329,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 2653
+                }
+              }
+            ]
+          },
+          {
+            "year": 19,
+            "available_original_settled": 5918,
+            "preserved_stations": 156,
+            "dates": [
+              {
+                "frame": 7662,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 1000,
+                  "Profile / Soft terminal leaves": 88,
+                  "Profile / Nursery flush": 5912
+                }
+              },
+              {
+                "frame": 7672,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 4580
+                }
+              },
+              {
+                "frame": 7682,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 3122
+                }
+              },
+              {
+                "frame": 7694,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 1452
+                }
+              }
+            ]
+          },
+          {
+            "year": 20,
+            "available_original_settled": 5700,
+            "preserved_stations": 156,
+            "dates": [
+              {
+                "frame": 8027,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 2321,
+                  "Profile / Soft terminal leaves": 279,
+                  "Profile / Nursery flush": 5453
+                }
+              },
+              {
+                "frame": 8037,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 35,
+                  "Profile / Soft terminal leaves": 3,
+                  "Profile / Nursery flush": 4489
+                }
+              },
+              {
+                "frame": 8047,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 3130
+                }
+              },
+              {
+                "frame": 8059,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 1448
+                }
+              }
+            ]
+          },
+          {
+            "year": 21,
+            "available_original_settled": 5387,
+            "preserved_stations": 156,
+            "dates": [
+              {
+                "frame": 8392,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 4814,
+                  "Profile / Soft terminal leaves": 793,
+                  "Profile / Nursery flush": 4072
+                }
+              },
+              {
+                "frame": 8402,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 453,
+                  "Profile / Soft terminal leaves": 81,
+                  "Profile / Nursery flush": 3736
+                }
+              },
+              {
+                "frame": 8412,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 2784
+                }
+              },
+              {
+                "frame": 8424,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 1424
+                }
+              }
+            ]
+          },
+          {
+            "year": 2,
+            "available_original_settled": 17,
+            "preserved_stations": 10,
+            "dates": [
+              {
+                "frame": 1457,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 1,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 17
+                }
+              },
+              {
+                "frame": 1467,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 1,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 14
+                }
+              },
+              {
+                "frame": 1477,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 13
+                }
+              },
+              {
+                "frame": 1489,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 10
+                }
+              }
+            ]
+          },
+          {
+            "year": 3,
+            "available_original_settled": 51,
+            "preserved_stations": 18,
+            "dates": [
+              {
+                "frame": 1822,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 1,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 53
+                }
+              },
+              {
+                "frame": 1832,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 1,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 48
+                }
+              },
+              {
+                "frame": 1842,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 37
+                }
+              },
+              {
+                "frame": 1854,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 20
+                }
+              }
+            ]
+          },
+          {
+            "year": 4,
+            "available_original_settled": 100,
+            "preserved_stations": 25,
+            "dates": [
+              {
+                "frame": 2187,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 1,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 116
+                }
+              },
+              {
+                "frame": 2197,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 83
+                }
+              },
+              {
+                "frame": 2207,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 56
+                }
+              },
+              {
+                "frame": 2219,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 33
+                }
+              }
+            ]
+          },
+          {
+            "year": 5,
+            "available_original_settled": 266,
+            "preserved_stations": 43,
+            "dates": [
+              {
+                "frame": 2552,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 283
+                }
+              },
+              {
+                "frame": 2562,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 268
+                }
+              },
+              {
+                "frame": 2572,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 196
+                }
+              },
+              {
+                "frame": 2584,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 108
+                }
+              }
+            ]
+          },
+          {
+            "year": 22,
+            "available_original_settled": 2035,
+            "preserved_stations": 128,
+            "dates": [
+              {
+                "frame": 8757,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 178,
+                  "Profile / Soft terminal leaves": 35,
+                  "Profile / Nursery flush": 2203
+                }
+              },
+              {
+                "frame": 8767,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 1611
+                }
+              },
+              {
+                "frame": 8777,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 1021
+                }
+              },
+              {
+                "frame": 8789,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 426
+                }
+              }
+            ]
+          },
+          {
+            "year": 23,
+            "available_original_settled": 2473,
+            "preserved_stations": 143,
+            "dates": [
+              {
+                "frame": 9122,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 4869,
+                  "Profile / Soft terminal leaves": 1130,
+                  "Profile / Nursery flush": 1037
+                }
+              },
+              {
+                "frame": 9132,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 457,
+                  "Profile / Soft terminal leaves": 113,
+                  "Profile / Nursery flush": 931
+                }
+              },
+              {
+                "frame": 9142,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 705
+                }
+              },
+              {
+                "frame": 9154,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 352
+                }
+              }
+            ]
+          },
+          {
+            "year": 24,
+            "available_original_settled": 585,
+            "preserved_stations": 66,
+            "dates": [
+              {
+                "frame": 9487,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 1218,
+                  "Profile / Soft terminal leaves": 311,
+                  "Profile / Nursery flush": 0
+                }
+              },
+              {
+                "frame": 9497,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 0
+                }
+              },
+              {
+                "frame": 9507,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 0
+                }
+              },
+              {
+                "frame": 9519,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 0
+                }
+              }
+            ]
+          },
+          {
+            "year": 25,
+            "available_original_settled": 712,
+            "preserved_stations": 73,
+            "dates": [
+              {
+                "frame": 9852,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 2462,
+                  "Profile / Soft terminal leaves": 660,
+                  "Profile / Nursery flush": 0
+                }
+              },
+              {
+                "frame": 9862,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 36,
+                  "Profile / Soft terminal leaves": 11,
+                  "Profile / Nursery flush": 0
+                }
+              },
+              {
+                "frame": 9872,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 0
+                }
+              },
+              {
+                "frame": 9884,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 0
+                }
+              }
+            ]
+          },
+          {
+            "year": 6,
+            "available_original_settled": 514,
+            "preserved_stations": 61,
+            "dates": [
+              {
+                "frame": 2917,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 560
+                }
+              },
+              {
+                "frame": 2927,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 426
+                }
+              },
+              {
+                "frame": 2937,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 292
+                }
+              },
+              {
+                "frame": 2949,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 147
+                }
+              }
+            ]
+          },
+          {
+            "year": 7,
+            "available_original_settled": 888,
+            "preserved_stations": 82,
+            "dates": [
+              {
+                "frame": 3282,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 943
+                }
+              },
+              {
+                "frame": 3292,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 773
+                }
+              },
+              {
+                "frame": 3302,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 549
+                }
+              },
+              {
+                "frame": 3314,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 286
+                }
+              }
+            ]
+          },
+          {
+            "year": 8,
+            "available_original_settled": 1347,
+            "preserved_stations": 103,
+            "dates": [
+              {
+                "frame": 3647,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 1,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 1389
+                }
+              },
+              {
+                "frame": 3657,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 1377
+                }
+              },
+              {
+                "frame": 3667,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 1109
+                }
+              },
+              {
+                "frame": 3679,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 683
+                }
+              }
+            ]
+          },
+          {
+            "year": 9,
+            "available_original_settled": 1605,
+            "preserved_stations": 113,
+            "dates": [
+              {
+                "frame": 4012,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 1740
+                }
+              },
+              {
+                "frame": 4022,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 1396
+                }
+              },
+              {
+                "frame": 4032,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 935
+                }
+              },
+              {
+                "frame": 4044,
+                "carrier_counts": {
+                  "P / Leaf • living calendar": 0,
+                  "Profile / Soft terminal leaves": 0,
+                  "Profile / Nursery flush": 475
+                }
+              }
+            ]
+          }
+        ],
+        "data_bank": "04 · Afterlight / annual floor record",
+        "switched_carriers": [
+          "P / Leaf • living calendar",
+          "Profile / Nursery flush",
+          "Profile / Soft terminal leaves"
+        ],
+        "starts_at_exact_sample_plus_one": true
+      }
+    }
+  }
+}

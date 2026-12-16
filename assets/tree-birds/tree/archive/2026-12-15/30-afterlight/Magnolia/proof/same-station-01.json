@@ -1,0 +1,245 @@
+{
+  "master_SHA256": "0825f34d2b37da193d482f3b0e9da09aa706a8937dbc961bba40e41d3f66a92a",
+  "records": [
+    {
+      "frame": 1457,
+      "year": 2,
+      "exact_unselected": true,
+      "removed_existing_carrier_instances": 0,
+      "targeted_eligible_earlier": 0,
+      "originally_available": 18
+    },
+    {
+      "frame": 1458,
+      "year": 2,
+      "exact_unselected": true,
+      "removed_existing_carrier_instances": 6,
+      "targeted_eligible_earlier": 6,
+      "originally_available": 18
+    },
+    {
+      "frame": 1467,
+      "year": 2,
+      "exact_unselected": true,
+      "removed_existing_carrier_instances": 5,
+      "targeted_eligible_earlier": 6,
+      "originally_available": 16
+    },
+    {
+      "frame": 1468,
+      "year": 2,
+      "exact_unselected": true,
+      "removed_existing_carrier_instances": 6,
+      "targeted_eligible_earlier": 7,
+      "originally_available": 16
+    },
+    {
+      "frame": 1477,
+      "year": 2,
+      "exact_unselected": true,
+      "removed_existing_carrier_instances": 6,
+      "targeted_eligible_earlier": 7,
+      "originally_available": 14
+    },
+    {
+      "frame": 1478,
+      "year": 2,
+      "exact_unselected": true,
+      "removed_existing_carrier_instances": 8,
+      "targeted_eligible_earlier": 10,
+      "originally_available": 13
+    },
+    {
+      "frame": 3282,
+      "year": 7,
+      "exact_unselected": true,
+      "removed_existing_carrier_instances": 0,
+      "targeted_eligible_earlier": 0,
+      "originally_available": 720
+    },
+    {
+      "frame": 3283,
+      "year": 7,
+      "exact_unselected": true,
+      "removed_existing_carrier_instances": 44,
+      "targeted_eligible_earlier": 44,
+      "originally_available": 720
+    },
+    {
+      "frame": 3292,
+      "year": 7,
+      "exact_unselected": true,
+      "removed_existing_carrier_instances": 32,
+      "targeted_eligible_earlier": 44,
+      "originally_available": 605
+    },
+    {
+      "frame": 3293,
+      "year": 7,
+      "exact_unselected": true,
+      "removed_existing_carrier_instances": 52,
+      "targeted_eligible_earlier": 66,
+      "originally_available": 590
+    },
+    {
+      "frame": 3302,
+      "year": 7,
+      "exact_unselected": true,
+      "removed_existing_carrier_instances": 34,
+      "targeted_eligible_earlier": 66,
+      "originally_available": 418
+    },
+    {
+      "frame": 3303,
+      "year": 7,
+      "exact_unselected": true,
+      "removed_existing_carrier_instances": 38,
+      "targeted_eligible_earlier": 71,
+      "originally_available": 408
+    },
+    {
+      "frame": 6202,
+      "year": 15,
+      "exact_unselected": true,
+      "removed_existing_carrier_instances": 0,
+      "targeted_eligible_earlier": 0,
+      "originally_available": 10585
+    },
+    {
+      "frame": 6203,
+      "year": 15,
+      "exact_unselected": true,
+      "removed_existing_carrier_instances": 90,
+      "targeted_eligible_earlier": 93,
+      "originally_available": 10315
+    },
+    {
+      "frame": 6212,
+      "year": 15,
+      "exact_unselected": true,
+      "removed_existing_carrier_instances": 60,
+      "targeted_eligible_earlier": 93,
+      "originally_available": 7478
+    },
+    {
+      "frame": 6213,
+      "year": 15,
+      "exact_unselected": true,
+      "removed_existing_carrier_instances": 99,
+      "targeted_eligible_earlier": 135,
+      "originally_available": 7107
+    },
+    {
+      "frame": 6222,
+      "year": 15,
+      "exact_unselected": true,
+      "removed_existing_carrier_instances": 54,
+      "targeted_eligible_earlier": 135,
+      "originally_available": 4223
+    },
+    {
+      "frame": 6223,
+      "year": 15,
+      "exact_unselected": true,
+      "removed_existing_carrier_instances": 69,
+      "targeted_eligible_earlier": 154,
+      "originally_available": 4003
+    },
+    {
+      "frame": 6234,
+      "year": 15,
+      "exact_unselected": true,
+      "removed_existing_carrier_instances": 30,
+      "targeted_eligible_earlier": 154,
+      "originally_available": 1951
+    },
+    {
+      "frame": 6235,
+      "year": 15,
+      "exact_unselected": true,
+      "removed_existing_carrier_instances": 28,
+      "targeted_eligible_earlier": 156,
+      "originally_available": 1765
+    },
+    {
+      "frame": 9487,
+      "year": 24,
+      "exact_unselected": true,
+      "removed_existing_carrier_instances": 0,
+      "targeted_eligible_earlier": 0,
+      "originally_available": 17596
+    },
+    {
+      "frame": 9488,
+      "year": 24,
+      "exact_unselected": true,
+      "removed_existing_carrier_instances": 117,
+      "targeted_eligible_earlier": 122,
+      "originally_available": 16480
+    },
+    {
+      "frame": 9497,
+      "year": 24,
+      "exact_unselected": true,
+      "removed_existing_carrier_instances": 31,
+      "targeted_eligible_earlier": 122,
+      "originally_available": 6417
+    },
+    {
+      "frame": 9498,
+      "year": 24,
+      "exact_unselected": true,
+      "removed_existing_carrier_instances": 57,
+      "targeted_eligible_earlier": 156,
+      "originally_available": 5512
+    },
+    {
+      "frame": 9852,
+      "year": 25,
+      "exact_unselected": true,
+      "removed_existing_carrier_instances": 0,
+      "targeted_eligible_earlier": 0,
+      "originally_available": 22576
+    },
+    {
+      "frame": 9853,
+      "year": 25,
+      "exact_unselected": true,
+      "removed_existing_carrier_instances": 100,
+      "targeted_eligible_earlier": 104,
+      "originally_available": 21302
+    },
+    {
+      "frame": 9862,
+      "year": 25,
+      "exact_unselected": true,
+      "removed_existing_carrier_instances": 33,
+      "targeted_eligible_earlier": 104,
+      "originally_available": 10217
+    },
+    {
+      "frame": 9863,
+      "year": 25,
+      "exact_unselected": true,
+      "removed_existing_carrier_instances": 77,
+      "targeted_eligible_earlier": 154,
+      "originally_available": 9047
+    },
+    {
+      "frame": 9872,
+      "year": 25,
+      "exact_unselected": true,
+      "removed_existing_carrier_instances": 10,
+      "targeted_eligible_earlier": 154,
+      "originally_available": 1670
+    },
+    {
+      "frame": 9873,
+      "year": 25,
+      "exact_unselected": true,
+      "removed_existing_carrier_instances": 11,
+      "targeted_eligible_earlier": 156,
+      "originally_available": 1244
+    }
+  ]
+}

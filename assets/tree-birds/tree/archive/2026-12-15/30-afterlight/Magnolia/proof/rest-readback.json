@@ -1,0 +1,1543 @@
+{
+  "master_SHA256": "0825f34d2b37da193d482f3b0e9da09aa706a8937dbc961bba40e41d3f66a92a",
+  "scenes": {
+    "01": {
+      "juvenile": [
+        {
+          "donor": "01 / First Wood / Leaf 00",
+          "start": 1105,
+          "basis_point_positions": 15139,
+          "max_entry_drift": 2.9802322387695312e-08,
+          "weathered_local_delta": 0.012079231441020966,
+          "spans_handoff": true
+        },
+        {
+          "donor": "01 / First Wood / Leaf 01",
+          "start": 1111,
+          "basis_point_positions": 15139,
+          "max_entry_drift": 1.4901161193847656e-08,
+          "weathered_local_delta": 0.015028826892375946,
+          "spans_handoff": true
+        },
+        {
+          "donor": "01 / First Wood / Leaf 02",
+          "start": 1117,
+          "basis_point_positions": 15139,
+          "max_entry_drift": 2.9802322387695312e-08,
+          "weathered_local_delta": 0.011659342795610428,
+          "spans_handoff": true
+        },
+        {
+          "donor": "01 / First Wood / Leaf 03",
+          "start": 1108,
+          "basis_point_positions": 15139,
+          "max_entry_drift": 1.8271522961299524e-08,
+          "weathered_local_delta": 0.012738347053527832,
+          "spans_handoff": true
+        },
+        {
+          "donor": "01 / First Wood / Leaf 04",
+          "start": 1118,
+          "basis_point_positions": 15139,
+          "max_entry_drift": 1.4901161193847656e-08,
+          "weathered_local_delta": 0.012953005731105804,
+          "spans_handoff": true
+        },
+        {
+          "donor": "01 / First Wood / Leaf 05",
+          "start": 1123,
+          "basis_point_positions": 15139,
+          "max_entry_drift": 4.213728762795452e-08,
+          "weathered_local_delta": 0.01326504722237587,
+          "spans_handoff": true
+        },
+        {
+          "donor": "01 / First Wood / Leaf 06",
+          "start": 1123,
+          "basis_point_positions": 15139,
+          "max_entry_drift": 2.9802322387695312e-08,
+          "weathered_local_delta": 0.01538606733083725,
+          "spans_handoff": true
+        },
+        {
+          "donor": "01 / First Wood / Leaf 07",
+          "start": 1129,
+          "basis_point_positions": 15139,
+          "max_entry_drift": 7.450580596923828e-08,
+          "weathered_local_delta": 0.012317359447479248,
+          "spans_handoff": true
+        }
+      ],
+      "annual": [
+        {
+          "frame": 1509,
+          "floor_instances": 10,
+          "max_transform_entry_error": 1.7881393432617188e-07,
+          "from_original_autumn_years": [
+            2
+          ]
+        },
+        {
+          "frame": 1510,
+          "floor_instances": 10,
+          "max_transform_entry_error": 1.7881393432617188e-07,
+          "from_original_autumn_years": [
+            2
+          ]
+        },
+        {
+          "frame": 1587,
+          "floor_instances": 10,
+          "max_transform_entry_error": 1.7881393432617188e-07,
+          "from_original_autumn_years": [
+            2
+          ]
+        },
+        {
+          "frame": 1716,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 1874,
+          "floor_instances": 18,
+          "max_transform_entry_error": 2.384185791015625e-07,
+          "from_original_autumn_years": [
+            3
+          ]
+        },
+        {
+          "frame": 1875,
+          "floor_instances": 18,
+          "max_transform_entry_error": 2.384185791015625e-07,
+          "from_original_autumn_years": [
+            3
+          ]
+        },
+        {
+          "frame": 1952,
+          "floor_instances": 18,
+          "max_transform_entry_error": 2.384185791015625e-07,
+          "from_original_autumn_years": [
+            3
+          ]
+        },
+        {
+          "frame": 2081,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 2239,
+          "floor_instances": 26,
+          "max_transform_entry_error": 2.682209014892578e-07,
+          "from_original_autumn_years": [
+            4
+          ]
+        },
+        {
+          "frame": 2240,
+          "floor_instances": 26,
+          "max_transform_entry_error": 2.682209014892578e-07,
+          "from_original_autumn_years": [
+            4
+          ]
+        },
+        {
+          "frame": 2317,
+          "floor_instances": 26,
+          "max_transform_entry_error": 2.682209014892578e-07,
+          "from_original_autumn_years": [
+            4
+          ]
+        },
+        {
+          "frame": 2446,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 2604,
+          "floor_instances": 40,
+          "max_transform_entry_error": 3.2782554626464844e-07,
+          "from_original_autumn_years": [
+            5
+          ]
+        },
+        {
+          "frame": 2605,
+          "floor_instances": 40,
+          "max_transform_entry_error": 3.2782554626464844e-07,
+          "from_original_autumn_years": [
+            5
+          ]
+        },
+        {
+          "frame": 2682,
+          "floor_instances": 40,
+          "max_transform_entry_error": 3.2782554626464844e-07,
+          "from_original_autumn_years": [
+            5
+          ]
+        },
+        {
+          "frame": 2811,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 2969,
+          "floor_instances": 55,
+          "max_transform_entry_error": 4.172325134277344e-07,
+          "from_original_autumn_years": [
+            6
+          ]
+        },
+        {
+          "frame": 2970,
+          "floor_instances": 55,
+          "max_transform_entry_error": 4.172325134277344e-07,
+          "from_original_autumn_years": [
+            6
+          ]
+        },
+        {
+          "frame": 3047,
+          "floor_instances": 55,
+          "max_transform_entry_error": 4.172325134277344e-07,
+          "from_original_autumn_years": [
+            6
+          ]
+        },
+        {
+          "frame": 3176,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 3334,
+          "floor_instances": 71,
+          "max_transform_entry_error": 4.76837158203125e-07,
+          "from_original_autumn_years": [
+            7
+          ]
+        },
+        {
+          "frame": 3335,
+          "floor_instances": 71,
+          "max_transform_entry_error": 4.76837158203125e-07,
+          "from_original_autumn_years": [
+            7
+          ]
+        },
+        {
+          "frame": 3412,
+          "floor_instances": 71,
+          "max_transform_entry_error": 4.76837158203125e-07,
+          "from_original_autumn_years": [
+            7
+          ]
+        },
+        {
+          "frame": 3541,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 3699,
+          "floor_instances": 87,
+          "max_transform_entry_error": 7.152557373046875e-07,
+          "from_original_autumn_years": [
+            8
+          ]
+        },
+        {
+          "frame": 3700,
+          "floor_instances": 87,
+          "max_transform_entry_error": 7.152557373046875e-07,
+          "from_original_autumn_years": [
+            8
+          ]
+        },
+        {
+          "frame": 3777,
+          "floor_instances": 87,
+          "max_transform_entry_error": 7.152557373046875e-07,
+          "from_original_autumn_years": [
+            8
+          ]
+        },
+        {
+          "frame": 3906,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 4064,
+          "floor_instances": 100,
+          "max_transform_entry_error": 3.5762786865234375e-07,
+          "from_original_autumn_years": [
+            9
+          ]
+        },
+        {
+          "frame": 4065,
+          "floor_instances": 100,
+          "max_transform_entry_error": 3.5762786865234375e-07,
+          "from_original_autumn_years": [
+            9
+          ]
+        },
+        {
+          "frame": 4142,
+          "floor_instances": 100,
+          "max_transform_entry_error": 3.5762786865234375e-07,
+          "from_original_autumn_years": [
+            9
+          ]
+        },
+        {
+          "frame": 4271,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 4429,
+          "floor_instances": 130,
+          "max_transform_entry_error": 4.76837158203125e-07,
+          "from_original_autumn_years": [
+            10
+          ]
+        },
+        {
+          "frame": 4430,
+          "floor_instances": 130,
+          "max_transform_entry_error": 4.76837158203125e-07,
+          "from_original_autumn_years": [
+            10
+          ]
+        },
+        {
+          "frame": 4507,
+          "floor_instances": 130,
+          "max_transform_entry_error": 4.76837158203125e-07,
+          "from_original_autumn_years": [
+            10
+          ]
+        },
+        {
+          "frame": 4636,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 4794,
+          "floor_instances": 154,
+          "max_transform_entry_error": 4.470348358154297e-07,
+          "from_original_autumn_years": [
+            11
+          ]
+        },
+        {
+          "frame": 4795,
+          "floor_instances": 154,
+          "max_transform_entry_error": 4.470348358154297e-07,
+          "from_original_autumn_years": [
+            11
+          ]
+        },
+        {
+          "frame": 4872,
+          "floor_instances": 154,
+          "max_transform_entry_error": 4.470348358154297e-07,
+          "from_original_autumn_years": [
+            11
+          ]
+        },
+        {
+          "frame": 5001,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 5159,
+          "floor_instances": 156,
+          "max_transform_entry_error": 3.5762786865234375e-07,
+          "from_original_autumn_years": [
+            12
+          ]
+        },
+        {
+          "frame": 5160,
+          "floor_instances": 156,
+          "max_transform_entry_error": 3.5762786865234375e-07,
+          "from_original_autumn_years": [
+            12
+          ]
+        },
+        {
+          "frame": 5237,
+          "floor_instances": 156,
+          "max_transform_entry_error": 3.5762786865234375e-07,
+          "from_original_autumn_years": [
+            12
+          ]
+        },
+        {
+          "frame": 5366,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 5524,
+          "floor_instances": 156,
+          "max_transform_entry_error": 5.066394805908203e-07,
+          "from_original_autumn_years": [
+            13
+          ]
+        },
+        {
+          "frame": 5525,
+          "floor_instances": 156,
+          "max_transform_entry_error": 5.066394805908203e-07,
+          "from_original_autumn_years": [
+            13
+          ]
+        },
+        {
+          "frame": 5602,
+          "floor_instances": 156,
+          "max_transform_entry_error": 5.066394805908203e-07,
+          "from_original_autumn_years": [
+            13
+          ]
+        },
+        {
+          "frame": 5731,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 5889,
+          "floor_instances": 156,
+          "max_transform_entry_error": 4.76837158203125e-07,
+          "from_original_autumn_years": [
+            14
+          ]
+        },
+        {
+          "frame": 5890,
+          "floor_instances": 156,
+          "max_transform_entry_error": 4.76837158203125e-07,
+          "from_original_autumn_years": [
+            14
+          ]
+        },
+        {
+          "frame": 5967,
+          "floor_instances": 156,
+          "max_transform_entry_error": 4.76837158203125e-07,
+          "from_original_autumn_years": [
+            14
+          ]
+        },
+        {
+          "frame": 6096,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 6254,
+          "floor_instances": 156,
+          "max_transform_entry_error": 5.029141902923584e-07,
+          "from_original_autumn_years": [
+            15
+          ]
+        },
+        {
+          "frame": 6255,
+          "floor_instances": 156,
+          "max_transform_entry_error": 5.029141902923584e-07,
+          "from_original_autumn_years": [
+            15
+          ]
+        },
+        {
+          "frame": 6332,
+          "floor_instances": 156,
+          "max_transform_entry_error": 5.029141902923584e-07,
+          "from_original_autumn_years": [
+            15
+          ]
+        },
+        {
+          "frame": 6461,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 6619,
+          "floor_instances": 156,
+          "max_transform_entry_error": 4.172325134277344e-07,
+          "from_original_autumn_years": [
+            16
+          ]
+        },
+        {
+          "frame": 6620,
+          "floor_instances": 156,
+          "max_transform_entry_error": 4.172325134277344e-07,
+          "from_original_autumn_years": [
+            16
+          ]
+        },
+        {
+          "frame": 6697,
+          "floor_instances": 156,
+          "max_transform_entry_error": 4.172325134277344e-07,
+          "from_original_autumn_years": [
+            16
+          ]
+        },
+        {
+          "frame": 6826,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 6984,
+          "floor_instances": 156,
+          "max_transform_entry_error": 4.172325134277344e-07,
+          "from_original_autumn_years": [
+            17
+          ]
+        },
+        {
+          "frame": 6985,
+          "floor_instances": 156,
+          "max_transform_entry_error": 4.172325134277344e-07,
+          "from_original_autumn_years": [
+            17
+          ]
+        },
+        {
+          "frame": 7062,
+          "floor_instances": 156,
+          "max_transform_entry_error": 4.172325134277344e-07,
+          "from_original_autumn_years": [
+            17
+          ]
+        },
+        {
+          "frame": 7191,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 7349,
+          "floor_instances": 156,
+          "max_transform_entry_error": 4.470348358154297e-07,
+          "from_original_autumn_years": [
+            18
+          ]
+        },
+        {
+          "frame": 7350,
+          "floor_instances": 156,
+          "max_transform_entry_error": 4.470348358154297e-07,
+          "from_original_autumn_years": [
+            18
+          ]
+        },
+        {
+          "frame": 7427,
+          "floor_instances": 156,
+          "max_transform_entry_error": 4.470348358154297e-07,
+          "from_original_autumn_years": [
+            18
+          ]
+        },
+        {
+          "frame": 7556,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 7714,
+          "floor_instances": 156,
+          "max_transform_entry_error": 5.662441253662109e-07,
+          "from_original_autumn_years": [
+            19
+          ]
+        },
+        {
+          "frame": 7715,
+          "floor_instances": 156,
+          "max_transform_entry_error": 5.662441253662109e-07,
+          "from_original_autumn_years": [
+            19
+          ]
+        },
+        {
+          "frame": 7792,
+          "floor_instances": 156,
+          "max_transform_entry_error": 5.662441253662109e-07,
+          "from_original_autumn_years": [
+            19
+          ]
+        },
+        {
+          "frame": 7921,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 8079,
+          "floor_instances": 156,
+          "max_transform_entry_error": 4.470348358154297e-07,
+          "from_original_autumn_years": [
+            20
+          ]
+        },
+        {
+          "frame": 8080,
+          "floor_instances": 156,
+          "max_transform_entry_error": 4.470348358154297e-07,
+          "from_original_autumn_years": [
+            20
+          ]
+        },
+        {
+          "frame": 8157,
+          "floor_instances": 156,
+          "max_transform_entry_error": 4.470348358154297e-07,
+          "from_original_autumn_years": [
+            20
+          ]
+        },
+        {
+          "frame": 8286,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 8444,
+          "floor_instances": 156,
+          "max_transform_entry_error": 4.76837158203125e-07,
+          "from_original_autumn_years": [
+            21
+          ]
+        },
+        {
+          "frame": 8445,
+          "floor_instances": 156,
+          "max_transform_entry_error": 4.76837158203125e-07,
+          "from_original_autumn_years": [
+            21
+          ]
+        },
+        {
+          "frame": 8522,
+          "floor_instances": 156,
+          "max_transform_entry_error": 4.76837158203125e-07,
+          "from_original_autumn_years": [
+            21
+          ]
+        },
+        {
+          "frame": 8651,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 8809,
+          "floor_instances": 156,
+          "max_transform_entry_error": 3.5762786865234375e-07,
+          "from_original_autumn_years": [
+            22
+          ]
+        },
+        {
+          "frame": 8810,
+          "floor_instances": 156,
+          "max_transform_entry_error": 3.5762786865234375e-07,
+          "from_original_autumn_years": [
+            22
+          ]
+        },
+        {
+          "frame": 8887,
+          "floor_instances": 156,
+          "max_transform_entry_error": 3.5762786865234375e-07,
+          "from_original_autumn_years": [
+            22
+          ]
+        },
+        {
+          "frame": 9016,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 9174,
+          "floor_instances": 156,
+          "max_transform_entry_error": 3.5762786865234375e-07,
+          "from_original_autumn_years": [
+            23
+          ]
+        },
+        {
+          "frame": 9175,
+          "floor_instances": 156,
+          "max_transform_entry_error": 3.5762786865234375e-07,
+          "from_original_autumn_years": [
+            23
+          ]
+        },
+        {
+          "frame": 9252,
+          "floor_instances": 156,
+          "max_transform_entry_error": 3.5762786865234375e-07,
+          "from_original_autumn_years": [
+            23
+          ]
+        },
+        {
+          "frame": 9381,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 9539,
+          "floor_instances": 156,
+          "max_transform_entry_error": 5.960464477539062e-07,
+          "from_original_autumn_years": [
+            24
+          ]
+        },
+        {
+          "frame": 9540,
+          "floor_instances": 156,
+          "max_transform_entry_error": 5.960464477539062e-07,
+          "from_original_autumn_years": [
+            24
+          ]
+        },
+        {
+          "frame": 9617,
+          "floor_instances": 156,
+          "max_transform_entry_error": 5.960464477539062e-07,
+          "from_original_autumn_years": [
+            24
+          ]
+        },
+        {
+          "frame": 9746,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 9904,
+          "floor_instances": 156,
+          "max_transform_entry_error": 4.917383193969727e-07,
+          "from_original_autumn_years": [
+            25
+          ]
+        }
+      ],
+      "annual_max_transform_entry_error": 7.152557373046875e-07
+    },
+    "04": {
+      "juvenile": [
+        {
+          "donor": "04 / First Wood / Leaf 00",
+          "start": 1105,
+          "basis_point_positions": 15139,
+          "max_entry_drift": 2.9802322387695312e-08,
+          "weathered_local_delta": 0.012079231441020966,
+          "spans_handoff": true
+        },
+        {
+          "donor": "04 / First Wood / Leaf 01",
+          "start": 1111,
+          "basis_point_positions": 15139,
+          "max_entry_drift": 1.4901161193847656e-08,
+          "weathered_local_delta": 0.015028826892375946,
+          "spans_handoff": true
+        },
+        {
+          "donor": "04 / First Wood / Leaf 02",
+          "start": 1117,
+          "basis_point_positions": 15139,
+          "max_entry_drift": 2.9802322387695312e-08,
+          "weathered_local_delta": 0.011659342795610428,
+          "spans_handoff": true
+        },
+        {
+          "donor": "04 / First Wood / Leaf 03",
+          "start": 1108,
+          "basis_point_positions": 15139,
+          "max_entry_drift": 1.8271522961299524e-08,
+          "weathered_local_delta": 0.012738347053527832,
+          "spans_handoff": true
+        },
+        {
+          "donor": "04 / First Wood / Leaf 04",
+          "start": 1118,
+          "basis_point_positions": 15139,
+          "max_entry_drift": 1.4901161193847656e-08,
+          "weathered_local_delta": 0.012953005731105804,
+          "spans_handoff": true
+        },
+        {
+          "donor": "04 / First Wood / Leaf 05",
+          "start": 1123,
+          "basis_point_positions": 15139,
+          "max_entry_drift": 4.213728762795452e-08,
+          "weathered_local_delta": 0.01326504722237587,
+          "spans_handoff": true
+        },
+        {
+          "donor": "04 / First Wood / Leaf 06",
+          "start": 1123,
+          "basis_point_positions": 15139,
+          "max_entry_drift": 2.9802322387695312e-08,
+          "weathered_local_delta": 0.01538606733083725,
+          "spans_handoff": true
+        },
+        {
+          "donor": "04 / First Wood / Leaf 07",
+          "start": 1129,
+          "basis_point_positions": 15139,
+          "max_entry_drift": 7.450580596923828e-08,
+          "weathered_local_delta": 0.012317359447479248,
+          "spans_handoff": true
+        }
+      ],
+      "annual": [
+        {
+          "frame": 1509,
+          "floor_instances": 10,
+          "max_transform_entry_error": 1.1920928955078125e-07,
+          "from_original_autumn_years": [
+            2
+          ]
+        },
+        {
+          "frame": 1510,
+          "floor_instances": 10,
+          "max_transform_entry_error": 1.1920928955078125e-07,
+          "from_original_autumn_years": [
+            2
+          ]
+        },
+        {
+          "frame": 1587,
+          "floor_instances": 10,
+          "max_transform_entry_error": 1.1920928955078125e-07,
+          "from_original_autumn_years": [
+            2
+          ]
+        },
+        {
+          "frame": 1716,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 1874,
+          "floor_instances": 18,
+          "max_transform_entry_error": 5.364418029785156e-07,
+          "from_original_autumn_years": [
+            3
+          ]
+        },
+        {
+          "frame": 1875,
+          "floor_instances": 18,
+          "max_transform_entry_error": 5.364418029785156e-07,
+          "from_original_autumn_years": [
+            3
+          ]
+        },
+        {
+          "frame": 1952,
+          "floor_instances": 18,
+          "max_transform_entry_error": 5.364418029785156e-07,
+          "from_original_autumn_years": [
+            3
+          ]
+        },
+        {
+          "frame": 2081,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 2239,
+          "floor_instances": 25,
+          "max_transform_entry_error": 1.7881393432617188e-07,
+          "from_original_autumn_years": [
+            4
+          ]
+        },
+        {
+          "frame": 2240,
+          "floor_instances": 25,
+          "max_transform_entry_error": 1.7881393432617188e-07,
+          "from_original_autumn_years": [
+            4
+          ]
+        },
+        {
+          "frame": 2317,
+          "floor_instances": 25,
+          "max_transform_entry_error": 1.7881393432617188e-07,
+          "from_original_autumn_years": [
+            4
+          ]
+        },
+        {
+          "frame": 2446,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 2604,
+          "floor_instances": 43,
+          "max_transform_entry_error": 4.172325134277344e-07,
+          "from_original_autumn_years": [
+            5
+          ]
+        },
+        {
+          "frame": 2605,
+          "floor_instances": 43,
+          "max_transform_entry_error": 4.172325134277344e-07,
+          "from_original_autumn_years": [
+            5
+          ]
+        },
+        {
+          "frame": 2682,
+          "floor_instances": 43,
+          "max_transform_entry_error": 4.172325134277344e-07,
+          "from_original_autumn_years": [
+            5
+          ]
+        },
+        {
+          "frame": 2811,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 2969,
+          "floor_instances": 61,
+          "max_transform_entry_error": 2.980232238769531e-07,
+          "from_original_autumn_years": [
+            6
+          ]
+        },
+        {
+          "frame": 2970,
+          "floor_instances": 61,
+          "max_transform_entry_error": 2.980232238769531e-07,
+          "from_original_autumn_years": [
+            6
+          ]
+        },
+        {
+          "frame": 3047,
+          "floor_instances": 61,
+          "max_transform_entry_error": 2.980232238769531e-07,
+          "from_original_autumn_years": [
+            6
+          ]
+        },
+        {
+          "frame": 3176,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 3334,
+          "floor_instances": 82,
+          "max_transform_entry_error": 3.5762786865234375e-07,
+          "from_original_autumn_years": [
+            7
+          ]
+        },
+        {
+          "frame": 3335,
+          "floor_instances": 82,
+          "max_transform_entry_error": 3.5762786865234375e-07,
+          "from_original_autumn_years": [
+            7
+          ]
+        },
+        {
+          "frame": 3412,
+          "floor_instances": 82,
+          "max_transform_entry_error": 3.5762786865234375e-07,
+          "from_original_autumn_years": [
+            7
+          ]
+        },
+        {
+          "frame": 3541,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 3699,
+          "floor_instances": 103,
+          "max_transform_entry_error": 4.172325134277344e-07,
+          "from_original_autumn_years": [
+            8
+          ]
+        },
+        {
+          "frame": 3700,
+          "floor_instances": 103,
+          "max_transform_entry_error": 4.172325134277344e-07,
+          "from_original_autumn_years": [
+            8
+          ]
+        },
+        {
+          "frame": 3777,
+          "floor_instances": 103,
+          "max_transform_entry_error": 4.172325134277344e-07,
+          "from_original_autumn_years": [
+            8
+          ]
+        },
+        {
+          "frame": 3906,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 4064,
+          "floor_instances": 113,
+          "max_transform_entry_error": 2.980232238769531e-07,
+          "from_original_autumn_years": [
+            9
+          ]
+        },
+        {
+          "frame": 4065,
+          "floor_instances": 113,
+          "max_transform_entry_error": 2.980232238769531e-07,
+          "from_original_autumn_years": [
+            9
+          ]
+        },
+        {
+          "frame": 4142,
+          "floor_instances": 113,
+          "max_transform_entry_error": 2.980232238769531e-07,
+          "from_original_autumn_years": [
+            9
+          ]
+        },
+        {
+          "frame": 4271,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 4429,
+          "floor_instances": 118,
+          "max_transform_entry_error": 4.76837158203125e-07,
+          "from_original_autumn_years": [
+            10
+          ]
+        },
+        {
+          "frame": 4430,
+          "floor_instances": 118,
+          "max_transform_entry_error": 4.76837158203125e-07,
+          "from_original_autumn_years": [
+            10
+          ]
+        },
+        {
+          "frame": 4507,
+          "floor_instances": 118,
+          "max_transform_entry_error": 4.76837158203125e-07,
+          "from_original_autumn_years": [
+            10
+          ]
+        },
+        {
+          "frame": 4636,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 4794,
+          "floor_instances": 117,
+          "max_transform_entry_error": 3.8743019104003906e-07,
+          "from_original_autumn_years": [
+            11
+          ]
+        },
+        {
+          "frame": 4795,
+          "floor_instances": 117,
+          "max_transform_entry_error": 3.8743019104003906e-07,
+          "from_original_autumn_years": [
+            11
+          ]
+        },
+        {
+          "frame": 4872,
+          "floor_instances": 117,
+          "max_transform_entry_error": 3.8743019104003906e-07,
+          "from_original_autumn_years": [
+            11
+          ]
+        },
+        {
+          "frame": 5001,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 5159,
+          "floor_instances": 106,
+          "max_transform_entry_error": 4.3213367462158203e-07,
+          "from_original_autumn_years": [
+            12
+          ]
+        },
+        {
+          "frame": 5160,
+          "floor_instances": 106,
+          "max_transform_entry_error": 4.3213367462158203e-07,
+          "from_original_autumn_years": [
+            12
+          ]
+        },
+        {
+          "frame": 5237,
+          "floor_instances": 106,
+          "max_transform_entry_error": 4.3213367462158203e-07,
+          "from_original_autumn_years": [
+            12
+          ]
+        },
+        {
+          "frame": 5366,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 5524,
+          "floor_instances": 108,
+          "max_transform_entry_error": 4.172325134277344e-07,
+          "from_original_autumn_years": [
+            13
+          ]
+        },
+        {
+          "frame": 5525,
+          "floor_instances": 108,
+          "max_transform_entry_error": 4.172325134277344e-07,
+          "from_original_autumn_years": [
+            13
+          ]
+        },
+        {
+          "frame": 5602,
+          "floor_instances": 108,
+          "max_transform_entry_error": 4.172325134277344e-07,
+          "from_original_autumn_years": [
+            13
+          ]
+        },
+        {
+          "frame": 5731,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 5889,
+          "floor_instances": 112,
+          "max_transform_entry_error": 4.76837158203125e-07,
+          "from_original_autumn_years": [
+            14
+          ]
+        },
+        {
+          "frame": 5890,
+          "floor_instances": 112,
+          "max_transform_entry_error": 4.76837158203125e-07,
+          "from_original_autumn_years": [
+            14
+          ]
+        },
+        {
+          "frame": 5967,
+          "floor_instances": 112,
+          "max_transform_entry_error": 4.76837158203125e-07,
+          "from_original_autumn_years": [
+            14
+          ]
+        },
+        {
+          "frame": 6096,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 6254,
+          "floor_instances": 143,
+          "max_transform_entry_error": 3.5762786865234375e-07,
+          "from_original_autumn_years": [
+            15
+          ]
+        },
+        {
+          "frame": 6255,
+          "floor_instances": 143,
+          "max_transform_entry_error": 3.5762786865234375e-07,
+          "from_original_autumn_years": [
+            15
+          ]
+        },
+        {
+          "frame": 6332,
+          "floor_instances": 143,
+          "max_transform_entry_error": 3.5762786865234375e-07,
+          "from_original_autumn_years": [
+            15
+          ]
+        },
+        {
+          "frame": 6461,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 6619,
+          "floor_instances": 156,
+          "max_transform_entry_error": 4.76837158203125e-07,
+          "from_original_autumn_years": [
+            16
+          ]
+        },
+        {
+          "frame": 6620,
+          "floor_instances": 156,
+          "max_transform_entry_error": 4.76837158203125e-07,
+          "from_original_autumn_years": [
+            16
+          ]
+        },
+        {
+          "frame": 6697,
+          "floor_instances": 156,
+          "max_transform_entry_error": 4.76837158203125e-07,
+          "from_original_autumn_years": [
+            16
+          ]
+        },
+        {
+          "frame": 6826,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 6984,
+          "floor_instances": 156,
+          "max_transform_entry_error": 4.172325134277344e-07,
+          "from_original_autumn_years": [
+            17
+          ]
+        },
+        {
+          "frame": 6985,
+          "floor_instances": 156,
+          "max_transform_entry_error": 4.172325134277344e-07,
+          "from_original_autumn_years": [
+            17
+          ]
+        },
+        {
+          "frame": 7062,
+          "floor_instances": 156,
+          "max_transform_entry_error": 4.172325134277344e-07,
+          "from_original_autumn_years": [
+            17
+          ]
+        },
+        {
+          "frame": 7191,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 7349,
+          "floor_instances": 156,
+          "max_transform_entry_error": 7.152557373046875e-07,
+          "from_original_autumn_years": [
+            18
+          ]
+        },
+        {
+          "frame": 7350,
+          "floor_instances": 156,
+          "max_transform_entry_error": 7.152557373046875e-07,
+          "from_original_autumn_years": [
+            18
+          ]
+        },
+        {
+          "frame": 7427,
+          "floor_instances": 156,
+          "max_transform_entry_error": 7.152557373046875e-07,
+          "from_original_autumn_years": [
+            18
+          ]
+        },
+        {
+          "frame": 7556,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 7714,
+          "floor_instances": 156,
+          "max_transform_entry_error": 3.5762786865234375e-07,
+          "from_original_autumn_years": [
+            19
+          ]
+        },
+        {
+          "frame": 7715,
+          "floor_instances": 156,
+          "max_transform_entry_error": 3.5762786865234375e-07,
+          "from_original_autumn_years": [
+            19
+          ]
+        },
+        {
+          "frame": 7792,
+          "floor_instances": 156,
+          "max_transform_entry_error": 3.5762786865234375e-07,
+          "from_original_autumn_years": [
+            19
+          ]
+        },
+        {
+          "frame": 7921,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 8079,
+          "floor_instances": 156,
+          "max_transform_entry_error": 5.960464477539062e-07,
+          "from_original_autumn_years": [
+            20
+          ]
+        },
+        {
+          "frame": 8080,
+          "floor_instances": 156,
+          "max_transform_entry_error": 5.960464477539062e-07,
+          "from_original_autumn_years": [
+            20
+          ]
+        },
+        {
+          "frame": 8157,
+          "floor_instances": 156,
+          "max_transform_entry_error": 5.960464477539062e-07,
+          "from_original_autumn_years": [
+            20
+          ]
+        },
+        {
+          "frame": 8286,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 8444,
+          "floor_instances": 156,
+          "max_transform_entry_error": 5.960464477539062e-07,
+          "from_original_autumn_years": [
+            21
+          ]
+        },
+        {
+          "frame": 8445,
+          "floor_instances": 156,
+          "max_transform_entry_error": 5.960464477539062e-07,
+          "from_original_autumn_years": [
+            21
+          ]
+        },
+        {
+          "frame": 8522,
+          "floor_instances": 156,
+          "max_transform_entry_error": 5.960464477539062e-07,
+          "from_original_autumn_years": [
+            21
+          ]
+        },
+        {
+          "frame": 8651,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 8809,
+          "floor_instances": 128,
+          "max_transform_entry_error": 3.5762786865234375e-07,
+          "from_original_autumn_years": [
+            22
+          ]
+        },
+        {
+          "frame": 8810,
+          "floor_instances": 128,
+          "max_transform_entry_error": 3.5762786865234375e-07,
+          "from_original_autumn_years": [
+            22
+          ]
+        },
+        {
+          "frame": 8887,
+          "floor_instances": 128,
+          "max_transform_entry_error": 3.5762786865234375e-07,
+          "from_original_autumn_years": [
+            22
+          ]
+        },
+        {
+          "frame": 9016,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 9174,
+          "floor_instances": 143,
+          "max_transform_entry_error": 4.172325134277344e-07,
+          "from_original_autumn_years": [
+            23
+          ]
+        },
+        {
+          "frame": 9175,
+          "floor_instances": 143,
+          "max_transform_entry_error": 4.172325134277344e-07,
+          "from_original_autumn_years": [
+            23
+          ]
+        },
+        {
+          "frame": 9252,
+          "floor_instances": 143,
+          "max_transform_entry_error": 4.172325134277344e-07,
+          "from_original_autumn_years": [
+            23
+          ]
+        },
+        {
+          "frame": 9381,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 9539,
+          "floor_instances": 66,
+          "max_transform_entry_error": 3.5762786865234375e-07,
+          "from_original_autumn_years": [
+            24
+          ]
+        },
+        {
+          "frame": 9540,
+          "floor_instances": 66,
+          "max_transform_entry_error": 3.5762786865234375e-07,
+          "from_original_autumn_years": [
+            24
+          ]
+        },
+        {
+          "frame": 9617,
+          "floor_instances": 66,
+          "max_transform_entry_error": 3.5762786865234375e-07,
+          "from_original_autumn_years": [
+            24
+          ]
+        },
+        {
+          "frame": 9746,
+          "floor_instances": 0,
+          "max_transform_entry_error": 0.0,
+          "from_original_autumn_years": []
+        },
+        {
+          "frame": 9904,
+          "floor_instances": 73,
+          "max_transform_entry_error": 3.8743019104003906e-07,
+          "from_original_autumn_years": [
+            25
+          ]
+        }
+      ],
+      "annual_max_transform_entry_error": 7.152557373046875e-07
+    }
+  }
+}

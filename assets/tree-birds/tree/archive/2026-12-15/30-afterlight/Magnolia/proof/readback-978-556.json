@@ -1,0 +1,4152 @@
+{
+  "pinned_parent_SHA256": "061577bf4fed25ef280e721e75fe1d283b9f5c08badbe226250df0f0574d21b3",
+  "output_SHA256": "0825f34d2b37da193d482f3b0e9da09aa706a8937dbc961bba40e41d3f66a92a",
+  "unchanged_meshes": 2948,
+  "unchanged_mesh_xyz_controls": 10374451,
+  "ancestry_sha256": "706448a23cc2db2de9e545cd0325ddfc60eb470468448c29339c535dcc5b3231",
+  "tagged_axes_each": 1016,
+  "unchanged_actions": 1632,
+  "unchanged_fcurve_keys": 167297,
+  "preserved_original_materials": 102,
+  "preserved_original_node_groups": 65,
+  "preserved_original_cameras": 84,
+  "original_camera_max_matrix_error": 0.0,
+  "unchanged_maps": {
+    "grass_ground_diff_2k.jpg": "4272bddc71a7fa659d1deeb13a9df8c42e68a5ac8cde7523187e4a081e028258",
+    "grass_ground_disp_1k.jpg": "7363f35a24809de03f965ca6afaf1786722473c5155b16548cd3f04ea25b3a95",
+    "japanese_camphor_bark_diff_1k.jpg": "100c1c052c9b0305c4d95bcb845a2bdc44cd261946aac16146319e2f5fcb4fbc",
+    "japanese_camphor_bark_disp_1k.jpg": "3eb5173523127128178947e9b9d10e466f5d6d0fc8876aeb2ec4e7bdfc771a8e",
+    "japanese_hackberry_bark_diff_1k.jpg": "7fe83e97d403417c736af39f5b7713d0d887d2f985ec9078054579b402040540",
+    "japanese_hackberry_bark_disp_1k.jpg": "c604aad7eb167babb35eb06d62ff6e5f315717ea32ef4de5784645108b8f88a8",
+    "meadow_2_2k.hdr": "18155b1114a567d3abcae29a89a4e8c12cb56fcda1edbb107fa79137f9a673f2"
+  },
+  "unchanged_bark_surfaces": 2054,
+  "frames": [
+    978,
+    1069,
+    1133,
+    1144,
+    1145,
+    1182,
+    1326,
+    1509,
+    3516,
+    4246,
+    6436,
+    9617,
+    9721,
+    9826,
+    9904,
+    989,
+    1100,
+    1114,
+    1127,
+    1248,
+    1510,
+    2682,
+    3151,
+    8991,
+    9539,
+    9540,
+    9581,
+    458,
+    556
+  ],
+  "native_cases": [
+    {
+      "pose": "01",
+      "frame": 978,
+      "visible_wood_hash": "a96fa12154bc24bd9759f13ed195a16789336b0dc11103c354bba4d83c20f35b",
+      "instance_matrix_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "instance_counts": {}
+    },
+    {
+      "pose": "01",
+      "frame": 1069,
+      "visible_wood_hash": "c1f00e18952fab4a90469a2ba9b1d82afc0853236e2c6e263fa1c5f6c8ebee91",
+      "instance_matrix_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "instance_counts": {}
+    },
+    {
+      "pose": "01",
+      "frame": 1133,
+      "visible_wood_hash": "68cf006477b7d902009028323703446dcf15c4f1cdd580f46eda85821c1de9d9",
+      "instance_matrix_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "instance_counts": {}
+    },
+    {
+      "pose": "01",
+      "frame": 1144,
+      "visible_wood_hash": "295b649bf488c4cd73a9d95d089afd3dd8712a1345cea8980ef002e8676983da",
+      "instance_matrix_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "instance_counts": {}
+    },
+    {
+      "pose": "01",
+      "frame": 1145,
+      "visible_wood_hash": "26da30c0189f2675305cea9cfbe7c8b98e4a0f3f4f66d635f666b831c38aec46",
+      "instance_matrix_hash": "233750e35ddee1ac3b1ea8ca2822e07d2bb0011452e24825040e3350111d5b0b",
+      "instance_counts": {
+        "Field": 6,
+        "Bud": 2
+      }
+    },
+    {
+      "pose": "01",
+      "frame": 1182,
+      "visible_wood_hash": "6d44638b3b700cc94e4213d0bee89cda9a4b4110b790e82d88ff1fa19404c621",
+      "instance_matrix_hash": "412b99b47e894270192358c7aeb0d185f9f4f15d98b7601118e8d7b296a501c2",
+      "instance_counts": {
+        "Field": 6,
+        "Bud": 2
+      }
+    },
+    {
+      "pose": "01",
+      "frame": 1326,
+      "visible_wood_hash": "282f3356276c80f76a56d30324e41d91277d8206fb6073b69d1c04de1b8bc286",
+      "instance_matrix_hash": "0f7b532e47895af6058a7a3a6728f49036ee48b36813445eb00ef77d304fe384",
+      "instance_counts": {
+        "Blade": 18,
+        "Bud": 3
+      }
+    },
+    {
+      "pose": "01",
+      "frame": 1509,
+      "visible_wood_hash": "0cc374ab300313b94fe677268e56a805c4aac221eafb4800696114c478df4b9b",
+      "instance_matrix_hash": "6323bc03ec0ceb869ab5ada221495df27616cecdba80cf8ecbcf030b829b41a1",
+      "instance_counts": {
+        "Field": 32,
+        "Bud": 3
+      }
+    },
+    {
+      "pose": "01",
+      "frame": 3516,
+      "visible_wood_hash": "27028e997935f46b9318566f55bdefca05df7385707f3c578a7b7d9a1ca22ca7",
+      "instance_matrix_hash": "5bc8d5ff9bbcd0b3c9d54b29c95ebbfdae3ca1e63b0ef9531667ef06fe00f0cb",
+      "instance_counts": {
+        "Blade": 1081,
+        "Bud": 93
+      }
+    },
+    {
+      "pose": "01",
+      "frame": 4246,
+      "visible_wood_hash": "1a9736abb05d04d0cbcbd13778903955b781bf4d7db95180cbfc03135240a0a5",
+      "instance_matrix_hash": "e8b1e2aa18f966a6f8d0d84916661710cb6d819b12531c125831a8e4b5a76ddb",
+      "instance_counts": {
+        "Blade": 2400,
+        "Bud": 133
+      }
+    },
+    {
+      "pose": "01",
+      "frame": 6436,
+      "visible_wood_hash": "52c11381fbb39c42c43915b0bd4eb2e920fe7635f64432a08a2c5876a6e16316",
+      "instance_matrix_hash": "4d33f0b8e378c8a32e535284794799fcf6c9c1167c9bcb62eeb23a25df9882e4",
+      "instance_counts": {
+        "Blade": 19570,
+        "Bud": 1708
+      }
+    },
+    {
+      "pose": "01",
+      "frame": 9617,
+      "visible_wood_hash": "ba07f3badc5f2caff3d8705b831deb1ee8b8555f9f4b6a4854745e4de9f18edf",
+      "instance_matrix_hash": "bb1878a0c839c4bf05343be37db1f2f255d707d83730e4f67077aad4c18db9c7",
+      "instance_counts": {
+        "Tepal": 56025,
+        "Stamen": 6217,
+        "Cup": 6225,
+        "Bud": 108
+      }
+    },
+    {
+      "pose": "01",
+      "frame": 9721,
+      "visible_wood_hash": "88c8722ce5f0cec99231180c8d778ffbf4653ca96a77bcf3342373bb0cf9238f",
+      "instance_matrix_hash": "da7aa9eaf37d2a030b952831cc141ad8afe4a8e790b36f7d9aac1ca035b600e9",
+      "instance_counts": {
+        "Blade": 45624,
+        "Bud": 7313,
+        "Fruit": 10
+      }
+    },
+    {
+      "pose": "01",
+      "frame": 9826,
+      "visible_wood_hash": "86afb51abae1f451c6be178225463700d31bc453e21a4b505670bdece8e35b5d",
+      "instance_matrix_hash": "1258861c65ed1b4f79a259ca8f944394c5008e64f88005607b6a08b92b810358",
+      "instance_counts": {
+        "Blade": 45365,
+        "Bud": 7313,
+        "Fruit": 10
+      }
+    },
+    {
+      "pose": "01",
+      "frame": 9904,
+      "visible_wood_hash": "55d702d3685b8192582ce4705c4ebc91c421cf7719e495803e748561565b841d",
+      "instance_matrix_hash": "aa9e882aa194d6760d9b4b20e785e3fa43b82ab12a2381bc21b86c31f7ec7818",
+      "instance_counts": {
+        "Bud": 7313
+      }
+    },
+    {
+      "pose": "01",
+      "frame": 989,
+      "visible_wood_hash": "c59bb4040a7659c734face5200a5f4a68fc4223a3143cb4991c9e7f4978d8f64",
+      "instance_matrix_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "instance_counts": {}
+    },
+    {
+      "pose": "01",
+      "frame": 1100,
+      "visible_wood_hash": "6dac088c71dba97cf36ef7c33d972687059fc2e6df32cc149d7d25d0ca1201b9",
+      "instance_matrix_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "instance_counts": {}
+    },
+    {
+      "pose": "01",
+      "frame": 1114,
+      "visible_wood_hash": "4e461078116c2020d23b9a73a4199f3960e0181dab38079477cd50f7ba3c9e23",
+      "instance_matrix_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "instance_counts": {}
+    },
+    {
+      "pose": "01",
+      "frame": 1127,
+      "visible_wood_hash": "4eee165478ba7c4fef579a7809f944f185a95ec7ff71c2fb541460e70a017568",
+      "instance_matrix_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "instance_counts": {}
+    },
+    {
+      "pose": "01",
+      "frame": 1248,
+      "visible_wood_hash": "1c8a1a709d910ad505444aebc77eb5d930d28664fcb9ca42aa36f8bd38769a4b",
+      "instance_matrix_hash": "5a91bf7d65e8dde8ba39829542522788d2b07eadd3144e877392a110ec9a7bfc",
+      "instance_counts": {
+        "Field": 10,
+        "Blade": 1,
+        "Bud": 2
+      }
+    },
+    {
+      "pose": "01",
+      "frame": 1510,
+      "visible_wood_hash": "8f18d3d917ddecf7e78efb14d6a86228542b0197f6d755d192618ced34e63993",
+      "instance_matrix_hash": "f98717a26139cd2dda2a15b17fbfa5b024ccfc8ceb54431d6a13d14a0a42d896",
+      "instance_counts": {
+        "Field": 28,
+        "Bud": 3
+      }
+    },
+    {
+      "pose": "01",
+      "frame": 2682,
+      "visible_wood_hash": "305ebe07b259148d0e2842b3c97979b9144ea7ebfff90743c7ec83b20c1766df",
+      "instance_matrix_hash": "9075cbd02b0bd9a4c1cda7ab42189100fe7804988d58d270ce11c7e21fa04c76",
+      "instance_counts": {
+        "Field": 468,
+        "Bud": 7,
+        "Tepal": 171,
+        "Stamen": 19,
+        "Cup": 19
+      }
+    },
+    {
+      "pose": "01",
+      "frame": 3151,
+      "visible_wood_hash": "c20d882bc111cc2d2dc59421d29e4015b17ba76b3411c15abd399b5115bf8d6d",
+      "instance_matrix_hash": "f848b0c336f380f8b691756099771c999811c57726735ff35c36786e208147ed",
+      "instance_counts": {
+        "Blade": 729,
+        "Bud": 62
+      }
+    },
+    {
+      "pose": "01",
+      "frame": 8991,
+      "visible_wood_hash": "0949190ab752703e97cb1288c5ba7b78cd1f24e1d5383ab1f940673696eb2a95",
+      "instance_matrix_hash": "4428957861b60b17286657a9cc63424ae730fb77c6366ea37c9cb6edac8980ba",
+      "instance_counts": {
+        "Blade": 40792,
+        "Bud": 6063,
+        "Fruit": 12
+      }
+    },
+    {
+      "pose": "01",
+      "frame": 9539,
+      "visible_wood_hash": "45d4cc3988341f021dc33ed35d49e48f2ab133f4fdb88bbd9097c339b0b73eb9",
+      "instance_matrix_hash": "10ba2e15665e45a1682073e2e78b19f0b473343c613af6cd7ae7a609dd75b9dd",
+      "instance_counts": {
+        "Bud": 6523
+      }
+    },
+    {
+      "pose": "01",
+      "frame": 9540,
+      "visible_wood_hash": "b38cacb47496f2624b7811e4654bfca0dbf3377fce373ef919c98e7dcf3af3b8",
+      "instance_matrix_hash": "1acc4f08668ac7565a622c4c5c8b1e6de67ec11ce7d5403575966533b71fad10",
+      "instance_counts": {
+        "Bud": 6523
+      }
+    },
+    {
+      "pose": "01",
+      "frame": 9581,
+      "visible_wood_hash": "8674ea9ccf36b8fc7df3d5b6f2c017273a0defd2b53513a7a6e779490acec138",
+      "instance_matrix_hash": "f9821d22f22b7b32cae50aaeedcc8c78daa39934ece96bcf8e7fb840a2574961",
+      "instance_counts": {
+        "Bud": 6523
+      }
+    },
+    {
+      "pose": "01",
+      "frame": 458,
+      "visible_wood_hash": "6f8645832109b4eb541b45e72bc978812238136f1673ad5e59964e7a318688eb",
+      "instance_matrix_hash": "8222b756db4d1ae0cbf660de1603094199278d9633683cf6d1ff9d558b6cd392",
+      "instance_counts": {
+        "Bud": 7313
+      }
+    },
+    {
+      "pose": "01",
+      "frame": 556,
+      "visible_wood_hash": "d84bcfee889540a5ab986c484e1bafb361569da07fa5ab9eea4d891f101da319",
+      "instance_matrix_hash": "4a7128e1272f87d1190be8860e4925fa8dcdc1e80c13577c2932a675e4ffc1b3",
+      "instance_counts": {
+        "Blade": 45624,
+        "Bud": 7313,
+        "Fruit": 28
+      }
+    },
+    {
+      "pose": "04",
+      "frame": 978,
+      "visible_wood_hash": "a22afa0fba8941470c9adfcc05010da745fbdf820216b6d9295b1341d2dc3d22",
+      "instance_matrix_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "instance_counts": {}
+    },
+    {
+      "pose": "04",
+      "frame": 1069,
+      "visible_wood_hash": "8a588350b3d123aa9d774eabcec74917efa6103546936c07bfc3faa4a1ff81a3",
+      "instance_matrix_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "instance_counts": {}
+    },
+    {
+      "pose": "04",
+      "frame": 1133,
+      "visible_wood_hash": "bbef4cab79434ae5119f31f550ab5db00de5af8f4b795b109656c5848f65cf4c",
+      "instance_matrix_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "instance_counts": {}
+    },
+    {
+      "pose": "04",
+      "frame": 1144,
+      "visible_wood_hash": "3ac234abb3f04678864974242c5dfe25ad5916e271ccf9edd4e29a782af88b62",
+      "instance_matrix_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "instance_counts": {}
+    },
+    {
+      "pose": "04",
+      "frame": 1145,
+      "visible_wood_hash": "3538d128c3d70aabf55264842f3c1cbde8e4e94a99413095d31298272c3c7084",
+      "instance_matrix_hash": "92bab834116c0a3647f90f513b372ccc1c9ffcc690bee00b295d51f42d7556a2",
+      "instance_counts": {
+        "Profile": 6,
+        "Bud": 2
+      }
+    },
+    {
+      "pose": "04",
+      "frame": 1182,
+      "visible_wood_hash": "a6e4c9426f91335ff9c80d497ba60da91164e7dd153b71ee01af7d0236e1e4a0",
+      "instance_matrix_hash": "df3ba6b0637f97935ab9569ce9177760be0c0daaeff4070517c1f9053dd20003",
+      "instance_counts": {
+        "Profile": 6,
+        "Bud": 2
+      }
+    },
+    {
+      "pose": "04",
+      "frame": 1326,
+      "visible_wood_hash": "95bd09072317498663991eacb03f0d32880ef2fb5491c043b2b7efea118da9ed",
+      "instance_matrix_hash": "455866616240861e3428c80a6f7a4d14df95210aea227f1d348990c4d27602ab",
+      "instance_counts": {
+        "Blade": 18,
+        "Bud": 3
+      }
+    },
+    {
+      "pose": "04",
+      "frame": 1509,
+      "visible_wood_hash": "9479e8d4bbc1e608f2145a063347abc0d1dfcc513c564d7bff02040ef0641780",
+      "instance_matrix_hash": "eb1bec9ecff3379b7a8f86664fdf81d03af930e90fee255fb0bdea388ba35739",
+      "instance_counts": {
+        "Profile": 34,
+        "Bud": 3
+      }
+    },
+    {
+      "pose": "04",
+      "frame": 3516,
+      "visible_wood_hash": "06c4014cc6d0edc3021b49a0db01459d48590fd56f1ccf3128134a87c1c5cf45",
+      "instance_matrix_hash": "5a77370f81fad6bb77ad6c0fed2cbd642672ab4a24906f5dd2ef7a5e046b6062",
+      "instance_counts": {
+        "Blade": 1393,
+        "Bud": 128
+      }
+    },
+    {
+      "pose": "04",
+      "frame": 4246,
+      "visible_wood_hash": "7cbba08dd3278a1b12a74079f1d4524153c3b6023e65b18ab2f7566c6a73132a",
+      "instance_matrix_hash": "c6433717544e5d169d6b908b35caf9629f05dc1cc67eefe12135ccad8df4716e",
+      "instance_counts": {
+        "Blade": 1822,
+        "Bud": 192
+      }
+    },
+    {
+      "pose": "04",
+      "frame": 6436,
+      "visible_wood_hash": "0797fbe02f9033761bb7046b99c826588532a50da62d0258bd6e5fb8acc9f39d",
+      "instance_matrix_hash": "df918811b86cfb062d736f134f0df454513edb8e6ac15a930b3e1e5385374f4e",
+      "instance_counts": {
+        "Blade": 10085,
+        "Bud": 659
+      }
+    },
+    {
+      "pose": "04",
+      "frame": 9617,
+      "visible_wood_hash": "57c69a4468ae5a4266dd838b99086a57e7d270b71ead8ffbb738548d0877b5a1",
+      "instance_matrix_hash": "2c7c0766a20598e04326c426f6c109752a22145bd4fcdf80e59751574bc99cd3",
+      "instance_counts": {
+        "Tepal": 28249,
+        "Stamen": 3201,
+        "Cup": 3209,
+        "Bud": 36
+      }
+    },
+    {
+      "pose": "04",
+      "frame": 9721,
+      "visible_wood_hash": "439a4fef25d66ae6cf637b3684b6e2334137de4b17948050eb727cd050dfc5b6",
+      "instance_matrix_hash": "11e1cc54e67db6585bf50faa08989011120281a266066018ac90f9fcfe130656",
+      "instance_counts": {
+        "Blade": 29570,
+        "Bud": 3425,
+        "Fruit": 5
+      }
+    },
+    {
+      "pose": "04",
+      "frame": 9826,
+      "visible_wood_hash": "12ee176d497910731b37cc3496b09675d195efae8a26447a9d1d58a62d41f01e",
+      "instance_matrix_hash": "f2eb623210214e422d0ec00247a1784fab39d560c356fae3a692c00cd0410e3c",
+      "instance_counts": {
+        "Blade": 24032,
+        "Bud": 3425,
+        "Fruit": 5
+      }
+    },
+    {
+      "pose": "04",
+      "frame": 9904,
+      "visible_wood_hash": "2f63d72dba42b371def4d0f0a0d9b2fbc6431c086a7b6aa0063c80d960b4ebce",
+      "instance_matrix_hash": "d3990ce9975d81c4b199edffb12f5ab8391fa71c1c629bbb8427917de27d5455",
+      "instance_counts": {
+        "Bud": 3425
+      }
+    },
+    {
+      "pose": "04",
+      "frame": 989,
+      "visible_wood_hash": "445483faa3739ee5a2069835942c8e7c693661c4f4fc4a4c4ac5936f929f3d36",
+      "instance_matrix_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "instance_counts": {}
+    },
+    {
+      "pose": "04",
+      "frame": 1100,
+      "visible_wood_hash": "eec036e80b470687f8012bba42ade6d87ee7dc8485547d06fb731714eb6a2299",
+      "instance_matrix_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "instance_counts": {}
+    },
+    {
+      "pose": "04",
+      "frame": 1114,
+      "visible_wood_hash": "1027fbbe914680936cb435c9924b294f7ddab7f9eb9fb923c26835984d9f80fa",
+      "instance_matrix_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "instance_counts": {}
+    },
+    {
+      "pose": "04",
+      "frame": 1127,
+      "visible_wood_hash": "9b02228bd5a8ead5e568c3b514f02b0a5a6276b900e2e1d69de4bf490c88d9e2",
+      "instance_matrix_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "instance_counts": {}
+    },
+    {
+      "pose": "04",
+      "frame": 1248,
+      "visible_wood_hash": "fae55eb0c73174122a40a430715ce3cdbd1a84ca912c5d3585c01452339262e8",
+      "instance_matrix_hash": "b37807467a064448db10e1c0a48e4a53c4a01bb28098b65ecfa7ce55f8c9ef9b",
+      "instance_counts": {
+        "Profile": 10,
+        "Blade": 1,
+        "Bud": 2
+      }
+    },
+    {
+      "pose": "04",
+      "frame": 1510,
+      "visible_wood_hash": "0292677dd1296a65a3793a99ac0b9bcd168d91be4fd519d4ca55bc132810a82f",
+      "instance_matrix_hash": "66ffef18edcbe41296acfc31417386876a6a259c49b4dd24d0bae488d758dd97",
+      "instance_counts": {
+        "Profile": 30,
+        "Bud": 3
+      }
+    },
+    {
+      "pose": "04",
+      "frame": 2682,
+      "visible_wood_hash": "b6dbb5b7256ddecfe24bbf8fefb06d7a79655c3fe5ffab6d22914ac4ade0e4bb",
+      "instance_matrix_hash": "606fe8b898007c062120c798bb4da61bf12a373b0f153f5e39fd72aeaa6850be",
+      "instance_counts": {
+        "Profile": 534,
+        "Bud": 12,
+        "Tepal": 162,
+        "Stamen": 18,
+        "Cup": 18
+      }
+    },
+    {
+      "pose": "04",
+      "frame": 3151,
+      "visible_wood_hash": "21f2d97836db0c19a9ce44404f0a0b5f1e49c07047c2da4192f59bd9ad50f947",
+      "instance_matrix_hash": "58c167be5a4a78265cb0573cb7838a5572f9746fae00c8d18c9f16c31470466e",
+      "instance_counts": {
+        "Blade": 945,
+        "Bud": 84
+      }
+    },
+    {
+      "pose": "04",
+      "frame": 8991,
+      "visible_wood_hash": "f787d1599f0ba7d3a9655a2c8f82ac54186bb6a7e24c1496ecf6d4b650f97a5c",
+      "instance_matrix_hash": "e1835ea44469da34246c98838155625228ddabf8e21b0c17a268c8e4dbcdb74e",
+      "instance_counts": {
+        "Blade": 29749,
+        "Bud": 3263,
+        "Fruit": 4
+      }
+    },
+    {
+      "pose": "04",
+      "frame": 9539,
+      "visible_wood_hash": "dcf4171452f61e8881cabcccb4b03438dfb7dd85a0a404addaa5f77f8d85d2b8",
+      "instance_matrix_hash": "1872f5d045b1fd2e38e90ac0b2c6cfc14860e52adcd6b3885e00292d6e1efe7f",
+      "instance_counts": {
+        "Bud": 3299
+      }
+    },
+    {
+      "pose": "04",
+      "frame": 9540,
+      "visible_wood_hash": "b8325806a4a7ef17dd45f7ad99c0c0c3b33ff931760826d11f9df164684d4188",
+      "instance_matrix_hash": "ab25242eae4266f1e3f1f8176c01b3159d671839bde69ebd38c72002ea4d6524",
+      "instance_counts": {
+        "Bud": 3299
+      }
+    },
+    {
+      "pose": "04",
+      "frame": 9581,
+      "visible_wood_hash": "c2a52e458b2f902da01bc8bd72bb283c4941088b062fa69b49043749f3329734",
+      "instance_matrix_hash": "8ed5a2f68436e15a92ecc26be6803a5929b19aacddd983ef05ef03eb90c9b9cc",
+      "instance_counts": {
+        "Bud": 3299
+      }
+    },
+    {
+      "pose": "04",
+      "frame": 458,
+      "visible_wood_hash": "8c99cc49ca5f5e485a98bc4b79a386bfea7e6c283af67cd51a5cc2d0358ec883",
+      "instance_matrix_hash": "9aefeb9c26fea1cf9eefc245287e8a39ef77196eec84d0b95bdb99c4b4e2280b",
+      "instance_counts": {
+        "Bud": 3425
+      }
+    },
+    {
+      "pose": "04",
+      "frame": 556,
+      "visible_wood_hash": "39f4c1aa124bd99a3d33ff760464e8777927511a03791b725205c0963830dac1",
+      "instance_matrix_hash": "176d9b6234fe73f922845cbc7a5985a27d46036ac899a665ff05ebd8d45c986a",
+      "instance_counts": {
+        "Blade": 29570,
+        "Bud": 3425,
+        "Fruit": 12
+      }
+    }
+  ],
+  "bark_attributes": {
+    "01": {
+      "978": [
+        [
+          "01 / First Wood / Leader",
+          5154,
+          0.49227192997932434,
+          0.0,
+          0.520000159740448
+        ]
+      ],
+      "1069": [
+        [
+          "01 / First Wood / Leader",
+          5154,
+          0.49227192997932434,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "01 / First Wood / Lateral",
+          280,
+          0.06371857225894928,
+          0.3499999940395355,
+          0.7099999785423279
+        ]
+      ],
+      "1133": [
+        [
+          "01 / First Wood / Leader",
+          5154,
+          0.49227192997932434,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "01 / First Wood / Lateral",
+          280,
+          0.06371857225894928,
+          0.3499999940395355,
+          0.7099999785423279
+        ]
+      ],
+      "1144": [
+        [
+          "01 / First Wood / Leader",
+          5154,
+          0.49227192997932434,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "01 / First Wood / Lateral",
+          280,
+          0.06371857225894928,
+          0.3499999940395355,
+          0.7099999785423279
+        ]
+      ],
+      "1145": [
+        [
+          "trunk",
+          5154,
+          0.49227192997932434,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "trunk-0",
+          546,
+          0.5709211826324463,
+          6.0,
+          6.380000114440918
+        ],
+        [
+          "trunk-1",
+          546,
+          0.557013213634491,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-2",
+          546,
+          0.6462293863296509,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-3",
+          546,
+          0.5745355486869812,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "trunk-4",
+          546,
+          0.5718441009521484,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "trunk-5",
+          546,
+          0.7030117511749268,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "trunk-lateBasal",
+          546,
+          0.7689337134361267,
+          7.0,
+          7.380000114440918
+        ],
+        [
+          "trunk-lateSkirtLeft",
+          546,
+          0.713039755821228,
+          5.0,
+          5.380000114440918
+        ],
+        [
+          "trunk-lateCrownA",
+          376,
+          0.8128422498703003,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "trunk-lateCrownB",
+          376,
+          0.717271625995636,
+          12.999999046325684,
+          13.38000202178955
+        ]
+      ],
+      "1182": [
+        [
+          "trunk",
+          5154,
+          0.49227192997932434,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "trunk-0",
+          546,
+          0.5709211826324463,
+          6.0,
+          6.380000114440918
+        ],
+        [
+          "trunk-1",
+          546,
+          0.557013213634491,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-2",
+          546,
+          0.6462293863296509,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-3",
+          546,
+          0.5745355486869812,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "trunk-4",
+          546,
+          0.5718441009521484,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "trunk-5",
+          546,
+          0.7030117511749268,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "trunk-lateBasal",
+          546,
+          0.7689337134361267,
+          7.0,
+          7.380000114440918
+        ],
+        [
+          "trunk-lateSkirtLeft",
+          546,
+          0.713039755821228,
+          5.0,
+          5.380000114440918
+        ],
+        [
+          "trunk-lateCrownA",
+          376,
+          0.8128422498703003,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "trunk-lateCrownB",
+          376,
+          0.717271625995636,
+          12.999999046325684,
+          13.38000202178955
+        ]
+      ],
+      "1326": [
+        [
+          "trunk",
+          5154,
+          0.49227192997932434,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "trunk-0",
+          546,
+          0.5709211826324463,
+          6.0,
+          6.380000114440918
+        ],
+        [
+          "trunk-1",
+          546,
+          0.557013213634491,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-2",
+          546,
+          0.6462293863296509,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-3",
+          546,
+          0.5745355486869812,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "trunk-4",
+          546,
+          0.5718441009521484,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "trunk-5",
+          546,
+          0.7030117511749268,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "trunk-lateBasal",
+          546,
+          0.7689337134361267,
+          7.0,
+          7.380000114440918
+        ],
+        [
+          "trunk-lateSkirtLeft",
+          546,
+          0.713039755821228,
+          5.0,
+          5.380000114440918
+        ],
+        [
+          "trunk-lateCrownA",
+          376,
+          0.8128422498703003,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "trunk-lateCrownB",
+          376,
+          0.717271625995636,
+          12.999999046325684,
+          13.38000202178955
+        ]
+      ],
+      "1509": [
+        [
+          "trunk",
+          5154,
+          0.49227192997932434,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "trunk-0",
+          546,
+          0.5709211826324463,
+          6.0,
+          6.380000114440918
+        ],
+        [
+          "trunk-1",
+          546,
+          0.557013213634491,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-2",
+          546,
+          0.6462293863296509,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-3",
+          546,
+          0.5745355486869812,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "trunk-4",
+          546,
+          0.5718441009521484,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "trunk-5",
+          546,
+          0.7030117511749268,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "trunk-lateBasal",
+          546,
+          0.7689337134361267,
+          7.0,
+          7.380000114440918
+        ],
+        [
+          "trunk-lateSkirtLeft",
+          546,
+          0.713039755821228,
+          5.0,
+          5.380000114440918
+        ],
+        [
+          "trunk-lateCrownA",
+          376,
+          0.8128422498703003,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "trunk-lateCrownB",
+          376,
+          0.717271625995636,
+          12.999999046325684,
+          13.38000202178955
+        ]
+      ],
+      "3516": [
+        [
+          "trunk",
+          20610,
+          0.49227192997932434,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "trunk-0",
+          546,
+          0.5709211826324463,
+          6.0,
+          6.380000114440918
+        ],
+        [
+          "trunk-1",
+          546,
+          0.557013213634491,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-2",
+          546,
+          0.6462293863296509,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-3",
+          546,
+          0.5745355486869812,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "trunk-4",
+          546,
+          0.5718441009521484,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "trunk-5",
+          546,
+          0.7030117511749268,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "trunk-lateBasal",
+          546,
+          0.7689337134361267,
+          7.0,
+          7.380000114440918
+        ],
+        [
+          "trunk-lateSkirtLeft",
+          546,
+          0.713039755821228,
+          5.0,
+          5.380000114440918
+        ],
+        [
+          "trunk-lateCrownA",
+          376,
+          0.8128422498703003,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "trunk-lateCrownB",
+          376,
+          0.717271625995636,
+          12.999999046325684,
+          13.38000202178955
+        ]
+      ],
+      "4246": [
+        [
+          "trunk",
+          20610,
+          0.49227192997932434,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "trunk-0",
+          546,
+          0.5709211826324463,
+          6.0,
+          6.380000114440918
+        ],
+        [
+          "trunk-1",
+          546,
+          0.557013213634491,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-2",
+          546,
+          0.6462293863296509,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-3",
+          546,
+          0.5745355486869812,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "trunk-4",
+          546,
+          0.5718441009521484,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "trunk-5",
+          546,
+          0.7030117511749268,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "trunk-lateBasal",
+          546,
+          0.7689337134361267,
+          7.0,
+          7.380000114440918
+        ],
+        [
+          "trunk-lateSkirtLeft",
+          546,
+          0.713039755821228,
+          5.0,
+          5.380000114440918
+        ],
+        [
+          "trunk-lateCrownA",
+          376,
+          0.8128422498703003,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "trunk-lateCrownB",
+          376,
+          0.717271625995636,
+          12.999999046325684,
+          13.38000202178955
+        ]
+      ],
+      "6436": [
+        [
+          "trunk",
+          20610,
+          0.49227192997932434,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "trunk-0",
+          546,
+          0.5709211826324463,
+          6.0,
+          6.380000114440918
+        ],
+        [
+          "trunk-1",
+          546,
+          0.557013213634491,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-2",
+          546,
+          0.6462293863296509,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-3",
+          546,
+          0.5745355486869812,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "trunk-4",
+          546,
+          0.5718441009521484,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "trunk-5",
+          546,
+          0.7030117511749268,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "trunk-lateBasal",
+          546,
+          0.7689337134361267,
+          7.0,
+          7.380000114440918
+        ],
+        [
+          "trunk-lateSkirtLeft",
+          546,
+          0.713039755821228,
+          5.0,
+          5.380000114440918
+        ],
+        [
+          "trunk-lateCrownA",
+          376,
+          0.8128422498703003,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "trunk-lateCrownB",
+          376,
+          0.717271625995636,
+          12.999999046325684,
+          13.38000202178955
+        ]
+      ],
+      "9617": [
+        [
+          "trunk",
+          20610,
+          0.49227192997932434,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "trunk-0",
+          546,
+          0.5709211826324463,
+          6.0,
+          6.380000114440918
+        ],
+        [
+          "trunk-1",
+          546,
+          0.557013213634491,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-2",
+          546,
+          0.6462293863296509,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-3",
+          546,
+          0.5745355486869812,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "trunk-4",
+          546,
+          0.5718441009521484,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "trunk-5",
+          546,
+          0.7030117511749268,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "trunk-lateBasal",
+          546,
+          0.7689337134361267,
+          7.0,
+          7.380000114440918
+        ],
+        [
+          "trunk-lateSkirtLeft",
+          546,
+          0.713039755821228,
+          5.0,
+          5.380000114440918
+        ],
+        [
+          "trunk-lateCrownA",
+          376,
+          0.8128422498703003,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "trunk-lateCrownB",
+          376,
+          0.717271625995636,
+          12.999999046325684,
+          13.38000202178955
+        ]
+      ],
+      "9721": [
+        [
+          "trunk",
+          20610,
+          0.49227192997932434,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "trunk-0",
+          546,
+          0.5709211826324463,
+          6.0,
+          6.380000114440918
+        ],
+        [
+          "trunk-1",
+          546,
+          0.557013213634491,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-2",
+          546,
+          0.6462293863296509,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-3",
+          546,
+          0.5745355486869812,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "trunk-4",
+          546,
+          0.5718441009521484,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "trunk-5",
+          546,
+          0.7030117511749268,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "trunk-lateBasal",
+          546,
+          0.7689337134361267,
+          7.0,
+          7.380000114440918
+        ],
+        [
+          "trunk-lateSkirtLeft",
+          546,
+          0.713039755821228,
+          5.0,
+          5.380000114440918
+        ],
+        [
+          "trunk-lateCrownA",
+          376,
+          0.8128422498703003,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "trunk-lateCrownB",
+          376,
+          0.717271625995636,
+          12.999999046325684,
+          13.38000202178955
+        ]
+      ],
+      "9826": [
+        [
+          "trunk",
+          20610,
+          0.49227192997932434,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "trunk-0",
+          546,
+          0.5709211826324463,
+          6.0,
+          6.380000114440918
+        ],
+        [
+          "trunk-1",
+          546,
+          0.557013213634491,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-2",
+          546,
+          0.6462293863296509,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-3",
+          546,
+          0.5745355486869812,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "trunk-4",
+          546,
+          0.5718441009521484,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "trunk-5",
+          546,
+          0.7030117511749268,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "trunk-lateBasal",
+          546,
+          0.7689337134361267,
+          7.0,
+          7.380000114440918
+        ],
+        [
+          "trunk-lateSkirtLeft",
+          546,
+          0.713039755821228,
+          5.0,
+          5.380000114440918
+        ],
+        [
+          "trunk-lateCrownA",
+          376,
+          0.8128422498703003,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "trunk-lateCrownB",
+          376,
+          0.717271625995636,
+          12.999999046325684,
+          13.38000202178955
+        ]
+      ],
+      "9904": [
+        [
+          "trunk",
+          20610,
+          0.49227192997932434,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "trunk-0",
+          546,
+          0.5709211826324463,
+          6.0,
+          6.380000114440918
+        ],
+        [
+          "trunk-1",
+          546,
+          0.557013213634491,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-2",
+          546,
+          0.6462293863296509,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-3",
+          546,
+          0.5745355486869812,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "trunk-4",
+          546,
+          0.5718441009521484,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "trunk-5",
+          546,
+          0.7030117511749268,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "trunk-lateBasal",
+          546,
+          0.7689337134361267,
+          7.0,
+          7.380000114440918
+        ],
+        [
+          "trunk-lateSkirtLeft",
+          546,
+          0.713039755821228,
+          5.0,
+          5.380000114440918
+        ],
+        [
+          "trunk-lateCrownA",
+          376,
+          0.8128422498703003,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "trunk-lateCrownB",
+          376,
+          0.717271625995636,
+          12.999999046325684,
+          13.38000202178955
+        ]
+      ],
+      "989": [
+        [
+          "01 / First Wood / Leader",
+          5154,
+          0.49227192997932434,
+          0.0,
+          0.520000159740448
+        ]
+      ],
+      "1100": [
+        [
+          "01 / First Wood / Leader",
+          5154,
+          0.49227192997932434,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "01 / First Wood / Lateral",
+          280,
+          0.06371857225894928,
+          0.3499999940395355,
+          0.7099999785423279
+        ]
+      ],
+      "1114": [
+        [
+          "01 / First Wood / Leader",
+          5154,
+          0.49227192997932434,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "01 / First Wood / Lateral",
+          280,
+          0.06371857225894928,
+          0.3499999940395355,
+          0.7099999785423279
+        ]
+      ],
+      "1127": [
+        [
+          "01 / First Wood / Leader",
+          5154,
+          0.49227192997932434,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "01 / First Wood / Lateral",
+          280,
+          0.06371857225894928,
+          0.3499999940395355,
+          0.7099999785423279
+        ]
+      ],
+      "1248": [
+        [
+          "trunk",
+          5154,
+          0.49227192997932434,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "trunk-0",
+          546,
+          0.5709211826324463,
+          6.0,
+          6.380000114440918
+        ],
+        [
+          "trunk-1",
+          546,
+          0.557013213634491,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-2",
+          546,
+          0.6462293863296509,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-3",
+          546,
+          0.5745355486869812,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "trunk-4",
+          546,
+          0.5718441009521484,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "trunk-5",
+          546,
+          0.7030117511749268,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "trunk-lateBasal",
+          546,
+          0.7689337134361267,
+          7.0,
+          7.380000114440918
+        ],
+        [
+          "trunk-lateSkirtLeft",
+          546,
+          0.713039755821228,
+          5.0,
+          5.380000114440918
+        ],
+        [
+          "trunk-lateCrownA",
+          376,
+          0.8128422498703003,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "trunk-lateCrownB",
+          376,
+          0.717271625995636,
+          12.999999046325684,
+          13.38000202178955
+        ]
+      ],
+      "1510": [
+        [
+          "trunk",
+          5154,
+          0.49227192997932434,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "trunk-0",
+          546,
+          0.5709211826324463,
+          6.0,
+          6.380000114440918
+        ],
+        [
+          "trunk-1",
+          546,
+          0.557013213634491,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-2",
+          546,
+          0.6462293863296509,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-3",
+          546,
+          0.5745355486869812,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "trunk-4",
+          546,
+          0.5718441009521484,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "trunk-5",
+          546,
+          0.7030117511749268,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "trunk-lateBasal",
+          546,
+          0.7689337134361267,
+          7.0,
+          7.380000114440918
+        ],
+        [
+          "trunk-lateSkirtLeft",
+          546,
+          0.713039755821228,
+          5.0,
+          5.380000114440918
+        ],
+        [
+          "trunk-lateCrownA",
+          376,
+          0.8128422498703003,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "trunk-lateCrownB",
+          376,
+          0.717271625995636,
+          12.999999046325684,
+          13.38000202178955
+        ]
+      ],
+      "2682": [
+        [
+          "trunk",
+          5154,
+          0.49227192997932434,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "trunk-0",
+          546,
+          0.5709211826324463,
+          6.0,
+          6.380000114440918
+        ],
+        [
+          "trunk-1",
+          546,
+          0.557013213634491,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-2",
+          546,
+          0.6462293863296509,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-3",
+          546,
+          0.5745355486869812,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "trunk-4",
+          546,
+          0.5718441009521484,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "trunk-5",
+          546,
+          0.7030117511749268,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "trunk-lateBasal",
+          546,
+          0.7689337134361267,
+          7.0,
+          7.380000114440918
+        ],
+        [
+          "trunk-lateSkirtLeft",
+          546,
+          0.713039755821228,
+          5.0,
+          5.380000114440918
+        ],
+        [
+          "trunk-lateCrownA",
+          376,
+          0.8128422498703003,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "trunk-lateCrownB",
+          376,
+          0.717271625995636,
+          12.999999046325684,
+          13.38000202178955
+        ]
+      ],
+      "3151": [
+        [
+          "trunk",
+          20610,
+          0.49227192997932434,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "trunk-0",
+          546,
+          0.5709211826324463,
+          6.0,
+          6.380000114440918
+        ],
+        [
+          "trunk-1",
+          546,
+          0.557013213634491,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-2",
+          546,
+          0.6462293863296509,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-3",
+          546,
+          0.5745355486869812,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "trunk-4",
+          546,
+          0.5718441009521484,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "trunk-5",
+          546,
+          0.7030117511749268,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "trunk-lateBasal",
+          546,
+          0.7689337134361267,
+          7.0,
+          7.380000114440918
+        ],
+        [
+          "trunk-lateSkirtLeft",
+          546,
+          0.713039755821228,
+          5.0,
+          5.380000114440918
+        ],
+        [
+          "trunk-lateCrownA",
+          376,
+          0.8128422498703003,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "trunk-lateCrownB",
+          376,
+          0.717271625995636,
+          12.999999046325684,
+          13.38000202178955
+        ]
+      ],
+      "8991": [
+        [
+          "trunk",
+          20610,
+          0.49227192997932434,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "trunk-0",
+          546,
+          0.5709211826324463,
+          6.0,
+          6.380000114440918
+        ],
+        [
+          "trunk-1",
+          546,
+          0.557013213634491,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-2",
+          546,
+          0.6462293863296509,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-3",
+          546,
+          0.5745355486869812,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "trunk-4",
+          546,
+          0.5718441009521484,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "trunk-5",
+          546,
+          0.7030117511749268,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "trunk-lateBasal",
+          546,
+          0.7689337134361267,
+          7.0,
+          7.380000114440918
+        ],
+        [
+          "trunk-lateSkirtLeft",
+          546,
+          0.713039755821228,
+          5.0,
+          5.380000114440918
+        ],
+        [
+          "trunk-lateCrownA",
+          376,
+          0.8128422498703003,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "trunk-lateCrownB",
+          376,
+          0.717271625995636,
+          12.999999046325684,
+          13.38000202178955
+        ]
+      ],
+      "9539": [
+        [
+          "trunk",
+          20610,
+          0.49227192997932434,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "trunk-0",
+          546,
+          0.5709211826324463,
+          6.0,
+          6.380000114440918
+        ],
+        [
+          "trunk-1",
+          546,
+          0.557013213634491,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-2",
+          546,
+          0.6462293863296509,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-3",
+          546,
+          0.5745355486869812,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "trunk-4",
+          546,
+          0.5718441009521484,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "trunk-5",
+          546,
+          0.7030117511749268,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "trunk-lateBasal",
+          546,
+          0.7689337134361267,
+          7.0,
+          7.380000114440918
+        ],
+        [
+          "trunk-lateSkirtLeft",
+          546,
+          0.713039755821228,
+          5.0,
+          5.380000114440918
+        ],
+        [
+          "trunk-lateCrownA",
+          376,
+          0.8128422498703003,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "trunk-lateCrownB",
+          376,
+          0.717271625995636,
+          12.999999046325684,
+          13.38000202178955
+        ]
+      ],
+      "9540": [
+        [
+          "trunk",
+          20610,
+          0.49227192997932434,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "trunk-0",
+          546,
+          0.5709211826324463,
+          6.0,
+          6.380000114440918
+        ],
+        [
+          "trunk-1",
+          546,
+          0.557013213634491,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-2",
+          546,
+          0.6462293863296509,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-3",
+          546,
+          0.5745355486869812,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "trunk-4",
+          546,
+          0.5718441009521484,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "trunk-5",
+          546,
+          0.7030117511749268,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "trunk-lateBasal",
+          546,
+          0.7689337134361267,
+          7.0,
+          7.380000114440918
+        ],
+        [
+          "trunk-lateSkirtLeft",
+          546,
+          0.713039755821228,
+          5.0,
+          5.380000114440918
+        ],
+        [
+          "trunk-lateCrownA",
+          376,
+          0.8128422498703003,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "trunk-lateCrownB",
+          376,
+          0.717271625995636,
+          12.999999046325684,
+          13.38000202178955
+        ]
+      ],
+      "9581": [
+        [
+          "trunk",
+          20610,
+          0.49227192997932434,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "trunk-0",
+          546,
+          0.5709211826324463,
+          6.0,
+          6.380000114440918
+        ],
+        [
+          "trunk-1",
+          546,
+          0.557013213634491,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-2",
+          546,
+          0.6462293863296509,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-3",
+          546,
+          0.5745355486869812,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "trunk-4",
+          546,
+          0.5718441009521484,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "trunk-5",
+          546,
+          0.7030117511749268,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "trunk-lateBasal",
+          546,
+          0.7689337134361267,
+          7.0,
+          7.380000114440918
+        ],
+        [
+          "trunk-lateSkirtLeft",
+          546,
+          0.713039755821228,
+          5.0,
+          5.380000114440918
+        ],
+        [
+          "trunk-lateCrownA",
+          376,
+          0.8128422498703003,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "trunk-lateCrownB",
+          376,
+          0.717271625995636,
+          12.999999046325684,
+          13.38000202178955
+        ]
+      ],
+      "458": [
+        [
+          "trunk",
+          20610,
+          0.49227192997932434,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "trunk-0",
+          546,
+          0.5709211826324463,
+          6.0,
+          6.380000114440918
+        ],
+        [
+          "trunk-1",
+          546,
+          0.557013213634491,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-2",
+          546,
+          0.6462293863296509,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-3",
+          546,
+          0.5745355486869812,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "trunk-4",
+          546,
+          0.5718441009521484,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "trunk-5",
+          546,
+          0.7030117511749268,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "trunk-lateBasal",
+          546,
+          0.7689337134361267,
+          7.0,
+          7.380000114440918
+        ],
+        [
+          "trunk-lateSkirtLeft",
+          546,
+          0.713039755821228,
+          5.0,
+          5.380000114440918
+        ],
+        [
+          "trunk-lateCrownA",
+          376,
+          0.8128422498703003,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "trunk-lateCrownB",
+          376,
+          0.717271625995636,
+          12.999999046325684,
+          13.38000202178955
+        ]
+      ],
+      "556": [
+        [
+          "trunk",
+          20610,
+          0.49227192997932434,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "trunk-0",
+          546,
+          0.5709211826324463,
+          6.0,
+          6.380000114440918
+        ],
+        [
+          "trunk-1",
+          546,
+          0.557013213634491,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-2",
+          546,
+          0.6462293863296509,
+          8.0,
+          8.380000114440918
+        ],
+        [
+          "trunk-3",
+          546,
+          0.5745355486869812,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "trunk-4",
+          546,
+          0.5718441009521484,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "trunk-5",
+          546,
+          0.7030117511749268,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "trunk-lateBasal",
+          546,
+          0.7689337134361267,
+          7.0,
+          7.380000114440918
+        ],
+        [
+          "trunk-lateSkirtLeft",
+          546,
+          0.713039755821228,
+          5.0,
+          5.380000114440918
+        ],
+        [
+          "trunk-lateCrownA",
+          376,
+          0.8128422498703003,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "trunk-lateCrownB",
+          376,
+          0.717271625995636,
+          12.999999046325684,
+          13.38000202178955
+        ]
+      ]
+    },
+    "04": {
+      "978": [
+        [
+          "04 / First Wood / Leader",
+          5154,
+          0.5481845140457153,
+          0.0,
+          0.520000159740448
+        ]
+      ],
+      "1069": [
+        [
+          "04 / First Wood / Leader",
+          5154,
+          0.5481845140457153,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "04 / First Wood / Lateral",
+          280,
+          0.0662662461400032,
+          0.3499999940395355,
+          0.7099999785423279
+        ]
+      ],
+      "1133": [
+        [
+          "04 / First Wood / Leader",
+          5154,
+          0.5481845140457153,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "04 / First Wood / Lateral",
+          280,
+          0.0662662461400032,
+          0.3499999940395355,
+          0.7099999785423279
+        ]
+      ],
+      "1144": [
+        [
+          "04 / First Wood / Leader",
+          5154,
+          0.5481845140457153,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "04 / First Wood / Lateral",
+          280,
+          0.0662662461400032,
+          0.3499999940395355,
+          0.7099999785423279
+        ]
+      ],
+      "1145": [
+        [
+          "P / trunk",
+          5154,
+          0.5481845140457153,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "P / trunk-0",
+          546,
+          0.7930907607078552,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "P / trunk-1",
+          546,
+          0.9178364276885986,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "P / trunk-2",
+          546,
+          0.7442126870155334,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-3",
+          546,
+          0.8505426645278931,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-4",
+          546,
+          0.8144072890281677,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-5",
+          546,
+          0.9074897766113281,
+          14.0,
+          14.38000202178955
+        ],
+        [
+          "P / trunk-lateBasal",
+          546,
+          0.6858455538749695,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-lateSkirtLeft",
+          546,
+          0.7268844842910767,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "P / trunk-lateCrownA",
+          376,
+          0.6643224954605103,
+          13.999998092651367,
+          14.380001068115234
+        ],
+        [
+          "P / trunk-lateCrownB",
+          376,
+          0.6623538732528687,
+          14.999998092651367,
+          15.380001068115234
+        ]
+      ],
+      "1182": [
+        [
+          "P / trunk",
+          5154,
+          0.5481845140457153,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "P / trunk-0",
+          546,
+          0.7930907607078552,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "P / trunk-1",
+          546,
+          0.9178364276885986,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "P / trunk-2",
+          546,
+          0.7442126870155334,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-3",
+          546,
+          0.8505426645278931,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-4",
+          546,
+          0.8144072890281677,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-5",
+          546,
+          0.9074897766113281,
+          14.0,
+          14.38000202178955
+        ],
+        [
+          "P / trunk-lateBasal",
+          546,
+          0.6858455538749695,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-lateSkirtLeft",
+          546,
+          0.7268844842910767,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "P / trunk-lateCrownA",
+          376,
+          0.6643224954605103,
+          13.999998092651367,
+          14.380001068115234
+        ],
+        [
+          "P / trunk-lateCrownB",
+          376,
+          0.6623538732528687,
+          14.999998092651367,
+          15.380001068115234
+        ]
+      ],
+      "1326": [
+        [
+          "P / trunk",
+          5154,
+          0.5481845140457153,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "P / trunk-0",
+          546,
+          0.7930907607078552,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "P / trunk-1",
+          546,
+          0.9178364276885986,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "P / trunk-2",
+          546,
+          0.7442126870155334,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-3",
+          546,
+          0.8505426645278931,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-4",
+          546,
+          0.8144072890281677,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-5",
+          546,
+          0.9074897766113281,
+          14.0,
+          14.38000202178955
+        ],
+        [
+          "P / trunk-lateBasal",
+          546,
+          0.6858455538749695,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-lateSkirtLeft",
+          546,
+          0.7268844842910767,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "P / trunk-lateCrownA",
+          376,
+          0.6643224954605103,
+          13.999998092651367,
+          14.380001068115234
+        ],
+        [
+          "P / trunk-lateCrownB",
+          376,
+          0.6623538732528687,
+          14.999998092651367,
+          15.380001068115234
+        ]
+      ],
+      "1509": [
+        [
+          "P / trunk",
+          5154,
+          0.5481845140457153,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "P / trunk-0",
+          546,
+          0.7930907607078552,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "P / trunk-1",
+          546,
+          0.9178364276885986,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "P / trunk-2",
+          546,
+          0.7442126870155334,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-3",
+          546,
+          0.8505426645278931,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-4",
+          546,
+          0.8144072890281677,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-5",
+          546,
+          0.9074897766113281,
+          14.0,
+          14.38000202178955
+        ],
+        [
+          "P / trunk-lateBasal",
+          546,
+          0.6858455538749695,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-lateSkirtLeft",
+          546,
+          0.7268844842910767,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "P / trunk-lateCrownA",
+          376,
+          0.6643224954605103,
+          13.999998092651367,
+          14.380001068115234
+        ],
+        [
+          "P / trunk-lateCrownB",
+          376,
+          0.6623538732528687,
+          14.999998092651367,
+          15.380001068115234
+        ]
+      ],
+      "3516": [
+        [
+          "P / trunk",
+          5154,
+          0.5481845140457153,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "P / trunk-0",
+          546,
+          0.7930907607078552,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "P / trunk-1",
+          546,
+          0.9178364276885986,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "P / trunk-2",
+          546,
+          0.7442126870155334,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-3",
+          546,
+          0.8505426645278931,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-4",
+          546,
+          0.8144072890281677,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-5",
+          546,
+          0.9074897766113281,
+          14.0,
+          14.38000202178955
+        ],
+        [
+          "P / trunk-lateBasal",
+          546,
+          0.6858455538749695,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-lateSkirtLeft",
+          546,
+          0.7268844842910767,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "P / trunk-lateCrownA",
+          376,
+          0.6643224954605103,
+          13.999998092651367,
+          14.380001068115234
+        ],
+        [
+          "P / trunk-lateCrownB",
+          376,
+          0.6623538732528687,
+          14.999998092651367,
+          15.380001068115234
+        ]
+      ],
+      "4246": [
+        [
+          "P / trunk",
+          20610,
+          0.5481845140457153,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "P / trunk-0",
+          546,
+          0.7930907607078552,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "P / trunk-1",
+          546,
+          0.9178364276885986,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "P / trunk-2",
+          546,
+          0.7442126870155334,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-3",
+          546,
+          0.8505426645278931,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-4",
+          546,
+          0.8144072890281677,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-5",
+          546,
+          0.9074897766113281,
+          14.0,
+          14.38000202178955
+        ],
+        [
+          "P / trunk-lateBasal",
+          546,
+          0.6858455538749695,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-lateSkirtLeft",
+          546,
+          0.7268844842910767,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "P / trunk-lateCrownA",
+          376,
+          0.6643224954605103,
+          13.999998092651367,
+          14.380001068115234
+        ],
+        [
+          "P / trunk-lateCrownB",
+          376,
+          0.6623538732528687,
+          14.999998092651367,
+          15.380001068115234
+        ]
+      ],
+      "6436": [
+        [
+          "P / trunk",
+          20610,
+          0.5481845140457153,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "P / trunk-0",
+          546,
+          0.7930907607078552,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "P / trunk-1",
+          546,
+          0.9178364276885986,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "P / trunk-2",
+          546,
+          0.7442126870155334,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-3",
+          546,
+          0.8505426645278931,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-4",
+          546,
+          0.8144072890281677,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-5",
+          546,
+          0.9074897766113281,
+          14.0,
+          14.38000202178955
+        ],
+        [
+          "P / trunk-lateBasal",
+          546,
+          0.6858455538749695,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-lateSkirtLeft",
+          546,
+          0.7268844842910767,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "P / trunk-lateCrownA",
+          376,
+          0.6643224954605103,
+          13.999998092651367,
+          14.380001068115234
+        ],
+        [
+          "P / trunk-lateCrownB",
+          376,
+          0.6623538732528687,
+          14.999998092651367,
+          15.380001068115234
+        ]
+      ],
+      "9617": [
+        [
+          "P / trunk",
+          20610,
+          0.5481845140457153,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "P / trunk-0",
+          546,
+          0.7930907607078552,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "P / trunk-1",
+          546,
+          0.9178364276885986,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "P / trunk-2",
+          546,
+          0.7442126870155334,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-3",
+          546,
+          0.8505426645278931,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-4",
+          546,
+          0.8144072890281677,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-5",
+          546,
+          0.9074897766113281,
+          14.0,
+          14.38000202178955
+        ],
+        [
+          "P / trunk-lateBasal",
+          546,
+          0.6858455538749695,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-lateSkirtLeft",
+          546,
+          0.7268844842910767,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "P / trunk-lateCrownA",
+          376,
+          0.6643224954605103,
+          13.999998092651367,
+          14.380001068115234
+        ],
+        [
+          "P / trunk-lateCrownB",
+          376,
+          0.6623538732528687,
+          14.999998092651367,
+          15.380001068115234
+        ]
+      ],
+      "9721": [
+        [
+          "P / trunk",
+          20610,
+          0.5481845140457153,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "P / trunk-0",
+          546,
+          0.7930907607078552,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "P / trunk-1",
+          546,
+          0.9178364276885986,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "P / trunk-2",
+          546,
+          0.7442126870155334,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-3",
+          546,
+          0.8505426645278931,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-4",
+          546,
+          0.8144072890281677,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-5",
+          546,
+          0.9074897766113281,
+          14.0,
+          14.38000202178955
+        ],
+        [
+          "P / trunk-lateBasal",
+          546,
+          0.6858455538749695,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-lateSkirtLeft",
+          546,
+          0.7268844842910767,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "P / trunk-lateCrownA",
+          376,
+          0.6643224954605103,
+          13.999998092651367,
+          14.380001068115234
+        ],
+        [
+          "P / trunk-lateCrownB",
+          376,
+          0.6623538732528687,
+          14.999998092651367,
+          15.380001068115234
+        ]
+      ],
+      "9826": [
+        [
+          "P / trunk",
+          20610,
+          0.5481845140457153,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "P / trunk-0",
+          546,
+          0.7930907607078552,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "P / trunk-1",
+          546,
+          0.9178364276885986,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "P / trunk-2",
+          546,
+          0.7442126870155334,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-3",
+          546,
+          0.8505426645278931,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-4",
+          546,
+          0.8144072890281677,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-5",
+          546,
+          0.9074897766113281,
+          14.0,
+          14.38000202178955
+        ],
+        [
+          "P / trunk-lateBasal",
+          546,
+          0.6858455538749695,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-lateSkirtLeft",
+          546,
+          0.7268844842910767,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "P / trunk-lateCrownA",
+          376,
+          0.6643224954605103,
+          13.999998092651367,
+          14.380001068115234
+        ],
+        [
+          "P / trunk-lateCrownB",
+          376,
+          0.6623538732528687,
+          14.999998092651367,
+          15.380001068115234
+        ]
+      ],
+      "9904": [
+        [
+          "P / trunk",
+          20610,
+          0.5481845140457153,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "P / trunk-0",
+          546,
+          0.7930907607078552,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "P / trunk-1",
+          546,
+          0.9178364276885986,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "P / trunk-2",
+          546,
+          0.7442126870155334,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-3",
+          546,
+          0.8505426645278931,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-4",
+          546,
+          0.8144072890281677,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-5",
+          546,
+          0.9074897766113281,
+          14.0,
+          14.38000202178955
+        ],
+        [
+          "P / trunk-lateBasal",
+          546,
+          0.6858455538749695,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-lateSkirtLeft",
+          546,
+          0.7268844842910767,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "P / trunk-lateCrownA",
+          376,
+          0.6643224954605103,
+          13.999998092651367,
+          14.380001068115234
+        ],
+        [
+          "P / trunk-lateCrownB",
+          376,
+          0.6623538732528687,
+          14.999998092651367,
+          15.380001068115234
+        ]
+      ],
+      "989": [
+        [
+          "04 / First Wood / Leader",
+          5154,
+          0.5481845140457153,
+          0.0,
+          0.520000159740448
+        ]
+      ],
+      "1100": [
+        [
+          "04 / First Wood / Leader",
+          5154,
+          0.5481845140457153,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "04 / First Wood / Lateral",
+          280,
+          0.0662662461400032,
+          0.3499999940395355,
+          0.7099999785423279
+        ]
+      ],
+      "1114": [
+        [
+          "04 / First Wood / Leader",
+          5154,
+          0.5481845140457153,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "04 / First Wood / Lateral",
+          280,
+          0.0662662461400032,
+          0.3499999940395355,
+          0.7099999785423279
+        ]
+      ],
+      "1127": [
+        [
+          "04 / First Wood / Leader",
+          5154,
+          0.5481845140457153,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "04 / First Wood / Lateral",
+          280,
+          0.0662662461400032,
+          0.3499999940395355,
+          0.7099999785423279
+        ]
+      ],
+      "1248": [
+        [
+          "P / trunk",
+          5154,
+          0.5481845140457153,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "P / trunk-0",
+          546,
+          0.7930907607078552,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "P / trunk-1",
+          546,
+          0.9178364276885986,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "P / trunk-2",
+          546,
+          0.7442126870155334,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-3",
+          546,
+          0.8505426645278931,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-4",
+          546,
+          0.8144072890281677,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-5",
+          546,
+          0.9074897766113281,
+          14.0,
+          14.38000202178955
+        ],
+        [
+          "P / trunk-lateBasal",
+          546,
+          0.6858455538749695,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-lateSkirtLeft",
+          546,
+          0.7268844842910767,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "P / trunk-lateCrownA",
+          376,
+          0.6643224954605103,
+          13.999998092651367,
+          14.380001068115234
+        ],
+        [
+          "P / trunk-lateCrownB",
+          376,
+          0.6623538732528687,
+          14.999998092651367,
+          15.380001068115234
+        ]
+      ],
+      "1510": [
+        [
+          "P / trunk",
+          5154,
+          0.5481845140457153,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "P / trunk-0",
+          546,
+          0.7930907607078552,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "P / trunk-1",
+          546,
+          0.9178364276885986,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "P / trunk-2",
+          546,
+          0.7442126870155334,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-3",
+          546,
+          0.8505426645278931,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-4",
+          546,
+          0.8144072890281677,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-5",
+          546,
+          0.9074897766113281,
+          14.0,
+          14.38000202178955
+        ],
+        [
+          "P / trunk-lateBasal",
+          546,
+          0.6858455538749695,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-lateSkirtLeft",
+          546,
+          0.7268844842910767,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "P / trunk-lateCrownA",
+          376,
+          0.6643224954605103,
+          13.999998092651367,
+          14.380001068115234
+        ],
+        [
+          "P / trunk-lateCrownB",
+          376,
+          0.6623538732528687,
+          14.999998092651367,
+          15.380001068115234
+        ]
+      ],
+      "2682": [
+        [
+          "P / trunk",
+          5154,
+          0.5481845140457153,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "P / trunk-0",
+          546,
+          0.7930907607078552,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "P / trunk-1",
+          546,
+          0.9178364276885986,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "P / trunk-2",
+          546,
+          0.7442126870155334,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-3",
+          546,
+          0.8505426645278931,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-4",
+          546,
+          0.8144072890281677,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-5",
+          546,
+          0.9074897766113281,
+          14.0,
+          14.38000202178955
+        ],
+        [
+          "P / trunk-lateBasal",
+          546,
+          0.6858455538749695,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-lateSkirtLeft",
+          546,
+          0.7268844842910767,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "P / trunk-lateCrownA",
+          376,
+          0.6643224954605103,
+          13.999998092651367,
+          14.380001068115234
+        ],
+        [
+          "P / trunk-lateCrownB",
+          376,
+          0.6623538732528687,
+          14.999998092651367,
+          15.380001068115234
+        ]
+      ],
+      "3151": [
+        [
+          "P / trunk",
+          5154,
+          0.5481845140457153,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "P / trunk-0",
+          546,
+          0.7930907607078552,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "P / trunk-1",
+          546,
+          0.9178364276885986,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "P / trunk-2",
+          546,
+          0.7442126870155334,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-3",
+          546,
+          0.8505426645278931,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-4",
+          546,
+          0.8144072890281677,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-5",
+          546,
+          0.9074897766113281,
+          14.0,
+          14.38000202178955
+        ],
+        [
+          "P / trunk-lateBasal",
+          546,
+          0.6858455538749695,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-lateSkirtLeft",
+          546,
+          0.7268844842910767,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "P / trunk-lateCrownA",
+          376,
+          0.6643224954605103,
+          13.999998092651367,
+          14.380001068115234
+        ],
+        [
+          "P / trunk-lateCrownB",
+          376,
+          0.6623538732528687,
+          14.999998092651367,
+          15.380001068115234
+        ]
+      ],
+      "8991": [
+        [
+          "P / trunk",
+          20610,
+          0.5481845140457153,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "P / trunk-0",
+          546,
+          0.7930907607078552,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "P / trunk-1",
+          546,
+          0.9178364276885986,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "P / trunk-2",
+          546,
+          0.7442126870155334,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-3",
+          546,
+          0.8505426645278931,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-4",
+          546,
+          0.8144072890281677,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-5",
+          546,
+          0.9074897766113281,
+          14.0,
+          14.38000202178955
+        ],
+        [
+          "P / trunk-lateBasal",
+          546,
+          0.6858455538749695,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-lateSkirtLeft",
+          546,
+          0.7268844842910767,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "P / trunk-lateCrownA",
+          376,
+          0.6643224954605103,
+          13.999998092651367,
+          14.380001068115234
+        ],
+        [
+          "P / trunk-lateCrownB",
+          376,
+          0.6623538732528687,
+          14.999998092651367,
+          15.380001068115234
+        ]
+      ],
+      "9539": [
+        [
+          "P / trunk",
+          20610,
+          0.5481845140457153,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "P / trunk-0",
+          546,
+          0.7930907607078552,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "P / trunk-1",
+          546,
+          0.9178364276885986,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "P / trunk-2",
+          546,
+          0.7442126870155334,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-3",
+          546,
+          0.8505426645278931,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-4",
+          546,
+          0.8144072890281677,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-5",
+          546,
+          0.9074897766113281,
+          14.0,
+          14.38000202178955
+        ],
+        [
+          "P / trunk-lateBasal",
+          546,
+          0.6858455538749695,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-lateSkirtLeft",
+          546,
+          0.7268844842910767,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "P / trunk-lateCrownA",
+          376,
+          0.6643224954605103,
+          13.999998092651367,
+          14.380001068115234
+        ],
+        [
+          "P / trunk-lateCrownB",
+          376,
+          0.6623538732528687,
+          14.999998092651367,
+          15.380001068115234
+        ]
+      ],
+      "9540": [
+        [
+          "P / trunk",
+          20610,
+          0.5481845140457153,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "P / trunk-0",
+          546,
+          0.7930907607078552,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "P / trunk-1",
+          546,
+          0.9178364276885986,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "P / trunk-2",
+          546,
+          0.7442126870155334,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-3",
+          546,
+          0.8505426645278931,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-4",
+          546,
+          0.8144072890281677,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-5",
+          546,
+          0.9074897766113281,
+          14.0,
+          14.38000202178955
+        ],
+        [
+          "P / trunk-lateBasal",
+          546,
+          0.6858455538749695,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-lateSkirtLeft",
+          546,
+          0.7268844842910767,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "P / trunk-lateCrownA",
+          376,
+          0.6643224954605103,
+          13.999998092651367,
+          14.380001068115234
+        ],
+        [
+          "P / trunk-lateCrownB",
+          376,
+          0.6623538732528687,
+          14.999998092651367,
+          15.380001068115234
+        ]
+      ],
+      "9581": [
+        [
+          "P / trunk",
+          20610,
+          0.5481845140457153,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "P / trunk-0",
+          546,
+          0.7930907607078552,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "P / trunk-1",
+          546,
+          0.9178364276885986,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "P / trunk-2",
+          546,
+          0.7442126870155334,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-3",
+          546,
+          0.8505426645278931,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-4",
+          546,
+          0.8144072890281677,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-5",
+          546,
+          0.9074897766113281,
+          14.0,
+          14.38000202178955
+        ],
+        [
+          "P / trunk-lateBasal",
+          546,
+          0.6858455538749695,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-lateSkirtLeft",
+          546,
+          0.7268844842910767,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "P / trunk-lateCrownA",
+          376,
+          0.6643224954605103,
+          13.999998092651367,
+          14.380001068115234
+        ],
+        [
+          "P / trunk-lateCrownB",
+          376,
+          0.6623538732528687,
+          14.999998092651367,
+          15.380001068115234
+        ]
+      ],
+      "458": [
+        [
+          "P / trunk",
+          20610,
+          0.5481845140457153,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "P / trunk-0",
+          546,
+          0.7930907607078552,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "P / trunk-1",
+          546,
+          0.9178364276885986,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "P / trunk-2",
+          546,
+          0.7442126870155334,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-3",
+          546,
+          0.8505426645278931,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-4",
+          546,
+          0.8144072890281677,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-5",
+          546,
+          0.9074897766113281,
+          14.0,
+          14.38000202178955
+        ],
+        [
+          "P / trunk-lateBasal",
+          546,
+          0.6858455538749695,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-lateSkirtLeft",
+          546,
+          0.7268844842910767,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "P / trunk-lateCrownA",
+          376,
+          0.6643224954605103,
+          13.999998092651367,
+          14.380001068115234
+        ],
+        [
+          "P / trunk-lateCrownB",
+          376,
+          0.6623538732528687,
+          14.999998092651367,
+          15.380001068115234
+        ]
+      ],
+      "556": [
+        [
+          "P / trunk",
+          20610,
+          0.5481845140457153,
+          0.0,
+          0.520000159740448
+        ],
+        [
+          "P / trunk-0",
+          546,
+          0.7930907607078552,
+          10.0,
+          10.380000114440918
+        ],
+        [
+          "P / trunk-1",
+          546,
+          0.9178364276885986,
+          12.0,
+          12.380001068115234
+        ],
+        [
+          "P / trunk-2",
+          546,
+          0.7442126870155334,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-3",
+          546,
+          0.8505426645278931,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-4",
+          546,
+          0.8144072890281677,
+          13.0,
+          13.380001068115234
+        ],
+        [
+          "P / trunk-5",
+          546,
+          0.9074897766113281,
+          14.0,
+          14.38000202178955
+        ],
+        [
+          "P / trunk-lateBasal",
+          546,
+          0.6858455538749695,
+          11.0,
+          11.380000114440918
+        ],
+        [
+          "P / trunk-lateSkirtLeft",
+          546,
+          0.7268844842910767,
+          9.0,
+          9.380000114440918
+        ],
+        [
+          "P / trunk-lateCrownA",
+          376,
+          0.6643224954605103,
+          13.999998092651367,
+          14.380001068115234
+        ],
+        [
+          "P / trunk-lateCrownB",
+          376,
+          0.6623538732528687,
+          14.999998092651367,
+          15.380001068115234
+        ]
+      ]
+    }
+  },
+  "scope": "Both files reopened in Blender 4.3.2. Exact mesh positions, edge indices, face loops and every shape-key XYZ; exact fcurve key coordinates and handles; old camera datablocks and packed maps. Primary branch evaluated vertex/transform hash and all native organ instance transforms at each named pose. No displacement or biology accuracy claimed."
+}
