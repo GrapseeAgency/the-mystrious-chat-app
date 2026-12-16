@@ -631,9 +631,16 @@ struct AnuxeveExplorePanel: View {
         let spotlight: Bool
         let token = UUID()
     }
+    private enum ExploreNoticeKind: String {
+        case unconfirmed = "Couldn’t confirm this profile. Try again."
+        case removed = "This profile is no longer in these results."
+    }
+    private struct ExploreNotice {
+        let tap: ExploreTap
+        let kind: ExploreNoticeKind
+    }
     @State private var profileTap: ExploreTap?
-    @State private var profileError: String?
-    @State private var profileErrorQuery: ExploreQuery?
+    @State private var profileError: ExploreNotice?
     @State private var pageIdentity:ExploreQuery?
     @State private var confirmed:AnuxeveDiscoveryPreference?
     @State private var draft:AnuxeveDiscoveryPreference?
@@ -693,7 +700,7 @@ struct AnuxeveExplorePanel: View {
     }
     private func invalidateSelection() {
         page = nil; pageIdentity = nil; pageError = nil
-        profileTap = nil; profileError = nil; profileErrorQuery = nil
+        profileTap = nil; profileError = nil
     }
     private func submitSearch() {
         guard canEditSearch, !searchMatches, exploreSearchIssue(needle) == nil else { return }
@@ -830,7 +837,9 @@ struct AnuxeveExplorePanel: View {
                                 }.buttonStyle(.borderless).disabled(saveIntent != nil)
                             }
                             if let profileTap, profileTap.query == browseKey { ProgressView("Confirming profile…") }
-                            if let profileError, profileErrorQuery == browseKey { Text(profileError).font(.caption) }
+                            if let profileError, profileError.tap.query == browseKey {
+                                Text(profileError.kind.rawValue).font(.caption)
+                            }
                             if browseKey != nil,pageIdentity==browseKey,let pageError{
                                 Text(pageError).font(.caption)
                                 controls{
@@ -839,15 +848,12 @@ struct AnuxeveExplorePanel: View {
                                 }
                             }
                             else if let page = visiblePage {
-                                let featured=page.currentSpotlights(at: displayNow)
-                                let featuredIDs=Set(featured.map(\.id))
+                                let featured = people(onSpotlight: true, in: page, at: displayNow)
                                 if !featured.isEmpty {
                                     Text("Worldwide spotlights").font(.subheadline.weight(.semibold))
                                     ForEach(featured){p in
                                         Button(p.name+(p.username.map{" · @"+$0} ?? "")){
-                                            if let request, self.page?.currentSpotlights(at: ContinuousClock().now).contains(where: { $0.id == p.id }) == true {
-                                                reviewProfile(p.id, in: request, spotlight: true)
-                                            }
+                                            if let request { reviewProfile(p.id, in: request, spotlight: true) }
                                         }.buttonStyle(.borderless).disabled(profileTap != nil)
                                     }
                                 }
@@ -859,7 +865,7 @@ struct AnuxeveExplorePanel: View {
                                     Text(!after.isEmpty ? "No more people on this page." :
                                         (!query.isEmpty || regionQuery != nil ? "No people match these filters." : "No people are available in this view yet.")).font(.caption)
                                 }
-                                ForEach(page.people.filter{!featuredIDs.contains($0.id)}){p in
+                                ForEach(people(onSpotlight: false, in: page, at: displayNow)){p in
                                     Button{
                                         if let request { reviewProfile(p.id, in: request, spotlight: false) }
                                     }label:{
@@ -966,14 +972,15 @@ struct AnuxeveExplorePanel: View {
             client.baseURL == session.api.baseURL && client.authToken?.isEmpty == false && client.authToken == session.api.authToken
     }
     private func resetExplore() {
-        settingsRead=UUID(); trail=nil
+        settingsRead=UUID(); directoryFence=UUID(); trail=nil
         reviewedScope=nil;confirmed=nil;draft=nil;page=nil;pageIdentity=nil;pageError=nil
         error=nil;saveError=nil;unsupported=false;saveIntent=nil;supportsRegionFilter=false;supportsSaveProof=false
-        profileTap=nil;profileError=nil;profileErrorQuery=nil
+        profileTap=nil;profileError=nil
         query="";input="";after="";regionInput="";regionQuery=nil;requiresProof=false
     }
     private func retireDirectory(){
-        browseRetry+=1;trail=nil;page=nil;pageIdentity=nil;pageError=nil;profileTap=nil;profileError=nil;profileErrorQuery=nil;after=""
+        directoryFence=UUID()
+        browseRetry+=1;trail=nil;page=nil;pageIdentity=nil;pageError=nil;profileTap=nil;profileError=nil;after=""
     }
     private func load() async{
         let gen=session.sessionGeneration,client=session.api
@@ -1002,22 +1009,53 @@ struct AnuxeveExplorePanel: View {
             }
         }
     }
+    // Keep the two displayed directories disjoint using Spotlight's current lease.
+    private func people(onSpotlight spotlight: Bool, in page: AnuxeveDiscoveryPage,
+                        at now: ContinuousClock.Instant) -> [AnuxeveDiscoveryPerson] {
+        let featured = page.currentSpotlights(at: now)
+        if spotlight { return featured }
+        if featured.isEmpty { return page.people }
+        let featuredIDs = Set(featured.map(\.id))
+        return page.people.filter { !featuredIDs.contains($0.id) }
+    }
+    private func retireRestoredNotice(in query: ExploreQuery, latest: AnuxeveDiscoveryPage) {
+        let now = ContinuousClock().now
+        guard let notice = profileError, notice.kind == .removed,
+              notice.tap.query == query, latest.isDisplayable(at: now) else { return }
+        if people(onSpotlight: notice.tap.spotlight, in: latest, at: now).contains(where: { $0.id == notice.tap.peer }) {
+            profileError = nil
+        }
+    }
     private func browse(_ request:ExploreQuery?) async{
         guard !Task.isCancelled,browseKey==request else{return}
         page=nil;pageError=nil;pageIdentity=nil
         guard let request else{return}
         let client=session.api
         while current(request.epoch,client) && browseKey==request{
+            // Let the deliberate profile check own this turn. Keep the normal poll cadence;
+            // an old response may not overwrite what the newer checked snapshot observed.
+            if profileTap != nil {
+                do { try await Task.sleep(for: .seconds(15)) } catch { return }
+                continue
+            }
             let fence = directoryFence
             var nextReadSeconds = 15
             do{
                 let result=try await client.anuxeveDiscover(scope:request.scope,query:request.text,after:request.after,inRegion:request.region,proofRevision:request.proofRevision)
-                guard current(request.epoch,client),browseKey==request,directoryFence==fence else{return}
-                page=result;pageError=nil;pageIdentity=request
+                guard current(request.epoch,client),browseKey==request else{return}
+                if directoryFence==fence {
+                    page=result;pageError=nil;pageIdentity=request
+                    retireRestoredNotice(in: request, latest: result)
+                }
             }catch{
-                guard current(request.epoch,client),browseKey==request,directoryFence==fence else{return}
-                page=nil
+                guard current(request.epoch,client),browseKey==request else{return}
                 let failure = error as? PulseAPIClient.Failure
+                nextReadSeconds = max(nextReadSeconds, failure?.retryAfter ?? 0)
+                if directoryFence != fence {
+                    do { try await Task.sleep(for: .seconds(nextReadSeconds)) } catch { return }
+                    continue
+                }
+                page=nil
                 if failure?.status == 410, failure?.code == "discovery_cursor_unavailable", !request.after.isEmpty {
                     retireDirectory()
                     return
@@ -1030,17 +1068,21 @@ struct AnuxeveExplorePanel: View {
                     pageIdentity=request
                     return
                 }
-                nextReadSeconds = max(nextReadSeconds, failure?.retryAfter ?? 0)
                 pageError="Couldn’t load people for this search.";pageIdentity=request
             }
             do{try await Task.sleep(for:.seconds(nextReadSeconds))}catch{return}
         }
     }
     private func reviewProfile(_ peer: String, in query: ExploreQuery, spotlight: Bool) {
-        guard profileTap == nil, browseKey == query, pageIdentity == query,
-              page?.isDisplayable(at: ContinuousClock().now) == true else { return }
-        profileError = nil; profileErrorQuery = nil
-        profileTap = ExploreTap(query: query, peer: peer, spotlight: spotlight)
+        let now = ContinuousClock().now
+        guard profileTap == nil, browseKey == query, pageIdentity == query, let shown = page,
+              shown.isDisplayable(at: now) else { return }
+        let candidates = people(onSpotlight: spotlight, in: shown, at: now)
+        guard candidates.contains(where: { $0.id == peer }) else { return }
+        profileError = nil
+        let tap = ExploreTap(query: query, peer: peer, spotlight: spotlight)
+        directoryFence = tap.token
+        profileTap = tap
     }
 
     private func confirmProfileTap(_ tap: ExploreTap?) async {
@@ -1048,7 +1090,7 @@ struct AnuxeveExplorePanel: View {
         let query = tap.query, client = session.api
         defer { if profileTap == tap { profileTap = nil } }
         func eligible() -> Bool {
-            current(query.epoch, client) && browseKey == query && profileTap == tap
+            current(query.epoch, client) && browseKey == query && profileTap == tap && directoryFence == tap.token
         }
         guard eligible() else { return }
         do {
@@ -1056,10 +1098,15 @@ struct AnuxeveExplorePanel: View {
                                                           inRegion: query.region, proofRevision: query.proofRevision)
             guard eligible() else { return }
             page = result; pageIdentity = query; pageError = nil
-            let candidates = tap.spotlight ? result.currentSpotlights(at: ContinuousClock().now) : result.people
-            if result.isDisplayable(at: ContinuousClock().now),
-               let latest = candidates.first(where: { $0.id == tap.peer }) { onProfile(latest) }
-            else { profileErrorQuery = query; profileError = "This profile is no longer in these results." }
+            let now = ContinuousClock().now
+            let candidates = people(onSpotlight: tap.spotlight, in: result, at: now)
+            if !result.isDisplayable(at: now) {
+                profileError = ExploreNotice(tap: tap, kind: .unconfirmed)
+            } else if let latest = candidates.first(where: { $0.id == tap.peer }) {
+                onProfile(latest)
+            } else {
+                profileError = ExploreNotice(tap: tap, kind: .removed)
+            }
         } catch {
             guard eligible() else { return }
             let refusal = error as? PulseAPIClient.Failure
@@ -1072,7 +1119,7 @@ struct AnuxeveExplorePanel: View {
                 page = nil; pageIdentity = query
                 pageError = "Discovery settings changed. Refresh settings before continuing."
             } else {
-                profileErrorQuery = query; profileError = "Couldn’t confirm this profile. Try again."
+                profileError = ExploreNotice(tap: tap, kind: .unconfirmed)
             }
         }
     }

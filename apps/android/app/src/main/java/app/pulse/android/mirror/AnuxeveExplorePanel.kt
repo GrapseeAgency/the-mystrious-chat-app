@@ -25,7 +25,21 @@ import kotlinx.coroutines.delay
 
 private data class ExploreQuery(val scope:String,val revision:Long,val text:String,val region:String?,val after:String,val retry:Int,val proofRevision:Long?)
 private val ExploreQuery.trailKey get() = copy(after = "", retry = 0)
-private data class ExploreTap(val query: ExploreQuery, val peer: String, val spotlight: Boolean, val token: UUID = UUID.randomUUID())
+private data class ExploreTap(val query: ExploreQuery, val peer: String, val spotlight: Boolean, val readFence: Long)
+private enum class ExploreNoticeKind(val message: String) {
+    Unconfirmed("Couldn’t confirm this profile. Try again."),
+    Removed("This profile is no longer in these results."),
+}
+private data class ExploreNotice(val tap: ExploreTap, val kind: ExploreNoticeKind)
+
+/** The two displayed directories are disjoint, using Spotlight's current lease at this instant. */
+private fun AnuxeveDiscoveryPage.peopleOnSurface(spotlight: Boolean, now: Long): List<app.pulse.protocol.AnuxeveDiscoveryPerson> {
+    val featured = currentSpotlights(now)
+    if (spotlight) return featured
+    if (featured.isEmpty()) return people
+    val featuredIds = featured.map { it.id }.toSet()
+    return people.filterNot { it.id in featuredIds }
+}
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -71,7 +85,7 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
     var pageIdentity by remember(bound,epoch){mutableStateOf<ExploreQuery?>(null)}
     var directoryFence by remember(bound, epoch) { mutableLongStateOf(0L) }
     var profileTap by remember(bound,epoch){mutableStateOf<ExploreTap?>(null)}
-    var profileError by remember(bound,epoch){mutableStateOf<Pair<ExploreQuery,String>?>(null)}
+    var profileError by remember(bound,epoch){mutableStateOf<ExploreNotice?>(null)}
     val profileAction by rememberUpdatedState(onProfile)
     val scope=rememberCoroutineScope()
     fun current() = epoch != null && repository.attachmentSessionKey() == epoch &&
@@ -82,6 +96,7 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
         close()
     }
     fun retireDirectory(){
+        directoryFence++
         browseRetry++;trail=null;page=null;pageIdentity=null;pageError=null;profileTap=null;profileError=null;after=""
     }
     DisposableEffect(lifecycle,bound,epoch){
@@ -162,20 +177,37 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
             pref.visibility == q.scope && pref.revision == q.revision &&
             draftedRegion() == q.region && pref.revision.takeIf { requiresProof } == q.proofRevision
     }
+    fun retireRestoredNotice(request: ExploreQuery, latest: AnuxeveDiscoveryPage) {
+        val notice = profileError ?: return
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (notice.kind != ExploreNoticeKind.Removed || notice.tap.query != request || !latest.isDisplayable(now)) return
+        if (latest.peopleOnSurface(notice.tap.spotlight, now).any { it.id == notice.tap.peer }) profileError = null
+    }
     LaunchedEffect(bound,epoch,browse){
         page=null;pageError=null;pageIdentity=null
         val request=browse?:return@LaunchedEffect
         while(stillRequested(request)){
+            // A deliberate profile recheck is the only directory read while it is pending.
+            // Don't add a poll or publish a pre-tap response after the newer recheck.
+            if (profileTap != null) { delay(15_000L); continue }
             val fence = directoryFence
             val result=bound.anuxeveDiscover(request.scope,request.text,request.after,request.region,request.proofRevision)
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
-            if (fence != directoryFence || !stillRequested(request) || liveBrowse != request) return@LaunchedEffect
+            if (!stillRequested(request) || liveBrowse != request) return@LaunchedEffect
+            if (fence != directoryFence) {
+                val wait = (result.exceptionOrNull() as? app.pulse.domain.model.PulseApiException)?.retryAfter ?: 0
+                delay(maxOf(15_000L, wait.toLong() * 1_000L))
+                continue
+            }
             val refusal = result.exceptionOrNull() as? app.pulse.domain.model.PulseApiException
             if (refusal?.status == 410 && refusal.code == "discovery_cursor_unavailable" && request.after.isNotEmpty()) {
                 retireDirectory()
                 return@LaunchedEffect
             }
-            result.fold(onSuccess={page=it;pageError=null},onFailure={
+            result.fold(onSuccess={
+                page=it;pageError=null
+                retireRestoredNotice(request,it)
+            },onFailure={
                 if (refusal?.status in listOf(401, 403, 409, 410)) {
                     directoryFence++; trail = null; profileTap = null
                 }
@@ -190,7 +222,7 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
     }
     LaunchedEffect(bound, epoch, profileTap, browse) {
         val tap = profileTap ?: return@LaunchedEffect
-        if (liveBrowse != tap.query || !stillRequested(tap.query)) {
+        if (directoryFence != tap.readFence || liveBrowse != tap.query || !stillRequested(tap.query)) {
             profileTap = null
             return@LaunchedEffect
         }
@@ -198,16 +230,18 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
             val q = tap.query
             val result = bound.anuxeveDiscover(q.scope, q.text, q.after, q.region, q.proofRevision)
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
-            if (profileTap != tap || liveBrowse != q || !stillRequested(q)) return@LaunchedEffect
+            if (directoryFence != tap.readFence || profileTap != tap || liveBrowse != q || !stillRequested(q))
+                return@LaunchedEffect
             val latest = result.getOrNull()
             if (latest != null) {
                 page = latest
                 pageError = null
                 pageIdentity = q
-                val candidates = if (tap.spotlight) latest.currentSpotlights(android.os.SystemClock.elapsedRealtime()) else latest.people
-                if (latest.isDisplayable(android.os.SystemClock.elapsedRealtime()) && candidates.any { it.id == tap.peer })
-                    profileAction(tap.peer)
-                else profileError = q to "This profile is no longer in these results."
+                val now = android.os.SystemClock.elapsedRealtime()
+                val candidates = latest.peopleOnSurface(tap.spotlight, now)
+                if (!latest.isDisplayable(now)) profileError = ExploreNotice(tap, ExploreNoticeKind.Unconfirmed)
+                else if (candidates.any { it.id == tap.peer }) profileAction(tap.peer)
+                else profileError = ExploreNotice(tap, ExploreNoticeKind.Removed)
             } else {
                 val refusal = result.exceptionOrNull() as? app.pulse.domain.model.PulseApiException
                 if (refusal?.status in listOf(401, 403, 409, 410)) {
@@ -219,7 +253,7 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
                     page = null
                     pageIdentity = q
                     pageError = "Discovery settings changed. Refresh settings before continuing."
-                } else profileError = q to "Couldn’t confirm this profile. Try again."
+                } else profileError = ExploreNotice(tap, ExploreNoticeKind.Unconfirmed)
             }
         } finally {
             if (profileTap == tap) profileTap = null
@@ -227,10 +261,14 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
     }
     fun reviewProfile(peer: String, spotlight: Boolean) {
         val query = liveBrowse ?: return
-        if (profileTap != null || !stillRequested(query) || pageIdentity != query ||
-            page?.isDisplayable(android.os.SystemClock.elapsedRealtime()) != true) return
+        val now = android.os.SystemClock.elapsedRealtime()
+        val shown = page ?: return
+        if (profileTap != null || !stillRequested(query) || pageIdentity != query || !shown.isDisplayable(now)) return
+        val candidates = shown.peopleOnSurface(spotlight, now)
+        if (candidates.none { it.id == peer }) return
         profileError = null
-        profileTap = ExploreTap(query, peer, spotlight)
+        directoryFence++
+        profileTap = ExploreTap(query, peer, spotlight, directoryFence)
     }
     fun nextPage(request: ExploreQuery, shown: AnuxeveDiscoveryPage, cursor: String) {
         val now = android.os.SystemClock.elapsedRealtime()
@@ -366,7 +404,7 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
                 }) { Text("Clear region filter") }
             }
             if (profileTap?.query == browse && browse != null) Text("Confirming profile…")
-            profileError?.takeIf { it.first == browse }?.let { Text(it.second) }
+            profileError?.takeIf { it.tap.query == browse }?.let { Text(it.kind.message) }
             if(visibleError!=null){
                 Text(visibleError)
                 FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){
@@ -379,14 +417,12 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
                 if (reviewedPage != null) TextButton(onClick={browseRetry++}){Text("Retry people")}
             }
             else visiblePage?.let { result ->
-                val currentSpotlights = result.currentSpotlights(displayNow)
-                val featured=currentSpotlights.map{it.id}.toSet()
-                if(featured.isNotEmpty()){
+                val currentSpotlights = result.peopleOnSurface(spotlight = true, now = displayNow)
+                if(currentSpotlights.isNotEmpty()){
                     Text("Worldwide spotlights",style=MaterialTheme.typography.titleSmall)
                     currentSpotlights.forEach{p->
                         TextButton(onClick={
-                            if (page === result && result.currentSpotlights(android.os.SystemClock.elapsedRealtime()).any { it.id == p.id })
-                                reviewProfile(p.id, spotlight = true)
+                            if (page === result) reviewProfile(p.id, spotlight = true)
                         },
                             enabled = profileTap == null, modifier=Modifier.fillMaxWidth()){
                             Text(p.name+(p.username?.let{" · @$it"}?:""))
@@ -397,12 +433,12 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
                     Text("Exact matches come first. Membership can change the order of partial matches.",
                         style = MaterialTheme.typography.bodySmall)
                 }
-                if(result.people.isEmpty() && featured.isEmpty()){
+                if(result.people.isEmpty() && currentSpotlights.isEmpty()){
                     Text(if(after.isNotEmpty()) "No more people on this page."
                         else if(query.isNotEmpty()||regionQuery!=null) "No people match these filters."
                         else "No people are available in this view yet.")
                 }
-                result.people.filterNot{it.id in featured}.forEach{p->
+                result.peopleOnSurface(spotlight = false, now = displayNow).forEach{p->
                     TextButton(onClick={ if (page === result) reviewProfile(p.id, spotlight = false) },
                         enabled = profileTap == null, modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){
                         Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(10.dp),
