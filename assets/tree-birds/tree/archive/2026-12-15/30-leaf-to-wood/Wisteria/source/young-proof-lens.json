@@ -1,0 +1,32 @@
+{
+  "leaf": "Terminal leaf · 04 / 07",
+  "blade": 1,
+  "wood": "Leader · extension 0",
+  "nearby_wood": [
+    "Leader · extension 1",
+    "Leader · extension 2"
+  ],
+  "frame": 248,
+  "aim": [
+    0.08469966799020767,
+    0.11421726644039154,
+    2.904555320739746
+  ],
+  "eye": [
+    -0.07260902971029282,
+    -0.22175060212612152,
+    2.7549571990966797
+  ],
+  "quaternion": [
+    0.5461090803146362,
+    0.8090647459030151,
+    -0.18003350496292114,
+    -0.12152048945426941
+  ],
+  "lens_type": "ORTHO",
+  "ortho_width": 0.08,
+  "upper_frame": 256,
+  "lower_frame": 240,
+  "parent_scene": "Uke • Japanese wisteria",
+  "scope": "Native Uke surface root, exact same temporary camera used on before and after. Isolate the affected compound leaf and original interacting wood for a direct visual study."
+}

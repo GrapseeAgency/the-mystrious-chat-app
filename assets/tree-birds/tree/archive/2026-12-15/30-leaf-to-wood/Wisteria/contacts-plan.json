@@ -1,0 +1,10039 @@
+{
+  "parent_sha256": "c62568380331128f5a8fced3af58996dce7ced3272f2d4949e71c3bb610953bc",
+  "edited": [
+    {
+      "leaf": "A · arm2__n1__leaf__9",
+      "blade": 12,
+      "first_index": 797,
+      "axis": [
+        -0.129198372695415,
+        -0.25300055618230377,
+        0.9588005522861893
+      ],
+      "keys": [
+        [
+          1,
+          0.0
+        ],
+        [
+          436,
+          0.0
+        ],
+        [
+          450,
+          9.0
+        ],
+        [
+          458,
+          16.0
+        ],
+        [
+          463,
+          16.0
+        ],
+        [
+          466,
+          16.0
+        ],
+        [
+          474,
+          16.0
+        ],
+        [
+          476,
+          16.0
+        ],
+        [
+          490,
+          0.0
+        ],
+        [
+          500,
+          0.0
+        ],
+        [
+          514,
+          12.0
+        ],
+        [
+          522,
+          16.0
+        ],
+        [
+          527,
+          16.0
+        ],
+        [
+          530,
+          12.307692307692307
+        ],
+        [
+          538,
+          4.615384615384615
+        ],
+        [
+          540,
+          3.0
+        ],
+        [
+          554,
+          0.0
+        ],
+        [
+          699,
+          0.0
+        ],
+        [
+          713,
+          6.153846153846153
+        ],
+        [
+          721,
+          16.0
+        ],
+        [
+          726,
+          16.0
+        ],
+        [
+          729,
+          16.0
+        ],
+        [
+          737,
+          7.384615384615385
+        ],
+        [
+          744,
+          16.0
+        ],
+        [
+          745,
+          16.0
+        ],
+        [
+          753,
+          6.153846153846153
+        ],
+        [
+          761,
+          3.0
+        ],
+        [
+          769,
+          4.615384615384615
+        ],
+        [
+          777,
+          12.0
+        ],
+        [
+          785,
+          16.0
+        ],
+        [
+          793,
+          12.0
+        ],
+        [
+          801,
+          12.0
+        ],
+        [
+          809,
+          12.0
+        ],
+        [
+          817,
+          16.0
+        ],
+        [
+          825,
+          6.153846153846153
+        ],
+        [
+          832,
+          0.0
+        ],
+        [
+          833,
+          0.0
+        ],
+        [
+          841,
+          0.0
+        ],
+        [
+          849,
+          3.4615384615384612
+        ],
+        [
+          857,
+          9.0
+        ],
+        [
+          865,
+          3.4615384615384612
+        ],
+        [
+          873,
+          3.4615384615384612
+        ],
+        [
+          881,
+          9.846153846153847
+        ],
+        [
+          886,
+          16.0
+        ],
+        [
+          889,
+          16.0
+        ],
+        [
+          897,
+          6.153846153846153
+        ],
+        [
+          901,
+          0.0
+        ],
+        [
+          905,
+          2.3076923076923075
+        ],
+        [
+          913,
+          6.0
+        ],
+        [
+          921,
+          3.4615384615384612
+        ],
+        [
+          929,
+          9.0
+        ],
+        [
+          937,
+          3.4615384615384612
+        ],
+        [
+          942,
+          0.0
+        ],
+        [
+          1092,
+          0.0
+        ]
+      ],
+      "fit_dates": {
+        "450": {
+          "original_pairs": 44,
+          "candidate_degrees": [
+            null,
+            12.0,
+            9.0,
+            null,
+            null,
+            16.0,
+            null,
+            null
+          ]
+        },
+        "458": {
+          "original_pairs": 48,
+          "candidate_degrees": [
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            16.0,
+            null,
+            null
+          ]
+        },
+        "463": {
+          "original_pairs": 51,
+          "candidate_degrees": [
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            16.0,
+            null,
+            null
+          ]
+        },
+        "466": {
+          "original_pairs": 51,
+          "candidate_degrees": [
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            16.0,
+            null,
+            null
+          ]
+        },
+        "474": {
+          "original_pairs": 55,
+          "candidate_degrees": [
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            16.0,
+            null,
+            null
+          ]
+        },
+        "476": {
+          "original_pairs": 63,
+          "candidate_degrees": [
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            16.0,
+            null,
+            null
+          ]
+        },
+        "514": {
+          "original_pairs": 61,
+          "candidate_degrees": [
+            null,
+            16.0,
+            12.0,
+            null,
+            null,
+            16.0,
+            null,
+            null
+          ]
+        },
+        "522": {
+          "original_pairs": 62,
+          "candidate_degrees": [
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            16.0,
+            null,
+            null
+          ]
+        },
+        "527": {
+          "original_pairs": 58,
+          "candidate_degrees": [
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            16.0,
+            null,
+            null
+          ]
+        },
+        "530": {
+          "original_pairs": 53,
+          "candidate_degrees": [
+            null,
+            16.0,
+            12.0,
+            null,
+            null,
+            16.0,
+            null,
+            null
+          ]
+        },
+        "538": {
+          "original_pairs": 19,
+          "candidate_degrees": [
+            16.0,
+            6.0,
+            3.0,
+            12.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "540": {
+          "original_pairs": 15,
+          "candidate_degrees": [
+            6.0,
+            3.0,
+            3.0,
+            9.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "713": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "721": {
+          "original_pairs": 58,
+          "candidate_degrees": [
+            null,
+            null,
+            16.0,
+            null,
+            16.0,
+            9.0,
+            12.0,
+            null
+          ]
+        },
+        "726": {
+          "original_pairs": 62,
+          "candidate_degrees": [
+            null,
+            null,
+            16.0,
+            null,
+            12.0,
+            9.0,
+            12.0,
+            null
+          ]
+        },
+        "729": {
+          "original_pairs": 60,
+          "candidate_degrees": [
+            null,
+            null,
+            16.0,
+            null,
+            12.0,
+            9.0,
+            12.0,
+            null
+          ]
+        },
+        "737": {
+          "original_pairs": 80,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            16.0,
+            12.0,
+            16.0,
+            null
+          ]
+        },
+        "744": {
+          "original_pairs": 56,
+          "candidate_degrees": [
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            16.0,
+            null,
+            null
+          ]
+        },
+        "745": {
+          "original_pairs": 55,
+          "candidate_degrees": [
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            16.0,
+            null,
+            null
+          ]
+        },
+        "753": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "761": {
+          "original_pairs": 10,
+          "candidate_degrees": [
+            3.0,
+            3.0,
+            3.0,
+            6.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "769": {
+          "original_pairs": 10,
+          "candidate_degrees": [
+            3.0,
+            3.0,
+            3.0,
+            9.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "777": {
+          "original_pairs": 51,
+          "candidate_degrees": [
+            null,
+            16.0,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "785": {
+          "original_pairs": 58,
+          "candidate_degrees": [
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            16.0,
+            null,
+            null
+          ]
+        },
+        "793": {
+          "original_pairs": 58,
+          "candidate_degrees": [
+            null,
+            16.0,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "801": {
+          "original_pairs": 51,
+          "candidate_degrees": [
+            null,
+            16.0,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "809": {
+          "original_pairs": 58,
+          "candidate_degrees": [
+            null,
+            16.0,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "817": {
+          "original_pairs": 64,
+          "candidate_degrees": [
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "825": {
+          "original_pairs": 76,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "832": {
+          "original_pairs": 53,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            null,
+            null
+          ]
+        },
+        "833": {
+          "original_pairs": 54,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            16.0,
+            null
+          ]
+        },
+        "841": {
+          "original_pairs": 45,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            9.0,
+            9.0,
+            null
+          ]
+        },
+        "849": {
+          "original_pairs": 80,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            16.0,
+            12.0,
+            16.0,
+            null
+          ]
+        },
+        "857": {
+          "original_pairs": 31,
+          "candidate_degrees": [
+            null,
+            9.0,
+            9.0,
+            12.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "865": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "873": {
+          "original_pairs": 12,
+          "candidate_degrees": [
+            6.0,
+            3.0,
+            3.0,
+            12.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "881": {
+          "original_pairs": 48,
+          "candidate_degrees": [
+            null,
+            12.0,
+            9.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "886": {
+          "original_pairs": 56,
+          "candidate_degrees": [
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "889": {
+          "original_pairs": 52,
+          "candidate_degrees": [
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            16.0,
+            null,
+            null
+          ]
+        },
+        "897": {
+          "original_pairs": 67,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            16.0,
+            12.0,
+            16.0,
+            null
+          ]
+        },
+        "905": {
+          "original_pairs": 74,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            16.0,
+            12.0,
+            16.0,
+            null
+          ]
+        },
+        "913": {
+          "original_pairs": 41,
+          "candidate_degrees": [
+            null,
+            9.0,
+            6.0,
+            9.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "921": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "929": {
+          "original_pairs": 33,
+          "candidate_degrees": [
+            16.0,
+            9.0,
+            9.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "937": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "942": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "original_hosts": [
+        "A · arm2.side0",
+        "A · arm5",
+        "Shoulder · coiling lateral 05",
+        "Spur · arm2 · 03"
+      ],
+      "correctable_contact_dates": 32
+    },
+    {
+      "leaf": "Terminal leaf · 13 / 07",
+      "blade": 4,
+      "first_index": 304,
+      "axis": [
+        0.39228706721219353,
+        0.913162641932774,
+        0.11065643350665372
+      ],
+      "keys": [
+        [
+          1,
+          0.0
+        ],
+        [
+          302,
+          0.0
+        ],
+        [
+          316,
+          3.4615384615384612
+        ],
+        [
+          324,
+          9.846153846153847
+        ],
+        [
+          329,
+          16.0
+        ],
+        [
+          332,
+          12.307692307692307
+        ],
+        [
+          340,
+          2.4615384615384617
+        ],
+        [
+          342,
+          0.6923076923076922
+        ],
+        [
+          356,
+          0.0
+        ],
+        [
+          699,
+          0.0
+        ],
+        [
+          713,
+          12.0
+        ],
+        [
+          721,
+          9.0
+        ],
+        [
+          726,
+          6.0
+        ],
+        [
+          729,
+          6.0
+        ],
+        [
+          737,
+          6.0
+        ],
+        [
+          744,
+          6.0
+        ],
+        [
+          745,
+          6.0
+        ],
+        [
+          753,
+          9.615384615384615
+        ],
+        [
+          761,
+          25.0
+        ],
+        [
+          769,
+          25.0
+        ],
+        [
+          777,
+          12.0
+        ],
+        [
+          785,
+          6.0
+        ],
+        [
+          793,
+          6.0
+        ],
+        [
+          801,
+          9.0
+        ],
+        [
+          809,
+          6.0
+        ],
+        [
+          817,
+          12.0
+        ],
+        [
+          825,
+          9.0
+        ],
+        [
+          832,
+          6.0
+        ],
+        [
+          833,
+          6.0
+        ],
+        [
+          841,
+          6.0
+        ],
+        [
+          849,
+          3.0
+        ],
+        [
+          857,
+          6.153846153846153
+        ],
+        [
+          865,
+          16.0
+        ],
+        [
+          873,
+          20.0
+        ],
+        [
+          881,
+          20.0
+        ],
+        [
+          886,
+          12.307692307692308
+        ],
+        [
+          889,
+          7.692307692307692
+        ],
+        [
+          897,
+          6.0
+        ],
+        [
+          899,
+          6.0
+        ],
+        [
+          913,
+          0.0
+        ],
+        [
+          1032,
+          0.0
+        ],
+        [
+          1040,
+          11.538461538461537
+        ],
+        [
+          1045,
+          23.076923076923073
+        ],
+        [
+          1048,
+          30.0
+        ],
+        [
+          1056,
+          25.0
+        ],
+        [
+          1058,
+          21.153846153846153
+        ],
+        [
+          1071,
+          7.692307692307692
+        ],
+        [
+          1079,
+          20.0
+        ],
+        [
+          1084,
+          20.0
+        ],
+        [
+          1087,
+          20.0
+        ],
+        [
+          1092,
+          20.0
+        ]
+      ],
+      "fit_dates": {
+        "316": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "324": {
+          "original_pairs": 28,
+          "candidate_degrees": [
+            null,
+            16.0,
+            6.0,
+            6.0,
+            9.0,
+            12.0,
+            12.0,
+            16.0
+          ]
+        },
+        "329": {
+          "original_pairs": 63,
+          "candidate_degrees": [
+            null,
+            null,
+            9.0,
+            9.0,
+            16.0,
+            null,
+            25.0,
+            null
+          ]
+        },
+        "332": {
+          "original_pairs": 6,
+          "candidate_degrees": [
+            null,
+            12.0,
+            3.0,
+            3.0,
+            3.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "340": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "342": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "713": {
+          "original_pairs": 54,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "721": {
+          "original_pairs": 56,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            9.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "726": {
+          "original_pairs": 28,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            6.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "729": {
+          "original_pairs": 11,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            6.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "737": {
+          "original_pairs": 26,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            6.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "744": {
+          "original_pairs": 28,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            6.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "745": {
+          "original_pairs": 28,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            6.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "753": {
+          "original_pairs": 49,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            9.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "761": {
+          "original_pairs": 78,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            25.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "769": {
+          "original_pairs": 72,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            25.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "777": {
+          "original_pairs": 53,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "785": {
+          "original_pairs": 38,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            6.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "793": {
+          "original_pairs": 38,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            6.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "801": {
+          "original_pairs": 49,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            9.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "809": {
+          "original_pairs": 38,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            6.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "817": {
+          "original_pairs": 50,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "825": {
+          "original_pairs": 55,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            9.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "832": {
+          "original_pairs": 35,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            6.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "833": {
+          "original_pairs": 35,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            6.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "841": {
+          "original_pairs": 30,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            6.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "849": {
+          "original_pairs": 4,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            3.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "857": {
+          "original_pairs": 38,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            6.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "865": {
+          "original_pairs": 62,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "873": {
+          "original_pairs": 69,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            20.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "881": {
+          "original_pairs": 72,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            20.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "886": {
+          "original_pairs": 52,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            9.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "889": {
+          "original_pairs": 30,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            6.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "897": {
+          "original_pairs": 19,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            6.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "899": {
+          "original_pairs": 19,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            6.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "1032": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1040": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1045": {
+          "original_pairs": 8,
+          "candidate_degrees": [
+            16.0,
+            null,
+            null,
+            36.0,
+            9.0,
+            3.0,
+            3.0,
+            3.0
+          ]
+        },
+        "1048": {
+          "original_pairs": 8,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            36.0,
+            30.0,
+            16.0,
+            12.0,
+            16.0
+          ]
+        },
+        "1056": {
+          "original_pairs": 34,
+          "candidate_degrees": [
+            null,
+            null,
+            25.0,
+            16.0,
+            25.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "1058": {
+          "original_pairs": 33,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            12.0,
+            16.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "1071": {
+          "original_pairs": 22,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            6.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "1079": {
+          "original_pairs": 70,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            20.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "1084": {
+          "original_pairs": 72,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            20.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "1087": {
+          "original_pairs": 62,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            20.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "1092": {
+          "original_pairs": 61,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            20.0,
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "original_hosts": [
+        "A · arm3",
+        "Crevice · 0",
+        "Mature twin · 0",
+        "Raised seam · 0",
+        "Shoulder · callus 03",
+        "Shoulder · coiling lateral 03"
+      ],
+      "correctable_contact_dates": 41
+    },
+    {
+      "leaf": "Terminal leaf · 13 / 07",
+      "blade": 8,
+      "first_index": 548,
+      "axis": [
+        -0.15478677129936977,
+        0.2990145436843676,
+        0.9416110439538962
+      ],
+      "keys": [
+        [
+          1,
+          0.0
+        ],
+        [
+          673,
+          0.0
+        ],
+        [
+          681,
+          0.0
+        ],
+        [
+          683,
+          0.0
+        ],
+        [
+          686,
+          16.0
+        ],
+        [
+          689,
+          12.307692307692307
+        ],
+        [
+          697,
+          20.0
+        ],
+        [
+          705,
+          25.0
+        ],
+        [
+          713,
+          25.0
+        ],
+        [
+          721,
+          25.0
+        ],
+        [
+          726,
+          25.0
+        ],
+        [
+          729,
+          25.0
+        ],
+        [
+          737,
+          25.0
+        ],
+        [
+          744,
+          25.0
+        ],
+        [
+          745,
+          25.0
+        ],
+        [
+          753,
+          25.0
+        ],
+        [
+          761,
+          25.0
+        ],
+        [
+          769,
+          25.0
+        ],
+        [
+          777,
+          25.0
+        ],
+        [
+          785,
+          25.0
+        ],
+        [
+          793,
+          25.0
+        ],
+        [
+          801,
+          25.0
+        ],
+        [
+          809,
+          25.0
+        ],
+        [
+          817,
+          25.0
+        ],
+        [
+          825,
+          25.0
+        ],
+        [
+          832,
+          25.0
+        ],
+        [
+          833,
+          25.0
+        ],
+        [
+          841,
+          25.0
+        ],
+        [
+          849,
+          25.0
+        ],
+        [
+          857,
+          25.0
+        ],
+        [
+          865,
+          25.0
+        ],
+        [
+          873,
+          25.0
+        ],
+        [
+          881,
+          25.0
+        ],
+        [
+          886,
+          25.0
+        ],
+        [
+          889,
+          25.0
+        ],
+        [
+          897,
+          9.615384615384615
+        ],
+        [
+          899,
+          5.769230769230768
+        ],
+        [
+          913,
+          0.0
+        ],
+        [
+          1018,
+          0.0
+        ],
+        [
+          1032,
+          11.538461538461537
+        ],
+        [
+          1040,
+          30.0
+        ],
+        [
+          1045,
+          20.0
+        ],
+        [
+          1048,
+          15.384615384615383
+        ],
+        [
+          1056,
+          16.0
+        ],
+        [
+          1058,
+          16.0
+        ],
+        [
+          1071,
+          25.0
+        ],
+        [
+          1079,
+          25.0
+        ],
+        [
+          1084,
+          25.0
+        ],
+        [
+          1087,
+          25.0
+        ],
+        [
+          1092,
+          25.0
+        ]
+      ],
+      "fit_dates": {
+        "673": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "681": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "686": {
+          "original_pairs": 28,
+          "candidate_degrees": [
+            null,
+            30.0,
+            16.0,
+            12.0,
+            25.0,
+            30.0,
+            36.0,
+            null
+          ]
+        },
+        "689": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "697": {
+          "original_pairs": 17,
+          "candidate_degrees": [
+            30.0,
+            20.0,
+            20.0,
+            20.0,
+            25.0,
+            25.0,
+            null,
+            null
+          ]
+        },
+        "705": {
+          "original_pairs": 26,
+          "candidate_degrees": [
+            null,
+            25.0,
+            25.0,
+            25.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "713": {
+          "original_pairs": 18,
+          "candidate_degrees": [
+            null,
+            25.0,
+            25.0,
+            25.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "721": {
+          "original_pairs": 19,
+          "candidate_degrees": [
+            null,
+            25.0,
+            25.0,
+            25.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "726": {
+          "original_pairs": 30,
+          "candidate_degrees": [
+            null,
+            25.0,
+            25.0,
+            16.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "729": {
+          "original_pairs": 29,
+          "candidate_degrees": [
+            null,
+            25.0,
+            25.0,
+            16.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "737": {
+          "original_pairs": 27,
+          "candidate_degrees": [
+            null,
+            null,
+            25.0,
+            16.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "744": {
+          "original_pairs": 27,
+          "candidate_degrees": [
+            null,
+            25.0,
+            25.0,
+            16.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "745": {
+          "original_pairs": 27,
+          "candidate_degrees": [
+            null,
+            25.0,
+            25.0,
+            16.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "753": {
+          "original_pairs": 22,
+          "candidate_degrees": [
+            null,
+            25.0,
+            25.0,
+            25.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "761": {
+          "original_pairs": 17,
+          "candidate_degrees": [
+            null,
+            25.0,
+            25.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "769": {
+          "original_pairs": 12,
+          "candidate_degrees": [
+            null,
+            20.0,
+            25.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "777": {
+          "original_pairs": 19,
+          "candidate_degrees": [
+            null,
+            25.0,
+            25.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "785": {
+          "original_pairs": 27,
+          "candidate_degrees": [
+            null,
+            25.0,
+            25.0,
+            20.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "793": {
+          "original_pairs": 27,
+          "candidate_degrees": [
+            null,
+            25.0,
+            25.0,
+            20.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "801": {
+          "original_pairs": 26,
+          "candidate_degrees": [
+            null,
+            25.0,
+            25.0,
+            25.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "809": {
+          "original_pairs": 26,
+          "candidate_degrees": [
+            null,
+            25.0,
+            25.0,
+            20.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "817": {
+          "original_pairs": 19,
+          "candidate_degrees": [
+            null,
+            25.0,
+            25.0,
+            25.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "825": {
+          "original_pairs": 19,
+          "candidate_degrees": [
+            null,
+            25.0,
+            25.0,
+            25.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "832": {
+          "original_pairs": 26,
+          "candidate_degrees": [
+            null,
+            25.0,
+            25.0,
+            20.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "833": {
+          "original_pairs": 27,
+          "candidate_degrees": [
+            null,
+            25.0,
+            25.0,
+            20.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "841": {
+          "original_pairs": 27,
+          "candidate_degrees": [
+            null,
+            25.0,
+            25.0,
+            16.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "849": {
+          "original_pairs": 19,
+          "candidate_degrees": [
+            null,
+            25.0,
+            25.0,
+            16.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "857": {
+          "original_pairs": 26,
+          "candidate_degrees": [
+            null,
+            25.0,
+            25.0,
+            25.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "865": {
+          "original_pairs": 18,
+          "candidate_degrees": [
+            null,
+            25.0,
+            25.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "873": {
+          "original_pairs": 14,
+          "candidate_degrees": [
+            null,
+            25.0,
+            25.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "881": {
+          "original_pairs": 16,
+          "candidate_degrees": [
+            null,
+            25.0,
+            25.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "886": {
+          "original_pairs": 26,
+          "candidate_degrees": [
+            null,
+            25.0,
+            25.0,
+            25.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "889": {
+          "original_pairs": 28,
+          "candidate_degrees": [
+            null,
+            25.0,
+            25.0,
+            20.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "897": {
+          "original_pairs": 27,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "899": {
+          "original_pairs": 23,
+          "candidate_degrees": [
+            null,
+            25.0,
+            null,
+            20.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "1032": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1040": {
+          "original_pairs": 8,
+          "candidate_degrees": [
+            null,
+            null,
+            30.0,
+            25.0,
+            12.0,
+            12.0,
+            16.0,
+            30.0
+          ]
+        },
+        "1045": {
+          "original_pairs": 35,
+          "candidate_degrees": [
+            null,
+            null,
+            20.0,
+            16.0,
+            36.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "1048": {
+          "original_pairs": 33,
+          "candidate_degrees": [
+            null,
+            25.0,
+            6.0,
+            3.0,
+            9.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "1056": {
+          "original_pairs": 19,
+          "candidate_degrees": [
+            null,
+            25.0,
+            16.0,
+            20.0,
+            25.0,
+            25.0,
+            null,
+            null
+          ]
+        },
+        "1058": {
+          "original_pairs": 18,
+          "candidate_degrees": [
+            null,
+            25.0,
+            16.0,
+            20.0,
+            25.0,
+            25.0,
+            null,
+            null
+          ]
+        },
+        "1071": {
+          "original_pairs": 29,
+          "candidate_degrees": [
+            null,
+            25.0,
+            25.0,
+            16.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "1079": {
+          "original_pairs": 14,
+          "candidate_degrees": [
+            null,
+            20.0,
+            25.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "1084": {
+          "original_pairs": 14,
+          "candidate_degrees": [
+            null,
+            20.0,
+            25.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "1087": {
+          "original_pairs": 14,
+          "candidate_degrees": [
+            null,
+            20.0,
+            25.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "1092": {
+          "original_pairs": 14,
+          "candidate_degrees": [
+            null,
+            20.0,
+            25.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "original_hosts": [
+        "A · arm3",
+        "Crevice · 0",
+        "Mature twin · 0",
+        "Shoulder · coiling lateral 03"
+      ],
+      "correctable_contact_dates": 40
+    },
+    {
+      "leaf": "A · arm5.side1__n0__leaf__9",
+      "blade": 4,
+      "first_index": 309,
+      "axis": [
+        -0.799023547799768,
+        0.06356926749719062,
+        0.5979300279224504
+      ],
+      "keys": [
+        [
+          1,
+          0.0
+        ],
+        [
+          500,
+          0.0
+        ],
+        [
+          514,
+          12.0
+        ],
+        [
+          522,
+          12.0
+        ],
+        [
+          527,
+          12.0
+        ],
+        [
+          530,
+          12.0
+        ],
+        [
+          538,
+          9.0
+        ],
+        [
+          540,
+          9.0
+        ],
+        [
+          554,
+          0.0
+        ],
+        [
+          659,
+          0.0
+        ],
+        [
+          673,
+          1.1538461538461537
+        ],
+        [
+          681,
+          22.153846153846153
+        ],
+        [
+          686,
+          36.0
+        ],
+        [
+          689,
+          30.0
+        ],
+        [
+          697,
+          11.538461538461537
+        ],
+        [
+          705,
+          0.0
+        ],
+        [
+          713,
+          2.3076923076923075
+        ],
+        [
+          721,
+          7.384615384615385
+        ],
+        [
+          726,
+          12.0
+        ],
+        [
+          729,
+          12.0
+        ],
+        [
+          737,
+          12.0
+        ],
+        [
+          744,
+          12.0
+        ],
+        [
+          745,
+          11.076923076923077
+        ],
+        [
+          753,
+          9.0
+        ],
+        [
+          761,
+          9.0
+        ],
+        [
+          769,
+          12.0
+        ],
+        [
+          777,
+          12.0
+        ],
+        [
+          785,
+          12.0
+        ],
+        [
+          793,
+          12.0
+        ],
+        [
+          801,
+          12.0
+        ],
+        [
+          809,
+          12.0
+        ],
+        [
+          817,
+          12.0
+        ],
+        [
+          825,
+          12.0
+        ],
+        [
+          832,
+          12.0
+        ],
+        [
+          833,
+          12.0
+        ],
+        [
+          841,
+          12.0
+        ],
+        [
+          849,
+          12.0
+        ],
+        [
+          857,
+          9.0
+        ],
+        [
+          865,
+          9.0
+        ],
+        [
+          873,
+          12.0
+        ],
+        [
+          881,
+          12.0
+        ],
+        [
+          886,
+          12.0
+        ],
+        [
+          889,
+          12.0
+        ],
+        [
+          897,
+          12.0
+        ],
+        [
+          899,
+          10.153846153846153
+        ],
+        [
+          913,
+          0.0
+        ],
+        [
+          1032,
+          0.0
+        ],
+        [
+          1040,
+          0.0
+        ],
+        [
+          1045,
+          0.0
+        ],
+        [
+          1048,
+          0.0
+        ],
+        [
+          1056,
+          0.0
+        ],
+        [
+          1058,
+          0.0
+        ],
+        [
+          1071,
+          2.3076923076923075
+        ],
+        [
+          1079,
+          6.0
+        ],
+        [
+          1084,
+          9.0
+        ],
+        [
+          1087,
+          9.0
+        ],
+        [
+          1092,
+          12.0
+        ]
+      ],
+      "fit_dates": {
+        "514": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            12.0,
+            12.0,
+            null,
+            12.0,
+            12.0,
+            null,
+            null
+          ]
+        },
+        "522": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            12.0,
+            12.0,
+            null,
+            12.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "527": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            12.0,
+            12.0,
+            null,
+            null,
+            12.0,
+            null,
+            null
+          ]
+        },
+        "530": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            12.0,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "538": {
+          "original_pairs": 24,
+          "candidate_degrees": [
+            null,
+            9.0,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "540": {
+          "original_pairs": 24,
+          "candidate_degrees": [
+            null,
+            9.0,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "673": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "681": {
+          "original_pairs": 18,
+          "candidate_degrees": [
+            3.0,
+            3.0,
+            6.0,
+            20.0,
+            20.0,
+            30.0,
+            null,
+            6.0
+          ]
+        },
+        "686": {
+          "original_pairs": 25,
+          "candidate_degrees": [
+            36.0,
+            36.0,
+            null,
+            null,
+            36.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "689": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            30.0,
+            30.0,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "697": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "705": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "713": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "721": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            16.0,
+            6.0,
+            6.0,
+            9.0,
+            9.0,
+            9.0,
+            12.0,
+            null
+          ]
+        },
+        "726": {
+          "original_pairs": 28,
+          "candidate_degrees": [
+            null,
+            12.0,
+            9.0,
+            12.0,
+            12.0,
+            9.0,
+            16.0,
+            null
+          ]
+        },
+        "729": {
+          "original_pairs": 26,
+          "candidate_degrees": [
+            null,
+            12.0,
+            9.0,
+            null,
+            12.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "737": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            12.0,
+            12.0,
+            null,
+            12.0,
+            12.0,
+            null,
+            null
+          ]
+        },
+        "744": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            12.0,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "745": {
+          "original_pairs": 24,
+          "candidate_degrees": [
+            null,
+            9.0,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "753": {
+          "original_pairs": 24,
+          "candidate_degrees": [
+            null,
+            9.0,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "761": {
+          "original_pairs": 24,
+          "candidate_degrees": [
+            null,
+            9.0,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "769": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            12.0,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "777": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            12.0,
+            12.0,
+            null,
+            null,
+            12.0,
+            null,
+            null
+          ]
+        },
+        "785": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            12.0,
+            12.0,
+            null,
+            null,
+            12.0,
+            null,
+            null
+          ]
+        },
+        "793": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            12.0,
+            12.0,
+            null,
+            null,
+            12.0,
+            null,
+            null
+          ]
+        },
+        "801": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            12.0,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "809": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            12.0,
+            12.0,
+            null,
+            null,
+            12.0,
+            null,
+            null
+          ]
+        },
+        "817": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            12.0,
+            12.0,
+            null,
+            null,
+            12.0,
+            null,
+            null
+          ]
+        },
+        "825": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            12.0,
+            12.0,
+            null,
+            12.0,
+            12.0,
+            null,
+            null
+          ]
+        },
+        "832": {
+          "original_pairs": 24,
+          "candidate_degrees": [
+            null,
+            12.0,
+            12.0,
+            null,
+            12.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "833": {
+          "original_pairs": 26,
+          "candidate_degrees": [
+            null,
+            12.0,
+            12.0,
+            null,
+            12.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "841": {
+          "original_pairs": 24,
+          "candidate_degrees": [
+            null,
+            12.0,
+            12.0,
+            null,
+            12.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "849": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            12.0,
+            12.0,
+            null,
+            null,
+            12.0,
+            null,
+            null
+          ]
+        },
+        "857": {
+          "original_pairs": 24,
+          "candidate_degrees": [
+            null,
+            9.0,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "865": {
+          "original_pairs": 24,
+          "candidate_degrees": [
+            null,
+            9.0,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "873": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            12.0,
+            12.0,
+            null,
+            null,
+            12.0,
+            null,
+            null
+          ]
+        },
+        "881": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            12.0,
+            12.0,
+            null,
+            null,
+            12.0,
+            null,
+            null
+          ]
+        },
+        "886": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            12.0,
+            12.0,
+            null,
+            null,
+            12.0,
+            null,
+            null
+          ]
+        },
+        "889": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            12.0,
+            9.0,
+            null,
+            12.0,
+            12.0,
+            null,
+            null
+          ]
+        },
+        "897": {
+          "original_pairs": 22,
+          "candidate_degrees": [
+            null,
+            12.0,
+            9.0,
+            null,
+            12.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "899": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1032": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1040": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1045": {
+          "original_pairs": 26,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            30.0,
+            25.0,
+            30.0,
+            null,
+            null
+          ]
+        },
+        "1048": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "1056": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1058": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1071": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1079": {
+          "original_pairs": 12,
+          "candidate_degrees": [
+            12.0,
+            6.0,
+            3.0,
+            6.0,
+            null,
+            16.0,
+            null,
+            null
+          ]
+        },
+        "1084": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            16.0,
+            9.0,
+            9.0,
+            12.0,
+            16.0,
+            16.0,
+            null,
+            null
+          ]
+        },
+        "1087": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            16.0,
+            9.0,
+            9.0,
+            16.0,
+            16.0,
+            12.0,
+            null,
+            null
+          ]
+        },
+        "1092": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            12.0,
+            12.0,
+            null,
+            null,
+            12.0,
+            null,
+            null
+          ]
+        }
+      },
+      "original_hosts": [
+        "A · arm5.side1",
+        "Spur · arm5.side1 · 00"
+      ],
+      "correctable_contact_dates": 40
+    },
+    {
+      "leaf": "A · arm1__n4__leaf__9",
+      "blade": 4,
+      "first_index": 314,
+      "axis": [
+        0.1935177828048974,
+        -0.8553955373428087,
+        -0.48046783704248525
+      ],
+      "keys": [
+        [
+          1,
+          0.0
+        ],
+        [
+          436,
+          0.0
+        ],
+        [
+          450,
+          6.0
+        ],
+        [
+          458,
+          6.0
+        ],
+        [
+          463,
+          6.0
+        ],
+        [
+          466,
+          6.0
+        ],
+        [
+          474,
+          6.0
+        ],
+        [
+          476,
+          6.0
+        ],
+        [
+          490,
+          0.0
+        ],
+        [
+          500,
+          0.0
+        ],
+        [
+          514,
+          6.0
+        ],
+        [
+          522,
+          6.0
+        ],
+        [
+          527,
+          6.0
+        ],
+        [
+          530,
+          6.0
+        ],
+        [
+          538,
+          9.0
+        ],
+        [
+          540,
+          9.0
+        ],
+        [
+          554,
+          0.0
+        ],
+        [
+          699,
+          0.0
+        ],
+        [
+          713,
+          3.0
+        ],
+        [
+          721,
+          6.0
+        ],
+        [
+          726,
+          3.6923076923076925
+        ],
+        [
+          729,
+          3.0
+        ],
+        [
+          737,
+          6.0
+        ],
+        [
+          744,
+          6.0
+        ],
+        [
+          745,
+          6.0
+        ],
+        [
+          753,
+          9.0
+        ],
+        [
+          761,
+          0.0
+        ],
+        [
+          769,
+          9.0
+        ],
+        [
+          777,
+          9.0
+        ],
+        [
+          785,
+          6.0
+        ],
+        [
+          793,
+          6.0
+        ],
+        [
+          801,
+          9.0
+        ],
+        [
+          809,
+          6.0
+        ],
+        [
+          817,
+          9.0
+        ],
+        [
+          825,
+          9.0
+        ],
+        [
+          832,
+          6.0
+        ],
+        [
+          833,
+          6.0
+        ],
+        [
+          841,
+          6.0
+        ],
+        [
+          849,
+          6.0
+        ],
+        [
+          857,
+          6.0
+        ],
+        [
+          865,
+          9.0
+        ],
+        [
+          873,
+          12.0
+        ],
+        [
+          881,
+          9.0
+        ],
+        [
+          886,
+          6.0
+        ],
+        [
+          889,
+          6.0
+        ],
+        [
+          897,
+          6.0
+        ],
+        [
+          905,
+          6.0
+        ],
+        [
+          913,
+          6.0
+        ],
+        [
+          921,
+          9.0
+        ],
+        [
+          929,
+          12.0
+        ],
+        [
+          937,
+          4.615384615384615
+        ],
+        [
+          942,
+          0.0
+        ],
+        [
+          1057,
+          0.0
+        ],
+        [
+          1071,
+          4.615384615384615
+        ],
+        [
+          1079,
+          12.0
+        ],
+        [
+          1084,
+          9.0
+        ],
+        [
+          1087,
+          9.0
+        ],
+        [
+          1092,
+          9.0
+        ]
+      ],
+      "fit_dates": {
+        "450": {
+          "original_pairs": 22,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            6.0,
+            9.0,
+            null
+          ]
+        },
+        "458": {
+          "original_pairs": 22,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            6.0,
+            12.0,
+            null
+          ]
+        },
+        "463": {
+          "original_pairs": 22,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            6.0,
+            12.0,
+            null
+          ]
+        },
+        "466": {
+          "original_pairs": 22,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            6.0,
+            12.0,
+            null
+          ]
+        },
+        "474": {
+          "original_pairs": 24,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            6.0,
+            12.0,
+            null
+          ]
+        },
+        "476": {
+          "original_pairs": 24,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            6.0,
+            12.0,
+            null
+          ]
+        },
+        "514": {
+          "original_pairs": 19,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            6.0,
+            12.0,
+            null
+          ]
+        },
+        "522": {
+          "original_pairs": 23,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            6.0,
+            9.0,
+            null
+          ]
+        },
+        "527": {
+          "original_pairs": 22,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            6.0,
+            12.0,
+            null
+          ]
+        },
+        "530": {
+          "original_pairs": 22,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            6.0,
+            12.0,
+            null
+          ]
+        },
+        "538": {
+          "original_pairs": 23,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            9.0,
+            12.0,
+            null
+          ]
+        },
+        "540": {
+          "original_pairs": 23,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "713": {
+          "original_pairs": 9,
+          "candidate_degrees": [
+            null,
+            9.0,
+            6.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            9.0
+          ]
+        },
+        "721": {
+          "original_pairs": 10,
+          "candidate_degrees": [
+            null,
+            9.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            null
+          ]
+        },
+        "726": {
+          "original_pairs": 19,
+          "candidate_degrees": [
+            null,
+            null,
+            9.0,
+            9.0,
+            6.0,
+            3.0,
+            3.0,
+            null
+          ]
+        },
+        "729": {
+          "original_pairs": 17,
+          "candidate_degrees": [
+            null,
+            null,
+            9.0,
+            12.0,
+            6.0,
+            3.0,
+            3.0,
+            null
+          ]
+        },
+        "737": {
+          "original_pairs": 14,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            6.0,
+            6.0,
+            6.0,
+            null
+          ]
+        },
+        "744": {
+          "original_pairs": 16,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            9.0,
+            6.0,
+            9.0,
+            null
+          ]
+        },
+        "745": {
+          "original_pairs": 16,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            9.0,
+            6.0,
+            9.0,
+            null
+          ]
+        },
+        "753": {
+          "original_pairs": 28,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "761": {
+          "original_pairs": 26,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "769": {
+          "original_pairs": 26,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "777": {
+          "original_pairs": 25,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "785": {
+          "original_pairs": 23,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            6.0,
+            12.0,
+            null
+          ]
+        },
+        "793": {
+          "original_pairs": 17,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            6.0,
+            9.0,
+            null
+          ]
+        },
+        "801": {
+          "original_pairs": 24,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            9.0,
+            12.0,
+            null
+          ]
+        },
+        "809": {
+          "original_pairs": 23,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            6.0,
+            12.0,
+            null
+          ]
+        },
+        "817": {
+          "original_pairs": 23,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "825": {
+          "original_pairs": 24,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            9.0,
+            12.0,
+            null
+          ]
+        },
+        "832": {
+          "original_pairs": 16,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            6.0,
+            9.0,
+            null
+          ]
+        },
+        "833": {
+          "original_pairs": 17,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            6.0,
+            9.0,
+            null
+          ]
+        },
+        "841": {
+          "original_pairs": 21,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            6.0,
+            9.0,
+            null
+          ]
+        },
+        "849": {
+          "original_pairs": 15,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            9.0,
+            6.0,
+            6.0,
+            null
+          ]
+        },
+        "857": {
+          "original_pairs": 23,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            6.0,
+            12.0,
+            null
+          ]
+        },
+        "865": {
+          "original_pairs": 26,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "873": {
+          "original_pairs": 28,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            null,
+            null
+          ]
+        },
+        "881": {
+          "original_pairs": 26,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "886": {
+          "original_pairs": 24,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            6.0,
+            12.0,
+            null
+          ]
+        },
+        "889": {
+          "original_pairs": 16,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            9.0,
+            6.0,
+            9.0,
+            null
+          ]
+        },
+        "897": {
+          "original_pairs": 18,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            9.0,
+            6.0,
+            9.0,
+            null
+          ]
+        },
+        "905": {
+          "original_pairs": 16,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            9.0,
+            6.0,
+            6.0,
+            null
+          ]
+        },
+        "913": {
+          "original_pairs": 16,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            6.0,
+            6.0,
+            6.0,
+            null
+          ]
+        },
+        "921": {
+          "original_pairs": 23,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "929": {
+          "original_pairs": 28,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            null,
+            null
+          ]
+        },
+        "937": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "942": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1071": {
+          "original_pairs": 8,
+          "candidate_degrees": [
+            null,
+            9.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            9.0
+          ]
+        },
+        "1079": {
+          "original_pairs": 23,
+          "candidate_degrees": [
+            null,
+            6.0,
+            3.0,
+            9.0,
+            12.0,
+            12.0,
+            9.0,
+            null
+          ]
+        },
+        "1084": {
+          "original_pairs": 22,
+          "candidate_degrees": [
+            null,
+            null,
+            6.0,
+            9.0,
+            null,
+            9.0,
+            9.0,
+            null
+          ]
+        },
+        "1087": {
+          "original_pairs": 26,
+          "candidate_degrees": [
+            null,
+            null,
+            9.0,
+            9.0,
+            null,
+            9.0,
+            9.0,
+            null
+          ]
+        },
+        "1092": {
+          "original_pairs": 24,
+          "candidate_degrees": [
+            null,
+            null,
+            12.0,
+            null,
+            12.0,
+            9.0,
+            12.0,
+            null
+          ]
+        }
+      },
+      "original_hosts": [
+        "A · arm1.side1"
+      ],
+      "correctable_contact_dates": 48
+    },
+    {
+      "leaf": "A · arm1.side0.shoot1__n6__leaf__9",
+      "blade": 0,
+      "first_index": 60,
+      "axis": [
+        0.5518499033825603,
+        0.8338894975276,
+        -0.00948630854577672
+      ],
+      "keys": [
+        [
+          1,
+          0.0
+        ],
+        [
+          500,
+          0.0
+        ],
+        [
+          514,
+          16.0
+        ],
+        [
+          522,
+          16.0
+        ],
+        [
+          527,
+          16.0
+        ],
+        [
+          530,
+          16.0
+        ],
+        [
+          538,
+          16.923076923076923
+        ],
+        [
+          540,
+          20.0
+        ],
+        [
+          554,
+          0.0
+        ],
+        [
+          673,
+          0.0
+        ],
+        [
+          681,
+          4.615384615384615
+        ],
+        [
+          686,
+          9.23076923076923
+        ],
+        [
+          689,
+          12.0
+        ],
+        [
+          697,
+          6.0
+        ],
+        [
+          705,
+          3.0
+        ],
+        [
+          713,
+          3.0
+        ],
+        [
+          721,
+          2.3076923076923075
+        ],
+        [
+          726,
+          4.615384615384615
+        ],
+        [
+          729,
+          6.0
+        ],
+        [
+          737,
+          12.0
+        ],
+        [
+          744,
+          16.0
+        ],
+        [
+          745,
+          16.0
+        ],
+        [
+          753,
+          20.0
+        ],
+        [
+          761,
+          20.0
+        ],
+        [
+          769,
+          25.0
+        ],
+        [
+          777,
+          16.0
+        ],
+        [
+          785,
+          16.0
+        ],
+        [
+          793,
+          16.0
+        ],
+        [
+          801,
+          16.0
+        ],
+        [
+          809,
+          16.0
+        ],
+        [
+          817,
+          16.0
+        ],
+        [
+          825,
+          16.0
+        ],
+        [
+          832,
+          16.0
+        ],
+        [
+          833,
+          16.0
+        ],
+        [
+          841,
+          9.0
+        ],
+        [
+          849,
+          12.0
+        ],
+        [
+          857,
+          16.0
+        ],
+        [
+          865,
+          20.0
+        ],
+        [
+          873,
+          20.0
+        ],
+        [
+          881,
+          16.0
+        ],
+        [
+          886,
+          16.0
+        ],
+        [
+          889,
+          16.0
+        ],
+        [
+          897,
+          12.0
+        ],
+        [
+          899,
+          12.0
+        ],
+        [
+          913,
+          0.0
+        ],
+        [
+          1032,
+          0.0
+        ],
+        [
+          1040,
+          5.538461538461538
+        ],
+        [
+          1045,
+          9.0
+        ],
+        [
+          1048,
+          9.0
+        ],
+        [
+          1056,
+          3.4615384615384612
+        ],
+        [
+          1058,
+          2.5384615384615383
+        ],
+        [
+          1071,
+          3.4615384615384612
+        ],
+        [
+          1079,
+          9.0
+        ],
+        [
+          1084,
+          12.307692307692307
+        ],
+        [
+          1087,
+          16.0
+        ],
+        [
+          1092,
+          20.0
+        ]
+      ],
+      "fit_dates": {
+        "514": {
+          "original_pairs": 18,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            20.0,
+            16.0,
+            20.0,
+            null,
+            null
+          ]
+        },
+        "522": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            20.0,
+            16.0,
+            20.0,
+            null,
+            null
+          ]
+        },
+        "527": {
+          "original_pairs": 22,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            20.0,
+            16.0,
+            20.0,
+            null,
+            null
+          ]
+        },
+        "530": {
+          "original_pairs": 22,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            25.0,
+            16.0,
+            20.0,
+            null,
+            null
+          ]
+        },
+        "538": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            25.0,
+            16.0,
+            25.0,
+            null,
+            null
+          ]
+        },
+        "540": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            20.0,
+            25.0,
+            null,
+            null
+          ]
+        },
+        "673": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "681": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "686": {
+          "original_pairs": 11,
+          "candidate_degrees": [
+            36.0,
+            3.0,
+            6.0,
+            3.0,
+            6.0,
+            12.0,
+            25.0,
+            null
+          ]
+        },
+        "689": {
+          "original_pairs": 24,
+          "candidate_degrees": [
+            36.0,
+            12.0,
+            6.0,
+            9.0,
+            12.0,
+            12.0,
+            25.0,
+            null
+          ]
+        },
+        "697": {
+          "original_pairs": 13,
+          "candidate_degrees": [
+            null,
+            30.0,
+            20.0,
+            9.0,
+            6.0,
+            6.0,
+            12.0,
+            null
+          ]
+        },
+        "705": {
+          "original_pairs": 10,
+          "candidate_degrees": [
+            null,
+            36.0,
+            30.0,
+            12.0,
+            3.0,
+            6.0,
+            12.0,
+            null
+          ]
+        },
+        "713": {
+          "original_pairs": 9,
+          "candidate_degrees": [
+            null,
+            36.0,
+            null,
+            6.0,
+            3.0,
+            6.0,
+            25.0,
+            null
+          ]
+        },
+        "721": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "726": {
+          "original_pairs": 7,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            3.0,
+            3.0,
+            3.0,
+            20.0,
+            null
+          ]
+        },
+        "729": {
+          "original_pairs": 13,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            6.0,
+            6.0,
+            6.0,
+            25.0,
+            null
+          ]
+        },
+        "737": {
+          "original_pairs": 18,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            16.0,
+            12.0,
+            16.0,
+            null,
+            null
+          ]
+        },
+        "744": {
+          "original_pairs": 22,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            20.0,
+            16.0,
+            20.0,
+            null,
+            null
+          ]
+        },
+        "745": {
+          "original_pairs": 22,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            20.0,
+            16.0,
+            20.0,
+            null,
+            null
+          ]
+        },
+        "753": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            20.0,
+            25.0,
+            null,
+            null
+          ]
+        },
+        "761": {
+          "original_pairs": 18,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            20.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "769": {
+          "original_pairs": 18,
+          "candidate_degrees": [
+            null,
+            25.0,
+            null,
+            null,
+            25.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "777": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            25.0,
+            16.0,
+            25.0,
+            null,
+            null
+          ]
+        },
+        "785": {
+          "original_pairs": 22,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            25.0,
+            16.0,
+            20.0,
+            null,
+            null
+          ]
+        },
+        "793": {
+          "original_pairs": 22,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            25.0,
+            16.0,
+            20.0,
+            null,
+            null
+          ]
+        },
+        "801": {
+          "original_pairs": 22,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            25.0,
+            16.0,
+            20.0,
+            null,
+            null
+          ]
+        },
+        "809": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            25.0,
+            16.0,
+            25.0,
+            null,
+            null
+          ]
+        },
+        "817": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            25.0,
+            16.0,
+            20.0,
+            null,
+            null
+          ]
+        },
+        "825": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            25.0,
+            16.0,
+            25.0,
+            null,
+            null
+          ]
+        },
+        "832": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            25.0,
+            16.0,
+            25.0,
+            null,
+            null
+          ]
+        },
+        "833": {
+          "original_pairs": 22,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            25.0,
+            16.0,
+            20.0,
+            null,
+            null
+          ]
+        },
+        "841": {
+          "original_pairs": 18,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            12.0,
+            9.0,
+            12.0,
+            null,
+            null
+          ]
+        },
+        "849": {
+          "original_pairs": 18,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            16.0,
+            12.0,
+            16.0,
+            null,
+            null
+          ]
+        },
+        "857": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            25.0,
+            16.0,
+            25.0,
+            null,
+            null
+          ]
+        },
+        "865": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            20.0,
+            25.0,
+            null,
+            null
+          ]
+        },
+        "873": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            20.0,
+            25.0,
+            null,
+            null
+          ]
+        },
+        "881": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            25.0,
+            16.0,
+            25.0,
+            null,
+            null
+          ]
+        },
+        "886": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            25.0,
+            16.0,
+            25.0,
+            null,
+            null
+          ]
+        },
+        "889": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            25.0,
+            16.0,
+            25.0,
+            null,
+            null
+          ]
+        },
+        "897": {
+          "original_pairs": 18,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            16.0,
+            12.0,
+            16.0,
+            null,
+            null
+          ]
+        },
+        "899": {
+          "original_pairs": 18,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            12.0,
+            12.0,
+            12.0,
+            null,
+            null
+          ]
+        },
+        "1032": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1040": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1045": {
+          "original_pairs": 21,
+          "candidate_degrees": [
+            36.0,
+            9.0,
+            9.0,
+            9.0,
+            9.0,
+            12.0,
+            20.0,
+            null
+          ]
+        },
+        "1048": {
+          "original_pairs": 27,
+          "candidate_degrees": [
+            36.0,
+            16.0,
+            9.0,
+            12.0,
+            9.0,
+            6.0,
+            16.0,
+            null
+          ]
+        },
+        "1056": {
+          "original_pairs": 2,
+          "candidate_degrees": [
+            null,
+            36.0,
+            25.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            null
+          ]
+        },
+        "1058": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1071": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1079": {
+          "original_pairs": 15,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            16.0,
+            9.0,
+            12.0,
+            null,
+            null
+          ]
+        },
+        "1084": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            20.0,
+            12.0,
+            16.0,
+            null,
+            null
+          ]
+        },
+        "1087": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            25.0,
+            16.0,
+            20.0,
+            null,
+            null
+          ]
+        },
+        "1092": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            20.0,
+            25.0,
+            null,
+            null
+          ]
+        }
+      },
+      "original_hosts": [
+        "A · arm1.side0.shoot1"
+      ],
+      "correctable_contact_dates": 45
+    },
+    {
+      "leaf": "A · arm3.side0__n3__leaf__9",
+      "blade": 7,
+      "first_index": 492,
+      "axis": [
+        0.2472713084263366,
+        -0.5061447796562821,
+        0.8262411040706105
+      ],
+      "keys": [
+        [
+          1,
+          0.0
+        ],
+        [
+          450,
+          0.0
+        ],
+        [
+          458,
+          0.0
+        ],
+        [
+          463,
+          1.3846153846153846
+        ],
+        [
+          466,
+          3.4615384615384612
+        ],
+        [
+          474,
+          9.0
+        ],
+        [
+          476,
+          7.615384615384615
+        ],
+        [
+          490,
+          0.0
+        ],
+        [
+          500,
+          0.0
+        ],
+        [
+          514,
+          6.0
+        ],
+        [
+          522,
+          6.0
+        ],
+        [
+          527,
+          6.0
+        ],
+        [
+          530,
+          6.0
+        ],
+        [
+          538,
+          9.0
+        ],
+        [
+          540,
+          9.0
+        ],
+        [
+          554,
+          0.0
+        ],
+        [
+          713,
+          0.0
+        ],
+        [
+          721,
+          5.538461538461538
+        ],
+        [
+          726,
+          9.0
+        ],
+        [
+          729,
+          6.9230769230769225
+        ],
+        [
+          737,
+          6.0
+        ],
+        [
+          744,
+          6.0
+        ],
+        [
+          745,
+          6.0
+        ],
+        [
+          753,
+          6.0
+        ],
+        [
+          761,
+          12.0
+        ],
+        [
+          769,
+          6.0
+        ],
+        [
+          777,
+          6.0
+        ],
+        [
+          785,
+          6.0
+        ],
+        [
+          793,
+          6.0
+        ],
+        [
+          801,
+          6.0
+        ],
+        [
+          809,
+          6.0
+        ],
+        [
+          817,
+          6.0
+        ],
+        [
+          825,
+          6.0
+        ],
+        [
+          832,
+          6.0
+        ],
+        [
+          833,
+          6.0
+        ],
+        [
+          841,
+          6.0
+        ],
+        [
+          849,
+          6.0
+        ],
+        [
+          857,
+          6.0
+        ],
+        [
+          865,
+          6.0
+        ],
+        [
+          873,
+          6.0
+        ],
+        [
+          881,
+          6.0
+        ],
+        [
+          886,
+          6.0
+        ],
+        [
+          889,
+          6.0
+        ],
+        [
+          897,
+          6.0
+        ],
+        [
+          905,
+          6.0
+        ],
+        [
+          913,
+          6.0
+        ],
+        [
+          921,
+          6.0
+        ],
+        [
+          929,
+          6.0
+        ],
+        [
+          937,
+          2.3076923076923075
+        ],
+        [
+          942,
+          0.0
+        ],
+        [
+          1057,
+          0.0
+        ],
+        [
+          1071,
+          2.3076923076923075
+        ],
+        [
+          1079,
+          7.384615384615385
+        ],
+        [
+          1084,
+          12.0
+        ],
+        [
+          1087,
+          9.23076923076923
+        ],
+        [
+          1092,
+          9.0
+        ]
+      ],
+      "fit_dates": {
+        "450": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "458": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "463": {
+          "original_pairs": 32,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "466": {
+          "original_pairs": 16,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "474": {
+          "original_pairs": 14,
+          "candidate_degrees": [
+            null,
+            null,
+            6.0,
+            9.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "476": {
+          "original_pairs": 14,
+          "candidate_degrees": [
+            null,
+            null,
+            6.0,
+            6.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "514": {
+          "original_pairs": 9,
+          "candidate_degrees": [
+            null,
+            9.0,
+            6.0,
+            6.0,
+            12.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "522": {
+          "original_pairs": 14,
+          "candidate_degrees": [
+            null,
+            null,
+            6.0,
+            6.0,
+            12.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "527": {
+          "original_pairs": 14,
+          "candidate_degrees": [
+            null,
+            null,
+            6.0,
+            6.0,
+            12.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "530": {
+          "original_pairs": 14,
+          "candidate_degrees": [
+            null,
+            null,
+            6.0,
+            6.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "538": {
+          "original_pairs": 13,
+          "candidate_degrees": [
+            null,
+            null,
+            6.0,
+            9.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "540": {
+          "original_pairs": 11,
+          "candidate_degrees": [
+            null,
+            null,
+            6.0,
+            9.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "713": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "721": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "726": {
+          "original_pairs": 13,
+          "candidate_degrees": [
+            null,
+            16.0,
+            9.0,
+            9.0,
+            16.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "729": {
+          "original_pairs": 13,
+          "candidate_degrees": [
+            null,
+            16.0,
+            6.0,
+            6.0,
+            16.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "737": {
+          "original_pairs": 13,
+          "candidate_degrees": [
+            null,
+            9.0,
+            6.0,
+            6.0,
+            12.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "744": {
+          "original_pairs": 9,
+          "candidate_degrees": [
+            null,
+            9.0,
+            6.0,
+            6.0,
+            12.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "745": {
+          "original_pairs": 9,
+          "candidate_degrees": [
+            null,
+            9.0,
+            6.0,
+            6.0,
+            12.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "753": {
+          "original_pairs": 17,
+          "candidate_degrees": [
+            null,
+            null,
+            9.0,
+            6.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "761": {
+          "original_pairs": 18,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            12.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "769": {
+          "original_pairs": 11,
+          "candidate_degrees": [
+            null,
+            null,
+            6.0,
+            6.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "777": {
+          "original_pairs": 16,
+          "candidate_degrees": [
+            null,
+            null,
+            6.0,
+            6.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "785": {
+          "original_pairs": 14,
+          "candidate_degrees": [
+            null,
+            null,
+            6.0,
+            6.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "793": {
+          "original_pairs": 9,
+          "candidate_degrees": [
+            null,
+            9.0,
+            6.0,
+            6.0,
+            12.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "801": {
+          "original_pairs": 16,
+          "candidate_degrees": [
+            null,
+            null,
+            6.0,
+            6.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "809": {
+          "original_pairs": 14,
+          "candidate_degrees": [
+            null,
+            null,
+            6.0,
+            6.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "817": {
+          "original_pairs": 14,
+          "candidate_degrees": [
+            null,
+            null,
+            6.0,
+            6.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "825": {
+          "original_pairs": 14,
+          "candidate_degrees": [
+            null,
+            null,
+            6.0,
+            6.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "832": {
+          "original_pairs": 9,
+          "candidate_degrees": [
+            null,
+            9.0,
+            6.0,
+            6.0,
+            9.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "833": {
+          "original_pairs": 9,
+          "candidate_degrees": [
+            null,
+            9.0,
+            6.0,
+            6.0,
+            12.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "841": {
+          "original_pairs": 9,
+          "candidate_degrees": [
+            null,
+            9.0,
+            6.0,
+            6.0,
+            12.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "849": {
+          "original_pairs": 9,
+          "candidate_degrees": [
+            null,
+            9.0,
+            6.0,
+            6.0,
+            12.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "857": {
+          "original_pairs": 16,
+          "candidate_degrees": [
+            null,
+            null,
+            6.0,
+            6.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "865": {
+          "original_pairs": 16,
+          "candidate_degrees": [
+            null,
+            null,
+            12.0,
+            6.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "873": {
+          "original_pairs": 16,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            6.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "881": {
+          "original_pairs": 13,
+          "candidate_degrees": [
+            null,
+            null,
+            6.0,
+            6.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "886": {
+          "original_pairs": 13,
+          "candidate_degrees": [
+            null,
+            null,
+            6.0,
+            6.0,
+            12.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "889": {
+          "original_pairs": 9,
+          "candidate_degrees": [
+            null,
+            9.0,
+            6.0,
+            6.0,
+            12.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "897": {
+          "original_pairs": 9,
+          "candidate_degrees": [
+            null,
+            9.0,
+            6.0,
+            6.0,
+            12.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "905": {
+          "original_pairs": 9,
+          "candidate_degrees": [
+            null,
+            9.0,
+            6.0,
+            6.0,
+            12.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "913": {
+          "original_pairs": 10,
+          "candidate_degrees": [
+            null,
+            9.0,
+            6.0,
+            6.0,
+            12.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "921": {
+          "original_pairs": 14,
+          "candidate_degrees": [
+            null,
+            null,
+            9.0,
+            6.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "929": {
+          "original_pairs": 14,
+          "candidate_degrees": [
+            null,
+            null,
+            9.0,
+            6.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "937": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "942": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1071": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1079": {
+          "original_pairs": 15,
+          "candidate_degrees": [
+            null,
+            null,
+            6.0,
+            6.0,
+            16.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "1084": {
+          "original_pairs": 22,
+          "candidate_degrees": [
+            null,
+            null,
+            9.0,
+            12.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "1087": {
+          "original_pairs": 19,
+          "candidate_degrees": [
+            null,
+            null,
+            9.0,
+            9.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "1092": {
+          "original_pairs": 17,
+          "candidate_degrees": [
+            null,
+            null,
+            6.0,
+            9.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "original_hosts": [
+        "Spur · arm3.side0.shoot0 · 01"
+      ],
+      "correctable_contact_dates": 42
+    },
+    {
+      "leaf": "A · arm1.side0__n0__leaf__9",
+      "blade": 11,
+      "first_index": 736,
+      "axis": [
+        -0.24516544348903563,
+        -0.290867879627428,
+        0.9248187832866872
+      ],
+      "keys": [
+        [
+          1,
+          0.0
+        ],
+        [
+          450,
+          0.0
+        ],
+        [
+          458,
+          1.8461538461538463
+        ],
+        [
+          463,
+          3.0
+        ],
+        [
+          466,
+          3.0
+        ],
+        [
+          474,
+          3.0
+        ],
+        [
+          476,
+          3.0
+        ],
+        [
+          490,
+          0.0
+        ],
+        [
+          500,
+          0.0
+        ],
+        [
+          514,
+          9.0
+        ],
+        [
+          522,
+          6.0
+        ],
+        [
+          527,
+          6.0
+        ],
+        [
+          530,
+          6.0
+        ],
+        [
+          538,
+          5.076923076923077
+        ],
+        [
+          540,
+          6.0
+        ],
+        [
+          554,
+          0.0
+        ],
+        [
+          699,
+          0.0
+        ],
+        [
+          713,
+          9.0
+        ],
+        [
+          721,
+          6.0
+        ],
+        [
+          726,
+          3.6923076923076925
+        ],
+        [
+          729,
+          3.0
+        ],
+        [
+          737,
+          4.153846153846154
+        ],
+        [
+          744,
+          9.0
+        ],
+        [
+          745,
+          8.307692307692308
+        ],
+        [
+          753,
+          6.0
+        ],
+        [
+          761,
+          2.3076923076923075
+        ],
+        [
+          769,
+          2.3076923076923075
+        ],
+        [
+          777,
+          6.0
+        ],
+        [
+          785,
+          9.0
+        ],
+        [
+          793,
+          6.0
+        ],
+        [
+          801,
+          3.0
+        ],
+        [
+          809,
+          6.0
+        ],
+        [
+          817,
+          6.0
+        ],
+        [
+          825,
+          6.0
+        ],
+        [
+          832,
+          3.0
+        ],
+        [
+          833,
+          3.0
+        ],
+        [
+          841,
+          3.0
+        ],
+        [
+          849,
+          2.3076923076923075
+        ],
+        [
+          857,
+          6.0
+        ],
+        [
+          865,
+          3.0
+        ],
+        [
+          873,
+          3.0
+        ],
+        [
+          881,
+          6.0
+        ],
+        [
+          886,
+          6.0
+        ],
+        [
+          889,
+          6.0
+        ],
+        [
+          897,
+          9.0
+        ],
+        [
+          905,
+          3.4615384615384612
+        ],
+        [
+          913,
+          6.0
+        ],
+        [
+          921,
+          6.0
+        ],
+        [
+          929,
+          6.0
+        ],
+        [
+          937,
+          2.3076923076923075
+        ],
+        [
+          942,
+          0.0
+        ],
+        [
+          1057,
+          0.0
+        ],
+        [
+          1071,
+          9.0
+        ],
+        [
+          1079,
+          6.0
+        ],
+        [
+          1084,
+          6.0
+        ],
+        [
+          1087,
+          6.0
+        ],
+        [
+          1092,
+          6.0
+        ]
+      ],
+      "fit_dates": {
+        "450": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "458": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "463": {
+          "original_pairs": 18,
+          "candidate_degrees": [
+            6.0,
+            3.0,
+            3.0,
+            6.0,
+            9.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "466": {
+          "original_pairs": 18,
+          "candidate_degrees": [
+            6.0,
+            6.0,
+            3.0,
+            12.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "474": {
+          "original_pairs": 13,
+          "candidate_degrees": [
+            12.0,
+            9.0,
+            3.0,
+            9.0,
+            6.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "476": {
+          "original_pairs": 13,
+          "candidate_degrees": [
+            12.0,
+            9.0,
+            3.0,
+            9.0,
+            6.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "514": {
+          "original_pairs": 11,
+          "candidate_degrees": [
+            null,
+            6.0,
+            9.0,
+            3.0,
+            6.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "522": {
+          "original_pairs": 11,
+          "candidate_degrees": [
+            null,
+            9.0,
+            6.0,
+            3.0,
+            6.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "527": {
+          "original_pairs": 11,
+          "candidate_degrees": [
+            null,
+            9.0,
+            6.0,
+            3.0,
+            6.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "530": {
+          "original_pairs": 11,
+          "candidate_degrees": [
+            null,
+            9.0,
+            6.0,
+            3.0,
+            6.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "538": {
+          "original_pairs": 12,
+          "candidate_degrees": [
+            12.0,
+            9.0,
+            3.0,
+            9.0,
+            6.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "540": {
+          "original_pairs": 16,
+          "candidate_degrees": [
+            9.0,
+            6.0,
+            6.0,
+            6.0,
+            9.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "713": {
+          "original_pairs": 18,
+          "candidate_degrees": [
+            12.0,
+            12.0,
+            9.0,
+            9.0,
+            12.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "721": {
+          "original_pairs": 18,
+          "candidate_degrees": [
+            null,
+            12.0,
+            6.0,
+            6.0,
+            6.0,
+            16.0,
+            null,
+            null
+          ]
+        },
+        "726": {
+          "original_pairs": 8,
+          "candidate_degrees": [
+            null,
+            9.0,
+            3.0,
+            3.0,
+            3.0,
+            16.0,
+            null,
+            null
+          ]
+        },
+        "729": {
+          "original_pairs": 8,
+          "candidate_degrees": [
+            null,
+            9.0,
+            3.0,
+            3.0,
+            6.0,
+            16.0,
+            null,
+            null
+          ]
+        },
+        "737": {
+          "original_pairs": 7,
+          "candidate_degrees": [
+            null,
+            6.0,
+            3.0,
+            3.0,
+            12.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "744": {
+          "original_pairs": 11,
+          "candidate_degrees": [
+            null,
+            9.0,
+            9.0,
+            3.0,
+            6.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "745": {
+          "original_pairs": 11,
+          "candidate_degrees": [
+            null,
+            9.0,
+            6.0,
+            3.0,
+            6.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "753": {
+          "original_pairs": 16,
+          "candidate_degrees": [
+            9.0,
+            6.0,
+            6.0,
+            6.0,
+            9.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "761": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "769": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "777": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            12.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "785": {
+          "original_pairs": 11,
+          "candidate_degrees": [
+            null,
+            9.0,
+            9.0,
+            3.0,
+            6.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "793": {
+          "original_pairs": 11,
+          "candidate_degrees": [
+            null,
+            9.0,
+            6.0,
+            3.0,
+            6.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "801": {
+          "original_pairs": 12,
+          "candidate_degrees": [
+            null,
+            9.0,
+            3.0,
+            3.0,
+            6.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "809": {
+          "original_pairs": 12,
+          "candidate_degrees": [
+            12.0,
+            9.0,
+            6.0,
+            9.0,
+            9.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "817": {
+          "original_pairs": 12,
+          "candidate_degrees": [
+            12.0,
+            9.0,
+            6.0,
+            9.0,
+            9.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "825": {
+          "original_pairs": 12,
+          "candidate_degrees": [
+            12.0,
+            9.0,
+            6.0,
+            9.0,
+            9.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "832": {
+          "original_pairs": 12,
+          "candidate_degrees": [
+            null,
+            9.0,
+            3.0,
+            3.0,
+            6.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "833": {
+          "original_pairs": 12,
+          "candidate_degrees": [
+            null,
+            9.0,
+            3.0,
+            3.0,
+            6.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "841": {
+          "original_pairs": 7,
+          "candidate_degrees": [
+            null,
+            6.0,
+            3.0,
+            3.0,
+            9.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "849": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "857": {
+          "original_pairs": 14,
+          "candidate_degrees": [
+            9.0,
+            9.0,
+            6.0,
+            12.0,
+            9.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "865": {
+          "original_pairs": 8,
+          "candidate_degrees": [
+            3.0,
+            3.0,
+            3.0,
+            6.0,
+            9.0,
+            null,
+            null,
+            9.0
+          ]
+        },
+        "873": {
+          "original_pairs": 10,
+          "candidate_degrees": [
+            9.0,
+            3.0,
+            3.0,
+            6.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "881": {
+          "original_pairs": 18,
+          "candidate_degrees": [
+            6.0,
+            6.0,
+            6.0,
+            9.0,
+            12.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "886": {
+          "original_pairs": 15,
+          "candidate_degrees": [
+            9.0,
+            9.0,
+            6.0,
+            12.0,
+            9.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "889": {
+          "original_pairs": 12,
+          "candidate_degrees": [
+            12.0,
+            9.0,
+            6.0,
+            9.0,
+            9.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "897": {
+          "original_pairs": 11,
+          "candidate_degrees": [
+            null,
+            9.0,
+            9.0,
+            3.0,
+            6.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "905": {
+          "original_pairs": 6,
+          "candidate_degrees": [
+            null,
+            6.0,
+            3.0,
+            3.0,
+            12.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "913": {
+          "original_pairs": 16,
+          "candidate_degrees": [
+            9.0,
+            6.0,
+            6.0,
+            6.0,
+            9.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "921": {
+          "original_pairs": 14,
+          "candidate_degrees": [
+            9.0,
+            3.0,
+            6.0,
+            6.0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "929": {
+          "original_pairs": 25,
+          "candidate_degrees": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            9.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "937": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "942": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1071": {
+          "original_pairs": 22,
+          "candidate_degrees": [
+            null,
+            16.0,
+            9.0,
+            6.0,
+            9.0,
+            9.0,
+            16.0,
+            null
+          ]
+        },
+        "1079": {
+          "original_pairs": 18,
+          "candidate_degrees": [
+            16.0,
+            12.0,
+            6.0,
+            6.0,
+            9.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "1084": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            9.0,
+            9.0,
+            6.0,
+            6.0,
+            12.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "1087": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            9.0,
+            9.0,
+            6.0,
+            6.0,
+            12.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "1092": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            12.0,
+            null,
+            null,
+            16.0
+          ]
+        }
+      },
+      "original_hosts": [
+        "A · arm1.side0.shoot1"
+      ],
+      "correctable_contact_dates": 44
+    },
+    {
+      "leaf": "Renewal · arm3 · 04",
+      "blade": 4,
+      "first_index": 309,
+      "axis": [
+        0.829628610261122,
+        -0.1290152409376894,
+        -0.5432047833386495
+      ],
+      "keys": [
+        [
+          1,
+          0.0
+        ],
+        [
+          436,
+          0.0
+        ],
+        [
+          450,
+          12.0
+        ],
+        [
+          458,
+          12.0
+        ],
+        [
+          463,
+          12.0
+        ],
+        [
+          466,
+          9.23076923076923
+        ],
+        [
+          474,
+          9.0
+        ],
+        [
+          476,
+          9.0
+        ],
+        [
+          490,
+          0.0
+        ],
+        [
+          500,
+          0.0
+        ],
+        [
+          514,
+          9.0
+        ],
+        [
+          522,
+          9.0
+        ],
+        [
+          527,
+          9.0
+        ],
+        [
+          530,
+          9.0
+        ],
+        [
+          538,
+          12.0
+        ],
+        [
+          540,
+          12.0
+        ],
+        [
+          554,
+          0.0
+        ],
+        [
+          699,
+          0.0
+        ],
+        [
+          713,
+          0.0
+        ],
+        [
+          721,
+          6.0
+        ],
+        [
+          726,
+          3.6923076923076925
+        ],
+        [
+          729,
+          3.4615384615384612
+        ],
+        [
+          737,
+          9.0
+        ],
+        [
+          744,
+          11.076923076923077
+        ],
+        [
+          745,
+          12.0
+        ],
+        [
+          753,
+          12.0
+        ],
+        [
+          761,
+          16.0
+        ],
+        [
+          769,
+          16.0
+        ],
+        [
+          777,
+          9.0
+        ],
+        [
+          785,
+          9.0
+        ],
+        [
+          793,
+          9.0
+        ],
+        [
+          801,
+          9.0
+        ],
+        [
+          809,
+          9.0
+        ],
+        [
+          817,
+          9.0
+        ],
+        [
+          825,
+          9.0
+        ],
+        [
+          832,
+          9.0
+        ],
+        [
+          833,
+          9.0
+        ],
+        [
+          841,
+          6.0
+        ],
+        [
+          849,
+          6.0
+        ],
+        [
+          857,
+          12.0
+        ],
+        [
+          865,
+          12.0
+        ],
+        [
+          873,
+          12.0
+        ],
+        [
+          881,
+          12.0
+        ],
+        [
+          886,
+          9.0
+        ],
+        [
+          889,
+          9.0
+        ],
+        [
+          897,
+          9.0
+        ],
+        [
+          899,
+          9.0
+        ],
+        [
+          913,
+          0.0
+        ],
+        [
+          1057,
+          0.0
+        ],
+        [
+          1071,
+          2.3076923076923075
+        ],
+        [
+          1075,
+          0.0
+        ],
+        [
+          1079,
+          6.0
+        ],
+        [
+          1084,
+          9.23076923076923
+        ],
+        [
+          1087,
+          12.0
+        ],
+        [
+          1092,
+          9.0
+        ]
+      ],
+      "fit_dates": {
+        "450": {
+          "original_pairs": 71,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            null,
+            12.0,
+            12.0,
+            null,
+            null
+          ]
+        },
+        "458": {
+          "original_pairs": 72,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            null,
+            9.0,
+            12.0,
+            null,
+            null
+          ]
+        },
+        "463": {
+          "original_pairs": 74,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            20.0,
+            9.0,
+            12.0,
+            null,
+            null
+          ]
+        },
+        "466": {
+          "original_pairs": 72,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            20.0,
+            9.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "474": {
+          "original_pairs": 69,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            20.0,
+            9.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "476": {
+          "original_pairs": 69,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            20.0,
+            9.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "514": {
+          "original_pairs": 67,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            20.0,
+            9.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "522": {
+          "original_pairs": 69,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            20.0,
+            9.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "527": {
+          "original_pairs": 72,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            20.0,
+            9.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "530": {
+          "original_pairs": 72,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            20.0,
+            9.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "538": {
+          "original_pairs": 72,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            null,
+            9.0,
+            12.0,
+            null,
+            null
+          ]
+        },
+        "540": {
+          "original_pairs": 71,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            null,
+            12.0,
+            12.0,
+            null,
+            null
+          ]
+        },
+        "713": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "721": {
+          "original_pairs": 33,
+          "candidate_degrees": [
+            20.0,
+            6.0,
+            3.0,
+            9.0,
+            9.0,
+            6.0,
+            3.0,
+            null
+          ]
+        },
+        "726": {
+          "original_pairs": 36,
+          "candidate_degrees": [
+            null,
+            9.0,
+            9.0,
+            12.0,
+            6.0,
+            3.0,
+            9.0,
+            null
+          ]
+        },
+        "729": {
+          "original_pairs": 36,
+          "candidate_degrees": [
+            null,
+            12.0,
+            9.0,
+            12.0,
+            6.0,
+            3.0,
+            3.0,
+            null
+          ]
+        },
+        "737": {
+          "original_pairs": 65,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            20.0,
+            12.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "744": {
+          "original_pairs": 72,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            20.0,
+            9.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "745": {
+          "original_pairs": 74,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            20.0,
+            9.0,
+            12.0,
+            null,
+            null
+          ]
+        },
+        "753": {
+          "original_pairs": 69,
+          "candidate_degrees": [
+            null,
+            20.0,
+            20.0,
+            null,
+            12.0,
+            12.0,
+            20.0,
+            null
+          ]
+        },
+        "761": {
+          "original_pairs": 56,
+          "candidate_degrees": [
+            null,
+            null,
+            20.0,
+            null,
+            12.0,
+            16.0,
+            16.0,
+            null
+          ]
+        },
+        "769": {
+          "original_pairs": 61,
+          "candidate_degrees": [
+            null,
+            null,
+            20.0,
+            null,
+            12.0,
+            16.0,
+            20.0,
+            null
+          ]
+        },
+        "777": {
+          "original_pairs": 69,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            20.0,
+            9.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "785": {
+          "original_pairs": 69,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            20.0,
+            9.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "793": {
+          "original_pairs": 69,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            20.0,
+            9.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "801": {
+          "original_pairs": 72,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            20.0,
+            9.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "809": {
+          "original_pairs": 72,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            20.0,
+            9.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "817": {
+          "original_pairs": 72,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            20.0,
+            9.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "825": {
+          "original_pairs": 72,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            20.0,
+            9.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "832": {
+          "original_pairs": 60,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            20.0,
+            9.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "833": {
+          "original_pairs": 48,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            20.0,
+            12.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "841": {
+          "original_pairs": 37,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            20.0,
+            16.0,
+            6.0,
+            null,
+            null
+          ]
+        },
+        "849": {
+          "original_pairs": 64,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            20.0,
+            6.0,
+            6.0,
+            20.0,
+            null
+          ]
+        },
+        "857": {
+          "original_pairs": 67,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            null,
+            12.0,
+            12.0,
+            20.0,
+            null
+          ]
+        },
+        "865": {
+          "original_pairs": 71,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            null,
+            12.0,
+            12.0,
+            20.0,
+            null
+          ]
+        },
+        "873": {
+          "original_pairs": 72,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            20.0,
+            9.0,
+            12.0,
+            null,
+            null
+          ]
+        },
+        "881": {
+          "original_pairs": 74,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            20.0,
+            9.0,
+            12.0,
+            null,
+            null
+          ]
+        },
+        "886": {
+          "original_pairs": 71,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            20.0,
+            9.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "889": {
+          "original_pairs": 66,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            20.0,
+            9.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "897": {
+          "original_pairs": 46,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            20.0,
+            12.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "899": {
+          "original_pairs": 46,
+          "candidate_degrees": [
+            null,
+            20.0,
+            16.0,
+            20.0,
+            12.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "1071": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1079": {
+          "original_pairs": 34,
+          "candidate_degrees": [
+            20.0,
+            6.0,
+            3.0,
+            6.0,
+            16.0,
+            6.0,
+            25.0,
+            null
+          ]
+        },
+        "1084": {
+          "original_pairs": 58,
+          "candidate_degrees": [
+            null,
+            9.0,
+            6.0,
+            9.0,
+            12.0,
+            6.0,
+            null,
+            null
+          ]
+        },
+        "1087": {
+          "original_pairs": 64,
+          "candidate_degrees": [
+            null,
+            12.0,
+            9.0,
+            20.0,
+            20.0,
+            12.0,
+            null,
+            null
+          ]
+        },
+        "1092": {
+          "original_pairs": 68,
+          "candidate_degrees": [
+            null,
+            16.0,
+            16.0,
+            20.0,
+            12.0,
+            9.0,
+            null,
+            null
+          ]
+        }
+      },
+      "original_hosts": [
+        "Whip · arm3"
+      ],
+      "correctable_contact_dates": 44
+    },
+    {
+      "leaf": "Renewal · arm2.side1.shoot1 · 00",
+      "blade": 6,
+      "first_index": 431,
+      "axis": [
+        0.21695698473509947,
+        0.7664459764380083,
+        0.6045578814114011
+      ],
+      "keys": [
+        [
+          1,
+          0.0
+        ],
+        [
+          500,
+          0.0
+        ],
+        [
+          514,
+          4.615384615384615
+        ],
+        [
+          522,
+          12.0
+        ],
+        [
+          527,
+          9.0
+        ],
+        [
+          530,
+          9.0
+        ],
+        [
+          538,
+          3.4615384615384612
+        ],
+        [
+          540,
+          3.0
+        ],
+        [
+          554,
+          0.0
+        ],
+        [
+          699,
+          0.0
+        ],
+        [
+          713,
+          6.153846153846153
+        ],
+        [
+          721,
+          16.0
+        ],
+        [
+          726,
+          16.0
+        ],
+        [
+          729,
+          12.307692307692307
+        ],
+        [
+          737,
+          12.0
+        ],
+        [
+          744,
+          9.0
+        ],
+        [
+          745,
+          9.0
+        ],
+        [
+          753,
+          3.4615384615384612
+        ],
+        [
+          761,
+          3.0
+        ],
+        [
+          769,
+          3.4615384615384612
+        ],
+        [
+          777,
+          9.0
+        ],
+        [
+          785,
+          12.0
+        ],
+        [
+          793,
+          9.0
+        ],
+        [
+          801,
+          9.0
+        ],
+        [
+          809,
+          3.4615384615384612
+        ],
+        [
+          817,
+          3.4615384615384612
+        ],
+        [
+          825,
+          9.0
+        ],
+        [
+          832,
+          12.0
+        ],
+        [
+          833,
+          12.0
+        ],
+        [
+          841,
+          4.615384615384615
+        ],
+        [
+          849,
+          12.0
+        ],
+        [
+          857,
+          9.0
+        ],
+        [
+          865,
+          3.4615384615384612
+        ],
+        [
+          873,
+          9.0
+        ],
+        [
+          881,
+          9.0
+        ],
+        [
+          886,
+          9.0
+        ],
+        [
+          889,
+          9.0
+        ],
+        [
+          897,
+          12.0
+        ],
+        [
+          905,
+          12.0
+        ],
+        [
+          913,
+          4.615384615384615
+        ],
+        [
+          921,
+          3.4615384615384612
+        ],
+        [
+          929,
+          9.0
+        ],
+        [
+          937,
+          3.4615384615384612
+        ],
+        [
+          942,
+          0.0
+        ],
+        [
+          1057,
+          0.0
+        ],
+        [
+          1071,
+          9.0
+        ],
+        [
+          1079,
+          6.0
+        ],
+        [
+          1084,
+          6.0
+        ],
+        [
+          1087,
+          6.0
+        ],
+        [
+          1092,
+          6.0
+        ]
+      ],
+      "fit_dates": {
+        "514": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "522": {
+          "original_pairs": 50,
+          "candidate_degrees": [
+            null,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "527": {
+          "original_pairs": 50,
+          "candidate_degrees": [
+            12.0,
+            9.0,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "530": {
+          "original_pairs": 50,
+          "candidate_degrees": [
+            12.0,
+            9.0,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "538": {
+          "original_pairs": 36,
+          "candidate_degrees": [
+            12.0,
+            3.0,
+            6.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "540": {
+          "original_pairs": 27,
+          "candidate_degrees": [
+            3.0,
+            3.0,
+            6.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "713": {
+          "original_pairs": 50,
+          "candidate_degrees": [
+            6.0,
+            6.0,
+            9.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "721": {
+          "original_pairs": 52,
+          "candidate_degrees": [
+            null,
+            16.0,
+            null,
+            null,
+            6.0,
+            6.0,
+            16.0,
+            null
+          ]
+        },
+        "726": {
+          "original_pairs": 52,
+          "candidate_degrees": [
+            null,
+            16.0,
+            null,
+            null,
+            9.0,
+            9.0,
+            null,
+            null
+          ]
+        },
+        "729": {
+          "original_pairs": 50,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            12.0,
+            null,
+            null
+          ]
+        },
+        "737": {
+          "original_pairs": 50,
+          "candidate_degrees": [
+            null,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "744": {
+          "original_pairs": 50,
+          "candidate_degrees": [
+            12.0,
+            9.0,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "745": {
+          "original_pairs": 50,
+          "candidate_degrees": [
+            12.0,
+            9.0,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "753": {
+          "original_pairs": 9,
+          "candidate_degrees": [
+            3.0,
+            3.0,
+            3.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "761": {
+          "original_pairs": 13,
+          "candidate_degrees": [
+            3.0,
+            3.0,
+            3.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "769": {
+          "original_pairs": 23,
+          "candidate_degrees": [
+            3.0,
+            3.0,
+            6.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "777": {
+          "original_pairs": 50,
+          "candidate_degrees": [
+            12.0,
+            9.0,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "785": {
+          "original_pairs": 50,
+          "candidate_degrees": [
+            null,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "793": {
+          "original_pairs": 50,
+          "candidate_degrees": [
+            9.0,
+            9.0,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "801": {
+          "original_pairs": 50,
+          "candidate_degrees": [
+            12.0,
+            9.0,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "809": {
+          "original_pairs": 52,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "817": {
+          "original_pairs": 52,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "825": {
+          "original_pairs": 50,
+          "candidate_degrees": [
+            12.0,
+            9.0,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "832": {
+          "original_pairs": 50,
+          "candidate_degrees": [
+            null,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "833": {
+          "original_pairs": 50,
+          "candidate_degrees": [
+            null,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "841": {
+          "original_pairs": 52,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            12.0,
+            12.0,
+            null,
+            null
+          ]
+        },
+        "849": {
+          "original_pairs": 50,
+          "candidate_degrees": [
+            null,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "857": {
+          "original_pairs": 33,
+          "candidate_degrees": [
+            12.0,
+            9.0,
+            9.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "865": {
+          "original_pairs": 28,
+          "candidate_degrees": [
+            3.0,
+            3.0,
+            6.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "873": {
+          "original_pairs": 33,
+          "candidate_degrees": [
+            12.0,
+            9.0,
+            9.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "881": {
+          "original_pairs": 48,
+          "candidate_degrees": [
+            9.0,
+            9.0,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "886": {
+          "original_pairs": 50,
+          "candidate_degrees": [
+            12.0,
+            9.0,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "889": {
+          "original_pairs": 50,
+          "candidate_degrees": [
+            12.0,
+            9.0,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "897": {
+          "original_pairs": 52,
+          "candidate_degrees": [
+            null,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "905": {
+          "original_pairs": 52,
+          "candidate_degrees": [
+            null,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "913": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "921": {
+          "original_pairs": 41,
+          "candidate_degrees": [
+            6.0,
+            3.0,
+            6.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "929": {
+          "original_pairs": 50,
+          "candidate_degrees": [
+            12.0,
+            9.0,
+            12.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "937": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "942": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1071": {
+          "original_pairs": 54,
+          "candidate_degrees": [
+            12.0,
+            9.0,
+            12.0,
+            null,
+            16.0,
+            16.0,
+            null,
+            null
+          ]
+        },
+        "1079": {
+          "original_pairs": 52,
+          "candidate_degrees": [
+            6.0,
+            6.0,
+            9.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "1084": {
+          "original_pairs": 42,
+          "candidate_degrees": [
+            6.0,
+            6.0,
+            6.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "1087": {
+          "original_pairs": 54,
+          "candidate_degrees": [
+            6.0,
+            6.0,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "1092": {
+          "original_pairs": 54,
+          "candidate_degrees": [
+            9.0,
+            6.0,
+            9.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "original_hosts": [
+        "Whip · arm2.side1.shoot1"
+      ],
+      "correctable_contact_dates": 37
+    },
+    {
+      "leaf": "A · arm5__n6__leaf__9",
+      "blade": 0,
+      "first_index": 70,
+      "axis": [
+        -0.18198278776632487,
+        0.9248938841710492,
+        0.33384662343625193
+      ],
+      "keys": [
+        [
+          1,
+          0.0
+        ],
+        [
+          450,
+          0.0
+        ],
+        [
+          458,
+          3.4615384615384612
+        ],
+        [
+          460,
+          0.0
+        ],
+        [
+          463,
+          6.9230769230769225
+        ],
+        [
+          466,
+          9.0
+        ],
+        [
+          474,
+          9.0
+        ],
+        [
+          476,
+          9.0
+        ],
+        [
+          490,
+          0.0
+        ],
+        [
+          500,
+          0.0
+        ],
+        [
+          514,
+          9.0
+        ],
+        [
+          522,
+          9.0
+        ],
+        [
+          527,
+          9.0
+        ],
+        [
+          530,
+          9.0
+        ],
+        [
+          538,
+          5.076923076923077
+        ],
+        [
+          540,
+          6.0
+        ],
+        [
+          554,
+          0.0
+        ],
+        [
+          699,
+          0.0
+        ],
+        [
+          713,
+          3.4615384615384612
+        ],
+        [
+          721,
+          9.846153846153847
+        ],
+        [
+          726,
+          16.0
+        ],
+        [
+          729,
+          16.0
+        ],
+        [
+          737,
+          12.0
+        ],
+        [
+          744,
+          6.0
+        ],
+        [
+          745,
+          6.0
+        ],
+        [
+          753,
+          2.3076923076923075
+        ],
+        [
+          761,
+          6.0
+        ],
+        [
+          769,
+          12.0
+        ],
+        [
+          777,
+          9.0
+        ],
+        [
+          785,
+          12.0
+        ],
+        [
+          793,
+          12.0
+        ],
+        [
+          801,
+          9.0
+        ],
+        [
+          809,
+          9.0
+        ],
+        [
+          817,
+          9.0
+        ],
+        [
+          825,
+          12.0
+        ],
+        [
+          832,
+          16.0
+        ],
+        [
+          833,
+          14.76923076923077
+        ],
+        [
+          841,
+          12.0
+        ],
+        [
+          849,
+          9.0
+        ],
+        [
+          857,
+          3.4615384615384612
+        ],
+        [
+          865,
+          3.4615384615384612
+        ],
+        [
+          873,
+          9.0
+        ],
+        [
+          881,
+          12.0
+        ],
+        [
+          886,
+          12.0
+        ],
+        [
+          889,
+          12.0
+        ],
+        [
+          897,
+          12.0
+        ],
+        [
+          899,
+          12.0
+        ],
+        [
+          913,
+          0.0
+        ],
+        [
+          1057,
+          0.0
+        ],
+        [
+          1071,
+          1.1538461538461537
+        ],
+        [
+          1079,
+          5.538461538461538
+        ],
+        [
+          1084,
+          9.0
+        ],
+        [
+          1087,
+          9.0
+        ],
+        [
+          1092,
+          9.0
+        ]
+      ],
+      "fit_dates": {
+        "458": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "463": {
+          "original_pairs": 10,
+          "candidate_degrees": [
+            3.0,
+            6.0,
+            null,
+            20.0,
+            null,
+            9.0,
+            3.0,
+            3.0
+          ]
+        },
+        "466": {
+          "original_pairs": 59,
+          "candidate_degrees": [
+            9.0,
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            16.0,
+            9.0
+          ]
+        },
+        "474": {
+          "original_pairs": 47,
+          "candidate_degrees": [
+            9.0,
+            12.0,
+            null,
+            null,
+            null,
+            16.0,
+            16.0,
+            9.0
+          ]
+        },
+        "476": {
+          "original_pairs": 47,
+          "candidate_degrees": [
+            9.0,
+            12.0,
+            null,
+            null,
+            null,
+            16.0,
+            16.0,
+            9.0
+          ]
+        },
+        "514": {
+          "original_pairs": 52,
+          "candidate_degrees": [
+            9.0,
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            16.0,
+            12.0
+          ]
+        },
+        "522": {
+          "original_pairs": 54,
+          "candidate_degrees": [
+            9.0,
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            16.0,
+            9.0
+          ]
+        },
+        "527": {
+          "original_pairs": 54,
+          "candidate_degrees": [
+            9.0,
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            16.0,
+            9.0
+          ]
+        },
+        "530": {
+          "original_pairs": 56,
+          "candidate_degrees": [
+            9.0,
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            16.0,
+            12.0
+          ]
+        },
+        "538": {
+          "original_pairs": 18,
+          "candidate_degrees": [
+            3.0,
+            9.0,
+            null,
+            null,
+            null,
+            16.0,
+            9.0,
+            6.0
+          ]
+        },
+        "540": {
+          "original_pairs": 20,
+          "candidate_degrees": [
+            6.0,
+            9.0,
+            null,
+            null,
+            null,
+            16.0,
+            9.0,
+            6.0
+          ]
+        },
+        "713": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "721": {
+          "original_pairs": 29,
+          "candidate_degrees": [
+            9.0,
+            16.0,
+            9.0,
+            3.0,
+            3.0,
+            null,
+            20.0,
+            12.0
+          ]
+        },
+        "726": {
+          "original_pairs": 14,
+          "candidate_degrees": [
+            16.0,
+            null,
+            9.0,
+            6.0,
+            12.0,
+            null,
+            20.0,
+            16.0
+          ]
+        },
+        "729": {
+          "original_pairs": 23,
+          "candidate_degrees": [
+            16.0,
+            null,
+            12.0,
+            9.0,
+            16.0,
+            null,
+            16.0,
+            16.0
+          ]
+        },
+        "737": {
+          "original_pairs": 45,
+          "candidate_degrees": [
+            12.0,
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            16.0,
+            12.0
+          ]
+        },
+        "744": {
+          "original_pairs": 26,
+          "candidate_degrees": [
+            6.0,
+            9.0,
+            null,
+            null,
+            null,
+            16.0,
+            9.0,
+            6.0
+          ]
+        },
+        "745": {
+          "original_pairs": 19,
+          "candidate_degrees": [
+            6.0,
+            9.0,
+            null,
+            null,
+            null,
+            16.0,
+            9.0,
+            6.0
+          ]
+        },
+        "753": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "761": {
+          "original_pairs": 26,
+          "candidate_degrees": [
+            6.0,
+            9.0,
+            null,
+            null,
+            null,
+            16.0,
+            9.0,
+            6.0
+          ]
+        },
+        "769": {
+          "original_pairs": 48,
+          "candidate_degrees": [
+            12.0,
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            16.0,
+            12.0
+          ]
+        },
+        "777": {
+          "original_pairs": 54,
+          "candidate_degrees": [
+            9.0,
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            16.0,
+            12.0
+          ]
+        },
+        "785": {
+          "original_pairs": 54,
+          "candidate_degrees": [
+            12.0,
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            16.0,
+            12.0
+          ]
+        },
+        "793": {
+          "original_pairs": 45,
+          "candidate_degrees": [
+            12.0,
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            16.0,
+            12.0
+          ]
+        },
+        "801": {
+          "original_pairs": 55,
+          "candidate_degrees": [
+            9.0,
+            null,
+            null,
+            null,
+            null,
+            null,
+            16.0,
+            9.0
+          ]
+        },
+        "809": {
+          "original_pairs": 54,
+          "candidate_degrees": [
+            9.0,
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            16.0,
+            12.0
+          ]
+        },
+        "817": {
+          "original_pairs": 54,
+          "candidate_degrees": [
+            9.0,
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            16.0,
+            12.0
+          ]
+        },
+        "825": {
+          "original_pairs": 43,
+          "candidate_degrees": [
+            12.0,
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            16.0,
+            12.0
+          ]
+        },
+        "832": {
+          "original_pairs": 32,
+          "candidate_degrees": [
+            16.0,
+            null,
+            16.0,
+            16.0,
+            null,
+            null,
+            16.0,
+            16.0
+          ]
+        },
+        "833": {
+          "original_pairs": 32,
+          "candidate_degrees": [
+            12.0,
+            null,
+            16.0,
+            16.0,
+            null,
+            null,
+            16.0,
+            16.0
+          ]
+        },
+        "841": {
+          "original_pairs": 51,
+          "candidate_degrees": [
+            12.0,
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            16.0,
+            12.0
+          ]
+        },
+        "849": {
+          "original_pairs": 51,
+          "candidate_degrees": [
+            9.0,
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            16.0,
+            12.0
+          ]
+        },
+        "857": {
+          "original_pairs": 18,
+          "candidate_degrees": [
+            3.0,
+            9.0,
+            null,
+            null,
+            null,
+            16.0,
+            9.0,
+            6.0
+          ]
+        },
+        "865": {
+          "original_pairs": 22,
+          "candidate_degrees": [
+            3.0,
+            9.0,
+            null,
+            null,
+            null,
+            16.0,
+            9.0,
+            6.0
+          ]
+        },
+        "873": {
+          "original_pairs": 53,
+          "candidate_degrees": [
+            9.0,
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            16.0,
+            9.0
+          ]
+        },
+        "881": {
+          "original_pairs": 52,
+          "candidate_degrees": [
+            12.0,
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            16.0,
+            12.0
+          ]
+        },
+        "886": {
+          "original_pairs": 36,
+          "candidate_degrees": [
+            12.0,
+            null,
+            16.0,
+            16.0,
+            null,
+            null,
+            16.0,
+            16.0
+          ]
+        },
+        "889": {
+          "original_pairs": 32,
+          "candidate_degrees": [
+            12.0,
+            null,
+            16.0,
+            12.0,
+            null,
+            null,
+            16.0,
+            16.0
+          ]
+        },
+        "897": {
+          "original_pairs": 39,
+          "candidate_degrees": [
+            12.0,
+            null,
+            16.0,
+            16.0,
+            null,
+            null,
+            16.0,
+            16.0
+          ]
+        },
+        "899": {
+          "original_pairs": 41,
+          "candidate_degrees": [
+            12.0,
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            16.0,
+            16.0
+          ]
+        },
+        "1071": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1079": {
+          "original_pairs": 25,
+          "candidate_degrees": [
+            3.0,
+            6.0,
+            9.0,
+            9.0,
+            12.0,
+            null,
+            16.0,
+            6.0
+          ]
+        },
+        "1084": {
+          "original_pairs": 55,
+          "candidate_degrees": [
+            9.0,
+            null,
+            null,
+            9.0,
+            16.0,
+            null,
+            16.0,
+            9.0
+          ]
+        },
+        "1087": {
+          "original_pairs": 60,
+          "candidate_degrees": [
+            9.0,
+            null,
+            null,
+            12.0,
+            null,
+            null,
+            16.0,
+            9.0
+          ]
+        },
+        "1092": {
+          "original_pairs": 54,
+          "candidate_degrees": [
+            9.0,
+            null,
+            null,
+            16.0,
+            null,
+            null,
+            16.0,
+            9.0
+          ]
+        }
+      },
+      "original_hosts": [
+        "Spur · arm5 · 03"
+      ],
+      "correctable_contact_dates": 41
+    },
+    {
+      "leaf": "Terminal leaf · 04 / 07",
+      "blade": 1,
+      "first_index": 131,
+      "axis": [
+        0.0291261495284308,
+        0.20802560321025235,
+        -0.9776896316432216
+      ],
+      "keys": [
+        [
+          1,
+          0.0
+        ],
+        [
+          235,
+          0.0
+        ],
+        [
+          243,
+          22.153846153846153
+        ],
+        [
+          248,
+          36.0
+        ],
+        [
+          251,
+          27.69230769230769
+        ],
+        [
+          259,
+          16.923076923076923
+        ],
+        [
+          261,
+          20.0
+        ],
+        [
+          275,
+          0.0
+        ],
+        [
+          1092,
+          0.0
+        ]
+      ],
+      "fit_dates": {
+        "243": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "248": {
+          "original_pairs": 52,
+          "candidate_degrees": [
+            null,
+            null,
+            30.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            30.0,
+            null,
+            36.0,
+            30.0,
+            30.0,
+            36.0,
+            null,
+            null,
+            null
+          ]
+        },
+        "251": {
+          "original_pairs": 59,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            30.0,
+            30.0,
+            25.0,
+            25.0,
+            25.0,
+            null,
+            null
+          ]
+        },
+        "259": {
+          "original_pairs": 39,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            20.0,
+            16.0,
+            16.0,
+            16.0,
+            20.0,
+            null
+          ]
+        },
+        "261": {
+          "original_pairs": 55,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            20.0,
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "original_hosts": [
+        "Leader · extension 0",
+        "Leader · extension 1"
+      ],
+      "correctable_contact_dates": 4
+    },
+    {
+      "leaf": "Terminal leaf · 04 / 07",
+      "blade": 3,
+      "first_index": 253,
+      "axis": [
+        0.5160811893220101,
+        -0.0005584948560439785,
+        -0.8565394877712734
+      ],
+      "keys": [
+        [
+          1,
+          0.0
+        ],
+        [
+          235,
+          0.0
+        ],
+        [
+          243,
+          15.384615384615385
+        ],
+        [
+          248,
+          25.0
+        ],
+        [
+          251,
+          19.23076923076923
+        ],
+        [
+          259,
+          3.8461538461538463
+        ],
+        [
+          261,
+          0.0
+        ],
+        [
+          1092,
+          0.0
+        ]
+      ],
+      "fit_dates": {
+        "243": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "248": {
+          "original_pairs": 42,
+          "candidate_degrees": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            36.0,
+            25.0,
+            25.0,
+            25.0,
+            25.0,
+            25.0,
+            null
+          ]
+        },
+        "251": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "259": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "261": {
+          "original_pairs": 0,
+          "candidate_degrees": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "original_hosts": [
+        "Leader · extension 0",
+        "Leader · extension 2"
+      ],
+      "correctable_contact_dates": 1
+    }
+  ],
+  "left_alone": [
+    {
+      "leaf": "Terminal leaf · 12 / 14",
+      "blade": 3,
+      "contact_dates": 58,
+      "correctable_with_one_direction": 4
+    },
+    {
+      "leaf": "Terminal leaf · 12 / 14",
+      "blade": 2,
+      "contact_dates": 53,
+      "correctable_with_one_direction": 15
+    },
+    {
+      "leaf": "A · arm4.side2__n0__leaf__9",
+      "blade": 7,
+      "contact_dates": 51,
+      "correctable_with_one_direction": 10
+    },
+    {
+      "leaf": "Terminal leaf · 16 / 14",
+      "blade": 0,
+      "contact_dates": 54,
+      "correctable_with_one_direction": 3
+    },
+    {
+      "leaf": "A · arm4.side2__n0__leaf__9",
+      "blade": 6,
+      "contact_dates": 47,
+      "correctable_with_one_direction": 14
+    },
+    {
+      "leaf": "A · arm4.side1__n1__leaf__9",
+      "blade": 8,
+      "contact_dates": 42,
+      "correctable_with_one_direction": 19
+    },
+    {
+      "leaf": "A · arm4.side1__n1__leaf__9",
+      "blade": 9,
+      "contact_dates": 45,
+      "correctable_with_one_direction": 1
+    },
+    {
+      "leaf": "A · arm4.side1.shoot0__n2__leaf__9",
+      "blade": 16,
+      "contact_dates": 42,
+      "correctable_with_one_direction": 1
+    },
+    {
+      "leaf": "Renewal · arm3.side1.shoot1 · 00",
+      "blade": 7,
+      "contact_dates": 42,
+      "correctable_with_one_direction": 2
+    },
+    {
+      "leaf": "A · arm4.side0__n3__leaf__9",
+      "blade": 14,
+      "contact_dates": 42,
+      "correctable_with_one_direction": 12
+    },
+    {
+      "leaf": "A · arm4.side0.shoot1__n4__leaf__9",
+      "blade": 7,
+      "contact_dates": 40,
+      "correctable_with_one_direction": 3
+    },
+    {
+      "leaf": "Pinna • 00",
+      "blade": 7,
+      "contact_dates": 37,
+      "correctable_with_one_direction": 3
+    },
+    {
+      "leaf": "A · arm4__n2__leaf__9",
+      "blade": 11,
+      "contact_dates": 45,
+      "correctable_with_one_direction": 15
+    },
+    {
+      "leaf": "A · arm3.side1.shoot1__n0__leaf__9",
+      "blade": 12,
+      "contact_dates": 41,
+      "correctable_with_one_direction": 4
+    },
+    {
+      "leaf": "Terminal leaf · 14 / 07",
+      "blade": 7,
+      "contact_dates": 46,
+      "correctable_with_one_direction": 0
+    },
+    {
+      "leaf": "A · arm3.side1.shoot1__n0__leaf__9",
+      "blade": 14,
+      "contact_dates": 42,
+      "correctable_with_one_direction": 2
+    },
+    {
+      "leaf": "A · arm2__n1__leaf__9",
+      "blade": 10,
+      "contact_dates": 41,
+      "correctable_with_one_direction": 28
+    },
+    {
+      "leaf": "Terminal leaf · 16 / 14",
+      "blade": 1,
+      "contact_dates": 45,
+      "correctable_with_one_direction": 0
+    },
+    {
+      "leaf": "Pinna • 05",
+      "blade": 10,
+      "contact_dates": 40,
+      "correctable_with_one_direction": 4
+    },
+    {
+      "leaf": "Pinna • 05",
+      "blade": 12,
+      "contact_dates": 36,
+      "correctable_with_one_direction": 5
+    },
+    {
+      "leaf": "A · arm4__n2__leaf__9",
+      "blade": 13,
+      "contact_dates": 45,
+      "correctable_with_one_direction": 7
+    },
+    {
+      "leaf": "Terminal leaf · 16 / 07",
+      "blade": 0,
+      "contact_dates": 44,
+      "correctable_with_one_direction": 6
+    },
+    {
+      "leaf": "A · arm1__n1__leaf__9",
+      "blade": 9,
+      "contact_dates": 44,
+      "correctable_with_one_direction": 35
+    },
+    {
+      "leaf": "A · arm4.side0__n3__leaf__9",
+      "blade": 12,
+      "contact_dates": 34,
+      "correctable_with_one_direction": 13
+    },
+    {
+      "leaf": "A · arm3.side0__n3__leaf__9",
+      "blade": 9,
+      "contact_dates": 47,
+      "correctable_with_one_direction": 3
+    },
+    {
+      "leaf": "A · arm2.side0.shoot0__n6__leaf__9",
+      "blade": 5,
+      "contact_dates": 43,
+      "correctable_with_one_direction": 23
+    },
+    {
+      "leaf": "A · arm5.side0__n4__leaf__9",
+      "blade": 2,
+      "contact_dates": 43,
+      "correctable_with_one_direction": 32
+    },
+    {
+      "leaf": "A · arm0.side1__n4__leaf__9",
+      "blade": 1,
+      "contact_dates": 42,
+      "correctable_with_one_direction": 7
+    },
+    {
+      "leaf": "Renewal · arm3 · 03",
+      "blade": 9,
+      "contact_dates": 44,
+      "correctable_with_one_direction": 0
+    },
+    {
+      "leaf": "Juvenile · 09",
+      "blade": 6,
+      "contact_dates": 3,
+      "correctable_with_one_direction": 2
+    },
+    {
+      "leaf": "Juvenile · 09",
+      "blade": 4,
+      "contact_dates": 2,
+      "correctable_with_one_direction": 1
+    },
+    {
+      "leaf": "Juvenile · 06",
+      "blade": 3,
+      "contact_dates": 1,
+      "correctable_with_one_direction": 0
+    },
+    {
+      "leaf": "Juvenile · 06",
+      "blade": 4,
+      "contact_dates": 1,
+      "correctable_with_one_direction": 0
+    },
+    {
+      "leaf": "Juvenile · 05",
+      "blade": 1,
+      "contact_dates": 1,
+      "correctable_with_one_direction": 0
+    },
+    {
+      "leaf": "Juvenile · 05",
+      "blade": 0,
+      "contact_dates": 1,
+      "correctable_with_one_direction": 0
+    }
+  ],
+  "scope": "Accepted source shape corrections and a candidate juvenile supplement; each local elastic angle returns to zero between distinct short contact episodes."
+}

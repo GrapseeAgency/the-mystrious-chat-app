@@ -1,0 +1,278 @@
+{
+  "master_sha256": "0073adb300135603a6650c880cd1eae89317bc802410f1e38221ac01169a21ed",
+  "parent_sha256": "c62568380331128f5a8fced3af58996dce7ced3272f2d4949e71c3bb610953bc",
+  "fixed_leaflet_roots_and_other_panels": {
+    "preserved_inlet_max_mm": 0.0,
+    "unchanged_rachis_and_other_pinnae_max_mm": 0.0
+  },
+  "whole_specimen_differential_framing_dates": 155,
+  "minimum_native_merged_inset": 0.01221,
+  "native_dates_and_poses": {
+    "native_contacts_authored": 13,
+    "all_checks": 1108,
+    "new_contact_pose_count": 1,
+    "worse_contact_pose_count": 7,
+    "totals": {
+      "old_pairs": 31046,
+      "new_pairs": 4059,
+      "old_acute_edge_crossings": 10712,
+      "new_acute_edge_crossings": 1457
+    }
+  },
+  "same_six_shape_and_clock_domains": {
+    "identities": "d3a1363230ce92fb387c432d78ca8ff57fee01b896858c60496f998df6ce34cb",
+    "structure": "a86d0ec2a7511211f782e4b4d9c9fb233e76e55623944ecd2ff61eee8757a96e",
+    "leaves": "07b0df642be35d49a67b778b948308a140ffd23f80c359f26d98b913ef5e4160",
+    "flowers": "70f3725d1d1d46f43b1088369ba3c447856676714b13676ebaf450fbebbd8f08",
+    "nodes": "390be9ecd5c2b6017e7d7a7eda7fab58cb41919558640ba658ff2ca96d57b608",
+    "archive": "a88f33038302991e58d027767e4e54b5952ce4d5a9f5a2b28218a0c6bc640a95"
+  },
+  "native_growth_gauges_unchanged": "14f140c040425b71f1b365705b04a1acee23b8f9ace1a104647e6d937a3e7f13",
+  "native_review": {
+    "master_sha256": "0073adb300135603a6650c880cd1eae89317bc802410f1e38221ac01169a21ed",
+    "original_editable_scene_frames": [
+      1,
+      1092
+    ],
+    "review_frame_range": [
+      1,
+      1815
+    ],
+    "target_fps": 30,
+    "scene_strips": [
+      {
+        "strip": "01 \u00b7 Rooted cutting through spring return",
+        "saved_source": "Sawa \u2022 Japanese wisteria",
+        "review_dates": [
+          1,
+          1090
+        ],
+        "source_dates": [
+          1,
+          1090
+        ],
+        "camera": "20 \u00b7 Wisteria | full specimen",
+        "kind": "SCENE"
+      },
+      {
+        "strip": "02 \u00b7 Flowering through another winter",
+        "saved_source": "Sawa \u2022 Japanese wisteria",
+        "review_dates": [
+          1091,
+          1451
+        ],
+        "source_dates": [
+          729,
+          1089
+        ],
+        "camera": "20 \u00b7 Wisteria | full specimen",
+        "kind": "SCENE"
+      },
+      {
+        "strip": "03 \u00b7 One more turn of the old vine",
+        "saved_source": "Sawa \u2022 Japanese wisteria",
+        "review_dates": [
+          1452,
+          1815
+        ],
+        "source_dates": [
+          729,
+          1092
+        ],
+        "camera": "20 \u00b7 Wisteria | full specimen",
+        "kind": "SCENE"
+      }
+    ],
+    "linked_native_materials": {
+      "06 \u00b7 Chlorophyll \u2192 straw \u00b7 individual timing": {
+        "Base Color": {
+          "nodes": 0,
+          "native_fields": [
+            "Mizue \u00b7 blade"
+          ]
+        },
+        "Roughness": {
+          "nodes": 11,
+          "native_fields": [
+            "Mizue \u00b7 blade"
+          ]
+        },
+        "Specular IOR Level": {
+          "nodes": 4,
+          "native_fields": []
+        }
+      },
+      "06B \u00b7 Veined juvenile leaf \u2022 bronze to gold": {
+        "Base Color": {
+          "nodes": 0,
+          "native_fields": [
+            "Mizue \u00b7 blade"
+          ]
+        },
+        "Roughness": {
+          "nodes": 11,
+          "native_fields": [
+            "Mizue \u00b7 blade"
+          ]
+        },
+        "Specular IOR Level": {
+          "nodes": 4,
+          "native_fields": []
+        }
+      },
+      "10 \u00b7 Reflexed standard": {
+        "Base Color": {
+          "nodes": 0,
+          "native_fields": [
+            "Aoba \u00b7 tone",
+            "Lamina",
+            "silk_age"
+          ]
+        },
+        "Roughness": {
+          "nodes": 8,
+          "native_fields": [
+            "Lamina",
+            "silk_age"
+          ]
+        },
+        "Specular IOR Level": {
+          "nodes": 1,
+          "native_fields": [
+            "silk_age"
+          ]
+        }
+      },
+      "11 \u00b7 Wings": {
+        "Base Color": {
+          "nodes": 0,
+          "native_fields": [
+            "Aoba \u00b7 tone",
+            "Lamina",
+            "silk_age"
+          ]
+        },
+        "Roughness": {
+          "nodes": 8,
+          "native_fields": [
+            "Lamina",
+            "silk_age"
+          ]
+        },
+        "Specular IOR Level": {
+          "nodes": 1,
+          "native_fields": [
+            "silk_age"
+          ]
+        }
+      },
+      "12 \u00b7 Keel": {
+        "Base Color": {
+          "nodes": 0,
+          "native_fields": [
+            "Aoba \u00b7 tone",
+            "Lamina",
+            "silk_age"
+          ]
+        },
+        "Roughness": {
+          "nodes": 8,
+          "native_fields": [
+            "Lamina",
+            "silk_age"
+          ]
+        },
+        "Specular IOR Level": {
+          "nodes": 1,
+          "native_fields": [
+            "silk_age"
+          ]
+        }
+      },
+      "Fuyume \u2022 sap through silvered grain": {
+        "Base Color": {
+          "nodes": 0,
+          "native_fields": [
+            "Fuyume \u2022 current",
+            "Fuyume \u2022 lift",
+            "Kioku \u2022 face",
+            "Kioku \u2022 pith coordinates",
+            "Kioku \u2022 station set"
+          ]
+        },
+        "Roughness": {
+          "nodes": 8,
+          "native_fields": [
+            "Kioku \u2022 pith coordinates",
+            "Kioku \u2022 station set"
+          ]
+        },
+        "Specular IOR Level": {
+          "nodes": 1,
+          "native_fields": [
+            "Kioku \u2022 station set"
+          ]
+        }
+      },
+      "Fuyume \u2022 tender cane aging into wood": {
+        "Base Color": {
+          "nodes": 0,
+          "native_fields": [
+            "Fuyume \u2022 current",
+            "Fuyume \u2022 lift",
+            "Kioku \u2022 face",
+            "Kioku \u2022 pith coordinates",
+            "Kioku \u2022 station set"
+          ]
+        },
+        "Roughness": {
+          "nodes": 8,
+          "native_fields": [
+            "Kioku \u2022 pith coordinates",
+            "Kioku \u2022 station set"
+          ]
+        },
+        "Specular IOR Level": {
+          "nodes": 1,
+          "native_fields": [
+            "Kioku \u2022 station set"
+          ]
+        }
+      },
+      "Kioku \u2022 sap through silvered grain": {
+        "Base Color": {
+          "nodes": 0,
+          "native_fields": [
+            "Kioku \u2022 face",
+            "Kioku \u2022 pith coordinates",
+            "Kioku \u2022 station set"
+          ]
+        },
+        "Roughness": {
+          "nodes": 8,
+          "native_fields": [
+            "Kioku \u2022 pith coordinates",
+            "Kioku \u2022 station set"
+          ]
+        },
+        "Specular IOR Level": {
+          "nodes": 1,
+          "native_fields": [
+            "Kioku \u2022 station set"
+          ]
+        }
+      }
+    },
+    "opening_scene": "Sawa \u2022 Japanese wisteria",
+    "scope": "Three overlapping source intervals trim the same actual scene. Not baked clips, copies of the vine, new per-year tree growth, or runtime seasons. Readback checks native references, not visual identity at the two editorial joins."
+  },
+  "temporary_paired_clip_sha256": "315331218fb68ff8bc1ecdbd944012d7fc8e879cc092c140f0a81f2d1e9bff9e",
+  "native_retained_fruit_counts": {
+    "live pods": 68,
+    "seed kernels": 204,
+    "spent husks": 68,
+    "fruit stalk marks": 68
+  },
+  "same_fitted_musubi_catkin_bases": 138,
+  "scope": "Measured contact reduction in selected existing pinned leaflets. Unaffected old wood, full scene timings, panes and existing mesh basis remain. Not all possible contacts, a live collision solver, new years, or a device audit."
+}
