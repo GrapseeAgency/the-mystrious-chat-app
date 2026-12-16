@@ -1,0 +1,679 @@
+{
+  "exact_parent_sha256": "f66626792f21f6b642e3bc6093ced20de05eac7ae7035535035dd51ff3b19dcf",
+  "exact_master_sha256": "7614a7b6cac96930cc5ae8da4d8cfc0585414b7bbdb150678ec4d920a7ee4524",
+  "native_origin": {
+    "78": {
+      "fingerprint": "3331c239cc2d79f8a58a7cb0b12c72fab23bb0b4dbf6116101a4ff7472890a08",
+      "count": 0,
+      "ages": []
+    },
+    "84": {
+      "fingerprint": "e03a5f69265c903bfc65c30f3c019aa4e00f8e9d023fffa135ab8b25cc0aa763",
+      "count": 0,
+      "ages": []
+    },
+    "92": {
+      "fingerprint": "9e9083df2f42bc7762fb648dc912efa038c281dc3436d5c6a1c8e0c8fbc3e007",
+      "count": 0,
+      "ages": []
+    },
+    "101": {
+      "fingerprint": "0737e8e979ddb7a9865cfd02ec283756fc756bc484f6aa6f5f5e39de7c5916db",
+      "count": 4,
+      "ages": [
+        {
+          "leaf": "Where the Wing Fell | True leaf 00",
+          "authored_animated_age": 8.392852783203125,
+          "material_has_local_age": true,
+          "possible_phase_change": true
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 01",
+          "authored_animated_age": 8.392852783203125,
+          "material_has_local_age": true,
+          "possible_phase_change": true
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 02",
+          "authored_animated_age": 3.3571395874023438,
+          "material_has_local_age": true,
+          "possible_phase_change": true
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 03",
+          "authored_animated_age": 3.3571395874023438,
+          "material_has_local_age": true,
+          "possible_phase_change": true
+        }
+      ]
+    },
+    "110": {
+      "fingerprint": "a5ac3474f9820678f20a18285a7815f53c1c76661ae75210ff3b48c682114f4b",
+      "count": 6,
+      "ages": [
+        {
+          "leaf": "Where the Wing Fell | True leaf 00",
+          "authored_animated_age": 23.5,
+          "material_has_local_age": true,
+          "possible_phase_change": true
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 01",
+          "authored_animated_age": 23.5,
+          "material_has_local_age": true,
+          "possible_phase_change": true
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 02",
+          "authored_animated_age": 18.464279174804688,
+          "material_has_local_age": true,
+          "possible_phase_change": true
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 03",
+          "authored_animated_age": 18.464279174804688,
+          "material_has_local_age": true,
+          "possible_phase_change": true
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 04",
+          "authored_animated_age": 10.071426391601562,
+          "material_has_local_age": true,
+          "possible_phase_change": true
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 05",
+          "authored_animated_age": 10.071426391601562,
+          "material_has_local_age": true,
+          "possible_phase_change": true
+        }
+      ]
+    },
+    "116": {
+      "fingerprint": "a3d942500362b4048c37b82f66ac6963fbe24cfd693b5ad5414f00fca18b33c2",
+      "count": 6,
+      "ages": [
+        {
+          "leaf": "Where the Wing Fell | True leaf 00",
+          "authored_animated_age": 33.57142639160156,
+          "material_has_local_age": true,
+          "possible_phase_change": true
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 01",
+          "authored_animated_age": 33.57142639160156,
+          "material_has_local_age": true,
+          "possible_phase_change": true
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 02",
+          "authored_animated_age": 28.535720825195312,
+          "material_has_local_age": true,
+          "possible_phase_change": true
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 03",
+          "authored_animated_age": 28.535720825195312,
+          "material_has_local_age": true,
+          "possible_phase_change": true
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 04",
+          "authored_animated_age": 20.142852783203125,
+          "material_has_local_age": true,
+          "possible_phase_change": true
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 05",
+          "authored_animated_age": 20.142852783203125,
+          "material_has_local_age": true,
+          "possible_phase_change": true
+        }
+      ]
+    },
+    "124": {
+      "fingerprint": "6aacf1c196cf340634ac74eef2d6dd3792aab2f059b2c9a494f16fce94e4aa52",
+      "count": 8,
+      "ages": [
+        {
+          "leaf": "Where the Wing Fell | True leaf 00",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 01",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 02",
+          "authored_animated_age": 41.96429443359375,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 03",
+          "authored_animated_age": 41.96429443359375,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 04",
+          "authored_animated_age": 33.57142639160156,
+          "material_has_local_age": true,
+          "possible_phase_change": true
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 05",
+          "authored_animated_age": 33.57142639160156,
+          "material_has_local_age": true,
+          "possible_phase_change": true
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 06",
+          "authored_animated_age": 11.75,
+          "material_has_local_age": true,
+          "possible_phase_change": true
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 07",
+          "authored_animated_age": 10.071426391601562,
+          "material_has_local_age": true,
+          "possible_phase_change": true
+        }
+      ]
+    },
+    "132": {
+      "fingerprint": "b032b4a496503c32206df30b8fe6d3f52aa3105f7f2dfa9beb1fbbeaf69ea711",
+      "count": 10,
+      "ages": [
+        {
+          "leaf": "Where the Wing Fell | True leaf 00",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 01",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 02",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 03",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 04",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 05",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 06",
+          "authored_animated_age": 25.178573608398438,
+          "material_has_local_age": true,
+          "possible_phase_change": true
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 07",
+          "authored_animated_age": 23.5,
+          "material_has_local_age": true,
+          "possible_phase_change": true
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 08",
+          "authored_animated_age": 0.0,
+          "material_has_local_age": true,
+          "possible_phase_change": true
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 09",
+          "authored_animated_age": 0.0,
+          "material_has_local_age": true,
+          "possible_phase_change": true
+        }
+      ]
+    },
+    "138": {
+      "fingerprint": "d43b2c391c2fa0f53214969677e2da987aa0218d34cfcbf826f46e55daa388c6",
+      "count": 10,
+      "ages": [
+        {
+          "leaf": "Where the Wing Fell | True leaf 00",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 01",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 02",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 03",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 04",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 05",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 06",
+          "authored_animated_age": 35.25,
+          "material_has_local_age": true,
+          "possible_phase_change": true
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 07",
+          "authored_animated_age": 33.57142639160156,
+          "material_has_local_age": true,
+          "possible_phase_change": true
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 08",
+          "authored_animated_age": 11.279998779296875,
+          "material_has_local_age": true,
+          "possible_phase_change": true
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 09",
+          "authored_animated_age": 11.279998779296875,
+          "material_has_local_age": true,
+          "possible_phase_change": true
+        }
+      ]
+    },
+    "146": {
+      "fingerprint": "a3c91bf889bbbfb2f29395764a50b448279d93a9874f561582bfab4bc714e9bf",
+      "count": 10,
+      "ages": [
+        {
+          "leaf": "Where the Wing Fell | True leaf 00",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 01",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 02",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 03",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 04",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 05",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 06",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 07",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 08",
+          "authored_animated_age": 26.32000732421875,
+          "material_has_local_age": true,
+          "possible_phase_change": true
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 09",
+          "authored_animated_age": 26.32000732421875,
+          "material_has_local_age": true,
+          "possible_phase_change": true
+        }
+      ]
+    },
+    "154": {
+      "fingerprint": "c3a063e5e2c56119b0110e6212299804318bfb4faae30e4cc767e480fcd0ca63",
+      "count": 10,
+      "ages": [
+        {
+          "leaf": "Where the Wing Fell | True leaf 00",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 01",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 02",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 03",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 04",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 05",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 06",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 07",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 08",
+          "authored_animated_age": 41.36000061035156,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 09",
+          "authored_animated_age": 41.36000061035156,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        }
+      ]
+    },
+    "157": {
+      "fingerprint": "bb5feff148fa796282dad77238d81488843e4bf47f2762515efae8e48a551f46",
+      "count": 10,
+      "ages": [
+        {
+          "leaf": "Where the Wing Fell | True leaf 00",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 01",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 02",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 03",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 04",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 05",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 06",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 07",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 08",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 09",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        }
+      ]
+    },
+    "162": {
+      "fingerprint": "af25937277f64b14f2a4f5f6a56c0a15d095fe378f93abb923f0c537c3f80526",
+      "count": 10,
+      "ages": [
+        {
+          "leaf": "Where the Wing Fell | True leaf 00",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 01",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 02",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 03",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 04",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 05",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 06",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 07",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 08",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 09",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        }
+      ]
+    },
+    "167": {
+      "fingerprint": "af25937277f64b14f2a4f5f6a56c0a15d095fe378f93abb923f0c537c3f80526",
+      "count": 10,
+      "ages": [
+        {
+          "leaf": "Where the Wing Fell | True leaf 00",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 01",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 02",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 03",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 04",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 05",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 06",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 07",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 08",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        },
+        {
+          "leaf": "Where the Wing Fell | True leaf 09",
+          "authored_animated_age": 47.0,
+          "material_has_local_age": true,
+          "possible_phase_change": false
+        }
+      ]
+    }
+  },
+  "unchanged_established_instance_matrices": {
+    "1": {
+      "fingerprint": "a7d83ce70c15fba4accd0fd5caf08108435f18397b263e5f16510323d5a6adec",
+      "instance_count": 10
+    },
+    "23": {
+      "fingerprint": "4fa435386648b4010dc9f7a25aebfc133a546c9dd40292320b30e74dbba273df",
+      "instance_count": 24
+    },
+    "2698": {
+      "fingerprint": "881aa88174a269815968e796a2db73130066ae7b3bd77b95e37c9bce61f36635",
+      "instance_count": 37211
+    },
+    "2982": {
+      "fingerprint": "da132b2ca92b6cd170c1b5689df63f114c10bc19722e4e6d351ea0a4ae0816ae",
+      "instance_count": 30167
+    },
+    "3004": {
+      "fingerprint": "532a2f6351683751f132b71dd92c17ef19825430c167b56797446918e3b152a4",
+      "instance_count": 16017
+    }
+  },
+  "existing_origin_motion_curves_exact": true,
+  "cameras_and_editable_strips_exact": true,
+  "camera_count": 72,
+  "sampled_origin_visible_positions": 94,
+  "sampled_original_established_instances": 83429,
+  "child_scope": "Compare native visible evaluated meshes of the ten origin actors, source animation curves, display matrices of protected seed and triangular leaves, stems and earlier release, full sampled established leaf stations and original cameras and strips."
+}

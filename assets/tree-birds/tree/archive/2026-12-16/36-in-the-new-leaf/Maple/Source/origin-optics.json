@@ -1,0 +1,51 @@
+{
+  "116": {
+    "centre": [
+      -0.0016665663570165634,
+      -0.028381291776895523,
+      0.24481992423534393
+    ],
+    "direction": [
+      -0.0474409436835796,
+      -0.2412703868214233,
+      0.9692976618693827
+    ],
+    "span": 0.2,
+    "sample": "Where the Wing Fell | True leaf 04",
+    "own_birth": 104,
+    "kind": "Actual deformed leaf on the original fresh fork. Not an extra model object."
+  },
+  "132": {
+    "centre": [
+      0.046841368079185486,
+      -0.03168097883462906,
+      0.32450953125953674
+    ],
+    "direction": [
+      0.03955317169293672,
+      -0.3422292445677057,
+      0.9387836229779718
+    ],
+    "span": 0.19011011982338835,
+    "sample": "Where the Wing Fell | True leaf 07",
+    "own_birth": 118,
+    "kind": "Actual deformed leaf on the original fresh fork. Not an extra model object."
+  },
+  "154": {
+    "centre": [
+      0.037836384028196335,
+      -0.040686871856451035,
+      0.39642274379730225
+    ],
+    "direction": [
+      0.149136087653625,
+      -0.7859828818621022,
+      0.5999911139167936
+    ],
+    "span": 0.1,
+    "sample": "Where the Wing Fell | True leaf 09",
+    "own_birth": 132,
+    "kind": "Actual deformed leaf on the original fresh fork. Not an extra model object."
+  },
+  "_meta": "Camera calculations use the exact parent in native Blender, not a separate geometry asset."
+}

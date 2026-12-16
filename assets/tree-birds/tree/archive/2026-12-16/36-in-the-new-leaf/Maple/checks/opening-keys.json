@@ -1,0 +1,291 @@
+{
+  "previous_commit": "c4765ba0a02db5a57d4b3e5d9914a4ea5f42e6fa",
+  "previous_sha256": "f66626792f21f6b642e3bc6093ced20de05eac7ae7035535035dd51ff3b19dcf",
+  "edited_objects": [
+    {
+      "object": "Where the Wing Fell | True leaf 00",
+      "first_visible": 96,
+      "full_original_look_by": 124,
+      "shader_keys": [
+        [
+          1,
+          0.0
+        ],
+        [
+          95,
+          0.0
+        ],
+        [
+          96,
+          120.0
+        ],
+        [
+          124,
+          167.0
+        ],
+        [
+          168,
+          167.0
+        ]
+      ],
+      "material": "Where the Wing Fell | Lamina | two surfaces; mottled pigment an"
+    },
+    {
+      "object": "Where the Wing Fell | True leaf 01",
+      "first_visible": 96,
+      "full_original_look_by": 124,
+      "shader_keys": [
+        [
+          1,
+          0.0
+        ],
+        [
+          95,
+          0.0
+        ],
+        [
+          96,
+          120.0
+        ],
+        [
+          124,
+          167.0
+        ],
+        [
+          168,
+          167.0
+        ]
+      ],
+      "material": "Where the Wing Fell | Lamina | two surfaces; mottled pigment an"
+    },
+    {
+      "object": "Where the Wing Fell | True leaf 02",
+      "first_visible": 99,
+      "full_original_look_by": 127,
+      "shader_keys": [
+        [
+          1,
+          0.0
+        ],
+        [
+          98,
+          0.0
+        ],
+        [
+          99,
+          120.0
+        ],
+        [
+          127,
+          167.0
+        ],
+        [
+          168,
+          167.0
+        ]
+      ],
+      "material": "Where the Wing Fell | Lamina | two surfaces; mottled pigment an"
+    },
+    {
+      "object": "Where the Wing Fell | True leaf 03",
+      "first_visible": 99,
+      "full_original_look_by": 127,
+      "shader_keys": [
+        [
+          1,
+          0.0
+        ],
+        [
+          98,
+          0.0
+        ],
+        [
+          99,
+          120.0
+        ],
+        [
+          127,
+          167.0
+        ],
+        [
+          168,
+          167.0
+        ]
+      ],
+      "material": "Where the Wing Fell | Lamina | two surfaces; mottled pigment an"
+    },
+    {
+      "object": "Where the Wing Fell | True leaf 04",
+      "first_visible": 104,
+      "full_original_look_by": 132,
+      "shader_keys": [
+        [
+          1,
+          0.0
+        ],
+        [
+          103,
+          0.0
+        ],
+        [
+          104,
+          120.0
+        ],
+        [
+          132,
+          167.0
+        ],
+        [
+          168,
+          167.0
+        ]
+      ],
+      "material": "Where the Wing Fell | Lamina | two surfaces; mottled pigment an"
+    },
+    {
+      "object": "Where the Wing Fell | True leaf 05",
+      "first_visible": 104,
+      "full_original_look_by": 132,
+      "shader_keys": [
+        [
+          1,
+          0.0
+        ],
+        [
+          103,
+          0.0
+        ],
+        [
+          104,
+          120.0
+        ],
+        [
+          132,
+          167.0
+        ],
+        [
+          168,
+          167.0
+        ]
+      ],
+      "material": "Where the Wing Fell | Lamina | two surfaces; mottled pigment an"
+    },
+    {
+      "object": "Where the Wing Fell | True leaf 06",
+      "first_visible": 117,
+      "full_original_look_by": 145,
+      "shader_keys": [
+        [
+          1,
+          0.0
+        ],
+        [
+          116,
+          0.0
+        ],
+        [
+          117,
+          120.0
+        ],
+        [
+          145,
+          167.0
+        ],
+        [
+          168,
+          167.0
+        ]
+      ],
+      "material": "Where the Wing Fell | Lamina | two surfaces; mottled pigment an"
+    },
+    {
+      "object": "Where the Wing Fell | True leaf 07",
+      "first_visible": 118,
+      "full_original_look_by": 146,
+      "shader_keys": [
+        [
+          1,
+          0.0
+        ],
+        [
+          117,
+          0.0
+        ],
+        [
+          118,
+          120.0
+        ],
+        [
+          146,
+          167.0
+        ],
+        [
+          168,
+          167.0
+        ]
+      ],
+      "material": "Where the Wing Fell | Lamina | two surfaces; mottled pigment an"
+    },
+    {
+      "object": "Where the Wing Fell | True leaf 08",
+      "first_visible": 132,
+      "full_original_look_by": 157,
+      "shader_keys": [
+        [
+          1,
+          0.0
+        ],
+        [
+          131,
+          0.0
+        ],
+        [
+          132,
+          120.0
+        ],
+        [
+          157,
+          167.0
+        ],
+        [
+          168,
+          167.0
+        ]
+      ],
+      "material": "Where the Wing Fell | Lamina | two surfaces; mottled pigment an"
+    },
+    {
+      "object": "Where the Wing Fell | True leaf 09",
+      "first_visible": 132,
+      "full_original_look_by": 157,
+      "shader_keys": [
+        [
+          1,
+          0.0
+        ],
+        [
+          131,
+          0.0
+        ],
+        [
+          132,
+          120.0
+        ],
+        [
+          157,
+          167.0
+        ],
+        [
+          168,
+          167.0
+        ]
+      ],
+      "material": "Where the Wing Fell | Lamina | two surfaces; mottled pigment an"
+    }
+  ],
+  "origin_materials": [
+    "Where the Wing Fell | Lamina | two surfaces; mottled pigment an"
+  ],
+  "strength": 0.72,
+  "scope": "Re-use the existing young tissue response on ten already modeled palmate leaves, by giving the origin copy of their material the true individual leaf opening key. Do not touch the cotyledons, first triangular blades/stalks, throw or ground geometry, life cameras or the established scene."
+}

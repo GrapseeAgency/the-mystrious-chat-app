@@ -1,0 +1,253 @@
+[
+  {
+    "key": "origin-next",
+    "setting": {
+      "scene": "Maple | Where the Wing Fell \u00b7 origin",
+      "layer": "Above the soil",
+      "frame": 132,
+      "camera": "OT",
+      "world": [
+        [
+          0.9933874011039734,
+          -0.1077825278043747,
+          0.039553202688694,
+          0.061462536454200745
+        ],
+        [
+          0.11481083929538727,
+          0.9325757622718811,
+          -0.34222936630249023,
+          -0.15818893909454346
+        ],
+        [
+          -1.2475476651729878e-08,
+          0.34450745582580566,
+          0.938783586025238,
+          0.6715389490127563
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "width": 400,
+      "height": 300,
+      "samples": 3,
+      "focus": 10.0,
+      "aperture": 2.799999952316284,
+      "lens": 70.0,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "scale": 6.0,
+      "exposure": -0.18000000715255737
+    },
+    "old_sha256": "94802710862d19a3348c3ec580ae58cbee133d03f142ba460fcfe2000c1b0b88",
+    "new_sha256": "7c77a42354d2493655a38c1f138539935c1dee774fc139294d0652b99935af60",
+    "pixel_exact": false,
+    "mean_abs_difference": 2.643936111111111,
+    "peak_abs_difference": 55,
+    "pixel_count": 120000,
+    "pixels_changed_more_than_three": 14708,
+    "changed_old_green_pixels": 13216,
+    "rgb_mean_delta_over_changed": [
+      25.440237045288086,
+      18.38006591796875,
+      17.383804321289062
+    ],
+    "bbox_xyxy": [
+      59,
+      65,
+      330,
+      232
+    ]
+  },
+  {
+    "key": "origin-young",
+    "setting": {
+      "scene": "Maple | Where the Wing Fell \u00b7 origin",
+      "layer": "Above the soil",
+      "frame": 116,
+      "camera": "OT",
+      "world": [
+        [
+          0.9812114834785461,
+          0.18701180815696716,
+          -0.04744096100330353,
+          -0.020115822553634644
+        ],
+        [
+          -0.19293539226055145,
+          0.9510859847068787,
+          -0.24127046763896942,
+          -0.12220866978168488
+        ],
+        [
+          6.374226924066306e-09,
+          0.24589037895202637,
+          0.9692976474761963,
+          0.6217690110206604
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "width": 400,
+      "height": 300,
+      "samples": 3,
+      "focus": 10.0,
+      "aperture": 2.799999952316284,
+      "lens": 70.0,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "scale": 6.0,
+      "exposure": -0.18000000715255737
+    },
+    "old_sha256": "8ffb0be13d931035a372945dd590a8f4a0157abef01df7e9515f27417ef9325b",
+    "new_sha256": "b9cebd597777b640019d6b361cbee414dc260ab9655a6fabb56648fed63c4e57",
+    "pixel_exact": false,
+    "mean_abs_difference": 5.887475,
+    "peak_abs_difference": 66,
+    "pixel_count": 120000,
+    "pixels_changed_more_than_three": 31713,
+    "changed_old_green_pixels": 27872,
+    "rgb_mean_delta_over_changed": [
+      25.923564910888672,
+      17.59931182861328,
+      21.265853881835938
+    ],
+    "bbox_xyxy": [
+      0,
+      12,
+      350,
+      261
+    ]
+  },
+  {
+    "key": "phone-seam",
+    "setting": {
+      "scene": "Maple | Where the Wing Fell \u00b7 origin",
+      "layer": "Maple portrait \u00b7 wing to first fork",
+      "frame": 167,
+      "camera": "MO",
+      "world": [
+        [
+          0.9986295104026794,
+          -0.012661216780543327,
+          0.05078136548399925,
+          0.24799712002277374
+        ],
+        [
+          0.052335966378450394,
+          0.2415902018547058,
+          -0.9689661264419556,
+          -4.937679290771484
+        ],
+        [
+          2.4248474339572113e-09,
+          0.9702958464622498,
+          0.24192175269126892,
+          1.642422080039978
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "width": 390,
+      "height": 844,
+      "samples": 7,
+      "focus": 10.0,
+      "aperture": 2.799999952316284,
+      "lens": 62.0,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "scale": 0.9434846043586731,
+      "exposure": -0.18000000715255737
+    },
+    "old_sha256": "b0b676bcb7002fc8e1e95e598b2e1d33f02b5d09d6bd51d69977aaadfbf5e712",
+    "new_sha256": "60555cd8bae678796390ebe7c68e7f5d47f520e191d580b4e8c945e5a3c91b7b",
+    "pixel_exact": true,
+    "mean_abs_difference": 0.0,
+    "peak_abs_difference": 0,
+    "pixel_count": 329160,
+    "pixels_changed_more_than_three": 0,
+    "changed_old_green_pixels": 0,
+    "rgb_mean_delta_over_changed": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "bbox_xyxy": null
+  },
+  {
+    "key": "phone-young",
+    "setting": {
+      "scene": "Maple | Where the Wing Fell \u00b7 origin",
+      "layer": "Maple portrait \u00b7 wing to first fork",
+      "frame": 124,
+      "camera": "MO",
+      "world": [
+        [
+          0.9986295104026794,
+          -0.016345413401722908,
+          0.04971799626946449,
+          0.0696558877825737
+        ],
+        [
+          0.0523359477519989,
+          0.31188908219337463,
+          -0.9486759901046753,
+          -1.5345685482025146
+        ],
+        [
+          2.9603983708881287e-09,
+          0.9499778747558594,
+          0.3123171031475067,
+          0.6512532830238342
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "width": 390,
+      "height": 844,
+      "samples": 7,
+      "focus": 10.0,
+      "aperture": 2.799999952316284,
+      "lens": 62.0,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "scale": 0.34312883019447327,
+      "exposure": -0.18000000715255737
+    },
+    "old_sha256": "975141574d5f57acf2670461bee961f5ba9bec55041833029839847392c88959",
+    "new_sha256": "500b6a8a7c6a654ad04f062d63e5046f047949006f368fec9bb4ea6d2a79ad77",
+    "pixel_exact": false,
+    "mean_abs_difference": 0.08170393324421761,
+    "peak_abs_difference": 91,
+    "pixel_count": 329160,
+    "pixels_changed_more_than_three": 1632,
+    "changed_old_green_pixels": 1323,
+    "rgb_mean_delta_over_changed": [
+      21.96875,
+      7.057598114013672,
+      9.765931129455566
+    ],
+    "bbox_xyxy": [
+      136,
+      225,
+      290,
+      369
+    ]
+  }
+]

@@ -1,0 +1,130 @@
+[
+  {
+    "key": "origin-next",
+    "setting": {
+      "scene": "Maple | Where the Wing Fell \u00b7 origin",
+      "layer": "Above the soil",
+      "frame": 132,
+      "camera": "OT",
+      "world": [
+        [
+          0.9933874011039734,
+          -0.1077825278043747,
+          0.039553202688694,
+          0.061462536454200745
+        ],
+        [
+          0.11481083929538727,
+          0.9325757622718811,
+          -0.34222936630249023,
+          -0.15818893909454346
+        ],
+        [
+          -1.2475476651729878e-08,
+          0.34450745582580566,
+          0.938783586025238,
+          0.6715389490127563
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "width": 400,
+      "height": 300,
+      "samples": 3,
+      "focus": 10.0,
+      "aperture": 2.799999952316284,
+      "lens": 70.0,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "scale": 6.0,
+      "exposure": -0.18000000715255737
+    },
+    "old_sha256": "94802710862d19a3348c3ec580ae58cbee133d03f142ba460fcfe2000c1b0b88",
+    "new_sha256": "deb7006fc7fccfabcb25005bebe449be96b98fa073dfdb645b05147fe20a635f",
+    "pixel_exact": false,
+    "mean_abs_difference": 2.643936111111111,
+    "peak_abs_difference": 55,
+    "pixel_count": 120000,
+    "pixels_changed_more_than_three": 14708,
+    "changed_old_green_pixels": 13216,
+    "rgb_mean_delta_over_changed": [
+      25.440237045288086,
+      18.38006591796875,
+      17.383804321289062
+    ],
+    "bbox_xyxy": [
+      59,
+      65,
+      330,
+      232
+    ]
+  },
+  {
+    "key": "origin-young",
+    "setting": {
+      "scene": "Maple | Where the Wing Fell \u00b7 origin",
+      "layer": "Above the soil",
+      "frame": 116,
+      "camera": "OT",
+      "world": [
+        [
+          0.9812114834785461,
+          0.18701180815696716,
+          -0.04744096100330353,
+          -0.020115822553634644
+        ],
+        [
+          -0.19293539226055145,
+          0.9510859847068787,
+          -0.24127046763896942,
+          -0.12220866978168488
+        ],
+        [
+          6.374226924066306e-09,
+          0.24589037895202637,
+          0.9692976474761963,
+          0.6217690110206604
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "width": 400,
+      "height": 300,
+      "samples": 3,
+      "focus": 10.0,
+      "aperture": 2.799999952316284,
+      "lens": 70.0,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "scale": 6.0,
+      "exposure": -0.18000000715255737
+    },
+    "old_sha256": "8ffb0be13d931035a372945dd590a8f4a0157abef01df7e9515f27417ef9325b",
+    "new_sha256": "4daa3f56b6c34a61947d5a1b5c9599a1eadc542f4c129cf4a12c3f3ecb06c6c1",
+    "pixel_exact": false,
+    "mean_abs_difference": 5.887475,
+    "peak_abs_difference": 66,
+    "pixel_count": 120000,
+    "pixels_changed_more_than_three": 31713,
+    "changed_old_green_pixels": 27872,
+    "rgb_mean_delta_over_changed": [
+      25.923564910888672,
+      17.59931182861328,
+      21.265853881835938
+    ],
+    "bbox_xyxy": [
+      0,
+      12,
+      350,
+      261
+    ]
+  }
+]
