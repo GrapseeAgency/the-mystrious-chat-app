@@ -1,0 +1,321 @@
+{
+  "name": "Magnolia Lamina",
+  "parent_SHA256": "ce52f93f3154062230f9d826e4ab5cc2a8c70b883b27086f81c4a25a64984240",
+  "published_parent_commit": "b3150203d4b993196309df06317e2075b17fb2d5",
+  "master_SHA256": "e71d66d4eb59a1758d12a4bd0e72c74dbe5db109d71d4b6ef5aefbba478a7d5d",
+  "master_bytes": 103513068,
+  "layer": "Leaf expansion on the old petiole",
+  "protected_X_dimension": true,
+  "objects": {
+    "01": [
+      {
+        "object": "01 / First Wood / Leaf 00",
+        "release": 1087,
+        "original_last_visible": 1104,
+        "visible": 969,
+        "settings": {
+          "First visible": 969.0,
+          "Original release": 1087.0,
+          "Expansion weight": 0.995401523347368,
+          "Tender weight": 0.97
+        },
+        "mesh": "Young lamina / trunk-0-0-0:n0-leaf.001",
+        "protected_X": 0.039885615585371854,
+        "count_protected": 1296,
+        "xyz_controls": 15139,
+        "body_ratio_high": 0.29958244196012007,
+        "maximum_body_offset_local_mm": 20.114624467053186,
+        "maximum_tender_offset_local_mm": 18.823806795608924
+      },
+      {
+        "object": "01 / First Wood / Leaf 01",
+        "release": 1091,
+        "original_last_visible": 1110,
+        "visible": 978,
+        "settings": {
+          "First visible": 978.0,
+          "Original release": 1091.0,
+          "Expansion weight": 0.887743260840534,
+          "Tender weight": 0.9157531311577516
+        },
+        "mesh": "Young lamina / trunk-0-0:n3-leaf.001",
+        "protected_X": 0.03988561561098322,
+        "count_protected": 1292,
+        "xyz_controls": 15139,
+        "body_ratio_high": 0.33456804438133786,
+        "maximum_body_offset_local_mm": 22.383073450145325,
+        "maximum_tender_offset_local_mm": 24.424386070794824
+      },
+      {
+        "object": "01 / First Wood / Leaf 02",
+        "release": 1095,
+        "original_last_visible": 1116,
+        "visible": 985,
+        "settings": {
+          "First visible": 985.0,
+          "Original release": 1095.0,
+          "Expansion weight": 0.9624255238422,
+          "Tender weight": 0.7909831411366591
+        },
+        "mesh": "Young lamina / trunk-0-0-0-1:n2-leaf.001",
+        "protected_X": 0.039885615585371854,
+        "count_protected": 1289,
+        "xyz_controls": 15139,
+        "body_ratio_high": 0.3153427007078448,
+        "maximum_body_offset_local_mm": 19.71926307075861,
+        "maximum_tender_offset_local_mm": 19.548533367360776
+      },
+      {
+        "object": "01 / First Wood / Leaf 03",
+        "release": 1090,
+        "original_last_visible": 1107,
+        "visible": 996,
+        "settings": {
+          "First visible": 996.0,
+          "Original release": 1090.0,
+          "Expansion weight": 0.9312861724312061,
+          "Tender weight": 0.6830239819899208
+        },
+        "mesh": "Young lamina / trunk-0-0-0-0:n0-leaf.001",
+        "protected_X": 0.03988561561098322,
+        "count_protected": 1295,
+        "xyz_controls": 15139,
+        "body_ratio_high": 0.30592582822863446,
+        "maximum_body_offset_local_mm": 19.178523321693625,
+        "maximum_tender_offset_local_mm": 17.47632919430285
+      },
+      {
+        "object": "01 / First Wood / Leaf 04",
+        "release": 1098,
+        "original_last_visible": 1117,
+        "visible": 1005,
+        "settings": {
+          "First visible": 1005.0,
+          "Original release": 1098.0,
+          "Expansion weight": 0.9144766559302492,
+          "Tender weight": 0.6674427033504727
+        },
+        "mesh": "Young lamina / trunk-0-0-0-0:n2-leaf.001",
+        "protected_X": 0.03988561561098322,
+        "count_protected": 1299,
+        "xyz_controls": 15139,
+        "body_ratio_high": 0.3063672008615271,
+        "maximum_body_offset_local_mm": 21.748600647582084,
+        "maximum_tender_offset_local_mm": 21.08311440987126
+      },
+      {
+        "object": "01 / First Wood / Leaf 05",
+        "release": 1101,
+        "original_last_visible": 1122,
+        "visible": 1016,
+        "settings": {
+          "First visible": 1016.0,
+          "Original release": 1101.0,
+          "Expansion weight": 0.9768566351378744,
+          "Tender weight": 0.7551455707505554
+        },
+        "mesh": "Young lamina / trunk-0-0-0-1:n1-leaf.001",
+        "protected_X": 0.03988561561098322,
+        "count_protected": 1302,
+        "xyz_controls": 15139,
+        "body_ratio_high": 0.3146980116739059,
+        "maximum_body_offset_local_mm": 20.246532094063568,
+        "maximum_tender_offset_local_mm": 19.39739673147487
+      },
+      {
+        "object": "01 / First Wood / Leaf 06",
+        "release": 1105,
+        "original_last_visible": 1122,
+        "visible": 1046,
+        "settings": {
+          "First visible": 1046.0,
+          "Original release": 1105.0,
+          "Expansion weight": 0.877732435622902,
+          "Tender weight": 0.8847441203844746
+        },
+        "mesh": "Young lamina / trunk-0-0-0-0:n1-leaf.001",
+        "protected_X": 0.039885615585371854,
+        "count_protected": 1295,
+        "xyz_controls": 15139,
+        "body_ratio_high": 0.3347058493938476,
+        "maximum_body_offset_local_mm": 24.174096663991282,
+        "maximum_tender_offset_local_mm": 24.877460263348176
+      },
+      {
+        "object": "01 / First Wood / Leaf 07",
+        "release": 1109,
+        "original_last_visible": 1128,
+        "visible": 1058,
+        "settings": {
+          "First visible": 1058.0,
+          "Original release": 1109.0,
+          "Expansion weight": 0.9995756149165929,
+          "Tender weight": 0.9655246035536886
+        },
+        "mesh": "Young lamina / trunk-0-0-0:n1-leaf.001",
+        "protected_X": 0.03988561561098322,
+        "count_protected": 1299,
+        "xyz_controls": 15139,
+        "body_ratio_high": 0.30026854565819877,
+        "maximum_body_offset_local_mm": 20.138696876668945,
+        "maximum_tender_offset_local_mm": 17.966187424755567
+      }
+    ],
+    "04": [
+      {
+        "object": "04 / First Wood / Leaf 00",
+        "release": 1087,
+        "original_last_visible": 1104,
+        "visible": 969,
+        "settings": {
+          "First visible": 969.0,
+          "Original release": 1087.0,
+          "Expansion weight": 0.995401523347368,
+          "Tender weight": 0.97
+        },
+        "mesh": "Young lamina / trunk-0-0-0:n0-leaf.001",
+        "protected_X": 0.039885615585371854,
+        "count_protected": 1296,
+        "xyz_controls": 15139,
+        "body_ratio_high": 0.29958244196012007,
+        "maximum_body_offset_local_mm": 20.114624467053186,
+        "maximum_tender_offset_local_mm": 18.823806795608924
+      },
+      {
+        "object": "04 / First Wood / Leaf 01",
+        "release": 1091,
+        "original_last_visible": 1110,
+        "visible": 978,
+        "settings": {
+          "First visible": 978.0,
+          "Original release": 1091.0,
+          "Expansion weight": 0.887743260840534,
+          "Tender weight": 0.9157531311577516
+        },
+        "mesh": "Young lamina / trunk-0-0:n3-leaf.001",
+        "protected_X": 0.03988561561098322,
+        "count_protected": 1292,
+        "xyz_controls": 15139,
+        "body_ratio_high": 0.33456804438133786,
+        "maximum_body_offset_local_mm": 22.383073450145325,
+        "maximum_tender_offset_local_mm": 24.424386070794824
+      },
+      {
+        "object": "04 / First Wood / Leaf 02",
+        "release": 1095,
+        "original_last_visible": 1116,
+        "visible": 985,
+        "settings": {
+          "First visible": 985.0,
+          "Original release": 1095.0,
+          "Expansion weight": 0.9624255238422,
+          "Tender weight": 0.7909831411366591
+        },
+        "mesh": "Young lamina / trunk-0-0-0-1:n2-leaf.001",
+        "protected_X": 0.039885615585371854,
+        "count_protected": 1289,
+        "xyz_controls": 15139,
+        "body_ratio_high": 0.3153427007078448,
+        "maximum_body_offset_local_mm": 19.71926307075861,
+        "maximum_tender_offset_local_mm": 19.548533367360776
+      },
+      {
+        "object": "04 / First Wood / Leaf 03",
+        "release": 1090,
+        "original_last_visible": 1107,
+        "visible": 996,
+        "settings": {
+          "First visible": 996.0,
+          "Original release": 1090.0,
+          "Expansion weight": 0.9312861724312061,
+          "Tender weight": 0.6830239819899208
+        },
+        "mesh": "Young lamina / trunk-0-0-0-0:n0-leaf.001",
+        "protected_X": 0.03988561561098322,
+        "count_protected": 1295,
+        "xyz_controls": 15139,
+        "body_ratio_high": 0.30592582822863446,
+        "maximum_body_offset_local_mm": 19.178523321693625,
+        "maximum_tender_offset_local_mm": 17.47632919430285
+      },
+      {
+        "object": "04 / First Wood / Leaf 04",
+        "release": 1098,
+        "original_last_visible": 1117,
+        "visible": 1005,
+        "settings": {
+          "First visible": 1005.0,
+          "Original release": 1098.0,
+          "Expansion weight": 0.9144766559302492,
+          "Tender weight": 0.6674427033504727
+        },
+        "mesh": "Young lamina / trunk-0-0-0-0:n2-leaf.001",
+        "protected_X": 0.03988561561098322,
+        "count_protected": 1299,
+        "xyz_controls": 15139,
+        "body_ratio_high": 0.3063672008615271,
+        "maximum_body_offset_local_mm": 21.748600647582084,
+        "maximum_tender_offset_local_mm": 21.08311440987126
+      },
+      {
+        "object": "04 / First Wood / Leaf 05",
+        "release": 1101,
+        "original_last_visible": 1122,
+        "visible": 1016,
+        "settings": {
+          "First visible": 1016.0,
+          "Original release": 1101.0,
+          "Expansion weight": 0.9768566351378744,
+          "Tender weight": 0.7551455707505554
+        },
+        "mesh": "Young lamina / trunk-0-0-0-1:n1-leaf.001",
+        "protected_X": 0.03988561561098322,
+        "count_protected": 1302,
+        "xyz_controls": 15139,
+        "body_ratio_high": 0.3146980116739059,
+        "maximum_body_offset_local_mm": 20.246532094063568,
+        "maximum_tender_offset_local_mm": 19.39739673147487
+      },
+      {
+        "object": "04 / First Wood / Leaf 06",
+        "release": 1105,
+        "original_last_visible": 1122,
+        "visible": 1046,
+        "settings": {
+          "First visible": 1046.0,
+          "Original release": 1105.0,
+          "Expansion weight": 0.877732435622902,
+          "Tender weight": 0.8847441203844746
+        },
+        "mesh": "Young lamina / trunk-0-0-0-0:n1-leaf.001",
+        "protected_X": 0.039885615585371854,
+        "count_protected": 1295,
+        "xyz_controls": 15139,
+        "body_ratio_high": 0.3347058493938476,
+        "maximum_body_offset_local_mm": 24.174096663991282,
+        "maximum_tender_offset_local_mm": 24.877460263348176
+      },
+      {
+        "object": "04 / First Wood / Leaf 07",
+        "release": 1109,
+        "original_last_visible": 1128,
+        "visible": 1058,
+        "settings": {
+          "First visible": 1058.0,
+          "Original release": 1109.0,
+          "Expansion weight": 0.9995756149165929,
+          "Tender weight": 0.9655246035536886
+        },
+        "mesh": "Young lamina / trunk-0-0-0:n1-leaf.001",
+        "protected_X": 0.03988561561098322,
+        "count_protected": 1299,
+        "xyz_controls": 15139,
+        "body_ratio_high": 0.30026854565819877,
+        "maximum_body_offset_local_mm": 20.138696876668945,
+        "maximum_tender_offset_local_mm": 17.966187424755567
+      }
+    ]
+  },
+  "unique_native_blade_meshes": 8,
+  "focus": "Same living first-year leaves; botanical blade silhouette and maturation only. History after release left unmodified."
+}

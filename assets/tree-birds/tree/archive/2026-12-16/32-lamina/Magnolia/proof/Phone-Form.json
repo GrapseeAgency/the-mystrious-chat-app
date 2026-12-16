@@ -1,0 +1,50 @@
+{
+  "input_SHA256": "e71d66d4eb59a1758d12a4bd0e72c74dbe5db109d71d4b6ef5aefbba478a7d5d",
+  "key": "Phone-Form",
+  "frame": 1058,
+  "scene": "04 • Anuxeve | Light-trained form",
+  "camera": "Seedbed • full profile",
+  "matrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      -0.06495187431573868
+    ],
+    [
+      0.0,
+      0.2756373882293701,
+      -0.9612616896629333,
+      -23.548294067382812
+    ],
+    [
+      0.0,
+      0.9612616896629333,
+      0.2756373882293701,
+      7.081046104431152
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "projection": "ORTHO",
+  "lens": 50.0,
+  "ortho": 0.854999303817749,
+  "shift": [
+    0.0,
+    0.0
+  ],
+  "focus": 10.0,
+  "aperture_fstop": 2.799999952316284,
+  "dimensions": [
+    752,
+    1482
+  ],
+  "samples": 19,
+  "transparent": true,
+  "seed": 173,
+  "PNG_SHA256": "85f4cd91a911d542fa1a106936ff466ed2f778abb5c99b5e997f1fb894f1fa20"
+}

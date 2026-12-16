@@ -1,0 +1,349 @@
+{
+  "master_SHA256": "e71d66d4eb59a1758d12a4bd0e72c74dbe5db109d71d4b6ef5aefbba478a7d5d",
+  "native_transition": {
+    "direct_images": 9,
+    "camera": "fixed native matrix at year one frame 999",
+    "start": 995,
+    "end": 1003,
+    "adjacent": [
+      {
+        "left": 995,
+        "right": 996,
+        "pixels_changed_gt4": 22934,
+        "mean_absolute_255": 2.3030595779418945
+      },
+      {
+        "left": 996,
+        "right": 997,
+        "pixels_changed_gt4": 35389,
+        "mean_absolute_255": 2.87056827545166
+      },
+      {
+        "left": 997,
+        "right": 998,
+        "pixels_changed_gt4": 47940,
+        "mean_absolute_255": 3.4701290130615234
+      },
+      {
+        "left": 998,
+        "right": 999,
+        "pixels_changed_gt4": 56065,
+        "mean_absolute_255": 3.5576963424682617
+      },
+      {
+        "left": 999,
+        "right": 1000,
+        "pixels_changed_gt4": 62351,
+        "mean_absolute_255": 3.8073880672454834
+      },
+      {
+        "left": 1000,
+        "right": 1001,
+        "pixels_changed_gt4": 64622,
+        "mean_absolute_255": 3.9671952724456787
+      },
+      {
+        "left": 1001,
+        "right": 1002,
+        "pixels_changed_gt4": 63093,
+        "mean_absolute_255": 3.992945909500122
+      },
+      {
+        "left": 1002,
+        "right": 1003,
+        "pixels_changed_gt4": 60672,
+        "mean_absolute_255": 4.020552635192871
+      }
+    ],
+    "scope": "Nine consecutive Blender samples at a locked blade lens; every frame is native and encoded. Pixel changes include other inherited seasonal motion and shading in frame."
+  },
+  "matched_native_views": {
+    "Lamina": {
+      "different_pixels_over_4_255": 34588,
+      "difference_box_xyxy": [
+        0,
+        173,
+        562,
+        437
+      ],
+      "affected_fraction_of_image": 0.10281807372175981,
+      "MAE_255": 1.5325089693069458
+    },
+    "Broadening": {
+      "different_pixels_over_4_255": 41462,
+      "difference_box_xyxy": [
+        0,
+        0,
+        447,
+        530
+      ],
+      "affected_fraction_of_image": 0.12325208085612366,
+      "MAE_255": 1.9013336896896362
+    },
+    "First-Canopy": {
+      "different_pixels_over_4_255": 3461,
+      "difference_box_xyxy": [
+        1,
+        125,
+        510,
+        541
+      ],
+      "affected_fraction_of_image": 0.01028834720570749,
+      "MAE_255": 0.2325594574213028
+    },
+    "Autumn-Blade": {
+      "different_pixels_over_4_255": 51682,
+      "difference_box_xyxy": [
+        0,
+        0,
+        399,
+        528
+      ],
+      "affected_fraction_of_image": 0.15363258026159335,
+      "MAE_255": 2.0341665744781494
+    }
+  },
+  "portrait_edges": {
+    "First": {
+      "left_px": 366,
+      "right_px": 176,
+      "top_px": 943,
+      "alpha_threshold": 16
+    },
+    "Form": {
+      "left_px": 299,
+      "right_px": 158,
+      "top_px": 913,
+      "alpha_threshold": 16
+    },
+    "Blossom": {
+      "left_px": 19,
+      "right_px": 7,
+      "top_px": 300,
+      "alpha_threshold": 16
+    },
+    "Autumn": {
+      "left_px": 33,
+      "right_px": 7,
+      "top_px": 308,
+      "alpha_threshold": 16
+    },
+    "Winter": {
+      "left_px": 25,
+      "right_px": 16,
+      "top_px": 307,
+      "alpha_threshold": 16
+    }
+  },
+  "checked_native_stills": 32,
+  "credited_verge_SHA256": "17760f309e28961a006dab7cf025970c35f5d3c008ae379e7f84dffc39ecffa2",
+  "film": {
+    "SHA256": "41817ef80dabee48b463d794a51f6f8d1c9ac7cd70924ae68de6d17f1ac6591a",
+    "duration_s": 27.166667,
+    "fps": 12,
+    "decoded_frames": 326,
+    "distinct_native_images": 25,
+    "shots": [
+      {
+        "image": "Small-Shoot",
+        "caption": "A stem, barely above the grass",
+        "cue": "YEAR 1 / 978",
+        "hold": 23,
+        "PNG_SHA256": "33f405b2e2284c97fb7f1b349be1cc4f3b53f9c388b61f9256e8cebf227d7eec",
+        "maximum_decoded_MAE": 1.498476266860962
+      },
+      {
+        "image": "Folded",
+        "caption": "The first leaves come up folded",
+        "cue": "YEAR 1 / 989",
+        "hold": 20,
+        "PNG_SHA256": "3b170992cd9bbe8df719ed8ef21ee987fea36c4c9d33b2286475fbc34f873605",
+        "maximum_decoded_MAE": 1.341454029083252
+      },
+      {
+        "image": "Open-995",
+        "caption": "Unfolding on the same petiole",
+        "cue": "995",
+        "hold": 2,
+        "PNG_SHA256": "a5a11133b57aaa647baa95a0b644891325c91124f259cb225d12891ec11a852d",
+        "maximum_decoded_MAE": 1.504737138748169
+      },
+      {
+        "image": "Open-996",
+        "caption": "Unfolding on the same petiole",
+        "cue": "996",
+        "hold": 2,
+        "PNG_SHA256": "54f8c53fda16448862fe994256f6889129910e9eaec032917b9c4f6fead4e445",
+        "maximum_decoded_MAE": 1.4776954650878906
+      },
+      {
+        "image": "Open-997",
+        "caption": "Unfolding on the same petiole",
+        "cue": "997",
+        "hold": 2,
+        "PNG_SHA256": "d1e40792c3881001c8274c61fb16f4f24857e3a949229d52eac22a9f0ecabb06",
+        "maximum_decoded_MAE": 1.546065330505371
+      },
+      {
+        "image": "Open-998",
+        "caption": "Unfolding on the same petiole",
+        "cue": "998",
+        "hold": 2,
+        "PNG_SHA256": "cace23641e682887a80193efd7b32f004d64d9eedb2e4dcbf7de01a4306bdaca",
+        "maximum_decoded_MAE": 1.4973582029342651
+      },
+      {
+        "image": "Open-999",
+        "caption": "Unfolding on the same petiole",
+        "cue": "999",
+        "hold": 2,
+        "PNG_SHA256": "0f43af884ab6c6e5b844bf8709294059cd58f4dac88e74e853d66d7b54f9a6ef",
+        "maximum_decoded_MAE": 1.5830703973770142
+      },
+      {
+        "image": "Open-1000",
+        "caption": "Unfolding on the same petiole",
+        "cue": "1000",
+        "hold": 2,
+        "PNG_SHA256": "c8c27251fa3aca6c13cee33048e365c7f06a86952dd05b079a6493d072129a9f",
+        "maximum_decoded_MAE": 1.5318975448608398
+      },
+      {
+        "image": "Open-1001",
+        "caption": "Unfolding on the same petiole",
+        "cue": "1001",
+        "hold": 2,
+        "PNG_SHA256": "499f5a1db61f27b24a378c5b41735d79a30c8fc8a252158c383f0e6fee8cb90e",
+        "maximum_decoded_MAE": 1.6073434352874756
+      },
+      {
+        "image": "Open-1002",
+        "caption": "Unfolding on the same petiole",
+        "cue": "1002",
+        "hold": 2,
+        "PNG_SHA256": "2b85f44be78d95a93d3cfaf57afe9c0d5d08b12f3d708aca73efcba078d18b7d",
+        "maximum_decoded_MAE": 1.6527982950210571
+      },
+      {
+        "image": "Open-1003",
+        "caption": "Unfolding on the same petiole",
+        "cue": "1003",
+        "hold": 2,
+        "PNG_SHA256": "bfd3a302c6793df6518b5622cd0f7ac485d281f96645075e158ff7587b665f23",
+        "maximum_decoded_MAE": 1.7091963291168213
+      },
+      {
+        "image": "Lamina",
+        "caption": "A broad blade with a soft edge",
+        "cue": "YEAR 1 / 1014",
+        "hold": 21,
+        "PNG_SHA256": "220aa6d2fab2583839eb813d354b953c49ac547220e390a63fbe4073c167b0d9",
+        "maximum_decoded_MAE": 1.4724177122116089
+      },
+      {
+        "image": "First-Leaf-Set",
+        "caption": "First branches and leaves",
+        "cue": "YEAR 1 / 1026",
+        "hold": 18,
+        "PNG_SHA256": "14fd30ba791dfe86d48d883efad989f7e4912f49472a39a65cdbd840daede331",
+        "maximum_decoded_MAE": 1.6725045442581177
+      },
+      {
+        "image": "Broadening",
+        "caption": "The blade widens above its middle",
+        "cue": "YEAR 1 / 1032",
+        "hold": 18,
+        "PNG_SHA256": "3d502379b390e7056abd64543c55e2864f05ce26b22bdae3353820bc97374fc1",
+        "maximum_decoded_MAE": 1.512298822402954
+      },
+      {
+        "image": "Underside",
+        "caption": "Turned toward the underside",
+        "cue": "YEAR 1 / 1032",
+        "hold": 18,
+        "PNG_SHA256": "f992180e807adb7d929bd983ad16b3fd0f16ffd0c407ab94edfb95164a08a181",
+        "maximum_decoded_MAE": 1.3198628425598145
+      },
+      {
+        "image": "First-Canopy",
+        "caption": "The first canopy in the meadow",
+        "cue": "YEAR 1 / 1061",
+        "hold": 18,
+        "PNG_SHA256": "91a7b4ae16f46559287fb0fcd43dc670feb532745047c2074ccb0bedd87c4e9f",
+        "maximum_decoded_MAE": 1.6568267345428467
+      },
+      {
+        "image": "Autumn-Blade",
+        "caption": "The leaf dries before it falls",
+        "cue": "YEAR 1 / 1091",
+        "hold": 21,
+        "PNG_SHA256": "67dc5bd4dc675be284df35a85d222ca133a4b9ccac9f177a32964e75f1888719",
+        "maximum_decoded_MAE": 1.587250828742981
+      },
+      {
+        "image": "Old-Leaves-On-Ground",
+        "caption": "Old leaves in the grass",
+        "cue": "YEAR 1 / 1114",
+        "hold": 18,
+        "PNG_SHA256": "a0781eba5b311207d283b1f6d93c1560500ecef8f46924032590640b5978e119",
+        "maximum_decoded_MAE": 1.5342695713043213
+      },
+      {
+        "image": "Bare-Again",
+        "caption": "The first winter",
+        "cue": "YEAR 1 / 1144",
+        "hold": 18,
+        "PNG_SHA256": "b71ec570182b43f1ce445362331acd5bc9213bc7a63e25d083a845bff49999bb",
+        "maximum_decoded_MAE": 1.395284652709961
+      },
+      {
+        "image": "Year-Two-Spring",
+        "caption": "The original second-year return",
+        "cue": "YEAR 2 / 1312",
+        "hold": 18,
+        "PNG_SHA256": "f8a88820c70857067acc67f1803b7d63578da301771ba562a1ddfca8384c206b",
+        "maximum_decoded_MAE": 1.9753931760787964
+      },
+      {
+        "image": "Later-Canopy",
+        "caption": "A broader established crown",
+        "cue": "YEAR 16 / 6436",
+        "hold": 18,
+        "PNG_SHA256": "4e4baff97914f2ee56d4cd948d7d57eaf70e90fab9665d175637984c899061fd",
+        "maximum_decoded_MAE": 1.758010983467102
+      },
+      {
+        "image": "Crown-Bloom",
+        "caption": "Bloom before leaves",
+        "cue": "YEAR 25 / 9617",
+        "hold": 18,
+        "PNG_SHA256": "8970600168c58bfc8b3abe32bf141053abbba8c207fb24ecca7871f75c4672ec",
+        "maximum_decoded_MAE": 1.9496010541915894
+      },
+      {
+        "image": "Crown-Summer",
+        "caption": "Crown in summer",
+        "cue": "YEAR 25 / 9721",
+        "hold": 18,
+        "PNG_SHA256": "ebdd26ad99b8083499f9506e8e2ad4b2a153dc1c6579d4b375208de02e3baae0",
+        "maximum_decoded_MAE": 2.058732271194458
+      },
+      {
+        "image": "Crown-Autumn",
+        "caption": "Late autumn",
+        "cue": "YEAR 25 / 9826",
+        "hold": 18,
+        "PNG_SHA256": "d034a7093afcef51c9d42a3c2298e998580545d6c817ff2670e1e0fabb8e4a52",
+        "maximum_decoded_MAE": 2.631049394607544
+      },
+      {
+        "image": "Crown-Winter",
+        "caption": "The same tree at rest",
+        "cue": "YEAR 25 / 9904",
+        "hold": 25,
+        "PNG_SHA256": "90cf5cbfbccec04ccd11a0c8f390e8f4d7a14226d010e56e7cb0309cf3b7a893",
+        "maximum_decoded_MAE": 1.4472028017044067
+      }
+    ]
+  }
+}

@@ -1,0 +1,305 @@
+{
+  "matched": [
+    "Lamina",
+    "Broadening",
+    "First-Canopy",
+    "Autumn-Blade"
+  ],
+  "portraits": [
+    "First",
+    "Form",
+    "Blossom",
+    "Autumn",
+    "Winter"
+  ],
+  "boards": [
+    {
+      "name": "The-Leaf-Opens",
+      "title": "The leaf opens",
+      "sub": "The same first blades soften and widen without moving their original petioles.",
+      "cells": [
+        [
+          "renders/Folded",
+          "Folded first leaf"
+        ],
+        [
+          "renders/Easing",
+          "The margin relaxes"
+        ],
+        [
+          "renders/Lamina",
+          "One opened blade"
+        ],
+        [
+          "renders/Broadening",
+          "Another leaf, broad above the middle"
+        ],
+        [
+          "renders/Underside",
+          "The same leaf from below"
+        ],
+        [
+          "renders/Autumn-Blade",
+          "Drying before leaf fall"
+        ]
+      ],
+      "cols": 3,
+      "w": 364,
+      "portrait": false
+    },
+    {
+      "name": "Same-Leaf-Comparison",
+      "title": "The same leaf",
+      "sub": "Exact Blender dates and optics on the published parent and the living tissue edit.",
+      "cells": [
+        [
+          "baseline/Lamina",
+          "Imprint  /  earlier narrow blade"
+        ],
+        [
+          "renders/Lamina",
+          "Lamina  /  living upper surface"
+        ],
+        [
+          "baseline/First-Canopy",
+          "Imprint  /  earliest canopy"
+        ],
+        [
+          "renders/First-Canopy",
+          "Lamina  /  earliest canopy"
+        ]
+      ],
+      "cols": 2,
+      "w": 512,
+      "portrait": false
+    },
+    {
+      "name": "From-Shoot-to-Crown",
+      "title": "From shoot to crown",
+      "sub": "The whole plant keeps the marked stem, old years and Afterlight floor.",
+      "cells": [
+        [
+          "renders/Small-Shoot",
+          "First shoot"
+        ],
+        [
+          "renders/First-Leaf-Set",
+          "First leaves"
+        ],
+        [
+          "renders/First-Canopy",
+          "First year / green"
+        ],
+        [
+          "renders/Old-Leaves-On-Ground",
+          "Old leaves still rest"
+        ],
+        [
+          "renders/Bare-Again",
+          "First bare stem"
+        ],
+        [
+          "renders/Year-Two-Spring",
+          "Second-year return"
+        ],
+        [
+          "renders/Later-Canopy",
+          "Established crown / year 16"
+        ],
+        [
+          "renders/Crown-Bloom",
+          "Mature spring"
+        ],
+        [
+          "renders/Crown-Winter",
+          "Mature bare crown"
+        ]
+      ],
+      "cols": 3,
+      "w": 364,
+      "portrait": false
+    },
+    {
+      "name": "Lamina-Profile",
+      "title": "The trained magnolia",
+      "sub": "Native Blender art in an illustrated phone layout. Not an app or device capture.",
+      "cells": [
+        [
+          "Magnolia-Profile-First",
+          "First shoot"
+        ],
+        [
+          "Magnolia-Profile-Form",
+          "First canopy"
+        ],
+        [
+          "Magnolia-Profile-Bloom",
+          "Spring bloom"
+        ],
+        [
+          "Magnolia-Profile-Autumn",
+          "Autumn"
+        ],
+        [
+          "Magnolia-Profile-Winter",
+          "Winter"
+        ]
+      ],
+      "cols": 5,
+      "w": 246,
+      "portrait": true
+    }
+  ],
+  "story": [
+    {
+      "image": "Small-Shoot",
+      "caption": "A stem, barely above the grass",
+      "cue": "YEAR 1 / 978",
+      "hold": 23
+    },
+    {
+      "image": "Folded",
+      "caption": "The first leaves come up folded",
+      "cue": "YEAR 1 / 989",
+      "hold": 20
+    },
+    {
+      "image": "Open-995",
+      "caption": "Unfolding on the same petiole",
+      "cue": "995",
+      "hold": 2
+    },
+    {
+      "image": "Open-996",
+      "caption": "Unfolding on the same petiole",
+      "cue": "996",
+      "hold": 2
+    },
+    {
+      "image": "Open-997",
+      "caption": "Unfolding on the same petiole",
+      "cue": "997",
+      "hold": 2
+    },
+    {
+      "image": "Open-998",
+      "caption": "Unfolding on the same petiole",
+      "cue": "998",
+      "hold": 2
+    },
+    {
+      "image": "Open-999",
+      "caption": "Unfolding on the same petiole",
+      "cue": "999",
+      "hold": 2
+    },
+    {
+      "image": "Open-1000",
+      "caption": "Unfolding on the same petiole",
+      "cue": "1000",
+      "hold": 2
+    },
+    {
+      "image": "Open-1001",
+      "caption": "Unfolding on the same petiole",
+      "cue": "1001",
+      "hold": 2
+    },
+    {
+      "image": "Open-1002",
+      "caption": "Unfolding on the same petiole",
+      "cue": "1002",
+      "hold": 2
+    },
+    {
+      "image": "Open-1003",
+      "caption": "Unfolding on the same petiole",
+      "cue": "1003",
+      "hold": 2
+    },
+    {
+      "image": "Lamina",
+      "caption": "A broad blade with a soft edge",
+      "cue": "YEAR 1 / 1014",
+      "hold": 21
+    },
+    {
+      "image": "First-Leaf-Set",
+      "caption": "First branches and leaves",
+      "cue": "YEAR 1 / 1026",
+      "hold": 18
+    },
+    {
+      "image": "Broadening",
+      "caption": "The blade widens above its middle",
+      "cue": "YEAR 1 / 1032",
+      "hold": 18
+    },
+    {
+      "image": "Underside",
+      "caption": "Turned toward the underside",
+      "cue": "YEAR 1 / 1032",
+      "hold": 18
+    },
+    {
+      "image": "First-Canopy",
+      "caption": "The first canopy in the meadow",
+      "cue": "YEAR 1 / 1061",
+      "hold": 18
+    },
+    {
+      "image": "Autumn-Blade",
+      "caption": "The leaf dries before it falls",
+      "cue": "YEAR 1 / 1091",
+      "hold": 21
+    },
+    {
+      "image": "Old-Leaves-On-Ground",
+      "caption": "Old leaves in the grass",
+      "cue": "YEAR 1 / 1114",
+      "hold": 18
+    },
+    {
+      "image": "Bare-Again",
+      "caption": "The first winter",
+      "cue": "YEAR 1 / 1144",
+      "hold": 18
+    },
+    {
+      "image": "Year-Two-Spring",
+      "caption": "The original second-year return",
+      "cue": "YEAR 2 / 1312",
+      "hold": 18
+    },
+    {
+      "image": "Later-Canopy",
+      "caption": "A broader established crown",
+      "cue": "YEAR 16 / 6436",
+      "hold": 18
+    },
+    {
+      "image": "Crown-Bloom",
+      "caption": "Bloom before leaves",
+      "cue": "YEAR 25 / 9617",
+      "hold": 18
+    },
+    {
+      "image": "Crown-Summer",
+      "caption": "Crown in summer",
+      "cue": "YEAR 25 / 9721",
+      "hold": 18
+    },
+    {
+      "image": "Crown-Autumn",
+      "caption": "Late autumn",
+      "cue": "YEAR 25 / 9826",
+      "hold": 18
+    },
+    {
+      "image": "Crown-Winter",
+      "caption": "The same tree at rest",
+      "cue": "YEAR 25 / 9904",
+      "hold": 25
+    }
+  ]
+}

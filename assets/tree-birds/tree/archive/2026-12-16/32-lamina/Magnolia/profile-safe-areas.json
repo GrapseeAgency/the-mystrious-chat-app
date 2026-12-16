@@ -1,0 +1,437 @@
+{
+  "dimensions": [
+    752,
+    1482
+  ],
+  "scope": "Raw tree alpha against an illustrative avatar disc and rectangular type regions of the supplied phone layout. A soft clear margin follows the outline of each reserved area; text is illustrative. Visible counts also account for the opaque illustrated control backing. No app or hardware was exercised. The raw portrait is checked separately for left, right and top clearance. Grass is a separate foreground plate.",
+  "First": {
+    "time": {
+      "shape": "reserved rectangle",
+      "rect": [
+        26,
+        9,
+        78,
+        44
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "connectivity": {
+      "shape": "reserved rectangle",
+      "rect": [
+        619,
+        12,
+        109,
+        32
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "avatar": {
+      "shape": "circle at (113,450), r85",
+      "rect": [
+        21,
+        359,
+        184,
+        183
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "name": {
+      "shape": "reserved rectangle",
+      "rect": [
+        206,
+        461,
+        194,
+        102
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "tabs": {
+      "shape": "reserved rectangle",
+      "rect": [
+        32,
+        558,
+        540,
+        54
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "heading": {
+      "shape": "reserved rectangle",
+      "rect": [
+        48,
+        630,
+        240,
+        82
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "details": {
+      "shape": "reserved rectangle",
+      "rect": [
+        50,
+        727,
+        241,
+        571
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    }
+  },
+  "Form": {
+    "time": {
+      "shape": "reserved rectangle",
+      "rect": [
+        26,
+        9,
+        78,
+        44
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "connectivity": {
+      "shape": "reserved rectangle",
+      "rect": [
+        619,
+        12,
+        109,
+        32
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "avatar": {
+      "shape": "circle at (113,450), r85",
+      "rect": [
+        21,
+        359,
+        184,
+        183
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "name": {
+      "shape": "reserved rectangle",
+      "rect": [
+        206,
+        461,
+        194,
+        102
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "tabs": {
+      "shape": "reserved rectangle",
+      "rect": [
+        32,
+        558,
+        540,
+        54
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "heading": {
+      "shape": "reserved rectangle",
+      "rect": [
+        48,
+        630,
+        240,
+        82
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "details": {
+      "shape": "reserved rectangle",
+      "rect": [
+        50,
+        727,
+        241,
+        571
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    }
+  },
+  "Bloom": {
+    "time": {
+      "shape": "reserved rectangle",
+      "rect": [
+        26,
+        9,
+        78,
+        44
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "connectivity": {
+      "shape": "reserved rectangle",
+      "rect": [
+        619,
+        12,
+        109,
+        32
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "avatar": {
+      "shape": "circle at (113,450), r85",
+      "rect": [
+        21,
+        359,
+        184,
+        183
+      ],
+      "treePixelsOver8of255": 11867,
+      "maxAlpha": 255,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "name": {
+      "shape": "reserved rectangle",
+      "rect": [
+        206,
+        461,
+        194,
+        102
+      ],
+      "treePixelsOver8of255": 15916,
+      "maxAlpha": 255,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "tabs": {
+      "shape": "reserved rectangle",
+      "rect": [
+        32,
+        558,
+        540,
+        54
+      ],
+      "treePixelsOver8of255": 12614,
+      "maxAlpha": 255,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "heading": {
+      "shape": "reserved rectangle",
+      "rect": [
+        48,
+        630,
+        240,
+        82
+      ],
+      "treePixelsOver8of255": 65,
+      "maxAlpha": 242,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "details": {
+      "shape": "reserved rectangle",
+      "rect": [
+        50,
+        727,
+        241,
+        571
+      ],
+      "treePixelsOver8of255": 803,
+      "maxAlpha": 255,
+      "visibleTreePixelsAfterBacking": 0
+    }
+  },
+  "Autumn": {
+    "time": {
+      "shape": "reserved rectangle",
+      "rect": [
+        26,
+        9,
+        78,
+        44
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "connectivity": {
+      "shape": "reserved rectangle",
+      "rect": [
+        619,
+        12,
+        109,
+        32
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "avatar": {
+      "shape": "circle at (113,450), r85",
+      "rect": [
+        21,
+        359,
+        184,
+        183
+      ],
+      "treePixelsOver8of255": 14162,
+      "maxAlpha": 255,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "name": {
+      "shape": "reserved rectangle",
+      "rect": [
+        206,
+        461,
+        194,
+        102
+      ],
+      "treePixelsOver8of255": 16076,
+      "maxAlpha": 255,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "tabs": {
+      "shape": "reserved rectangle",
+      "rect": [
+        32,
+        558,
+        540,
+        54
+      ],
+      "treePixelsOver8of255": 15429,
+      "maxAlpha": 255,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "heading": {
+      "shape": "reserved rectangle",
+      "rect": [
+        48,
+        630,
+        240,
+        82
+      ],
+      "treePixelsOver8of255": 117,
+      "maxAlpha": 255,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "details": {
+      "shape": "reserved rectangle",
+      "rect": [
+        50,
+        727,
+        241,
+        571
+      ],
+      "treePixelsOver8of255": 1796,
+      "maxAlpha": 255,
+      "visibleTreePixelsAfterBacking": 0
+    }
+  },
+  "Winter": {
+    "time": {
+      "shape": "reserved rectangle",
+      "rect": [
+        26,
+        9,
+        78,
+        44
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "connectivity": {
+      "shape": "reserved rectangle",
+      "rect": [
+        619,
+        12,
+        109,
+        32
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "avatar": {
+      "shape": "circle at (113,450), r85",
+      "rect": [
+        21,
+        359,
+        184,
+        183
+      ],
+      "treePixelsOver8of255": 8724,
+      "maxAlpha": 255,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "name": {
+      "shape": "reserved rectangle",
+      "rect": [
+        206,
+        461,
+        194,
+        102
+      ],
+      "treePixelsOver8of255": 13124,
+      "maxAlpha": 255,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "tabs": {
+      "shape": "reserved rectangle",
+      "rect": [
+        32,
+        558,
+        540,
+        54
+      ],
+      "treePixelsOver8of255": 11031,
+      "maxAlpha": 255,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "heading": {
+      "shape": "reserved rectangle",
+      "rect": [
+        48,
+        630,
+        240,
+        82
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "details": {
+      "shape": "reserved rectangle",
+      "rect": [
+        50,
+        727,
+        241,
+        571
+      ],
+      "treePixelsOver8of255": 48,
+      "maxAlpha": 255,
+      "visibleTreePixelsAfterBacking": 0
+    }
+  }
+}
