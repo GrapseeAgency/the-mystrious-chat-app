@@ -174,6 +174,12 @@ struct UserPageView: View {
                         .id("\(session.sessionGeneration)-\(userId)")
                 }
                 statusAndBio(user)
+                if session.viewer?.id != nil && session.viewer?.id != userId && model.blockKnown && !model.blocked {
+                    // Keep signed playback discoverable before unrelated profile panels.
+                    AnuxeveWorldPanel(session:session,subject:userId,onScene:{worldScene=$0},onAtmosphere:{worldAtmosphere=$0},headerAudio:profileHeaderAudio)
+                        .id("\(session.sessionGeneration)-\(userId)-world")
+                    NativeProfileSoundtrackPanel(session:session,subject:userId,headerAudio:profileHeaderAudio).id("\(session.sessionGeneration)-\(userId)-soundtrack")
+                }
                 if session.viewer?.id == user.id { statsGrid }
                 roomsInCommon
                 stampsFooter(user)
@@ -183,9 +189,6 @@ struct UserPageView: View {
                         AnuxeveTrophyShelf(session: session, subject: userId).id("\(session.sessionGeneration)-\(userId)-trophies")
                         NativePriorityContactControl(session: session, peer: userId)
                         NativeVoiceBioPanel(session: session, subject: userId)
-                        AnuxeveWorldPanel(session:session,subject:userId,onScene:{worldScene=$0},onAtmosphere:{worldAtmosphere=$0},headerAudio:profileHeaderAudio)
-                            .id("\(session.sessionGeneration)-\(userId)-world")
-                        NativeProfileSoundtrackPanel(session:session,subject:userId,headerAudio:profileHeaderAudio).id("\(session.sessionGeneration)-\(userId)-soundtrack")
                         NativeActivityPresencePanel(session:session,subject:userId).id("\(session.sessionGeneration)-\(userId)-activity")
                         AnuxeveExpressionPanel(session:session,subject:userId,onStyle:{coverStyle=$0}).id("\(session.sessionGeneration)-\(userId)-expression")
                     }

@@ -518,6 +518,11 @@ internal fun MirrorUserPage(
                             typeface = coverStyle?.bioFont.takeIf { bio != null },
                             useGradient = coverStyle?.bioGradient.takeIf { bio != null },
                             animate = coverStyle?.bioAnimated.takeIf { bio != null })
+                        if (!isSelf && blockKnown && !blocked) {
+                            // Keep the signed audio controls with the profile introduction.
+                            AnuxeveWorldPanel(repository,viewerId,userId,onScene={worldScene=it},onAtmosphere={worldAtmosphere=it},headerAudio=headerAudio)
+                            NativeProfileSoundtrackPanel(repository, viewerId, userId, headerAudio)
+                        }
                         Spacer(Modifier.height(16.dp))
                         // activity stamps
                         Column(
@@ -650,8 +655,6 @@ internal fun MirrorUserPage(
                             AnuxeveTrophyShelf(repository, userId)
                             NativePriorityContactControl(repository, viewerId, userId)
                             NativeVoiceBioPanel(repository, viewerId, userId)
-                            AnuxeveWorldPanel(repository,viewerId,userId,onScene={worldScene=it},onAtmosphere={worldAtmosphere=it},headerAudio=headerAudio)
-                            NativeProfileSoundtrackPanel(repository, viewerId, userId, headerAudio)
                             NativeActivityPresencePanel(repository,viewerId,userId)
                             AnuxeveExpressionPanel(repository,viewerId,userId,onStyle={coverStyle=it})
                         }
