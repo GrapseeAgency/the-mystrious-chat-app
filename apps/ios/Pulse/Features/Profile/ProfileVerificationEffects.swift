@@ -58,35 +58,86 @@ struct ProfileVerificationRim: View {
     let badge: WireVerificationBadge?
     @Environment(\.scenePhase) private var phase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var sweep: Double = 0
+    @Environment(\.pulseAnimationIntensity) private var intensity
+    @State private var start: ContinuousClock.Instant?
+    @State private var presentedKind: String?
 
-    private var motion: Bool { phase == .active && !reduceMotion && !PulseMotion.reduceMotion }
+    private var motion: Bool { phase == .active && !reduceMotion && !PulseMotion.reduceMotion && intensity != .still }
+    private var gentle: Bool { intensity == .gentle }
+    private var duration: Duration { .milliseconds(gentle ? 650 : 890) }
 
     var body: some View {
-        if let badge, ["community", "premium"].contains(badge.kind),
+        if phase == .active, let badge, ["community", "premium"].contains(badge.kind),
            let expires = PulseFormat.date(badge.validUntil), expires > Date() {
-            let tint = badge.kind == "community"
-                ? Color(red: 0.92, green: 0.78, blue: 0.45) : Color(red: 0.82, green: 0.68, blue: 1)
             TimelineView(.explicit([Date(), expires])) { frame in
                 if frame.date < expires {
-                    Circle().inset(by: 1).stroke(tint.opacity(0.71), lineWidth: 1.1)
-                        .overlay {
-                            if motion {
-                                Circle().trim(from: 0, to: 0.075)
-                                    .stroke(badge.kind == "premium" ? Color(red: 0.97, green: 0.92, blue: 1) : tint,
-                                        style: StrokeStyle(lineWidth: 2.1, lineCap: .round))
-                                    .rotationEffect(.degrees(-90 + 360 * sweep))
-                                    .opacity(1 - abs(sweep * 2 - 1))
-                            }
-                        }
+                    TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !motion || start == nil)) { _ in
+                        let fraction = motion ? start.map { min(1, max(0, $0.duration(to: ContinuousClock().now) / duration)) } ?? 0 : 0
+                        mark(premium: badge.kind == "premium", progress: fraction)
+                    }
                 }
             }
-            .task(id: "\(badge.kind):\(motion)") {
-                sweep = 0
-                if motion { withAnimation(.linear(duration: 0.87)) { sweep = 1 } }
+            .task(id: "\(badge.kind):\(motion):\(gentle)") {
+                start = nil
+                guard motion, presentedKind != badge.kind, expires.timeIntervalSinceNow >= 1 else { return }
+                presentedKind = badge.kind
+                let began = ContinuousClock().now
+                start = began
+                do { try await Task.sleep(for: duration) } catch { return }
+                if !Task.isCancelled && start == began { start = nil }
             }
             .accessibilityHidden(true)
             .allowsHitTesting(false)
+            .onDisappear { start = nil }
+        }
+    }
+
+    private func mark(premium: Bool, progress: Double) -> some View {
+        Canvas { context, size in
+            let center = CGPoint(x: size.width / 2, y: size.height / 2)
+            let radius = min(size.width, size.height) / 2 - 1.1
+            guard radius > 0 else { return }
+            let tint = premium ? Color(red: 0.82, green: 0.68, blue: 1) : Color(red: 0.92, green: 0.78, blue: 0.45)
+            let energy = (1 - abs(2 * progress - 1)) * (gentle ? 0.62 : 1)
+            let current = -90.0 + 360 * progress
+            func path(_ points: [CGPoint], close: Bool = true) -> Path {
+                var p = Path()
+                p.addLines(points)
+                if close { p.closeSubpath() }
+                return p
+            }
+            context.stroke(Path(ellipseIn: CGRect(x: center.x - radius, y: center.y - radius,
+                width: 2 * radius, height: 2 * radius)), with: .color(tint.opacity(premium ? 0.56 : 0.71)), lineWidth: 1.05)
+            if !premium {
+                guard energy > 0 else { return }
+                var glint = Path()
+                glint.addArc(center: center, radius: radius, startAngle: .degrees(current),
+                             endAngle: .degrees(current + 28), clockwise: false)
+                context.stroke(glint, with: .color(tint.opacity(0.8 * energy)), style: StrokeStyle(lineWidth: 2, lineCap: .round))
+                return
+            }
+            guard radius >= 9 else { return }
+            let seat = radius - 1.6
+            for index in 0..<12 {
+                let angle = -90 + Double(index) * 30
+                let outward = CGVector(dx: CGFloat(cos(angle * .pi / 180)), dy: CGFloat(sin(angle * .pi / 180)))
+                let tangent = CGVector(dx: -outward.dy, dy: outward.dx)
+                let middle = CGPoint(x: center.x + seat * outward.dx, y: center.y + seat * outward.dy)
+                let tall: CGFloat = index.isMultiple(of: 3) ? 2 : 1.3
+                let wide: CGFloat = index.isMultiple(of: 3) ? 2.55 : 1.75
+                func shift(_ direction: CGVector, _ offset: CGFloat) -> CGPoint {
+                    CGPoint(x: middle.x + direction.dx * offset, y: middle.y + direction.dy * offset)
+                }
+                let tip = shift(outward, tall), base = shift(outward, -tall)
+                let left = shift(tangent, -wide), right = shift(tangent, wide)
+                context.stroke(path([tip, right, base, left]), with: .color(tint.opacity(0.58)), lineWidth: 0.7)
+                let distance = abs((current - angle + 540).truncatingRemainder(dividingBy: 360) - 180)
+                let reflection = max(0, 1 - distance / 44) * energy
+                if reflection > 0 {
+                    context.fill(path([tip, left, right]), with: .color(Color.white.opacity(0.92 * reflection)))
+                    context.stroke(path([left, right], close: false), with: .color(tint.opacity(0.78 * reflection)), lineWidth: 0.7)
+                }
+            }
         }
     }
 }
@@ -96,13 +147,14 @@ struct ProfileVerifiedNameMark: View {
     let badge: WireVerificationBadge?
     @Environment(\.scenePhase) private var phase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.pulseAnimationIntensity) private var intensity
     @State private var playedExpiry: Date?
 
     var body: some View {
         PulseVerifiedMark(badge: badge)
             .overlay(alignment: .topTrailing) {
                 if let badge, badge.kind == "standard", phase == .active,
-                   !reduceMotion, !PulseMotion.reduceMotion, let expiry = PulseFormat.date(badge.validUntil), expiry > Date() {
+                   !reduceMotion, !PulseMotion.reduceMotion, intensity != .still, let expiry = PulseFormat.date(badge.validUntil), expiry > Date() {
                     Glint(expiry: expiry, playedExpiry: $playedExpiry)
                         .frame(width: 5, height: 5)
                         .offset(x: 2, y: -2)

@@ -68,33 +68,73 @@ internal fun currentProfileVerification(repository: PulseRepository, subject: St
         lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) && visibleUntil > SystemClock.elapsedRealtime() }
 }
 
-/** Community gets a gold rim; Premium a violet rim with a finite reflection. */
+/** Community keeps its warm unbroken rim. Premium facets reflect the light at each cut. */
 @Composable
 internal fun ProfileVerificationRim(badge: VerificationBadge?, modifier: Modifier = Modifier) {
-    var active by remember(badge) { mutableStateOf(badge != null && badge.validUntilEpochMs > System.currentTimeMillis()) }
+    if (badge == null || badge.kind !in setOf("community", "premium")) return
+    var active by remember(badge) { mutableStateOf(badge.validUntilEpochMs > System.currentTimeMillis()) }
     LaunchedEffect(badge) {
-        if (badge == null) { active = false; return@LaunchedEffect }
-        delay((badge.validUntilEpochMs - System.currentTimeMillis()).coerceAtLeast(0))
+        delay((badge.validUntilEpochMs - System.currentTimeMillis()).coerceAtLeast(0L))
         active = false
     }
-    val kind = badge?.kind
-    if (!active || kind !in setOf("community", "premium")) return
-    val reducing = app.pulse.ui.LocalPulseReducedMotion.current
-    val sweep = remember(kind) { Animatable(0f) }
-    LaunchedEffect(kind, reducing) {
+    val phase by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
+    if (!active || badge.validUntilEpochMs <= System.currentTimeMillis() || !phase.isAtLeast(Lifecycle.State.RESUMED)) return
+    val still = app.pulse.ui.LocalPulseReducedMotion.current || app.pulse.ui.PulseMotionGate.quiet
+    val gentle = app.pulse.ui.LocalPulseGentleMotion.current
+    val premium = badge.kind == "premium"
+    val sweep = remember(badge.kind) { Animatable(0f) }
+    var presented by remember(badge.kind) { mutableStateOf(false) }
+    LaunchedEffect(badge.kind, still, gentle) {
         sweep.snapTo(0f)
-        if (!reducing) sweep.animateTo(1f, tween(870))
+        if (!still && !presented && badge.validUntilEpochMs - System.currentTimeMillis() >= 1_000L) {
+            presented = true
+            sweep.animateTo(1f, tween(if (gentle) 650 else 890))
+        }
     }
-    val color = if (kind == "community") Color(0xFFEBC674) else Color(0xFFD1AEFF)
+    val tint = if (premium) Color(0xFFD1AEFF) else Color(0xFFEBC674)
     Canvas(modifier) {
-        val r = size.minDimension * 0.5f - 1.0.dp.toPx()
-        if (r <= 0) return@Canvas
-        drawCircle(color.copy(alpha = .71f), r, style = Stroke(1.1.dp.toPx()))
-        if (!reducing && sweep.value > 0 && sweep.value < 1) {
-            val energy = 1f - kotlin.math.abs(sweep.value * 2f - 1f)
-            val rim = if (kind == "community") color else Color(0xFFF6EAFF)
-            drawArc(rim.copy(alpha = energy * .91f), -90 + 360 * sweep.value, 25f, false,
-                topLeft = center - Offset(r, r), size = Size(2 * r, 2 * r), style = Stroke(2.1.dp.toPx()))
+        if (badge.validUntilEpochMs <= System.currentTimeMillis()) return@Canvas
+        val r = size.minDimension * .5f - 1.1.dp.toPx()
+        if (r <= 0f) return@Canvas
+        val t = if (still) 0f else sweep.value
+        val current = -90f + 360f * t
+        val intensity = (1f - kotlin.math.abs(2f * t - 1f)) * if (gentle) .62f else 1f
+        drawCircle(tint.copy(alpha = if (premium) .56f else .71f), r, style = Stroke(1.05.dp.toPx()))
+        if (!premium) {
+            if (intensity > 0f) {
+                drawArc(tint.copy(alpha = .80f * intensity), current, 28f, false,
+                    topLeft = center - Offset(r, r), size = Size(2 * r, 2 * r), style = Stroke(2.dp.toPx()))
+            }
+            return@Canvas
+        }
+        if (r < 9.dp.toPx()) return@Canvas
+        val seat = r - 1.6.dp.toPx()
+        for (index in 0 until 12) {
+            val angle = -90f + index * 30f
+            val radians = angle * kotlin.math.PI / 180.0
+            val outward = Offset(kotlin.math.cos(radians).toFloat(), kotlin.math.sin(radians).toFloat())
+            val tangent = Offset(-outward.y, outward.x)
+            val middle = center + outward * seat
+            val tall = (if (index % 3 == 0) 2f else 1.3f).dp.toPx()
+            val wide = (if (index % 3 == 0) 2.55f else 1.75f).dp.toPx()
+            val tip = middle + outward * tall
+            val left = middle - tangent * wide
+            val right = middle + tangent * wide
+            val base = middle - outward * tall
+            val distance = kotlin.math.abs((((current - angle + 540f) % 360f) - 180f))
+            val reflection = (1f - distance / 44f).coerceIn(0f, 1f) * intensity
+            val face = Path().apply {
+                moveTo(tip.x, tip.y); lineTo(right.x, right.y)
+                lineTo(base.x, base.y); lineTo(left.x, left.y); close()
+            }
+            drawPath(face, tint, alpha = .58f, style = Stroke(.7.dp.toPx()))
+            if (reflection > 0f) {
+                val upperCut = Path().apply {
+                    moveTo(tip.x, tip.y); lineTo(left.x, left.y); lineTo(right.x, right.y); close()
+                }
+                drawPath(upperCut, Color(0xFFF8EFFF), alpha = .92f * reflection)
+                drawLine(Color(0xFFAE81F0), left, right, strokeWidth = .7.dp.toPx(), alpha = .78f * reflection)
+            }
         }
     }
 }
@@ -104,7 +144,7 @@ internal fun ProfileVerificationRim(badge: VerificationBadge?, modifier: Modifie
 internal fun ProfileVerifiedNameMark(badge: VerificationBadge?) {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val phase by lifecycle.currentStateFlow.collectAsState()
-    val reduced = app.pulse.ui.LocalPulseReducedMotion.current
+    val reduced = app.pulse.ui.LocalPulseReducedMotion.current || app.pulse.ui.PulseMotionGate.quiet
     val expiry = badge?.takeIf { it.kind == "standard" }?.validUntilEpochMs
     val enabled = !reduced && phase == Lifecycle.State.RESUMED && expiry != null
     var playedExpiry by remember { mutableStateOf<Long?>(null) }
