@@ -1,0 +1,407 @@
+{
+  "input_sha256": "84e69f78d88e9d2b5ec7103578eb08ec53cd3a5c61efb55c2c5e0afd8499a525",
+  "output_sha256": "3ad5b4fb8c3793b58bb4a4b735065200bea6ebbb7d0ed46a39f7c340ccb4a090",
+  "bodies": {
+    "input": "Yoshino-First-Leader-Profile.blend",
+    "output": "Yoshino-Living-Seam-Profile.blend"
+  },
+  "stage": "heel",
+  "exact_inherited": {
+    "objects": 2270,
+    "meshes": 2255,
+    "cage_vertices": 4363338,
+    "shape_keys": 11274,
+    "geometry": "607f5cf7194abff5f62ecf401e2a584ebf815c45d36ecd04bdc497e376622829",
+    "shapes": "ec7854dddc01f5d7ca412e044b37c0cc4faaaa7cd34ef66b6bd575701e64edb4",
+    "wind_and_litter": "c9001b85da27451a1c72324d1168fb323ea11f835f9e93060d416eef5c27c10a",
+    "cameras": "40f6cc3ae42578258c440a2e1365ae8927d7dfae5e7b336c644099404cecae5b"
+  },
+  "rows": [
+    {
+      "frame": 1,
+      "age": 0.0,
+      "counts": {
+        "06 • Whip and scaffold foliage": 9,
+        "Nurse wood | alternating serrate blades": 4
+      },
+      "woo": "89059963585e4db6084f9bd114220a65d68f95fe8916b0fb680432cde9b2fe78",
+      "can": "d897ad567e52ea9c25be137db2a7d3d1b9a5ed91a36d905952da8f0fd9a2a41b",
+      "previous_native_vertices": 662,
+      "current_native_vertices": 662,
+      "older_contacts": [
+        182,
+        245
+      ],
+      "current_contacts": [
+        182,
+        245
+      ],
+      "max_tuck_mm": 0.0,
+      "stock": {
+        "sample_count": 264,
+        "before_p90_mm": 0.22835690155625332,
+        "after_p90_mm": 0.22835690155625332,
+        "before_above_020_mm": 39,
+        "after_above_020_mm": 39
+      },
+      "scion": {
+        "sample_count": 220,
+        "before_p90_mm": 1.2380668483674524,
+        "after_p90_mm": 1.2380668483674524,
+        "before_above_020_mm": 159,
+        "after_above_020_mm": 159
+      }
+    },
+    {
+      "frame": 2,
+      "age": 0.2083333283662796,
+      "counts": {
+        "06 • Whip and scaffold foliage": 9,
+        "Nurse wood | alternating serrate blades": 4
+      },
+      "woo": "dac27c23a3af3ef149d6d96d6bc7b4f94001360504245802d1f509b1b17e5505",
+      "can": "1800a025668a8485d3263de56fe433b330d0c6cc17ee5add691724f61be82f86",
+      "previous_native_vertices": 662,
+      "current_native_vertices": 662,
+      "older_contacts": [
+        171,
+        243
+      ],
+      "current_contacts": [
+        173,
+        242
+      ],
+      "max_tuck_mm": 0.057307381190308454,
+      "stock": {
+        "sample_count": 262,
+        "before_p90_mm": 0.4689438324421643,
+        "after_p90_mm": 0.42113867215812195,
+        "before_above_020_mm": 107,
+        "after_above_020_mm": 96
+      },
+      "scion": {
+        "sample_count": 220,
+        "before_p90_mm": 1.2411121334880588,
+        "after_p90_mm": 1.1997135411947963,
+        "before_above_020_mm": 159,
+        "after_above_020_mm": 153
+      }
+    },
+    {
+      "frame": 4,
+      "age": 0.625,
+      "counts": {
+        "06 • Whip and scaffold foliage": 10,
+        "Nurse wood | alternating serrate blades": 5
+      },
+      "woo": "752b234a079c7c774dd5df6e35a64d244c8199a537b0e6c5b60b796e223ffa1e",
+      "can": "2aac50d016ecd832814821be557d5d65a08c58d7b6f8643ab3687d274338dcaf",
+      "previous_native_vertices": 662,
+      "current_native_vertices": 662,
+      "older_contacts": [
+        172,
+        242
+      ],
+      "current_contacts": [
+        453,
+        264
+      ],
+      "max_tuck_mm": 0.5996915553751161,
+      "stock": {
+        "sample_count": 262,
+        "before_p90_mm": 0.4440166577696799,
+        "after_p90_mm": 0.0660356655716895,
+        "before_above_020_mm": 107,
+        "after_above_020_mm": 0
+      },
+      "scion": {
+        "sample_count": 220,
+        "before_p90_mm": 1.2508171666413543,
+        "after_p90_mm": 0.8529480602592228,
+        "before_above_020_mm": 159,
+        "after_above_020_mm": 94
+      }
+    },
+    {
+      "frame": 7,
+      "age": 1.25,
+      "counts": {
+        "06 • Whip and scaffold foliage": 11,
+        "Nurse wood | alternating serrate blades": 7
+      },
+      "woo": "b3dddf530846ea87590aeb4a37a583db62ca17be33e6ea5a7a96edbba26951b2",
+      "can": "49e6f4c30b3861d415735d98a54f02f7b3dd39c3f87b947871f62aa7b2b7151b",
+      "previous_native_vertices": 662,
+      "current_native_vertices": 662,
+      "older_contacts": [
+        174,
+        237
+      ],
+      "current_contacts": [
+        289,
+        273
+      ],
+      "max_tuck_mm": 0.8777232367671334,
+      "stock": {
+        "sample_count": 261,
+        "before_p90_mm": 0.4044878818094729,
+        "after_p90_mm": 0.0,
+        "before_above_020_mm": 106,
+        "after_above_020_mm": 0
+      },
+      "scion": {
+        "sample_count": 220,
+        "before_p90_mm": 1.2670346125960348,
+        "after_p90_mm": 0.787121761590242,
+        "before_above_020_mm": 159,
+        "after_above_020_mm": 64
+      }
+    },
+    {
+      "frame": 10,
+      "age": 1.875,
+      "counts": {
+        "06 • Whip and scaffold foliage": 12,
+        "Nurse wood | alternating serrate blades": 9
+      },
+      "woo": "3e73f83e5fbfa2a42f794717590be268eae77ee0b3a2abfb0b2674a2c92951ee",
+      "can": "449cf13bf6655cab5976ca0adb06ab4404c132962fa1f05ef220398f1ce22e54",
+      "previous_native_vertices": 662,
+      "current_native_vertices": 662,
+      "older_contacts": [
+        181,
+        230
+      ],
+      "current_contacts": [
+        285,
+        271
+      ],
+      "max_tuck_mm": 0.8904781825390007,
+      "stock": {
+        "sample_count": 262,
+        "before_p90_mm": 0.3745209015905856,
+        "after_p90_mm": 0.0,
+        "before_above_020_mm": 99,
+        "after_above_020_mm": 0
+      },
+      "scion": {
+        "sample_count": 220,
+        "before_p90_mm": 1.2871469426900146,
+        "after_p90_mm": 0.7825142759829756,
+        "before_above_020_mm": 159,
+        "after_above_020_mm": 63
+      }
+    },
+    {
+      "frame": 13,
+      "age": 2.5,
+      "counts": {
+        "06 • Whip and scaffold foliage": 13,
+        "Nurse wood | alternating serrate blades": 10
+      },
+      "woo": "6b8c63dbdb8adf1ea6691e60c9c7153005af9399e415bffaf9b9d3ab87e69428",
+      "can": "314deb00763d8a61691f523a399790c5726c1bcbdfe8561af265db2229b5109b",
+      "previous_native_vertices": 662,
+      "current_native_vertices": 662,
+      "older_contacts": [
+        179,
+        219
+      ],
+      "current_contacts": [
+        272,
+        267
+      ],
+      "max_tuck_mm": 0.9057666982534511,
+      "stock": {
+        "sample_count": 263,
+        "before_p90_mm": 0.34994180873036385,
+        "after_p90_mm": 0.0,
+        "before_above_020_mm": 95,
+        "after_above_020_mm": 0
+      },
+      "scion": {
+        "sample_count": 220,
+        "before_p90_mm": 1.310570543631911,
+        "after_p90_mm": 0.7778219934552905,
+        "before_above_020_mm": 161,
+        "after_above_020_mm": 63
+      }
+    },
+    {
+      "frame": 22,
+      "age": 4.375,
+      "counts": {
+        "06 • Whip and scaffold foliage": 16,
+        "Nurse wood | alternating serrate blades": 19
+      },
+      "woo": "064f219b3c5882514e0fb377c8093ac1ff2f6ff604e07de29367e33d1de0b3a1",
+      "can": "e3dc0a777a6007d03dda13a7e992a7712d527f1a0651be5ac15eaf764c7ad1c8",
+      "previous_native_vertices": 662,
+      "current_native_vertices": 662,
+      "older_contacts": [
+        189,
+        216
+      ],
+      "current_contacts": [
+        260,
+        252
+      ],
+      "max_tuck_mm": 0.9651007647671658,
+      "stock": {
+        "sample_count": 264,
+        "before_p90_mm": 0.2881597317755222,
+        "after_p90_mm": 0.0,
+        "before_above_020_mm": 79,
+        "after_above_020_mm": 0
+      },
+      "scion": {
+        "sample_count": 220,
+        "before_p90_mm": 1.3849756270647047,
+        "after_p90_mm": 0.7650432232767339,
+        "before_above_020_mm": 161,
+        "after_above_020_mm": 64
+      }
+    },
+    {
+      "frame": 40,
+      "age": 8.125,
+      "counts": {
+        "06 • Whip and scaffold foliage": 22,
+        "Nurse wood | alternating serrate blades": 41
+      },
+      "woo": "f4060a205fb2390dbb6d817df9ee1358e2fa9d9591227007a1259064753e88b9",
+      "can": "d8830634de36045ae5704b87dbca9dba366fcca8dc18fdc34bff861a658366ba",
+      "previous_native_vertices": 662,
+      "current_native_vertices": 662,
+      "older_contacts": [
+        184,
+        216
+      ],
+      "current_contacts": [
+        323,
+        246
+      ],
+      "max_tuck_mm": 1.110763284985946,
+      "stock": {
+        "sample_count": 264,
+        "before_p90_mm": 0.24940316192805756,
+        "after_p90_mm": 0.014027260243892548,
+        "before_above_020_mm": 55,
+        "after_above_020_mm": 0
+      },
+      "scion": {
+        "sample_count": 219,
+        "before_p90_mm": 1.6011802069842813,
+        "after_p90_mm": 0.8046960979700105,
+        "before_above_020_mm": 160,
+        "after_above_020_mm": 64
+      }
+    },
+    {
+      "frame": 60,
+      "age": 10.0,
+      "counts": {
+        "06 • Whip and scaffold foliage": 14,
+        "Nurse wood | alternating serrate blades": 18
+      },
+      "woo": "5836bbac827fe2d04b1f0508849b6201dd63f2195f72491ff8a483bcdf48f397",
+      "can": "5dd9179304218dbe890daf4b1dbd6dfcb3e55978434f7cd196f9423e5f94ad5e",
+      "previous_native_vertices": 662,
+      "current_native_vertices": 662,
+      "older_contacts": [
+        182,
+        196
+      ],
+      "current_contacts": [
+        332,
+        224
+      ],
+      "max_tuck_mm": 1.1982867815491065,
+      "stock": {
+        "sample_count": 264,
+        "before_p90_mm": 0.267178663983941,
+        "after_p90_mm": 0.01029465906321994,
+        "before_above_020_mm": 61,
+        "after_above_020_mm": 0
+      },
+      "scion": {
+        "sample_count": 210,
+        "before_p90_mm": 1.6003666967153545,
+        "after_p90_mm": 0.7507885396480559,
+        "before_above_020_mm": 150,
+        "after_above_020_mm": 55
+      }
+    },
+    {
+      "frame": 113,
+      "age": 13.727500915527344,
+      "counts": {
+        "06 • Whip and scaffold foliage": 16,
+        "Nurse wood | alternating serrate blades": 41
+      },
+      "woo": "e41b0bf9aad2d4d163b9d54abeeb1a09ffb65e6aa772477b5e4b74de9a7132db",
+      "can": "38ab68d04ec59ee12d0a06f99abd6c25144aea528b850696c8093ec59b15f2d5",
+      "previous_native_vertices": 662,
+      "current_native_vertices": 662,
+      "older_contacts": [
+        192,
+        130
+      ],
+      "current_contacts": [
+        253,
+        204
+      ],
+      "max_tuck_mm": 1.206219292710105,
+      "stock": {
+        "sample_count": 258,
+        "before_p90_mm": 0.41857176087796677,
+        "after_p90_mm": 0.0,
+        "before_above_020_mm": 113,
+        "after_above_020_mm": 0
+      },
+      "scion": {
+        "sample_count": 211,
+        "before_p90_mm": 1.5899362564086912,
+        "after_p90_mm": 0.7572360858321189,
+        "before_above_020_mm": 154,
+        "after_above_020_mm": 58
+      }
+    },
+    {
+      "frame": 203,
+      "age": 17.68199920654297,
+      "counts": {
+        "06 • Whip and scaffold foliage": 13,
+        "Nurse wood | alternating serrate blades": 63
+      },
+      "woo": "cca3a911625604341c7949c9588c14030daaf22e9bbba9d2374ab7e510550e42",
+      "can": "6cc590e20ca48c6248a4275d54b771d88b9687919e4287c92e3fff88ff2d2667",
+      "previous_native_vertices": 662,
+      "current_native_vertices": 662,
+      "older_contacts": [
+        186,
+        112
+      ],
+      "current_contacts": [
+        251,
+        140
+      ],
+      "max_tuck_mm": 1.1081370683267102,
+      "stock": {
+        "sample_count": 264,
+        "before_p90_mm": 0.3572749495506286,
+        "after_p90_mm": 0.0044689878821373204,
+        "before_above_020_mm": 94,
+        "after_above_020_mm": 0
+      },
+      "scion": {
+        "sample_count": 218,
+        "before_p90_mm": 1.576977228745818,
+        "after_p90_mm": 0.8085789214819674,
+        "before_above_020_mm": 168,
+        "after_above_020_mm": 72
+      }
+    }
+  ],
+  "scope": "Sampled outer-flank rays with fixed old directions, not a watertight or cell-growth claim."
+}

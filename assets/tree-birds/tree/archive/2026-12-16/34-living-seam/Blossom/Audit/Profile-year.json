@@ -1,0 +1,224 @@
+{
+  "input_sha256": "84e69f78d88e9d2b5ec7103578eb08ec53cd3a5c61efb55c2c5e0afd8499a525",
+  "output_sha256": "3ad5b4fb8c3793b58bb4a4b735065200bea6ebbb7d0ed46a39f7c340ccb4a090",
+  "bodies": {
+    "input": "Yoshino-First-Leader-Profile.blend",
+    "output": "Yoshino-Living-Seam-Profile.blend"
+  },
+  "stage": "year",
+  "exact_inherited": {
+    "objects": 2270,
+    "meshes": 2255,
+    "cage_vertices": 4363338,
+    "shape_keys": 11274,
+    "geometry": "607f5cf7194abff5f62ecf401e2a584ebf815c45d36ecd04bdc497e376622829",
+    "shapes": "ec7854dddc01f5d7ca412e044b37c0cc4faaaa7cd34ef66b6bd575701e64edb4",
+    "wind_and_litter": "c9001b85da27451a1c72324d1168fb323ea11f835f9e93060d416eef5c27c10a",
+    "cameras": "40f6cc3ae42578258c440a2e1365ae8927d7dfae5e7b336c644099404cecae5b"
+  },
+  "rows": [
+    {
+      "frame": 1456,
+      "age": 70.00000762939453,
+      "counts": {
+        "03 • Axillary clusters": 1367,
+        "04 • Leaf fans": 35521,
+        "05 • Scattered petals": 2100,
+        "Fan | clustered flowers": 272,
+        "Fan | alternate blades": 8972,
+        "Renewal | petioles and blades": 1957
+      },
+      "woo": "1aa303447565a846e138e8e7c3c4c5c8c62012e374640ebdec092269bbd4d82a",
+      "can": "4dced30cab382e39f93eb6ad7ee944634862deef4e86fbda38d4adfda6214330",
+      "previous_native_vertices": 662,
+      "current_native_vertices": 0,
+      "older_contacts": [
+        0,
+        0
+      ],
+      "current_contacts": [
+        0,
+        0
+      ]
+    },
+    {
+      "frame": 1498,
+      "age": 70.00000762939453,
+      "counts": {
+        "04 • Leaf fans": 35521,
+        "Fan | alternate blades": 8972,
+        "Renewal | petioles and blades": 1957
+      },
+      "woo": "0840b020b699c674eb70462fcd3575244a8c82d701fea1c1a3c51df3c872ceb0",
+      "can": "313c4a66d5d1759774f0b48c34f9ef40c254ccb4159b410cf3726119b95b3636",
+      "previous_native_vertices": 662,
+      "current_native_vertices": 0,
+      "older_contacts": [
+        0,
+        0
+      ],
+      "current_contacts": [
+        0,
+        0
+      ]
+    },
+    {
+      "frame": 1522,
+      "age": 70.00000762939453,
+      "counts": {
+        "04 • Leaf fans": 35337,
+        "Fan | alternate blades": 8891,
+        "Renewal | petioles and blades": 1956
+      },
+      "woo": "299d3def06562cc2cefdfaf96faca1ff4a539046f45b4183b204174199e02320",
+      "can": "3f335870cd69d136065234154e68b8ea14fd857a84b7886a6a4be9c643eb1f71",
+      "previous_native_vertices": 662,
+      "current_native_vertices": 0,
+      "older_contacts": [
+        0,
+        0
+      ],
+      "current_contacts": [
+        0,
+        0
+      ]
+    },
+    {
+      "frame": 1549,
+      "age": 70.00000762939453,
+      "counts": {
+        "04 • Leaf fans": 13979,
+        "Fan | alternate blades": 3421,
+        "Renewal | petioles and blades": 1002,
+        "Original autumn leaves | What Winter Keeps": 5850
+      },
+      "woo": "48bf8a96dc5b9b945d123d0630be1975b84e60577c4db4dbe52cef0875887189",
+      "can": "c5ad7c3b617abd7f01a571b111dff18d18e564166f740f254e4fbe507ae17a4e",
+      "previous_native_vertices": 662,
+      "current_native_vertices": 0,
+      "older_contacts": [
+        0,
+        0
+      ],
+      "current_contacts": [
+        0,
+        0
+      ]
+    },
+    {
+      "frame": 1567,
+      "age": 70.00000762939453,
+      "counts": {
+        "Original autumn leaves | What Winter Keeps": 5850
+      },
+      "woo": "8185154890812a1178b01ca11f34dd1337b1f6a1bef8d2277abaedfadb500a85",
+      "can": "5fca6499c93572b9f722d1146f76dedbbfdc0bfc6efb44816eb9c0e83b86fc87",
+      "previous_native_vertices": 662,
+      "current_native_vertices": 0,
+      "older_contacts": [
+        0,
+        0
+      ],
+      "current_contacts": [
+        0,
+        0
+      ]
+    },
+    {
+      "frame": 1593,
+      "age": 70.00000762939453,
+      "counts": {
+        "03 • Axillary clusters": 16893,
+        "Fan | clustered flowers": 4151,
+        "Original autumn leaves | What Winter Keeps": 5850
+      },
+      "woo": "ae27c46c0424f4524977ce1c185801e177e1aca5f867443658de8b635ca6b29c",
+      "can": "d65c0377f764d94024384742a4c1b17ce2ba5ba1ae0cff8545fb2549cc5000cb",
+      "previous_native_vertices": 662,
+      "current_native_vertices": 0,
+      "older_contacts": [
+        0,
+        0
+      ],
+      "current_contacts": [
+        0,
+        0
+      ]
+    },
+    {
+      "frame": 1623,
+      "age": 70.00000762939453,
+      "counts": {
+        "03 • Axillary clusters": 19824,
+        "04 • Leaf fans": 352,
+        "05 • Scattered petals": 383,
+        "Fan | clustered flowers": 4483,
+        "Fan | alternate blades": 226,
+        "Original autumn leaves | What Winter Keeps": 5846
+      },
+      "woo": "5c54ac25ca43d8d2d56cddf54c08e0f56c4618b6f5c1e19bd2f3f272e12dcdb4",
+      "can": "e325dfad2ef1f3c9dbeb9a133d19712d1cd88a822937d9f23180b080a62f36d0",
+      "previous_native_vertices": 662,
+      "current_native_vertices": 0,
+      "older_contacts": [
+        0,
+        0
+      ],
+      "current_contacts": [
+        0,
+        0
+      ]
+    },
+    {
+      "frame": 1646,
+      "age": 70.00000762939453,
+      "counts": {
+        "03 • Axillary clusters": 16091,
+        "04 • Leaf fans": 35488,
+        "05 • Scattered petals": 11242,
+        "Fan | clustered flowers": 3467,
+        "Fan | alternate blades": 8936,
+        "Renewal | petioles and blades": 2928,
+        "Original autumn leaves | What Winter Keeps": 5134
+      },
+      "woo": "7886e13f7313b981f62ce95ac23ea8044097d1d3254af22895000a578518be6a",
+      "can": "7a13d778d86b7deb50507ce4480c352e98baf542606931ac4aea05d1c291194f",
+      "previous_native_vertices": 662,
+      "current_native_vertices": 0,
+      "older_contacts": [
+        0,
+        0
+      ],
+      "current_contacts": [
+        0,
+        0
+      ]
+    },
+    {
+      "frame": 1702,
+      "age": 70.00000762939453,
+      "counts": {
+        "03 • Axillary clusters": 1367,
+        "04 • Leaf fans": 35521,
+        "05 • Scattered petals": 280,
+        "Fan | clustered flowers": 272,
+        "Fan | alternate blades": 8972,
+        "Renewal | petioles and blades": 4390,
+        "Original autumn leaves | What Winter Keeps": 883
+      },
+      "woo": "acd55b50bc978e0b52a5dc0c4accc8cd710d640e61da77397720c128a08ba1e7",
+      "can": "12acddf93d228089b271928ee39670d2615925cf26e5703e5a09c3d40746cdba",
+      "previous_native_vertices": 662,
+      "current_native_vertices": 0,
+      "older_contacts": [
+        0,
+        0
+      ],
+      "current_contacts": [
+        0,
+        0
+      ]
+    }
+  ],
+  "scope": "Sampled outer-flank rays with fixed old directions, not a watertight or cell-growth claim."
+}

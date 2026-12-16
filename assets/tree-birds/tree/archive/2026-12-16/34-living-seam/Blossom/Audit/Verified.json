@@ -1,0 +1,129 @@
+{
+  "views": {
+    "Studio": {
+      "file": "Yoshino-Living-Seam-Studio.blend",
+      "sha256": "8c5bfe39d60c1cf3250bdf505518fc6d199e97c7278bcd1222187e8b9528bd9d",
+      "bytes": 66050491,
+      "native_dates": 29,
+      "active_contacts": 15,
+      "earliest_culled_frame": 649,
+      "opened_original_pose_mm": 0.0,
+      "max_measured_tuck_mm": 2.3578973893584543,
+      "collar_samples": {
+        "7": {
+          "stock": {
+            "sample_count": 261,
+            "before_p90_mm": 0.4044878818094729,
+            "after_p90_mm": 0.0,
+            "before_above_020_mm": 106,
+            "after_above_020_mm": 0
+          },
+          "scion": {
+            "sample_count": 220,
+            "before_p90_mm": 1.2670346125960348,
+            "after_p90_mm": 0.787121761590242,
+            "before_above_020_mm": 159,
+            "after_above_020_mm": 64
+          },
+          "max_tuck_mm": 0.8777232367671334
+        },
+        "40": {
+          "stock": {
+            "sample_count": 264,
+            "before_p90_mm": 0.24940316192805756,
+            "after_p90_mm": 0.014027260243892548,
+            "before_above_020_mm": 55,
+            "after_above_020_mm": 0
+          },
+          "scion": {
+            "sample_count": 219,
+            "before_p90_mm": 1.6011802069842813,
+            "after_p90_mm": 0.8046960979700105,
+            "before_above_020_mm": 160,
+            "after_above_020_mm": 64
+          },
+          "max_tuck_mm": 1.110763284985946
+        }
+      },
+      "litter_winter_return": {
+        "1549": 5850,
+        "1567": 5850,
+        "1623": 5846,
+        "1702": 883
+      },
+      "original_tree": {
+        "objects": 2244,
+        "meshes": 2195,
+        "cage_vertices": 3176339,
+        "shape_keys": 11880,
+        "geometry": "bc603be245b0b605995c445aff2d85879b679dd86b489f8c9d0736d45fca3664",
+        "shapes": "8f67712c8f0926bd923f1db0d15179e748577e7368855d7c2e4581daa4c46f55",
+        "wind_and_litter": "c9001b85da27451a1c72324d1168fb323ea11f835f9e93060d416eef5c27c10a",
+        "cameras": "b7737341c864c82c145a82c2282171c5c73131c8d1e0f3c5c24aa95d07da7066"
+      }
+    },
+    "Profile": {
+      "file": "Yoshino-Living-Seam-Profile.blend",
+      "sha256": "3ad5b4fb8c3793b58bb4a4b735065200bea6ebbb7d0ed46a39f7c340ccb4a090",
+      "bytes": 96195192,
+      "native_dates": 29,
+      "active_contacts": 15,
+      "earliest_culled_frame": 649,
+      "opened_original_pose_mm": 0.0,
+      "max_measured_tuck_mm": 2.3578973893584543,
+      "collar_samples": {
+        "7": {
+          "stock": {
+            "sample_count": 261,
+            "before_p90_mm": 0.4044878818094729,
+            "after_p90_mm": 0.0,
+            "before_above_020_mm": 106,
+            "after_above_020_mm": 0
+          },
+          "scion": {
+            "sample_count": 220,
+            "before_p90_mm": 1.2670346125960348,
+            "after_p90_mm": 0.787121761590242,
+            "before_above_020_mm": 159,
+            "after_above_020_mm": 64
+          },
+          "max_tuck_mm": 0.8777232367671334
+        },
+        "40": {
+          "stock": {
+            "sample_count": 264,
+            "before_p90_mm": 0.24940316192805756,
+            "after_p90_mm": 0.014027260243892548,
+            "before_above_020_mm": 55,
+            "after_above_020_mm": 0
+          },
+          "scion": {
+            "sample_count": 219,
+            "before_p90_mm": 1.6011802069842813,
+            "after_p90_mm": 0.8046960979700105,
+            "before_above_020_mm": 160,
+            "after_above_020_mm": 64
+          },
+          "max_tuck_mm": 1.110763284985946
+        }
+      },
+      "litter_winter_return": {
+        "1549": 5850,
+        "1567": 5850,
+        "1623": 5846,
+        "1702": 883
+      },
+      "original_tree": {
+        "objects": 2270,
+        "meshes": 2255,
+        "cage_vertices": 4363338,
+        "shape_keys": 11274,
+        "geometry": "607f5cf7194abff5f62ecf401e2a584ebf815c45d36ecd04bdc497e376622829",
+        "shapes": "ec7854dddc01f5d7ca412e044b37c0cc4faaaa7cd34ef66b6bd575701e64edb4",
+        "wind_and_litter": "c9001b85da27451a1c72324d1168fb323ea11f835f9e93060d416eef5c27c10a",
+        "cameras": "40f6cc3ae42578258c440a2e1365ae8927d7dfae5e7b336c644099404cecae5b"
+      }
+    }
+  },
+  "native_matched_three_loupes": true
+}

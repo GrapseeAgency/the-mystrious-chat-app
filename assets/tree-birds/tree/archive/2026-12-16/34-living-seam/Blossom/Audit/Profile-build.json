@@ -1,0 +1,34 @@
+{
+  "incoming_sha256": "84e69f78d88e9d2b5ec7103578eb08ec53cd3a5c61efb55c2c5e0afd8499a525",
+  "incoming_name": "Yoshino-First-Leader-Profile.blend",
+  "published_base": "047d1e80408dcc375c4ac43914675e5a71b55ee1",
+  "original_join": "Yoshino | first leader integration",
+  "course_attr": "living_seam_course",
+  "fit_modifier": "Living Seam | soft shoulders on evaluated wood",
+  "radial_modifier": "Living Seam | quiet original ring taper",
+  "radial_profile": [
+    0.96,
+    0.81,
+    0.88,
+    0.957,
+    0.95,
+    0.966,
+    0.982,
+    0.98
+  ],
+  "cage_points": 176,
+  "protected_donors": [
+    "TRUNK",
+    "Scion | extending apical tip"
+  ],
+  "ray_off_m": 0.006,
+  "ray_length_m": 0.014,
+  "max_tuck_m": 0.00158,
+  "collapse_bbox_m": 0.00015,
+  "unchanged_opening_frame": 1,
+  "full_strength_frame": 6,
+  "retained_original_shapes": true,
+  "method": "Winds original fixed cage, then feathers only exposed end shoulders over the actual deformed stock/scion and drops the collapsed remnant.",
+  "output_sha256": "3ad5b4fb8c3793b58bb4a4b735065200bea6ebbb7d0ed46a39f7c340ccb4a090",
+  "output_bytes": 96195192
+}
