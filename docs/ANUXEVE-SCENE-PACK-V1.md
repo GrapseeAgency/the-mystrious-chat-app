@@ -22,7 +22,7 @@ Use ASCII, only single spaces between tokens, and LF or CRLF line endings.
 A single final line ending is optional. Blank lines, tabs, additional
 headers, comments, unknown records and unknown values are rejected.
 Keep the entire recipe within 1,536 ASCII characters and each line within
-80. No assets, identifiers, vectors supplied by the user, links, free text,
+80. No assets, external identifiers, arbitrary drawing paths, links, free text,
 scripts, expression evaluator, executable code or archive/container are accepted.
 
 ```text
@@ -47,15 +47,40 @@ recipe order within each depth. Deeper foreground elements move more with
 the same explicit pan. Curves and star clusters are native fixed shapes, not
 arbitrary vector or raster file input.
 
+## Server canonical form (validator only)
+
+The standalone Go parser in
+`services/anuxeve/profile_scene_pack_v1.go` accepts the same v1 grammar.
+The raw input is limited before normalization, so CRLF bytes count against
+the 1,536-byte cap. It rejects malformed records without returning any pack
+or digest; no request handler calls it yet.
+
+Canonical output is ASCII with LF between lines and exactly one final LF.
+The three header records stay in order. Paint records are grouped by
+ascending depth (0, 1, 2), preserving the author's relative order within
+each depth. This matches the rendering order both mobile previews derive.
+Every other validated token is retained, including repeated marks. The
+SHA-256 is over those exact canonical bytes; it is a content fingerprint,
+never an entitlement or ownership proof. The clients still preview locally
+and neither emit nor accept a server digest.
+
+The recipe shown above is already canonical and its SHA-256 is
+`410c09767f3e7b711f9745a1f3e2cf2ea26685f4cb05118fea4ebf12b194eced`.
+Changing only line endings within the raw size limit, adding or omitting the
+single final newline, or reordering across distinct depths produces the
+same canonical bytes; changing the order of two marks within one depth
+preserves the different order and therefore changes the fingerprint.
+
 ## What signed publishing would still need
 
 No pack accepted by this editor can appear on someone else's profile.
-Before implementing that separately, the server must own validation and
-versioning rather than trust device acceptance. Define the canonical format,
-store the bounded canonical recipe with its owner and immutable version or
-digest, check the current entitlement and revision on every write, and give
-the owner a deliberately reviewed visibility choice. No current Scene
-Workshop audience or previous Save should grant pack access.
+Before implementing that separately, the server must bound the request body
+before reading it, use the original recipe bytes with the canonical parser,
+and bind the validated recipe to the signed owner and reviewed revision.
+Store the bounded canonical recipe with its immutable version or digest,
+check the current entitlement and revision on every write, and give the
+owner a deliberately reviewed visibility choice. No current Scene Workshop
+audience or previous Save should grant pack access.
 
 A release workflow still needs a moderation and review policy for publicly
 shared art (including report, revoke, appeal and deletion handling), a
