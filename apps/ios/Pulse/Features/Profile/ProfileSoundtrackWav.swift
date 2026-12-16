@@ -5,6 +5,45 @@ enum ProfileSoundtrackWav {
     static let maxInput = 8 * 1024 * 1024
     private static let outputRate = 16_000
 
+    static func loopBlendFrames(_ count: Int) -> Int {
+        max(0, min(1_200, (count - 44) / 2 - outputRate / 2))
+    }
+
+    static func softenLoopJoin(_ source: Data) throws -> Data {
+        enum Invalid: Error { case preview }
+        guard (16_044...480_044).contains(source.count), source.count.isMultiple(of: 2) else { throw Invalid.preview }
+        return try source.withUnsafeBytes { (bytes: UnsafeRawBufferPointer) in
+            func u16(_ index: Int) -> Int { Int(bytes[index]) | (Int(bytes[index + 1]) << 8) }
+            func u32(_ index: Int) -> Int { u16(index) | (u16(index + 2) << 16) }
+            func tag(_ index: Int, _ code: String) -> Bool {
+                code.utf8.enumerated().allSatisfy { bytes[index + $0.offset] == $0.element }
+            }
+            guard tag(0, "RIFF"), tag(8, "WAVEfmt "), tag(36, "data"), u32(4) == source.count - 8,
+                  u32(16) == 16, u16(20) == 1, u16(22) == 1, u32(24) == outputRate,
+                  u32(28) == outputRate * 2, u16(32) == 2, u16(34) == 16,
+                  u32(40) == source.count - 44 else { throw Invalid.preview }
+            let overlap = loopBlendFrames(source.count)
+            guard overlap >= 320 else { throw Invalid.preview }
+            let end = (source.count - 44) / 2 - overlap
+            // Retain the interior. The final sample precedes what was the tail,
+            // and the overlap naturally rejoins the original head.
+            var result = Data(bytes.prefix(44 + end * 2))
+            func store(_ value: Int, at index: Int, count: Int) {
+                for j in 0..<count { result[index + j] = UInt8(truncatingIfNeeded: value >> (8 * j)) }
+            }
+            let count = result.count
+            store(count - 8, at: 4, count: 4)
+            store(count - 44, at: 40, count: 4)
+            for n in 0..<overlap {
+                let tail = Double(Int16(bitPattern: UInt16(u16(44 + 2 * (end + n)))))
+                let head = Double(Int16(bitPattern: UInt16(u16(44 + 2 * n))))
+                let mix = (1.0 - cos(Double.pi * Double(n) / Double(overlap - 1))) * 0.5
+                store(Int(floor(tail + (head - tail) * mix + 0.5)), at: 44 + 2 * n, count: 2)
+            }
+            return result
+        }
+    }
+
     static func normalize(_ source: Data) throws -> Data {
         enum Invalid: Error { case wav }
         guard (44...maxInput).contains(source.count) else { throw Invalid.wav }

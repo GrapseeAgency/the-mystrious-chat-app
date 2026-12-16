@@ -84,7 +84,7 @@ private suspend fun recordIntro(stop: AtomicBoolean, owns: () -> Boolean): ByteA
 
 internal suspend fun playCanonicalProfileAudio(
     outputLease: ProfileAudioOutput, bytes: ByteArray, activitySession: String? = null, owns: () -> Boolean,
-    loopClip: Boolean = false, onProgress: ((Float) -> Unit)? = null,
+    loopClip: Boolean = false, auditionJoin: Boolean = false, onProgress: ((Float) -> Unit)? = null,
 ) = withContext(Dispatchers.IO) {
     if (!owns()) return@withContext
     check(bytes.size in 16_044..480_044 && bytes.size % 2 == 0)
@@ -100,7 +100,11 @@ internal suspend fun playCanonicalProfileAudio(
             AudioFormat.ENCODING_PCM_16BIT, bytes.size - 44, AudioTrack.MODE_STATIC)
         output = track
         check(track.state == AudioTrack.STATE_INITIALIZED && track.write(frames, 0, frames.size) == frames.size)
-        val copies = if (loopClip) minOf(8, 120 * voiceRate / frames.size).coerceAtLeast(1) else 1
+        val copies = when {
+            auditionJoin -> 2
+            loopClip -> minOf(8, 120 * voiceRate / frames.size).coerceAtLeast(1)
+            else -> 1
+        }
         if (copies > 1) check(track.setLoopPoints(0, frames.size, copies - 1) == AudioTrack.SUCCESS) {
             "This clip couldn’t loop on this device."
         }
@@ -150,7 +154,7 @@ internal suspend fun playRenewableProfileAudio(
         }
     }
     try{
-        playCanonicalProfileAudio(output,audio.bytes,activitySession,::allows,loopClip,onProgress)
+        playCanonicalProfileAudio(output,audio.bytes,activitySession,::allows,loopClip,onProgress=onProgress)
         if(owns()&&deadline.get()<=SystemClock.elapsedRealtime())onAccessLost()
     }finally{renewal.cancel()}
 }

@@ -66,6 +66,8 @@ struct NativeProfileSoundtrackPanel: View {
     @State private var reviewedScope: PulseProfileSignedScope?
     @State private var receipt: ProfileSoundtrackReceipt?
     @State private var candidate: Data?
+    @State private var dryDraft: Data?
+    @State private var draftEditLocked = false
     @State private var uploadKey: String?
     @State private var pendingSave: PendingProfileAudioSave?
     @State private var recovery:ProfileAudioPublicationObservation?
@@ -140,18 +142,27 @@ struct NativeProfileSoundtrackPanel: View {
                             Text("Only me").tag("private")
                             Text("Connections").tag("connections")
                         }.disabled(action != nil)
-                        if candidate != nil {
+                        if let candidate {
+                            if ProfileSoundtrackWav.loopBlendFrames((dryDraft ?? candidate).count) >= 320 {
+                                Toggle("Soften loop join", isOn: Binding(get: { dryDraft != nil }, set: changeLoopJoin))
+                                    .disabled(draftEditLocked || pendingSave != nil || action != nil || playback != nil)
+                                Text(draftEditLocked ? "This draft stays unchanged when you retry saving."
+                                     : "Crossfades the clip’s end into its start and shortens it by up to 75 ms. The original stays here until Save.")
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
                             Button(previewing ? (previewAudible ? "Stop private preview":"Cancel preview") : "Preview on this device") {
                                 if previewing { stopPlayback() }
-                                else if let candidate { audition(candidate) }
+                                else { audition(candidate) }
                             }.disabled(action != nil || (playback != nil && !previewing))
+                            Button("Preview loop join · two plays") { audition(candidate, repeatJoin: true) }
+                                .disabled(action != nil || playback != nil)
                             AdaptiveProfileAudioActions {
                                 Button(visibility == "connections" ? "Publish to connections" : "Save private audio") {
                                     save(settings)
                                 }.buttonStyle(.borderedProminent)
                                 Button("Discard") {
                                     stopPlayback()
-                                    candidate = nil
+                                    self.candidate = nil; dryDraft = nil; draftEditLocked = false
                                     uploadKey = nil; pendingSave = nil
                                     visibility = receipt.settings?.visibility ?? "private"
                                 }
@@ -234,7 +245,8 @@ struct NativeProfileSoundtrackPanel: View {
         if let pendingSave, pendingSave.key == uploadKey,
            pendingSave.confirmed(owner: api.userId, route: "profile-soundtrack", actualPath: next?.clip?.path,
                                  actualRevision: next?.settings?.revision, actualVisibility: next?.settings?.visibility) {
-            self.pendingSave = nil; candidate = nil; uploadKey = nil; visibility = pendingSave.visibility; error = nil
+            self.pendingSave = nil; candidate = nil; dryDraft = nil; draftEditLocked = false
+            uploadKey = nil; visibility = pendingSave.visibility; error = nil
         }
         reviewedScope = audioScope
     }
@@ -248,7 +260,7 @@ struct NativeProfileSoundtrackPanel: View {
             do {
                 let bytes = try await Task.detached(priority: .userInitiated) { try Self.readWav(url) }.value
                 guard current(epoch, api) else { return }
-                candidate = bytes
+                candidate = bytes; dryDraft = nil; draftEditLocked = false
                 pendingSave = nil; uploadKey = UUID().uuidString.lowercased()
                 visibility = "private"
             } catch { if current(epoch, api) { self.error = "Choose a mono or stereo 16-bit PCM WAV, 0.5–15 seconds." } }
@@ -286,6 +298,7 @@ struct NativeProfileSoundtrackPanel: View {
             return
         }
         stopPlayback(); error = nil
+        if !remove && !sharingOnly { draftEditLocked = true }
         receiptFence = UUID()
         action = Task {
             defer { if current(epoch, api) { action = nil } }
@@ -327,7 +340,7 @@ struct NativeProfileSoundtrackPanel: View {
                     recovery=nil
                 }
                 receipt=next;visibility=next.settings?.visibility ?? "private"
-                if !sharingOnly{candidate=nil;uploadKey=nil;pendingSave=nil}
+                if !sharingOnly{candidate=nil;dryDraft=nil;draftEditLocked=false;uploadKey=nil;pendingSave=nil}
             } catch let failure as PulseAPIClient.Failure {
                 if current(epoch, api) {
                     if !remove, !sharingOnly, scenePhase == .active, let selected, let key, uploadKey == key,
@@ -335,7 +348,7 @@ struct NativeProfileSoundtrackPanel: View {
                         if let pendingSave{
                             try? PulseProfileAudioPublicationJournal(owner:api.userId,gateway:api.baseURL,lane:"profile-soundtrack").remove(pendingSave)
                         }
-                        recovery=nil;pendingSave=nil;uploadKey=UUID().uuidString.lowercased()
+                        recovery=nil;pendingSave=nil;draftEditLocked=false;uploadKey=UUID().uuidString.lowercased()
                         self.error = "The unused upload expired. Tap Save again to upload this recording."
                         return
                     }
@@ -351,9 +364,43 @@ struct NativeProfileSoundtrackPanel: View {
         }
     }
 
-    private func audition(_ bytes: Data) {
+    private func changeLoopJoin(_ soften: Bool) {
+        guard hasCurrentReview, own, scenePhase == .active, receipt?.settings?.canUpload == true,
+              playback == nil, action == nil, pendingSave == nil, !draftEditLocked,
+              let original = candidate, soften != (dryDraft != nil) else { return }
+        if !soften {
+            candidate = dryDraft
+            dryDraft = nil
+            uploadKey = UUID().uuidString.lowercased()
+            error = nil
+            return
+        }
+        guard ProfileSoundtrackWav.loopBlendFrames(original.count) >= 320 else { return }
         let api = session.api, epoch = session.sessionGeneration
-        guard hasCurrentReview, own, scenePhase == .active, playback == nil, action == nil else { return }
+        receiptFence = UUID()
+        action = Task {
+            defer { if current(epoch, api) { action = nil } }
+            do {
+                let result = try await Task.detached(priority: .userInitiated) {
+                    try ProfileSoundtrackWav.softenLoopJoin(original)
+                }.value
+                guard current(epoch, api), hasCurrentReview, scenePhase == .active,
+                      receipt?.settings?.canUpload == true, candidate == original,
+                      pendingSave == nil, !draftEditLocked else { return }
+                dryDraft = original
+                candidate = result
+                uploadKey = UUID().uuidString.lowercased()
+                error = nil
+            } catch {
+                if current(epoch, api) { self.error = "Couldn’t soften this loop. The original is unchanged." }
+            }
+        }
+    }
+
+    private func audition(_ bytes: Data, repeatJoin: Bool = false) {
+        let api = session.api, epoch = session.sessionGeneration
+        guard hasCurrentReview, own, scenePhase == .active, receipt?.settings?.canUpload == true,
+              playback == nil, action == nil, candidate == bytes else { return }
         guard let lease=PulseProfilePlaybackLease.begin(onLoss:stopPlayback) else {error="Audio is in use.";return}
         playbackLease=lease
         previewing=true;previewAudible=false;receiptFence=UUID()
@@ -364,15 +411,23 @@ struct NativeProfileSoundtrackPanel: View {
                 else{lease.finish()}
             }
             do {
-                guard current(epoch, api), scenePhase == .active, playbackLease === lease, lease.active, candidate == bytes else { return }
+                guard current(epoch, api), scenePhase == .active, playbackLease === lease, lease.active,
+                      candidate == bytes, receipt?.settings?.canUpload == true else { return }
                 let audio = try AVAudioPlayer(data: bytes)
                 audio.volume = 0.65
-                guard audio.duration.isFinite, (0.5...15.1).contains(audio.duration), audio.play() else {
+                guard audio.duration.isFinite, (0.5...15.1).contains(audio.duration) else {
                     throw CocoaError(.fileReadUnknown)
                 }
+                audio.numberOfLoops = repeatJoin ? 1 : 0
+                guard audio.play() else { throw CocoaError(.fileReadUnknown) }
                 player=audio;previewAudible=true
                 // A draft audition is local. It never marks profile audio playing.
-                try await Task.sleep(nanoseconds: UInt64((audio.duration + 0.15) * 1_000_000_000))
+                let end = ContinuousClock().now.advanced(by: .seconds(audio.duration * (repeatJoin ? 2 : 1) + 0.15))
+                while current(epoch, api), scenePhase == .active, playbackLease === lease, lease.active,
+                      candidate == bytes, receipt?.settings?.canUpload == true,
+                      audio.isPlaying, ContinuousClock().now < end {
+                    try await Task.sleep(for: .milliseconds(90))
+                }
             } catch is CancellationError {} catch {
                 if current(epoch, api) { error = "The local preview couldn’t play." }
             }
@@ -446,7 +501,8 @@ struct NativeProfileSoundtrackPanel: View {
 
     private func reset() {
         stopPlayback(); loopClip = false; action?.cancel(); action = nil
-        receipt=nil;reviewedScope=nil;candidate=nil;uploadKey=nil;pendingSave=nil;pickerScope=nil;recovery=nil
+        receipt=nil;reviewedScope=nil;candidate=nil;dryDraft=nil;draftEditLocked=false
+        uploadKey=nil;pendingSave=nil;pickerScope=nil;recovery=nil
         receiptFence = UUID()
         visibility = "private"; pickerOpen = false; removalRevision = nil; error = nil
     }

@@ -66,6 +66,8 @@ internal fun NativeProfileSoundtrackPanel(
     fun foreground() = current() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
     var receipt by remember(bound, subject, epoch) { mutableStateOf<ProfileSoundtrack?>(null) }
     var candidate by remember(bound, subject, epoch) { mutableStateOf<ByteArray?>(null) }
+    var dryDraft by remember(bound, subject, epoch) { mutableStateOf<ByteArray?>(null) }
+    var draftEditLocked by remember(bound, subject, epoch) { mutableStateOf(false) }
     var uploadKey by remember(bound, subject, epoch) { mutableStateOf<String?>(null) }
     var pendingSave by remember(bound, subject, epoch) { mutableStateOf<PendingProfileAudioSave?>(null) }
     var recovery by remember(bound,subject,epoch){mutableStateOf<ProfileAudioPublicationObservation?>(null)}
@@ -85,15 +87,46 @@ internal fun NativeProfileSoundtrackPanel(
         playback?.cancel(); playback = null; playing=false;previewing=false;previewAudible=false
     }
 
-    fun audition() {
+    fun changeLoopJoin(soften: Boolean) {
+        val exact = candidate ?: return
+        if (!foreground() || !own || receipt?.settings?.canUpload != true || action != null ||
+            playback != null || pendingSave != null || draftEditLocked || soften == (dryDraft != null)) return
+        if (!soften) {
+            candidate = dryDraft ?: return
+            dryDraft = null
+            uploadKey = UUID.randomUUID().toString()
+            error = null
+            return
+        }
+        if (ProfileSoundtrackWav.loopBlendFrames(exact) < 320) return
+        receiptFence = UUID.randomUUID()
+        action = scope.launch {
+            try {
+                val softened = withContext(Dispatchers.Default) { ProfileSoundtrackWav.softenLoopJoin(exact) }
+                if (foreground() && receipt?.settings?.canUpload == true && candidate === exact &&
+                    pendingSave == null && !draftEditLocked) {
+                    dryDraft = exact
+                    candidate = softened
+                    uploadKey = UUID.randomUUID().toString()
+                    error = null
+                }
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { if (current()) error = "Couldn’t soften this loop. The original is unchanged." }
+            finally { if (action === currentCoroutineContext()[Job]) action = null }
+        }
+    }
+
+    fun audition(repeatJoin: Boolean = false) {
         if (previewing) { stopPlayback(); return }
         val bytes = candidate ?: return
-        if (!foreground() || !own || action != null || playback != null) return
+        if (!foreground() || !own || receipt?.settings?.canUpload != true || action != null || playback != null) return
         previewing=true;previewAudible=false;receiptFence=UUID.randomUUID()
         error=null
         playback = scope.launch {
             try{withProfileAudioOutput(context){output->
-                playCanonicalProfileAudio(output,bytes,owns={foreground()&&previewing&&candidate===bytes}){
+                playCanonicalProfileAudio(output,bytes,owns={
+                    foreground()&&previewing&&candidate===bytes&&receipt?.settings?.canUpload==true
+                },auditionJoin=repeatJoin){
                     if(it>0f)previewAudible=true
                 }
             }}
@@ -130,7 +163,7 @@ internal fun NativeProfileSoundtrackPanel(
         val pending = pendingSave
         if (pending != null && pending.key == uploadKey &&
             pending.confirmed(viewer, "profile-soundtrack", fresh?.clip?.path, fresh?.settings?.revision, fresh?.settings?.visibility)) {
-            pendingSave = null; candidate = null; uploadKey = null
+            pendingSave = null; candidate = null; dryDraft = null; draftEditLocked = false; uploadKey = null
             visibility = pending.visibility; error = null
         }
     }
@@ -146,7 +179,7 @@ internal fun NativeProfileSoundtrackPanel(
                 try {
                     val bytes = readSoundtrack(context, uri)
                     if (current()) {
-                        candidate = bytes
+                        candidate = bytes; dryDraft = null; draftEditLocked = false
                         pendingSave?.let{bound.clearProfileAudioPublication("profile-soundtrack",it)}
                         recovery=null;pendingSave=null;uploadKey=UUID.randomUUID().toString()
                         visibility = "private"
@@ -175,6 +208,7 @@ internal fun NativeProfileSoundtrackPanel(
             return
         }
         stopPlayback()
+        if (!remove && !sharingOnly) draftEditLocked = true
         receiptFence = UUID.randomUUID()
         action = scope.launch {
             try {
@@ -211,7 +245,7 @@ internal fun NativeProfileSoundtrackPanel(
                 pendingSave?.takeIf{it.confirmed(viewer,"profile-soundtrack",saved.clip?.path,saved.settings?.revision,saved.settings?.visibility)}?.let{
                     bound.clearProfileAudioPublication("profile-soundtrack",it);recovery=null
                 }
-                if(!sharingOnly){candidate=null;uploadKey=null;pendingSave=null}
+                if(!sharingOnly){candidate=null;dryDraft=null;draftEditLocked=false;uploadKey=null;pendingSave=null}
                 error=null
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (e: Exception) {
@@ -219,7 +253,7 @@ internal fun NativeProfileSoundtrackPanel(
                     if (e is app.pulse.core.result.UnusedProfileAudioExpired && !remove && !sharingOnly &&
                         foreground() && bytes != null && key != null && uploadKey == key &&
                         e.proof.matches(viewer, key, bytes, pendingSave?.path)) {
-                        pendingSave = null; uploadKey = UUID.randomUUID().toString()
+                        pendingSave = null; draftEditLocked = false; uploadKey = UUID.randomUUID().toString()
                         error = "The unused upload expired. Tap Save again to upload this recording."
                         return@launch
                     }
@@ -329,10 +363,26 @@ internal fun NativeProfileSoundtrackPanel(
                         Text(if (visibility == "connections") "Connections (selected)" else "Connections")
                     }
                 }
-                if (candidate != null) {
+                val selectedDraft = candidate
+                if (selectedDraft != null) {
                     Column {
-                        TextButton(enabled = action == null && (playback == null || previewing), onClick = ::audition) {
+                        if (ProfileSoundtrackWav.loopBlendFrames(dryDraft ?: selectedDraft) >= 320) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text("Soften loop join", modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+                                Switch(checked = dryDraft != null,
+                                    enabled = !draftEditLocked && pendingSave == null && action == null && playback == null,
+                                    onCheckedChange = ::changeLoopJoin,
+                                    modifier = Modifier.semantics { contentDescription = "Soften loop join" })
+                            }
+                            Text(if (draftEditLocked) "This draft stays unchanged when you retry saving."
+                                else "Crossfades the clip’s end into its start and shortens it by up to 75 ms. The original stays here until Save.",
+                                style = MaterialTheme.typography.bodySmall)
+                        }
+                        TextButton(enabled = action == null && (playback == null || previewing), onClick = { audition() }) {
                             Text(if(!previewing)"Preview on this device" else if(previewAudible)"Stop private preview" else "Cancel preview")
+                        }
+                        TextButton(enabled = action == null && playback == null, onClick = { audition(repeatJoin = true) }) {
+                            Text("Preview loop join · two plays")
                         }
                         Row {
                             Button(enabled = action == null, onClick = { save() }) {
@@ -340,7 +390,7 @@ internal fun NativeProfileSoundtrackPanel(
                             }
                             TextButton(enabled = action == null, onClick = {
                                 stopPlayback()
-                                candidate = null
+                                candidate = null; dryDraft = null; draftEditLocked = false
                                 uploadKey = null
                                 pendingSave = null
                                 visibility = receipt?.settings?.visibility ?: "private"

@@ -2,6 +2,7 @@ package app.pulse.android.mirror
 
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import kotlin.math.cos
 import kotlin.math.floor
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -10,6 +11,37 @@ import kotlin.math.roundToInt
 internal object ProfileSoundtrackWav {
     const val MAX_INPUT = 8 * 1024 * 1024
     private const val OUTPUT_RATE = 16_000
+
+    // The overlap replaces a circular jump with a real short transition. The
+    // resulting WAV is the exact local preview and, only if saved, the upload.
+    fun loopBlendFrames(bytes: ByteArray): Int =
+        minOf(1_200, (bytes.size - 44) / 2 - OUTPUT_RATE / 2).coerceAtLeast(0)
+
+    fun softenLoopJoin(bytes: ByteArray): ByteArray {
+        require(bytes.size in 16_044..480_044 && bytes.size % 2 == 0)
+        val source = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN)
+        fun tag(at: Int, text: String) = text.indices.all { bytes[at + it] == text[it].code.toByte() }
+        require(tag(0, "RIFF") && tag(8, "WAVEfmt ") && tag(36, "data") &&
+            source.getInt(4) == bytes.size - 8 && source.getInt(16) == 16 &&
+            source.getShort(20).toInt() == 1 && source.getShort(22).toInt() == 1 &&
+            source.getInt(24) == OUTPUT_RATE && source.getInt(28) == OUTPUT_RATE * 2 &&
+            source.getShort(32).toInt() == 2 && source.getShort(34).toInt() == 16 &&
+            source.getInt(40) == bytes.size - 44)
+        val overlap = loopBlendFrames(bytes)
+        require(overlap >= 320)
+        val end = (bytes.size - 44) / 2 - overlap
+        val result = bytes.copyOf(44 + end * 2)
+        val output = ByteBuffer.wrap(result).order(ByteOrder.LITTLE_ENDIAN)
+        output.putInt(4, result.size - 8)
+        output.putInt(40, result.size - 44)
+        repeat(overlap) { n ->
+            val fromTail = source.getShort(44 + 2 * (end + n)).toDouble()
+            val fromHead = source.getShort(44 + 2 * n).toDouble()
+            val mix = (1.0 - cos(Math.PI * n / (overlap - 1))) * .5
+            output.putShort(44 + 2 * n, (fromTail + (fromHead - fromTail) * mix).roundToInt().toShort())
+        }
+        return result
+    }
 
     fun normalize(bytes: ByteArray): ByteArray {
         fun reject(): Nothing = throw IllegalArgumentException(
