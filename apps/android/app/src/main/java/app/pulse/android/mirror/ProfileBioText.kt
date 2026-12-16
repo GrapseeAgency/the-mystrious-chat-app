@@ -12,6 +12,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.colorspace.ColorSpaces
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -31,6 +32,29 @@ import kotlin.math.sin
 private val pixelBioFont = FontFamily(Font(R.font.pixelify_sans))
 private val calligraphyBioFont = FontFamily(Font(R.font.dancing_script))
 
+private data class BioInkColors(val edge: Color, val reflection: Color)
+
+/** Tint the chosen foreground rather than painting an opaque white stripe over it. */
+private fun bioInkColors(foreground: Color, accent: Color): BioInkColors {
+    if (foreground == Color.Unspecified || accent == Color.Unspecified) return BioInkColors(foreground, foreground)
+    val linear = ColorSpaces.LinearSrgb
+    val base = foreground.convert(linear)
+    val tint = accent.convert(linear)
+    fun tone(color: Color) = .2126f * color.red + .7152f * color.green + .0722f * color.blue
+    val darkInk = tone(base) < .42f
+    val towardMid = if (darkInk) tone(tint) - tone(base) else tone(base) - tone(tint)
+    val amount = if (towardMid > 0f) minOf(.34f, .052f / towardMid) else .34f
+    fun mix(r: Float, g: Float, b: Float, t: Float) = Color(
+        red = (base.red + (r - base.red) * t).coerceIn(0f, 1f),
+        green = (base.green + (g - base.green) * t).coerceIn(0f, 1f),
+        blue = (base.blue + (b - base.blue) * t).coerceIn(0f, 1f),
+        alpha = base.alpha, colorSpace = linear,
+    )
+    val clearSide = if (darkInk) 0f else 1f
+    return BioInkColors(mix(tint.red, tint.green, tint.blue, amount),
+        mix(clearSide, clearSide, clearSide, .17f))
+}
+
 /** Applies the server-projected style to the actual authorized bio text. */
 @OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
 @Composable
@@ -43,7 +67,8 @@ internal fun ProfileBioText(text: String, style: String?, foreground: Color, acc
     val highContrast = app.pulse.ui.LocalPulseHighContrast.current
     val gradient = (useGradient ?: (style == "gradient")) && !highContrast
     val motion = (animate ?: (style == "gradient")) && !highContrast &&
-        phase.isAtLeast(Lifecycle.State.RESUMED) && !app.pulse.ui.LocalPulseReducedMotion.current
+        phase.isAtLeast(Lifecycle.State.RESUMED) && !app.pulse.ui.LocalPulseReducedMotion.current &&
+        !app.pulse.ui.PulseMotionGate.quiet
     val duration=if(app.pulse.ui.LocalPulseGentleMotion.current)640 else 920
     val focus = remember { Animatable(.5f) }
     var swept by remember(text, style, typeface, useGradient, animate) { mutableStateOf(false) }
@@ -69,8 +94,9 @@ internal fun ProfileBioText(text: String, style: String?, foreground: Color, acc
     val weight = if (typeface == "minimal" && !highContrast) FontWeight.Light else FontWeight.Normal
     if (gradient) {
         val middle = if (sweeping && motion) focus.value else .5f
-        val hue = Brush.horizontalGradient(0f to accent, (middle - .14f) to foreground,
-            middle to Color.White, (middle + .14f) to foreground, 1f to accent)
+        val ink = remember(foreground, accent) { bioInkColors(foreground, accent) }
+        val hue = Brush.horizontalGradient(0f to ink.edge, (middle - .14f) to foreground,
+            middle to ink.reflection, (middle + .14f) to foreground, 1f to ink.edge)
         Text(text, modifier, style = TextStyle(brush = hue, fontFamily = font, fontWeight = weight,
             fontSize = size, lineHeight = lineHeight, textAlign = align ?: TextAlign.Unspecified))
     } else {
