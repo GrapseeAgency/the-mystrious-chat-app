@@ -62,6 +62,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import app.pulse.ui.media.IllustratedPaper
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -2431,22 +2432,58 @@ private fun InfoThemePicker(
     Column(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
         val previewShape = RoundedCornerShape(16.dp)
-        val previewPaint = mirrorRoomWash(effectiveWallpaper, override?.tint, accent)
+        val previewPaint = illustratedRoomWash(effectiveWallpaper, override?.tint, accent)
         Column(Modifier.fillMaxWidth().clip(previewShape)
             .background(if (theme.isSeasonal) theme.pageBase(true) else MirrorArt.Bg)
             .drawBehind { drawMirrorRoomWash(previewPaint) }
             .border(1.dp, BotanicalChrome.border, previewShape)
             .padding(horizontal = 14.dp, vertical = 13.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("Theme preview", color = BotanicalChrome.muted, fontSize = 11.sp)
-            Text(infoWallpaperLabel(effectiveWallpaper) + (override?.tint?.let { " · " + infoTintLabel(it) } ?: ""),
-                color = BotanicalChrome.text, fontWeight = FontWeight.SemiBold)
-            Text("Only you see these colors.", color = BotanicalChrome.text, fontSize = 12.sp)
+            Column(Modifier.background(MirrorArt.Bg.copy(alpha = 0.84f), RoundedCornerShape(10.dp)).padding(8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text("Theme preview", color = BotanicalChrome.muted, fontSize = 11.sp)
+                Text(infoWallpaperLabel(effectiveWallpaper) + (override?.tint?.let { " · " + infoTintLabel(it) } ?: ""),
+                    color = BotanicalChrome.text, fontWeight = FontWeight.SemiBold)
+                Text("Only you see this theme.", color = BotanicalChrome.text, fontSize = 12.sp)
+            }
+        }
+        Column {
+            InfoFormLabel("Illustrated themes", "")
+            InfoChoiceGrid(IllustratedPaper.entries.map { it.name }) { name ->
+                val scene = IllustratedPaper.valueOf(name)
+                val choice = ConvTheme(wallpaper = scene.paper, tint = scene.tint)
+                val selected = confirmed && override == choice
+                val paint = illustratedRoomWash(scene.paper, scene.tint, accent)
+                val shape = RoundedCornerShape(12.dp)
+                Column(Modifier.fillMaxWidth().clip(shape)
+                    .selectable(selected, enabled = enabled && !stale, role = Role.RadioButton) { preview(choice) }
+                    .padding(3.dp), horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Box(Modifier.fillMaxWidth().height(94.dp).clip(shape)
+                        .background(if (theme.isSeasonal) theme.pageBase(true) else MirrorArt.Bg)
+                        .drawBehind { drawMirrorRoomWash(paint) }
+                        .border(if (selected || stronger) 2.dp else 1.dp,
+                            if (selected) accent else BotanicalChrome.border, shape),
+                        contentAlignment = Alignment.Center) {
+                        if (selected) Box(Modifier.size(22.dp).background(Color(0xE515171A), CircleShape),
+                            contentAlignment = Alignment.Center) {
+                            MirrorLucideIcon("LCheck", tint = Color.White, modifier = Modifier.size(14.dp))
+                        }
+                    }
+                    Text(scene.title, color = if (selected) accent else BotanicalChrome.text, fontSize = 12.sp,
+                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal, textAlign = TextAlign.Center)
+                    Text(infoWallpaperLabel(scene.paper) + " · " + infoTintLabel(scene.tint),
+                        color = BotanicalChrome.muted, fontSize = 11.sp, textAlign = TextAlign.Center)
+                }
+            }
+            Text(if (stronger) "High contrast hides illustrations."
+                else "Each pairs a wallpaper and tint. Change either to make it yours.",
+                color = BotanicalChrome.muted, fontSize = 12.sp, modifier = Modifier.padding(4.dp))
         }
         Column {
             InfoFormLabel("Wallpaper", "")
             InfoChoiceGrid(INFO_WALLPAPERS) { token ->
                 val chosen = confirmed && effectiveWallpaper == token
-                val paint = mirrorRoomWash(token, override?.tint, accent)
+                val paint = illustratedRoomWash(token, override?.tint, accent)
                 val shape = RoundedCornerShape(12.dp)
                 Column(Modifier.fillMaxWidth().heightIn(min = 64.dp).clip(shape)
                     .selectable(selected = chosen, enabled = enabled && !stale, role = Role.RadioButton) {

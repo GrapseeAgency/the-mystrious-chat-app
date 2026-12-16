@@ -108,6 +108,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawBehind
 import app.pulse.ui.media.paintChatPaper
+import app.pulse.ui.media.rememberRoomPaperArt
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -280,6 +281,8 @@ fun ChatRoomScreen(
     val screenPrivacyOn = groupMeta?.screenPrivacy != false || personalPrivacy.on != false
     val roomTheme = convThemes[conversationId]
     val effectiveWallpaper = roomTheme?.wallpaper ?: prefs.wallpaper ?: "none"
+    val quietPaper = app.pulse.ui.LocalPulseHighContrast.current
+    val roomPaperArt = if (quietPaper) null else rememberRoomPaperArt(effectiveWallpaper, roomTheme?.tint)
 
     val context = LocalContext.current
     val haptics = app.pulse.ui.rememberGatedHaptics()
@@ -1022,7 +1025,7 @@ fun ChatRoomScreen(
                         ?.let { brush -> Modifier.background(brush) }
                         ?: Modifier,
                 )
-                .drawBehind { paintChatPaper(effectiveWallpaper) }
+                .drawBehind { if (!quietPaper) paintChatPaper(effectiveWallpaper, roomPaperArt) }
                 .then(
                     // R1-W2F F-FX-05 - the tint glow replaces the TOP gradient
                     // stop (web applyConvTint parity), visible even on `none`.
@@ -3158,6 +3161,8 @@ internal fun ConvThemeSheet(
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 app.pulse.ui.PulseWallpaper.TOKENS.forEach { (id, name) ->
                     val selected = effectiveWallpaper == id
+                    val quietPaper = app.pulse.ui.LocalPulseHighContrast.current
+                    val paperArt = if (quietPaper) null else rememberRoomPaperArt(id, current?.tint)
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         modifier = Modifier
@@ -3175,7 +3180,7 @@ internal fun ConvThemeSheet(
                                             listOf(MaterialTheme.colorScheme.surface, MaterialTheme.colorScheme.surface),
                                         ),
                                 )
-                                .drawBehind { paintChatPaper(id) }
+                                .drawBehind { if (!quietPaper) paintChatPaper(id, paperArt) }
                                 .then(
                                     if (selected) {
                                         Modifier.border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(12.dp))

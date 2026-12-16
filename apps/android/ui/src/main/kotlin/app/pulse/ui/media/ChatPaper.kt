@@ -1,6 +1,20 @@
 package app.pulse.ui.media
 
+import android.content.res.AssetManager
+import android.graphics.BitmapFactory
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlin.math.roundToInt
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -8,9 +22,68 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import kotlin.math.min
 
+/** Presets are ordinary wallpaper+tint pairs. They don't grant a paid look or change another person's chat. */
+enum class IllustratedPaper(val title: String, val paper: String, val tint: String, val plate: String) {
+    PetalRain("Petal Rain", "forest", "rose", "petal"),
+    MoonTide("Moon Tide", "aurora", "teal", "moon"),
+    Homeward("Homeward", "dusk", "amber", "return");
+    companion object {
+        fun matching(paper: String?, tint: String?) = entries.firstOrNull { it.paper == paper && it.tint == tint }
+    }
+}
+
+class RoomPaperArt internal constructor(val scene: IllustratedPaper, internal val image: ImageBitmap)
+
+private object RoomPaperCache {
+    // Keep at most the current comparison pair when the editor closes.
+    private val images = android.util.LruCache<IllustratedPaper, RoomPaperArt>(2)
+
+    @Synchronized fun read(scene: IllustratedPaper, assets: AssetManager): RoomPaperArt? {
+        images.get(scene)?.let { return it }
+        return runCatching {
+            assets.open("anuxeve-paper-" + scene.plate + ".png").use { BitmapFactory.decodeStream(it) }
+                ?.takeIf { it.width == 1080 && it.height == 960 }
+                ?.let { RoomPaperArt(scene, it.asImageBitmap()) }
+                ?.also { images.put(scene, it) }
+        }.getOrNull()
+    }
+}
+
+@Composable
+fun rememberRoomPaperArt(paper: String?, tint: String?): RoomPaperArt? {
+    val scene = IllustratedPaper.matching(paper, tint) ?: return null
+    val assets = LocalContext.current.applicationContext.assets
+    // A late decode must never paint the previous choice in the next room.
+    return key(scene, assets) {
+        produceState<RoomPaperArt?>(null) {
+            value = withContext(Dispatchers.IO) { RoomPaperCache.read(scene, assets) }
+        }.value
+    }
+}
+
+private fun DrawScope.paintRoomIllustration(art: RoomPaperArt) {
+    val w = size.width.roundToInt()
+    val h = size.height.roundToInt()
+    val span = min(w, h * 9 / 8)
+    val depth = min(h / 2, (span * 4f / 9f).roundToInt())
+    if (span <= 0 || depth <= 0) return
+    val crownAtRight = art.scene != IllustratedPaper.PetalRain
+    // Independent landscape strips keep the moon round even in a narrow portrait chat.
+    repeat(2) { edge ->
+        val right = if (edge == 0) crownAtRight else !crownAtRight
+        drawImage(art.image, srcOffset = IntOffset(0, edge * 480), srcSize = IntSize(1080, 480),
+            dstOffset = IntOffset(if (right) w - span else 0, if (edge == 0) 0 else h - depth),
+            dstSize = IntSize(span, depth), filterQuality = FilterQuality.Medium)
+    }
+}
+
 /** Edge artwork, painted behind the conversation and on the same scale in the picker.
  * No frame clock: scrolling or leaving a conversation open consumes no animation loop. */
-fun DrawScope.paintChatPaper(paper: String?) {
+fun DrawScope.paintChatPaper(paper: String?, art: RoomPaperArt? = null) {
+    if (art != null && art.scene.paper == paper) {
+        paintRoomIllustration(art)
+        return
+    }
     val w = size.width
     val h = size.height
     val unit = min(w, h)

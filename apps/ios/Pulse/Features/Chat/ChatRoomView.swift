@@ -8318,7 +8318,7 @@ struct PersonalRoomWallpaper: View {
     }
     private var clock:Clock { Clock(authority:authority,connected:session.connected,revision:prefs.settingsRevision) }
 
-    private var paint:(PulseWallpaper,Color?) {
+    private var paint:(PulseWallpaper,String?) {
         guard let key=authority,unavailable != key else{return (.none,nil)}
         let choice:WireConvTheme?
         if let seen,seen.authority==key,seen.result.settingsRevision >= (prefs.settingsRevision ?? -1) {
@@ -8326,7 +8326,7 @@ struct PersonalRoomWallpaper: View {
             choice=seen.result.theme
         } else {choice=prefs.convThemes[room]}
         let paper=(choice?.wallpaper).flatMap(PulseWallpaper.init(rawValue:)) ?? prefs.wallpaper
-        return (paper,(choice?.tint).map { Self.tintColor(named:$0) })
+        return (paper,choice?.tint)
     }
     static func tintColor(named tint:String)->Color {
         switch tint {
@@ -8343,7 +8343,7 @@ struct PersonalRoomWallpaper: View {
         return layer(paper, tint)
     }
 
-    private func layer(_ paper: PulseWallpaper, _ tint: Color?) -> some View {
+    private func layer(_ paper: PulseWallpaper, _ tint: String?) -> some View {
         PersonalRoomWashLayer(paper: paper, tint: tint, dark: dark, hasArt: season.seasonalAppearance != nil,
                               underChatChrome: underChatChrome, raised: raised)
     }
@@ -8351,7 +8351,7 @@ struct PersonalRoomWallpaper: View {
     @ViewBuilder private var comparedPaint: some View {
         if let look, let key = authority, unavailable != key {
             let candidatePaper = (look.value?.wallpaper).flatMap(PulseWallpaper.init(rawValue:)) ?? prefs.wallpaper
-            let candidateTint = (look.value?.tint).map { Self.tintColor(named: $0) }
+            let candidateTint = look.value?.tint
             if look.fraction <= 0 {
                 settledPaint
             } else if look.fraction >= 1 {
@@ -8407,7 +8407,7 @@ struct PersonalRoomWallpaper: View {
 /// One paint implementation for the signed room, the editor swatches, and the room comparison.
 private struct PersonalRoomWashLayer:View {
     let paper:PulseWallpaper
-    let tint:Color?
+    let tint:String?
     let dark:Bool
     let hasArt:Bool
     let underChatChrome:Bool
@@ -8419,10 +8419,10 @@ private struct PersonalRoomWashLayer:View {
                 wash.opacity(raised ? 0.17 : hasArt ? 0.38 : underChatChrome ? 0.62 : 1)
             }
             if !raised {
-                ChatPaper(paper: paper).opacity(hasArt ? 0.45 : 1)
+                ChatPaper(paper: paper, tint: tint).opacity(hasArt ? 0.45 : 1)
             }
             if let tint {
-                LinearGradient(colors:[tint.opacity(raised ? 0.075 : 0.16),.clear],
+                LinearGradient(colors:[PersonalRoomWallpaper.tintColor(named: tint).opacity(raised ? 0.075 : 0.16),.clear],
                                startPoint:.top,endPoint:.center)
             }
         }
@@ -8540,8 +8540,10 @@ struct ConvThemeSheet: View {
                             Text(effectiveWallpaper.rawValue.capitalized +
                                  (override?.tint.map { " · " + $0.capitalized } ?? ""))
                                 .font(.headline)
-                            Text("Only you see these colors.").font(.caption)
+                            Text("Only you see this theme.").font(.caption)
                         }
+                        .padding(8)
+                        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 10))
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(14)
                         .background {
@@ -8549,12 +8551,13 @@ struct ConvThemeSheet: View {
                                 if previewUnderChatChrome { MirrorArt.bg }
                                 else { PulseUiTheme.tokens(for: themeIdentity, dark: true).pageBg.color }
                                 PersonalRoomWashLayer(paper: effectiveWallpaper,
-                                    tint: override?.tint.map { PersonalRoomWallpaper.tintColor(named: $0) },
+                                    tint: override?.tint,
                                     dark: previewDark ?? (themeScheme == .dark),
                                     hasArt: themeIdentity.seasonalAppearance != nil,
                                     underChatChrome: previewUnderChatChrome, raised: previewRaised)
                             }.clipShape(RoundedRectangle(cornerRadius: 16))
                         }
+                        illustratedPaperChoices
                         Text("WALLPAPER")
                             .font(.caption2.weight(.bold))
                             .foregroundStyle(.secondary)
@@ -8811,11 +8814,62 @@ struct ConvThemeSheet: View {
         }
     }
 
+    private var illustratedPaperChoices: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("ILLUSTRATED THEMES").font(.caption2.weight(.bold)).foregroundStyle(.secondary)
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: max(84, swatchWidth)), spacing: 8)], spacing: 8) {
+                ForEach(IllustratedPaper.allCases, id: \.self) { scene in
+                    illustratedChoice(scene)
+                }
+            }
+            Text(previewRaised ? "High contrast hides illustrations." :
+                 "Each pairs a wallpaper and tint. Change either to make it yours.")
+                .font(.caption2).foregroundStyle(.secondary)
+        }
+    }
+
+    private func illustratedChoice(_ scene: IllustratedPaper) -> some View {
+        let choice = WireConvTheme(wallpaper: scene.wallpaper.rawValue, tint: scene.tint)
+        let chosen = reviewed != nil && override == choice
+        let accent = PulseTheme.accent(for: themeIdentity)
+        let pair = scene.wallpaper.rawValue.capitalized + " · " + scene.tint.capitalized
+        return Button {
+            PulseHaptics.tap()
+            preview(choice)
+        } label: {
+            VStack(spacing: 4) {
+                ZStack {
+                    if previewUnderChatChrome { MirrorArt.bg }
+                    else { PulseUiTheme.tokens(for: themeIdentity, dark: true).pageBg.color }
+                    PersonalRoomWashLayer(paper: scene.wallpaper, tint: scene.tint,
+                                          dark: previewDark ?? (themeScheme == .dark),
+                                          hasArt: themeIdentity.seasonalAppearance != nil,
+                                          underChatChrome: previewUnderChatChrome, raised: previewRaised)
+                }
+                .frame(height: 94)
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .strokeBorder(chosen ? accent : PulseTheme.hairlineStrong, lineWidth: chosen || previewRaised ? 2 : 1))
+                .overlay { if chosen { selectionMark } }
+                Text(scene.rawValue).font(.caption.weight(chosen ? .semibold : .regular))
+                    .foregroundStyle(chosen ? accent : PulseTheme.textSecondary)
+                Text(pair).font(.caption2).foregroundStyle(.secondary)
+            }
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(PulseButtonStyle())
+        .accessibilityLabel(scene.rawValue + ", " + pair)
+        .accessibilityAddTraits(chosen ? .isSelected : [])
+        .disabled(!canChange || draftIsStale)
+    }
+
     private func swatch(_ token: PulseWallpaper) -> some View {
         let selected = reviewed != nil && effectiveWallpaper == token
         let isOverride = override?.wallpaper == token.rawValue
         let dark = previewDark ?? (themeScheme == .dark)
-        let chosenTint = (override?.tint).map { PersonalRoomWallpaper.tintColor(named:$0) }
+        let chosenTint = override?.tint
         let accent = PulseTheme.accent(for:themeIdentity)
         return Button {
             PulseHaptics.tap()

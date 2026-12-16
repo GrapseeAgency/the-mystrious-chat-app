@@ -5,9 +5,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.unit.dp
 import app.pulse.ui.media.paintChatPaper
+import app.pulse.ui.media.RoomPaperArt
+import app.pulse.ui.media.rememberRoomPaperArt
 
 /** The room and its preview both paint the owner's current paper and tint. */
-internal data class MirrorRoomWash(val top: Color, val bottom: Color, val paper: String?)
+internal data class MirrorRoomWash(val top: Color, val bottom: Color, val paper: String?,
+                                   val illustration: RoomPaperArt? = null, val quiet: Boolean = false)
 
 internal fun mirrorRoomWash(wallpaper: String?, tint: String?, neutral: Color): MirrorRoomWash {
     val glowTop = when {
@@ -32,6 +35,13 @@ internal fun mirrorRoomWash(wallpaper: String?, tint: String?, neutral: Color): 
     return MirrorRoomWash(glowTop, glowBottom, wallpaper)
 }
 
+@androidx.compose.runtime.Composable
+internal fun illustratedRoomWash(paper: String?, tint: String?, neutral: Color): MirrorRoomWash {
+    val paint = mirrorRoomWash(paper, tint, neutral)
+    if (app.pulse.ui.LocalPulseHighContrast.current) return paint.copy(quiet = true)
+    return paint.copy(illustration = rememberRoomPaperArt(paper, tint))
+}
+
 internal fun DrawScope.drawMirrorRoomWash(paint: MirrorRoomWash, showGrid: Boolean = true) {
     val w = size.width
     val h = size.height
@@ -53,8 +63,9 @@ internal fun DrawScope.drawMirrorRoomWash(paint: MirrorRoomWash, showGrid: Boole
         ry = 0.40f * h,
         fadeStop = 0.62f,
     )
+    if (paint.quiet) return
     if (paint.paper == "aurora" || paint.paper == "forest" || paint.paper == "dusk") {
-        paintChatPaper(paint.paper)
+        paintChatPaper(paint.paper, paint.illustration)
         return
     }
     if (!showGrid) return

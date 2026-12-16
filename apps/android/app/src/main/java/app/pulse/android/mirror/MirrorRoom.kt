@@ -2727,10 +2727,10 @@ internal fun MirrorRoom(
     // The paid appearance read keeps its signed owner, lease and lifecycle
     // checks. Visual review never enables reading, sending or message replay.
     val paidLook = currentPaidChatLook(repository, viewerId, (readingEnabled || visualThemePreview != null) && !isNotebook)
-    val wallpaperPaint = mirrorRoomWash(roomWallpaper, roomTint, BotanicalChrome.accent)
+    val wallpaperPaint = illustratedRoomWash(roomWallpaper, roomTint, BotanicalChrome.accent)
     val comparedWallpaper = visualThemePreview?.choice?.wallpaper ?: (globalPrefs.wallpaper ?: "none")
     val comparedPaint = visualThemePreview?.let {
-        mirrorRoomWash(comparedWallpaper, it.choice?.tint, BotanicalChrome.accent)
+        illustratedRoomWash(comparedWallpaper, it.choice?.tint, BotanicalChrome.accent)
     }
     val appearance = app.pulse.ui.LocalPulseUiTheme.current
     val warmCanvas = botanicalAppearance(appearance) == null && !app.pulse.ui.LocalPulseHighContrast.current

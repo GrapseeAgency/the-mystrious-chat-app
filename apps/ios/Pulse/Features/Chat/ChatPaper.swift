@@ -1,13 +1,79 @@
+import ImageIO
 import SwiftUI
+
+/// Existing signed wallpaper/tint choices, with no new server token or paid appearance.
+enum IllustratedPaper: String, CaseIterable, Sendable {
+    case petal = "Petal Rain", moon = "Moon Tide", homeward = "Homeward"
+
+    var wallpaper: PulseWallpaper {
+        switch self { case .petal: .forest; case .moon: .aurora; case .homeward: .dusk }
+    }
+    var tint: String {
+        switch self { case .petal: "rose"; case .moon: "teal"; case .homeward: "amber" }
+    }
+    var plate: String {
+        switch self { case .petal: "petal"; case .moon: "moon"; case .homeward: "return" }
+    }
+
+    static func matching(_ wallpaper: PulseWallpaper, _ tint: String?) -> Self? {
+        allCases.first { $0.wallpaper == wallpaper && $0.tint == tint }
+    }
+}
+
+private final class RoomPaperArt: @unchecked Sendable {
+    let scene: IllustratedPaper
+    let crown: CGImage
+    let foot: CGImage
+
+    init?(_ scene: IllustratedPaper) {
+        guard let url = Bundle.main.url(forResource: "anuxeve-paper-" + scene.plate, withExtension: "png"),
+              let source = CGImageSourceCreateWithURL(url as CFURL, nil),
+              let image = CGImageSourceCreateImageAtIndex(source, 0, [kCGImageSourceShouldCacheImmediately: true] as CFDictionary),
+              image.width == 1080, image.height == 960,
+              let top = image.cropping(to: CGRect(x: 0, y: 0, width: 1080, height: 480)),
+              let bottom = image.cropping(to: CGRect(x: 0, y: 480, width: 1080, height: 480)) else { return nil }
+        self.scene = scene
+        self.crown = top
+        self.foot = bottom
+    }
+}
+
+private actor RoomPaperCache {
+    static let shared = RoomPaperCache()
+    private let images = NSCache<NSString, RoomPaperArt>()
+    init() { images.countLimit = 2 }
+
+    func read(_ scene: IllustratedPaper) -> RoomPaperArt? {
+        let key = scene.plate as NSString
+        if let found = images.object(forKey: key) { return found }
+        guard let art = RoomPaperArt(scene) else { return nil }
+        images.setObject(art, forKey: key)
+        return art
+    }
+}
 
 /// The conversation and swatch share normalized coordinates. The centre stays calm for text.
 struct ChatPaper: View {
     let paper: PulseWallpaper
+    var tint: String? = nil
+    @State private var illustration: RoomPaperArt?
 
     var body: some View {
-        Canvas { context, size in
+        let scene = IllustratedPaper.matching(paper, tint)
+        let current = illustration
+        return Canvas { context, size in
             let w = size.width, h = size.height, unit = min(w, h)
             guard unit > 0 else { return }
+            if let current, current.scene == scene {
+                let width = min(w, h * 9 / 8)
+                let depth = width * 4 / 9
+                let crownAtRight = current.scene != .petal
+                let upper = CGRect(x: crownAtRight ? w - width : 0, y: 0, width: width, height: depth)
+                let lower = CGRect(x: crownAtRight ? 0 : w - width, y: h - depth, width: width, height: depth)
+                context.draw(Image(decorative: current.crown, scale: 1), in: upper)
+                context.draw(Image(decorative: current.foot, scale: 1), in: lower)
+                return
+            }
             switch paper {
             case .forest:
                 for side in 0...1 {
@@ -74,6 +140,11 @@ struct ChatPaper: View {
                 }
             case .mono, .none: break
             }
+        }
+        .task(id: scene) {
+            guard let scene else { illustration = nil; return }
+            let value = await RoomPaperCache.shared.read(scene)
+            if !Task.isCancelled { illustration = value }
         }
         .clipped()
         .allowsHitTesting(false)
