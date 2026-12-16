@@ -1,0 +1,169 @@
+{
+  "poses": {
+    "spring": {
+      "source_frames": [
+        3024,
+        3025,
+        3026,
+        3027,
+        3028,
+        3029,
+        3030,
+        3031
+      ],
+      "identical_camera_over_direct_poses": true,
+      "object_region_mean_abs_rgb_changes": [
+        2.795240640640259,
+        3.2402210235595703,
+        3.2885842323303223,
+        3.797727346420288,
+        3.93023943901062,
+        4.164191722869873,
+        4.224311828613281
+      ],
+      "pixel_fraction_above_7_of_255": [
+        0.19019777931991672,
+        0.2226231783483692,
+        0.2311415683553088,
+        0.2635496183206107,
+        0.27113115891741846,
+        0.27914642609299095,
+        0.2913254684247051
+      ],
+      "image_hashes": [
+        "4fd9151656e3c4d8f2ea2970f92ee109701eb7504388a0049d4e75c201099603",
+        "bd14d6dd0ad37cbb4198148e89221e881d1edc9a7962b3278ed0c7bb2bf3ef82",
+        "dadc036ca334868783ead374058ff1547b8dd050660c33d364b83ff4ca77c218",
+        "a814fe8669b0b9c2b381a7954bdaac60058e2055cc5762c8284021228d50c570",
+        "e47077b75f11b24fed9a073c169060bc3e2bf45af85b6b58f8936b70402a8cf9",
+        "f25b33fa7faddaac59aa60da9fd7963fa32eef8aaaec773f8cd81c302cc4705f",
+        "36e6a80ad52086c76145a698f8770205f48ea9ef413575fafee52fd68b2b80a0",
+        "1a14e1ea2676940a7d8a2c8812cf888a5f7a28f5392781ac6deaa64c314903c6"
+      ]
+    },
+    "summer": {
+      "source_frames": [
+        3089,
+        3090,
+        3091,
+        3092,
+        3093,
+        3094,
+        3095,
+        3096
+      ],
+      "identical_camera_over_direct_poses": true,
+      "object_region_mean_abs_rgb_changes": [
+        1.783495306968689,
+        1.7571536302566528,
+        1.7935634851455688,
+        1.7816909551620483,
+        1.776752233505249,
+        1.7880754470825195,
+        1.7940839529037476
+      ],
+      "pixel_fraction_above_7_of_255": [
+        0.10010409437890354,
+        0.09921929215822346,
+        0.10065926439972242,
+        0.09817834836918807,
+        0.0981089521165857,
+        0.09821304649548925,
+        0.10036433032616239
+      ],
+      "image_hashes": [
+        "68a4ce735e36079f3390147ec98181dc0e0cb12852ddae13153e39fd6ef63ad6",
+        "fb19c12a32b90d03f567b0b691341753e6cfa5e045d1193eb61b908b04778559",
+        "55b09b0fd2366cd1a7946afb69f26d44a6c922c75fffdcfc96855d4e7a520e11",
+        "ce2a07e3ca6a38f9b5b5620ac2c125974b4981444f25160608bad8da88ce6d4b",
+        "04e12a643eb6ab0626cc63121d67e8e6cccca50a1791696102e4ea1c6033b45f",
+        "7c89aa36559f2be74105d835c6031c83e234bce7460e092cd11f1749d78545d3",
+        "c9369a217db81dd30263bd7b2e436bd280f40c648cb81443e90f445c459b7440",
+        "f6725522f3409da0c6581643f0e3be91def2eb4c14b265971bc118f5c29b1823"
+      ]
+    },
+    "autumn": {
+      "source_frames": [
+        2973,
+        2974,
+        2975,
+        2976,
+        2977,
+        2978,
+        2979,
+        2980
+      ],
+      "identical_camera_over_direct_poses": true,
+      "object_region_mean_abs_rgb_changes": [
+        8.475884437561035,
+        8.799034118652344,
+        9.04553508758545,
+        9.325324058532715,
+        9.442846298217773,
+        9.385930061340332,
+        9.511178970336914
+      ],
+      "pixel_fraction_above_7_of_255": [
+        0.5728313671061762,
+        0.5859819569743234,
+        0.5926266481609993,
+        0.601561415683553,
+        0.6046321998612075,
+        0.6049791811242193,
+        0.6052741151977793
+      ],
+      "image_hashes": [
+        "c5ec8925f84fe849c54407450f26a81c7600c91b66fb7e0a0da795165523cb4d",
+        "94d800ce437a9847df1ba87a9025db7194a6805a11a8d1db5bd3c1c8b3240fd0",
+        "757eb6689c843d6d1f218dcf5b116881e1fdb7415d2201f37997b51ab4594c19",
+        "1134fffbf323811492c11496377ce9fb33509076cbada194814db790ffaa1ccc",
+        "6824c238eb85a589df0c1181c927d12af5055eec73bccbc1c6f95238db95a5d2",
+        "97706cae428b728933158adf075d735968ac325ad3a235e49e9af8fdd0f2ad05",
+        "05e35e807b0726dd71e972a1924bf72de1901d34e3724c284d6362603f379fff",
+        "23a93926d96e61c9b943239622a540ca0ad254cd1ec9508017b32b7499553de8"
+      ]
+    },
+    "winter": {
+      "source_frames": [
+        3004,
+        3005,
+        3006,
+        3007,
+        3008,
+        3009,
+        3010,
+        3011
+      ],
+      "identical_camera_over_direct_poses": true,
+      "object_region_mean_abs_rgb_changes": [
+        0.9807482957839966,
+        1.0561994314193726,
+        1.0311357975006104,
+        1.0708824396133423,
+        1.0789092779159546,
+        1.1255956888198853,
+        1.1653944253921509
+      ],
+      "pixel_fraction_above_7_of_255": [
+        0.037630117973629425,
+        0.037421929215822346,
+        0.030534351145038167,
+        0.03448993754337266,
+        0.03329285218598196,
+        0.03166204024982651,
+        0.030638445523941706
+      ],
+      "image_hashes": [
+        "da230b89fa310c16e99986bbbaeec705aacf61222d68d04535e10847cd41d80c",
+        "043bc04bb8465b0a7f8e21257abd90d9be36eaee690736d7ed8581c84165c3ed",
+        "b83f673570dc290cfd88507c8fec607377d92ccca09251a7cee2cbc3f58f2528",
+        "af68f4fe14fabff4311a3fa2cfa2a48d1a83f267b67ea6ccc3501e9e4aef3277",
+        "1065e290044e0425eb01391f87a2fad7d596e8722d17ec7ebfb2827ed0d2a5e8",
+        "bfef1c96f49f3cb3329c14a963c90867a684bbd5265b82679c83d2f7429251a7",
+        "171cac5cb3673efea11ad13b400370addbbc0e42a3f8a6cad3e855e70e2db75b",
+        "aee3bb91a0d0f386d4a8810bc57b658fef7b6be9d0cb54db1c55d5234ec7b7a5"
+      ]
+    }
+  },
+  "limits": "The same native lens and fixed Cycles seed are used. Pixel changes can reflect inherited plant movement, ageing, colour, shadows or another extant native animation. This is not a measurement of a new gust, an app or live video."
+}

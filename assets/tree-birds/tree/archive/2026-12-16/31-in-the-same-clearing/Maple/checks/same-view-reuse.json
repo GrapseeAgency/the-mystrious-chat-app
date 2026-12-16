@@ -1,0 +1,46 @@
+{
+  "reason": "The exact final archived camera, light, frame, resolution, exposure, render samples and opt-in foreground repeat. Duplicate raw render/report pairs are retained byte for byte instead of rendering them twice.",
+  "from_same_final_master": [
+    {
+      "original": "Proof/compare-new/compare-new-02-MC0610.png",
+      "path": "Proof/new-apron/new-apron-00-MC0610.png",
+      "sha256": "78687d324c2397af3daa3be3fe25c20a21e992f07ea7e69c1cd15a189a4d2932"
+    },
+    {
+      "original": "Proof/compare-new/compare-new-02-MC0610.json",
+      "path": "Proof/new-apron/new-apron-00-MC0610.json",
+      "sha256": "d96ec6ef647c45265e05d29ad920674f491e773ee774fd78ad5780e64d23da2c"
+    },
+    {
+      "original": "Proof/compare-new/compare-new-04-MC1801.png",
+      "path": "Proof/new-apron/new-apron-01-MC1801.png",
+      "sha256": "74f750a1b2eccfd52a1d3a2e2f60c0a26b639d3f7409001ee29b8c1a210ac5ee"
+    },
+    {
+      "original": "Proof/compare-new/compare-new-04-MC1801.json",
+      "path": "Proof/new-apron/new-apron-01-MC1801.json",
+      "sha256": "81664c850234ffbfc95f30e771d27452ced93dbd7183df8a34471493c60cf7c8"
+    },
+    {
+      "original": "Proof/compare-new/compare-new-06-MC3004.png",
+      "path": "Proof/new-apron/new-apron-02-MC3004.png",
+      "sha256": "a7d2004c1db2e813f452ef1a8db1d8444f36796a21297a21381123bc0d7fbc0b"
+    },
+    {
+      "original": "Proof/compare-new/compare-new-06-MC3004.json",
+      "path": "Proof/new-apron/new-apron-02-MC3004.json",
+      "sha256": "4cba0357a2998a0da2600ed3e5ef3b0bd3ec0ff99c1425b0b3bba13121775863"
+    },
+    {
+      "original": "Proof/compare-new/compare-new-07-MC3098.png",
+      "path": "Proof/rank/rank-11-MC3098.png",
+      "sha256": "e7718dae44e91bdd021d4b18445aa8b91c6028d342db56eea7dbe26c6634287c"
+    },
+    {
+      "original": "Proof/compare-new/compare-new-07-MC3098.json",
+      "path": "Proof/rank/rank-11-MC3098.json",
+      "sha256": "61b2bba8bf5d895a9b8f15cc74b0719142f966c069c8a381e6bd9dd295b082de"
+    }
+  ],
+  "final_master_sha256": "73aa1ea3367459f4d8f8e1760c53c0b799ac7b00475172cbe8b2b0eb39abf6b8"
+}

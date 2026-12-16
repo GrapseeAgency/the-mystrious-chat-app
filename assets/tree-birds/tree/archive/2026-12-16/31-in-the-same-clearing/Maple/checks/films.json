@@ -1,0 +1,1368 @@
+{
+  "portrait": {
+    "file": "Maple-In-the-Same-Clearing.mp4",
+    "sha256": "141d344fd95ceaf2461a7f6074f8a5aa4bfc7592620a3f56abd16bd939df6cb3",
+    "resolution": [
+      390,
+      844
+    ],
+    "fps": 8,
+    "frames": 135,
+    "distinct_source_images": 69,
+    "distinct_decoded": 118,
+    "duration": 16.875,
+    "ledger": [
+      {
+        "path": "Proof/rank/rank-00-MO0001.png",
+        "sha256": "dbcf8a053f31ed409dfabf0cfe21397f5d7d2eaf44d6f8d25cea795d30c40016",
+        "kind": "observed native growth or season pose",
+        "original_frame": 1,
+        "camera": "MO",
+        "output_frame": 0
+      },
+      {
+        "path": "Proof/rank/rank-00-MO0001.png",
+        "sha256": "dbcf8a053f31ed409dfabf0cfe21397f5d7d2eaf44d6f8d25cea795d30c40016",
+        "kind": "observed native growth or season pose",
+        "original_frame": 1,
+        "camera": "MO",
+        "output_frame": 1
+      },
+      {
+        "path": "Proof/rank/rank-00-MO0001.png",
+        "sha256": "dbcf8a053f31ed409dfabf0cfe21397f5d7d2eaf44d6f8d25cea795d30c40016",
+        "kind": "observed native growth or season pose",
+        "original_frame": 1,
+        "camera": "MO",
+        "output_frame": 2
+      },
+      {
+        "path": "Proof/rank/rank-00-MO0001.png",
+        "sha256": "dbcf8a053f31ed409dfabf0cfe21397f5d7d2eaf44d6f8d25cea795d30c40016",
+        "kind": "observed native growth or season pose",
+        "original_frame": 1,
+        "camera": "MO",
+        "output_frame": 3
+      },
+      {
+        "path": "Proof/rank/rank-00-MO0001.png",
+        "sha256": "dbcf8a053f31ed409dfabf0cfe21397f5d7d2eaf44d6f8d25cea795d30c40016",
+        "kind": "observed native growth or season pose",
+        "original_frame": 1,
+        "camera": "MO",
+        "output_frame": 4
+      },
+      {
+        "path": "Proof/rank/rank-01-MO0066.png",
+        "sha256": "32fa773dad1c4ebf31d0232a338d9f7e628864e1d4e40b4756a4f159b98036ed",
+        "kind": "observed native growth or season pose",
+        "original_frame": 66,
+        "camera": "MO",
+        "output_frame": 5
+      },
+      {
+        "path": "Proof/rank/rank-01-MO0066.png",
+        "sha256": "32fa773dad1c4ebf31d0232a338d9f7e628864e1d4e40b4756a4f159b98036ed",
+        "kind": "observed native growth or season pose",
+        "original_frame": 66,
+        "camera": "MO",
+        "output_frame": 6
+      },
+      {
+        "path": "Proof/rank/rank-01-MO0066.png",
+        "sha256": "32fa773dad1c4ebf31d0232a338d9f7e628864e1d4e40b4756a4f159b98036ed",
+        "kind": "observed native growth or season pose",
+        "original_frame": 66,
+        "camera": "MO",
+        "output_frame": 7
+      },
+      {
+        "path": "Proof/rank/rank-01-MO0066.png",
+        "sha256": "32fa773dad1c4ebf31d0232a338d9f7e628864e1d4e40b4756a4f159b98036ed",
+        "kind": "observed native growth or season pose",
+        "original_frame": 66,
+        "camera": "MO",
+        "output_frame": 8
+      },
+      {
+        "path": "Proof/rank/rank-01-MO0066.png",
+        "sha256": "32fa773dad1c4ebf31d0232a338d9f7e628864e1d4e40b4756a4f159b98036ed",
+        "kind": "observed native growth or season pose",
+        "original_frame": 66,
+        "camera": "MO",
+        "output_frame": 9
+      },
+      {
+        "path": "Proof/wind-o/wind-o-00-MO0101.png",
+        "sha256": "ccd7f41003b3c982a55a28fe24dbf3ea38101d5ea15cdf3d1bc4d4da5c35735e",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 101,
+        "camera": "MO",
+        "output_frame": 10
+      },
+      {
+        "path": "Proof/wind-o/wind-o-01-MO0102.png",
+        "sha256": "1799c2a1e5801042a75290ca09ae67e0381fe14d385ead06dbf2567fdb00a0b1",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 102,
+        "camera": "MO",
+        "output_frame": 11
+      },
+      {
+        "path": "Proof/wind-o/wind-o-02-MO0103.png",
+        "sha256": "8999c08e3ea0be35a4968ad401b571098ae009f207ac7b327b5cec33bf5698e9",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 103,
+        "camera": "MO",
+        "output_frame": 12
+      },
+      {
+        "path": "Proof/wind-o/wind-o-03-MO0104.png",
+        "sha256": "3ca38c771a2676809528da592189238aca946ad3ab9ab1260c0a910e5fd59528",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 104,
+        "camera": "MO",
+        "output_frame": 13
+      },
+      {
+        "path": "Proof/wind-o/wind-o-04-MO0105.png",
+        "sha256": "7a985f699d43a04e219eef1ad5a153cebcc655a280e0bb1c509d533213f34fdc",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 105,
+        "camera": "MO",
+        "output_frame": 14
+      },
+      {
+        "path": "Proof/wind-o/wind-o-05-MO0106.png",
+        "sha256": "da75f2ccd47786c36cc0d17626c9f20734ab7581ea61d091b889b3b5eb01fc7c",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 106,
+        "camera": "MO",
+        "output_frame": 15
+      },
+      {
+        "path": "Proof/wind-o/wind-o-06-MO0107.png",
+        "sha256": "146f26c796e385206cf1a949cec882e974094d0d71e41d90dc669618e4af6d01",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 107,
+        "camera": "MO",
+        "output_frame": 16
+      },
+      {
+        "path": "Proof/wind-o/wind-o-07-MO0108.png",
+        "sha256": "3f46a4d22a7dc26a3f74d353db1fed34463eb07bfc62a162b99052aadc34c497",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 108,
+        "camera": "MO",
+        "output_frame": 17
+      },
+      {
+        "path": "Proof/rank/rank-03-MO0142.png",
+        "sha256": "bf91f508159f9fa3fbf2b57537a883cddaf7c5f15838b84c207483a4de1044e1",
+        "kind": "observed native growth or season pose",
+        "original_frame": 142,
+        "camera": "MO",
+        "output_frame": 18
+      },
+      {
+        "path": "Proof/rank/rank-03-MO0142.png",
+        "sha256": "bf91f508159f9fa3fbf2b57537a883cddaf7c5f15838b84c207483a4de1044e1",
+        "kind": "observed native growth or season pose",
+        "original_frame": 142,
+        "camera": "MO",
+        "output_frame": 19
+      },
+      {
+        "path": "Proof/rank/rank-03-MO0142.png",
+        "sha256": "bf91f508159f9fa3fbf2b57537a883cddaf7c5f15838b84c207483a4de1044e1",
+        "kind": "observed native growth or season pose",
+        "original_frame": 142,
+        "camera": "MO",
+        "output_frame": 20
+      },
+      {
+        "path": "Proof/rank/rank-03-MO0142.png",
+        "sha256": "bf91f508159f9fa3fbf2b57537a883cddaf7c5f15838b84c207483a4de1044e1",
+        "kind": "observed native growth or season pose",
+        "original_frame": 142,
+        "camera": "MO",
+        "output_frame": 21
+      },
+      {
+        "path": "Proof/rank/rank-03-MO0142.png",
+        "sha256": "bf91f508159f9fa3fbf2b57537a883cddaf7c5f15838b84c207483a4de1044e1",
+        "kind": "observed native growth or season pose",
+        "original_frame": 142,
+        "camera": "MO",
+        "output_frame": 22
+      },
+      {
+        "path": "Proof/compare-new/compare-new-00-MO0168.png",
+        "sha256": "9c9df3f2fb4e1ace168be7910aa6b36e0be60e94639ba8fc1b4b6d2d4509a59a",
+        "kind": "observed native growth or season pose",
+        "original_frame": 168,
+        "camera": "MO",
+        "output_frame": 23
+      },
+      {
+        "path": "Proof/compare-new/compare-new-00-MO0168.png",
+        "sha256": "9c9df3f2fb4e1ace168be7910aa6b36e0be60e94639ba8fc1b4b6d2d4509a59a",
+        "kind": "observed native growth or season pose",
+        "original_frame": 168,
+        "camera": "MO",
+        "output_frame": 24
+      },
+      {
+        "path": "Proof/compare-new/compare-new-00-MO0168.png",
+        "sha256": "9c9df3f2fb4e1ace168be7910aa6b36e0be60e94639ba8fc1b4b6d2d4509a59a",
+        "kind": "observed native growth or season pose",
+        "original_frame": 168,
+        "camera": "MO",
+        "output_frame": 25
+      },
+      {
+        "path": "Proof/compare-new/compare-new-00-MO0168.png",
+        "sha256": "9c9df3f2fb4e1ace168be7910aa6b36e0be60e94639ba8fc1b4b6d2d4509a59a",
+        "kind": "observed native growth or season pose",
+        "original_frame": 168,
+        "camera": "MO",
+        "output_frame": 26
+      },
+      {
+        "path": "Proof/compare-new/compare-new-00-MO0168.png",
+        "sha256": "9c9df3f2fb4e1ace168be7910aa6b36e0be60e94639ba8fc1b4b6d2d4509a59a",
+        "kind": "observed native growth or season pose",
+        "original_frame": 168,
+        "camera": "MO",
+        "output_frame": 27
+      },
+      {
+        "path": "Proof/compare-new/compare-new-01-MC0001.png",
+        "sha256": "f35898c655fe20f472cae978b0f5a1968d1a66ba47e8cdc93b5d6b2ff395a256",
+        "kind": "observed native growth or season pose",
+        "original_frame": 1,
+        "camera": "MC",
+        "output_frame": 28
+      },
+      {
+        "path": "Proof/compare-new/compare-new-01-MC0001.png",
+        "sha256": "f35898c655fe20f472cae978b0f5a1968d1a66ba47e8cdc93b5d6b2ff395a256",
+        "kind": "observed native growth or season pose",
+        "original_frame": 1,
+        "camera": "MC",
+        "output_frame": 29
+      },
+      {
+        "path": "Proof/compare-new/compare-new-01-MC0001.png",
+        "sha256": "f35898c655fe20f472cae978b0f5a1968d1a66ba47e8cdc93b5d6b2ff395a256",
+        "kind": "observed native growth or season pose",
+        "original_frame": 1,
+        "camera": "MC",
+        "output_frame": 30
+      },
+      {
+        "path": "Proof/compare-new/compare-new-01-MC0001.png",
+        "sha256": "f35898c655fe20f472cae978b0f5a1968d1a66ba47e8cdc93b5d6b2ff395a256",
+        "kind": "observed native growth or season pose",
+        "original_frame": 1,
+        "camera": "MC",
+        "output_frame": 31
+      },
+      {
+        "path": "Proof/compare-new/compare-new-01-MC0001.png",
+        "sha256": "f35898c655fe20f472cae978b0f5a1968d1a66ba47e8cdc93b5d6b2ff395a256",
+        "kind": "observed native growth or season pose",
+        "original_frame": 1,
+        "camera": "MC",
+        "output_frame": 32
+      },
+      {
+        "path": "Proof/rank/rank-04-MC0027.png",
+        "sha256": "8a9b81833c94a62453085e2c1e0ba742111ffc0fe30c68d428aded132e4e1415",
+        "kind": "observed native growth or season pose",
+        "original_frame": 27,
+        "camera": "MC",
+        "output_frame": 33
+      },
+      {
+        "path": "Proof/rank/rank-04-MC0027.png",
+        "sha256": "8a9b81833c94a62453085e2c1e0ba742111ffc0fe30c68d428aded132e4e1415",
+        "kind": "observed native growth or season pose",
+        "original_frame": 27,
+        "camera": "MC",
+        "output_frame": 34
+      },
+      {
+        "path": "Proof/rank/rank-04-MC0027.png",
+        "sha256": "8a9b81833c94a62453085e2c1e0ba742111ffc0fe30c68d428aded132e4e1415",
+        "kind": "observed native growth or season pose",
+        "original_frame": 27,
+        "camera": "MC",
+        "output_frame": 35
+      },
+      {
+        "path": "Proof/rank/rank-04-MC0027.png",
+        "sha256": "8a9b81833c94a62453085e2c1e0ba742111ffc0fe30c68d428aded132e4e1415",
+        "kind": "observed native growth or season pose",
+        "original_frame": 27,
+        "camera": "MC",
+        "output_frame": 36
+      },
+      {
+        "path": "Proof/rank/rank-04-MC0027.png",
+        "sha256": "8a9b81833c94a62453085e2c1e0ba742111ffc0fe30c68d428aded132e4e1415",
+        "kind": "observed native growth or season pose",
+        "original_frame": 27,
+        "camera": "MC",
+        "output_frame": 37
+      },
+      {
+        "path": "Proof/rank/rank-05-MC0123.png",
+        "sha256": "ae09d89eb995182a062f08a74ba786b171c509225c81bea5f7540a6a71982266",
+        "kind": "observed native growth or season pose",
+        "original_frame": 123,
+        "camera": "MC",
+        "output_frame": 38
+      },
+      {
+        "path": "Proof/rank/rank-05-MC0123.png",
+        "sha256": "ae09d89eb995182a062f08a74ba786b171c509225c81bea5f7540a6a71982266",
+        "kind": "observed native growth or season pose",
+        "original_frame": 123,
+        "camera": "MC",
+        "output_frame": 39
+      },
+      {
+        "path": "Proof/rank/rank-05-MC0123.png",
+        "sha256": "ae09d89eb995182a062f08a74ba786b171c509225c81bea5f7540a6a71982266",
+        "kind": "observed native growth or season pose",
+        "original_frame": 123,
+        "camera": "MC",
+        "output_frame": 40
+      },
+      {
+        "path": "Proof/rank/rank-05-MC0123.png",
+        "sha256": "ae09d89eb995182a062f08a74ba786b171c509225c81bea5f7540a6a71982266",
+        "kind": "observed native growth or season pose",
+        "original_frame": 123,
+        "camera": "MC",
+        "output_frame": 41
+      },
+      {
+        "path": "Proof/rank/rank-05-MC0123.png",
+        "sha256": "ae09d89eb995182a062f08a74ba786b171c509225c81bea5f7540a6a71982266",
+        "kind": "observed native growth or season pose",
+        "original_frame": 123,
+        "camera": "MC",
+        "output_frame": 42
+      },
+      {
+        "path": "Proof/wind-y/wind-y-00-MC0183.png",
+        "sha256": "e6690b327fb0e120ca80ee71b845c0e71c1f202d6ae637367eaf3e6df6a7c5ec",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 183,
+        "camera": "MC",
+        "output_frame": 43
+      },
+      {
+        "path": "Proof/wind-y/wind-y-01-MC0184.png",
+        "sha256": "4bc30ef97ed08446f9e9397214bbe11fc5e52f7aa7cf379b11cd001dcf339e7e",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 184,
+        "camera": "MC",
+        "output_frame": 44
+      },
+      {
+        "path": "Proof/wind-y/wind-y-02-MC0185.png",
+        "sha256": "e6388bd551236f1870ea4121c02426b100f6f41f65d5d3f9c0c1a4c274673a5a",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 185,
+        "camera": "MC",
+        "output_frame": 45
+      },
+      {
+        "path": "Proof/wind-y/wind-y-03-MC0186.png",
+        "sha256": "c65af27f4c7782792e0474e2a4cdb0b1c915188316ee2dddb74cedffaba6c84d",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 186,
+        "camera": "MC",
+        "output_frame": 46
+      },
+      {
+        "path": "Proof/wind-y/wind-y-04-MC0187.png",
+        "sha256": "43c7a0e8b6a350cc18284165b27cf877186a5c9b301e10ee5d9950f4f6f25b34",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 187,
+        "camera": "MC",
+        "output_frame": 47
+      },
+      {
+        "path": "Proof/wind-y/wind-y-05-MC0188.png",
+        "sha256": "d538e6084fc86f0324fede171a31857656d5787d2364e7eab0725e6a929b8e91",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 188,
+        "camera": "MC",
+        "output_frame": 48
+      },
+      {
+        "path": "Proof/wind-y/wind-y-06-MC0189.png",
+        "sha256": "c47695b6d9b9e02f6d0ad265bc4aa2546daaf33f73142f12ffba8b06d782d668",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 189,
+        "camera": "MC",
+        "output_frame": 49
+      },
+      {
+        "path": "Proof/wind-y/wind-y-07-MC0190.png",
+        "sha256": "4a9a659d38c3722fdfa4591ecc41146c4bff8540e3c309f06150815bf74a0416",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 190,
+        "camera": "MC",
+        "output_frame": 50
+      },
+      {
+        "path": "Proof/rank/rank-07-MC0365.png",
+        "sha256": "0696c80e21ed40e3cc7645acfce9631c3e68f260da8d1c36d9d19b2216fd01e8",
+        "kind": "observed native growth or season pose",
+        "original_frame": 365,
+        "camera": "MC",
+        "output_frame": 51
+      },
+      {
+        "path": "Proof/rank/rank-07-MC0365.png",
+        "sha256": "0696c80e21ed40e3cc7645acfce9631c3e68f260da8d1c36d9d19b2216fd01e8",
+        "kind": "observed native growth or season pose",
+        "original_frame": 365,
+        "camera": "MC",
+        "output_frame": 52
+      },
+      {
+        "path": "Proof/rank/rank-07-MC0365.png",
+        "sha256": "0696c80e21ed40e3cc7645acfce9631c3e68f260da8d1c36d9d19b2216fd01e8",
+        "kind": "observed native growth or season pose",
+        "original_frame": 365,
+        "camera": "MC",
+        "output_frame": 53
+      },
+      {
+        "path": "Proof/rank/rank-07-MC0365.png",
+        "sha256": "0696c80e21ed40e3cc7645acfce9631c3e68f260da8d1c36d9d19b2216fd01e8",
+        "kind": "observed native growth or season pose",
+        "original_frame": 365,
+        "camera": "MC",
+        "output_frame": 54
+      },
+      {
+        "path": "Proof/rank/rank-07-MC0365.png",
+        "sha256": "0696c80e21ed40e3cc7645acfce9631c3e68f260da8d1c36d9d19b2216fd01e8",
+        "kind": "observed native growth or season pose",
+        "original_frame": 365,
+        "camera": "MC",
+        "output_frame": 55
+      },
+      {
+        "path": "Proof/compare-new/compare-new-02-MC0610.png",
+        "sha256": "78687d324c2397af3daa3be3fe25c20a21e992f07ea7e69c1cd15a189a4d2932",
+        "kind": "observed native growth or season pose",
+        "original_frame": 610,
+        "camera": "MC",
+        "output_frame": 56
+      },
+      {
+        "path": "Proof/compare-new/compare-new-02-MC0610.png",
+        "sha256": "78687d324c2397af3daa3be3fe25c20a21e992f07ea7e69c1cd15a189a4d2932",
+        "kind": "observed native growth or season pose",
+        "original_frame": 610,
+        "camera": "MC",
+        "output_frame": 57
+      },
+      {
+        "path": "Proof/compare-new/compare-new-02-MC0610.png",
+        "sha256": "78687d324c2397af3daa3be3fe25c20a21e992f07ea7e69c1cd15a189a4d2932",
+        "kind": "observed native growth or season pose",
+        "original_frame": 610,
+        "camera": "MC",
+        "output_frame": 58
+      },
+      {
+        "path": "Proof/compare-new/compare-new-02-MC0610.png",
+        "sha256": "78687d324c2397af3daa3be3fe25c20a21e992f07ea7e69c1cd15a189a4d2932",
+        "kind": "observed native growth or season pose",
+        "original_frame": 610,
+        "camera": "MC",
+        "output_frame": 59
+      },
+      {
+        "path": "Proof/compare-new/compare-new-02-MC0610.png",
+        "sha256": "78687d324c2397af3daa3be3fe25c20a21e992f07ea7e69c1cd15a189a4d2932",
+        "kind": "observed native growth or season pose",
+        "original_frame": 610,
+        "camera": "MC",
+        "output_frame": 60
+      },
+      {
+        "path": "Proof/compare-new/compare-new-03-MC0760.png",
+        "sha256": "e346f32e09770ca79b7e44a7bf2838df564957cadd7d0e7bbf8cc0ee96f2a2e3",
+        "kind": "observed native growth or season pose",
+        "original_frame": 760,
+        "camera": "MC",
+        "output_frame": 61
+      },
+      {
+        "path": "Proof/compare-new/compare-new-03-MC0760.png",
+        "sha256": "e346f32e09770ca79b7e44a7bf2838df564957cadd7d0e7bbf8cc0ee96f2a2e3",
+        "kind": "observed native growth or season pose",
+        "original_frame": 760,
+        "camera": "MC",
+        "output_frame": 62
+      },
+      {
+        "path": "Proof/compare-new/compare-new-03-MC0760.png",
+        "sha256": "e346f32e09770ca79b7e44a7bf2838df564957cadd7d0e7bbf8cc0ee96f2a2e3",
+        "kind": "observed native growth or season pose",
+        "original_frame": 760,
+        "camera": "MC",
+        "output_frame": 63
+      },
+      {
+        "path": "Proof/compare-new/compare-new-03-MC0760.png",
+        "sha256": "e346f32e09770ca79b7e44a7bf2838df564957cadd7d0e7bbf8cc0ee96f2a2e3",
+        "kind": "observed native growth or season pose",
+        "original_frame": 760,
+        "camera": "MC",
+        "output_frame": 64
+      },
+      {
+        "path": "Proof/compare-new/compare-new-03-MC0760.png",
+        "sha256": "e346f32e09770ca79b7e44a7bf2838df564957cadd7d0e7bbf8cc0ee96f2a2e3",
+        "kind": "observed native growth or season pose",
+        "original_frame": 760,
+        "camera": "MC",
+        "output_frame": 65
+      },
+      {
+        "path": "Proof/rank/rank-08-MC0900.png",
+        "sha256": "1119a52b35905e089fe29bad12bbaba4775879a7cd754b7bc275eed290615451",
+        "kind": "observed native growth or season pose",
+        "original_frame": 900,
+        "camera": "MC",
+        "output_frame": 66
+      },
+      {
+        "path": "Proof/rank/rank-08-MC0900.png",
+        "sha256": "1119a52b35905e089fe29bad12bbaba4775879a7cd754b7bc275eed290615451",
+        "kind": "observed native growth or season pose",
+        "original_frame": 900,
+        "camera": "MC",
+        "output_frame": 67
+      },
+      {
+        "path": "Proof/rank/rank-08-MC0900.png",
+        "sha256": "1119a52b35905e089fe29bad12bbaba4775879a7cd754b7bc275eed290615451",
+        "kind": "observed native growth or season pose",
+        "original_frame": 900,
+        "camera": "MC",
+        "output_frame": 68
+      },
+      {
+        "path": "Proof/rank/rank-08-MC0900.png",
+        "sha256": "1119a52b35905e089fe29bad12bbaba4775879a7cd754b7bc275eed290615451",
+        "kind": "observed native growth or season pose",
+        "original_frame": 900,
+        "camera": "MC",
+        "output_frame": 69
+      },
+      {
+        "path": "Proof/rank/rank-08-MC0900.png",
+        "sha256": "1119a52b35905e089fe29bad12bbaba4775879a7cd754b7bc275eed290615451",
+        "kind": "observed native growth or season pose",
+        "original_frame": 900,
+        "camera": "MC",
+        "output_frame": 70
+      },
+      {
+        "path": "Proof/compare-new/compare-new-04-MC1801.png",
+        "sha256": "74f750a1b2eccfd52a1d3a2e2f60c0a26b639d3f7409001ee29b8c1a210ac5ee",
+        "kind": "observed native growth or season pose",
+        "original_frame": 1801,
+        "camera": "MC",
+        "output_frame": 71
+      },
+      {
+        "path": "Proof/compare-new/compare-new-04-MC1801.png",
+        "sha256": "74f750a1b2eccfd52a1d3a2e2f60c0a26b639d3f7409001ee29b8c1a210ac5ee",
+        "kind": "observed native growth or season pose",
+        "original_frame": 1801,
+        "camera": "MC",
+        "output_frame": 72
+      },
+      {
+        "path": "Proof/compare-new/compare-new-04-MC1801.png",
+        "sha256": "74f750a1b2eccfd52a1d3a2e2f60c0a26b639d3f7409001ee29b8c1a210ac5ee",
+        "kind": "observed native growth or season pose",
+        "original_frame": 1801,
+        "camera": "MC",
+        "output_frame": 73
+      },
+      {
+        "path": "Proof/compare-new/compare-new-04-MC1801.png",
+        "sha256": "74f750a1b2eccfd52a1d3a2e2f60c0a26b639d3f7409001ee29b8c1a210ac5ee",
+        "kind": "observed native growth or season pose",
+        "original_frame": 1801,
+        "camera": "MC",
+        "output_frame": 74
+      },
+      {
+        "path": "Proof/compare-new/compare-new-04-MC1801.png",
+        "sha256": "74f750a1b2eccfd52a1d3a2e2f60c0a26b639d3f7409001ee29b8c1a210ac5ee",
+        "kind": "observed native growth or season pose",
+        "original_frame": 1801,
+        "camera": "MC",
+        "output_frame": 75
+      },
+      {
+        "path": "Proof/rank/rank-09-MC2400.png",
+        "sha256": "174e1659dd877ac22b44c29a74ede8e24d828757787a125abf3241b3c612eb3a",
+        "kind": "observed native growth or season pose",
+        "original_frame": 2400,
+        "camera": "MC",
+        "output_frame": 76
+      },
+      {
+        "path": "Proof/rank/rank-09-MC2400.png",
+        "sha256": "174e1659dd877ac22b44c29a74ede8e24d828757787a125abf3241b3c612eb3a",
+        "kind": "observed native growth or season pose",
+        "original_frame": 2400,
+        "camera": "MC",
+        "output_frame": 77
+      },
+      {
+        "path": "Proof/rank/rank-09-MC2400.png",
+        "sha256": "174e1659dd877ac22b44c29a74ede8e24d828757787a125abf3241b3c612eb3a",
+        "kind": "observed native growth or season pose",
+        "original_frame": 2400,
+        "camera": "MC",
+        "output_frame": 78
+      },
+      {
+        "path": "Proof/rank/rank-09-MC2400.png",
+        "sha256": "174e1659dd877ac22b44c29a74ede8e24d828757787a125abf3241b3c612eb3a",
+        "kind": "observed native growth or season pose",
+        "original_frame": 2400,
+        "camera": "MC",
+        "output_frame": 79
+      },
+      {
+        "path": "Proof/rank/rank-09-MC2400.png",
+        "sha256": "174e1659dd877ac22b44c29a74ede8e24d828757787a125abf3241b3c612eb3a",
+        "kind": "observed native growth or season pose",
+        "original_frame": 2400,
+        "camera": "MC",
+        "output_frame": 80
+      },
+      {
+        "path": "Proof/compare-new/compare-new-05-MC2972.png",
+        "sha256": "0b483dd73c3c29695abdb8e6cfcf3dc96d5c1a80e94256badb943c141c6ebcac",
+        "kind": "observed native growth or season pose",
+        "original_frame": 2972,
+        "camera": "MC",
+        "output_frame": 81
+      },
+      {
+        "path": "Proof/compare-new/compare-new-05-MC2972.png",
+        "sha256": "0b483dd73c3c29695abdb8e6cfcf3dc96d5c1a80e94256badb943c141c6ebcac",
+        "kind": "observed native growth or season pose",
+        "original_frame": 2972,
+        "camera": "MC",
+        "output_frame": 82
+      },
+      {
+        "path": "Proof/compare-new/compare-new-05-MC2972.png",
+        "sha256": "0b483dd73c3c29695abdb8e6cfcf3dc96d5c1a80e94256badb943c141c6ebcac",
+        "kind": "observed native growth or season pose",
+        "original_frame": 2972,
+        "camera": "MC",
+        "output_frame": 83
+      },
+      {
+        "path": "Proof/compare-new/compare-new-05-MC2972.png",
+        "sha256": "0b483dd73c3c29695abdb8e6cfcf3dc96d5c1a80e94256badb943c141c6ebcac",
+        "kind": "observed native growth or season pose",
+        "original_frame": 2972,
+        "camera": "MC",
+        "output_frame": 84
+      },
+      {
+        "path": "Proof/compare-new/compare-new-05-MC2972.png",
+        "sha256": "0b483dd73c3c29695abdb8e6cfcf3dc96d5c1a80e94256badb943c141c6ebcac",
+        "kind": "observed native growth or season pose",
+        "original_frame": 2972,
+        "camera": "MC",
+        "output_frame": 85
+      },
+      {
+        "path": "Proof/wind-autumn/wind-autumn-00-MC2973.png",
+        "sha256": "c5ec8925f84fe849c54407450f26a81c7600c91b66fb7e0a0da795165523cb4d",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 2973,
+        "camera": "MC",
+        "output_frame": 86
+      },
+      {
+        "path": "Proof/wind-autumn/wind-autumn-01-MC2974.png",
+        "sha256": "94d800ce437a9847df1ba87a9025db7194a6805a11a8d1db5bd3c1c8b3240fd0",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 2974,
+        "camera": "MC",
+        "output_frame": 87
+      },
+      {
+        "path": "Proof/wind-autumn/wind-autumn-02-MC2975.png",
+        "sha256": "757eb6689c843d6d1f218dcf5b116881e1fdb7415d2201f37997b51ab4594c19",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 2975,
+        "camera": "MC",
+        "output_frame": 88
+      },
+      {
+        "path": "Proof/wind-autumn/wind-autumn-03-MC2976.png",
+        "sha256": "1134fffbf323811492c11496377ce9fb33509076cbada194814db790ffaa1ccc",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 2976,
+        "camera": "MC",
+        "output_frame": 89
+      },
+      {
+        "path": "Proof/wind-autumn/wind-autumn-04-MC2977.png",
+        "sha256": "6824c238eb85a589df0c1181c927d12af5055eec73bccbc1c6f95238db95a5d2",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 2977,
+        "camera": "MC",
+        "output_frame": 90
+      },
+      {
+        "path": "Proof/wind-autumn/wind-autumn-05-MC2978.png",
+        "sha256": "97706cae428b728933158adf075d735968ac325ad3a235e49e9af8fdd0f2ad05",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 2978,
+        "camera": "MC",
+        "output_frame": 91
+      },
+      {
+        "path": "Proof/wind-autumn/wind-autumn-06-MC2979.png",
+        "sha256": "05e35e807b0726dd71e972a1924bf72de1901d34e3724c284d6362603f379fff",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 2979,
+        "camera": "MC",
+        "output_frame": 92
+      },
+      {
+        "path": "Proof/wind-autumn/wind-autumn-07-MC2980.png",
+        "sha256": "23a93926d96e61c9b943239622a540ca0ad254cd1ec9508017b32b7499553de8",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 2980,
+        "camera": "MC",
+        "output_frame": 93
+      },
+      {
+        "path": "Proof/fall/fall-00-MC2982.png",
+        "sha256": "78b5cc7c2e17137f3438c4b3186f2539be7f393f277cb9e6abdbe8a415bf4c43",
+        "kind": "native original seasonal leaf-fall brackets",
+        "original_frame": 2982,
+        "camera": "MC",
+        "output_frame": 94
+      },
+      {
+        "path": "Proof/fall/fall-00-MC2982.png",
+        "sha256": "78b5cc7c2e17137f3438c4b3186f2539be7f393f277cb9e6abdbe8a415bf4c43",
+        "kind": "native original seasonal leaf-fall brackets",
+        "original_frame": 2982,
+        "camera": "MC",
+        "output_frame": 95
+      },
+      {
+        "path": "Proof/fall/fall-01-MC2986.png",
+        "sha256": "0a5192b20eeddaeac2a38860834d3a37c5581907c73c87538ba7f4a25210de8a",
+        "kind": "native original seasonal leaf-fall brackets",
+        "original_frame": 2986,
+        "camera": "MC",
+        "output_frame": 96
+      },
+      {
+        "path": "Proof/fall/fall-01-MC2986.png",
+        "sha256": "0a5192b20eeddaeac2a38860834d3a37c5581907c73c87538ba7f4a25210de8a",
+        "kind": "native original seasonal leaf-fall brackets",
+        "original_frame": 2986,
+        "camera": "MC",
+        "output_frame": 97
+      },
+      {
+        "path": "Proof/fall/fall-02-MC2990.png",
+        "sha256": "602723ee3528f88b9496a09fa8cdd6d8f5661eb15e454ea04a6eec309d4b1353",
+        "kind": "native original seasonal leaf-fall brackets",
+        "original_frame": 2990,
+        "camera": "MC",
+        "output_frame": 98
+      },
+      {
+        "path": "Proof/fall/fall-02-MC2990.png",
+        "sha256": "602723ee3528f88b9496a09fa8cdd6d8f5661eb15e454ea04a6eec309d4b1353",
+        "kind": "native original seasonal leaf-fall brackets",
+        "original_frame": 2990,
+        "camera": "MC",
+        "output_frame": 99
+      },
+      {
+        "path": "Proof/fall/fall-03-MC2994.png",
+        "sha256": "87753cf61dbb3a1b4bc7dab8b19af4d3fe2c3cbe76470d2c056b79f9e44a5654",
+        "kind": "native original seasonal leaf-fall brackets",
+        "original_frame": 2994,
+        "camera": "MC",
+        "output_frame": 100
+      },
+      {
+        "path": "Proof/fall/fall-03-MC2994.png",
+        "sha256": "87753cf61dbb3a1b4bc7dab8b19af4d3fe2c3cbe76470d2c056b79f9e44a5654",
+        "kind": "native original seasonal leaf-fall brackets",
+        "original_frame": 2994,
+        "camera": "MC",
+        "output_frame": 101
+      },
+      {
+        "path": "Proof/fall/fall-04-MC2998.png",
+        "sha256": "f19bc442dcb303aaea0830538bfad196f7d87a06971a59c83d1e57f725362a74",
+        "kind": "native original seasonal leaf-fall brackets",
+        "original_frame": 2998,
+        "camera": "MC",
+        "output_frame": 102
+      },
+      {
+        "path": "Proof/fall/fall-04-MC2998.png",
+        "sha256": "f19bc442dcb303aaea0830538bfad196f7d87a06971a59c83d1e57f725362a74",
+        "kind": "native original seasonal leaf-fall brackets",
+        "original_frame": 2998,
+        "camera": "MC",
+        "output_frame": 103
+      },
+      {
+        "path": "Proof/fall/fall-05-MC3002.png",
+        "sha256": "6f758f86a4bf4575dc30cb4b2517df9e54fa063ea276e2de0694da5fee83782b",
+        "kind": "native original seasonal leaf-fall brackets",
+        "original_frame": 3002,
+        "camera": "MC",
+        "output_frame": 104
+      },
+      {
+        "path": "Proof/fall/fall-05-MC3002.png",
+        "sha256": "6f758f86a4bf4575dc30cb4b2517df9e54fa063ea276e2de0694da5fee83782b",
+        "kind": "native original seasonal leaf-fall brackets",
+        "original_frame": 3002,
+        "camera": "MC",
+        "output_frame": 105
+      },
+      {
+        "path": "Proof/wind-winter/wind-winter-00-MC3004.png",
+        "sha256": "da230b89fa310c16e99986bbbaeec705aacf61222d68d04535e10847cd41d80c",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3004,
+        "camera": "MC",
+        "output_frame": 106
+      },
+      {
+        "path": "Proof/wind-winter/wind-winter-01-MC3005.png",
+        "sha256": "043bc04bb8465b0a7f8e21257abd90d9be36eaee690736d7ed8581c84165c3ed",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3005,
+        "camera": "MC",
+        "output_frame": 107
+      },
+      {
+        "path": "Proof/wind-winter/wind-winter-02-MC3006.png",
+        "sha256": "b83f673570dc290cfd88507c8fec607377d92ccca09251a7cee2cbc3f58f2528",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3006,
+        "camera": "MC",
+        "output_frame": 108
+      },
+      {
+        "path": "Proof/wind-winter/wind-winter-03-MC3007.png",
+        "sha256": "af68f4fe14fabff4311a3fa2cfa2a48d1a83f267b67ea6ccc3501e9e4aef3277",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3007,
+        "camera": "MC",
+        "output_frame": 109
+      },
+      {
+        "path": "Proof/wind-winter/wind-winter-04-MC3008.png",
+        "sha256": "1065e290044e0425eb01391f87a2fad7d596e8722d17ec7ebfb2827ed0d2a5e8",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3008,
+        "camera": "MC",
+        "output_frame": 110
+      },
+      {
+        "path": "Proof/wind-winter/wind-winter-05-MC3009.png",
+        "sha256": "bfef1c96f49f3cb3329c14a963c90867a684bbd5265b82679c83d2f7429251a7",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3009,
+        "camera": "MC",
+        "output_frame": 111
+      },
+      {
+        "path": "Proof/wind-winter/wind-winter-06-MC3010.png",
+        "sha256": "171cac5cb3673efea11ad13b400370addbbc0e42a3f8a6cad3e855e70e2db75b",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3010,
+        "camera": "MC",
+        "output_frame": 112
+      },
+      {
+        "path": "Proof/wind-winter/wind-winter-07-MC3011.png",
+        "sha256": "aee3bb91a0d0f386d4a8810bc57b658fef7b6be9d0cb54db1c55d5234ec7b7a5",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3011,
+        "camera": "MC",
+        "output_frame": 113
+      },
+      {
+        "path": "Proof/wind-spring/wind-spring-00-MC3024.png",
+        "sha256": "4fd9151656e3c4d8f2ea2970f92ee109701eb7504388a0049d4e75c201099603",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3024,
+        "camera": "MC",
+        "output_frame": 114
+      },
+      {
+        "path": "Proof/wind-spring/wind-spring-01-MC3025.png",
+        "sha256": "bd14d6dd0ad37cbb4198148e89221e881d1edc9a7962b3278ed0c7bb2bf3ef82",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3025,
+        "camera": "MC",
+        "output_frame": 115
+      },
+      {
+        "path": "Proof/wind-spring/wind-spring-02-MC3026.png",
+        "sha256": "dadc036ca334868783ead374058ff1547b8dd050660c33d364b83ff4ca77c218",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3026,
+        "camera": "MC",
+        "output_frame": 116
+      },
+      {
+        "path": "Proof/wind-spring/wind-spring-03-MC3027.png",
+        "sha256": "a814fe8669b0b9c2b381a7954bdaac60058e2055cc5762c8284021228d50c570",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3027,
+        "camera": "MC",
+        "output_frame": 117
+      },
+      {
+        "path": "Proof/wind-spring/wind-spring-04-MC3028.png",
+        "sha256": "e47077b75f11b24fed9a073c169060bc3e2bf45af85b6b58f8936b70402a8cf9",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3028,
+        "camera": "MC",
+        "output_frame": 118
+      },
+      {
+        "path": "Proof/wind-spring/wind-spring-05-MC3029.png",
+        "sha256": "f25b33fa7faddaac59aa60da9fd7963fa32eef8aaaec773f8cd81c302cc4705f",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3029,
+        "camera": "MC",
+        "output_frame": 119
+      },
+      {
+        "path": "Proof/wind-spring/wind-spring-06-MC3030.png",
+        "sha256": "36e6a80ad52086c76145a698f8770205f48ea9ef413575fafee52fd68b2b80a0",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3030,
+        "camera": "MC",
+        "output_frame": 120
+      },
+      {
+        "path": "Proof/wind-spring/wind-spring-07-MC3031.png",
+        "sha256": "1a14e1ea2676940a7d8a2c8812cf888a5f7a28f5392781ac6deaa64c314903c6",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3031,
+        "camera": "MC",
+        "output_frame": 121
+      },
+      {
+        "path": "Proof/wind-summer/wind-summer-00-MC3089.png",
+        "sha256": "68a4ce735e36079f3390147ec98181dc0e0cb12852ddae13153e39fd6ef63ad6",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3089,
+        "camera": "MC",
+        "output_frame": 122
+      },
+      {
+        "path": "Proof/wind-summer/wind-summer-01-MC3090.png",
+        "sha256": "fb19c12a32b90d03f567b0b691341753e6cfa5e045d1193eb61b908b04778559",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3090,
+        "camera": "MC",
+        "output_frame": 123
+      },
+      {
+        "path": "Proof/wind-summer/wind-summer-02-MC3091.png",
+        "sha256": "55b09b0fd2366cd1a7946afb69f26d44a6c922c75fffdcfc96855d4e7a520e11",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3091,
+        "camera": "MC",
+        "output_frame": 124
+      },
+      {
+        "path": "Proof/wind-summer/wind-summer-03-MC3092.png",
+        "sha256": "ce2a07e3ca6a38f9b5b5620ac2c125974b4981444f25160608bad8da88ce6d4b",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3092,
+        "camera": "MC",
+        "output_frame": 125
+      },
+      {
+        "path": "Proof/wind-summer/wind-summer-04-MC3093.png",
+        "sha256": "04e12a643eb6ab0626cc63121d67e8e6cccca50a1791696102e4ea1c6033b45f",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3093,
+        "camera": "MC",
+        "output_frame": 126
+      },
+      {
+        "path": "Proof/wind-summer/wind-summer-05-MC3094.png",
+        "sha256": "7c89aa36559f2be74105d835c6031c83e234bce7460e092cd11f1749d78545d3",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3094,
+        "camera": "MC",
+        "output_frame": 127
+      },
+      {
+        "path": "Proof/wind-summer/wind-summer-06-MC3095.png",
+        "sha256": "c9369a217db81dd30263bd7b2e436bd280f40c648cb81443e90f445c459b7440",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3095,
+        "camera": "MC",
+        "output_frame": 128
+      },
+      {
+        "path": "Proof/wind-summer/wind-summer-07-MC3096.png",
+        "sha256": "f6725522f3409da0c6581643f0e3be91def2eb4c14b265971bc118f5c29b1823",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3096,
+        "camera": "MC",
+        "output_frame": 129
+      },
+      {
+        "path": "Proof/compare-new/compare-new-07-MC3098.png",
+        "sha256": "e7718dae44e91bdd021d4b18445aa8b91c6028d342db56eea7dbe26c6634287c",
+        "kind": "observed native growth or season pose",
+        "original_frame": 3098,
+        "camera": "MC",
+        "output_frame": 130
+      },
+      {
+        "path": "Proof/compare-new/compare-new-07-MC3098.png",
+        "sha256": "e7718dae44e91bdd021d4b18445aa8b91c6028d342db56eea7dbe26c6634287c",
+        "kind": "observed native growth or season pose",
+        "original_frame": 3098,
+        "camera": "MC",
+        "output_frame": 131
+      },
+      {
+        "path": "Proof/compare-new/compare-new-07-MC3098.png",
+        "sha256": "e7718dae44e91bdd021d4b18445aa8b91c6028d342db56eea7dbe26c6634287c",
+        "kind": "observed native growth or season pose",
+        "original_frame": 3098,
+        "camera": "MC",
+        "output_frame": 132
+      },
+      {
+        "path": "Proof/compare-new/compare-new-07-MC3098.png",
+        "sha256": "e7718dae44e91bdd021d4b18445aa8b91c6028d342db56eea7dbe26c6634287c",
+        "kind": "observed native growth or season pose",
+        "original_frame": 3098,
+        "camera": "MC",
+        "output_frame": 133
+      },
+      {
+        "path": "Proof/compare-new/compare-new-07-MC3098.png",
+        "sha256": "e7718dae44e91bdd021d4b18445aa8b91c6028d342db56eea7dbe26c6634287c",
+        "kind": "observed native growth or season pose",
+        "original_frame": 3098,
+        "camera": "MC",
+        "output_frame": 134
+      }
+    ]
+  },
+  "steady_native_weather": {
+    "file": "Maple-Crown-through-the-Seasons.mp4",
+    "sha256": "b068a611ae5fbeb0b846df465c0a7d84e1bd6f7752d87734aec0ce3b1108b1bb",
+    "resolution": [
+      390,
+      844
+    ],
+    "fps": 8,
+    "frames": 32,
+    "distinct_source_images": 32,
+    "distinct_decoded": 32,
+    "duration": 4.0,
+    "ledger": [
+      {
+        "path": "Proof/wind-spring/wind-spring-00-MC3024.png",
+        "sha256": "4fd9151656e3c4d8f2ea2970f92ee109701eb7504388a0049d4e75c201099603",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3024,
+        "camera": "MC",
+        "output_frame": 0
+      },
+      {
+        "path": "Proof/wind-spring/wind-spring-01-MC3025.png",
+        "sha256": "bd14d6dd0ad37cbb4198148e89221e881d1edc9a7962b3278ed0c7bb2bf3ef82",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3025,
+        "camera": "MC",
+        "output_frame": 1
+      },
+      {
+        "path": "Proof/wind-spring/wind-spring-02-MC3026.png",
+        "sha256": "dadc036ca334868783ead374058ff1547b8dd050660c33d364b83ff4ca77c218",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3026,
+        "camera": "MC",
+        "output_frame": 2
+      },
+      {
+        "path": "Proof/wind-spring/wind-spring-03-MC3027.png",
+        "sha256": "a814fe8669b0b9c2b381a7954bdaac60058e2055cc5762c8284021228d50c570",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3027,
+        "camera": "MC",
+        "output_frame": 3
+      },
+      {
+        "path": "Proof/wind-spring/wind-spring-04-MC3028.png",
+        "sha256": "e47077b75f11b24fed9a073c169060bc3e2bf45af85b6b58f8936b70402a8cf9",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3028,
+        "camera": "MC",
+        "output_frame": 4
+      },
+      {
+        "path": "Proof/wind-spring/wind-spring-05-MC3029.png",
+        "sha256": "f25b33fa7faddaac59aa60da9fd7963fa32eef8aaaec773f8cd81c302cc4705f",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3029,
+        "camera": "MC",
+        "output_frame": 5
+      },
+      {
+        "path": "Proof/wind-spring/wind-spring-06-MC3030.png",
+        "sha256": "36e6a80ad52086c76145a698f8770205f48ea9ef413575fafee52fd68b2b80a0",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3030,
+        "camera": "MC",
+        "output_frame": 6
+      },
+      {
+        "path": "Proof/wind-spring/wind-spring-07-MC3031.png",
+        "sha256": "1a14e1ea2676940a7d8a2c8812cf888a5f7a28f5392781ac6deaa64c314903c6",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3031,
+        "camera": "MC",
+        "output_frame": 7
+      },
+      {
+        "path": "Proof/wind-summer/wind-summer-00-MC3089.png",
+        "sha256": "68a4ce735e36079f3390147ec98181dc0e0cb12852ddae13153e39fd6ef63ad6",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3089,
+        "camera": "MC",
+        "output_frame": 8
+      },
+      {
+        "path": "Proof/wind-summer/wind-summer-01-MC3090.png",
+        "sha256": "fb19c12a32b90d03f567b0b691341753e6cfa5e045d1193eb61b908b04778559",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3090,
+        "camera": "MC",
+        "output_frame": 9
+      },
+      {
+        "path": "Proof/wind-summer/wind-summer-02-MC3091.png",
+        "sha256": "55b09b0fd2366cd1a7946afb69f26d44a6c922c75fffdcfc96855d4e7a520e11",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3091,
+        "camera": "MC",
+        "output_frame": 10
+      },
+      {
+        "path": "Proof/wind-summer/wind-summer-03-MC3092.png",
+        "sha256": "ce2a07e3ca6a38f9b5b5620ac2c125974b4981444f25160608bad8da88ce6d4b",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3092,
+        "camera": "MC",
+        "output_frame": 11
+      },
+      {
+        "path": "Proof/wind-summer/wind-summer-04-MC3093.png",
+        "sha256": "04e12a643eb6ab0626cc63121d67e8e6cccca50a1791696102e4ea1c6033b45f",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3093,
+        "camera": "MC",
+        "output_frame": 12
+      },
+      {
+        "path": "Proof/wind-summer/wind-summer-05-MC3094.png",
+        "sha256": "7c89aa36559f2be74105d835c6031c83e234bce7460e092cd11f1749d78545d3",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3094,
+        "camera": "MC",
+        "output_frame": 13
+      },
+      {
+        "path": "Proof/wind-summer/wind-summer-06-MC3095.png",
+        "sha256": "c9369a217db81dd30263bd7b2e436bd280f40c648cb81443e90f445c459b7440",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3095,
+        "camera": "MC",
+        "output_frame": 14
+      },
+      {
+        "path": "Proof/wind-summer/wind-summer-07-MC3096.png",
+        "sha256": "f6725522f3409da0c6581643f0e3be91def2eb4c14b265971bc118f5c29b1823",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3096,
+        "camera": "MC",
+        "output_frame": 15
+      },
+      {
+        "path": "Proof/wind-autumn/wind-autumn-00-MC2973.png",
+        "sha256": "c5ec8925f84fe849c54407450f26a81c7600c91b66fb7e0a0da795165523cb4d",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 2973,
+        "camera": "MC",
+        "output_frame": 16
+      },
+      {
+        "path": "Proof/wind-autumn/wind-autumn-01-MC2974.png",
+        "sha256": "94d800ce437a9847df1ba87a9025db7194a6805a11a8d1db5bd3c1c8b3240fd0",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 2974,
+        "camera": "MC",
+        "output_frame": 17
+      },
+      {
+        "path": "Proof/wind-autumn/wind-autumn-02-MC2975.png",
+        "sha256": "757eb6689c843d6d1f218dcf5b116881e1fdb7415d2201f37997b51ab4594c19",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 2975,
+        "camera": "MC",
+        "output_frame": 18
+      },
+      {
+        "path": "Proof/wind-autumn/wind-autumn-03-MC2976.png",
+        "sha256": "1134fffbf323811492c11496377ce9fb33509076cbada194814db790ffaa1ccc",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 2976,
+        "camera": "MC",
+        "output_frame": 19
+      },
+      {
+        "path": "Proof/wind-autumn/wind-autumn-04-MC2977.png",
+        "sha256": "6824c238eb85a589df0c1181c927d12af5055eec73bccbc1c6f95238db95a5d2",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 2977,
+        "camera": "MC",
+        "output_frame": 20
+      },
+      {
+        "path": "Proof/wind-autumn/wind-autumn-05-MC2978.png",
+        "sha256": "97706cae428b728933158adf075d735968ac325ad3a235e49e9af8fdd0f2ad05",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 2978,
+        "camera": "MC",
+        "output_frame": 21
+      },
+      {
+        "path": "Proof/wind-autumn/wind-autumn-06-MC2979.png",
+        "sha256": "05e35e807b0726dd71e972a1924bf72de1901d34e3724c284d6362603f379fff",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 2979,
+        "camera": "MC",
+        "output_frame": 22
+      },
+      {
+        "path": "Proof/wind-autumn/wind-autumn-07-MC2980.png",
+        "sha256": "23a93926d96e61c9b943239622a540ca0ad254cd1ec9508017b32b7499553de8",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 2980,
+        "camera": "MC",
+        "output_frame": 23
+      },
+      {
+        "path": "Proof/wind-winter/wind-winter-00-MC3004.png",
+        "sha256": "da230b89fa310c16e99986bbbaeec705aacf61222d68d04535e10847cd41d80c",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3004,
+        "camera": "MC",
+        "output_frame": 24
+      },
+      {
+        "path": "Proof/wind-winter/wind-winter-01-MC3005.png",
+        "sha256": "043bc04bb8465b0a7f8e21257abd90d9be36eaee690736d7ed8581c84165c3ed",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3005,
+        "camera": "MC",
+        "output_frame": 25
+      },
+      {
+        "path": "Proof/wind-winter/wind-winter-02-MC3006.png",
+        "sha256": "b83f673570dc290cfd88507c8fec607377d92ccca09251a7cee2cbc3f58f2528",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3006,
+        "camera": "MC",
+        "output_frame": 26
+      },
+      {
+        "path": "Proof/wind-winter/wind-winter-03-MC3007.png",
+        "sha256": "af68f4fe14fabff4311a3fa2cfa2a48d1a83f267b67ea6ccc3501e9e4aef3277",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3007,
+        "camera": "MC",
+        "output_frame": 27
+      },
+      {
+        "path": "Proof/wind-winter/wind-winter-04-MC3008.png",
+        "sha256": "1065e290044e0425eb01391f87a2fad7d596e8722d17ec7ebfb2827ed0d2a5e8",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3008,
+        "camera": "MC",
+        "output_frame": 28
+      },
+      {
+        "path": "Proof/wind-winter/wind-winter-05-MC3009.png",
+        "sha256": "bfef1c96f49f3cb3329c14a963c90867a684bbd5265b82679c83d2f7429251a7",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3009,
+        "camera": "MC",
+        "output_frame": 29
+      },
+      {
+        "path": "Proof/wind-winter/wind-winter-06-MC3010.png",
+        "sha256": "171cac5cb3673efea11ad13b400370addbbc0e42a3f8a6cad3e855e70e2db75b",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3010,
+        "camera": "MC",
+        "output_frame": 30
+      },
+      {
+        "path": "Proof/wind-winter/wind-winter-07-MC3011.png",
+        "sha256": "aee3bb91a0d0f386d4a8810bc57b658fef7b6be9d0cb54db1c55d5234ec7b7a5",
+        "kind": "consecutive original native motion with the optional portrait",
+        "original_frame": 3011,
+        "camera": "MC",
+        "output_frame": 31
+      }
+    ]
+  }
+}

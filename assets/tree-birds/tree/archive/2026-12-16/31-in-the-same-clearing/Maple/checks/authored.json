@@ -1,0 +1,116 @@
+{
+  "parent_sha256": "558748645441a06b3c8c50cb5750050656d5b76f3ef290146d06c38f43ca7eec",
+  "parent_github_main": "ef44100bcd7681b77e40f706c633e65c95b27236",
+  "prior_strips": [
+    [
+      "Maple | Where the Wing Fell · origin",
+      "Where the Wing Fell | OA · Lift from the seedbed",
+      1,
+      168
+    ],
+    [
+      "Maple | Between the Lobes",
+      "F · From the first fork",
+      168,
+      3288
+    ]
+  ],
+  "prior_display": [
+    [
+      "Maple | Where the Wing Fell · origin",
+      "Where the Wing Fell | OA · Lift from the seedbed",
+      168,
+      960,
+      720,
+      100,
+      [
+        [
+          "Above the soil",
+          true
+        ],
+        [
+          "Explanatory section",
+          false
+        ],
+        [
+          "Whole origin portrait",
+          false
+        ]
+      ]
+    ],
+    [
+      "Maple | Between the Lobes",
+      "F · From the first fork",
+      3120,
+      1344,
+      1008,
+      100,
+      [
+        [
+          "ViewLayer",
+          true
+        ],
+        [
+          "Whole maple portrait",
+          false
+        ]
+      ]
+    ]
+  ],
+  "source_survey_sha256": "b348693d712e796e7a74d8ab6593e71e7ee00f67f1ae4ee0460dc59fcb7fb626",
+  "new_cameras": {
+    "origin": "Maple | In the Same Clearing · MO · from wing to the first fo",
+    "main": "Maple | In the Same Clearing · MC · the same growing crown ·"
+  },
+  "exact_opt_in_layout": [
+    390,
+    844
+  ],
+  "mature_camera_locks_at": 2480,
+  "steady_mature_camera": {
+    "frame": 2480,
+    "location": [
+      2.480809211730957,
+      -46.7552490234375,
+      13.060033798217773
+    ],
+    "rotation": [
+      0.7757804989814758,
+      0.6304596662521362,
+      0.0165091659873724,
+      0.020314525812864304
+    ],
+    "ortho": 7.393321199557337,
+    "elevation": 11.8,
+    "projected_native_wood_height": 0.2649456567112588
+  },
+  "authored_pose_count": [
+    14,
+    60
+  ],
+  "new_meadow": {
+    "collection": "Maple | In the Same Clearing · Connected outer meadow · opt-i",
+    "floor": "Maple | In the Same Clearing · Broad ground extends under the ",
+    "plant": "Maple | In the Same Clearing · Unbroken meadow tips through th",
+    "grass_sites": 57740,
+    "grass_templates": [
+      "Maple | In the Same Clearing · Fringe tuft 00",
+      "Maple | In the Same Clearing · Fringe tuft 01",
+      "Maple | In the Same Clearing · Fringe tuft 02",
+      "Maple | In the Same Clearing · Fringe tuft 03",
+      "Maple | In the Same Clearing · Fringe tuft 04",
+      "Maple | In the Same Clearing · Fringe tuft 05",
+      "Maple | In the Same Clearing · Fringe tuft 06",
+      "Maple | In the Same Clearing · Fringe tuft 07"
+    ],
+    "shader": "Grove gradient from soil | no horizon splice",
+    "layers": {
+      "Maple | Where the Wing Fell · origin": "Maple portrait · wing to first fork",
+      "Maple | Between the Lobes": "Maple portrait · first fork to crown"
+    },
+    "low_z": -0.01345,
+    "no_copied_tiles": true,
+    "unchanged_old_meadow": true
+  },
+  "scope": "Only opt-in portrait cameras and foreground. No original tree, organ, material, motion, layer, app, growth or calendar edits."
+}

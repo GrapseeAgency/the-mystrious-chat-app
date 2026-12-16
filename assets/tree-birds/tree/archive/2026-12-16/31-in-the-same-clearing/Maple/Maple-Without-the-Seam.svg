@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1789" height="822">
+<rect width="1789" height="822" fill="#f4f1e7"/>
+<text x="42" y="43" fill="#92513b" font-family="DejaVu Sans" text-anchor="start" font-weight="bold" font-size="16">ANUXEVE  /  JAPANESE MAPLE</text>
+<text x="42" y="105" fill="#263327" font-family="DejaVu Serif" text-anchor="start" font-weight="normal" font-size="46">Without the seam</text>
+<text x="1747" y="102" fill="#263327" font-family="DejaVu Sans" text-anchor="end" font-weight="normal" font-size="18">THE SAME CAMERA / THE SAME DATES</text>
+<rect x="41" y="138" width="272" height="586" fill="#bfc0ac"/>
+<image x="42" y="139" width="270" height="584" xlink:href="Proof/old-apron/old-apron-00-QC0610.png"/>
+<text x="42" y="750" fill="#263327" font-family="DejaVu Sans" text-anchor="start" font-weight="bold" font-size="16">Previous foreground</text>
+<text x="42" y="771" fill="#8f5a41" font-family="DejaVu Sans" text-anchor="start" font-weight="normal" font-size="13">QC0610</text>
+<rect x="328" y="138" width="272" height="586" fill="#bfc0ac"/>
+<image x="329" y="139" width="270" height="584" xlink:href="Proof/new-apron/new-apron-00-MC0610.png"/>
+<text x="329" y="750" fill="#263327" font-family="DejaVu Sans" text-anchor="start" font-weight="bold" font-size="16">Continuous meadow</text>
+<text x="329" y="771" fill="#8f5a41" font-family="DejaVu Sans" text-anchor="start" font-weight="normal" font-size="13">MC0610</text>
+<rect x="615" y="138" width="272" height="586" fill="#bfc0ac"/>
+<image x="616" y="139" width="270" height="584" xlink:href="Proof/old-apron/old-apron-01-QC1801.png"/>
+<text x="616" y="750" fill="#263327" font-family="DejaVu Sans" text-anchor="start" font-weight="bold" font-size="16">Previous foreground</text>
+<text x="616" y="771" fill="#8f5a41" font-family="DejaVu Sans" text-anchor="start" font-weight="normal" font-size="13">QC1801</text>
+<rect x="902" y="138" width="272" height="586" fill="#bfc0ac"/>
+<image x="903" y="139" width="270" height="584" xlink:href="Proof/new-apron/new-apron-01-MC1801.png"/>
+<text x="903" y="750" fill="#263327" font-family="DejaVu Sans" text-anchor="start" font-weight="bold" font-size="16">Continuous meadow</text>
+<text x="903" y="771" fill="#8f5a41" font-family="DejaVu Sans" text-anchor="start" font-weight="normal" font-size="13">MC1801</text>
+<rect x="1189" y="138" width="272" height="586" fill="#bfc0ac"/>
+<image x="1190" y="139" width="270" height="584" xlink:href="Proof/old-apron/old-apron-02-QC3004.png"/>
+<text x="1190" y="750" fill="#263327" font-family="DejaVu Sans" text-anchor="start" font-weight="bold" font-size="16">Previous foreground</text>
+<text x="1190" y="771" fill="#8f5a41" font-family="DejaVu Sans" text-anchor="start" font-weight="normal" font-size="13">QC3004</text>
+<rect x="1476" y="138" width="272" height="586" fill="#bfc0ac"/>
+<image x="1477" y="139" width="270" height="584" xlink:href="Proof/new-apron/new-apron-02-MC3004.png"/>
+<text x="1477" y="750" fill="#263327" font-family="DejaVu Sans" text-anchor="start" font-weight="bold" font-size="16">Continuous meadow</text>
+<text x="1477" y="771" fill="#8f5a41" font-family="DejaVu Sans" text-anchor="start" font-weight="normal" font-size="13">MC3004</text>
+<text x="42" y="797" fill="#263327" font-family="DejaVu Sans" text-anchor="start" font-weight="normal" font-size="16">Only the opt-in lower meadow changes between each pair. The new foreground uses one irregular field, not repeating grass tiles.</text>
+</svg>
