@@ -41,6 +41,9 @@ sealed interface StoryViewerInput {
     data class JumpTo(val storyId:String):StoryViewerInput
     data class OpenLinked(val rootId:String,val authorId:String,val item:StoryItem,val nowMs:Long):StoryViewerInput
     data class ReturnFromStarlink(val visibleId: String, val authorId: String, val nowMs: Long): StoryViewerInput
+    data class LinkedPresentationUnavailable(val storyId: String, val authorId: String) : StoryViewerInput
+    data class RecoverInterruptedStarlink(val loss: StoryViewerStateMachine.StarlinkLoss, val returnToStart: Boolean,
+                                          val nowMs: Long) : StoryViewerInput
     data class HoldStart(val nowMs: Long) : StoryViewerInput
     data class HoldEnd(val nowMs: Long) : StoryViewerInput
     data class PlaybackBlocked(val blocked: Boolean, val nowMs: Long) : StoryViewerInput
@@ -57,7 +60,8 @@ class StoryViewerStateMachine(
 
     data class PendingViewMark(val storyId: String, val attempt: Int)
     data class StarlinkOrigin(val id: String, val author: String)
-    enum class StarlinkPlayback { Feed, PlayingLink, LinkFinished }
+    data class StarlinkLoss(val id: String, val author: String, val revision: Long)
+    enum class StarlinkPlayback { Feed, PlayingLink, LinkFinished, LinkUnavailable }
 
     data class FlatStory(
         val userId: String,
@@ -83,9 +87,17 @@ class StoryViewerStateMachine(
         val linkedOnly: FlatStory? = null,
         val starlinkOrigin: StarlinkOrigin? = null,
         val starlinkPlayback: StarlinkPlayback = StarlinkPlayback.Feed,
+        val starlinkLoss: StarlinkLoss? = null,
     ) {
         val linkFinished: Boolean get() = starlinkPlayback == StarlinkPlayback.LinkFinished
-        val current: FlatStory? get() = linkedOnly ?: flat.getOrNull(index)
+        val inLinkedVisit: Boolean get() = starlinkPlayback == StarlinkPlayback.PlayingLink || linkFinished
+        val current: FlatStory? get() = if (starlinkLoss != null) null else linkedOnly ?: flat.getOrNull(index)
+        val canRecoverStarlinkStart: Boolean get() = starlinkLoss != null && starlinkOrigin?.let { origin ->
+            flat.any { it.userId == origin.author && it.story.id == origin.id }
+        } == true
+        val canContinueAfterStarlink: Boolean get() = starlinkLoss?.let { loss ->
+            flat.any { it.userId != loss.author || it.story.id != loss.id }
+        } == true
         val canReturnFromStarlink: Boolean get() = starlinkOrigin?.let { origin ->
             !dismissed && current?.userId == origin.author && current?.story?.id != origin.id &&
                 flat.any { it.userId == origin.author && it.story.id == origin.id }
@@ -120,33 +132,43 @@ class StoryViewerStateMachine(
         val base = prev.copy(revision = prev.revision + 1)
         return when (input) {
             is StoryViewerInput.Tick -> onTick(base, input.nowMs)
-            is StoryViewerInput.TapNext -> goTo(base, base.index + 1)
+            is StoryViewerInput.TapNext -> if (base.starlinkLoss != null) base else goTo(base, base.index + 1)
             is StoryViewerInput.VideoCompleted -> {
                 val current = base.current
                 if (current != null && current.story.id == input.storyId && current.userId == input.author &&
                     (current.story.isVideo || current.story.kind == "video")) finish(base)
                 else base
             }
-            is StoryViewerInput.TapPrev -> if (base.linkedOnly != null) goTo(base, base.index)
+            is StoryViewerInput.TapPrev -> if (base.starlinkLoss != null) base
+                else if (base.linkedOnly != null) goTo(base, base.index)
                 else if (base.index > 0) goTo(base, base.index - 1) else base
             is StoryViewerInput.JumpTo -> base.flat.indexOfFirst{it.story.id==input.storyId && it.userId==base.current?.userId}.let{if(it>=0 && !base.dismissed) goTo(base,it) else base}
-            is StoryViewerInput.LeaveOffFeedStory -> if (base.linkedOnly != null) goTo(base, base.index)
+            is StoryViewerInput.LeaveOffFeedStory -> if (base.starlinkLoss != null) base
+                else if (base.linkedOnly != null) goTo(base, base.index)
                 else base.copy(starlinkOrigin = null, starlinkPlayback = StarlinkPlayback.Feed, paused = held || blocked)
             is StoryViewerInput.OpenLinked -> openLinked(base,input)
             is StoryViewerInput.ReturnFromStarlink -> returnFromStarlink(base, input)
+            is StoryViewerInput.LinkedPresentationUnavailable -> {
+                val shown = base.current
+                if (!base.dismissed && base.inLinkedVisit && shown != null &&
+                    shown.story.id == input.storyId && shown.userId == input.authorId)
+                    stopLinkedVisit(base, shown, base.index)
+                else base
+            }
+            is StoryViewerInput.RecoverInterruptedStarlink -> recoverInterruptedStarlink(base, input)
             is StoryViewerInput.HoldStart -> {
                 held = true
                 base.copy(paused = true).also { lastTickAt = input.nowMs }
             }
             is StoryViewerInput.HoldEnd -> {
                 held = false
-                base.copy(paused = blocked || base.linkFinished).also { lastTickAt = input.nowMs }
+                base.copy(paused = blocked || base.linkFinished || base.starlinkLoss != null).also { lastTickAt = input.nowMs }
             }
             is StoryViewerInput.PlaybackBlocked -> {
                 blocked = input.blocked
-                base.copy(paused = held || blocked || base.linkFinished).also { lastTickAt = input.nowMs }
+                base.copy(paused = held || blocked || base.linkFinished || base.starlinkLoss != null).also { lastTickAt = input.nowMs }
             }
-            is StoryViewerInput.DragDismiss -> base.copy(
+            is StoryViewerInput.DragDismiss -> if (base.starlinkLoss != null) base else base.copy(
                 dismissed = true, linkedOnly = null, starlinkOrigin = null,
                 starlinkPlayback = StarlinkPlayback.Feed, pendingMark = null,
             )
@@ -159,7 +181,7 @@ class StoryViewerStateMachine(
     private fun openLinked(state:State,input:StoryViewerInput.OpenLinked):State {
         val anchor=state.current ?: return state
         if(state.dismissed || anchor.story.id!=input.rootId || anchor.userId!=input.authorId ||
-            input.item.id==input.rootId || input.item.expiresAtEpochMs<=input.nowMs)return state
+            anchor.story.expiresAtEpochMs <= input.nowMs || input.item.id==input.rootId || input.item.expiresAtEpochMs<=input.nowMs)return state
         val origin = state.starlinkOrigin?.takeIf { prior -> state.flat.any {
             it.story.id == prior.id && it.userId == prior.author && it.story.expiresAtEpochMs > input.nowMs
         } } ?: state.flat.getOrNull(state.index)?.takeIf {
@@ -194,6 +216,36 @@ class StoryViewerStateMachine(
         return if (index >= 0) goTo(state, index) else state.copy(starlinkOrigin = null)
     }
 
+    private fun stopLinkedVisit(state: State, lost: FlatStory, fallback: Int): State {
+        lastTickAt = null
+        held = false
+        val nextIndex = fallback.coerceAtMost(state.flat.lastIndex).coerceAtLeast(0)
+        val origin = state.starlinkOrigin?.takeIf { start ->
+            state.flat.any { it.userId == start.author && it.story.id == start.id }
+        }
+        return state.copy(
+            index = nextIndex, elapsedMs = 0L, paused = true, linkedOnly = null,
+            starlinkOrigin = origin, starlinkPlayback = StarlinkPlayback.LinkUnavailable,
+            starlinkLoss = StarlinkLoss(lost.story.id, lost.userId, state.revision), pendingMark = null,
+        )
+    }
+
+    private fun recoverInterruptedStarlink(state: State, input: StoryViewerInput.RecoverInterruptedStarlink): State {
+        if (state.dismissed || state.starlinkLoss != input.loss) return state
+        fun eligible(story: FlatStory): Boolean = story.story.expiresAtEpochMs > input.nowMs &&
+            (story.userId != input.loss.author || story.story.id != input.loss.id)
+        if (input.returnToStart) {
+            val start = state.starlinkOrigin ?: return state
+            val destination = state.flat.indexOfFirst {
+                it.userId == start.author && it.story.id == start.id && eligible(it)
+            }
+            return if (destination >= 0) goTo(state, destination) else state.copy(starlinkOrigin = null)
+        }
+        val preferred = state.flat.indices.firstOrNull { it >= state.index && eligible(state.flat[it]) }
+            ?: state.flat.indices.firstOrNull { eligible(state.flat[it]) }
+        return goTo(state, preferred ?: state.flat.size)
+    }
+
     private fun onTick(state: State, nowMs: Long): State {
         if (state.paused || state.dismissed || state.current == null) return state
         val last = lastTickAt
@@ -221,13 +273,13 @@ class StoryViewerStateMachine(
         if (state.dismissed) return state
         if (target >= state.flat.size) return state.copy(
             dismissed = true, linkedOnly = null, starlinkOrigin = null,
-            starlinkPlayback = StarlinkPlayback.Feed, pendingMark = null,
+            starlinkPlayback = StarlinkPlayback.Feed, starlinkLoss = null, pendingMark = null,
         )
         if (target < 0) return state
         lastTickAt = null
         val next = state.copy(
             index = target, elapsedMs = 0L, linkedOnly = null, starlinkOrigin = null,
-            starlinkPlayback = StarlinkPlayback.Feed, paused = held || blocked,
+            starlinkPlayback = StarlinkPlayback.Feed, starlinkLoss = null, paused = held || blocked,
         )
         return next.copy(pendingMark = pendingMarkFor(next))
     }
@@ -256,20 +308,29 @@ class StoryViewerStateMachine(
             return next.copy(pendingMark = pendingMarkFor(next))
         }
 
-        state.linkedOnly?.let{linked->
-            val baseId=state.flat.getOrNull(state.index)?.story?.id
-            val baseIndex=flat.indexOfFirst{it.story.id==baseId && it.userId==linked.userId}
-            if(baseIndex>=0 && linked.story.expiresAtEpochMs>nowMs){
-                val canonical=flat.indexOfFirst{it.story.id==linked.story.id && it.userId==linked.userId}
-                return if(canonical>=0)state.copy(groups=groups,flat=flat,index=canonical,linkedOnly=null,
-                    pendingMark=state.pendingMark?.takeUnless{flat[canonical].story.viewedByMe})
-                else state.copy(groups=groups,flat=flat,index=baseIndex)
-            }
-            val cleared=state.copy(linkedOnly=null,pendingMark=null)
-            return goTo(cleared.copy(groups=groups,flat=flat),baseIndex.takeIf{it>=0} ?: state.index.coerceAtMost(flat.lastIndex).coerceAtLeast(0))
+        if (state.starlinkLoss != null) {
+            return state.copy(groups = groups, flat = flat,
+                index = state.index.coerceAtMost(flat.lastIndex).coerceAtLeast(0))
         }
-        val currentId = state.current?.story?.id
-        val found = currentId?.let { id -> flat.indexOfFirst { it.story.id == id } } ?: -1
+        state.linkedOnly?.let { linked ->
+            val baseId = state.flat.getOrNull(state.index)?.story?.id
+            val baseIndex = flat.indexOfFirst { it.story.id == baseId && it.userId == linked.userId }
+            if (linked.story.expiresAtEpochMs > nowMs) {
+                // An exact canonical item coming into the reviewed feed does not depend on the old base slot.
+                val canonical = flat.indexOfFirst { it.story.id == linked.story.id && it.userId == linked.userId }
+                if (canonical >= 0) return state.copy(groups = groups, flat = flat, index = canonical, linkedOnly = null,
+                    pendingMark = state.pendingMark?.takeUnless { flat[canonical].story.viewedByMe })
+                if (baseIndex >= 0) return state.copy(groups = groups, flat = flat, index = baseIndex)
+            }
+            return stopLinkedVisit(state.copy(groups = groups, flat = flat), linked,
+                baseIndex.takeIf { it >= 0 } ?: state.index)
+        }
+        val current = state.current
+        val currentId = current?.story?.id
+        val found = if (current == null) -1 else flat.indexOfFirst { it.story.id == currentId && it.userId == current.userId }
+        if (found < 0 && current != null && state.inLinkedVisit) {
+            return stopLinkedVisit(state.copy(groups = groups, flat = flat), current, state.index)
+        }
         return when {
             // D3: the displayed story vanished → nearest survivor (same position
             // clamped), or close when nothing survived.

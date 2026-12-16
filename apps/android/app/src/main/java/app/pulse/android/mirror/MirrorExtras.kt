@@ -669,6 +669,27 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
         if (viewersFor != null && viewersFor != story?.id) viewersFor = null
     }
     LaunchedEffect(state.dismissed) { if (state.dismissed) onDismiss() }
+    val selectedAuthor = state.current?.userId
+    LaunchedEffect(machine, story?.id, selectedAuthor, access.status, phase) {
+        if (story != null && selectedAuthor != null &&
+            access.status == app.pulse.feature.stories.StoryAccessStatus.Unavailable &&
+            ownsVideo() && playbackEnabled && lifecycle.currentState == Lifecycle.State.RESUMED) {
+            machine.on(StoryViewerInput.LinkedPresentationUnavailable(story.id, selectedAuthor))
+        }
+    }
+    state.starlinkLoss?.let { loss ->
+        fun ownsInterruption() = ownsVideo() && playbackEnabled && lifecycle.currentState == Lifecycle.State.RESUMED &&
+            machine.state.value.starlinkLoss == loss
+        app.pulse.feature.stories.StarlinkInterruptionGate(
+            state.canRecoverStarlinkStart, state.canContinueAfterStarlink,
+            onRecover = { toStart ->
+                if (ownsInterruption())
+                    machine.on(StoryViewerInput.RecoverInterruptedStarlink(loss, toStart, System.currentTimeMillis()))
+            },
+            onClose = { if (ownsInterruption()) onDismiss() },
+        )
+        return
+    }
     if (story != null && !access.isCurrent) {
         app.pulse.feature.stories.StoryAccessGate(access,
             onSkip = { machine.on(StoryViewerInput.TapNext) }, onClose = onDismiss)
@@ -990,8 +1011,9 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
             owns = { ownsVideo() },
             onClose = { constellationFor = null },
             onOpen = { id, linked ->
-                if (ownsVideo() &&
-                    constellationFor==anchor && machine.state.value.current?.story?.id==anchor) {
+                if (ownsVideo() && playbackEnabled && access.currentNow() &&
+                    lifecycle.currentState == Lifecycle.State.RESUMED && constellationFor==anchor &&
+                    machine.state.value.current?.userId==author && machine.state.value.current?.story?.id==anchor) {
                     if(linked!=null)machine.on(StoryViewerInput.OpenLinked(anchor,author,linked,System.currentTimeMillis()))
                     else machine.on(StoryViewerInput.JumpTo(id))
                     constellationFor = null

@@ -202,7 +202,13 @@ final class StoryViewerMachine: ObservableObject {
         var attempt: Int = 0
     }
 
-    enum StarlinkPlayback: Equatable { case feed, playingLink, linkFinished }
+    enum StarlinkPlayback: Equatable { case feed, playingLink, linkFinished, linkUnavailable }
+
+    struct StarlinkLoss: Equatable {
+        let id: String
+        let author: String
+        let revision: Int
+    }
 
     struct StarlinkOrigin: Equatable {
         let id: String
@@ -223,7 +229,17 @@ final class StoryViewerMachine: ObservableObject {
         var starlinkOrigin: StarlinkOrigin?
         var starlinkPlayback: StarlinkPlayback = .feed
         var linkFinished: Bool { starlinkPlayback == .linkFinished }
-        var current: FlatStory? { linkedOnly ?? (flat.indices.contains(index) ? flat[index] : nil) }
+        var starlinkLoss: StarlinkLoss?
+        var inLinkedVisit: Bool { starlinkPlayback == .playingLink || linkFinished }
+        var current: FlatStory? { starlinkLoss == nil ? (linkedOnly ?? (flat.indices.contains(index) ? flat[index] : nil)) : nil }
+        var canRecoverStarlinkStart: Bool {
+            guard starlinkLoss != nil, let origin = starlinkOrigin else { return false }
+            return flat.contains { $0.id == origin.id && $0.userId == origin.author }
+        }
+        var canContinueAfterStarlink: Bool {
+            guard let loss = starlinkLoss else { return false }
+            return flat.contains { $0.id != loss.id || $0.userId != loss.author }
+        }
         var canReturnFromStarlink: Bool {
             guard !dismissed, let origin = starlinkOrigin, current?.userId == origin.author, current?.id != origin.id else { return false }
             return flat.contains { $0.id == origin.id && $0.userId == origin.author }
@@ -293,11 +309,13 @@ final class StoryViewerMachine: ObservableObject {
 
     func tapNext() {
         let next = bump()
+        guard next.starlinkLoss == nil else { return }
         apply(go(to: next.index + 1, from: next))
     }
 
     func tapPrev() {
         let next = bump()
+        guard next.starlinkLoss == nil else { return }
         if next.linkedOnly != nil { apply(go(to: next.index, from: next)); return }
         guard next.index > 0 else { return } // no-op at the very first story
         apply(go(to: next.index - 1, from: next))
@@ -312,6 +330,7 @@ final class StoryViewerMachine: ObservableObject {
     func openLinked(root: String, author: String, item: WireStoryItem, nowMs: Int64) {
         var next = bump()
         guard !next.dismissed, let current = next.current, current.id == root, current.userId == author,
+              storyEpochMs(current.story.expiresAt) > nowMs,
               let id = item.id, id != root, storyEpochMs(item.expiresAt) > nowMs else { return }
         let prior: StarlinkOrigin? = next.starlinkOrigin.flatMap { origin in
             next.flat.contains { $0.id == origin.id && $0.userId == origin.author && storyEpochMs($0.story.expiresAt) > nowMs }
@@ -351,8 +370,54 @@ final class StoryViewerMachine: ObservableObject {
         apply(go(to: destination, from: next))
     }
 
+    func linkedPresentationUnavailable(id: String, author: String) {
+        let next = bump()
+        guard !next.dismissed, next.inLinkedVisit, let shown = next.current,
+              shown.id == id, shown.userId == author else { return }
+        apply(stopLinkedVisit(next, lost: shown, fallback: next.index))
+    }
+
+    func recoverInterruptedStarlink(_ loss: StarlinkLoss, returnToStart: Bool, nowMs: Int64) {
+        var next = bump()
+        guard !next.dismissed, next.starlinkLoss == loss else { return }
+        func eligible(_ story: FlatStory) -> Bool {
+            storyEpochMs(story.story.expiresAt) > nowMs && (story.id != loss.id || story.userId != loss.author)
+        }
+        if returnToStart {
+            guard let start = next.starlinkOrigin else { return }
+            guard let destination = next.flat.firstIndex(where: { $0.id == start.id && $0.userId == start.author && eligible($0) }) else {
+                next.starlinkOrigin = nil
+                apply(next)
+                return
+            }
+            apply(go(to: destination, from: next))
+            return
+        }
+        let preferred = next.flat.indices.first { $0 >= next.index && eligible(next.flat[$0]) }
+            ?? next.flat.indices.first { eligible(next.flat[$0]) }
+        apply(go(to: preferred ?? next.flat.count, from: next))
+    }
+
+    private func stopLinkedVisit(_ next: State, lost: FlatStory, fallback: Int) -> State {
+        lastTickAt = nil
+        held = false
+        var out = next
+        out.index = max(0, min(fallback, next.flat.count - 1))
+        out.elapsedMs = 0
+        out.paused = true
+        out.linkedOnly = nil
+        if let origin = out.starlinkOrigin, !out.flat.contains(where: { $0.id == origin.id && $0.userId == origin.author }) {
+            out.starlinkOrigin = nil
+        }
+        out.starlinkPlayback = .linkUnavailable
+        out.starlinkLoss = StarlinkLoss(id: lost.id, author: lost.userId, revision: next.revision)
+        out.pendingMark = nil
+        return out
+    }
+
     func leaveOffFeedStory() {
         var next = bump()
+        guard next.starlinkLoss == nil else { return }
         if next.linkedOnly != nil { apply(go(to: next.index, from: next)) }
         else if next.starlinkPlayback != .feed || next.starlinkOrigin != nil {
             next.starlinkOrigin = nil
@@ -381,12 +446,17 @@ final class StoryViewerMachine: ObservableObject {
     }
     private func updatePause(nowMs: Int64) {
         var next = bump()
-        next.paused = held || playbackBlocked || next.linkFinished
+        next.paused = held || playbackBlocked || next.linkFinished || next.starlinkLoss != nil
         lastTickAt = nowMs
         state = next
     }
 
-    func dragDismiss() { var next = bump(); next.dismissed = true; next.linkedOnly = nil; next.starlinkOrigin = nil; next.starlinkPlayback = .feed; next.pendingMark = nil; state = next }
+    func dragDismiss() {
+        var next = bump()
+        guard next.starlinkLoss == nil else { return }
+        next.dismissed = true; next.linkedOnly = nil; next.starlinkOrigin = nil
+        next.starlinkPlayback = .feed; next.pendingMark = nil; state = next
+    }
 
     /// Feed update - start-position pick, D2 expiry re-filter and D3 vanish
     /// reconciliation all flow through this one door.
@@ -429,27 +499,43 @@ final class StoryViewerMachine: ObservableObject {
         if let origin = next.starlinkOrigin, !flat.contains(where: { $0.id == origin.id && $0.userId == origin.author }) {
             next.starlinkOrigin = nil
         }
+        if next.starlinkLoss != nil {
+            next.flat = flat
+            next.index = max(0, min(next.index, flat.count - 1))
+            state = next
+            return
+        }
         if let linked = next.linkedOnly {
             let baseId = next.flat.indices.contains(next.index) ? next.flat[next.index].id : ""
             let baseIndex = flat.firstIndex { $0.id == baseId && $0.userId == linked.userId }
             next.flat = flat
-            if let baseIndex, storyEpochMs(linked.story.expiresAt) > nowMs {
+            if storyEpochMs(linked.story.expiresAt) > nowMs {
+                // Keep an exact canonical story when it is newly included in the reviewed feed.
                 if let canonical = flat.firstIndex(where: { $0.id == linked.id && $0.userId == linked.userId }) {
                     next.index = canonical
                     next.linkedOnly = nil
                     if flat[canonical].story.viewedByMe == true { next.pendingMark = nil }
-                } else {
-                    next.index = baseIndex
+                    state = next
+                    return
                 }
-                state = next
-            } else {
-                apply(go(to: baseIndex ?? max(0, min(next.index, flat.count - 1)), from: next))
+                if let baseIndex {
+                    next.index = baseIndex
+                    state = next
+                    return
+                }
             }
+            apply(stopLinkedVisit(next, lost: linked, fallback: baseIndex ?? next.index))
             return
         }
 
-        let currentId = next.current?.id
-        let found = currentId.flatMap { id in flat.firstIndex { $0.id == id } } ?? -1
+        let current = next.current
+        let currentId = current?.id
+        let found = current.flatMap { visible in flat.firstIndex { $0.id == visible.id && $0.userId == visible.userId } } ?? -1
+        if found < 0, let current, next.inLinkedVisit {
+            next.flat = flat
+            apply(stopLinkedVisit(next, lost: current, fallback: next.index))
+            return
+        }
         if found < 0 {
             // D3: nearest survivor (position clamped), or close when empty.
             next.starlinkOrigin = nil
@@ -520,13 +606,14 @@ final class StoryViewerMachine: ObservableObject {
         if out.dismissed { return out }
         if target >= out.flat.count {
             out.dismissed = true; out.linkedOnly = nil; out.starlinkOrigin = nil
-            out.starlinkPlayback = .feed; out.pendingMark = nil; return out
+            out.starlinkPlayback = .feed; out.starlinkLoss = nil; out.pendingMark = nil; return out
         }
         guard target >= 0 else { return out }
         lastTickAt = nil
         out.linkedOnly = nil
         out.starlinkOrigin = nil
         out.starlinkPlayback = .feed
+        out.starlinkLoss = nil
         out.paused = held || playbackBlocked
         out.index = target
         out.elapsedMs = 0

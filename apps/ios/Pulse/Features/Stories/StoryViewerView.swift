@@ -126,7 +126,11 @@ struct StoryViewerView: View {
             do {
                 let lease=try await ownerAPI.storyPresentationLease(story:target.story,author:target.author)
                 guard current() else{return}
-                if lease.validForMs==0{presentationGrant=nil;presentationStatus = .unavailable;return}
+                if lease.validForMs == 0 {
+                    presentationGrant = nil; presentationStatus = .unavailable
+                    machine.linkedPresentationUnavailable(id: target.story, author: target.author)
+                    return
+                }
                 let deadline=started+Int64(lease.validForMs)
                 let remaining=deadline-playbackNow
                 guard remaining>0 else{presentationGrant=nil;presentationStatus = .retry;return}
@@ -160,6 +164,27 @@ struct StoryViewerView: View {
             Button("Close",action:onClose).buttonStyle(.bordered)
         }.foregroundStyle(.white).padding(24)
     }
+    private func interruptedStarlink(_ loss: StoryViewerMachine.StarlinkLoss) -> some View {
+        func currentInterruption() -> Bool {
+            ownsPresentation && session.isForeground && scenePhase == .active && machine.state.starlinkLoss == loss
+        }
+        func recover(_ toStart: Bool) {
+            guard currentInterruption() else { return }
+            machine.recoverInterruptedStarlink(loss, returnToStart: toStart,
+                nowMs: Int64(Date().timeIntervalSince1970 * 1000))
+        }
+        return VStack(spacing: 12) {
+            Text("This linked story is no longer available.").accessibilityAddTraits(.isHeader)
+            if machine.state.canRecoverStarlinkStart {
+                Button("Return to starting story") { recover(true) }.buttonStyle(.bordered)
+            }
+            if machine.state.canContinueAfterStarlink {
+                Button("Continue in feed") { recover(false) }.buttonStyle(.bordered)
+            }
+            Button("Close") { if currentInterruption() { onClose() } }.buttonStyle(.bordered)
+        }.foregroundStyle(.white).multilineTextAlignment(.center).padding(24)
+    }
+
     private var currentPhoto:PhotoKey?{
         guard let current=machine.state.current,needsPhoto(current),let path=current.story.imagePath,!path.isEmpty else{return nil}
         return PhotoKey(story:current.id,path:path,account:ownerEpoch,attempt:photoAttempt,gateway:ownerAPI.baseURL)
@@ -310,7 +335,9 @@ struct StoryViewerView: View {
         ZStack {
             Color.black.ignoresSafeArea()
 
-            if presentationCurrent, let current = machine.state.current {
+            if let loss = machine.state.starlinkLoss, ownsPresentation, session.isForeground, scenePhase == .active {
+                interruptedStarlink(loss)
+            } else if presentationCurrent, let current = machine.state.current {
                 GeometryReader { geo in
                     stage(for: current)
                         .frame(width: geo.size.width, height: geo.size.height)
@@ -522,8 +549,8 @@ struct StoryViewerView: View {
             StarlinkSheet(session:session,target:target,ownerEpoch:ownerEpoch,
                 available:Set(machine.state.flat.filter{$0.userId==target.author}.map(\.id)),
                 gatewayAPI:ownerAPI,onClose:{constellation=nil},onOpen:{id,item in
-                    guard scenePhase == .active, ownsPresentation,
-                          constellation?.id == target.id, machine.state.current?.id == target.id else { return }
+                    guard presentationCurrent, constellation?.id == target.id,
+                          machine.state.current?.id == target.id, machine.state.current?.userId == target.author else { return }
                     if let item { machine.openLinked(root:target.id,author:target.author,item:item,nowMs:Int64(Date().timeIntervalSince1970 * 1000)) }
                     else { machine.jump(to:id) }
                     constellation=nil

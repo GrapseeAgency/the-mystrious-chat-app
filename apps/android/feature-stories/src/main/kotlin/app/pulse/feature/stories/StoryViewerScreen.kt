@@ -366,6 +366,21 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
 
     val current = state.current
     val group = current?.let { state.groups.getOrNull(it.groupIndex) }
+    LaunchedEffect(machine, current?.story?.id, current?.userId, access.status, phase) {
+        if (current != null && playbackSession != null && storiesVm.acceptsComposer(playbackSession) &&
+            access.status == StoryAccessStatus.Unavailable && lifecycle.currentState == Lifecycle.State.RESUMED) {
+            machine.on(StoryViewerInput.LinkedPresentationUnavailable(current.story.id, current.userId))
+        }
+    }
+    state.starlinkLoss?.let { loss ->
+        fun ownsInterruption() = playbackSession != null && storiesVm.acceptsComposer(playbackSession) &&
+            lifecycle.currentState == Lifecycle.State.RESUMED && machine.state.value.starlinkLoss == loss
+        StarlinkInterruptionGate(state.canRecoverStarlinkStart, state.canContinueAfterStarlink, onRecover = { toStart ->
+            if (ownsInterruption())
+                machine.on(StoryViewerInput.RecoverInterruptedStarlink(loss, toStart, System.currentTimeMillis()))
+        }, onClose = { if (ownsInterruption()) onClose() })
+        return
+    }
     if (current != null && !access.isCurrent) {
         StoryAccessGate(access, onSkip = { machine.on(StoryViewerInput.TapNext) }, onClose = onClose)
         return
@@ -645,7 +660,8 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
             available=state.flat.filter{it.userId==current.userId}.map{it.story.id}.toSet(),
             onClose={constellationTarget=null},onOpen={id, linked->
                 val anchor=constellationTarget
-                if(anchor!=null&&machine.state.value.current?.story?.id==anchor&&storiesVm.acceptsComposer(playbackSession)){
+                if(anchor!=null&&machine.state.value.current?.story?.id==anchor&&storiesVm.acceptsComposer(playbackSession)&&
+                    access.currentNow()&&lifecycle.currentState==Lifecycle.State.RESUMED){
                     if(linked!=null)machine.on(StoryViewerInput.OpenLinked(anchor,current.userId,linked,System.currentTimeMillis()))
                     else machine.on(StoryViewerInput.JumpTo(id))
                     constellationTarget=null
@@ -670,6 +686,20 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
         }
     }
 
+}
+
+/** No story content is drawn until the chosen feed destination receives normal presentation access. */
+@Composable
+fun StarlinkInterruptionGate(canReturn: Boolean, canContinue: Boolean, onRecover: (Boolean) -> Unit, onClose: () -> Unit) {
+    Box(Modifier.fillMaxSize().background(Color.Black), contentAlignment = Alignment.Center) {
+        Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally) {
+            Text("This linked story is no longer available.", color = Color.White)
+            if (canReturn) TextButton(onClick = { onRecover(true) }) { Text("Return to starting story", color = Color.White) }
+            if (canContinue) TextButton(onClick = { onRecover(false) }) { Text("Continue in feed", color = Color.White) }
+            TextButton(onClick = onClose) { Text("Close", color = Color.White) }
+        }
+    }
 }
 
 @Composable
