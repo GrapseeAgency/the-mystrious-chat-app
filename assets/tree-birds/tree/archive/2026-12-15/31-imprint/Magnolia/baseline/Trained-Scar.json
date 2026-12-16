@@ -1,0 +1,52 @@
+{
+  "input_SHA256": "0825f34d2b37da193d482f3b0e9da09aa706a8937dbc961bba40e41d3f66a92a",
+  "key": "Trained-Scar",
+  "frame": 9539,
+  "scene": "04 • Anuxeve | Light-trained form",
+  "camera": "Imprint temporary lens Trained-Scar",
+  "matrix": [
+    [
+      0.21800006926059723,
+      0.2307676076889038,
+      -0.9482733011245728,
+      0.49311563372612
+    ],
+    [
+      -0.9759487509727478,
+      0.051547061651945114,
+      -0.2118181586265564,
+      -2.979771614074707
+    ],
+    [
+      -6.546677155938596e-08,
+      0.9716425538063049,
+      0.23645462095737457,
+      10.557326316833496
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "projection": "PERSP",
+  "lens": 70.0,
+  "sensor": 36.0,
+  "ortho": 6.0,
+  "shift": [
+    0.0,
+    0.0
+  ],
+  "focus": 0.07000000029802322,
+  "aperture_fstop": 26.0,
+  "dof": true,
+  "dimensions": [
+    588,
+    588
+  ],
+  "samples": 27,
+  "seed": 109,
+  "transparent": false,
+  "PNG_SHA256": "6fc1a69cbe345df938593777425e1bd8e4528b077641a6f4204db6ef6bac089a"
+}

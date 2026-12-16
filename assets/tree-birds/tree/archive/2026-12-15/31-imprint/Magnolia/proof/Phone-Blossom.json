@@ -1,0 +1,52 @@
+{
+  "input_SHA256": "ce52f93f3154062230f9d826e4ab5cc2a8c70b883b27086f81c4a25a64984240",
+  "key": "Phone-Blossom",
+  "frame": 9617,
+  "scene": "04 • Anuxeve | Light-trained form",
+  "camera": "Grove • full profile",
+  "matrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      -1.7511959075927734
+    ],
+    [
+      0.0,
+      0.2756374478340149,
+      -0.9612616896629333,
+      -21.979331970214844
+    ],
+    [
+      0.0,
+      0.9612616896629333,
+      0.2756374478340149,
+      12.552659034729004
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "projection": "ORTHO",
+  "lens": 50.0,
+  "sensor": 36.0,
+  "ortho": 15.15999984741211,
+  "shift": [
+    0.003000000026077032,
+    0.016499999910593033
+  ],
+  "focus": 10.0,
+  "aperture_fstop": 2.799999952316284,
+  "dof": false,
+  "dimensions": [
+    752,
+    1482
+  ],
+  "samples": 23,
+  "seed": 109,
+  "transparent": true,
+  "PNG_SHA256": "9f9b36e5ea80d815733500202df4c3521a6ebb9c2fb4ac88d5b6fda3c26d6fcd"
+}

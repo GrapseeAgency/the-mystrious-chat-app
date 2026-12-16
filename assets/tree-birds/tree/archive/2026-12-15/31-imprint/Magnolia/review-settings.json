@@ -1,0 +1,346 @@
+{
+  "matched": [
+    "First-Bare",
+    "First-Handoff",
+    "Old-Scar",
+    "Trained-Scar",
+    "Trace-Face"
+  ],
+  "portraits": [
+    "First",
+    "Form",
+    "Blossom",
+    "Autumn",
+    "Winter"
+  ],
+  "boards": [
+    {
+      "name": "The-First-Nodes",
+      "title": "The first nodes",
+      "sub": "The first-year bark remembers where its own leaves grew.",
+      "cells": [
+        [
+          "renders/First-Shoot",
+          "First shoot  /  f978"
+        ],
+        [
+          "renders/First-Summer",
+          "First-season leaves  /  f1070"
+        ],
+        [
+          "renders/New-Skin",
+          "Before the first rest  /  f1058"
+        ],
+        [
+          "renders/First-Bare",
+          "Bare stem  /  f1144"
+        ],
+        [
+          "renders/First-Handoff",
+          "Same lower wood  /  f1145"
+        ],
+        [
+          "renders/First-Renewal",
+          "After the first winter  /  f1251"
+        ]
+      ],
+      "cols": 3,
+      "w": 364,
+      "portrait": false
+    },
+    {
+      "name": "Marks-in-The-Same-Wood",
+      "title": "Marks in the same wood",
+      "sub": "Same file lineage, pose, lens and light. No new ring geometry.",
+      "cells": [
+        [
+          "baseline/First-Bare",
+          "Afterlight  /  first winter"
+        ],
+        [
+          "renders/First-Bare",
+          "Imprint  /  first winter"
+        ],
+        [
+          "baseline/Trained-Scar",
+          "Afterlight  /  aged trained twig"
+        ],
+        [
+          "renders/Trained-Scar",
+          "Imprint  /  aged trained twig"
+        ]
+      ],
+      "cols": 2,
+      "w": 530,
+      "portrait": false
+    },
+    {
+      "name": "On-the-Flowering-Wood",
+      "title": "On the flowering wood",
+      "sub": "The old stipule line and the leaf scar are separate marks.",
+      "cells": [
+        [
+          "renders/Early-Bark",
+          "Young orchard wood  /  year 8"
+        ],
+        [
+          "renders/Middle-Bark",
+          "Hardening wood  /  year 16"
+        ],
+        [
+          "renders/Old-Scar",
+          "Mature twig  /  bare"
+        ],
+        [
+          "renders/Tepal-and-Twig",
+          "Same orchard tip in spring"
+        ],
+        [
+          "renders/Trained-Scar",
+          "Trained twig  /  bare"
+        ],
+        [
+          "renders/Trained-Bloom",
+          "Trained twig in spring bloom"
+        ]
+      ],
+      "cols": 3,
+      "w": 364,
+      "portrait": false
+    },
+    {
+      "name": "Crown-Through-the-Years",
+      "title": "Crown through the years",
+      "sub": "The same branches, canopy and Afterlight ground remain through the seasons.",
+      "cells": [
+        [
+          "renders/Early-Crown",
+          "Crown at year 8"
+        ],
+        [
+          "renders/Middle-Crown",
+          "Crown at year 16"
+        ],
+        [
+          "renders/Crown-Bloom",
+          "Mature crown  /  bloom"
+        ],
+        [
+          "renders/Crown-Summer",
+          "Mature crown  /  summer"
+        ],
+        [
+          "renders/Crown-Autumn",
+          "Mature crown  /  autumn"
+        ],
+        [
+          "renders/Crown-Winter",
+          "Mature crown  /  bare"
+        ]
+      ],
+      "cols": 3,
+      "w": 364,
+      "portrait": false
+    },
+    {
+      "name": "Imprint-Profile",
+      "title": "The trained magnolia",
+      "sub": "Native Blender artwork in an illustrated phone layout. Not an app or device capture.",
+      "cells": [
+        [
+          "Magnolia-Profile-First",
+          "First shoot"
+        ],
+        [
+          "Magnolia-Profile-Form",
+          "Trained crown"
+        ],
+        [
+          "Magnolia-Profile-Bloom",
+          "Spring bloom"
+        ],
+        [
+          "Magnolia-Profile-Autumn",
+          "Autumn"
+        ],
+        [
+          "Magnolia-Profile-Winter",
+          "Bare winter"
+        ]
+      ],
+      "cols": 5,
+      "w": 268,
+      "portrait": true
+    }
+  ],
+  "story": [
+    {
+      "image": "First-Shoot",
+      "caption": "The first shoot",
+      "cue": "YEAR 1 / 978",
+      "hold": 23
+    },
+    {
+      "image": "New-Skin",
+      "caption": "A thin line where the leaf grew",
+      "cue": "YEAR 1 / 1058",
+      "hold": 19
+    },
+    {
+      "image": "First-Summer",
+      "caption": "The first leaves turn",
+      "cue": "YEAR 1 / 1070",
+      "hold": 19
+    },
+    {
+      "image": "First-Bare",
+      "caption": "The line stays after the leaf",
+      "cue": "YEAR 1 / 1144",
+      "hold": 22
+    },
+    {
+      "image": "Cross-1140",
+      "caption": "A continuous lower stem",
+      "cue": "1140",
+      "hold": 2
+    },
+    {
+      "image": "Cross-1141",
+      "caption": "A continuous lower stem",
+      "cue": "1141",
+      "hold": 2
+    },
+    {
+      "image": "Cross-1142",
+      "caption": "A continuous lower stem",
+      "cue": "1142",
+      "hold": 2
+    },
+    {
+      "image": "Cross-1143",
+      "caption": "A continuous lower stem",
+      "cue": "1143",
+      "hold": 2
+    },
+    {
+      "image": "Cross-1144",
+      "caption": "A continuous lower stem",
+      "cue": "1144",
+      "hold": 2
+    },
+    {
+      "image": "Cross-1145",
+      "caption": "A continuous lower stem",
+      "cue": "1145",
+      "hold": 2
+    },
+    {
+      "image": "Cross-1146",
+      "caption": "A continuous lower stem",
+      "cue": "1146",
+      "hold": 2
+    },
+    {
+      "image": "Cross-1147",
+      "caption": "A continuous lower stem",
+      "cue": "1147",
+      "hold": 2
+    },
+    {
+      "image": "Cross-1148",
+      "caption": "A continuous lower stem",
+      "cue": "1148",
+      "hold": 2
+    },
+    {
+      "image": "Cross-1149",
+      "caption": "A continuous lower stem",
+      "cue": "1149",
+      "hold": 2
+    },
+    {
+      "image": "First-Handoff",
+      "caption": "Same wood in the second year",
+      "cue": "YEAR 2 / 1145",
+      "hold": 19
+    },
+    {
+      "image": "First-Renewal",
+      "caption": "Old bark before the next flush",
+      "cue": "YEAR 2 / 1251",
+      "hold": 19
+    },
+    {
+      "image": "Early-Crown",
+      "caption": "First widening crown",
+      "cue": "YEAR 8 / 3516",
+      "hold": 19
+    },
+    {
+      "image": "Early-Bark",
+      "caption": "Marks on young side wood",
+      "cue": "YEAR 8 / 3699",
+      "hold": 19
+    },
+    {
+      "image": "Middle-Crown",
+      "caption": "The established framework",
+      "cue": "YEAR 16 / 6436",
+      "hold": 19
+    },
+    {
+      "image": "Middle-Bark",
+      "caption": "On a thicker, older twig",
+      "cue": "YEAR 16 / 6619",
+      "hold": 19
+    },
+    {
+      "image": "Old-Scar",
+      "caption": "Older scars beside sleeping buds",
+      "cue": "LAST REST / 9539",
+      "hold": 22
+    },
+    {
+      "image": "Old-After",
+      "caption": "The next cycle, the same twig",
+      "cue": "RENEWAL / 9540",
+      "hold": 13
+    },
+    {
+      "image": "Tepal-Previous",
+      "caption": "The resting flower bud",
+      "cue": "YEAR 25 / 9581",
+      "hold": 19
+    },
+    {
+      "image": "Tepal-and-Twig",
+      "caption": "The same twig as the crown blooms",
+      "cue": "YEAR 25 / 9617",
+      "hold": 25
+    },
+    {
+      "image": "Crown-Bloom",
+      "caption": "Bloom before summer leaves",
+      "cue": "YEAR 25 / 9617",
+      "hold": 19
+    },
+    {
+      "image": "Crown-Summer",
+      "caption": "Full summer crown",
+      "cue": "YEAR 25 / 9721",
+      "hold": 19
+    },
+    {
+      "image": "Crown-Autumn",
+      "caption": "Autumn takes the leaves",
+      "cue": "YEAR 25 / 9826",
+      "hold": 19
+    },
+    {
+      "image": "Crown-Winter",
+      "caption": "The shape winter leaves behind",
+      "cue": "YEAR 25 / 9904",
+      "hold": 25
+    }
+  ]
+}

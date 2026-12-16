@@ -1,0 +1,1717 @@
+{
+  "master_SHA256": "ce52f93f3154062230f9d826e4ab5cc2a8c70b883b27086f81c4a25a64984240",
+  "source_SHA256": "0825f34d2b37da193d482f3b0e9da09aa706a8937dbc961bba40e41d3f66a92a",
+  "proof_scope": "Observed native evaluated cork/chart crossings on the old topology and authored per-site calendar inputs. The clock values reproduce shader gate logic from archived parameters. Does not measure every shading pixel, tissue growth rates, or collisions.",
+  "scenes": {
+    "01": {
+      "small_shoot_handoff_centre_error_mm": [
+        5.079399147318388e-07,
+        4.518127013283307e-07,
+        3.967881606604703e-07,
+        5.013232050932475e-07,
+        8.346899651782647e-07,
+        1.4179640902335848e-06
+      ],
+      "native_colour_targets": [
+        {
+          "name": "01 / First Wood / Leader",
+          "markers": [
+            {
+              "station": 1,
+              "form_f": 1144,
+              "centre_world": [
+                0.0023255803960289976,
+                0.007643927221370293,
+                0.03716222885299154
+              ],
+              "surface_world": [
+                -0.0025332506211157924,
+                0.006539468407475953,
+                0.03698904284515314
+              ],
+              "loop_cut_points": 112,
+              "radius_witness_mm": 4.985785947879046,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 2,
+              "form_f": 1144,
+              "centre_world": [
+                0.00013772576498016434,
+                0.007105652895673188,
+                0.0637568599458977
+              ],
+              "surface_world": [
+                0.004108142759941971,
+                0.0049281180595900495,
+                0.06402485798321589
+              ],
+              "loop_cut_points": 112,
+              "radius_witness_mm": 4.53626410433118,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 3,
+              "form_f": 1144,
+              "centre_world": [
+                -0.0028580358875820275,
+                0.005548638338645648,
+                0.09074295721647119
+              ],
+              "surface_world": [
+                -0.0045578992052128856,
+                0.010295649824327634,
+                0.09098159608412892
+              ],
+              "loop_cut_points": 112,
+              "radius_witness_mm": 5.047831401005848,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 4,
+              "form_f": 1144,
+              "centre_world": [
+                -0.00758915372266973,
+                0.002142509942678425,
+                0.1268296990738438
+              ],
+              "surface_world": [
+                -0.008799634413492378,
+                -0.002416494846293007,
+                0.12596037867011134
+              ],
+              "loop_cut_points": 112,
+              "radius_witness_mm": 4.796405543014948,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 5,
+              "form_f": 1144,
+              "centre_world": [
+                -0.012802230856262036,
+                -0.002913748085079177,
+                0.16020754429990156
+              ],
+              "surface_world": [
+                -0.009523473730427131,
+                -0.0013907474260210807,
+                0.16105604457734835
+              ],
+              "loop_cut_points": 112,
+              "radius_witness_mm": 3.7134528431813756,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 6,
+              "form_f": 1144,
+              "centre_world": [
+                -0.01940270513056993,
+                -0.01100115591461608,
+                0.19544913847586606
+              ],
+              "surface_world": [
+                -0.022836410571200675,
+                -0.010340840488119604,
+                0.1949544271056336
+              ],
+              "loop_cut_points": 112,
+              "radius_witness_mm": 3.5314428857513307,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            }
+          ],
+          "verified_material": true
+        },
+        {
+          "name": "trunk",
+          "markers": [
+            {
+              "station": 1,
+              "form_f": 1145,
+              "centre_world": [
+                0.0023255808819765606,
+                0.00764392707352604,
+                0.03716222885299154
+              ],
+              "surface_world": [
+                -0.0025332502053819735,
+                0.006539468568522297,
+                0.03698904284515314
+              ],
+              "loop_cut_points": 112,
+              "radius_witness_mm": 4.9857859478790125,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 2,
+              "form_f": 1145,
+              "centre_world": [
+                0.0001377262167080189,
+                0.007105652886917476,
+                0.0637568599458977
+              ],
+              "surface_world": [
+                0.0041081430732373084,
+                0.0049281177984229355,
+                0.06402485798321589
+              ],
+              "loop_cut_points": 112,
+              "radius_witness_mm": 4.536264104331146,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 3,
+              "form_f": 1145,
+              "centre_world": [
+                -0.0028580355348382714,
+                0.0055486385203395855,
+                0.09074295721647119
+              ],
+              "surface_world": [
+                -0.004557898550687229,
+                0.01029565011408698,
+                0.09098159608412892
+              ],
+              "loop_cut_points": 112,
+              "radius_witness_mm": 5.047831401005808,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 4,
+              "form_f": 1145,
+              "centre_world": [
+                -0.0075891535864638145,
+                0.0021425104251438687,
+                0.1268296990738438
+              ],
+              "surface_world": [
+                -0.008799634567116183,
+                -0.0024164942868735964,
+                0.12596037867011134
+              ],
+              "loop_cut_points": 112,
+              "radius_witness_mm": 4.79640554301491,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 5,
+              "form_f": 1145,
+              "centre_world": [
+                -0.01280223104149769,
+                -0.002913747271202595,
+                0.16020754429990156
+              ],
+              "surface_world": [
+                -0.009523473818841062,
+                -0.0013907468205850248,
+                0.16105604457734835
+              ],
+              "loop_cut_points": 112,
+              "radius_witness_mm": 3.7134528431813436,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 6,
+              "form_f": 1145,
+              "centre_world": [
+                -0.019402705829946496,
+                -0.011001154681127296,
+                0.19544913847586606
+              ],
+              "surface_world": [
+                -0.022836411228598977,
+                -0.010340839036339783,
+                0.1949544271056336
+              ],
+              "loop_cut_points": 112,
+              "radius_witness_mm": 3.5314428857513223,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            }
+          ],
+          "verified_material": true
+        },
+        {
+          "name": "trunk-lateSkirtLeft-0",
+          "markers": [
+            {
+              "station": 1,
+              "form_f": 3699,
+              "centre_world": [
+                -0.4482789285864191,
+                -0.5650300279712386,
+                2.638342807229599
+              ],
+              "surface_world": [
+                -0.44693704435446513,
+                -0.5634680943141848,
+                2.637169087742677
+              ],
+              "loop_cut_points": 22,
+              "radius_witness_mm": 2.3702125379349246,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 2,
+              "form_f": 3699,
+              "centre_world": [
+                -0.3560724587342446,
+                -0.6383432269174325,
+                2.677083209409102
+              ],
+              "surface_world": [
+                -0.3546237590873649,
+                -0.636785412087232,
+                2.6768104814837415
+              ],
+              "loop_cut_points": 22,
+              "radius_witness_mm": 2.1447373343450318,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 3,
+              "form_f": 3699,
+              "centre_world": [
+                -0.34323171004604247,
+                -0.6493457588470014,
+                2.6853400931085023
+              ],
+              "surface_world": [
+                -0.3445060044438385,
+                -0.6510649085519882,
+                2.685103432127633
+              ],
+              "loop_cut_points": 22,
+              "radius_witness_mm": 2.1529770877267675,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 4,
+              "form_f": 3699,
+              "centre_world": [
+                -0.33388258511684604,
+                -0.6574975402708252,
+                2.6934482786299414
+              ],
+              "surface_world": [
+                -0.33259598627626263,
+                -0.657870194382904,
+                2.691716989499241
+              ],
+              "loop_cut_points": 22,
+              "radius_witness_mm": 2.1889654446611138,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 5,
+              "form_f": 3699,
+              "centre_world": [
+                -0.32964127562931006,
+                -0.6612760382788919,
+                2.6983215898262696
+              ],
+              "surface_world": [
+                -0.3300974287180387,
+                -0.6601042973830495,
+                2.6997572891116306
+              ],
+              "loop_cut_points": 22,
+              "radius_witness_mm": 1.9084770905966733,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            }
+          ],
+          "verified_material": true
+        },
+        {
+          "name": "trunk-lateSkirtLeft-0-1-1",
+          "markers": [
+            {
+              "station": 1,
+              "form_f": 6619,
+              "centre_world": [
+                -0.09937686948736478,
+                -1.1314812293172507,
+                2.9792418399941645
+              ],
+              "surface_world": [
+                -0.10054271497831078,
+                -1.1317845832692996,
+                2.978457079824423
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.4377301043642352,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 2,
+              "form_f": 6619,
+              "centre_world": [
+                -0.10630860619602907,
+                -1.143129599226602,
+                2.9903836070877627
+              ],
+              "surface_world": [
+                -0.1052223580248744,
+                -1.143894923026004,
+                2.9903013482945084
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.3313234454240503,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 3,
+              "form_f": 6619,
+              "centre_world": [
+                -0.11052714586247166,
+                -1.1506848258521203,
+                2.9978366180393863
+              ],
+              "surface_world": [
+                -0.11145674396526947,
+                -1.150028735981979,
+                2.9978565435556277
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.137982239151753,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 4,
+              "form_f": 6619,
+              "centre_world": [
+                -0.11448712131723178,
+                -1.1577769882061701,
+                3.004832855633552
+              ],
+              "surface_world": [
+                -0.11458628704164436,
+                -1.156788192604091,
+                3.005669656827223
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.2991484985629935,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 5,
+              "form_f": 6619,
+              "centre_world": [
+                -0.13381150031871344,
+                -1.1792922967316617,
+                3.030873857711594
+              ],
+              "surface_world": [
+                -0.13279214624598934,
+                -1.1801350093558187,
+                3.0309024089851064
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.3228992658974565,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            }
+          ],
+          "verified_material": true
+        },
+        {
+          "name": "trunk-lateSkirtLeft-0-3-1",
+          "markers": [
+            {
+              "station": 1,
+              "form_f": 6619,
+              "centre_world": [
+                0.1304037260425673,
+                -1.413158624968485,
+                3.4128307005912517
+              ],
+              "surface_world": [
+                0.12930840651196363,
+                -1.4136556904698236,
+                3.4124710763034027
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.2554396103173147,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 2,
+              "form_f": 6619,
+              "centre_world": [
+                0.12962982546920346,
+                -1.4222654436859203,
+                3.4166876774736417
+              ],
+              "surface_world": [
+                0.13068072538331935,
+                -1.4226529532773218,
+                3.416158856929428
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.2386304860204282,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 3,
+              "form_f": 6619,
+              "centre_world": [
+                0.12902752060580827,
+                -1.4293530052727936,
+                3.4196894296141878
+              ],
+              "surface_world": [
+                0.12910113150275132,
+                -1.4283856804290087,
+                3.4206761812389317
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.3837682921960137,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 4,
+              "form_f": 6619,
+              "centre_world": [
+                0.12808227570861566,
+                -1.44047607903608,
+                3.4244003178469242
+              ],
+              "surface_world": [
+                0.129164129657984,
+                -1.440845677268575,
+                3.423825471699786
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.2796323355195152,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 5,
+              "form_f": 6619,
+              "centre_world": [
+                0.12860241073432782,
+                -1.4557646410113243,
+                3.434320826067497
+              ],
+              "surface_world": [
+                0.12858449765892285,
+                -1.4567095017266956,
+                3.433368530962783
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.3416216367460436,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            }
+          ],
+          "verified_material": true
+        },
+        {
+          "name": "trunk-lateSkirtLeft-0-1-2",
+          "markers": [
+            {
+              "station": 1,
+              "form_f": 6619,
+              "centre_world": [
+                -0.12794076205761715,
+                -1.2584646266099273,
+                3.232171715105474
+              ],
+              "surface_world": [
+                -0.1271410481753127,
+                -1.2576587891664939,
+                3.232101503719946
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.1374734798875936,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 2,
+              "form_f": 6619,
+              "centre_world": [
+                -0.12220116817011174,
+                -1.2665771486961142,
+                3.237777540149447
+              ],
+              "surface_world": [
+                -0.12295482584229289,
+                -1.2672039271208178,
+                3.2377516671293733
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 0.9805715138015987,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 3,
+              "form_f": 6619,
+              "centre_world": [
+                -0.11298616279877098,
+                -1.2814148631222175,
+                3.2480995567438655
+              ],
+              "surface_world": [
+                -0.11201690253390131,
+                -1.280777672991638,
+                3.2482909844835586
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.1756365522928975,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 4,
+              "form_f": 6619,
+              "centre_world": [
+                -0.11090328004973622,
+                -1.2872896365571271,
+                3.2522703027532116
+              ],
+              "surface_world": [
+                -0.1117536525251703,
+                -1.2878466918534,
+                3.2521057111976646
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.029822475108636,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 5,
+              "form_f": 6619,
+              "centre_world": [
+                -0.10715564929981052,
+                -1.2978600316765634,
+                3.2597749550184716
+              ],
+              "surface_world": [
+                -0.10715016828458418,
+                -1.2988084574031538,
+                3.258926709168506
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.2724238375519326,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            }
+          ],
+          "verified_material": true
+        },
+        {
+          "name": "trunk-1-late1-3-2",
+          "markers": [
+            {
+              "station": 1,
+              "form_f": 9539,
+              "centre_world": [
+                2.6280477415650694,
+                -3.8122881484362376,
+                6.682718319732179
+              ],
+              "surface_world": [
+                2.6301689653322216,
+                -3.8132713472117254,
+                6.6822806309608325
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 2.378621778050211,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 2,
+              "form_f": 9539,
+              "centre_world": [
+                2.6579985920405482,
+                -3.854897485277554,
+                6.732645453662376
+              ],
+              "surface_world": [
+                2.6599394988608767,
+                -3.853828784495417,
+                6.733243309659002
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 2.294923188178528,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 3,
+              "form_f": 9539,
+              "centre_world": [
+                2.6443800696654716,
+                -3.8896434999389675,
+                6.809850482383219
+              ],
+              "surface_world": [
+                2.646308883358823,
+                -3.8905990325236752,
+                6.809465087658424
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 2.186754187831189,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 4,
+              "form_f": 9539,
+              "centre_world": [
+                2.6317374714700383,
+                -3.9099725259690357,
+                6.859505326395687
+              ],
+              "surface_world": [
+                2.6299114384517734,
+                -3.909029324911634,
+                6.859806443043766
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 2.077184646156371,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 5,
+              "form_f": 9539,
+              "centre_world": [
+                2.6226113313665436,
+                -3.938132200789136,
+                6.920070815252413
+              ],
+              "surface_world": [
+                2.6226205469029176,
+                -3.939916140908064,
+                6.919190718161957
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.9892456265281269,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            }
+          ],
+          "verified_material": true
+        },
+        {
+          "name": "trunk-3-late0-2-1",
+          "markers": [
+            {
+              "station": 1,
+              "form_f": 9539,
+              "centre_world": [
+                -0.462553390229802,
+                -4.3480100769378796,
+                6.711202983667763
+              ],
+              "surface_world": [
+                -0.46091369091177403,
+                -4.348866841416252,
+                6.7111492103691575
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.8508243548715837,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 2,
+              "form_f": 9539,
+              "centre_world": [
+                -0.49297570920461187,
+                -4.355511137019007,
+                6.743285464610527
+              ],
+              "surface_world": [
+                -0.4914132339650704,
+                -4.356328413782414,
+                6.743163770396677
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.7675066234303927,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 3,
+              "form_f": 9539,
+              "centre_world": [
+                -0.49660432029332924,
+                -4.375136448649549,
+                6.786231987970408
+              ],
+              "surface_world": [
+                -0.49672406733209196,
+                -4.373677513747692,
+                6.786845653422148
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.5872667349276808,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 4,
+              "form_f": 9539,
+              "centre_world": [
+                -0.48324197600879365,
+                -4.412531913460081,
+                6.857124233601752
+              ],
+              "surface_world": [
+                -0.48473509559178407,
+                -4.413427808263048,
+                6.856687409845961
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.7952293950121796,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 5,
+              "form_f": 9539,
+              "centre_world": [
+                -0.48734333948951697,
+                -4.4354223808049875,
+                6.917698814855275
+              ],
+              "surface_world": [
+                -0.48729403240555386,
+                -4.436980759930192,
+                6.9171281829654845
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.6603004065673665,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            }
+          ],
+          "verified_material": true
+        },
+        {
+          "name": "trunk-3-late0-2-2",
+          "markers": [
+            {
+              "station": 1,
+              "form_f": 9539,
+              "centre_world": [
+                -0.09950286573335636,
+                -4.175641555290512,
+                7.31092307730835
+              ],
+              "surface_world": [
+                -0.10077125572891518,
+                -4.176885477508591,
+                7.311717743623433
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.9461886387996534,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 2,
+              "form_f": 9539,
+              "centre_world": [
+                -0.06387413535734904,
+                -4.189188630164712,
+                7.376506739719045
+              ],
+              "surface_world": [
+                -0.06366678056506428,
+                -4.191121848688304,
+                7.376235322384019
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.9631600137524006,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 3,
+              "form_f": 9539,
+              "centre_world": [
+                -0.05570937101155962,
+                -4.1977591575979,
+                7.405117945245213
+              ],
+              "surface_world": [
+                -0.05709003303139708,
+                -4.198952049737194,
+                7.40561452981342
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.8909826816745248,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 4,
+              "form_f": 9539,
+              "centre_world": [
+                -0.017360497653356566,
+                -4.191625685054112,
+                7.559394637718479
+              ],
+              "surface_world": [
+                -0.015422188119608186,
+                -4.192325009535991,
+                7.559001894481526
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 2.0977001286522063,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 5,
+              "form_f": 9539,
+              "centre_world": [
+                0.00795388401674379,
+                -4.1680883484154085,
+                7.655140190539669
+              ],
+              "surface_world": [
+                0.008415196648636157,
+                -4.169871124925654,
+                7.655410324258355
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.8612022071228793,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            }
+          ],
+          "verified_material": true
+        }
+      ]
+    },
+    "04": {
+      "small_shoot_handoff_centre_error_mm": [
+        4.5284004445681395e-07,
+        2.4550927184282005e-07,
+        3.351066970128329e-07,
+        8.32124067369991e-07,
+        1.3473062365730048e-06,
+        1.8908431647579764e-06
+      ],
+      "native_colour_targets": [
+        {
+          "name": "04 / First Wood / Leader",
+          "markers": [
+            {
+              "station": 1,
+              "form_f": 1144,
+              "centre_world": [
+                0.002012730260745296,
+                0.006832872629415153,
+                -0.006744104327144063
+              ],
+              "surface_world": [
+                -0.002916958129501633,
+                0.0057781908544106845,
+                -0.007024842422886701
+              ],
+              "loop_cut_points": 112,
+              "radius_witness_mm": 5.049058838027452,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 2,
+              "form_f": 1144,
+              "centre_world": [
+                -0.001218965914003932,
+                0.003664420962602717,
+                0.019835348169305433
+              ],
+              "surface_world": [
+                0.002586896620709156,
+                0.0015113902224687264,
+                0.020018418499931245
+              ],
+              "loop_cut_points": 112,
+              "radius_witness_mm": 4.376487832389129,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 3,
+              "form_f": 1144,
+              "centre_world": [
+                -0.005230388295082445,
+                -0.000654737393814532,
+                0.04662517861639988
+              ],
+              "surface_world": [
+                -0.006773334966983777,
+                0.0037825893950670163,
+                0.04699851886826423
+              ],
+              "loop_cut_points": 112,
+              "radius_witness_mm": 4.712741920296439,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 4,
+              "form_f": 1144,
+              "centre_world": [
+                -0.011015217064425277,
+                -0.007070629537504346,
+                0.08272081366191743
+              ],
+              "surface_world": [
+                -0.012127768513788089,
+                -0.011033173483426705,
+                0.08194692355876354
+              ],
+              "loop_cut_points": 112,
+              "radius_witness_mm": 4.187891013697081,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 5,
+              "form_f": 1144,
+              "centre_world": [
+                -0.01651506295174256,
+                -0.013281491139339536,
+                0.11637979007492046
+              ],
+              "surface_world": [
+                -0.013563332133908769,
+                -0.01194264605215995,
+                0.1170534653816091
+              ],
+              "loop_cut_points": 112,
+              "radius_witness_mm": 3.310447010187098,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 6,
+              "form_f": 1144,
+              "centre_world": [
+                -0.022145552322917966,
+                -0.019854768211644613,
+                0.15133292427499478
+              ],
+              "surface_world": [
+                -0.025188462767575786,
+                -0.019266194042381123,
+                0.15097116670897037
+              ],
+              "loop_cut_points": 112,
+              "radius_witness_mm": 3.120351272454396,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            }
+          ],
+          "verified_material": true
+        },
+        {
+          "name": "P / trunk",
+          "markers": [
+            {
+              "station": 1,
+              "form_f": 1145,
+              "centre_world": [
+                0.0020127306951316644,
+                0.006832872501459736,
+                -0.006744104327144063
+              ],
+              "surface_world": [
+                -0.0029169577621645276,
+                0.005778191039850484,
+                -0.007024842422886701
+              ],
+              "loop_cut_points": 112,
+              "radius_witness_mm": 5.049058838027414,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 2,
+              "form_f": 1145,
+              "centre_world": [
+                -0.0012189656810455917,
+                0.0036644210400960343,
+                0.019835348169305433
+              ],
+              "surface_world": [
+                0.0025868967167927814,
+                0.0015113900580118658,
+                0.020018418499931245
+              ],
+              "loop_cut_points": 112,
+              "radius_witness_mm": 4.376487832389097,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 3,
+              "form_f": 1145,
+              "centre_world": [
+                -0.005230388336706032,
+                -0.0006547370613029151,
+                0.04662517861639988
+              ],
+              "surface_world": [
+                -0.006773334726513058,
+                0.0037825898256683794,
+                0.04699851886826423
+              ],
+              "loop_cut_points": 112,
+              "radius_witness_mm": 4.712741920296403,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 4,
+              "form_f": 1145,
+              "centre_world": [
+                -0.011015217513926489,
+                -0.007070628837233596,
+                0.08272081366191743
+              ],
+              "surface_world": [
+                -0.012127769215200195,
+                -0.011033172712427658,
+                0.08194692355876354
+              ],
+              "loop_cut_points": 112,
+              "radius_witness_mm": 4.187891013697052,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 5,
+              "form_f": 1145,
+              "centre_world": [
+                -0.01651506379608698,
+                -0.013281490089426876,
+                0.11637979007492046
+              ],
+              "surface_world": [
+                -0.013563332893138788,
+                -0.011942645189897771,
+                0.1170534653816091
+              ],
+              "loop_cut_points": 112,
+              "radius_witness_mm": 3.3104470101870676,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 6,
+              "form_f": 1145,
+              "centre_world": [
+                -0.022145553585145455,
+                -0.019854766803784663,
+                0.15133292427499478
+              ],
+              "surface_world": [
+                -0.025188463992385796,
+                -0.019266192441074144,
+                0.15097116670897037
+              ],
+              "loop_cut_points": 112,
+              "radius_witness_mm": 3.1203512724543665,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            }
+          ],
+          "verified_material": true
+        },
+        {
+          "name": "P / trunk-lateSkirtLeft-0-3-1",
+          "markers": [
+            {
+              "station": 1,
+              "form_f": 6619,
+              "centre_world": [
+                -0.17206479812544007,
+                -1.238694530631723,
+                7.61735250941404
+              ],
+              "surface_world": [
+                -0.17304242359044059,
+                -1.2390291456675706,
+                7.616961577643626
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.1047834272615895,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 2,
+              "form_f": 6619,
+              "centre_world": [
+                -0.1761686139540677,
+                -1.2683297649740661,
+                7.633142608638001
+              ],
+              "surface_world": [
+                -0.1751612284460281,
+                -1.26872874684518,
+                7.632707270873506
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.1677033289672496,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 3,
+              "form_f": 6619,
+              "centre_world": [
+                -0.17432998524817755,
+                -1.2741209509148732,
+                7.640754720424084
+              ],
+              "surface_world": [
+                -0.17431304512171536,
+                -1.2750514143630636,
+                7.640154340306054
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.1074770798659572,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 4,
+              "form_f": 6619,
+              "centre_world": [
+                -0.17187696572607303,
+                -1.2818472301992896,
+                7.6509101408259665
+              ],
+              "surface_world": [
+                -0.17281577829079797,
+                -1.2824312538597005,
+                7.6508694177511245
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.1063955153695009,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            }
+          ],
+          "verified_material": true
+        },
+        {
+          "name": "P / trunk-lateSkirtLeft-0-1-2",
+          "markers": [
+            {
+              "station": 1,
+              "form_f": 6619,
+              "centre_world": [
+                -0.20975266385439562,
+                -1.2037944225065746,
+                7.575963367715644
+              ],
+              "surface_world": [
+                -0.2096828355593206,
+                -1.2048174915046845,
+                7.5751950414042994
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.2813553318231319,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 2,
+              "form_f": 6619,
+              "centre_world": [
+                -0.2063676585784584,
+                -1.213201433303005,
+                7.582745285925682
+              ],
+              "surface_world": [
+                -0.2071762735502497,
+                -1.2136845480953022,
+                7.582581758471292
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 0.9560331079417401,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 3,
+              "form_f": 6619,
+              "centre_world": [
+                -0.20292907733467527,
+                -1.2288944052743112,
+                7.592894076564446
+              ],
+              "surface_world": [
+                -0.20380297315471668,
+                -1.2292536504494842,
+                7.592569384198886
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 0.999087650020565,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 4,
+              "form_f": 6619,
+              "centre_world": [
+                -0.2022312709536744,
+                -1.2410282295839457,
+                7.5997061599664875
+              ],
+              "surface_world": [
+                -0.2022347803003969,
+                -1.241877320249278,
+                7.598831134621406
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.219277092380489,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 5,
+              "form_f": 6619,
+              "centre_world": [
+                -0.2029421944933043,
+                -1.250398158903687,
+                7.611623422607892
+              ],
+              "surface_world": [
+                -0.20180672085277784,
+                -1.250906358551273,
+                7.6113452635448295
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.2747312401053355,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            }
+          ],
+          "verified_material": true
+        },
+        {
+          "name": "P / trunk-lateSkirtLeft-0-3-0",
+          "markers": [
+            {
+              "station": 1,
+              "form_f": 6619,
+              "centre_world": [
+                -0.103662610773594,
+                -1.1160598872364909,
+                7.563574317824006
+              ],
+              "surface_world": [
+                -0.10268099096200786,
+                -1.1164003008282475,
+                7.563003993410218
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.1852125568494831,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 2,
+              "form_f": 6619,
+              "centre_world": [
+                -0.10101101777729808,
+                -1.1204927228440253,
+                7.57088390843865
+              ],
+              "surface_world": [
+                -0.10199424002477947,
+                -1.1201339024171295,
+                7.571518428332098
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.2239663320048642,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 3,
+              "form_f": 6619,
+              "centre_world": [
+                -0.09662382557225581,
+                -1.1273058893488834,
+                7.582294797129388
+              ],
+              "surface_world": [
+                -0.09574729794203567,
+                -1.126577281610557,
+                7.582186407991844
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.1449533300646182,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 4,
+              "form_f": 6619,
+              "centre_world": [
+                -0.08718224881222991,
+                -1.1313140733581108,
+                7.592889338536064
+              ],
+              "surface_world": [
+                -0.08710210170018737,
+                -1.1325137694876735,
+                7.592441330245379
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.2831234513400462,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 5,
+              "form_f": 6619,
+              "centre_world": [
+                -0.08133706333622379,
+                -1.1352225871791501,
+                7.606438671360952
+              ],
+              "surface_world": [
+                -0.08221150013969375,
+                -1.135932244572528,
+                7.606620347396301
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.1407276279018963,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            }
+          ],
+          "verified_material": true
+        },
+        {
+          "name": "P / trunk-1-late1-3-2",
+          "markers": [
+            {
+              "station": 1,
+              "form_f": 9539,
+              "centre_world": [
+                0.5636206855985323,
+                -2.9393946141712592,
+                10.514271521554198
+              ],
+              "surface_world": [
+                0.5623581753517608,
+                -2.938785812287181,
+                10.514555980454475
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.430205832461541,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 2,
+              "form_f": 9539,
+              "centre_world": [
+                0.5572626739101697,
+                -2.9559551824440877,
+                10.535322129997835
+              ],
+              "surface_world": [
+                0.5585757239604846,
+                -2.9566061114869933,
+                10.535143442481788
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.4763936744382113,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 3,
+              "form_f": 9539,
+              "centre_world": [
+                0.559494767523305,
+                -2.9649444566723133,
+                10.540774328467139
+              ],
+              "surface_world": [
+                0.5582878190127244,
+                -2.965455989028801,
+                10.540003958686942
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.5204800745708718,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 4,
+              "form_f": 9539,
+              "centre_world": [
+                0.5625739263153183,
+                -2.9773450375891723,
+                10.548294762038646
+              ],
+              "surface_world": [
+                0.5613234668647165,
+                -2.9767375571258086,
+                10.548396634392248
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.3939366296200708,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 5,
+              "form_f": 9539,
+              "centre_world": [
+                0.5646925183772912,
+                -2.985877178672306,
+                10.553469327949339
+              ],
+              "surface_world": [
+                0.5659919029016349,
+                -2.9864985050026442,
+                10.553396250146761
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.4421466347445129,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            }
+          ],
+          "verified_material": true
+        },
+        {
+          "name": "P / trunk-1-late1-3-1",
+          "markers": [
+            {
+              "station": 1,
+              "form_f": 9539,
+              "centre_world": [
+                0.3581773419219556,
+                -2.7432863158730876,
+                10.135015751346629
+              ],
+              "surface_world": [
+                0.3567809299640756,
+                -2.7427774798202122,
+                10.135441627740875
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.546043721242027,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 2,
+              "form_f": 9539,
+              "centre_world": [
+                0.358560041720527,
+                -2.7558360619033078,
+                10.145701835322386
+              ],
+              "surface_world": [
+                0.3574832158427864,
+                -2.756144448672503,
+                10.144969985030496
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.3380064350093461,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 3,
+              "form_f": 9539,
+              "centre_world": [
+                0.3612527632871703,
+                -2.762768879525361,
+                10.15440857535979
+              ],
+              "surface_world": [
+                0.3598361973588141,
+                -2.7621884629149633,
+                10.154791764148285
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.5780925570553668,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 4,
+              "form_f": 9539,
+              "centre_world": [
+                0.3647265022456316,
+                -2.771712473707259,
+                10.165640338839077
+              ],
+              "surface_world": [
+                0.365817778526925,
+                -2.7714072984113094,
+                10.166343267996695
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.3334636417989818,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 5,
+              "form_f": 9539,
+              "centre_world": [
+                0.3690505698353399,
+                -2.7883998530115526,
+                10.185700928453405
+              ],
+              "surface_world": [
+                0.3704556193070876,
+                -2.7891174605967564,
+                10.185435010467428
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.5999490740854427,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            }
+          ],
+          "verified_material": true
+        },
+        {
+          "name": "P / trunk-1-late1-3-0",
+          "markers": [
+            {
+              "station": 1,
+              "form_f": 9539,
+              "centre_world": [
+                0.5574092129400768,
+                -2.6437688241489092,
+                9.864678226884735
+              ],
+              "surface_world": [
+                0.5561530471807762,
+                -2.643916914812193,
+                9.863763552135879
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.5609334244565245,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 2,
+              "form_f": 9539,
+              "centre_world": [
+                0.5529748854570979,
+                -2.657672505584126,
+                9.87489712911587
+              ],
+              "surface_world": [
+                0.554451661819888,
+                -2.658607618839426,
+                9.874501087710664
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.7922483144283416,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 3,
+              "form_f": 9539,
+              "centre_world": [
+                0.5512040518300273,
+                -2.666258073577861,
+                9.881930323929803
+              ],
+              "surface_world": [
+                0.5499325954333321,
+                -2.6665002888170486,
+                9.88104090055242
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.5704596572422336,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 4,
+              "form_f": 9539,
+              "centre_world": [
+                0.5474472123558684,
+                -2.6844726021032232,
+                9.896851691619778
+              ],
+              "surface_world": [
+                0.5458862330519898,
+                -2.6833515655937332,
+                9.89694194992876
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.9239349794332812,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            },
+            {
+              "station": 5,
+              "form_f": 9539,
+              "centre_world": [
+                0.5456779496913621,
+                -2.6930506330500266,
+                9.90387882677922
+              ],
+              "surface_world": [
+                0.5471569002549311,
+                -2.6927506738690803,
+                9.90477471846782
+              ],
+              "loop_cut_points": 6,
+              "radius_witness_mm": 1.754962164098714,
+              "stipule_clock": 1.0,
+              "leaf_scar_clock": 1.0
+            }
+          ],
+          "verified_material": true
+        }
+      ]
+    }
+  }
+}
