@@ -2350,6 +2350,112 @@ private struct MirrorRoomCanvasSize: PreferenceKey {
     }
 }
 
+/// A proof is a short-lived permission to display a name on one message, not an
+/// identity to attach to a mask. Never write these strings back into the timeline.
+private struct MirrorMaskWindow: Equatable {
+    let signed: PulseProfileSignedScope
+    let storage: ObjectIdentifier
+    let visit: UUID
+    let references: [WireMaskRevealReference]
+}
+
+@MainActor
+private final class MirrorMaskProofs: ObservableObject {
+    @Published private var names: [WireMaskRevealReference: String] = [:]
+    private var deadline: ContinuousClock.Instant?
+    private var watch: UUID?
+    private var window: MirrorMaskWindow?
+    private var revision = UUID()
+    private var permitted = false
+    private var observation: AnyCancellable?
+    private var expiry: Task<Void, Never>?
+
+    private func clear() {
+        expiry?.cancel()
+        expiry = nil
+        deadline = nil
+        if !names.isEmpty { names = [:] }
+    }
+
+    private func allow(_ value: Bool) {
+        if permitted != value { revision = UUID() }
+        permitted = value
+        if !value { clear() }
+    }
+
+    private func close() {
+        watch = nil
+        observation?.cancel()
+        observation = nil
+        window = nil
+        allow(false)
+    }
+
+    func name(_ reference: WireMaskRevealReference, in current: MirrorMaskWindow?) -> String? {
+        guard let current, window == current, permitted, let deadline, deadline > ContinuousClock().now else { return nil }
+        return names[reference]
+    }
+
+    func follow(_ target: MirrorMaskWindow?, session: PulseSession) async {
+        guard !Task.isCancelled else { return }
+        close()
+        guard let target, let store = session.store, ObjectIdentifier(store) == target.storage,
+              let scope = ReviewedRoomMediaScope(session: session, room: target.signed.subject, visit: target.visit),
+              scope.signed == target.signed else { return }
+        let room = scope.room, owner = scope.signed.owner
+        let token = UUID()
+        window = target
+        watch = token
+        defer { if watch == token { close() } }
+        observation = store.observeMaskRoomAccess(room: room, viewer: owner)
+            .removeDuplicates().receive(on: DispatchQueue.main)
+            .sink(receiveCompletion: { [weak self] _ in
+                if self?.watch == token { self?.allow(false) }
+            }, receiveValue: { [weak self] allowed in
+                if self?.watch == token { self?.allow(allowed) }
+            })
+        allow((try? store.permitsMaskAttribution(room: room, viewer: owner)) == true)
+        // Don't request account names for rows merely passing during a fling.
+        do { try await Task.sleep(for: .milliseconds(300)) } catch { return }
+        while watch == token, !Task.isCancelled, scope.currentStore(session, requireVisible: true) === store {
+            if permitted {
+                let access = revision
+                let until = ContinuousClock().now.advanced(by: .seconds(24))
+                do {
+                    let proofs = try await session.api.nativeMaskRevealProofs(conversationId: room, references: target.references)
+                    try Task.checkCancellation()
+                    guard watch == token, scope.currentStore(session, requireVisible: true) === store else { return }
+                    guard permitted, revision == access, until > ContinuousClock().now,
+                          try store.permitsMaskAttribution(room: room, viewer: owner) else {
+                        clear()
+                        try await Task.sleep(for: .seconds(2))
+                        continue
+                    }
+                    let expected = Set(target.references)
+                    var exact: [WireMaskRevealReference: String] = [:]
+                    for proof in proofs {
+                        let ref = WireMaskRevealReference(messageId: proof.messageId, sessionId: proof.sessionId)
+                        guard expected.contains(ref), let saved = try store.message(id: ref.messageId),
+                              saved.conversationId == room, saved.permitsMaskName(for: ref.sessionId) else { continue }
+                        exact[ref] = proof.authorName
+                    }
+                    expiry?.cancel()
+                    deadline = until
+                    names = exact
+                    expiry = Task { [weak self] in
+                        do { try await ContinuousClock().sleep(until: until) } catch { return }
+                        if self?.watch == token && self?.deadline == until { self?.clear() }
+                    }
+                } catch {
+                    guard watch == token, !Task.isCancelled else { return }
+                    clear()
+                }
+            }
+            do { try await Task.sleep(for: .seconds(20)) } catch { return }
+        }
+    }
+}
+
 struct MirrorRoomView: View {
     let row: MirrorViewModel.MirrorRow
     @ObservedObject var session: PulseSession
@@ -2369,6 +2475,7 @@ struct MirrorRoomView: View {
     }
     @State private var maskReview: MaskReview?
     @State private var maskDecision: MaskReview?
+    @StateObject private var visibleMaskProofs = MirrorMaskProofs()
     @State private var maskHeldHere = false
     @State private var dmRetired = false
     @State private var readVisitID = UUID()
@@ -2419,6 +2526,42 @@ struct MirrorRoomView: View {
               deleteOwnTarget==nil,!appMotionReduced,!reduceMotion else{return nil}
         return "\(session.sessionGeneration)|\(row.id)"
     }
+    private var visibleMaskWindow: MirrorMaskWindow? {
+        guard row.isGroup, row.id.hasPrefix("g_"), scenePhase == .active, session.isForeground,
+              session.ready, session.activeRoomId == row.id, !visibleReadIDs.isEmpty,
+              !trayOpen, !menuOpen, roomThemeVisible, pendingRoomTheme == nil, roomThemeReview == nil,
+              let scope = ReviewedRoomMediaScope(session: session, room: row.id, visit: readVisitID) else { return nil }
+        var seen = Set<String>()
+        var refs: [WireMaskRevealReference] = []
+        for message in messages where visibleReadIDs.contains(message.id) && message.conversationId == row.id {
+            if let ref = maskReference(message), seen.insert(ref.messageId).inserted { refs.append(ref) }
+            if let ref = quoteMaskReference(message), seen.insert(ref.messageId).inserted { refs.append(ref) }
+            if refs.count >= 64 { break }
+        }
+        guard !refs.isEmpty else { return nil }
+        return MirrorMaskWindow(signed: scope.signed, storage: scope.storage, visit: readVisitID, references: Array(refs.prefix(64)))
+    }
+
+    private func maskReference(_ message: WireChatMessage) -> WireMaskRevealReference? {
+        guard message.conversationId == row.id, let mask = message.mask, message.permitsMaskName(for: mask.id) else { return nil }
+        return WireMaskRevealReference(messageId: message.id, sessionId: mask.id)
+    }
+
+    private func quoteMaskReference(_ message: WireChatMessage) -> WireMaskRevealReference? {
+        guard message.conversationId == row.id, message.deletedAt == nil, message.viewOnce != true,
+              PulseRemediationLogic.isAlive(message.expiresAt), let quote = message.replyTo, quote.quoteVersion == 1,
+              quote.deleted != true, quote.viewOnce != true, PulseRemediationLogic.isAlive(quote.expiresAt),
+              let mask = quote.maskSessionId, let source = messages.first(where: { $0.id == quote.id }),
+              source.mask?.id == mask else { return nil }
+        return maskReference(source)
+    }
+
+    private var maskProofMonitor: some View {
+        let window = visibleMaskWindow
+        return Color.clear.allowsHitTesting(false).accessibilityHidden(true)
+            .task(id: window) { await visibleMaskProofs.follow(window, session: session) }
+    }
+
     private var motionRows:[RoomMotionCarrier]{WireChatMessage.roomMotionCarriers(messages,viewer:session.viewer?.id)}
 
     private var roomThemeVisible: Bool {
@@ -2668,6 +2811,7 @@ struct MirrorRoomView: View {
                 ProgressView("Confirming challenge…").font(.caption)
             }
             GeometryReader { viewport in
+            let proofWindow = visibleMaskWindow
             ScrollViewReader { proxy in
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 0) {
@@ -2694,6 +2838,8 @@ struct MirrorRoomView: View {
                                     isGroup: row.isGroup,
                                     head: head,
                                     memberNames: memberNames,
+                                    maskAuthorName: maskReference(message).flatMap { visibleMaskProofs.name($0, in: proofWindow) },
+                                    maskQuoteName: quoteMaskReference(message).flatMap { visibleMaskProofs.name($0, in: proofWindow) },
                                     receiptMembers: receiptVisibility && session.mayShareOutgoingReadReceipt ? memberRows : [],
                                     viewerId: session.viewer?.id ?? "",
                                     bubbleMax: bubbleMax,
@@ -2952,6 +3098,7 @@ struct MirrorRoomView: View {
             if size != roomCanvasSize { roomCanvasSize = size }
         }
         .background(PulseReadPresentationAnchor(session: session, owner: readVisitID))
+        .background(maskProofMonitor)
         .confirmationDialog("Send this draft as plain text?", isPresented: Binding(
             get: { plainTreatmentReview != nil }, set: { if !$0 { plainTreatmentReview = nil } }),
             titleVisibility: .visible, presenting: plainTreatmentReview) { reviewed in
@@ -5210,6 +5357,8 @@ struct MirrorBubble: View {
     let isGroup: Bool
     let head: Bool
     let memberNames: [String]
+    let maskAuthorName: String?
+    let maskQuoteName: String?
     let receiptMembers: [WireConversationMember]
     let viewerId: String
     let bubbleMax: CGFloat
@@ -5317,8 +5466,10 @@ struct MirrorBubble: View {
                             MaskReportControl(session: gifSession, message: message)
                                 .id(message.id + ":" + (message.editedAt ?? ""))
                         }
-                        if let mask = message.mask, mine || head {
-                            Text("\(message.displayAuthorName) · \(mask.avatar.capitalized)")
+                        if let mask = message.mask, mine || head || maskAuthorName != nil {
+                            Text(maskAuthorName.map { "\($0) · \(message.displayAuthorName)" } ??
+                                 "\(message.displayAuthorName) · \(mask.avatar.capitalized)")
+                                .privacySensitive()
                                 .font(.system(size: 12, weight: .semibold))
                                 .foregroundColor(mine ? MirrorArt.onBubbleOut : MirrorArt.textSoft)
                                 .padding(.bottom, 2)
@@ -5341,7 +5492,9 @@ struct MirrorBubble: View {
                                 HStack(alignment: .top, spacing: 0) {
                                     Rectangle().fill(raisedContrast ? strongerBubbleInk : (mine ? Color.black.opacity(0.15) : MirrorArt.accent)).frame(width: 3)
                                     VStack(alignment: .leading, spacing: 1) {
-                                        Text(visible.senderName)
+                                        let showName = reply.deleted != true && PulseRemediationLogic.isAlive(reply.expiresAt)
+                                        Text(showName ? (maskQuoteName ?? visible.senderName) : visible.senderName)
+                                            .privacySensitive()
                                             .font(.system(size: 11, weight: .bold))
                                             .foregroundColor(raisedContrast ? strongerBubbleInk : (mine ? MirrorArt.onBubbleOut : MirrorArt.accent2))
                                         Text(visible.content)
