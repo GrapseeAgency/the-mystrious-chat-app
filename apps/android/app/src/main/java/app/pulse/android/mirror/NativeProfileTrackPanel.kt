@@ -29,6 +29,8 @@ import app.pulse.protocol.ProfileTrackReceipt
 import kotlinx.coroutines.*
 import java.util.UUID
 
+private const val TrackVerificationFailed = "Couldn’t verify this link. Refresh to try again."
+
 private enum class ProfileTrackEdit { SAVE, KEEP_PRIVATE, REMOVE }
 
 @Composable
@@ -47,6 +49,7 @@ internal fun NativeProfileTrackPanel(repository: PulseRepository, viewer: String
     var receiptUntil by remember(bound, subject) { mutableLongStateOf(0L) }
     var reviewed by remember(bound, subject) { mutableStateOf<ProfileTrackReceipt.Settings?>(null) }
     var draft by remember(bound, subject) { mutableStateOf("") }
+    var rejectedAddress by remember(bound, subject) { mutableStateOf(false) }
     var shared by remember(bound, subject) { mutableStateOf(false) }
     var confirmingRemoval by remember(bound, subject) { mutableStateOf(false) }
     var notice by remember(bound, subject) { mutableStateOf<String?>(null) }
@@ -84,6 +87,7 @@ internal fun NativeProfileTrackPanel(repository: PulseRepository, viewer: String
                             }
                             if (value?.settings?.revision != receipt?.settings?.revision) notice = null
                             adopt(value, began)
+                            if (receipt != null && error == TrackVerificationFailed) error = null
                             activeProfile = true
                         }
                     }
@@ -99,6 +103,7 @@ internal fun NativeProfileTrackPanel(repository: PulseRepository, viewer: String
                 notice = null
                 confirmingRemoval = false
                 draft = ""
+                rejectedAddress = false
                 shared = false
                 val obsolete = action
                 action = null
@@ -129,7 +134,7 @@ internal fun NativeProfileTrackPanel(repository: PulseRepository, viewer: String
         if (!active() || !own || action != null || original.settings != review) return
         val expected = when (edit) {
             ProfileTrackEdit.SAVE -> {
-                if (!review.canLink || confirmingRemoval) return
+                if (!review.canLink || confirmingRemoval || rejectedAddress) return
                 ProfileTrackLink.normalize(draft) ?: return
             }
             ProfileTrackEdit.KEEP_PRIVATE -> original.track?.takeIf { review.visibility == "connections" } ?: return
@@ -141,12 +146,20 @@ internal fun NativeProfileTrackPanel(repository: PulseRepository, viewer: String
         fence = token
         notice = null
         fun ownsReview() = active() && fence == token
-        fun settle(saved: ProfileTrackReceipt) {
+        fun settle(saved: ProfileTrackReceipt, requestConfirmed: Boolean = true) {
             receipt = saved
             reviewed = null
             confirmingRemoval = false
             error = null
-            notice = when (edit) {
+            notice = if (!requestConfirmed) {
+                val observed = when {
+                    saved.track == null -> "No profile track is currently saved."
+                    saved.settings?.canLink != true -> "A track is saved but currently hidden."
+                    saved.settings?.visibility == "connections" -> "This track is currently shared with connections."
+                    else -> "This track is currently private."
+                }
+                "$observed This change wasn’t confirmed."
+            } else when (edit) {
                 ProfileTrackEdit.KEEP_PRIVATE -> "Track kept. Only you can see it."
                 ProfileTrackEdit.REMOVE -> "Track removed."
                 ProfileTrackEdit.SAVE -> if (publish) "Shared with connections." else "Saved for you only."
@@ -170,7 +183,8 @@ internal fun NativeProfileTrackPanel(repository: PulseRepository, viewer: String
                     if (refreshed != null && state != null &&
                         state.revision in review.revision..(review.revision + 1) &&
                         refreshed.track == expected && state.visibility == desiredVisibility) {
-                        settle(refreshed)
+                        // GET notices the current value; it cannot acknowledge this operation.
+                        settle(refreshed, requestConfirmed = false)
                     } else {
                         receipt = refreshed
                         error = result.exceptionOrNull()?.message ?: "The change wasn’t confirmed."
@@ -184,52 +198,80 @@ internal fun NativeProfileTrackPanel(repository: PulseRepository, viewer: String
         action?.start()
     }
 
+    // A refresh only reloads the signed link. Only an explicit Open carries a destination.
+    fun verifyTrack(original: ProfileTrackReceipt? = null) {
+        if (!active() || action != null) return
+        val target = original?.track
+        if (original != null) {
+            val showing = receipt ?: return
+            if (target == null || showing.track != target || showing.settings != original.settings ||
+                showing.visibilityReceipt != original.visibilityReceipt ||
+                (!own && receiptUntil <= SystemClock.elapsedRealtime())) return
+        } else if (receipt != null) return
+
+        val token = UUID.randomUUID()
+        fence = token
+        action = scope.launch(start = CoroutineStart.LAZY) {
+            try {
+                if (!active() || fence != token) return@launch
+                error = null
+                val began = SystemClock.elapsedRealtime()
+                val lookup = withTimeoutOrNull(8_000L) { bound.profileTrack(subject) }
+                ensureActive()
+                if (!active() || fence != token) return@launch
+                if (lookup == null || lookup.isFailure) {
+                    adopt(null, began)
+                    error = TrackVerificationFailed
+                    return@launch
+                }
+                adopt(lookup.getOrNull(), began)
+                if (original == null || target == null) {
+                    if (receipt == null) error = "No profile link is available right now."
+                    return@launch
+                }
+                val destination = receipt?.takeIf {
+                    (own || (original.visibilityReceipt != null && receiptUntil > SystemClock.elapsedRealtime())) &&
+                        it.settings?.canLink != false && it.settings?.revision == original.settings?.revision &&
+                        it.visibilityReceipt == original.visibilityReceipt
+                }?.track?.takeIf { it == target }?.url
+                if (destination != null) {
+                    try { uriHandler.openUri(destination) }
+                    catch (_: IllegalArgumentException) { error = "Couldn’t open ${target.serviceName}." }
+                } else error = "The link changed or is no longer available. Tap the current link if shown."
+            } finally {
+                if (action === currentCoroutineContext()[Job]) action = null
+            }
+        }
+        action?.start()
+    }
+
     if (!activeProfile || !active()) return
     val visible = receipt ?: run {
-        error?.let { Text(it, modifier = Modifier.padding(12.dp), color = MaterialTheme.colorScheme.error) }
+        error?.let {
+            Text(it, modifier = Modifier.padding(start = 12.dp, top = 8.dp), color = MaterialTheme.colorScheme.error)
+            TextButton(enabled = action == null, onClick = { verifyTrack() }) { Text("Refresh track") }
+        }
         return
     }
     val track = visible.track
     val canLink = visible.settings?.canLink != false
-    val candidate = remember(draft) { ProfileTrackLink.normalize(draft) }
+    val candidate = remember(draft, rejectedAddress) {
+        if (rejectedAddress) null else ProfileTrackLink.normalize(draft)
+    }
     if (!canLink && track == null && notice == null) return
     Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text("Profile track", style = MaterialTheme.typography.titleMedium, color = BotanicalChrome.text)
         if (track != null && canLink) {
-            TextButton(enabled = action == null, onClick = {
-                if (!active() || action != null || (!own && receiptUntil <= SystemClock.elapsedRealtime())) return@TextButton
-                val token = UUID.randomUUID()
-                fence = token
-                action = scope.launch(start = CoroutineStart.LAZY) {
-                    try {
-                        if (!active() || fence != token) return@launch
-                        error = null
-                        val began = SystemClock.elapsedRealtime()
-                        val fresh = withTimeoutOrNull(8_000L) { bound.profileTrack(subject).getOrNull() }
-                        ensureActive()
-                        if (!active() || fence != token) return@launch
-                        adopt(fresh, began)
-                        val destination = receipt?.takeIf {
-                            (own || visible.visibilityReceipt != null) && it.settings?.canLink != false &&
-                                it.settings?.revision == visible.settings?.revision &&
-                                it.visibilityReceipt == visible.visibilityReceipt
-                        }?.track?.takeIf { it == track }?.url
-                        if (destination != null) {
-                            try { uriHandler.openUri(destination) }
-                            catch (_: IllegalArgumentException) { error = "Couldn’t open ${track.serviceName}." }
-                        } else error = "This track is no longer available."
-                    } finally {
-                        if (action === currentCoroutineContext()[Job]) action = null
-                    }
-                }
-                action?.start()
-            }) { Text("Open in ${track.serviceName} ↗") }
+            TextButton(enabled = action == null, onClick = { verifyTrack(visible) }) {
+                Text("Open in ${track.serviceName} ↗")
+            }
         }
         visible.settings?.takeIf { it.canLink || track != null }?.let { state ->
             Row {
                 TextButton(enabled = action == null, onClick = {
                     if (!active() || receipt?.settings != state || receipt?.track != track) return@TextButton
                     draft = track?.url.orEmpty()
+                    rejectedAddress = false
                     shared = state.visibility == "connections"
                     error = null
                     notice = null
@@ -256,10 +298,19 @@ internal fun NativeProfileTrackPanel(repository: PulseRepository, viewer: String
                 if (!canLink) Text("Membership no longer includes this track. You can keep it private or remove it.")
                 else Text("Paste a Spotify track or YouTube link. It opens in that service and never plays automatically.")
                 if (canLink) OutlinedTextField(
-                    value = draft, onValueChange = { draft = it.take(2048); shared = false; error = null },
+                    value = draft, onValueChange = { input ->
+                        if (active() && action == null && reviewed != null && !confirmingRemoval) {
+                            shared = false
+                            error = null
+                            rejectedAddress = input.length > 2_048 || input.toByteArray(Charsets.UTF_8).size > 2_048
+                            if (!rejectedAddress) draft = input
+                        }
+                    },
                     enabled = action == null && !confirmingRemoval, label = { Text("Track link") }, singleLine = true
                 )
-                if (canLink && draft.isNotBlank()) {
+                if (canLink && rejectedAddress) {
+                    Text("The pasted link was too long and wasn’t used. Enter a shorter direct link.", color = MaterialTheme.colorScheme.error)
+                } else if (canLink && draft.isNotBlank()) {
                     if (candidate == null) Text("Use a direct Spotify track or YouTube video link.", color = MaterialTheme.colorScheme.error)
                     else Text("${candidate.serviceName} · link tracking parameters removed")
                 }

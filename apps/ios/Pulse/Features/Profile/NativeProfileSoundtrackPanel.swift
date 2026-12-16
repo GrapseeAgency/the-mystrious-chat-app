@@ -567,12 +567,14 @@ private struct NativeProfileTrackPanel: View {
     @State private var receiptUntil: TimeInterval = 0
     @State private var receiptScope: PulseProfileSignedScope?
     @State private var draft = ""
+    @State private var rejectedAddress = false
     @State private var shared = false
     @State private var error: String?
     @State private var confirmingRemoval = false
     @State private var notice: String?
     private enum Edit { case save, keepPrivate, remove }
-    private var candidate: ProfileTrackReceipt.Track? { ProfileTrackReceipt.Track.normalize(draft) }
+    private static let verificationFailed = "Couldn’t verify this link. Refresh to try again."
+    private var candidate: ProfileTrackReceipt.Track? { rejectedAddress ? nil : ProfileTrackReceipt.Track.normalize(draft) }
     @State private var action: Task<Void, Never>?
     @State private var fence = UUID()
     @State private var presentationGeneration = UUID()
@@ -592,7 +594,7 @@ private struct NativeProfileTrackPanel: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Profile track").font(.headline)
                     if let track = receipt.track, receipt.settings?.canLink != false {
-                        Button { open(track, from: receipt, scope: scope) } label: {
+                        Button { verifyTrack(receipt, scope: scope) } label: {
                             Label("Open in \(track.serviceName)", systemImage: "arrow.up.right.square")
                         }
                         .disabled(action != nil)
@@ -602,6 +604,7 @@ private struct NativeProfileTrackPanel: View {
                             guard active(scope), self.receipt?.settings == settings,
                                   self.receipt?.track == receipt.track else { return }
                             draft = receipt.track?.url?.absoluteString ?? ""
+                            rejectedAddress = false
                             shared = settings.visibility == "connections"
                             error = nil
                             notice = nil
@@ -623,6 +626,9 @@ private struct NativeProfileTrackPanel: View {
                 }
             } else if phase == .active, session.isForeground, receiptScope == signed, let error {
                 Text(error).font(.caption).foregroundStyle(.red)
+                if receipt == nil, let scope = signed {
+                    Button("Refresh track") { verifyTrack(scope: scope) }.buttonStyle(.borderless).disabled(action != nil)
+                }
             }
         }
         .task(id: "\(presentationGeneration):\(phase):\(session.isForeground)") {
@@ -640,6 +646,7 @@ private struct NativeProfileTrackPanel: View {
                         }
                         if fresh?.settings?.revision != receipt?.settings?.revision { notice = nil }
                         adopt(fresh, scope: scope, began: began)
+                        if receipt != nil && error == Self.verificationFailed { error = nil }
                     }
                 }
                 do { try await Task.sleep(for: .seconds(session.viewer?.id == subject ? 15 : 9)) } catch { return }
@@ -665,17 +672,22 @@ private struct NativeProfileTrackPanel: View {
             Form {
                 Section("Track") {
                     if reviewed?.canLink == true {
-                    TextField("Spotify or YouTube link", text: Binding(get: { draft }, set: {
-                        draft = String($0.prefix(2048))
+                    TextField("Spotify or YouTube link", text: Binding(get: { draft }, set: { input in
+                        guard active(scope), action == nil, reviewed != nil, !confirmingRemoval else { return }
                         shared = false
                         error = nil
+                        rejectedAddress = input.utf8.prefix(2_049).count > 2_048
+                        if !rejectedAddress { draft = input }
                     }))
                     .keyboardType(.URL)
                     .textContentType(.URL)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .disabled(confirmingRemoval)
-                    if !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    if rejectedAddress {
+                        Text("The pasted link was too long and wasn’t used. Enter a shorter direct link.")
+                            .font(.footnote).foregroundStyle(.red)
+                    } else if !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                         if let candidate { Text("\(candidate.serviceName) · link tracking parameters removed").font(.footnote) }
                         else { Text("Use a direct Spotify track or YouTube video link.").font(.footnote).foregroundStyle(.red) }
                     }
@@ -728,28 +740,49 @@ private struct NativeProfileTrackPanel: View {
         receiptScope = scope
     }
 
-    private func open(_ track: ProfileTrackReceipt.Track, from original: ProfileTrackReceipt, scope: PulseProfileSignedScope) {
-        guard active(scope), action == nil,
-              original.settings != nil || (original.visibilityReceipt != nil && receiptUntil > ProcessInfo.processInfo.systemUptime) else { return }
+    // A refresh only reloads the signed link. Only an explicit Open carries a destination.
+    private func verifyTrack(_ original: ProfileTrackReceipt? = nil, scope: PulseProfileSignedScope) {
+        guard active(scope), action == nil, receiptScope == scope else { return }
+        let target = original?.track
+        if let original {
+            guard let target, let showing = receipt, showing.track == target, showing.settings == original.settings,
+                  showing.visibilityReceipt == original.visibilityReceipt,
+                  original.settings != nil || (original.visibilityReceipt != nil && receiptUntil > ProcessInfo.processInfo.systemUptime) else { return }
+        } else if receipt != nil { return }
+
         let api = session.api
         let operation = UUID()
         fence = operation
-        error = nil
         action = Task { @MainActor in
             defer { if fence == operation { action = nil } }
             guard active(scope), fence == operation else { return }
+            error = nil
             let began = ProcessInfo.processInfo.systemUptime
-            let fresh = try? await api.profileTrack(subject: subject)
+            let fresh: ProfileTrackReceipt?
+            do {
+                fresh = try await api.profileTrack(subject: subject)
+            } catch {
+                guard active(scope), fence == operation else { return }
+                adopt(nil, scope: scope, began: began)
+                error = Self.verificationFailed
+                return
+            }
             guard active(scope), fence == operation else { return }
             adopt(fresh, scope: scope, began: began)
-            guard let confirmed = receipt, confirmed.track == track, confirmed.settings?.canLink != false,
+            guard let original, let target else {
+                if receipt == nil { error = "No profile link is available right now." }
+                return
+            }
+            guard let confirmed = receipt, confirmed.track == target, confirmed.settings?.canLink != false,
                   confirmed.settings?.revision == original.settings?.revision,
-                  confirmed.visibilityReceipt == original.visibilityReceipt, let url = track.url else {
-                error = "This track is no longer available."
+                  confirmed.visibilityReceipt == original.visibilityReceipt,
+                  original.settings != nil || receiptUntil > ProcessInfo.processInfo.systemUptime,
+                  let url = confirmed.track?.url else {
+                error = "The link changed or is no longer available. Tap the current link if shown."
                 return
             }
             openURL(url) { accepted in
-                if !accepted, active(scope), fence == operation { error = "Couldn’t open \(track.serviceName)." }
+                if !accepted, active(scope), fence == operation { error = "Couldn’t open \(target.serviceName)." }
             }
         }
     }
@@ -776,15 +809,24 @@ private struct NativeProfileTrackPanel: View {
         fence = operation
         error = nil
         notice = nil
-        func settle(_ saved: ProfileTrackReceipt) {
+        func settle(_ saved: ProfileTrackReceipt, requestConfirmed: Bool = true) {
             receipt = saved
             reviewed = nil
             confirmingRemoval = false
             error = nil
-            switch edit {
-            case .keepPrivate: notice = "Track kept. Only you can see it."
-            case .remove: notice = "Track removed."
-            case .save: notice = publish ? "Shared with connections." : "Saved for you only."
+            if !requestConfirmed {
+                let observed: String
+                if saved.track == nil { observed = "No profile track is currently saved." }
+                else if saved.settings?.canLink != true { observed = "A track is saved but currently hidden." }
+                else if saved.settings?.visibility == "connections" { observed = "This track is currently shared with connections." }
+                else { observed = "This track is currently private." }
+                notice = observed + " This change wasn’t confirmed."
+            } else {
+                switch edit {
+                case .keepPrivate: notice = "Track kept. Only you can see it."
+                case .remove: notice = "Track removed."
+                case .save: notice = publish ? "Shared with connections." : "Saved for you only."
+                }
             }
         }
         action = Task { @MainActor in
@@ -801,7 +843,8 @@ private struct NativeProfileTrackPanel: View {
                 if let fresh, let settings = fresh.settings,
                    (review.revision...(review.revision + 1)).contains(settings.revision),
                    fresh.track == expected, settings.visibility == visibility {
-                    settle(fresh)
+                    // GET notices the current value; it cannot acknowledge this operation.
+                    settle(fresh, requestConfirmed: false)
                 } else {
                     receipt = fresh
                     error = (failure as? PulseAPIClient.Failure)?.message ?? "The change wasn’t confirmed."
@@ -820,6 +863,7 @@ private struct NativeProfileTrackPanel: View {
         receiptScope = nil
         reviewed = nil
         draft = ""
+        rejectedAddress = false
         shared = false
         confirmingRemoval = false
         notice = nil
