@@ -1,0 +1,37 @@
+{
+  "parent_sha256": "81a62227d461f258da8fa24b2ef9b841c7944e4bc23a4ba8f18cee4d5fb362dd",
+  "actors": [
+    "Acer | young leaf pairs \u00b7 original node stations",
+    "Acer | sheltered lateral fans"
+  ],
+  "source": {
+    "node": "sway",
+    "id": "Attribute"
+  },
+  "orientation_signal": {
+    "node": "Math.005",
+    "id": "Value_001"
+  },
+  "orientation_consumers": [
+    {
+      "node": "Math.006",
+      "id": "Value",
+      "scope": "sheltered mature plant: native fast pitch only"
+    },
+    {
+      "node": "Delayed side flutter",
+      "id": "Value",
+      "scope": "first leaves: native petiole torsion only"
+    }
+  ],
+  "seed_time": {
+    "node": "Math.004",
+    "id": "Value"
+  },
+  "old_phase_sum": {
+    "node": "Math.005",
+    "id": "Value"
+  },
+  "source_inventory_sha256": "d10390c7561bbf4d17f73b332ea35ef0438b85f1d90fd9169e0ee632611cbce4",
+  "specification": "Reroute only one native angle per existing foliage bank. The initial two-axis candidate is not used. Young opening pitch and sheltered torsion now remain exact, while free-flight already uses its original Math.005 path."
+}

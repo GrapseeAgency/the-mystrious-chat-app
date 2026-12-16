@@ -1,0 +1,240 @@
+{
+  "matched_motion": [
+    {
+      "frame": 20,
+      "camera": "YG",
+      "before_sha256": "a1c0434026d828ef525a5fa8f31ed34d002ee9f086c182da1e556ee66b5b7bac",
+      "after_sha256": "3c107ab92b3db37ef14e49c633c884084410ea9f018e500fd4ab2d9385bd742d",
+      "pixel_exact": false,
+      "difference_gt3": 12406,
+      "peak_difference": 169,
+      "mean_difference": 1.192431529903628,
+      "bbox_gt3": [
+        14,
+        0,
+        447,
+        335
+      ],
+      "identical_native_optics": true
+    },
+    {
+      "frame": 21,
+      "camera": "YG",
+      "before_sha256": "cc48b5d6b21440b2ca571103db4acc6c67a7d20ddd853b17dbbe376a184fdeb4",
+      "after_sha256": "a103a9d10eec89b9ce2063633cc88398b9c3c162f8a72d2edbec9f7c486c8eae",
+      "pixel_exact": false,
+      "difference_gt3": 14140,
+      "peak_difference": 145,
+      "mean_difference": 1.222087142148526,
+      "bbox_gt3": [
+        143,
+        20,
+        447,
+        335
+      ],
+      "identical_native_optics": true
+    },
+    {
+      "frame": 22,
+      "camera": "YG",
+      "before_sha256": "b795e5066e1745d68a9510e3c8cee0ab1ccc4e50dbb7591d14ec9fbca2e8fd24",
+      "after_sha256": "30e40b715f3963b9b396b1e57a13da83f7f9ac3592346889e1b7048764f62ee3",
+      "pixel_exact": false,
+      "difference_gt3": 13155,
+      "peak_difference": 145,
+      "mean_difference": 1.1624216092687074,
+      "bbox_gt3": [
+        42,
+        18,
+        447,
+        335
+      ],
+      "identical_native_optics": true
+    },
+    {
+      "frame": 23,
+      "camera": "YG",
+      "before_sha256": "b7990311b8d0eeb13691dcba613a27f896806f248a0dcf7b2d9ab28f92b15b2a",
+      "after_sha256": "0feb30168b925c1c86d3899eec323356f2765592812d0a65b94fc6dce9ca3537",
+      "pixel_exact": false,
+      "difference_gt3": 14897,
+      "peak_difference": 141,
+      "mean_difference": 1.3039058071145124,
+      "bbox_gt3": [
+        14,
+        17,
+        447,
+        335
+      ],
+      "identical_native_optics": true
+    },
+    {
+      "frame": 24,
+      "camera": "YG",
+      "before_sha256": "9115c74c0e8e7c10c6e0d1a002be018ed85c5c95105c49bc1ba7f2b5feb47d6f",
+      "after_sha256": "e9aeb19a0ce43c19f7399da750976639a1cd785425fdedd0ce2a3388370f1e18",
+      "pixel_exact": false,
+      "difference_gt3": 15221,
+      "peak_difference": 146,
+      "mean_difference": 1.3415355725623583,
+      "bbox_gt3": [
+        0,
+        16,
+        447,
+        335
+      ],
+      "identical_native_optics": true
+    },
+    {
+      "frame": 25,
+      "camera": "YG",
+      "before_sha256": "1a23fed9651dd368a126bc721bcc5f1302c18b3c30919f1f2816f39efd82a2ea",
+      "after_sha256": "8376d35a0b6b17245cf17f7cc418de9b6f053f69a8716a0e4edbd276309ef577",
+      "pixel_exact": false,
+      "difference_gt3": 17636,
+      "peak_difference": 175,
+      "mean_difference": 1.5972709396258504,
+      "bbox_gt3": [
+        14,
+        16,
+        447,
+        335
+      ],
+      "identical_native_optics": true
+    },
+    {
+      "frame": 2697,
+      "camera": "SW",
+      "before_sha256": "aa32314179234d8fc628a3f52b5e073cf51a862d5b2491fa923b13aba79970e6",
+      "after_sha256": "cacb387451453fb2cf476419011c7f445bfba039482423c0ae633ef03558c863",
+      "pixel_exact": false,
+      "difference_gt3": 28340,
+      "peak_difference": 102,
+      "mean_difference": 2.074860933956916,
+      "bbox_gt3": [
+        0,
+        0,
+        447,
+        335
+      ],
+      "identical_native_optics": true
+    },
+    {
+      "frame": 2698,
+      "camera": "SW",
+      "before_sha256": "b92ac9555ccb89e619b5851605bb169a57f0ef5601a77dc932005cdd5cdd9b47",
+      "after_sha256": "faf2262ee48ec93892ff0ab9adfd6b1ae03aed8b2753a60fbff62cdbc3d0538f",
+      "pixel_exact": false,
+      "difference_gt3": 28496,
+      "peak_difference": 110,
+      "mean_difference": 2.1148047760770976,
+      "bbox_gt3": [
+        0,
+        0,
+        447,
+        335
+      ],
+      "identical_native_optics": true
+    },
+    {
+      "frame": 2699,
+      "camera": "SW",
+      "before_sha256": "561437ab8d2748bf07f5775896d2cd13b7039130693cd4f5c58aa48336496e91",
+      "after_sha256": "c7f2f6aac41324f5e3d58d9250d2ef857c7d26f145f2d17809c487df097b6661",
+      "pixel_exact": false,
+      "difference_gt3": 28679,
+      "peak_difference": 104,
+      "mean_difference": 2.1356558248299318,
+      "bbox_gt3": [
+        0,
+        0,
+        446,
+        335
+      ],
+      "identical_native_optics": true
+    },
+    {
+      "frame": 2700,
+      "camera": "SW",
+      "before_sha256": "ed0fba8fc82a36514f9eff15ae481ac3f46df3ff3074619d5434285b19fb2432",
+      "after_sha256": "913e80f544681095a88a8d5a967fb3a4e810988cf1aad42a59463eaeef07336d",
+      "pixel_exact": false,
+      "difference_gt3": 28155,
+      "peak_difference": 105,
+      "mean_difference": 2.213114282171202,
+      "bbox_gt3": [
+        0,
+        0,
+        441,
+        335
+      ],
+      "identical_native_optics": true
+    },
+    {
+      "frame": 2701,
+      "camera": "SW",
+      "before_sha256": "1e4c43e1fac646489049ab47d2984bbf14e8cb18c16c5ed2dd77fa8743804716",
+      "after_sha256": "5d324e6a88aca987dac6db1417fba45eb120d6461b3a1a31a7a8253cab796f4a",
+      "pixel_exact": false,
+      "difference_gt3": 27991,
+      "peak_difference": 101,
+      "mean_difference": 2.1113126240079363,
+      "bbox_gt3": [
+        0,
+        0,
+        446,
+        335
+      ],
+      "identical_native_optics": true
+    },
+    {
+      "frame": 2702,
+      "camera": "SW",
+      "before_sha256": "58b3c6e1e1c71410b716739462ed1e04a33ef59ef449cfa651a9509ed65f4ac8",
+      "after_sha256": "44d88e1c06dd26c4c48155d3d983704fc4f2ce6637dbbcb15e8a1331306366ad",
+      "pixel_exact": false,
+      "difference_gt3": 26832,
+      "peak_difference": 92,
+      "mean_difference": 2.018886851615646,
+      "bbox_gt3": [
+        0,
+        0,
+        434,
+        335
+      ],
+      "identical_native_optics": true
+    }
+  ],
+  "inherited_controls": [
+    {
+      "frame": 2982,
+      "camera": "MC",
+      "before_sha256": "f2dceba6a91496a5ad36b3f751fd0033899e9968c6a9db9f9af3bb14cc53ac4f",
+      "after_sha256": "8c8417632621b92d22a60ba21333efe2e7439b8518d49bdb876e0b36affdeee8",
+      "pixel_exact": true,
+      "difference_gt3": 0,
+      "peak_difference": 0,
+      "mean_difference": 0.0,
+      "bbox_gt3": [],
+      "identical_native_optics": true,
+      "published_reference": "Proof/Portrait/cycle-02-MC2982.png"
+    },
+    {
+      "frame": 3004,
+      "camera": "MC",
+      "before_sha256": "0fb59eca1e490e00091955b7dfd73e82fb26413c8d80dfb23652d5297ea48304",
+      "after_sha256": "6d7bb1aad2fca56203e91501594ad18c1a25fc5f525d379dfafc8ac65d3ec3e3",
+      "pixel_exact": true,
+      "difference_gt3": 0,
+      "peak_difference": 0,
+      "mean_difference": 0.0,
+      "bbox_gt3": [],
+      "identical_native_optics": true,
+      "published_reference": "Proof/Portrait/cycle-03-MC3004.png"
+    }
+  ],
+  "exact_base": "38c066b04b01bfd49e6fee9009138f3b169c609e",
+  "previous_published_checksum_manifest": "2d8d80e4e9b64a89d14b1f34d9876f72ff1d5b1a00db4dfe07f87c714307e46c",
+  "preview_exports": "Only temporary private review outputs; pixel files are not stored in the release archive.",
+  "direct_native_control_note": "Current Cycles renders compared with same-frame published A Leaf Seat controls after checking the original PNG and optics receipt against its signed main archive manifest."
+}
