@@ -6616,7 +6616,14 @@ final class RoomViewModel: ObservableObject {
             guard !Task.isCancelled, maskReadTicket == ticket,
                   session.ownsSignedRoomRead(api, generation: epoch, store: store),
                   maskContextCurrent(session, owner: owner), !maskBusy else { return }
-            let retired = !result.transportAvailable && result.retiredStartClientId == pending?.id ? pending : nil
+            // A second room presentation may have started a Mask since this read.
+            // A disabled legacy response is not proof of retirement.
+            guard try store.pendingMaskStart(owner: owner, room: conversationId) == pending else {
+                maskUnconfirmed = true
+                return
+            }
+            let retired = result.authoritativeActiveSnapshot && !result.transportAvailable &&
+                result.retiredStartClientId == pending?.id ? pending : nil
             if result.authoritativeActiveSnapshot {
                 try store.applyOwnMaskSnapshot(result, owner: owner, room: conversationId, request: snapshot, completing: retired)
             } else {
@@ -6625,7 +6632,6 @@ final class RoomViewModel: ObservableObject {
                 if result.sessions.contains(where: { $0.endedAt == nil && $0.revealedAt == nil }) {
                     try store.applyOwnMaskSnapshot(result, owner: owner, room: conversationId, request: snapshot)
                 }
-                if let retired { try store.finishPendingMaskStart(retired, owner: owner, room: conversationId) }
             }
             if retired != nil { pendingMaskStart = nil }
             if !background || ownedMasks != result.sessions || maskRecentBefore != result.nextBefore {
@@ -6833,10 +6839,25 @@ final class RoomViewModel: ObservableObject {
                    (failure.code == "mask_audience" && (failure.status == 403 || failure.status == 409)) ||
                     (failure.code == "mask_start_conflict" && failure.status == 409) {
                     do {
-                        try store.finishPendingMaskStart(attempt, owner: owner, room: self.conversationId)
+                        // A refused start is not a snapshot of the current identity.
+                        // A different device might already have an active Mask.
+                        let snapshot = store.beginOwnMaskSnapshot()
+                        let page = try await api.nativeMaskSessions(conversationId: self.conversationId)
+                        guard ownsReview(), page.authoritativeActiveSnapshot else { throw CocoaError(.userCancelled) }
+                        try store.applyOwnMaskSnapshot(page, owner: owner, room: self.conversationId,
+                                                       request: snapshot, completing: attempt)
                         self.pendingMaskStart = nil
+                        self.ownedMasks = page.sessions
+                        self.maskTransportAvailable = page.transportAvailable
+                        self.maskAudienceEligible = page.audienceEligible
+                        self.maskRecentBefore = page.nextBefore
+                        self.maskControlReady = page.transportAvailable || !page.sessions.isEmpty
+                        self.showRecentMasks()
+                        if !page.transportAvailable { self.clearMaskAttributions() }
+                        self.maskUnconfirmed = false
                     } catch {
-                        self.errorText = "The saved mask change could not be cleared. Refresh before sending."
+                        guard ownsReview() else { return }
+                        self.errorText = "Mask status is still unconfirmed. Your draft is kept. Refresh before sending."
                         return
                     }
                     self.errorText = failure.message ?? "Mask selection refused. Refresh before choosing a mask."

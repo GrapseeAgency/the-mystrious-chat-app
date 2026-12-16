@@ -2355,7 +2355,21 @@ struct MirrorRoomView: View {
     @ObservedObject var session: PulseSession
     let onBack: () -> Void
     let onMaskControls: (WireConversationSummary) -> Void
-    @State private var maskReview: ReviewedRoomMediaScope?
+    // Recovering a held named draft must not transfer it to the masked composer.
+    private enum MaskReviewAction {
+        case check
+        case retry(PulsePendingMaskStart)
+        case end(WireNativeMaskSession)
+    }
+    private struct MaskReview {
+        let id = UUID()
+        let scope: ReviewedRoomMediaScope
+        let action: MaskReviewAction
+        let allowRouting: Bool
+    }
+    @State private var maskReview: MaskReview?
+    @State private var maskDecision: MaskReview?
+    @State private var maskHeldHere = false
     @State private var dmRetired = false
     @State private var readVisitID = UUID()
     @State private var isReadingTail = false
@@ -2411,7 +2425,7 @@ struct MirrorRoomView: View {
         !dmRetired && !recording && activeSheet == nil && !cameraOpen && !docPickerOpen && !photoPickerOpen &&
             cameraReview == nil && fileReview == nil && photoReview == nil && oneTimeRequest == nil &&
             oneTimeTarget == nil && threadPresentation == nil && quoteDestination == nil && quoteOpenRequest == nil &&
-            !roomOperations.pending.contains("open-thread") && deleteOwnTarget == nil && maskReview == nil
+            !roomOperations.pending.contains("open-thread") && deleteOwnTarget == nil && maskReview == nil && maskDecision == nil
     }
     @State private var receiptMembersRefresh = PulseCoalescedRefresh()
     @StateObject private var privacyEvidence = PulseRoomPrivacyEvidence()
@@ -2640,15 +2654,7 @@ struct MirrorRoomView: View {
                 localAttachmentReview(staged)
             }
             roomHeader
-            if let review=maskReview {
-                HStack(spacing:8) {
-                    ProgressView().accessibilityHidden(true)
-                    Text("Checking group Mask access…").font(.caption)
-                    Spacer()
-                    Button("Cancel"){if maskReview?.id==review.id {maskReview=nil}}
-                        .font(.caption).frame(minHeight:44)
-                }.padding(.horizontal,12)
-            }
+            mirrorMaskRecovery
             if row.isGroup {
                 TopicBar(topics: mirrorTopics, activeTopicId: selectedTopicId,
                     onSelect: selectMirrorTopic, onCreate: { _, _ in }, onRetire: retireMirrorTopic,
@@ -2911,6 +2917,7 @@ struct MirrorRoomView: View {
                     .overlay(shape.strokeBorder(roomHighContrast ? Color.white.opacity(0.58) : MirrorArt.hairline,
                                                 lineWidth: 1).allowsHitTesting(false))
                     .clipShape(shape)
+                    .disabled(maskReview != nil || maskDecision != nil)
 
                     Button {
                         if hasSendPayload {
@@ -2928,6 +2935,7 @@ struct MirrorRoomView: View {
                             .rotationEffect(.degrees(hasSendPayload ? 0 : (trayOpen ? 45 : 0)))
                     }
                     .buttonStyle(.plain)
+                    .disabled(maskReview != nil || maskDecision != nil || (hasSendPayload && maskHeldHere))
                     .accessibilityLabel(hasSendPayload ? (treatmentNeedsReview ? "Review message treatment before sending" : "Send message")
                         : (trayOpen ? "Close more actions" : "More message actions"))
                 }
@@ -3129,6 +3137,7 @@ struct MirrorRoomView: View {
             clearOneTimePresentation()
         }
         .onChange(of: session.sessionGeneration) { _, _ in
+            maskReview = nil; maskDecision = nil
             replyReview = nil; threadPresentation = nil; quoteJump = nil
             cancelMirrorQuoteOpen()
             resetMirrorTopics()
@@ -3139,6 +3148,7 @@ struct MirrorRoomView: View {
             if activeSheet == .reactionObjects || activeSheet == .poll || activeSheet == .sticker { activeSheet = nil }
         }
         .onChange(of: session.api.baseURL) { _, _ in
+            maskReview = nil; maskDecision = nil
             replyReview = nil; threadPresentation = nil; quoteJump = nil
             cancelMirrorQuoteOpen()
             resetMirrorTopics()
@@ -3148,35 +3158,15 @@ struct MirrorRoomView: View {
             reactionGalleryScope = nil; richReview = nil
             if activeSheet == .reactionObjects || activeSheet == .poll || activeSheet == .sticker { activeSheet = nil }
         }
-        .task(id:maskReview?.id) {
-            guard let scope=maskReview else{return}
-            defer { if maskReview?.id==scope.id {maskReview=nil} }
-            func here() -> Bool {
-                !Task.isCancelled && maskReview?.id==scope.id && scenePhase == .active &&
-                scope.visit==readVisitID && scope.room==row.id && scope.currentStore(session,requireVisible:true) != nil
-            }
-            guard here(),mirrorMaskCanLeaveComposer else{return}
-            do {
-                // The response validates the authenticated owner and exact group. Only identity
-                // and membership travel to the native room; no aliases, draft or message copy.
-                let status=try await session.api.nativeMaskSessions(conversationId:scope.room)
-                guard here(),let store=scope.currentStore(session,requireVisible:true),
-                      let summary=mirrorSummary(scope),summary.isGroup,mirrorMaskCanLeaveComposer else{return}
-                // Keep recovery reachable when availability changes after an interrupted start.
-                // The receiving composer reopens its own account/room journal and reconciles the exact operation.
-                let pending=try store.pendingMaskStart(owner:scope.signed.owner,room:scope.room)
-                if !status.transportAvailable && status.sessions.isEmpty && pending==nil {
-                    session.toasts.show("Mask Mode isn’t available in this group right now.")
-                    return
-                }
-                onMaskControls(summary)
-            } catch {
-                if here(){session.toasts.show("Couldn’t confirm Mask access for this group. Try again.")}
-            }
+        .task(id: maskReview?.id) {
+            if let request = maskReview { await reviewMirrorMask(request) }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active { maskReview = nil; maskDecision = nil }
         }
         .onChange(of: session.isForeground) { _, active in
             if !active {
-                maskReview=nil
+                maskReview = nil; maskDecision = nil
                 plainTreatmentReview = nil
                 if savedTreatment != nil { treatmentNeedsReview = true }
                 clearOneTimePresentation(); cancelMirrorQuoteOpen()
@@ -3186,6 +3176,7 @@ struct MirrorRoomView: View {
         .onChange(of: session.activeRoomId) { _, room in
             // A full-screen lightbox may suspend the presenting room.
             // A different room or a pending request losing its room is stale.
+            if room != row.id { maskReview = nil; maskDecision = nil }
             if room != row.id && (room != nil || oneTimeTarget == nil) { clearOneTimePresentation() }
         }
         .onDisappear{ownDeletion.invalidate()}
@@ -3260,6 +3251,7 @@ struct MirrorRoomView: View {
             checkMirrorTreatment()
         }
         .onDisappear {
+            maskReview = nil; maskDecision = nil
             plainTreatmentReview = nil
             if savedTreatment != nil { treatmentNeedsReview = true }
             // A presented full-screen cover owns the bytes and is dismissed by
@@ -3581,30 +3573,165 @@ struct MirrorRoomView: View {
         if closePreview { quoteDestination = nil; pendingRoomFocus = nil }
     }
 
-    // Do not reparent a typed/staged send, armed anonymous choice, reply or topic into another composer.
-    private var mirrorMaskCanLeaveComposer: Bool {
-        !recording && voiceJournalId==nil && voiceRoomScope==nil && draftText.isEmpty &&
-        localAttachment==nil && localAttachmentCaption.isEmpty && !anonNext && mirrorMayUsePlainDraft &&
-        replyReview==nil && selectedTopicId==nil && activeSheet==nil && !trayOpen && !topicCreateInFlight &&
-        !docPickerOpen && !photoPickerOpen && !cameraOpen && fileReview==nil && photoReview==nil && cameraReview==nil &&
+    // This flag is only an affordance. The durable store still checks both holds
+    // in the enqueue transaction, including writes made by a different window.
+    private func refreshMirrorMaskHold(_ store: PulseStore, owner: String) {
+        guard row.isGroup, row.id.hasPrefix("g_") else { maskHeldHere = false; return }
+        do {
+            maskHeldHere = try store.hasKnownOwnMaskHold(owner: owner, room: row.id) ||
+                store.hasPendingMaskStart(room: row.id)
+        } catch { maskHeldHere = true }
+    }
+
+    @ViewBuilder private var mirrorMaskRecovery: some View {
+        if let review = maskReview {
+            HStack(spacing: 8) {
+                ProgressView().accessibilityHidden(true)
+                if case .check = review.action {
+                    Text("Checking Mask status…")
+                    Spacer()
+                    Button("Cancel") { if maskReview?.id == review.id { maskReview = nil } }.frame(minHeight: 44)
+                } else {
+                    Text("Confirming Mask change…")
+                    Spacer()
+                }
+            }.font(.caption).padding(.horizontal, 12)
+        } else if let decision = maskDecision {
+            VStack(alignment: .leading, spacing: 4) {
+                switch decision.action {
+                case .retry(let start):
+                    Text("Your \(start.avatar) request is unconfirmed. Retrying may activate this mask. Your draft stays here and won’t send.")
+                case .end(let mask):
+                    Text("\(mask.alias) is active. Ending it keeps earlier messages masked. Your draft stays here for a separate Send under your name.")
+                case .check: EmptyView()
+                }
+                HStack {
+                    Button("Keep as is") {
+                        if maskDecision?.id == decision.id { maskDecision = nil }
+                    }.frame(minHeight: 44)
+                    Spacer()
+                    Button {
+                        guard maskDecision?.id == decision.id else { return }
+                        maskDecision = nil
+                        maskReview = decision
+                    } label: {
+                        if case .retry = decision.action { Text("Retry same request") }
+                        else { Text("End without revealing") }
+                    }.frame(minHeight: 44)
+                }
+            }
+            .font(.caption).padding(.horizontal, 12)
+        } else if maskHeldHere {
+            HStack(spacing: 8) {
+                Text("Sending paused. Check your mask before sending by name.")
+                Spacer()
+                Button("Review mask", action: beginMirrorMaskControls).frame(minHeight: 44)
+            }.font(.caption).padding(.horizontal, 12)
+        }
+    }
+
+    private var mirrorMaskCanReview: Bool {
+        !recording && voiceJournalId == nil && voiceRoomScope == nil &&
+        !anonNext && activeSheet == nil && !trayOpen && !topicCreateInFlight && plainTreatmentReview == nil &&
+        roomThemeReview == nil && pendingRoomTheme == nil && !docPickerOpen && !photoPickerOpen &&
+        !cameraOpen && fileReview == nil && photoReview == nil && cameraReview == nil &&
         roomOperations.pending.isEmpty && topicOperations.pending.isEmpty &&
-        threadPresentation==nil && quoteDestination==nil && quoteOpenRequest==nil &&
-        oneTimeTarget==nil && oneTimeRequest==nil && deleteOwnTarget==nil
+        threadPresentation == nil && quoteDestination == nil && quoteOpenRequest == nil &&
+        oneTimeTarget == nil && oneTimeRequest == nil && deleteOwnTarget == nil
+    }
+
+    // Only an empty, unarmed composer can ever take the route to Mask Studio.
+    private var mirrorMaskCanLeaveComposer: Bool {
+        mirrorMaskCanReview && draftText.isEmpty && mirrorMayUsePlainDraft && draftJournal?.isCurrentOwner == true &&
+        localAttachment == nil && localAttachmentCaption.isEmpty && replyReview == nil && selectedTopicId == nil
     }
 
     private func beginMirrorMaskControls() {
-        menuOpen=false
-        guard row.isGroup,row.id.hasPrefix("g_"),scenePhase == .active,maskReview==nil else{return}
-        guard mirrorMaskCanLeaveComposer else {
-            session.toasts.show("Finish or dismiss the current draft, reply, or topic before opening Mask controls.")
+        menuOpen = false
+        guard row.isGroup, row.id.hasPrefix("g_"), scenePhase == .active,
+              maskReview == nil, maskDecision == nil else { return }
+        trayOpen = false
+        guard mirrorMaskCanReview else {
+            session.toasts.show(anonNext ? "Turn off Incognito before reviewing Mask Mode." :
+                "Finish the current action first. Your text can stay.")
             return
         }
-        guard let scope=ReviewedRoomMediaScope(session:session,room:row.id,visit:readVisitID),
-              mirrorSummary(scope)?.isGroup==true else {
+        guard let scope = ReviewedRoomMediaScope(session: session, room: row.id, visit: readVisitID),
+              mirrorSummary(scope)?.isGroup == true else {
             session.toasts.show("This group could not be confirmed.")
             return
         }
-        maskReview=scope
+        maskReview = MaskReview(scope: scope, action: .check, allowRouting: mirrorMaskCanLeaveComposer)
+    }
+
+    private func reviewMirrorMask(_ request: MaskReview) async {
+        let scope = request.scope
+        let room = scope.room, owner = scope.signed.owner
+        defer { if maskReview?.id == request.id { maskReview = nil } }
+        guard let store = scope.currentStore(session, requireVisible: true), store.composerOwner == owner else { return }
+        let api = session.api
+        func here() -> Bool {
+            !Task.isCancelled && maskReview?.id == request.id && scenePhase == .active &&
+            scope.visit == readVisitID && room == row.id && scope.currentStore(session, requireVisible: true) === store &&
+            session.ownsSignedRoomRead(api, generation: scope.signed.epoch, store: store)
+        }
+        guard here(), mirrorMaskCanReview, mirrorSummary(scope)?.isGroup == true else { return }
+        defer { if here() { refreshMirrorMaskHold(store, owner: owner) } }
+        do {
+            let pending = try store.pendingMaskStart(owner: owner, room: room)
+            let known = try store.hasKnownOwnMaskHold(owner: owner, room: room)
+            var completing: PulsePendingMaskStart?
+            switch request.action {
+            case .check: break
+            case .end(let mask):
+                guard known, pending == nil, mask.endedAt == nil, mask.revealedAt == nil else { throw CocoaError(.userCancelled) }
+                // Only this exact session can end. Never reveal or send a message from this path.
+                _ = try await api.endNativeMask(conversationId: room, id: mask.id, reveal: false)
+            case .retry(let original):
+                guard pending == original else { throw CocoaError(.userCancelled) }
+                do {
+                    _ = try await api.startNativeMask(conversationId: room, avatar: original.avatar, clientId: original.id)
+                } catch let failure as PulseAPIClient.Failure where
+                    (failure.code == "mask_audience" && (failure.status == 403 || failure.status == 409)) ||
+                    (failure.code == "mask_start_conflict" && failure.status == 409) {
+                    // A definitive refusal also needs a fresh signed status before releasing the hold.
+                }
+                completing = original
+            }
+            guard here() else { return }
+            let version = store.beginOwnMaskSnapshot()
+            let page = try await api.nativeMaskSessions(conversationId: room, pendingStart: completing == nil ? pending?.id : nil)
+            guard here(), try store.pendingMaskStart(owner: owner, room: room) == pending else { return }
+            let active = page.sessions.first { $0.endedAt == nil && $0.revealedAt == nil }
+            if let pending, !page.transportAvailable, page.retiredStartClientId == pending.id {
+                completing = pending
+            }
+            if page.authoritativeActiveSnapshot || (active != nil && completing == nil) {
+                try store.applyOwnMaskSnapshot(page, owner: owner, room: room, request: version, completing: completing)
+            } else if known || pending != nil {
+                // An unversioned, empty disabled response cannot retire either kind of hold.
+                session.toasts.show("Mask status is still unconfirmed. Your draft is kept. Check again when the service is available.")
+                return
+            }
+            guard here(), mirrorMaskCanReview, let summary = mirrorSummary(scope), summary.isGroup else { return }
+            let unresolved = try store.pendingMaskStart(owner: owner, room: room)
+            if request.allowRouting && mirrorMaskCanLeaveComposer &&
+                (page.transportAvailable || !page.sessions.isEmpty || unresolved != nil) {
+                onMaskControls(summary)
+            } else if let unresolved, page.transportAvailable {
+                maskDecision = MaskReview(scope: scope, action: .retry(unresolved), allowRouting: false)
+            } else if let active {
+                maskDecision = MaskReview(scope: scope, action: .end(active), allowRouting: false)
+            } else if known || pending != nil {
+                session.toasts.show("No active mask. Your draft is kept. Nothing was sent.")
+            } else if !page.transportAvailable {
+                session.toasts.show("Mask Mode isn’t available in this group right now.")
+            } else {
+                session.toasts.show("No active mask. Finish your draft or reply before wearing a new mask.")
+            }
+        } catch {
+            if here() { session.toasts.show("Couldn’t confirm your mask. Your draft is kept. Check again before sending.") }
+        }
     }
 
     private func beginMirrorRoomSearch() {
@@ -4098,6 +4225,7 @@ struct MirrorRoomView: View {
         guard session.ready, !dmRetired, session.isForeground,
               session.ownsRoomReadVisit(conversationId: row.id, entryID: readVisitID),
               let owner = session.viewer?.id, let store = session.store, store.composerOwner == owner else { return }
+        refreshMirrorMaskHold(store, owner: owner)
         if draftJournal == nil || (reclaim && draftJournal?.isCurrentOwner != true) {
             let firstVisit = draftJournal == nil
             let journal = PulseDraftJournal(store: store, conversationId: row.id)
@@ -4170,7 +4298,7 @@ struct MirrorRoomView: View {
     private var mirrorMayPreviewSoundWord: Bool {
         armedEffect == "soundword" && treatmentReady && !treatmentNeedsReview && !anonNext &&
         !recording && localAttachment == nil && plainTreatmentReview == nil && !trayOpen &&
-        activeSheet == nil && maskReview == nil && treatmentDestination() != nil
+        activeSheet == nil && maskReview == nil && maskDecision == nil && !maskHeldHere && treatmentDestination() != nil
     }
 
     @ViewBuilder private var mirrorSoundPreview: some View {
@@ -4217,7 +4345,7 @@ struct MirrorRoomView: View {
     }
 
     private func send() {
-        guard !dmRetired else { return }
+        guard !dmRetired, maskReview == nil, maskDecision == nil, !maskHeldHere else { return }
         if localAttachment != nil {sendLocalAttachment();return}
         let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else {
@@ -4262,6 +4390,8 @@ struct MirrorRoomView: View {
             session.outbox?.reloadPending()
             session.flushOutbox()
         } catch {
+            refreshMirrorMaskHold(store, owner: viewer.id)
+            if maskHeldHere { return }
             checkMirrorTreatment()
             session.toasts.show("Message was not queued. Your draft and effect are kept.")
         }
@@ -4799,6 +4929,7 @@ struct MirrorRoomView: View {
             }
             HStack{
                 Button("Send "+term){sendLocalAttachment()}
+                    .disabled(maskHeldHere || maskReview != nil || maskDecision != nil)
                 Button("Discard "+term,role:.destructive){discardLocalAttachment()}
             }.font(.caption.weight(.semibold))
         }.padding(12).modifier(PulseBotanicalPanelChrome())
@@ -4853,6 +4984,10 @@ struct MirrorRoomView: View {
     }
 
     private func sendLocalAttachment() {
+        guard !maskHeldHere, maskReview == nil, maskDecision == nil else {
+            session.toasts.show("Your attachment is kept. Check your mask before sending by name.")
+            return
+        }
         guard !anonNext, let displayed = localAttachment, !displayed.anon,
               let store = localAttachmentScope?.currentStore(session, requireVisible: true), let viewer = session.viewer else {
             restoreMirrorAttachment()
@@ -4872,6 +5007,7 @@ struct MirrorRoomView: View {
             localAttachment = nil; localAttachmentScope = nil; localAttachmentCaption = ""
             session.outbox?.reloadPending(); session.flushOutbox()
         } catch {
+            refreshMirrorMaskHold(store, owner: viewer.id)
             session.toasts.show("Attachment could not be queued. Your saved selection is kept.")
         }
     }
