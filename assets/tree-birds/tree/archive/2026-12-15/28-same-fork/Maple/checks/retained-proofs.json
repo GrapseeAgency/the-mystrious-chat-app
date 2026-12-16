@@ -1,0 +1,76 @@
+{
+  "parent_commit": "101f39206eb3b88ce8e9bd0fa931359660501904",
+  "source_manifest_sha256": "373cdf83baabe28d3682812d7c638fbfeb56460ef0c9ea13771faae629d0fb81",
+  "unchanged": [
+    {
+      "source": "Proof/retained/retained-00-OA0001.png",
+      "destination": "Proof/retained/retained-00-OA0001.png",
+      "sha256": "95fe9423b6d8cec2807282f06f107f49324c42a82114df0ff44bf38d49222a27"
+    },
+    {
+      "source": "Proof/retained/retained-00-OA0001.json",
+      "destination": "Proof/retained/retained-00-OA0001.json",
+      "sha256": "71cb8c79cd5a74befd5bbdeda6ce563de77376fbfbe9a0f50e945267146bb9f2"
+    },
+    {
+      "source": "Proof/retained/retained-01-OC0032.png",
+      "destination": "Proof/retained/retained-01-OC0032.png",
+      "sha256": "9642b18581c95f0d7b817816ecb31efa56b9b5efb288d6dcc5d2ff2ece0a0459"
+    },
+    {
+      "source": "Proof/retained/retained-01-OC0032.json",
+      "destination": "Proof/retained/retained-01-OC0032.json",
+      "sha256": "9d8292f1a4766d9718cd8fff4013d4c6a266039a3a01346621fd96bb160b3225"
+    },
+    {
+      "source": "Proof/early/early-02-AP0066.png",
+      "destination": "Proof/retained/retained-02-AP0066.png",
+      "sha256": "77524767a71661621cac77a5c38f4a2ea464ddc7b5f43366c152a83c252f41b1"
+    },
+    {
+      "source": "Proof/early/early-02-AP0066.json",
+      "destination": "Proof/retained/retained-02-AP0066.json",
+      "sha256": "5e483b7789e34fb91b89159f99ecc47ba65134aef632ab17430d0566dfdcb909"
+    },
+    {
+      "source": "Proof/retained/retained-05-AG3026.png",
+      "destination": "Proof/retained/retained-03-AG3026.png",
+      "sha256": "3aa4b31787fb66c7f5d4213a1118440c8b881c5628a37d2f1b37c9aa749130c6"
+    },
+    {
+      "source": "Proof/retained/retained-05-AG3026.json",
+      "destination": "Proof/retained/retained-03-AG3026.json",
+      "sha256": "bd4f070e6bd92a0701ff2a1792cfbc9ce33649afc5302e71975ba54ed202cb72"
+    },
+    {
+      "source": "Proof/retained/retained-06-O3064.png",
+      "destination": "Proof/retained/retained-04-O3064.png",
+      "sha256": "99553415559fcdd8e66beb5f77f0455be3eaec717f42b6b70ae8cca252df8b6f"
+    },
+    {
+      "source": "Proof/retained/retained-06-O3064.json",
+      "destination": "Proof/retained/retained-04-O3064.json",
+      "sha256": "3f5755e2eeda56cd9ed8a5bf755336b4bf9e463696d82e73fbef954fbc0e2c9f"
+    },
+    {
+      "source": "Proof/retained/retained-07-F3098.png",
+      "destination": "Proof/retained/retained-05-F3098.png",
+      "sha256": "486c5623c9b691f5e943cc07c6c12ab4df3a058c73a1c1ac2c4e14e96dd1674e"
+    },
+    {
+      "source": "Proof/retained/retained-07-F3098.json",
+      "destination": "Proof/retained/retained-05-F3098.json",
+      "sha256": "61e60aa66bb279ae3286036d4161184cd541668f4d095e0a582190bfd1536d5d"
+    },
+    {
+      "source": "Proof/retained-portrait/retained-portrait-04-PL3098.png",
+      "destination": "Proof/retained/retained-06-PL3098.png",
+      "sha256": "138d4b93d6c60f655e252eb230c20311d341e086f6c39c974289eea4a8371b6a"
+    },
+    {
+      "source": "Proof/retained-portrait/retained-portrait-04-PL3098.json",
+      "destination": "Proof/retained/retained-06-PL3098.json",
+      "sha256": "4b05f02e4eb4be8039731e47a9a8a0f3e8a8d91192ebc612b41a1445a65dc75f"
+    }
+  ]
+}

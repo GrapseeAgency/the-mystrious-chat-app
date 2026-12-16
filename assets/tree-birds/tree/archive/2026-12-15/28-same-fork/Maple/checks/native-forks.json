@@ -1,0 +1,617 @@
+{
+  "master_sha256": "4a8142523de5fdbf1d3586d62f3c1bc8519172e9501e0745ea9d3367041a24a4",
+  "parent_sha256": "5bdba8fc3197092f59273e8e269d6e1e3b09ff46facdb823aab3d30f5dd2828a",
+  "parent_blob": "f5fce2d91335240d73bd7e1cc0c836984183eb73",
+  "timeline": [
+    {
+      "start": 1,
+      "end_exclusive": 168,
+      "source": "Maple | Where the Wing Fell · origin",
+      "camera": "Where the Wing Fell | OA · Lift from the seedbed"
+    },
+    {
+      "start": 168,
+      "end_exclusive": 3288,
+      "source": "Maple | Between the Lobes",
+      "camera": "F · From the first fork"
+    }
+  ],
+  "ending_frame": 3287,
+  "sites": [
+    {
+      "id": "a6e2bf1",
+      "origin": {
+        "parent": "Where the Wing Fell | Inherited shaft 7928c7472851f08047bb4eff",
+        "child": "Where the Wing Fell | Inherited shaft a6e2bf1a36d1bb3b1a094056",
+        "ring": 9,
+        "birth": 94,
+        "full": 104,
+        "crop_end": 110,
+        "leaves": [
+          "Where the Wing Fell | True leaf 00",
+          "Where the Wing Fell | True leaf 01",
+          "Where the Wing Fell | True leaf 02",
+          "Where the Wing Fell | True leaf 03"
+        ]
+      },
+      "checks": [
+        {
+          "frame": 94,
+          "previous_socket_to_same_parent_ring_mm": 12.485558721048475,
+          "current_socket_to_same_parent_ring_mm": 2.552119273754882e-06,
+          "relative_lateral_growth": 0.23999999463558197,
+          "leaves_checked": 0,
+          "match_to_signed_child_deformed_only_on_analytic_seat_mm": 7.205424024297268e-06,
+          "original_leaves_same_parent_affine_max_mm": 0.0
+        },
+        {
+          "frame": 95,
+          "previous_socket_to_same_parent_ring_mm": 7.203604473399117,
+          "current_socket_to_same_parent_ring_mm": 9.848378872511846e-07,
+          "relative_lateral_growth": 0.26128000020980835,
+          "leaves_checked": 0,
+          "match_to_signed_child_deformed_only_on_analytic_seat_mm": 7.541274230522464e-06,
+          "original_leaves_same_parent_affine_max_mm": 0.0
+        },
+        {
+          "frame": 96,
+          "previous_socket_to_same_parent_ring_mm": 1.9043874965132954,
+          "current_socket_to_same_parent_ring_mm": 1.119314741493718e-05,
+          "relative_lateral_growth": 0.3190400004386902,
+          "leaves_checked": 2,
+          "match_to_signed_child_deformed_only_on_analytic_seat_mm": 7.534648983647341e-06,
+          "original_leaves_same_parent_affine_max_mm": 9.889780740100267e-06
+        },
+        {
+          "frame": 98,
+          "previous_socket_to_same_parent_ring_mm": 1.4316773056908598,
+          "current_socket_to_same_parent_ring_mm": 1.622741479023094e-05,
+          "relative_lateral_growth": 0.5075200200080872,
+          "leaves_checked": 2,
+          "match_to_signed_child_deformed_only_on_analytic_seat_mm": 7.897414649991611e-06,
+          "original_leaves_same_parent_affine_max_mm": 1.1746401542100872e-05
+        },
+        {
+          "frame": 100,
+          "previous_socket_to_same_parent_ring_mm": 0.9553916309578345,
+          "current_socket_to_same_parent_ring_mm": 1.5945081411083723e-05,
+          "relative_lateral_growth": 0.732479989528656,
+          "leaves_checked": 4,
+          "match_to_signed_child_deformed_only_on_analytic_seat_mm": 8.192076254855358e-06,
+          "original_leaves_same_parent_affine_max_mm": 1.535467332887688e-05
+        },
+        {
+          "frame": 104,
+          "previous_socket_to_same_parent_ring_mm": 0.00014282684855389244,
+          "current_socket_to_same_parent_ring_mm": 4.7733831064707845e-06,
+          "relative_lateral_growth": 1.0,
+          "leaves_checked": 4,
+          "match_to_signed_child_deformed_only_on_analytic_seat_mm": 3.839941346661803e-06,
+          "original_leaves_same_parent_affine_max_mm": 1.5767918246794218e-05
+        },
+        {
+          "frame": 107,
+          "previous_socket_to_same_parent_ring_mm": 5.844991185852545e-05,
+          "current_socket_to_same_parent_ring_mm": 3.706329101241447e-05,
+          "relative_lateral_growth": 1.0,
+          "leaves_checked": 4,
+          "match_to_signed_child_deformed_only_on_analytic_seat_mm": 2.9451005721170264e-06,
+          "original_leaves_same_parent_affine_max_mm": 3.5443952610986674e-05
+        },
+        {
+          "frame": 110,
+          "previous_socket_to_same_parent_ring_mm": 7.062372343077528e-05,
+          "current_socket_to_same_parent_ring_mm": 6.940545998442501e-05,
+          "relative_lateral_growth": 1.0,
+          "leaves_checked": 4,
+          "match_to_signed_child_deformed_only_on_analytic_seat_mm": 1.9199706733309015e-06,
+          "original_leaves_same_parent_affine_max_mm": 2.264862135489559e-05
+        },
+        {
+          "frame": 145,
+          "previous_socket_to_same_parent_ring_mm": 7.383434288674577e-05,
+          "current_socket_to_same_parent_ring_mm": 7.02554290289553e-05,
+          "relative_lateral_growth": 1.0,
+          "leaves_checked": 4,
+          "match_to_signed_child_deformed_only_on_analytic_seat_mm": 1.9199706733309015e-06,
+          "original_leaves_same_parent_affine_max_mm": 2.5554605779718336e-05
+        },
+        {
+          "frame": 167,
+          "previous_socket_to_same_parent_ring_mm": 3.06945152254161e-05,
+          "current_socket_to_same_parent_ring_mm": 3.186094567606772e-05,
+          "relative_lateral_growth": 1.0,
+          "leaves_checked": 4,
+          "match_to_signed_child_deformed_only_on_analytic_seat_mm": 1.9199706733309015e-06,
+          "original_leaves_same_parent_affine_max_mm": 2.5948078667866288e-05
+        },
+        {
+          "frame": 168,
+          "previous_socket_to_same_parent_ring_mm": 3.069377358524666e-05,
+          "current_socket_to_same_parent_ring_mm": 3.187339181399498e-05,
+          "relative_lateral_growth": 1.0,
+          "leaves_checked": 4,
+          "match_to_signed_child_deformed_only_on_analytic_seat_mm": 1.9199706733309015e-06,
+          "original_leaves_same_parent_affine_max_mm": 2.5948078667866288e-05
+        }
+      ],
+      "surface": [
+        {
+          "scene": "origin",
+          "frame": 94,
+          "exposed": true,
+          "actual_parent_ray_hits": 16,
+          "source_parent_basal_radius_mm": 1.5902396819673092,
+          "tucked_parent_band_max_mm": 0.002963643055409193,
+          "tucked_child_band_max_mm": 0.007907931831141468
+        },
+        {
+          "scene": "origin",
+          "frame": 97,
+          "exposed": true,
+          "actual_parent_ray_hits": 16,
+          "source_parent_basal_radius_mm": 1.6716531229446625,
+          "tucked_parent_band_max_mm": 0.005344043074728688,
+          "tucked_child_band_max_mm": 0.01412889741914114
+        },
+        {
+          "scene": "origin",
+          "frame": 104,
+          "exposed": true,
+          "actual_parent_ray_hits": 16,
+          "source_parent_basal_radius_mm": 1.7992099100029366,
+          "tucked_parent_band_max_mm": 0.014559195733454544,
+          "tucked_child_band_max_mm": 0.038356331060640514
+        },
+        {
+          "scene": "origin",
+          "frame": 145,
+          "exposed": true,
+          "actual_parent_ray_hits": 16,
+          "source_parent_basal_radius_mm": 2.4128964169219764,
+          "tucked_parent_band_max_mm": 0.01905299723148346,
+          "tucked_child_band_max_mm": 0.0505077259731479
+        },
+        {
+          "scene": "origin",
+          "frame": 168,
+          "exposed": true,
+          "actual_parent_ray_hits": 16,
+          "source_parent_basal_radius_mm": 2.4344056715590563,
+          "tucked_parent_band_max_mm": 0.019208528101444244,
+          "tucked_child_band_max_mm": 0.05071607665740885
+        },
+        {
+          "scene": "established",
+          "frame": 1,
+          "exposed": true,
+          "actual_parent_ray_hits": 16,
+          "source_parent_basal_radius_mm": 2.4344057222674387,
+          "tucked_parent_band_max_mm": 0.019209037418477237,
+          "tucked_child_band_max_mm": 0.050703234592219815
+        },
+        {
+          "scene": "established",
+          "frame": 18,
+          "exposed": true,
+          "actual_parent_ray_hits": 16,
+          "source_parent_basal_radius_mm": 2.630178664494193,
+          "tucked_parent_band_max_mm": 0.02087923166982364,
+          "tucked_child_band_max_mm": 0.05510934715857729
+        },
+        {
+          "scene": "established",
+          "frame": 90,
+          "exposed": true,
+          "actual_parent_ray_hits": 16,
+          "source_parent_basal_radius_mm": 2.9821767141989297,
+          "tucked_parent_band_max_mm": 0.02422231227683369,
+          "tucked_child_band_max_mm": 0.06390716589521617
+        },
+        {
+          "scene": "established",
+          "frame": 365,
+          "exposed": true,
+          "actual_parent_ray_hits": 16,
+          "source_parent_basal_radius_mm": 8.932020503805024,
+          "tucked_parent_band_max_mm": 0.08033899212023243,
+          "tucked_child_band_max_mm": 0.1918845809996128
+        },
+        {
+          "scene": "established",
+          "frame": 760,
+          "exposed": true,
+          "actual_parent_ray_hits": 16,
+          "source_parent_basal_radius_mm": 16.930851140745066,
+          "tucked_parent_band_max_mm": 0.1817851298255846,
+          "tucked_child_band_max_mm": 0.409953499911353
+        },
+        {
+          "scene": "established",
+          "frame": 1260,
+          "exposed": true,
+          "actual_parent_ray_hits": 16,
+          "source_parent_basal_radius_mm": 35.04249605393604,
+          "tucked_parent_band_max_mm": 0.31952629797160625,
+          "tucked_child_band_max_mm": 0.7454940932802856
+        },
+        {
+          "scene": "established",
+          "frame": 1801,
+          "exposed": true,
+          "actual_parent_ray_hits": 16,
+          "source_parent_basal_radius_mm": 59.20656466314217,
+          "tucked_parent_band_max_mm": 0.42739370837807655,
+          "tucked_child_band_max_mm": 0.19890286785084754
+        },
+        {
+          "scene": "established",
+          "frame": 2972,
+          "exposed": false,
+          "actual_parent_ray_hits": 16,
+          "source_parent_basal_radius_mm": 108.66122821315945,
+          "tucked_parent_band_max_mm": null,
+          "tucked_child_band_max_mm": null
+        },
+        {
+          "scene": "established",
+          "frame": 3004,
+          "exposed": false,
+          "actual_parent_ray_hits": 16,
+          "source_parent_basal_radius_mm": 108.65211185917265,
+          "tucked_parent_band_max_mm": null,
+          "tucked_child_band_max_mm": null
+        },
+        {
+          "scene": "established",
+          "frame": 3098,
+          "exposed": false,
+          "actual_parent_ray_hits": 16,
+          "source_parent_basal_radius_mm": 108.99973788790965,
+          "tucked_parent_band_max_mm": null,
+          "tucked_child_band_max_mm": null
+        }
+      ],
+      "carried_shoulder_geometry_max_mm": 2.7756938164994994e-05
+    },
+    {
+      "id": "2a5dfea",
+      "origin": {
+        "parent": "Where the Wing Fell | Inherited shaft 21eb96442b45c2013317a22b",
+        "child": "Where the Wing Fell | Inherited shaft 2a5dfea0f101c753481dac3d",
+        "ring": 8,
+        "birth": 116,
+        "full": 128,
+        "crop_end": 134,
+        "leaves": [
+          "Where the Wing Fell | True leaf 07"
+        ]
+      },
+      "checks": [
+        {
+          "frame": 116,
+          "previous_socket_to_same_parent_ring_mm": 17.070401871879522,
+          "current_socket_to_same_parent_ring_mm": 1.5071625913048306e-05,
+          "relative_lateral_growth": 0.23999999463558197,
+          "leaves_checked": 0,
+          "match_to_signed_child_deformed_only_on_analytic_seat_mm": 1.4377167953950143e-05,
+          "original_leaves_same_parent_affine_max_mm": 0.0
+        },
+        {
+          "frame": 117,
+          "previous_socket_to_same_parent_ring_mm": 12.763229440485729,
+          "current_socket_to_same_parent_ring_mm": 1.6784005167600675e-05,
+          "relative_lateral_growth": 0.2549537122249603,
+          "leaves_checked": 0,
+          "match_to_signed_child_deformed_only_on_analytic_seat_mm": 1.4910900107035438e-05,
+          "original_leaves_same_parent_affine_max_mm": 0.0
+        },
+        {
+          "frame": 118,
+          "previous_socket_to_same_parent_ring_mm": 8.481980150570905,
+          "current_socket_to_same_parent_ring_mm": 2.421550629222493e-05,
+          "relative_lateral_growth": 0.29629629850387573,
+          "leaves_checked": 1,
+          "match_to_signed_child_deformed_only_on_analytic_seat_mm": 1.4428676236445352e-05,
+          "original_leaves_same_parent_affine_max_mm": 2.031961405576659e-05
+        },
+        {
+          "frame": 120,
+          "previous_socket_to_same_parent_ring_mm": 3.5887324277145653e-05,
+          "current_socket_to_same_parent_ring_mm": 1.3498656511421612e-05,
+          "relative_lateral_growth": 0.43703705072402954,
+          "leaves_checked": 1,
+          "match_to_signed_child_deformed_only_on_analytic_seat_mm": 1.4845656258853877e-05,
+          "original_leaves_same_parent_affine_max_mm": 2.2300397126358545e-05
+        },
+        {
+          "frame": 122,
+          "previous_socket_to_same_parent_ring_mm": 0.00011305324407190813,
+          "current_socket_to_same_parent_ring_mm": 2.0766679239427413e-05,
+          "relative_lateral_growth": 0.6200000047683716,
+          "leaves_checked": 1,
+          "match_to_signed_child_deformed_only_on_analytic_seat_mm": 1.5112224688070253e-05,
+          "original_leaves_same_parent_affine_max_mm": 2.43417583258171e-05
+        },
+        {
+          "frame": 128,
+          "previous_socket_to_same_parent_ring_mm": 0.00018031527070545508,
+          "current_socket_to_same_parent_ring_mm": 3.6163778433131676e-06,
+          "relative_lateral_growth": 1.0,
+          "leaves_checked": 1,
+          "match_to_signed_child_deformed_only_on_analytic_seat_mm": 1.862645149230957e-06,
+          "original_leaves_same_parent_affine_max_mm": 2.0511801970485707e-05
+        },
+        {
+          "frame": 131,
+          "previous_socket_to_same_parent_ring_mm": 8.573132879751636e-05,
+          "current_socket_to_same_parent_ring_mm": 6.42684277574098e-05,
+          "relative_lateral_growth": 1.0,
+          "leaves_checked": 1,
+          "match_to_signed_child_deformed_only_on_analytic_seat_mm": 1.862645149230957e-06,
+          "original_leaves_same_parent_affine_max_mm": 2.2176775104500026e-05
+        },
+        {
+          "frame": 134,
+          "previous_socket_to_same_parent_ring_mm": 0.00024090414685216786,
+          "current_socket_to_same_parent_ring_mm": 0.00023989884762030364,
+          "relative_lateral_growth": 1.0,
+          "leaves_checked": 1,
+          "match_to_signed_child_deformed_only_on_analytic_seat_mm": 0.0,
+          "original_leaves_same_parent_affine_max_mm": 2.558312277027251e-05
+        },
+        {
+          "frame": 145,
+          "previous_socket_to_same_parent_ring_mm": 6.881839341534872e-05,
+          "current_socket_to_same_parent_ring_mm": 7.461531959556861e-05,
+          "relative_lateral_growth": 1.0,
+          "leaves_checked": 1,
+          "match_to_signed_child_deformed_only_on_analytic_seat_mm": 0.0,
+          "original_leaves_same_parent_affine_max_mm": 1.9177864192498835e-05
+        },
+        {
+          "frame": 167,
+          "previous_socket_to_same_parent_ring_mm": 3.7704908150950555e-05,
+          "current_socket_to_same_parent_ring_mm": 2.662757148566222e-05,
+          "relative_lateral_growth": 1.0,
+          "leaves_checked": 1,
+          "match_to_signed_child_deformed_only_on_analytic_seat_mm": 0.0,
+          "original_leaves_same_parent_affine_max_mm": 2.43697164041138e-05
+        },
+        {
+          "frame": 168,
+          "previous_socket_to_same_parent_ring_mm": 3.405421778201355e-05,
+          "current_socket_to_same_parent_ring_mm": 2.30222888642006e-05,
+          "relative_lateral_growth": 1.0,
+          "leaves_checked": 1,
+          "match_to_signed_child_deformed_only_on_analytic_seat_mm": 0.0,
+          "original_leaves_same_parent_affine_max_mm": 2.43697164041138e-05
+        }
+      ],
+      "surface": [
+        {
+          "scene": "origin",
+          "frame": 116,
+          "exposed": false,
+          "actual_parent_ray_hits": 16,
+          "source_parent_basal_radius_mm": 1.36972150344458,
+          "tucked_parent_band_max_mm": null,
+          "tucked_child_band_max_mm": null
+        },
+        {
+          "scene": "origin",
+          "frame": 119,
+          "exposed": true,
+          "actual_parent_ray_hits": 16,
+          "source_parent_basal_radius_mm": 1.4102321295873683,
+          "tucked_parent_band_max_mm": 0.0017611770317671471,
+          "tucked_child_band_max_mm": 0.004755955160362646
+        },
+        {
+          "scene": "origin",
+          "frame": 128,
+          "exposed": true,
+          "actual_parent_ray_hits": 16,
+          "source_parent_basal_radius_mm": 1.5815205362829838,
+          "tucked_parent_band_max_mm": 0.005414494353317423,
+          "tucked_child_band_max_mm": 0.01428206087439321
+        },
+        {
+          "scene": "origin",
+          "frame": 145,
+          "exposed": true,
+          "actual_parent_ray_hits": 16,
+          "source_parent_basal_radius_mm": 1.6082996543129586,
+          "tucked_parent_band_max_mm": 0.005524217613128712,
+          "tucked_child_band_max_mm": 0.015020362297946122
+        },
+        {
+          "scene": "origin",
+          "frame": 168,
+          "exposed": true,
+          "actual_parent_ray_hits": 16,
+          "source_parent_basal_radius_mm": 1.6333942739383474,
+          "tucked_parent_band_max_mm": 0.005579777734965319,
+          "tucked_child_band_max_mm": 0.015056889424158726
+        },
+        {
+          "scene": "established",
+          "frame": 1,
+          "exposed": true,
+          "actual_parent_ray_hits": 16,
+          "source_parent_basal_radius_mm": 1.6333942056634536,
+          "tucked_parent_band_max_mm": 0.005579517619480612,
+          "tucked_child_band_max_mm": 0.015057937162055168
+        },
+        {
+          "scene": "established",
+          "frame": 18,
+          "exposed": true,
+          "actual_parent_ray_hits": 16,
+          "source_parent_basal_radius_mm": 1.7762322508245307,
+          "tucked_parent_band_max_mm": 0.008710995643923525,
+          "tucked_child_band_max_mm": 0.023307360606850125
+        },
+        {
+          "scene": "established",
+          "frame": 90,
+          "exposed": true,
+          "actual_parent_ray_hits": 16,
+          "source_parent_basal_radius_mm": 2.02444215523189,
+          "tucked_parent_band_max_mm": 0.008593371603637934,
+          "tucked_child_band_max_mm": 0.023564327420899644
+        },
+        {
+          "scene": "established",
+          "frame": 365,
+          "exposed": true,
+          "actual_parent_ray_hits": 16,
+          "source_parent_basal_radius_mm": 6.7890781467687145,
+          "tucked_parent_band_max_mm": 0.021780861061415635,
+          "tucked_child_band_max_mm": 0.03897528586094268
+        },
+        {
+          "scene": "established",
+          "frame": 760,
+          "exposed": false,
+          "actual_parent_ray_hits": 16,
+          "source_parent_basal_radius_mm": 12.572024743866852,
+          "tucked_parent_band_max_mm": null,
+          "tucked_child_band_max_mm": null
+        },
+        {
+          "scene": "established",
+          "frame": 1260,
+          "exposed": false,
+          "actual_parent_ray_hits": 16,
+          "source_parent_basal_radius_mm": 28.736793438979607,
+          "tucked_parent_band_max_mm": null,
+          "tucked_child_band_max_mm": null
+        },
+        {
+          "scene": "established",
+          "frame": 1801,
+          "exposed": false,
+          "actual_parent_ray_hits": 16,
+          "source_parent_basal_radius_mm": 52.67616303747962,
+          "tucked_parent_band_max_mm": null,
+          "tucked_child_band_max_mm": null
+        },
+        {
+          "scene": "established",
+          "frame": 2972,
+          "exposed": false,
+          "actual_parent_ray_hits": 16,
+          "source_parent_basal_radius_mm": 99.49692857747114,
+          "tucked_parent_band_max_mm": null,
+          "tucked_child_band_max_mm": null
+        },
+        {
+          "scene": "established",
+          "frame": 3004,
+          "exposed": false,
+          "actual_parent_ray_hits": 16,
+          "source_parent_basal_radius_mm": 99.46058148879429,
+          "tucked_parent_band_max_mm": null,
+          "tucked_child_band_max_mm": null
+        },
+        {
+          "scene": "established",
+          "frame": 3098,
+          "exposed": false,
+          "actual_parent_ray_hits": 16,
+          "source_parent_basal_radius_mm": 99.84628642666914,
+          "tucked_parent_band_max_mm": null,
+          "tucked_child_band_max_mm": null
+        }
+      ],
+      "carried_shoulder_geometry_max_mm": 6.977130905471045e-05
+    }
+  ],
+  "new_end_tissue_samples": [
+    {
+      "frame": 85,
+      "actor": "Maple | The Same Fork · Tender terminal tissue 7928c74",
+      "local_radius_mm": 0.8323591708116896,
+      "native_root_overlap_mm": 0.1737625174942589,
+      "live_free_end_mm": 0.7447053314241213
+    },
+    {
+      "frame": 96,
+      "actor": "Maple | The Same Fork · Tender terminal tissue 7928c74",
+      "local_radius_mm": 1.020237093253849,
+      "native_root_overlap_mm": 0.217666354753563,
+      "live_free_end_mm": 0.9328817103636632
+    },
+    {
+      "frame": 101,
+      "actor": "Maple | The Same Fork · Tender terminal tissue 7928c74",
+      "local_radius_mm": 1.2606888584897198,
+      "native_root_overlap_mm": 0.019802321347588896,
+      "live_free_end_mm": 0.08487771181210779
+    },
+    {
+      "frame": 98,
+      "actor": "Maple | The Same Fork · Tender terminal tissue 69992a4",
+      "local_radius_mm": 1.0049436307982569,
+      "native_root_overlap_mm": 0.21441237213108613,
+      "live_free_end_mm": 0.918942913642056
+    },
+    {
+      "frame": 106,
+      "actor": "Maple | The Same Fork · Tender terminal tissue 69992a4",
+      "local_radius_mm": 1.0734154814797672,
+      "native_root_overlap_mm": 0.22161221268954204,
+      "live_free_end_mm": 0.9497681758460383
+    },
+    {
+      "frame": 112,
+      "actor": "Maple | The Same Fork · Tender terminal tissue 69992a4",
+      "local_radius_mm": 1.3501411391841984,
+      "native_root_overlap_mm": 0.015478829654397494,
+      "live_free_end_mm": 0.06629624231180228
+    },
+    {
+      "frame": 108,
+      "actor": "Maple | The Same Fork · Tender terminal tissue 21eb964",
+      "local_radius_mm": 1.0000342867050533,
+      "native_root_overlap_mm": 0.2063514141890957,
+      "live_free_end_mm": 0.884276507761757
+    },
+    {
+      "frame": 117,
+      "actor": "Maple | The Same Fork · Tender terminal tissue 21eb964",
+      "local_radius_mm": 1.1124004226508812,
+      "native_root_overlap_mm": 0.22961150188255003,
+      "live_free_end_mm": 0.9840715278975297
+    },
+    {
+      "frame": 122,
+      "actor": "Maple | The Same Fork · Tender terminal tissue 21eb964",
+      "local_radius_mm": 1.3642074897883727,
+      "native_root_overlap_mm": 0.020957122131972625,
+      "live_free_end_mm": 0.08974811614900134
+    },
+    {
+      "frame": 119,
+      "actor": "Maple | The Same Fork · Tender terminal tissue 2e31c1c",
+      "local_radius_mm": 1.0406850284211828,
+      "native_root_overlap_mm": 0.21391923563992732,
+      "live_free_end_mm": 0.9168504412381976
+    },
+    {
+      "frame": 145,
+      "actor": "Maple | The Same Fork · Tender terminal tissue 2e31c1c",
+      "local_radius_mm": 1.1815777671551055,
+      "native_root_overlap_mm": 0.24361372483248783,
+      "live_free_end_mm": 1.0439128385236747
+    },
+    {
+      "frame": 157,
+      "actor": "Maple | The Same Fork · Tender terminal tissue 2e31c1c",
+      "local_radius_mm": 1.4125827923352041,
+      "native_root_overlap_mm": 0.004979522944555903,
+      "live_free_end_mm": 0.021332542554561226
+    }
+  ]
+}

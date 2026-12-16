@@ -1,0 +1,960 @@
+{
+  "whole": {
+    "file": "Maple-The-Same-Fork.mp4",
+    "sha256": "6bc1630fcb89e5f6c1e8531b08ad9a3f0b8d0ff9b93368d5ac88270736e16016",
+    "resolution": [
+      480,
+      360
+    ],
+    "fps": 6,
+    "frames": 74,
+    "distinct_source_images": 31,
+    "distinct_decoded": 55,
+    "duration": 12.333333,
+    "ledger": [
+      {
+        "path": "Proof/retained/retained-00-OA0001.png",
+        "sha256": "95fe9423b6d8cec2807282f06f107f49324c42a82114df0ff44bf38d49222a27",
+        "kind": "unchanged signed opening pose",
+        "original_frame": 1,
+        "camera": "OA",
+        "output_frame": 0
+      },
+      {
+        "path": "Proof/retained/retained-00-OA0001.png",
+        "sha256": "95fe9423b6d8cec2807282f06f107f49324c42a82114df0ff44bf38d49222a27",
+        "kind": "unchanged signed opening pose",
+        "original_frame": 1,
+        "camera": "OA",
+        "output_frame": 1
+      },
+      {
+        "path": "Proof/retained/retained-00-OA0001.png",
+        "sha256": "95fe9423b6d8cec2807282f06f107f49324c42a82114df0ff44bf38d49222a27",
+        "kind": "unchanged signed opening pose",
+        "original_frame": 1,
+        "camera": "OA",
+        "output_frame": 2
+      },
+      {
+        "path": "Proof/retained/retained-00-OA0001.png",
+        "sha256": "95fe9423b6d8cec2807282f06f107f49324c42a82114df0ff44bf38d49222a27",
+        "kind": "unchanged signed opening pose",
+        "original_frame": 1,
+        "camera": "OA",
+        "output_frame": 3
+      },
+      {
+        "path": "Proof/retained/retained-01-OC0032.png",
+        "sha256": "9642b18581c95f0d7b817816ecb31efa56b9b5efb288d6dcc5d2ff2ece0a0459",
+        "kind": "unchanged signed opening pose",
+        "original_frame": 32,
+        "camera": "OC",
+        "output_frame": 4
+      },
+      {
+        "path": "Proof/retained/retained-01-OC0032.png",
+        "sha256": "9642b18581c95f0d7b817816ecb31efa56b9b5efb288d6dcc5d2ff2ece0a0459",
+        "kind": "unchanged signed opening pose",
+        "original_frame": 32,
+        "camera": "OC",
+        "output_frame": 5
+      },
+      {
+        "path": "Proof/retained/retained-01-OC0032.png",
+        "sha256": "9642b18581c95f0d7b817816ecb31efa56b9b5efb288d6dcc5d2ff2ece0a0459",
+        "kind": "unchanged signed opening pose",
+        "original_frame": 32,
+        "camera": "OC",
+        "output_frame": 6
+      },
+      {
+        "path": "Proof/retained/retained-01-OC0032.png",
+        "sha256": "9642b18581c95f0d7b817816ecb31efa56b9b5efb288d6dcc5d2ff2ece0a0459",
+        "kind": "unchanged signed opening pose",
+        "original_frame": 32,
+        "camera": "OC",
+        "output_frame": 7
+      },
+      {
+        "path": "Proof/retained/retained-02-AP0066.png",
+        "sha256": "77524767a71661621cac77a5c38f4a2ea464ddc7b5f43366c152a83c252f41b1",
+        "kind": "unchanged signed opening pose",
+        "original_frame": 66,
+        "camera": "AP",
+        "output_frame": 8
+      },
+      {
+        "path": "Proof/retained/retained-02-AP0066.png",
+        "sha256": "77524767a71661621cac77a5c38f4a2ea464ddc7b5f43366c152a83c252f41b1",
+        "kind": "unchanged signed opening pose",
+        "original_frame": 66,
+        "camera": "AP",
+        "output_frame": 9
+      },
+      {
+        "path": "Proof/retained/retained-02-AP0066.png",
+        "sha256": "77524767a71661621cac77a5c38f4a2ea464ddc7b5f43366c152a83c252f41b1",
+        "kind": "unchanged signed opening pose",
+        "original_frame": 66,
+        "camera": "AP",
+        "output_frame": 10
+      },
+      {
+        "path": "Proof/retained/retained-02-AP0066.png",
+        "sha256": "77524767a71661621cac77a5c38f4a2ea464ddc7b5f43366c152a83c252f41b1",
+        "kind": "unchanged signed opening pose",
+        "original_frame": 66,
+        "camera": "AP",
+        "output_frame": 11
+      },
+      {
+        "path": "Proof/motion/motion-00-LA0094.png",
+        "sha256": "5b7d667557cdd8a924010b0785d5f45fdeee12d006360ff4e51ce794cac334b5",
+        "kind": "direct native first fork motion",
+        "original_frame": 94,
+        "camera": "LA",
+        "output_frame": 12
+      },
+      {
+        "path": "Proof/motion/motion-01-LA0095.png",
+        "sha256": "e8e74330c07e89c298bb13191ad805934ebf8eb1198bb323141b1f316ca51060",
+        "kind": "direct native first fork motion",
+        "original_frame": 95,
+        "camera": "LA",
+        "output_frame": 13
+      },
+      {
+        "path": "Proof/motion/motion-02-LA0096.png",
+        "sha256": "99f77c961fce3f1767d4f6a2831a12564a0d3b8681b75b401212ac07b44522ee",
+        "kind": "direct native first fork motion",
+        "original_frame": 96,
+        "camera": "LA",
+        "output_frame": 14
+      },
+      {
+        "path": "Proof/motion/motion-03-LA0097.png",
+        "sha256": "52e1be56285978fedbc4371c3bb980d19fe3fc617da8f21611722279a9fbf6ef",
+        "kind": "direct native first fork motion",
+        "original_frame": 97,
+        "camera": "LA",
+        "output_frame": 15
+      },
+      {
+        "path": "Proof/motion/motion-04-LA0098.png",
+        "sha256": "0bafa5eaf61a9844ee822f07ca72cb91e6e0113dfc843b2ce47a2dc143272715",
+        "kind": "direct native first fork motion",
+        "original_frame": 98,
+        "camera": "LA",
+        "output_frame": 16
+      },
+      {
+        "path": "Proof/motion/motion-05-LA0099.png",
+        "sha256": "585e4cddbd1f64657dfcceb48d027faecbdfafe3d7d20815cb46557d10b1708b",
+        "kind": "direct native first fork motion",
+        "original_frame": 99,
+        "camera": "LA",
+        "output_frame": 17
+      },
+      {
+        "path": "Proof/motion/motion-06-LA0100.png",
+        "sha256": "95f9006592ccf445c3f3b7eb30c1dc01213969cdaee4c1e3cee0029c99d79969",
+        "kind": "direct native first fork motion",
+        "original_frame": 100,
+        "camera": "LA",
+        "output_frame": 18
+      },
+      {
+        "path": "Proof/motion/motion-07-LA0102.png",
+        "sha256": "3af1f3c0d70024f96634848723ad2de2a7f63e32b5ce8de4d2390b0116287a0f",
+        "kind": "direct native first fork motion",
+        "original_frame": 102,
+        "camera": "LA",
+        "output_frame": 19
+      },
+      {
+        "path": "Proof/motion/motion-08-LA0104.png",
+        "sha256": "f706da55bd12a7ed4eecb0b5c737a9c0af0cf124bc688b22f8a5369263db3583",
+        "kind": "direct native first fork motion",
+        "original_frame": 104,
+        "camera": "LA",
+        "output_frame": 20
+      },
+      {
+        "path": "Proof/motion/motion-09-LB0116.png",
+        "sha256": "145068af29e22aae45a9112940fe841aed2da9925897d61ac6f8dc65df7af5fd",
+        "kind": "direct native first fork motion",
+        "original_frame": 116,
+        "camera": "LB",
+        "output_frame": 21
+      },
+      {
+        "path": "Proof/motion/motion-10-LB0117.png",
+        "sha256": "d1d3575225ed128f14cc8675d99c412d06f8def2da93d3e809e5f7fd9870b991",
+        "kind": "direct native first fork motion",
+        "original_frame": 117,
+        "camera": "LB",
+        "output_frame": 22
+      },
+      {
+        "path": "Proof/motion/motion-11-LB0118.png",
+        "sha256": "b7cef5240387c14298980fc36a859cf2e6cd6a95bffee10f6acd1221286c7fab",
+        "kind": "direct native first fork motion",
+        "original_frame": 118,
+        "camera": "LB",
+        "output_frame": 23
+      },
+      {
+        "path": "Proof/motion/motion-12-LB0120.png",
+        "sha256": "81697388aba72dbdea8e01d5cc8828185a70276bfcd6d7f371e16c17f8173d7e",
+        "kind": "direct native first fork motion",
+        "original_frame": 120,
+        "camera": "LB",
+        "output_frame": 24
+      },
+      {
+        "path": "Proof/motion/motion-13-LB0122.png",
+        "sha256": "32dd6e695f2a5c3c84c8bbf8bedb6a7aaf475a84772e7fbfbc91e2b252e677ca",
+        "kind": "direct native first fork motion",
+        "original_frame": 122,
+        "camera": "LB",
+        "output_frame": 25
+      },
+      {
+        "path": "Proof/motion/motion-14-LB0124.png",
+        "sha256": "10c4802f726f8864c289a09af8075442369b6c39c388de50e748cff6e5358cc5",
+        "kind": "direct native first fork motion",
+        "original_frame": 124,
+        "camera": "LB",
+        "output_frame": 26
+      },
+      {
+        "path": "Proof/motion/motion-15-LB0126.png",
+        "sha256": "6dd899e5353ebed1dc648d32a52a2790cd0ed801687e54bfa643041523d57e42",
+        "kind": "direct native first fork motion",
+        "original_frame": 126,
+        "camera": "LB",
+        "output_frame": 27
+      },
+      {
+        "path": "Proof/motion/motion-16-LB0128.png",
+        "sha256": "be28585422a0a07a86ec7f8af03fb0423311be91fdcb8913b7b717e33fd3c3b3",
+        "kind": "direct native first fork motion",
+        "original_frame": 128,
+        "camera": "LB",
+        "output_frame": 28
+      },
+      {
+        "path": "Proof/sequence/sequence-01-VSE0167.png",
+        "sha256": "23e4afb8cbdd7abed13f1309d8f73a33c1a00310b82674e2005c9bacee812472",
+        "kind": "native continuation witness",
+        "original_frame": 167,
+        "camera": "VSE",
+        "output_frame": 29
+      },
+      {
+        "path": "Proof/sequence/sequence-01-VSE0167.png",
+        "sha256": "23e4afb8cbdd7abed13f1309d8f73a33c1a00310b82674e2005c9bacee812472",
+        "kind": "native continuation witness",
+        "original_frame": 167,
+        "camera": "VSE",
+        "output_frame": 30
+      },
+      {
+        "path": "Proof/sequence/sequence-01-VSE0167.png",
+        "sha256": "23e4afb8cbdd7abed13f1309d8f73a33c1a00310b82674e2005c9bacee812472",
+        "kind": "native continuation witness",
+        "original_frame": 167,
+        "camera": "VSE",
+        "output_frame": 31
+      },
+      {
+        "path": "Proof/sequence/sequence-01-VSE0167.png",
+        "sha256": "23e4afb8cbdd7abed13f1309d8f73a33c1a00310b82674e2005c9bacee812472",
+        "kind": "native continuation witness",
+        "original_frame": 167,
+        "camera": "VSE",
+        "output_frame": 32
+      },
+      {
+        "path": "Proof/sequence/sequence-02-VSE0168.png",
+        "sha256": "e85a373bfdb81a33c49c2b95c21fcfc419fbc2cf90ff7bbfc93d5f8eee3dc00f",
+        "kind": "native continuation witness",
+        "original_frame": 168,
+        "camera": "VSE",
+        "output_frame": 33
+      },
+      {
+        "path": "Proof/sequence/sequence-02-VSE0168.png",
+        "sha256": "e85a373bfdb81a33c49c2b95c21fcfc419fbc2cf90ff7bbfc93d5f8eee3dc00f",
+        "kind": "native continuation witness",
+        "original_frame": 168,
+        "camera": "VSE",
+        "output_frame": 34
+      },
+      {
+        "path": "Proof/sequence/sequence-02-VSE0168.png",
+        "sha256": "e85a373bfdb81a33c49c2b95c21fcfc419fbc2cf90ff7bbfc93d5f8eee3dc00f",
+        "kind": "native continuation witness",
+        "original_frame": 168,
+        "camera": "VSE",
+        "output_frame": 35
+      },
+      {
+        "path": "Proof/sequence/sequence-02-VSE0168.png",
+        "sha256": "e85a373bfdb81a33c49c2b95c21fcfc419fbc2cf90ff7bbfc93d5f8eee3dc00f",
+        "kind": "native continuation witness",
+        "original_frame": 168,
+        "camera": "VSE",
+        "output_frame": 36
+      },
+      {
+        "path": "Proof/season/season-00-JA0365.png",
+        "sha256": "cf762e0336a0c840ff3821c26c993f50421ef8a502af8d3f371682a55dc06620",
+        "kind": "native continuation witness",
+        "original_frame": 365,
+        "camera": "JA",
+        "output_frame": 37
+      },
+      {
+        "path": "Proof/season/season-00-JA0365.png",
+        "sha256": "cf762e0336a0c840ff3821c26c993f50421ef8a502af8d3f371682a55dc06620",
+        "kind": "native continuation witness",
+        "original_frame": 365,
+        "camera": "JA",
+        "output_frame": 38
+      },
+      {
+        "path": "Proof/season/season-00-JA0365.png",
+        "sha256": "cf762e0336a0c840ff3821c26c993f50421ef8a502af8d3f371682a55dc06620",
+        "kind": "native continuation witness",
+        "original_frame": 365,
+        "camera": "JA",
+        "output_frame": 39
+      },
+      {
+        "path": "Proof/season/season-00-JA0365.png",
+        "sha256": "cf762e0336a0c840ff3821c26c993f50421ef8a502af8d3f371682a55dc06620",
+        "kind": "native continuation witness",
+        "original_frame": 365,
+        "camera": "JA",
+        "output_frame": 40
+      },
+      {
+        "path": "Proof/season/season-01-JB0760.png",
+        "sha256": "a99eda0b213396480a94e89f7dc33ee48fbe4df2027e1ef5cdbcbeb4106f3b78",
+        "kind": "native continuation witness",
+        "original_frame": 760,
+        "camera": "JB",
+        "output_frame": 41
+      },
+      {
+        "path": "Proof/season/season-01-JB0760.png",
+        "sha256": "a99eda0b213396480a94e89f7dc33ee48fbe4df2027e1ef5cdbcbeb4106f3b78",
+        "kind": "native continuation witness",
+        "original_frame": 760,
+        "camera": "JB",
+        "output_frame": 42
+      },
+      {
+        "path": "Proof/season/season-01-JB0760.png",
+        "sha256": "a99eda0b213396480a94e89f7dc33ee48fbe4df2027e1ef5cdbcbeb4106f3b78",
+        "kind": "native continuation witness",
+        "original_frame": 760,
+        "camera": "JB",
+        "output_frame": 43
+      },
+      {
+        "path": "Proof/season/season-01-JB0760.png",
+        "sha256": "a99eda0b213396480a94e89f7dc33ee48fbe4df2027e1ef5cdbcbeb4106f3b78",
+        "kind": "native continuation witness",
+        "original_frame": 760,
+        "camera": "JB",
+        "output_frame": 44
+      },
+      {
+        "path": "Proof/season/season-02-JC1260.png",
+        "sha256": "50e2e4de5597673ad375432dd7f466a7d4e52a68d22b2a38120312e048c55a3f",
+        "kind": "native continuation witness",
+        "original_frame": 1260,
+        "camera": "JC",
+        "output_frame": 45
+      },
+      {
+        "path": "Proof/season/season-02-JC1260.png",
+        "sha256": "50e2e4de5597673ad375432dd7f466a7d4e52a68d22b2a38120312e048c55a3f",
+        "kind": "native continuation witness",
+        "original_frame": 1260,
+        "camera": "JC",
+        "output_frame": 46
+      },
+      {
+        "path": "Proof/season/season-02-JC1260.png",
+        "sha256": "50e2e4de5597673ad375432dd7f466a7d4e52a68d22b2a38120312e048c55a3f",
+        "kind": "native continuation witness",
+        "original_frame": 1260,
+        "camera": "JC",
+        "output_frame": 47
+      },
+      {
+        "path": "Proof/season/season-02-JC1260.png",
+        "sha256": "50e2e4de5597673ad375432dd7f466a7d4e52a68d22b2a38120312e048c55a3f",
+        "kind": "native continuation witness",
+        "original_frame": 1260,
+        "camera": "JC",
+        "output_frame": 48
+      },
+      {
+        "path": "Proof/season/season-03-F1801.png",
+        "sha256": "711fa4e6b550e2a3e518c74510f1fcbd5ffebbffa262fa4e56623464c609b5b2",
+        "kind": "native continuation witness",
+        "original_frame": 1801,
+        "camera": "F",
+        "output_frame": 49
+      },
+      {
+        "path": "Proof/season/season-03-F1801.png",
+        "sha256": "711fa4e6b550e2a3e518c74510f1fcbd5ffebbffa262fa4e56623464c609b5b2",
+        "kind": "native continuation witness",
+        "original_frame": 1801,
+        "camera": "F",
+        "output_frame": 50
+      },
+      {
+        "path": "Proof/season/season-03-F1801.png",
+        "sha256": "711fa4e6b550e2a3e518c74510f1fcbd5ffebbffa262fa4e56623464c609b5b2",
+        "kind": "native continuation witness",
+        "original_frame": 1801,
+        "camera": "F",
+        "output_frame": 51
+      },
+      {
+        "path": "Proof/season/season-03-F1801.png",
+        "sha256": "711fa4e6b550e2a3e518c74510f1fcbd5ffebbffa262fa4e56623464c609b5b2",
+        "kind": "native continuation witness",
+        "original_frame": 1801,
+        "camera": "F",
+        "output_frame": 52
+      },
+      {
+        "path": "Proof/season/season-04-F2972.png",
+        "sha256": "4d34af7bf1a6bf7896c41236c85983e7a89012753033125f3180282059841711",
+        "kind": "native continuation witness",
+        "original_frame": 2972,
+        "camera": "F",
+        "output_frame": 53
+      },
+      {
+        "path": "Proof/season/season-04-F2972.png",
+        "sha256": "4d34af7bf1a6bf7896c41236c85983e7a89012753033125f3180282059841711",
+        "kind": "native continuation witness",
+        "original_frame": 2972,
+        "camera": "F",
+        "output_frame": 54
+      },
+      {
+        "path": "Proof/season/season-04-F2972.png",
+        "sha256": "4d34af7bf1a6bf7896c41236c85983e7a89012753033125f3180282059841711",
+        "kind": "native continuation witness",
+        "original_frame": 2972,
+        "camera": "F",
+        "output_frame": 55
+      },
+      {
+        "path": "Proof/season/season-04-F2972.png",
+        "sha256": "4d34af7bf1a6bf7896c41236c85983e7a89012753033125f3180282059841711",
+        "kind": "native continuation witness",
+        "original_frame": 2972,
+        "camera": "F",
+        "output_frame": 56
+      },
+      {
+        "path": "Proof/season/season-05-F3004.png",
+        "sha256": "f1c7cf1723562d3b0d903982df91c63619b29a78a3fea992caf4038c45e78f5c",
+        "kind": "native continuation witness",
+        "original_frame": 3004,
+        "camera": "F",
+        "output_frame": 57
+      },
+      {
+        "path": "Proof/season/season-05-F3004.png",
+        "sha256": "f1c7cf1723562d3b0d903982df91c63619b29a78a3fea992caf4038c45e78f5c",
+        "kind": "native continuation witness",
+        "original_frame": 3004,
+        "camera": "F",
+        "output_frame": 58
+      },
+      {
+        "path": "Proof/season/season-05-F3004.png",
+        "sha256": "f1c7cf1723562d3b0d903982df91c63619b29a78a3fea992caf4038c45e78f5c",
+        "kind": "native continuation witness",
+        "original_frame": 3004,
+        "camera": "F",
+        "output_frame": 59
+      },
+      {
+        "path": "Proof/season/season-05-F3004.png",
+        "sha256": "f1c7cf1723562d3b0d903982df91c63619b29a78a3fea992caf4038c45e78f5c",
+        "kind": "native continuation witness",
+        "original_frame": 3004,
+        "camera": "F",
+        "output_frame": 60
+      },
+      {
+        "path": "Proof/retained/retained-03-AG3026.png",
+        "sha256": "3aa4b31787fb66c7f5d4213a1118440c8b881c5628a37d2f1b37c9aa749130c6",
+        "kind": "signed mature details",
+        "original_frame": 3026,
+        "camera": "AG",
+        "output_frame": 61
+      },
+      {
+        "path": "Proof/retained/retained-03-AG3026.png",
+        "sha256": "3aa4b31787fb66c7f5d4213a1118440c8b881c5628a37d2f1b37c9aa749130c6",
+        "kind": "signed mature details",
+        "original_frame": 3026,
+        "camera": "AG",
+        "output_frame": 62
+      },
+      {
+        "path": "Proof/retained/retained-03-AG3026.png",
+        "sha256": "3aa4b31787fb66c7f5d4213a1118440c8b881c5628a37d2f1b37c9aa749130c6",
+        "kind": "signed mature details",
+        "original_frame": 3026,
+        "camera": "AG",
+        "output_frame": 63
+      },
+      {
+        "path": "Proof/retained/retained-03-AG3026.png",
+        "sha256": "3aa4b31787fb66c7f5d4213a1118440c8b881c5628a37d2f1b37c9aa749130c6",
+        "kind": "signed mature details",
+        "original_frame": 3026,
+        "camera": "AG",
+        "output_frame": 64
+      },
+      {
+        "path": "Proof/retained/retained-04-O3064.png",
+        "sha256": "99553415559fcdd8e66beb5f77f0455be3eaec717f42b6b70ae8cca252df8b6f",
+        "kind": "signed mature details",
+        "original_frame": 3064,
+        "camera": "O",
+        "output_frame": 65
+      },
+      {
+        "path": "Proof/retained/retained-04-O3064.png",
+        "sha256": "99553415559fcdd8e66beb5f77f0455be3eaec717f42b6b70ae8cca252df8b6f",
+        "kind": "signed mature details",
+        "original_frame": 3064,
+        "camera": "O",
+        "output_frame": 66
+      },
+      {
+        "path": "Proof/retained/retained-04-O3064.png",
+        "sha256": "99553415559fcdd8e66beb5f77f0455be3eaec717f42b6b70ae8cca252df8b6f",
+        "kind": "signed mature details",
+        "original_frame": 3064,
+        "camera": "O",
+        "output_frame": 67
+      },
+      {
+        "path": "Proof/retained/retained-04-O3064.png",
+        "sha256": "99553415559fcdd8e66beb5f77f0455be3eaec717f42b6b70ae8cca252df8b6f",
+        "kind": "signed mature details",
+        "original_frame": 3064,
+        "camera": "O",
+        "output_frame": 68
+      },
+      {
+        "path": "Proof/retained/retained-05-F3098.png",
+        "sha256": "486c5623c9b691f5e943cc07c6c12ab4df3a058c73a1c1ac2c4e14e96dd1674e",
+        "kind": "signed mature details",
+        "original_frame": 3098,
+        "camera": "F",
+        "output_frame": 69
+      },
+      {
+        "path": "Proof/retained/retained-05-F3098.png",
+        "sha256": "486c5623c9b691f5e943cc07c6c12ab4df3a058c73a1c1ac2c4e14e96dd1674e",
+        "kind": "signed mature details",
+        "original_frame": 3098,
+        "camera": "F",
+        "output_frame": 70
+      },
+      {
+        "path": "Proof/retained/retained-05-F3098.png",
+        "sha256": "486c5623c9b691f5e943cc07c6c12ab4df3a058c73a1c1ac2c4e14e96dd1674e",
+        "kind": "signed mature details",
+        "original_frame": 3098,
+        "camera": "F",
+        "output_frame": 71
+      },
+      {
+        "path": "Proof/retained/retained-05-F3098.png",
+        "sha256": "486c5623c9b691f5e943cc07c6c12ab4df3a058c73a1c1ac2c4e14e96dd1674e",
+        "kind": "signed mature details",
+        "original_frame": 3098,
+        "camera": "F",
+        "output_frame": 72
+      },
+      {
+        "path": "Proof/retained/retained-05-F3098.png",
+        "sha256": "486c5623c9b691f5e943cc07c6c12ab4df3a058c73a1c1ac2c4e14e96dd1674e",
+        "kind": "signed mature details",
+        "original_frame": 3098,
+        "camera": "F",
+        "output_frame": 73
+      }
+    ]
+  },
+  "portrait": {
+    "file": "Maple-The-Same-Fork-in-Portrait.mp4",
+    "sha256": "c0d0ea39f46969c7f53761958877ba451ed0e0aeadaeb7018d2c452ae1438627",
+    "resolution": [
+      390,
+      844
+    ],
+    "fps": 6,
+    "frames": 42,
+    "distinct_source_images": 7,
+    "distinct_decoded": 23,
+    "duration": 7.0,
+    "ledger": [
+      {
+        "path": "Proof/phone/phone-00-PO0094.png",
+        "sha256": "c3c4883a9abee024b2e929b3ceb95c91a6211cd2c53664daca59ae2db685f2ca",
+        "kind": "native phone framing",
+        "original_frame": 94,
+        "camera": "PO",
+        "output_frame": 0
+      },
+      {
+        "path": "Proof/phone/phone-00-PO0094.png",
+        "sha256": "c3c4883a9abee024b2e929b3ceb95c91a6211cd2c53664daca59ae2db685f2ca",
+        "kind": "native phone framing",
+        "original_frame": 94,
+        "camera": "PO",
+        "output_frame": 1
+      },
+      {
+        "path": "Proof/phone/phone-00-PO0094.png",
+        "sha256": "c3c4883a9abee024b2e929b3ceb95c91a6211cd2c53664daca59ae2db685f2ca",
+        "kind": "native phone framing",
+        "original_frame": 94,
+        "camera": "PO",
+        "output_frame": 2
+      },
+      {
+        "path": "Proof/phone/phone-00-PO0094.png",
+        "sha256": "c3c4883a9abee024b2e929b3ceb95c91a6211cd2c53664daca59ae2db685f2ca",
+        "kind": "native phone framing",
+        "original_frame": 94,
+        "camera": "PO",
+        "output_frame": 3
+      },
+      {
+        "path": "Proof/phone/phone-00-PO0094.png",
+        "sha256": "c3c4883a9abee024b2e929b3ceb95c91a6211cd2c53664daca59ae2db685f2ca",
+        "kind": "native phone framing",
+        "original_frame": 94,
+        "camera": "PO",
+        "output_frame": 4
+      },
+      {
+        "path": "Proof/phone/phone-00-PO0094.png",
+        "sha256": "c3c4883a9abee024b2e929b3ceb95c91a6211cd2c53664daca59ae2db685f2ca",
+        "kind": "native phone framing",
+        "original_frame": 94,
+        "camera": "PO",
+        "output_frame": 5
+      },
+      {
+        "path": "Proof/phone/phone-01-PO0116.png",
+        "sha256": "3ac25a1f4c487635a59ccd258dac92e6fc3133d8eb56bf20106a0969c332696b",
+        "kind": "native phone framing",
+        "original_frame": 116,
+        "camera": "PO",
+        "output_frame": 6
+      },
+      {
+        "path": "Proof/phone/phone-01-PO0116.png",
+        "sha256": "3ac25a1f4c487635a59ccd258dac92e6fc3133d8eb56bf20106a0969c332696b",
+        "kind": "native phone framing",
+        "original_frame": 116,
+        "camera": "PO",
+        "output_frame": 7
+      },
+      {
+        "path": "Proof/phone/phone-01-PO0116.png",
+        "sha256": "3ac25a1f4c487635a59ccd258dac92e6fc3133d8eb56bf20106a0969c332696b",
+        "kind": "native phone framing",
+        "original_frame": 116,
+        "camera": "PO",
+        "output_frame": 8
+      },
+      {
+        "path": "Proof/phone/phone-01-PO0116.png",
+        "sha256": "3ac25a1f4c487635a59ccd258dac92e6fc3133d8eb56bf20106a0969c332696b",
+        "kind": "native phone framing",
+        "original_frame": 116,
+        "camera": "PO",
+        "output_frame": 9
+      },
+      {
+        "path": "Proof/phone/phone-01-PO0116.png",
+        "sha256": "3ac25a1f4c487635a59ccd258dac92e6fc3133d8eb56bf20106a0969c332696b",
+        "kind": "native phone framing",
+        "original_frame": 116,
+        "camera": "PO",
+        "output_frame": 10
+      },
+      {
+        "path": "Proof/phone/phone-01-PO0116.png",
+        "sha256": "3ac25a1f4c487635a59ccd258dac92e6fc3133d8eb56bf20106a0969c332696b",
+        "kind": "native phone framing",
+        "original_frame": 116,
+        "camera": "PO",
+        "output_frame": 11
+      },
+      {
+        "path": "Proof/phone/phone-02-PL0001.png",
+        "sha256": "e4ce6bcfa448689ef83d4bbb5274777d76a28bdb4dabdc40804791370a0be4b2",
+        "kind": "native phone framing",
+        "original_frame": 1,
+        "camera": "PL",
+        "output_frame": 12
+      },
+      {
+        "path": "Proof/phone/phone-02-PL0001.png",
+        "sha256": "e4ce6bcfa448689ef83d4bbb5274777d76a28bdb4dabdc40804791370a0be4b2",
+        "kind": "native phone framing",
+        "original_frame": 1,
+        "camera": "PL",
+        "output_frame": 13
+      },
+      {
+        "path": "Proof/phone/phone-02-PL0001.png",
+        "sha256": "e4ce6bcfa448689ef83d4bbb5274777d76a28bdb4dabdc40804791370a0be4b2",
+        "kind": "native phone framing",
+        "original_frame": 1,
+        "camera": "PL",
+        "output_frame": 14
+      },
+      {
+        "path": "Proof/phone/phone-02-PL0001.png",
+        "sha256": "e4ce6bcfa448689ef83d4bbb5274777d76a28bdb4dabdc40804791370a0be4b2",
+        "kind": "native phone framing",
+        "original_frame": 1,
+        "camera": "PL",
+        "output_frame": 15
+      },
+      {
+        "path": "Proof/phone/phone-02-PL0001.png",
+        "sha256": "e4ce6bcfa448689ef83d4bbb5274777d76a28bdb4dabdc40804791370a0be4b2",
+        "kind": "native phone framing",
+        "original_frame": 1,
+        "camera": "PL",
+        "output_frame": 16
+      },
+      {
+        "path": "Proof/phone/phone-02-PL0001.png",
+        "sha256": "e4ce6bcfa448689ef83d4bbb5274777d76a28bdb4dabdc40804791370a0be4b2",
+        "kind": "native phone framing",
+        "original_frame": 1,
+        "camera": "PL",
+        "output_frame": 17
+      },
+      {
+        "path": "Proof/phone/phone-03-PL0760.png",
+        "sha256": "94611833c03fd16af2eb29b95e00ec82adf80ff103ab9d5461e4e90ed8787e10",
+        "kind": "native phone framing",
+        "original_frame": 760,
+        "camera": "PL",
+        "output_frame": 18
+      },
+      {
+        "path": "Proof/phone/phone-03-PL0760.png",
+        "sha256": "94611833c03fd16af2eb29b95e00ec82adf80ff103ab9d5461e4e90ed8787e10",
+        "kind": "native phone framing",
+        "original_frame": 760,
+        "camera": "PL",
+        "output_frame": 19
+      },
+      {
+        "path": "Proof/phone/phone-03-PL0760.png",
+        "sha256": "94611833c03fd16af2eb29b95e00ec82adf80ff103ab9d5461e4e90ed8787e10",
+        "kind": "native phone framing",
+        "original_frame": 760,
+        "camera": "PL",
+        "output_frame": 20
+      },
+      {
+        "path": "Proof/phone/phone-03-PL0760.png",
+        "sha256": "94611833c03fd16af2eb29b95e00ec82adf80ff103ab9d5461e4e90ed8787e10",
+        "kind": "native phone framing",
+        "original_frame": 760,
+        "camera": "PL",
+        "output_frame": 21
+      },
+      {
+        "path": "Proof/phone/phone-03-PL0760.png",
+        "sha256": "94611833c03fd16af2eb29b95e00ec82adf80ff103ab9d5461e4e90ed8787e10",
+        "kind": "native phone framing",
+        "original_frame": 760,
+        "camera": "PL",
+        "output_frame": 22
+      },
+      {
+        "path": "Proof/phone/phone-03-PL0760.png",
+        "sha256": "94611833c03fd16af2eb29b95e00ec82adf80ff103ab9d5461e4e90ed8787e10",
+        "kind": "native phone framing",
+        "original_frame": 760,
+        "camera": "PL",
+        "output_frame": 23
+      },
+      {
+        "path": "Proof/phone/phone-04-PL2972.png",
+        "sha256": "a80d9168b0e0b8a3466bc6f7b02c6f76936dfaec473f2f5c9bdbedec8161bfe0",
+        "kind": "native phone framing",
+        "original_frame": 2972,
+        "camera": "PL",
+        "output_frame": 24
+      },
+      {
+        "path": "Proof/phone/phone-04-PL2972.png",
+        "sha256": "a80d9168b0e0b8a3466bc6f7b02c6f76936dfaec473f2f5c9bdbedec8161bfe0",
+        "kind": "native phone framing",
+        "original_frame": 2972,
+        "camera": "PL",
+        "output_frame": 25
+      },
+      {
+        "path": "Proof/phone/phone-04-PL2972.png",
+        "sha256": "a80d9168b0e0b8a3466bc6f7b02c6f76936dfaec473f2f5c9bdbedec8161bfe0",
+        "kind": "native phone framing",
+        "original_frame": 2972,
+        "camera": "PL",
+        "output_frame": 26
+      },
+      {
+        "path": "Proof/phone/phone-04-PL2972.png",
+        "sha256": "a80d9168b0e0b8a3466bc6f7b02c6f76936dfaec473f2f5c9bdbedec8161bfe0",
+        "kind": "native phone framing",
+        "original_frame": 2972,
+        "camera": "PL",
+        "output_frame": 27
+      },
+      {
+        "path": "Proof/phone/phone-04-PL2972.png",
+        "sha256": "a80d9168b0e0b8a3466bc6f7b02c6f76936dfaec473f2f5c9bdbedec8161bfe0",
+        "kind": "native phone framing",
+        "original_frame": 2972,
+        "camera": "PL",
+        "output_frame": 28
+      },
+      {
+        "path": "Proof/phone/phone-04-PL2972.png",
+        "sha256": "a80d9168b0e0b8a3466bc6f7b02c6f76936dfaec473f2f5c9bdbedec8161bfe0",
+        "kind": "native phone framing",
+        "original_frame": 2972,
+        "camera": "PL",
+        "output_frame": 29
+      },
+      {
+        "path": "Proof/phone/phone-05-PL3004.png",
+        "sha256": "6695880fba8e1cec1be7e184d63fb63c47060e875dc695f78d1f4b5754fec4dd",
+        "kind": "native phone framing",
+        "original_frame": 3004,
+        "camera": "PL",
+        "output_frame": 30
+      },
+      {
+        "path": "Proof/phone/phone-05-PL3004.png",
+        "sha256": "6695880fba8e1cec1be7e184d63fb63c47060e875dc695f78d1f4b5754fec4dd",
+        "kind": "native phone framing",
+        "original_frame": 3004,
+        "camera": "PL",
+        "output_frame": 31
+      },
+      {
+        "path": "Proof/phone/phone-05-PL3004.png",
+        "sha256": "6695880fba8e1cec1be7e184d63fb63c47060e875dc695f78d1f4b5754fec4dd",
+        "kind": "native phone framing",
+        "original_frame": 3004,
+        "camera": "PL",
+        "output_frame": 32
+      },
+      {
+        "path": "Proof/phone/phone-05-PL3004.png",
+        "sha256": "6695880fba8e1cec1be7e184d63fb63c47060e875dc695f78d1f4b5754fec4dd",
+        "kind": "native phone framing",
+        "original_frame": 3004,
+        "camera": "PL",
+        "output_frame": 33
+      },
+      {
+        "path": "Proof/phone/phone-05-PL3004.png",
+        "sha256": "6695880fba8e1cec1be7e184d63fb63c47060e875dc695f78d1f4b5754fec4dd",
+        "kind": "native phone framing",
+        "original_frame": 3004,
+        "camera": "PL",
+        "output_frame": 34
+      },
+      {
+        "path": "Proof/phone/phone-05-PL3004.png",
+        "sha256": "6695880fba8e1cec1be7e184d63fb63c47060e875dc695f78d1f4b5754fec4dd",
+        "kind": "native phone framing",
+        "original_frame": 3004,
+        "camera": "PL",
+        "output_frame": 35
+      },
+      {
+        "path": "Proof/retained/retained-06-PL3098.png",
+        "sha256": "138d4b93d6c60f655e252eb230c20311d341e086f6c39c974289eea4a8371b6a",
+        "kind": "unchanged signed green return",
+        "original_frame": 3098,
+        "camera": "PL",
+        "output_frame": 36
+      },
+      {
+        "path": "Proof/retained/retained-06-PL3098.png",
+        "sha256": "138d4b93d6c60f655e252eb230c20311d341e086f6c39c974289eea4a8371b6a",
+        "kind": "unchanged signed green return",
+        "original_frame": 3098,
+        "camera": "PL",
+        "output_frame": 37
+      },
+      {
+        "path": "Proof/retained/retained-06-PL3098.png",
+        "sha256": "138d4b93d6c60f655e252eb230c20311d341e086f6c39c974289eea4a8371b6a",
+        "kind": "unchanged signed green return",
+        "original_frame": 3098,
+        "camera": "PL",
+        "output_frame": 38
+      },
+      {
+        "path": "Proof/retained/retained-06-PL3098.png",
+        "sha256": "138d4b93d6c60f655e252eb230c20311d341e086f6c39c974289eea4a8371b6a",
+        "kind": "unchanged signed green return",
+        "original_frame": 3098,
+        "camera": "PL",
+        "output_frame": 39
+      },
+      {
+        "path": "Proof/retained/retained-06-PL3098.png",
+        "sha256": "138d4b93d6c60f655e252eb230c20311d341e086f6c39c974289eea4a8371b6a",
+        "kind": "unchanged signed green return",
+        "original_frame": 3098,
+        "camera": "PL",
+        "output_frame": 40
+      },
+      {
+        "path": "Proof/retained/retained-06-PL3098.png",
+        "sha256": "138d4b93d6c60f655e252eb230c20311d341e086f6c39c974289eea4a8371b6a",
+        "kind": "unchanged signed green return",
+        "original_frame": 3098,
+        "camera": "PL",
+        "output_frame": 41
+      }
+    ]
+  }
+}

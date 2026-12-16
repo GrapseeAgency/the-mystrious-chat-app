@@ -1,0 +1,14 @@
+{
+  "frame": 96,
+  "scene": "Maple | One continuous life",
+  "label": "A new lateral in the existing live sequence",
+  "camera": "VSE",
+  "resolution": [
+    448,
+    336
+  ],
+  "samples": 4,
+  "elapsed": 2.29,
+  "mapped_source": "Maple | Where the Wing Fell · origin",
+  "mapped_native_frame": 96
+}
