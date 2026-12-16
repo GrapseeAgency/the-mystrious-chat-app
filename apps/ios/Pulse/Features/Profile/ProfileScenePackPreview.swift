@@ -5,12 +5,34 @@ private let scenePackLimit = 1_536
 
 private struct PrivateScenePack {
     struct Paint {
-        let stroke: String
-        let x, y, diameter, color, opacity, depth: Int
+        var stroke: String
+        var x, y, diameter, color, opacity, depth: Int
     }
-    let setting, atmosphere: String
-    let wash, washOpacity: Int
-    let marks: [Paint]
+    var setting, atmosphere: String
+    var wash, washOpacity: Int
+    var marks: [Paint]
+}
+
+private struct PackLayerUndo {
+    let id = UUID()
+    let previous: PrivateScenePack?
+    let selection: Int
+}
+
+private let emptyPackComposition = PrivateScenePack(setting: "forest", atmosphere: "natural", wash: 0x233446, washOpacity: 0, marks: [])
+private let editorSettings = [("forest", "Forest"), ("ocean", "Ocean"), ("city", "City"), ("classic", "Classic")]
+private let editorAtmospheres = [("natural", "Natural"), ("mist", "Mist"), ("honey", "Honey"), ("moonlit", "Moonlit")]
+private let editorShapes = [("halo", "Halo"), ("ridge", "Ridge"), ("ribbon", "Ribbon"), ("stars", "Stars")]
+private let editorDepths = [(0, "Back"), (1, "Middle"), (2, "Front")]
+private let editorColors = [(0xE8C19C, "Gold"), (0xB7C8BD, "Sage"), (0x355447, "Pine"), (0x93B6DA, "Blue"),
+                            (0xD9C3E8, "Lilac"), (0xF2EFDF, "Ivory"), (0x233446, "Ink")]
+
+private func paintLabel(_ shape: String) -> String { editorShapes.first { $0.0 == shape }?.1 ?? shape }
+
+private func paintOrder(_ marks: [PrivateScenePack.Paint]) -> [PrivateScenePack.Paint] {
+    marks.enumerated().sorted {
+        $0.element.depth == $1.element.depth ? $0.offset < $1.offset : $0.element.depth < $1.element.depth
+    }.map { $0.element }
 }
 
 private struct ScenePackFormat: Error {
@@ -65,17 +87,14 @@ private func parseScenePack(_ text: String) throws -> PrivateScenePack {
         let opacity = try number(p[6], 5...65, line), depth = try number(p[7], 0...2, line)
         marks.append(.init(stroke: String(p[1]), x: x, y: y, diameter: diameter, color: tint, opacity: opacity, depth: depth))
     }
-    let ordered = marks.enumerated().sorted {
-        $0.element.depth == $1.element.depth ? $0.offset < $1.offset : $0.element.depth < $1.element.depth
-    }.map { $0.element }
     return PrivateScenePack(setting: String(world[1]), atmosphere: String(world[2]), wash: washColor,
-                            washOpacity: washOpacity, marks: ordered)
+                            washOpacity: washOpacity, marks: paintOrder(marks))
 }
 
 private func canonicalPackRecipe(_ pack: PrivateScenePack) -> String {
     func rgb(_ value: Int) -> String { String(format: "%06x", UInt32(value)) }
     let header = ["ANUXEVE-SCENE/1", "world \(pack.setting) \(pack.atmosphere)", "wash \(rgb(pack.wash)) \(pack.washOpacity)"]
-    let marks = pack.marks.map { mark in
+    let marks = paintOrder(pack.marks).map { mark in
         "paint \(mark.stroke) \(mark.x) \(mark.y) \(mark.diameter) \(rgb(mark.color)) \(mark.opacity) \(mark.depth)"
     }
     return (header + marks).joined(separator: "\n") + "\n"
@@ -109,6 +128,10 @@ struct ProfileScenePackPreview: View {
     @State private var pan = 0.0
     @State private var compare = false
     @State private var showExample = false
+    @State private var composing = true
+    @State private var selectedLayer = 0
+    @State private var layerUndo: PackLayerUndo?
+    @State private var closeDraft = false
     @State private var stored: PrivateScenePackReceipt?
     @State private var pending: PrivateScenePackWrite?
     @State private var command: UUID?
@@ -137,6 +160,7 @@ struct ProfileScenePackPreview: View {
                         guard editing, stored?.revision == snapshot.revision else { return }
                         source = saved.recipe
                         pack = try? parseScenePack(saved.recipe)
+                        composing = true; selectedLayer = 0; layerUndo = nil
                         openedSaved = true; pan = 0; compare = false; problem = nil
                     }.buttonStyle(.borderless).disabled(!editing)
                 }
@@ -155,7 +179,10 @@ struct ProfileScenePackPreview: View {
                         .disabled(!enabled || command != nil)
                 }
             }
-            Button("Close pack editor", action: close).buttonStyle(.borderless).disabled(command != nil)
+            Button("Close pack editor") {
+                if pending != nil || (!openedSaved && (!source.isEmpty || pack != nil)) { closeDraft = true }
+                else { close() }
+            }.buttonStyle(.borderless).disabled(command != nil)
         }
         .task(id: authority) { if enabled && phase == .active { runCommand() } }
         .onChange(of: authority) { _, _ in reset() }
@@ -175,10 +202,50 @@ struct ProfileScenePackPreview: View {
         } message: { _ in
             Text("This removes it from your account across devices. Your displayed profile scene won’t change.")
         }
+        .confirmationDialog(pending != nil ? "Close without confirmation?" : "Discard this local draft?", isPresented: $closeDraft,
+                            titleVisibility: .visible) {
+            Button("Close editor", role: .destructive, action: close)
+            Button("Keep editing", role: .cancel) {}
+        } message: {
+            Text(pending != nil ? "A pending request may have completed. Reopen the editor to check your saved pack."
+                 : "Closing discards these local edits. Your saved private pack stays as it is.")
+        }
     }
 
     @ViewBuilder
     private var editor: some View {
+        Text("Compose a private draft or paste a v1 recipe. Nothing changes on your profile.")
+            .font(.caption).foregroundStyle(.secondary)
+        Picker("Editing mode", selection: Binding(get: { composing }, set: changeMode)) {
+            Text("Compose").tag(true)
+            Text("Recipe").tag(false)
+        }.pickerStyle(.segmented).disabled(!editing)
+        if !composing { recipeEditor }
+        if let problem { Text(problem).font(.caption).foregroundStyle(.red) }
+        if let design = pack ?? (composing ? emptyPackComposition : nil) {
+            scenePreview(design)
+            if composing {
+                compositionControls(design)
+                if design.marks.isEmpty {
+                    Text("Add at least one paint layer to save a pack.").font(.caption).foregroundStyle(.secondary)
+                }
+                if pack != nil {
+                    Button("Discard local draft", action: clearRecipe).buttonStyle(.borderless).disabled(!editing)
+                }
+            }
+            if let snapshot = stored, snapshot.canSave, !design.marks.isEmpty {
+                let canonical = canonicalPackRecipe(design)
+                Button(snapshot.hasPack ? "Replace saved private pack" : "Save private pack") {
+                    guard editing, stored?.revision == snapshot.revision,
+                          pack.map(canonicalPackRecipe) == canonical else { return }
+                    runCommand(.init(operationId: UUID().uuidString.lowercased(), expectedRevision: snapshot.revision, recipe: canonical))
+                }.buttonStyle(.borderedProminent).disabled(!editing || canonical == snapshot.pack?.recipe)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var recipeEditor: some View {
         Text("Paste a Scene Pack v1 recipe to preview it. Edits stay here until you press Save private pack.")
             .font(.caption).foregroundStyle(.secondary)
         TextEditor(text: Binding(get: { source }, set: { text in
@@ -210,36 +277,181 @@ struct ProfileScenePackPreview: View {
             Button("Clear recipe", action: clearRecipe)
                 .buttonStyle(.borderless).disabled(!editing || (source.isEmpty && problem == nil))
         }
-        if let problem { Text(problem).font(.caption).foregroundStyle(.red) }
-        if let pack {
-            AnuxeveProfileScene(theme: pack.setting, atmosphere: pack.atmosphere)
-                .id([pack.setting, pack.atmosphere])
-                .overlay { if !compare { paint(pack, pan: pan).allowsHitTesting(false).accessibilityHidden(true) } }
-                .frame(height: 204).clipShape(RoundedRectangle(cornerRadius: 16))
-            Text(compare ? "Unchanged base scene" : "Recipe painted over the live local-time scene")
-                .font(.caption).foregroundStyle(.secondary)
-            Button(compare ? "Show recipe" : "Compare base scene") { compare.toggle() }.buttonStyle(.borderless)
-            if !compare {
-                Text("Pan pack layers").font(.caption.weight(.medium))
-                Slider(value: $pan, in: -1...1) { Text("Pan pack layers") }
+    }
+
+    @ViewBuilder
+    private func scenePreview(_ design: PrivateScenePack) -> some View {
+        let canPlace = composing && editing && !compare && design.marks.indices.contains(selectedLayer)
+        AnuxeveProfileScene(theme: design.setting, atmosphere: design.atmosphere)
+            .id([design.setting, design.atmosphere])
+            .frame(height: 204)
+            .overlay { if !compare { paint(design, pan: pan).allowsHitTesting(false).accessibilityHidden(true) } }
+            .overlay {
+                if canPlace {
+                    GeometryReader { proxy in
+                        Color.clear.contentShape(Rectangle())
+                            .gesture(SpatialTapGesture().onEnded { tap in
+                                let size = proxy.size
+                                guard size.width > 0, size.height > 0, !compare else { return }
+                                let fx = Double(tap.location.x / size.width), fy = Double(tap.location.y / size.height)
+                                updatePaint { layer in
+                                    let offset = Double(layer.depth + 1) * 0.026 * pan
+                                    layer.x = Int((min(1, max(0, fx - offset)) * 1_000).rounded())
+                                    layer.y = Int((min(1, max(0, fy)) * 1_000).rounded())
+                                }
+                            })
+                    }.accessibilityHidden(true)
+                }
             }
-            if let snapshot = stored, snapshot.canSave {
-                let canonical = canonicalPackRecipe(pack)
-                Button(snapshot.hasPack ? "Replace saved private pack" : "Save private pack") {
-                    guard editing, stored?.revision == snapshot.revision else { return }
-                    runCommand(.init(operationId: UUID().uuidString.lowercased(), expectedRevision: snapshot.revision, recipe: canonical))
-                }.buttonStyle(.borderedProminent).disabled(!editing || canonical == snapshot.pack?.recipe)
-            }
+            .clipShape(RoundedRectangle(cornerRadius: 16))
+        Text(compare ? "Unchanged base scene" : canPlace ? "Tap the scene to place the selected layer, or use the position controls." : "Live local-time scene")
+            .font(.caption).foregroundStyle(.secondary)
+        Button(compare ? "Show painted draft" : "Compare base scene") { compare.toggle() }.buttonStyle(.borderless)
+        if !compare {
+            Text("Pan pack layers").font(.caption.weight(.medium))
+            Slider(value: $pan, in: -1...1) { Text("Pan pack layers") }
         }
     }
 
+    @ViewBuilder
+    private func compositionControls(_ design: PrivateScenePack) -> some View {
+        packPicker("Setting", editorSettings, design.setting) { value in changeComposition { $0.setting = value } }
+        packPicker("Atmosphere", editorAtmospheres, design.atmosphere) { value in changeComposition { $0.atmosphere = value } }
+        colorChoice("Scene wash", design.wash) { value in changeComposition { $0.wash = value } }
+        packSlider("Wash opacity", value: design.washOpacity, range: 0...30, shown: "\(design.washOpacity)%") { value in
+            changeComposition { $0.washOpacity = value }
+        }
+        Text("Paint layers · \(design.marks.count) of 8").font(.subheadline.weight(.semibold))
+        Menu("Add paint layer") {
+            ForEach(editorShapes.indices, id: \.self) { index in
+                let shape = editorShapes[index]
+                Button(shape.1) { addPaint(shape.0) }
+            }
+        }.disabled(!editing || design.marks.count >= 8)
+        if !design.marks.isEmpty {
+            let options = design.marks.enumerated().map { ($0.offset, "\($0.offset + 1) · \(paintLabel($0.element.stroke))") }
+            packPicker("Select a layer", options, selectedLayer) { selectedLayer = $0 }
+        }
+        if design.marks.indices.contains(selectedLayer) {
+            paintControls(design.marks[selectedLayer])
+        }
+        if let prior = layerUndo {
+            Button("Undo layer change") {
+                guard editing, composing, layerUndo?.id == prior.id else { return }
+                changeComposition { $0 = prior.previous ?? emptyPackComposition }
+                selectedLayer = prior.selection
+            }.buttonStyle(.borderless).disabled(!editing)
+        }
+    }
+
+    @ViewBuilder
+    private func paintControls(_ mark: PrivateScenePack.Paint) -> some View {
+        packPicker("Shape", editorShapes, mark.stroke) { value in updatePaint { $0.stroke = value } }
+        colorChoice("Paint color", mark.color) { value in updatePaint { $0.color = value } }
+        packPicker("Depth", editorDepths, mark.depth) { value in updatePaint { $0.depth = value } }
+        packSlider("Horizontal position", value: mark.x, range: 0...1_000, shown: "\(mark.x / 10)%") { value in
+            updatePaint { $0.x = value }
+        }
+        packSlider("Vertical position", value: mark.y, range: 0...1_000, shown: "\(mark.y / 10)%") { value in
+            updatePaint { $0.y = value }
+        }
+        packSlider("Size", value: mark.diameter, range: 15...300, shown: "\(Double(mark.diameter) / 10)% of the shorter side") { value in
+            updatePaint { $0.diameter = value }
+        }
+        packSlider("Paint opacity", value: mark.opacity, range: 5...65, shown: "\(mark.opacity)%") { value in
+            updatePaint { $0.opacity = value }
+        }
+        Button("Remove selected layer", role: .destructive, action: removePaint).buttonStyle(.borderless).disabled(!editing)
+    }
+
+    private func colorChoice(_ label: String, _ rgb: Int, choose: @escaping (Int) -> Void) -> some View {
+        HStack {
+            RoundedRectangle(cornerRadius: 4)
+                .fill(Color(red: Double((rgb >> 16) & 255) / 255, green: Double((rgb >> 8) & 255) / 255,
+                            blue: Double(rgb & 255) / 255))
+                .frame(width: 15, height: 15)
+                .accessibilityHidden(true)
+            packPicker(label, palette(rgb), rgb, choose: choose)
+        }
+    }
+
+    private func packPicker<T: Hashable>(_ label: String, _ values: [(T, String)], _ selected: T,
+                                         choose: @escaping (T) -> Void) -> some View {
+        Picker(label, selection: Binding(get: { selected }, set: { if editing { choose($0) } })) {
+            ForEach(values.indices, id: \.self) { index in Text(values[index].1).tag(values[index].0) }
+        }.pickerStyle(.menu).disabled(!editing)
+    }
+
+    private func packSlider(_ label: String, value: Int, range: ClosedRange<Int>, shown: String,
+                            change: @escaping (Int) -> Void) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text("\(label) · \(shown)").font(.caption.weight(.medium))
+            Slider(value: Binding(get: { Double(value) }, set: { if editing { change(Int($0.rounded())) } }),
+                   in: Double(range.lowerBound)...Double(range.upperBound), step: 1) { Text(label) }
+                .accessibilityValue(shown).disabled(!editing)
+        }
+    }
+
+    private func palette(_ rgb: Int) -> [(Int, String)] {
+        if editorColors.contains(where: { $0.0 == rgb }) { return editorColors }
+        return editorColors + [(rgb, "Current #" + String(format: "%06x", UInt32(rgb)))]
+    }
+
+    private func changeMode(_ visual: Bool) {
+        guard editing, localPreview, visual != composing else { return }
+        if visual && !source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            do { pack = try parseScenePack(source); selectedLayer = 0; problem = nil }
+            catch { problem = "Fix the recipe or clear it before opening the visual editor."; return }
+        }
+        composing = visual
+        compare = false; pan = 0; layerUndo = nil
+    }
+
+    private func changeComposition(layerChange: Bool = false, _ edit: (inout PrivateScenePack) -> Void) {
+        guard editing, composing, localPreview else { return }
+        layerUndo = layerChange ? PackLayerUndo(previous: pack, selection: selectedLayer) : nil
+        var latest = pack ?? emptyPackComposition
+        edit(&latest)
+        pack = latest
+        source = latest.marks.isEmpty ? "" : canonicalPackRecipe(latest)
+        problem = nil; compare = false; openedSaved = false
+    }
+
+    private func updatePaint(_ edit: (inout PrivateScenePack.Paint) -> Void) {
+        let index = selectedLayer
+        guard let pack, pack.marks.indices.contains(index) else { return }
+        changeComposition { draft in
+            guard draft.marks.indices.contains(index) else { return }
+            edit(&draft.marks[index])
+        }
+    }
+
+    private func addPaint(_ shape: String) {
+        let index = pack?.marks.count ?? 0
+        guard editing, composing, index < 8 else { return }
+        let x = [480, 280, 690, 390, 590, 230, 760, 510][index]
+        changeComposition(layerChange: true) {
+            $0.marks.append(.init(stroke: shape, x: x, y: shape == "ridge" ? 785 : 430,
+                                  diameter: shape == "ridge" ? 270 : 195, color: editorColors[index % editorColors.count].0,
+                                  opacity: 48, depth: 1))
+        }
+        selectedLayer = index
+    }
+
+    private func removePaint() {
+        let index = selectedLayer
+        guard editing, composing, let pack, pack.marks.indices.contains(index) else { return }
+        changeComposition(layerChange: true) { _ = $0.marks.remove(at: index) }
+        selectedLayer = min(index, max(0, pack.marks.count - 2))
+    }
+
     private func clearRecipe() {
-        source = ""; pack = nil; problem = nil; pan = 0; compare = false; openedSaved = false
+        source = ""; pack = nil; problem = nil; pan = 0; compare = false; openedSaved = false; selectedLayer = 0; layerUndo = nil
     }
 
     private func reset() {
         work?.cancel(); work = nil; command = nil
-        stored = nil; pending = nil; status = nil; deleteReview = nil; clearRecipe()
+        stored = nil; pending = nil; status = nil; deleteReview = nil; closeDraft = false; composing = true; clearRecipe()
     }
 
     private func preview() {
@@ -258,7 +470,7 @@ struct ProfileScenePackPreview: View {
         let previous = stored
         stored = next
         if let request, next?.confirms(request) == true {
-            pending = nil
+            pending = nil; layerUndo = nil
             if let recipe = request.recipe {
                 source = recipe; openedSaved = true
                 status = "Saved to your account only."
@@ -335,7 +547,7 @@ struct ProfileScenePackPreview: View {
             if pack.washOpacity > 0 {
                 context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(pigment(pack.wash, Double(pack.washOpacity) / 100)))
             }
-            for mark in pack.marks {
+            for mark in paintOrder(pack.marks) {
                 let d = min(size.width, size.height) * CGFloat(mark.diameter) / 1_000
                 let shift = CGFloat(mark.depth + 1) * size.width * 0.026 * CGFloat(pan)
                 let center = CGPoint(x: size.width * CGFloat(mark.x) / 1_000 + shift,

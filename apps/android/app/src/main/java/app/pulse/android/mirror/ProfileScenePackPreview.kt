@@ -1,6 +1,8 @@
 package app.pulse.android.mirror
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -15,6 +17,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
@@ -29,6 +32,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 
 private const val PackLimit = 1_536
 private data class PrivateScenePack(
@@ -88,7 +92,7 @@ private fun PrivateScenePack.canonicalRecipe(): String = buildString {
     appendLine("ANUXEVE-SCENE/1")
     appendLine("world $setting $atmosphere")
     appendLine("wash " + rgb(wash) + " " + washOpacity)
-    marks.forEach { paint ->
+    marks.sortedBy { it.depth }.forEach { paint ->
         appendLine("paint ${paint.stroke} ${paint.x} ${paint.y} ${paint.diameter} " +
             "${rgb(paint.color)} ${paint.opacity} ${paint.depth}")
     }
@@ -105,6 +109,22 @@ private fun checkedPackReceipt(receipt: PrivateScenePackReceipt, owner: String):
     return receipt
 }
 
+private data class PackLayerUndo(val previous: PrivateScenePack?, val selection: Int)
+
+private val emptyPackComposition = PrivateScenePack("forest", "natural", 0x233446, 0, emptyList())
+private val editorSettings = listOf("forest" to "Forest", "ocean" to "Ocean", "city" to "City", "classic" to "Classic")
+private val editorAtmospheres = listOf("natural" to "Natural", "mist" to "Mist", "honey" to "Honey", "moonlit" to "Moonlit")
+private val editorShapes = listOf("halo" to "Halo", "ridge" to "Ridge", "ribbon" to "Ribbon", "stars" to "Stars")
+private val editorDepths = listOf(0 to "Back", 1 to "Middle", 2 to "Front")
+private val editorColors = listOf(0xE8C19C to "Gold", 0xB7C8BD to "Sage", 0x355447 to "Pine", 0x93B6DA to "Blue",
+    0xD9C3E8 to "Lilac", 0xF2EFDF to "Ivory", 0x233446 to "Ink")
+
+private fun startingPaint(shape: String, index: Int) = PrivateScenePack.Paint(shape,
+    listOf(480, 280, 690, 390, 590, 230, 760, 510)[index], if (shape == "ridge") 785 else 430,
+    if (shape == "ridge") 270 else 195, editorColors[index % editorColors.size].first, 48, 1)
+
+private fun paintLabel(shape: String) = editorShapes.firstOrNull { it.first == shape }?.second ?: shape
+
 /** Owner storage is independent of the profile's displayed scene and its Save controls. */
 @Composable
 internal fun ProfileScenePackPreview(
@@ -118,22 +138,27 @@ internal fun ProfileScenePackPreview(
     var pan by remember { mutableFloatStateOf(0f) }
     var compare by remember { mutableStateOf(false) }
     var showExample by remember { mutableStateOf(false) }
+    var composing by remember { mutableStateOf(true) }
+    var selection by remember { mutableIntStateOf(0) }
+    var layerUndo by remember { mutableStateOf<PackLayerUndo?>(null) }
     var stored by remember { mutableStateOf<PrivateScenePackReceipt?>(null) }
     var pending by remember { mutableStateOf<PrivateScenePackWrite?>(null) }
     var command by remember { mutableStateOf<Any?>(null) }
     var status by remember { mutableStateOf<String?>(null) }
     var deleteReview by remember { mutableStateOf<Long?>(null) }
+    var closeDraft by remember { mutableStateOf(false) }
     var openedSaved by remember { mutableStateOf(false) }
 
     fun clearRecipe() {
         source = ""; pack = null; problem = null; pan = 0f; compare = false; openedSaved = false
+        selection = 0; layerUndo = null
     }
 
     fun observe(next: PrivateScenePackReceipt?, request: PrivateScenePackWrite?) {
         val previous = stored
         stored = next
         if (request != null && next?.confirms(request) == true) {
-            pending = null
+            pending = null; layerUndo = null
             if (request.recipe == null) {
                 if (openedSaved) clearRecipe()
                 status = "Saved private pack deleted."
@@ -211,6 +236,7 @@ internal fun ProfileScenePackPreview(
                 val saved = snapshot.pack ?: return@TextButton
                 if (current() && stored == snapshot && command == null && pending == null) {
                     source = saved.recipe; pack = parseScenePack(saved.recipe)
+                    composing = true; selection = 0; layerUndo = null
                     openedSaved = true; pan = 0f; compare = false; problem = null
                 }
             }) { Text("Open saved pack") }
@@ -219,61 +245,142 @@ internal fun ProfileScenePackPreview(
             if (current() && stored == snapshot) deleteReview = snapshot.revision
         }) { Text("Delete saved pack") }
     }
+    fun changeMode(visual: Boolean) {
+        if (!current() || !editing || !localPreview || composing == visual) return
+        if (visual && source.isNotBlank()) {
+            try { pack = parseScenePack(source); selection = 0; problem = null }
+            catch (invalid: ScenePackFormat) { problem = "Fix the recipe or clear it before opening the visual editor."; return }
+        }
+        composing = visual
+        compare = false; pan = 0f; layerUndo = null
+    }
+
+    // One draft, one renderer and one wire recipe: visual controls do not
+    // introduce a second persistence or preview format.
+    fun updateComposition(next: PrivateScenePack, layerChange: Boolean = false) {
+        if (!current() || command != null || pending != null || !localPreview || !composing) return
+        layerUndo = if (layerChange) PackLayerUndo(pack, selection) else null
+        pack = next
+        source = if (next.marks.isEmpty()) "" else next.canonicalRecipe()
+        problem = null; compare = false; openedSaved = false
+    }
+
+    fun changeComposition(change: (PrivateScenePack) -> PrivateScenePack) {
+        updateComposition(change(pack ?: emptyPackComposition))
+    }
+
+    fun updatePaint(change: (PrivateScenePack.Paint) -> PrivateScenePack.Paint) {
+        val latest = pack ?: return
+        val at = selection
+        if (at !in latest.marks.indices) return
+        updateComposition(latest.copy(marks = latest.marks.mapIndexed { index, mark -> if (index == at) change(mark) else mark }))
+    }
+
     if (localPreview) {
-        Text("Paste a Scene Pack v1 recipe to preview it. Edits stay here until you press Save private pack.",
-            style = MaterialTheme.typography.bodySmall)
-        OutlinedTextField(
-            value = source, onValueChange = { text ->
-                if (text.length <= PackLimit) { source = text; problem = null; pack = null; openedSaved = false }
-                else problem = "Paste no more than 1,536 ASCII characters."
-            },
-            enabled = editing, label = { Text("Scene pack recipe") }, minLines = 4, maxLines = 6,
-            modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii, autoCorrectEnabled = false),
-        )
-        TextButton(onClick = { showExample = !showExample }) { Text(if (showExample) "Hide example recipe" else "Recipe format and example") }
-        if (showExample) {
-            Text("One world, one color wash, and up to eight paint lines: shape, x, y, size, RGB, opacity, depth.",
+        Text("Compose a private draft or paste a v1 recipe. Nothing changes on your profile.", style = MaterialTheme.typography.bodySmall)
+        PackChoices("Editing mode", listOf(true to "Compose", false to "Recipe"), composing, editing, ::changeMode)
+        if (!composing) {
+            Text("Paste a Scene Pack v1 recipe to preview it. Edits stay here until you press Save private pack.",
                 style = MaterialTheme.typography.bodySmall)
-            SelectionContainer {
-                Text("""ANUXEVE-SCENE/1
+            OutlinedTextField(
+                value = source, onValueChange = { text ->
+                    if (text.length <= PackLimit) { source = text; problem = null; pack = null; openedSaved = false }
+                    else problem = "Paste no more than 1,536 ASCII characters."
+                },
+                enabled = editing, label = { Text("Scene pack recipe") }, minLines = 4, maxLines = 6,
+                modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii, autoCorrectEnabled = false),
+            )
+            TextButton(onClick = { showExample = !showExample }) { Text(if (showExample) "Hide example recipe" else "Recipe format and example") }
+            if (showExample) {
+                Text("One world, one color wash, and up to eight paint lines: shape, x, y, size, RGB, opacity, depth.",
+                    style = MaterialTheme.typography.bodySmall)
+                SelectionContainer {
+                    Text("""ANUXEVE-SCENE/1
 world forest mist
 wash 233446 15
 paint halo 285 250 240 e8c19c 45 0
 paint ribbon 670 535 220 b7c8bd 31 1
 paint ridge 765 850 300 355447 60 2""", fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = {
+                    try {
+                        pack = parseScenePack(source)
+                        pan = 0f; compare = false; problem = null
+                    } catch (invalid: ScenePackFormat) {
+                        pack = null; problem = invalid.message
+                    }
+                }, enabled = editing && source.isNotBlank()) { Text("Preview pack") }
+                TextButton(onClick = ::clearRecipe,
+                    enabled = editing && (source.isNotEmpty() || problem != null)) { Text("Clear recipe") }
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = {
-                try {
-                    pack = parseScenePack(source)
-                    pan = 0f; compare = false; problem = null
-                } catch (invalid: ScenePackFormat) {
-                    pack = null; problem = invalid.message
-                }
-            }, enabled = editing && source.isNotBlank()) { Text("Preview pack") }
-            TextButton(onClick = ::clearRecipe,
-                enabled = editing && (source.isNotEmpty() || problem != null)) { Text("Clear recipe") }
-        }
         problem?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
-        pack?.let { design ->
-            Box(Modifier.fillMaxWidth().height(204.dp).clip(RoundedCornerShape(16.dp))) {
+        (pack ?: if (composing) emptyPackComposition else null)?.let { design ->
+            val moving = design.marks.getOrNull(selection)
+            val place = rememberUpdatedState<(Float, Float) -> Unit> { fx, fy ->
+                if (editing && !compare) {
+                    updatePaint { layer ->
+                        val offset = (layer.depth + 1) * .026f * pan
+                        layer.copy(x = ((fx - offset).coerceIn(0f, 1f) * 1000).roundToInt(),
+                            y = (fy.coerceIn(0f, 1f) * 1000).roundToInt())
+                    }
+                }
+            }
+            val placement = if (composing && editing && !compare && moving != null) Modifier.pointerInput(selection) {
+                detectTapGestures { hit ->
+                    if (size.width > 0 && size.height > 0) place.value(hit.x / size.width, hit.y / size.height)
+                }
+            } else Modifier
+            Box(Modifier.fillMaxWidth().height(204.dp).clip(RoundedCornerShape(16.dp)).then(placement)) {
                 key(design.setting, design.atmosphere) {
                     AnuxeveProfileScene(theme = design.setting, atmosphere = design.atmosphere)
                 }
                 if (!compare) ScenePackPaint(design, pan, Modifier.matchParentSize())
             }
-            Text(if (compare) "Unchanged base scene" else "Recipe painted over the live local-time scene", style = MaterialTheme.typography.bodySmall)
-            TextButton(onClick = { compare = !compare }) { Text(if (compare) "Show recipe" else "Compare base scene") }
+            Text(if (compare) "Unchanged base scene" else if (composing && moving != null) "Tap the scene to place the selected layer, or use the position controls."
+            else "Live local-time scene", style = MaterialTheme.typography.bodySmall)
+            TextButton(onClick = { compare = !compare }) { Text(if (compare) "Show painted draft" else "Compare base scene") }
             if (!compare) {
                 Text("Pan pack layers", style = MaterialTheme.typography.labelMedium)
                 Slider(pan, onValueChange = { pan = it }, valueRange = -1f..1f,
                     modifier = Modifier.fillMaxWidth().semantics { contentDescription = "Pan pack layers" })
             }
-            if (snapshot?.canSave == true) {
+            if (composing) {
+                PackCompositionControls(design, selection, editing, update = ::changeComposition,
+                    select = { selection = it },
+                    add = { shape ->
+                        val latest = pack ?: emptyPackComposition
+                        if (latest.marks.size < 8) {
+                            updateComposition(latest.copy(marks = latest.marks + startingPaint(shape, latest.marks.size)), layerChange = true)
+                            selection = latest.marks.size
+                        }
+                    },
+                    remove = {
+                        val latest = pack
+                        if (latest != null && selection in latest.marks.indices) {
+                            updateComposition(latest.copy(marks = latest.marks.filterIndexed { index, _ -> index != selection }), layerChange = true)
+                            selection = selection.coerceAtMost((latest.marks.size - 2).coerceAtLeast(0))
+                        }
+                    },
+                    changePaint = ::updatePaint)
+                layerUndo?.let { prior ->
+                    TextButton(enabled = editing, onClick = {
+                        if (editing && current() && layerUndo === prior) {
+                            updateComposition(prior.previous ?: emptyPackComposition)
+                            selection = prior.selection
+                        }
+                    }) { Text("Undo layer change") }
+                }
+                if (design.marks.isEmpty()) Text("Add at least one paint layer to save a pack.", style = MaterialTheme.typography.bodySmall)
+                if (pack != null) TextButton(onClick = ::clearRecipe, enabled = editing) { Text("Discard local draft") }
+            }
+            if (snapshot?.canSave == true && design.marks.isNotEmpty()) {
                 val canonical = design.canonicalRecipe()
                 Button(onClick = {
-                    if (current() && stored == snapshot && editing) {
+                    if (current() && stored == snapshot && command == null && pending == null &&
+                        pack?.canonicalRecipe() == canonical) {
                         runCommand(PrivateScenePackWrite(UUID.randomUUID().toString(), snapshot.revision, canonical))
                     }
                 }, enabled = editing && canonical != snapshot.pack?.recipe) {
@@ -290,7 +397,18 @@ paint ridge 765 850 300 355447 60 2""", fontFamily = FontFamily.Monospace, style
             TextButton(onClick = { runCommand(attempt) }, enabled = command == null) { Text("Retry same request") }
         }
     }
-    TextButton(onClick = onClose, enabled = command == null) { Text("Close pack editor") }
+    TextButton(onClick = {
+        if (pending != null || (!openedSaved && (source.isNotBlank() || pack != null))) closeDraft = true else onClose()
+    }, enabled = command == null) { Text("Close pack editor") }
+
+    if (closeDraft) AlertDialog(
+        onDismissRequest = { closeDraft = false },
+        title = { Text(if (pending != null) "Close without confirmation?" else "Discard this local draft?") },
+        text = { Text(if (pending != null) "A pending request may have completed. Reopen the editor to check your saved pack."
+            else "Closing discards these local edits. Your saved private pack stays as it is.") },
+        dismissButton = { TextButton(onClick = { closeDraft = false }) { Text("Keep editing") } },
+        confirmButton = { TextButton(onClick = { closeDraft = false; onClose() }) { Text("Close editor") } },
+    )
 
     deleteReview?.let { reviewed ->
         AlertDialog(onDismissRequest = { deleteReview = null },
@@ -309,13 +427,83 @@ paint ridge 765 850 300 355447 60 2""", fontFamily = FontFamily.Monospace, style
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PackCompositionControls(design: PrivateScenePack, index: Int, enabled: Boolean,
+    update: ((PrivateScenePack) -> PrivateScenePack) -> Unit, select: (Int) -> Unit, add: (String) -> Unit, remove: () -> Unit,
+    changePaint: ((PrivateScenePack.Paint) -> PrivateScenePack.Paint) -> Unit) {
+    PackChoices("Setting", editorSettings, design.setting, enabled) { value -> update { it.copy(setting = value) } }
+    PackChoices("Atmosphere", editorAtmospheres, design.atmosphere, enabled) { value -> update { it.copy(atmosphere = value) } }
+    PackColorChoices("Scene wash", design.wash, enabled) { value -> update { it.copy(wash = value) } }
+    PackSlider("Wash opacity", design.washOpacity, 0..30, enabled, "${design.washOpacity}%") { value -> update { it.copy(washOpacity = value) } }
+    Text("Paint layers · ${design.marks.size} of 8", style = MaterialTheme.typography.labelMedium)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        editorShapes.forEach { (kind, label) ->
+            TextButton(onClick = { add(kind) }, enabled = enabled && design.marks.size < 8) { Text("Add $label") }
+        }
+    }
+    if (design.marks.isNotEmpty()) PackChoices("Select a layer",
+        design.marks.mapIndexed { offset, mark -> offset to "${offset + 1} · ${paintLabel(mark.stroke)}" }, index, enabled, select)
+    design.marks.getOrNull(index)?.let { mark ->
+        PackChoices("Shape", editorShapes, mark.stroke, enabled) { next -> changePaint { it.copy(stroke = next) } }
+        PackColorChoices("Paint color", mark.color, enabled) { color -> changePaint { it.copy(color = color) } }
+        PackChoices("Depth", editorDepths, mark.depth, enabled) { depth -> changePaint { it.copy(depth = depth) } }
+        PackSlider("Horizontal position", mark.x, 0..1000, enabled, "${mark.x / 10}%") { x -> changePaint { it.copy(x = x) } }
+        PackSlider("Vertical position", mark.y, 0..1000, enabled, "${mark.y / 10}%") { y -> changePaint { it.copy(y = y) } }
+        PackSlider("Size", mark.diameter, 15..300, enabled, "${mark.diameter / 10.0}% of the shorter side") {
+            diameter -> changePaint { it.copy(diameter = diameter) }
+        }
+        PackSlider("Paint opacity", mark.opacity, 5..65, enabled, "${mark.opacity}%") { opacity -> changePaint { it.copy(opacity = opacity) } }
+        TextButton(onClick = remove, enabled = enabled) { Text("Remove selected layer") }
+    }
+}
+
+private fun packPalette(rgb: Int): List<Pair<Int, String>> =
+    if (editorColors.any { it.first == rgb }) editorColors
+    else editorColors + (rgb to "Current #" + rgb.toString(16).padStart(6, '0'))
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PackColorChoices(label: String, color: Int, enabled: Boolean, choose: (Int) -> Unit) {
+    Text(label, style = MaterialTheme.typography.labelMedium)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        packPalette(color).forEach { (value, name) ->
+            FilterChip(selected = color == value, onClick = { choose(value) }, enabled = enabled,
+                label = { Text(name) }, leadingIcon = {
+                    Box(Modifier.size(13.dp).background(Color(0xFF000000.toInt() or value), RoundedCornerShape(4.dp)))
+                })
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun <T> PackChoices(label: String, choices: List<Pair<T, String>>, selected: T,
+                            enabled: Boolean, choose: (T) -> Unit) {
+    Text(label, style = MaterialTheme.typography.labelMedium)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        choices.forEach { (value, name) ->
+            FilterChip(selected = selected == value, onClick = { choose(value) },
+                enabled = enabled, label = { Text(name) })
+        }
+    }
+}
+
+@Composable
+private fun PackSlider(label: String, value: Int, range: IntRange, enabled: Boolean, shown: String, change: (Int) -> Unit) {
+    Text("$label · $shown", style = MaterialTheme.typography.labelMedium)
+    Slider(value = value.toFloat(), onValueChange = { change(it.roundToInt().coerceIn(range)) },
+        valueRange = range.first.toFloat()..range.last.toFloat(), enabled = enabled,
+        modifier = Modifier.fillMaxWidth().semantics { contentDescription = label })
+}
+
 @Composable
 private fun ScenePackPaint(design: PrivateScenePack, pan: Float, modifier: Modifier) {
     Canvas(modifier) {
         if (size.minDimension <= 0f) return@Canvas
         fun pigment(rgb: Int, amount: Float) = Color(0xFF000000.toInt() or rgb).copy(alpha = amount)
         if (design.washOpacity > 0) drawRect(pigment(design.wash, design.washOpacity / 100f))
-        design.marks.forEach { mark ->
+        design.marks.sortedBy { it.depth }.forEach { mark ->
             val d = size.minDimension * mark.diameter / 1_000f
             val shift = (mark.depth + 1) * size.width * .026f * pan
             val at = Offset(size.width * mark.x / 1_000f + shift, size.height * mark.y / 1_000f)
