@@ -1,0 +1,289 @@
+{
+  "parent_sha256": "a94a496bdeb3d2d581d29af6227dbee796468617743ba5918da25d86a6554b9b",
+  "records": [
+    {
+      "native_axis": "A · arm0.side0__n4__raceme__9",
+      "control": "Yuragi · raceme load 01",
+      "flower_count": 38,
+      "release_guards": [],
+      "motion_peak_frame": 726
+    },
+    {
+      "native_axis": "A · arm0.side1.shoot1__n2__raceme__9",
+      "control": "Yuragi · raceme load 02",
+      "flower_count": 44,
+      "release_guards": [],
+      "motion_peak_frame": 730
+    },
+    {
+      "native_axis": "A · arm0.side2.shoot1__n0__raceme__9",
+      "control": "Yuragi · raceme load 03",
+      "flower_count": 26,
+      "release_guards": [],
+      "motion_peak_frame": 725
+    },
+    {
+      "native_axis": "A · arm0.side2__n5__raceme__9",
+      "control": "Yuragi · raceme load 04",
+      "flower_count": 32,
+      "release_guards": [],
+      "motion_peak_frame": 1077
+    },
+    {
+      "native_axis": "A · arm1.side2__n4__raceme__9",
+      "control": "Yuragi · raceme load 05",
+      "flower_count": 44,
+      "release_guards": [
+        754
+      ],
+      "motion_peak_frame": 731
+    },
+    {
+      "native_axis": "A · arm1.side2__n6__raceme__9",
+      "control": "Yuragi · raceme load 06",
+      "flower_count": 42,
+      "release_guards": [
+        751
+      ],
+      "motion_peak_frame": 731
+    },
+    {
+      "native_axis": "A · arm1__n1__raceme__9",
+      "control": "Yuragi · raceme load 07",
+      "flower_count": 32,
+      "release_guards": [
+        734
+      ],
+      "motion_peak_frame": 707
+    },
+    {
+      "native_axis": "A · arm1__n5__raceme__9",
+      "control": "Yuragi · raceme load 08",
+      "flower_count": 36,
+      "release_guards": [
+        747
+      ],
+      "motion_peak_frame": 731
+    },
+    {
+      "native_axis": "A · arm2.bridge.spur__n0__raceme__9",
+      "control": "Yuragi · raceme load 09",
+      "flower_count": 38,
+      "release_guards": [
+        750
+      ],
+      "motion_peak_frame": 728
+    },
+    {
+      "native_axis": "A · arm2.bridge.spur__n5__raceme__9",
+      "control": "Yuragi · raceme load 10",
+      "flower_count": 44,
+      "release_guards": [
+        761
+      ],
+      "motion_peak_frame": 729
+    },
+    {
+      "native_axis": "A · arm2.bridge__n6__raceme__9",
+      "control": "Yuragi · raceme load 11",
+      "flower_count": 44,
+      "release_guards": [
+        754
+      ],
+      "motion_peak_frame": 727
+    },
+    {
+      "native_axis": "A · arm2.side0.shoot0__n5__raceme__9",
+      "control": "Yuragi · raceme load 12",
+      "flower_count": 32,
+      "release_guards": [
+        737,
+        741,
+        744,
+        745,
+        747,
+        748,
+        749,
+        752,
+        754,
+        755,
+        756,
+        758,
+        759,
+        760
+      ],
+      "motion_peak_frame": 722
+    },
+    {
+      "native_axis": "A · arm2.side2.shoot1__n6__raceme__9",
+      "control": "Yuragi · raceme load 13",
+      "flower_count": 40,
+      "release_guards": [
+        749
+      ],
+      "motion_peak_frame": 726
+    },
+    {
+      "native_axis": "A · arm3.inflex__n5__raceme__9",
+      "control": "Yuragi · raceme load 14",
+      "flower_count": 36,
+      "release_guards": [
+        748
+      ],
+      "motion_peak_frame": 730
+    },
+    {
+      "native_axis": "A · arm3.side0.shoot0__n5__raceme__9",
+      "control": "Yuragi · raceme load 15",
+      "flower_count": 42,
+      "release_guards": [
+        749
+      ],
+      "motion_peak_frame": 727
+    },
+    {
+      "native_axis": "A · arm3.side0__n1__raceme__9",
+      "control": "Yuragi · raceme load 16",
+      "flower_count": 38,
+      "release_guards": [
+        760
+      ],
+      "motion_peak_frame": 1080
+    },
+    {
+      "native_axis": "A · arm3.side2.shoot0__n6__raceme__9",
+      "control": "Yuragi · raceme load 17",
+      "flower_count": 40,
+      "release_guards": [
+        750,
+        751,
+        752,
+        753,
+        755,
+        756,
+        757,
+        759,
+        760,
+        761,
+        762,
+        764,
+        765,
+        767
+      ],
+      "motion_peak_frame": 721
+    },
+    {
+      "native_axis": "A · arm4.side0__n4__raceme__9",
+      "control": "Yuragi · raceme load 18",
+      "flower_count": 38,
+      "release_guards": [],
+      "motion_peak_frame": 725
+    },
+    {
+      "native_axis": "A · arm4.side1__n2__raceme__9",
+      "control": "Yuragi · raceme load 19",
+      "flower_count": 44,
+      "release_guards": [
+        754
+      ],
+      "motion_peak_frame": 732
+    },
+    {
+      "native_axis": "A · arm4.side2__n2__raceme__9",
+      "control": "Yuragi · raceme load 20",
+      "flower_count": 38,
+      "release_guards": [
+        755
+      ],
+      "motion_peak_frame": 1081
+    },
+    {
+      "native_axis": "A · arm5.side0__n0__raceme__9",
+      "control": "Yuragi · raceme load 21",
+      "flower_count": 28,
+      "release_guards": [
+        744
+      ],
+      "motion_peak_frame": 727
+    },
+    {
+      "native_axis": "A · arm5.side0__n5__raceme__9",
+      "control": "Yuragi · raceme load 22",
+      "flower_count": 28,
+      "release_guards": [],
+      "motion_peak_frame": 720
+    },
+    {
+      "native_axis": "B · arm0.side2.shoot0__n1__raceme__9",
+      "control": "Yuragi · raceme load 23",
+      "flower_count": 28,
+      "release_guards": [
+        756
+      ],
+      "motion_peak_frame": 728
+    },
+    {
+      "native_axis": "B · arm1.side0.shoot1__n5__raceme__9",
+      "control": "Yuragi · raceme load 24",
+      "flower_count": 40,
+      "release_guards": [
+        756
+      ],
+      "motion_peak_frame": 731
+    },
+    {
+      "native_axis": "B · arm3.side2__n1__raceme__9",
+      "control": "Yuragi · raceme load 25",
+      "flower_count": 32,
+      "release_guards": [
+        767
+      ],
+      "motion_peak_frame": 702
+    },
+    {
+      "native_axis": "B · arm4.side0.shoot0__n3__raceme__9",
+      "control": "Yuragi · raceme load 26",
+      "flower_count": 38,
+      "release_guards": [
+        749
+      ],
+      "motion_peak_frame": 731
+    },
+    {
+      "native_axis": "B · arm4.side1__n0__raceme__9",
+      "control": "Yuragi · raceme load 27",
+      "flower_count": 44,
+      "release_guards": [
+        742
+      ],
+      "motion_peak_frame": 727
+    },
+    {
+      "native_axis": "B · arm5.side0__n1__raceme__9",
+      "control": "Yuragi · raceme load 28",
+      "flower_count": 34,
+      "release_guards": [
+        732
+      ],
+      "motion_peak_frame": 721
+    },
+    {
+      "native_axis": "B · arm5.side1__n0__raceme__9",
+      "control": "Yuragi · raceme load 29",
+      "flower_count": 36,
+      "release_guards": [
+        761
+      ],
+      "motion_peak_frame": 723
+    },
+    {
+      "native_axis": "B · arm5.side1__n4__raceme__9",
+      "control": "Yuragi · raceme load 30",
+      "flower_count": 42,
+      "release_guards": [
+        742
+      ],
+      "motion_peak_frame": 1076
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# Yuragi | The weight of bloom
+
+The same trained Japanese wisteria continues from exact [Hirari](https://github.com/GrapseeAgency/the-mystrious-chat-app/tree/12bafd7d7085ea1b4d7271a09b164366b27f4b87/assets/tree-birds/tree/archive/2026-12-15/31-blossom-release/Wisteria). Open the [native scene](Wisteria-Yuragi.blend) or follow the [editing notes](source/REPRODUCTION.md).
+
+Five of the existing flower chains on each trained arm now flex slightly below their fixed old collars. The existing flowers keep their own places along those stems, and lower stems with already-open flowers settle a little later as the underlying breeze changes. The response is limited to the original flowering windows; no new year, flowering date, branch, pod or release path was added.
+
+The [matched native readback](motion-readback.json) covers 636 poses across these 30 racemes, including 140 intermediary samples. The active tip difference is 6.09 mm at the median and 18.70 mm at the maximum, with no shift of the original collar vertices. 1,118 original pedicels follow along those stems. The [release fingerprint](yuragi-release-digest.json) retains the exact original 296 whole-flower and 156 banner actions. 475 individual native transform comparisons near 95 selected handoffs agree exactly. A conservative [whole-plant framing comparison](framing-bound.json) retains positive margins at the 155 earlier native study dates.
+
+The [NYBG species treatment](https://sweetgum.nybg.org/science/world-flora/monographs-details/?irn=7139) describes the long Japanese wisteria raceme and flowers opening successively along it. Actual blossom opening is not retimed here. The added motion is a restrained visual choice inspired by the load of a flowering cluster. It does not claim measured wind mechanics, all-plant collision clearance, new individual seasons, or behavior in an installed app. Any review video and screenshots are temporary and stay outside this source chapter.
