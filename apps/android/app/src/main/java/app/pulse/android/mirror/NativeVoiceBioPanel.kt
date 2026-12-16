@@ -13,10 +13,14 @@ import android.os.SystemClock
 import android.util.Base64
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
@@ -34,13 +38,18 @@ import java.nio.ByteOrder
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.*
+import kotlinx.coroutines.channels.Channel
+import kotlin.math.log10
 
 private const val voiceRate = 16000
 private const val maximumFrames = 15 * voiceRate
 private enum class VoiceBioPlayback { INTRO, DRAFT }
+private data class VoiceIntroSignal(val millis: Long, val level: Float)
+private data class VoiceIntroPosition(val fraction: Float, val durationMillis: Long)
 
 @SuppressLint("MissingPermission")
-private suspend fun recordIntro(stop: AtomicBoolean, owns: () -> Boolean): ByteArray = withContext(Dispatchers.IO) {
+private suspend fun recordIntro(stop: AtomicBoolean, owns: () -> Boolean,
+                                meter: (VoiceIntroSignal) -> Unit): ByteArray = withContext(Dispatchers.IO) {
     if (!owns()) throw CancellationException("Profile recording scope changed")
     val ownership = UUID.randomUUID().toString()
     check(AudioOwnership.shared.acquireExclusive(ownership)) { "Audio is in use." }
@@ -57,6 +66,9 @@ private suspend fun recordIntro(stop: AtomicBoolean, owns: () -> Boolean): ByteA
         if (!owns()) throw CancellationException("Profile recording scope changed")
         recorder.startRecording()
         check(recorder.recordingState == AudioRecord.RECORDSTATE_RECORDING)
+        meter(VoiceIntroSignal(0, 0f))
+        var energy = 0.0
+        var measured = 0
         val limit = SystemClock.elapsedRealtime() + 15_000
         while (!stop.get() && count < frames.size && SystemClock.elapsedRealtime() < limit) {
             currentCoroutineContext().ensureActive()
@@ -65,7 +77,19 @@ private suspend fun recordIntro(stop: AtomicBoolean, owns: () -> Boolean): ByteA
                 recorder.read(frames, count, minOf(1024, frames.size - count), AudioRecord.READ_NON_BLOCKING)
             else recorder.read(frames, count, minOf(256, frames.size - count))
             check(read >= 0) { "Microphone read failed." }
+            for (index in count until count + read) {
+                val sample = frames[index] / 32768.0
+                energy += sample * sample
+                measured++
+            }
             count += read
+            if (measured >= voiceRate / 12) {
+                // RMS of real input frames over this short window, never another mic tap.
+                val db = 10 * log10((energy / measured).coerceAtLeast(1.0e-12))
+                meter(VoiceIntroSignal(count * 1000L / voiceRate, ((db + 56) / 50).toFloat().coerceIn(0f, 1f)))
+                energy = 0.0
+                measured = 0
+            }
             if (read == 0) delay(15)
         }
         if (!owns()) throw CancellationException("Profile recording scope changed")
@@ -240,9 +264,13 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
     var playback by remember(bound, subject, epoch) { mutableStateOf<Job?>(null) }
     var playbackSource by remember(bound,subject,epoch){mutableStateOf<VoiceBioPlayback?>(null)}
     var audible by remember(bound,subject,epoch){mutableStateOf(false)}
+    var position by remember(bound, subject, epoch) { mutableStateOf<VoiceIntroPosition?>(null) }
+    var signal by remember(bound, subject, epoch) { mutableStateOf<VoiceIntroSignal?>(null) }
+    var inputHistory by remember(bound, subject, epoch) { mutableStateOf(emptyList<Float>()) }
     fun cancelPlayback(){
-        playback?.cancel();playback=null;playbackSource=null;audible=false
+        playback?.cancel();playback=null;playbackSource=null;audible=false;position=null
     }
+    fun resetMeter() { signal = null; inputHistory = emptyList() }
     var mutation by remember(bound, subject, epoch) { mutableStateOf<Job?>(null) }
     var removal by remember(bound, subject, epoch) { mutableStateOf(false) }
     val stopRecording = remember(bound, subject, epoch) { AtomicBoolean(false) }
@@ -280,9 +308,20 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) return
         cancelPlayback()
         stopRecording.set(false); error = null; candidate = null; uploadKey = null; candidateRevision = null
-        recording = scope.launch {
+        resetMeter()
+        val take = scope.launch(start = CoroutineStart.LAZY) {
+            val token = currentCoroutineContext()[Job]
+            val samples = Channel<VoiceIntroSignal>(Channel.CONFLATED)
+            val display = launch {
+                for (sample in samples) {
+                    if (owns() && recording === token && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                        signal = sample
+                        if (sample.millis > 0) inputHistory = (inputHistory + sample.level).takeLast(16)
+                    }
+                }
+            }
             try {
-                val result = recordIntro(stopRecording, ::owns)
+                val result = recordIntro(stopRecording, ::owns) { samples.trySend(it) }
                 if (owns() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
                     candidate = result
                     candidateRevision = settings.revision
@@ -290,8 +329,13 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
                 }
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (failure: Exception) { if (owns()) error = failure.message ?: "Recording failed." }
-            finally { if (owns() && recording === currentCoroutineContext()[Job]) recording = null }
+            finally {
+                samples.cancel(); display.cancel()
+                if (recording === token) { recording = null; resetMeter() }
+            }
         }
+        recording = take
+        take.start()
     }
 
     val mic = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -305,24 +349,34 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
             !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return
         error=null
         playbackSource=if(local==null)VoiceBioPlayback.INTRO else VoiceBioPlayback.DRAFT
-        audible=false
-        playback = scope.launch {
+        audible=false; position=null
+        val listen = scope.launch(start = CoroutineStart.LAZY) {
+            val token = currentCoroutineContext()[Job]
             try {
                 withProfileAudioOutput(context){output->
-                    fun authorized()=owns()&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)&&
-                        (clip==null||receipt?.clip==clip)
+                    fun authorized()=owns()&&playback===token&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)&&
+                        (if(local==null)receipt?.clip==clip else candidate===local)
+                    fun update(bytes: ByteArray, fraction: Float) {
+                        if (fraction > 0f && authorized()) {
+                            // The canonical WAV player validated the PCM format before this callback.
+                            audible = true
+                            position = VoiceIntroPosition(fraction, (bytes.size - 44) / 2 * 1000L / voiceRate)
+                        }
+                    }
                     if(local!=null){
-                        if(authorized())playCanonicalProfileAudio(output,local,owns=::authorized){if(it>0f)audible=true}
+                        if(authorized())playCanonicalProfileAudio(output,local,owns=::authorized){update(local,it)}
                     }else{
                         val downloaded=bound.nativeVoiceBioBytes(subject,checkNotNull(clip)).getOrThrow()
                         if(authorized())playRenewableProfileAudio(output,downloaded,bound,owns=::authorized,
-                            onProgress={if(it>0f)audible=true},onAccessLost={error="Playback stopped because access couldn’t be confirmed."})
+                            onProgress={update(downloaded.bytes,it)},onAccessLost={error="Playback stopped because access couldn’t be confirmed."})
                     }
                 }
             } catch (cancelled: CancellationException) { throw cancelled }
-            catch (_: Exception) { if (owns()) error = "This recording couldn’t be played." }
-            finally{if(playback===currentCoroutineContext()[Job]){playback=null;playbackSource=null;audible=false}}
+            catch (_: Exception) { if (owns() && playback === token) error = "This recording couldn’t be played." }
+            finally{if(playback===token){playback=null;playbackSource=null;audible=false;position=null}}
         }
+        playback = listen
+        listen.start()
     }
 
     fun save(settings: NativeVoiceBioSettings, remove: Boolean, keep: Boolean, makePrivate: Boolean = false) {
@@ -404,7 +458,7 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
     DisposableEffect(bound, subject, epoch, lifecycle) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_PAUSE) {
-                recording?.cancel();cancelPlayback()
+                recording?.cancel();resetMeter();cancelPlayback()
                 receipt = null; removal = false
             }
             if (event == Lifecycle.Event.ON_STOP && pendingSave == null) {
@@ -433,8 +487,9 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
             val intro=playbackSource==VoiceBioPlayback.INTRO
             TextButton(onClick={if(intro)cancelPlayback()else play(clip=clip)},
                 enabled=mutation==null&&recording==null&&playbackSource!=VoiceBioPlayback.DRAFT){
-                Text(if(!intro)"Play intro" else if(audible)"Stop intro" else "Cancel loading intro")
+                Text(if(!intro){if(own)"Play saved intro" else "Play voice intro"} else if(audible)"Stop intro" else "Cancel loading intro")
             }
+            if (intro) position?.let { VoiceIntroPlaybackPosition(if (own) "Saved intro playback" else "Voice intro playback", it) }
         }
         if(own&&settings?.hasRecording==true){
             Text(if(settings.visibility=="connections")"Saved intro: connections can listen." else "Saved intro: only you can listen.",
@@ -466,12 +521,20 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
                 else if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) startRecording()
                 else { permissionRequested = true; mic.launch(Manifest.permission.RECORD_AUDIO) }
             }, enabled = mutation == null) { Text(if (recording == null) "Record intro" else "Finish recording", color = if (recording == null) BotanicalChrome.accent else SubPageInk.Rose400) }
+            if (recording != null) {
+                val measured = signal
+                if (measured != null) VoiceIntroLiveInput(measured, inputHistory)
+                else Text("Starting microphone…", style = MaterialTheme.typography.bodySmall)
+            }
             if (candidate != null) {
+                Text(if (pendingSave != null) "Draft on this device · save not yet confirmed." else "Unsaved draft · local preview.",
+                    style = MaterialTheme.typography.bodySmall)
                 val draft=playbackSource==VoiceBioPlayback.DRAFT
                 TextButton(onClick={if(draft)cancelPlayback()else play(local=candidate)},
                     enabled=mutation==null&&recording==null&&playbackSource!=VoiceBioPlayback.INTRO){
-                    Text(if(!draft)"Preview recording" else if(audible)"Stop preview" else "Cancel preview")
+                    Text(if(!draft)"Preview draft" else if(audible)"Stop preview" else "Cancel preview")
                 }
+                if (draft) position?.let { VoiceIntroPlaybackPosition("Draft preview", it) }
                 val stale = candidateRevision != settings.revision
                 if (stale) Text("Your voice bio changed elsewhere. Preview or discard this draft, then record again to publish.",
                     color = MirrorArt.TextSoft, style = MaterialTheme.typography.bodySmall)
@@ -485,7 +548,7 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
             } else if (settings.hasRecording && settings.visibility != visibility) {
                 TextButton(onClick = { save(settings, false, true) }, enabled = mutation == null) { Text(if(visibility=="connections")"Share saved intro with connections" else "Make saved intro private") }
             }
-            Text("Up to 15 seconds.", color = MirrorArt.TextSoft, style = MaterialTheme.typography.bodySmall)
+            Text("Up to 15 seconds. This intro starts recording only when you tap Record intro.", color = MirrorArt.TextSoft, style = MaterialTheme.typography.bodySmall)
         }
         if (own && settings?.hasRecording == true) {
             if (!settings.canRecord && settings.visibility == "connections") {
@@ -502,5 +565,58 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
             )
         }
         error?.let { Text(it, color = MirrorArt.TextSoft, style = MaterialTheme.typography.bodySmall) }
+    }
+}
+
+private fun voiceIntroTime(millis: Long): String {
+    val deciseconds = millis.coerceAtLeast(0) / 100
+    val whole = deciseconds / 10
+    return "${whole / 60}:${(whole % 60).toString().padStart(2, '0')}.${deciseconds % 10}"
+}
+
+@Composable
+private fun VoiceIntroLiveInput(sample: VoiceIntroSignal, history: List<Float>) {
+    val still = app.pulse.ui.LocalPulseReducedMotion.current || app.pulse.ui.PulseMotionGate.quiet
+    val ink = MaterialTheme.colorScheme.error
+    val rail = MaterialTheme.colorScheme.onSurfaceVariant
+    val reading = when {
+        sample.level < .13f -> "Quiet"
+        sample.level < .33f -> "Low"
+        sample.level < .85f -> "Moderate"
+        else -> "High"
+    }
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text("Microphone active", style = MaterialTheme.typography.labelMedium, color = ink)
+            Text(voiceIntroTime(sample.millis) + " / 0:15.0", fontFamily = FontFamily.Monospace,
+                style = MaterialTheme.typography.labelMedium)
+        }
+        if (still) {
+            LinearProgressIndicator(progress = { sample.level }, modifier = Modifier.fillMaxWidth(), color = ink)
+        } else Canvas(Modifier.fillMaxWidth().height(25.dp)) {
+            drawLine(rail.copy(alpha = .33f), Offset(0f, center.y), Offset(size.width, center.y), 1.dp.toPx())
+            val step = size.width / 16
+            val width = minOf(step * .42f, 4.dp.toPx())
+            history.forEachIndexed { index, amount ->
+                if (amount <= .015f || width <= 0f) return@forEachIndexed
+                val x = (16 - history.size + index + .5f) * step
+                val rise = amount * size.height * .45f
+                drawLine(ink, Offset(x, center.y - rise), Offset(x, center.y + rise), width, cap = StrokeCap.Round)
+            }
+        }
+        Text("Input level: $reading", style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+@Composable
+private fun VoiceIntroPlaybackPosition(label: String, position: VoiceIntroPosition) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(label, style = MaterialTheme.typography.labelMedium)
+            Text(voiceIntroTime((position.durationMillis * position.fraction).toLong()) + " / " +
+                voiceIntroTime(position.durationMillis), fontFamily = FontFamily.Monospace,
+                style = MaterialTheme.typography.labelMedium)
+        }
+        LinearProgressIndicator(progress = { position.fraction }, modifier = Modifier.fillMaxWidth())
     }
 }

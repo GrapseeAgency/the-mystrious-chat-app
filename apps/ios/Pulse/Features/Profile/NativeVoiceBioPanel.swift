@@ -137,6 +137,16 @@ final class RenewableProfileAudioAccess {
     func finish(){renewal?.cancel();renewal=nil}
 }
 
+private struct VoiceIntroSignal {
+    let elapsed: Double
+    let level: Double
+}
+
+private struct VoiceIntroPosition {
+    let elapsed: Double
+    let duration: Double
+}
+
 @MainActor
 struct NativeVoiceBioPanel: View {
     @ObservedObject var session: PulseSession
@@ -157,6 +167,10 @@ struct NativeVoiceBioPanel: View {
     @State private var player: AVAudioPlayer?
     @State private var playbackLease:PulseProfilePlaybackLease?
     @State private var recordDeadline: Task<Void, Never>?
+    @State private var recordMeter: Task<Void, Never>?
+    @State private var signal: VoiceIntroSignal?
+    @State private var inputHistory: [Double] = []
+    @State private var position: VoiceIntroPosition?
     @State private var action: Task<Void, Never>?
     @State private var actionGeneration = UUID()
     @State private var confirmRemoval = false
@@ -211,10 +225,13 @@ struct NativeVoiceBioPanel: View {
                 Label("Voice bio", systemImage: "waveform").font(.headline)
                 if let clip = receipt.clip {
                     let intro=playbackSource == .intro
-                    Button(intro ? (playing ? "Stop intro":"Cancel loading intro") : "Play intro"){
+                    Button(intro ? (playing ? "Stop intro" : "Cancel loading intro") : (own ? "Play saved intro" : "Play voice intro")) {
                         if intro{cancelAction();stopPlayback()}else{beginPlayback(clip:clip)}
                     }
                     .disabled(recorder != nil || (action != nil && !intro))
+                    if intro, let position {
+                        VoiceIntroPlaybackFeedback(label: own ? "Saved intro playback" : "Voice intro playback", position: position)
+                    }
                 }
                 if let settings=receipt.settings,own {
                     if settings.hasRecording {
@@ -248,12 +265,19 @@ struct NativeVoiceBioPanel: View {
                             else { beginCapture() }
                         }
                         .disabled(action != nil)
+                        if recorder != nil {
+                            if let signal { VoiceIntroCaptureFeedback(signal: signal, history: inputHistory) }
+                            else { Text("Microphone inactive").font(.caption).foregroundStyle(.secondary) }
+                        }
                         if let candidate {
+                            Text(pendingSave != nil ? "Draft on this device · save not yet confirmed." : "Unsaved draft · local preview.")
+                                .font(.caption).foregroundStyle(.secondary)
                             let draft=playbackSource == .draft
-                            Button(draft ? (playing ? "Stop preview":"Cancel preview") : "Preview recording"){
+                            Button(draft ? (playing ? "Stop preview" : "Cancel preview") : "Preview draft") {
                                 if draft{cancelAction();stopPlayback()}else{beginPlayback(local:candidate)}
                             }
                             .disabled(recorder != nil || (action != nil && !draft))
+                            if draft, let position { VoiceIntroPlaybackFeedback(label: "Draft preview", position: position) }
                             let stale = candidateRevision != settings.revision
                             if stale {
                                 Text("Your voice bio changed elsewhere. Preview or discard this draft, then record again to publish.")
@@ -268,7 +292,7 @@ struct NativeVoiceBioPanel: View {
                         } else if settings.hasRecording && settings.visibility != visibility {
                             Button(visibility=="connections" ? "Share saved intro with connections":"Make saved intro private") { save(settings, remove: false, keep: true) }.disabled(action != nil)
                         }
-                        Text("Up to 15 seconds. Recording starts only when you tap Record intro.")
+                        Text("Up to 15 seconds. This intro starts recording only when you tap Record intro.")
                             .font(.caption).foregroundStyle(.secondary)
                     }
                     if settings.hasRecording {
@@ -351,6 +375,7 @@ struct NativeVoiceBioPanel: View {
                 try recording.startProfileClip()
                 candidate = nil; uploadKey = nil; candidateRevision = nil
                 captureRevision = settings.revision; recorder = recording
+                startMeter(recording, epoch: epoch, api: api)
                 recordDeadline = Task {
                     do { try await Task.sleep(nanoseconds: 15_000_000_000) } catch { return }
                     if owns(epoch, api) { finishCapture() }
@@ -359,9 +384,34 @@ struct NativeVoiceBioPanel: View {
         }
     }
 
+    private func startMeter(_ take: VoiceRecorder, epoch: UUID, api: PulseAPIClient) {
+        stopMeter()
+        let clock = ContinuousClock(), started = ContinuousClock().now
+        signal = VoiceIntroSignal(elapsed: 0, level: 0)
+        recordMeter = Task {
+            while !Task.isCancelled, owns(epoch, api), scenePhase == .active, recorder === take {
+                guard let power = take.averagePower(), power.isFinite else {
+                    if recorder === take { signal = nil; inputHistory = [] }
+                    return
+                }
+                let duration = started.duration(to: clock.now).components
+                let elapsed = min(15, Double(duration.seconds) + Double(duration.attoseconds) / 1e18)
+                let level = min(1, max(0, (Double(power) + 56) / 50))
+                signal = VoiceIntroSignal(elapsed: elapsed, level: level)
+                inputHistory = Array((inputHistory + [level]).suffix(16))
+                do { try await Task.sleep(for: .milliseconds(83)) } catch { return }
+            }
+        }
+    }
+
+    private func stopMeter() {
+        recordMeter?.cancel(); recordMeter = nil; signal = nil; inputHistory = []
+    }
+
     private func finishCapture() {
         guard let recording = recorder, let revision = captureRevision else { return }
-        recordDeadline?.cancel()
+        recordDeadline?.cancel(); recordDeadline = nil
+        stopMeter()
         recording.stop()
         defer { recording.cancel(); recorder = nil; captureRevision = nil }
         do {
@@ -379,6 +429,7 @@ struct NativeVoiceBioPanel: View {
 
     private func stopCapture(discard: Bool) {
         recordDeadline?.cancel(); recordDeadline = nil
+        stopMeter()
         recorder?.cancel(); recorder = nil; captureRevision = nil
         if discard { candidate = nil; uploadKey = nil; candidateRevision = nil; pendingSave = nil }
     }
@@ -452,7 +503,7 @@ struct NativeVoiceBioPanel: View {
         guard hasCurrentReview,action==nil,recorder==nil,scenePhase == .active else{return}
         guard let lease=PulseProfilePlaybackLease.begin(onLoss:interruptPlayback) else{error="Audio is in use.";return}
         playbackLease=lease
-        error=nil;playbackSource=local==nil ? .intro:.draft;playing=false
+        error=nil;playbackSource=local==nil ? .intro:.draft;playing=false;position=nil
         let generation = UUID()
         actionGeneration = generation
         action = Task {
@@ -485,6 +536,10 @@ struct NativeVoiceBioPanel: View {
                         self.error="Playback stopped because access couldn’t be confirmed."
                         break
                     }
+                    let elapsed = audio.currentTime
+                    if elapsed.isFinite {
+                        position = VoiceIntroPosition(elapsed: min(audio.duration, max(0, elapsed)), duration: audio.duration)
+                    }
                     try await Task.sleep(for:.milliseconds(100))
                 }
             } catch is CancellationError {} catch {
@@ -500,7 +555,7 @@ struct NativeVoiceBioPanel: View {
 
     private func stopPlayback() {
         player?.volume=0;player?.stop();player=nil
-        playbackLease?.finish();playbackLease=nil;playing=false;playbackSource=nil
+        playbackLease?.finish();playbackLease=nil;playing=false;playbackSource=nil;position=nil
     }
 
     private func cancelAction() {
@@ -513,5 +568,70 @@ struct NativeVoiceBioPanel: View {
         stopCapture(discard: true); stopPlayback()
         cancelAction()
         receipt=nil;reviewedScope=nil;visibility="private";error=nil;confirmRemoval=false;recovery=nil
+    }
+}
+
+private func voiceIntroTime(_ seconds: Double) -> String {
+    let deciseconds = Int(max(0, seconds) * 10)
+    let whole = deciseconds / 10
+    return String(format: "%d:%02d.%d", Int32(whole / 60), Int32(whole % 60), Int32(deciseconds % 10))
+}
+
+private struct VoiceIntroCaptureFeedback: View {
+    let signal: VoiceIntroSignal
+    let history: [Double]
+    @Environment(\.accessibilityReduceMotion) private var reduced
+    @Environment(\.pulseAnimationIntensity) private var intensity
+    private var held: Bool { reduced || PulseMotion.reduceMotion || intensity == .still }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                Text("Microphone active").font(.caption.weight(.semibold)).foregroundStyle(.red)
+                Spacer()
+                Text(voiceIntroTime(signal.elapsed) + " / 0:15.0").font(.caption.monospacedDigit())
+            }
+            if held {
+                ProgressView(value: signal.level) { Text("Microphone level") }.tint(.red)
+                    .transaction { $0.animation = nil }
+            } else {
+                Canvas { context, size in
+                    let y = size.height / 2
+                    var rail = Path()
+                    rail.move(to: CGPoint(x: 0, y: y)); rail.addLine(to: CGPoint(x: size.width, y: y))
+                    context.stroke(rail, with: .color(Color.secondary.opacity(0.33)), lineWidth: 1)
+                    let step = size.width / 16
+                    guard step > 0 else { return }
+                    for (index, level) in history.enumerated() where level > 0.015 {
+                        let x = (CGFloat(16 - history.count + index) + 0.5) * step
+                        let height = CGFloat(level) * size.height * 0.45
+                        var bar = Path()
+                        bar.move(to: CGPoint(x: x, y: y - height)); bar.addLine(to: CGPoint(x: x, y: y + height))
+                        context.stroke(bar, with: .color(.red), style: StrokeStyle(lineWidth: min(step * 0.42, 4), lineCap: .round))
+                    }
+                }.frame(height: 25).accessibilityHidden(true)
+            }
+            let reading = signal.level < 0.13 ? "Quiet" : signal.level < 0.33 ? "Low" : signal.level < 0.85 ? "Moderate" : "High"
+            Text("Input level: \(reading)").font(.caption).foregroundStyle(.secondary)
+        }
+    }
+}
+
+private struct VoiceIntroPlaybackFeedback: View {
+    let label: String
+    let position: VoiceIntroPosition
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                Text(label).font(.caption.weight(.semibold))
+                Spacer()
+                Text(voiceIntroTime(position.elapsed) + " / " + voiceIntroTime(position.duration))
+                    .font(.caption.monospacedDigit())
+            }
+            ProgressView(value: position.elapsed, total: position.duration)
+                .accessibilityLabel("Playback position")
+        }
+        .transaction { $0.animation = nil }
     }
 }
