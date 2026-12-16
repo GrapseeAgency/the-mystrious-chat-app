@@ -263,7 +263,7 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
     val textReady=storyTextFrameReady(textStory?.id, access.isCurrent&&!blocked&&phase.isAtLeast(Lifecycle.State.RESUMED)){
         access.currentNow()&&machine.state.value.current?.story?.id==textStory?.id
     }
-    val autoBlocked = readerPaused || listeningStory != null || blocked || waitingForPhoto ||
+    val autoBlocked = readerPaused || state.linkFinished || listeningStory != null || blocked || waitingForPhoto ||
         !access.isCurrent || (textStory != null && !textReady)
     val displayedId = state.current?.story?.takeIf { story ->
         !blocked && access.isCurrent && phase.isAtLeast(Lifecycle.State.RESUMED) && when {
@@ -300,7 +300,7 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
         }
     }
     val clockAllowed by rememberUpdatedState<() -> Boolean> {
-        !readerPaused && listeningStory == null && !blocked && access.currentNow() && !waitingForPhoto && (textStory == null || textReady) &&
+        !readerPaused && !machine.state.value.linkFinished && listeningStory == null && !blocked && access.currentNow() && !waitingForPhoto && (textStory == null || textReady) &&
             lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
     }
     // Frame, lifecycle and explicit reading gates are independent of a temporary finger hold.
@@ -445,7 +445,7 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
                         if (access.currentNow() && storiesVm.acceptsComposer(playbackSession) && active != null &&
                             active.story.id == current.story.id && active.userId == current.userId && active.story.videoPath == current.story.videoPath &&
                             !blocked && !readerPaused && !machine.state.value.paused) {
-                            machine.on(StoryViewerInput.TapNext)
+                            machine.on(StoryViewerInput.VideoCompleted(current.story.id, current.userId))
                         }
                     })
             }
@@ -498,7 +498,7 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
                 val segmentCount = if (state.linkedOnly != null) 1 else group?.stories.orEmpty().size
                 val activeSegment = if (state.linkedOnly != null) 0 else current.storyIndexInGroup
                 val progress = if (displayedId != current.story.id) 0f
-                    else if (current.story.isVideo || current.story.kind == "video") videoProgress else state.progress
+                    else if (state.linkFinished) 1f else if (current.story.isVideo || current.story.kind == "video") videoProgress else state.progress
                 StoryExposureRail(segmentCount, activeSegment, progress, displayedId == current.story.id, railCue,
                     animated = !reduced, gentle = gentle,
                     canNavigate = !blocked && access.isCurrent && phase.isAtLeast(Lifecycle.State.RESUMED),
@@ -555,6 +555,13 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
                     onClose = onClose,
                 )
                 if (!blocked && phase.isAtLeast(Lifecycle.State.RESUMED)) {
+                    if (state.linkFinished && displayedId == current.story.id) {
+                        TextButton(enabled = !bodyContact, onClick = {
+                            if (!bodyContact && exactBody(current.story.id) && machine.state.value.linkFinished) {
+                                machine.on(StoryViewerInput.TapNext)
+                            }
+                        }) { Text("Continue in feed", color = Color.White) }
+                    }
                     if (state.canReturnFromStarlink && displayedId == current.story.id) {
                         TextButton(enabled = !bodyContact, onClick = {
                             if (!bodyContact && exactBody(current.story.id)) machine.on(
@@ -563,7 +570,7 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
                         }) { Text("Return to starting story", color = Color.White) }
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        if (readerPaused || displayedId == current.story.id) {
+                        if (!state.linkFinished && (readerPaused || displayedId == current.story.id)) {
                             val expected = readerPaused
                             StoryReadingControl(paused = expected, enabled = !bodyContact, onChoose = {
                                 if (!bodyContact && readerPaused == expected && exactBody(current.story.id) &&
@@ -572,7 +579,7 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
                                 }
                             })
                         }
-                        if (readerPaused) {
+                        if (readerPaused && !state.linkFinished) {
                             StoryReadingStep(forward = false, enabled = !bodyContact && (state.linkedOnly != null || state.index > 0)) {
                                 if (readerPaused && !bodyContact && exactBody(current.story.id)) machine.on(StoryViewerInput.TapPrev)
                             }
@@ -598,7 +605,7 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
                 }
             }
 
-            if (state.paused && !readerPaused && !waitingForPhoto) {
+            if (state.paused && !state.linkFinished && !readerPaused && !waitingForPhoto) {
                 Text(
                     if (deleting) "Deleting…" else if (listeningStory == current.story.id) "Listening" else "Paused",
                     color = Color.White,

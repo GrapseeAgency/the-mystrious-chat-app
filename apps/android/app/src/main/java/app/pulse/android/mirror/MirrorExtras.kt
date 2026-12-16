@@ -562,7 +562,7 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
         access.currentNow()&&machine.state.value.current?.story?.id==textStory?.id
     }
     val playbackReady = canPlay && (!needsPhoto || photoReady) && (textStory == null || textReady)
-    val autoPlay = playbackReady && !listening
+    val autoPlay = playbackReady && !listening && !state.linkFinished
 
     LaunchedEffect(machine, visibleGroup) {
         machine.on(StoryViewerInput.GroupsUpdated(listOf(visibleGroup), System.currentTimeMillis()))
@@ -582,7 +582,7 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             machine.on(StoryViewerInput.PlaybackBlocked(false, SystemClock.elapsedRealtime()))
             try {
-                while (isActive && access.currentNow() && !listening) {
+                while (isActive && access.currentNow() && !listening && !machine.state.value.linkFinished) {
                     val shown=machine.state.value.current?.story
                     if (shown?.isVideo != true && shown?.kind!="video") {
                         machine.on(StoryViewerInput.Tick(SystemClock.elapsedRealtime()))
@@ -671,8 +671,9 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
                         }
                     },
                     onFinish = {
-                        if (access.currentNow() && ownsVideo() && canPlay && machine.state.value.current?.story?.id == story.id) {
-                            machine.on(StoryViewerInput.TapNext)
+                        val current = machine.state.value.current
+                        if (access.currentNow() && ownsVideo() && canPlay && current != null && current.story.id == story.id) {
+                            machine.on(StoryViewerInput.VideoCompleted(story.id, current.userId))
                         }
                     },
                 )
@@ -698,7 +699,8 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
             }
         }
         if(!needsPhoto) tapZones()
-        if (story != null && story.music != null && playbackReady && (!state.paused || listening) &&
+        if (story != null && story.music != null && playbackReady &&
+            (!state.paused || listening || (state.linkFinished && !story.isVideo)) &&
             (!story.isVideo || videoReadyId == story.id)) {
             val author = state.current?.userId
             val video = story.isVideo || story.kind == "video"
@@ -723,19 +725,29 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
                 }
             }
         }
-        if (story != null && canPlay && state.canReturnFromStarlink) {
+        if (story != null && canPlay && (state.canReturnFromStarlink || state.linkFinished)) {
             val visibleId = story.id
             val authorId = state.current?.userId
-            androidx.compose.material3.TextButton(
-                modifier = Modifier.align(Alignment.TopStart).statusBarsPadding().padding(start = 12.dp, top = 62.dp)
-                    .background(Color.Black.copy(alpha = 0.68f), RoundedCornerShape(20.dp)),
-                onClick = {
-                    if (authorId != null && access.currentNow() && ownsVideo() &&
-                        lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
-                        machine.on(StoryViewerInput.ReturnFromStarlink(visibleId, authorId, System.currentTimeMillis()))
-                    }
-                },
-            ) { Text("Return to starting story", color = Color.White) }
+            fun stillShowingStar(): Boolean {
+                val active = machine.state.value.current
+                return authorId != null && active != null && active.story.id == visibleId && active.userId == authorId &&
+                    access.currentNow() && ownsVideo() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+            }
+            Column(Modifier.align(Alignment.TopStart).statusBarsPadding().padding(start = 12.dp, top = 62.dp)
+                .background(Color.Black.copy(alpha = 0.68f), RoundedCornerShape(20.dp))) {
+                if (state.canReturnFromStarlink && authorId != null) {
+                    androidx.compose.material3.TextButton(onClick = {
+                        if (stillShowingStar()) {
+                            machine.on(StoryViewerInput.ReturnFromStarlink(visibleId, authorId, System.currentTimeMillis()))
+                        }
+                    }) { Text("Return to starting story", color = Color.White) }
+                }
+                if (state.linkFinished) {
+                    androidx.compose.material3.TextButton(onClick = {
+                        if (stillShowingStar() && machine.state.value.linkFinished) machine.on(StoryViewerInput.TapNext)
+                    }) { Text("Continue in feed", color = Color.White) }
+                }
+            }
         }
         // progress bars - one segment per story, the ACTIVE one fills with
         // the real elapsed fraction (web rAF parity)
@@ -758,7 +770,7 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
                     } else if (i == index) {
                         Box(
                             Modifier
-                                .fillMaxWidth(if (story?.isVideo == true) videoProgress else state.progress)
+                                .fillMaxWidth(if (state.linkFinished) 1f else if (story?.isVideo == true) videoProgress else state.progress)
                                 .height(2.5.dp)
                                 .background(MirrorArt.Text.copy(alpha = 0.9f)),
                         )

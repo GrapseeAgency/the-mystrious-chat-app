@@ -202,6 +202,8 @@ final class StoryViewerMachine: ObservableObject {
         var attempt: Int = 0
     }
 
+    enum StarlinkPlayback: Equatable { case feed, playingLink, linkFinished }
+
     struct StarlinkOrigin: Equatable {
         let id: String
         let author: String
@@ -219,6 +221,8 @@ final class StoryViewerMachine: ObservableObject {
 
         var linkedOnly: FlatStory?
         var starlinkOrigin: StarlinkOrigin?
+        var starlinkPlayback: StarlinkPlayback = .feed
+        var linkFinished: Bool { starlinkPlayback == .linkFinished }
         var current: FlatStory? { linkedOnly ?? (flat.indices.contains(index) ? flat[index] : nil) }
         var canReturnFromStarlink: Bool {
             guard !dismissed, let origin = starlinkOrigin, current?.userId == origin.author, current?.id != origin.id else { return false }
@@ -260,12 +264,31 @@ final class StoryViewerMachine: ObservableObject {
         lastTickAt = nowMs
         let elapsed = next.elapsedMs + max(0, nowMs - last)
         if elapsed >= Self.durationMs {
-            next.elapsedMs = elapsed
-            apply(go(to: next.index + 1, from: next))
+            apply(finished(next))
         } else {
             next.elapsedMs = elapsed
             state = next
         }
+    }
+
+    func videoCompleted(id: String, author: String) {
+        let next = bump()
+        guard let current = next.current, current.id == id, current.userId == author,
+              current.story.kind == "video" else { return }
+        apply(finished(next))
+    }
+
+    private func finished(_ next: State) -> State {
+        if next.dismissed || next.current == nil || next.linkFinished { return next }
+        if next.starlinkPlayback == .playingLink {
+            lastTickAt = nil
+            var out = next
+            out.elapsedMs = Self.durationMs
+            out.paused = true
+            out.starlinkPlayback = .linkFinished
+            return out
+        }
+        return go(to: next.index + 1, from: next)
     }
 
     func tapNext() {
@@ -304,12 +327,15 @@ final class StoryViewerMachine: ObservableObject {
             next.flat[index] = replacingStory(of: next.flat[index], with: item)
             var linked = go(to: index, from: next)
             linked.starlinkOrigin = entry
+            linked.starlinkPlayback = .playingLink
             apply(linked)
         } else {
             lastTickAt = nil
             next.linkedOnly = replacingStory(of: current, with: item)
             next.starlinkOrigin = entry
+            next.starlinkPlayback = .playingLink
             next.elapsedMs = 0
+            next.paused = held || playbackBlocked
             next.pendingMark = pendingMark(for: next)
             state = next
         }
@@ -328,7 +354,12 @@ final class StoryViewerMachine: ObservableObject {
     func leaveOffFeedStory() {
         var next = bump()
         if next.linkedOnly != nil { apply(go(to: next.index, from: next)) }
-        else if next.starlinkOrigin != nil { next.starlinkOrigin = nil; apply(next) }
+        else if next.starlinkPlayback != .feed || next.starlinkOrigin != nil {
+            next.starlinkOrigin = nil
+            next.starlinkPlayback = .feed
+            next.paused = held || playbackBlocked
+            apply(next)
+        }
     }
 
     private func replacingStory(of existing: FlatStory, with story: WireStoryItem) -> FlatStory {
@@ -350,12 +381,12 @@ final class StoryViewerMachine: ObservableObject {
     }
     private func updatePause(nowMs: Int64) {
         var next = bump()
-        next.paused = held || playbackBlocked
+        next.paused = held || playbackBlocked || next.linkFinished
         lastTickAt = nowMs
         state = next
     }
 
-    func dragDismiss() { var next = bump(); next.dismissed = true; next.linkedOnly = nil; next.starlinkOrigin = nil; next.pendingMark = nil; state = next }
+    func dragDismiss() { var next = bump(); next.dismissed = true; next.linkedOnly = nil; next.starlinkOrigin = nil; next.starlinkPlayback = .feed; next.pendingMark = nil; state = next }
 
     /// Feed update - start-position pick, D2 expiry re-filter and D3 vanish
     /// reconciliation all flow through this one door.
@@ -422,6 +453,8 @@ final class StoryViewerMachine: ObservableObject {
         if found < 0 {
             // D3: nearest survivor (position clamped), or close when empty.
             next.starlinkOrigin = nil
+            next.starlinkPlayback = .feed
+            next.paused = held || playbackBlocked
             if flat.isEmpty {
                 next.flat = flat
                 next.pendingMark = nil
@@ -485,11 +518,16 @@ final class StoryViewerMachine: ObservableObject {
     private func go(to target: Int, from next: State) -> State {
         var out = next
         if out.dismissed { return out }
-        if target >= out.flat.count { out.dismissed = true; out.linkedOnly = nil; out.starlinkOrigin = nil; out.pendingMark = nil; return out }
+        if target >= out.flat.count {
+            out.dismissed = true; out.linkedOnly = nil; out.starlinkOrigin = nil
+            out.starlinkPlayback = .feed; out.pendingMark = nil; return out
+        }
         guard target >= 0 else { return out }
         lastTickAt = nil
         out.linkedOnly = nil
         out.starlinkOrigin = nil
+        out.starlinkPlayback = .feed
+        out.paused = held || playbackBlocked
         out.index = target
         out.elapsedMs = 0
         out.pendingMark = pendingMark(for: out)

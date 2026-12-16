@@ -201,7 +201,9 @@ struct StoryViewerView: View {
         } ?? false
     }
     private var soundtrackHolding: Bool { listeningStory != nil && listeningStory == presentationTarget }
-    private var autoPlaybackBlocked: Bool { readerPaused || soundtrackHolding || playbackBlocked || waitingForPhoto || waitingForText }
+    private var autoPlaybackBlocked: Bool {
+        readerPaused || machine.state.linkFinished || soundtrackHolding || playbackBlocked || waitingForPhoto || waitingForText
+    }
     private var displayedStoryID: String? {
         guard !playbackBlocked, let story = machine.state.current else { return nil }
         if story.story.kind == "video" { return videoReadyID == story.id ? story.id : nil }
@@ -288,7 +290,7 @@ struct StoryViewerView: View {
                   .offset(y: dragY)
                 }
 
-                if machine.state.paused && !readerPaused && !dragging && !waitingForPhoto {
+                if machine.state.paused && !machine.state.linkFinished && !readerPaused && !dragging && !waitingForPhoto {
                     Text(soundtrackHolding ? "Listening" : "Paused")
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(.white)
@@ -507,7 +509,7 @@ struct StoryViewerView: View {
                         guard ownsPresentation, let active = machine.state.current, active.id == current.id,
                               active.userId == current.userId, active.story.videoPath == path, !playbackBlocked,
                               !readerPaused, !machine.state.paused else { return }
-                        machine.tapNext()
+                        machine.videoCompleted(id: current.id, author: current.userId)
                     }
                     .id(StoryVideoIdentity(story: current.id, author: current.userId, path: path))
                 } else {
@@ -691,6 +693,18 @@ struct StoryViewerView: View {
                 }
             }
             if !playbackBlocked {
+                if machine.state.linkFinished, displayedStoryID == current.id {
+                    Button {
+                        guard !bodyContact, gestureStory == nil, !playbackBlocked,
+                              machine.state.current?.id == current.id,
+                              machine.state.current?.userId == current.userId, machine.state.linkFinished else { return }
+                        machine.tapNext()
+                    } label: {
+                        Label("Continue in feed", systemImage: "arrow.right")
+                            .font(.caption.weight(.semibold)).frame(minHeight: 44).foregroundStyle(.white)
+                            .padding(.horizontal, 12).background(.black.opacity(0.66), in: Capsule())
+                    }.buttonStyle(.plain).disabled(bodyContact)
+                }
                 if machine.state.canReturnFromStarlink, displayedStoryID == current.id {
                     Button {
                         guard !bodyContact, gestureStory == nil, !playbackBlocked,
@@ -705,7 +719,7 @@ struct StoryViewerView: View {
                     }.buttonStyle(.plain).disabled(bodyContact)
                 }
                 HStack(spacing: 10) {
-                    if readerPaused || displayedStoryID == current.id {
+                    if !machine.state.linkFinished && (readerPaused || displayedStoryID == current.id) {
                         let expected = readerPaused
                         StoryReadingControl(paused: expected, enabled: !bodyContact && gestureStory == nil) {
                             guard !bodyContact, gestureStory == nil, readerPaused == expected, !playbackBlocked,
@@ -714,7 +728,7 @@ struct StoryViewerView: View {
                             else { interruptReading() }
                         }
                     }
-                    if readerPaused {
+                    if readerPaused && !machine.state.linkFinished {
                         StoryReadingStep(forward: false, enabled: !bodyContact && (machine.state.linkedOnly != nil || machine.state.index > 0)) {
                             guard readerPaused, !bodyContact, gestureStory == nil, !playbackBlocked, machine.state.current?.id == current.id else { return }
                             machine.tapPrev()
@@ -749,7 +763,7 @@ struct StoryViewerView: View {
             let displayed = displayedStoryID == current.id
             let rail = StoryExposureRailView(
                 count: group.count, current: index,
-                fraction: current.story.kind == "video" ? videoProgress : machine.state.progress,
+                fraction: machine.state.linkFinished ? 1 : current.story.kind == "video" ? videoProgress : machine.state.progress,
                 displayed: displayed,
                 started: displayed && railMotion != .still && railStoryID == current.id ? railStarted : nil,
                 gentle: railMotion == .gentle
