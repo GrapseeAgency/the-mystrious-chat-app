@@ -1,0 +1,283 @@
+{
+  "parent_sha": "2327d539c51ceefd9581ad8e0a6b8eb2711317abb04b2590e208a682279b012b",
+  "tag": "04",
+  "scene": "04 • Anuxeve | Light-trained form",
+  "old_canopy": [
+    {
+      "tag": "04",
+      "name": "25",
+      "age": 25,
+      "emitter": "P / Leaf • living calendar",
+      "raw_index": 5348,
+      "original_donor": "Blade 07 • lamina and veins",
+      "original_mesh": "Young lamina / trunk-0-0-0:n2-leaf",
+      "original_collection": "Blade variants • V67",
+      "collection_linked": [
+        "03 • Editable organ library"
+      ],
+      "data_start": 126.221923828125,
+      "release_day": 302.7784423828125,
+      "start": 9666,
+      "end": 9842,
+      "first_active": 9671,
+      "last_active": 9834,
+      "geo_xmin": -0.00018778802768792957,
+      "geo_xmax": 0.18053273856639862,
+      "local_width": 0.12511520087718964,
+      "point_wind_phase": -1.359806776046753,
+      "spatial_wind_phase": 9.690562412142754,
+      "form": 7.0,
+      "donor_verts": 343,
+      "registered_axis": "trunk-1-late1-3-2",
+      "source_rec": {
+        "emitter": "P / Leaf • living calendar",
+        "index": 5348,
+        "start_frame": 9666,
+        "data_start": 126.221923828125,
+        "form": 7.0,
+        "axis": "trunk-1-late1-3-2",
+        "photos": {
+          "Trained-Opening": {
+            "donor": "Blade 07 • lamina and veins",
+            "view_matrix": [
+              [
+                -0.7310298085212708,
+                0.5980654358863831,
+                -0.3285020589828491,
+                0.44421231746673584
+              ],
+              [
+                -0.6823458671569824,
+                -0.6407362222671509,
+                0.3519398272037506,
+                -2.844473123550415
+              ],
+              [
+                -8.713598731446837e-08,
+                0.48143044114112854,
+                0.8764843344688416,
+                10.639091491699219
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "focus": 0.1607335913551146,
+            "lens": 68.0,
+            "start_pose": 9676,
+            "leaf_length_world": 0.05749611773434148,
+            "socket": [
+              0.5270566344261169,
+              -2.8991899490356445,
+              10.48477840423584
+            ],
+            "source_matrix": [
+              [
+                -0.3057003617286682,
+                0.03473339602351189,
+                0.07691436260938644,
+                0.5270566344261169
+              ],
+              [
+                -0.025015823543071747,
+                -0.3133355677127838,
+                0.04207097738981247,
+                -2.8991899490356445
+              ],
+              [
+                0.08060047030448914,
+                0.03448695316910744,
+                0.30477720499038696,
+                10.48477840423584
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "actual_view": "From above and distal of the same old petiole.",
+            "actual_frame": 9676
+          },
+          "Trained-Full": {
+            "donor": "Blade 07 • lamina and veins",
+            "view_matrix": [
+              [
+                -0.3229389786720276,
+                0.8056706786155701,
+                -0.49659377336502075,
+                0.15370610356330872
+              ],
+              [
+                -0.946419894695282,
+                -0.2749123275279999,
+                0.16944849491119385,
+                -2.844432830810547
+              ],
+              [
+                -4.6163435740709247e-08,
+                0.5247076749801636,
+                0.8512824773788452,
+                10.930747032165527
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "focus": 0.5458250865387786,
+            "lens": 68.0,
+            "start_pose": 9700,
+            "leaf_length_world": 0.19524744749002415,
+            "socket": [
+              0.5350430607795715,
+              -2.938175678253174,
+              10.452136993408203
+            ],
+            "source_matrix": [
+              [
+                -1.0763771533966064,
+                -0.03399788960814476,
+                0.007571406662464142,
+                0.5350430607795715
+              ],
+              [
+                0.032335180789232254,
+                -1.062378168106079,
+                -0.17351692914962769,
+                -2.938175678253174
+              ],
+              [
+                0.012946774251759052,
+                -0.17319881916046143,
+                1.0628430843353271,
+                10.452136993408203
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "actual_view": "From above and distal of the same old petiole.",
+            "actual_frame": 9700
+          }
+        },
+        "role": "Marked trained branch"
+      }
+    }
+  ],
+  "first_year": [
+    {
+      "name": "04 / First Wood / Leaf 00",
+      "idx": 0,
+      "start": 969,
+      "end": 1087,
+      "first_active": 974,
+      "last_active": 1079,
+      "original_mesh": "Young lamina / trunk-0-0-0:n0-leaf.001",
+      "geo_xmin": -0.0007982221432030201,
+      "geo_xmax": 0.18050003051757812,
+      "local_width": 0.1202448382973671,
+      "donor_verts": 15139
+    },
+    {
+      "name": "04 / First Wood / Leaf 01",
+      "idx": 1,
+      "start": 978,
+      "end": 1091,
+      "first_active": 983,
+      "last_active": 1083,
+      "original_mesh": "Young lamina / trunk-0-0:n3-leaf.001",
+      "geo_xmin": -0.0007982222596183419,
+      "geo_xmax": 0.18050003051757812,
+      "local_width": 0.1433233916759491,
+      "donor_verts": 15139
+    },
+    {
+      "name": "04 / First Wood / Leaf 02",
+      "idx": 2,
+      "start": 985,
+      "end": 1095,
+      "first_active": 990,
+      "last_active": 1087,
+      "original_mesh": "Young lamina / trunk-0-0-0-1:n2-leaf.001",
+      "geo_xmin": -0.0007982221432030201,
+      "geo_xmax": 0.18050003051757812,
+      "local_width": 0.1114148423075676,
+      "donor_verts": 15139
+    },
+    {
+      "name": "04 / First Wood / Leaf 03",
+      "idx": 3,
+      "start": 996,
+      "end": 1090,
+      "first_active": 1001,
+      "last_active": 1082,
+      "original_mesh": "Young lamina / trunk-0-0-0-0:n0-leaf.001",
+      "geo_xmin": -0.0007982222596183419,
+      "geo_xmax": 0.18050003051757812,
+      "local_width": 0.12452428042888641,
+      "donor_verts": 15139
+    },
+    {
+      "name": "04 / First Wood / Leaf 04",
+      "idx": 4,
+      "start": 1005,
+      "end": 1098,
+      "first_active": 1010,
+      "last_active": 1090,
+      "original_mesh": "Young lamina / trunk-0-0-0-0:n2-leaf.001",
+      "geo_xmin": -0.0007982222596183419,
+      "geo_xmax": 0.18050003051757812,
+      "local_width": 0.12899433076381683,
+      "donor_verts": 15139
+    },
+    {
+      "name": "04 / First Wood / Leaf 05",
+      "idx": 5,
+      "start": 1016,
+      "end": 1101,
+      "first_active": 1021,
+      "last_active": 1093,
+      "original_mesh": "Young lamina / trunk-0-0-0-1:n1-leaf.001",
+      "geo_xmin": -0.0007982222596183419,
+      "geo_xmax": 0.18050003051757812,
+      "local_width": 0.12761884927749634,
+      "donor_verts": 15139
+    },
+    {
+      "name": "04 / First Wood / Leaf 06",
+      "idx": 6,
+      "start": 1046,
+      "end": 1105,
+      "first_active": 1051,
+      "last_active": 1097,
+      "original_mesh": "Young lamina / trunk-0-0-0-0:n1-leaf.001",
+      "geo_xmin": -0.0007982221432030201,
+      "geo_xmax": 0.18050003051757812,
+      "local_width": 0.1488434374332428,
+      "donor_verts": 15139
+    },
+    {
+      "name": "04 / First Wood / Leaf 07",
+      "idx": 7,
+      "start": 1058,
+      "end": 1109,
+      "first_active": 1063,
+      "last_active": 1101,
+      "original_mesh": "Young lamina / trunk-0-0-0:n1-leaf.001",
+      "geo_xmin": -0.0007982222596183419,
+      "geo_xmax": 0.18050003051757812,
+      "local_width": 0.1272290050983429,
+      "donor_verts": 15139
+    }
+  ]
+}

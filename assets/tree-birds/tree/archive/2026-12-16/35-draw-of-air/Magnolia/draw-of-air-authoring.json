@@ -1,0 +1,456 @@
+{
+  "name": "Magnolia Draw of Air",
+  "master_SHA256": "d388fdc892ac5a4b4788e15e1e4d30160eaa7dce89cb6b3ff984edfc2593deb1",
+  "parent_SHA256": "2327d539c51ceefd9581ad8e0a6b8eb2711317abb04b2590e208a682279b012b",
+  "master_bytes": 103703873,
+  "published_parent_commit": "6cc04dc2d4b9bb3392d11bb2937aca10a3121a5b",
+  "scopes": {
+    "01": {
+      "first_year": [
+        {
+          "object": "01 / First Wood / Leaf 00",
+          "leaf": 0,
+          "original_mesh": "Young lamina / trunk-0-0-0:n0-leaf.001",
+          "settings": {
+            "First living frame": 969,
+            "Original release frame": 1087,
+            "Protected stock X": 0.041,
+            "Source tip X": 0.18050003051757812,
+            "Source half span": 0.06012241914868355,
+            "Slow branch rate": 0.237,
+            "Soft blade rate": 0.441,
+            "Original branch phase": 1.29,
+            "Original surface phase": 0.6404000000000001,
+            "Distal amplitude": 0.023,
+            "Different neighbours": 0.562426907289467
+          },
+          "source_open": 969,
+          "source_fall": 1087
+        },
+        {
+          "object": "01 / First Wood / Leaf 01",
+          "leaf": 1,
+          "original_mesh": "Young lamina / trunk-0-0:n3-leaf.001",
+          "settings": {
+            "First living frame": 978,
+            "Original release frame": 1091,
+            "Protected stock X": 0.041,
+            "Source tip X": 0.18050003051757812,
+            "Source half span": 0.07166169583797455,
+            "Slow branch rate": 0.237,
+            "Soft blade rate": 0.441,
+            "Original branch phase": 2.58,
+            "Original surface phase": 1.6208,
+            "Distal amplitude": 0.023,
+            "Different neighbours": -0.5068253370156732
+          },
+          "source_open": 978,
+          "source_fall": 1091
+        },
+        {
+          "object": "01 / First Wood / Leaf 02",
+          "leaf": 2,
+          "original_mesh": "Young lamina / trunk-0-0-0-1:n2-leaf.001",
+          "settings": {
+            "First living frame": 985,
+            "Original release frame": 1095,
+            "Protected stock X": 0.041,
+            "Source tip X": 0.18050003051757812,
+            "Source half span": 0.0557074211537838,
+            "Slow branch rate": 0.237,
+            "Soft blade rate": 0.441,
+            "Original branch phase": 3.87,
+            "Original surface phase": 2.6012000000000004,
+            "Distal amplitude": 0.023,
+            "Different neighbours": -0.10570636474109077
+          },
+          "source_open": 985,
+          "source_fall": 1095
+        },
+        {
+          "object": "01 / First Wood / Leaf 03",
+          "leaf": 3,
+          "original_mesh": "Young lamina / trunk-0-0-0-0:n0-leaf.001",
+          "settings": {
+            "First living frame": 996,
+            "Original release frame": 1090,
+            "Protected stock X": 0.041,
+            "Source tip X": 0.18050003051757812,
+            "Source half span": 0.06226214021444321,
+            "Slow branch rate": 0.237,
+            "Soft blade rate": 0.441,
+            "Original branch phase": 5.16,
+            "Original surface phase": 3.5816000000000003,
+            "Distal amplitude": 0.023,
+            "Different neighbours": 0.6020815618517146
+          },
+          "source_open": 996,
+          "source_fall": 1090
+        },
+        {
+          "object": "01 / First Wood / Leaf 04",
+          "leaf": 4,
+          "original_mesh": "Young lamina / trunk-0-0-0-0:n2-leaf.001",
+          "settings": {
+            "First living frame": 1005,
+            "Original release frame": 1098,
+            "Protected stock X": 0.041,
+            "Source tip X": 0.18050003051757812,
+            "Source half span": 0.06449716538190842,
+            "Slow branch rate": 0.237,
+            "Soft blade rate": 0.441,
+            "Original branch phase": 6.45,
+            "Original surface phase": 4.562,
+            "Distal amplitude": 0.023,
+            "Different neighbours": -0.4368533644280635
+          },
+          "source_open": 1005,
+          "source_fall": 1098
+        },
+        {
+          "object": "01 / First Wood / Leaf 05",
+          "leaf": 5,
+          "original_mesh": "Young lamina / trunk-0-0-0-1:n1-leaf.001",
+          "settings": {
+            "First living frame": 1016,
+            "Original release frame": 1101,
+            "Protected stock X": 0.041,
+            "Source tip X": 0.18050003051757812,
+            "Source half span": 0.06380942463874817,
+            "Slow branch rate": 0.237,
+            "Soft blade rate": 0.441,
+            "Original branch phase": 7.74,
+            "Original surface phase": 5.542400000000001,
+            "Distal amplitude": 0.023,
+            "Different neighbours": -0.2084155569307756
+          },
+          "source_open": 1016,
+          "source_fall": 1101
+        },
+        {
+          "object": "01 / First Wood / Leaf 06",
+          "leaf": 6,
+          "original_mesh": "Young lamina / trunk-0-0-0-0:n1-leaf.001",
+          "settings": {
+            "First living frame": 1046,
+            "Original release frame": 1105,
+            "Protected stock X": 0.041,
+            "Source tip X": 0.18050003051757812,
+            "Source half span": 0.0744217187166214,
+            "Slow branch rate": 0.237,
+            "Soft blade rate": 0.441,
+            "Original branch phase": 9.030000000000001,
+            "Original surface phase": 6.522800000000001,
+            "Distal amplitude": 0.023,
+            "Different neighbours": 0.6246649422734745
+          },
+          "source_open": 1046,
+          "source_fall": 1105
+        },
+        {
+          "object": "01 / First Wood / Leaf 07",
+          "leaf": 7,
+          "original_mesh": "Young lamina / trunk-0-0-0:n1-leaf.001",
+          "settings": {
+            "First living frame": 1058,
+            "Original release frame": 1109,
+            "Protected stock X": 0.041,
+            "Source tip X": 0.18050003051757812,
+            "Source half span": 0.06361450254917145,
+            "Slow branch rate": 0.237,
+            "Soft blade rate": 0.441,
+            "Original branch phase": 10.32,
+            "Original surface phase": 7.5032000000000005,
+            "Distal amplitude": 0.023,
+            "Different neighbours": -0.35449495781578516
+          },
+          "source_open": 1058,
+          "source_fall": 1109
+        }
+      ],
+      "older": [
+        {
+          "emitter": "Leaf • living calendar",
+          "original_group": "Spring Span · 01 / Leaf • living calendar",
+          "current_group": "Draw of Air · 01 / Leaf • living calendar",
+          "marked": [
+            {
+              "age": 16,
+              "raw_index": 18015,
+              "source_donor": "Blade 02 • lamina and veins",
+              "alias": "Blade flex 01.16.18015 | original tissue",
+              "shared_original_mesh": "Young lamina / trunk-0-0:n2-leaf",
+              "source_first": 6365,
+              "source_release": 6544,
+              "first_active": 6370,
+              "last_active": 6536,
+              "settings": {
+                "First living frame": 6365,
+                "Original release frame": 6544,
+                "Protected stock X": 0.035,
+                "Source tip X": 0.18051689863204956,
+                "Source half span": 0.05710107460618019,
+                "Slow branch rate": 0.092,
+                "Soft blade rate": 0.373,
+                "Original branch phase": 2.808916390836239,
+                "Original surface phase": 1.7947764570355413,
+                "Distal amplitude": 0.016,
+                "Different neighbours": -0.6064472933537772
+              },
+              "source_scope": "Marked year-16 stock"
+            },
+            {
+              "age": 24,
+              "raw_index": 5344,
+              "source_donor": "Blade 10 • lamina and veins",
+              "alias": "Blade flex 01.24.5344 | original tissue",
+              "shared_original_mesh": "Young lamina / trunk-0-0-0-0:n0-leaf",
+              "source_first": 9297,
+              "source_release": 9477,
+              "first_active": 9302,
+              "last_active": 9469,
+              "settings": {
+                "First living frame": 9297,
+                "Original release frame": 9477,
+                "Protected stock X": 0.035,
+                "Source tip X": 0.18051660060882568,
+                "Source half span": 0.06306962668895721,
+                "Slow branch rate": 0.092,
+                "Soft blade rate": 0.373,
+                "Original branch phase": 6.584163075685501,
+                "Original surface phase": 4.663963937520981,
+                "Distal amplitude": 0.0138,
+                "Different neighbours": -0.5225807266005562
+              },
+              "source_scope": "Marked year-24 stock"
+            },
+            {
+              "age": 25,
+              "raw_index": 5344,
+              "source_donor": "Blade 10 • lamina and veins",
+              "alias": "Blade flex 01.25.5344 | original tissue",
+              "shared_original_mesh": "Young lamina / trunk-0-0-0-0:n0-leaf",
+              "source_first": 9665,
+              "source_release": 9845,
+              "first_active": 9670,
+              "last_active": 9837,
+              "settings": {
+                "First living frame": 9665,
+                "Original release frame": 9845,
+                "Protected stock X": 0.035,
+                "Source tip X": 0.18051660060882568,
+                "Source half span": 0.06306962668895721,
+                "Slow branch rate": 0.092,
+                "Soft blade rate": 0.373,
+                "Original branch phase": 6.628078194856644,
+                "Original surface phase": 4.69733942809105,
+                "Distal amplitude": 0.0138,
+                "Different neighbours": -0.5457181946162941
+              },
+              "source_scope": "Marked year-25 stock"
+            }
+          ]
+        }
+      ]
+    },
+    "04": {
+      "first_year": [
+        {
+          "object": "04 / First Wood / Leaf 00",
+          "leaf": 0,
+          "original_mesh": "Young lamina / trunk-0-0-0:n0-leaf.001",
+          "settings": {
+            "First living frame": 969,
+            "Original release frame": 1087,
+            "Protected stock X": 0.041,
+            "Source tip X": 0.18050003051757812,
+            "Source half span": 0.06012241914868355,
+            "Slow branch rate": 0.237,
+            "Soft blade rate": 0.441,
+            "Original branch phase": 1.29,
+            "Original surface phase": 0.6404000000000001,
+            "Distal amplitude": 0.023,
+            "Different neighbours": 0.562426907289467
+          },
+          "source_open": 969,
+          "source_fall": 1087
+        },
+        {
+          "object": "04 / First Wood / Leaf 01",
+          "leaf": 1,
+          "original_mesh": "Young lamina / trunk-0-0:n3-leaf.001",
+          "settings": {
+            "First living frame": 978,
+            "Original release frame": 1091,
+            "Protected stock X": 0.041,
+            "Source tip X": 0.18050003051757812,
+            "Source half span": 0.07166169583797455,
+            "Slow branch rate": 0.237,
+            "Soft blade rate": 0.441,
+            "Original branch phase": 2.58,
+            "Original surface phase": 1.6208,
+            "Distal amplitude": 0.023,
+            "Different neighbours": -0.5068253370156732
+          },
+          "source_open": 978,
+          "source_fall": 1091
+        },
+        {
+          "object": "04 / First Wood / Leaf 02",
+          "leaf": 2,
+          "original_mesh": "Young lamina / trunk-0-0-0-1:n2-leaf.001",
+          "settings": {
+            "First living frame": 985,
+            "Original release frame": 1095,
+            "Protected stock X": 0.041,
+            "Source tip X": 0.18050003051757812,
+            "Source half span": 0.0557074211537838,
+            "Slow branch rate": 0.237,
+            "Soft blade rate": 0.441,
+            "Original branch phase": 3.87,
+            "Original surface phase": 2.6012000000000004,
+            "Distal amplitude": 0.023,
+            "Different neighbours": -0.10570636474109077
+          },
+          "source_open": 985,
+          "source_fall": 1095
+        },
+        {
+          "object": "04 / First Wood / Leaf 03",
+          "leaf": 3,
+          "original_mesh": "Young lamina / trunk-0-0-0-0:n0-leaf.001",
+          "settings": {
+            "First living frame": 996,
+            "Original release frame": 1090,
+            "Protected stock X": 0.041,
+            "Source tip X": 0.18050003051757812,
+            "Source half span": 0.06226214021444321,
+            "Slow branch rate": 0.237,
+            "Soft blade rate": 0.441,
+            "Original branch phase": 5.16,
+            "Original surface phase": 3.5816000000000003,
+            "Distal amplitude": 0.023,
+            "Different neighbours": 0.6020815618517146
+          },
+          "source_open": 996,
+          "source_fall": 1090
+        },
+        {
+          "object": "04 / First Wood / Leaf 04",
+          "leaf": 4,
+          "original_mesh": "Young lamina / trunk-0-0-0-0:n2-leaf.001",
+          "settings": {
+            "First living frame": 1005,
+            "Original release frame": 1098,
+            "Protected stock X": 0.041,
+            "Source tip X": 0.18050003051757812,
+            "Source half span": 0.06449716538190842,
+            "Slow branch rate": 0.237,
+            "Soft blade rate": 0.441,
+            "Original branch phase": 6.45,
+            "Original surface phase": 4.562,
+            "Distal amplitude": 0.023,
+            "Different neighbours": -0.4368533644280635
+          },
+          "source_open": 1005,
+          "source_fall": 1098
+        },
+        {
+          "object": "04 / First Wood / Leaf 05",
+          "leaf": 5,
+          "original_mesh": "Young lamina / trunk-0-0-0-1:n1-leaf.001",
+          "settings": {
+            "First living frame": 1016,
+            "Original release frame": 1101,
+            "Protected stock X": 0.041,
+            "Source tip X": 0.18050003051757812,
+            "Source half span": 0.06380942463874817,
+            "Slow branch rate": 0.237,
+            "Soft blade rate": 0.441,
+            "Original branch phase": 7.74,
+            "Original surface phase": 5.542400000000001,
+            "Distal amplitude": 0.023,
+            "Different neighbours": -0.2084155569307756
+          },
+          "source_open": 1016,
+          "source_fall": 1101
+        },
+        {
+          "object": "04 / First Wood / Leaf 06",
+          "leaf": 6,
+          "original_mesh": "Young lamina / trunk-0-0-0-0:n1-leaf.001",
+          "settings": {
+            "First living frame": 1046,
+            "Original release frame": 1105,
+            "Protected stock X": 0.041,
+            "Source tip X": 0.18050003051757812,
+            "Source half span": 0.0744217187166214,
+            "Slow branch rate": 0.237,
+            "Soft blade rate": 0.441,
+            "Original branch phase": 9.030000000000001,
+            "Original surface phase": 6.522800000000001,
+            "Distal amplitude": 0.023,
+            "Different neighbours": 0.6246649422734745
+          },
+          "source_open": 1046,
+          "source_fall": 1105
+        },
+        {
+          "object": "04 / First Wood / Leaf 07",
+          "leaf": 7,
+          "original_mesh": "Young lamina / trunk-0-0-0:n1-leaf.001",
+          "settings": {
+            "First living frame": 1058,
+            "Original release frame": 1109,
+            "Protected stock X": 0.041,
+            "Source tip X": 0.18050003051757812,
+            "Source half span": 0.06361450254917145,
+            "Slow branch rate": 0.237,
+            "Soft blade rate": 0.441,
+            "Original branch phase": 10.32,
+            "Original surface phase": 7.5032000000000005,
+            "Distal amplitude": 0.023,
+            "Different neighbours": -0.35449495781578516
+          },
+          "source_open": 1058,
+          "source_fall": 1109
+        }
+      ],
+      "older": [
+        {
+          "emitter": "P / Leaf • living calendar",
+          "original_group": "Spring Span · 04 / P / Leaf • living calendar",
+          "current_group": "Draw of Air · 04 / P / Leaf • living calendar",
+          "marked": [
+            {
+              "age": 25,
+              "raw_index": 5348,
+              "source_donor": "Blade 07 • lamina and veins",
+              "alias": "Blade flex 04.25.5348 | original tissue",
+              "shared_original_mesh": "Young lamina / trunk-0-0-0:n2-leaf",
+              "source_first": 9666,
+              "source_release": 9842,
+              "first_active": 9671,
+              "last_active": 9834,
+              "settings": {
+                "First living frame": 9666,
+                "Original release frame": 9842,
+                "Protected stock X": 0.035,
+                "Source tip X": 0.18053273856639862,
+                "Source half span": 0.06255760043859482,
+                "Slow branch rate": 0.092,
+                "Soft blade rate": 0.373,
+                "Original branch phase": 8.330755636096,
+                "Original surface phase": 5.991374283432961,
+                "Distal amplitude": 0.0138,
+                "Different neighbours": 0.35375848275368993
+              },
+              "source_scope": "Marked trained branch"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "protection": "Exact original seats, donor data, stock width, length, original wind transforms; distal local Z only while attached. The original flights and all original ground data are untouched."
+}

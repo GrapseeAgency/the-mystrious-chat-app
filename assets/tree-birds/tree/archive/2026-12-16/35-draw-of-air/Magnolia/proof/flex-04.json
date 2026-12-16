@@ -1,0 +1,791 @@
+{
+  "parent_SHA256": "2327d539c51ceefd9581ad8e0a6b8eb2711317abb04b2590e208a682279b012b",
+  "master_SHA256": "d388fdc892ac5a4b4788e15e1e4d30160eaa7dce89cb6b3ff984edfc2593deb1",
+  "first_year": [
+    {
+      "f": 970,
+      "object": "04 / First Wood / Leaf 00",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 976,
+      "object": "04 / First Wood / Leaf 00",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 13681,
+      "maximum_world_delta_mm": 0.09180920460494235
+    },
+    {
+      "f": 979,
+      "object": "04 / First Wood / Leaf 01",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 984,
+      "object": "04 / First Wood / Leaf 00",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 13719,
+      "maximum_world_delta_mm": 3.8945924025028944
+    },
+    {
+      "f": 985,
+      "object": "04 / First Wood / Leaf 01",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 13682,
+      "maximum_world_delta_mm": 0.0743441196391359
+    },
+    {
+      "f": 986,
+      "object": "04 / First Wood / Leaf 02",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 992,
+      "object": "04 / First Wood / Leaf 00",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 13719,
+      "maximum_world_delta_mm": 1.3724087039008737
+    },
+    {
+      "f": 992,
+      "object": "04 / First Wood / Leaf 02",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 13700,
+      "maximum_world_delta_mm": 0.09060486627276987
+    },
+    {
+      "f": 993,
+      "object": "04 / First Wood / Leaf 01",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 13729,
+      "maximum_world_delta_mm": 4.6341936103999615
+    },
+    {
+      "f": 997,
+      "object": "04 / First Wood / Leaf 03",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 1000,
+      "object": "04 / First Wood / Leaf 02",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 13725,
+      "maximum_world_delta_mm": 4.281073343008757
+    },
+    {
+      "f": 1001,
+      "object": "04 / First Wood / Leaf 01",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 13729,
+      "maximum_world_delta_mm": 2.7668955735862255
+    },
+    {
+      "f": 1002,
+      "object": "04 / First Wood / Leaf 00",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 13689,
+      "maximum_world_delta_mm": 2.6716995052993298
+    },
+    {
+      "f": 1003,
+      "object": "04 / First Wood / Leaf 03",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 13703,
+      "maximum_world_delta_mm": 0.07568443834315985
+    },
+    {
+      "f": 1006,
+      "object": "04 / First Wood / Leaf 04",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 1008,
+      "object": "04 / First Wood / Leaf 02",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 13724,
+      "maximum_world_delta_mm": 2.1270164288580418
+    },
+    {
+      "f": 1011,
+      "object": "04 / First Wood / Leaf 01",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 13712,
+      "maximum_world_delta_mm": 2.615564037114382
+    },
+    {
+      "f": 1011,
+      "object": "04 / First Wood / Leaf 03",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 13719,
+      "maximum_world_delta_mm": 5.922065116465092
+    },
+    {
+      "f": 1012,
+      "object": "04 / First Wood / Leaf 04",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 13694,
+      "maximum_world_delta_mm": 0.0831128636491485
+    },
+    {
+      "f": 1017,
+      "object": "04 / First Wood / Leaf 05",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 1018,
+      "object": "04 / First Wood / Leaf 02",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 13716,
+      "maximum_world_delta_mm": 4.34462632983923
+    },
+    {
+      "f": 1019,
+      "object": "04 / First Wood / Leaf 03",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 13724,
+      "maximum_world_delta_mm": 6.929275579750538
+    },
+    {
+      "f": 1020,
+      "object": "04 / First Wood / Leaf 04",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 13705,
+      "maximum_world_delta_mm": 5.202526692301035
+    },
+    {
+      "f": 1023,
+      "object": "04 / First Wood / Leaf 05",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 13713,
+      "maximum_world_delta_mm": 0.2620626473799348
+    },
+    {
+      "f": 1028,
+      "object": "04 / First Wood / Leaf 04",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 13715,
+      "maximum_world_delta_mm": 8.324570953845978
+    },
+    {
+      "f": 1029,
+      "object": "04 / First Wood / Leaf 03",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 13722,
+      "maximum_world_delta_mm": 2.876786282286048
+    },
+    {
+      "f": 1031,
+      "object": "04 / First Wood / Leaf 05",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 13719,
+      "maximum_world_delta_mm": 2.209391677752137
+    },
+    {
+      "f": 1038,
+      "object": "04 / First Wood / Leaf 04",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 13715,
+      "maximum_world_delta_mm": 4.379634279757738
+    },
+    {
+      "f": 1039,
+      "object": "04 / First Wood / Leaf 05",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 13713,
+      "maximum_world_delta_mm": 4.91174403578043
+    },
+    {
+      "f": 1047,
+      "object": "04 / First Wood / Leaf 06",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 1049,
+      "object": "04 / First Wood / Leaf 05",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 13719,
+      "maximum_world_delta_mm": 7.007369305938482
+    },
+    {
+      "f": 1053,
+      "object": "04 / First Wood / Leaf 06",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 13707,
+      "maximum_world_delta_mm": 0.10138997458852828
+    },
+    {
+      "f": 1059,
+      "object": "04 / First Wood / Leaf 07",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 1061,
+      "object": "04 / First Wood / Leaf 06",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 13707,
+      "maximum_world_delta_mm": 3.7925387732684612
+    },
+    {
+      "f": 1065,
+      "object": "04 / First Wood / Leaf 07",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 13706,
+      "maximum_world_delta_mm": 0.20866496197413653
+    },
+    {
+      "f": 1069,
+      "object": "04 / First Wood / Leaf 06",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 13724,
+      "maximum_world_delta_mm": 4.4638775289058685
+    },
+    {
+      "f": 1073,
+      "object": "04 / First Wood / Leaf 07",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 13717,
+      "maximum_world_delta_mm": 1.646917313337326
+    },
+    {
+      "f": 1076,
+      "object": "04 / First Wood / Leaf 00",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 13713,
+      "maximum_world_delta_mm": 0.5733634461648762
+    },
+    {
+      "f": 1079,
+      "object": "04 / First Wood / Leaf 00",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 1079,
+      "object": "04 / First Wood / Leaf 03",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 13663,
+      "maximum_world_delta_mm": 0.6228797719813883
+    },
+    {
+      "f": 1079,
+      "object": "04 / First Wood / Leaf 06",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 13721,
+      "maximum_world_delta_mm": 2.4452991783618927
+    },
+    {
+      "f": 1080,
+      "object": "04 / First Wood / Leaf 01",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 13719,
+      "maximum_world_delta_mm": 0.2764472446870059
+    },
+    {
+      "f": 1081,
+      "object": "04 / First Wood / Leaf 07",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 13716,
+      "maximum_world_delta_mm": 6.178612355142832
+    },
+    {
+      "f": 1082,
+      "object": "04 / First Wood / Leaf 03",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 1083,
+      "object": "04 / First Wood / Leaf 01",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 1084,
+      "object": "04 / First Wood / Leaf 02",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 13622,
+      "maximum_world_delta_mm": 0.548831420019269
+    },
+    {
+      "f": 1086,
+      "object": "04 / First Wood / Leaf 07",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 13714,
+      "maximum_world_delta_mm": 1.5278295613825321
+    },
+    {
+      "f": 1087,
+      "object": "04 / First Wood / Leaf 00",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 1087,
+      "object": "04 / First Wood / Leaf 02",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 1087,
+      "object": "04 / First Wood / Leaf 04",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 13669,
+      "maximum_world_delta_mm": 0.614143384154886
+    },
+    {
+      "f": 1090,
+      "object": "04 / First Wood / Leaf 03",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 1090,
+      "object": "04 / First Wood / Leaf 04",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 1090,
+      "object": "04 / First Wood / Leaf 05",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 13713,
+      "maximum_world_delta_mm": 1.2617006432265043
+    },
+    {
+      "f": 1091,
+      "object": "04 / First Wood / Leaf 00",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 1091,
+      "object": "04 / First Wood / Leaf 01",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 1093,
+      "object": "04 / First Wood / Leaf 05",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 1094,
+      "object": "04 / First Wood / Leaf 03",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 1094,
+      "object": "04 / First Wood / Leaf 06",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 13711,
+      "maximum_world_delta_mm": 0.6585243390873075
+    },
+    {
+      "f": 1095,
+      "object": "04 / First Wood / Leaf 01",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 1095,
+      "object": "04 / First Wood / Leaf 02",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 1097,
+      "object": "04 / First Wood / Leaf 06",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 1098,
+      "object": "04 / First Wood / Leaf 04",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 1098,
+      "object": "04 / First Wood / Leaf 07",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 13704,
+      "maximum_world_delta_mm": 0.11390621511964127
+    },
+    {
+      "f": 1099,
+      "object": "04 / First Wood / Leaf 02",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 1101,
+      "object": "04 / First Wood / Leaf 05",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 1101,
+      "object": "04 / First Wood / Leaf 07",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 1102,
+      "object": "04 / First Wood / Leaf 04",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 1105,
+      "object": "04 / First Wood / Leaf 05",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 1105,
+      "object": "04 / First Wood / Leaf 06",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 1109,
+      "object": "04 / First Wood / Leaf 06",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1402,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 1109,
+      "object": "04 / First Wood / Leaf 07",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 1113,
+      "object": "04 / First Wood / Leaf 07",
+      "same_original_matrix": true,
+      "unchanged_proximal_vertices": 1412,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    }
+  ],
+  "old_canopy": [
+    {
+      "f": 9665,
+      "object": "Blade flex 04.25.5348 | original tissue",
+      "raw_registered_point": 5348,
+      "same_original_matrix": true,
+      "selected_alias": false,
+      "unchanged_proximal_vertices": 0,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 9671,
+      "object": "Blade flex 04.25.5348 | original tissue",
+      "raw_registered_point": 5348,
+      "same_original_matrix": true,
+      "selected_alias": true,
+      "unchanged_proximal_vertices": 672,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 9675,
+      "object": "Blade flex 04.25.5348 | original tissue",
+      "raw_registered_point": 5348,
+      "same_original_matrix": true,
+      "selected_alias": true,
+      "unchanged_proximal_vertices": 673,
+      "changed_points": 14424,
+      "maximum_world_delta_mm": 0.45974476961418986
+    },
+    {
+      "f": 9678,
+      "object": "Blade flex 04.25.5348 | original tissue",
+      "raw_registered_point": 5348,
+      "same_original_matrix": true,
+      "selected_alias": true,
+      "unchanged_proximal_vertices": 673,
+      "changed_points": 14431,
+      "maximum_world_delta_mm": 1.9179758382961154
+    },
+    {
+      "f": 9682,
+      "object": "Blade flex 04.25.5348 | original tissue",
+      "raw_registered_point": 5348,
+      "same_original_matrix": true,
+      "selected_alias": true,
+      "unchanged_proximal_vertices": 674,
+      "changed_points": 14439,
+      "maximum_world_delta_mm": 2.5138957425951958
+    },
+    {
+      "f": 9690,
+      "object": "Blade flex 04.25.5348 | original tissue",
+      "raw_registered_point": 5348,
+      "same_original_matrix": true,
+      "selected_alias": true,
+      "unchanged_proximal_vertices": 674,
+      "changed_points": 14446,
+      "maximum_world_delta_mm": 9.288886561989784
+    },
+    {
+      "f": 9705,
+      "object": "Blade flex 04.25.5348 | original tissue",
+      "raw_registered_point": 5348,
+      "same_original_matrix": true,
+      "selected_alias": true,
+      "unchanged_proximal_vertices": 674,
+      "changed_points": 14439,
+      "maximum_world_delta_mm": 13.553708791732788
+    },
+    {
+      "f": 9827,
+      "object": "Blade flex 04.25.5348 | original tissue",
+      "raw_registered_point": 5348,
+      "same_original_matrix": true,
+      "selected_alias": true,
+      "unchanged_proximal_vertices": 675,
+      "changed_points": 14439,
+      "maximum_world_delta_mm": 5.449220538139343
+    },
+    {
+      "f": 9834,
+      "object": "Blade flex 04.25.5348 | original tissue",
+      "raw_registered_point": 5348,
+      "same_original_matrix": true,
+      "selected_alias": true,
+      "unchanged_proximal_vertices": 675,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 9835,
+      "object": "Blade flex 04.25.5348 | original tissue",
+      "raw_registered_point": 5348,
+      "same_original_matrix": true,
+      "selected_alias": false,
+      "unchanged_proximal_vertices": 0,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 9842,
+      "object": "Blade flex 04.25.5348 | original tissue",
+      "raw_registered_point": 5348,
+      "same_original_matrix": true,
+      "selected_alias": false,
+      "unchanged_proximal_vertices": 0,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    },
+    {
+      "f": 9847,
+      "object": "Blade flex 04.25.5348 | original tissue",
+      "raw_registered_point": 5348,
+      "same_original_matrix": true,
+      "selected_alias": false,
+      "unchanged_proximal_vertices": 0,
+      "changed_points": 0,
+      "maximum_world_delta_mm": 0.0
+    }
+  ],
+  "inventory": [
+    {
+      "frame": 9665,
+      "exact_all_instance_transforms_and_canonical_donors": 22670,
+      "matched_clearance_scope": [
+        "Blade flex 04.25.5348 | original tissue"
+      ]
+    },
+    {
+      "frame": 9671,
+      "exact_all_instance_transforms_and_canonical_donors": 32720,
+      "matched_clearance_scope": [
+        "Blade flex 04.25.5348 | original tissue"
+      ]
+    },
+    {
+      "frame": 9675,
+      "exact_all_instance_transforms_and_canonical_donors": 33182,
+      "matched_clearance_scope": [
+        "Blade flex 04.25.5348 | original tissue"
+      ]
+    },
+    {
+      "frame": 9678,
+      "exact_all_instance_transforms_and_canonical_donors": 33173,
+      "matched_clearance_scope": [
+        "Blade flex 04.25.5348 | original tissue"
+      ]
+    },
+    {
+      "frame": 9682,
+      "exact_all_instance_transforms_and_canonical_donors": 33083,
+      "matched_clearance_scope": [
+        "Blade flex 04.25.5348 | original tissue"
+      ]
+    },
+    {
+      "frame": 9690,
+      "exact_all_instance_transforms_and_canonical_donors": 33040,
+      "matched_clearance_scope": [
+        "Blade flex 04.25.5348 | original tissue"
+      ]
+    },
+    {
+      "frame": 9705,
+      "exact_all_instance_transforms_and_canonical_donors": 33025,
+      "matched_clearance_scope": [
+        "Blade flex 04.25.5348 | original tissue"
+      ]
+    },
+    {
+      "frame": 9827,
+      "exact_all_instance_transforms_and_canonical_donors": 26769,
+      "matched_clearance_scope": [
+        "Blade flex 04.25.5348 | original tissue"
+      ]
+    },
+    {
+      "frame": 9834,
+      "exact_all_instance_transforms_and_canonical_donors": 20943,
+      "matched_clearance_scope": [
+        "Blade flex 04.25.5348 | original tissue"
+      ]
+    },
+    {
+      "frame": 9835,
+      "exact_all_instance_transforms_and_canonical_donors": 20194,
+      "matched_clearance_scope": [
+        "Blade flex 04.25.5348 | original tissue"
+      ]
+    },
+    {
+      "frame": 9842,
+      "exact_all_instance_transforms_and_canonical_donors": 14375,
+      "matched_clearance_scope": [
+        "Blade flex 04.25.5348 | original tissue"
+      ]
+    },
+    {
+      "frame": 9847,
+      "exact_all_instance_transforms_and_canonical_donors": 10271,
+      "matched_clearance_scope": [
+        "Blade flex 04.25.5348 | original tissue"
+      ]
+    }
+  ],
+  "limits": "Exact donor-aware instance transforms, existing X/Y planform and proximal positions; Z deformation on the attached distal tissue only. No physical collision solver, real measured wind or device claim."
+}

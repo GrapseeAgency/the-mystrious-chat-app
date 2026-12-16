@@ -1,0 +1,39 @@
+{
+  "parent": "e71d66d4eb59a1758d12a4bd0e72c74dbe5db109d71d4b6ef5aefbba478a7d5d",
+  "views": {
+    "Trained-Opening": {
+      "view_matrix": [
+        [
+          -0.8143055438995361,
+          0.38385969400405884,
+          -0.4353821873664856,
+          0.42703306674957275
+        ],
+        [
+          -0.5804359912872314,
+          -0.5385246276855469,
+          0.6108067035675049,
+          -2.8028645515441895
+        ],
+        [
+          -2.8016309272516082e-08,
+          0.7500949501991272,
+          0.6613300442695618,
+          10.604508399963379
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "focus": 0.1607335913551146,
+      "lens": 68.0,
+      "estimated_original_clear_fraction": [
+        1.0
+      ],
+      "optic_method": "Native leaf-donor BVH sight check on the unedited optical parent; scope is camera only."
+    }
+  }
+}

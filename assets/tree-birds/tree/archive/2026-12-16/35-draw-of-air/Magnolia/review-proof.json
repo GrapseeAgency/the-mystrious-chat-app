@@ -1,0 +1,384 @@
+{
+  "master_SHA256": "d388fdc892ac5a4b4788e15e1e4d30160eaa7dce89cb6b3ff984edfc2593deb1",
+  "parent_SHA256": "2327d539c51ceefd9581ad8e0a6b8eb2711317abb04b2590e208a682279b012b",
+  "native_render_count": 27,
+  "old_native_render_count": 12,
+  "fixed_motion": {
+    "Flex-6373": {
+      "frame": 6373,
+      "output": "3ad55c20f98e31735247b2d29059433529484a17d11494fd49162fe1dedf2928",
+      "control": "32fa09e5a0232eda26534124795bc9088615ebd22f1fd9a547db2f7377b5e6d0"
+    },
+    "Flex-6374": {
+      "frame": 6374,
+      "output": "2542a61a74cf733d264109d366ad0cc790c1869824c1e83aba1cd0d1ff7f2e59",
+      "control": "4806731670ade718ee7fcde270b011ec7bc80ca34c2e37c5435a04ca50e89ccd"
+    },
+    "Flex-6375": {
+      "frame": 6375,
+      "output": "09802922e6fb345076dc3b50e64404ad21f1945938acf042c8d8e3cb13894c4d",
+      "control": "0095aa6472b782a4e398eaf706f35dd95e1addf7caa2fc1cad3009412118bdf9"
+    },
+    "Flex-6376": {
+      "frame": 6376,
+      "output": "6de152308bb67702275f7f725168cfc1fc29e5f3342cc372a83737efcf928c13",
+      "control": "d4bad60bd6be1579fcb74026f7bd8fa2cf2ce615fc9e2aaa31f5fa23888e43bd"
+    },
+    "Flex-6377": {
+      "frame": 6377,
+      "output": "faa6ad4922a77e3f56a9fe336cbd84867b062ec38bb45fb47fe0543fe6d05b13",
+      "control": "9aec7fc0087e62e09e9d281fc54e01bf67eaaf02956dac285da82890d88a86a4"
+    },
+    "Flex-6378": {
+      "frame": 6378,
+      "output": "783a181dc39e552824269efefe7131731f68cbbd6c13125508171015907f8780",
+      "control": "39ed5c36feb1ee5b949f15f20787412e6ac2309017c4f6b3c7102a192e59ed04"
+    },
+    "Flex-6379": {
+      "frame": 6379,
+      "output": "adfdcdb06e1c563db572c74739c7a1e438f5ffede226135caff43fe0ca0dbd81",
+      "control": "7fddaee6ebf72da827e9624af144362fe98c39bf056fcc219acec95f66236043"
+    },
+    "Flex-6380": {
+      "frame": 6380,
+      "output": "14e9b439465b20dca6370cddfb5a86221ce4b89d3f3cae0fcc3f5da8e3e9f8d5",
+      "control": "3c3841c04a7ff1165f8cf003c08902c0892115a32356bf409c57acb741b349ea"
+    },
+    "Flex-6381": {
+      "frame": 6381,
+      "output": "7d44fbf0a54b796b432a3560ba4d344c98e824569e639f859956b03b1af5b96b",
+      "control": "f78acd7124a5019c8b14e953f266820396d5a3ac59ce20ed92ff58133139f56d"
+    }
+  },
+  "matched": {
+    "Flex-6378": {
+      "pixels_over4_255": 14715,
+      "normalized_MAE_255": 1.1516753435134888,
+      "changed_box_xyxy": [
+        0,
+        133,
+        304,
+        370
+      ],
+      "output_SHA256": "783a181dc39e552824269efefe7131731f68cbbd6c13125508171015907f8780",
+      "parent_PNG_SHA256": "39ed5c36feb1ee5b949f15f20787412e6ac2309017c4f6b3c7102a192e59ed04"
+    },
+    "Middle-Branch": {
+      "pixels_over4_255": 32991,
+      "normalized_MAE_255": 1.3676297664642334,
+      "changed_box_xyxy": [
+        18,
+        152,
+        416,
+        542
+      ],
+      "output_SHA256": "9e18ee8a812af62b5eaf4b528922de5801b1560d8c9ad742c48cf66be22d2558",
+      "parent_PNG_SHA256": "cd31aebbea4d8c7cb4872b85a850b80ecc3f6b7e5204591a0330f9788fee5a1c"
+    },
+    "Flex-6377": {
+      "pixels_over4_255": 10745,
+      "normalized_MAE_255": 0.9005525708198547,
+      "changed_box_xyxy": [
+        189,
+        25,
+        379,
+        328
+      ],
+      "output_SHA256": "faa6ad4922a77e3f56a9fe336cbd84867b062ec38bb45fb47fe0543fe6d05b13",
+      "parent_PNG_SHA256": "9aec7fc0087e62e09e9d281fc54e01bf67eaaf02956dac285da82890d88a86a4"
+    },
+    "Flex-6373": {
+      "pixels_over4_255": 2005,
+      "normalized_MAE_255": 0.10982096940279007,
+      "changed_box_xyxy": [
+        197,
+        34,
+        292,
+        187
+      ],
+      "output_SHA256": "3ad55c20f98e31735247b2d29059433529484a17d11494fd49162fe1dedf2928",
+      "parent_PNG_SHA256": "32fa09e5a0232eda26534124795bc9088615ebd22f1fd9a547db2f7377b5e6d0"
+    },
+    "Older-Branch": {
+      "pixels_over4_255": 29812,
+      "normalized_MAE_255": 0.7925277352333069,
+      "changed_box_xyxy": [
+        5,
+        211,
+        525,
+        566
+      ],
+      "output_SHA256": "a508bfd1a4c87d2ce1c88efe52d6c85f02de28665d6a4a1a58b2c681e5d17c5d",
+      "parent_PNG_SHA256": "1e5db8c5d59ba924bb49c8a0e1ee0ba56da3304d84a5c6871bdced523d541b38"
+    },
+    "First-Edge": {
+      "pixels_over4_255": 41326,
+      "normalized_MAE_255": 1.5053616762161255,
+      "changed_box_xyxy": [
+        0,
+        183,
+        552,
+        426
+      ],
+      "output_SHA256": "de6208a0e52aed24f5ff61414d87892a88a5f5f11cac0891db3e89c4adae76e8",
+      "parent_PNG_SHA256": "f8683ba216d378d9ae269811dcafa399a35ddba971cf3e81cb5bf6d9fdff81f3"
+    },
+    "Flex-6380": {
+      "pixels_over4_255": 26988,
+      "normalized_MAE_255": 1.5592703819274902,
+      "changed_box_xyxy": [
+        3,
+        137,
+        335,
+        443
+      ],
+      "output_SHA256": "14e9b439465b20dca6370cddfb5a86221ce4b89d3f3cae0fcc3f5da8e3e9f8d5",
+      "parent_PNG_SHA256": "3c3841c04a7ff1165f8cf003c08902c0892115a32356bf409c57acb741b349ea"
+    },
+    "Flex-6379": {
+      "pixels_over4_255": 19324,
+      "normalized_MAE_255": 1.3367640972137451,
+      "changed_box_xyxy": [
+        176,
+        138,
+        319,
+        415
+      ],
+      "output_SHA256": "adfdcdb06e1c563db572c74739c7a1e438f5ffede226135caff43fe0ca0dbd81",
+      "parent_PNG_SHA256": "7fddaee6ebf72da827e9624af144362fe98c39bf056fcc219acec95f66236043"
+    },
+    "Flex-6374": {
+      "pixels_over4_255": 2229,
+      "normalized_MAE_255": 0.14521785080432892,
+      "changed_box_xyxy": [
+        197,
+        104,
+        251,
+        217
+      ],
+      "output_SHA256": "2542a61a74cf733d264109d366ad0cc790c1869824c1e83aba1cd0d1ff7f2e59",
+      "parent_PNG_SHA256": "4806731670ade718ee7fcde270b011ec7bc80ca34c2e37c5435a04ca50e89ccd"
+    },
+    "Flex-6381": {
+      "pixels_over4_255": 33318,
+      "normalized_MAE_255": 1.6212445497512817,
+      "changed_box_xyxy": [
+        156,
+        146,
+        353,
+        443
+      ],
+      "output_SHA256": "7d44fbf0a54b796b432a3560ba4d344c98e824569e639f859956b03b1af5b96b",
+      "parent_PNG_SHA256": "f78acd7124a5019c8b14e953f266820396d5a3ac59ce20ed92ff58133139f56d"
+    },
+    "Flex-6375": {
+      "pixels_over4_255": 3794,
+      "normalized_MAE_255": 0.29314279556274414,
+      "changed_box_xyxy": [
+        196,
+        114,
+        264,
+        250
+      ],
+      "output_SHA256": "09802922e6fb345076dc3b50e64404ad21f1945938acf042c8d8e3cb13894c4d",
+      "parent_PNG_SHA256": "0095aa6472b782a4e398eaf706f35dd95e1addf7caa2fc1cad3009412118bdf9"
+    },
+    "Flex-6376": {
+      "pixels_over4_255": 8210,
+      "normalized_MAE_255": 0.6823326945304871,
+      "changed_box_xyxy": [
+        193,
+        27,
+        357,
+        287
+      ],
+      "output_SHA256": "6de152308bb67702275f7f725168cfc1fc29e5f3342cc372a83737efcf928c13",
+      "parent_PNG_SHA256": "d4bad60bd6be1579fcb74026f7bd8fa2cf2ce615fc9e2aaa31f5fa23888e43bd"
+    }
+  },
+  "film_fixed_motion_selection": {
+    "complete_tip_sequence": [
+      "Flex-6373",
+      "Flex-6374",
+      "Flex-6375",
+      "Flex-6376",
+      "Flex-6377",
+      "Flex-6378",
+      "Flex-6379"
+    ],
+    "review_only_edge_crops": [
+      "Flex-6380",
+      "Flex-6381"
+    ],
+    "reason": "The oldest still-growing blade crosses the lower fixed optics after frame 6379. Keep the complete same-tip view in the film."
+  },
+  "first_motion": {
+    "Fine-1012": {
+      "frame": 1012,
+      "output": "497ce29a90469a4cd2363ffc8d6d2e291b30f1ab7febdedb0237508e0253e0e5"
+    },
+    "Fine-1013": {
+      "frame": 1013,
+      "output": "a3e41825f2449da373b165d5f227035d10ddf7ea1da4470adc1e073614df821b"
+    },
+    "Fine-1014": {
+      "frame": 1014,
+      "output": "40598515068d99aca750adf8ded5accd39653043903b8f0829bac1f3793987a9"
+    },
+    "Fine-1015": {
+      "frame": 1015,
+      "output": "371dbcd8360bfc02906fb046797903d4b3499f09d1023ad6d2b6a2d7975bef2c"
+    },
+    "Fine-1016": {
+      "frame": 1016,
+      "output": "b59baa7b098afe88fc177b2bca62703dc935296f0caaadddba11706e402db195"
+    }
+  },
+  "board_SHA256": "e6b7815f1e9d75bab1d1764dd111cb56270b09725f67cadf98f39d59fb1f4ff0",
+  "phone_composition_SHA256": "df40832acee690fc97c9c13f53cbf618c429cb061e453f32ea7edc7af660575f",
+  "film": {
+    "name": "Magnolia-Draw-of-Air.mp4",
+    "SHA256": "2e9e22bf59c54eb813e63bc604c1f7414009e0470f8f564e51111557605d8049",
+    "duration_s": 17.916667,
+    "decoded_frames": 215,
+    "story": [
+      {
+        "sample": "First-Edge",
+        "display_frames": 25,
+        "native_art_SHA256": "de6208a0e52aed24f5ff61414d87892a88a5f5f11cac0891db3e89c4adae76e8",
+        "decoded_max_MAE": 1.601743221282959,
+        "native_control_SHA256": "f8683ba216d378d9ae269811dcafa399a35ddba971cf3e81cb5bf6d9fdff81f3"
+      },
+      {
+        "sample": "Fine-1012",
+        "display_frames": 3,
+        "native_art_SHA256": "497ce29a90469a4cd2363ffc8d6d2e291b30f1ab7febdedb0237508e0253e0e5",
+        "decoded_max_MAE": 1.465509295463562
+      },
+      {
+        "sample": "Fine-1013",
+        "display_frames": 3,
+        "native_art_SHA256": "a3e41825f2449da373b165d5f227035d10ddf7ea1da4470adc1e073614df821b",
+        "decoded_max_MAE": 1.5020899772644043
+      },
+      {
+        "sample": "Fine-1014",
+        "display_frames": 3,
+        "native_art_SHA256": "40598515068d99aca750adf8ded5accd39653043903b8f0829bac1f3793987a9",
+        "decoded_max_MAE": 1.5357643365859985
+      },
+      {
+        "sample": "Fine-1015",
+        "display_frames": 3,
+        "native_art_SHA256": "371dbcd8360bfc02906fb046797903d4b3499f09d1023ad6d2b6a2d7975bef2c",
+        "decoded_max_MAE": 1.530106782913208
+      },
+      {
+        "sample": "Fine-1016",
+        "display_frames": 3,
+        "native_art_SHA256": "b59baa7b098afe88fc177b2bca62703dc935296f0caaadddba11706e402db195",
+        "decoded_max_MAE": 1.5780857801437378
+      },
+      {
+        "sample": "Sapling",
+        "display_frames": 16,
+        "native_art_SHA256": "e13575a07763b3cf456b682c06977d07230c00b5e5a6130628bb4dc30fa658bf",
+        "decoded_max_MAE": 1.6272279024124146
+      },
+      {
+        "sample": "Nursery-Return",
+        "display_frames": 16,
+        "native_art_SHA256": "05b96c8bd0bf79824cda7a2895c4e2f4e5c845d2704d35a95f25ea25afa162d8",
+        "decoded_max_MAE": 1.7148715257644653
+      },
+      {
+        "sample": "Flex-6373",
+        "display_frames": 3,
+        "native_art_SHA256": "3ad55c20f98e31735247b2d29059433529484a17d11494fd49162fe1dedf2928",
+        "decoded_max_MAE": 1.346026062965393,
+        "native_control_SHA256": "32fa09e5a0232eda26534124795bc9088615ebd22f1fd9a547db2f7377b5e6d0"
+      },
+      {
+        "sample": "Flex-6374",
+        "display_frames": 3,
+        "native_art_SHA256": "2542a61a74cf733d264109d366ad0cc790c1869824c1e83aba1cd0d1ff7f2e59",
+        "decoded_max_MAE": 1.3243083953857422,
+        "native_control_SHA256": "4806731670ade718ee7fcde270b011ec7bc80ca34c2e37c5435a04ca50e89ccd"
+      },
+      {
+        "sample": "Flex-6375",
+        "display_frames": 3,
+        "native_art_SHA256": "09802922e6fb345076dc3b50e64404ad21f1945938acf042c8d8e3cb13894c4d",
+        "decoded_max_MAE": 1.361746072769165,
+        "native_control_SHA256": "0095aa6472b782a4e398eaf706f35dd95e1addf7caa2fc1cad3009412118bdf9"
+      },
+      {
+        "sample": "Flex-6376",
+        "display_frames": 3,
+        "native_art_SHA256": "6de152308bb67702275f7f725168cfc1fc29e5f3342cc372a83737efcf928c13",
+        "decoded_max_MAE": 1.408957839012146,
+        "native_control_SHA256": "d4bad60bd6be1579fcb74026f7bd8fa2cf2ce615fc9e2aaa31f5fa23888e43bd"
+      },
+      {
+        "sample": "Flex-6377",
+        "display_frames": 3,
+        "native_art_SHA256": "faa6ad4922a77e3f56a9fe336cbd84867b062ec38bb45fb47fe0543fe6d05b13",
+        "decoded_max_MAE": 1.3899829387664795,
+        "native_control_SHA256": "9aec7fc0087e62e09e9d281fc54e01bf67eaaf02956dac285da82890d88a86a4"
+      },
+      {
+        "sample": "Flex-6378",
+        "display_frames": 3,
+        "native_art_SHA256": "783a181dc39e552824269efefe7131731f68cbbd6c13125508171015907f8780",
+        "decoded_max_MAE": 1.4125462770462036,
+        "native_control_SHA256": "39ed5c36feb1ee5b949f15f20787412e6ac2309017c4f6b3c7102a192e59ed04"
+      },
+      {
+        "sample": "Flex-6379",
+        "display_frames": 3,
+        "native_art_SHA256": "adfdcdb06e1c563db572c74739c7a1e438f5ffede226135caff43fe0ca0dbd81",
+        "decoded_max_MAE": 1.391697883605957,
+        "native_control_SHA256": "7fddaee6ebf72da827e9624af144362fe98c39bf056fcc219acec95f66236043"
+      },
+      {
+        "sample": "Middle-Branch",
+        "display_frames": 22,
+        "native_art_SHA256": "9e18ee8a812af62b5eaf4b528922de5801b1560d8c9ad742c48cf66be22d2558",
+        "decoded_max_MAE": 1.4851634502410889,
+        "native_control_SHA256": "cd31aebbea4d8c7cb4872b85a850b80ecc3f6b7e5204591a0330f9788fee5a1c"
+      },
+      {
+        "sample": "Older-Branch",
+        "display_frames": 22,
+        "native_art_SHA256": "a508bfd1a4c87d2ce1c88efe52d6c85f02de28665d6a4a1a58b2c681e5d17c5d",
+        "decoded_max_MAE": 1.4608711004257202,
+        "native_control_SHA256": "1e5db8c5d59ba924bb49c8a0e1ee0ba56da3304d84a5c6871bdced523d541b38"
+      },
+      {
+        "sample": "After-the-Branch",
+        "display_frames": 18,
+        "native_art_SHA256": "661bcaceb9f0e536e222cd502d77ec9aba3c6499322f1e8e20ce86c535b9b634",
+        "decoded_max_MAE": 1.5300774574279785
+      },
+      {
+        "sample": "Grown-Crown",
+        "display_frames": 18,
+        "native_art_SHA256": "e5eb7c8b3b29b9c12943d95f90c4e3d1a97efebba35dc04f32c788f3a0d7c961",
+        "decoded_max_MAE": 1.7262452840805054
+      },
+      {
+        "sample": "Late-Autumn",
+        "display_frames": 18,
+        "native_art_SHA256": "69a998790a5508ca42fa7e0d19c31ecbc8166b60fe25141b8864f6f22de59899",
+        "decoded_max_MAE": 2.097132444381714
+      },
+      {
+        "sample": "Bare-Crown",
+        "display_frames": 24,
+        "native_art_SHA256": "ec1d0ee94a6fd945438d58942fc4e3667856d230ba6e0b51cd3dffd55ff1dcbb",
+        "decoded_max_MAE": 1.4160733222961426
+      }
+    ]
+  },
+  "scope": "Private temporal media only; fixed-lens comparisons do not certify a collision solver or live app."
+}
