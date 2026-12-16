@@ -189,6 +189,7 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
     // Local to this exact signed viewer. No persistence or account-wide playback changes.
     var readerPaused by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     var lastGranted by remember(machine) { mutableStateOf<String?>(null) }
+    var listeningStory by remember(machine, state.current?.story?.id, state.current?.userId) { mutableStateOf<String?>(null) }
     var bodyContact by remember(machine) { mutableStateOf(false) }
     fun interruptReading() {
         readerPaused = true
@@ -262,7 +263,8 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
     val textReady=storyTextFrameReady(textStory?.id, access.isCurrent&&!blocked&&phase.isAtLeast(Lifecycle.State.RESUMED)){
         access.currentNow()&&machine.state.value.current?.story?.id==textStory?.id
     }
-    val autoBlocked = readerPaused || blocked || waitingForPhoto || !access.isCurrent || (textStory != null && !textReady)
+    val autoBlocked = readerPaused || listeningStory != null || blocked || waitingForPhoto ||
+        !access.isCurrent || (textStory != null && !textReady)
     val displayedId = state.current?.story?.takeIf { story ->
         !blocked && access.isCurrent && phase.isAtLeast(Lifecycle.State.RESUMED) && when {
             story.isVideo || story.kind == "video" -> videoReadyId == story.id
@@ -298,7 +300,7 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
         }
     }
     val clockAllowed by rememberUpdatedState<() -> Boolean> {
-        !readerPaused && !blocked && access.currentNow() && !waitingForPhoto && (textStory == null || textReady) &&
+        !readerPaused && listeningStory == null && !blocked && access.currentNow() && !waitingForPhoto && (textStory == null || textReady) &&
             lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
     }
     // Frame, lifecycle and explicit reading gates are independent of a temporary finger hold.
@@ -572,7 +574,18 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
                             }
                         }
                         if (!readerPaused && displayedId == current.story.id && !current.story.isVideo && current.story.kind != "video") {
-                            androidx.compose.runtime.key(current.story.id) { StoryMusicPreview(current.story.music, audioPrivacy = audioPrivacy) }
+                            androidx.compose.runtime.key(current.story.id, current.userId) {
+                                val id = current.story.id
+                                StoryMusicPreview(current.story.music, audioPrivacy = audioPrivacy,
+                                    playbackAllowed = { !readerPaused && exactBody(id) },
+                                    onListening = { listening ->
+                                        if (!listening && listeningStory == id) listeningStory = null
+                                        if (listening && !readerPaused && exactBody(id)) {
+                                            listeningStory = id
+                                            machine.on(StoryViewerInput.PlaybackBlocked(true, SystemClock.elapsedRealtime()))
+                                        }
+                                    })
+                            }
                         }
                     }
                 }
@@ -580,7 +593,7 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
 
             if (state.paused && !readerPaused && !waitingForPhoto) {
                 Text(
-                    if (deleting) "Deleting…" else "Paused",
+                    if (deleting) "Deleting…" else if (listeningStory == current.story.id) "Listening" else "Paused",
                     color = Color.White,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold,

@@ -35,6 +35,7 @@ struct StoryViewerView: View {
     @State private var deleteStoryId: String?
     @State private var holdTask: Task<Void, Never>?
     @State private var readerPaused = false
+    @State private var listeningStory: PresentationTarget?
     @State private var lastGrantedTarget: PresentationTarget?
     @State private var gestureStory: String?
     @GestureState private var bodyContact = false
@@ -55,7 +56,7 @@ struct StoryViewerView: View {
     @State private var receiptReview:PresentationReceiptReview?
 
     private enum PresentationStatus: Equatable { case checking, retry, unavailable }
-    private struct PresentationTarget:Equatable {
+    private struct PresentationTarget:Hashable {
         let story:String,author:String,account:UUID
     }
     private struct ReaderClockID: Equatable { let target: PresentationTarget?; let blocked: Bool }
@@ -199,7 +200,8 @@ struct StoryViewerView: View {
             current.story.kind != "video" && !needsPhoto(current) && textReadyID != current.id
         } ?? false
     }
-    private var autoPlaybackBlocked: Bool { readerPaused || playbackBlocked || waitingForPhoto || waitingForText }
+    private var soundtrackHolding: Bool { listeningStory != nil && listeningStory == presentationTarget }
+    private var autoPlaybackBlocked: Bool { readerPaused || soundtrackHolding || playbackBlocked || waitingForPhoto || waitingForText }
     private var displayedStoryID: String? {
         guard !playbackBlocked, let story = machine.state.current else { return nil }
         if story.story.kind == "video" { return videoReadyID == story.id ? story.id : nil }
@@ -287,7 +289,7 @@ struct StoryViewerView: View {
                 }
 
                 if machine.state.paused && !readerPaused && !dragging && !waitingForPhoto {
-                    Text("Paused")
+                    Text(soundtrackHolding ? "Listening" : "Paused")
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(.white)
                         .padding(.horizontal, 16)
@@ -403,6 +405,7 @@ struct StoryViewerView: View {
         }
         .onChange(of: machine.state.current?.id) { _, id in
             abandonBodyGesture()
+            listeningStory = nil
             videoProgress = 0; videoReadyID = nil; captionVideoFrame = nil; expandedCaption = nil; textReadyID = nil; resetPhoto()
             if deleteStoryId != id { confirmDelete = false; deleteStoryId = nil }
             if constellation?.id != id{constellation=nil}
@@ -708,8 +711,17 @@ struct StoryViewerView: View {
                             machine.tapNext()
                         }
                     }
-                    if !readerPaused && displayedStoryID == current.id && current.story.kind != "video" {
-                        StoryMusicPreview(track: current.story.music, audioPrivacy: audioPrivacy).id(current.id)
+                    if !readerPaused, displayedStoryID == current.id, current.story.kind != "video",
+                       let reviewed = presentationTarget {
+                        StoryMusicPreview(track: current.story.music, audioPrivacy: audioPrivacy,
+                            playbackAllowed: { !readerPaused && !playbackBlocked && presentationTarget == reviewed },
+                            onListening: { listening in
+                                if !listening, listeningStory == reviewed { listeningStory = nil }
+                                if listening, !readerPaused, !playbackBlocked, presentationTarget == reviewed {
+                                    listeningStory = reviewed
+                                    machine.setPlaybackBlocked(true, nowMs: playbackNow)
+                                }
+                            }).id(reviewed)
                     }
                     Spacer(minLength: 0)
                 }
@@ -1941,6 +1953,8 @@ struct StoryMusicPreview: View {
     var mixWithVideo = false
     var audioPrivacy:StoryAudioPrivacy?=nil
     var draftPlaybackAllowed: (() -> Bool)? = nil
+    var playbackAllowed: (() -> Bool)? = nil
+    var onListening: (Bool) -> Void = { _ in }
     var onAudible: (Bool) -> Void = { _ in }
     @StateObject private var localPrivacy=StoryAudioPrivacy()
     @State private var releaseMusicAudio:(()->Void)?
@@ -1959,7 +1973,9 @@ struct StoryMusicPreview: View {
     @State private var playing = false
     @State private var failed = false
 
-    private var mayPlay: Bool { phase == .active && privacy.watching && (draftPlaybackAllowed?() ?? true) }
+    private var mayPlay: Bool {
+        phase == .active && privacy.watching && (playbackAllowed?() ?? true) && (draftPlaybackAllowed?() ?? true)
+    }
     private func title(_ track: String) -> String {
         let isDraft = draftPlaybackAllowed != nil
         if playing { return isDraft ? (player == nil ? "Cancel preparation" : "Stop preview") : "Stop music" }
@@ -1983,6 +1999,7 @@ struct StoryMusicPreview: View {
                 guard let release=privacy.claim({stop()}) else{failed=true;return}
                 releaseMusicAudio=release
                 playing = true; failed = false
+                onListening(true)
                 let draft = draftPlaybackAllowed != nil && !mixWithVideo
                 let start = draft ? previewStart : 0
                 readAt = Double(start)
@@ -2030,12 +2047,14 @@ struct StoryMusicPreview: View {
             .onChange(of: phase) { _, next in if next != .active { stop() } }
             .onChange(of: track) { _, _ in stop(); previewStart = 0; readAt = 0 }
             .onChange(of: mixWithVideo) { _, _ in stop() }
+            .onChange(of: mayPlay) { _, allowed in if !allowed { stop() } }
         }
     }
     private func stop() {
         job?.cancel();job=nil
         player?.volume=0;player?.stop();player=nil
         releaseMusicAudio?();releaseMusicAudio=nil
-        playing=false;onAudible(false)
+        if playing { playing = false; onListening(false) }
+        onAudible(false)
     }
 }

@@ -536,6 +536,7 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
     val story = state.current?.story
     var videoProgress by remember(story?.id) { mutableStateOf(0f) }
     var soundtrackAudible by remember(story?.id) { mutableStateOf(false) }
+    var listening by remember(owner, story?.id, state.current?.userId) { mutableStateOf(false) }
     var videoReadyId by remember(story?.id) { mutableStateOf<String?>(null) }
     val phase by lifecycle.currentStateFlow.collectAsState()
     val access = app.pulse.feature.stories.rememberStoryPresentationAccess(story?.id, state.current?.userId, owner,
@@ -559,7 +560,8 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
     val textReady=app.pulse.feature.stories.storyTextFrameReady(textStory?.id,canPlay){
         access.currentNow()&&machine.state.value.current?.story?.id==textStory?.id
     }
-    val autoPlay=canPlay&&(!needsPhoto||photoReady)
+    val playbackReady = canPlay && (!needsPhoto || photoReady) && (textStory == null || textReady)
+    val autoPlay = playbackReady && !listening
 
     LaunchedEffect(machine, visibleGroup) {
         machine.on(StoryViewerInput.GroupsUpdated(listOf(visibleGroup), System.currentTimeMillis()))
@@ -579,7 +581,7 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             machine.on(StoryViewerInput.PlaybackBlocked(false, SystemClock.elapsedRealtime()))
             try {
-                while (isActive) {
+                while (isActive && access.currentNow() && !listening) {
                     val shown=machine.state.value.current?.story
                     if (shown?.isVideo != true && shown?.kind!="video") {
                         machine.on(StoryViewerInput.Tick(SystemClock.elapsedRealtime()))
@@ -695,12 +697,27 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
             }
         }
         if(!needsPhoto) tapZones()
-        if (story != null && story.music != null && autoPlay && !state.paused &&
+        if (story != null && story.music != null && playbackReady && (!state.paused || listening) &&
             (!story.isVideo || videoReadyId == story.id)) {
-            androidx.compose.runtime.key(story.id) {
+            val author = state.current?.userId
+            val video = story.isVideo || story.kind == "video"
+            androidx.compose.runtime.key(story.id, author) {
+                fun stillHere(): Boolean {
+                    val current = machine.state.value.current
+                    return lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) && ownsVideo() && access.currentNow() &&
+                        current?.story?.id == story.id && current?.userId == author
+                }
                 Box(Modifier.align(Alignment.BottomStart).padding(start = 20.dp, bottom = 106.dp)
                     .background(Color.Black.copy(alpha = 0.66f), RoundedCornerShape(20.dp))) {
-                    app.pulse.feature.stories.StoryMusicPreview(story.music, mixWithVideo = story.isVideo,audioPrivacy=audioPrivacy,
+                    app.pulse.feature.stories.StoryMusicPreview(story.music, mixWithVideo = video, audioPrivacy = audioPrivacy,
+                        playbackAllowed = { stillHere() },
+                        onListening = { engaged ->
+                            if (!engaged) listening = false
+                            else if (!video && stillHere()) {
+                                listening = true
+                                machine.on(StoryViewerInput.PlaybackBlocked(true, SystemClock.elapsedRealtime()))
+                            }
+                        },
                         onAudible = { soundtrackAudible = it })
                 }
             }

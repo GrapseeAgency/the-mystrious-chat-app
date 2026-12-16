@@ -27,6 +27,8 @@ fun storySoundtrackChoices(catalogVersion: Int?): List<String> =
 @Composable
 fun StoryMusicPreview(track: String?, mixWithVideo: Boolean = false, audioPrivacy:StoryAudioPrivacy?=null,
                       draftPlaybackAllowed: (() -> Boolean)? = null,
+                      playbackAllowed: (() -> Boolean)? = null,
+                      onListening: (Boolean) -> Unit = {},
                       onAudible: (Boolean) -> Unit = {}) {
     val motif = remember(track) { StoryMotif.named(track) } ?: return
     val draft = draftPlaybackAllowed != null
@@ -41,29 +43,39 @@ fun StoryMusicPreview(track: String?, mixWithVideo: Boolean = false, audioPrivac
     var playing by remember(track) { mutableStateOf(false) }
     var failed by remember(track) { mutableStateOf(false) }
     val onPlayback by rememberUpdatedState(onAudible)
+    val onEngagement by rememberUpdatedState(onListening)
     val allowed by rememberUpdatedState(draftPlaybackAllowed)
+    val ownsPlayback by rememberUpdatedState(playbackAllowed)
     fun mayPlay() = privacy.watching && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
-        (allowed?.invoke() ?: true)
+        (ownsPlayback?.invoke() ?: true) && (allowed?.invoke() ?: true)
+    fun listen(active: Boolean) {
+        if (playing == active) return
+        playing = active
+        onEngagement(active)
+    }
+    DisposableEffect(track, lifecycle, mixWithVideo) {
+        onDispose { listen(false) }
+    }
     LaunchedEffect(playing, track, lifecycle, mixWithVideo) {
         if (!playing || !mayPlay()) {
-            playing = false
+            listen(false)
             return@LaunchedEffect
         }
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             if (!playing || !mayPlay()) {
-                playing = false
+                listen(false)
                 return@repeatOnLifecycle
             }
             var output: AudioTrack? = null
             val attributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build()
             fun silence(){
                 output?.let{player->runCatching{player.setVolume(0f);player.pause()}}
-                playing=false
+                listen(false)
                 sounding=false
                 onPlayback(false)
             }
             val release=privacy.claim(::silence)
-            if(release==null){failed=true;playing=false;return@repeatOnLifecycle}
+            if(release==null){failed=true;listen(false);return@repeatOnLifecycle}
             val handler=android.os.Handler(android.os.Looper.getMainLooper())
             var focusCurrent=true
             val focus = StoryAudioFocus(context, attributes, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK) {
@@ -131,7 +143,7 @@ fun StoryMusicPreview(track: String?, mixWithVideo: Boolean = false, audioPrivac
                 onPlayback(false)
                 if (granted) focus.release()
                 sounding = false
-                playing = false
+                listen(false)
             }
         }
     }
@@ -141,7 +153,7 @@ fun StoryMusicPreview(track: String?, mixWithVideo: Boolean = false, audioPrivac
     }
     TextButton(
         onClick = {
-            if (playing || mayPlay()) { failed = false; if (!playing) readAt = previewStart.toFloat(); playing = !playing }
+            if (playing || mayPlay()) { failed = false; if (!playing) readAt = previewStart.toFloat(); listen(!playing) }
         },
         enabled = playing || mayPlay(),
     ) {
