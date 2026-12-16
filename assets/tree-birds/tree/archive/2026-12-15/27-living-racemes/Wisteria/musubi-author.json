@@ -1,0 +1,692 @@
+{
+  "A · arm0.side0.shoot0__n0__raceme__9": {
+    "seat": "Axil · arm0.side0.shoot0/n0",
+    "maximum_displacement_mm": 2.2238933855147365,
+    "diameter_mm": 2.62
+  },
+  "A · arm0.side0.shoot0__n1__raceme__9": {
+    "seat": "Axil · arm0.side0.shoot0/n1",
+    "maximum_displacement_mm": 1.964468132433223,
+    "diameter_mm": 2.62
+  },
+  "A · arm0.side0.shoot0__n2__raceme__9": {
+    "seat": "Axil · arm0.side0.shoot0/n2",
+    "maximum_displacement_mm": 1.8168610083382815,
+    "diameter_mm": 2.62
+  },
+  "A · arm0.side0.shoot0__n5__raceme__9": {
+    "seat": "Axil · arm0.side0.shoot0/n5",
+    "maximum_displacement_mm": 2.4136926116962703,
+    "diameter_mm": 1.5597445832199852
+  },
+  "A · arm0.side0.shoot1__n6__raceme__9": {
+    "seat": "Axil · arm0.side0.shoot1/n6",
+    "maximum_displacement_mm": 2.335808663301574,
+    "diameter_mm": 1.099205051979799
+  },
+  "A · arm0.side0__n4__raceme__9": {
+    "seat": "Axil · arm0.side0/n4",
+    "maximum_displacement_mm": 1.6585777074203405,
+    "diameter_mm": 2.62
+  },
+  "A · arm0.side0__n5__raceme__9": {
+    "seat": "Axil · arm0.side0/n5",
+    "maximum_displacement_mm": 2.0719626397962645,
+    "diameter_mm": 2.62
+  },
+  "A · arm0.side1.shoot0__n0__raceme__9": {
+    "seat": "Axil · arm0.side1.shoot0/n0",
+    "maximum_displacement_mm": 2.1149603649414317,
+    "diameter_mm": 1.937781542555907
+  },
+  "A · arm0.side1.shoot0__n2__raceme__9": {
+    "seat": "Axil · arm0.side1.shoot0/n2",
+    "maximum_displacement_mm": 2.0439500349023034,
+    "diameter_mm": 1.77376911345261
+  },
+  "A · arm0.side1.shoot0__n6__raceme__9": {
+    "seat": "Axil · arm0.side1.shoot0/n6",
+    "maximum_displacement_mm": 2.377878511448204,
+    "diameter_mm": 1.1266406291260127
+  },
+  "A · arm0.side1.shoot1__n1__raceme__9": {
+    "seat": "Axil · arm0.side1.shoot1/n1",
+    "maximum_displacement_mm": 2.030471347507669,
+    "diameter_mm": 1.77028832274665
+  },
+  "A · arm0.side1.shoot1__n2__raceme__9": {
+    "seat": "Axil · arm0.side1.shoot1/n2",
+    "maximum_displacement_mm": 2.135652086695415,
+    "diameter_mm": 1.581637174588992
+  },
+  "A · arm0.side1__n1__raceme__9": {
+    "seat": "Axil · arm0.side1/n1",
+    "maximum_displacement_mm": 2.029625178126622,
+    "diameter_mm": 2.62
+  },
+  "A · arm0.side1__n3__raceme__9": {
+    "seat": "Axil · arm0.side1/n3",
+    "maximum_displacement_mm": 1.6158439397344786,
+    "diameter_mm": 2.62
+  },
+  "A · arm0.side1__n4__raceme__9": {
+    "seat": "Axil · arm0.side1/n4",
+    "maximum_displacement_mm": 1.6987868327873445,
+    "diameter_mm": 2.62
+  },
+  "A · arm0.side1__n5__raceme__9": {
+    "seat": "Axil · arm0.side1/n5",
+    "maximum_displacement_mm": 1.7679266896598806,
+    "diameter_mm": 2.62
+  },
+  "A · arm0.side2.shoot0__n0__raceme__9": {
+    "seat": "Axil · arm0.side2.shoot0/n0",
+    "maximum_displacement_mm": 1.9506277207061047,
+    "diameter_mm": 2.0031584834811684
+  },
+  "A · arm0.side2.shoot0__n5__raceme__9": {
+    "seat": "Axil · arm0.side2.shoot0/n5",
+    "maximum_displacement_mm": 2.2237713992996224,
+    "diameter_mm": 1.082596548620185
+  },
+  "A · arm0.side2.shoot1__n0__raceme__9": {
+    "seat": "Axil · arm0.side2.shoot1/n0",
+    "maximum_displacement_mm": 1.817458893837286,
+    "diameter_mm": 2.3057518207282737
+  },
+  "A · arm0.side2.shoot1__n1__raceme__9": {
+    "seat": "Axil · arm0.side2.shoot1/n1",
+    "maximum_displacement_mm": 1.854022523583027,
+    "diameter_mm": 2.2479293595093828
+  },
+  "A · arm0.side2.shoot1__n2__raceme__9": {
+    "seat": "Axil · arm0.side2.shoot1/n2",
+    "maximum_displacement_mm": 2.0705401181047716,
+    "diameter_mm": 1.89417816135704
+  },
+  "A · arm0.side2.shoot1__n5__raceme__9": {
+    "seat": "Axil · arm0.side2.shoot1/n5",
+    "maximum_displacement_mm": 2.2058682456002994,
+    "diameter_mm": 1.0074948603520901
+  },
+  "A · arm0.side2__n3__raceme__9": {
+    "seat": "Axil · arm0.side2/n3",
+    "maximum_displacement_mm": 1.679012166600905,
+    "diameter_mm": 2.62
+  },
+  "A · arm0.side2__n5__raceme__9": {
+    "seat": "Axil · arm0.side2/n5",
+    "maximum_displacement_mm": 1.52888918202696,
+    "diameter_mm": 2.62
+  },
+  "A · arm0__n1__raceme__9": {
+    "seat": "Axil · arm0/n1",
+    "maximum_displacement_mm": 1.5837054367341237,
+    "diameter_mm": 2.62
+  },
+  "A · arm0__n3__raceme__9": {
+    "seat": "Axil · arm0/n3",
+    "maximum_displacement_mm": 1.6318292031298178,
+    "diameter_mm": 2.62
+  },
+  "A · arm0__n6__raceme__9": {
+    "seat": "Axil · arm0/n6",
+    "maximum_displacement_mm": 1.7030524970029357,
+    "diameter_mm": 2.62
+  },
+  "A · arm1.side0.shoot0__n0__raceme__9": {
+    "seat": "Axil · arm1.side0.shoot0/n0",
+    "maximum_displacement_mm": 1.491539479681591,
+    "diameter_mm": 2.62
+  },
+  "A · arm1.side0.shoot1__n4__raceme__9": {
+    "seat": "Axil · arm1.side0.shoot1/n4",
+    "maximum_displacement_mm": 2.2745930338296705,
+    "diameter_mm": 1.374002793351039
+  },
+  "A · arm1.side0__n1__raceme__9": {
+    "seat": "Axil · arm1.side0/n1",
+    "maximum_displacement_mm": 1.721668203069446,
+    "diameter_mm": 2.62
+  },
+  "A · arm1.side0__n6__raceme__9": {
+    "seat": "Axil · arm1.side0/n6",
+    "maximum_displacement_mm": 1.9199059534299328,
+    "diameter_mm": 2.62
+  },
+  "A · arm1.side1.shoot0__n0__raceme__9": {
+    "seat": "Axil · arm1.side1.shoot0/n0",
+    "maximum_displacement_mm": 1.9005871214680132,
+    "diameter_mm": 2.581936562754883
+  },
+  "A · arm1.side1.shoot0__n2__raceme__9": {
+    "seat": "Axil · arm1.side1.shoot0/n2",
+    "maximum_displacement_mm": 1.8292939734526725,
+    "diameter_mm": 1.6828469128736572
+  },
+  "A · arm1.side1.shoot0__n4__raceme__9": {
+    "seat": "Axil · arm1.side1.shoot0/n4",
+    "maximum_displacement_mm": 2.4014286498161357,
+    "diameter_mm": 1.8233329438254442
+  },
+  "A · arm1.side1.shoot0__n6__raceme__9": {
+    "seat": "Axil · arm1.side1.shoot0/n6",
+    "maximum_displacement_mm": 2.401508163961397,
+    "diameter_mm": 1.3900193368699039
+  },
+  "A · arm1.side1.shoot1__n1__raceme__9": {
+    "seat": "Axil · arm1.side1.shoot1/n1",
+    "maximum_displacement_mm": 1.674054524031473,
+    "diameter_mm": 2.0548361075676214
+  },
+  "A · arm1.side1__n1__raceme__9": {
+    "seat": "Axil · arm1.side1/n1",
+    "maximum_displacement_mm": 1.8746024764353906,
+    "diameter_mm": 2.62
+  },
+  "A · arm1.side1__n5__raceme__9": {
+    "seat": "Axil · arm1.side1/n5",
+    "maximum_displacement_mm": 1.4755540748475604,
+    "diameter_mm": 2.62
+  },
+  "A · arm1.side2.shoot0__n0__raceme__9": {
+    "seat": "Axil · arm1.side2.shoot0/n0",
+    "maximum_displacement_mm": 1.9423962510081527,
+    "diameter_mm": 2.62
+  },
+  "A · arm1.side2.shoot0__n1__raceme__9": {
+    "seat": "Axil · arm1.side2.shoot0/n1",
+    "maximum_displacement_mm": 1.7803875313723236,
+    "diameter_mm": 2.3857128004251025
+  },
+  "A · arm1.side2.shoot0__n2__raceme__9": {
+    "seat": "Axil · arm1.side2.shoot0/n2",
+    "maximum_displacement_mm": 2.006983376957119,
+    "diameter_mm": 1.6031832280223302
+  },
+  "A · arm1.side2.shoot0__n3__raceme__9": {
+    "seat": "Axil · arm1.side2.shoot0/n3",
+    "maximum_displacement_mm": 2.2544985023831825,
+    "diameter_mm": 2.293857848327763
+  },
+  "A · arm1.side2.shoot0__n4__raceme__9": {
+    "seat": "Axil · arm1.side2.shoot0/n4",
+    "maximum_displacement_mm": 2.100798773807534,
+    "diameter_mm": 1.2649441470314373
+  },
+  "A · arm1.side2.shoot0__n5__raceme__9": {
+    "seat": "Axil · arm1.side2.shoot0/n5",
+    "maximum_displacement_mm": 2.4664038889009694,
+    "diameter_mm": 1.6900733661262297
+  },
+  "A · arm1.side2.shoot1__n2__raceme__9": {
+    "seat": "Axil · arm1.side2.shoot1/n2",
+    "maximum_displacement_mm": 1.6590196627520915,
+    "diameter_mm": 2.62
+  },
+  "A · arm1.side2__n3__raceme__9": {
+    "seat": "Axil · arm1.side2/n3",
+    "maximum_displacement_mm": 1.9019125369308356,
+    "diameter_mm": 2.62
+  },
+  "A · arm1.side2__n4__raceme__9": {
+    "seat": "Axil · arm1.side2/n4",
+    "maximum_displacement_mm": 1.4659935093274434,
+    "diameter_mm": 2.62
+  },
+  "A · arm1.side2__n5__raceme__9": {
+    "seat": "Axil · arm1.side2/n5",
+    "maximum_displacement_mm": 1.7858772224249508,
+    "diameter_mm": 2.62
+  },
+  "A · arm1.side2__n6__raceme__9": {
+    "seat": "Axil · arm1.side2/n6",
+    "maximum_displacement_mm": 1.8751614316489305,
+    "diameter_mm": 2.62
+  },
+  "A · arm1__n1__raceme__9": {
+    "seat": "Axil · arm1/n1",
+    "maximum_displacement_mm": 1.5522871509693694,
+    "diameter_mm": 2.62
+  },
+  "A · arm1__n2__raceme__9": {
+    "seat": "Axil · arm1/n2",
+    "maximum_displacement_mm": 1.6133492605124018,
+    "diameter_mm": 2.62
+  },
+  "A · arm1__n4__raceme__9": {
+    "seat": "Axil · arm1/n4",
+    "maximum_displacement_mm": 2.032013465053629,
+    "diameter_mm": 2.62
+  },
+  "A · arm1__n5__raceme__9": {
+    "seat": "Axil · arm1/n5",
+    "maximum_displacement_mm": 1.5435679654663306,
+    "diameter_mm": 2.62
+  },
+  "A · arm1__n6__raceme__9": {
+    "seat": "Axil · arm1/n6",
+    "maximum_displacement_mm": 1.6461383455718759,
+    "diameter_mm": 2.62
+  },
+  "A · arm2.bridge.spur__n0__raceme__9": {
+    "seat": "Axil · arm2.bridge.spur/n0",
+    "maximum_displacement_mm": 1.8271875701028104,
+    "diameter_mm": 2.4428906077157655
+  },
+  "A · arm2.bridge.spur__n5__raceme__9": {
+    "seat": "Axil · arm2.bridge.spur/n5",
+    "maximum_displacement_mm": 2.044908361651273,
+    "diameter_mm": 1.2020120219291006
+  },
+  "A · arm2.bridge.spur__n6__raceme__9": {
+    "seat": "Axil · arm2.bridge.spur/n6",
+    "maximum_displacement_mm": 2.2100271560125013,
+    "diameter_mm": 1.045128643192137
+  },
+  "A · arm2.bridge__n2__raceme__9": {
+    "seat": "Axil · arm2.bridge/n2",
+    "maximum_displacement_mm": 1.7850598484988416,
+    "diameter_mm": 2.62
+  },
+  "A · arm2.bridge__n6__raceme__9": {
+    "seat": "Axil · arm2.bridge/n6",
+    "maximum_displacement_mm": 1.7779045287360653,
+    "diameter_mm": 2.62
+  },
+  "A · arm2.side0.shoot0__n0__raceme__9": {
+    "seat": "Axil · arm2.side0.shoot0/n0",
+    "maximum_displacement_mm": 1.6672762493541367,
+    "diameter_mm": 2.1189869434885447
+  },
+  "A · arm2.side0.shoot0__n2__raceme__9": {
+    "seat": "Axil · arm2.side0.shoot0/n2",
+    "maximum_displacement_mm": 1.9993725688396686,
+    "diameter_mm": 1.3707848465963688
+  },
+  "A · arm2.side0.shoot0__n5__raceme__9": {
+    "seat": "Axil · arm2.side0.shoot0/n5",
+    "maximum_displacement_mm": 2.2397344258354766,
+    "diameter_mm": 0.8748048039921211
+  },
+  "A · arm2.side0.shoot0__n6__raceme__9": {
+    "seat": "Axil · arm2.side0.shoot0/n6",
+    "maximum_displacement_mm": 2.399029812797352,
+    "diameter_mm": 0.817270902393508
+  },
+  "A · arm2.side0.shoot1__n3__raceme__9": {
+    "seat": "Axil · arm2.side0.shoot1/n3",
+    "maximum_displacement_mm": 1.8921845506526662,
+    "diameter_mm": 1.5235221727494335
+  },
+  "A · arm2.side0__n3__raceme__9": {
+    "seat": "Axil · arm2.side0/n3",
+    "maximum_displacement_mm": 1.4023583555162802,
+    "diameter_mm": 2.62
+  },
+  "A · arm2.side0__n4__raceme__9": {
+    "seat": "Axil · arm2.side0/n4",
+    "maximum_displacement_mm": 1.7924497639546209,
+    "diameter_mm": 2.2172195490636093
+  },
+  "A · arm2.side1.shoot0__n1__raceme__9": {
+    "seat": "Axil · arm2.side1.shoot0/n1",
+    "maximum_displacement_mm": 1.9502263718260793,
+    "diameter_mm": 1.7706172294846239
+  },
+  "A · arm2.side1.shoot0__n4__raceme__9": {
+    "seat": "Axil · arm2.side1.shoot0/n4",
+    "maximum_displacement_mm": 2.339016919932458,
+    "diameter_mm": 2.0408650943271396
+  },
+  "A · arm2.side1__n4__raceme__9": {
+    "seat": "Axil · arm2.side1/n4",
+    "maximum_displacement_mm": 1.6179649642815066,
+    "diameter_mm": 2.62
+  },
+  "A · arm2.side1__n6__raceme__9": {
+    "seat": "Axil · arm2.side1/n6",
+    "maximum_displacement_mm": 1.8235662104396804,
+    "diameter_mm": 2.62
+  },
+  "A · arm2.side2.shoot0__n1__raceme__9": {
+    "seat": "Axil · arm2.side2.shoot0/n1",
+    "maximum_displacement_mm": 2.1564228634194715,
+    "diameter_mm": 1.975286565334664
+  },
+  "A · arm2.side2.shoot0__n3__raceme__9": {
+    "seat": "Axil · arm2.side2.shoot0/n3",
+    "maximum_displacement_mm": 1.9427797315077722,
+    "diameter_mm": 2.1802389584267843
+  },
+  "A · arm2.side2.shoot0__n5__raceme__9": {
+    "seat": "Axil · arm2.side2.shoot0/n5",
+    "maximum_displacement_mm": 2.4728989523761307,
+    "diameter_mm": 1.424522139898588
+  },
+  "A · arm2.side2.shoot0__n6__raceme__9": {
+    "seat": "Axil · arm2.side2.shoot0/n6",
+    "maximum_displacement_mm": 2.3910372664936315,
+    "diameter_mm": 0.865642264077078
+  },
+  "A · arm2.side2.shoot1__n3__raceme__9": {
+    "seat": "Axil · arm2.side2.shoot1/n3",
+    "maximum_displacement_mm": 1.9682548294996665,
+    "diameter_mm": 1.1416301942597475
+  },
+  "A · arm2.side2.shoot1__n5__raceme__9": {
+    "seat": "Axil · arm2.side2.shoot1/n5",
+    "maximum_displacement_mm": 2.4015295280308955,
+    "diameter_mm": 1.101595744716087
+  },
+  "A · arm2.side2.shoot1__n6__raceme__9": {
+    "seat": "Axil · arm2.side2.shoot1/n6",
+    "maximum_displacement_mm": 2.0551927006837825,
+    "diameter_mm": 0.7988965062494947
+  },
+  "A · arm2.side2__n0__raceme__9": {
+    "seat": "Axil · arm2.side2/n0",
+    "maximum_displacement_mm": 1.9923822624206724,
+    "diameter_mm": 2.62
+  },
+  "A · arm2.side2__n2__raceme__9": {
+    "seat": "Axil · arm2.side2/n2",
+    "maximum_displacement_mm": 2.0140422695738,
+    "diameter_mm": 2.62
+  },
+  "A · arm2.side2__n3__raceme__9": {
+    "seat": "Axil · arm2.side2/n3",
+    "maximum_displacement_mm": 2.00202956171611,
+    "diameter_mm": 2.62
+  },
+  "A · arm2.side2__n4__raceme__9": {
+    "seat": "Axil · arm2.side2/n4",
+    "maximum_displacement_mm": 1.8029969191012205,
+    "diameter_mm": 2.62
+  },
+  "A · arm2.side2__n6__raceme__9": {
+    "seat": "Axil · arm2.side2/n6",
+    "maximum_displacement_mm": 1.7401483449807347,
+    "diameter_mm": 2.62
+  },
+  "A · arm2__n0__raceme__9": {
+    "seat": "Axil · arm2/n0",
+    "maximum_displacement_mm": 1.7330553841546847,
+    "diameter_mm": 2.3582495164940265
+  },
+  "A · arm2__n5__raceme__9": {
+    "seat": "Axil · arm2/n5",
+    "maximum_displacement_mm": 1.7798205229864754,
+    "diameter_mm": 2.62
+  },
+  "A · arm2__n6__raceme__9": {
+    "seat": "Axil · arm2/n6",
+    "maximum_displacement_mm": 1.6283596850872444,
+    "diameter_mm": 2.62
+  },
+  "A · arm3.inflex__n0__raceme__9": {
+    "seat": "Axil · arm3.inflex/n0",
+    "maximum_displacement_mm": 1.8409183998976333,
+    "diameter_mm": 2.62
+  },
+  "A · arm3.inflex__n1__raceme__9": {
+    "seat": "Axil · arm3.inflex/n1",
+    "maximum_displacement_mm": 1.6305543459603626,
+    "diameter_mm": 2.62
+  },
+  "A · arm3.inflex__n4__raceme__9": {
+    "seat": "Axil · arm3.inflex/n4",
+    "maximum_displacement_mm": 1.8066621255769213,
+    "diameter_mm": 2.62
+  },
+  "A · arm3.inflex__n5__raceme__9": {
+    "seat": "Axil · arm3.inflex/n5",
+    "maximum_displacement_mm": 1.6063701602543752,
+    "diameter_mm": 2.082523014567529
+  },
+  "A · arm3.inflex__n6__raceme__9": {
+    "seat": "Axil · arm3.inflex/n6",
+    "maximum_displacement_mm": 1.8302481752235038,
+    "diameter_mm": 2.2869431926123296
+  },
+  "A · arm3.side0.shoot0__n0__raceme__9": {
+    "seat": "Axil · arm3.side0.shoot0/n0",
+    "maximum_displacement_mm": 1.9474097705195947,
+    "diameter_mm": 2.059858763183907
+  },
+  "A · arm3.side0.shoot0__n3__raceme__9": {
+    "seat": "Axil · arm3.side0.shoot0/n3",
+    "maximum_displacement_mm": 2.023551931248966,
+    "diameter_mm": 1.4565625295157
+  },
+  "A · arm3.side0.shoot0__n4__raceme__9": {
+    "seat": "Axil · arm3.side0.shoot0/n4",
+    "maximum_displacement_mm": 2.1019470120916197,
+    "diameter_mm": 1.3410468898344927
+  },
+  "A · arm3.side0.shoot0__n5__raceme__9": {
+    "seat": "Axil · arm3.side0.shoot0/n5",
+    "maximum_displacement_mm": 2.128242168667217,
+    "diameter_mm": 0.8757178809957437
+  },
+  "A · arm3.side0.shoot1__n2__raceme__9": {
+    "seat": "Axil · arm3.side0.shoot1/n2",
+    "maximum_displacement_mm": 1.8800882801388137,
+    "diameter_mm": 1.6703206974579605
+  },
+  "A · arm3.side0.shoot1__n3__raceme__9": {
+    "seat": "Axil · arm3.side0.shoot1/n3",
+    "maximum_displacement_mm": 2.0262950798302493,
+    "diameter_mm": 0.9930069959061656
+  },
+  "A · arm3.side0.shoot1__n4__raceme__9": {
+    "seat": "Axil · arm3.side0.shoot1/n4",
+    "maximum_displacement_mm": 2.2049885564258234,
+    "diameter_mm": 1.0113318447637754
+  },
+  "A · arm3.side0__n1__raceme__9": {
+    "seat": "Axil · arm3.side0/n1",
+    "maximum_displacement_mm": 1.7385718262466414,
+    "diameter_mm": 2.4357611469173426
+  },
+  "A · arm3.side0__n2__raceme__9": {
+    "seat": "Axil · arm3.side0/n2",
+    "maximum_displacement_mm": 1.6071614347782386,
+    "diameter_mm": 2.62
+  },
+  "A · arm3.side0__n6__raceme__9": {
+    "seat": "Axil · arm3.side0/n6",
+    "maximum_displacement_mm": 1.8579912308990676,
+    "diameter_mm": 2.62
+  },
+  "A · arm3.side1.shoot0__n0__raceme__9": {
+    "seat": "Axil · arm3.side1.shoot0/n0",
+    "maximum_displacement_mm": 2.0779976488570613,
+    "diameter_mm": 1.8557709447479747
+  },
+  "A · arm3.side1.shoot0__n2__raceme__9": {
+    "seat": "Axil · arm3.side1.shoot0/n2",
+    "maximum_displacement_mm": 1.8344353217038298,
+    "diameter_mm": 1.7627771436470785
+  },
+  "A · arm3.side1.shoot0__n4__raceme__9": {
+    "seat": "Axil · arm3.side1.shoot0/n4",
+    "maximum_displacement_mm": 2.123319757528911,
+    "diameter_mm": 1.256447018559067
+  },
+  "A · arm3.side1.shoot0__n5__raceme__9": {
+    "seat": "Axil · arm3.side1.shoot0/n5",
+    "maximum_displacement_mm": 2.0641581826131525,
+    "diameter_mm": 1.0063327108303202
+  },
+  "A · arm3.side1.shoot0__n6__raceme__9": {
+    "seat": "Axil · arm3.side1.shoot0/n6",
+    "maximum_displacement_mm": 2.1812523440590423,
+    "diameter_mm": 0.6696472943530669
+  },
+  "A · arm3.side1.shoot1__n0__raceme__9": {
+    "seat": "Axil · arm3.side1.shoot1/n0",
+    "maximum_displacement_mm": 2.0369626997006853,
+    "diameter_mm": 1.9723289786240326
+  },
+  "A · arm3.side1.shoot1__n2__raceme__9": {
+    "seat": "Axil · arm3.side1.shoot1/n2",
+    "maximum_displacement_mm": 1.9678193081316495,
+    "diameter_mm": 1.2264879725398063
+  },
+  "A · arm3.side1__n4__raceme__9": {
+    "seat": "Axil · arm3.side1/n4",
+    "maximum_displacement_mm": 1.5642263201969042,
+    "diameter_mm": 2.2422576894396693
+  },
+  "A · arm3.side2.shoot0__n1__raceme__9": {
+    "seat": "Axil · arm3.side2.shoot0/n1",
+    "maximum_displacement_mm": 2.088492024943905,
+    "diameter_mm": 1.4970616029690518
+  },
+  "A · arm3.side2.shoot0__n4__raceme__9": {
+    "seat": "Axil · arm3.side2.shoot0/n4",
+    "maximum_displacement_mm": 1.9971837551705607,
+    "diameter_mm": 0.9957198001720057
+  },
+  "A · arm3.side2.shoot0__n6__raceme__9": {
+    "seat": "Axil · arm3.side2.shoot0/n6",
+    "maximum_displacement_mm": 2.083118153447374,
+    "diameter_mm": 0.64
+  },
+  "A · arm3.side2__n0__raceme__9": {
+    "seat": "Axil · arm3.side2/n0",
+    "maximum_displacement_mm": 1.6417106459120585,
+    "diameter_mm": 2.62
+  },
+  "A · arm3.side2__n2__raceme__9": {
+    "seat": "Axil · arm3.side2/n2",
+    "maximum_displacement_mm": 1.7642270665231998,
+    "diameter_mm": 2.62
+  },
+  "A · arm3.side2__n4__raceme__9": {
+    "seat": "Axil · arm3.side2/n4",
+    "maximum_displacement_mm": 1.7878804755390556,
+    "diameter_mm": 2.62
+  },
+  "A · arm3.side2__n5__raceme__9": {
+    "seat": "Axil · arm3.side2/n5",
+    "maximum_displacement_mm": 1.7400567744262796,
+    "diameter_mm": 2.62
+  },
+  "A · arm3.side2__n6__raceme__9": {
+    "seat": "Axil · arm3.side2/n6",
+    "maximum_displacement_mm": 1.946549238252808,
+    "diameter_mm": 2.62
+  },
+  "A · arm3__n3__raceme__9": {
+    "seat": "Axil · arm3/n3",
+    "maximum_displacement_mm": 1.616264216934032,
+    "diameter_mm": 2.62
+  },
+  "A · arm3__n4__raceme__9": {
+    "seat": "Axil · arm3/n4",
+    "maximum_displacement_mm": 1.7598662399253713,
+    "diameter_mm": 2.62
+  },
+  "A · arm3__n5__raceme__9": {
+    "seat": "Axil · arm3/n5",
+    "maximum_displacement_mm": 1.7401230745825398,
+    "diameter_mm": 2.62
+  },
+  "A · arm4.side0.shoot0__n2__raceme__9": {
+    "seat": "Axil · arm4.side0.shoot0/n2",
+    "maximum_displacement_mm": 2.1184885978561296,
+    "diameter_mm": 1.736381786263991
+  },
+  "A · arm4.side0__n4__raceme__9": {
+    "seat": "Axil · arm4.side0/n4",
+    "maximum_displacement_mm": 1.7392758817238427,
+    "diameter_mm": 2.4563530648796346
+  },
+  "A · arm4.side1__n2__raceme__9": {
+    "seat": "Axil · arm4.side1/n2",
+    "maximum_displacement_mm": 1.6072260253942208,
+    "diameter_mm": 2.62
+  },
+  "A · arm4.side2__n0__raceme__9": {
+    "seat": "Axil · arm4.side2/n0",
+    "maximum_displacement_mm": 1.6393800906724443,
+    "diameter_mm": 2.62
+  },
+  "A · arm4.side2__n2__raceme__9": {
+    "seat": "Axil · arm4.side2/n2",
+    "maximum_displacement_mm": 1.6711322098780919,
+    "diameter_mm": 2.62
+  },
+  "A · arm4__n0__raceme__9": {
+    "seat": "Axil · arm4/n0",
+    "maximum_displacement_mm": 1.9413505696304059,
+    "diameter_mm": 2.62
+  },
+  "A · arm4__n1__raceme__9": {
+    "seat": "Axil · arm4/n1",
+    "maximum_displacement_mm": 1.9539220200732796,
+    "diameter_mm": 2.62
+  },
+  "A · arm4__n5__raceme__9": {
+    "seat": "Axil · arm4/n5",
+    "maximum_displacement_mm": 1.652953281366054,
+    "diameter_mm": 2.62
+  },
+  "A · arm5.side0__n0__raceme__9": {
+    "seat": "Axil · arm5.side0/n0",
+    "maximum_displacement_mm": 1.68129662122743,
+    "diameter_mm": 2.62
+  },
+  "A · arm5.side0__n3__raceme__9": {
+    "seat": "Axil · arm5.side0/n3",
+    "maximum_displacement_mm": 1.717781171095862,
+    "diameter_mm": 2.62
+  },
+  "A · arm5.side0__n5__raceme__9": {
+    "seat": "Axil · arm5.side0/n5",
+    "maximum_displacement_mm": 2.0109735784919174,
+    "diameter_mm": 1.4932931134004637
+  },
+  "A · arm5.side1__n5__raceme__9": {
+    "seat": "Axil · arm5.side1/n5",
+    "maximum_displacement_mm": 2.055302254795256,
+    "diameter_mm": 2.62
+  },
+  "A · arm5.side2__n1__raceme__9": {
+    "seat": "Axil · arm5.side2/n1",
+    "maximum_displacement_mm": 1.6733680690962602,
+    "diameter_mm": 2.62
+  },
+  "A · arm5.side2__n4__raceme__9": {
+    "seat": "Axil · arm5.side2/n4",
+    "maximum_displacement_mm": 1.7355458641964876,
+    "diameter_mm": 2.549410351176835
+  },
+  "A · arm5.side2__n5__raceme__9": {
+    "seat": "Axil · arm5.side2/n5",
+    "maximum_displacement_mm": 2.1118095609868934,
+    "diameter_mm": 2.124198953654314
+  },
+  "A · arm5__n2__raceme__9": {
+    "seat": "Axil · arm5/n2",
+    "maximum_displacement_mm": 1.9856785194126747,
+    "diameter_mm": 2.62
+  },
+  "A · arm5__n3__raceme__9": {
+    "seat": "Axil · arm5/n3",
+    "maximum_displacement_mm": 1.7346221801149746,
+    "diameter_mm": 2.62
+  },
+  "A · arm5__n5__raceme__9": {
+    "seat": "Axil · arm5/n5",
+    "maximum_displacement_mm": 1.661060261260278,
+    "diameter_mm": 2.62
+  },
+  "A · arm5__n6__raceme__9": {
+    "seat": "Axil · arm5/n6",
+    "maximum_displacement_mm": 1.6956053219265061,
+    "diameter_mm": 2.62
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "master_sha256": "bbcf1b26f9d49a11f4a0aeac9ba9fb5b95ae613bf4a44c7b26ae806c8f3be0c6",
+  "original_sha256": "65900e9b9e677a1e4c19827b6aee708a56e78c96e3c057c8771a354ab81171bc",
+  "decoded_sha256": "97f59c8976661e697590a00266ec6dad27998c0f343e24e0dcb6e22e682e41ae",
+  "pack_bytes": 101522059,
+  "native_save_bytes": 124313069,
+  "zstd": "0.25.0",
+  "chunks": [
+    [
+      101522034,
+      474653672
+    ]
+  ],
+  "mode": "far",
+  "group_budget": 520093696,
+  "level": 22,
+  "settings": {
+    "window_log": 27,
+    "chain_log": 25,
+    "enable_ldm": 1,
+    "ldm_hash_log": 24
+  }
+}

@@ -1,0 +1,425 @@
+{
+  "master_sha256": "bbcf1b26f9d49a11f4a0aeac9ba9fb5b95ae613bf4a44c7b26ae806c8f3be0c6",
+  "parent_sha256": "53346a2e9086add610a6493340f6eb020f14b1bbcaab4e668bbebd8ee18ace92",
+  "original_lineage": {
+    "identities": "d3a1363230ce92fb387c432d78ca8ff57fee01b896858c60496f998df6ce34cb",
+    "structure": "a86d0ec2a7511211f782e4b4d9c9fb233e76e55623944ecd2ff61eee8757a96e",
+    "leaves": "07b0df642be35d49a67b778b948308a140ffd23f80c359f26d98b913ef5e4160",
+    "flowers": "70f3725d1d1d46f43b1088369ba3c447856676714b13676ebaf450fbebbd8f08",
+    "nodes": "390be9ecd5c2b6017e7d7a7eda7fab58cb41919558640ba658ff2ca96d57b608",
+    "archive": "a88f33038302991e58d027767e4e54b5952ce4d5a9f5a2b28218a0c6bc640a95"
+  },
+  "birth_gauge_csv_sha256": "14f140c040425b71f1b365705b04a1acee23b8f9ace1a104647e6d937a3e7f13",
+  "prior_fruit_and_seed_digest": "48f96048829e24ca23795452a81ccc9de9daa3c46d896630132d5a6d5bb43ec9",
+  "sampled_whole_poses": 155,
+  "changed_profile_label_hits": {},
+  "calendar": {
+    "master_sha256": "bbcf1b26f9d49a11f4a0aeac9ba9fb5b95ae613bf4a44c7b26ae806c8f3be0c6",
+    "original_editable_scene_frames": [
+      1,
+      1092
+    ],
+    "review_frame_range": [
+      1,
+      1815
+    ],
+    "target_fps": 30,
+    "scene_strips": [
+      {
+        "strip": "01 \u00b7 Rooted cutting through spring return",
+        "saved_source": "Musubi \u2022 Japanese wisteria",
+        "review_dates": [
+          1,
+          1090
+        ],
+        "source_dates": [
+          1,
+          1090
+        ],
+        "camera": "20 \u00b7 Wisteria | full specimen",
+        "kind": "SCENE"
+      },
+      {
+        "strip": "02 \u00b7 Flowering through another winter",
+        "saved_source": "Musubi \u2022 Japanese wisteria",
+        "review_dates": [
+          1091,
+          1451
+        ],
+        "source_dates": [
+          729,
+          1089
+        ],
+        "camera": "20 \u00b7 Wisteria | full specimen",
+        "kind": "SCENE"
+      },
+      {
+        "strip": "03 \u00b7 One more turn of the old vine",
+        "saved_source": "Musubi \u2022 Japanese wisteria",
+        "review_dates": [
+          1452,
+          1815
+        ],
+        "source_dates": [
+          729,
+          1092
+        ],
+        "camera": "20 \u00b7 Wisteria | full specimen",
+        "kind": "SCENE"
+      }
+    ],
+    "linked_native_materials": {
+      "06 \u00b7 Chlorophyll \u2192 straw \u00b7 individual timing": {
+        "Base Color": {
+          "nodes": 0,
+          "native_fields": [
+            "Mizue \u00b7 blade"
+          ]
+        },
+        "Roughness": {
+          "nodes": 11,
+          "native_fields": [
+            "Mizue \u00b7 blade"
+          ]
+        },
+        "Specular IOR Level": {
+          "nodes": 4,
+          "native_fields": []
+        }
+      },
+      "06B \u00b7 Veined juvenile leaf \u2022 bronze to gold": {
+        "Base Color": {
+          "nodes": 0,
+          "native_fields": [
+            "Mizue \u00b7 blade"
+          ]
+        },
+        "Roughness": {
+          "nodes": 11,
+          "native_fields": [
+            "Mizue \u00b7 blade"
+          ]
+        },
+        "Specular IOR Level": {
+          "nodes": 4,
+          "native_fields": []
+        }
+      },
+      "10 \u00b7 Reflexed standard": {
+        "Base Color": {
+          "nodes": 0,
+          "native_fields": [
+            "Aoba \u00b7 tone",
+            "Lamina",
+            "silk_age"
+          ]
+        },
+        "Roughness": {
+          "nodes": 8,
+          "native_fields": [
+            "Lamina",
+            "silk_age"
+          ]
+        },
+        "Specular IOR Level": {
+          "nodes": 1,
+          "native_fields": [
+            "silk_age"
+          ]
+        }
+      },
+      "11 \u00b7 Wings": {
+        "Base Color": {
+          "nodes": 0,
+          "native_fields": [
+            "Aoba \u00b7 tone",
+            "Lamina",
+            "silk_age"
+          ]
+        },
+        "Roughness": {
+          "nodes": 8,
+          "native_fields": [
+            "Lamina",
+            "silk_age"
+          ]
+        },
+        "Specular IOR Level": {
+          "nodes": 1,
+          "native_fields": [
+            "silk_age"
+          ]
+        }
+      },
+      "12 \u00b7 Keel": {
+        "Base Color": {
+          "nodes": 0,
+          "native_fields": [
+            "Aoba \u00b7 tone",
+            "Lamina",
+            "silk_age"
+          ]
+        },
+        "Roughness": {
+          "nodes": 8,
+          "native_fields": [
+            "Lamina",
+            "silk_age"
+          ]
+        },
+        "Specular IOR Level": {
+          "nodes": 1,
+          "native_fields": [
+            "silk_age"
+          ]
+        }
+      },
+      "Fuyume \u2022 sap through silvered grain": {
+        "Base Color": {
+          "nodes": 0,
+          "native_fields": [
+            "Fuyume \u2022 current",
+            "Fuyume \u2022 lift",
+            "Kioku \u2022 face",
+            "Kioku \u2022 pith coordinates",
+            "Kioku \u2022 station set"
+          ]
+        },
+        "Roughness": {
+          "nodes": 8,
+          "native_fields": [
+            "Kioku \u2022 pith coordinates",
+            "Kioku \u2022 station set"
+          ]
+        },
+        "Specular IOR Level": {
+          "nodes": 1,
+          "native_fields": [
+            "Kioku \u2022 station set"
+          ]
+        }
+      },
+      "Fuyume \u2022 tender cane aging into wood": {
+        "Base Color": {
+          "nodes": 0,
+          "native_fields": [
+            "Fuyume \u2022 current",
+            "Fuyume \u2022 lift",
+            "Kioku \u2022 face",
+            "Kioku \u2022 pith coordinates",
+            "Kioku \u2022 station set"
+          ]
+        },
+        "Roughness": {
+          "nodes": 8,
+          "native_fields": [
+            "Kioku \u2022 pith coordinates",
+            "Kioku \u2022 station set"
+          ]
+        },
+        "Specular IOR Level": {
+          "nodes": 1,
+          "native_fields": [
+            "Kioku \u2022 station set"
+          ]
+        }
+      },
+      "Kioku \u2022 sap through silvered grain": {
+        "Base Color": {
+          "nodes": 0,
+          "native_fields": [
+            "Kioku \u2022 face",
+            "Kioku \u2022 pith coordinates",
+            "Kioku \u2022 station set"
+          ]
+        },
+        "Roughness": {
+          "nodes": 8,
+          "native_fields": [
+            "Kioku \u2022 pith coordinates",
+            "Kioku \u2022 station set"
+          ]
+        },
+        "Specular IOR Level": {
+          "nodes": 1,
+          "native_fields": [
+            "Kioku \u2022 station set"
+          ]
+        }
+      }
+    },
+    "opening_scene": "Musubi \u2022 Japanese wisteria",
+    "scope": "Three overlapping source intervals trim the same actual scene. Not baked clips, copies of the vine, new per-year tree growth, or runtime seasons. Readback checks native references, not visual identity at the two editorial joins."
+  },
+  "racemes_measured": 138,
+  "actual_seat_observations": 2230,
+  "distal_points_retained": 111500,
+  "central_rim_lip_max_mm_median_before_after": [
+    0.6328751189812465,
+    0.06850764805221843
+  ],
+  "inside_prior_socket_before_after": [
+    0,
+    0
+  ],
+  "hero_return": {
+    "frame": 1068,
+    "flower_scale": 0.9451921190556438,
+    "old_ring_into_wood_mm": [
+      0.22775626348447986,
+      1.7773638683138415
+    ],
+    "new_ring_into_wood_mm": [
+      -0.06862996178824687,
+      0.03267678960128251
+    ],
+    "old_rachis_inside_socket_mm": [
+      -0.2474755747243762,
+      0.6914777325164323
+    ],
+    "new_rachis_inside_socket_mm": [
+      -0.024548713554395363,
+      0.1081017115893701
+    ],
+    "distal_control_seats": 50,
+    "distal_control_error_mm": 7.965137993615201e-07,
+    "expected_basal_displacement_error_mm": 8.93270154277472e-08
+  },
+  "native_stills": {
+    "Musubi-Cutting": {
+      "camera": 34,
+      "frame": 4,
+      "samples": 6,
+      "size": [
+        913,
+        685
+      ],
+      "sha256": "a983f3ab4129154b67e87eac733e4e183a691f7f3d3df12909aeb25b291a4e33"
+    },
+    "Musubi-First-Cane": {
+      "camera": 43,
+      "frame": 93,
+      "samples": 6,
+      "size": [
+        627,
+        835
+      ],
+      "sha256": "4a0aea281dd0352820e75f63cfc5a798cfb7461f0ced148d30a6f8979e212329"
+    },
+    "Musubi-Older-Wood": {
+      "camera": 72,
+      "frame": 620,
+      "samples": 7,
+      "size": [
+        828,
+        745
+      ],
+      "sha256": "a1be3506dcaab616af5afe7c3132751e8fb024c8e0648aba01de7e73c41dcdd3"
+    },
+    "Musubi-Swelling": {
+      "camera": 84,
+      "frame": 668,
+      "samples": 6,
+      "size": [
+        904,
+        714
+      ],
+      "sha256": "5e4ac2b287296571d0ea961a419dad00a0c144809a61d11b45519662a10dde52"
+    },
+    "Musubi-Spring-Seat": {
+      "camera": 84,
+      "frame": 696,
+      "samples": 7,
+      "size": [
+        904,
+        714
+      ],
+      "sha256": "8ba368ab40023e03a976792ba74b172b456d323dbb37999ad1c8d3a923d94f1f"
+    },
+    "Musubi-Return-Seat": {
+      "camera": 83,
+      "frame": 1068,
+      "samples": 8,
+      "size": [
+        986,
+        785
+      ],
+      "sha256": "bbbc57171c9878d8e9d27cc36bcbaaa7d794b773fb1eaf5541630d6dd01a3c1b"
+    },
+    "Musubi-Flowering": {
+      "camera": 64,
+      "frame": 706,
+      "samples": 6,
+      "size": [
+        766,
+        684
+      ],
+      "sha256": "296b0723c9d0a2387de5ce410b4e23fb3edba5650da734f303861e2c2c83ef8f"
+    },
+    "Musubi-Turning-Leaf": {
+      "camera": 81,
+      "frame": 902,
+      "samples": 7,
+      "size": [
+        800,
+        704
+      ],
+      "sha256": "3a5aeda799a8f28f836d118e04e10ea0bdac0bea3272e27aec80f80f5ac3a7e1"
+    },
+    "Musubi-Opening-Valve": {
+      "camera": 77,
+      "frame": 947,
+      "samples": 7,
+      "size": [
+        843,
+        728
+      ],
+      "sha256": "0eba1a22fa80f3716311a9727fe0fd6eb6fa922db7509507665ace47fba3c719"
+    },
+    "Musubi-Profile": {
+      "camera": 21,
+      "frame": 726,
+      "samples": 7,
+      "size": [
+        631,
+        1245
+      ],
+      "sha256": "219607ac7f7b0230cf84e28255926395dee94bb2e82830f786ab278b2022fc50"
+    },
+    "Musubi-Autumn-Profile": {
+      "camera": 21,
+      "frame": 886,
+      "samples": 6,
+      "size": [
+        631,
+        1245
+      ],
+      "sha256": "4e647b2cc373889397d9b3519dae805da9e71033d1c43d0756fd3edc5235aab4"
+    },
+    "Musubi-Winter-Profile": {
+      "camera": 21,
+      "frame": 978,
+      "samples": 6,
+      "size": [
+        631,
+        1245
+      ],
+      "sha256": "99a637082a179c1524f8c7b6103f18053d8bf1ff2407dedde433ea8c51733ab1"
+    }
+  },
+  "matched_pairs": {
+    "Return-Seat": {
+      "hash_before": "b09066f3e8f1f458ac6c43b25a986e3725ea5f5f66667eb14b465c621a9af941",
+      "hash_after": "bbbc57171c9878d8e9d27cc36bcbaaa7d794b773fb1eaf5541630d6dd01a3c1b",
+      "rgb_mean_delta": 3.5927257615104025,
+      "pixels_at_least_20_different": 43869
+    },
+    "Flowering": {
+      "hash_before": "09123f806b5c3b52f8c67dc5753f7e010e0b9208d3992cf83766b6f2a73c6405",
+      "hash_after": "296b0723c9d0a2387de5ce410b4e23fb3edba5650da734f303861e2c2c83ef8f",
+      "rgb_mean_delta": 0.04608571399487986,
+      "pixels_at_least_20_different": 0
+    }
+  },
+  "scope": "Matched local geometry and original growth/season control data. Not a simulation of further independent years, a universal intersection check, or an installed app."
+}
