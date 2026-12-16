@@ -357,6 +357,7 @@ struct AnuxeveDmDeletionSection: View {
     }
 
     @State private var receipt: Review?
+    @State private var requested: Review?
     @State private var armed: Review?
     @State private var intent: Review?
     @State private var alertOpen = false
@@ -367,16 +368,18 @@ struct AnuxeveDmDeletionSection: View {
 
     @ViewBuilder
     private func controls(_ shown: Review) -> some View {
-        Text("Permanently removes the server chat history for both participants. Exported copies and already-delivered notifications cannot be recalled.")
+        Text("Both people permanently lose the conversation and synced drafts. Scheduled messages are cancelled and any active call in this chat ends. Exported copies and delivered notifications stay on devices.")
             .font(.caption).foregroundStyle(.secondary)
         if shown.snapshot.eligible != true {
             Text(shown.snapshot.reason ?? "Deletion unavailable").font(.caption)
         } else {
-            Button(intent == nil ? "Review deletion" : "Confirming deletion…", role: .destructive) {
-                if owns(shown), scenePhase == .active {
-                    armed = shown; error = nil; reviewNotice = nil; alertOpen = true
-                }
-            }.disabled(intent != nil)
+            let label = intent != nil ? "Confirming deletion…" :
+                (requested != nil ? "Checking current history…" : "Review deletion")
+            Button(label, role: .destructive) {
+                guard owns(shown), scenePhase == .active, intent == nil, requested == nil, armed == nil,
+                      receipt?.snapshot == shown.snapshot else { return }
+                requested = shown; error = nil; reviewNotice = nil; retry += 1
+            }.disabled(intent != nil || requested != nil || armed != nil)
         }
         if let explanation = error ?? reviewNotice {
             Text(explanation).font(.caption).foregroundStyle(.red)
@@ -433,38 +436,49 @@ struct AnuxeveDmDeletionSection: View {
                 }
                 Button("Keep chat", role: .cancel) { armed = nil }
             } message: { _ in
-                Text("Both people lose access to this conversation and its history. Exported copies and notifications already delivered are not recalled.")
+                Text("This erases the chat and synced drafts for both people, cancels pending scheduled messages and ends the current call, if any. Exported copies and delivered notifications cannot be recalled.")
+            }
+            .onChange(of: alertOpen) { _, visible in
+                if !visible && intent == nil { armed = nil }
             }
             .task(id: "\(session.sessionGeneration):\(session.api.baseURL.absoluteString):\(room):\(retry):\(intent != nil):\(session.ready):\(session.isForeground):\(scenePhase)") {
                 guard scenePhase == .active, session.isForeground, session.ready else {
-                    armed = nil; alertOpen = false
+                    requested = nil; armed = nil; alertOpen = false
                     if intent == nil { receipt = nil; readFinished = false }
                     return
                 }
                 guard intent == nil, let store = session.store else { return }
-                let epoch = session.sessionGeneration, api = session.api
+                let epoch = session.sessionGeneration, api = session.api, attempt = retry
                 func current() -> Bool {
-                    !Task.isCancelled && scenePhase == .active && session.isForeground && session.ready && intent==nil &&
+                    !Task.isCancelled && retry == attempt && scenePhase == .active && session.isForeground && session.ready && intent==nil &&
                         session.ownsSignedRoomRead(api, generation: epoch, store: store)
                 }
                 while current() {
+                    let checking = requested
                     do {
+                        // Only an explicit tap can arm a matching fresh snapshot. Passive reads never delete.
                         let next = try await api.anuxeveDmDeletion(room: room)
-                        guard current() else { return }
+                        guard current(), requested?.id == checking?.id else { return }
+                        requested = nil
                         if let next, next.state == "deleted" {
                             try session.acceptDmRetirement(next, epoch: epoch)
                             return
                         }
                         receipt = next.map { Review(snapshot: $0, api: api, epoch: epoch, store: store) }
                         error = nil; readFinished = true
-                        if let armed, armed.snapshot != next || next?.eligible != true {
-                            self.armed = nil; alertOpen = false
-                            reviewNotice = "The chat changed. Review the latest history before deleting."
+                        if let reviewed = checking ?? armed {
+                            if !owns(reviewed) || reviewed.snapshot != next || next?.state != "active" || next?.eligible != true {
+                                armed = nil; alertOpen = false
+                                reviewNotice = "The chat changed. Review the latest history before deleting."
+                            } else if let checking {
+                                armed = checking; alertOpen = true
+                            }
                         }
                     } catch {
                         guard current() else { return }
-                        receipt = nil; armed = nil; alertOpen = false; readFinished = true
-                        self.error = "Deletion status unavailable."
+                        requested = nil; receipt = nil; armed = nil; alertOpen = false; readFinished = true
+                        if checking != nil { reviewNotice = "Couldn’t refresh the review. No deletion was requested." }
+                        self.error = checking == nil ? "Deletion status unavailable." : nil
                     }
                     do { try await Task.sleep(for: .seconds(15)) } catch { return }
                 }
@@ -487,11 +501,11 @@ struct AnuxeveDmDeletionSection: View {
                 }
             }
             .onChange(of: session.sessionGeneration) { _, _ in
-                receipt = nil; armed = nil; intent = nil; error = nil
+                requested = nil; receipt = nil; armed = nil; intent = nil; error = nil
                 reviewNotice = nil; alertOpen = false; readFinished = false
             }
             .onChange(of:session.api.baseURL){_,_ in
-                receipt=nil;armed=nil;intent=nil;error=nil
+                requested=nil;receipt=nil;armed=nil;intent=nil;error=nil
                 reviewNotice = nil; alertOpen = false; readFinished = false
             }
     }

@@ -17,6 +17,8 @@ internal fun AnuxeveDmDeletionPanel(repository:PulseRepository,owner:String,room
     val epoch=repository.attachmentSessionKey()
     val bound=remember(repository,owner,epoch){repository.boundDmDeletion()} ?: return
     var status by remember(bound,room){mutableStateOf<AnuxeveDmDeletion?>(null)}
+    // Review always performs a new read. A passive refresh may invalidate a review but never authorize a write.
+    var requested by remember(bound,room){mutableStateOf<AnuxeveDmDeletion?>(null)}
     var armed by remember(bound,room){mutableStateOf<AnuxeveDmDeletion?>(null)}
     var error by remember(bound,room){mutableStateOf<String?>(null)}
     var reviewNotice by remember(bound,room){mutableStateOf<String?>(null)}
@@ -30,26 +32,33 @@ internal fun AnuxeveDmDeletionPanel(repository:PulseRepository,owner:String,room
     fun canReview()=owns() && host.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
     LaunchedEffect(bound,room,retry,busy,lifecycle){
         if(lifecycle!=androidx.lifecycle.Lifecycle.State.RESUMED){
-            armed=null
+            requested=null; armed=null
             if(!busy)status=null
             return@LaunchedEffect
         }
         if(busy)return@LaunchedEffect
+        val attempt=retry
         while(owns()){
+            val checking=requested
             val result=bound.anuxeveDmDeletion(room)
             currentCoroutineContext().ensureActive()
-            if(!canReview()||busy)return@LaunchedEffect
+            if(!canReview()||busy||attempt!=retry||requested!=checking)return@LaunchedEffect
+            requested=null
             result.fold(onSuccess={next->
                 error=null; readFinished=true
                 status=next
                 if(next?.state=="deleted"){onDeleted();return@fold}
-                if(armed!=null&&(armed?.updatedAt!=next?.updatedAt||armed?.metadataRev!=next?.metadataRev||next?.eligible!=true)){
+                val reviewed=checking ?: armed
+                if(reviewed!=null && (next==null || next!=reviewed || next.eligible!=true || next.state!="active")){
                     armed=null
                     reviewNotice="The chat changed. Review the latest history before deleting."
+                }else if(checking!=null){
+                    armed=checking
                 }
             },onFailure={
                 status=null; armed=null; readFinished=true
-                error=it.message ?: "Could not confirm deletion status."
+                if(checking!=null)reviewNotice="Couldn't refresh the review. No deletion was requested."
+                error=if(checking!=null)null else it.message ?: "Could not confirm deletion status."
             })
             if(status?.state=="deleted")return@LaunchedEffect
             delay(15000)
@@ -71,11 +80,14 @@ internal fun AnuxeveDmDeletionPanel(repository:PulseRepository,owner:String,room
     if(current.state=="deleted")return
     Column(Modifier.fillMaxWidth().padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
         Text("Delete chat for both",style=MaterialTheme.typography.titleMedium,color=MaterialTheme.colorScheme.error)
-        Text("Permanently removes the server chat history for both participants. Exported copies and already-delivered device notifications cannot be recalled.",style=MaterialTheme.typography.bodySmall)
+        Text("Both people permanently lose the conversation and synced drafts. Scheduled messages are cancelled and any active call in this chat ends. Exported copies and delivered notifications stay on devices.",style=MaterialTheme.typography.bodySmall)
         if(current.eligible!=true)Text(current.reason?:"Deletion unavailable",style=MaterialTheme.typography.bodySmall)
-        else OutlinedButton(onClick={if (canReview()) { armed=current; error=null; reviewNotice=null }},
-            enabled=!busy && canReview(),modifier=Modifier.fillMaxWidth()){
-            Text(if (busy) "Confirming deletion…" else "Review deletion")
+        else OutlinedButton(onClick={
+            if(canReview()&&!busy&&status==current&&requested==null&&armed==null){
+                requested=current; error=null; reviewNotice=null; retry++
+            }
+        },enabled=!busy&&requested==null&&armed==null&&canReview(),modifier=Modifier.fillMaxWidth()){
+            Text(when { busy -> "Confirming deletion…"; requested!=null -> "Checking current history…"; else -> "Review deletion" })
         }
         (error ?: reviewNotice)?.let{Text(it,color=MaterialTheme.colorScheme.error,style=MaterialTheme.typography.bodySmall)}
         if (reviewNotice != null) TextButton(onClick=onReturnToChat,enabled=!busy){Text("Back to chat")}
@@ -84,12 +96,17 @@ internal fun AnuxeveDmDeletionPanel(repository:PulseRepository,owner:String,room
         AlertDialog(
             onDismissRequest={if(!busy)armed=null},
             title={Text("Permanently delete this chat?")},
-            text={Text("Both people lose access to this conversation and its history. Exported copies and notifications already delivered are not recalled.")},
+            text={Text("This erases the chat and synced drafts for both people, cancels pending scheduled messages and ends the current call, if any. Exported copies and delivered notifications cannot be recalled.")},
             dismissButton={TextButton(onClick={armed=null},enabled=!busy){Text("Keep chat")}},
             confirmButton={
                 Button(onClick={
                     val snapshot=armed?:return@Button
-                    if(!canReview()||busy||target != snapshot||status != snapshot)return@Button
+                    if(busy||target!=snapshot)return@Button
+                    if(!canReview()||status!=snapshot||snapshot.state!="active"||snapshot.eligible!=true){
+                        armed=null
+                        reviewNotice="The chat changed. Review the latest history before deleting."
+                        return@Button
+                    }
                     busy=true;error=null
                     scope.launch{
                         try{
