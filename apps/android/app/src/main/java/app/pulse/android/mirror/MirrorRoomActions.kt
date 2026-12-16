@@ -77,6 +77,7 @@ import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontStyle
@@ -512,6 +513,52 @@ private class ThreadExpressionReview(
     val token: app.pulse.domain.model.ComposerDraftToken?,
     val body: String,
 )
+
+/** Stay in the reviewed window: a dialog would take focus from the exact signed thread visit.
+ * These controls own only the local draft and never receive the send callback or a Message. */
+@Composable
+private fun ThreadDraftPreview(
+    review: ThreadExpressionReview,
+    expiresAtMs: Long?,
+    direct: Boolean,
+    ownsDraft: () -> Boolean,
+) {
+    var selected by remember(review, expiresAtMs, direct) { mutableStateOf(ThreadReplyEffect.SOUND) }
+    val owns by androidx.compose.runtime.rememberUpdatedState(ownsDraft)
+    if (!owns()) return
+    Text("Preview only · " + selected.title, color = MirrorArt.TextSoft, fontSize = 12.sp)
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
+        ThreadReplyEffect.entries.filter { it != ThreadReplyEffect.WHISPER || direct }.forEach { effect ->
+            val active = selected == effect
+            TextButton(onClick = { if (owns()) selected = effect },
+                modifier = Modifier.semantics { this.selected = active }
+                    .background(if (active) MirrorArt.White7 else Color.Transparent, RoundedCornerShape(22.dp))) {
+                Text(effect.title, color = if (active) MirrorArt.Accent2 else MirrorArt.TextSoft)
+            }
+        }
+    }
+    androidx.compose.runtime.key(review, selected, expiresAtMs, direct) {
+        val draftId = remember { java.util.UUID.randomUUID().toString() }
+        when (selected) {
+            ThreadReplyEffect.SOUND -> app.pulse.ui.media.SoundWordMessage(
+                review.body, MirrorArt.TextSoft, expiresAtMs, allowWordTones = false, draftPreview = true,
+                playbackAllowed = { selected == ThreadReplyEffect.SOUND && owns() },
+            )
+            ThreadReplyEffect.MAGIC -> {
+                Text("Touch only here. No microphone or motion input.", color = MirrorArt.TextSoft, fontSize = 12.sp)
+                app.pulse.ui.media.MagicGestureMessage(draftId, review.body, MirrorArt.Text,
+                    expiresAtMs = expiresAtMs, preciseThread = true, touchOnly = true)
+            }
+            ThreadReplyEffect.LETTERS -> app.pulse.ui.media.ExplosiveLetters(
+                draftId, review.body, mine = false, color = MirrorArt.Text,
+                expiresAtMs = expiresAtMs, compactThread = true,
+            )
+            ThreadReplyEffect.WHISPER -> if (direct) {
+                AnuxeveWhisperline(draftId, review.body, MirrorArt.Text, mine = false, expiresAtMs = expiresAtMs)
+            } else Unit
+        }
+    }
+}
 
 /** web ThreadSheet chat-room.tsx:6234 - parent + replies + reply composer. */
 @Composable
@@ -1080,28 +1127,36 @@ internal fun MirrorThreadSheet(
             else {
                 val review = expressionReview
                 if (review == null) {
+                    val focus = androidx.compose.ui.platform.LocalFocusManager.current
                     TextButton(enabled = mayOfferExpressions && !sending, onClick = {
                         if (ownsThreadExpression() && !sending) {
+                            focus.clearFocus()
                             expressionReview = ThreadExpressionReview(composer.revision, draftToken, draft.text.trim())
                         }
                     }) { Text("Reply effects") }
                 } else {
-                    Column(Modifier.fillMaxWidth().heightIn(max = 220.dp).verticalScroll(rememberScrollState())
+                    val reviewHeight = (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * 0.4f).dp
+                    Column(Modifier.fillMaxWidth().heightIn(max = minOf(reviewHeight, 340.dp)).verticalScroll(rememberScrollState())
                         .background(MirrorArt.White7, RoundedCornerShape(12.dp))
                         .padding(horizontal = 10.dp, vertical = 4.dp)) {
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween) {
-                            Text("Send once in this thread", color = MirrorArt.Text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                            Text("Reply effects", color = MirrorArt.Text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                             TextButton(onClick = { expressionReview = null }) { Text("Close") }
                         }
                         val draftChanged = review.composerRevision != composer.revision || review.token != draftToken ||
                             review.body != draft.text.trim()
                         val canSendEffect = mayOfferExpressions && !sending && !draftChanged &&
-                            review.token != null && draft.text.isNotBlank()
-                        if (draftChanged) Text("Draft changed. Reopen these choices to send it.", color = MirrorArt.TextSoft, fontSize = 12.sp)
-                        if (canSendEffect && ownsDraftAudition(review)) {
-                            app.pulse.ui.media.SoundWordMessage(review.body, MirrorArt.TextSoft, currentRoot?.expiresAtEpochMs,
-                                allowWordTones = false, draftPreview = true, playbackAllowed = { ownsDraftAudition(review) })
+                            review.body.length in 1..SendMessageUseCase.MAX_LENGTH && ownsDraftAudition(review)
+                        if (draftChanged || (!sending && !canSendEffect && review.body.isNotBlank())) {
+                            Text("Reopen effects to review the current saved draft.", color = MirrorArt.TextSoft, fontSize = 12.sp)
+                        }
+                        if (canSendEffect) {
+                            ThreadDraftPreview(review, currentRoot?.expiresAtEpochMs, privateWhisperline) {
+                                ownsDraftAudition(review)
+                            }
+                            Text("Send once in this thread", color = MirrorArt.Text, fontSize = 13.sp,
+                                fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 10.dp))
                         }
                         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
                             ThreadReplyEffect.entries.filter { it != ThreadReplyEffect.WHISPER || privateWhisperline }.forEach { effect ->
@@ -1130,7 +1185,7 @@ internal fun MirrorThreadSheet(
                         cursorBrush = androidx.compose.ui.graphics.SolidColor(MirrorArt.Accent),
                         modifier = Modifier.weight(1f).semantics { contentDescription = "Reply" }, maxLines = 3,
                     )
-                    if (draft.text.isNotBlank()) {
+                    if (review == null && draft.text.isNotBlank()) {
                         Box(Modifier.size(36.dp).clip(CircleShape).background(MirrorArt.Accent)
                             .semantics {
                                 contentDescription = "Send reply"

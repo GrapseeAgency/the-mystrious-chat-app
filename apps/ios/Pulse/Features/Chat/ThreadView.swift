@@ -87,6 +87,7 @@ struct ThreadView: View {
     @State private var attachmentParked = false
     @State private var expressionReview: ThreadExpressionReview?
     @State private var auditionReview: UUID?
+    @State private var auditionEffect: ThreadTreatment = .soundword
     @State private var threadRecorder: VoiceRecorder?
     @State private var voicePermissionPending = false
     @State private var recordedAt: TimeInterval?
@@ -1653,6 +1654,9 @@ struct ThreadView: View {
                          "Nothing is sent until you pick a Send action.")
                         .font(.footnote).foregroundStyle(.secondary)
                 }
+                if !review.text.isEmpty && canAudition(review) {
+                    threadDraftPreview(review)
+                }
                 Section("Send draft as") {
                     if review.text.isEmpty {
                         Text("Write a thread reply to send it with an effect.").foregroundStyle(.secondary)
@@ -1660,6 +1664,8 @@ struct ThreadView: View {
                         Text("Shorten your reply to 2,000 characters before sending.").foregroundStyle(.secondary)
                     } else if review.receipt == nil {
                         Text("Reopen this thread to use its saved draft.").foregroundStyle(.secondary)
+                    } else if !canAudition(review) {
+                        Text("This draft or thread changed. Reopen effects to review it.").foregroundStyle(.secondary)
                     } else {
                         ForEach(ThreadTreatment.allCases.filter { $0 != .whisperline || allowsThreadWhisperline }) { treatment in
                             Button {
@@ -1680,28 +1686,6 @@ struct ThreadView: View {
                 } footer: {
                     Text("Sends a separate reply and keeps your written draft.")
                 }
-                if !review.text.isEmpty {
-                    Section("Current draft") {
-                        if auditionReview == review.id, canAudition(review) {
-                            SoundWordBubble(content: review.text, expiresAt: parent?.expiresAt,
-                                allowWordTones: false, ownsPlayback: { auditionReview == review.id && canAudition(review) })
-                                .id(review.id)
-                        } else {
-                            Text(review.text).textSelection(.enabled)
-                        }
-                        if canAudition(review) {
-                            Button {
-                                guard canAudition(review) else { return }
-                                auditionReview = auditionReview == review.id ? nil : review.id
-                            } label: {
-                                Label(auditionReview == review.id ? "Close sound preview" : "Preview SoundWord sounds",
-                                      systemImage: "waveform")
-                            }.buttonStyle(.borderless)
-                            Text("Local preview only. Nothing is sent.")
-                                .font(.caption).foregroundStyle(.secondary)
-                        }
-                    }
-                }
             }
             .privacySensitive()
             .navigationTitle("Thread effects")
@@ -1720,6 +1704,68 @@ struct ThreadView: View {
             }
         }
         .presentationDetents([.large])
+    }
+
+    /// This preview has no delivery closure. It uses the recipient controls, not a synthetic message.
+    @ViewBuilder
+    private func threadDraftPreview(_ review: ThreadExpressionReview) -> some View {
+        let active = auditionReview == review.id && canAudition(review)
+        Section(active ? "Preview only · " + auditionEffect.title : "Current draft") {
+            if active {
+                VStack(alignment: .leading, spacing: 8) {
+                    switch auditionEffect {
+                    case .soundword:
+                        SoundWordBubble(content: review.text, expiresAt: parent?.expiresAt,
+                            allowWordTones: false, ownsPlayback: {
+                                auditionReview == review.id && auditionEffect == .soundword && canAudition(review)
+                            })
+                    case .explosive:
+                        AnuxeveExplosiveReveal(content: review.text, mine: false, expiresAt: parent?.expiresAt)
+                    case .magic:
+                        Text("Touch only here. No microphone or motion input.")
+                            .font(.footnote).foregroundStyle(.secondary)
+                        AnuxeveInteractiveMessage(content: review.text, magic: true, mine: false,
+                            expiresAt: parent?.expiresAt, touchOnly: true)
+                            .environment(\.pulsePreciseMagicThread, true)
+                    case .whisperline:
+                        if allowsThreadWhisperline {
+                            AnuxeveWhisperlineView(content: review.text, mine: false, expiresAt: parent?.expiresAt)
+                        }
+                    }
+                }
+                .id(review.id.uuidString + ":" + auditionEffect.rawValue)
+                Button("Back to draft") { auditionReview = nil }.buttonStyle(.borderless)
+            } else {
+                Text(review.text).textSelection(.enabled)
+            }
+            if !active || auditionEffect != .soundword {
+                Button {
+                    guard canAudition(review) else { return }
+                    auditionEffect = .soundword
+                    auditionReview = review.id
+                } label: {
+                    Label("Preview SoundWord sounds", systemImage: "waveform")
+                }
+                .buttonStyle(.borderless)
+            }
+            Menu {
+                ForEach(ThreadTreatment.allCases.filter {
+                    $0 != .soundword && ($0 != .whisperline || allowsThreadWhisperline)
+                }) { effect in
+                    Button {
+                        guard canAudition(review), effect != .whisperline || allowsThreadWhisperline else { return }
+                        auditionEffect = effect
+                        auditionReview = review.id
+                    } label: {
+                        Label(effect.title, systemImage: effect.symbol)
+                    }
+                }
+            } label: {
+                Label("Try a visual effect", systemImage: "hand.tap")
+            }
+            Text("Local preview only. Choose Send separately to post this reply.")
+                .font(.caption).foregroundStyle(.secondary)
+        }
     }
 
     private func canAudition(_ review: ThreadExpressionReview) -> Bool {
