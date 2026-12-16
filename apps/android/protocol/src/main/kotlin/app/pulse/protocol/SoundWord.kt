@@ -15,11 +15,9 @@ object SoundWord {
 
     private val foleyAliases = buildMap<String, String> {
         fun add(clip: String, aliases: String) {
-            val semanticClip = when (clip) {
-                "sea", "rain", "glass" -> "foley_$clip"
-                else -> clip
-            }
-            aliases.split(' ').forEach { put(foleyKey(it), semanticClip) }
+            // Each semantic cue has its own physical Foley sample. Keep the earlier
+            // Word tones playback on the original unprefixed resources.
+            aliases.split(' ').forEach { put(foleyKey(it), "foley_$clip") }
         }
         add("sea", "sea ocean oceans wave waves beach beaches seawater সমুদ্র সমুদ্রে সমুদ্রের সাগর সাগরে সাগরের ঢেউ ঢেউয়ের shomudro somudro sagor shagor dheu 🌊")
         add("rain", "rain rains rainy raining rained raindrop raindrops drizzle drizzling বৃষ্টি বৃষ্টির বৃষ্টিতে brishti bristi 🌧 ☔")

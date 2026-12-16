@@ -58,8 +58,8 @@ enum SoundWordScore {
         ]
         var result: [String: String] = [:]
         for (clip, aliases) in families {
-            let semanticClip = ["sea", "rain", "glass"].contains(clip) ? "foley_\(clip)" : clip
-            for alias in aliases.split(separator: " ") { result[foleyKey(String(alias))] = semanticClip }
+            // Original Word tones still uses the earlier unprefixed resources.
+            for alias in aliases.split(separator: " ") { result[foleyKey(String(alias))] = "foley_\(clip)" }
         }
         return result
     }()
