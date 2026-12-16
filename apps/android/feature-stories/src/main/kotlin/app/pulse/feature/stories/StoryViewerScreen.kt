@@ -11,6 +11,8 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.Box
@@ -887,6 +889,7 @@ fun VideoStoryStage(
     owns: () -> Boolean,
     load: suspend () -> String,
     onProgress: (Float, Boolean) -> Unit,
+    touchNavigation: (@Composable () -> Unit)? = null,
     onUnavailable: (() -> Unit)? = null,
     onFinish: () -> Unit,
 ) = StoryVideoPlayback(
@@ -895,7 +898,7 @@ fun VideoStoryStage(
     lifecycle = lifecycle, paused = paused, muted = false, showCaption = showCaption,
     showSoundtrackControl = showSoundtrackControl, soundtrackAudible = soundtrackAudible,
     audioPrivacy=audioPrivacy, owns = owns, load = load, onProgress = onProgress,
-    onUnavailable = onUnavailable, onFinish = onFinish,
+    touchNavigation = touchNavigation, onUnavailable = onUnavailable, onFinish = onFinish,
 )
 
 @Composable
@@ -978,6 +981,7 @@ private fun StoryVideoPlayback(
     owns: () -> Boolean,
     load: suspend () -> String,
     onProgress: (Float, Boolean) -> Unit,
+    touchNavigation: (@Composable () -> Unit)? = null,
     onUnavailable: (() -> Unit)? = null,
     onFinish: () -> Unit,
 ) {
@@ -993,7 +997,9 @@ private fun StoryVideoPlayback(
     var surfaceFramePlayer by remember(identity) { mutableStateOf<android.media.MediaPlayer?>(null) }
     val finish by androidx.compose.runtime.rememberUpdatedState(onFinish)
     val report by androidx.compose.runtime.rememberUpdatedState(onProgress)
-    val pauseNow by androidx.compose.runtime.rememberUpdatedState(paused)
+    val soundPress = remember(identity) { MutableInteractionSource() }
+    val holdingSoundControl by soundPress.collectIsPressedAsState()
+    val pauseNow by androidx.compose.runtime.rememberUpdatedState(paused || holdingSoundControl)
     val ownsCurrent by androidx.compose.runtime.rememberUpdatedState(owns)
     val reportUnavailable by androidx.compose.runtime.rememberUpdatedState(onUnavailable)
     fun failPlayback() {
@@ -1017,7 +1023,7 @@ private fun StoryVideoPlayback(
     }
     val privacy=if(muted)null else audioPrivacy ?: rememberStoryAudioPrivacy()
     var leased by remember(engine,privacy){mutableStateOf(false)}
-    val canSound=privacy!=null && privacy.watching && !privacy.videoSilenced && !paused && prepared && !unavailable
+    val canSound=privacy!=null && privacy.watching && !privacy.videoSilenced && !pauseNow && prepared && !unavailable
     androidx.compose.runtime.DisposableEffect(engine,privacy,canSound){
         val player=engine
         fun hush(){runCatching{player?.setVolume(0f,0f)};leased=false}
@@ -1055,12 +1061,12 @@ private fun StoryVideoPlayback(
             local?.let { java.io.File(it).delete() }
         }
     }
-    LaunchedEffect(view, texture, prepared, paused, unavailable, lifecycle) {
+    LaunchedEffect(view, texture, prepared, paused, holdingSoundControl, unavailable, lifecycle) {
         val original = view
         val filtered = texture
         if (original == null && filtered == null) return@LaunchedEffect
         fun pauseVideo() { original?.pause(); filtered?.pause() }
-        if (!prepared || paused || unavailable) {
+        if (!prepared || pauseNow || unavailable) {
             pauseVideo()
             return@LaunchedEffect
         }
@@ -1070,7 +1076,7 @@ private fun StoryVideoPlayback(
                 if (filtered != null && !filtered.play()) return@repeatOnLifecycle
                 original?.start()
                 while (isActive) {
-                    if (!ownsCurrent()) break
+                    if (!ownsCurrent() || pauseNow) break
                     val duration = filtered?.durationMs ?: original?.duration ?: 0
                     val position = filtered?.positionMs ?: original?.currentPosition ?: 0
                     val playing = filtered?.isPlayingVideo ?: original?.isPlaying ?: false
@@ -1159,6 +1165,8 @@ private fun StoryVideoPlayback(
                 },
             )
         }
+        // Navigation belongs above the decoded picture but below explicit media controls.
+        touchNavigation?.invoke()
         if (showSoundtrackControl && prepared && !paused && !unavailable && ownsCurrent() && music != null && music != "none") {
             Box(Modifier.align(Alignment.BottomStart).padding(start = 20.dp, bottom = 106.dp)
                 .background(Color.Black.copy(alpha = 0.66f), RoundedCornerShape(20.dp))) {
@@ -1166,7 +1174,10 @@ private fun StoryVideoPlayback(
             }
         }
         if(prepared && !unavailable && !paused && privacy!=null && privacy.videoSilenced && ownsCurrent()){
-            TextButton(enabled=privacy.watching,onClick={privacy.allowVideo()},
+            TextButton(enabled = privacy.watching, interactionSource = soundPress, onClick = {
+                if (!paused && !unavailable && prepared && ownsCurrent() && privacy.videoSilenced &&
+                    lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) privacy.allowVideo()
+            },
                 modifier=Modifier.align(Alignment.BottomEnd).padding(end=20.dp,bottom=106.dp)
                     .background(Color.Black.copy(alpha=0.66f),RoundedCornerShape(20.dp))){
                 Text("Play video sound",color=Color.White)

@@ -70,6 +70,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -663,13 +664,21 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
                 Modifier
                     .weight(1f)
                     .fillMaxSize()
-                    .clickable(enabled = canPlay) { machine.on(StoryViewerInput.TapPrev) },
+                    .semantics { contentDescription = "Previous story" }
+                    .clickable(enabled = canPlay, role = Role.Button) {
+                        if (canPlay && access.currentNow() && machine.state.value.current?.story?.id == story?.id)
+                            machine.on(StoryViewerInput.TapPrev)
+                    },
             )
             Box(
                 Modifier
                     .weight(1f)
                     .fillMaxSize()
-                    .clickable(enabled = canPlay) { machine.on(StoryViewerInput.TapNext) },
+                    .semantics { contentDescription = "Next story" }
+                    .clickable(enabled = canPlay, role = Role.Button) {
+                        if (canPlay && access.currentNow() && machine.state.value.current?.story?.id == story?.id)
+                            machine.on(StoryViewerInput.TapNext)
+                    },
             )
         }
     }
@@ -689,6 +698,7 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
                     app.pulse.feature.stories.VideoStoryStage(
                         video, lifecycle, !canPlay || state.paused, showCaption = false,
                         showSoundtrackControl = false, soundtrackAudible = soundtrackAudible, audioPrivacy = audioPrivacy,
+                        touchNavigation = tapZones,
                         owns = { ownsVideoAttempt(attempt) && failedVideoAttempt != attempt },
                         load = {
                             val bound = videoAccount?.takeIf { ownsVideoAttempt(attempt) && failedVideoAttempt != attempt }
@@ -756,7 +766,7 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
                     showCaption=false)
             }
         }
-        if (!needsPhoto && !videoFailed) tapZones()
+        if (!needsPhoto && video == null) tapZones()
         if (story != null && story.music != null && playbackReady &&
             (!state.paused || listening || (state.linkFinished && video == null)) &&
             (video == null || (!videoFailed && videoReadyId == story.id))) {
