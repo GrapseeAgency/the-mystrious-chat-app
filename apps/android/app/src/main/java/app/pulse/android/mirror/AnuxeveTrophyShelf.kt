@@ -1,5 +1,6 @@
 package app.pulse.android.mirror
 
+import android.os.SystemClock
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -22,6 +23,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -57,6 +59,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 
+private const val visitorTrophyWindowMillis = 30_000L
+private const val visitorTrophyRefreshMillis = 24_000L
+
 private fun trophyName(id: String) = when (id) {
     "connections-100" -> "100 Connections"
     "loyalty-6-months" -> "Six-month loyalty"
@@ -76,9 +81,12 @@ private fun trophyMilestone(id: String): String? = when (id) {
 internal fun AnuxeveTrophyShelf(repository: PulseRepository, subject: String, modifier: Modifier = Modifier) {
     val epoch = repository.attachmentSessionKey()
     val account = remember(epoch, repository, subject) { repository.boundToCurrentAccount() }
+    val viewer = account.viewerId ?: return
+    val own = viewer == subject
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val scope = rememberCoroutineScope()
-    var view by remember(epoch, subject) { mutableStateOf<TrophyShelfState?>(null) }
+    var view by remember(account, epoch, subject, viewer) { mutableStateOf<TrophyShelfState?>(null) }
+    var visitorUntil by remember(account, epoch, subject, viewer) { mutableLongStateOf(0L) }
     var draft by remember(epoch, subject) { mutableStateOf<TrophyShelfState?>(null) }
     var failure by remember(epoch, subject) { mutableStateOf<String?>(null) }
     var loadFailed by remember(epoch, subject) { mutableStateOf(false) }
@@ -88,17 +96,34 @@ internal fun AnuxeveTrophyShelf(repository: PulseRepository, subject: String, mo
     var refresh by remember(epoch, subject) { mutableIntStateOf(0) }
     var foreground by remember(epoch, subject, lifecycle) { mutableStateOf(Any()) }
     fun current() = epoch != null && account.attachmentSessionKey() == epoch &&
-        repository.attachmentSessionKey() == epoch && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+        repository.attachmentSessionKey() == epoch && repository.viewerId == viewer && account.viewerId == viewer &&
+        lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+
+    fun canShow(model: TrophyShelfState) = current() && model.viewerId == viewer && model.subjectId == subject &&
+        (own || (!model.dormant && model.visibility == "connections" && visitorUntil > SystemClock.elapsedRealtime()))
 
     fun closeInspection() { inspected = null; tilt = 0f }
+
+    fun clearDisplay() {
+        visitorUntil = 0L
+        view = null
+        closeInspection()
+    }
+
+    // Runs independently of the next read, even if that request stalls.
+    LaunchedEffect(visitorUntil, account, epoch, subject, viewer) {
+        val expiry = visitorUntil
+        if (own || expiry == 0L) return@LaunchedEffect
+        delay((expiry - SystemClock.elapsedRealtime()).coerceAtLeast(0L))
+        if (visitorUntil == expiry) clearDisplay()
+    }
 
     DisposableEffect(lifecycle, epoch, subject) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_PAUSE) {
                 foreground = Any()
-                view = null
+                clearDisplay()
                 draft = null
-                closeInspection()
                 failure = null
                 loadFailed = false
             }
@@ -112,13 +137,25 @@ internal fun AnuxeveTrophyShelf(repository: PulseRepository, subject: String, mo
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             val stamp = foreground
             while (current() && foreground === stamp) {
+                val started = SystemClock.elapsedRealtime()
                 val result = account.trophyShelf(subject)
                 currentCoroutineContext().ensureActive()
                 if (!current() || foreground !== stamp || saving) break
-                result.fold(onSuccess = { loaded ->
-                    view = loaded
+                result.fold(onSuccess = { reply ->
+                    // A delayed response cannot restart a 30-second display window on arrival.
+                    val expires = started + visitorTrophyWindowMillis
+                    val loaded = reply?.takeIf {
+                        it.viewerId == viewer && it.subjectId == subject &&
+                            (own || (!it.dormant && it.visibility == "connections" && expires > SystemClock.elapsedRealtime()))
+                    }
+                    if (!own && visitorUntil <= SystemClock.elapsedRealtime()) closeInspection()
+                    if (loaded == null) clearDisplay()
+                    else {
+                        visitorUntil = if (own) 0L else expires
+                        view = loaded
+                        if (loaded.dormant || loaded.earned.none { it == inspected }) closeInspection()
+                    }
                     loadFailed = false
-                    if (loaded == null || loaded.dormant || loaded.earned.none { it == inspected }) closeInspection()
                     val proposed = draft
                     if (failure != null && loaded != null && proposed != null &&
                         loaded.revision > proposed.revision && loaded.visibility == proposed.visibility && loaded.featured == proposed.featured) {
@@ -126,16 +163,16 @@ internal fun AnuxeveTrophyShelf(repository: PulseRepository, subject: String, mo
                         failure = "The saved arrangement matches your review."
                     } else if (loaded == null || !loaded.canEdit) draft = null
                 }, onFailure = {
-                    loadFailed = true
-                    view = null
-                    closeInspection()
+                    loadFailed = own
+                    clearDisplay()
                 })
-                delay(30_000)
+                delay(if (own || view == null) 30_000L else
+                    (started + visitorTrophyRefreshMillis - SystemClock.elapsedRealtime()).coerceAtLeast(1_000L))
             }
         }
     }
     if (!current()) return
-    val model = view
+    val model = view?.takeIf(::canShow)
     if (model == null) {
         if (repository.viewerId == subject && (loadFailed || failure != null)) {
             Column {
@@ -195,7 +232,7 @@ internal fun AnuxeveTrophyShelf(repository: PulseRepository, subject: String, mo
                     .border(if (active) 2.dp else 1.dp, if (active || featured) BotanicalChrome.accent else BotanicalChrome.border, tile)
                     .clickable(onClickLabel = "Inspect " + trophyName(id), role = Role.Button) {
                         val verified = view
-                        if (current() && verified != null && !verified.dormant && id in verified.earned &&
+                        if (verified != null && canShow(verified) && !verified.dormant && id in verified.earned &&
                             trophyMilestone(id) != null && inspected != id) {
                             inspected = id; tilt = 0f
                         }
@@ -211,7 +248,10 @@ internal fun AnuxeveTrophyShelf(repository: PulseRepository, subject: String, mo
         inspected?.takeIf { it in model.earned }?.let { id ->
             val description = trophyMilestone(id) ?: return@let
             TrophyInspection(id, description, featured = model.featured == id, tilt = tilt, reduced = reduced,
-                turn = { tilt = it }, close = ::closeInspection)
+                turn = { next ->
+                    val latest = view
+                    if (latest != null && canShow(latest) && !latest.dormant && inspected == id && id in latest.earned) tilt = next
+                }, close = ::closeInspection)
         }
         if (model.canEdit) {
             Text(if (model.visibility == "connections") "Visible to your accepted connections." else "Only you can see this shelf.",

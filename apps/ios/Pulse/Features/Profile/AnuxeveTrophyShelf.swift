@@ -9,6 +9,7 @@ struct AnuxeveTrophyShelf: View {
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     @Environment(\.pulseAnimationIntensity) private var intensity
     @State private var shelf: TrophyShelfState?
+    @State private var visitorUntil: ContinuousClock.Instant?
     @State private var editRevision: Int?
     @State private var visibility = "private"
     @State private var featured = ""
@@ -20,12 +21,25 @@ struct AnuxeveTrophyShelf: View {
     @State private var retry = 0
     @State private var saveTask: Task<Void, Never>?
 
+    private var visibleShelf: TrophyShelfState? {
+        guard phase == .active, session.isForeground, session.ready, let shelf,
+              shelf.subjectId == subject, shelf.viewerId == session.viewer?.id else { return nil }
+        if shelf.viewerId == subject { return shelf }
+        guard shelf.dormant != true, shelf.visibility == "connections",
+              let visitorUntil, visitorUntil > ContinuousClock().now else { return nil }
+        return shelf
+    }
+
+    private func canTurn(_ id: String) -> Bool {
+        guard let shelf = visibleShelf else { return false }
+        return shelf.dormant != true && inspected == id && shelf.earned.contains(id)
+    }
+
     private var reducesMotion: Bool { systemReduceMotion || PulseMotion.reduceMotion || intensity == .still }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            if phase == .active, session.ready, let shelf,
-               shelf.subjectId == subject, shelf.viewerId == session.viewer?.id {
+            if let shelf = visibleShelf {
                 Text("Trophy shelf").font(.headline)
                 if shelf.dormant==true{
                     if session.viewer?.id==subject{
@@ -58,30 +72,49 @@ struct AnuxeveTrophyShelf: View {
                 }
                 if shelf.canEdit { ownerEditor(shelf) }
                 if let failure { Text(failure).font(.footnote).foregroundStyle(.secondary) }
-            } else if phase == .active, session.viewer?.id == subject, loadFailed || failure != nil {
+            } else if phase == .active, session.isForeground, session.viewer?.id == subject, loadFailed || failure != nil {
                 Text(failure ?? "Trophy shelf unavailable.").font(.footnote).foregroundStyle(.secondary)
                 Button("Refresh trophy shelf") { retry += 1 }.disabled(saveTask != nil)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .modifier(PulseBotanicalPanelChrome(showsContent: shelf != nil || loadFailed || failure != nil))
+        .modifier(PulseBotanicalPanelChrome(showsContent: visibleShelf != nil || loadFailed || failure != nil))
         .onChange(of: phase) { _, next in if next != .active { clearForeground() } }
+        .onChange(of: session.isForeground) { _, active in if !active { clearForeground() } }
+        .onChange(of: session.ready) { _, ready in if !ready { clearForeground() } }
         .onChange(of: session.sessionGeneration) { _, _ in clearForeground() }
         .onChange(of: subject) { _, _ in clearForeground() }
-        .task(id: "\(session.sessionGeneration):\(subject):\(phase):\(retry):\(saveTask != nil):\(foreground)") {
-            guard phase == .active, saveTask == nil else { return }
+        .task(id: visitorUntil) {
+            guard let expiry = visitorUntil else { return }
+            do { try await ContinuousClock().sleep(until: expiry, tolerance: .zero) } catch { return }
+            if !Task.isCancelled, visitorUntil == expiry { clearDisplay() }
+        }
+        .task(id: "\(session.sessionGeneration):\(subject):\(phase):\(session.isForeground):\(session.ready):\(retry):\(saveTask != nil):\(foreground)") {
+            guard phase == .active, session.isForeground, session.ready, saveTask == nil else { return }
             let generation = session.sessionGeneration
             let api = session.api
-            let stamp = foreground
+            let stamp = foreground, clock = ContinuousClock()
+            let own = api.userId == subject
             while current(generation, api, stamp) {
+                let started = clock.now
                 do {
-                    let loaded = try await api.trophyShelf(subject: subject)
+                    let reply = try await api.trophyShelf(subject: subject)
                     guard current(generation, api, stamp), saveTask == nil else { return }
-                    shelf = loaded
-                    loadFailed = false
-                    if let inspected, loaded?.dormant == true || loaded?.earned.contains(inspected) != true {
-                        closeInspection()
+                    // A delayed response cannot restart a 30-second display window on arrival.
+                    let expiry = started.advanced(by: .seconds(30))
+                    if !own, visitorUntil.map({ $0 <= clock.now }) ?? true { closeInspection() }
+                    let loaded: TrophyShelfState?
+                    if let reply, reply.subjectId == subject, reply.viewerId == api.userId,
+                       own || (reply.dormant != true && reply.visibility == "connections" && expiry > clock.now) {
+                        loaded = reply
+                        visitorUntil = own ? nil : expiry
+                        shelf = reply
+                        if let inspected, reply.dormant == true || !reply.earned.contains(inspected) { closeInspection() }
+                    } else {
+                        loaded = nil
+                        clearDisplay()
                     }
+                    loadFailed = false
                     if failure != nil, let loaded, let editRevision, loaded.revision > editRevision,
                        loaded.visibility == visibility, loaded.featured == featured {
                         self.editRevision = nil
@@ -89,11 +122,12 @@ struct AnuxeveTrophyShelf: View {
                     } else if loaded?.canEdit != true { editRevision = nil }
                 } catch {
                     guard current(generation, api, stamp), saveTask == nil else { return }
-                    loadFailed = session.viewer?.id == subject
-                    shelf = nil
-                    closeInspection()
+                    loadFailed = own
+                    clearDisplay()
                 }
-                do { try await Task.sleep(for: .seconds(30)) } catch { return }
+                let next = own || visitorUntil == nil ? clock.now.advanced(by: .seconds(30))
+                    : max(started.advanced(by: .seconds(24)), clock.now.advanced(by: .seconds(1)))
+                do { try await clock.sleep(until: next, tolerance: .zero) } catch { return }
             }
         }
         .onDisappear { clearForeground() }
@@ -102,7 +136,13 @@ struct AnuxeveTrophyShelf: View {
     private func clearForeground() {
         foreground = UUID()
         saveTask?.cancel(); saveTask = nil
-        shelf = nil; editRevision = nil; failure = nil; loadFailed = false
+        editRevision = nil; failure = nil; loadFailed = false
+        clearDisplay()
+    }
+
+    private func clearDisplay() {
+        visitorUntil = nil
+        shelf = nil
         closeInspection()
     }
 
@@ -112,9 +152,8 @@ struct AnuxeveTrophyShelf: View {
         let active = inspected == id
         let card = RoundedRectangle(cornerRadius: 13)
         return Button {
-            guard phase == .active, session.ready, let shelf,
-                  shelf.subjectId == subject, shelf.viewerId == session.viewer?.id,
-                  shelf.dormant != true, shelf.earned.contains(id), milestone(id) != nil, inspected != id else { return }
+            guard let shelf = visibleShelf, shelf.dormant != true,
+                  shelf.earned.contains(id), milestone(id) != nil, inspected != id else { return }
             inspected = id
             turn = 0
         } label: {
@@ -167,14 +206,16 @@ struct AnuxeveTrophyShelf: View {
                  : "The face is engraved with a rosette with six long rays.")
                 .font(.caption).foregroundStyle(.secondary)
             ViewThatFits(in: .horizontal) {
-                HStack(spacing: 10) { inspectionAngles }
-                VStack(alignment: .leading, spacing: 4) { inspectionAngles }
+                HStack(spacing: 10) { inspectionAngles(id) }
+                VStack(alignment: .leading, spacing: 4) { inspectionAngles(id) }
             }
             if !reducesMotion {
                 let degrees = Int(turn.rounded())
                 let angle = degrees < 0 ? "\(-degrees)° left" : degrees > 0 ? "\(degrees)° right" : "Front"
                 Text("Viewing angle: \(angle)").font(.caption).foregroundStyle(.secondary)
-                Slider(value: $turn, in: -66...66) { Text("Turn \(name(id))") }
+                Slider(value: Binding(get: { turn }, set: { if canTurn(id) { turn = $0 } }), in: -66...66) {
+                    Text("Turn \(name(id))")
+                }
             }
             Button("Close inspection", action: closeInspection).buttonStyle(.borderless)
         }
@@ -185,14 +226,14 @@ struct AnuxeveTrophyShelf: View {
         .transaction { $0.animation = nil }
     }
 
-    @ViewBuilder private var inspectionAngles: some View {
-        angleButton("Front", 0)
-        angleButton("Left angle", -66)
-        angleButton("Right angle", 66)
+    @ViewBuilder private func inspectionAngles(_ id: String) -> some View {
+        angleButton("Front", 0, for: id)
+        angleButton("Left angle", -66, for: id)
+        angleButton("Right angle", 66, for: id)
     }
 
-    private func angleButton(_ label: String, _ degrees: Double) -> some View {
-        Button(label) { turn = degrees }
+    private func angleButton(_ label: String, _ degrees: Double, for id: String) -> some View {
+        Button(label) { if canTurn(id) { turn = degrees } }
             .buttonStyle(.bordered)
             .accessibilityAddTraits(turn == degrees ? .isSelected : [])
     }
@@ -234,7 +275,7 @@ struct AnuxeveTrophyShelf: View {
     }
 
     private func current(_ generation: UUID, _ api: PulseAPIClient, _ stamp: UUID) -> Bool {
-        !Task.isCancelled && phase == .active && session.ready && foreground == stamp &&
+        !Task.isCancelled && phase == .active && session.isForeground && session.ready && foreground == stamp &&
         session.sessionGeneration == generation && session.viewer?.id == api.userId && session.api.baseURL == api.baseURL
     }
 
