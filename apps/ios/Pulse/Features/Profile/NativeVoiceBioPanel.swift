@@ -174,7 +174,28 @@ struct NativeVoiceBioPanel: View {
     @State private var position: VoiceIntroPosition?
     @State private var action: Task<Void, Never>?
     @State private var actionGeneration = UUID()
-    @State private var confirmRemoval = false
+    @State private var removalReview: SavedIntroRemoval?
+    @State private var removalVisit = UUID()
+    private struct SavedIntroRemoval: Identifiable {
+        let id = UUID()
+        let scope: PulseProfileSignedScope
+        let visit: UUID
+        let revision: Int
+        let asset: String?
+        let path: String?
+        let audience: String
+
+        func matches(_ value: NativeVoiceBioReceipt?) -> Bool {
+            guard let value, let settings = value.settings else { return false }
+            return settings.hasRecording && settings.revision == revision && settings.assetId == asset &&
+                value.clip?.path == path && settings.visibility == audience
+        }
+    }
+
+    private static func removalChanged(_ confirmed: Bool) -> String {
+        confirmed ? "The saved voice bio changed. Review the current version before removing it."
+                  : "Couldn’t confirm the saved voice bio. No removal was sent."
+    }
     private enum PlaybackSource {case intro,draft}
     @State private var playbackSource:PlaybackSource?
     @State private var playing=false
@@ -203,8 +224,11 @@ struct NativeVoiceBioPanel: View {
                 .onChange(of: scenePhase) { _, phase in
                     if phase != .active {
                         cancelAction(); stopCapture(discard: pendingSave == nil); stopPlayback()
-                        receipt = nil; reviewedScope = nil; confirmRemoval = false
+                        receipt = nil; reviewedScope = nil; removalReview = nil; removalVisit = UUID()
                     }
+                }
+                .onChange(of: session.isForeground) { _, active in
+                    if !active { removalReview = nil; removalVisit = UUID() }
                 }
                 .modifier(PulseProfileOutputProtection(stop:interruptPlayback))
                 .onDisappear { reset() }
@@ -282,7 +306,7 @@ struct NativeVoiceBioPanel: View {
                             if draft, let position { VoiceIntroPlaybackFeedback(label: "Draft preview", position: position) }
                             let stale = candidateRevision != settings.revision
                             if stale {
-                                Text("Your voice bio changed elsewhere. Preview or discard this draft, then record again to publish.")
+                                Text("The saved voice bio changed. You can preview or discard this draft. Record a new take to publish.")
                                     .font(.caption).foregroundStyle(.secondary)
                             }
                             AdaptiveProfileAudioActions {
@@ -302,12 +326,36 @@ struct NativeVoiceBioPanel: View {
                             Button("Keep recording, make private") { save(settings, remove: false, keep: true, makePrivate: true) }
                                 .disabled(action != nil)
                         }
-                        Button("Remove voice bio", role: .destructive) { confirmRemoval = true }
-                            .disabled(action != nil || recorder != nil)
-                            .confirmationDialog("Remove the voice bio?", isPresented: $confirmRemoval, titleVisibility: .visible) {
-                                Button("Remove", role: .destructive) { save(settings, remove: true, keep: false) }
-                                Button("Keep", role: .cancel) {}
-                            }
+                        Button("Remove voice bio", role: .destructive) {
+                            guard let scope = audioScope, hasCurrentReview, session.isForeground,
+                                  scenePhase == .active, action == nil, recorder == nil else { return }
+                            let review = SavedIntroRemoval(scope: scope, visit: removalVisit, revision: settings.revision,
+                                asset: settings.assetId, path: receipt.clip?.path, audience: settings.visibility)
+                            if review.matches(self.receipt) { removalReview = review }
+                        }
+                        .disabled(action != nil || recorder != nil)
+                        .sheet(item: $removalReview) { review in
+                            ScrollView {
+                                VStack(alignment: .leading, spacing: 16) {
+                                    Text("Remove the voice bio?").font(.headline).accessibilityAddTraits(.isHeader)
+                                    Text("Only this saved recording is removed from your profile.")
+                                    AdaptiveProfileAudioActions {
+                                        Button("Remove", role: .destructive) {
+                                            guard removalReview?.id == review.id else { return }
+                                            removalReview = nil
+                                            guard let current = self.receipt, let reviewed = current.settings, review.matches(current) else {
+                                                error = Self.removalChanged(self.receipt?.settings != nil)
+                                                return
+                                            }
+                                            save(reviewed, remove: true, keep: false, reviewedRemoval: review)
+                                        }.buttonStyle(.bordered)
+                                        Button("Keep", role: .cancel) {
+                                            if removalReview?.id == review.id { removalReview = nil }
+                                        }.buttonStyle(.bordered)
+                                    }
+                                }.padding(24).frame(maxWidth: .infinity, alignment: .leading)
+                            }.presentationDetents([.medium, .large])
+                        }
                     }
                 }
                 if let error { Text(error).font(.caption).foregroundStyle(PulseTheme.textSecondary) }
@@ -336,6 +384,10 @@ struct NativeVoiceBioPanel: View {
             if next?.clip != receipt?.clip && playbackSource == .intro { cancelAction(); stopPlayback() }
             if (receipt == nil || receipt?.settings?.revision != next?.settings?.revision), candidate == nil,
                let serverVisibility = next?.settings?.visibility { visibility = serverVisibility }
+            if let review = removalReview, !review.matches(next) {
+                removalReview = nil
+                error = Self.removalChanged(next?.settings != nil)
+            }
             receipt=next
             if own{
                 let observed=await observeProfileAudioPublication(api:api,lane:"voice-bio",path:next?.clip?.path,
@@ -355,6 +407,10 @@ struct NativeVoiceBioPanel: View {
         } catch {
             guard owns(epoch, api), scenePhase == .active, actionGeneration == generation else { return }
             receipt = nil; reviewedScope = nil
+            if removalReview != nil {
+                removalReview = nil
+                error = Self.removalChanged(false)
+            }
             if playbackSource == .intro{cancelAction();stopPlayback()}
             if recorder != nil { error = "Couldn’t verify recording access. The new take was not kept." }
             stopCapture(discard:false)
@@ -468,9 +524,17 @@ struct NativeVoiceBioPanel: View {
         if discard { candidate = nil; uploadKey = nil; candidateRevision = nil; pendingSave = nil }
     }
 
-    private func save(_ settings: NativeVoiceBioReceipt.Settings, remove: Bool, keep: Bool, makePrivate: Bool = false) {
+    private func save(_ settings: NativeVoiceBioReceipt.Settings, remove: Bool, keep: Bool, makePrivate: Bool = false,
+                      reviewedRemoval: SavedIntroRemoval? = nil) {
         guard hasCurrentReview, own, action == nil, recorder == nil, scenePhase == .active, receipt?.settings?.revision == settings.revision else { return }
+        func sameRemovalVisit() -> Bool {
+            guard let review = reviewedRemoval else { return false }
+            return hasCurrentReview && review.scope == audioScope && review.visit == removalVisit &&
+                scenePhase == .active && session.isForeground
+        }
+        if remove && (!sameRemovalVisit() || reviewedRemoval?.matches(receipt) != true) { return }
         if !remove && !keep && (!settings.canRecord || candidateRevision != settings.revision || candidate == nil || uploadKey == nil) { return }
+        let expected = reviewedRemoval?.revision ?? settings.revision
         let epoch = session.sessionGeneration, api = session.api
         let recording = remove || keep ? nil : candidate
         let key = uploadKey
@@ -487,6 +551,19 @@ struct NativeVoiceBioPanel: View {
             defer { if actionGeneration == generation { action = nil } }
             do {
                 guard owns(epoch, api), hasCurrentReview, scenePhase == .active, actionGeneration == generation else { return }
+                if let review = reviewedRemoval {
+                    guard sameRemovalVisit() else { return }
+                    let fresh = try? await api.nativeVoiceBio(subject: subject)
+                    guard owns(epoch, api), actionGeneration == generation, sameRemovalVisit(),
+                          review.matches(receipt) else { return }
+                    guard review.matches(fresh) else {
+                        receipt = fresh
+                        reviewedScope = fresh == nil ? nil : audioScope
+                        if candidate == nil { visibility = fresh?.settings?.visibility ?? "private" }
+                        error = Self.removalChanged(fresh?.settings != nil)
+                        return
+                    }
+                }
                 if pending != nil {
                     await refresh(epoch, api)
                     guard owns(epoch, api), scenePhase == .active, actionGeneration == generation,
@@ -503,19 +580,23 @@ struct NativeVoiceBioPanel: View {
                         digest:PendingProfileAudioSave.digestOf(recording))
                     try journal.record(publication);pendingSave=publication
                 }
-                let next=try await api.saveNativeVoiceBio(path:path,keep:keep,visibility:chosen,revision:settings.revision,
+                if let review = reviewedRemoval, !sameRemovalVisit() || !review.matches(receipt) { return }
+                let next=try await api.saveNativeVoiceBio(path:path,keep:keep,visibility:chosen,revision:expected,
                     asset:keep ? settings.assetId:nil){
-                    owns(epoch,api)&&scenePhase == .active&&actionGeneration==generation
+                    owns(epoch,api)&&scenePhase == .active&&actionGeneration==generation&&
+                        (reviewedRemoval == nil || sameRemovalVisit())
                 }
-                guard owns(epoch, api), scenePhase == .active, actionGeneration == generation else { return }
+                guard owns(epoch, api), scenePhase == .active, actionGeneration == generation,
+                      reviewedRemoval == nil || sameRemovalVisit() else { return }
                 if let pendingSave,pendingSave.confirmed(owner:api.userId,route:"voice-bio",actualPath:next.clip?.path,
                     actualRevision:next.settings?.revision,actualVisibility:next.settings?.visibility){
                     try? journal.remove(pendingSave);recovery=nil
                 }
-                receipt=next;visibility=next.settings?.visibility ?? "private"
-                candidate=nil;uploadKey=nil;candidateRevision=nil;pendingSave=nil
+                receipt=next
+                if !remove { candidate=nil;uploadKey=nil;candidateRevision=nil;pendingSave=nil }
+                if candidate == nil { visibility=next.settings?.visibility ?? "private" }
             } catch {
-                guard owns(epoch, api), actionGeneration == generation else { return }
+                guard owns(epoch, api), actionGeneration == generation, reviewedRemoval == nil || sameRemovalVisit() else { return }
                 if let failure = error as? PulseAPIClient.Failure, let recording, let key, uploadKey == key,
                    scenePhase == .active,
                    failure.provesProfileAudioExpiry(owner: api.userId, key: key, bytes: recording, expectedPath: pendingSave?.path) {
@@ -602,7 +683,8 @@ struct NativeVoiceBioPanel: View {
     private func reset() {
         stopCapture(discard: true); stopPlayback()
         cancelAction()
-        receipt=nil;reviewedScope=nil;visibility="private";error=nil;confirmRemoval=false;recovery=nil
+        receipt=nil;reviewedScope=nil;visibility="private";error=nil;recovery=nil
+        removalReview = nil; removalVisit = UUID()
     }
 }
 

@@ -46,6 +46,18 @@ private const val maximumFrames = 15 * voiceRate
 private enum class VoiceBioPlayback { INTRO, DRAFT }
 private data class VoiceIntroSignal(val millis: Long, val level: Float)
 private data class VoiceIntroPosition(val fraction: Float, val durationMillis: Long)
+private data class VoiceIntroRemovalReview(
+    val visit: UUID, val revision: Long, val asset: String?, val path: String?, val audience: String,
+) {
+    fun matches(receipt: NativeVoiceBio?): Boolean {
+        val settings = receipt?.settings ?: return false
+        return settings.hasRecording && settings.revision == revision && settings.assetId == asset &&
+            receipt?.clip?.path == path && settings.visibility == audience
+    }
+}
+private fun voiceIntroRemovalChanged(confirmed: Boolean) = if (confirmed)
+    "The saved voice bio changed. Review the current version before removing it."
+else "Couldn’t confirm the saved voice bio. No removal was sent."
 
 @SuppressLint("MissingPermission")
 private suspend fun recordIntro(stop: AtomicBoolean, owns: () -> Boolean,
@@ -274,7 +286,8 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
     }
     fun resetMeter() { signal = null; inputHistory = emptyList() }
     var mutation by remember(bound, subject, epoch) { mutableStateOf<Job?>(null) }
-    var removal by remember(bound, subject, epoch) { mutableStateOf(false) }
+    var removalVisit by remember(bound, subject, epoch) { mutableStateOf(UUID.randomUUID()) }
+    var removal by remember(bound, subject, epoch) { mutableStateOf<VoiceIntroRemovalReview?>(null) }
     val stopRecording = remember(bound, subject, epoch) { AtomicBoolean(false) }
 
     suspend fun refresh() {
@@ -290,6 +303,10 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
         if(receipt?.clip!=next?.clip&&playbackSource==VoiceBioPlayback.INTRO)cancelPlayback()
         if (candidate == null && receipt?.settings?.revision != next?.settings?.revision) {
             visibility = next?.settings?.visibility ?: "private"
+        }
+        if (removal?.matches(next) == false) {
+            removal = null
+            error = voiceIntroRemovalChanged(next?.settings != null)
         }
         receipt=next
         if(own){
@@ -440,11 +457,16 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
         listen.start()
     }
 
-    fun save(settings: NativeVoiceBioSettings, remove: Boolean, keep: Boolean, makePrivate: Boolean = false) {
+    fun save(settings: NativeVoiceBioSettings, remove: Boolean, keep: Boolean, makePrivate: Boolean = false,
+             reviewedRemoval: VoiceIntroRemovalReview? = null) {
         if (!owns() || !own || mutation != null || captureCheck != null || recording != null ||
             !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) ||
             receipt?.settings?.revision != settings.revision) return
+        fun sameRemovalVisit() = owns() && reviewedRemoval?.visit == removalVisit &&
+            lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+        if (remove && (!sameRemovalVisit() || reviewedRemoval?.matches(receipt) != true)) return
         if (!remove && !keep && (candidateRevision != settings.revision || !settings.canRecord)) return
+        val expected = reviewedRemoval?.revision ?: settings.revision
         val local = if (remove || keep) null else candidate ?: return
         val chosen = if (remove || makePrivate) "private" else visibility
         val key = uploadKey
@@ -458,6 +480,18 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
         mutation = scope.launch {
             try {
                 if (!owns() || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@launch
+                if (reviewedRemoval != null) {
+                    if (!sameRemovalVisit()) return@launch
+                    val fresh = bound.nativeVoiceBio(subject).getOrNull()
+                    currentCoroutineContext().ensureActive()
+                    if (!sameRemovalVisit() || !reviewedRemoval.matches(receipt)) return@launch
+                    if (!reviewedRemoval.matches(fresh)) {
+                        receipt = fresh
+                        if (candidate == null) visibility = fresh?.settings?.visibility ?: "private"
+                        error = voiceIntroRemovalChanged(fresh?.settings != null)
+                        return@launch
+                    }
+                }
                 if (pending != null) {
                     refresh()
                     if (!owns() || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) ||
@@ -478,21 +512,27 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
                     pendingSave=publication
                 }
                 if(!owns()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@launch
-                val updated=bound.saveNativeVoiceBio(path,keep,chosen,settings.revision,settings.assetId?.takeIf{keep}){
-                    owns()&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+                if (reviewedRemoval != null && (!sameRemovalVisit() || !reviewedRemoval.matches(receipt))) return@launch
+                val updated=bound.saveNativeVoiceBio(path,keep,chosen,expected,settings.assetId?.takeIf{keep}){
+                    owns()&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)&&
+                        (reviewedRemoval == null || sameRemovalVisit())
                 }.getOrThrow()
-                if (!owns() || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@launch
+                if (!owns() || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) ||
+                    (reviewedRemoval != null && !sameRemovalVisit())) return@launch
                 if(publication?.confirmed(viewer,"voice-bio",updated.clip?.path,updated.settings?.revision,updated.settings?.visibility)==true){
                     bound.clearProfileAudioPublication("voice-bio",publication)
                     recovery=null
                 }
                 receipt=updated
-                pendingSave=null;error=null
-                candidate = null; uploadKey = null; candidateRevision = null
-                visibility = updated.settings?.visibility ?: "private"
+                error=null
+                if (!remove) {
+                    pendingSave=null
+                    candidate=null; uploadKey=null; candidateRevision=null
+                }
+                if (candidate == null) visibility = updated.settings?.visibility ?: "private"
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (failure: Exception) {
-                if (owns()) {
+                if (owns() && (reviewedRemoval == null || sameRemovalVisit())) {
                     if (failure is app.pulse.core.result.UnusedProfileAudioExpired && local != null && key != null &&
                         lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) && uploadKey == key &&
                         failure.proof.matches(viewer, key, local, pendingSave?.path)) {
@@ -521,7 +561,7 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
             if (event == Lifecycle.Event.ON_PAUSE) {
                 captureCheck?.cancel(); captureCheck = null
                 recording?.cancel();resetMeter();cancelPlayback()
-                receipt = null; removal = false
+                receipt = null; removal = null; removalVisit = UUID.randomUUID()
             }
             if (event == Lifecycle.Event.ON_STOP && pendingSave == null) {
                 candidate = null; uploadKey = null; candidateRevision = null
@@ -611,7 +651,7 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
                 }
                 if (draft) position?.let { VoiceIntroPlaybackPosition("Draft preview", it) }
                 val stale = candidateRevision != settings.revision
-                if (stale) Text("Your voice bio changed elsewhere. Preview or discard this draft, then record again to publish.",
+                if (stale) Text("The saved voice bio changed. You can preview or discard this draft. Record a new take to publish.",
                     color = MirrorArt.TextSoft, style = MaterialTheme.typography.bodySmall)
                 FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){
                     Button(onClick={save(settings,false,false)},enabled=mutation==null&&!stale){
@@ -630,14 +670,35 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
                 TextButton(onClick = { save(settings, remove = false, keep = true, makePrivate = true) },
                     enabled = mutation == null) { Text("Keep recording, make private") }
             }
-            TextButton(onClick = { removal = true }, enabled = mutation == null && captureCheck == null && recording == null) { Text("Remove voice bio", color = MaterialTheme.colorScheme.error) }
-            if (removal) AlertDialog(
-                onDismissRequest = { removal = false },
-                title = { Text("Remove the voice bio?") },
-                text = { Text("Only this recording is removed from your profile.") },
-                confirmButton = { TextButton(onClick = { removal = false; save(settings, true, false) }) { Text("Remove", color = MaterialTheme.colorScheme.error) } },
-                dismissButton = { TextButton(onClick = { removal = false }) { Text("Keep") } },
-            )
+            TextButton(onClick = {
+                val review = VoiceIntroRemovalReview(removalVisit, settings.revision, settings.assetId, loaded.clip?.path, settings.visibility)
+                if (owns() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) && review.matches(receipt) &&
+                    mutation == null && captureCheck == null && recording == null) removal = review
+            }, enabled = mutation == null && captureCheck == null && recording == null) {
+                Text("Remove voice bio", color = MaterialTheme.colorScheme.error)
+            }
+            removal?.let { review ->
+                fun close() { if (removal === review) removal = null }
+                AlertDialog(
+                    onDismissRequest = ::close,
+                    title = { Text("Remove the voice bio?") },
+                    text = { Text("Only this saved recording is removed from your profile.") },
+                    confirmButton = {
+                        TextButton(onClick = confirm@{
+                            if (removal !== review) return@confirm
+                            close()
+                            val current = receipt
+                            val reviewed = current?.settings
+                            if (reviewed == null || !review.matches(current)) {
+                                error = voiceIntroRemovalChanged(reviewed != null)
+                                return@confirm
+                            }
+                            save(reviewed, remove = true, keep = false, reviewedRemoval = review)
+                        }) { Text("Remove", color = MaterialTheme.colorScheme.error) }
+                    },
+                    dismissButton = { TextButton(onClick = ::close) { Text("Keep") } },
+                )
+            }
         }
         error?.let { Text(it, color = MirrorArt.TextSoft, style = MaterialTheme.typography.bodySmall) }
     }
