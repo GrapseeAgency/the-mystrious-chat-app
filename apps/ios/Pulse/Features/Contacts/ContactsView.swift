@@ -647,6 +647,7 @@ struct AnuxeveExplorePanel: View {
     @State private var opened=false
     @State private var error:String?
     @State private var saveError:String?
+    private let privacySaveUnconfirmed = "Save wasn’t confirmed. Check your last confirmed settings before trying again."
     @State private var unsupported=false
     private struct ExploreScope: Equatable {
         let epoch: UUID
@@ -738,11 +739,12 @@ struct AnuxeveExplorePanel: View {
                 .buttonStyle(.borderless)
                 .disabled(exploreScope == nil)
                 if opened{
+                    if currentSettings, let saveError { Text(saveError).font(.caption).foregroundStyle(.secondary) }
                     if currentSettings,let error{Text(error).font(.caption);Button("Retry settings"){retry+=1}}
                     if currentSettings,unsupported{Text("Explore is not available on this server.").font(.caption)}
                     if !currentSettings || (confirmed==nil&&error==nil && !unsupported){ProgressView("Loading discovery settings…")}
                     if currentSettings,let pref=draft ?? confirmed{
-                        if let saveError{Text(saveError).font(.caption).foregroundStyle(.secondary)}
+                        if let saved = confirmed { Text(confirmedPrivacyLabel(saved)).font(.subheadline.weight(.semibold)) }
                         Text("Choose who can discover you. No GPS or precise location is collected.").font(.caption).foregroundStyle(.secondary)
                         let visibility=Binding(get:{pref.visibility},set:{v in
                             var next=pref;next.visibility=v;next.region=v=="region" ? pref.region ?? "":nil
@@ -775,11 +777,10 @@ struct AnuxeveExplorePanel: View {
                             let regionValid=pref.visibility != "region" || !(pref.region ?? "").trimmingCharacters(in:.whitespacesAndNewlines).isEmpty
                             let worldwideValid=supportsRegionFilter || (pref.worldwideRegion ?? "").trimmingCharacters(in:.whitespacesAndNewlines).isEmpty
                             if reviewNeeded{
-                                Text("Your saved discovery settings changed. The draft hasn’t been applied.").font(.caption)
+                                Text("Your draft is based on older settings. Compare it with the last confirmed settings before saving again.").font(.caption)
                                 Button("Review my draft against the latest settings"){
                                     retireDirectory();draft=AnuxeveDiscoveryPreference(visibility:pref.visibility,region:pref.region,
                                         revision:saved.revision,worldwideRegion:pref.worldwideRegion)
-                                    saveError=nil
                                 }.disabled(saveIntent != nil)
                             }
                             if !regionValid{Text("Enter a province or state to use Region.").font(.caption)}
@@ -795,8 +796,7 @@ struct AnuxeveExplorePanel: View {
                             }.disabled(saveIntent != nil)
                         }
                         if privacyPending { Text("Save or discard the privacy change before browsing.").font(.caption) }
-                        if confirmed?.visibility=="off"{Text("You are hidden from Explore.").font(.caption)}
-                        else if confirmed != nil{
+                        if let saved = confirmed, saved.visibility != "off" {
                             if confirmed?.visibility == "region" {
                                 Text("People in your chosen region").font(.subheadline.weight(.semibold))
                                     .accessibilityAddTraits(.isHeader)
@@ -924,6 +924,7 @@ struct AnuxeveExplorePanel: View {
         .task(id:saveIntent){await save()}
         .onChange(of:scenePhase){_,phase in
             if phase != .active {
+                if saveIntent != nil { saveError = privacySaveUnconfirmed }
                 settingsRead=UUID();confirmed=nil;supportsRegionFilter=false;supportsSaveProof=false
                 saveIntent=nil;retireDirectory()
             }
@@ -964,6 +965,19 @@ struct AnuxeveExplorePanel: View {
             Text(title).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
         }
     }
+    // A signed read describes current saved settings; it isn't proof of a specific attempted write.
+    private func confirmedPrivacyLabel(_ saved: AnuxeveDiscoveryPreference) -> String {
+        switch saved.visibility {
+        case "region":
+            return "Last confirmed: Nearby · " + (saved.region ?? "")
+        case "global":
+            guard supportsRegionFilter else { return "Last confirmed: Worldwide" }
+            return "Last confirmed: Worldwide" + (saved.worldwideRegion.map { " · shared region: " + $0 } ?? " · no region shared")
+        default:
+            return "Last confirmed: Hidden"
+        }
+    }
+
     @ViewBuilder private var visibilityOptions:some View{
         Text("Hidden").tag("off");Text("Nearby").tag("region");Text("Worldwide").tag("global")
     }
@@ -1143,11 +1157,11 @@ struct AnuxeveExplorePanel: View {
             guard current(gen,client),scenePhase == .active,saveIntent==pref else{return}
             confirmed=r.preference;supportsRegionFilter=r.canShareWorldwideRegion==true;supportsSaveProof=r.saveOperationVersion==1
             requiresProof=requiresProof || r.resultProofVersion==1
-            draft=nil;error=nil;page=nil;query="";input="";after="";regionInput="";regionQuery=nil
+            draft=nil;saveError=nil;error=nil;page=nil;query="";input="";after="";regionInput="";regionQuery=nil
         }catch{
             if current(gen,client){
                 await load()
-                if current(gen,client){saveError="Privacy change not confirmed. Review your settings before retrying."}
+                if current(gen,client){saveError=privacySaveUnconfirmed}
             }
         }
     }

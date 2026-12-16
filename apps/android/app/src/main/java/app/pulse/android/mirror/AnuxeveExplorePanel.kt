@@ -31,6 +31,18 @@ private enum class ExploreNoticeKind(val message: String) {
     Removed("This profile is no longer in these results."),
 }
 private data class ExploreNotice(val tap: ExploreTap, val kind: ExploreNoticeKind)
+private const val PRIVACY_SAVE_UNCONFIRMED =
+    "Save wasn’t confirmed. Check your last confirmed settings before trying again."
+
+/** This label describes the signed owner snapshot, never the editable draft or an inferred save. */
+private fun confirmedDiscoveryLabel(saved: AnuxeveDiscoveryPreference, supportsRegionFilter: Boolean): String =
+    when (saved.visibility) {
+        "region" -> "Last confirmed: Nearby · " + saved.region.orEmpty()
+        "global" -> "Last confirmed: Worldwide" + if (supportsRegionFilter) {
+            saved.worldwideRegion?.let { " · shared region: " + it } ?: " · no region shared"
+        } else ""
+        else -> "Last confirmed: Hidden"
+    }
 
 /** The two displayed directories are disjoint, using Spotlight's current lease at this instant. */
 private fun AnuxeveDiscoveryPage.peopleOnSurface(spotlight: Boolean, now: Long): List<app.pulse.protocol.AnuxeveDiscoveryPerson> {
@@ -102,6 +114,7 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
     DisposableEffect(lifecycle,bound,epoch){
         val observer=LifecycleEventObserver{_,event->
             if(event==Lifecycle.Event.ON_PAUSE){
+                if (busy) saveError = PRIVACY_SAVE_UNCONFIRMED
                 settingsRead++;confirmed=null;supportsRegionFilter=false;supportsSaveProof=false;unavailable=false
                 retireDirectory()
             }
@@ -302,6 +315,7 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
     if(!current())return
     Column(Modifier.fillMaxWidth().padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
         TextButton(onClick=onClose){Text("Close Explore")}
+        saveError?.let{Text(it,color=MaterialTheme.colorScheme.error)}
         if(error!=null){
             Text(error.orEmpty());TextButton(onClick={retry++}){Text("Retry settings")};return@Column
         }
@@ -314,8 +328,8 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
             }
             return@Column
         }
-        saveError?.let{Text(it,color=MaterialTheme.colorScheme.error)}
         val pref=draft?:saved
+        Text(confirmedDiscoveryLabel(saved, supportsRegionFilter), style = MaterialTheme.typography.titleSmall)
         Text("Choose who can discover you. No GPS or precise location is collected.",style=MaterialTheme.typography.bodySmall)
         FlowRow(horizontalArrangement=Arrangement.spacedBy(4.dp)){
             listOf("off" to "Hidden","region" to "Nearby","global" to "Worldwide").forEach{(mode,label)->
@@ -339,10 +353,9 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
             val regionValid=pref.visibility!="region"||!pref.region.isNullOrBlank()
             val worldwideValid=supportsRegionFilter||pref.worldwideRegion.isNullOrBlank()
             if(reviewNeeded){
-                Text("Your saved discovery settings changed. The draft hasn’t been applied.")
+                Text("Your draft is based on older settings. Compare it with the last confirmed settings before saving again.")
                 TextButton(enabled=!busy,onClick={
                     retireDirectory();draft=pref.copy(revision=saved.revision)
-                    saveError=null
                 }){Text("Review my draft against the latest settings")}
             }
             if(!regionValid)Text("Enter a province or state to use Nearby.")
@@ -365,8 +378,8 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
                                 current()&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)&&confirmed?.revision==submitted.revision
                             }
                             if(!current()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@launch
-                            result.fold(onSuccess={confirmed=it.preference;supportsRegionFilter=it.canShareWorldwideRegion;supportsSaveProof=it.saveOperationVersion==1;requiresProof=requiresProof||it.resultProofVersion==1;draft=null;page=null;after="";query="";input="";
-                                regionInput="";regionQuery=null},onFailure={saveError="Privacy change not confirmed. Review your settings before retrying.";load()})
+                            result.fold(onSuccess={confirmed=it.preference;supportsRegionFilter=it.canShareWorldwideRegion;supportsSaveProof=it.saveOperationVersion==1;requiresProof=requiresProof||it.resultProofVersion==1;draft=null;saveError=null;page=null;after="";query="";input="";
+                                regionInput="";regionQuery=null},onFailure={saveError=PRIVACY_SAVE_UNCONFIRMED;load()})
                         }finally{busy=false}
                     }
                 }){Text("Save privacy")}
@@ -374,8 +387,7 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
             }
         }
         if (privacyPending()) Text("Save or discard the privacy change before browsing.")
-        if(saved?.visibility=="off")Text("You are hidden from Explore.")
-        else if(saved!=null){
+        if(saved.visibility!="off"){
             if (saved.visibility == "region") Text("People in your chosen region", style=MaterialTheme.typography.titleSmall)
             if(saved.visibility=="global") DiscoveryBoostControl(bound, owner, epoch) { after="";browseRetry++ }
             val searchKeys = KeyboardOptions(imeAction = ImeAction.Search)
