@@ -1045,6 +1045,7 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, account: Pulse
     val owner = remember { repository.attachmentSessionKey() }
     val context = androidx.compose.ui.platform.LocalContext.current
     val previewAudio = app.pulse.feature.stories.rememberStoryAudioPrivacy()
+    var clipSoundOpen by remember(owner) { mutableStateOf(false) }
     var cs by remember { mutableStateOf(ComposerState()) }
     var storyMusic by remember { mutableStateOf("none") }
     var videoSticker by remember { mutableStateOf("none") }
@@ -1281,7 +1282,12 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, account: Pulse
                                 removal == null && ownsDraft() && pickerOwner == null && !cs.posting && !cs.uploading &&
                                     cs.mode == ComposerState.Mode.VIDEO && draftVideo?.localId == selectedPath &&
                                     lifecycle.currentState == Lifecycle.State.RESUMED
-                            }, modifier = Modifier.fillMaxSize())
+                            }, modifier = Modifier.fillMaxSize(), soundtrack = storyMusic,
+                            soundPreviewAllowed = soundtrackAvailable && stickerReady,
+                            onSoundPreviewChanged = { active ->
+                                if (active) previewAudio.stopPreview()
+                                clipSoundOpen = active
+                            })
                     } else {
                         Text(if (cs.uploading) "Preparing video…" else if (selectedPath != null)
                             "Video selected" else "Choose an MP4 up to 10 MiB", color = MirrorArt.Text)
@@ -1301,7 +1307,8 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, account: Pulse
                     onClick = { openMediaPicker(if (photo) ComposerState.Mode.PHOTO else ComposerState.Mode.VIDEO) },
                 ) { Text(if (photo) { if (hasMedia) "Replace photo" else "Choose photo" }
                          else { if (hasMedia) "Replace video" else "Choose video" }) }
-                if (!photo && hasMedia) Text("Video preview is muted. Preview the soundtrack separately.", color = MirrorArt.Dim, fontSize = 12.sp)
+                if (!photo && hasMedia) Text("Choose Preview with sound to hear the clip, then play the selected track to hear the mix.",
+                    color = MirrorArt.Dim, fontSize = 12.sp)
             }
             if (visibleRemovalMedia != null) {
                 val mode = cs.mode
@@ -1340,7 +1347,7 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, account: Pulse
                         onClick = { if (storyMusic != track) { previewAudio.stopPreview(); storyMusic = track } },
                         label = { Text(if (track == "none") "No music" else track.replaceFirstChar { it.uppercase() }) })
                 }
-                if (mayPreviewMusic() && soundtrackAvailable) androidx.compose.runtime.key(storyMusic, cs.mode, draftPhoto, draftVideo) {
+                if (!clipSoundOpen && mayPreviewMusic() && soundtrackAvailable) androidx.compose.runtime.key(storyMusic, cs.mode, draftPhoto, draftVideo) {
                     app.pulse.feature.stories.StoryMusicPreview(storyMusic, audioPrivacy = previewAudio, draftPlaybackAllowed = ::mayPreviewMusic)
                 }
             }

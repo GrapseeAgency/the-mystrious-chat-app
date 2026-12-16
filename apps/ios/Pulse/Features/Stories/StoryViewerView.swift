@@ -1788,6 +1788,8 @@ struct StoryVideoStage: View {
     @ObservedObject var audioPrivacy:StoryAudioPrivacy
     var muted = false
     var allowsExternalPlayback = true
+    var editorPreview = false
+    var onEditorAudioInterrupted: () -> Void = {}
     var onFirstFrame: () -> Void = {}
     var onUnavailable: () -> Void = {}
     let load: () async throws -> URL
@@ -1853,15 +1855,18 @@ struct StoryVideoStage: View {
                             .position(x: left + x, y: top + y)
                     }.allowsHitTesting(false)
                 }
-                if !paused && !muted {
-                    StoryMusicPreview(track:soundtrack,mixWithVideo:true,audioPrivacy:audioPrivacy) { audible in
+                if !paused && !muted && (!editorPreview || displayedPlayer === player) {
+                    StoryMusicPreview(track:soundtrack,mixWithVideo:true,audioPrivacy:audioPrivacy,
+                                      playbackAllowed: editorPreview ? {
+                                          shouldPlay && displayedPlayer === player && player.timeControlStatus == .playing
+                                      } : nil) { audible in
                         player.volume = audible ? 0.25 : 1
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
                     .padding(.leading, 20)
-                    .padding(.bottom, 106)
+                    .padding(.bottom, editorPreview ? 54 : 106)
                 }
-                if !paused && !muted && audioPrivacy.videoSilenced {
+                if !paused && !muted && !editorPreview && audioPrivacy.videoSilenced {
                     Button {
                         audioPrivacy.allowVideo()
                     } label:{
@@ -1878,7 +1883,7 @@ struct StoryVideoStage: View {
                 ProgressView().tint(.white)
             }
         }
-        .accessibilityLabel(muted ? "Video editor preview" : "Video story")
+        .accessibilityLabel(editorPreview || muted ? "Video editor preview" : "Video story")
         .task(id: storyID) {
             do {
                 let file = try await load()
@@ -1912,11 +1917,14 @@ struct StoryVideoStage: View {
         .onChange(of:wantsVideoAudio,initial:true){_,enabled in
             syncVideoAudio(enabled)
         }
+        .onChange(of: audioPrivacy.videoSilenced) { _, silent in
+            if editorPreview && !muted && silent { onEditorAudioInterrupted() }
+        }
         .onChange(of:audioPrivacy.routeLoss){_,_ in
             // AVPlayer may have paused itself after an unplug. Continue
             // images only; explicitly keep the decoded audio path silent.
             player?.isMuted=true
-            if shouldPlay && phase == .active{player?.play()}
+            if !editorPreview && shouldPlay && phase == .active{player?.play()}
         }
         .task(id: shouldPlay) {
             guard shouldPlay, let engine = player else { return }

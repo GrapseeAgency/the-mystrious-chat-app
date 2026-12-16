@@ -902,6 +902,9 @@ fun VideoStoryStage(
     touchNavigation = touchNavigation, onFirstFrame = onFirstFrame, onUnavailable = onUnavailable, onFinish = onFinish,
 )
 
+private data class DraftVideoSound(val filter: String, val sticker: String, val soundtrack: String?)
+private class DraftVideoPreview(val sound: DraftVideoSound?, val privacy: StoryAudioPrivacy? = null)
+
 @Composable
 fun StoryComposerVideoPreview(
     uploadedPath: String,
@@ -911,21 +914,63 @@ fun StoryComposerVideoPreview(
     enabled: Boolean,
     owns: () -> Boolean,
     modifier: Modifier = Modifier,
+    soundtrack: String? = null,
+    soundPreviewAllowed: Boolean = false,
+    onSoundPreviewChanged: (Boolean) -> Unit = {},
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
-    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
-    var preview by remember(uploadedPath) { mutableStateOf(false) }
-    LaunchedEffect(enabled) { if (!enabled) preview = false }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val phase by lifecycle.currentStateFlow.collectAsState()
+    // A guard is used by at most one audible audition; an old callback holds only the old guard.
+    var soundGeneration by remember(uploadedPath) { mutableStateOf(Any()) }
+    val readyAudio = androidx.compose.runtime.key(uploadedPath, soundGeneration) { rememberStoryAudioPrivacy() }
+    val notify by rememberUpdatedState(onSoundPreviewChanged)
+    var preview by remember(uploadedPath) { mutableStateOf<DraftVideoPreview?>(null) }
+    var failed by remember(uploadedPath) { mutableStateOf(false) }
+    val reviewed = DraftVideoSound(filter, sticker, soundtrack?.takeUnless { it == "none" })
+    val opening = preview
+
+    fun retire() {
+        val ended = preview ?: return
+        preview = null
+        ended.privacy?.let {
+            it.stopPreview()
+            soundGeneration = Any()
+            notify(false)
+        }
+    }
+    fun current(ticket: DraftVideoPreview): Boolean {
+        val audio = ticket.privacy
+        return preview === ticket && enabled && owns() && lifecycle.currentState == Lifecycle.State.RESUMED &&
+            (ticket.sound == null || (soundPreviewAllowed && ticket.sound == reviewed &&
+                audio != null && audio.watching && !audio.videoSilenced))
+    }
+
+    DisposableEffect(lifecycle, uploadedPath) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) retire()
+        }
+        lifecycle.addObserver(observer)
+        onDispose {
+            lifecycle.removeObserver(observer)
+            retire()
+        }
+    }
+    LaunchedEffect(opening, enabled, soundPreviewAllowed, reviewed, phase, opening?.privacy?.watching, opening?.privacy?.videoSilenced) {
+        if (opening != null && preview === opening && !current(opening)) retire()
+    }
+
     Box(modifier, contentAlignment = Alignment.Center) {
-        if (preview && enabled && owns()) {
-            // Keep the original upload untouched; render the same pixels and
-            // overlay as the recipient viewer, from the exact selected bytes.
-            androidx.compose.runtime.key(uploadedPath, filter) {
+        if (opening != null && current(opening)) {
+            val sound = opening.sound
+            // The real viewer decodes this exact local file; neither preview path creates a publication.
+            androidx.compose.runtime.key(uploadedPath, filter, opening) {
                 StoryVideoPlayback(
-                    identity = uploadedPath, caption = "", music = null, sticker = sticker,
-                    videoFilter = filter, lifecycle = lifecycle, paused = false, muted = true,
-                    showCaption = false, showSoundtrackControl = false, soundtrackAudible = false,
-                    owns = owns, load = {
+                    identity = uploadedPath, caption = "", music = sound?.soundtrack, sticker = sticker,
+                    videoFilter = filter, lifecycle = lifecycle, paused = false, muted = sound == null,
+                    showCaption = false, showSoundtrackControl = sound != null, soundtrackAudible = false,
+                    audioPrivacy = opening.privacy, draftingSound = sound != null,
+                    owns = { current(opening) }, load = {
                         var temporary: java.io.File? = null
                         try {
                             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
@@ -939,17 +984,32 @@ fun StoryComposerVideoPreview(
                             temporary?.delete()
                             throw failure
                         }
-                    }, onProgress = { _, _ -> }, onFinish = { preview = false },
+                    }, onProgress = { _, _ -> }, onUnavailable = {
+                        if (preview === opening) { failed = true; retire() }
+                    }, onFinish = { if (preview === opening) retire() },
                 )
             }
             TextButton(
-                onClick = { preview = false },
+                onClick = { if (preview === opening) retire() },
                 modifier = Modifier.align(Alignment.BottomCenter)
                     .background(Color.Black.copy(alpha = .72f), RoundedCornerShape(12.dp)),
             ) { Text("Close preview", color = Color.White) }
         } else {
-            TextButton(onClick = { if (owns()) preview = true }, enabled = enabled) {
-                Text("Play video preview")
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                if (failed) Text("Couldn’t play this preview.", color = Color.White)
+                TextButton(onClick = {
+                    if (preview == null && enabled && owns() && lifecycle.currentState == Lifecycle.State.RESUMED) {
+                        failed = false; preview = DraftVideoPreview(null)
+                    }
+                }, enabled = enabled) { Text("Play muted preview") }
+                if (soundPreviewAllowed) TextButton(onClick = {
+                    if (preview == null && enabled && owns() && lifecycle.currentState == Lifecycle.State.RESUMED && readyAudio.watching) {
+                        notify(true)
+                        readyAudio.allowVideo()
+                        failed = false
+                        preview = DraftVideoPreview(reviewed, readyAudio)
+                    }
+                }, enabled = enabled && readyAudio.watching) { Text("Preview with sound") }
             }
         }
     }
@@ -985,13 +1045,15 @@ private fun StoryVideoPlayback(
     touchNavigation: (@Composable () -> Unit)? = null,
     onFirstFrame: (() -> Unit)? = null,
     onUnavailable: (() -> Unit)? = null,
+    draftingSound: Boolean = false,
     onFinish: () -> Unit,
 ) {
     var local by remember(identity) { mutableStateOf<String?>(null) }
     var view by remember(identity) { mutableStateOf<android.widget.VideoView?>(null) }
     var engine by remember(identity) { mutableStateOf<android.media.MediaPlayer?>(null) }
     var texture by remember(identity) { mutableStateOf<FilteredStoryVideoTexture?>(null) }
-    val filter = videoFilter?.takeIf { it in setOf("warm", "cool", "mono") }
+    // An audible draft uses the same decoder with explicit focus-loss observation, even when unfiltered.
+    val filter = videoFilter?.takeIf { it in setOf("warm", "cool", "mono") } ?: "original".takeIf { draftingSound }
     var mixing by remember(identity) { mutableStateOf(false) }
     var aspect by remember(identity) { mutableStateOf<Float?>(null) }
     var prepared by remember(identity) { mutableStateOf(false) }
@@ -1085,7 +1147,10 @@ private fun StoryVideoPlayback(
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             if (!ownsCurrent()) return@repeatOnLifecycle
             try {
-                if (filtered != null && !filtered.play()) return@repeatOnLifecycle
+                if (filtered != null && !filtered.play()) {
+                    if (draftingSound && ownsCurrent()) failPlayback()
+                    return@repeatOnLifecycle
+                }
                 original?.start()
                 while (isActive) {
                     if (!ownsCurrent() || pauseNow) break
@@ -1127,6 +1192,10 @@ private fun StoryVideoPlayback(
                         },
                         onFrame = ::framePresented,
                         onFailure = ::failPlayback,
+                        onAudioFocusLost = if (draftingSound && privacy != null) ({
+                            // An old decoder's focus callback cannot stop a different, newly reviewed audition.
+                            if (!unavailable && ownsCurrent()) privacy.stopPreview()
+                        }) else null,
                         onComplete = {
                             if (!unavailable && !pauseNow && ownsCurrent() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
                                 if (hasFrameForCurrentPlayer()) {
@@ -1182,10 +1251,15 @@ private fun StoryVideoPlayback(
         }
         // Navigation belongs above the decoded picture but below explicit media controls.
         touchNavigation?.invoke()
-        if (showSoundtrackControl && prepared && !paused && !unavailable && ownsCurrent() && music != null && music != "none") {
-            Box(Modifier.align(Alignment.BottomStart).padding(start = 20.dp, bottom = 106.dp)
+        if (showSoundtrackControl && prepared && !paused && !unavailable && ownsCurrent() && music != null && music != "none" &&
+            (!draftingSound || hasFrameForCurrentPlayer())) {
+            Box(Modifier.align(Alignment.BottomStart).padding(start = 20.dp, bottom = if (draftingSound) 50.dp else 106.dp)
                 .background(Color.Black.copy(alpha = 0.66f), RoundedCornerShape(20.dp))) {
-                StoryMusicPreview(music,mixWithVideo=true,audioPrivacy=privacy,onAudible={mixing=it})
+                StoryMusicPreview(music,mixWithVideo=true,audioPrivacy=privacy,
+                    playbackAllowed=if (draftingSound) ({
+                        ownsCurrent() && !pauseNow && hasFrameForCurrentPlayer() && texture?.isPlayingVideo == true
+                    }) else null,
+                    onAudible={mixing=it})
             }
         }
         if(prepared && !unavailable && !paused && privacy!=null && privacy.videoSilenced && ownsCurrent()){

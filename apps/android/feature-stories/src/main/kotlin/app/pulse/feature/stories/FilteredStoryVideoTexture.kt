@@ -42,10 +42,11 @@ internal class FilteredStoryVideoTexture(
     private val onFrame: (MediaPlayer) -> Unit,
     private val onFailure: () -> Unit,
     private val onComplete: () -> Unit,
+    private val onAudioFocusLost: (() -> Unit)? = null,
 ) : TextureView(context), TextureView.SurfaceTextureListener {
     private val attributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
         .setContentType(AudioAttributes.CONTENT_TYPE_MOVIE).build()
-    private val focus = StoryAudioFocus(context, attributes, AudioManager.AUDIOFOCUS_GAIN) { pause() }
+    private val focus = StoryAudioFocus(context, attributes, AudioManager.AUDIOFOCUS_GAIN) { lostAudioFocus() }
     private var focusHeld = false
     private var player: MediaPlayer? = null
     private var surface: Surface? = null
@@ -64,12 +65,13 @@ internal class FilteredStoryVideoTexture(
         contentDescription = "Filtered video story"
         surfaceTextureListener = this
         val matrix = when (filter) {
+            "original" -> null
             "warm" -> ColorMatrix(floatArrayOf(1.06f,0f,0f,0f,5f, 0f,1.01f,0f,0f,1f, 0f,0f,0.91f,0f,0f, 0f,0f,0f,1f,0f))
             "cool" -> ColorMatrix(floatArrayOf(0.92f,0f,0f,0f,0f, 0f,1.01f,0f,0f,1f, 0f,0f,1.08f,0f,5f, 0f,0f,0f,1f,0f))
             "mono" -> ColorMatrix().apply { setSaturation(0f) }
             else -> error("Unsupported video filter")
         }
-        setLayerPaint(Paint().apply { colorFilter = ColorMatrixColorFilter(matrix) })
+        matrix?.let { setLayerPaint(Paint().apply { colorFilter = ColorMatrixColorFilter(it) }) }
     }
 
     fun play(): Boolean {
@@ -80,6 +82,12 @@ internal class FilteredStoryVideoTexture(
             if (!focusHeld) return false
         }
         return runCatching { active.start(); true }.getOrElse { fail(); false }
+    }
+
+    private fun lostAudioFocus() {
+        val hadFocus = focusHeld && !destroyed
+        pause()
+        if (hadFocus) onAudioFocusLost?.invoke()
     }
 
     fun pause() {

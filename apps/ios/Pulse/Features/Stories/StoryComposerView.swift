@@ -36,6 +36,20 @@ struct StoryComposerView: View {
         var uploadedPath:String?
     }
     @State private var showingVideoPreview = false
+    @State private var soundPreview: DraftSoundPreview?
+    private struct DraftSoundChoice: Equatable {
+        let target: RemovalTarget
+        let soundtrack: String
+        let filter: String
+        let sticker: String
+    }
+    @MainActor
+    private final class DraftSoundPreview {
+        let id = UUID()
+        let audio = StoryAudioPrivacy()
+        let choice: DraftSoundChoice
+        init(_ choice: DraftSoundChoice) { self.choice = choice }
+    }
     @State private var removal: RemovalIntent?
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var mutedPreviewAudio=StoryAudioPrivacy()
@@ -148,11 +162,23 @@ struct StoryComposerView: View {
         }
     }
 
+    private var reviewedVideoSound: DraftSoundChoice? {
+        guard removal == nil, let target = activeRemovalTarget, target.mode == .video,
+              soundtrackChoices.contains(music), !videoSticker.contains(":") || canPositionVideoSticker else { return nil }
+        return DraftSoundChoice(target: target, soundtrack: music, filter: videoFilter, sticker: videoSticker)
+    }
+
+    private func stopVideoPreview() {
+        let retired = soundPreview
+        showingVideoPreview = false
+        soundPreview = nil
+        retired?.audio.silence()
+    }
+
     private func reviewRemoval(_ target: RemovalTarget) {
         guard removal == nil, activeRemovalTarget == target else { return }
         soundtrackPreviewAudio.silence()
-        mutedPreviewAudio.silence()
-        showingVideoPreview = false
+        stopVideoPreview()
         removal = RemovalIntent(target)
     }
 
@@ -168,7 +194,7 @@ struct StoryComposerView: View {
             placement = StoryStickerPlacement(); placementDraft = placement
             cs.imagePath = nil
         case .video:
-            showingVideoPreview = false; draftVideo = nil
+            stopVideoPreview(); draftVideo = nil
             videoFilter = "original"; videoSticker = "none"
             cs.videoPath = nil
         case .text: return
@@ -348,6 +374,9 @@ struct StoryComposerView: View {
             }
         }
         .modifier(StoryAudioProtection(privacy: soundtrackPreviewAudio))
+        .onChange(of: reviewedVideoSound) { _, choice in
+            if let soundPreview, soundPreview.choice != choice { stopVideoPreview() }
+        }
         .task(id: gateStarted) {
             guard let started = gateStarted else { return }
             do { try await Task.sleep(for: .milliseconds(motionIntensity == .gentle ? 730 : 570)) } catch { return }
@@ -355,16 +384,16 @@ struct StoryComposerView: View {
         }
         .onChange(of: motionIntensity) { _, _ in gateStarted = nil }
         .onChange(of: mayAnimateGate) { _, allowed in if !allowed { gateStarted = nil } }
-        .onDisappear { retireCaptionInput(); removal = nil; gateStarted = nil; soundtrackPreviewAudio.silence(); operations.stop() }
+        .onDisappear { retireCaptionInput(); removal = nil; gateStarted = nil; stopVideoPreview(); soundtrackPreviewAudio.silence(); operations.stop() }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification)) { _ in
-            retireCaptionInput(); removal = nil; showingVideoPreview = false
+            retireCaptionInput(); removal = nil; stopVideoPreview()
         }
-        .onChange(of: scenePhase) { _, phase in if phase != .active { retireCaptionInput(); removal = nil; showingVideoPreview = false } }
+        .onChange(of: scenePhase) { _, phase in if phase != .active { retireCaptionInput(); removal = nil; stopVideoPreview() } }
         .onChange(of: activeRemovalTarget) { _, target in if removal?.target != target { removal = nil } }
         .onChange(of: cs.mode) { _, _ in
-            retireCaptionInput(); gateStarted = nil; soundtrackPreviewAudio.silence(); showingVideoPreview = false
+            retireCaptionInput(); gateStarted = nil; soundtrackPreviewAudio.silence(); stopVideoPreview()
         }
-        .onChange(of: cs.posting) { _, posting in if posting { showingVideoPreview = false } }
+        .onChange(of: cs.posting) { _, posting in if posting { stopVideoPreview() } }
         .onChange(of: draftScope) { previous, current in
             if let previous, previous != current { closeRetiredDraft() }
         }
@@ -434,7 +463,7 @@ struct StoryComposerView: View {
                     Text(track == "none" ? "No music" : track.capitalized).tag(track)
                 }
             }.tint(editorAccent)
-            if let scope, mayPreview() {
+            if let scope, mayPreview(), soundPreview == nil {
                 StoryMusicPreview(track: track, audioPrivacy: soundtrackPreviewAudio, draftPlaybackAllowed: mayPreview)
                     .id("\(scope.epoch)|\(mode)|\(track)|\(photo ?? "")|\(video ?? "")")
             }
@@ -448,7 +477,7 @@ struct StoryComposerView: View {
         removal=nil;pickerOwner=nil;pickerPresent=false;photoItem=nil
         refreshAudience();canPickVideo=false
         retireCaptionInput(); captionOwner = nil
-        cs=StoryComposerState();draftVideo=nil;showingVideoPreview=false
+        cs=StoryComposerState();draftVideo=nil;stopVideoPreview()
         localPreview=nil;draftPhoto=nil;originalPhoto=nil
         photoFilter = .original;photoSticker = .none;placement=StoryStickerPlacement();placementDraft=placement
         onClose()
@@ -645,9 +674,22 @@ struct StoryComposerView: View {
                         Text(draftVideo == nil ? "Choose an MP4 up to 10 MiB" : "Video selected")
                         if removal == nil {
                             if let target = activeRemovalTarget, target.mode == .video {
-                                Button("Play video preview") {
-                                    if removal == nil && activeRemovalTarget == target { showingVideoPreview = true }
+                                Button("Play muted preview") {
+                                    if removal == nil && activeRemovalTarget == target {
+                                        stopVideoPreview()
+                                        showingVideoPreview = true
+                                    }
                                 }.buttonStyle(.borderedProminent)
+                                if let choice = reviewedVideoSound, choice.target == target {
+                                    Button("Preview with sound") {
+                                        guard !showingVideoPreview, soundPreview == nil, reviewedVideoSound == choice else { return }
+                                        soundtrackPreviewAudio.silence()
+                                        soundPreview = DraftSoundPreview(choice)
+                                        showingVideoPreview = true
+                                    }.buttonStyle(.bordered)
+                                        .accessibilityHint(choice.soundtrack == "none" ? "Plays the clip’s original sound." :
+                                            "Plays the clip’s sound. Use the track button in the preview to hear the mix.")
+                                }
                             }
                             Button(draftVideo == nil ? "Choose video" : "Replace video") { openMediaPicker() }
                                 .disabled(captionFocused)
@@ -659,20 +701,44 @@ struct StoryComposerView: View {
                 .padding(16)
                 if showingVideoPreview, removal == nil, let target = activeRemovalTarget,
                    target.mode == .video, let clip = draftVideo, clip.uploadKey == target.key {
-                    StoryVideoStage(storyID:clip.uploadKey, paused: scenePhase != .active || pickerPresent,
-                                    soundtrack: nil, videoSticker: videoSticker, videoFilter: videoFilter,
-                                    audioPrivacy:mutedPreviewAudio,
-                                    muted: true, load: { try await Self.writePreviewClip(clip.bytes) },
-                                    onProgress: { _, _ in }, onFinish: { showingVideoPreview = false })
-                        .id(clip.uploadKey+"|"+videoFilter)
-                        .clipShape(RoundedRectangle(cornerRadius: 22))
-                    Button("Close preview") { showingVideoPreview = false }
+                    let sound = soundPreview
+                    if sound == nil || (sound?.choice == reviewedVideoSound && sound?.audio.videoSilenced != true) {
+                        StoryVideoStage(storyID:clip.uploadKey, paused: scenePhase != .active || pickerPresent,
+                                        soundtrack: sound?.choice.soundtrack, videoSticker: videoSticker, videoFilter: videoFilter,
+                                        audioPrivacy: sound?.audio ?? mutedPreviewAudio, muted: sound == nil,
+                                        allowsExternalPlayback: false, editorPreview: true, onEditorAudioInterrupted: {
+                                            if let sound, soundPreview === sound { stopVideoPreview() }
+                                        }, load: {
+                                            try await loadVideoPreview(clip, target: target, sound: sound)
+                                        }, onProgress: { _, _ in }, onFinish: {
+                                            if activeRemovalTarget == target && soundPreview === sound { stopVideoPreview() }
+                                        })
+                            .modifier(StoryAudioProtection(privacy: sound?.audio))
+                            .id(clip.uploadKey+"|"+videoFilter+"|"+(sound?.id.uuidString ?? "muted"))
+                            .clipShape(RoundedRectangle(cornerRadius: 22))
+                    }
+                    Button("Close preview") { stopVideoPreview() }
                         .buttonStyle(.borderedProminent)
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
                         .padding(.bottom, 12)
                 }
             }
         }
+    }
+
+    private func loadVideoPreview(_ clip: LocalStoryVideo, target: RemovalTarget, sound: DraftSoundPreview?) async throws -> URL {
+        func current() -> Bool {
+            !Task.isCancelled && showingVideoPreview && removal == nil && activeRemovalTarget == target &&
+                soundPreview === sound && (sound == nil ||
+                    (sound?.choice == reviewedVideoSound && sound?.audio.videoSilenced != true))
+        }
+        guard current() else { throw CancellationError() }
+        let file = try await Self.writePreviewClip(clip.bytes)
+        guard current() else {
+            try? FileManager.default.removeItem(at: file)
+            throw CancellationError()
+        }
+        return file
     }
 
     private nonisolated static func writePreviewClip(_ bytes: Data) async throws -> URL {
@@ -944,7 +1010,7 @@ struct StoryComposerView: View {
                 if draftVideo?.bytes != clip.bytes || draftVideo?.ownerEpoch != scope.epoch || draftVideo?.gateway != scope.gateway{
                     draftVideo=LocalStoryVideo(bytes:clip.bytes,uploadKey:UUID().uuidString,ownerEpoch:scope.epoch,gateway:scope.gateway,uploadedPath:nil)
                 }
-                showingVideoPreview=false
+                stopVideoPreview()
                 cs.videoPath=nil
                 cs=cs.withUploading(false)
                 cueEditorialGate()
