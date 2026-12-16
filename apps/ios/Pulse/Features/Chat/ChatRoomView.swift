@@ -2675,6 +2675,8 @@ private struct RoomContent: View {
             && !viewModel.dmBlocked
             && viewModel.editingTarget == nil
             && !viewModel.isRecording
+            && !viewModel.maskTransmissionHeld
+            && viewModel.armedInteraction == nil
             && mentionCandidates.isEmpty
             && viewModel.draft.trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("/")
     }
@@ -2685,6 +2687,19 @@ private struct RoomContent: View {
     /// commands fire immediately through interpretSlashDraft so EVERY
     /// outcome (sheets / help / recap / remind / effects / errors) lands.
     private func pickSlashCommand(_ command: PulseRemediationLogic.SlashCommand) {
+        if command.cmd.hasPrefix("/effects ") {
+            let source = viewModel.draft.trimmingCharacters(in: .whitespacesAndNewlines)
+            let parts = source.split(maxSplits: 1, whereSeparator: \.isWhitespace)
+            var arguments = parts.count == 2 ? String(parts[1]).trimmingCharacters(in: .whitespacesAndNewlines) : ""
+            // A fully typed effect name is a selector, not part of the message.
+            if PulseRemediationLogic.isEffectCommand(source),
+               case .effect(_, let content) = PulseRemediationLogic.applySlash(source, privateChat: !conversation.isGroup && conversation.isSelf != true) {
+                arguments = content
+            }
+            viewModel.draft = command.cmd + " " + arguments
+            composerFocused = true
+            return
+        }
         let typedArgs = slashArgs(from: viewModel.draft)
         viewModel.draft = typedArgs.isEmpty ? "\(command.cmd) " : "\(command.cmd) \(typedArgs)"
         guard command.args.isEmpty else {
@@ -6875,6 +6890,10 @@ final class RoomViewModel: ObservableObject {
             errorText = "Review the saved draft treatment before sending. Nothing was queued."
             return
         }
+        if PulseRemediationLogic.isEffectCommand(draft) {
+            errorText = "Finish the current action or remove its effect before preparing a command. Nothing was sent."
+            return
+        }
         if maskTransmissionHeld {
             guard maskTransportAvailable, maskAudienceEligible, maskPermitted else {
                 errorText = "Masked sending is unavailable in this group. Your draft is kept."
@@ -6939,7 +6958,7 @@ final class RoomViewModel: ObservableObject {
         guard canSendReviewedDraft, !maskTransmissionHeld, armedInteraction == nil else { return false }
         let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
         guard text.hasPrefix("/") else { return false }
-        switch PulseRemediationLogic.applySlash(text) {
+        switch PulseRemediationLogic.applySlash(text, privateChat: !isGroupRoom && !isNotebookRoom && !dmBlocked) {
         case .send(let content):
             if content != text { draft = content }
             return false

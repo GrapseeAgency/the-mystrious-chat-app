@@ -2521,6 +2521,7 @@ struct MirrorRoomView: View {
     @State private var trayOpen = false
     @State private var roomCanvasSize = CGSize.zero
     @State private var trayEffectsOpen = false
+    @State private var trayCommandsOpen = false
     @State private var armedEffect: String?
     @State private var anonNext = false
     @State private var docPickerOpen = false
@@ -3505,7 +3506,7 @@ struct MirrorRoomView: View {
             return
         }
         replyReview = scope
-        trayOpen = false; trayEffectsOpen = false
+        trayOpen = false; trayEffectsOpen = false; trayCommandsOpen = false
         composerFocused = true
     }
 
@@ -3788,7 +3789,7 @@ struct MirrorRoomView: View {
               scope.room == row.id, scope.visit == readVisitID,
               scope.currentStore(session, requireVisible: true) != nil else { return }
         composerFocused = false
-        trayOpen = false; trayEffectsOpen = false
+        trayOpen = false; trayEffectsOpen = false; trayCommandsOpen = false
         roomThemeReview = RoomThemeReviewPresentation(scope: scope, prefs: prefs)
         updateReadBoundary()
     }
@@ -4339,6 +4340,28 @@ struct MirrorRoomView: View {
             .padding(.vertical, 10)
     }
 
+    // Both the tray and typed commands stop at the same reviewed composer.
+    // A persisted choice surviving a failed draft rewrite must not send the command itself.
+    private func prepareMirrorCommand(_ command: String, keepDraft: Bool) {
+        guard mirrorMayUsePlainDraft, !maskHeldHere, maskReview == nil, maskDecision == nil,
+              !anonNext, !recording, localAttachment == nil, treatmentDestination() != nil else {
+            session.toasts.show("Finish the current action or remove its effect first. Your draft is kept.")
+            return
+        }
+        switch PulseRemediationLogic.applySlash(command, privateChat: row.isDirectChat) {
+        case .effect(let name, let content):
+            if let interactive = ArmedInteraction(rawValue: name) {
+                guard replaceMirrorTreatment(PulseComposerTreatment(effect: interactive.rawValue, id: UUID())) else { return }
+            }
+            armedEffect = name
+            if !keepDraft { draft = content }
+            composerFocused = true
+        case .error(let message):
+            session.toasts.show(message)
+        default: break
+        }
+    }
+
     // The server requires text even if a treatment was already prepared.
     private var hasSendPayload: Bool {
         localAttachment != nil || !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || armedEffect != nil
@@ -4356,6 +4379,10 @@ struct MirrorRoomView: View {
               let viewer = session.viewer, let draftJournal else {
             session.toasts.show("Review the saved choice before sending. Your draft is kept.")
             if !treatmentNeedsReview { checkMirrorTreatment() }
+            return
+        }
+        if PulseRemediationLogic.isEffectCommand(text) {
+            prepareMirrorCommand(text, keepDraft: false)
             return
         }
         let store = scope.store
@@ -4450,6 +4477,7 @@ struct MirrorRoomView: View {
         withAnimation(.pulse(.pulseSnappy, reduceMotion: reduceMotion)) {
             trayOpen = false
             trayEffectsOpen = false
+            trayCommandsOpen = false
         }
     }
 
@@ -4533,13 +4561,17 @@ struct MirrorRoomView: View {
                     .accessibilityLabel("Close attachments")
                 }
                 .foregroundStyle(MirrorArt.text)
-                trayGroup("Create", createTiles, compact: compact)
-                trayGroup("Gather", gatherTiles, compact: compact)
-                trayGroup("Organise", organiseTiles, compact: compact)
-                trayGroup("Express", expressTiles, compact: compact)
-                if trayEffectsOpen {
-                    effectsRow(compact: compact)
-                        .padding(.bottom, 6)
+                if trayCommandsOpen {
+                    effectCommandList
+                } else {
+                    trayGroup("Create", createTiles, compact: compact)
+                    trayGroup("Gather", gatherTiles, compact: compact)
+                    trayGroup("Organise", organiseTiles, compact: compact)
+                    trayGroup("Express", expressTiles, compact: compact)
+                    if trayEffectsOpen {
+                        effectsRow(compact: compact)
+                            .padding(.bottom, 6)
+                    }
                 }
             }
             .padding(10)
@@ -4695,10 +4727,8 @@ struct MirrorRoomView: View {
             MirrorTrayTileSpec(icon: "sparkles", label: "Effects", help: "Explosive letters, SoundWord, Magic Gesture and more", tone: MirrorTrayTone.violet) {
                 trayEffectsOpen.toggle()
             },
-            MirrorTrayTileSpec(icon: "dice", label: "Commands", help: "Every slash command", tone: MirrorTrayTone.orange) {
-                closeTray()
-                draft = "/"
-                composerFocused = true
+            MirrorTrayTileSpec(icon: "dice", label: "Commands", help: "Prepare an effect for your draft", tone: MirrorTrayTone.orange) {
+                trayCommandsOpen = true
             },
             MirrorTrayTileSpec(icon: "location", label: "Location", help: "Drop a live map pin", tone: MirrorTrayTone.orange) {
                 closeTray()
@@ -4753,6 +4783,40 @@ struct MirrorRoomView: View {
             )
         }
         return tiles
+    }
+
+    private var effectCommandList: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Button("Back to attachments") { trayCommandsOpen = false }
+                .frame(minHeight: 44)
+            Text("Choose an effect to prepare your draft. Nothing is sent until you tap Send.")
+                .font(.footnote).foregroundStyle(.secondary)
+            ForEach(PulseRemediationLogic.slashCommands.filter { $0.cmd.hasPrefix("/effects ") }) { command in
+                effectCommandButton(command.cmd, detail: command.help)
+            }
+            if row.isDirectChat {
+                effectCommandButton("/effects whisperline", detail: "A note for this private chat")
+            }
+        }
+    }
+
+    private func effectCommandButton(_ command: String, detail: String) -> some View {
+        Button {
+            guard !PulseRemediationLogic.isEffectCommand(draft) else {
+                closeTray()
+                session.toasts.show("Finish the command in your draft first.")
+                return
+            }
+            prepareMirrorCommand(command, keepDraft: true)
+            closeTray()
+        } label: {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(command).font(.subheadline.monospaced().weight(.medium))
+                Text(detail).font(.footnote).foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+            .contentShape(Rectangle())
+        }.buttonStyle(.plain)
     }
 
     // web 5218-5256: violet pills under the panel; arming closes the tray

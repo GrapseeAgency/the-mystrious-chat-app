@@ -189,6 +189,7 @@ public enum PulseRemediationLogic {
         .init(cmd: "/effects echo", args: "[text]", help: "Send with expanding echo rings"),
         .init(cmd: "/effects sparkles", args: "[text]", help: "Send with twinkling sparkles"),
         .init(cmd: "/effects explosive", args: "[text]", help: "Send movable letters"),
+        .init(cmd: "/effects soundword", args: "[text]", help: "Preview matching sounds before sending"),
         .init(cmd: "/effects magic", args: "[text]", help: "Send a visual-only reveal"),
         .init(cmd: "/help", args: "", help: "Show every command"),
     ]
@@ -240,17 +241,33 @@ public enum PulseRemediationLogic {
     /// R21-a bot commands pass through as plain messages (server answers).
     static let botCommands: Set<String> = ["math", "flip", "8ball", "rps", "dice", "time", "wallet"]
 
+    static func isEffectCommand(_ input: String) -> Bool {
+        input.split(maxSplits: 1, whereSeparator: \.isWhitespace).first?.lowercased() == "/effects"
+    }
+
     /// Port of the web applySlash - leading-slash parsing into real content
     /// or UI actions. Non-slash input is returned as `.send` verbatim; a
     /// leading token that is not a \w+ word (like the web's `^\/(\w+)…`
     /// regex) also falls through to `.send`.
-    public static func applySlash(_ rawInput: String) -> SlashOutcome {
+    public static func applySlash(_ rawInput: String, privateChat: Bool = false) -> SlashOutcome {
         func sendBody(_ text: String) -> SlashOutcome {
             guard text.utf16.count <= 2000 else { return .error("The command result exceeds 2000 characters. Your draft is unchanged.") }
             return .send(text)
         }
         let input = rawInput.trimmingCharacters(in: .whitespacesAndNewlines)
         guard input.hasPrefix("/") else { return sendBody(input) }
+        if isEffectCommand(input) {
+            let parts = input.split(maxSplits: 2, whereSeparator: \.isWhitespace)
+            let name = parts.dropFirst().first?.lowercased() ?? ""
+            if name == "whisperline", !privateChat {
+                return .error("Whisperline is only for private chats.")
+            }
+            guard effectNames.contains(name), name != "emoji_pop", name != PulseEmojiBurstStyle.wire else {
+                return .error("Try /effects explosive, magic or soundword followed by your message.")
+            }
+            let text = parts.count > 2 ? String(parts[2]).trimmingCharacters(in: .whitespacesAndNewlines) : ""
+            return .effect(name: name, content: text)
+        }
         let body = String(input.dropFirst())
         let parts = body.split(separator: " ", maxSplits: 1, omittingEmptySubsequences: false)
         let word = parts.first.map(String.init)?.lowercased() ?? ""
@@ -287,14 +304,6 @@ public enum PulseRemediationLogic {
         case "topic":
             if arg.isEmpty { return .error("Usage: /topic Design") }
             return .topic(arg)
-        case "effects":
-            let wordParts = arg.split(separator: " ", maxSplits: 1)
-            let effectWord = wordParts.first.map { $0.lowercased() } ?? ""
-            guard effectNames.contains(effectWord), effectWord != "whisperline", effectWord != "emoji_pop", effectWord != PulseEmojiBurstStyle.wire else {
-                return .error("Usage: /effects confetti|lasers|echo|sparkles|explosive|magic [text]")
-            }
-            let text = wordParts.count > 1 ? String(wordParts[1]).trimmingCharacters(in: .whitespaces) : ""
-            return .effect(name: effectWord, content: text)
         case "help": return .help
         default:
             if botCommands.contains(word) { return sendBody(input) }

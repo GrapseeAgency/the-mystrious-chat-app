@@ -1623,15 +1623,22 @@ internal fun MirrorRoom(
             sendError = "Review the saved draft treatment before sending. Nothing was queued."
             return
         }
-        if (editing == null && pendingEffect == null && !maskHoldsComposer()) {
-            val parts = rawText.split(Regex("\\s+"), limit = 3)
+        if (editing == null && !maskHoldsComposer() && rawText.startsWith("/")) {
+            val parts = rawText.split(Regex("[\\s\\p{Z}]+"), limit = 3)
             if (parts.firstOrNull()?.equals("/effects", ignoreCase = true) == true) {
                 val effect = MirrorMessageEffect.parse(parts.getOrNull(1)?.lowercase())
-                if (effect == null || effect == MirrorMessageEffect.EMOJI_BURST) {
+                if (pendingEffect != null || anonNext) {
+                    sendError = "Remove the current effect or turn off Incognito before preparing a command. Nothing was sent."
+                } else if (effect == null || effect == MirrorMessageEffect.EMOJI_BURST) {
                     sendError = "Choose an effect, for example /effects magic [message]. Nothing was sent."
+                } else if (effect == MirrorMessageEffect.WHISPERLINE && (isGroup || isNotebook)) {
+                    sendError = "Whisperline is only for private chats."
                 } else {
                     prepareTreatment(effect) {
-                        if (composerDraft.revision == submittedRevision) draftValue = TextFieldValue(parts.getOrNull(2).orEmpty())
+                        if (composerDraft.revision == submittedRevision) {
+                            val message = parts.getOrNull(2).orEmpty()
+                            draftValue = TextFieldValue(message, TextRange(message.length))
+                        }
                     }
                 }
                 return
@@ -1992,16 +1999,19 @@ internal fun MirrorRoom(
             cmd.startsWith("/effects") -> {
                 val effectWord = cmd.split(Regex("\\s+")).getOrNull(1)?.lowercase() ?: ""
                 val effect = MirrorMessageEffect.parse(effectWord)
-                if (effect == null || effect == MirrorMessageEffect.WHISPERLINE) {
-                    sendError = "Usage: /effects confetti|lasers|echo|sparkles|explosive|magic|soundword|emoji_burst [text]"
+                if (effect == null || effect == MirrorMessageEffect.EMOJI_BURST) {
+                    sendError = "Usage: /effects confetti|lasers|echo|sparkles|explosive|magic|soundword [text]"
                 } else {
                     val previewed = draftValue.text
                     val revision = composerDraft.revision
-                    val rest = previewed.replace(Regex("^/\\S+\\s*"), "")
-                        .replaceFirst(Regex("^" + Regex.escape(effectWord) + "(?:\\s+|$)", RegexOption.IGNORE_CASE), "").trim()
+                    val parts = previewed.trim().split(Regex("[\\s\\p{Z}]+"), limit = 3)
+                    val selector = MirrorMessageEffect.parse(parts.getOrNull(1)?.lowercase())
+                    val rest = if (parts.firstOrNull()?.equals("/effects", ignoreCase = true) == true && selector != null) {
+                        parts.getOrNull(2).orEmpty()
+                    } else previewed.dropWhile { !it.isWhitespace() }.trim()
                     prepareTreatment(effect) {
                         if (composerDraft.revision == revision && draftValue.text == previewed) {
-                            draftValue = TextFieldValue(rest)
+                            draftValue = TextFieldValue(rest, TextRange(rest.length))
                         }
                     }
                 }
@@ -3393,7 +3403,8 @@ internal fun MirrorRoom(
             }
             // R74 - the slash palette (web SlashPalette): anchored above the
             // composer whenever the draft starts with '/', fuzzy filtered.
-            if (!trayOpen && draftValue.text.startsWith("/")) {
+            if (!trayOpen && editing == null && !maskHoldsComposer() && !anonNext && pendingEffect == null &&
+                treatmentLoaded && !treatmentBusy && !needsTreatmentReview && draftValue.text.startsWith("/")) {
                 MirrorSlashPalette(
                     query = draftValue.text,
                     onPick = { cmd -> runSlashCommand(cmd) },
@@ -3551,7 +3562,9 @@ internal fun MirrorRoom(
                             add(
                                 MirrorTrayTileSpec("LDices", "Commands", "Every slash command", TrayToneOrange) {
                                     trayOpen = false
-                                    draftValue = TextFieldValue("/")
+                                    if (draftValue.text.isEmpty() && editing == null && !maskHoldsComposer() &&
+                                        !anonNext && pendingEffect == null && treatmentLoaded && !treatmentBusy && !needsTreatmentReview
+                                    ) draftValue = TextFieldValue("/", TextRange(1)) else slashHelpOpen = true
                                 },
                             )
                             add(
