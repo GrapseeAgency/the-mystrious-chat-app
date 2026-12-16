@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.os.SystemClock
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Box
@@ -24,8 +25,12 @@ import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
@@ -36,9 +41,168 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.unit.IntSize
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import kotlin.math.PI
+import kotlin.math.hypot
+import kotlin.math.pow
+import kotlin.math.roundToInt
+import kotlin.math.sin
+
+/** Private visual clock. The existing phase labels and wall-clock interruptions remain authoritative. */
+private data class SkyClock(val civil: java.time.ZonedDateTime, val stamp: Long) {
+    fun minute(running: Boolean, visible: Boolean): Double {
+        val age = (SystemClock.elapsedRealtimeNanos() - stamp) / 1_000_000_000.0
+        // If drawing resumes before the clock effect, do not show the old horizon for a frame.
+        if (visible && age > 65.0) return now().minute(running = false, visible = false)
+        val anchor = civil.hour * 60.0 + civil.minute + civil.second / 60.0 + civil.nano / 60_000_000_000.0
+        val elapsed = if (running) age.coerceIn(0.0, 65.0) / 60.0 else 0.0
+        return (anchor + elapsed) % 1440.0
+    }
+
+    companion object {
+        fun now() = SkyClock(java.time.ZonedDateTime.now(), SystemClock.elapsedRealtimeNanos())
+    }
+}
+
+private data class SkyKey(val minute: Int, val pigments: IntArray)
+
+// Zenith, high sky, horizon, far ridge, foreground, light, ice-cloud tint.
+// The first/last entries are identical, so midnight is not a palette boundary.
+private val skyKeys = listOf(
+    SkyKey(0, intArrayOf(0x0C1730, 0x182A48, 0x2B3D60, 0x2C4156, 0x182A3F, 0xE9ECDB, 0x839BBC)),
+    SkyKey(248, intArrayOf(0x101D37, 0x26354F, 0x4C405F, 0x34445A, 0x1C2D40, 0xECE9D7, 0x8A92B5)),
+    SkyKey(300, intArrayOf(0x263A55, 0x526184, 0xB4726C, 0x47586A, 0x283B4A, 0xFBD7A1, 0xC4A3A1)),
+    SkyKey(380, intArrayOf(0x476D90, 0x94A4BA, 0xF3BE87, 0x5F786F, 0x334F4C, 0xFFF0B4, 0xFCE2C1)),
+    SkyKey(520, intArrayOf(0x487FAF, 0x8CB5CF, 0xE5D9BF, 0x709B89, 0x466B60, 0xFFF8D9, 0xEDF2E3)),
+    SkyKey(600, intArrayOf(0x377BAC, 0x7BB0D1, 0xC9E1DE, 0x749E8C, 0x426F61, 0xFFF9DE, 0xE7F1EE)),
+    SkyKey(800, intArrayOf(0x397CAA, 0x82B4D0, 0xD9E5DD, 0x769E88, 0x426B5D, 0xFFF8DC, 0xEEF4E8)),
+    SkyKey(960, intArrayOf(0x4D7DA4, 0x9CB2C2, 0xE9D1AD, 0x7F9A83, 0x486D60, 0xFFF1BB, 0xF6E9CD)),
+    SkyKey(1020, intArrayOf(0x5D749A, 0xA6A9B5, 0xF1AD75, 0x83917E, 0x456057, 0xFFE0A2, 0xF9D6B8)),
+    SkyKey(1110, intArrayOf(0x505B83, 0xAEA0AB, 0xE99670, 0x776C70, 0x404A52, 0xFFCB91, 0xF7BFAC)),
+    SkyKey(1200, intArrayOf(0x2C355B, 0x5E5474, 0xAF686E, 0x624953, 0x303748, 0xFDB482, 0xDC9FA7)),
+    SkyKey(1260, intArrayOf(0x182542, 0x3C4365, 0x694E6D, 0x494356, 0x243247, 0xF3DEC4, 0xAFAECB)),
+    SkyKey(1330, intArrayOf(0x111D38, 0x293A5B, 0x404A70, 0x3A4660, 0x203149, 0xEDEADB, 0x91A2C4)),
+    SkyKey(1440, intArrayOf(0x0C1730, 0x182A48, 0x2B3D60, 0x2C4156, 0x182A3F, 0xE9ECDB, 0x839BBC)),
+)
+
+private val skyStars = listOf(
+    .067f to .14f, .15f to .30f, .24f to .11f, .35f to .25f, .43f to .10f,
+    .52f to .36f, .68f to .19f, .77f to .15f, .87f to .32f, .94f to .09f,
+)
+
+private fun skyCurve(a: Double, b: Double, t: Double): Double {
+    val f = ((t - a) / (b - a)).coerceIn(0.0, 1.0)
+    return f * f * (3.0 - 2.0 * f)
+}
+
+private fun skyWindow(t: Double, inStart: Double, inEnd: Double, outStart: Double, outEnd: Double) =
+    skyCurve(inStart, inEnd, t) * (1.0 - skyCurve(outStart, outEnd, t))
+
+private fun skyPalette(minute: Double): List<Color> {
+    val end = skyKeys.indexOfFirst { minute < it.minute }.coerceAtLeast(1)
+    val a = skyKeys[end - 1]
+    val b = skyKeys[end]
+    val mix = skyCurve(a.minute.toDouble(), b.minute.toDouble(), minute)
+    fun linear(c: Int): Double {
+        val v = c / 255.0
+        return if (v <= .04045) v / 12.92 else ((v + .055) / 1.055).pow(2.4)
+    }
+    fun channel(x: Int, y: Int, shift: Int): Float {
+        val v = linear((x shr shift) and 255)
+        val w = linear((y shr shift) and 255)
+        val light = v + mix * (w - v)
+        return (if (light <= .0031308) 12.92 * light else 1.055 * light.pow(1.0 / 2.4) - .055).toFloat()
+    }
+    return List(a.pigments.size) { i ->
+        val x = a.pigments[i]
+        val y = b.pigments[i]
+        Color(channel(x, y, 16), channel(x, y, 8), channel(x, y, 0))
+    }
+}
+
+private data class SkyLight(
+    val sunX: Float, val sunY: Float, val sun: Float, val moonX: Float, val moonY: Float, val moon: Float,
+    val stars: Float, val swallows: Float, val hazeX: Float, val haze: Float, val cloud: Float,
+)
+
+private fun skyLight(minute: Double): SkyLight {
+    fun age(start: Double) = (minute - start + 1440.0) % 1440.0
+    val solarAge = age(300.0)
+    val lunarAge = age(1260.0)
+    val solar = (solarAge / 960.0).coerceIn(0.0, 1.0)
+    val lunar = (lunarAge / 480.0).coerceIn(0.0, 1.0)
+    // Illustrated left-to-right arcs, not predictions. Each disc is transparent
+    // before its arc resets: 05:00 for the sun, 21:00 for the moon.
+    val sunHeight = sin(PI * solar)
+    val moonHeight = sin(PI * lunar)
+    val sun = skyWindow(solarAge, 0.0, 56.0, 908.0, 960.0)
+    val moon = skyWindow(lunarAge, 0.0, 65.0, 418.0, 480.0)
+    val stars = skyWindow(age(1200.0), 25.0, 138.0, 463.0, 540.0)
+    val swallows = skyWindow(solarAge, 4.0, 49.0, 258.0, 336.0)
+    val dawn = skyWindow(age(255.0), 0.0, 102.0, 166.0, 271.0)
+    val dusk = skyWindow(age(990.0), 0.0, 123.0, 208.0, 338.0)
+    // The twilight light is independent of the invisible discs' reset positions.
+    val east = .15 + .18 * skyCurve(22.0, 270.0, age(255.0))
+    val west = .64 + .19 * skyCurve(38.0, 337.0, age(990.0))
+    val hazeX = if (dawn + dusk > 0.0) (dawn * east + dusk * west) / (dawn + dusk) else .5
+    val dayVeil = skyWindow(age(270.0), 0.0, 176.0, 885.0, 1087.0)
+    return SkyLight(
+        (.12 + .76 * solar).toFloat(), (.815 - .65 * sunHeight).toFloat(), sun.toFloat(),
+        (.18 + .64 * lunar).toFloat(), (.695 - .49 * moonHeight).toFloat(), moon.toFloat(),
+        stars.toFloat(), swallows.toFloat(), hazeX.toFloat(), (.27 * maxOf(dawn, dusk)).toFloat(),
+        (.29 + .29 * dayVeil).toFloat(),
+    )
+}
+
+private fun DrawScope.skyGlow(center: Offset, radius: Float, ink: Color, gain: Float) {
+    if (gain <= .001f || radius <= 0f) return
+    drawCircle(Brush.radialGradient(
+        0f to ink.copy(alpha = gain), .30f to ink.copy(alpha = gain * .54f),
+        .64f to ink.copy(alpha = gain * .14f), 1f to ink.copy(alpha = 0f),
+        center = center, radius = radius,
+    ), radius = radius, center = center)
+}
+
+private fun DrawScope.drawSkySwallows(altitude: Float, clock: Double, moving: Boolean, scale: Float, ink: Color, strong: Boolean) {
+    if (altitude <= .001f) return
+    val w = size.width
+    val h = size.height
+    repeat(3) { index ->
+        val i = index.toDouble()
+        val progress = if (moving) ((clock + 5.6 - i * 1.57) % 34.0 + 34.0) % 34.0 / 34.0
+            else .30 - i * .066
+        val crest = sin(PI * progress)
+        val x = w * (-.135 + 1.27 * progress).toFloat()
+        val y = h * (.418 - .142 * crest + i * .037 +
+            if (moving) .008 * sin(clock * .90 + i * .68) else 0.0).toFloat()
+        val glide = .27 + .73 * skyCurve(-.45, .71, sin(clock * .81 + i * 1.17))
+        val wing = if (moving) glide * sin(clock * (5.1 + .40 * i) + .92 * i) else .18 - .11 * i
+        val feather = (wing * 2.6).toFloat()
+        val span = scale * (1f - index * .16f)
+        val roll = (.11 * (progress - .40) + if (moving) .075 * sin(clock * .76 + i) else 0.0).toFloat()
+        val bird = Path().apply {
+            fun p(px: Float, py: Float) = Offset(x + (px - py * roll) * span, y + (py + px * roll) * span)
+            fun at(px: Float, py: Float) { val q = p(px, py); moveTo(q.x, q.y) }
+            fun line(px: Float, py: Float) { val q = p(px, py); lineTo(q.x, q.y) }
+            fun curve(cx: Float, cy: Float, px: Float, py: Float) {
+                val c = p(cx, cy); val q = p(px, py)
+                quadraticBezierTo(c.x, c.y, q.x, q.y)
+            }
+            at(8f, -.45f); curve(4f, -2.2f, 1.1f, -1.35f)
+            curve(-2.1f, -5.1f + feather, -7.8f, -6.1f + feather)
+            curve(-3.4f, -2.7f + feather * .45f, -2.9f, -.45f)
+            line(-9.7f, 2.9f); line(-5.6f, 2f); line(-8.6f, 5.2f)
+            curve(-3.9f, 3.7f, -.8f, 1.8f)
+            curve(2.7f, 4.9f - feather, 5.8f, 5.6f - feather)
+            curve(4.5f, 2.1f - feather * .44f, 3.4f, .65f)
+            curve(6f, .06f, 8f, -.45f); close()
+        }
+        drawPath(bird, ink.copy(alpha = altitude * (if (strong) .96f else .78f - index * .115f)))
+    }
+}
 
 private val profileClockActions = listOf(
     Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_DATE_CHANGED,
@@ -55,10 +219,8 @@ fun TimeAwareProfileScene(theme: String = "classic", allowsMotion: Boolean = tru
     val raisedContrast = LocalPulseHighContrast.current
     val cirrus = if (raisedContrast) null else ImageBitmap.imageResource(R.drawable.profile_cirrus)
     val context = LocalContext.current
-    var wallMinute by remember {
-        mutableStateOf(java.time.LocalTime.now().let { it.hour * 60 + it.minute })
-    }
-    val phaseOfDay = ProfileDayPhase.forHour(wallMinute / 60)
+    var skyClock by remember { mutableStateOf(SkyClock.now()) }
+    val phaseOfDay = ProfileDayPhase.forHour(skyClock.civil.hour)
     var systemClockChange by remember { mutableStateOf(0L) }
     var frameSeconds by remember { mutableStateOf(0.0) }
     var onScreen by remember { mutableStateOf(false) }
@@ -80,8 +242,9 @@ fun TimeAwareProfileScene(theme: String = "classic", allowsMotion: Boolean = tru
     LaunchedEffect(visibleClock, systemClockChange) {
         if (!visibleClock) return@LaunchedEffect
         while (true) {
-            val now = java.time.ZonedDateTime.now()
-            wallMinute = now.hour * 60 + now.minute
+            val sampled = SkyClock.now()
+            val now = sampled.civil
+            skyClock = sampled
             // Wake on a local-clock minute only while the scene is visible.
             val toMinute = 60_000L - now.second * 1_000L - now.nano / 1_000_000
             kotlinx.coroutines.delay(minOf(toMinute, ProfileDayPhase.millisUntilNext(now)).coerceAtLeast(1L))
@@ -105,14 +268,6 @@ fun TimeAwareProfileScene(theme: String = "classic", allowsMotion: Boolean = tru
             kotlinx.coroutines.delay(40)
         }
     }
-    val scene = when (phaseOfDay) {
-        ProfileDayPhase.Morning -> listOf(Color(0xFF688A9E), Color(0xFFF5C58A), Color(0xFF577868), Color(0xFF294C49), Color(0xFFFFF1BA))
-        ProfileDayPhase.Daylight -> listOf(Color(0xFF5593BF), Color(0xFFC6E2DC), Color(0xFF729C89), Color(0xFF416C60), Color(0xFFFFF8D4))
-        ProfileDayPhase.Dusk -> listOf(Color(0xFF594E79), Color(0xFFED9D68), Color(0xFF825965), Color(0xFF393D52), Color(0xFFFFDDAA))
-        ProfileDayPhase.Night -> listOf(Color(0xFF101B36), Color(0xFF344765), Color(0xFF34465A), Color(0xFF192C3E), Color(0xFFE8ECDC))
-    }
-    val night = phaseOfDay == ProfileDayPhase.Night
-    val tone = remember(phaseOfDay) { ColorFilter.tint(scene[4]) }
     val panning = interactive && animate && theme != "classic"
     var pan by remember(theme, panning) { mutableStateOf(0f) }
     val semantics = Modifier.semantics {
@@ -143,7 +298,10 @@ fun TimeAwareProfileScene(theme: String = "classic", allowsMotion: Boolean = tru
     }) {
         val phase = if (animate) frameSeconds else 0.0
         val opening = if (animate) profileOpeningLift(openingAge) * (if (gentle) .45f else 1f) else 0f
-        drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(scene.take(2)))
+        val minute = skyClock.minute(animate, visibleClock)
+        val scene = skyPalette(minute)
+        val light = skyLight(minute)
+        drawRect(Brush.verticalGradient(0f to scene[0], .49f to scene[1], .86f to scene[2], 1f to scene[2]))
         val tint = when (atmosphere) {
             "mist" -> Color(0xFFB9D5E3).copy(alpha = .33f)
             "honey" -> Color(0xFFEFB66B).copy(alpha = .25f)
@@ -153,78 +311,64 @@ fun TimeAwareProfileScene(theme: String = "classic", allowsMotion: Boolean = tru
         if (tint != Color.Transparent) drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(tint, Color.Transparent)))
         val w = size.width
         val h = size.height
+        if (w <= 1f || h <= 1f) return@Canvas
         val scale = minOf(w / 360f, h / 132f)
         val travel = if (panning) w * pan else 0f
-        // Distant light, moving cloud and the two landscape planes have different depth.
+        // Fixed optical order: atmosphere/haze, stars and discs, ice cloud, birds,
+        // then the existing landscape. All lighting changes share a civil-time sample.
         translate(left = travel * .16f) {
-            val center = when (phaseOfDay) {
-                ProfileDayPhase.Morning -> Offset(w * .306f, h * .447f)
-                ProfileDayPhase.Daylight -> Offset(w * .5f, h * .182f)
-                ProfileDayPhase.Dusk -> Offset(w * .667f, h * .568f)
-                ProfileDayPhase.Night -> {
-                    // An illustrated arc from 21:00 to 05:00, not location or astronomical data.
-                    val fraction = ProfileDayPhase.nightFraction(wallMinute)
-                    Offset(w * (.24f + .53f * fraction), h * (.376f - .205f * kotlin.math.sin(Math.PI * fraction).toFloat()))
-                }
+            val sun = Offset(w * light.sunX, h * light.sunY)
+            val moon = Offset(w * light.moonX, h * light.moonY)
+            val moonInk = Color(0xFFE5EDF0)
+            if (cirrus != null) {
+                skyGlow(Offset(w * light.hazeX, h * .68f), maxOf(w * .57f, h * 1.18f), scene[2], light.haze)
+                skyGlow(sun, 68f * scale * (1f - .055f * opening), scene[5], light.sun * .33f)
+                skyGlow(moon, 44f * scale, moonInk, light.moon * .17f)
             }
-            if (cirrus != null) drawProfileHalo(center, scale, scene[4], night, opening)
-            if (night) {
-                listOf(.067f to .14f, .15f to .30f, .24f to .11f, .35f to .25f, .43f to .10f, .52f to .36f, .77f to .15f, .87f to .32f, .94f to .09f).forEachIndexed { index, (x, y) ->
-                    val bright = .60 + .23 * kotlin.math.sin(phase * (.48 + index * .037) + index * 2.39996) +
-                        .09 * kotlin.math.sin(phase * .29 + index * 1.08)
-                    val alpha = if (raisedContrast) .95f else if (!animate) .74f else bright.toFloat()
-                    val radius = (if (index % 3 == 0) 1.28f else .82f) * scale
-                    val point = Offset(x * w, y * h)
-                    // Move the arc in front of the star field, not through it.
-                    val dx = point.x - center.x
-                    val dy = point.y - center.y
-                    val haloRadius = 23f * scale
-                    if (dx * dx + dy * dy > haloRadius * haloRadius)
-                        drawCircle(scene[4].copy(alpha = alpha), radius, point)
-                }
-                val moon = androidx.compose.ui.graphics.Path().apply {
-                    moveTo(center.x + 8f * scale, center.y - 17f * scale)
-                    cubicTo(center.x - 15f * scale, center.y - 20f * scale, center.x - 23f * scale, center.y + 20f * scale, center.x + 17f * scale, center.y + 11f * scale)
-                    cubicTo(center.x + 1f * scale, center.y + 10f * scale, center.x - 1f * scale, center.y - 7f * scale, center.x + 8f * scale, center.y - 17f * scale)
+            if (light.stars > .001f) skyStars.forEachIndexed { index, (x, y) ->
+                val i = index.toDouble()
+                val flicker = if (animate && !raisedContrast)
+                    .075 * sin(phase * (.38 + i * .031) + i * 2.39996) + .03 * sin(phase * .21 + i * 1.08) else 0.0
+                val point = Offset(x * w, y * h)
+                val distance = hypot((point.x - moon.x).toDouble(), (point.y - moon.y).toDouble())
+                val clear = 1f - light.moon * (1f - skyCurve(12.0 * scale, 26.0 * scale, distance).toFloat())
+                val visible = light.stars * clear * (if (raisedContrast) .93f else (.60 + flicker - (index % 3) * .049).toFloat())
+                if (visible > .001f) drawCircle(moonInk.copy(alpha = visible),
+                    (if (index % 3 == 0) 1.16f else .77f) * scale, point)
+            }
+            if (light.sun > .001f) {
+                val rx = scale * 14.5f
+                val ry = rx * (1f - .13f * skyCurve(.49, .83, light.sunY.toDouble()).toFloat())
+                drawOval(scene[5].copy(alpha = light.sun), topLeft = sun - Offset(rx, ry), size = Size(rx * 2, ry * 2))
+            }
+            if (light.moon > .001f) {
+                val moonUnit = scale * .78f
+                val crescent = Path().apply {
+                    moveTo(moon.x + 8f * moonUnit, moon.y - 17f * moonUnit)
+                    cubicTo(moon.x - 15f * moonUnit, moon.y - 20f * moonUnit, moon.x - 23f * moonUnit,
+                        moon.y + 20f * moonUnit, moon.x + 17f * moonUnit, moon.y + 11f * moonUnit)
+                    cubicTo(moon.x + moonUnit, moon.y + 10f * moonUnit, moon.x - moonUnit,
+                        moon.y - 7f * moonUnit, moon.x + 8f * moonUnit, moon.y - 17f * moonUnit)
                     close()
                 }
-                drawPath(moon, scene[4])
-            } else {
-                drawCircle(scene[4], 17f * scale, center)
-                repeat(3) { i ->
-                    val crossing = if (i == 2) 34.0 else 26.0
-                    val t = if (animate) ((phase + 4.0 + i * 3.15) % crossing) / crossing else .25 - i * .081
-                    val crest = kotlin.math.sin(Math.PI * t).toFloat()
-                    val x = w * (-.10f + 1.20f * t.toFloat())
-                    val y = h * (.365f + i * .047f - .114f * crest)
-                    val stroke = if (animate) kotlin.math.sin(phase * (5.6 + i * .78) + i * .91).toFloat() else .46f
-                    val feather = stroke * 2.2f
-                    val distance = scale * (1f - i * .15f)
-                    val bird = androidx.compose.ui.graphics.Path().apply {
-                        fun p(px: Float, py: Float) = Offset(x + px * distance, y + py * distance)
-                        fun at(px: Float, py: Float) { val q = p(px, py); moveTo(q.x, q.y) }
-                        fun line(px: Float, py: Float) { val q = p(px, py); lineTo(q.x, q.y) }
-                        fun curve(cx: Float, cy: Float, px: Float, py: Float) {
-                            val c = p(cx, cy); val q = p(px, py)
-                            quadraticBezierTo(c.x, c.y, q.x, q.y)
-                        }
-                        at(8f, -.45f); curve(4f, -2.2f, 1.1f, -1.35f)
-                        curve(-2.1f, -5.1f + feather, -7.8f, -6.1f + feather)
-                        curve(-3.4f, -2.7f + feather * .45f, -2.9f, -.45f)
-                        line(-9.7f, 2.9f); line(-5.6f, 2f); line(-8.6f, 5.2f)
-                        curve(-3.9f, 3.7f, -.8f, 1.8f)
-                        curve(2.7f, 4.9f - feather, 5.8f, 5.6f - feather)
-                        curve(4.5f, 2.1f - feather * .44f, 3.4f, .65f)
-                        curve(6f, .06f, 8f, -.45f); close()
-                    }
-                    drawPath(bird, scene[3].copy(alpha = if (raisedContrast) .96f else .79f - i * .15f))
-                }
+                drawPath(crescent, moonInk.copy(alpha = light.moon * .91f))
             }
         }
-        // Drift the noon cloud a little faster. Still mode keeps all planes fixed.
-        val cloudPhase = if (phaseOfDay == ProfileDayPhase.Daylight) phase * 1.3 else phase
         if (cirrus != null) translate(left = travel * .38f) {
-            drawProfileCirrus(cirrus, tone, night, cloudPhase, opening)
+            val width = maxOf(w * 1.055f, h * 2.90f)
+            val height = width * .25f
+            // Constant wind time across dawn/noon/dusk. The ice bank gets the
+            // current light pigment instead of switching between day/night decals.
+            val air = if (animate) (.012 * sin(phase * .054) + .004 * sin(phase * .104)).toFloat() else 0f
+            val x = (w - width) * .50f + w * (air - .013f * opening)
+            val y = h * (.37f - .009f * opening) - height * .46f
+            translate(x, y) {
+                drawImage(cirrus, dstSize = IntSize(width.roundToInt(), height.roundToInt()),
+                    alpha = light.cloud * (1f - .21f * opening), colorFilter = ColorFilter.tint(scene[6]))
+            }
+        }
+        translate(left = travel * .48f) {
+            drawSkySwallows(light.swallows, phase, animate, scale, scene[4], raisedContrast)
         }
         translate(left = travel * .62f) {
             val hills = androidx.compose.ui.graphics.Path().apply {
@@ -233,7 +377,7 @@ fun TimeAwareProfileScene(theme: String = "classic", allowsMotion: Boolean = tru
                 quadraticBezierTo(w*.78f,h*.49f,w,h*.674f)
                 lineTo(w,h); lineTo(0f,h); close()
         }
-        drawPath(hills,scene[2])
+        drawPath(hills,scene[3])
         }
         translate(left = travel) {
             val land = androidx.compose.ui.graphics.Path().apply {
@@ -242,29 +386,29 @@ fun TimeAwareProfileScene(theme: String = "classic", allowsMotion: Boolean = tru
                 quadraticBezierTo(w*.84f,h*.65f,w,h*.818f)
                 lineTo(w,h); lineTo(0f,h); close()
             }
-            drawPath(land,scene[3])
+            drawPath(land,scene[4])
             when(theme){
                 "ocean"->{
-                    drawRect(scene[2],topLeft=Offset(0f,h*.63f),size=androidx.compose.ui.geometry.Size(w,h*.37f))
+                    drawRect(scene[3],topLeft=Offset(0f,h*.63f),size=androidx.compose.ui.geometry.Size(w,h*.37f))
                     repeat(5){i->
                         val y=h*(.68f+i*.07f)
                         val wave=androidx.compose.ui.graphics.Path().apply{moveTo(0f,y);repeat(4){j->quadraticBezierTo(w*(j+.5f)/4,y-h*.04f,w*(j+1)/4,y)}}
-                        drawPath(wave,if(i%2==0)scene[4].copy(alpha=.55f) else scene[3],style=androidx.compose.ui.graphics.drawscope.Stroke(width=2f*scale))
+                        drawPath(wave,if(i%2==0)scene[5].copy(alpha=.55f) else scene[4],style=androidx.compose.ui.graphics.drawscope.Stroke(width=2f*scale))
                     }
                 }
                 "city"->{
                     val heights=listOf(32,55,42,72,48,64,35,56,42,68,37,48)
-                    drawRect(scene[3],topLeft=Offset(0f,h*.8f),size=androidx.compose.ui.geometry.Size(w,h*.2f))
+                    drawRect(scene[4],topLeft=Offset(0f,h*.8f),size=androidx.compose.ui.geometry.Size(w,h*.2f))
                     heights.forEachIndexed{i,v->
                         val bh=v*h/132f;val left=w*(i+.08f)/12;val top=h*.833f-bh
-                        drawRect(scene[if(i%2==0)2 else 3],Offset(left,top),androidx.compose.ui.geometry.Size(w*.069f,bh))
-                        repeat(v/12){j->drawRect(scene[4].copy(alpha=.65f),Offset(left+w*.018f,top+h*(.045f+j*.09f)),androidx.compose.ui.geometry.Size(w*.008f,h*.038f))}
+                        drawRect(scene[if(i%2==0)3 else 4],Offset(left,top),androidx.compose.ui.geometry.Size(w*.069f,bh))
+                        repeat(v/12){j->drawRect(scene[5].copy(alpha=.65f),Offset(left+w*.018f,top+h*(.045f+j*.09f)),androidx.compose.ui.geometry.Size(w*.008f,h*.038f))}
                     }
                 }
                 "forest"->listOf(.067f,.145f,.258f,.797f,.90f,.97f).forEachIndexed{i,x->
                     val top=h*(.51f+(i%3)*.07f)
                     val tree=androidx.compose.ui.graphics.Path().apply{moveTo(w*x,top);lineTo(w*x-w*.055f,h*.8f);lineTo(w*x-w*.023f,h*.8f);lineTo(w*x-w*.07f,h*.96f);lineTo(w*x+w*.07f,h*.96f);lineTo(w*x+w*.023f,h*.8f);lineTo(w*x+w*.055f,h*.8f);close()}
-                    drawPath(tree,scene[3])
+                    drawPath(tree,scene[4])
                 }
             }
         }

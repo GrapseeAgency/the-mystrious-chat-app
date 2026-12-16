@@ -1093,7 +1093,7 @@ struct AnuxeveProfileScene: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.pulseAnimationIntensity) private var intensity
-    @State private var sceneDate = Date()
+    @State private var skyClock = SkyClock()
     @State private var clockRevision = 0
     @State private var sceneVisible = false
     @State private var sceneWidth: CGFloat = 0
@@ -1136,6 +1136,162 @@ struct AnuxeveProfileScene: View {
     private struct MotionKey: Equatable { let active: Bool, skipOpening: Bool, gentle: Bool }
 
 
+    /// A single civil read and monotonic anchor. Only the visible renderer samples it.
+    private struct SkyClock {
+        let civil: Date
+        let stamp: ContinuousClock.Instant
+        let anchor: Double
+
+        init(_ now: Date = Date()) {
+            civil = now
+            stamp = ContinuousClock().now
+            let local = Calendar.autoupdatingCurrent.dateComponents([.hour, .minute, .second, .nanosecond], from: now)
+            let hour = Double(local.hour ?? 0) * 60
+            let minute = Double(local.minute ?? 0)
+            let seconds = Double(local.second ?? 0) / 60
+            let fraction = Double(local.nanosecond ?? 0) / 60_000_000_000
+            anchor = hour + minute + seconds + fraction
+        }
+
+        func minute(running: Bool, visible: Bool) -> Double {
+            let d = stamp.duration(to: ContinuousClock().now).components
+            let age = Double(d.seconds) + Double(d.attoseconds) / 1e18
+            // If drawing resumes before the clock task, show the current sky immediately.
+            if visible && age > 65 { return SkyClock().anchor }
+            let elapsed = running ? min(65, max(0, age)) : 0
+            return (anchor + elapsed / 60).truncatingRemainder(dividingBy: 1440)
+        }
+    }
+
+    private struct SkyKey { let minute: Double; let pigments: [UInt32] }
+
+    // Zenith, high sky, horizon, far ridge, foreground, light, ice-cloud tint.
+    // The first/last entries are identical, so midnight is not a palette boundary.
+    private static let skyKeys = [
+        SkyKey(minute: 0, pigments: [0x0C1730, 0x182A48, 0x2B3D60, 0x2C4156, 0x182A3F, 0xE9ECDB, 0x839BBC]),
+        SkyKey(minute: 248, pigments: [0x101D37, 0x26354F, 0x4C405F, 0x34445A, 0x1C2D40, 0xECE9D7, 0x8A92B5]),
+        SkyKey(minute: 300, pigments: [0x263A55, 0x526184, 0xB4726C, 0x47586A, 0x283B4A, 0xFBD7A1, 0xC4A3A1]),
+        SkyKey(minute: 380, pigments: [0x476D90, 0x94A4BA, 0xF3BE87, 0x5F786F, 0x334F4C, 0xFFF0B4, 0xFCE2C1]),
+        SkyKey(minute: 520, pigments: [0x487FAF, 0x8CB5CF, 0xE5D9BF, 0x709B89, 0x466B60, 0xFFF8D9, 0xEDF2E3]),
+        SkyKey(minute: 600, pigments: [0x377BAC, 0x7BB0D1, 0xC9E1DE, 0x749E8C, 0x426F61, 0xFFF9DE, 0xE7F1EE]),
+        SkyKey(minute: 800, pigments: [0x397CAA, 0x82B4D0, 0xD9E5DD, 0x769E88, 0x426B5D, 0xFFF8DC, 0xEEF4E8]),
+        SkyKey(minute: 960, pigments: [0x4D7DA4, 0x9CB2C2, 0xE9D1AD, 0x7F9A83, 0x486D60, 0xFFF1BB, 0xF6E9CD]),
+        SkyKey(minute: 1020, pigments: [0x5D749A, 0xA6A9B5, 0xF1AD75, 0x83917E, 0x456057, 0xFFE0A2, 0xF9D6B8]),
+        SkyKey(minute: 1110, pigments: [0x505B83, 0xAEA0AB, 0xE99670, 0x776C70, 0x404A52, 0xFFCB91, 0xF7BFAC]),
+        SkyKey(minute: 1200, pigments: [0x2C355B, 0x5E5474, 0xAF686E, 0x624953, 0x303748, 0xFDB482, 0xDC9FA7]),
+        SkyKey(minute: 1260, pigments: [0x182542, 0x3C4365, 0x694E6D, 0x494356, 0x243247, 0xF3DEC4, 0xAFAECB]),
+        SkyKey(minute: 1330, pigments: [0x111D38, 0x293A5B, 0x404A70, 0x3A4660, 0x203149, 0xEDEADB, 0x91A2C4]),
+        SkyKey(minute: 1440, pigments: [0x0C1730, 0x182A48, 0x2B3D60, 0x2C4156, 0x182A3F, 0xE9ECDB, 0x839BBC]),
+    ]
+
+    private static let skyStars: [(CGFloat, CGFloat)] = [
+        (0.067, 0.14), (0.15, 0.30), (0.24, 0.11), (0.35, 0.25), (0.43, 0.10),
+        (0.52, 0.36), (0.68, 0.19), (0.77, 0.15), (0.87, 0.32), (0.94, 0.09),
+    ]
+
+    private func skyCurve(_ a: Double, _ b: Double, _ t: Double) -> Double {
+        let f = min(1, max(0, (t - a) / (b - a)))
+        return f * f * (3 - 2 * f)
+    }
+
+    private func skyWindow(_ t: Double, _ inStart: Double, _ inEnd: Double, _ outStart: Double, _ outEnd: Double) -> Double {
+        skyCurve(inStart, inEnd, t) * (1 - skyCurve(outStart, outEnd, t))
+    }
+
+    private func skyPalette(_ minute: Double) -> [Color] {
+        let end = max(1, Self.skyKeys.firstIndex { minute < $0.minute } ?? 1)
+        let a = Self.skyKeys[end - 1], b = Self.skyKeys[end]
+        let mix = skyCurve(a.minute, b.minute, minute)
+        func linear(_ v: Double) -> Double {
+            v <= 0.04045 ? v / 12.92 : pow((v + 0.055) / 1.055, 2.4)
+        }
+        func channel(_ x: UInt32, _ y: UInt32, _ shift: UInt32) -> Double {
+            let a = linear(Double((x >> shift) & 255) / 255)
+            let b = linear(Double((y >> shift) & 255) / 255)
+            let light = a + mix * (b - a)
+            return light <= 0.0031308 ? 12.92 * light : 1.055 * pow(light, 1 / 2.4) - 0.055
+        }
+        return zip(a.pigments, b.pigments).map { pair in
+            let (x, y) = pair
+            return Color(.sRGB, red: channel(x, y, 16), green: channel(x, y, 8), blue: channel(x, y, 0))
+        }
+    }
+
+    private struct SkyLight {
+        let sunX: Double, sunY: Double, sun: Double, moonX: Double, moonY: Double, moon: Double
+        let stars: Double, swallows: Double, hazeX: Double, haze: Double, cloud: Double
+    }
+
+    private func skyLight(_ minute: Double) -> SkyLight {
+        func age(_ start: Double) -> Double { (minute - start + 1440).truncatingRemainder(dividingBy: 1440) }
+        let solarAge = age(300), lunarAge = age(1260)
+        let solar = min(1, max(0, solarAge / 960)), lunar = min(1, max(0, lunarAge / 480))
+        // Illustrated left-to-right arcs, not predictions. Each disc is transparent
+        // before its arc resets: 05:00 for the sun, 21:00 for the moon.
+        let sunHeight = sin(Double.pi * solar), moonHeight = sin(Double.pi * lunar)
+        let sun = skyWindow(solarAge, 0, 56, 908, 960)
+        let moon = skyWindow(lunarAge, 0, 65, 418, 480)
+        let stars = skyWindow(age(1200), 25, 138, 463, 540)
+        let swallows = skyWindow(solarAge, 4, 49, 258, 336)
+        let dawn = skyWindow(age(255), 0, 102, 166, 271)
+        let dusk = skyWindow(age(990), 0, 123, 208, 338)
+        // The twilight light is independent of the invisible discs' reset positions.
+        let east = 0.15 + 0.18 * skyCurve(22, 270, age(255))
+        let west = 0.64 + 0.19 * skyCurve(38, 337, age(990))
+        let hazeX = dawn + dusk > 0 ? (dawn * east + dusk * west) / (dawn + dusk) : 0.5
+        let dayVeil = skyWindow(age(270), 0, 176, 885, 1087)
+        return SkyLight(sunX: 0.12 + 0.76 * solar, sunY: 0.815 - 0.65 * sunHeight, sun: sun,
+                        moonX: 0.18 + 0.64 * lunar, moonY: 0.695 - 0.49 * moonHeight, moon: moon,
+                        stars: stars, swallows: swallows, hazeX: hazeX, haze: 0.27 * max(dawn, dusk),
+                        cloud: 0.29 + 0.29 * dayVeil)
+    }
+
+    private func skyGlow(_ context: GraphicsContext, center: CGPoint, radius: CGFloat, ink: Color, gain: Double) {
+        guard gain > 0.001, radius > 0 else { return }
+        let bounds = CGRect(x: center.x-radius, y: center.y-radius, width: 2*radius, height: 2*radius)
+        let gradient = Gradient(stops: [
+            .init(color: ink.opacity(gain), location: 0), .init(color: ink.opacity(gain * 0.54), location: 0.30),
+            .init(color: ink.opacity(gain * 0.14), location: 0.64), .init(color: ink.opacity(0), location: 1),
+        ])
+        context.fill(Path(ellipseIn: bounds), with: .radialGradient(gradient, center: center, startRadius: 0, endRadius: radius))
+    }
+
+    private func skySwallows(_ context: GraphicsContext, size: CGSize, opacity: Double, clock: Double,
+                              moving: Bool, scale: CGFloat, ink: Color, strong: Bool) {
+        guard opacity > 0.001 else { return }
+        for index in 0..<3 {
+            let i = Double(index)
+            let elapsed = (clock + 5.6 - i * 1.57).truncatingRemainder(dividingBy: 34)
+            let progress = moving ? (elapsed + 34).truncatingRemainder(dividingBy: 34) / 34 : 0.30 - i * 0.066
+            let x = size.width * CGFloat(-0.135 + 1.27 * progress)
+            let rise = 0.142 * sin(Double.pi * progress)
+            let bob = moving ? 0.008 * sin(clock * 0.90 + i * 0.68) : 0
+            let y = size.height * CGFloat(0.418 - rise + i * 0.037 + bob)
+            let glide = 0.27 + 0.73 * skyCurve(-0.45, 0.71, sin(clock * 0.81 + i * 1.17))
+            let wing = moving ? glide * sin(clock * (5.1 + 0.40 * i) + 0.92 * i) : 0.18 - 0.11 * i
+            let feather = CGFloat(wing * 2.6), span = scale * CGFloat(1 - i * 0.16)
+            let bank = moving ? 0.075 * sin(clock * 0.76 + i) : 0
+            let roll = CGFloat(0.11 * (progress - 0.40) + bank)
+            func mark(_ dx: CGFloat, _ dy: CGFloat) -> CGPoint {
+                CGPoint(x: x + (dx - dy * roll) * span, y: y + (dy + dx * roll) * span)
+            }
+            var bird = Path()
+            bird.move(to: mark(8, -0.45))
+            bird.addQuadCurve(to: mark(1.1, -1.35), control: mark(4, -2.2))
+            bird.addQuadCurve(to: mark(-7.8, -6.1 + feather), control: mark(-2.1, -5.1 + feather))
+            bird.addQuadCurve(to: mark(-2.9, -0.45), control: mark(-3.4, -2.7 + feather * 0.45))
+            bird.addLine(to: mark(-9.7, 2.9))
+            bird.addLine(to: mark(-5.6, 2))
+            bird.addLine(to: mark(-8.6, 5.2))
+            bird.addQuadCurve(to: mark(-0.8, 1.8), control: mark(-3.9, 3.7))
+            bird.addQuadCurve(to: mark(5.8, 5.6 - feather), control: mark(2.7, 4.9 - feather))
+            bird.addQuadCurve(to: mark(3.4, 0.65), control: mark(4.5, 2.1 - feather * 0.44))
+            bird.addQuadCurve(to: mark(8, -0.45), control: mark(6, 0.06))
+            bird.closeSubpath()
+            context.fill(bird, with: .color(ink.opacity(opacity * (strong ? 0.96 : 0.78 - i * 0.115))))
+        }
+    }
+
     private var panning: Bool {
         interactive && allowsMotion && sceneMotion && theme != "classic"
     }
@@ -1151,9 +1307,7 @@ struct AnuxeveProfileScene: View {
         let canPan = panning
         let settled = pan
         let moving = drag
-        let dayPart = DayPhase.at(sceneDate)
-        let local = Calendar.autoupdatingCurrent.dateComponents([.hour, .minute], from: sceneDate)
-        let wallMinute = (local.hour ?? 0) * 60 + (local.minute ?? 0)
+        let dayPart = DayPhase.at(skyClock.civil)
         let clockKey = SceneClockKey(active: scenePhase == .active && sceneVisible, revision: clockRevision)
         let animated = allowsMotion && sceneMotion
         let softLight = !raisedContrast && systemContrast != .increased && !reduceTransparency
@@ -1161,101 +1315,118 @@ struct AnuxeveProfileScene: View {
                                  skipOpening: !allowsMotion || reduceMotion || PulseMotion.reduceMotion || intensity == .still || !softLight,
                                  gentle: intensity == .gentle)
         Group {
-            let palette: [UInt32] = {
-                switch dayPart {
-                case .morning: return [0x688A9E, 0xF5C58A, 0x577868, 0x294C49, 0xFFF1BA]
-                case .daylight: return [0x5593BF, 0xC6E2DC, 0x729C89, 0x416C60, 0xFFF8D4]
-                case .dusk: return [0x594E79, 0xED9D68, 0x825965, 0x393D52, 0xFFDDAA]
-                case .night: return [0x101B36, 0x344765, 0x34465A, 0x192C3E, 0xE8ECDC]
-                }
-            }()
-            let night = dayPart == .night
-            ZStack {
-                LinearGradient(colors: [color(palette[0]), color(palette[1])], startPoint: .top, endPoint: .bottom)
-                if atmosphere != "natural" {
-                    let tone: Color = atmosphere == "mist" ? color(0xFFB9D5E3).opacity(0.33)
-                        : atmosphere == "honey" ? color(0xFFEFB66B).opacity(0.25)
-                        : color(0xFF645A9E).opacity(0.36)
-                    LinearGradient(colors: [tone, .clear], startPoint: .top, endPoint: .bottom)
-                }
-                TimelineView(.animation(minimumInterval: 1.0 / 24, paused: !animated)) { _ in
-                  let sample = motion.sample(moving: animated, at: ContinuousClock().now)
-                  let phase = sample.phase
-                  Canvas { context, size in
-                    let w = size.width, h = size.height, scale = min(w/360, h/132)
+            TimelineView(.animation(minimumInterval: 1.0 / 24, paused: !animated)) { _ in
+                let motionSample = motion.sample(moving: animated, at: ContinuousClock().now)
+                let phase = motionSample.phase
+                let minute = skyClock.minute(running: animated, visible: clockKey.active)
+                let palette = skyPalette(minute)
+                let light = skyLight(minute)
+                Canvas { context, size in
+                    let w = size.width, h = size.height
+                    guard w > 1, h > 1 else { return }
+                    let scale = min(w / 360, h / 132)
                     let fraction = min(0.04, max(-0.04, settled + moving / max(1, w) * 0.22))
                     let travel = canPan ? w * fraction : 0
-                    // Begin each plane from the original context. No flat image translation.
+                    func pt(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x*w, y: y*h) }
+                    let frame = Path(CGRect(origin: .zero, size: size))
+                    let gradient = Gradient(stops: [
+                        .init(color: palette[0], location: 0), .init(color: palette[1], location: 0.49),
+                        .init(color: palette[2], location: 0.86), .init(color: palette[2], location: 1),
+                    ])
+                    context.fill(frame, with: .linearGradient(gradient, startPoint: pt(0, 0), endPoint: pt(0, 1)))
+                    if atmosphere != "natural" {
+                        let tint: Color = atmosphere == "mist" ? color(0xFFB9D5E3).opacity(0.33)
+                            : atmosphere == "honey" ? color(0xFFEFB66B).opacity(0.25)
+                            : color(0xFF645A9E).opacity(0.36)
+                        context.fill(frame, with: .linearGradient(Gradient(colors: [tint, .clear]),
+                            startPoint: pt(0, 0), endPoint: pt(0, 1)))
+                    }
+
+                    // Fixed optical order: atmosphere/haze, stars and discs, ice cloud,
+                    // birds, then the existing landscape and its foreground planes.
                     var sky = context
                     sky.translateBy(x: travel * 0.16, y: 0)
                     var cloud = context
                     cloud.translateBy(x: travel * 0.38, y: 0)
+                    var birds = context
+                    birds.translateBy(x: travel * 0.48, y: 0)
                     var middle = context
                     middle.translateBy(x: travel * 0.62, y: 0)
                     var foreground = context
                     foreground.translateBy(x: travel, y: 0)
-                    func pt(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x*w, y: y*h) }
-                    let center: CGPoint = {
-                        switch dayPart {
-                        case .morning: return pt(0.306,0.447)
-                        case .daylight: return pt(0.5,0.182)
-                        case .dusk: return pt(0.667,0.568)
-                        case .night:
-                            // An illustrated westward arc, using only the viewing device’s clock.
-                            let nightAge = Double((wallMinute - 21 * 60 + 1440) % 1440)
-                            let fraction = min(1, max(0, nightAge / 480))
-                            return pt(CGFloat(0.24 + 0.53 * fraction), CGFloat(0.376 - 0.205 * sin(.pi * fraction)))
-                        }
-                    }()
-                    func circle(_ center: CGPoint, _ radius: CGFloat) -> Path {
-                        Path(ellipseIn: CGRect(x: center.x-radius*scale, y: center.y-radius*scale, width: radius*2*scale, height: radius*2*scale))
-                    }
-                    let light = color(palette[4])
+                    let sun = pt(CGFloat(light.sunX), CGFloat(light.sunY))
+                    let moon = pt(CGFloat(light.moonX), CGFloat(light.moonY))
+                    let moonInk = color(0xE5EDF0)
                     if softLight {
-                        ProfileSkyLight.halo(sky, center: center, unit: scale, color: light, night: night, opening: sample.opening)
+                        skyGlow(sky, center: pt(CGFloat(light.hazeX), 0.68), radius: max(w * 0.57, h * 1.18),
+                                ink: palette[2], gain: light.haze)
+                        skyGlow(sky, center: sun, radius: 68 * scale * (1 - 0.055 * motionSample.opening),
+                                ink: palette[5], gain: light.sun * 0.33)
+                        skyGlow(sky, center: moon, radius: 44 * scale, ink: moonInk, gain: light.moon * 0.17)
                     }
-                    if night {
-                        for (index, star) in [(0.067,0.14),(0.15,0.30),(0.24,0.11),(0.35,0.25),(0.43,0.10),(0.52,0.36),(0.77,0.15),(0.87,0.32),(0.94,0.09)].enumerated() {
+                    if light.stars > 0.001 {
+                        for (index, star) in Self.skyStars.enumerated() {
                             let i = Double(index)
-                            let bright = 0.60 + 0.23 * sin(phase * (0.48 + i * 0.037) + i * 2.39996)
-                                + 0.09 * sin(phase * 0.29 + i * 1.08)
-                            let alpha = !softLight ? 0.95 : animated ? bright : 0.74
-                            let point = pt(CGFloat(star.0), CGFloat(star.1))
-                            if hypot(point.x - center.x, point.y - center.y) > 23 * scale {
-                                sky.fill(circle(point, index % 3 == 0 ? 1.28 : 0.82), with: .color(light.opacity(alpha)))
+                            let flicker = animated && softLight
+                                ? 0.075 * sin(phase * (0.38 + i * 0.031) + i * 2.39996) + 0.03 * sin(phase * 0.21 + i * 1.08) : 0
+                            let point = pt(star.0, star.1)
+                            let distance = Double(hypot(point.x - moon.x, point.y - moon.y))
+                            let clear = 1 - light.moon * (1 - skyCurve(Double(12 * scale), Double(26 * scale), distance))
+                            let visible = light.stars * clear * (softLight ? 0.60 + flicker - Double(index % 3) * 0.049 : 0.93)
+                            let r = (index % 3 == 0 ? 1.16 : 0.77) * scale
+                            if visible > 0.001 {
+                                sky.fill(Path(ellipseIn: CGRect(x: point.x-r, y: point.y-r, width: 2*r, height: 2*r)),
+                                         with: .color(moonInk.opacity(visible)))
                             }
                         }
-                        var moon = Path()
-                        moon.move(to: CGPoint(x:center.x+8*scale,y:center.y-17*scale))
-                        moon.addCurve(to: CGPoint(x:center.x+17*scale,y:center.y+11*scale), control1: CGPoint(x:center.x-15*scale,y:center.y-20*scale), control2: CGPoint(x:center.x-23*scale,y:center.y+20*scale))
-                        moon.addCurve(to: CGPoint(x:center.x+8*scale,y:center.y-17*scale), control1: CGPoint(x:center.x+scale,y:center.y+10*scale), control2: CGPoint(x:center.x-scale,y:center.y-7*scale))
-                        moon.closeSubpath()
-                        sky.fill(moon, with: .color(light))
-                    } else {
-                        sky.fill(circle(center,17), with: .color(light))
-                        drawProfileSwallows(into: sky, size: size, scale: scale, phase: phase, moving: animated,
-                            ink: color(palette[3]), solid: !softLight)
+                    }
+                    if light.sun > 0.001 {
+                        let rx = scale * 14.5
+                        let ry = rx * CGFloat(1 - 0.13 * skyCurve(0.49, 0.83, light.sunY))
+                        let disc = Path(ellipseIn: CGRect(x: sun.x-rx, y: sun.y-ry, width: 2*rx, height: 2*ry))
+                        sky.fill(disc, with: .color(palette[5].opacity(light.sun)))
+                    }
+                    if light.moon > 0.001 {
+                        let r = scale * 0.78
+                        var crescent = Path()
+                        crescent.move(to: CGPoint(x: moon.x+8*r, y: moon.y-17*r))
+                        crescent.addCurve(to: CGPoint(x: moon.x+17*r, y: moon.y+11*r),
+                                          control1: CGPoint(x: moon.x-15*r, y: moon.y-20*r),
+                                          control2: CGPoint(x: moon.x-23*r, y: moon.y+20*r))
+                        crescent.addCurve(to: CGPoint(x: moon.x+8*r, y: moon.y-17*r),
+                                          control1: CGPoint(x: moon.x+r, y: moon.y+10*r),
+                                          control2: CGPoint(x: moon.x-r, y: moon.y-7*r))
+                        crescent.closeSubpath()
+                        sky.fill(crescent, with: .color(moonInk.opacity(light.moon * 0.91)))
                     }
                     if softLight {
-                        ProfileSkyLight.cirrus(cloud, size: size, tone: light, night: night,
-                            phase: dayPart == .daylight ? phase * 1.3 : phase, opening: sample.opening)
+                        let width = max(w * 1.055, h * 2.90), height = width * 0.25
+                        // Constant wind time across phases; illumination follows civil time.
+                        let air = animated ? CGFloat(0.012 * sin(phase * 0.054) + 0.004 * sin(phase * 0.104)) : 0
+                        let x = (w-width)*0.5 + w * (air - 0.013 * motionSample.opening)
+                        let y = h * (0.37 - 0.009 * motionSample.opening) - height * 0.46
+                        cloud.opacity = light.cloud * (1 - 0.21 * Double(motionSample.opening))
+                        var image = cloud.resolve(Image("ProfileCirrus").renderingMode(.template))
+                        image.shading = .color(palette[6])
+                        cloud.draw(image, in: CGRect(x: x, y: y, width: width, height: height))
                     }
+                    skySwallows(birds, size: size, opacity: light.swallows, clock: phase, moving: animated,
+                                 scale: scale, ink: palette[4], strong: !softLight)
                     var hills = Path()
                     hills.move(to:pt(0,0.795)); hills.addQuadCurve(to:pt(0.283,0.697),control:pt(0.13,0.50)); hills.addQuadCurve(to:pt(0.583,0.659),control:pt(0.43,0.88)); hills.addQuadCurve(to:pt(1,0.674),control:pt(0.78,0.49)); hills.addLine(to:pt(1,1)); hills.addLine(to:pt(0,1)); hills.closeSubpath()
-                    middle.fill(hills, with:.color(color(palette[2])))
+                    middle.fill(hills, with:.color(palette[3]))
                     var land = Path()
                     land.move(to:pt(0,0.879)); land.addQuadCurve(to:pt(0.347,0.833),control:pt(0.18,0.67)); land.addQuadCurve(to:pt(0.678,0.795),control:pt(0.51,0.98)); land.addQuadCurve(to:pt(1,0.818),control:pt(0.84,0.65)); land.addLine(to:pt(1,1)); land.addLine(to:pt(0,1)); land.closeSubpath()
-                    foreground.fill(land, with:.color(color(palette[3])))
+                    foreground.fill(land, with:.color(palette[4]))
                     if theme=="ocean"{
-                        foreground.fill(Path(CGRect(x:0,y:h*0.63,width:w,height:h*0.37)),with:.color(color(palette[2])))
-                        for i in 0..<5{let y=h*(0.68+CGFloat(i)*0.07);var wave=Path();wave.move(to:CGPoint(x:0,y:y));for j in 0..<4{wave.addQuadCurve(to:CGPoint(x:w*CGFloat(j+1)/4,y:y),control:CGPoint(x:w*(CGFloat(j)+0.5)/4,y:y-h*0.04))};foreground.stroke(wave,with:.color(color(palette[i%2==0 ? 4:3]).opacity(0.65)),lineWidth:2*scale)}
+                        foreground.fill(Path(CGRect(x:0,y:h*0.63,width:w,height:h*0.37)),with:.color(palette[3]))
+                        for i in 0..<5{let y=h*(0.68+CGFloat(i)*0.07);var wave=Path();wave.move(to:CGPoint(x:0,y:y));for j in 0..<4{wave.addQuadCurve(to:CGPoint(x:w*CGFloat(j+1)/4,y:y),control:CGPoint(x:w*(CGFloat(j)+0.5)/4,y:y-h*0.04))};foreground.stroke(wave,with:.color(palette[i%2==0 ? 5 : 4].opacity(0.65)),lineWidth:2*scale)}
                     }else if theme=="city"{
-                        foreground.fill(Path(CGRect(x:0,y:h*0.8,width:w,height:h*0.2)),with:.color(color(palette[3])))
-                        for (i,v) in [32,55,42,72,48,64,35,56,42,68,37,48].enumerated(){let bh=CGFloat(v)*h/132,left=w*(CGFloat(i)+0.08)/12,top=h*0.833-bh;foreground.fill(Path(CGRect(x:left,y:top,width:w*0.069,height:bh)),with:.color(color(palette[i%2==0 ? 2:3])));for j in 0..<(v/12){foreground.fill(Path(CGRect(x:left+w*0.018,y:top+h*(0.045+CGFloat(j)*0.09),width:w*0.008,height:h*0.038)),with:.color(light.opacity(0.65)))}}
+                        foreground.fill(Path(CGRect(x:0,y:h*0.8,width:w,height:h*0.2)),with:.color(palette[4]))
+                        for (i,v) in [32,55,42,72,48,64,35,56,42,68,37,48].enumerated(){let bh=CGFloat(v)*h/132,left=w*(CGFloat(i)+0.08)/12,top=h*0.833-bh;foreground.fill(Path(CGRect(x:left,y:top,width:w*0.069,height:bh)),with:.color(palette[i%2==0 ? 3 : 4]));for j in 0..<(v/12){foreground.fill(Path(CGRect(x:left+w*0.018,y:top+h*(0.045+CGFloat(j)*0.09),width:w*0.008,height:h*0.038)),with:.color(palette[5].opacity(0.65)))}}
                     }else if theme=="forest"{
-                        for (i,x) in [0.067,0.145,0.258,0.797,0.90,0.97].enumerated(){let x=CGFloat(x),top=0.51+CGFloat(i%3)*0.07;var tree=Path();tree.move(to:pt(x,top));for p in [(x-0.055,0.8),(x-0.023,0.8),(x-0.07,0.96),(x+0.07,0.96),(x+0.023,0.8),(x+0.055,0.8)]{tree.addLine(to:pt(p.0,p.1))};tree.closeSubpath();foreground.fill(tree,with:.color(color(palette[3])))}
+                        for (i,x) in [0.067,0.145,0.258,0.797,0.90,0.97].enumerated(){let x=CGFloat(x),top=0.51+CGFloat(i%3)*0.07;var tree=Path();tree.move(to:pt(x,top));for p in [(x-0.055,0.8),(x-0.023,0.8),(x-0.07,0.96),(x+0.07,0.96),(x+0.023,0.8),(x+0.055,0.8)]{tree.addLine(to:pt(p.0,p.1))};tree.closeSubpath();foreground.fill(tree,with:.color(palette[4]))}
                     }
-                  }
                 }
             }
             .scaleEffect(x: canPan ? 1.10 : 1.0, y: 1)
@@ -1281,7 +1452,7 @@ struct AnuxeveProfileScene: View {
             guard clockKey.active else { return }
             while !Task.isCancelled {
                 let now = Date()
-                sceneDate = now
+                skyClock = SkyClock(now)
                 let seconds = DayPhase.nextBoundary(after: now)?.timeIntervalSince(now) ?? 60
                 let minute = Calendar.autoupdatingCurrent.dateInterval(of: .minute, for: now)?.end.timeIntervalSince(now) ?? 60
                 do { try await Task.sleep(nanoseconds: UInt64(max(0.001, min(seconds, minute)) * 1_000_000_000)) }
@@ -1289,10 +1460,10 @@ struct AnuxeveProfileScene: View {
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: .NSSystemTimeZoneDidChange)) { _ in
-            sceneDate = Date(); clockRevision += 1
+            skyClock = SkyClock(); clockRevision += 1
         }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
-            sceneDate = Date(); clockRevision += 1
+            skyClock = SkyClock(); clockRevision += 1
         }
         .contentShape(Rectangle())
         .simultaneousGesture(DragGesture(minimumDistance: 12)
