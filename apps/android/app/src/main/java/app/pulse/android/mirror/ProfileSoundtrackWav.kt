@@ -11,6 +11,41 @@ import kotlin.math.roundToInt
 internal object ProfileSoundtrackWav {
     const val MAX_INPUT = 8 * 1024 * 1024
     private const val OUTPUT_RATE = 16_000
+    private const val EXCERPT_FRAMES = 15 * OUTPUT_RATE
+    private const val STEP_FRAMES = OUTPUT_RATE / 4
+    private const val MAX_SOURCE_SECONDS = 45
+
+    /** Longer canonical audio is kept locally. This is the only way to obtain its limited excerpt. */
+    internal class LocalSource internal constructor(private val pcm: ByteArray) {
+        private val frames = (pcm.size - 44) / 2
+        private val lastStart = (frames - EXCERPT_FRAMES).coerceAtLeast(0)
+        val maximumStep = (lastStart + STEP_FRAMES - 1) / STEP_FRAMES
+
+        private fun start(step: Int): Int {
+            require(step in 0..maximumStep)
+            return minOf(step * STEP_FRAMES, lastStart)
+        }
+
+        fun startMillis(step: Int) = start(step) * 1000L / OUTPUT_RATE
+
+        fun excerpt(step: Int): ByteArray {
+            val first = start(step)
+            if (maximumStep == 0) return pcm
+            val length = EXCERPT_FRAMES * 2
+            val clip = ByteArray(44 + length)
+            pcm.copyInto(clip, endIndex = 44)
+            val offset = 44 + 2 * first
+            pcm.copyInto(clip, destinationOffset = 44, startIndex = offset, endIndex = offset + length)
+            val header = ByteBuffer.wrap(clip).order(ByteOrder.LITTLE_ENDIAN)
+            header.putInt(4, 36 + length)
+            header.putInt(40, length)
+            return clip
+        }
+    }
+
+    fun prepareSource(bytes: ByteArray): LocalSource = LocalSource(convert(bytes, MAX_SOURCE_SECONDS))
+
+    fun durationMillis(bytes: ByteArray): Long = (bytes.size - 44).coerceAtLeast(0) / 2 * 1000L / OUTPUT_RATE
 
     // The overlap replaces a circular jump with a real short transition. The
     // resulting WAV is the exact local preview and, only if saved, the upload.
@@ -43,9 +78,11 @@ internal object ProfileSoundtrackWav {
         return result
     }
 
-    fun normalize(bytes: ByteArray): ByteArray {
+    fun normalize(bytes: ByteArray): ByteArray = convert(bytes, 15)
+
+    private fun convert(bytes: ByteArray, maxSeconds: Int): ByteArray {
         fun reject(): Nothing = throw IllegalArgumentException(
-            "Choose a 0.5–15 second mono or stereo 16-bit PCM WAV at 8–96 kHz.",
+            "Choose a 0.5–$maxSeconds second mono or stereo 16-bit PCM WAV at 8–96 kHz (8 MiB max).",
         )
         if (bytes.size !in 44..MAX_INPUT) reject()
         val data = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN)
@@ -83,7 +120,7 @@ internal object ProfileSoundtrackWav {
         }
         if (rate == 0 || start < 0 || length % block != 0) reject()
         val frames = length / block
-        if (frames.toLong() * 2 < rate || frames.toLong() > rate.toLong() * 15) reject()
+        if (frames.toLong() * 2 < rate || frames.toLong() > rate.toLong() * maxSeconds) reject()
         val outFrames = (frames.toLong() * OUTPUT_RATE / rate).toInt()
         val output = ByteBuffer.allocate(44 + outFrames * 2).order(ByteOrder.LITTLE_ENDIAN)
         fun putTag(value: String) { output.put(value.toByteArray(Charsets.US_ASCII)) }

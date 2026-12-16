@@ -114,6 +114,9 @@ struct NativeProfileSoundtrackPanel: View {
     @State private var reviewedScope: PulseProfileSignedScope?
     @State private var receipt: ProfileSoundtrackReceipt?
     @State private var candidate: Data?
+    @State private var excerptSource: ProfileSoundtrackWav.LocalSource?
+    @State private var requestedExcerpt = 0
+    @State private var appliedExcerpt = 0
     @State private var dryDraft: Data?
     @State private var draftEditLocked = false
     @State private var uploadKey: String?
@@ -180,8 +183,9 @@ struct NativeProfileSoundtrackPanel: View {
                             .font(.caption).foregroundStyle(.secondary)
                     }
                     if settings.canUpload {
-                        Text("Choose a mono or stereo 16-bit PCM WAV, 0.5–15 seconds. It’s prepared on this device. Upload only audio you have permission to share.")
+                        Text("Choose a mono or stereo 16-bit PCM WAV, 0.5–45 seconds and up to 8 MiB. Pick a 15-second excerpt from a longer file. Only the draft clip can be uploaded.")
                             .font(.caption).foregroundStyle(.secondary)
+                        Text("Upload only audio you have permission to share.").font(.caption).foregroundStyle(.secondary)
                         Button(candidate == nil ? "Choose WAV" : "Replace selected file") {
                             pickerScope = audioScope
                             pickerOpen = true
@@ -191,9 +195,12 @@ struct NativeProfileSoundtrackPanel: View {
                             Text("Connections").tag("connections")
                         }.disabled(action != nil)
                         if let candidate {
+                            let excerptReady = requestedExcerpt == appliedExcerpt
+                            Text("Draft length: \(soundtrackSeconds(ProfileSoundtrackWav.durationMillis(candidate)))").font(.caption)
+                            if let source = excerptSource { excerptControls(source) }
                             if ProfileSoundtrackWav.loopBlendFrames((dryDraft ?? candidate).count) >= 320 {
                                 Toggle("Soften loop join", isOn: Binding(get: { dryDraft != nil }, set: changeLoopJoin))
-                                    .disabled(draftEditLocked || pendingSave != nil || action != nil || playback != nil)
+                                    .disabled(!excerptReady || draftEditLocked || pendingSave != nil || action != nil || playback != nil)
                                 Text(draftEditLocked ? "This draft stays unchanged when you retry saving."
                                      : "Crossfades the clip’s end into its start and shortens it by up to 75 ms. The original stays here until Save.")
                                     .font(.caption).foregroundStyle(.secondary)
@@ -201,16 +208,17 @@ struct NativeProfileSoundtrackPanel: View {
                             Button(previewing ? (previewAudible ? "Stop private preview":"Cancel preview") : "Preview on this device") {
                                 if previewing { stopPlayback() }
                                 else { audition(candidate) }
-                            }.disabled(action != nil || (playback != nil && !previewing))
+                            }.disabled(!excerptReady || action != nil || (playback != nil && !previewing))
                             Button("Preview loop join · two plays") { audition(candidate, repeatJoin: true) }
-                                .disabled(action != nil || playback != nil)
+                                .disabled(!excerptReady || action != nil || playback != nil)
                             AdaptiveProfileAudioActions {
                                 Button(visibility == "connections" ? "Publish to connections" : "Save private audio") {
                                     save(settings)
-                                }.buttonStyle(.borderedProminent)
+                                }.buttonStyle(.borderedProminent).disabled(!excerptReady)
                                 Button("Discard") {
                                     stopPlayback()
                                     self.candidate = nil; dryDraft = nil; draftEditLocked = false
+                                    forgetExcerptSource()
                                     uploadKey = nil; pendingSave = nil
                                     visibility = receipt.settings?.visibility ?? "private"
                                 }
@@ -263,7 +271,7 @@ struct NativeProfileSoundtrackPanel: View {
         }
         .modifier(PulseProfileOutputProtection(stop:stopPlayback))
         .onChange(of: scenePhase) { _, value in
-            if value != .active { removalRevision = nil; loopClip = false; stopPlayback() }
+            if value != .active { removalRevision = nil; loopClip = false; stopPlayback(); forgetExcerptSource() }
         }
         .onDisappear { reset() }
         .onChange(of: audioScope) { _, _ in reset(); loadGeneration = UUID() }
@@ -282,6 +290,7 @@ struct NativeProfileSoundtrackPanel: View {
             visibility = next?.settings?.visibility ?? "private"
         }
         receipt=next
+        if own, next?.settings?.canUpload != true { forgetExcerptSource() }
         if own {
             let observed=await observeProfileAudioPublication(api:api,lane:"profile-soundtrack",path:next?.clip?.path,
                 revision:next?.settings?.revision,visibility:next?.settings?.visibility){
@@ -294,6 +303,7 @@ struct NativeProfileSoundtrackPanel: View {
            pendingSave.confirmed(owner: api.userId, route: "profile-soundtrack", actualPath: next?.clip?.path,
                                  actualRevision: next?.settings?.revision, actualVisibility: next?.settings?.visibility) {
             self.pendingSave = nil; candidate = nil; dryDraft = nil; draftEditLocked = false
+            forgetExcerptSource()
             uploadKey = nil; visibility = pendingSave.visibility; error = nil
         }
         reviewedScope = audioScope
@@ -306,16 +316,26 @@ struct NativeProfileSoundtrackPanel: View {
         action = Task {
             defer { if current(epoch, api) { action = nil } }
             do {
-                let bytes = try await Task.detached(priority: .userInitiated) { try Self.readWav(url) }.value
-                guard current(epoch, api) else { return }
-                candidate = bytes; dryDraft = nil; draftEditLocked = false
+                let work = Task.detached(priority: .userInitiated) { try Self.readWav(url) }
+                let (source, clip) = try await withTaskCancellationHandler {
+                    try await work.value
+                } onCancel: { work.cancel() }
+                guard current(epoch, api), scenePhase == .active, session.isForeground,
+                      receipt?.settings?.canUpload == true else { return }
+                candidate = clip; dryDraft = nil; draftEditLocked = false
+                forgetExcerptSource()
+                if source.maximumStep > 0 { excerptSource = source }
                 pendingSave = nil; uploadKey = UUID().uuidString.lowercased()
                 visibility = "private"
-            } catch { if current(epoch, api) { self.error = "Choose a mono or stereo 16-bit PCM WAV, 0.5–15 seconds." } }
+            } catch {
+                if current(epoch, api) {
+                    self.error = "Choose a mono or stereo 16-bit PCM WAV, 0.5–45 seconds and up to 8 MiB."
+                }
+            }
         }
     }
 
-    private nonisolated static func readWav(_ url: URL) throws -> Data {
+    private nonisolated static func readWav(_ url: URL) throws -> (ProfileSoundtrackWav.LocalSource, Data) {
         let accessed = url.startAccessingSecurityScopedResource()
         defer { if accessed { url.stopAccessingSecurityScopedResource() } }
         guard try url.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true else {
@@ -326,10 +346,75 @@ struct NativeProfileSoundtrackPanel: View {
         var bytes = Data()
         defer { bytes.resetBytes(in: 0..<bytes.count) }
         while let chunk = try file.read(upToCount: 8192), !chunk.isEmpty {
+            try Task.checkCancellation()
             guard bytes.count + chunk.count <= ProfileSoundtrackWav.maxInput else { throw CocoaError(.fileReadCorruptFile) }
             bytes.append(chunk)
         }
-        return try ProfileSoundtrackWav.normalize(bytes)
+        let source = try ProfileSoundtrackWav.prepareSource(bytes)
+        try Task.checkCancellation()
+        return (source, try source.excerpt(0))
+    }
+
+    private func soundtrackSeconds(_ millis: Int) -> String {
+        String(format: "%.3f s", Double(millis) / 1000)
+    }
+
+    private var mayEditExcerpt: Bool {
+        hasCurrentReview && own && scenePhase == .active && session.isForeground &&
+        receipt?.settings?.canUpload == true && action == nil && playback == nil &&
+        pendingSave == nil && !draftEditLocked
+    }
+
+    private func forgetExcerptSource() {
+        excerptSource = nil
+        requestedExcerpt = 0; appliedExcerpt = 0
+    }
+
+    private func excerptControls(_ source: ProfileSoundtrackWav.LocalSource) -> some View {
+        let start = source.startMillis(requestedExcerpt)
+        let range = soundtrackSeconds(start) + " to " + soundtrackSeconds(start + 15_000)
+        return VStack(alignment: .leading, spacing: 5) {
+            Text("Source excerpt: " + range).font(.caption.weight(.medium))
+            Slider(value: Binding(get: { Double(requestedExcerpt) }, set: { value in
+                if mayEditExcerpt, excerptSource === source {
+                    requestedExcerpt = min(source.maximumStep, max(0, Int(value.rounded())))
+                }
+            }), in: 0...Double(source.maximumStep), step: 1) { Text("Excerpt start time") }
+                .accessibilityValue(range)
+                .disabled(!mayEditExcerpt)
+            if requestedExcerpt != appliedExcerpt {
+                Text("Apply this range before previewing or saving. Applying it resets any loop softening.")
+                    .font(.caption).foregroundStyle(.secondary)
+                AdaptiveProfileAudioActions {
+                    Button("Use excerpt", action: applyExcerpt)
+                    Button("Keep current draft") { if mayEditExcerpt { requestedExcerpt = appliedExcerpt } }
+                }.disabled(!mayEditExcerpt)
+            }
+        }
+    }
+
+    private func applyExcerpt() {
+        guard mayEditExcerpt, let source = excerptSource,
+              requestedExcerpt != appliedExcerpt, (0...source.maximumStep).contains(requestedExcerpt) else { return }
+        let reviewed = requestedExcerpt
+        let api = session.api, epoch = session.sessionGeneration, fence = UUID()
+        receiptFence = fence
+        action = Task {
+            defer { if receiptFence == fence, session.sessionGeneration == epoch { action = nil } }
+            do {
+                let clip = try await Task.detached(priority: .userInitiated) { try source.excerpt(reviewed) }.value
+                guard current(epoch, api), hasCurrentReview, scenePhase == .active, session.isForeground,
+                      receiptFence == fence, excerptSource === source, requestedExcerpt == reviewed,
+                      receipt?.settings?.canUpload == true, pendingSave == nil, !draftEditLocked else { return }
+                candidate = clip; dryDraft = nil; appliedExcerpt = reviewed
+                uploadKey = UUID().uuidString.lowercased()
+                error = nil
+            } catch {
+                if current(epoch, api), receiptFence == fence {
+                    self.error = "Couldn’t prepare that excerpt. The current draft is unchanged."
+                }
+            }
+        }
     }
 
     private func save(_ settings:ProfileSoundtrackReceipt.Settings,remove:Bool=false,sharingOnly:Bool=false,onlyMe:Bool=false,reviewedRevision:Int?=nil) {
@@ -337,7 +422,10 @@ struct NativeProfileSoundtrackPanel: View {
         guard hasCurrentReview,own,action==nil,scenePhase == .active else{return}
         if remove, reviewedRevision != settings.revision { return }
         if sharingOnly{guard settings.hasRecording,desired=="private" || settings.canUpload else{return}}
-        else if !remove && !settings.canUpload{return}
+        else if !remove {
+            guard settings.canUpload, requestedExcerpt == appliedExcerpt, let candidate,
+                  (16_044...480_044).contains(candidate.count), candidate.count.isMultiple(of: 2) else { return }
+        }
         let api=session.api,epoch=session.sessionGeneration
         let selected=candidate,key=uploadKey,previous=receipt?.clip
         let pending = !remove && !sharingOnly && pendingSave?.key == key ? pendingSave : nil
@@ -388,7 +476,10 @@ struct NativeProfileSoundtrackPanel: View {
                     recovery=nil
                 }
                 receipt=next;visibility=next.settings?.visibility ?? "private"
-                if !sharingOnly{candidate=nil;dryDraft=nil;draftEditLocked=false;uploadKey=nil;pendingSave=nil}
+                if !sharingOnly {
+                    candidate=nil;dryDraft=nil;draftEditLocked=false;uploadKey=nil;pendingSave=nil
+                    forgetExcerptSource()
+                }
             } catch let failure as PulseAPIClient.Failure {
                 if current(epoch, api) {
                     if !remove, !sharingOnly, scenePhase == .active, let selected, let key, uploadKey == key,
@@ -414,7 +505,7 @@ struct NativeProfileSoundtrackPanel: View {
 
     private func changeLoopJoin(_ soften: Bool) {
         guard hasCurrentReview, own, scenePhase == .active, receipt?.settings?.canUpload == true,
-              playback == nil, action == nil, pendingSave == nil, !draftEditLocked,
+              playback == nil, action == nil, pendingSave == nil, !draftEditLocked, requestedExcerpt == appliedExcerpt,
               let original = candidate, soften != (dryDraft != nil) else { return }
         if !soften {
             candidate = dryDraft
@@ -448,7 +539,7 @@ struct NativeProfileSoundtrackPanel: View {
     private func audition(_ bytes: Data, repeatJoin: Bool = false) {
         let api = session.api, epoch = session.sessionGeneration
         guard hasCurrentReview, own, scenePhase == .active, receipt?.settings?.canUpload == true,
-              playback == nil, action == nil, candidate == bytes else { return }
+              playback == nil, action == nil, candidate == bytes, requestedExcerpt == appliedExcerpt else { return }
         guard let lease=PulseProfilePlaybackLease.begin(onLoss:stopPlayback) else {error="Audio is in use.";return}
         playbackLease=lease
         previewing=true;previewAudible=false;receiptFence=UUID()
@@ -550,6 +641,7 @@ struct NativeProfileSoundtrackPanel: View {
     private func reset() {
         stopPlayback(); loopClip = false; action?.cancel(); action = nil
         receipt=nil;reviewedScope=nil;candidate=nil;dryDraft=nil;draftEditLocked=false
+        forgetExcerptSource()
         uploadKey=nil;pendingSave=nil;pickerScope=nil;recovery=nil
         receiptFence = UUID()
         visibility = "private"; pickerOpen = false; removalRevision = nil; error = nil

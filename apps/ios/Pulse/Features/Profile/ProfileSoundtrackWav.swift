@@ -4,6 +4,46 @@ import Foundation
 enum ProfileSoundtrackWav {
     static let maxInput = 8 * 1024 * 1024
     private static let outputRate = 16_000
+    private static let excerptFrames = 15 * outputRate
+    private static let stepFrames = outputRate / 4
+    private static let maxSourceSeconds = 45
+
+    /// Holds the normalized recording locally; only an at-most-15-second excerpt comes out.
+    final class LocalSource: Sendable {
+        private let pcm: Data
+
+        fileprivate init(_ pcm: Data) { self.pcm = pcm }
+        private var lastStart: Int { max(0, (pcm.count - 44) / 2 - ProfileSoundtrackWav.excerptFrames) }
+        var maximumStep: Int { (lastStart + ProfileSoundtrackWav.stepFrames - 1) / ProfileSoundtrackWav.stepFrames }
+
+        private func startFrame(_ step: Int) -> Int {
+            min(step * ProfileSoundtrackWav.stepFrames, lastStart)
+        }
+
+        func startMillis(_ step: Int) -> Int {
+            startFrame(step) * 1000 / ProfileSoundtrackWav.outputRate
+        }
+
+        func excerpt(_ step: Int) throws -> Data {
+            guard (0...maximumStep).contains(step) else { throw CocoaError(.coderInvalidValue) }
+            if maximumStep == 0 { return pcm }
+            let length = ProfileSoundtrackWav.excerptFrames * 2
+            let from = 44 + startFrame(step) * 2
+            var clip = Data(pcm.prefix(44))
+            clip.append(pcm.subdata(in: from..<(from + length)))
+            for index in 0..<4 {
+                clip[4 + index] = UInt8(truncatingIfNeeded: (36 + length) >> (8 * index))
+                clip[40 + index] = UInt8(truncatingIfNeeded: length >> (8 * index))
+            }
+            return clip
+        }
+    }
+
+    static func prepareSource(_ input: Data) throws -> LocalSource {
+        LocalSource(try convert(input, maxSeconds: maxSourceSeconds))
+    }
+
+    static func durationMillis(_ bytes: Data) -> Int { max(0, (bytes.count - 44) / 2) * 1000 / outputRate }
 
     static func loopBlendFrames(_ count: Int) -> Int {
         max(0, min(1_200, (count - 44) / 2 - outputRate / 2))
@@ -44,7 +84,9 @@ enum ProfileSoundtrackWav {
         }
     }
 
-    static func normalize(_ source: Data) throws -> Data {
+    static func normalize(_ source: Data) throws -> Data { try convert(source, maxSeconds: 15) }
+
+    private static func convert(_ source: Data, maxSeconds: Int) throws -> Data {
         enum Invalid: Error { case wav }
         guard (44...maxInput).contains(source.count) else { throw Invalid.wav }
         return try source.withUnsafeBytes { (bytes: UnsafeRawBufferPointer) in
@@ -74,7 +116,7 @@ enum ProfileSoundtrackWav {
             }
             guard rate > 0, start >= 0, length % block == 0 else { throw Invalid.wav }
             let frames = length / block
-            guard frames * 2 >= rate, frames <= rate * 15 else { throw Invalid.wav }
+            guard frames * 2 >= rate, frames <= rate * maxSeconds else { throw Invalid.wav }
             let outFrames = frames * outputRate / rate
             var output = Data(capacity: 44 + 2 * outFrames)
             func append(_ n: Int, count: Int) {
