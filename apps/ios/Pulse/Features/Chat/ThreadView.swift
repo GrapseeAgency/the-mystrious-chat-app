@@ -45,6 +45,7 @@ struct ThreadView: View {
     @State private var navigationReady = false
     @State private var scrollPosition: String?
     @State private var scopeVisible = false
+    @State private var magicReadVisit = UUID()
     @State private var readOwner: PulseReadSurfaces.Owner?
     let readAuthority: PulseReadAuthority
     @Environment(\.scenePhase) private var readScenePhase
@@ -218,6 +219,29 @@ struct ThreadView: View {
             })
     }
 
+    private var showsThreadMagic: Bool {
+        showsThreadSoundWord && session.isForeground && readOwner != nil &&
+        !cameraRequestPending && !voicePermissionPending && attachmentTask == nil && threadRecorder == nil
+    }
+
+    private var threadMagicReader: ThreadMagicReaderScope {
+        let generation = magicReadVisit
+        let signed = PulseProfileSignedScope(session.sessionGeneration, session.api,
+                                             viewer: session.viewer?.id, subject: conversation.id)
+        let visit = readOwner?.id
+        return ThreadMagicReaderScope(generation: generation, shown: showsThreadMagic, stillCurrent: {
+            guard let signed, let visit, generation == magicReadVisit, visit == readOwner?.id,
+                  showsThreadMagic, !session.threadAccessDenied(rootId: root.id),
+                  signed == PulseProfileSignedScope(session.sessionGeneration, session.api,
+                      viewer: session.viewer?.id, subject: conversation.id),
+                  PulseRemediationLogic.threadRootAvailable(parent ?? root, roomId: conversation.id, rootId: root.id)
+            else { return false }
+            // SoundWord already checks the native foreground reader/cover
+            // lease for this exact visit. Neither gesture needs the network.
+            return session.ownsSoundWordPresentation(roomId: conversation.id, presentationId: visit)
+        })
+    }
+
     private var allowsThreadWhisperline: Bool { !conversation.isGroup && conversation.isSelf != true }
 
     // Unlike poll mutation or a remote action, an explicitly reviewed send
@@ -345,6 +369,7 @@ struct ThreadView: View {
                                 threadBody
                                     .environment(\.pulseCompactExplosiveThread, true)
                                     .environment(\.pulsePreciseMagicThread, true)
+                                    .environment(\.pulseThreadMagicReader, threadMagicReader)
                                 failedReplyRecovery
                                 Color.clear.frame(height: 4).id("thread-tail")
                                     .background(GeometryReader { tail in
@@ -440,6 +465,7 @@ struct ThreadView: View {
             updateReadBoundary()
         }
         .onChange(of: readCandidate, initial: true) { _, _ in updateReadBoundary() }
+        .onChange(of: showsThreadMagic) { _, _ in magicReadVisit = UUID() }
         .task(id: ThreadLoadKey(connected: session.connected, foreground: session.isForeground, target: initialJumpMessageId)) {
             if session.isForeground { await load() }
         }
@@ -575,6 +601,7 @@ struct ThreadView: View {
                 if !attachmentParked { attachmentRecoveryChecked = false }
             }
             scopeVisible = false
+            magicReadVisit = UUID()
             privacyReadTicket = UUID(); privacyRefresh.cancel()
             pollTask?.cancel(); pollTask = nil; pollTicket = nil; closePollCandidate = nil
             scopeRefresh.cancel()

@@ -9121,8 +9121,28 @@ struct PulseEmojiBurstBubble: View {
     }
 }
 
+/// The current mounted signed thread can revoke this reader independently of
+/// scenePhase. Room and touch-only draft preview retain their own behavior.
+struct ThreadMagicReaderScope {
+    let generation: UUID
+    let shown: Bool
+    let stillCurrent: @MainActor () -> Bool
+}
+
+private struct ThreadMagicReaderKey: EnvironmentKey {
+    static let defaultValue: ThreadMagicReaderScope? = nil
+}
+
+extension EnvironmentValues {
+    var pulseThreadMagicReader: ThreadMagicReaderScope? {
+        get { self[ThreadMagicReaderKey.self] }
+        set { self[ThreadMagicReaderKey.self] = newValue }
+    }
+}
+
 /// The covered view receives only the original art. A visual cover is not encryption;
 /// the canonical carrier and the separate detached-preview policy decide where it may appear.
+@MainActor
 struct AnuxeveInteractiveMessage: View {
     let content: String
     let magic: Bool
@@ -9132,6 +9152,7 @@ struct AnuxeveInteractiveMessage: View {
     @AppStorage(MagicGestureDeviceSettings.swipe) private var showSwipe = true
     @Environment(\.scenePhase) private var revealPhase
     @Environment(\.pulsePreciseMagicThread) private var preciseThread
+    @Environment(\.pulseThreadMagicReader) private var threadReader
     @Environment(\.accessibilityReduceMotion) private var systemReduced
     @Environment(\.pulseAnimationIntensity) private var intensity
     @AppStorage(PulsePrefs.reducedMotionKey) private var appReduced = false
@@ -9140,6 +9161,7 @@ struct AnuxeveInteractiveMessage: View {
     @AppStorage(MagicGestureDeviceSettings.sensitivity) private var sensitivityRaw="standard"
     private var sensitivity:MagicGestureSensitivity{MagicGestureSensitivity(rawValue:sensitivityRaw) ?? .standard}
     @State private var revealSource: String?
+    @State private var revealGeneration: UUID?
     @State private var revealed = false
     @State private var openingRequest: UUID?
     private var opening: Bool { openingRequest != nil }
@@ -9154,6 +9176,16 @@ struct AnuxeveInteractiveMessage: View {
     @State private var ignoreTapUntil: TimeInterval = 0
     @State private var threadDragHeld = false
     private var inTime: Bool { !expired && PulseRemediationLogic.isAlive(expiresAt) }
+    private var readerShown: Bool { revealPhase == .active && threadReader?.shown != false }
+    private var readerCurrent: Bool { readerShown && threadReader?.stillCurrent() != false }
+    private var mayUseThreadInput: (@MainActor () -> Bool)? {
+        guard threadReader != nil else { return nil }
+        return { readerCurrent && inTime }
+    }
+    private func reportInput(_ amount: Double?, isBlow: Bool) {
+        guard threadReader == nil || (readerCurrent && inTime) else { return }
+        if isBlow { breath = amount } else { shake = amount }
+    }
     private var trackingAperture: Double {
         reduced ? 0 : max(swipeTravel, max(shake ?? 0, breath ?? 0)) * (intensity == .gentle ? 0.18 : 0.72)
     }
@@ -9168,19 +9200,21 @@ struct AnuxeveInteractiveMessage: View {
     private func trackSwipe(_ fraction: Double) {
         // SwiftUI's button and simultaneous drag can both finish on a release.
         // An abandoned swipe must not fall through to the tap alternative.
+        guard threadReader == nil || readerCurrent else { return }
         if fraction > 0 || swipeTravel > 0 { ignoreTapUntil = ProcessInfo.processInfo.systemUptime + 0.20 }
         swipeTravel = fraction
     }
     private var reduced: Bool { systemReduced || appReduced || intensity == .still }
 
     private func trackThreadDrag(_ pressed: Bool) {
+        guard threadReader == nil || readerCurrent else { return }
         if pressed || threadDragHeld { ignoreTapUntil = ProcessInfo.processInfo.systemUptime + 0.20 }
         threadDragHeld = pressed
     }
 
     private func trackContact(_ next: MagicVeilContact?) {
         if let next {
-            if !reduced && revealPhase == .active && inTime {
+            if !reduced && readerCurrent && inTime {
                 contactReturn = nil; touchOpacity = 1; touch = next
             }
         } else if touch != nil && contactReturn == nil { contactReturn = UUID() }
@@ -9189,14 +9223,16 @@ struct AnuxeveInteractiveMessage: View {
     private func clearContact() { contactReturn = nil; touch = nil; touchOpacity = 1 }
 
     private func reveal() {
-        guard revealPhase == .active, inTime, !opening, !revealed else { return }
+        guard readerCurrent, inTime, !opening, !revealed else { return }
         revealSource = content
+        revealGeneration = threadReader?.generation
         aperture = trackingAperture
         if reduced { revealed = true } else { openingRequest = UUID() }
     }
 
     private func resetReveal() {
         revealSource = nil
+        revealGeneration = nil
         revealed = false
         openingRequest = nil
         aperture = 0; swipeTravel = 0; shake = nil; breath = nil; ignoreTapUntil = 0
@@ -9209,7 +9245,9 @@ struct AnuxeveInteractiveMessage: View {
             VStack(alignment: .leading, spacing: 8) {
                 if !inTime {
                     Text("Magic message expired").font(.footnote)
-                } else if !revealed || revealSource != content || revealPhase != .active {
+                } else if threadReader != nil && !readerShown {
+                    Text("Magic message covered").font(.footnote)
+                } else if !revealed || revealSource != content || revealGeneration != threadReader?.generation || !readerCurrent {
                     Button {
                         if !threadDragHeld, swipeTravel == 0, ProcessInfo.processInfo.systemUptime >= ignoreTapUntil { reveal() }
                     } label: {
@@ -9229,16 +9267,23 @@ struct AnuxeveInteractiveMessage: View {
                     .accessibilityLabel("Reveal Magic message")
                     .accessibilityValue(opening ? "Opening" : swipeTravel >= 1 ? "Release to reveal" : "Covered")
                     .accessibilityHint("Tap to read the message.")
-                    .magicRevealSwipe(enabled: showSwipe && revealPhase == .active && !opening, sensitivity: sensitivity,
+                    .magicRevealSwipe(enabled: showSwipe && readerShown && !opening, sensitivity: sensitivity,
                                      progress: trackSwipe, contact: trackContact,
                                      threadDrag: preciseThread ? trackThreadDrag : nil, reveal: reveal)
-                    .disabled(revealPhase != .active || opening)
+                    .disabled(!readerShown || opening)
                     if !opening && !touchOnly {
                         Group {
-                            if showShake { AnuxeveShakeReveal(sensitivity: sensitivity, reveal: reveal, reportProgress: { shake = $0 }) }
-                            if showBlow { AnuxeveBlowReveal(reveal: reveal, reportProgress: { breath = $0 }) }
+                            if showShake {
+                                AnuxeveShakeReveal(sensitivity: sensitivity, reveal: reveal, reportProgress: { reportInput($0, isBlow: false) },
+                                                  readerAllowsInput: mayUseThreadInput)
+                            }
+                            if showBlow {
+                                AnuxeveBlowReveal(reveal: reveal, reportProgress: { reportInput($0, isBlow: true) },
+                                                 readerAllowsInput: mayUseThreadInput)
+                            }
                         }
                         .id(content)
+                        .id(threadReader?.generation)
                     }
                 } else {
                     Text(content).textSelection(.enabled)
@@ -9255,11 +9300,13 @@ struct AnuxeveInteractiveMessage: View {
                 if contactReturn == request { clearContact() }
             }
             .task(id: openingRequest) {
-                guard let request = openingRequest, let source = revealSource, source == content, revealPhase == .active else { return }
+                guard let request = openingRequest, let source = revealSource, source == content,
+                      revealGeneration == threadReader?.generation, readerCurrent else { return }
                 let duration = intensity == .gentle ? 0.16 : 0.235
                 withAnimation(.timingCurve(0.2, 0.72, 0.22, 1, duration: duration)) { aperture = 1 }
                 do { try await Task.sleep(for: .seconds(duration)) } catch { return }
-                guard !Task.isCancelled, openingRequest == request, revealSource == source, source == content, revealPhase == .active, inTime else { return }
+                guard !Task.isCancelled, openingRequest == request, revealSource == source, source == content,
+                      revealGeneration == threadReader?.generation, readerCurrent, inTime else { return }
                 revealed = true; openingRequest = nil
             }
             .task(id: expiresAt) {
@@ -9273,8 +9320,12 @@ struct AnuxeveInteractiveMessage: View {
             }
             .onChange(of: reduced) { _, value in
                 if value { clearContact() }
-                if value, opening, revealSource == content, revealPhase == .active, inTime { revealed = true; openingRequest = nil }
+                if value, opening, revealSource == content, revealGeneration == threadReader?.generation,
+                   readerCurrent, inTime { revealed = true; openingRequest = nil }
             }
+            .onChange(of: readerShown) { _, active in if !active { resetReveal() } }
+            .onChange(of: readerCurrent) { _, active in if !active { resetReveal() } }
+            .onChange(of: threadReader?.generation) { _, _ in resetReveal() }
             .onChange(of: revealPhase) { _, phase in if phase != .active { resetReveal() } }
             .onChange(of: content) { _, _ in resetReveal() }
             .onDisappear { resetReveal() }

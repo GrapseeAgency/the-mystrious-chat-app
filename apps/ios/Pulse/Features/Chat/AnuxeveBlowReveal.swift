@@ -144,6 +144,7 @@ private final class MagicBlowCapture {
 struct AnuxeveBlowReveal: View {
     let reveal: () -> Void
     var reportProgress: ((Double?) -> Void)? = nil
+    var readerAllowsInput: (@MainActor () -> Bool)? = nil
     @Environment(\.scenePhase) private var scenePhase
     @State private var intent: UUID?
     @State private var permissionRequest: UUID?
@@ -175,6 +176,7 @@ struct AnuxeveBlowReveal: View {
             let granted = await AVCaptureDevice.requestAccess(for: .audio)
             guard !Task.isCancelled, permissionRequest == request else { return }
             permissionRequest = nil
+            guard readerAllowsInput?() != false else { return }
             // Permission does not carry the user's intent through the OS sheet.
             // No capture lease or recorder exists until a new explicit tap.
             feedback = granted ? "Microphone allowed. Tap again to listen briefly." :
@@ -183,7 +185,7 @@ struct AnuxeveBlowReveal: View {
         .task(id: intent) {
             guard let ticket = intent, MagicInputLease.owns(ticket) else { return }
             guard scenePhase == .active, UIApplication.shared.applicationState == .active,
-                  AVCaptureDevice.authorizationStatus(for: .audio) == .authorized else {
+                  readerAllowsInput?() != false, AVCaptureDevice.authorizationStatus(for: .audio) == .authorized else {
                 cancel()
                 return
             }
@@ -193,10 +195,13 @@ struct AnuxeveBlowReveal: View {
             }, inputChanged: {
                 if intent == ticket { stopForInputChange() }
             }, pulse: { amount in
-                if intent == ticket, MagicInputLease.owns(ticket), scenePhase == .active { reportProgress?(amount) }
+                guard intent == ticket, MagicInputLease.owns(ticket), scenePhase == .active else { return }
+                guard readerAllowsInput?() != false else { cancel(); return }
+                reportProgress?(amount)
             }, detected: {
                 guard intent == ticket, MagicInputLease.owns(ticket) else { return }
-                guard scenePhase == .active, UIApplication.shared.applicationState == .active else {
+                guard scenePhase == .active, UIApplication.shared.applicationState == .active,
+                      readerAllowsInput?() != false else {
                     cancel()
                     return
                 }
@@ -240,7 +245,8 @@ struct AnuxeveBlowReveal: View {
     }
 
     private func armOrRequestPermission() {
-        guard scenePhase == .active, UIApplication.shared.applicationState == .active, permissionRequest == nil else { return }
+        guard scenePhase == .active, UIApplication.shared.applicationState == .active,
+              permissionRequest == nil, readerAllowsInput?() != false else { return }
         feedback = nil
         switch AVCaptureDevice.authorizationStatus(for: .audio) {
         case .authorized:

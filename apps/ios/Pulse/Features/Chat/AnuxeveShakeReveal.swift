@@ -36,6 +36,7 @@ struct AnuxeveShakeReveal: View {
     let reveal: () -> Void
     var idleLabel = "Enable shake reveal"
     var reportProgress: ((Double?) -> Void)? = nil
+    var readerAllowsInput: (@MainActor () -> Bool)? = nil
     @Environment(\.scenePhase) private var scenePhase
     @State private var lease: UUID?
     @State private var feedback: String?
@@ -46,7 +47,7 @@ struct AnuxeveShakeReveal: View {
                 feedback = nil
                 if lease != nil {
                     disarm()
-                } else if scenePhase == .active {
+                } else if scenePhase == .active, readerAllowsInput?() != false {
                     let id = UUID()
                     MagicInputLease.take(id) { if lease == id { disarm() } }
                     lease = id
@@ -61,6 +62,7 @@ struct AnuxeveShakeReveal: View {
             .accessibilityHint(lease == nil ? "Listens for one shake for up to eight seconds." : "Stops listening for a shake.")
             .task(id: lease) {
                 guard let id = lease, scenePhase == .active, MagicInputLease.owns(id) else { return }
+                guard readerAllowsInput?() != false else { disarm(); return }
                 defer {
                     if MagicInputLease.owns(id) { reportProgress?(nil) }
                     MagicShakeLease.stop(id)
@@ -74,7 +76,8 @@ struct AnuxeveShakeReveal: View {
                 let started = ProcessInfo.processInfo.systemUptime
                 var lastSample = -Double.infinity
                 var first: (CMAcceleration, TimeInterval)?
-                while !Task.isCancelled, MagicInputLease.owns(id), MagicShakeLease.owns(id), scenePhase == .active, lease == id {
+                while !Task.isCancelled, MagicInputLease.owns(id), MagicShakeLease.owns(id), scenePhase == .active,
+                      lease == id, readerAllowsInput?() != false {
                     let now = ProcessInfo.processInfo.systemUptime
                     if now - started >= 8 { break }
                     if now - started >= 0.15, let sample = MagicShakeLease.motion.accelerometerData,
@@ -107,7 +110,9 @@ struct AnuxeveShakeReveal: View {
                 }
                 if lease == id {
                     lease = nil
-                    if reportProgress != nil { feedback = "No full shake detected. Try again or tap the cover." }
+                    if reportProgress != nil, readerAllowsInput?() != false {
+                        feedback = "No full shake detected. Try again or tap the cover."
+                    }
                 }
             }
             .onChange(of:sensitivity){_,_ in disarm()}
