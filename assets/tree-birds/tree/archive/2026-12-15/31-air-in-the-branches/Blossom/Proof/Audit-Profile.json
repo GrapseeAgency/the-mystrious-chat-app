@@ -1,0 +1,4074 @@
+{
+  "input": {
+    "Yoshino-The-Quiet-Fall-Profile.blend": "9f645dc91460e0115c00fbdaa56022a7f7dbf7264f391640c09a10cb2764a6ac",
+    "Yoshino-Air-in-the-Branches-Profile.blend": "1cf53aa7ac6f9b97c144e027eeab72f3a815aa55c2d81069fbf9e28a7873ea11"
+  },
+  "controls": {
+    "mesh_vertices": 4314881,
+    "mesh_shapes": 11266,
+    "mesh_digest": "31080d2b2da9e16681ecb017539a5bc6bb5bbdecd35bbdedbff990ea5b4d173f",
+    "shape_digest": "5d67e1d250033904d5e4b7a4c276c8bd634cdc1b4d69acf9300d15bef263717d",
+    "orig_lattice_geometry": "819c725294a2f24d4779ec7bbbd6f5527c49bf6e5dd1f426722378dea8cdb547",
+    "lattice_dependents": 1566,
+    "lattice_stack": "6fd0023e19243c26906ec52b50f92570d6e67b3ee22e144f6b51b93916494b63",
+    "scene": [
+      1,
+      1702,
+      24,
+      "Profile | 390 × 844",
+      780,
+      1688
+    ],
+    "original_wind_action": "0734967fa0f62bb58905270fa726d61358f8689cd4e7ab2b6821ef22eabadf09"
+  },
+  "rows": [
+    {
+      "frame": 1,
+      "wave_displacement_mm": {
+        "below_23cm": 0.0,
+        "above_23cm": 0.0,
+        "B01": 0.0,
+        "B03": 0.0,
+        "B05": 0.0,
+        "B08": 0.0,
+        "Nurse wood | annual extension and release": 0.0,
+        "Renewal | wood retained over winter": 0.0,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B02",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B03",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B04",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B05",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B06",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B07",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B08",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "06 • Whip and scaffold foliage": 9,
+        "Nurse wood | alternating serrate blades": 4
+      },
+      "quiet_fall_landings": {}
+    },
+    {
+      "frame": 22,
+      "wave_displacement_mm": {
+        "below_23cm": 0.0006187774706631899,
+        "above_23cm": 1.13534677028656,
+        "B01": 21.653899922966957,
+        "B03": 29.157133772969246,
+        "B05": 35.04624217748642,
+        "B08": 44.07725855708122,
+        "Nurse wood | annual extension and release": 1.1348793050274253,
+        "Renewal | wood retained over winter": 0.0,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B02",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B03",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B04",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B05",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B06",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B07",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B08",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "06 • Whip and scaffold foliage": 16,
+        "Nurse wood | alternating serrate blades": 19
+      },
+      "quiet_fall_landings": {}
+    },
+    {
+      "frame": 49,
+      "wave_displacement_mm": {
+        "below_23cm": 0.0010978238424286246,
+        "above_23cm": 13.800243377685547,
+        "B01": 36.68411076068878,
+        "B03": 55.70589005947113,
+        "B05": 72.20272719860077,
+        "B08": 85.90855449438095,
+        "Nurse wood | annual extension and release": 13.791052624583244,
+        "Renewal | wood retained over winter": 0.0,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B02",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B03",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B04",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B05",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B06",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B07",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B08",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "06 • Whip and scaffold foliage": 24,
+        "Nurse wood | alternating serrate blades": 43
+      },
+      "quiet_fall_landings": {}
+    },
+    {
+      "frame": 113,
+      "wave_displacement_mm": {
+        "below_23cm": 0.0010792504763230681,
+        "above_23cm": 25.65732192993164,
+        "B01": 34.9152572453022,
+        "B03": 50.63844472169876,
+        "B05": 63.3612722158432,
+        "B08": 80.40617406368256,
+        "Nurse wood | annual extension and release": 25.653500109910965,
+        "Renewal | wood retained over winter": 0.0,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B02",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B03",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B04",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B05",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B06",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B07",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B08",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "06 • Whip and scaffold foliage": 16,
+        "Nurse wood | alternating serrate blades": 41
+      },
+      "quiet_fall_landings": {}
+    },
+    {
+      "frame": 203,
+      "wave_displacement_mm": {
+        "below_23cm": 2.7643185603665188e-05,
+        "above_23cm": 1.031673550605774,
+        "B01": 1.086086267605424,
+        "B03": 3.4818800631910563,
+        "B05": 3.5936934873461723,
+        "B08": 3.2555153593420982,
+        "Nurse wood | annual extension and release": 1.0308143682777882,
+        "Renewal | wood retained over winter": 0.0,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B02",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B03",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B04",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B05",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B06",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B07",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B08",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "06 • Whip and scaffold foliage": 13,
+        "Nurse wood | alternating serrate blades": 63
+      },
+      "quiet_fall_landings": {}
+    },
+    {
+      "frame": 217,
+      "wave_displacement_mm": {
+        "below_23cm": 0.0008763554506003857,
+        "above_23cm": 31.14682388305664,
+        "B01": 28.91412563621998,
+        "B03": 40.32469913363457,
+        "B05": 52.245717495679855,
+        "B08": 63.88578563928604,
+        "Nurse wood | annual extension and release": 28.799360617995262,
+        "Renewal | wood retained over winter": 0.0,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          51,
+          0,
+          true,
+          51,
+          0
+        ],
+        [
+          "B02",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B03",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B04",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B05",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B06",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B07",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B08",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "06 • Whip and scaffold foliage": 17,
+        "Nurse wood | alternating serrate blades": 150
+      },
+      "quiet_fall_landings": {}
+    },
+    {
+      "frame": 234,
+      "wave_displacement_mm": {
+        "below_23cm": 1.1641532182693481e-05,
+        "above_23cm": 2.382641077041626,
+        "B01": 0.7905373931862414,
+        "B03": 6.9930036552250385,
+        "B05": 7.983967661857605,
+        "B08": 11.398261412978172,
+        "Nurse wood | annual extension and release": 0.6327116279862821,
+        "Renewal | wood retained over winter": 0.0,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          36,
+          0,
+          true,
+          36,
+          0
+        ],
+        [
+          "B02",
+          true,
+          56,
+          0,
+          true,
+          56,
+          0
+        ],
+        [
+          "B03",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B04",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B05",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B06",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B07",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B08",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "06 • Whip and scaffold foliage": 18,
+        "Nurse wood | alternating serrate blades": 185
+      },
+      "quiet_fall_landings": {}
+    },
+    {
+      "frame": 337,
+      "wave_displacement_mm": {
+        "below_23cm": 0.00031033068080432713,
+        "above_23cm": 14.126516342163086,
+        "B01": 11.708920821547508,
+        "B03": 13.58137559145689,
+        "B05": 19.241075962781906,
+        "B08": 21.604672074317932,
+        "Nurse wood | annual extension and release": 11.112225241959095,
+        "Renewal | wood retained over winter": 0.0,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          16,
+          0,
+          true,
+          16,
+          0
+        ],
+        [
+          "B02",
+          true,
+          72,
+          0,
+          true,
+          72,
+          0
+        ],
+        [
+          "B03",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B04",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B05",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B06",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B07",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B08",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "06 • Whip and scaffold foliage": 23,
+        "Nurse wood | alternating serrate blades": 297
+      },
+      "quiet_fall_landings": {}
+    },
+    {
+      "frame": 489,
+      "wave_displacement_mm": {
+        "below_23cm": 0.00034355578827671707,
+        "above_23cm": 15.120100975036621,
+        "B01": 13.319043442606926,
+        "B03": 12.876731343567371,
+        "B05": 14.489981345832348,
+        "B08": 19.048795104026794,
+        "Nurse wood | annual extension and release": 11.183435097336769,
+        "Renewal | wood retained over winter": 0.0,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          26,
+          0,
+          true,
+          26,
+          0
+        ],
+        [
+          "B02",
+          true,
+          80,
+          0,
+          true,
+          80,
+          0
+        ],
+        [
+          "B03",
+          true,
+          76,
+          0,
+          true,
+          76,
+          0
+        ],
+        [
+          "B04",
+          true,
+          68,
+          0,
+          true,
+          68,
+          0
+        ],
+        [
+          "B05",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B06",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B07",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B08",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ]
+      ],
+      "organ_counts": {},
+      "quiet_fall_landings": {}
+    },
+    {
+      "frame": 533,
+      "wave_displacement_mm": {
+        "below_23cm": 4.8998543206835166e-05,
+        "above_23cm": 4.929586887359619,
+        "B01": 7.130951154977083,
+        "B03": 2.8481825720518827,
+        "B05": 4.89605451002717,
+        "B08": 3.541391808539629,
+        "Nurse wood | annual extension and release": 2.163557568565011,
+        "Renewal | wood retained over winter": 0.0,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          66,
+          0,
+          true,
+          66,
+          0
+        ],
+        [
+          "B02",
+          true,
+          110,
+          0,
+          true,
+          110,
+          0
+        ],
+        [
+          "B03",
+          true,
+          92,
+          0,
+          true,
+          92,
+          0
+        ],
+        [
+          "B04",
+          true,
+          78,
+          0,
+          true,
+          78,
+          0
+        ],
+        [
+          "B05",
+          true,
+          72,
+          0,
+          true,
+          72,
+          0
+        ],
+        [
+          "B06",
+          true,
+          68,
+          0,
+          true,
+          68,
+          0
+        ],
+        [
+          "B07",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ],
+        [
+          "B08",
+          false,
+          0,
+          0,
+          false,
+          0,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "06 • Whip and scaffold foliage": 62,
+        "Nurse wood | alternating serrate blades": 228
+      },
+      "quiet_fall_landings": {}
+    },
+    {
+      "frame": 652,
+      "wave_displacement_mm": {
+        "below_23cm": 3.349060716573149e-05,
+        "above_23cm": 9.37510871887207,
+        "B01": 7.063216995447874,
+        "B03": 5.332286469638348,
+        "B05": 9.957600384950638,
+        "B08": 10.677406564354897,
+        "Nurse wood | annual extension and release": 5.685827694833279,
+        "Renewal | wood retained over winter": 0.0,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          126,
+          0,
+          true,
+          126,
+          0
+        ],
+        [
+          "B02",
+          true,
+          241,
+          0,
+          true,
+          241,
+          0
+        ],
+        [
+          "B03",
+          true,
+          250,
+          0,
+          true,
+          250,
+          0
+        ],
+        [
+          "B04",
+          true,
+          266,
+          0,
+          true,
+          266,
+          0
+        ],
+        [
+          "B05",
+          true,
+          222,
+          0,
+          true,
+          222,
+          0
+        ],
+        [
+          "B06",
+          true,
+          92,
+          0,
+          true,
+          92,
+          0
+        ],
+        [
+          "B07",
+          true,
+          82,
+          0,
+          true,
+          82,
+          0
+        ],
+        [
+          "B08",
+          true,
+          69,
+          0,
+          true,
+          70,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "06 • Whip and scaffold foliage": 325,
+        "04 • Leaf fans": 64,
+        "Nurse wood | alternating serrate blades": 413
+      },
+      "quiet_fall_landings": {}
+    },
+    {
+      "frame": 757,
+      "wave_displacement_mm": {
+        "below_23cm": 5.986600444884971e-05,
+        "above_23cm": 12.282365798950195,
+        "B01": 13.71764112263918,
+        "B03": 9.430035948753357,
+        "B05": 12.887406162917614,
+        "B08": 9.17040929198265,
+        "Nurse wood | annual extension and release": 5.258513148874044,
+        "Renewal | wood retained over winter": 0.0,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          108,
+          0,
+          true,
+          108,
+          0
+        ],
+        [
+          "B02",
+          true,
+          247,
+          0,
+          true,
+          247,
+          0
+        ],
+        [
+          "B03",
+          true,
+          248,
+          0,
+          true,
+          248,
+          0
+        ],
+        [
+          "B04",
+          true,
+          249,
+          0,
+          true,
+          249,
+          0
+        ],
+        [
+          "B05",
+          true,
+          235,
+          0,
+          true,
+          235,
+          0
+        ],
+        [
+          "B06",
+          true,
+          254,
+          0,
+          true,
+          254,
+          0
+        ],
+        [
+          "B07",
+          true,
+          258,
+          0,
+          true,
+          258,
+          0
+        ],
+        [
+          "B08",
+          true,
+          104,
+          0,
+          true,
+          104,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "06 • Whip and scaffold foliage": 1160,
+        "04 • Leaf fans": 1444,
+        "05 • Scattered petals": 1,
+        "Nurse wood | alternating serrate blades": 471
+      },
+      "quiet_fall_landings": {}
+    },
+    {
+      "frame": 843,
+      "wave_displacement_mm": {
+        "below_23cm": 6.869095523143187e-05,
+        "above_23cm": 5.915224552154541,
+        "B01": 5.451120901852846,
+        "B03": 4.466427024453878,
+        "B05": 8.57358705252409,
+        "B08": 6.72651594504714,
+        "Nurse wood | annual extension and release": 4.015282727777958,
+        "Renewal | wood retained over winter": 0.0,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          100,
+          0,
+          true,
+          100,
+          0
+        ],
+        [
+          "B02",
+          true,
+          262,
+          0,
+          true,
+          262,
+          0
+        ],
+        [
+          "B03",
+          true,
+          268,
+          0,
+          true,
+          268,
+          0
+        ],
+        [
+          "B04",
+          true,
+          262,
+          0,
+          true,
+          262,
+          0
+        ],
+        [
+          "B05",
+          true,
+          253,
+          0,
+          true,
+          253,
+          0
+        ],
+        [
+          "B06",
+          true,
+          244,
+          0,
+          true,
+          242,
+          0
+        ],
+        [
+          "B07",
+          true,
+          254,
+          0,
+          true,
+          254,
+          0
+        ],
+        [
+          "B08",
+          true,
+          265,
+          0,
+          true,
+          265,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "06 • Whip and scaffold foliage": 1364,
+        "03 • Axillary clusters": 23,
+        "04 • Leaf fans": 3264,
+        "05 • Scattered petals": 1083,
+        "Nurse wood | alternating serrate blades": 483
+      },
+      "quiet_fall_landings": {}
+    },
+    {
+      "frame": 949,
+      "wave_displacement_mm": {
+        "below_23cm": 0.00037497965968213975,
+        "above_23cm": 17.32172966003418,
+        "B01": 16.36861264705658,
+        "B03": 30.465364456176758,
+        "B05": 18.46807263791561,
+        "B08": 18.356703221797943,
+        "Nurse wood | annual extension and release": 4.998001301714794e-05,
+        "Renewal | wood retained over winter": 0.0,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          86,
+          0,
+          true,
+          86,
+          0
+        ],
+        [
+          "B02",
+          true,
+          223,
+          0,
+          true,
+          223,
+          0
+        ],
+        [
+          "B03",
+          true,
+          214,
+          0,
+          true,
+          214,
+          0
+        ],
+        [
+          "B04",
+          true,
+          207,
+          0,
+          true,
+          207,
+          0
+        ],
+        [
+          "B05",
+          true,
+          232,
+          0,
+          true,
+          232,
+          0
+        ],
+        [
+          "B06",
+          true,
+          237,
+          0,
+          true,
+          237,
+          0
+        ],
+        [
+          "B07",
+          true,
+          244,
+          0,
+          true,
+          244,
+          0
+        ],
+        [
+          "B08",
+          true,
+          222,
+          0,
+          true,
+          222,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "03 • Axillary clusters": 248,
+        "04 • Leaf fans": 6947,
+        "05 • Scattered petals": 2085
+      },
+      "quiet_fall_landings": {}
+    },
+    {
+      "frame": 967,
+      "wave_displacement_mm": {
+        "below_23cm": 0.0003584031364880502,
+        "above_23cm": 22.687049865722656,
+        "B01": 16.95399358868599,
+        "B03": 22.08077535033226,
+        "B05": 24.126680567860603,
+        "B08": 28.646618127822876,
+        "Nurse wood | annual extension and release": 3.071953003086492e-05,
+        "Renewal | wood retained over winter": 0.0,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          88,
+          0,
+          true,
+          88,
+          0
+        ],
+        [
+          "B02",
+          true,
+          208,
+          0,
+          true,
+          208,
+          0
+        ],
+        [
+          "B03",
+          true,
+          204,
+          0,
+          true,
+          204,
+          0
+        ],
+        [
+          "B04",
+          true,
+          205,
+          0,
+          true,
+          205,
+          0
+        ],
+        [
+          "B05",
+          true,
+          218,
+          0,
+          true,
+          218,
+          0
+        ],
+        [
+          "B06",
+          true,
+          228,
+          0,
+          true,
+          228,
+          0
+        ],
+        [
+          "B07",
+          true,
+          231,
+          0,
+          true,
+          231,
+          0
+        ],
+        [
+          "B08",
+          true,
+          209,
+          0,
+          true,
+          209,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "03 • Axillary clusters": 300,
+        "04 • Leaf fans": 8453,
+        "05 • Scattered petals": 1
+      },
+      "quiet_fall_landings": {}
+    },
+    {
+      "frame": 1072,
+      "wave_displacement_mm": {
+        "below_23cm": 0.00017709827807266265,
+        "above_23cm": 7.685274124145508,
+        "B01": 11.503657326102257,
+        "B03": 19.511258229613304,
+        "B05": 10.511265136301517,
+        "B08": 6.034741643816233,
+        "Nurse wood | annual extension and release": 2.9802322387695312e-05,
+        "Renewal | wood retained over winter": 0.0,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          86,
+          0,
+          true,
+          86,
+          0
+        ],
+        [
+          "B02",
+          true,
+          194,
+          0,
+          true,
+          194,
+          0
+        ],
+        [
+          "B03",
+          true,
+          191,
+          0,
+          true,
+          191,
+          0
+        ],
+        [
+          "B04",
+          true,
+          193,
+          0,
+          true,
+          193,
+          0
+        ],
+        [
+          "B05",
+          true,
+          208,
+          0,
+          true,
+          208,
+          0
+        ],
+        [
+          "B06",
+          true,
+          212,
+          0,
+          true,
+          212,
+          0
+        ],
+        [
+          "B07",
+          true,
+          215,
+          0,
+          true,
+          215,
+          0
+        ],
+        [
+          "B08",
+          true,
+          177,
+          0,
+          true,
+          177,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "03 • Axillary clusters": 606,
+        "04 • Leaf fans": 15535,
+        "05 • Scattered petals": 1,
+        "Fan | clustered flowers": 35,
+        "Fan | alternate blades": 1376
+      },
+      "quiet_fall_landings": {}
+    },
+    {
+      "frame": 1177,
+      "wave_displacement_mm": {
+        "below_23cm": 0.00014466411084868014,
+        "above_23cm": 7.427877902984619,
+        "B01": 4.5642610639333725,
+        "B03": 9.52819176018238,
+        "B05": 8.284201845526695,
+        "B08": 9.408354759216309,
+        "Nurse wood | annual extension and release": 7.450580596923828e-06,
+        "Renewal | wood retained over winter": 0.0,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          84,
+          0,
+          true,
+          84,
+          0
+        ],
+        [
+          "B02",
+          true,
+          131,
+          0,
+          true,
+          133,
+          0
+        ],
+        [
+          "B03",
+          true,
+          175,
+          0,
+          true,
+          175,
+          0
+        ],
+        [
+          "B04",
+          true,
+          177,
+          0,
+          true,
+          177,
+          0
+        ],
+        [
+          "B05",
+          true,
+          194,
+          0,
+          true,
+          194,
+          0
+        ],
+        [
+          "B06",
+          true,
+          196,
+          0,
+          true,
+          196,
+          0
+        ],
+        [
+          "B07",
+          true,
+          212,
+          0,
+          true,
+          212,
+          0
+        ],
+        [
+          "B08",
+          true,
+          128,
+          0,
+          true,
+          128,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "03 • Axillary clusters": 852,
+        "04 • Leaf fans": 22356,
+        "05 • Scattered petals": 4,
+        "Fan | clustered flowers": 195,
+        "Fan | alternate blades": 6645
+      },
+      "quiet_fall_landings": {}
+    },
+    {
+      "frame": 1282,
+      "wave_displacement_mm": {
+        "below_23cm": 6.537857552757487e-05,
+        "above_23cm": 6.562239646911621,
+        "B01": 11.683412827551365,
+        "B03": 8.195482194423676,
+        "B05": 6.053072866052389,
+        "B08": 5.690405145287514,
+        "Nurse wood | annual extension and release": 1.4901161193847656e-05,
+        "Renewal | wood retained over winter": 0.0,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          84,
+          0,
+          true,
+          84,
+          0
+        ],
+        [
+          "B02",
+          true,
+          168,
+          0,
+          true,
+          168,
+          0
+        ],
+        [
+          "B03",
+          true,
+          189,
+          0,
+          true,
+          189,
+          0
+        ],
+        [
+          "B04",
+          true,
+          179,
+          0,
+          true,
+          179,
+          0
+        ],
+        [
+          "B05",
+          true,
+          199,
+          0,
+          true,
+          199,
+          0
+        ],
+        [
+          "B06",
+          true,
+          208,
+          0,
+          true,
+          208,
+          0
+        ],
+        [
+          "B07",
+          true,
+          208,
+          0,
+          true,
+          210,
+          0
+        ],
+        [
+          "B08",
+          true,
+          144,
+          0,
+          true,
+          144,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "03 • Axillary clusters": 1251,
+        "04 • Leaf fans": 32713,
+        "05 • Scattered petals": 4,
+        "Fan | clustered flowers": 270,
+        "Fan | alternate blades": 8972
+      },
+      "quiet_fall_landings": {}
+    },
+    {
+      "frame": 1327,
+      "wave_displacement_mm": {
+        "below_23cm": 0.00017071425099857152,
+        "above_23cm": 17.373775482177734,
+        "B01": 16.86723530292511,
+        "B03": 13.76897469162941,
+        "B05": 24.143455550074577,
+        "B08": 16.35471172630787,
+        "Nurse wood | annual extension and release": 1.4901161193847656e-05,
+        "Renewal | wood retained over winter": 48.4408438205719,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          84,
+          0,
+          true,
+          84,
+          0
+        ],
+        [
+          "B02",
+          true,
+          168,
+          0,
+          true,
+          168,
+          0
+        ],
+        [
+          "B03",
+          true,
+          189,
+          0,
+          true,
+          189,
+          0
+        ],
+        [
+          "B04",
+          true,
+          179,
+          0,
+          true,
+          179,
+          0
+        ],
+        [
+          "B05",
+          true,
+          199,
+          0,
+          true,
+          199,
+          0
+        ],
+        [
+          "B06",
+          true,
+          208,
+          0,
+          true,
+          208,
+          0
+        ],
+        [
+          "B07",
+          true,
+          210,
+          0,
+          true,
+          210,
+          0
+        ],
+        [
+          "B08",
+          true,
+          144,
+          0,
+          true,
+          144,
+          0
+        ]
+      ],
+      "organ_counts": {},
+      "quiet_fall_landings": {}
+    },
+    {
+      "frame": 1362,
+      "wave_displacement_mm": {
+        "below_23cm": 0.00014883688709232956,
+        "above_23cm": 14.841736793518066,
+        "B01": 24.545416235923767,
+        "B03": 8.680731058120728,
+        "B05": 17.367251217365265,
+        "B08": 15.258952975273132,
+        "Nurse wood | annual extension and release": 1.666000493116826e-05,
+        "Renewal | wood retained over winter": 49.3108294904232,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          84,
+          0,
+          true,
+          84,
+          0
+        ],
+        [
+          "B02",
+          true,
+          168,
+          0,
+          true,
+          168,
+          0
+        ],
+        [
+          "B03",
+          true,
+          189,
+          0,
+          true,
+          189,
+          0
+        ],
+        [
+          "B04",
+          true,
+          179,
+          0,
+          true,
+          179,
+          0
+        ],
+        [
+          "B05",
+          true,
+          199,
+          0,
+          true,
+          199,
+          0
+        ],
+        [
+          "B06",
+          true,
+          208,
+          0,
+          true,
+          208,
+          0
+        ],
+        [
+          "B07",
+          true,
+          206,
+          0,
+          true,
+          208,
+          0
+        ],
+        [
+          "B08",
+          true,
+          144,
+          0,
+          true,
+          144,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "03 • Axillary clusters": 19824,
+        "Fan | clustered flowers": 4486
+      },
+      "quiet_fall_landings": {}
+    },
+    {
+      "frame": 1382,
+      "wave_displacement_mm": {
+        "below_23cm": 0.00013983491226099432,
+        "above_23cm": 9.724180221557617,
+        "B01": 14.328320510685444,
+        "B03": 10.196023620665073,
+        "B05": 9.070264175534248,
+        "B08": 7.449699565768242,
+        "Nurse wood | annual extension and release": 1.4901161193847656e-05,
+        "Renewal | wood retained over winter": 43.805066496133804,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          84,
+          0,
+          true,
+          84,
+          0
+        ],
+        [
+          "B02",
+          true,
+          168,
+          0,
+          true,
+          168,
+          0
+        ],
+        [
+          "B03",
+          true,
+          189,
+          0,
+          true,
+          189,
+          0
+        ],
+        [
+          "B04",
+          true,
+          179,
+          0,
+          true,
+          179,
+          0
+        ],
+        [
+          "B05",
+          true,
+          199,
+          0,
+          true,
+          199,
+          0
+        ],
+        [
+          "B06",
+          true,
+          208,
+          0,
+          true,
+          208,
+          0
+        ],
+        [
+          "B07",
+          true,
+          208,
+          0,
+          true,
+          210,
+          0
+        ],
+        [
+          "B08",
+          true,
+          144,
+          0,
+          true,
+          144,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "03 • Axillary clusters": 19824,
+        "04 • Leaf fans": 352,
+        "05 • Scattered petals": 383,
+        "Fan | clustered flowers": 4483,
+        "Fan | alternate blades": 226
+      },
+      "quiet_fall_landings": {}
+    },
+    {
+      "frame": 1391,
+      "wave_displacement_mm": {
+        "below_23cm": 0.0001221986167365685,
+        "above_23cm": 15.820164680480957,
+        "B01": 11.060473509132862,
+        "B03": 17.14092306792736,
+        "B05": 15.518837608397007,
+        "B08": 17.41163246333599,
+        "Nurse wood | annual extension and release": 7.450580596923828e-06,
+        "Renewal | wood retained over winter": 64.3874928355217,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          84,
+          0,
+          true,
+          84,
+          0
+        ],
+        [
+          "B02",
+          true,
+          170,
+          0,
+          true,
+          170,
+          0
+        ],
+        [
+          "B03",
+          true,
+          189,
+          0,
+          true,
+          189,
+          0
+        ],
+        [
+          "B04",
+          true,
+          179,
+          0,
+          true,
+          179,
+          0
+        ],
+        [
+          "B05",
+          true,
+          199,
+          0,
+          true,
+          199,
+          0
+        ],
+        [
+          "B06",
+          true,
+          208,
+          0,
+          true,
+          208,
+          0
+        ],
+        [
+          "B07",
+          true,
+          206,
+          0,
+          true,
+          208,
+          0
+        ],
+        [
+          "B08",
+          true,
+          144,
+          0,
+          true,
+          144,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "03 • Axillary clusters": 19955,
+        "04 • Leaf fans": 12545,
+        "05 • Scattered petals": 4674,
+        "Fan | clustered flowers": 4513,
+        "Fan | alternate blades": 4145,
+        "Renewal | petioles and blades": 21
+      },
+      "quiet_fall_landings": {}
+    },
+    {
+      "frame": 1403,
+      "wave_displacement_mm": {
+        "below_23cm": 0.00015067867934703827,
+        "above_23cm": 23.271650314331055,
+        "B01": 22.608470171689987,
+        "B03": 14.482615515589714,
+        "B05": 26.301832869648933,
+        "B08": 34.188415855169296,
+        "Nurse wood | annual extension and release": 7.450580596923828e-06,
+        "Renewal | wood retained over winter": 71.72448933124542,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          84,
+          0,
+          true,
+          84,
+          0
+        ],
+        [
+          "B02",
+          true,
+          158,
+          0,
+          true,
+          160,
+          0
+        ],
+        [
+          "B03",
+          true,
+          191,
+          0,
+          true,
+          191,
+          0
+        ],
+        [
+          "B04",
+          true,
+          179,
+          0,
+          true,
+          179,
+          0
+        ],
+        [
+          "B05",
+          true,
+          196,
+          0,
+          true,
+          196,
+          0
+        ],
+        [
+          "B06",
+          true,
+          204,
+          0,
+          true,
+          204,
+          0
+        ],
+        [
+          "B07",
+          true,
+          208,
+          0,
+          true,
+          208,
+          0
+        ],
+        [
+          "B08",
+          true,
+          144,
+          0,
+          true,
+          144,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "03 • Axillary clusters": 17892,
+        "04 • Leaf fans": 35186,
+        "05 • Scattered petals": 11067,
+        "Fan | clustered flowers": 3982,
+        "Fan | alternate blades": 8840,
+        "Renewal | petioles and blades": 558
+      },
+      "quiet_fall_landings": {}
+    },
+    {
+      "frame": 1448,
+      "wave_displacement_mm": {
+        "below_23cm": 9.685754776000977e-05,
+        "above_23cm": 7.107945442199707,
+        "B01": 3.1960366759449244,
+        "B03": 5.684859585016966,
+        "B05": 6.44958671182394,
+        "B08": 7.6699815690517426,
+        "Nurse wood | annual extension and release": 1.666000493116826e-05,
+        "Renewal | wood retained over winter": 18.40265467762947,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          82,
+          0,
+          true,
+          82,
+          0
+        ],
+        [
+          "B02",
+          true,
+          126,
+          0,
+          true,
+          126,
+          0
+        ],
+        [
+          "B03",
+          true,
+          175,
+          0,
+          true,
+          175,
+          0
+        ],
+        [
+          "B04",
+          true,
+          171,
+          0,
+          true,
+          171,
+          0
+        ],
+        [
+          "B05",
+          true,
+          194,
+          0,
+          true,
+          194,
+          0
+        ],
+        [
+          "B06",
+          true,
+          196,
+          0,
+          true,
+          196,
+          0
+        ],
+        [
+          "B07",
+          true,
+          212,
+          0,
+          true,
+          212,
+          0
+        ],
+        [
+          "B08",
+          true,
+          128,
+          0,
+          true,
+          128,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "03 • Axillary clusters": 1367,
+        "04 • Leaf fans": 35521,
+        "05 • Scattered petals": 7467,
+        "Fan | clustered flowers": 272,
+        "Fan | alternate blades": 8972,
+        "Renewal | petioles and blades": 1955
+      },
+      "quiet_fall_landings": {}
+    },
+    {
+      "frame": 1456,
+      "wave_displacement_mm": {
+        "below_23cm": 9.657056216383353e-05,
+        "above_23cm": 7.776095867156982,
+        "B01": 7.192076649516821,
+        "B03": 2.895326353609562,
+        "B05": 7.798989769071341,
+        "B08": 8.688485249876976,
+        "Nurse wood | annual extension and release": 3.725290298461914e-06,
+        "Renewal | wood retained over winter": 19.001130014657974,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          82,
+          0,
+          true,
+          82,
+          0
+        ],
+        [
+          "B02",
+          true,
+          124,
+          0,
+          true,
+          124,
+          0
+        ],
+        [
+          "B03",
+          true,
+          175,
+          0,
+          true,
+          175,
+          0
+        ],
+        [
+          "B04",
+          true,
+          171,
+          0,
+          true,
+          171,
+          0
+        ],
+        [
+          "B05",
+          true,
+          194,
+          0,
+          true,
+          194,
+          0
+        ],
+        [
+          "B06",
+          true,
+          196,
+          0,
+          true,
+          196,
+          0
+        ],
+        [
+          "B07",
+          true,
+          214,
+          0,
+          true,
+          214,
+          0
+        ],
+        [
+          "B08",
+          true,
+          128,
+          0,
+          true,
+          128,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "03 • Axillary clusters": 1367,
+        "04 • Leaf fans": 35521,
+        "05 • Scattered petals": 2100,
+        "Fan | clustered flowers": 272,
+        "Fan | alternate blades": 8972,
+        "Renewal | petioles and blades": 1957
+      },
+      "quiet_fall_landings": {}
+    },
+    {
+      "frame": 1464,
+      "wave_displacement_mm": {
+        "below_23cm": 7.616943184984848e-05,
+        "above_23cm": 3.0501708984375,
+        "B01": 6.8925730884075165,
+        "B03": 3.0194108840078115,
+        "B05": 4.356482066214085,
+        "B08": 2.783159026876092,
+        "Nurse wood | annual extension and release": 8.33000246558413e-06,
+        "Renewal | wood retained over winter": 21.525802090764046,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          82,
+          0,
+          true,
+          82,
+          0
+        ],
+        [
+          "B02",
+          true,
+          124,
+          0,
+          true,
+          121,
+          0
+        ],
+        [
+          "B03",
+          true,
+          169,
+          0,
+          true,
+          169,
+          0
+        ],
+        [
+          "B04",
+          true,
+          170,
+          0,
+          true,
+          168,
+          0
+        ],
+        [
+          "B05",
+          true,
+          194,
+          0,
+          true,
+          194,
+          0
+        ],
+        [
+          "B06",
+          true,
+          196,
+          0,
+          true,
+          196,
+          0
+        ],
+        [
+          "B07",
+          true,
+          214,
+          0,
+          true,
+          214,
+          0
+        ],
+        [
+          "B08",
+          true,
+          128,
+          0,
+          true,
+          128,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "03 • Axillary clusters": 1363,
+        "04 • Leaf fans": 35521,
+        "05 • Scattered petals": 27,
+        "Fan | clustered flowers": 272,
+        "Fan | alternate blades": 8972,
+        "Renewal | petioles and blades": 1957
+      },
+      "quiet_fall_landings": {}
+    },
+    {
+      "frame": 1498,
+      "wave_displacement_mm": {
+        "below_23cm": 0.00021348221343941987,
+        "above_23cm": 9.164668083190918,
+        "B01": 14.06789943575859,
+        "B03": 15.272299759089947,
+        "B05": 11.778760701417923,
+        "B08": 9.051933884620667,
+        "Nurse wood | annual extension and release": 2.9802322387695312e-05,
+        "Renewal | wood retained over winter": 40.80963507294655,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          82,
+          0,
+          true,
+          82,
+          0
+        ],
+        [
+          "B02",
+          true,
+          121,
+          0,
+          true,
+          121,
+          0
+        ],
+        [
+          "B03",
+          true,
+          169,
+          0,
+          true,
+          169,
+          0
+        ],
+        [
+          "B04",
+          true,
+          168,
+          0,
+          true,
+          170,
+          0
+        ],
+        [
+          "B05",
+          true,
+          194,
+          0,
+          true,
+          194,
+          0
+        ],
+        [
+          "B06",
+          true,
+          196,
+          0,
+          true,
+          196,
+          0
+        ],
+        [
+          "B07",
+          true,
+          214,
+          0,
+          true,
+          212,
+          0
+        ],
+        [
+          "B08",
+          true,
+          128,
+          0,
+          true,
+          128,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "04 • Leaf fans": 35521,
+        "Fan | alternate blades": 8972,
+        "Renewal | petioles and blades": 1957
+      },
+      "quiet_fall_landings": {
+        "04 • Leaf fans": {
+          "still_grounded": 936,
+          "ground_max_mm": 0.0
+        },
+        "Fan | alternate blades": {
+          "still_grounded": 352,
+          "ground_max_mm": 0.0
+        }
+      }
+    },
+    {
+      "frame": 1514,
+      "wave_displacement_mm": {
+        "below_23cm": 0.0002984187740366906,
+        "above_23cm": 27.50212287902832,
+        "B01": 41.5928028523922,
+        "B03": 28.929980471730232,
+        "B05": 30.674438923597336,
+        "B08": 36.40418127179146,
+        "Nurse wood | annual extension and release": 1.4901161193847656e-05,
+        "Renewal | wood retained over winter": 86.24708652496338,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          82,
+          0,
+          true,
+          82,
+          0
+        ],
+        [
+          "B02",
+          true,
+          119,
+          0,
+          true,
+          119,
+          0
+        ],
+        [
+          "B03",
+          true,
+          169,
+          0,
+          true,
+          169,
+          0
+        ],
+        [
+          "B04",
+          true,
+          170,
+          0,
+          true,
+          168,
+          0
+        ],
+        [
+          "B05",
+          true,
+          194,
+          0,
+          true,
+          194,
+          0
+        ],
+        [
+          "B06",
+          true,
+          196,
+          0,
+          true,
+          196,
+          0
+        ],
+        [
+          "B07",
+          true,
+          212,
+          0,
+          true,
+          212,
+          0
+        ],
+        [
+          "B08",
+          true,
+          128,
+          0,
+          true,
+          128,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "04 • Leaf fans": 35521,
+        "Fan | alternate blades": 8971,
+        "Renewal | petioles and blades": 1957
+      },
+      "quiet_fall_landings": {
+        "04 • Leaf fans": {
+          "still_grounded": 10131,
+          "ground_max_mm": 0.0
+        },
+        "Fan | alternate blades": {
+          "still_grounded": 2718,
+          "ground_max_mm": 0.0
+        }
+      }
+    },
+    {
+      "frame": 1522,
+      "wave_displacement_mm": {
+        "below_23cm": 7.742870366200805e-05,
+        "above_23cm": 10.478057861328125,
+        "B01": 13.78791406750679,
+        "B03": 13.980509713292122,
+        "B05": 13.902807608246803,
+        "B08": 16.578955575823784,
+        "Nurse wood | annual extension and release": 1.4901161193847656e-05,
+        "Renewal | wood retained over winter": 47.9767806828022,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          82,
+          0,
+          true,
+          82,
+          0
+        ],
+        [
+          "B02",
+          true,
+          121,
+          0,
+          true,
+          121,
+          0
+        ],
+        [
+          "B03",
+          true,
+          169,
+          0,
+          true,
+          169,
+          0
+        ],
+        [
+          "B04",
+          true,
+          170,
+          0,
+          true,
+          170,
+          0
+        ],
+        [
+          "B05",
+          true,
+          194,
+          0,
+          true,
+          194,
+          0
+        ],
+        [
+          "B06",
+          true,
+          196,
+          0,
+          true,
+          196,
+          0
+        ],
+        [
+          "B07",
+          true,
+          214,
+          0,
+          true,
+          212,
+          0
+        ],
+        [
+          "B08",
+          true,
+          128,
+          0,
+          true,
+          128,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "04 • Leaf fans": 35337,
+        "Fan | alternate blades": 8891,
+        "Renewal | petioles and blades": 1956
+      },
+      "quiet_fall_landings": {
+        "04 • Leaf fans": {
+          "still_grounded": 15495,
+          "ground_max_mm": 0.0
+        },
+        "Fan | alternate blades": {
+          "still_grounded": 4049,
+          "ground_max_mm": 0.0
+        }
+      }
+    },
+    {
+      "frame": 1528,
+      "wave_displacement_mm": {
+        "below_23cm": 7.679882401134819e-05,
+        "above_23cm": 18.215057373046875,
+        "B01": 23.633206263184547,
+        "B03": 15.940459445118904,
+        "B05": 18.60426552593708,
+        "B08": 25.833003222942352,
+        "Nurse wood | annual extension and release": 1.4901161193847656e-05,
+        "Renewal | wood retained over winter": 61.13312393426895,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          82,
+          0,
+          true,
+          82,
+          0
+        ],
+        [
+          "B02",
+          true,
+          121,
+          0,
+          true,
+          121,
+          0
+        ],
+        [
+          "B03",
+          true,
+          169,
+          0,
+          true,
+          169,
+          0
+        ],
+        [
+          "B04",
+          true,
+          168,
+          0,
+          true,
+          170,
+          0
+        ],
+        [
+          "B05",
+          true,
+          194,
+          0,
+          true,
+          194,
+          0
+        ],
+        [
+          "B06",
+          true,
+          196,
+          0,
+          true,
+          196,
+          0
+        ],
+        [
+          "B07",
+          true,
+          214,
+          0,
+          true,
+          214,
+          0
+        ],
+        [
+          "B08",
+          true,
+          128,
+          0,
+          true,
+          128,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "04 • Leaf fans": 33982,
+        "Fan | alternate blades": 8415,
+        "Renewal | petioles and blades": 1877
+      },
+      "quiet_fall_landings": {
+        "04 • Leaf fans": {
+          "still_grounded": 18384,
+          "ground_max_mm": 0.0
+        },
+        "Fan | alternate blades": {
+          "still_grounded": 4655,
+          "ground_max_mm": 0.0
+        }
+      }
+    },
+    {
+      "frame": 1538,
+      "wave_displacement_mm": {
+        "below_23cm": 4.607929804478772e-05,
+        "above_23cm": 6.943454742431641,
+        "B01": 7.381108123809099,
+        "B03": 5.188654642552137,
+        "B05": 7.013249211013317,
+        "B08": 9.59400087594986,
+        "Nurse wood | annual extension and release": 7.450580596923828e-06,
+        "Renewal | wood retained over winter": 26.368025690317154,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          82,
+          0,
+          true,
+          82,
+          0
+        ],
+        [
+          "B02",
+          true,
+          121,
+          0,
+          true,
+          121,
+          0
+        ],
+        [
+          "B03",
+          true,
+          169,
+          0,
+          true,
+          169,
+          0
+        ],
+        [
+          "B04",
+          true,
+          168,
+          0,
+          true,
+          170,
+          0
+        ],
+        [
+          "B05",
+          true,
+          194,
+          0,
+          true,
+          194,
+          0
+        ],
+        [
+          "B06",
+          true,
+          196,
+          0,
+          true,
+          196,
+          0
+        ],
+        [
+          "B07",
+          true,
+          212,
+          0,
+          true,
+          212,
+          0
+        ],
+        [
+          "B08",
+          true,
+          128,
+          0,
+          true,
+          128,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "04 • Leaf fans": 27438,
+        "Fan | alternate blades": 6770,
+        "Renewal | petioles and blades": 1497
+      },
+      "quiet_fall_landings": {
+        "04 • Leaf fans": {
+          "still_grounded": 18886,
+          "ground_max_mm": 0.0
+        },
+        "Fan | alternate blades": {
+          "still_grounded": 4774,
+          "ground_max_mm": 0.0
+        }
+      }
+    },
+    {
+      "frame": 1553,
+      "wave_displacement_mm": {
+        "below_23cm": 0.00011470022582216188,
+        "above_23cm": 10.905511856079102,
+        "B01": 6.993712391704321,
+        "B03": 3.984497394412756,
+        "B05": 15.139780007302761,
+        "B08": 12.504995800554752,
+        "Nurse wood | annual extension and release": 7.450580596923828e-06,
+        "Renewal | wood retained over winter": 30.55245243012905,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          82,
+          0,
+          true,
+          82,
+          0
+        ],
+        [
+          "B02",
+          true,
+          121,
+          0,
+          true,
+          121,
+          0
+        ],
+        [
+          "B03",
+          true,
+          169,
+          0,
+          true,
+          169,
+          0
+        ],
+        [
+          "B04",
+          true,
+          170,
+          0,
+          true,
+          170,
+          0
+        ],
+        [
+          "B05",
+          true,
+          194,
+          0,
+          true,
+          194,
+          0
+        ],
+        [
+          "B06",
+          true,
+          196,
+          0,
+          true,
+          196,
+          0
+        ],
+        [
+          "B07",
+          true,
+          212,
+          0,
+          true,
+          212,
+          0
+        ],
+        [
+          "B08",
+          true,
+          128,
+          0,
+          true,
+          128,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "04 • Leaf fans": 15496,
+        "Fan | alternate blades": 3705,
+        "Renewal | petioles and blades": 840
+      },
+      "quiet_fall_landings": {
+        "04 • Leaf fans": {
+          "still_grounded": 14893,
+          "ground_max_mm": 0.0
+        },
+        "Fan | alternate blades": {
+          "still_grounded": 3604,
+          "ground_max_mm": 0.0
+        }
+      }
+    },
+    {
+      "frame": 1567,
+      "wave_displacement_mm": {
+        "below_23cm": 7.703000301262364e-05,
+        "above_23cm": 5.893129825592041,
+        "B01": 8.961040526628494,
+        "B03": 9.270869195461273,
+        "B05": 10.236131958663464,
+        "B08": 7.034101523458958,
+        "Nurse wood | annual extension and release": 1.4901161193847656e-05,
+        "Renewal | wood retained over winter": 22.050658240914345,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          82,
+          0,
+          true,
+          82,
+          0
+        ],
+        [
+          "B02",
+          true,
+          121,
+          0,
+          true,
+          121,
+          0
+        ],
+        [
+          "B03",
+          true,
+          169,
+          0,
+          true,
+          169,
+          0
+        ],
+        [
+          "B04",
+          true,
+          170,
+          0,
+          true,
+          170,
+          0
+        ],
+        [
+          "B05",
+          true,
+          194,
+          0,
+          true,
+          194,
+          0
+        ],
+        [
+          "B06",
+          true,
+          196,
+          0,
+          true,
+          196,
+          0
+        ],
+        [
+          "B07",
+          true,
+          212,
+          0,
+          true,
+          212,
+          0
+        ],
+        [
+          "B08",
+          true,
+          128,
+          0,
+          true,
+          128,
+          0
+        ]
+      ],
+      "organ_counts": {},
+      "quiet_fall_landings": {
+        "04 • Leaf fans": {
+          "still_grounded": 0,
+          "ground_max_mm": 0.0
+        },
+        "Fan | alternate blades": {
+          "still_grounded": 0,
+          "ground_max_mm": 0.0
+        }
+      }
+    },
+    {
+      "frame": 1576,
+      "wave_displacement_mm": {
+        "below_23cm": 7.598131196573377e-05,
+        "above_23cm": 13.612048149108887,
+        "B01": 13.35224136710167,
+        "B03": 11.880237609148026,
+        "B05": 12.478579767048359,
+        "B08": 11.554895900189877,
+        "Nurse wood | annual extension and release": 7.450580596923828e-06,
+        "Renewal | wood retained over winter": 38.87667506933212,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          82,
+          0,
+          true,
+          82,
+          0
+        ],
+        [
+          "B02",
+          true,
+          121,
+          0,
+          true,
+          121,
+          0
+        ],
+        [
+          "B03",
+          true,
+          169,
+          0,
+          true,
+          169,
+          0
+        ],
+        [
+          "B04",
+          true,
+          170,
+          0,
+          true,
+          170,
+          0
+        ],
+        [
+          "B05",
+          true,
+          194,
+          0,
+          true,
+          194,
+          0
+        ],
+        [
+          "B06",
+          true,
+          196,
+          0,
+          true,
+          196,
+          0
+        ],
+        [
+          "B07",
+          true,
+          212,
+          0,
+          true,
+          212,
+          0
+        ],
+        [
+          "B08",
+          true,
+          128,
+          0,
+          true,
+          128,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "03 • Axillary clusters": 568,
+        "Fan | clustered flowers": 117
+      },
+      "quiet_fall_landings": {}
+    },
+    {
+      "frame": 1593,
+      "wave_displacement_mm": {
+        "below_23cm": 0.00012202814104966819,
+        "above_23cm": 6.5528998374938965,
+        "B01": 20.24655230343342,
+        "B03": 6.9259656593203545,
+        "B05": 8.0005694180727,
+        "B08": 6.665798835456371,
+        "Nurse wood | annual extension and release": 5.587935447692871e-06,
+        "Renewal | wood retained over winter": 41.18470847606659,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          82,
+          0,
+          true,
+          82,
+          0
+        ],
+        [
+          "B02",
+          true,
+          121,
+          0,
+          true,
+          121,
+          0
+        ],
+        [
+          "B03",
+          true,
+          169,
+          0,
+          true,
+          169,
+          0
+        ],
+        [
+          "B04",
+          true,
+          168,
+          0,
+          true,
+          168,
+          0
+        ],
+        [
+          "B05",
+          true,
+          194,
+          0,
+          true,
+          194,
+          0
+        ],
+        [
+          "B06",
+          true,
+          196,
+          0,
+          true,
+          196,
+          0
+        ],
+        [
+          "B07",
+          true,
+          212,
+          0,
+          true,
+          212,
+          0
+        ],
+        [
+          "B08",
+          true,
+          128,
+          0,
+          true,
+          128,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "03 • Axillary clusters": 16893,
+        "Fan | clustered flowers": 4151
+      },
+      "quiet_fall_landings": {}
+    },
+    {
+      "frame": 1623,
+      "wave_displacement_mm": {
+        "below_23cm": 0.00011662003817036748,
+        "above_23cm": 8.27820873260498,
+        "B01": 5.058374721556902,
+        "B03": 5.239961203187704,
+        "B05": 9.77073423564434,
+        "B08": 9.242377243936062,
+        "Nurse wood | annual extension and release": 3.725290298461914e-06,
+        "Renewal | wood retained over winter": 36.58023476600647,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          82,
+          0,
+          true,
+          82,
+          0
+        ],
+        [
+          "B02",
+          true,
+          121,
+          0,
+          true,
+          121,
+          0
+        ],
+        [
+          "B03",
+          true,
+          169,
+          0,
+          true,
+          169,
+          0
+        ],
+        [
+          "B04",
+          true,
+          170,
+          0,
+          true,
+          170,
+          0
+        ],
+        [
+          "B05",
+          true,
+          194,
+          0,
+          true,
+          194,
+          0
+        ],
+        [
+          "B06",
+          true,
+          196,
+          0,
+          true,
+          196,
+          0
+        ],
+        [
+          "B07",
+          true,
+          212,
+          0,
+          true,
+          212,
+          0
+        ],
+        [
+          "B08",
+          true,
+          128,
+          0,
+          true,
+          128,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "03 • Axillary clusters": 19824,
+        "04 • Leaf fans": 352,
+        "05 • Scattered petals": 383,
+        "Fan | clustered flowers": 4483,
+        "Fan | alternate blades": 226
+      },
+      "quiet_fall_landings": {}
+    },
+    {
+      "frame": 1634,
+      "wave_displacement_mm": {
+        "below_23cm": 0.0001421480264980346,
+        "above_23cm": 10.67020320892334,
+        "B01": 15.767978504300117,
+        "B03": 19.378529861569405,
+        "B05": 22.2337543964386,
+        "B08": 15.036194585263729,
+        "Nurse wood | annual extension and release": 1.4901161193847656e-05,
+        "Renewal | wood retained over winter": 52.326880395412445,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          82,
+          0,
+          true,
+          82,
+          0
+        ],
+        [
+          "B02",
+          true,
+          121,
+          0,
+          true,
+          121,
+          0
+        ],
+        [
+          "B03",
+          true,
+          169,
+          0,
+          true,
+          169,
+          0
+        ],
+        [
+          "B04",
+          true,
+          168,
+          0,
+          true,
+          168,
+          0
+        ],
+        [
+          "B05",
+          true,
+          194,
+          0,
+          true,
+          194,
+          0
+        ],
+        [
+          "B06",
+          true,
+          196,
+          0,
+          true,
+          196,
+          0
+        ],
+        [
+          "B07",
+          true,
+          212,
+          0,
+          true,
+          212,
+          0
+        ],
+        [
+          "B08",
+          true,
+          125,
+          0,
+          true,
+          125,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "03 • Axillary clusters": 20064,
+        "04 • Leaf fans": 18069,
+        "05 • Scattered petals": 6093,
+        "Fan | clustered flowers": 4539,
+        "Fan | alternate blades": 5472,
+        "Renewal | petioles and blades": 486
+      },
+      "quiet_fall_landings": {}
+    },
+    {
+      "frame": 1646,
+      "wave_displacement_mm": {
+        "below_23cm": 0.00012157238234067336,
+        "above_23cm": 10.330230712890625,
+        "B01": 10.815122164785862,
+        "B03": 9.876159019768238,
+        "B05": 9.34057217091322,
+        "B08": 7.262841798365116,
+        "Nurse wood | annual extension and release": 2.9802322387695312e-05,
+        "Renewal | wood retained over winter": 44.510383158922195,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          82,
+          0,
+          true,
+          82,
+          0
+        ],
+        [
+          "B02",
+          true,
+          119,
+          0,
+          true,
+          119,
+          0
+        ],
+        [
+          "B03",
+          true,
+          169,
+          0,
+          true,
+          169,
+          0
+        ],
+        [
+          "B04",
+          true,
+          168,
+          0,
+          true,
+          168,
+          0
+        ],
+        [
+          "B05",
+          true,
+          194,
+          0,
+          true,
+          194,
+          0
+        ],
+        [
+          "B06",
+          true,
+          196,
+          0,
+          true,
+          196,
+          0
+        ],
+        [
+          "B07",
+          true,
+          216,
+          0,
+          true,
+          216,
+          0
+        ],
+        [
+          "B08",
+          true,
+          125,
+          0,
+          true,
+          125,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "03 • Axillary clusters": 16091,
+        "04 • Leaf fans": 35488,
+        "05 • Scattered petals": 11242,
+        "Fan | clustered flowers": 3467,
+        "Fan | alternate blades": 8936,
+        "Renewal | petioles and blades": 2928
+      },
+      "quiet_fall_landings": {}
+    },
+    {
+      "frame": 1685,
+      "wave_displacement_mm": {
+        "below_23cm": 0.00010950072464765981,
+        "above_23cm": 16.35154151916504,
+        "B01": 23.638801649212837,
+        "B03": 12.68440205603838,
+        "B05": 34.96968001127243,
+        "B08": 19.728543236851692,
+        "Nurse wood | annual extension and release": 5.587935447692871e-06,
+        "Renewal | wood retained over winter": 58.05494636297226,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          80,
+          0,
+          true,
+          80,
+          0
+        ],
+        [
+          "B02",
+          true,
+          115,
+          0,
+          true,
+          115,
+          0
+        ],
+        [
+          "B03",
+          true,
+          169,
+          0,
+          true,
+          169,
+          0
+        ],
+        [
+          "B04",
+          true,
+          154,
+          0,
+          true,
+          154,
+          0
+        ],
+        [
+          "B05",
+          true,
+          196,
+          0,
+          true,
+          196,
+          0
+        ],
+        [
+          "B06",
+          true,
+          189,
+          0,
+          true,
+          189,
+          0
+        ],
+        [
+          "B07",
+          true,
+          195,
+          0,
+          true,
+          195,
+          0
+        ],
+        [
+          "B08",
+          true,
+          112,
+          0,
+          true,
+          112,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "03 • Axillary clusters": 1367,
+        "04 • Leaf fans": 35521,
+        "05 • Scattered petals": 9767,
+        "Fan | clustered flowers": 272,
+        "Fan | alternate blades": 8972,
+        "Renewal | petioles and blades": 4379
+      },
+      "quiet_fall_landings": {}
+    },
+    {
+      "frame": 1702,
+      "wave_displacement_mm": {
+        "below_23cm": 0.0,
+        "above_23cm": 0.0,
+        "B01": 0.0,
+        "B03": 0.0,
+        "B05": 0.0,
+        "B08": 0.0,
+        "Nurse wood | annual extension and release": 0.0,
+        "Renewal | wood retained over winter": 0.0,
+        "Collar tongue 00": 0.0,
+        "Collar tongue 01": 0.0,
+        "Collar tongue 02": 0.0,
+        "Collar tongue 03": 0.0,
+        "Collar tongue 04": 0.0,
+        "Collar tongue 05": 0.0
+      },
+      "site_contacts": [
+        [
+          "B01",
+          true,
+          80,
+          0,
+          true,
+          80,
+          0
+        ],
+        [
+          "B02",
+          true,
+          115,
+          0,
+          true,
+          115,
+          0
+        ],
+        [
+          "B03",
+          true,
+          169,
+          0,
+          true,
+          169,
+          0
+        ],
+        [
+          "B04",
+          true,
+          156,
+          0,
+          true,
+          156,
+          0
+        ],
+        [
+          "B05",
+          true,
+          196,
+          0,
+          true,
+          196,
+          0
+        ],
+        [
+          "B06",
+          true,
+          189,
+          0,
+          true,
+          189,
+          0
+        ],
+        [
+          "B07",
+          true,
+          188,
+          0,
+          true,
+          188,
+          0
+        ],
+        [
+          "B08",
+          true,
+          110,
+          0,
+          true,
+          110,
+          0
+        ]
+      ],
+      "organ_counts": {
+        "03 • Axillary clusters": 1367,
+        "04 • Leaf fans": 35521,
+        "05 • Scattered petals": 280,
+        "Fan | clustered flowers": 272,
+        "Fan | alternate blades": 8972,
+        "Renewal | petioles and blades": 4390
+      },
+      "quiet_fall_landings": {}
+    }
+  ],
+  "checks": {
+    "root_change_mm": 0.0010978238424286246,
+    "rooted_shoulders_change_mm": 0.0,
+    "max_observed_upper_bole_change_mm": 31.14682388305664,
+    "max_observed_branch_change_mm": 86.24708652496338,
+    "ground_change_mm": 0.0,
+    "lost_original_contacts": []
+  },
+  "scope": "Matched sampled native geometry under original and weather-responsive animation. This does not infer loads, survival, or behavior of a real cultivar. Root values use trunk vertices below 23 cm. A contact is overlapping triangles or surviving interior samples from a real fork; only the eight persistent first scaffolds were checked. Arrival test holds station IDs and Quiet Fall progress/scale."
+}

@@ -1,0 +1,104 @@
+{
+  "registration": [
+    {
+      "view": "near",
+      "frame": 1397,
+      "camera_and_lens_exact": false,
+      "old": "before/near-1397.png",
+      "new": "detail/near-1397.png",
+      "rgb_rmse": 44.1934928894043,
+      "changed_over_two_channel_levels": 203937
+    },
+    {
+      "view": "phone",
+      "frame": 1456,
+      "camera_and_lens_exact": true,
+      "old": "phone-before/phone-1456.png",
+      "new": "phone/phone-1456.png",
+      "rgb_rmse": 5.151704788208008,
+      "changed_over_two_channel_levels": 64583
+    },
+    {
+      "view": "phone",
+      "frame": 1522,
+      "camera_and_lens_exact": true,
+      "old": "phone-before/phone-1522.png",
+      "new": "phone/phone-1522.png",
+      "rgb_rmse": 14.335160255432129,
+      "changed_over_two_channel_levels": 96473
+    },
+    {
+      "view": "phone",
+      "frame": 1567,
+      "camera_and_lens_exact": true,
+      "old": "phone-before/phone-1567.png",
+      "new": "phone/phone-1567.png",
+      "rgb_rmse": 4.075415134429932,
+      "changed_over_two_channel_levels": 49075
+    },
+    {
+      "view": "stalk",
+      "frame": 1528.46,
+      "camera_and_lens_exact": false,
+      "old": "before/stalk-1528.46.png",
+      "new": "detail/stalk-1528.46.png",
+      "rgb_rmse": 43.37859344482422,
+      "changed_over_two_channel_levels": 208143
+    },
+    {
+      "view": "stem",
+      "frame": 216,
+      "camera_and_lens_exact": false,
+      "old": "before/stem-0216.png",
+      "new": "detail/stem-0216.png",
+      "rgb_rmse": 2.8741610050201416,
+      "changed_over_two_channel_levels": 49956
+    },
+    {
+      "view": "wall",
+      "frame": 1,
+      "camera_and_lens_exact": true,
+      "old": "before/wall-0001.png",
+      "new": "whole/wall-0001.png",
+      "rgb_rmse": 0.0,
+      "changed_over_two_channel_levels": 0
+    },
+    {
+      "view": "wall",
+      "frame": 843,
+      "camera_and_lens_exact": true,
+      "old": "before/wall-0843.png",
+      "new": "whole/wall-0843.png",
+      "rgb_rmse": 1.9073843955993652,
+      "changed_over_two_channel_levels": 16198
+    },
+    {
+      "view": "wall",
+      "frame": 1455,
+      "camera_and_lens_exact": true,
+      "old": "before/wall-1455.png",
+      "new": "whole/wall-1455.png",
+      "rgb_rmse": 7.1603875160217285,
+      "changed_over_two_channel_levels": 42509
+    },
+    {
+      "view": "wall",
+      "frame": 1583,
+      "camera_and_lens_exact": true,
+      "old": "before/wall-1583.png",
+      "new": "whole/wall-1583.png",
+      "rgb_rmse": 4.425633430480957,
+      "changed_over_two_channel_levels": 35989
+    },
+    {
+      "view": "wall",
+      "frame": 1702,
+      "camera_and_lens_exact": true,
+      "old": "before/wall-1702.png",
+      "new": "whole/wall-1702.png",
+      "rgb_rmse": 0.0,
+      "changed_over_two_channel_levels": 0
+    }
+  ],
+  "scope": "The head and last growth snapshots are motion deltas of exactly zero. Pixel comparisons are described as fixed only where the effective native camera matrix and lens, focus, size and sample count match. Tracking macro camera aim may legitimately follow the part it studies; unmatched optical data are not treated as exact geometry evidence."
+}
