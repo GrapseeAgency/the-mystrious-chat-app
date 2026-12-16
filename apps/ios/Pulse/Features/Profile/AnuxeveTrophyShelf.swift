@@ -7,6 +7,7 @@ struct AnuxeveTrophyShelf: View {
     let subject: String
     @Environment(\.scenePhase) private var phase
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    @Environment(\.pulseAnimationIntensity) private var intensity
     @State private var shelf: TrophyShelfState?
     @State private var editRevision: Int?
     @State private var visibility = "private"
@@ -18,7 +19,7 @@ struct AnuxeveTrophyShelf: View {
     @State private var retry = 0
     @State private var saveTask: Task<Void, Never>?
 
-    private var reducesMotion: Bool { systemReduceMotion || PulseMotion.reduceMotion }
+    private var reducesMotion: Bool { systemReduceMotion || PulseMotion.reduceMotion || intensity == .still }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -50,10 +51,13 @@ struct AnuxeveTrophyShelf: View {
                         .padding(4)
                     }
                     if !reducesMotion {
-                        Slider(value: $turn, in: -18...18) {
-                            Text("Turn the trophy shelf")
+                        Slider(value: $turn, in: -48...48) {
+                            Text("Turn the medals")
                         }
-                        .accessibilityLabel("Turn the trophy shelf")
+                        .accessibilityLabel("Turn the trophy medals")
+                        if turn != 0 {
+                            Button("Face forward") { turn = 0 }.buttonStyle(.borderless)
+                        }
                     }
                 }
                 if shelf.canEdit { ownerEditor(shelf) }
@@ -103,8 +107,8 @@ struct AnuxeveTrophyShelf: View {
 
     private func trophy(_ id: String, featured: Bool) -> some View {
         VStack(spacing: 7) {
-            Image(systemName: id == "connections-100" ? "trophy.fill" : "star.fill")
-                .font(.title2).foregroundStyle(PulseTheme.emberGlowTop)
+            TrophyMedallion(connected: id == "connections-100", degrees: reducesMotion ? 0 : turn)
+                .frame(width: 70, height: 70)
                 .accessibilityHidden(true)
             Text(name(id)).font(.subheadline.weight(.semibold))
             if featured { Text("Featured").font(.caption).foregroundStyle(.secondary) }
@@ -117,7 +121,6 @@ struct AnuxeveTrophyShelf: View {
             RoundedRectangle(cornerRadius: 13)
                 .strokeBorder(featured ? PulseTheme.emberGlowTop : PulseTheme.hairlineSoft, lineWidth: 1)
         }
-        .rotation3DEffect(.degrees(reducesMotion ? 0 : turn), axis: (x: 0, y: 1, z: 0), perspective: 0.25)
     }
 
     @ViewBuilder private func ownerEditor(_ model: TrophyShelfState) -> some View {
@@ -210,6 +213,97 @@ struct AnuxeveTrophyShelf: View {
                 guard current(generation, api, stamp) else { return }
                 shelf = nil
                 failure = "Shelf save wasn’t confirmed. Review the latest arrangement before retrying."
+            }
+        }
+    }
+}
+
+
+/// Original dimensional engraving shown only inside a server-earned shelf entry.
+private struct TrophyMedallion: View {
+    let connected: Bool
+    let degrees: Double
+
+    var body: some View {
+        Canvas { context, size in
+            let a = degrees * .pi / 180
+            let sa = sin(a), ca = cos(a)
+            let u = min(size.width, size.height) * 0.32
+            let center = CGPoint(x: size.width / 2, y: size.height / 2)
+            let focal = 4.8, face = 0.13, back = -0.18
+            let tau = 2 * Double.pi, count = 42
+            func color(_ hex: UInt32) -> Color {
+                Color(red: Double(hex >> 16) / 255, green: Double((hex >> 8) & 255) / 255, blue: Double(hex & 255) / 255)
+            }
+            let brightHex: UInt32 = connected ? 0xFFDEAA : 0xE9EBCB
+            let darkHex: UInt32 = connected ? 0x472713 : 0x233B34
+            let bright = color(brightHex), dark = color(darkHex)
+            let body = color(connected ? 0xAA6B36 : 0x71866A)
+            func alloy(_ share: Double) -> Color {
+                let red = Double(darkHex >> 16) * (1 - share) + Double(brightHex >> 16) * share
+                let green = Double((darkHex >> 8) & 255) * (1 - share) + Double((brightHex >> 8) & 255) * share
+                let blue = Double(darkHex & 255) * (1 - share) + Double(brightHex & 255) * share
+                return Color(red: red / 255, green: green / 255, blue: blue / 255)
+            }
+            func project(_ x: Double, _ y: Double, _ z: Double) -> CGPoint {
+                let zView = -x * sa + z * ca
+                let scale = focal / (focal - zView)
+                return CGPoint(x: center.x + CGFloat((x * ca + z * sa) * scale) * u,
+                               y: center.y + CGFloat(y * scale) * u)
+            }
+            func point(_ angle: Double, _ radius: Double, _ z: Double) -> CGPoint {
+                project(cos(angle) * radius, sin(angle) * radius, z)
+            }
+            func polygon(_ points: [CGPoint]) -> Path {
+                Path { path in
+                    guard let first = points.first else { return }
+                    path.move(to: first)
+                    for point in points.dropFirst() { path.addLine(to: point) }
+                    path.closeSubpath()
+                }
+            }
+            func circle(_ steps: Int, _ radius: Double, _ z: Double) -> Path {
+                polygon((0..<steps).map { point(Double($0) * tau / Double(steps), radius, z) })
+            }
+            func ridge(_ x: Double, _ radius: Double) -> Path {
+                polygon((0..<30).map {
+                    let angle = Double($0) * tau / 30
+                    return project(x + cos(angle) * radius, sin(angle) * radius, face + 0.016)
+                })
+            }
+
+            context.fill(circle(count, 1, back), with: .color(dark))
+            for index in 0..<count {
+                let start = Double(index) * tau / Double(count)
+                let end = Double(index + 1) * tau / Double(count)
+                let mid = (start + end) / 2
+                guard -sa * cos(mid) > 0 else { continue }
+                let lamp = 0.27 + 0.32 * (1 - sin(mid)) / 2 + Double(index % 3) * 0.067
+                let section = polygon([point(start, 1, back), point(end, 1, back),
+                                       point(end, 1, face), point(start, 1, face)])
+                context.fill(section, with: .color(alloy(lamp)))
+            }
+            context.fill(circle(count, 1, face), with: .linearGradient(
+                Gradient(colors: [bright, body, dark, bright]),
+                startPoint: project(-1.1, -0.9, face), endPoint: project(0.88, 1.05, face)))
+            context.fill(circle(count, 0.86, face + 0.008), with: .linearGradient(
+                Gradient(colors: [body, dark, body]),
+                startPoint: project(-0.72, -0.8, face), endPoint: project(0.87, 0.92, face)))
+            context.stroke(circle(count, 0.76, face + 0.010), with: .color(bright.opacity(0.57)), lineWidth: u * 0.028)
+            if connected {
+                for x in [-0.20, 0.20] {
+                    let cut = ridge(x, 0.30)
+                    context.stroke(cut, with: .color(dark), lineWidth: u * 0.09)
+                    context.stroke(cut, with: .color(bright), lineWidth: u * 0.046)
+                }
+            } else {
+                let rosette = polygon((0..<24).map {
+                    let radius: Double = $0 % 4 == 0 ? 0.56 : $0 % 2 == 0 ? 0.20 : 0.30
+                    return point(Double($0) * tau / 24, radius, face + 0.016)
+                })
+                context.stroke(rosette, with: .color(dark), lineWidth: u * 0.078)
+                context.stroke(rosette, with: .color(bright), lineWidth: u * 0.042)
+                context.fill(circle(24, 0.12, face + 0.02), with: .color(bright.opacity(0.74)))
             }
         }
     }
