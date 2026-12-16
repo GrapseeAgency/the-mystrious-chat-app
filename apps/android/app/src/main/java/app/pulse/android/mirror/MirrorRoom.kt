@@ -1281,11 +1281,8 @@ internal fun MirrorRoom(
     var maskAvatarPreview by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<String?>(null) }
     var maskNotice by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<MaskActionNotice?>(null) }
     var maskForegroundStamp by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(0L) }
-    var maskEndReview by remember(repository, groupId, viewerId, mediaSession) {
-        mutableStateOf<app.pulse.domain.model.OwnedMaskSession?>(null)
-    }
-    var maskReveal by remember(repository, groupId, viewerId, mediaSession) {
-        mutableStateOf<app.pulse.domain.model.OwnedMaskSession?>(null)
+    var maskConsent by remember(repository, groupId, viewerId, mediaSession) {
+        mutableStateOf<MaskConsentReview?>(null)
     }
     var maskVersion by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(0L) }
     var maskProofWake by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(0L) }
@@ -1446,8 +1443,7 @@ internal fun MirrorRoom(
             if (event == Lifecycle.Event.ON_RESUME) refreshMasks()
             if (event == Lifecycle.Event.ON_PAUSE) {
                 maskForegroundStamp++
-                maskReveal = null
-                maskEndReview = null
+                maskConsent = null
                 maskAvatarPreview = null
                 maskOpen = false
                 maskNotice = null
@@ -1493,7 +1489,7 @@ internal fun MirrorRoom(
         last != null && layout.totalItemsCount - last <= 3
     } }
     val effectRoomOpen = mediaSession != null && readingEnabled && readConnected && windowFocused && atEffectTail &&
-        !roomCovered && !expressionMenuOpen && !maskOpen && maskReveal == null && !quietEffects &&
+        !roomCovered && !expressionMenuOpen && !maskOpen && (maskConsent?.reveal != true) && !quietEffects &&
         foreground.isAtLeast(Lifecycle.State.RESUMED)
     fun effectOwnerCurrent() = effectRoomOpen && repository.viewerId == viewerId &&
         repository.attachmentSessionKey() == mediaSession && readWindow.isWindowFocused &&
@@ -2322,6 +2318,24 @@ internal fun MirrorRoom(
         }
     }
 
+    fun maskChoiceCurrent(review: MaskConsentReview): Boolean {
+        val mask = review.mask
+        if (!ownsMaskContext() || review.foreground != maskForegroundStamp ||
+            !readerLifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) ||
+            maskBusy || maskStart != null || mask.revealed) return false
+        return if (review.reveal) maskTransportAvailable && !isBroadcast && !maskUnconfirmed &&
+            (mask in maskSessions.orEmpty() || mask in maskArchive?.sessions.orEmpty())
+        else !mask.ended && mask in maskSessions.orEmpty()
+    }
+
+    fun reviewMaskChoice(mask: app.pulse.domain.model.OwnedMaskSession, reveal: Boolean) {
+        if (!maskOpen || maskConsent != null) return
+        val review = MaskConsentReview(maskForegroundStamp, mask, reveal)
+        if (!maskChoiceCurrent(review)) return
+        maskConsent = review
+        maskOpen = false
+    }
+
     val maskPreviewAllowed = maskOpen && maskSessions != null && ownsMaskContext() &&
         foreground.isAtLeast(Lifecycle.State.RESUMED) && maskTransportAvailable && maskAudienceEligible &&
         !isBroadcast && !maskBusy && !maskUnconfirmed && maskStart == null && currentMask() == null
@@ -2400,11 +2414,11 @@ internal fun MirrorRoom(
                         Text(mask.selection.presentation.alias + if (mask.ended) " · Ended" else " · Active")
                         if (!mask.ended) androidx.compose.material3.TextButton(
                             enabled = !maskBusy && pending == null,
-                            onClick = { maskEndReview = mask; maskOpen = false },
+                            onClick = { reviewMaskChoice(mask, reveal = false) },
                         ) { Text("End without revealing") }
                         if (maskTransportAvailable && !isBroadcast) androidx.compose.material3.TextButton(
                             enabled = !maskBusy && !maskUnconfirmed && pending == null,
-                            onClick = { maskReveal = mask; maskOpen = false },
+                            onClick = { reviewMaskChoice(mask, reveal = true) },
                         ) { Text("Reveal identity…") }
                     }
                     if (shownMasks.none { !it.revealed } && maskArchive != null) Text("No unrevealed masks on this page.")
@@ -2424,33 +2438,43 @@ internal fun MirrorRoom(
             confirmButton = { androidx.compose.material3.TextButton(onClick = { maskAvatarPreview = null; maskOpen = false }) { Text("Done") } },
         )
     }
-    maskEndReview?.takeIf { ownsMaskContext() && foreground.isAtLeast(Lifecycle.State.RESUMED) }?.let { mask ->
+    maskConsent?.takeIf { ownsMaskContext() && foreground.isAtLeast(Lifecycle.State.RESUMED) }?.let { review ->
+        val current = maskChoiceCurrent(review)
+        val mask = review.mask
+        fun closeReview() { if (maskConsent === review) maskConsent = null }
         androidx.compose.material3.AlertDialog(
-            onDismissRequest = { maskEndReview = null },
-            title = { Text("End this mask?") },
-            text = { Text("Earlier masked messages keep their alias. After the change is confirmed, new messages use your name.") },
-            dismissButton = { androidx.compose.material3.TextButton(onClick = { maskEndReview = null }) { Text("Keep mask") } },
-            confirmButton = {
-                androidx.compose.material3.TextButton(
-                    enabled = !maskBusy && maskStart == null && mask in maskSessions.orEmpty(),
-                    onClick = { maskEndReview = null; changeMask(ending = mask) },
-                ) { Text("End without revealing") }
+            onDismissRequest = ::closeReview,
+            title = { Text(if (review.reveal) "Reveal your identity?" else "End this mask?") },
+            text = {
+                Text(when {
+                    !current -> "This mask or its availability changed. Close and review masks again."
+                    review.reveal -> "Friends still in the group who were there when ${mask.selection.presentation.alias} sent each message can see your name. This cannot be undone."
+                    else -> "Earlier masked messages keep their alias. After the change is confirmed, new messages use your name."
+                })
             },
-        )
-    }
-    maskReveal?.takeIf { ownsMaskContext() && maskTransportAvailable && !isBroadcast &&
-        foreground.isAtLeast(Lifecycle.State.RESUMED) }?.let { mask ->
-        androidx.compose.material3.AlertDialog(
-            onDismissRequest = { maskReveal = null },
-            title = { Text("Reveal your identity?") },
-            text = { Text("Friends still in the group who were there when ${mask.selection.presentation.alias} sent each message can see your name. This cannot be undone.") },
-            dismissButton = { androidx.compose.material3.TextButton(onClick = { maskReveal = null }) { Text("Cancel") } },
+            dismissButton = {
+                androidx.compose.material3.TextButton(onClick = ::closeReview) {
+                    Text(if (review.reveal) "Cancel" else "Keep mask")
+                }
+            },
             confirmButton = {
+                val dialogWindow = androidx.compose.ui.platform.LocalWindowInfo.current
+                val focused = dialogWindow.isWindowFocused
+                var hadFocus by remember(review) { mutableStateOf(false) }
+                LaunchedEffect(review, focused) {
+                    if (focused) hadFocus = true
+                    else if (hadFocus) closeReview()
+                }
                 androidx.compose.material3.TextButton(
-                    enabled = !maskBusy && !maskUnconfirmed && maskStart == null &&
-                        (mask in maskSessions.orEmpty() || mask in maskArchive?.sessions.orEmpty()),
-                    onClick = { maskReveal = null; changeMask(ending = mask, reveal = true) },
-                ) { Text("Reveal identity") }
+                    enabled = focused && current,
+                    onClick = confirm@{
+                        // The confirmation window, not the chat behind it, owns this tap.
+                        if (maskConsent !== review || !dialogWindow.isWindowFocused ||
+                            !maskChoiceCurrent(review)) return@confirm
+                        maskConsent = null
+                        changeMask(ending = mask, reveal = review.reveal)
+                    },
+                ) { Text(if (review.reveal) "Reveal identity" else "End without revealing") }
             },
         )
     }
@@ -2726,7 +2750,7 @@ internal fun MirrorRoom(
     fun ownsRoomSound(): Boolean =
         mediaSession != null && roomActionsLive.get() && readingEnabled && !roomCovered &&
             !nativeReadMenus.value.obscured && visualThemePreview == null && !expressionMenuOpen &&
-            removeEffectReview == null && !maskOpen && maskReveal == null && !recording && !voiceBusy &&
+            removeEffectReview == null && !maskOpen && (maskConsent?.reveal != true) && !recording && !voiceBusy &&
             repository.viewerId == viewerId && repository.attachmentSessionKey() == mediaSession
     val roomTheme = convThemes[groupId]
     val roomWallpaper = roomTheme?.wallpaper ?: (globalPrefs.wallpaper ?: "none")
@@ -6994,6 +7018,12 @@ private fun MirrorComposerBar(
 }
 
 private data class MaskActionNotice(val revision: Long, val message: String, val namedSending: Boolean = false)
+
+private class MaskConsentReview(
+    val foreground: Long,
+    val mask: app.pulse.domain.model.OwnedMaskSession,
+    val reveal: Boolean,
+)
 
 private data class MaskSealCue(val revision: Long, val sealed: Boolean, val expiresAt: Long)
 

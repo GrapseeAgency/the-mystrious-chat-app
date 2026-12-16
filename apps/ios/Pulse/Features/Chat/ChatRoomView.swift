@@ -562,8 +562,13 @@ private struct RoomContent: View {
     @State private var composerFocused = false
     @State private var removeEffectReview: ArmedInteraction?
     @State private var checkTreatmentOnReturn = false
-    @State private var maskRevealTarget: WireNativeMaskSession?
-    @State private var maskEndTarget: WireNativeMaskSession?
+    @State private var maskConsent: MaskConsentReview?
+    private struct MaskConsentReview: Identifiable {
+        let id = UUID()
+        let scope: ReviewedRoomMediaScope
+        let mask: WireNativeMaskSession
+        let reveal: Bool
+    }
     @StateObject private var deliveryMotion=RoomDeliveryMotionState()
     @StateObject private var ownDeletion=RoomOwnDeletePresentation()
     private var deletePresentationScope:String{
@@ -712,7 +717,7 @@ private struct RoomContent: View {
 
     private var roomThemeVisible: Bool {
         !otherReadSurfaceObscured && viewOnceTask == nil && !viewModel.isRecording && !maskStudioOpen &&
-            maskRevealTarget == nil && maskEndTarget == nil
+            maskConsent == nil
     }
 
     private var roomSoundWord: SoundWordPlaybackScope {
@@ -1239,31 +1244,8 @@ private struct RoomContent: View {
                 proofIntervals += 1
             }
         }
-        .confirmationDialog("Reveal your identity?", isPresented: Binding(
-            get: { maskRevealTarget != nil },
-            set: { if !$0 { maskRevealTarget = nil } }
-        ), titleVisibility: .visible, presenting: maskRevealTarget) { mask in
-            Button("Reveal identity", role: .destructive) {
-                maskRevealTarget = nil
-                guard scenePhase == .active, session.isForeground, conversation.broadcastMode != true else { return }
-                viewModel.changeOwnedMask(session: session, ending: mask, reveal: true)
-            }
-            Button("Cancel", role: .cancel) { maskRevealTarget = nil }
-        } message: { mask in
-            Text("Friends still in the group who were there when \(mask.alias) sent each message can see your name. You can’t undo this.")
-        }
-        .confirmationDialog("End this mask?", isPresented: Binding(
-            get: { maskEndTarget != nil },
-            set: { if !$0 { maskEndTarget = nil } }
-        ), titleVisibility: .visible, presenting: maskEndTarget) { mask in
-            Button("End without revealing") {
-                maskEndTarget = nil
-                guard scenePhase == .active, session.isForeground else { return }
-                viewModel.changeOwnedMask(session: session, ending: mask)
-            }
-            Button("Keep mask", role: .cancel) { maskEndTarget = nil }
-        } message: { _ in
-            Text("Earlier masked messages keep their alias. After the change is confirmed, new messages use your name.")
+        .sheet(item: $maskConsent) { review in
+            maskConsentSheet(review)
         }
         .onChange(of: viewModel.jumpThreadRoot) { _, root in
             if let root {
@@ -1752,17 +1734,20 @@ private struct RoomContent: View {
         .modifier(PulseProfileOutputProtection(stop: viewModel.stopVoicePlayback))
         .onChange(of: scenePhase) { _, phase in
             if phase != .active {
-                maskEndTarget = nil; maskRevealTarget = nil; maskAvatarPreview = nil
+                maskConsent = nil; maskAvatarPreview = nil
                 viewModel.retireMaskPresentation()
                 viewModel.stopVoicePlayback()
             }
         }
         .onChange(of: session.sessionGeneration) { _, _ in
-            maskEndTarget = nil; maskRevealTarget = nil; maskAvatarPreview = nil
+            maskConsent = nil; maskAvatarPreview = nil
             viewModel.retireMaskPresentation()
         }
+        .onChange(of: session.isForeground) { _, foreground in
+            if !foreground { maskConsent = nil }
+        }
         .onDisappear {
-            maskEndTarget = nil; maskRevealTarget = nil; maskAvatarPreview = nil
+            maskConsent = nil; maskAvatarPreview = nil
             viewModel.retireMaskPresentation()
             // Wave 2 - honest teardown: a recording or playback must never
             // outlive the room (roomVisible off / conversation change).
@@ -2566,7 +2551,7 @@ private struct RoomContent: View {
                     }.buttonStyle(.borderless).disabled(viewModel.maskBusy)
                 } else if let active = viewModel.activeOwnedMask {
                     Button("End mask without revealing") {
-                        maskEndTarget = active
+                        reviewMaskChoice(active, reveal: false)
                     }.buttonStyle(.borderless).disabled(viewModel.maskBusy || viewModel.pendingMaskStart != nil)
                 }
                 // F-CH-04 - the broadcast lock replaces the composer row for
@@ -2796,7 +2781,7 @@ private struct RoomContent: View {
                     Button("Refresh") { Task { await viewModel.refreshOwnedMasks(session: session) } }
                         .font(.caption).frame(minHeight: 44)
                 } else if let mask, !viewModel.maskBusy {
-                    Button("End mask…") { maskEndTarget = mask }
+                    Button("End mask…") { reviewMaskChoice(mask, reveal: false) }
                         .font(.caption).frame(minHeight: 44)
                         .accessibilityHint("End without revealing your identity.")
                 }
@@ -3197,6 +3182,58 @@ private struct RoomContent: View {
         viewModel.acceptsAttachmentSession(session,conversationId:conversation.id)
     }
 
+    private func maskChoiceCurrent(_ review: MaskConsentReview) -> Bool {
+        let mask = review.mask
+        guard maskStudioCurrent, review.scope.room == conversation.id, review.scope.visit == readVisitID,
+              let store = review.scope.currentStore(session, requireVisible: true),
+              session.ownsSignedRoomRead(session.api, generation: review.scope.signed.epoch, store: store),
+              viewModel.maskControlReady, !viewModel.maskBusy, viewModel.pendingMaskStart == nil,
+              mask.revealedAt == nil else { return false }
+        if review.reveal {
+            return viewModel.maskTransportAvailable && !viewModel.maskNeedsRefresh && conversation.broadcastMode != true &&
+                (viewModel.ownedMasks.contains(mask) || viewModel.maskArchive?.sessions.contains(mask) == true)
+        }
+        return mask.endedAt == nil && viewModel.activeOwnedMask == mask
+    }
+
+    private func reviewMaskChoice(_ mask: WireNativeMaskSession, reveal: Bool) {
+        guard maskConsent == nil, maskStudioCurrent,
+              let scope = ReviewedRoomMediaScope(session: session, room: conversation.id, visit: readVisitID) else { return }
+        let review = MaskConsentReview(scope: scope, mask: mask, reveal: reveal)
+        if maskChoiceCurrent(review) {
+            composerFocused = false
+            maskConsent = review
+        }
+    }
+
+    private func maskConsentSheet(_ review: MaskConsentReview) -> some View {
+        let current = maskChoiceCurrent(review)
+        return ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                Text(review.reveal ? "Reveal your identity?" : "End this mask?")
+                    .font(.headline).accessibilityAddTraits(.isHeader)
+                if !current {
+                    Text("This mask or its availability changed. Close and review masks again.")
+                } else if review.reveal {
+                    Text("Friends still in the group who were there when \(review.mask.alias) sent each message can see your name. You can’t undo this.")
+                } else {
+                    Text("Earlier masked messages keep their alias. After the change is confirmed, new messages use your name.")
+                }
+                VStack(alignment: .leading, spacing: 8) {
+                    Button(review.reveal ? "Reveal identity" : "End without revealing",
+                           role: review.reveal ? .destructive : nil) {
+                        guard maskConsent?.id == review.id, maskChoiceCurrent(review) else { return }
+                        maskConsent = nil
+                        viewModel.changeOwnedMask(session: session, ending: review.mask, reveal: review.reveal)
+                    }.buttonStyle(.bordered).frame(minHeight: 44).disabled(!current)
+                    Button(review.reveal ? "Cancel" : "Keep mask", role: .cancel) {
+                        if maskConsent?.id == review.id { maskConsent = nil }
+                    }.buttonStyle(.bordered).frame(minHeight: 44)
+                }
+            }.padding(24).frame(maxWidth: .infinity, alignment: .leading)
+        }.presentationDetents([.medium, .large])
+    }
+
     private var maskCanPreview: Bool {
         maskStudioCurrent && viewModel.maskControlReady && !viewModel.maskBusy && !viewModel.maskNeedsRefresh &&
         viewModel.pendingMaskStart == nil && viewModel.activeOwnedMask == nil && viewModel.maskTransportAvailable &&
@@ -3221,7 +3258,7 @@ private struct RoomContent: View {
                     run:{viewModel.changeOwnedMask(session:session,starting:pending.avatar)}))
             } else if let active=viewModel.activeOwnedMask {
                 choices.append(MaskChoice(id:"end:"+active.id,title:"End without revealing…",symbol:"pause.circle",
-                    run:{maskEndTarget=active}))
+                    run:{reviewMaskChoice(active, reveal: false)}))
             } else if viewModel.maskTransportAvailable,viewModel.maskAudienceEligible,
                     conversation.broadcastMode != true,!viewModel.maskNeedsRefresh {
                 for avatar in ["hare","heron","moth","fox"] {
@@ -3235,7 +3272,7 @@ private struct RoomContent: View {
             for mask in shown where viewModel.maskTransportAvailable && !viewModel.maskNeedsRefresh &&
                 conversation.broadcastMode != true && mask.revealedAt == nil && viewModel.pendingMaskStart == nil {
                 choices.append(MaskChoice(id:"reveal:"+mask.id,title:"Reveal \(mask.alias)…",symbol:"person.crop.circle",
-                    run:{maskRevealTarget=mask}))
+                    run:{reviewMaskChoice(mask, reveal: true)}))
             }
             if viewModel.canLoadOlderMasks && viewModel.pendingMaskStart==nil {
                 choices.append(MaskChoice(id:"older",title:"Older masks",symbol:"clock.arrow.circlepath",
