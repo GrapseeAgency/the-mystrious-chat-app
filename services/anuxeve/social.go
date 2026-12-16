@@ -103,6 +103,14 @@ func (s *server) discover(w http.ResponseWriter,r *http.Request)error{
  limit:=128;if version=="2"{limit=512}
  handlesOnly:=strings.HasPrefix(rawQuery,"@")
  q:=strings.ToLower(strings.TrimSpace(strings.TrimPrefix(rawQuery,"@")))
+ // New native clients request a distinct exact lookup. Existing @prefix
+ // clients can still paginate; exact search cannot paginate or use boosts.
+ handleMatch:=params.Get("handleMatch")
+ exactHandle:=handleMatch=="exact-v1"
+ if len(params["handleMatch"])>1 || (handleMatch!=""&&!exactHandle) ||
+  (exactHandle&&(!handlesOnly||!usernameRE.MatchString(q)||after!="")){
+  return fail(400,"Enter one complete username after @.")
+ }
  ranked:=version=="2"&&params.Get("rankPaid")=="1"&&scope=="global"&&q!=""&&!handlesOnly
  rawRegion:=r.URL.Query().Get("inRegion");filterRegion:=normalizeDiscoveryRegion(rawRegion)
  rawRevision:=r.URL.Query().Get("expectedDiscoveryRevision")
@@ -156,18 +164,19 @@ func (s *server) discover(w http.ResponseWriter,r *http.Request)error{
   elite=`EXISTS(SELECT 1 FROM native_store_review_memberships g WHERE g.account_id=a.id AND g.tier='elite' AND g.expires_at>now())`
  }
  // Relevance and consent come before paid placement. Exact names/handles
- // never move behind paid partial matches; an explicit @ lookup is unchanged.
+ // never move behind paid partial matches; neither @ search uses paid ranking.
  rows,err:=tx.QueryContext(ctx,`WITH matches AS (
   SELECT a.*,CASE WHEN NOT $8 THEN 3 WHEN username=$5 OR lower(name)=$5 THEN 0
    WHEN `+legacy+` THEN 1 WHEN `+elite+` THEN 2 ELSE 3 END AS relevance
   FROM accounts a WHERE id<>$1 AND NOT private_account AND discovery=$2 AND ($2='global' OR region=$3)
    AND ($6='' OR ($2='global' AND worldwide_region=$6))
-   AND (($7 AND $5<>'' AND strpos(username,$5)=1)
-    OR (NOT $7 AND ($5='' OR strpos(lower(name),$5)>0 OR strpos(username,$5)>0)))
+   AND (($10 AND username=$5)
+    OR (NOT $10 AND (($7 AND $5<>'' AND strpos(username,$5)=1)
+      OR (NOT $7 AND ($5='' OR strpos(lower(name),$5)>0 OR strpos(username,$5)>0)))))
    AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=a.id) OR (b.blocked=$1 AND b.blocker=a.id))
  ) SELECT `+userColumns+`,relevance FROM matches
  WHERE (NOT $8 AND id COLLATE "C">$4) OR ($8 AND (relevance>$9 OR (relevance=$9 AND id COLLATE "C">$4)))
- ORDER BY relevance,id COLLATE "C" LIMIT 31`,id,scope,region,scanAfter,q,filterRegion,handlesOnly,ranked,scanRank)
+ ORDER BY relevance,id COLLATE "C" LIMIT 31`,id,scope,region,scanAfter,q,filterRegion,handlesOnly,ranked,scanRank,exactHandle)
  if err!=nil{return err};defer rows.Close();people:=[]user{};ranks:=[]int{}
  for rows.Next(){var rank int;u,e:=scanUser(discoveryRankScanner{rows,&rank});if e!=nil{return e};people=append(people,u);ranks=append(ranks,rank)}
  if err=rows.Err();err!=nil{return err}
@@ -201,6 +210,7 @@ func (s *server) discover(w http.ResponseWriter,r *http.Request)error{
  w.Header().Set("Cache-Control","private, no-store")
  var appliedRegion any;if filterRegion!=""{appliedRegion=rawRegion}
  proof:=map[string]any{"version":1,"query":requestedQuery,"after":after,"revision":revision,"displayForMs":20_000}
+ if exactHandle{proof["handleMatch"]="exact-v1"}
  if version=="2"{
   proof["cursorVersion"]=2
   if ranked{proof["relevanceRanks"]=ranks}

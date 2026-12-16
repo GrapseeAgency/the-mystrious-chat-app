@@ -3745,8 +3745,9 @@ public struct PulseAPIClient: Sendable {
         let region = inRegion.map { "&inRegion=" + q($0) } ?? ""
         let revision = proofRevision.map { "&expectedDiscoveryRevision=\($0)&cursorVersion=2" } ?? ""
         let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        let ranked = proofRevision != nil && scope == "global" && !trimmed.isEmpty && !trimmed.hasPrefix("@")
-        let preference = ranked ? "&rankPaid=1" : ""
+        let exact = trimmed.hasPrefix("@")
+        let ranked = proofRevision != nil && scope == "global" && !trimmed.isEmpty && !exact
+        let preference = ranked ? "&rankPaid=1" : (exact ? "&handleMatch=exact-v1" : "")
         let started = ContinuousClock().now
         var page: AnuxeveDiscoveryPage = try await signedFreshRead("/api/anuxeve/discovery?scope=\(q(scope))&q=\(q(query))&after=\(q(after))\(region)\(revision)\(preference)")
         if let proof=page.proof {
@@ -3755,6 +3756,13 @@ public struct PulseAPIClient: Sendable {
             else {throw Failure(kind:.validation,message:"Discovery search did not match the requested page.")}
         }else if proofRevision != nil {
             throw Failure(kind:.validation,message:"Discovery search was not confirmed.")
+        }
+        if exact {
+            let handle = String(trimmed.dropFirst()).lowercased()
+            guard page.proof?.handleMatch == "exact-v1", after.isEmpty, page.nextCursor == nil,
+                  page.people.count <= 1, (page.spotlights ?? []).isEmpty,
+                  page.people.allSatisfy({ $0.username == handle })
+            else { throw Failure(kind:.validation,message:"Exact username search wasn’t confirmed.") }
         }
         let ids=page.people.map(\.id)
         let next = page.nextCursor
@@ -8453,6 +8461,7 @@ struct AnuxeveDiscoveryPageProof:Decodable,Sendable{
     let cursorVersion:Int?
     let displayForMs:Int64?
     let relevanceRanks:[Int]?
+    let handleMatch:String?
 }
 
 struct NativeActivityPresence:Decodable,Sendable {

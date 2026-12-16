@@ -808,7 +808,7 @@ struct AnuxeveExplorePanel: View {
                                     .textFieldStyle(.roundedBorder).focused($searchFocus, equals: .region)
                                     .submitLabel(.search).onSubmit { submitSearch() }
                             }
-                            Text(fieldIssue ?? (searchMatches ? "Start with @ to search usernames only." : "Press Search to see matches."))
+                            Text(fieldIssue ?? (searchMatches ? "Enter the full @username for an exact match." : "Press Search to see matches."))
                                 .font(.caption).foregroundStyle(.secondary)
                             controls {
                                 searchAction("Search", action: submitSearch).disabled(searchMatches || fieldIssue != nil || !canEditSearch)

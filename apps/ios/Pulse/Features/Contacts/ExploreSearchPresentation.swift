@@ -3,7 +3,7 @@ import SwiftUI
 func exploreSearchIssue(_ needle: String) -> String? {
     if needle.hasPrefix("@") {
         let handle = needle.dropFirst()
-        if handle.isEmpty { return "Add a username after @." }
+        if handle.count < 3 { return "Enter the full username after @ (3–32 characters)." }
         if handle.count > 32 { return "A username can have up to 32 characters after @." }
         let valid = handle.utf8.allSatisfy { byte in
             (97...122).contains(byte) || (65...90).contains(byte) || (48...57).contains(byte) || byte == 95

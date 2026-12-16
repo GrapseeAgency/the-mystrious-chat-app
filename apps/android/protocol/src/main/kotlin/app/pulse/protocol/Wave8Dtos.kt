@@ -452,7 +452,7 @@ data class AnuxeveDiscoveryPage(val ownerId:String,val scope:String,val people:L
 }
 @Serializable
 data class AnuxeveDiscoveryPageProof(val version:Int,val query:String,val after:String,val revision:Long,
-    val cursorVersion:Int?=null,val displayForMs:Long?=null, val relevanceRanks:List<Int>?=null)
+    val cursorVersion:Int?=null,val displayForMs:Long?=null, val relevanceRanks:List<Int>?=null, val handleMatch:String?=null)
 
 
 @Serializable

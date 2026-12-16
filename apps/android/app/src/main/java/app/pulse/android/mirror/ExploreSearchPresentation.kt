@@ -23,7 +23,7 @@ internal fun exploreSearchIssue(needle: String): String? {
     if (needle.startsWith('@')) {
         val handle = needle.drop(1)
         return when {
-            handle.isEmpty() -> "Add a username after @."
+            handle.length < 3 -> "Enter the full username after @ (3–32 characters)."
             handle.length > 32 -> "A username can have up to 32 characters after @."
             !handle.all { it in 'a'..'z' || it in 'A'..'Z' || it in '0'..'9' || it == '_' } ->
                 "Use letters, numbers or underscores after @."

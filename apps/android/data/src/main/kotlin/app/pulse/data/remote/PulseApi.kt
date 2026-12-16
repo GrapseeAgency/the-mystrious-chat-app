@@ -4745,16 +4745,25 @@ class PulseApi(
         }
     suspend fun anuxeveDiscover(owner:String,scope:String,query:String,after:String,inRegion:String?,proofRevision:Long?):PulseResult<app.pulse.protocol.AnuxeveDiscoveryPage> {
         val started = android.os.SystemClock.elapsedRealtime()
-        val ranked = proofRevision != null && scope == "global" && query.isNotBlank() && !query.trimStart().startsWith("@")
+        val needle = query.trim()
+        val exact = needle.startsWith("@")
+        val ranked = proofRevision != null && scope == "global" && needle.isNotEmpty() && !exact
         return get("/api/anuxeve/discovery?scope="+anuxeveQuery(scope)+"&q="+anuxeveQuery(query)+"&after="+anuxeveQuery(after)+
             (inRegion?.let { "&inRegion="+anuxeveQuery(it) } ?: "")+
             (proofRevision?.let { "&expectedDiscoveryRevision=$it&cursorVersion=2" } ?: "") +
-            (if (ranked) "&rankPaid=1" else ""), fresh = true) {
+            (if (ranked) "&rankPaid=1" else "") +
+            (if (exact) "&handleMatch=exact-v1" else ""), fresh = true) {
             PulseJson.decodeFromString(app.pulse.protocol.AnuxeveDiscoveryPage.serializer(),it).let { r->
                 val proof=r.proof
                 require(proofRevision==null||proof!=null)
                 if(proof!=null)require(proof.version==1&&proof.query==query&&proof.after==after&&
                     proof.revision>=0&&(proofRevision==null||proof.revision==proofRevision))
+                if (exact) {
+                    val requestedHandle = needle.drop(1).lowercase(java.util.Locale.ROOT)
+                    require(proof?.handleMatch == "exact-v1" && after.isEmpty() &&
+                        r.nextCursor == null && r.people.size <= 1 && r.spotlights.isEmpty() &&
+                        r.people.all { it.username == requestedHandle })
+                }
                 val ids=r.people.map{p->p.id}
                 val cursorVersion = proof?.cursorVersion ?: 1
                 val opaque = Regex("d2[.][A-Za-z0-9_-]{8,390}[.][a-f0-9]{64}")

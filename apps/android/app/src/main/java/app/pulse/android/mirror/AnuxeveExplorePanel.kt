@@ -350,7 +350,7 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
                     keyboardOptions = searchKeys, keyboardActions = searchActions)
             }
             Text(issue ?: if (pendingSearch) "Press Search to see matches." else
-                "Start with @ to search usernames only.", style = MaterialTheme.typography.bodySmall,
+                "Enter the full @username for an exact match.", style = MaterialTheme.typography.bodySmall,
                 color = if (issue == null) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 TextButton(enabled = pendingSearch && issue == null && canEditSearch(), onClick = { submitSearch() }) { Text("Search") }
