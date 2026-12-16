@@ -2,6 +2,7 @@ package app.pulse.android.mirror
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -37,9 +38,13 @@ import app.pulse.ui.PulseMotionGate
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kotlin.math.roundToInt
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -58,6 +63,14 @@ private fun trophyName(id: String) = when (id) {
     else -> "None"
 }
 
+// Explain only the authentic, already-awarded criteria. The shelf returns no
+// award dates or current progress. Do not query Membership to fill them in.
+private fun trophyMilestone(id: String): String? = when (id) {
+    "connections-100" -> "Earned for reaching 100 accepted, unblocked connections. This isn’t a current connection count."
+    "loyalty-6-months" -> "Earned for reaching six calendar months since account creation, not six months of paid membership."
+    else -> null
+}
+
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 internal fun AnuxeveTrophyShelf(repository: PulseRepository, subject: String, modifier: Modifier = Modifier) {
@@ -69,6 +82,7 @@ internal fun AnuxeveTrophyShelf(repository: PulseRepository, subject: String, mo
     var draft by remember(epoch, subject) { mutableStateOf<TrophyShelfState?>(null) }
     var failure by remember(epoch, subject) { mutableStateOf<String?>(null) }
     var loadFailed by remember(epoch, subject) { mutableStateOf(false) }
+    var inspected by remember(epoch, subject) { mutableStateOf<String?>(null) }
     var tilt by remember(epoch, subject) { mutableFloatStateOf(0f) }
     var saving by remember(epoch, subject) { mutableStateOf(false) }
     var refresh by remember(epoch, subject) { mutableIntStateOf(0) }
@@ -76,12 +90,15 @@ internal fun AnuxeveTrophyShelf(repository: PulseRepository, subject: String, mo
     fun current() = epoch != null && account.attachmentSessionKey() == epoch &&
         repository.attachmentSessionKey() == epoch && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
 
+    fun closeInspection() { inspected = null; tilt = 0f }
+
     DisposableEffect(lifecycle, epoch, subject) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_PAUSE) {
                 foreground = Any()
                 view = null
                 draft = null
+                closeInspection()
                 failure = null
                 loadFailed = false
             }
@@ -101,6 +118,7 @@ internal fun AnuxeveTrophyShelf(repository: PulseRepository, subject: String, mo
                 result.fold(onSuccess = { loaded ->
                     view = loaded
                     loadFailed = false
+                    if (loaded == null || loaded.dormant || loaded.earned.none { it == inspected }) closeInspection()
                     val proposed = draft
                     if (failure != null && loaded != null && proposed != null &&
                         loaded.revision > proposed.revision && loaded.visibility == proposed.visibility && loaded.featured == proposed.featured) {
@@ -110,6 +128,7 @@ internal fun AnuxeveTrophyShelf(repository: PulseRepository, subject: String, mo
                 }, onFailure = {
                     loadFailed = true
                     view = null
+                    closeInspection()
                 })
                 delay(30_000)
             }
@@ -147,6 +166,7 @@ internal fun AnuxeveTrophyShelf(repository: PulseRepository, subject: String, mo
                         catch(_:Exception){
                             if(current()&&foreground===stamp){
                                 view=null
+                                closeInspection()
                                 failure="Privacy change wasn’t confirmed. Review the latest shelf before retrying."
                             }
                         }
@@ -164,25 +184,34 @@ internal fun AnuxeveTrophyShelf(repository: PulseRepository, subject: String, mo
         verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text("Trophy shelf", style = MaterialTheme.typography.titleMedium, color = BotanicalChrome.text)
         if (model.earned.isEmpty()) Text("No trophies unlocked yet.", color = BotanicalChrome.muted)
+        else Text("Choose a medal to inspect it.", style = MaterialTheme.typography.bodySmall, color = BotanicalChrome.muted)
         val order = model.earned.sortedBy { it != model.featured }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             order.forEach { id ->
-                val selected = model.featured == id
+                val featured = model.featured == id
+                val active = inspected == id
                 val tile = RoundedCornerShape(14.dp)
-                Column(Modifier.background(if (selected) BotanicalChrome.selectionLow else BotanicalChrome.field, tile)
-                    .border(1.dp, if (selected) BotanicalChrome.accent else BotanicalChrome.border, tile)
+                Column(Modifier.background(if (active || featured) BotanicalChrome.selectionLow else BotanicalChrome.field, tile)
+                    .border(if (active) 2.dp else 1.dp, if (active || featured) BotanicalChrome.accent else BotanicalChrome.border, tile)
+                    .clickable(onClickLabel = "Inspect " + trophyName(id), role = Role.Button) {
+                        val verified = view
+                        if (current() && verified != null && !verified.dormant && id in verified.earned &&
+                            trophyMilestone(id) != null && inspected != id) {
+                            inspected = id; tilt = 0f
+                        }
+                    }
+                    .semantics { selected = active }
                     .padding(10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    TrophyMedallion(id, if (reduced) 0f else tilt)
+                    TrophyMedallion(id, 0f)
                     Text(trophyName(id), color = BotanicalChrome.text)
-                    if (selected) Text("Featured", color = BotanicalChrome.muted, style = MaterialTheme.typography.labelSmall)
+                    if (featured) Text("Featured", color = BotanicalChrome.muted, style = MaterialTheme.typography.labelSmall)
                 }
             }
         }
-        if (!reduced && model.earned.isNotEmpty()) {
-            Text("Turn the medals", style = MaterialTheme.typography.labelSmall, color = BotanicalChrome.muted)
-            Slider(value = tilt, onValueChange = { tilt = it }, valueRange = -48f..48f,
-                modifier = Modifier.semantics { contentDescription = "Turn the trophy medals" })
-            if (tilt != 0f) TextButton(onClick = { tilt = 0f }) { Text("Face forward") }
+        inspected?.takeIf { it in model.earned }?.let { id ->
+            val description = trophyMilestone(id) ?: return@let
+            TrophyInspection(id, description, featured = model.featured == id, tilt = tilt, reduced = reduced,
+                turn = { tilt = it }, close = ::closeInspection)
         }
         if (model.canEdit) {
             Text(if (model.visibility == "connections") "Visible to your accepted connections." else "Only you can see this shelf.",
@@ -223,6 +252,7 @@ internal fun AnuxeveTrophyShelf(repository: PulseRepository, subject: String, mo
                             catch (_: Exception) {
                                 if (current() && foreground === stamp) {
                                     view = null
+                                    closeInspection()
                                     failure = "Shelf save wasn’t confirmed. Review the latest arrangement before retrying."
                                 }
                             } finally { saving = false }
@@ -236,6 +266,46 @@ internal fun AnuxeveTrophyShelf(repository: PulseRepository, subject: String, mo
     }
 }
 
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+private fun TrophyInspection(id: String, description: String, featured: Boolean, tilt: Float,
+                             reduced: Boolean, turn: (Float) -> Unit, close: () -> Unit) {
+    val shape = RoundedCornerShape(15.dp)
+    val name = trophyName(id)
+    Column(Modifier.fillMaxWidth().background(BotanicalChrome.field, shape)
+        .border(1.dp, BotanicalChrome.border, shape).padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(7.dp)) {
+        Text("Medal inspection", style = MaterialTheme.typography.labelMedium, color = BotanicalChrome.muted)
+        Text(name, style = MaterialTheme.typography.titleMedium, color = BotanicalChrome.text)
+        Text(if (featured) "Earned · Featured on this shelf" else "Earned",
+            style = MaterialTheme.typography.labelMedium, color = BotanicalChrome.muted)
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            TrophyMedallion(id, tilt, diameter = 146.dp)
+        }
+        Text(description, style = MaterialTheme.typography.bodyMedium, color = BotanicalChrome.text)
+        Text(if (id == "connections-100") "The face is engraved with two overlapping rings."
+            else "The face is engraved with a rosette with six long rays.",
+            style = MaterialTheme.typography.bodySmall, color = BotanicalChrome.muted)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            listOf(0f to "Front", -66f to "Left angle", 66f to "Right angle").forEach { (angle, label) ->
+                FilterChip(selected = tilt == angle, onClick = { turn(angle) }, label = { Text(label) })
+            }
+        }
+        if (!reduced) {
+            val degrees = tilt.roundToInt()
+            val angle = when {
+                degrees < 0 -> "${-degrees}° left"
+                degrees > 0 -> "$degrees° right"
+                else -> "Front"
+            }
+            Text("Viewing angle: $angle", style = MaterialTheme.typography.labelSmall, color = BotanicalChrome.muted)
+            Slider(value = tilt, onValueChange = turn, valueRange = -66f..66f,
+                modifier = Modifier.semantics { contentDescription = "Turn $name" })
+        }
+        TextButton(onClick = close) { Text("Close inspection") }
+    }
+}
+
 @Composable
 private fun Modifier.clipProfileShelf(shape: RoundedCornerShape): Modifier =
     background(BotanicalChrome.panel, shape).border(1.dp, BotanicalChrome.border, shape)
@@ -245,9 +315,9 @@ private fun Modifier.clipProfileShelf(shape: RoundedCornerShape): Modifier =
  * Front, back and rim geometry are independent; a fixed lamp gives the bevel depth.
  */
 @Composable
-private fun TrophyMedallion(id: String, degrees: Float) {
+private fun TrophyMedallion(id: String, degrees: Float, diameter: Dp = 70.dp) {
     val connected = id == "connections-100"
-    Canvas(Modifier.size(70.dp)) {
+    Canvas(Modifier.size(diameter)) {
         val a = degrees * PI / 180
         val sa = sin(a)
         val ca = cos(a)

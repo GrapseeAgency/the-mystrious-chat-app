@@ -12,6 +12,7 @@ struct AnuxeveTrophyShelf: View {
     @State private var editRevision: Int?
     @State private var visibility = "private"
     @State private var featured = ""
+    @State private var inspected: String?
     @State private var turn = 0.0
     @State private var failure: String?
     @State private var loadFailed = false
@@ -40,6 +41,7 @@ struct AnuxeveTrophyShelf: View {
                 }else if shelf.earned.isEmpty {
                     Text("No trophies unlocked yet.").font(.footnote).foregroundStyle(.secondary)
                 } else {
+                    Text("Choose a medal to inspect it.").font(.footnote).foregroundStyle(.secondary)
                     let ordered = shelf.earned.filter { $0 == shelf.featured } +
                         shelf.earned.filter { $0 != shelf.featured }
                     ScrollView(.horizontal, showsIndicators: false) {
@@ -50,14 +52,8 @@ struct AnuxeveTrophyShelf: View {
                         }
                         .padding(4)
                     }
-                    if !reducesMotion {
-                        Slider(value: $turn, in: -48...48) {
-                            Text("Turn the medals")
-                        }
-                        .accessibilityLabel("Turn the trophy medals")
-                        if turn != 0 {
-                            Button("Face forward") { turn = 0 }.buttonStyle(.borderless)
-                        }
+                    if let inspected, shelf.earned.contains(inspected), let description = milestone(inspected) {
+                        inspection(inspected, description: description, featured: shelf.featured == inspected)
                     }
                 }
                 if shelf.canEdit { ownerEditor(shelf) }
@@ -83,6 +79,9 @@ struct AnuxeveTrophyShelf: View {
                     guard current(generation, api, stamp), saveTask == nil else { return }
                     shelf = loaded
                     loadFailed = false
+                    if let inspected, loaded?.dormant == true || loaded?.earned.contains(inspected) != true {
+                        closeInspection()
+                    }
                     if failure != nil, let loaded, let editRevision, loaded.revision > editRevision,
                        loaded.visibility == visibility, loaded.featured == featured {
                         self.editRevision = nil
@@ -92,6 +91,7 @@ struct AnuxeveTrophyShelf: View {
                     guard current(generation, api, stamp), saveTask == nil else { return }
                     loadFailed = session.viewer?.id == subject
                     shelf = nil
+                    closeInspection()
                 }
                 do { try await Task.sleep(for: .seconds(30)) } catch { return }
             }
@@ -103,24 +103,98 @@ struct AnuxeveTrophyShelf: View {
         foreground = UUID()
         saveTask?.cancel(); saveTask = nil
         shelf = nil; editRevision = nil; failure = nil; loadFailed = false
+        closeInspection()
     }
 
+    private func closeInspection() { inspected = nil; turn = 0 }
+
     private func trophy(_ id: String, featured: Bool) -> some View {
-        VStack(spacing: 7) {
-            TrophyMedallion(connected: id == "connections-100", degrees: reducesMotion ? 0 : turn)
-                .frame(width: 70, height: 70)
+        let active = inspected == id
+        let card = RoundedRectangle(cornerRadius: 13)
+        return Button {
+            guard phase == .active, session.ready, let shelf,
+                  shelf.subjectId == subject, shelf.viewerId == session.viewer?.id,
+                  shelf.dormant != true, shelf.earned.contains(id), milestone(id) != nil, inspected != id else { return }
+            inspected = id
+            turn = 0
+        } label: {
+            VStack(spacing: 7) {
+                TrophyMedallion(connected: id == "connections-100", degrees: 0)
+                    .frame(width: 70, height: 70)
+                    .accessibilityHidden(true)
+                Text(name(id)).font(.subheadline.weight(.semibold))
+                if featured { Text("Featured").font(.caption).foregroundStyle(.secondary) }
+            }
+            .multilineTextAlignment(.center)
+            .frame(minWidth: 112, minHeight: 72)
+            .padding(10)
+            .background(PulseTheme.emberQuietFill(fallback: Color.white.opacity(0.09)), in: card)
+            .overlay { card.strokeBorder(active || featured ? PulseTheme.emberGlowTop : PulseTheme.hairlineSoft,
+                                         lineWidth: active ? 2 : 1).allowsHitTesting(false) }
+            .contentShape(card)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Inspect \(name(id))")
+        .accessibilityValue(featured ? "Featured on this shelf" : "Earned")
+        .accessibilityAddTraits(active ? .isSelected : [])
+    }
+
+    // These are existing award conditions, not live account stats. The
+    // authorized shelf response does not include dates or progress.
+    private func milestone(_ id: String) -> String? {
+        switch id {
+        case "connections-100":
+            return "Earned for reaching 100 accepted, unblocked connections. This isn’t a current connection count."
+        case "loyalty-6-months":
+            return "Earned for reaching six calendar months since account creation, not six months of paid membership."
+        default: return nil
+        }
+    }
+
+    private func inspection(_ id: String, description: String, featured: Bool) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 15)
+        return VStack(alignment: .leading, spacing: 8) {
+            Text("Medal inspection").font(.caption.weight(.medium)).foregroundStyle(.secondary)
+            Text(name(id)).font(.headline).accessibilityAddTraits(.isHeader)
+            Text(featured ? "Earned · Featured on this shelf" : "Earned")
+                .font(.caption).foregroundStyle(.secondary)
+            TrophyMedallion(connected: id == "connections-100", degrees: turn)
+                .frame(width: 146, height: 146)
+                .frame(maxWidth: .infinity)
                 .accessibilityHidden(true)
-            Text(name(id)).font(.subheadline.weight(.semibold))
-            if featured { Text("Featured").font(.caption).foregroundStyle(.secondary) }
+            Text(description).font(.subheadline)
+            Text(id == "connections-100" ? "The face is engraved with two overlapping rings."
+                 : "The face is engraved with a rosette with six long rays.")
+                .font(.caption).foregroundStyle(.secondary)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 10) { inspectionAngles }
+                VStack(alignment: .leading, spacing: 4) { inspectionAngles }
+            }
+            if !reducesMotion {
+                let degrees = Int(turn.rounded())
+                let angle = degrees < 0 ? "\(-degrees)° left" : degrees > 0 ? "\(degrees)° right" : "Front"
+                Text("Viewing angle: \(angle)").font(.caption).foregroundStyle(.secondary)
+                Slider(value: $turn, in: -66...66) { Text("Turn \(name(id))") }
+            }
+            Button("Close inspection", action: closeInspection).buttonStyle(.borderless)
         }
-        .multilineTextAlignment(.center)
-        .frame(minWidth: 112, minHeight: 72)
-        .padding(10)
-        .background(PulseTheme.emberQuietFill(fallback: Color.white.opacity(0.09)), in: RoundedRectangle(cornerRadius: 13))
-        .overlay {
-            RoundedRectangle(cornerRadius: 13)
-                .strokeBorder(featured ? PulseTheme.emberGlowTop : PulseTheme.hairlineSoft, lineWidth: 1)
-        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(PulseTheme.emberQuietFill(fallback: Color.white.opacity(0.09)), in: shape)
+        .overlay { shape.strokeBorder(PulseTheme.hairlineSoft).allowsHitTesting(false) }
+        .transaction { $0.animation = nil }
+    }
+
+    @ViewBuilder private var inspectionAngles: some View {
+        angleButton("Front", 0)
+        angleButton("Left angle", -66)
+        angleButton("Right angle", 66)
+    }
+
+    private func angleButton(_ label: String, _ degrees: Double) -> some View {
+        Button(label) { turn = degrees }
+            .buttonStyle(.bordered)
+            .accessibilityAddTraits(turn == degrees ? .isSelected : [])
     }
 
     @ViewBuilder private func ownerEditor(_ model: TrophyShelfState) -> some View {
@@ -187,6 +261,7 @@ struct AnuxeveTrophyShelf: View {
             } catch {
                 if current(generation, api, stamp) {
                     shelf = nil
+                    closeInspection()
                     failure = "Privacy change wasn’t confirmed. Review the latest shelf before retrying."
                 }
             }
@@ -212,6 +287,7 @@ struct AnuxeveTrophyShelf: View {
             } catch {
                 guard current(generation, api, stamp) else { return }
                 shelf = nil
+                closeInspection()
                 failure = "Shelf save wasn’t confirmed. Review the latest arrangement before retrying."
             }
         }
