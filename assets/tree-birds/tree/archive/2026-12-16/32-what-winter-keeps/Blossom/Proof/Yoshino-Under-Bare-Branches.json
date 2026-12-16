@@ -1,0 +1,126 @@
+{
+  "video": "Yoshino-Under-Bare-Branches.mp4",
+  "sha256": "caf328d843bdf6997a1945d1720ebca96f77bd6dc57b6314fe1870a6b5bff2d8",
+  "stream": {
+    "codec_name": "h264",
+    "width": 616,
+    "height": 462,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "5/1",
+    "duration": "2.400000",
+    "nb_frames": "12"
+  },
+  "source_frames": [
+    {
+      "index": 0,
+      "frame": 1548,
+      "file": "ground-1548.png",
+      "source": "new native exposure",
+      "source_model_sha256": "825f153ba5362def4817dbf9cf2fe12007233d485c2919648f5d9b314cdc3177",
+      "source_image_sha256": "8d6d183af010e8faf6cada6276ef6a5a38e7e0dcfd771382ad3cb94f3c3aa3c5"
+    },
+    {
+      "index": 1,
+      "frame": 1549,
+      "file": "ground-1549.png",
+      "source": "new native exposure",
+      "source_model_sha256": "825f153ba5362def4817dbf9cf2fe12007233d485c2919648f5d9b314cdc3177",
+      "source_image_sha256": "4bf515d364e555ff65a4f7bedb167e6eb244a2f3bdc9b5a484e963a2c2564643"
+    },
+    {
+      "index": 2,
+      "frame": 1554,
+      "file": "ground-1554.png",
+      "source": "new native exposure",
+      "source_model_sha256": "825f153ba5362def4817dbf9cf2fe12007233d485c2919648f5d9b314cdc3177",
+      "source_image_sha256": "d76409f667d06428081bf8498ed5b421a9fe8f0d768286baca8c86bbd29995f2"
+    },
+    {
+      "index": 3,
+      "frame": 1560,
+      "file": "ground-1560.png",
+      "source": "new native exposure",
+      "source_model_sha256": "825f153ba5362def4817dbf9cf2fe12007233d485c2919648f5d9b314cdc3177",
+      "source_image_sha256": "d974216e2953e4d21d2ea49c66b58dc5f1be43437cbdfc99d2a56e130a4c8319"
+    },
+    {
+      "index": 4,
+      "frame": 1567,
+      "file": "ground-1567.png",
+      "source": "new native exposure",
+      "source_model_sha256": "825f153ba5362def4817dbf9cf2fe12007233d485c2919648f5d9b314cdc3177",
+      "source_image_sha256": "5be70c6408ed077dfbc23db88cbb2752b30f773aa9f46e80c5fd6dc61e959050"
+    },
+    {
+      "index": 5,
+      "frame": 1585,
+      "file": "ground-1585.png",
+      "source": "new native exposure",
+      "source_model_sha256": "825f153ba5362def4817dbf9cf2fe12007233d485c2919648f5d9b314cdc3177",
+      "source_image_sha256": "0f45931e2a0fd28085a67522a314cc1cced442c1f03afddb2afb69607a123db7"
+    },
+    {
+      "index": 6,
+      "frame": 1607,
+      "file": "ground-1607.png",
+      "source": "new native exposure",
+      "source_model_sha256": "825f153ba5362def4817dbf9cf2fe12007233d485c2919648f5d9b314cdc3177",
+      "source_image_sha256": "a503e2e58f243bcdc708647d89acda832045a44298d99e47d1beb3cef80578c9"
+    },
+    {
+      "index": 7,
+      "frame": 1623,
+      "file": "ground-1623.png",
+      "source": "new native exposure",
+      "source_model_sha256": "825f153ba5362def4817dbf9cf2fe12007233d485c2919648f5d9b314cdc3177",
+      "source_image_sha256": "558d6b36ed2a30fed5b628c1768ac166fa0e81593138bf48915ddd29d4974922"
+    },
+    {
+      "index": 8,
+      "frame": 1646,
+      "file": "ground-1646.png",
+      "source": "new native exposure",
+      "source_model_sha256": "825f153ba5362def4817dbf9cf2fe12007233d485c2919648f5d9b314cdc3177",
+      "source_image_sha256": "5131eccd90ce82be4b9a7076436c8e3aedb4fe6b2f48b763b393ce5a2bbb96e1"
+    },
+    {
+      "index": 9,
+      "frame": 1665,
+      "file": "ground-1665.png",
+      "source": "new native exposure",
+      "source_model_sha256": "825f153ba5362def4817dbf9cf2fe12007233d485c2919648f5d9b314cdc3177",
+      "source_image_sha256": "6aff1c5d38744aa68fdffdf6d697827d7ffa8277df967d135804d85faae9614c"
+    },
+    {
+      "index": 10,
+      "frame": 1685,
+      "file": "ground-1685.png",
+      "source": "new native exposure",
+      "source_model_sha256": "825f153ba5362def4817dbf9cf2fe12007233d485c2919648f5d9b314cdc3177",
+      "source_image_sha256": "f4c2cf54bb48a732e884bfdd7162124308881676be23910edd71e5d1f532eab6"
+    },
+    {
+      "index": 11,
+      "frame": 1702,
+      "file": "ground-1702.png",
+      "source": "new native exposure",
+      "source_model_sha256": "825f153ba5362def4817dbf9cf2fe12007233d485c2919648f5d9b314cdc3177",
+      "source_image_sha256": "ca44d13dd07a465f8fa354a1b513353479073d70d6495170687f9b57b906bddc"
+    }
+  ],
+  "decoded_rgbyuv": [
+    "cd6e31aab809fc51ea25c6ebd9bc07d1",
+    "bb2e55c5e8db6f86c2a3a9adac07fa4a",
+    "589cb0d6f7d8131403fd5fcc91166ecf",
+    "4590fb8bfb64f8e80f62d0a330e4ea89",
+    "fe2f86262ad31b92bcc7354c67eba362",
+    "c5d55699599d88925303ffc2f9f168d7",
+    "13ca511d385f1d59645eaeb3c2749149",
+    "1748740d035572ce722cacb90b287b2d",
+    "180f3097ae34c94109d7b70a76dff1a4",
+    "2043ad835768c18d71d8f2841c3e9a0d",
+    "00e887743e7862c22f774b9b6fd9cbd1",
+    "96aad775c9ec31664d2216af2de27a8d"
+  ],
+  "scope": "All pictures are native Blender exposures from the claimed model. The earlier unchanged growth dates carry the old model and image checksums. Seasons are artistically compressed; no invented in-between frames."
+}

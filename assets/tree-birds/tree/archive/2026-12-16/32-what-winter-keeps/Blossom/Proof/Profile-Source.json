@@ -1,0 +1,455 @@
+{
+  "previous": "Yoshino-Air-in-the-Branches-Profile.blend",
+  "source_sha256": "1cf53aa7ac6f9b97c144e027eeab72f3a815aa55c2d81069fbf9e28a7873ea11",
+  "parent_git": "7f1e57fac77659743bb0700be12256c0eb3eb62a",
+  "output": "Yoshino-What-Winter-Keeps-Profile.blend",
+  "frame": 1549,
+  "mode": "A",
+  "leaf_count": 5850,
+  "model_refs": {
+    "0": {
+      "original": "Blade 00 | source leaf",
+      "clone": "Resting blade 00",
+      "vertices": 1808,
+      "source_materials": [
+        "Yoshino | leaf flush 00",
+        "Cherry | sap and cork",
+        "Cherry | thread through to the tip",
+        "Cherry | nectary",
+        "Cherry | amber nectary lip",
+        "Cherry | down on the lower rib",
+        "Opening Canopy | Yoshino | leaf flush 00",
+        "Opening Canopy | Cherry | thread through to the tip",
+        "Opening Canopy | Cherry | down on the lower rib"
+      ]
+    },
+    "1": {
+      "original": "Blade 01 | source leaf",
+      "clone": "Resting blade 01",
+      "vertices": 1869,
+      "source_materials": [
+        "Yoshino | leaf flush 01",
+        "Cherry | sap and cork",
+        "Cherry | thread through to the tip",
+        "Cherry | nectary",
+        "Cherry | amber nectary lip",
+        "Cherry | down on the lower rib",
+        "Opening Canopy | Yoshino | leaf flush 01",
+        "Opening Canopy | Cherry | thread through to the tip",
+        "Opening Canopy | Cherry | down on the lower rib"
+      ]
+    },
+    "2": {
+      "original": "Blade 02 | source leaf",
+      "clone": "Resting blade 02",
+      "vertices": 1930,
+      "source_materials": [
+        "Yoshino | leaf flush 02",
+        "Cherry | sap and cork",
+        "Cherry | thread through to the tip",
+        "Cherry | nectary",
+        "Cherry | amber nectary lip",
+        "Cherry | down on the lower rib",
+        "Opening Canopy | Yoshino | leaf flush 02",
+        "Opening Canopy | Cherry | thread through to the tip",
+        "Opening Canopy | Cherry | down on the lower rib"
+      ]
+    },
+    "3": {
+      "original": "Blade 03 | source leaf",
+      "clone": "Resting blade 03",
+      "vertices": 1991,
+      "source_materials": [
+        "Yoshino | leaf flush 03",
+        "Cherry | sap and cork",
+        "Cherry | thread through to the tip",
+        "Cherry | nectary",
+        "Cherry | amber nectary lip",
+        "Cherry | down on the lower rib",
+        "Opening Canopy | Yoshino | leaf flush 03",
+        "Opening Canopy | Cherry | thread through to the tip",
+        "Opening Canopy | Cherry | down on the lower rib"
+      ]
+    },
+    "4": {
+      "original": "Blade 04 | source leaf",
+      "clone": "Resting blade 04",
+      "vertices": 2052,
+      "source_materials": [
+        "Yoshino | leaf flush 04",
+        "Cherry | sap and cork",
+        "Cherry | thread through to the tip",
+        "Cherry | nectary",
+        "Cherry | amber nectary lip",
+        "Cherry | down on the lower rib",
+        "Opening Canopy | Yoshino | leaf flush 04",
+        "Opening Canopy | Cherry | thread through to the tip",
+        "Opening Canopy | Cherry | down on the lower rib"
+      ]
+    },
+    "5": {
+      "original": "Blade 05 | source leaf",
+      "clone": "Resting blade 05",
+      "vertices": 1843,
+      "source_materials": [
+        "Yoshino | leaf flush 05",
+        "Cherry | sap and cork",
+        "Cherry | thread through to the tip",
+        "Cherry | nectary",
+        "Cherry | amber nectary lip",
+        "Cherry | down on the lower rib",
+        "Opening Canopy | Yoshino | leaf flush 05",
+        "Opening Canopy | Cherry | thread through to the tip",
+        "Opening Canopy | Cherry | down on the lower rib"
+      ]
+    },
+    "6": {
+      "original": "Blade 06 | source leaf",
+      "clone": "Resting blade 06",
+      "vertices": 1904,
+      "source_materials": [
+        "Yoshino | leaf flush 06",
+        "Cherry | sap and cork",
+        "Cherry | thread through to the tip",
+        "Cherry | nectary",
+        "Cherry | amber nectary lip",
+        "Cherry | down on the lower rib",
+        "Opening Canopy | Yoshino | leaf flush 06",
+        "Opening Canopy | Cherry | thread through to the tip",
+        "Opening Canopy | Cherry | down on the lower rib"
+      ]
+    },
+    "7": {
+      "original": "Blade 07 | source leaf",
+      "clone": "Resting blade 07",
+      "vertices": 1916,
+      "source_materials": [
+        "Yoshino | leaf flush 07",
+        "Cherry | sap and cork",
+        "Cherry | thread through to the tip",
+        "Cherry | nectary",
+        "Cherry | amber nectary lip",
+        "Cherry | down on the lower rib",
+        "Opening Canopy | Yoshino | leaf flush 07",
+        "Opening Canopy | Cherry | thread through to the tip",
+        "Opening Canopy | Cherry | down on the lower rib"
+      ]
+    },
+    "8": {
+      "original": "Blade 08 | source leaf",
+      "clone": "Resting blade 08",
+      "vertices": 1977,
+      "source_materials": [
+        "Yoshino | leaf flush 08",
+        "Cherry | sap and cork",
+        "Cherry | thread through to the tip",
+        "Cherry | nectary",
+        "Cherry | amber nectary lip",
+        "Cherry | down on the lower rib",
+        "Opening Canopy | Yoshino | leaf flush 08",
+        "Opening Canopy | Cherry | thread through to the tip",
+        "Opening Canopy | Cherry | down on the lower rib"
+      ]
+    },
+    "9": {
+      "original": "Blade 09 | source leaf",
+      "clone": "Resting blade 09",
+      "vertices": 2038,
+      "source_materials": [
+        "Yoshino | leaf flush 09",
+        "Cherry | sap and cork",
+        "Cherry | thread through to the tip",
+        "Cherry | nectary",
+        "Cherry | amber nectary lip",
+        "Cherry | down on the lower rib",
+        "Opening Canopy | Yoshino | leaf flush 09",
+        "Opening Canopy | Cherry | thread through to the tip",
+        "Opening Canopy | Cherry | down on the lower rib"
+      ]
+    },
+    "10": {
+      "original": "Blade 10 | source leaf",
+      "clone": "Resting blade 10",
+      "vertices": 1829,
+      "source_materials": [
+        "Yoshino | leaf flush 00",
+        "Cherry | sap and cork",
+        "Cherry | thread through to the tip",
+        "Cherry | nectary",
+        "Cherry | amber nectary lip",
+        "Cherry | down on the lower rib",
+        "Opening Canopy | Yoshino | leaf flush 00",
+        "Opening Canopy | Cherry | thread through to the tip",
+        "Opening Canopy | Cherry | down on the lower rib"
+      ]
+    },
+    "11": {
+      "original": "Blade 11 | source leaf",
+      "clone": "Resting blade 11",
+      "vertices": 1890,
+      "source_materials": [
+        "Yoshino | leaf flush 01",
+        "Cherry | sap and cork",
+        "Cherry | thread through to the tip",
+        "Cherry | nectary",
+        "Cherry | amber nectary lip",
+        "Cherry | down on the lower rib",
+        "Opening Canopy | Yoshino | leaf flush 01",
+        "Opening Canopy | Cherry | thread through to the tip",
+        "Opening Canopy | Cherry | down on the lower rib"
+      ]
+    },
+    "12": {
+      "original": "Blade 12 | source leaf",
+      "clone": "Resting blade 12",
+      "vertices": 1951,
+      "source_materials": [
+        "Yoshino | leaf flush 02",
+        "Cherry | sap and cork",
+        "Cherry | thread through to the tip",
+        "Cherry | nectary",
+        "Cherry | amber nectary lip",
+        "Cherry | down on the lower rib",
+        "Opening Canopy | Yoshino | leaf flush 02",
+        "Opening Canopy | Cherry | thread through to the tip",
+        "Opening Canopy | Cherry | down on the lower rib"
+      ]
+    },
+    "13": {
+      "original": "Blade 13 | source leaf",
+      "clone": "Resting blade 13",
+      "vertices": 2012,
+      "source_materials": [
+        "Yoshino | leaf flush 03",
+        "Cherry | sap and cork",
+        "Cherry | thread through to the tip",
+        "Cherry | nectary",
+        "Cherry | amber nectary lip",
+        "Cherry | down on the lower rib",
+        "Opening Canopy | Yoshino | leaf flush 03",
+        "Opening Canopy | Cherry | thread through to the tip",
+        "Opening Canopy | Cherry | down on the lower rib"
+      ]
+    },
+    "14": {
+      "original": "Blade 14 | source leaf",
+      "clone": "Resting blade 14",
+      "vertices": 2024,
+      "source_materials": [
+        "Yoshino | leaf flush 04",
+        "Cherry | sap and cork",
+        "Cherry | thread through to the tip",
+        "Cherry | nectary",
+        "Cherry | amber nectary lip",
+        "Cherry | down on the lower rib",
+        "Opening Canopy | Yoshino | leaf flush 04",
+        "Opening Canopy | Cherry | thread through to the tip",
+        "Opening Canopy | Cherry | down on the lower rib"
+      ]
+    },
+    "15": {
+      "original": "Blade 15 | source leaf",
+      "clone": "Resting blade 15",
+      "vertices": 1815,
+      "source_materials": [
+        "Yoshino | leaf flush 05",
+        "Cherry | sap and cork",
+        "Cherry | thread through to the tip",
+        "Cherry | nectary",
+        "Cherry | amber nectary lip",
+        "Cherry | down on the lower rib",
+        "Opening Canopy | Yoshino | leaf flush 05",
+        "Opening Canopy | Cherry | thread through to the tip",
+        "Opening Canopy | Cherry | down on the lower rib"
+      ]
+    },
+    "16": {
+      "original": "Blade 16 | source leaf",
+      "clone": "Resting blade 16",
+      "vertices": 1876,
+      "source_materials": [
+        "Yoshino | leaf flush 06",
+        "Cherry | sap and cork",
+        "Cherry | thread through to the tip",
+        "Cherry | nectary",
+        "Cherry | amber nectary lip",
+        "Cherry | down on the lower rib",
+        "Opening Canopy | Yoshino | leaf flush 06",
+        "Opening Canopy | Cherry | thread through to the tip",
+        "Opening Canopy | Cherry | down on the lower rib"
+      ]
+    },
+    "17": {
+      "original": "Blade 17 | source leaf",
+      "clone": "Resting blade 17",
+      "vertices": 1937,
+      "source_materials": [
+        "Yoshino | leaf flush 07",
+        "Cherry | sap and cork",
+        "Cherry | thread through to the tip",
+        "Cherry | nectary",
+        "Cherry | amber nectary lip",
+        "Cherry | down on the lower rib",
+        "Opening Canopy | Yoshino | leaf flush 07",
+        "Opening Canopy | Cherry | thread through to the tip",
+        "Opening Canopy | Cherry | down on the lower rib"
+      ]
+    },
+    "18": {
+      "original": "Blade 18 | source leaf",
+      "clone": "Resting blade 18",
+      "vertices": 1998,
+      "source_materials": [
+        "Yoshino | leaf flush 08",
+        "Cherry | sap and cork",
+        "Cherry | thread through to the tip",
+        "Cherry | nectary",
+        "Cherry | amber nectary lip",
+        "Cherry | down on the lower rib",
+        "Opening Canopy | Yoshino | leaf flush 08",
+        "Opening Canopy | Cherry | thread through to the tip",
+        "Opening Canopy | Cherry | down on the lower rib"
+      ]
+    },
+    "19": {
+      "original": "Blade 19 | source leaf",
+      "clone": "Resting blade 19",
+      "vertices": 2059,
+      "source_materials": [
+        "Yoshino | leaf flush 09",
+        "Cherry | sap and cork",
+        "Cherry | thread through to the tip",
+        "Cherry | nectary",
+        "Cherry | amber nectary lip",
+        "Cherry | down on the lower rib",
+        "Opening Canopy | Yoshino | leaf flush 09",
+        "Opening Canopy | Cherry | thread through to the tip",
+        "Opening Canopy | Cherry | down on the lower rib"
+      ]
+    },
+    "20": {
+      "original": "Blade 20 | source leaf",
+      "clone": "Resting blade 20",
+      "vertices": 1850,
+      "source_materials": [
+        "Yoshino | leaf flush 00",
+        "Cherry | sap and cork",
+        "Cherry | thread through to the tip",
+        "Cherry | nectary",
+        "Cherry | amber nectary lip",
+        "Cherry | down on the lower rib",
+        "Opening Canopy | Yoshino | leaf flush 00",
+        "Opening Canopy | Cherry | thread through to the tip",
+        "Opening Canopy | Cherry | down on the lower rib"
+      ]
+    },
+    "21": {
+      "original": "Blade 21 | source leaf",
+      "clone": "Resting blade 21",
+      "vertices": 1862,
+      "source_materials": [
+        "Yoshino | leaf flush 01",
+        "Cherry | sap and cork",
+        "Cherry | thread through to the tip",
+        "Cherry | nectary",
+        "Cherry | amber nectary lip",
+        "Cherry | down on the lower rib",
+        "Opening Canopy | Yoshino | leaf flush 01",
+        "Opening Canopy | Cherry | thread through to the tip",
+        "Opening Canopy | Cherry | down on the lower rib"
+      ]
+    }
+  },
+  "transfer": {
+    "04 • Leaf fans": {
+      "rest_candidates": 16876,
+      "native_spatial_links": 16876,
+      "not_matched": 0,
+      "max_error_m": 0.0
+    },
+    "Fan | alternate blades": {
+      "rest_candidates": 4175,
+      "native_spatial_links": 4175,
+      "not_matched": 0,
+      "max_error_m": 0.0
+    }
+  },
+  "old_fields": [
+    "04 • Leaf fans",
+    "Fan | alternate blades"
+  ],
+  "active_group": "What winter keeps | handoff from the original autumn leaves",
+  "templates": 22,
+  "cloned_materials": [
+    "Cherry | amber nectary lip",
+    "Cherry | down on the lower rib",
+    "Cherry | nectary",
+    "Cherry | sap and cork",
+    "Cherry | thread through to the tip",
+    "Opening Canopy | Cherry | down on the lower rib",
+    "Opening Canopy | Cherry | thread through to the tip",
+    "Opening Canopy | Yoshino | leaf flush 00",
+    "Opening Canopy | Yoshino | leaf flush 01",
+    "Opening Canopy | Yoshino | leaf flush 02",
+    "Opening Canopy | Yoshino | leaf flush 03",
+    "Opening Canopy | Yoshino | leaf flush 04",
+    "Opening Canopy | Yoshino | leaf flush 05",
+    "Opening Canopy | Yoshino | leaf flush 06",
+    "Opening Canopy | Yoshino | leaf flush 07",
+    "Opening Canopy | Yoshino | leaf flush 08",
+    "Opening Canopy | Yoshino | leaf flush 09",
+    "Yoshino | leaf flush 00",
+    "Yoshino | leaf flush 01",
+    "Yoshino | leaf flush 02",
+    "Yoshino | leaf flush 03",
+    "Yoshino | leaf flush 04",
+    "Yoshino | leaf flush 05",
+    "Yoshino | leaf flush 06",
+    "Yoshino | leaf flush 07",
+    "Yoshino | leaf flush 08",
+    "Yoshino | leaf flush 09"
+  ],
+  "source_shape_scene_frame": 1549,
+  "portrait_layer": {
+    "previous_authored_sha256": "d3e1fb33eea473998325b53b77f9fd5ee40e5bd368eadcd66a2868e547b23814",
+    "only_materials": [
+      "Rested paper | Cherry | amber nectary lip",
+      "Rested paper | Cherry | down on the lower rib",
+      "Rested paper | Cherry | nectary",
+      "Rested paper | Cherry | sap and cork",
+      "Rested paper | Cherry | thread through to the tip",
+      "Rested paper | Opening Canopy | Cherry | down on the lower rib",
+      "Rested paper | Opening Canopy | Cherry | thread through to the ",
+      "Rested paper | Opening Canopy | Yoshino | leaf flush 00",
+      "Rested paper | Opening Canopy | Yoshino | leaf flush 01",
+      "Rested paper | Opening Canopy | Yoshino | leaf flush 02",
+      "Rested paper | Opening Canopy | Yoshino | leaf flush 03",
+      "Rested paper | Opening Canopy | Yoshino | leaf flush 04",
+      "Rested paper | Opening Canopy | Yoshino | leaf flush 05",
+      "Rested paper | Opening Canopy | Yoshino | leaf flush 06",
+      "Rested paper | Opening Canopy | Yoshino | leaf flush 07",
+      "Rested paper | Opening Canopy | Yoshino | leaf flush 08",
+      "Rested paper | Opening Canopy | Yoshino | leaf flush 09",
+      "Rested paper | Yoshino | leaf flush 00",
+      "Rested paper | Yoshino | leaf flush 01",
+      "Rested paper | Yoshino | leaf flush 02",
+      "Rested paper | Yoshino | leaf flush 03",
+      "Rested paper | Yoshino | leaf flush 04",
+      "Rested paper | Yoshino | leaf flush 05",
+      "Rested paper | Yoshino | leaf flush 06",
+      "Rested paper | Yoshino | leaf flush 07",
+      "Rested paper | Yoshino | leaf flush 08",
+      "Rested paper | Yoshino | leaf flush 09"
+    ],
+    "normalized_y": [
+      0.081,
+      0.108
+    ],
+    "maturity_factor": [
+      0.02,
+      0.23
+    ],
+    "scope": "Occlude the back of the floor behind the existing paper edge in the portrait. No original material, viewpoint, UI layout, leaf site, plant mesh, movement, age, or soil change."
+  },
+  "output_sha256": "ec9308e6bcc29f56342921b4060e4217a88a036cbec996b41cfb003bde3d6f82"
+}

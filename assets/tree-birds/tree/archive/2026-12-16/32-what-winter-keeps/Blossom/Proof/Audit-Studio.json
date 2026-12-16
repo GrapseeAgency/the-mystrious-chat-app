@@ -1,0 +1,579 @@
+{
+  "input": {
+    "Yoshino-Air-in-the-Branches.blend": "ba1e816737591ae37792708f3773ef513e31ff555d1e6acbab8e8f304fa0ad39",
+    "Yoshino-What-Winter-Keeps.blend": "825f153ba5362def4817dbf9cf2fe12007233d485c2919648f5d9b314cdc3177"
+  },
+  "controls": {
+    "earlier_mesh_vertices": 3127882,
+    "earlier_native_shapes": 11872,
+    "geometry_attributes": "f34b6150d97820f5ad32dc1af49684f82eb5c16d429c7b89e23c15e208ed460b",
+    "shape_keys": "2ee48c0608c0ee12952bbf08d19dd6d9b1accaec3e720a761386249aed849e5a",
+    "wind_action": "Yoshino | irregular breeze, loading and recovery",
+    "wind_exact": "7b71c1d416c8fd685256b413cf21f69fb8faf0de22ecb4a632330d640d1e19f9",
+    "scene": [
+      1,
+      1702,
+      24,
+      "Yoshino | from a single bud"
+    ]
+  },
+  "checks": {
+    "actual_prior_instances_handed_off": 5850,
+    "max_actual_matrix_component_difference": 8.031999527702283e-07,
+    "exact_protected_tree_wind_and_growth": true,
+    "original_visible_leaf_counts_before_handoff_and_after_return": true,
+    "total_station_pose_observations": 95294,
+    "prior_matching_time": 1549,
+    "max_ground_drift_m": 0.0,
+    "surviving_at_last_date": 883
+  },
+  "poses": [
+    {
+      "frame": 1,
+      "retained": 0,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "0e5817b290437d4bda5b297dae5f418b99772ce5416ae82ed1544d4c957904f1",
+      "existing_canopy": {
+        "04 • Leaf fans": 0,
+        "Fan | alternate blades": 0
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 0,
+        "Fan | alternate blades": 0
+      }
+    },
+    {
+      "frame": 22,
+      "retained": 0,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "e58e525a1c57dda9ab23a7c470a5780529dc5e1881e8df3fca9499127a59276f",
+      "existing_canopy": {
+        "04 • Leaf fans": 0,
+        "Fan | alternate blades": 0
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 0,
+        "Fan | alternate blades": 0
+      }
+    },
+    {
+      "frame": 49,
+      "retained": 0,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "0eb83d780ebb745a6e7a7b00d70c243d47430d5f3e7e1d9ab57169cd69187b52",
+      "existing_canopy": {
+        "04 • Leaf fans": 0,
+        "Fan | alternate blades": 0
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 0,
+        "Fan | alternate blades": 0
+      }
+    },
+    {
+      "frame": 113,
+      "retained": 0,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "ad203db0ba9dbe6b8faeca5555c7bf665d9087fc52372b3fda848df6d88969f1",
+      "existing_canopy": {
+        "04 • Leaf fans": 0,
+        "Fan | alternate blades": 0
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 0,
+        "Fan | alternate blades": 0
+      }
+    },
+    {
+      "frame": 203,
+      "retained": 0,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "fea740e9ea05d5601602451be0bffd34b52c5646a11026674fccd3e2048f5788",
+      "existing_canopy": {
+        "04 • Leaf fans": 0,
+        "Fan | alternate blades": 0
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 0,
+        "Fan | alternate blades": 0
+      }
+    },
+    {
+      "frame": 337,
+      "retained": 0,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "22e5a96178be2ee5b583b964dac94f9f4060b97e05ca3cad5506a4d665b663f5",
+      "existing_canopy": {
+        "04 • Leaf fans": 0,
+        "Fan | alternate blades": 0
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 0,
+        "Fan | alternate blades": 0
+      }
+    },
+    {
+      "frame": 533,
+      "retained": 0,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "7d79b112285f104bdeaab1d7f9f721c2f33e1c4e96b62d88c64179a739e6464b",
+      "existing_canopy": {
+        "04 • Leaf fans": 0,
+        "Fan | alternate blades": 0
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 0,
+        "Fan | alternate blades": 0
+      }
+    },
+    {
+      "frame": 843,
+      "retained": 0,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "6597d10a15d9ac72810065eb5ca9c4e0fd3c4a3dbacca53609e454658f520a27",
+      "existing_canopy": {
+        "04 • Leaf fans": 3264,
+        "Fan | alternate blades": 0
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 3264,
+        "Fan | alternate blades": 0
+      }
+    },
+    {
+      "frame": 949,
+      "retained": 0,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "d04a8d10399b3c53c714b08dfd7dfd5b912d99f56a63a8c479b24a699284b973",
+      "existing_canopy": {
+        "04 • Leaf fans": 6947,
+        "Fan | alternate blades": 0
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 6947,
+        "Fan | alternate blades": 0
+      }
+    },
+    {
+      "frame": 1282,
+      "retained": 0,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "1fa3c80ecdfc8c443d88b3d5a6f2306b24a5cba0b138571c790687bafaaa5ef1",
+      "existing_canopy": {
+        "04 • Leaf fans": 32713,
+        "Fan | alternate blades": 8972
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 32713,
+        "Fan | alternate blades": 8972
+      }
+    },
+    {
+      "frame": 1327,
+      "retained": 0,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "existing_canopy": {
+        "04 • Leaf fans": 0,
+        "Fan | alternate blades": 0
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 0,
+        "Fan | alternate blades": 0
+      }
+    },
+    {
+      "frame": 1382,
+      "retained": 0,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "e5c7c6515d811e660c67bf0728e7754dde89c1a6290b4648f79eac2758d4c626",
+      "existing_canopy": {
+        "04 • Leaf fans": 352,
+        "Fan | alternate blades": 226
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 352,
+        "Fan | alternate blades": 226
+      }
+    },
+    {
+      "frame": 1403,
+      "retained": 0,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "0b98953020b45ea82b5691bd3616cb0fb0420ee9ae6ace658cee78c89dd8de2c",
+      "existing_canopy": {
+        "04 • Leaf fans": 35186,
+        "Fan | alternate blades": 8840
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 35186,
+        "Fan | alternate blades": 8840
+      }
+    },
+    {
+      "frame": 1456,
+      "retained": 0,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "fa9f6663bacbebd0b5805941aed9df1a9289523615bd134c4826d1173f952758",
+      "existing_canopy": {
+        "04 • Leaf fans": 35521,
+        "Fan | alternate blades": 8972
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 35521,
+        "Fan | alternate blades": 8972
+      }
+    },
+    {
+      "frame": 1498,
+      "retained": 0,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "34a1903f00f5331dcbad8013751a0fef7fa578c1530fb439bf619e53f9de165c",
+      "existing_canopy": {
+        "04 • Leaf fans": 35521,
+        "Fan | alternate blades": 8972
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 35521,
+        "Fan | alternate blades": 8972
+      }
+    },
+    {
+      "frame": 1514,
+      "retained": 0,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "9542feab04e27a0b7dd8c20c40381d9047191b7127c06f9ef64378286e93776a",
+      "existing_canopy": {
+        "04 • Leaf fans": 35521,
+        "Fan | alternate blades": 8971
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 35521,
+        "Fan | alternate blades": 8971
+      }
+    },
+    {
+      "frame": 1522,
+      "retained": 0,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "9a93d7047ad8a8888ab14b0b490da2e7c859e68067eeabcc12ecc42a3a749fb2",
+      "existing_canopy": {
+        "04 • Leaf fans": 35337,
+        "Fan | alternate blades": 8891
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 35337,
+        "Fan | alternate blades": 8891
+      }
+    },
+    {
+      "frame": 1536,
+      "retained": 0,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "bfdeb0f4b97c5f275211d84ed1d69c887914bbc28311dcae5f931bb2d9213900",
+      "existing_canopy": {
+        "04 • Leaf fans": 29036,
+        "Fan | alternate blades": 7174
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 29036,
+        "Fan | alternate blades": 7174
+      }
+    },
+    {
+      "frame": 1545,
+      "retained": 0,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "6d2a6bdb11b61b03c16d1e8e4ba89fdfe9cea595f3f57f7cda6fc77bc335c183",
+      "existing_canopy": {
+        "04 • Leaf fans": 21869,
+        "Fan | alternate blades": 5301
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 21869,
+        "Fan | alternate blades": 5301
+      }
+    },
+    {
+      "frame": 1548,
+      "retained": 0,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "80e5a2d059a8c729bd94f7c0d6ed9e0a49e15690887da5096f47a203f29c1d57",
+      "existing_canopy": {
+        "04 • Leaf fans": 19517,
+        "Fan | alternate blades": 4742
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 19517,
+        "Fan | alternate blades": 4742
+      }
+    },
+    {
+      "frame": 1549,
+      "retained": 5850,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "6be2280d12af144761936c7aaa060aca0b8e670de8a4ffce671d2320a5215841",
+      "existing_canopy": {
+        "04 • Leaf fans": 13979,
+        "Fan | alternate blades": 3421
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 18713,
+        "Fan | alternate blades": 4537
+      }
+    },
+    {
+      "frame": 1550,
+      "retained": 5850,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "7125bb74c015ffcdbc9f506f430b5d688977b1a8600ff1ca8288cb61e5546c87",
+      "existing_canopy": {
+        "04 • Leaf fans": 13386,
+        "Fan | alternate blades": 3277
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 17880,
+        "Fan | alternate blades": 4328
+      }
+    },
+    {
+      "frame": 1554,
+      "retained": 5850,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "ca88b3c91e5ea0ca01116e322bb246034879111bdfe7f1704c7dc1b08a73cfd5",
+      "existing_canopy": {
+        "04 • Leaf fans": 11115,
+        "Fan | alternate blades": 2641
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 14702,
+        "Fan | alternate blades": 3501
+      }
+    },
+    {
+      "frame": 1557,
+      "retained": 5850,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "691edbbbc7f3712e6d1a98f193f4bf3e2d0255b24427b1cdb59a05411eee3d67",
+      "existing_canopy": {
+        "04 • Leaf fans": 9377,
+        "Fan | alternate blades": 2191
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 12284,
+        "Fan | alternate blades": 2874
+      }
+    },
+    {
+      "frame": 1560,
+      "retained": 5850,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "2778695a1080a13ef80639fcd6175f969d3d8eba8cb4d51b50ed1ee1a1558384",
+      "existing_canopy": {
+        "04 • Leaf fans": 7611,
+        "Fan | alternate blades": 1786
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 9811,
+        "Fan | alternate blades": 2291
+      }
+    },
+    {
+      "frame": 1564,
+      "retained": 5850,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "0e3dc903002f2c14a2b3d453ffe67e9693752a04b3de6b9e0029a635362a4e30",
+      "existing_canopy": {
+        "04 • Leaf fans": 5329,
+        "Fan | alternate blades": 1167
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 6658,
+        "Fan | alternate blades": 1457
+      }
+    },
+    {
+      "frame": 1567,
+      "retained": 5850,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "existing_canopy": {
+        "04 • Leaf fans": 0,
+        "Fan | alternate blades": 0
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 0,
+        "Fan | alternate blades": 0
+      }
+    },
+    {
+      "frame": 1568,
+      "retained": 5850,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "existing_canopy": {
+        "04 • Leaf fans": 0,
+        "Fan | alternate blades": 0
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 0,
+        "Fan | alternate blades": 0
+      }
+    },
+    {
+      "frame": 1576,
+      "retained": 5850,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "c5992f054657ad7fae766223e7c1574af2c96741a8f325d2b858fac746b85421",
+      "existing_canopy": {
+        "04 • Leaf fans": 0,
+        "Fan | alternate blades": 0
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 0,
+        "Fan | alternate blades": 0
+      }
+    },
+    {
+      "frame": 1585,
+      "retained": 5850,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "86990522c15b84a0ab10f0fb415840a9f0c6892d25b960539cbe15fa882fa824",
+      "existing_canopy": {
+        "04 • Leaf fans": 0,
+        "Fan | alternate blades": 0
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 0,
+        "Fan | alternate blades": 0
+      }
+    },
+    {
+      "frame": 1593,
+      "retained": 5850,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "0480b965911360ec9d590e9e8169c8df1807820da5164ccde2f583326ca14665",
+      "existing_canopy": {
+        "04 • Leaf fans": 0,
+        "Fan | alternate blades": 0
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 0,
+        "Fan | alternate blades": 0
+      }
+    },
+    {
+      "frame": 1607,
+      "retained": 5850,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "c4cfe4574f3811194f24dffa0bb5e3089ea908f181a87fd6f4f7f5a85e7e88ec",
+      "existing_canopy": {
+        "04 • Leaf fans": 0,
+        "Fan | alternate blades": 0
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 0,
+        "Fan | alternate blades": 0
+      }
+    },
+    {
+      "frame": 1623,
+      "retained": 5846,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "f8358519e0517ca9ddb9276a145f0ac1c8ae1bba6a3d7f4578ac8d6409c0120d",
+      "existing_canopy": {
+        "04 • Leaf fans": 352,
+        "Fan | alternate blades": 226
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 352,
+        "Fan | alternate blades": 226
+      }
+    },
+    {
+      "frame": 1632,
+      "retained": 5777,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "8c99775610e8c73d2d5bd2d81feccbbf6d3be85bdce7007be51f04b87872b6e6",
+      "existing_canopy": {
+        "04 • Leaf fans": 12545,
+        "Fan | alternate blades": 4145
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 12545,
+        "Fan | alternate blades": 4145
+      }
+    },
+    {
+      "frame": 1646,
+      "retained": 5134,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "6d4b8f17fa17db21d36ed0984e425c69074772bcd0e7297aa4de5ac1f68bc879",
+      "existing_canopy": {
+        "04 • Leaf fans": 35488,
+        "Fan | alternate blades": 8936
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 35488,
+        "Fan | alternate blades": 8936
+      }
+    },
+    {
+      "frame": 1665,
+      "retained": 3697,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "c3776b8729a3eb3555060a460552f5bc9ec19d5a48dc8393ef6ab9d8f9981ae9",
+      "existing_canopy": {
+        "04 • Leaf fans": 35521,
+        "Fan | alternate blades": 8972
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 35521,
+        "Fan | alternate blades": 8972
+      }
+    },
+    {
+      "frame": 1685,
+      "retained": 2193,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "a872cfc3131f2da3823f3c1dab734173589d3bb31643a4e6995cd4857f62d3df",
+      "existing_canopy": {
+        "04 • Leaf fans": 35521,
+        "Fan | alternate blades": 8972
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 35521,
+        "Fan | alternate blades": 8972
+      }
+    },
+    {
+      "frame": 1693,
+      "retained": 1564,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "c524272c06f6dec002f0d4e49b7248ddf7f480695a16d1c6f72dfe9f2649e8d0",
+      "existing_canopy": {
+        "04 • Leaf fans": 35521,
+        "Fan | alternate blades": 8972
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 35521,
+        "Fan | alternate blades": 8972
+      }
+    },
+    {
+      "frame": 1702,
+      "retained": 883,
+      "matched_actual_origin_max_m": 0.0,
+      "earlier_organs_exact": "302fe0cf87599012404f1ddc928c9cdaa01c5e97688588e243fad12513981e72",
+      "existing_canopy": {
+        "04 • Leaf fans": 35521,
+        "Fan | alternate blades": 8972
+      },
+      "old_canopy_bank_sizes": {
+        "04 • Leaf fans": 35521,
+        "Fan | alternate blades": 8972
+      }
+    }
+  ],
+  "scope": "Each retained litter point is a measured actual original landed leaf, not a new random drop point. Rendered matrices at handoff are independently compared to the predecessor. Subsequent fixed insertion origins and non-growing scale are checked per identity. This is not an exact decay or collision model."
+}

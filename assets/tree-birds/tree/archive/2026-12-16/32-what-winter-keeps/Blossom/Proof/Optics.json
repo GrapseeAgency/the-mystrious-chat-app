@@ -1,0 +1,181 @@
+{
+  "pairs": [
+    {
+      "camera": "wall",
+      "frame": 1,
+      "before": "old-wall/wall-0001.png",
+      "after": "whole/wall-0001.png",
+      "rgb_rmse": 0.0,
+      "changed_rgb": 0
+    },
+    {
+      "camera": "wall",
+      "frame": 1455,
+      "before": "old-wall/wall-1455.png",
+      "after": "whole/wall-1455.png",
+      "rgb_rmse": 0.0,
+      "changed_rgb": 0
+    },
+    {
+      "camera": "wall",
+      "frame": 1522,
+      "before": "old-wall/wall-1522.png",
+      "after": "whole/wall-1522.png",
+      "rgb_rmse": 0.0,
+      "changed_rgb": 0
+    },
+    {
+      "camera": "wall",
+      "frame": 1549,
+      "before": "old-wall/wall-1549.png",
+      "after": "whole/wall-1549.png",
+      "rgb_rmse": 0.6612871885299683,
+      "changed_rgb": 4940
+    },
+    {
+      "camera": "wall",
+      "frame": 1567,
+      "before": "old-wall/wall-1567.png",
+      "after": "whole/wall-1567.png",
+      "rgb_rmse": 3.300485134124756,
+      "changed_rgb": 4708
+    },
+    {
+      "camera": "wall",
+      "frame": 1623,
+      "before": "old-wall/wall-1623.png",
+      "after": "whole/wall-1623.png",
+      "rgb_rmse": 1.9756970405578613,
+      "changed_rgb": 3612
+    },
+    {
+      "camera": "wall",
+      "frame": 1702,
+      "before": "old-wall/wall-1702.png",
+      "after": "whole/wall-1702.png",
+      "rgb_rmse": 0.00342332711443305,
+      "changed_rgb": 0
+    },
+    {
+      "camera": "phone",
+      "frame": 1,
+      "before": "old-phone/phone-0001.png",
+      "after": "phone/phone-0001.png",
+      "rgb_rmse": 0.0,
+      "changed_rgb": 0
+    },
+    {
+      "camera": "phone",
+      "frame": 1456,
+      "before": "old-phone/phone-1456.png",
+      "after": "phone/phone-1456.png",
+      "rgb_rmse": 0.0,
+      "changed_rgb": 0
+    },
+    {
+      "camera": "phone",
+      "frame": 1522,
+      "before": "old-phone/phone-1522.png",
+      "after": "phone/phone-1522.png",
+      "rgb_rmse": 0.0,
+      "changed_rgb": 0
+    },
+    {
+      "camera": "phone",
+      "frame": 1549,
+      "before": "old-phone/phone-1549.png",
+      "after": "phone/phone-1549.png",
+      "rgb_rmse": 1.2440400123596191,
+      "changed_rgb": 18666
+    },
+    {
+      "camera": "phone",
+      "frame": 1567,
+      "before": "old-phone/phone-1567.png",
+      "after": "phone/phone-1567.png",
+      "rgb_rmse": 9.5423583984375,
+      "changed_rgb": 29491
+    },
+    {
+      "camera": "phone",
+      "frame": 1623,
+      "before": "old-phone/phone-1623.png",
+      "after": "phone/phone-1623.png",
+      "rgb_rmse": 4.720976829528809,
+      "changed_rgb": 19681
+    },
+    {
+      "camera": "phone",
+      "frame": 1702,
+      "before": "old-phone/phone-1702.png",
+      "after": "phone/phone-1702.png",
+      "rgb_rmse": 0.022253088653087616,
+      "changed_rgb": 1
+    },
+    {
+      "camera": "ground",
+      "frame": 1548,
+      "before": "old-floor/ground-1548.png",
+      "after": "floor/ground-1548.png",
+      "rgb_rmse": 0.0,
+      "changed_rgb": 0
+    },
+    {
+      "camera": "ground",
+      "frame": 1549,
+      "before": "old-floor/ground-1549.png",
+      "after": "floor/ground-1549.png",
+      "rgb_rmse": 2.1026530265808105,
+      "changed_rgb": 22548
+    },
+    {
+      "camera": "ground",
+      "frame": 1567,
+      "before": "old-floor/ground-1567.png",
+      "after": "floor/ground-1567.png",
+      "rgb_rmse": 12.030543327331543,
+      "changed_rgb": 37937
+    },
+    {
+      "camera": "ground",
+      "frame": 1623,
+      "before": "old-floor/ground-1623.png",
+      "after": "floor/ground-1623.png",
+      "rgb_rmse": 7.562873840332031,
+      "changed_rgb": 26542
+    },
+    {
+      "camera": "ground",
+      "frame": 1702,
+      "before": "old-floor/ground-1702.png",
+      "after": "floor/ground-1702.png",
+      "rgb_rmse": 0.05318468436598778,
+      "changed_rgb": 18
+    },
+    {
+      "camera": "litter",
+      "frame": 1549,
+      "before": "old-detail/litter-1549.png",
+      "after": "detail/litter-1549.png",
+      "rgb_rmse": 2.0536060333251953,
+      "changed_rgb": 19013
+    },
+    {
+      "camera": "litter",
+      "frame": 1567,
+      "before": "old-detail/litter-1567.png",
+      "after": "detail/litter-1567.png",
+      "rgb_rmse": 5.921523094177246,
+      "changed_rgb": 13024
+    },
+    {
+      "camera": "litter",
+      "frame": 1623,
+      "before": "old-detail/litter-1623.png",
+      "after": "detail/litter-1623.png",
+      "rgb_rmse": 5.403529644012451,
+      "changed_rgb": 11390
+    }
+  ],
+  "native_matched_lens_scope": "Camera matrix, focus/lens, dimensions and samples matched. Pixel differences reflect litter and shadows. Identical before the transfer, so early growth and the established autumn trees remain unchanged."
+}
