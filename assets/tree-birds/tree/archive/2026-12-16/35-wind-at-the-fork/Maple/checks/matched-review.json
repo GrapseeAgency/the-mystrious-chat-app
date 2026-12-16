@@ -1,0 +1,240 @@
+{
+  "matched_motion": [
+    {
+      "frame": 20,
+      "camera": "YG",
+      "before_sha256": "3c107ab92b3db37ef14e49c633c884084410ea9f018e500fd4ab2d9385bd742d",
+      "after_sha256": "2745b25b566d7f649f8240ab4b6ffde92399c1912207f2480a95784a7943b005",
+      "pixel_exact": false,
+      "difference_gt3": 3097,
+      "peak_difference": 82,
+      "mean_difference": 0.2777844210600907,
+      "bbox_gt3": [
+        136,
+        0,
+        447,
+        335
+      ],
+      "identical_native_optics": true
+    },
+    {
+      "frame": 21,
+      "camera": "YG",
+      "before_sha256": "a103a9d10eec89b9ce2063633cc88398b9c3c162f8a72d2edbec9f7c486c8eae",
+      "after_sha256": "7c208ea99338d16107c1d445d84c2148645a2cc31ba9684e74fd3eb5ebbc0917",
+      "pixel_exact": false,
+      "difference_gt3": 4683,
+      "peak_difference": 101,
+      "mean_difference": 0.36150970804988664,
+      "bbox_gt3": [
+        81,
+        21,
+        447,
+        335
+      ],
+      "identical_native_optics": true
+    },
+    {
+      "frame": 22,
+      "camera": "YG",
+      "before_sha256": "30e40b715f3963b9b396b1e57a13da83f7f9ac3592346889e1b7048764f62ee3",
+      "after_sha256": "d8f396594ec60c1f79e7a2409f1f2e41a0101691db24e82fabee7be4f8db111f",
+      "pixel_exact": false,
+      "difference_gt3": 5950,
+      "peak_difference": 90,
+      "mean_difference": 0.4195520656179138,
+      "bbox_gt3": [
+        165,
+        20,
+        447,
+        335
+      ],
+      "identical_native_optics": true
+    },
+    {
+      "frame": 23,
+      "camera": "YG",
+      "before_sha256": "0feb30168b925c1c86d3899eec323356f2765592812d0a65b94fc6dce9ca3537",
+      "after_sha256": "bb84e702d655f6417cd78072aaa9155d47701972e338ebe7f74d3dcf429b509b",
+      "pixel_exact": false,
+      "difference_gt3": 6587,
+      "peak_difference": 80,
+      "mean_difference": 0.46800373795351474,
+      "bbox_gt3": [
+        147,
+        19,
+        447,
+        335
+      ],
+      "identical_native_optics": true
+    },
+    {
+      "frame": 24,
+      "camera": "YG",
+      "before_sha256": "e9aeb19a0ce43c19f7399da750976639a1cd785425fdedd0ce2a3388370f1e18",
+      "after_sha256": "5ee5408170c60eba3d8b9753e3bc79e357699207fc165949a0e5f47bc308ba0b",
+      "pixel_exact": false,
+      "difference_gt3": 7468,
+      "peak_difference": 80,
+      "mean_difference": 0.5060365291950113,
+      "bbox_gt3": [
+        39,
+        18,
+        447,
+        335
+      ],
+      "identical_native_optics": true
+    },
+    {
+      "frame": 25,
+      "camera": "YG",
+      "before_sha256": "8376d35a0b6b17245cf17f7cc418de9b6f053f69a8716a0e4edbd276309ef577",
+      "after_sha256": "4d6e2d6bb91e58a0190f0fca773d52b3a029e3962b527f4deb644f0a095bed8d",
+      "pixel_exact": false,
+      "difference_gt3": 8114,
+      "peak_difference": 101,
+      "mean_difference": 0.5618843891723356,
+      "bbox_gt3": [
+        14,
+        17,
+        447,
+        335
+      ],
+      "identical_native_optics": true
+    },
+    {
+      "frame": 2697,
+      "camera": "SW",
+      "before_sha256": "cacb387451453fb2cf476419011c7f445bfba039482423c0ae633ef03558c863",
+      "after_sha256": "af9b21d7acdd16c250dcf495452c997f7da519ee8cefd75e1d8b6c463099608e",
+      "pixel_exact": false,
+      "difference_gt3": 27593,
+      "peak_difference": 100,
+      "mean_difference": 2.048969848356009,
+      "bbox_gt3": [
+        0,
+        0,
+        447,
+        335
+      ],
+      "identical_native_optics": true
+    },
+    {
+      "frame": 2698,
+      "camera": "SW",
+      "before_sha256": "faf2262ee48ec93892ff0ab9adfd6b1ae03aed8b2753a60fbff62cdbc3d0538f",
+      "after_sha256": "b9a4308c8c739889a586001e4f020190ebda55f7cdba259fdc8cacc425c626f1",
+      "pixel_exact": false,
+      "difference_gt3": 25031,
+      "peak_difference": 108,
+      "mean_difference": 1.6964640022675737,
+      "bbox_gt3": [
+        0,
+        0,
+        447,
+        335
+      ],
+      "identical_native_optics": true
+    },
+    {
+      "frame": 2699,
+      "camera": "SW",
+      "before_sha256": "c7f2f6aac41324f5e3d58d9250d2ef857c7d26f145f2d17809c487df097b6661",
+      "after_sha256": "0a5e1ed3d43720d367ea8749d3827cfc8ffd4861bcf4243c8489a3bbd4008394",
+      "pixel_exact": false,
+      "difference_gt3": 23358,
+      "peak_difference": 82,
+      "mean_difference": 1.5063886231575965,
+      "bbox_gt3": [
+        0,
+        0,
+        447,
+        335
+      ],
+      "identical_native_optics": true
+    },
+    {
+      "frame": 2700,
+      "camera": "SW",
+      "before_sha256": "913e80f544681095a88a8d5a967fb3a4e810988cf1aad42a59463eaeef07336d",
+      "after_sha256": "4f0b81fa1d42b37a1763e3e09ec13fc902381aa2140053f1ac281a63ed648427",
+      "pixel_exact": false,
+      "difference_gt3": 24055,
+      "peak_difference": 79,
+      "mean_difference": 1.6245349702380953,
+      "bbox_gt3": [
+        0,
+        0,
+        447,
+        335
+      ],
+      "identical_native_optics": true
+    },
+    {
+      "frame": 2701,
+      "camera": "SW",
+      "before_sha256": "5d324e6a88aca987dac6db1417fba45eb120d6461b3a1a31a7a8253cab796f4a",
+      "after_sha256": "19ba4c0ed0afe03a9979f13f0d32072ffbb38b5b4ea16b2d23f2b0a10041b948",
+      "pixel_exact": false,
+      "difference_gt3": 26113,
+      "peak_difference": 92,
+      "mean_difference": 1.8190547052154196,
+      "bbox_gt3": [
+        0,
+        0,
+        447,
+        335
+      ],
+      "identical_native_optics": true
+    },
+    {
+      "frame": 2702,
+      "camera": "SW",
+      "before_sha256": "44d88e1c06dd26c4c48155d3d983704fc4f2ce6637dbbcb15e8a1331306366ad",
+      "after_sha256": "c15fd37c64d7ab55725f1cfa2086c484278a1cf62f3bc1eab029a2a1a85ea204",
+      "pixel_exact": false,
+      "difference_gt3": 25974,
+      "peak_difference": 90,
+      "mean_difference": 1.8436658517573696,
+      "bbox_gt3": [
+        0,
+        0,
+        447,
+        335
+      ],
+      "identical_native_optics": true
+    }
+  ],
+  "inherited_controls": [
+    {
+      "frame": 2982,
+      "camera": "MC",
+      "before_sha256": "8c8417632621b92d22a60ba21333efe2e7439b8518d49bdb876e0b36affdeee8",
+      "after_sha256": "659e4cabfa4f8806f15c4593e27b80c3f1564dd67b2eb9a9fadd7fb4cf3c5f8c",
+      "pixel_exact": true,
+      "difference_gt3": 0,
+      "peak_difference": 0,
+      "mean_difference": 0.0,
+      "bbox_gt3": [],
+      "identical_native_optics": true,
+      "previous_private_review_source": "controls-00-MC2982.png"
+    },
+    {
+      "frame": 3004,
+      "camera": "MC",
+      "before_sha256": "6d7bb1aad2fca56203e91501594ad18c1a25fc5f525d379dfafc8ac65d3ec3e3",
+      "after_sha256": "cb6440a3ffe3d263e2fa6d105440c0c86bb534fa4dba2dc9b9238344ade7eec1",
+      "pixel_exact": true,
+      "difference_gt3": 0,
+      "peak_difference": 0,
+      "mean_difference": 0.0,
+      "bbox_gt3": [],
+      "identical_native_optics": true,
+      "previous_private_review_source": "controls-01-MC3004.png"
+    }
+  ],
+  "exact_base": "3674feef1450254997316415746df4938d2f2c2f",
+  "previous_published_checksum_manifest": "bd28a098a96d01fd247364d2d62222ca23c69be1e1be45329a2e61f37ecabdfc",
+  "preview_exports": "The private review files are not part of this source archive.",
+  "direct_native_control_note": "Current native Cycles renders compared to the exact previously rendered native images from Breath in the Crown, using their hashes in the verified published proof ledger. Both are at the exact documented same frame and optics."
+}

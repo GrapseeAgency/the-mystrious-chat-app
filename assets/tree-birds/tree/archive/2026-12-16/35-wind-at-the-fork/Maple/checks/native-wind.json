@@ -1,0 +1,2043 @@
+{
+  "source_sha256": "0b0d4a671f470c65149dfd1172641d6b433e51b54442402f19a4d2156297aaf1",
+  "output_sha256": "f66626792f21f6b642e3bc6093ced20de05eac7ae7035535035dd51ff3b19dcf",
+  "original_cameras": 72,
+  "exact_sources_and_existing_graphs": true,
+  "exact_original_wood_cage_action": true,
+  "reference_wind_only_channels": [
+    "01 | Low prevailing gust",
+    "02 | Side-to-side release",
+    "03 | Canopy lag",
+    "04 | Leeward tips",
+    "07 | Air over the outer fans",
+    "08 | Returning undercurrent",
+    "11 | Breath through the forks",
+    "12 | Rebound along the grain",
+    "19 | Gusts between the branches"
+  ],
+  "exact_original_attachment_points": true,
+  "exact_other_angles_and_airborne_rotation": true,
+  "original_station_date_samples": 894147,
+  "max_native_equation_error": 2.2351741790771484e-08,
+  "max_active_adjustment_rad": 0.12121623754501343,
+  "actors": {
+    "Acer | young leaf pairs · original node stations": {
+      "role": "first",
+      "visible_summary": {
+        "frames": [
+          18,
+          30
+        ],
+        "tracked_visibly_living_seats": 20,
+        "native_angle_to_local_bend_velocity_before": 0.17432697783231474,
+        "native_angle_to_local_bend_velocity_after": 0.23440988404245122,
+        "native_local_branch_speed_max_mm": 0.9996524313464761,
+        "visibly_changed_seat_dates": 1495
+      },
+      "dates": [
+        {
+          "frame": 1,
+          "sites": 5508,
+          "visible": 10,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 4,
+          "sites": 5508,
+          "visible": 12,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 5,
+          "sites": 5508,
+          "visible": 12,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 18,
+          "sites": 5508,
+          "visible": 20,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.01786687970161438,
+          "active_projection_median_mm": 0.15939734294079244,
+          "active_native_bend_mm": [
+            0.11439245194196701,
+            0.2566910654306412,
+            0.6450894474983215,
+            3.2018921852111832,
+            4.324599266052246
+          ],
+          "active_local_angle_range": [
+            -0.03670390695333481,
+            -0.007161092199385165,
+            -0.0012773413036484271,
+            0.005748835299164076,
+            0.0275689959526062
+          ]
+        },
+        {
+          "frame": 19,
+          "sites": 5508,
+          "visible": 20,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.015010833740234375,
+          "active_projection_median_mm": 0.13728017802350223,
+          "active_native_bend_mm": [
+            0.09936965256929398,
+            0.22328503280878068,
+            0.5647787004709244,
+            2.813408279418947,
+            3.7927756309509277
+          ],
+          "active_local_angle_range": [
+            -0.021735234186053276,
+            -0.009218988846987484,
+            -0.0005880877142772079,
+            0.003651130245998515,
+            0.015010859817266464
+          ]
+        },
+        {
+          "frame": 20,
+          "sites": 5508,
+          "visible": 20,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.010449618101119995,
+          "active_projection_median_mm": 0.0728765589883551,
+          "active_native_bend_mm": [
+            0.08917068690061569,
+            0.18906875327229503,
+            0.46764278411865234,
+            2.3285377740859996,
+            3.1379787921905518
+          ],
+          "active_local_angle_range": [
+            -0.011828234419226646,
+            -0.008821477554738522,
+            -0.0006300561071839184,
+            0.0018718868726864519,
+            0.009735176339745522
+          ]
+        },
+        {
+          "frame": 21,
+          "sites": 5508,
+          "visible": 22,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.011326044797897339,
+          "active_projection_median_mm": 0.13674140791408718,
+          "active_native_bend_mm": [
+            0.09355250000953674,
+            0.19082397669553758,
+            0.44604386389255524,
+            1.958171582221985,
+            2.7518203258514404
+          ],
+          "active_local_angle_range": [
+            -0.02515391632914543,
+            -0.01085626040585339,
+            -0.0002454544955980964,
+            0.0039355834713205706,
+            0.019208664074540138
+          ]
+        },
+        {
+          "frame": 22,
+          "sites": 5508,
+          "visible": 22,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.018708720803260803,
+          "active_projection_median_mm": 0.16373032121919096,
+          "active_native_bend_mm": [
+            0.1028217151761055,
+            0.20250974148511885,
+            0.43501047790050507,
+            1.9261160016059875,
+            2.717435359954834
+          ],
+          "active_local_angle_range": [
+            -0.0365995317697525,
+            -0.011165450233966112,
+            -0.00010020492481999099,
+            0.005368883535265925,
+            0.032879676669836044
+          ]
+        },
+        {
+          "frame": 23,
+          "sites": 5508,
+          "visible": 24,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.02785220742225647,
+          "active_projection_median_mm": 0.2192776300944388,
+          "active_native_bend_mm": [
+            0.10750080645084381,
+            0.21481289267539977,
+            0.3636040836572647,
+            1.9998507618904113,
+            2.830270290374756
+          ],
+          "active_local_angle_range": [
+            -0.04321835935115814,
+            -0.010426184814423322,
+            -0.0004425253137014806,
+            0.006243182159960269,
+            0.04105496034026146
+          ]
+        },
+        {
+          "frame": 24,
+          "sites": 5508,
+          "visible": 24,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.035822898149490356,
+          "active_projection_median_mm": 0.2540232380852103,
+          "active_native_bend_mm": [
+            0.10538244992494583,
+            0.21916495263576508,
+            0.3772108405828476,
+            2.0757550477981566,
+            2.944901466369629
+          ],
+          "active_local_angle_range": [
+            -0.046630192548036575,
+            -0.010325373988598584,
+            -0.00023171326029114425,
+            0.007269592117518186,
+            0.04546868056058884
+          ]
+        },
+        {
+          "frame": 25,
+          "sites": 5508,
+          "visible": 24,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.04058480262756348,
+          "active_projection_median_mm": 0.26445830008015037,
+          "active_native_bend_mm": [
+            0.09363976120948792,
+            0.20625810623168944,
+            0.3663383573293686,
+            2.0327062368392945,
+            2.89040207862854
+          ],
+          "active_local_angle_range": [
+            -0.046449508517980576,
+            -0.009874813631176947,
+            -0.00020458371727727354,
+            0.007394101051613688,
+            0.04587581008672714
+          ]
+        },
+        {
+          "frame": 26,
+          "sites": 5508,
+          "visible": 26,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0407261848449707,
+          "active_projection_median_mm": 0.22229537717066705,
+          "active_native_bend_mm": [
+            0.07458286732435226,
+            0.17610161751508713,
+            0.24721551686525345,
+            1.8360093235969543,
+            2.617919921875
+          ],
+          "active_local_angle_range": [
+            -0.04277074337005615,
+            -0.008596631465479732,
+            -0.00021222101349849254,
+            0.0064490605145692825,
+            0.04253135621547699
+          ]
+        },
+        {
+          "frame": 27,
+          "sites": 5508,
+          "visible": 26,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.03730747103691101,
+          "active_projection_median_mm": 0.1785028143785894,
+          "active_native_bend_mm": [
+            0.061192817986011505,
+            0.1440720111131668,
+            0.21219583600759506,
+            1.5850741863250732,
+            2.2675607204437256
+          ],
+          "active_local_angle_range": [
+            -0.03750127926468849,
+            -0.0077425052877515554,
+            -0.00038199746632017195,
+            0.005526999710127711,
+            0.03744511678814888
+          ]
+        },
+        {
+          "frame": 28,
+          "sites": 5508,
+          "visible": 28,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.032695621252059937,
+          "active_projection_median_mm": 0.12600589252542704,
+          "active_native_bend_mm": [
+            0.0671793669462204,
+            0.1272181898355484,
+            0.1990026980638504,
+            1.3761727571487428,
+            1.9744446277618408
+          ],
+          "active_local_angle_range": [
+            -0.03265606239438057,
+            -0.00688436459749937,
+            -0.0003400410026870304,
+            0.005146587919443846,
+            0.03269563242793083
+          ]
+        },
+        {
+          "frame": 29,
+          "sites": 5508,
+          "visible": 28,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0296248197555542,
+          "active_projection_median_mm": 0.09528343070996925,
+          "active_native_bend_mm": [
+            0.08749529719352722,
+            0.13069538325071334,
+            0.19970880448818207,
+            1.2516865015029908,
+            1.7990634441375732
+          ],
+          "active_local_angle_range": [
+            -0.02945624105632305,
+            -0.006691820686683059,
+            -0.00011712443665601313,
+            0.004962347215041519,
+            0.029624806717038155
+          ]
+        },
+        {
+          "frame": 30,
+          "sites": 5508,
+          "visible": 30,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.029336601495742798,
+          "active_projection_median_mm": 0.11276490113232285,
+          "active_native_bend_mm": [
+            0.11008559167385101,
+            0.14627525955438614,
+            0.21994662284851074,
+            1.236386239528656,
+            1.7806094884872437
+          ],
+          "active_local_angle_range": [
+            -0.028868719935417175,
+            -0.006581508973613381,
+            -0.00015752097533550113,
+            0.005259200092405082,
+            0.029336614534258842
+          ]
+        },
+        {
+          "frame": 45,
+          "sites": 5508,
+          "visible": 44,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.005570918321609497,
+          "active_projection_median_mm": 0.2061267150565982,
+          "active_native_bend_mm": [
+            0.12329383939504623,
+            0.25992964804172514,
+            0.6466798186302185,
+            3.0364355564117433,
+            4.072586536407471
+          ],
+          "active_local_angle_range": [
+            -0.007571639027446508,
+            -0.0014377751853317023,
+            5.869969754712656e-05,
+            0.002137914230115713,
+            0.0060940757393836975
+          ]
+        },
+        {
+          "frame": 89,
+          "sites": 5508,
+          "visible": 47,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 230,
+          "sites": 5508,
+          "visible": 126,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 725,
+          "sites": 5508,
+          "visible": 326,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.10129503905773163,
+          "active_projection_median_mm": 0.83455431740731,
+          "active_native_bend_mm": [
+            0.13749948143959045,
+            0.4530659317970276,
+            2.6996591091156006,
+            13.19027328491211,
+            16.323152542114258
+          ],
+          "active_local_angle_range": [
+            -0.10121091455221176,
+            -0.049140723422169685,
+            0.001227414351888001,
+            0.05150720104575157,
+            0.10129503905773163
+          ]
+        },
+        {
+          "frame": 1087,
+          "sites": 5508,
+          "visible": 1272,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.10799558460712433,
+          "active_projection_median_mm": 4.9411337822675705,
+          "active_native_bend_mm": [
+            0.18205662071704865,
+            1.8409526228904725,
+            11.664219856262207,
+            23.464636802673358,
+            47.25143814086914
+          ],
+          "active_local_angle_range": [
+            -0.10799557715654373,
+            -0.09792790710926055,
+            0.0007383982592727989,
+            0.09816122874617578,
+            0.10753747820854187
+          ]
+        },
+        {
+          "frame": 1580,
+          "sites": 5508,
+          "visible": 2139,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0038324594497680664,
+          "active_projection_median_mm": 8.806511759757996,
+          "active_native_bend_mm": [
+            0.17456497251987457,
+            7.737618350982666,
+            19.543540954589844,
+            28.93372688293457,
+            48.644378662109375
+          ],
+          "active_local_angle_range": [
+            -0.006515441462397575,
+            -0.00620373273268342,
+            -0.00012342775880824775,
+            0.006140135508030653,
+            0.006493996363133192
+          ]
+        },
+        {
+          "frame": 2200,
+          "sites": 5508,
+          "visible": 2139,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0038324594497680664,
+          "active_projection_median_mm": 8.806511759757996,
+          "active_native_bend_mm": [
+            0.17456497251987457,
+            7.737618350982666,
+            19.543540954589844,
+            28.93372688293457,
+            48.644378662109375
+          ],
+          "active_local_angle_range": [
+            -0.006515441462397575,
+            -0.00620373273268342,
+            -0.00012342775880824775,
+            0.006140135508030653,
+            0.006493996363133192
+          ]
+        },
+        {
+          "frame": 2450,
+          "sites": 5508,
+          "visible": 2139,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0038324594497680664,
+          "active_projection_median_mm": 8.806511759757996,
+          "active_native_bend_mm": [
+            0.17456497251987457,
+            7.737618350982666,
+            19.543540954589844,
+            28.93372688293457,
+            48.644378662109375
+          ],
+          "active_local_angle_range": [
+            -0.006515441462397575,
+            -0.00620373273268342,
+            -0.00012342775880824775,
+            0.006140135508030653,
+            0.006493996363133192
+          ]
+        },
+        {
+          "frame": 2673,
+          "sites": 5508,
+          "visible": 2139,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0038324594497680664,
+          "active_projection_median_mm": 8.806511759757996,
+          "active_native_bend_mm": [
+            0.17456497251987457,
+            7.737618350982666,
+            19.543540954589844,
+            28.93372688293457,
+            48.644378662109375
+          ],
+          "active_local_angle_range": [
+            -0.006515441462397575,
+            -0.00620373273268342,
+            -0.00012342775880824775,
+            0.006140135508030653,
+            0.006493996363133192
+          ]
+        },
+        {
+          "frame": 2699,
+          "sites": 5508,
+          "visible": 2139,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0038324594497680664,
+          "active_projection_median_mm": 8.806511759757996,
+          "active_native_bend_mm": [
+            0.17456497251987457,
+            7.737618350982666,
+            19.543540954589844,
+            28.93372688293457,
+            48.644378662109375
+          ],
+          "active_local_angle_range": [
+            -0.006515441462397575,
+            -0.00620373273268342,
+            -0.00012342775880824775,
+            0.006140135508030653,
+            0.006493996363133192
+          ]
+        },
+        {
+          "frame": 2790,
+          "sites": 5508,
+          "visible": 2139,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0038324594497680664,
+          "active_projection_median_mm": 8.806511759757996,
+          "active_native_bend_mm": [
+            0.17456497251987457,
+            7.737618350982666,
+            19.543540954589844,
+            28.93372688293457,
+            48.644378662109375
+          ],
+          "active_local_angle_range": [
+            -0.006515441462397575,
+            -0.00620373273268342,
+            -0.00012342775880824775,
+            0.006140135508030653,
+            0.006493996363133192
+          ]
+        },
+        {
+          "frame": 2930,
+          "sites": 5508,
+          "visible": 2139,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0038324594497680664,
+          "active_projection_median_mm": 8.806511759757996,
+          "active_native_bend_mm": [
+            0.17456497251987457,
+            7.737618350982666,
+            19.543540954589844,
+            28.93372688293457,
+            48.644378662109375
+          ],
+          "active_local_angle_range": [
+            -0.006515441462397575,
+            -0.00620373273268342,
+            -0.00012342775880824775,
+            0.006140135508030653,
+            0.006493996363133192
+          ]
+        },
+        {
+          "frame": 2976,
+          "sites": 5508,
+          "visible": 2139,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0038324594497680664,
+          "active_projection_median_mm": 8.806511759757996,
+          "active_native_bend_mm": [
+            0.17456497251987457,
+            7.737618350982666,
+            19.543540954589844,
+            28.93372688293457,
+            48.644378662109375
+          ],
+          "active_local_angle_range": [
+            -0.006515441462397575,
+            -0.00620373273268342,
+            -0.00012342775880824775,
+            0.006140135508030653,
+            0.006493996363133192
+          ]
+        },
+        {
+          "frame": 2982,
+          "sites": 5508,
+          "visible": 2139,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0038324594497680664,
+          "active_projection_median_mm": 8.806511759757996,
+          "active_native_bend_mm": [
+            0.17456497251987457,
+            7.737618350982666,
+            19.543540954589844,
+            28.93372688293457,
+            48.644378662109375
+          ],
+          "active_local_angle_range": [
+            -0.006515441462397575,
+            -0.00620373273268342,
+            -0.00012342775880824775,
+            0.006140135508030653,
+            0.006493996363133192
+          ]
+        },
+        {
+          "frame": 2993,
+          "sites": 5508,
+          "visible": 2139,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0038324594497680664,
+          "active_projection_median_mm": 8.806511759757996,
+          "active_native_bend_mm": [
+            0.17456497251987457,
+            7.737618350982666,
+            19.543540954589844,
+            28.93372688293457,
+            48.644378662109375
+          ],
+          "active_local_angle_range": [
+            -0.006515441462397575,
+            -0.00620373273268342,
+            -0.00012342775880824775,
+            0.006140135508030653,
+            0.006493996363133192
+          ]
+        },
+        {
+          "frame": 3004,
+          "sites": 5508,
+          "visible": 2139,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0038324594497680664,
+          "active_projection_median_mm": 8.806511759757996,
+          "active_native_bend_mm": [
+            0.17456497251987457,
+            7.737618350982666,
+            19.543540954589844,
+            28.93372688293457,
+            48.644378662109375
+          ],
+          "active_local_angle_range": [
+            -0.006515441462397575,
+            -0.00620373273268342,
+            -0.00012342775880824775,
+            0.006140135508030653,
+            0.006493996363133192
+          ]
+        },
+        {
+          "frame": 3040,
+          "sites": 5508,
+          "visible": 2139,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0038324594497680664,
+          "active_projection_median_mm": 8.806511759757996,
+          "active_native_bend_mm": [
+            0.17456497251987457,
+            7.737618350982666,
+            19.543540954589844,
+            28.93372688293457,
+            48.644378662109375
+          ],
+          "active_local_angle_range": [
+            -0.006515441462397575,
+            -0.00620373273268342,
+            -0.00012342775880824775,
+            0.006140135508030653,
+            0.006493996363133192
+          ]
+        },
+        {
+          "frame": 3078,
+          "sites": 5508,
+          "visible": 2139,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0038324594497680664,
+          "active_projection_median_mm": 8.806511759757996,
+          "active_native_bend_mm": [
+            0.17456497251987457,
+            7.737618350982666,
+            19.543540954589844,
+            28.93372688293457,
+            48.644378662109375
+          ],
+          "active_local_angle_range": [
+            -0.006515441462397575,
+            -0.00620373273268342,
+            -0.00012342775880824775,
+            0.006140135508030653,
+            0.006493996363133192
+          ]
+        },
+        {
+          "frame": 3098,
+          "sites": 5508,
+          "visible": 2139,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0038324594497680664,
+          "active_projection_median_mm": 8.806511759757996,
+          "active_native_bend_mm": [
+            0.17456497251987457,
+            7.737618350982666,
+            19.543540954589844,
+            28.93372688293457,
+            48.644378662109375
+          ],
+          "active_local_angle_range": [
+            -0.006515441462397575,
+            -0.00620373273268342,
+            -0.00012342775880824775,
+            0.006140135508030653,
+            0.006493996363133192
+          ]
+        },
+        {
+          "frame": 3120,
+          "sites": 5508,
+          "visible": 2139,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0038324594497680664,
+          "active_projection_median_mm": 8.806511759757996,
+          "active_native_bend_mm": [
+            0.17456497251987457,
+            7.737618350982666,
+            19.543540954589844,
+            28.93372688293457,
+            48.644378662109375
+          ],
+          "active_local_angle_range": [
+            -0.006515441462397575,
+            -0.00620373273268342,
+            -0.00012342775880824775,
+            0.006140135508030653,
+            0.006493996363133192
+          ]
+        }
+      ],
+      "exact_local_pre_post_difference_error": 0.0
+    },
+    "Acer | sheltered lateral fans": {
+      "role": "sheltered",
+      "visible_summary": {
+        "frames": [
+          2696,
+          2708
+        ],
+        "tracked_visibly_living_seats": 2608,
+        "native_angle_to_local_bend_velocity_before": 0.11114525231807253,
+        "native_angle_to_local_bend_velocity_after": 0.48385552347933913,
+        "native_local_branch_speed_max_mm": 6.5534766763448715,
+        "visibly_changed_seat_dates": 38122
+      },
+      "dates": [
+        {
+          "frame": 1,
+          "sites": 3214,
+          "visible": 0,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 4,
+          "sites": 3214,
+          "visible": 0,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 5,
+          "sites": 3214,
+          "visible": 0,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 19,
+          "sites": 3214,
+          "visible": 0,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 24,
+          "sites": 3214,
+          "visible": 0,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 45,
+          "sites": 3214,
+          "visible": 0,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 89,
+          "sites": 3214,
+          "visible": 0,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 230,
+          "sites": 3214,
+          "visible": 0,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 725,
+          "sites": 3214,
+          "visible": 26,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.05613207817077637,
+          "active_projection_median_mm": 2.805931493639946,
+          "active_native_bend_mm": [
+            2.9858193397521973,
+            3.516162872314453,
+            9.587407112121582,
+            15.846209526062012,
+            15.913881301879883
+          ],
+          "active_local_angle_range": [
+            -0.05613204836845398,
+            -0.036096902564167976,
+            -0.013484411872923374,
+            0.027849205769598484,
+            0.057405903935432434
+          ]
+        },
+        {
+          "frame": 1087,
+          "sites": 3214,
+          "visible": 568,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.1169925332069397,
+          "active_projection_median_mm": 4.7585442662239075,
+          "active_native_bend_mm": [
+            2.9895474910736084,
+            8.937385559082031,
+            14.037620067596436,
+            22.15233039855957,
+            43.8194465637207
+          ],
+          "active_local_angle_range": [
+            -0.09345581382513046,
+            -0.06905487328767776,
+            -0.02547682449221611,
+            0.06034415774047376,
+            0.1169925406575203
+          ]
+        },
+        {
+          "frame": 1580,
+          "sites": 3214,
+          "visible": 1695,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0037189126014709473,
+          "active_projection_median_mm": 6.856109015643597,
+          "active_native_bend_mm": [
+            1.6118146181106567,
+            10.472689628601074,
+            19.235048294067383,
+            26.936376571655273,
+            42.67375183105469
+          ],
+          "active_local_angle_range": [
+            -0.007296665571630001,
+            -0.004976199474185705,
+            0.0011770520359277725,
+            0.005723426304757597,
+            0.007122543640434742
+          ]
+        },
+        {
+          "frame": 2200,
+          "sites": 3214,
+          "visible": 3214,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.058368682861328125,
+          "active_projection_median_mm": 4.6487366780638695,
+          "active_native_bend_mm": [
+            2.0325264930725098,
+            5.5736908435821535,
+            12.793931007385254,
+            28.20285034179689,
+            53.719383239746094
+          ],
+          "active_local_angle_range": [
+            -0.05836867913603783,
+            -0.0403925433754921,
+            -0.0005556626420002431,
+            0.031287391111254705,
+            0.05810089409351349
+          ]
+        },
+        {
+          "frame": 2450,
+          "sites": 3214,
+          "visible": 12,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 2673,
+          "sites": 3214,
+          "visible": 2608,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.10811907052993774,
+          "active_projection_median_mm": 9.305799379944801,
+          "active_native_bend_mm": [
+            15.119636535644531,
+            24.561281204223633,
+            28.486733436584473,
+            38.093849182128906,
+            50.3515625
+          ],
+          "active_local_angle_range": [
+            -0.10458829253911972,
+            -0.08733582049608231,
+            0.019639833830296993,
+            0.08916834369301797,
+            0.10811906307935715
+          ]
+        },
+        {
+          "frame": 2696,
+          "sites": 3214,
+          "visible": 2608,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.12121623754501343,
+          "active_projection_median_mm": 5.824006628245115,
+          "active_native_bend_mm": [
+            4.148055553436279,
+            8.80085563659668,
+            17.363466262817383,
+            42.713504791259766,
+            76.22425842285156
+          ],
+          "active_local_angle_range": [
+            -0.11899410933256149,
+            -0.07738195955753327,
+            0.023236737586557865,
+            0.08078066557645798,
+            0.12121625989675522
+          ]
+        },
+        {
+          "frame": 2697,
+          "sites": 3214,
+          "visible": 2608,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.12057924270629883,
+          "active_projection_median_mm": 4.82766330242157,
+          "active_native_bend_mm": [
+            3.44408917427063,
+            7.790433406829834,
+            16.242868423461914,
+            41.32654571533203,
+            72.17963409423828
+          ],
+          "active_local_angle_range": [
+            -0.11731988936662674,
+            -0.07013187929987907,
+            0.01744183897972107,
+            0.07841424345970155,
+            0.12057923525571823
+          ]
+        },
+        {
+          "frame": 2698,
+          "sites": 3214,
+          "visible": 2608,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.11988306045532227,
+          "active_projection_median_mm": 3.9877332746982574,
+          "active_native_bend_mm": [
+            2.423534870147705,
+            6.7457380294799805,
+            15.988758563995361,
+            40.328182220458984,
+            67.98627471923828
+          ],
+          "active_local_angle_range": [
+            -0.11557485908269882,
+            -0.06403739005327225,
+            0.007168971933424473,
+            0.07736372053623203,
+            0.11988303810358047
+          ]
+        },
+        {
+          "frame": 2699,
+          "sites": 3214,
+          "visible": 2608,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.11905652284622192,
+          "active_projection_median_mm": 3.6889866460114717,
+          "active_native_bend_mm": [
+            0.8782181143760681,
+            5.5395283699035645,
+            15.596957683563232,
+            39.11103820800781,
+            63.350990295410156
+          ],
+          "active_local_angle_range": [
+            -0.11411561816930771,
+            -0.06049432344734669,
+            -0.0005600018776021898,
+            0.07577036321163177,
+            0.11905651539564133
+          ]
+        },
+        {
+          "frame": 2700,
+          "sites": 3214,
+          "visible": 2608,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.11793851852416992,
+          "active_projection_median_mm": 3.7761160638183355,
+          "active_native_bend_mm": [
+            1.551923155784607,
+            5.325259208679199,
+            15.27131462097168,
+            37.50190353393555,
+            58.010337829589844
+          ],
+          "active_local_angle_range": [
+            -0.11196453124284744,
+            -0.05911297127604485,
+            -0.007753117475658655,
+            0.07357937991619111,
+            0.11793851852416992
+          ]
+        },
+        {
+          "frame": 2701,
+          "sites": 3214,
+          "visible": 2608,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.11631971597671509,
+          "active_projection_median_mm": 3.763312939554453,
+          "active_native_bend_mm": [
+            1.187984824180603,
+            5.230356693267822,
+            15.65237283706665,
+            36.30581283569336,
+            51.97428512573242
+          ],
+          "active_local_angle_range": [
+            -0.11006621271371841,
+            -0.05813334919512272,
+            -0.010028597433120012,
+            0.07243367955088617,
+            0.11631974577903748
+          ]
+        },
+        {
+          "frame": 2702,
+          "sites": 3214,
+          "visible": 2608,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.11641085147857666,
+          "active_projection_median_mm": 3.788790199905634,
+          "active_native_bend_mm": [
+            1.8974061012268066,
+            4.801179885864258,
+            15.902177333831787,
+            35.25865936279297,
+            46.017723083496094
+          ],
+          "active_local_angle_range": [
+            -0.10881398618221283,
+            -0.0572617657482624,
+            -0.00984793296083808,
+            0.07325111255049706,
+            0.11641080677509308
+          ]
+        },
+        {
+          "frame": 2703,
+          "sites": 3214,
+          "visible": 2608,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.11641708016395569,
+          "active_projection_median_mm": 3.790170419961214,
+          "active_native_bend_mm": [
+            1.7022672891616821,
+            4.902525424957275,
+            16.38823413848877,
+            33.771446228027344,
+            40.68255615234375
+          ],
+          "active_local_angle_range": [
+            -0.10708770155906677,
+            -0.05754051320254803,
+            -0.007648302474990487,
+            0.07328998744487762,
+            0.11641709506511688
+          ]
+        },
+        {
+          "frame": 2704,
+          "sites": 3214,
+          "visible": 2608,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.11624476313591003,
+          "active_projection_median_mm": 3.794686868786812,
+          "active_native_bend_mm": [
+            1.143432855606079,
+            5.7470383644104,
+            17.436416625976562,
+            31.97422218322754,
+            37.27193832397461
+          ],
+          "active_local_angle_range": [
+            -0.10515163093805313,
+            -0.059880467131733894,
+            -0.005613437853753567,
+            0.07415092810988427,
+            0.11624474078416824
+          ]
+        },
+        {
+          "frame": 2705,
+          "sites": 3214,
+          "visible": 2608,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.11573407053947449,
+          "active_projection_median_mm": 4.161151126027107,
+          "active_native_bend_mm": [
+            1.5057367086410522,
+            7.22694206237793,
+            18.772903442382812,
+            30.2266845703125,
+            35.34059143066406
+          ],
+          "active_local_angle_range": [
+            -0.10303183645009995,
+            -0.06474668309092521,
+            -0.001644163392484188,
+            0.07586101964116097,
+            0.11573406308889389
+          ]
+        },
+        {
+          "frame": 2706,
+          "sites": 3214,
+          "visible": 2608,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.11450126767158508,
+          "active_projection_median_mm": 4.578533582389355,
+          "active_native_bend_mm": [
+            3.8324596881866455,
+            8.878669738769531,
+            19.66658115386963,
+            28.318716049194336,
+            33.72563552856445
+          ],
+          "active_local_angle_range": [
+            -0.10069109499454498,
+            -0.06836891695857047,
+            0.0004197731614112854,
+            0.07895115166902543,
+            0.11450125277042389
+          ]
+        },
+        {
+          "frame": 2707,
+          "sites": 3214,
+          "visible": 2608,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.1125832349061966,
+          "active_projection_median_mm": 4.775865003466606,
+          "active_native_bend_mm": [
+            5.294434070587158,
+            10.175518989562988,
+            19.628477096557617,
+            26.101064682006836,
+            31.800716400146484
+          ],
+          "active_local_angle_range": [
+            -0.1018729954957962,
+            -0.06863752007484436,
+            0.002546612871810794,
+            0.07968888729810715,
+            0.11258324980735779
+          ]
+        },
+        {
+          "frame": 2708,
+          "sites": 3214,
+          "visible": 2608,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.11109161376953125,
+          "active_projection_median_mm": 4.961430095136166,
+          "active_native_bend_mm": [
+            6.7712931632995605,
+            10.87021255493164,
+            18.711467742919922,
+            23.845947265625,
+            29.913694381713867
+          ],
+          "active_local_angle_range": [
+            -0.1046200841665268,
+            -0.06786774694919587,
+            0.005092031089589,
+            0.07916375622153282,
+            0.11109162122011185
+          ]
+        },
+        {
+          "frame": 2790,
+          "sites": 3214,
+          "visible": 2010,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 2930,
+          "sites": 3214,
+          "visible": 0,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 2976,
+          "sites": 3214,
+          "visible": 0,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 2982,
+          "sites": 3214,
+          "visible": 0,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 2993,
+          "sites": 3214,
+          "visible": 0,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 3004,
+          "sites": 3214,
+          "visible": 0,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 3040,
+          "sites": 3214,
+          "visible": 0,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 3078,
+          "sites": 3214,
+          "visible": 0,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 3098,
+          "sites": 3214,
+          "visible": 0,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 3120,
+          "sites": 3214,
+          "visible": 0,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        }
+      ],
+      "exact_local_pre_post_difference_error": 0.0
+    },
+    "Acer | cohort stations 4": {
+      "role": "crown",
+      "visible_summary": {
+        "frames": [
+          2696,
+          2708
+        ],
+        "tracked_visibly_living_seats": 15593,
+        "native_angle_to_local_bend_velocity_before": 0.04754445410804983,
+        "native_angle_to_local_bend_velocity_after": 0.47193753454345955,
+        "native_local_branch_speed_max_mm": 13.541363179683685,
+        "visibly_changed_seat_dates": 205476
+      },
+      "dates": [
+        {
+          "frame": 1,
+          "sites": 15593,
+          "visible": 0,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 4,
+          "sites": 15593,
+          "visible": 0,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 5,
+          "sites": 15593,
+          "visible": 0,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 19,
+          "sites": 15593,
+          "visible": 0,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 24,
+          "sites": 15593,
+          "visible": 0,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 45,
+          "sites": 15593,
+          "visible": 0,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 89,
+          "sites": 15593,
+          "visible": 0,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 230,
+          "sites": 15593,
+          "visible": 0,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 725,
+          "sites": 15593,
+          "visible": 0,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 1087,
+          "sites": 15593,
+          "visible": 0,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 1580,
+          "sites": 15593,
+          "visible": 0,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 2200,
+          "sites": 15593,
+          "visible": 0,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 2450,
+          "sites": 15593,
+          "visible": 0,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 2673,
+          "sites": 15593,
+          "visible": 15593,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.09730470180511475,
+          "active_projection_median_mm": 13.375983573496342,
+          "active_native_bend_mm": [
+            5.748103618621826,
+            20.47625389099121,
+            35.688846588134766,
+            55.61171951293946,
+            85.42424774169922
+          ],
+          "active_local_angle_range": [
+            -0.09639225900173187,
+            -0.07022511959075928,
+            -0.012917080894112587,
+            0.07238083630800247,
+            0.09730473160743713
+          ]
+        },
+        {
+          "frame": 2696,
+          "sites": 15593,
+          "visible": 15593,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.10980159044265747,
+          "active_projection_median_mm": 10.451064445078373,
+          "active_native_bend_mm": [
+            3.213071584701538,
+            14.82963161468506,
+            36.839046478271484,
+            73.5901824951172,
+            106.10258483886719
+          ],
+          "active_local_angle_range": [
+            -0.10980160534381866,
+            -0.08111826181411744,
+            -0.003876734059303999,
+            0.06766788959503178,
+            0.10935353487730026
+          ]
+        },
+        {
+          "frame": 2697,
+          "sites": 15593,
+          "visible": 15593,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.10901927947998047,
+          "active_projection_median_mm": 8.913467638194561,
+          "active_native_bend_mm": [
+            1.4132262468338013,
+            12.229906845092774,
+            33.94459915161133,
+            68.64743194580079,
+            95.95589447021484
+          ],
+          "active_local_angle_range": [
+            -0.10901935398578644,
+            -0.07635064125061035,
+            -0.0016645702999085188,
+            0.06453398019075396,
+            0.10874529927968979
+          ]
+        },
+        {
+          "frame": 2698,
+          "sites": 15593,
+          "visible": 15593,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.10812491178512573,
+          "active_projection_median_mm": 8.218755014240742,
+          "active_native_bend_mm": [
+            1.258885383605957,
+            10.79458122253418,
+            31.08987808227539,
+            63.27505722045899,
+            90.01327514648438
+          ],
+          "active_local_angle_range": [
+            -0.10794751346111298,
+            -0.07176024317741395,
+            -0.00024659864720888436,
+            0.06267312616109849,
+            0.10812490433454514
+          ]
+        },
+        {
+          "frame": 2699,
+          "sites": 15593,
+          "visible": 15593,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.10731720924377441,
+          "active_projection_median_mm": 8.26014019548893,
+          "active_native_bend_mm": [
+            2.8172760009765625,
+            11.168199729919433,
+            28.32396697998047,
+            57.39343109130859,
+            82.90796661376953
+          ],
+          "active_local_angle_range": [
+            -0.10655812919139862,
+            -0.06721288412809372,
+            0.0004022338835056871,
+            0.062344896793365495,
+            0.1073172390460968
+          ]
+        },
+        {
+          "frame": 2700,
+          "sites": 15593,
+          "visible": 15593,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.10619616508483887,
+          "active_projection_median_mm": 8.38356465101242,
+          "active_native_bend_mm": [
+            0.8837546706199646,
+            11.407284355163574,
+            26.11212730407715,
+            51.721383666992196,
+            74.70782470703125
+          ],
+          "active_local_angle_range": [
+            -0.10483778268098831,
+            -0.06245134696364403,
+            0.001517435535788536,
+            0.06420966386795045,
+            0.10619622468948364
+          ]
+        },
+        {
+          "frame": 2701,
+          "sites": 15593,
+          "visible": 15593,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.10462939739227295,
+          "active_projection_median_mm": 8.259626105427742,
+          "active_native_bend_mm": [
+            0.453987181186676,
+            10.918486595153809,
+            24.692373275756836,
+            46.79706344604493,
+            66.09071350097656
+          ],
+          "active_local_angle_range": [
+            -0.10254479199647903,
+            -0.0587451845407486,
+            0.002547602402046323,
+            0.06504019498825075,
+            0.10462939739227295
+          ]
+        },
+        {
+          "frame": 2702,
+          "sites": 15593,
+          "visible": 15593,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.10260200500488281,
+          "active_projection_median_mm": 7.871442474424839,
+          "active_native_bend_mm": [
+            0.9564799666404724,
+            10.01418628692627,
+            23.257381439208984,
+            42.48102951049805,
+            58.75200271606445
+          ],
+          "active_local_angle_range": [
+            -0.09948751330375671,
+            -0.055092870444059375,
+            0.0037760043051093817,
+            0.06417247205972675,
+            0.1026020497083664
+          ]
+        },
+        {
+          "frame": 2703,
+          "sites": 15593,
+          "visible": 15593,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.10041391849517822,
+          "active_projection_median_mm": 7.312186993658543,
+          "active_native_bend_mm": [
+            1.3530949354171753,
+            9.244787979125977,
+            21.781490325927734,
+            38.58424224853517,
+            51.19780349731445
+          ],
+          "active_local_angle_range": [
+            -0.09581323713064194,
+            -0.05177224650979042,
+            0.005643232725560665,
+            0.06204729080200196,
+            0.10041392594575882
+          ]
+        },
+        {
+          "frame": 2704,
+          "sites": 15593,
+          "visible": 15593,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.09731411933898926,
+          "active_projection_median_mm": 7.274364121258259,
+          "active_native_bend_mm": [
+            0.4917532205581665,
+            9.662743759155273,
+            20.883399963378906,
+            34.51201477050782,
+            45.64261245727539
+          ],
+          "active_local_angle_range": [
+            -0.09296728670597076,
+            -0.050648410618305204,
+            0.006324099376797676,
+            0.059507013857364656,
+            0.09731411933898926
+          ]
+        },
+        {
+          "frame": 2705,
+          "sites": 15593,
+          "visible": 15593,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0953361988067627,
+          "active_projection_median_mm": 7.621384225785732,
+          "active_native_bend_mm": [
+            0.8277500867843628,
+            10.289843368530274,
+            20.7351016998291,
+            31.130212783813477,
+            41.00537109375
+          ],
+          "active_local_angle_range": [
+            -0.09382827579975128,
+            -0.05262063145637512,
+            0.00625609140843153,
+            0.0589420385658741,
+            0.09533626586198807
+          ]
+        },
+        {
+          "frame": 2706,
+          "sites": 15593,
+          "visible": 15593,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.09429877996444702,
+          "active_projection_median_mm": 8.030673488974571,
+          "active_native_bend_mm": [
+            1.2135781049728394,
+            10.62741756439209,
+            20.854299545288086,
+            29.89170112609864,
+            39.155792236328125
+          ],
+          "active_local_angle_range": [
+            -0.09429878741502762,
+            -0.05544224679470062,
+            0.0047776587307453156,
+            0.06161703020334245,
+            0.0920497253537178
+          ]
+        },
+        {
+          "frame": 2707,
+          "sites": 15593,
+          "visible": 15593,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.09316703677177429,
+          "active_projection_median_mm": 8.428872562944889,
+          "active_native_bend_mm": [
+            1.7150099277496338,
+            11.275510597229005,
+            20.767446517944336,
+            29.816785430908205,
+            43.52997970581055
+          ],
+          "active_local_angle_range": [
+            -0.0931670293211937,
+            -0.05711784511804581,
+            0.0019770606886595488,
+            0.06382507681846619,
+            0.09209326654672623
+          ]
+        },
+        {
+          "frame": 2708,
+          "sites": 15593,
+          "visible": 15593,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.09571456909179688,
+          "active_projection_median_mm": 8.71514342725277,
+          "active_native_bend_mm": [
+            3.0858099460601807,
+            11.966066932678222,
+            20.761377334594727,
+            30.64446601867676,
+            47.648929595947266
+          ],
+          "active_local_angle_range": [
+            -0.09068216383457184,
+            -0.058555327355861664,
+            -0.0010058089392259717,
+            0.0650588095188141,
+            0.09571466594934464
+          ]
+        },
+        {
+          "frame": 2790,
+          "sites": 15593,
+          "visible": 14993,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 2930,
+          "sites": 15593,
+          "visible": 15593,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 2976,
+          "sites": 15593,
+          "visible": 13762,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 2982,
+          "sites": 15593,
+          "visible": 9739,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 2993,
+          "sites": 15593,
+          "visible": 1179,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 3004,
+          "sites": 15593,
+          "visible": 0,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 3040,
+          "sites": 15593,
+          "visible": 15593,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 3078,
+          "sites": 15593,
+          "visible": 15593,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 3098,
+          "sites": 15593,
+          "visible": 15593,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        },
+        {
+          "frame": 3120,
+          "sites": 15593,
+          "visible": 15593,
+          "retained_pivots_exact": true,
+          "retained_existing_detach_exact": true,
+          "max_visible_angle_delta": 0.0,
+          "active_projection_median_mm": null,
+          "active_native_bend_mm": [],
+          "active_local_angle_range": []
+        }
+      ],
+      "exact_local_pre_post_difference_error": 0.0
+    }
+  },
+  "scope": "Uses the actual reopened native actor stacks (including their old lattice) in an unsaved, isolated readback. No claim of measured outdoor wind, drag, velocity or leaf collisions."
+}

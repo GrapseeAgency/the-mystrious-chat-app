@@ -1,0 +1,3232 @@
+{
+  "source_sha256": "0b0d4a671f470c65149dfd1172641d6b433e51b54442402f19a4d2156297aaf1",
+  "actors": {
+    "Acer | young leaf pairs · original node stations": {
+      "verts": 5508,
+      "id": "Acer | first opposite leaves",
+      "rotation_mode": "XYZ",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mods": [
+        {
+          "type": "NODES",
+          "name": "Travel with the elongating shoot",
+          "group": "Acer | sockets travel on extending internodes",
+          "lattice": null,
+          "lattice_strength": null,
+          "lattice_vertex_group": null
+        },
+        {
+          "type": "LATTICE",
+          "name": "Opening breeze",
+          "group": null,
+          "lattice": "Acer | higher resolution sway · leeward shoulder",
+          "lattice_strength": 1.0,
+          "lattice_vertex_group": ""
+        },
+        {
+          "type": "NODES",
+          "name": "Maple | Finding the Crown · Keep each original bud and blade o",
+          "group": "Maple | Finding the Crown · The leaves move on their own exist",
+          "lattice": null,
+          "lattice_strength": null,
+          "lattice_vertex_group": null
+        },
+        {
+          "type": "NODES",
+          "name": "Leaf emergence",
+          "group": "Maple | Breath in the Crown · A shared wind through the younge",
+          "lattice": null,
+          "lattice_strength": null,
+          "lattice_vertex_group": null
+        }
+      ],
+      "attrs": [
+        [
+          "first_flush",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "last_flush",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "bud_break",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "abscission",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "float_days",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "sway",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "amplitude",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "retention",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "chord_m",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "bud_birth",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "bud_mask",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "previous_bud_birth",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "previous_opening",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "emergence",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "extension_end",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "chord_before_summer",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "wr_age_limit",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "wr_shelter",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "breath_sheltered_fan",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "variant",
+          "POINT",
+          "INT"
+        ],
+        [
+          "shoot_id",
+          "POINT",
+          "INT"
+        ],
+        [
+          "finding_crown_owner_slot",
+          "POINT",
+          "INT"
+        ],
+        [
+          "position",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "rest_facing",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "ground_facing",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "landing_delta",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "landing_point_m",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "bud_facing",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "folded_socket",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "wr_touch",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "wr_slide",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "fg_compact",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "breath_original_seat",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          ".select_vert",
+          "POINT",
+          "BOOLEAN"
+        ],
+        [
+          "sharp_face",
+          "FACE",
+          "BOOLEAN"
+        ]
+      ]
+    },
+    "Acer | sheltered lateral fans": {
+      "verts": 3214,
+      "id": "Acer | on the short lateral shoots",
+      "rotation_mode": "XYZ",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mods": [
+        {
+          "type": "NODES",
+          "name": "Travel with the elongating shoot",
+          "group": "Acer | sockets travel on extending internodes",
+          "lattice": null,
+          "lattice_strength": null,
+          "lattice_vertex_group": null
+        },
+        {
+          "type": "LATTICE",
+          "name": "Opening breeze",
+          "group": null,
+          "lattice": "Acer | higher resolution sway · leeward shoulder",
+          "lattice_strength": 1.0,
+          "lattice_vertex_group": ""
+        },
+        {
+          "type": "NODES",
+          "name": "Leaf emergence",
+          "group": "Maple | Breath in the Crown · A shared wind through the younge",
+          "lattice": null,
+          "lattice_strength": null,
+          "lattice_vertex_group": null
+        }
+      ],
+      "attrs": [
+        [
+          "first_flush",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "last_flush",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "bud_break",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "abscission",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "float_days",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "sway",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "amplitude",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "retention",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "chord_m",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "bud_birth",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "bud_mask",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "emergence",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "extension_end",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "prior_to_flight_last_flush",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "prior_to_flight_chord_m",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "wr_age_limit",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "wr_shelter",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "breath_sheltered_fan",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "variant",
+          "POINT",
+          "INT"
+        ],
+        [
+          "shoot_id",
+          "POINT",
+          "INT"
+        ],
+        [
+          "position",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "rest_facing",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "ground_facing",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "landing_delta",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "landing_point_m",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "bud_facing",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "folded_socket",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "wr_touch",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "wr_slide",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "fg_compact",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "breath_original_seat",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          ".select_vert",
+          "POINT",
+          "BOOLEAN"
+        ],
+        [
+          "sharp_face",
+          "FACE",
+          "BOOLEAN"
+        ]
+      ]
+    },
+    "Acer | cohort stations 4": {
+      "verts": 15593,
+      "id": "Acer | cohort stations 4",
+      "rotation_mode": "XYZ",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mods": [
+        {
+          "type": "LATTICE",
+          "name": "Breeze | shared branch space",
+          "group": null,
+          "lattice": "Acer | higher resolution sway · leeward shoulder",
+          "lattice_strength": 1.0,
+          "lattice_vertex_group": ""
+        },
+        {
+          "type": "NODES",
+          "name": "Growth · stations and cohorts",
+          "group": "Maple | A Quieter Fall · Retimed leaf flight 01",
+          "lattice": null,
+          "lattice_strength": null,
+          "lattice_vertex_group": null
+        }
+      ],
+      "attrs": [
+        [
+          "first_flush",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "last_flush",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "bud_break",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "abscission",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "float_days",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "sway",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "amplitude",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "retention",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "chord_m",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "bud_birth",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "bud_mask",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "chord_before_summer",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "old_bud_break",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "old_abscission",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "prior_to_flight_chord_m",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "prior_to_flight_abscission",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "wr_age_limit",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "wr_shelter",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "variant",
+          "POINT",
+          "INT"
+        ],
+        [
+          "shoot_id",
+          "POINT",
+          "INT"
+        ],
+        [
+          "position",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "rest_facing",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "ground_facing",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "landing_delta",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "bud_facing",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "landing_point_m",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "prior_to_flight_rest_facing",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "wr_touch",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "wr_slide",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "fg_compact",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          ".select_vert",
+          "POINT",
+          "BOOLEAN"
+        ],
+        [
+          "sharp_face",
+          "FACE",
+          "BOOLEAN"
+        ]
+      ]
+    },
+    "Kaede | fine paired mounts": {
+      "verts": 332,
+      "id": "Kaede | fine paired mounts",
+      "rotation_mode": "XYZ",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mods": [
+        {
+          "type": "LATTICE",
+          "name": "Breeze | shared branch space",
+          "group": null,
+          "lattice": "Acer | higher resolution sway · leeward shoulder",
+          "lattice_strength": 1.0,
+          "lattice_vertex_group": ""
+        },
+        {
+          "type": "NODES",
+          "name": "Kaede | seasonal cohort",
+          "group": "Maple | A Quieter Fall · Retimed leaf flight 01",
+          "lattice": null,
+          "lattice_strength": null,
+          "lattice_vertex_group": null
+        }
+      ],
+      "attrs": [
+        [
+          "first_flush",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "last_flush",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "bud_break",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "abscission",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "float_days",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "retention",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "sway",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "amplitude",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "chord_m",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "bud_birth",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "bud_mask",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "chord_before_summer",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "old_bud_break",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "old_abscission",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "prior_to_flight_chord_m",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "prior_to_flight_abscission",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "before_spacing_chord_m",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "wr_age_limit",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "wr_shelter",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "variant",
+          "POINT",
+          "INT"
+        ],
+        [
+          "shoot_id",
+          "POINT",
+          "INT"
+        ],
+        [
+          "position",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "rest_facing",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "bud_facing",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "ground_facing",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "landing_delta",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "landing_point_m",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "prior_to_flight_rest_facing",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "before_spacing_rest_facing",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "wr_touch",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "wr_slide",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "fg_compact",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          ".select_vert",
+          "POINT",
+          "BOOLEAN"
+        ],
+        [
+          "sharp_face",
+          "FACE",
+          "BOOLEAN"
+        ]
+      ]
+    },
+    "After the Rain | Three pairs on new wood": {
+      "verts": 3030,
+      "id": "After the Rain | Three pairs on new wood",
+      "rotation_mode": "XYZ",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mods": [
+        {
+          "type": "NODES",
+          "name": "Bud to wood",
+          "group": "After the Rain | Taking the light",
+          "lattice": null,
+          "lattice_strength": null,
+          "lattice_vertex_group": null
+        },
+        {
+          "type": "NODES",
+          "name": "Leaf pairs",
+          "group": "Maple | A Quieter Fall · Retimed leaf flight 01",
+          "lattice": null,
+          "lattice_strength": null,
+          "lattice_vertex_group": null
+        }
+      ],
+      "attrs": [
+        [
+          "first_flush",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "last_flush",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "bud_break",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "abscission",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "float_days",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "sway",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "amplitude",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "retention",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "chord_m",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "bud_birth",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "bud_mask",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "wr_shelter",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "wr_age_limit",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "ar_index",
+          "POINT",
+          "FLOAT"
+        ],
+        [
+          "variant",
+          "POINT",
+          "INT"
+        ],
+        [
+          "shoot_id",
+          "POINT",
+          "INT"
+        ],
+        [
+          "fg_socket",
+          "POINT",
+          "INT"
+        ],
+        [
+          "position",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "rest_facing",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "ground_facing",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "landing_delta",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "landing_point_m",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "bud_facing",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "wr_touch",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "wr_slide",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "fg_compact",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "ar_mid",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          "ar_open",
+          "POINT",
+          "FLOAT_VECTOR"
+        ],
+        [
+          ".select_vert",
+          "POINT",
+          "BOOLEAN"
+        ],
+        [
+          "sharp_face",
+          "FACE",
+          "BOOLEAN"
+        ]
+      ]
+    }
+  },
+  "lattices": {
+    "Acer | higher resolution sway · leeward shoulder": {
+      "transform": [
+        [
+          0.8149999976158142,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.8149999976158142,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.2750000059604645,
+          1.9249999523162842
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dims": [
+        11,
+        11,
+        23
+      ],
+      "keys": [
+        "Basis",
+        "01 | Low prevailing gust",
+        "02 | Side-to-side release",
+        "03 | Canopy lag",
+        "04 | Leeward tips",
+        "05 | Crown shelves · mature habit",
+        "06 | Spread into the light",
+        "07 | Air over the outer fans",
+        "08 | Returning undercurrent",
+        "09 | Young arms follow the opening",
+        "10 | Weight of a green crown",
+        "11 | Breath through the forks",
+        "12 | Rebound along the grain",
+        "13 | Fans of light",
+        "14 | Looking for the light",
+        "15 | Headroom at the fork",
+        "16 | Layered crown",
+        "17 | Reaching beyond the shade",
+        "18 | First lean and recovery",
+        "19 | Gusts between the branches"
+      ],
+      "actions": [
+        "key_blocks[\"01 | Low prevailing gust\"].value",
+        "key_blocks[\"02 | Side-to-side release\"].value",
+        "key_blocks[\"03 | Canopy lag\"].value",
+        "key_blocks[\"04 | Leeward tips\"].value",
+        "key_blocks[\"05 | Crown shelves · mature habit\"].value",
+        "key_blocks[\"06 | Spread into the light\"].value",
+        "key_blocks[\"07 | Air over the outer fans\"].value",
+        "key_blocks[\"08 | Returning undercurrent\"].value",
+        "key_blocks[\"09 | Young arms follow the opening\"].value",
+        "key_blocks[\"10 | Weight of a green crown\"].value",
+        "key_blocks[\"11 | Breath through the forks\"].value",
+        "key_blocks[\"12 | Rebound along the grain\"].value",
+        "key_blocks[\"13 | Fans of light\"].value",
+        "key_blocks[\"14 | Looking for the light\"].value",
+        "key_blocks[\"15 | Headroom at the fork\"].value",
+        "key_blocks[\"16 | Layered crown\"].value",
+        "key_blocks[\"17 | Reaching beyond the shade\"].value",
+        "key_blocks[\"18 | First lean and recovery\"].value",
+        "key_blocks[\"19 | Gusts between the branches\"].value"
+      ],
+      "direct_actors": 19581,
+      "example_members": [
+        "Wood 1c73bbb2b483902c68e1709e",
+        "Wood 7928c7472851f08047bb4eff",
+        "Wood 69992a4c7c551935773bc78c",
+        "Wood 5605921e51ec388888360bb9",
+        "Wood a6e2bf1a36d1bb3b1a094056",
+        "Wood 21eb96442b45c2013317a22b",
+        "Wood 9b4a6491397392ad33de4efc",
+        "Wood 6df1999da02e3657d127ea42",
+        "Wood 2e31c1cfebe2b7ef5cd29819",
+        "Wood 2a5dfea0f101c753481dac3d"
+      ]
+    }
+  },
+  "results": {
+    "Acer | young leaf pairs · original node stations": [
+      {
+        "frame": 1,
+        "index_count": 829,
+        "active": 10,
+        "delta_all_mm": [
+          0.26983851194381714,
+          4.433587551116943,
+          48.537540435791016,
+          87.86984252929688,
+          141.4202880859375
+        ],
+        "delta_active_mm": [
+          0.8513167500495911,
+          0.851708835363388,
+          2.1082061529159546,
+          7.602367496490478,
+          7.604904651641846
+        ],
+        "direction_active": [
+          0.00324254366569221,
+          -7.148068107198924e-05,
+          -0.0008768782136030495
+        ],
+        "original_wind_only_mm": [
+          0.3401047885417938,
+          0.34020912647247314,
+          0.6828530132770538,
+          2.219863510131836,
+          2.2207419872283936
+        ]
+      },
+      {
+        "frame": 17,
+        "index_count": 829,
+        "active": 20,
+        "delta_all_mm": [
+          0.16881603002548218,
+          2.670606184005738,
+          49.283653259277344,
+          121.94978027343753,
+          179.69842529296875
+        ],
+        "delta_active_mm": [
+          0.5173729062080383,
+          0.9170597076416016,
+          1.9309253692626953,
+          6.80135865211487,
+          8.03654670715332
+        ],
+        "direction_active": [
+          0.0028295707888901234,
+          -0.00015557676670141518,
+          -0.0009211659198626876
+        ],
+        "original_wind_only_mm": [
+          0.12913182377815247,
+          0.28332605510950093,
+          0.7014092206954956,
+          3.4680256605148334,
+          4.694819927215576
+        ]
+      },
+      {
+        "frame": 23,
+        "index_count": 829,
+        "active": 24,
+        "delta_all_mm": [
+          0.20006731152534485,
+          4.0315581321716305,
+          54.366031646728516,
+          114.62185363769531,
+          178.52972412109375
+        ],
+        "delta_active_mm": [
+          0.7254699468612671,
+          1.429721999168396,
+          2.6418977975845337,
+          11.345643329620362,
+          14.592796325683594
+        ],
+        "direction_active": [
+          0.004335186444222927,
+          -0.0009849431226029992,
+          -0.0009383329306729138
+        ],
+        "original_wind_only_mm": [
+          0.10750080645084381,
+          0.21481289267539977,
+          0.3636040836572647,
+          1.9998507618904113,
+          2.830270290374756
+        ]
+      },
+      {
+        "frame": 31,
+        "index_count": 829,
+        "active": 36,
+        "delta_all_mm": [
+          0.13613875210285187,
+          4.517075061798096,
+          57.4732780456543,
+          111.228076171875,
+          165.60914611816406
+        ],
+        "delta_active_mm": [
+          0.6906352639198303,
+          1.5969241261482239,
+          3.050685167312622,
+          13.870532035827637,
+          16.764873504638672
+        ],
+        "direction_active": [
+          0.005151870660483837,
+          -0.00098786735907197,
+          -0.0014412676682695746
+        ],
+        "original_wind_only_mm": [
+          0.12882724404335022,
+          0.17132027447223663,
+          0.278481125831604,
+          1.5349777936935425,
+          1.9766173362731934
+        ]
+      },
+      {
+        "frame": 122,
+        "index_count": 829,
+        "active": 48,
+        "delta_all_mm": [
+          0.4065982699394226,
+          10.817709541320806,
+          43.98419952392578,
+          124.26773834228516,
+          162.3858642578125
+        ],
+        "delta_active_mm": [
+          2.0326197147369385,
+          4.638814115524292,
+          10.512366771697998,
+          35.43543968200684,
+          37.862918853759766
+        ],
+        "direction_active": [
+          0.0154227614402771,
+          -0.0011081434786319733,
+          0.0010753534734249115
+        ],
+        "original_wind_only_mm": [
+          0.09714718163013458,
+          0.1841620147228241,
+          0.4131881147623062,
+          1.88672935962677,
+          2.193891763687134
+        ]
+      },
+      {
+        "frame": 725,
+        "index_count": 829,
+        "active": 45,
+        "delta_all_mm": [
+          1.768218994140625,
+          26.22394523620606,
+          105.31922149658203,
+          235.6826629638672,
+          418.5716247558594
+        ],
+        "delta_active_mm": [
+          8.476417541503906,
+          14.6400146484375,
+          47.99869155883789,
+          153.35140991210943,
+          230.13050842285156
+        ],
+        "direction_active": [
+          0.013763555325567722,
+          -0.022070936858654022,
+          0.010164395906031132
+        ],
+        "original_wind_only_mm": [
+          0.1680295467376709,
+          0.38247283101081847,
+          2.3749635219573975,
+          10.732212638854982,
+          14.476850509643555
+        ]
+      },
+      {
+        "frame": 730,
+        "index_count": 829,
+        "active": 47,
+        "delta_all_mm": [
+          1.6325057744979858,
+          26.786483383178712,
+          107.56143951416016,
+          237.70776672363283,
+          418.47015380859375
+        ],
+        "delta_active_mm": [
+          8.701699256896973,
+          14.959658241271972,
+          51.28520584106445,
+          183.8469787597656,
+          238.8636932373047
+        ],
+        "direction_active": [
+          0.011240587569773197,
+          -0.02035260573029518,
+          0.011039995588362217
+        ],
+        "original_wind_only_mm": [
+          0.2524358630180359,
+          0.37623862624168397,
+          2.06978178024292,
+          5.7747389793396,
+          12.243514060974121
+        ]
+      },
+      {
+        "frame": 1090,
+        "index_count": 829,
+        "active": 168,
+        "delta_all_mm": [
+          1.160129427909851,
+          23.310928344726562,
+          95.17597961425781,
+          203.1599060058594,
+          353.7017822265625
+        ],
+        "delta_active_mm": [
+          2.4013547897338867,
+          23.933513641357422,
+          86.77282333374023,
+          168.07937469482422,
+          228.95191955566406
+        ],
+        "direction_active": [
+          -0.024570556357502937,
+          -0.0041282628662884235,
+          0.029045280069112778
+        ],
+        "original_wind_only_mm": [
+          0.1890651136636734,
+          2.0288154602050783,
+          12.287744522094727,
+          32.92990341186523,
+          51.03478240966797
+        ]
+      },
+      {
+        "frame": 2250,
+        "index_count": 829,
+        "active": 0,
+        "delta_all_mm": [
+          1.3967798948287964,
+          21.715844345092773,
+          193.6931610107422,
+          372.76502075195316,
+          520.3135986328125
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 2450,
+        "index_count": 829,
+        "active": 0,
+        "delta_all_mm": [
+          1.6612552404403687,
+          24.98729362487793,
+          251.9527130126953,
+          517.9105957031251,
+          706.345703125
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 2650,
+        "index_count": 829,
+        "active": 0,
+        "delta_all_mm": [
+          2.1330058574676514,
+          27.773614501953126,
+          258.6124572753906,
+          614.6906372070314,
+          991.5045166015625
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 2696,
+        "index_count": 829,
+        "active": 0,
+        "delta_all_mm": [
+          1.471895694732666,
+          25.12941856384278,
+          220.57254028320312,
+          589.5908691406252,
+          959.0263061523438
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 2700,
+        "index_count": 829,
+        "active": 0,
+        "delta_all_mm": [
+          1.7172315120697021,
+          25.313298797607427,
+          214.5330810546875,
+          584.5984863281251,
+          957.878173828125
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 2704,
+        "index_count": 829,
+        "active": 0,
+        "delta_all_mm": [
+          1.8378806114196777,
+          24.846831130981446,
+          212.26943969726562,
+          579.8707763671877,
+          954.2091064453125
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 2820,
+        "index_count": 829,
+        "active": 0,
+        "delta_all_mm": [
+          2.0888259410858154,
+          27.616990280151366,
+          260.3132629394531,
+          620.4682128906252,
+          994.6798706054688
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 2930,
+        "index_count": 829,
+        "active": 0,
+        "delta_all_mm": [
+          1.8929283618927002,
+          25.35241584777832,
+          206.2017364501953,
+          544.8155273437501,
+          898.2391967773438
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 2982,
+        "index_count": 829,
+        "active": 0,
+        "delta_all_mm": [
+          2.062991142272949,
+          27.31373863220215,
+          251.11476135253906,
+          610.1875976562502,
+          979.0916748046875
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 3004,
+        "index_count": 829,
+        "active": 0,
+        "delta_all_mm": [
+          2.0887362957000732,
+          27.615933990478517,
+          260.2890625,
+          620.4392822265627,
+          994.63818359375
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 3078,
+        "index_count": 829,
+        "active": 0,
+        "delta_all_mm": [
+          1.96498441696167,
+          25.941047286987306,
+          221.34649658203125,
+          571.9867919921876,
+          920.308837890625
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 3098,
+        "index_count": 829,
+        "active": 0,
+        "delta_all_mm": [
+          1.96498441696167,
+          25.941047286987306,
+          221.34649658203125,
+          571.9867919921876,
+          920.308837890625
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      }
+    ],
+    "Acer | sheltered lateral fans": [
+      {
+        "frame": 1,
+        "index_count": 720,
+        "active": 0,
+        "delta_all_mm": [
+          15.414857864379883,
+          42.52293739318848,
+          61.600425720214844,
+          97.0191131591797,
+          129.91024780273438
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 17,
+        "index_count": 720,
+        "active": 0,
+        "delta_all_mm": [
+          7.686162948608398,
+          36.8115837097168,
+          71.4803581237793,
+          138.1692123413086,
+          193.180908203125
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 23,
+        "index_count": 720,
+        "active": 0,
+        "delta_all_mm": [
+          13.865241050720215,
+          44.25377159118652,
+          74.81736373901367,
+          126.49920349121093,
+          190.84429931640625
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 31,
+        "index_count": 720,
+        "active": 0,
+        "delta_all_mm": [
+          15.610005378723145,
+          48.04425506591797,
+          76.22076416015625,
+          122.3298225402832,
+          174.02197265625
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 122,
+        "index_count": 720,
+        "active": 0,
+        "delta_all_mm": [
+          10.42098617553711,
+          25.55827388763428,
+          59.07918357849121,
+          134.16134490966797,
+          162.4158477783203
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 725,
+        "index_count": 720,
+        "active": 6,
+        "delta_all_mm": [
+          11.27501106262207,
+          60.79339370727539,
+          149.959716796875,
+          267.6315948486328,
+          424.68634033203125
+        ],
+        "delta_active_mm": [
+          42.694427490234375,
+          58.27592849731445,
+          157.63253021240234,
+          226.46482849121094,
+          232.59576416015625
+        ],
+        "direction_active": [
+          -0.09495043754577637,
+          -0.06885216385126114,
+          0.01670621894299984
+        ],
+        "original_wind_only_mm": [
+          2.9858193397521973,
+          4.6346964836120605,
+          11.019555568695068,
+          14.73005485534668,
+          15.845673561096191
+        ]
+      },
+      {
+        "frame": 730,
+        "index_count": 720,
+        "active": 6,
+        "delta_all_mm": [
+          16.504911422729492,
+          64.03569259643555,
+          152.94093322753906,
+          272.1460266113281,
+          422.5457458496094
+        ],
+        "delta_active_mm": [
+          46.72266387939453,
+          61.67900466918945,
+          165.70137786865234,
+          234.48067474365234,
+          242.78201293945312
+        ],
+        "direction_active": [
+          -0.09729158133268356,
+          -0.07553822547197342,
+          0.015444666147232056
+        ],
+        "original_wind_only_mm": [
+          2.587744951248169,
+          2.8750633001327515,
+          5.33597993850708,
+          8.311712503433228,
+          9.407222747802734
+        ]
+      },
+      {
+        "frame": 1090,
+        "index_count": 720,
+        "active": 130,
+        "delta_all_mm": [
+          17.354970932006836,
+          59.1138900756836,
+          121.55145645141602,
+          233.96289978027346,
+          363.98773193359375
+        ],
+        "delta_active_mm": [
+          17.354970932006836,
+          39.64527549743652,
+          94.31178665161133,
+          171.77596435546874,
+          215.6714630126953
+        ],
+        "direction_active": [
+          -0.043391138315200806,
+          -0.000699829135555774,
+          0.031233659014105797
+        ],
+        "original_wind_only_mm": [
+          3.4521520137786865,
+          6.9113060474395756,
+          13.19835376739502,
+          30.659079170227052,
+          46.901573181152344
+        ]
+      },
+      {
+        "frame": 2250,
+        "index_count": 720,
+        "active": 720,
+        "delta_all_mm": [
+          50.94217300415039,
+          113.67553787231445,
+          293.8702392578125,
+          396.3301696777344,
+          522.9168090820312
+        ],
+        "delta_active_mm": [
+          50.94217300415039,
+          113.67553787231445,
+          293.8702392578125,
+          396.3301696777344,
+          522.9168090820312
+        ],
+        "direction_active": [
+          -0.04080769047141075,
+          -0.030876152217388153,
+          0.2532481253147125
+        ],
+        "original_wind_only_mm": [
+          2.3349926471710205,
+          6.732243490219116,
+          15.88730525970459,
+          27.73925189971924,
+          59.58186721801758
+        ]
+      },
+      {
+        "frame": 2450,
+        "index_count": 720,
+        "active": 720,
+        "delta_all_mm": [
+          28.842082977294922,
+          150.38985595703124,
+          365.8528747558594,
+          578.723602294922,
+          752.2073974609375
+        ],
+        "delta_active_mm": [
+          28.842082977294922,
+          150.38985595703124,
+          365.8528747558594,
+          578.723602294922,
+          752.2073974609375
+        ],
+        "direction_active": [
+          -0.05399692431092262,
+          -0.014135269448161125,
+          0.33959275484085083
+        ],
+        "original_wind_only_mm": [
+          1.7304304838180542,
+          12.026426792144775,
+          31.828907012939453,
+          44.77628135681152,
+          67.9107437133789
+        ]
+      },
+      {
+        "frame": 2650,
+        "index_count": 720,
+        "active": 582,
+        "delta_all_mm": [
+          27.54161262512207,
+          157.92425994873048,
+          409.9547424316406,
+          725.381610107422,
+          1035.0394287109375
+        ],
+        "delta_active_mm": [
+          27.54161262512207,
+          266.80084533691405,
+          449.10975646972656,
+          752.3900512695312,
+          1035.0394287109375
+        ],
+        "direction_active": [
+          -0.12632307410240173,
+          0.014156692661345005,
+          0.4138049781322479
+        ],
+        "original_wind_only_mm": [
+          9.488119125366211,
+          16.314890480041505,
+          21.305270195007324,
+          42.226184844970696,
+          74.12199401855469
+        ]
+      },
+      {
+        "frame": 2696,
+        "index_count": 720,
+        "active": 582,
+        "delta_all_mm": [
+          48.86363983154297,
+          140.27286376953126,
+          378.98728942871094,
+          679.8291564941406,
+          1035.86376953125
+        ],
+        "delta_active_mm": [
+          75.3288803100586,
+          232.68988952636718,
+          417.91990661621094,
+          704.7414306640625,
+          1035.86376953125
+        ],
+        "direction_active": [
+          -0.15358325839042664,
+          -0.007555719930678606,
+          0.36045798659324646
+        ],
+        "original_wind_only_mm": [
+          4.241429805755615,
+          8.804316997528076,
+          17.648938179016113,
+          43.1506736755371,
+          76.22425842285156
+        ]
+      },
+      {
+        "frame": 2700,
+        "index_count": 720,
+        "active": 582,
+        "delta_all_mm": [
+          53.297176361083984,
+          135.62225952148438,
+          378.5688171386719,
+          675.6513549804688,
+          1031.626220703125
+        ],
+        "delta_active_mm": [
+          87.03141021728516,
+          227.43741455078126,
+          412.07647705078125,
+          700.7402832031249,
+          1031.626220703125
+        ],
+        "direction_active": [
+          -0.15478910505771637,
+          -0.0030333511531352997,
+          0.3561570346355438
+        ],
+        "original_wind_only_mm": [
+          1.642003059387207,
+          5.2573058128356935,
+          15.130616664886475,
+          37.68517150878906,
+          58.010337829589844
+        ]
+      },
+      {
+        "frame": 2704,
+        "index_count": 720,
+        "active": 582,
+        "delta_all_mm": [
+          53.910858154296875,
+          134.82640228271484,
+          378.21453857421875,
+          667.8627563476564,
+          1028.40087890625
+        ],
+        "delta_active_mm": [
+          91.92765808105469,
+          227.92764587402345,
+          411.2762756347656,
+          696.5297790527343,
+          1028.40087890625
+        ],
+        "direction_active": [
+          -0.15447096526622772,
+          0.0012653390876948833,
+          0.3534562289714813
+        ],
+        "original_wind_only_mm": [
+          1.4019449949264526,
+          5.786478471755982,
+          17.44643497467041,
+          32.2628059387207,
+          37.25930404663086
+        ]
+      },
+      {
+        "frame": 2820,
+        "index_count": 720,
+        "active": 582,
+        "delta_all_mm": [
+          36.01405715942383,
+          160.6904052734375,
+          406.9782409667969,
+          726.3007995605471,
+          1041.135009765625
+        ],
+        "delta_active_mm": [
+          36.01405715942383,
+          276.22108154296876,
+          452.2695617675781,
+          756.4466247558594,
+          1041.135009765625
+        ],
+        "direction_active": [
+          -0.12608446180820465,
+          -0.0006565426010638475,
+          0.4132515788078308
+        ],
+        "original_wind_only_mm": [
+          5.993532657623291,
+          12.181395530700684,
+          24.547213554382324,
+          39.18752975463867,
+          60.829856872558594
+        ]
+      },
+      {
+        "frame": 2930,
+        "index_count": 720,
+        "active": 0,
+        "delta_all_mm": [
+          53.84188461303711,
+          136.90810852050782,
+          350.02024841308594,
+          647.2807861328125,
+          965.1898803710938
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 2982,
+        "index_count": 720,
+        "active": 0,
+        "delta_all_mm": [
+          46.129249572753906,
+          159.82431640625,
+          399.2298889160156,
+          712.3055236816409,
+          1025.52197265625
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 3004,
+        "index_count": 720,
+        "active": 0,
+        "delta_all_mm": [
+          36.05426788330078,
+          160.6864776611328,
+          406.96327209472656,
+          726.2597351074222,
+          1041.093017578125
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 3078,
+        "index_count": 720,
+        "active": 0,
+        "delta_all_mm": [
+          61.10466003417969,
+          145.7367126464844,
+          371.5869140625,
+          673.1720764160157,
+          981.1221313476562
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 3098,
+        "index_count": 720,
+        "active": 0,
+        "delta_all_mm": [
+          61.10466003417969,
+          145.7367126464844,
+          371.5869140625,
+          673.1720764160157,
+          981.1221313476562
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      }
+    ],
+    "Acer | cohort stations 4": [
+      {
+        "frame": 1,
+        "index_count": 720,
+        "active": 0,
+        "delta_all_mm": [
+          42.79945373535156,
+          73.341162109375,
+          109.4164810180664,
+          145.8505844116211,
+          182.0521240234375
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 17,
+        "index_count": 720,
+        "active": 0,
+        "delta_all_mm": [
+          42.80056381225586,
+          83.1863525390625,
+          142.8600082397461,
+          195.45796966552734,
+          238.61880493164062
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 23,
+        "index_count": 720,
+        "active": 0,
+        "delta_all_mm": [
+          49.44610595703125,
+          90.73966522216797,
+          134.504638671875,
+          183.10126342773438,
+          223.88880920410156
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 31,
+        "index_count": 720,
+        "active": 0,
+        "delta_all_mm": [
+          48.434329986572266,
+          87.91888275146485,
+          134.62438201904297,
+          180.8271743774414,
+          217.56900024414062
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 122,
+        "index_count": 720,
+        "active": 0,
+        "delta_all_mm": [
+          3.2160556316375732,
+          27.342751502990723,
+          55.42943572998047,
+          121.16604385375977,
+          164.26678466796875
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 725,
+        "index_count": 720,
+        "active": 0,
+        "delta_all_mm": [
+          2.915048599243164,
+          109.36474914550782,
+          195.63462829589844,
+          328.62440185546876,
+          430.6856994628906
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 730,
+        "index_count": 720,
+        "active": 0,
+        "delta_all_mm": [
+          14.138185501098633,
+          110.20628356933594,
+          193.43878936767578,
+          324.9432739257813,
+          428.44427490234375
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 1090,
+        "index_count": 720,
+        "active": 0,
+        "delta_all_mm": [
+          6.979176998138428,
+          75.12553787231445,
+          148.6407012939453,
+          244.49771423339845,
+          358.28369140625
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 2250,
+        "index_count": 720,
+        "active": 0,
+        "delta_all_mm": [
+          36.22522735595703,
+          118.47437896728516,
+          261.61558532714844,
+          428.1432281494141,
+          576.2468872070312
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 2450,
+        "index_count": 720,
+        "active": 0,
+        "delta_all_mm": [
+          32.04488754272461,
+          166.64412231445314,
+          396.2140197753906,
+          657.8116333007813,
+          934.1439819335938
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 2650,
+        "index_count": 720,
+        "active": 720,
+        "delta_all_mm": [
+          5.099461555480957,
+          194.45168762207032,
+          480.99029541015625,
+          942.8840270996094,
+          1340.1898193359375
+        ],
+        "delta_active_mm": [
+          5.099461555480957,
+          194.45168762207032,
+          480.99029541015625,
+          942.8840270996094,
+          1340.1898193359375
+        ],
+        "direction_active": [
+          -0.2466675043106079,
+          0.02134743332862854,
+          0.30882522463798523
+        ],
+        "original_wind_only_mm": [
+          5.203939437866211,
+          16.33412570953369,
+          38.62950134277344,
+          60.9670597076416,
+          83.33100128173828
+        ]
+      },
+      {
+        "frame": 2696,
+        "index_count": 720,
+        "active": 720,
+        "delta_all_mm": [
+          16.45232391357422,
+          194.2567138671875,
+          476.29957580566406,
+          922.7318115234376,
+          1385.9189453125
+        ],
+        "delta_active_mm": [
+          16.45232391357422,
+          194.2567138671875,
+          476.29957580566406,
+          922.7318115234376,
+          1385.9189453125
+        ],
+        "direction_active": [
+          -0.2930983006954193,
+          -0.019063103944063187,
+          0.21056190133094788
+        ],
+        "original_wind_only_mm": [
+          4.98759126663208,
+          15.66880111694336,
+          36.71011734008789,
+          70.86472930908204,
+          97.60433197021484
+        ]
+      },
+      {
+        "frame": 2700,
+        "index_count": 720,
+        "active": 720,
+        "delta_all_mm": [
+          18.664352416992188,
+          186.7475082397461,
+          469.737548828125,
+          911.8863708496094,
+          1372.002197265625
+        ],
+        "delta_active_mm": [
+          18.664352416992188,
+          186.7475082397461,
+          469.737548828125,
+          911.8863708496094,
+          1372.002197265625
+        ],
+        "direction_active": [
+          -0.2853405773639679,
+          -0.011412529274821281,
+          0.208626389503479
+        ],
+        "original_wind_only_mm": [
+          2.0701801776885986,
+          10.573682022094728,
+          27.122349739074707,
+          51.07690162658692,
+          64.74574279785156
+        ]
+      },
+      {
+        "frame": 2704,
+        "index_count": 720,
+        "active": 720,
+        "delta_all_mm": [
+          25.65472984313965,
+          185.55290832519532,
+          465.5141296386719,
+          895.7165649414063,
+          1370.246337890625
+        ],
+        "delta_active_mm": [
+          25.65472984313965,
+          185.55290832519532,
+          465.5141296386719,
+          895.7165649414063,
+          1370.246337890625
+        ],
+        "direction_active": [
+          -0.2765607535839081,
+          -0.004496455192565918,
+          0.205068901181221
+        ],
+        "original_wind_only_mm": [
+          0.2385919988155365,
+          9.09555597305298,
+          21.201455116271973,
+          34.4273681640625,
+          42.75090789794922
+        ]
+      },
+      {
+        "frame": 2820,
+        "index_count": 720,
+        "active": 720,
+        "delta_all_mm": [
+          22.852832794189453,
+          199.78459472656252,
+          487.33514404296875,
+          939.1645446777344,
+          1308.32275390625
+        ],
+        "delta_active_mm": [
+          22.852832794189453,
+          199.78459472656252,
+          487.33514404296875,
+          939.1645446777344,
+          1308.32275390625
+        ],
+        "direction_active": [
+          -0.24770916998386383,
+          -0.00660456670448184,
+          0.3094770312309265
+        ],
+        "original_wind_only_mm": [
+          5.920624256134033,
+          16.786793327331544,
+          32.225013732910156,
+          48.949099731445315,
+          72.6297378540039
+        ]
+      },
+      {
+        "frame": 2930,
+        "index_count": 720,
+        "active": 720,
+        "delta_all_mm": [
+          44.2740592956543,
+          183.47205810546876,
+          451.95887756347656,
+          871.5767944335938,
+          1291.1270751953125
+        ],
+        "delta_active_mm": [
+          44.2740592956543,
+          183.47205810546876,
+          451.95887756347656,
+          871.5767944335938,
+          1291.1270751953125
+        ],
+        "direction_active": [
+          -0.24835671484470367,
+          -0.006177755072712898,
+          0.18472003936767578
+        ],
+        "original_wind_only_mm": [
+          5.920583724975586,
+          16.7882287979126,
+          32.224632263183594,
+          48.9488525390625,
+          72.62943267822266
+        ]
+      },
+      {
+        "frame": 2982,
+        "index_count": 720,
+        "active": 720,
+        "delta_all_mm": [
+          23.246484756469727,
+          201.5411148071289,
+          478.01307678222656,
+          929.0857666015626,
+          1305.42626953125
+        ],
+        "delta_active_mm": [
+          23.246484756469727,
+          201.5411148071289,
+          478.01307678222656,
+          929.0857666015626,
+          1305.42626953125
+        ],
+        "direction_active": [
+          -0.24779288470745087,
+          -0.006549407262355089,
+          0.2933451533317566
+        ],
+        "original_wind_only_mm": [
+          5.920724391937256,
+          16.78566493988037,
+          32.224721908569336,
+          48.94938621520996,
+          72.63030242919922
+        ]
+      },
+      {
+        "frame": 3004,
+        "index_count": 720,
+        "active": 720,
+        "delta_all_mm": [
+          22.84054183959961,
+          199.78636932373047,
+          487.3215026855469,
+          939.1423339843751,
+          1308.3153076171875
+        ],
+        "delta_active_mm": [
+          22.84054183959961,
+          199.78636932373047,
+          487.3215026855469,
+          939.1423339843751,
+          1308.3153076171875
+        ],
+        "direction_active": [
+          -0.24770952761173248,
+          -0.006604438181966543,
+          0.3094343841075897
+        ],
+        "original_wind_only_mm": [
+          5.92060661315918,
+          16.786084175109863,
+          32.224796295166016,
+          48.949781036376955,
+          72.62928771972656
+        ]
+      },
+      {
+        "frame": 3078,
+        "index_count": 720,
+        "active": 720,
+        "delta_all_mm": [
+          32.258819580078125,
+          188.084326171875,
+          452.9620666503906,
+          890.5000610351562,
+          1296.12890625
+        ],
+        "delta_active_mm": [
+          32.258819580078125,
+          188.084326171875,
+          452.9620666503906,
+          890.5000610351562,
+          1296.12890625
+        ],
+        "direction_active": [
+          -0.24811530113220215,
+          -0.006336830090731382,
+          0.23122209310531616
+        ],
+        "original_wind_only_mm": [
+          5.92052698135376,
+          16.785149574279785,
+          32.2247428894043,
+          48.948746871948245,
+          72.63056182861328
+        ]
+      },
+      {
+        "frame": 3098,
+        "index_count": 720,
+        "active": 720,
+        "delta_all_mm": [
+          32.258819580078125,
+          188.084326171875,
+          452.9620666503906,
+          890.5000610351562,
+          1296.12890625
+        ],
+        "delta_active_mm": [
+          32.258819580078125,
+          188.084326171875,
+          452.9620666503906,
+          890.5000610351562,
+          1296.12890625
+        ],
+        "direction_active": [
+          -0.24811530113220215,
+          -0.006336830090731382,
+          0.23122209310531616
+        ],
+        "original_wind_only_mm": [
+          5.92052698135376,
+          16.785149574279785,
+          32.2247428894043,
+          48.948746871948245,
+          72.63056182861328
+        ]
+      }
+    ],
+    "Kaede | fine paired mounts": [
+      {
+        "frame": 1,
+        "index_count": 332,
+        "active": 0,
+        "delta_all_mm": [
+          52.82791519165039,
+          52.843162536621094,
+          104.27587890625,
+          122.98442840576172,
+          122.98442840576172
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 17,
+        "index_count": 332,
+        "active": 0,
+        "delta_all_mm": [
+          24.779693603515625,
+          27.677392959594727,
+          138.64215087890625,
+          185.94134521484375,
+          185.94134521484375
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 23,
+        "index_count": 332,
+        "active": 0,
+        "delta_all_mm": [
+          51.41717529296875,
+          53.759254455566406,
+          150.58242797851562,
+          174.44715881347656,
+          174.44715881347656
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 31,
+        "index_count": 332,
+        "active": 0,
+        "delta_all_mm": [
+          52.77473068237305,
+          55.81116485595703,
+          132.26304626464844,
+          172.13824462890625,
+          172.13824462890625
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 122,
+        "index_count": 332,
+        "active": 0,
+        "delta_all_mm": [
+          39.21195602416992,
+          52.78293228149414,
+          55.62299346923828,
+          74.45095825195312,
+          74.45095825195312
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 725,
+        "index_count": 332,
+        "active": 0,
+        "delta_all_mm": [
+          113.65779113769531,
+          113.65779113769531,
+          182.66299438476562,
+          229.87843322753906,
+          229.87843322753906
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 730,
+        "index_count": 332,
+        "active": 0,
+        "delta_all_mm": [
+          132.79010009765625,
+          132.79010009765625,
+          175.1885528564453,
+          244.6598358154297,
+          244.6598358154297
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 1090,
+        "index_count": 332,
+        "active": 0,
+        "delta_all_mm": [
+          73.38317108154297,
+          73.38317108154297,
+          100.90019226074219,
+          161.99526977539062,
+          182.5361328125
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 2250,
+        "index_count": 332,
+        "active": 0,
+        "delta_all_mm": [
+          77.59017181396484,
+          77.59017181396484,
+          159.39991760253906,
+          368.2854309082031,
+          368.2854309082031
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 2450,
+        "index_count": 332,
+        "active": 332,
+        "delta_all_mm": [
+          40.68889617919922,
+          40.68889617919922,
+          257.5406494140625,
+          449.130859375,
+          449.130859375
+        ],
+        "delta_active_mm": [
+          40.68889617919922,
+          40.68889617919922,
+          257.5406494140625,
+          449.130859375,
+          449.130859375
+        ],
+        "direction_active": [
+          0.026923252269625664,
+          -0.007343968842178583,
+          0.22547543048858643
+        ],
+        "original_wind_only_mm": [
+          13.969576835632324,
+          16.433473587036133,
+          43.64215087890625,
+          45.35685348510742,
+          45.35685348510742
+        ]
+      },
+      {
+        "frame": 2650,
+        "index_count": 332,
+        "active": 332,
+        "delta_all_mm": [
+          92.23058319091797,
+          92.23058319091797,
+          240.526611328125,
+          452.35858154296875,
+          452.35858154296875
+        ],
+        "delta_active_mm": [
+          92.23058319091797,
+          92.23058319091797,
+          240.526611328125,
+          452.35858154296875,
+          452.35858154296875
+        ],
+        "direction_active": [
+          0.004464166704565287,
+          -0.00760336359962821,
+          0.2068939507007599
+        ],
+        "original_wind_only_mm": [
+          21.305795669555664,
+          21.944759368896484,
+          36.299468994140625,
+          43.624412536621094,
+          43.624412536621094
+        ]
+      },
+      {
+        "frame": 2696,
+        "index_count": 332,
+        "active": 332,
+        "delta_all_mm": [
+          156.0352325439453,
+          156.0352325439453,
+          174.40335083007812,
+          352.7826843261719,
+          352.7826843261719
+        ],
+        "delta_active_mm": [
+          156.0352325439453,
+          156.0352325439453,
+          174.40335083007812,
+          352.7826843261719,
+          352.7826843261719
+        ],
+        "direction_active": [
+          -0.00854411255568266,
+          -0.0206596739590168,
+          0.12761875987052917
+        ],
+        "original_wind_only_mm": [
+          8.642885208129883,
+          8.74673080444336,
+          21.6933536529541,
+          47.51846694946289,
+          47.51846694946289
+        ]
+      },
+      {
+        "frame": 2700,
+        "index_count": 332,
+        "active": 332,
+        "delta_all_mm": [
+          171.04396057128906,
+          171.04396057128906,
+          173.15841674804688,
+          357.9254455566406,
+          357.9254455566406
+        ],
+        "delta_active_mm": [
+          171.04396057128906,
+          171.04396057128906,
+          173.15841674804688,
+          357.9254455566406,
+          357.9254455566406
+        ],
+        "direction_active": [
+          -0.013730554841458797,
+          -0.010861948132514954,
+          0.12446615099906921
+        ],
+        "original_wind_only_mm": [
+          3.690417766571045,
+          3.8925721645355225,
+          9.010469436645508,
+          40.38492202758789,
+          40.38492202758789
+        ]
+      },
+      {
+        "frame": 2704,
+        "index_count": 332,
+        "active": 332,
+        "delta_all_mm": [
+          175.40065002441406,
+          175.40065002441406,
+          175.4429168701172,
+          357.3740539550781,
+          357.3740539550781
+        ],
+        "delta_active_mm": [
+          175.40065002441406,
+          175.40065002441406,
+          175.4429168701172,
+          357.3740539550781,
+          357.3740539550781
+        ],
+        "direction_active": [
+          -0.011254976503551006,
+          -0.004716732073575258,
+          0.12140169739723206
+        ],
+        "original_wind_only_mm": [
+          4.612298011779785,
+          5.469554901123047,
+          7.770213603973389,
+          35.72972869873047,
+          35.72972869873047
+        ]
+      },
+      {
+        "frame": 2820,
+        "index_count": 332,
+        "active": 332,
+        "delta_all_mm": [
+          99.28524017333984,
+          99.28524017333984,
+          251.48353576660156,
+          456.3138732910156,
+          456.3138732910156
+        ],
+        "delta_active_mm": [
+          99.28524017333984,
+          99.28524017333984,
+          251.48353576660156,
+          456.3138732910156,
+          456.3138732910156
+        ],
+        "direction_active": [
+          0.00908607430756092,
+          -0.02245047502219677,
+          0.2111421376466751
+        ],
+        "original_wind_only_mm": [
+          13.415657997131348,
+          13.415657997131348,
+          20.61843490600586,
+          29.957019805908203,
+          32.41154861450195
+        ]
+      },
+      {
+        "frame": 2930,
+        "index_count": 332,
+        "active": 332,
+        "delta_all_mm": [
+          152.36813354492188,
+          152.36813354492188,
+          194.23095703125,
+          328.43597412109375,
+          328.43597412109375
+        ],
+        "delta_active_mm": [
+          152.36813354492188,
+          152.36813354492188,
+          194.23095703125,
+          328.43597412109375,
+          328.43597412109375
+        ],
+        "direction_active": [
+          -0.0013835361460223794,
+          -0.00619822833687067,
+          0.10031221061944962
+        ],
+        "original_wind_only_mm": [
+          13.41539478302002,
+          13.41539478302002,
+          20.618358612060547,
+          29.95696449279785,
+          32.4113655090332
+        ]
+      },
+      {
+        "frame": 2982,
+        "index_count": 332,
+        "active": 332,
+        "delta_all_mm": [
+          109.62080383300781,
+          109.62080383300781,
+          235.67320251464844,
+          439.45123291015625,
+          439.45123291015625
+        ],
+        "delta_active_mm": [
+          109.62080383300781,
+          109.62080383300781,
+          235.67320251464844,
+          439.45123291015625,
+          439.45123291015625
+        ],
+        "direction_active": [
+          0.0077321757562458515,
+          -0.020349109545350075,
+          0.19681082665920258
+        ],
+        "original_wind_only_mm": [
+          13.415777206420898,
+          13.415777206420898,
+          20.617979049682617,
+          29.957006454467773,
+          32.41167068481445
+        ]
+      },
+      {
+        "frame": 3004,
+        "index_count": 332,
+        "active": 0,
+        "delta_all_mm": [
+          99.31066131591797,
+          99.31066131591797,
+          251.44102478027344,
+          456.2700500488281,
+          456.2700500488281
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 3078,
+        "index_count": 332,
+        "active": 0,
+        "delta_all_mm": [
+          156.0085906982422,
+          156.0085906982422,
+          181.35751342773438,
+          375.3044738769531,
+          375.3044738769531
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      },
+      {
+        "frame": 3098,
+        "index_count": 332,
+        "active": 0,
+        "delta_all_mm": [
+          156.0085906982422,
+          156.0085906982422,
+          181.35751342773438,
+          375.3044738769531,
+          375.3044738769531
+        ],
+        "delta_active_mm": null,
+        "direction_active": null,
+        "original_wind_only_mm": null
+      }
+    ]
+  },
+  "origin_scene": "Maple | Where the Wing Fell · origin",
+  "wind_key_samples": {
+    "1": {
+      "01 | Low prevailing gust": 0.0938412994146347,
+      "02 | Side-to-side release": 0.49880069494247437,
+      "03 | Canopy lag": 0.5089874863624573,
+      "04 | Leeward tips": 0.19455844163894653,
+      "07 | Air over the outer fans": 0.1676630824804306,
+      "08 | Returning undercurrent": -0.12398508936166763,
+      "11 | Breath through the forks": 0.5981187224388123,
+      "12 | Rebound along the grain": 0.06785646826028824,
+      "19 | Gusts between the branches": 0.0
+    },
+    "17": {
+      "01 | Low prevailing gust": 0.30270811915397644,
+      "02 | Side-to-side release": 0.15118534862995148,
+      "03 | Canopy lag": 0.05835789442062378,
+      "04 | Leeward tips": 0.08380091190338135,
+      "07 | Air over the outer fans": -0.4074004590511322,
+      "08 | Returning undercurrent": -0.4073982238769531,
+      "11 | Breath through the forks": -0.643752932548523,
+      "12 | Rebound along the grain": -0.02422924153506756,
+      "19 | Gusts between the branches": 0.0
+    },
+    "23": {
+      "01 | Low prevailing gust": 0.1624010056257248,
+      "02 | Side-to-side release": 0.0833747386932373,
+      "03 | Canopy lag": 0.10195791721343994,
+      "04 | Leeward tips": 0.026296861469745636,
+      "07 | Air over the outer fans": -0.2542598247528076,
+      "08 | Returning undercurrent": 0.04685613512992859,
+      "11 | Breath through the forks": -0.148830845952034,
+      "12 | Rebound along the grain": 0.4717899262905121,
+      "19 | Gusts between the branches": 0.0
+    },
+    "31": {
+      "01 | Low prevailing gust": -0.09791935235261917,
+      "02 | Side-to-side release": -0.06970107555389404,
+      "03 | Canopy lag": -0.11939313262701035,
+      "04 | Leeward tips": -0.3712143301963806,
+      "07 | Air over the outer fans": 0.030327098444104195,
+      "08 | Returning undercurrent": 0.27320268750190735,
+      "11 | Breath through the forks": 0.08282532542943954,
+      "12 | Rebound along the grain": 0.28972184658050537,
+      "19 | Gusts between the branches": 0.0
+    },
+    "122": {
+      "01 | Low prevailing gust": -0.2721427083015442,
+      "02 | Side-to-side release": -0.33554020524024963,
+      "03 | Canopy lag": -0.08424239605665207,
+      "04 | Leeward tips": 0.2714998126029968,
+      "07 | Air over the outer fans": 0.026332318782806396,
+      "08 | Returning undercurrent": 0.03166608884930611,
+      "11 | Breath through the forks": 0.3089926838874817,
+      "12 | Rebound along the grain": -0.25610095262527466,
+      "19 | Gusts between the branches": 0.010811705142259598
+    },
+    "725": {
+      "01 | Low prevailing gust": 0.022440271452069283,
+      "02 | Side-to-side release": 0.44680213928222656,
+      "03 | Canopy lag": 0.39037397503852844,
+      "04 | Leeward tips": 0.28665074706077576,
+      "07 | Air over the outer fans": -0.03739112615585327,
+      "08 | Returning undercurrent": -0.20124375820159912,
+      "11 | Breath through the forks": 0.18449793756008148,
+      "12 | Rebound along the grain": 0.019545022398233414,
+      "19 | Gusts between the branches": -0.40859001874923706
+    },
+    "730": {
+      "01 | Low prevailing gust": 0.3032018542289734,
+      "02 | Side-to-side release": 0.5417476296424866,
+      "03 | Canopy lag": 0.24362917244434357,
+      "04 | Leeward tips": -0.008307787589728832,
+      "07 | Air over the outer fans": -0.1638341248035431,
+      "08 | Returning undercurrent": -0.4866987466812134,
+      "11 | Breath through the forks": 0.17209401726722717,
+      "12 | Rebound along the grain": -0.0666867271065712,
+      "19 | Gusts between the branches": 0.02173778973519802
+    },
+    "1090": {
+      "01 | Low prevailing gust": -0.1770733743906021,
+      "02 | Side-to-side release": -0.5624188780784607,
+      "03 | Canopy lag": -0.6454597115516663,
+      "04 | Leeward tips": -0.17595146596431732,
+      "07 | Air over the outer fans": 0.06666850298643112,
+      "08 | Returning undercurrent": 0.14444813132286072,
+      "11 | Breath through the forks": 0.7035825848579407,
+      "12 | Rebound along the grain": 0.15879343450069427,
+      "19 | Gusts between the branches": -0.20128393173217773
+    },
+    "2250": {
+      "01 | Low prevailing gust": -0.18431948125362396,
+      "02 | Side-to-side release": -0.3374846279621124,
+      "03 | Canopy lag": 0.6960772275924683,
+      "04 | Leeward tips": 0.6791610717773438,
+      "07 | Air over the outer fans": -0.06336985528469086,
+      "08 | Returning undercurrent": -0.23274296522140503,
+      "11 | Breath through the forks": 0.27913397550582886,
+      "12 | Rebound along the grain": 0.22635139524936676,
+      "19 | Gusts between the branches": 0.2737549841403961
+    },
+    "2450": {
+      "01 | Low prevailing gust": 0.44845572113990784,
+      "02 | Side-to-side release": -0.1953224539756775,
+      "03 | Canopy lag": 0.8452742099761963,
+      "04 | Leeward tips": 0.4815308451652527,
+      "07 | Air over the outer fans": -0.27463290095329285,
+      "08 | Returning undercurrent": -0.42363619804382324,
+      "11 | Breath through the forks": 0.14951841533184052,
+      "12 | Rebound along the grain": 0.3208436369895935,
+      "19 | Gusts between the branches": -0.5287526845932007
+    },
+    "2650": {
+      "01 | Low prevailing gust": 0.18815724551677704,
+      "02 | Side-to-side release": 0.6490874886512756,
+      "03 | Canopy lag": 0.566437840461731,
+      "04 | Leeward tips": -0.41638582944869995,
+      "07 | Air over the outer fans": -0.20860876142978668,
+      "08 | Returning undercurrent": -0.21919378638267517,
+      "11 | Breath through the forks": 0.015202047303318977,
+      "12 | Rebound along the grain": 0.4202612340450287,
+      "19 | Gusts between the branches": 0.44650915265083313
+    },
+    "2696": {
+      "01 | Low prevailing gust": -0.5869744420051575,
+      "02 | Side-to-side release": -0.3441632091999054,
+      "03 | Canopy lag": 0.4578472077846527,
+      "04 | Leeward tips": 0.6190944314002991,
+      "07 | Air over the outer fans": 0.27580705285072327,
+      "08 | Returning undercurrent": 0.15780530869960785,
+      "11 | Breath through the forks": 0.25034692883491516,
+      "12 | Rebound along the grain": -0.06295900046825409,
+      "19 | Gusts between the branches": -0.3282555341720581
+    },
+    "2700": {
+      "01 | Low prevailing gust": -0.3985671103000641,
+      "02 | Side-to-side release": -0.22747932374477386,
+      "03 | Canopy lag": 0.19080545008182526,
+      "04 | Leeward tips": -0.023999853059649467,
+      "07 | Air over the outer fans": 0.28868475556373596,
+      "08 | Returning undercurrent": 0.33442166447639465,
+      "11 | Breath through the forks": 0.2606656551361084,
+      "12 | Rebound along the grain": -0.1305309385061264,
+      "19 | Gusts between the branches": 0.13378280401229858
+    },
+    "2704": {
+      "01 | Low prevailing gust": -0.19482798874378204,
+      "02 | Side-to-side release": -0.10820528119802475,
+      "03 | Canopy lag": -0.06394069641828537,
+      "04 | Leeward tips": -0.5297923684120178,
+      "07 | Air over the outer fans": 0.14839790761470795,
+      "08 | Returning undercurrent": 0.26476597785949707,
+      "11 | Breath through the forks": 0.20329903066158295,
+      "12 | Rebound along the grain": -0.24207952618598938,
+      "19 | Gusts between the branches": 0.24668830633163452
+    },
+    "2820": {
+      "01 | Low prevailing gust": 0.09819716960191727,
+      "02 | Side-to-side release": -0.16062797605991364,
+      "03 | Canopy lag": 0.34750908613204956,
+      "04 | Leeward tips": -0.06575841456651688,
+      "07 | Air over the outer fans": 0.057176895439624786,
+      "08 | Returning undercurrent": -0.000657149706967175,
+      "11 | Breath through the forks": 0.37907513976097107,
+      "12 | Rebound along the grain": 0.3556579351425171,
+      "19 | Gusts between the branches": 0.5557972192764282
+    },
+    "2930": {
+      "01 | Low prevailing gust": 0.09819716960191727,
+      "02 | Side-to-side release": -0.16062797605991364,
+      "03 | Canopy lag": 0.34750908613204956,
+      "04 | Leeward tips": -0.06575841456651688,
+      "07 | Air over the outer fans": 0.057176895439624786,
+      "08 | Returning undercurrent": -0.000657149706967175,
+      "11 | Breath through the forks": 0.37907513976097107,
+      "12 | Rebound along the grain": 0.3556579351425171,
+      "19 | Gusts between the branches": 0.5557972192764282
+    },
+    "2982": {
+      "01 | Low prevailing gust": 0.09819716960191727,
+      "02 | Side-to-side release": -0.16062797605991364,
+      "03 | Canopy lag": 0.34750908613204956,
+      "04 | Leeward tips": -0.06575841456651688,
+      "07 | Air over the outer fans": 0.057176895439624786,
+      "08 | Returning undercurrent": -0.000657149706967175,
+      "11 | Breath through the forks": 0.37907513976097107,
+      "12 | Rebound along the grain": 0.3556579351425171,
+      "19 | Gusts between the branches": 0.5557972192764282
+    },
+    "3004": {
+      "01 | Low prevailing gust": 0.09819716960191727,
+      "02 | Side-to-side release": -0.16062797605991364,
+      "03 | Canopy lag": 0.34750908613204956,
+      "04 | Leeward tips": -0.06575841456651688,
+      "07 | Air over the outer fans": 0.057176895439624786,
+      "08 | Returning undercurrent": -0.000657149706967175,
+      "11 | Breath through the forks": 0.37907513976097107,
+      "12 | Rebound along the grain": 0.3556579351425171,
+      "19 | Gusts between the branches": 0.5557972192764282
+    },
+    "3078": {
+      "01 | Low prevailing gust": 0.09819716960191727,
+      "02 | Side-to-side release": -0.16062797605991364,
+      "03 | Canopy lag": 0.34750908613204956,
+      "04 | Leeward tips": -0.06575841456651688,
+      "07 | Air over the outer fans": 0.057176895439624786,
+      "08 | Returning undercurrent": -0.000657149706967175,
+      "11 | Breath through the forks": 0.37907513976097107,
+      "12 | Rebound along the grain": 0.3556579351425171,
+      "19 | Gusts between the branches": 0.5557972192764282
+    },
+    "3098": {
+      "01 | Low prevailing gust": 0.09819716960191727,
+      "02 | Side-to-side release": -0.16062797605991364,
+      "03 | Canopy lag": 0.34750908613204956,
+      "04 | Leeward tips": -0.06575841456651688,
+      "07 | Air over the outer fans": 0.057176895439624786,
+      "08 | Returning undercurrent": -0.000657149706967175,
+      "11 | Breath through the forks": 0.37907513976097107,
+      "12 | Rebound along the grain": 0.3556579351425171,
+      "19 | Gusts between the branches": 0.5557972192764282
+    }
+  },
+  "still_cage_record": {
+    "original": "Acer | higher resolution sway · leeward shoulder",
+    "reference": "Maple | Fork Wind · Still-reading branch cage",
+    "wind_keys_removed": [
+      "01 | Low prevailing gust",
+      "02 | Side-to-side release",
+      "03 | Canopy lag",
+      "04 | Leeward tips",
+      "07 | Air over the outer fans",
+      "08 | Returning undercurrent",
+      "11 | Breath through the forks",
+      "12 | Rebound along the grain",
+      "19 | Gusts between the branches"
+    ],
+    "retained_shape_channels": [
+      "key_blocks[\"05 | Crown shelves · mature habit\"].value",
+      "key_blocks[\"06 | Spread into the light\"].value",
+      "key_blocks[\"09 | Young arms follow the opening\"].value",
+      "key_blocks[\"10 | Weight of a green crown\"].value",
+      "key_blocks[\"13 | Fans of light\"].value",
+      "key_blocks[\"14 | Looking for the light\"].value",
+      "key_blocks[\"15 | Headroom at the fork\"].value",
+      "key_blocks[\"16 | Layered crown\"].value",
+      "key_blocks[\"17 | Reaching beyond the shade\"].value",
+      "key_blocks[\"18 | First lean and recovery\"].value"
+    ],
+    "same_original_action": true
+  }
+}

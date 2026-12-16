@@ -1,0 +1,383 @@
+{
+  "parent_sha256": "0b0d4a671f470c65149dfd1172641d6b433e51b54442402f19a4d2156297aaf1",
+  "main_parent": "3674feef1450254997316415746df4938d2f2c2f",
+  "actors": [
+    {
+      "actor": "Acer | young leaf pairs · original node stations",
+      "key": "first",
+      "angle": "Y",
+      "polarity": -0.85,
+      "outer_limit_rad": 0.109,
+      "bend_scale_m": 0.005,
+      "lattice_modifier": "Opening breeze",
+      "lattice_target": "Acer | higher resolution sway · leeward shoulder",
+      "leaf_modifier": "Leaf emergence",
+      "original_leaf_group": "Maple | Breath in the Crown · A shared wind through the younge",
+      "actors_on_original_wood_cage": 19581,
+      "calibration_sample": [
+        {
+          "frame": 17,
+          "visible_source_sample": 20,
+          "projected_bend_p50_mm": 0.21698336058761925,
+          "projected_bend_p90_mm": 1.2717609759420176
+        },
+        {
+          "frame": 23,
+          "visible_source_sample": 24,
+          "projected_bend_p50_mm": 0.21927761554252356,
+          "projected_bend_p90_mm": 0.9495046688243745
+        },
+        {
+          "frame": 31,
+          "visible_source_sample": 36,
+          "projected_bend_p50_mm": 0.12131669063819572,
+          "projected_bend_p90_mm": 0.8142736915033311
+        },
+        {
+          "frame": 725,
+          "visible_source_sample": 45,
+          "projected_bend_p50_mm": 0.8149883942678571,
+          "projected_bend_p90_mm": 6.2856968492269525
+        },
+        {
+          "frame": 730,
+          "visible_source_sample": 47,
+          "projected_bend_p50_mm": 0.5522699793800712,
+          "projected_bend_p90_mm": 3.231178130954504
+        }
+      ],
+      "observed_p75_local_wind_travel_mm": 2.5955690070986748,
+      "travel_windows": [
+        {
+          "frames": [
+            17,
+            23,
+            31
+          ],
+          "simultaneously_active": 20,
+          "sampled_travel_mm": 1.2541500618681312
+        },
+        {
+          "frames": [
+            725,
+            730
+          ],
+          "simultaneously_active": 45,
+          "sampled_travel_mm": 2.5955690070986748
+        }
+      ],
+      "capture_modifier": "Maple | Wind at the Fork · Capture without moving a socket",
+      "reference_modifier": "Maple | Wind at the Fork · Temporary comparison with original ",
+      "restore_modifier": "Maple | Wind at the Fork · Record quiet reference and restore ",
+      "read_modifier": "Maple | Wind at the Fork · Read only the existing lattice bend",
+      "new_graph": "Maple | Wind at the Fork · first attached wind",
+      "full_original_modifier_order": [
+        "Travel with the elongating shoot",
+        "Opening breeze",
+        "Maple | Finding the Crown · Keep each original bud and blade o",
+        "Leaf emergence"
+      ]
+    },
+    {
+      "actor": "Acer | sheltered lateral fans",
+      "key": "sheltered",
+      "angle": "X",
+      "polarity": 1.0,
+      "outer_limit_rad": 0.126,
+      "bend_scale_m": 0.01328487254679203,
+      "lattice_modifier": "Opening breeze",
+      "lattice_target": "Acer | higher resolution sway · leeward shoulder",
+      "leaf_modifier": "Leaf emergence",
+      "original_leaf_group": "Maple | Breath in the Crown · A shared wind through the younge",
+      "actors_on_original_wood_cage": 19581,
+      "calibration_sample": [
+        {
+          "frame": 2696,
+          "visible_source_sample": 582,
+          "projected_bend_p50_mm": 5.419516004621983,
+          "projected_bend_p90_mm": 14.75696861743927
+        },
+        {
+          "frame": 2700,
+          "visible_source_sample": 582,
+          "projected_bend_p50_mm": 3.78466141410172,
+          "projected_bend_p90_mm": 11.861493345350025
+        },
+        {
+          "frame": 2704,
+          "visible_source_sample": 582,
+          "projected_bend_p50_mm": 3.7923972122371197,
+          "projected_bend_p90_mm": 11.830742564052342
+        }
+      ],
+      "observed_p75_local_wind_travel_mm": 10.487597435712814,
+      "travel_windows": [
+        {
+          "frames": [
+            2696,
+            2700,
+            2704
+          ],
+          "simultaneously_active": 582,
+          "sampled_travel_mm": 10.487597435712814
+        }
+      ],
+      "capture_modifier": "Maple | Wind at the Fork · Capture without moving a socket",
+      "reference_modifier": "Maple | Wind at the Fork · Temporary comparison with original ",
+      "restore_modifier": "Maple | Wind at the Fork · Record quiet reference and restore ",
+      "read_modifier": "Maple | Wind at the Fork · Read only the existing lattice bend",
+      "new_graph": "Maple | Wind at the Fork · sheltered attached wind",
+      "full_original_modifier_order": [
+        "Travel with the elongating shoot",
+        "Opening breeze",
+        "Leaf emergence"
+      ]
+    },
+    {
+      "actor": "Acer | cohort stations 4",
+      "key": "crown",
+      "angle": "X",
+      "polarity": 1.0,
+      "outer_limit_rad": 0.115,
+      "bend_scale_m": 0.025353441178798678,
+      "lattice_modifier": "Breeze | shared branch space",
+      "lattice_target": "Acer | higher resolution sway · leeward shoulder",
+      "leaf_modifier": "Growth · stations and cohorts",
+      "original_leaf_group": "Maple | A Quieter Fall · Retimed leaf flight 01",
+      "actors_on_original_wood_cage": 19581,
+      "calibration_sample": [
+        {
+          "frame": 2696,
+          "visible_source_sample": 720,
+          "projected_bend_p50_mm": 10.932651348412037,
+          "projected_bend_p90_mm": 31.665707379579544
+        },
+        {
+          "frame": 2700,
+          "visible_source_sample": 720,
+          "projected_bend_p50_mm": 8.398621808737516,
+          "projected_bend_p90_mm": 22.637001052498817
+        },
+        {
+          "frame": 2704,
+          "visible_source_sample": 720,
+          "projected_bend_p50_mm": 7.12745008058846,
+          "projected_bend_p90_mm": 18.1332403793931
+        }
+      ],
+      "observed_p75_local_wind_travel_mm": 20.296119153499603,
+      "travel_windows": [
+        {
+          "frames": [
+            2696,
+            2700,
+            2704
+          ],
+          "simultaneously_active": 720,
+          "sampled_travel_mm": 20.296119153499603
+        }
+      ],
+      "capture_modifier": "Maple | Wind at the Fork · Capture without moving a socket",
+      "reference_modifier": "Maple | Wind at the Fork · Temporary comparison with original ",
+      "restore_modifier": "Maple | Wind at the Fork · Record quiet reference and restore ",
+      "read_modifier": "Maple | Wind at the Fork · Read only the existing lattice bend",
+      "new_graph": "Maple | Wind at the Fork · crown attached wind",
+      "full_original_modifier_order": [
+        "Breeze | shared branch space",
+        "Growth · stations and cohorts"
+      ]
+    }
+  ],
+  "author_plan": {
+    "parent_sha256": "0b0d4a671f470c65149dfd1172641d6b433e51b54442402f19a4d2156297aaf1",
+    "source_survey_sha256": "51980f7b28df6a35f56cb20acbc82f2bf57463f5a70ea3eca15df476e23a9d0c",
+    "roles": [
+      {
+        "actor": "Acer | young leaf pairs · original node stations",
+        "key": "first",
+        "angle": "Y",
+        "polarity": -0.85,
+        "outer_limit_rad": 0.109,
+        "bend_scale_m": 0.005,
+        "lattice_modifier": "Opening breeze",
+        "lattice_target": "Acer | higher resolution sway · leeward shoulder",
+        "leaf_modifier": "Leaf emergence",
+        "original_leaf_group": "Maple | Breath in the Crown · A shared wind through the younge",
+        "actors_on_original_wood_cage": 19581,
+        "calibration_sample": [
+          {
+            "frame": 17,
+            "visible_source_sample": 20,
+            "projected_bend_p50_mm": 0.21698336058761925,
+            "projected_bend_p90_mm": 1.2717609759420176
+          },
+          {
+            "frame": 23,
+            "visible_source_sample": 24,
+            "projected_bend_p50_mm": 0.21927761554252356,
+            "projected_bend_p90_mm": 0.9495046688243745
+          },
+          {
+            "frame": 31,
+            "visible_source_sample": 36,
+            "projected_bend_p50_mm": 0.12131669063819572,
+            "projected_bend_p90_mm": 0.8142736915033311
+          },
+          {
+            "frame": 725,
+            "visible_source_sample": 45,
+            "projected_bend_p50_mm": 0.8149883942678571,
+            "projected_bend_p90_mm": 6.2856968492269525
+          },
+          {
+            "frame": 730,
+            "visible_source_sample": 47,
+            "projected_bend_p50_mm": 0.5522699793800712,
+            "projected_bend_p90_mm": 3.231178130954504
+          }
+        ],
+        "observed_p75_local_wind_travel_mm": 2.5955690070986748,
+        "travel_windows": [
+          {
+            "frames": [
+              17,
+              23,
+              31
+            ],
+            "simultaneously_active": 20,
+            "sampled_travel_mm": 1.2541500618681312
+          },
+          {
+            "frames": [
+              725,
+              730
+            ],
+            "simultaneously_active": 45,
+            "sampled_travel_mm": 2.5955690070986748
+          }
+        ]
+      },
+      {
+        "actor": "Acer | sheltered lateral fans",
+        "key": "sheltered",
+        "angle": "X",
+        "polarity": 1.0,
+        "outer_limit_rad": 0.126,
+        "bend_scale_m": 0.01328487254679203,
+        "lattice_modifier": "Opening breeze",
+        "lattice_target": "Acer | higher resolution sway · leeward shoulder",
+        "leaf_modifier": "Leaf emergence",
+        "original_leaf_group": "Maple | Breath in the Crown · A shared wind through the younge",
+        "actors_on_original_wood_cage": 19581,
+        "calibration_sample": [
+          {
+            "frame": 2696,
+            "visible_source_sample": 582,
+            "projected_bend_p50_mm": 5.419516004621983,
+            "projected_bend_p90_mm": 14.75696861743927
+          },
+          {
+            "frame": 2700,
+            "visible_source_sample": 582,
+            "projected_bend_p50_mm": 3.78466141410172,
+            "projected_bend_p90_mm": 11.861493345350025
+          },
+          {
+            "frame": 2704,
+            "visible_source_sample": 582,
+            "projected_bend_p50_mm": 3.7923972122371197,
+            "projected_bend_p90_mm": 11.830742564052342
+          }
+        ],
+        "observed_p75_local_wind_travel_mm": 10.487597435712814,
+        "travel_windows": [
+          {
+            "frames": [
+              2696,
+              2700,
+              2704
+            ],
+            "simultaneously_active": 582,
+            "sampled_travel_mm": 10.487597435712814
+          }
+        ]
+      },
+      {
+        "actor": "Acer | cohort stations 4",
+        "key": "crown",
+        "angle": "X",
+        "polarity": 1.0,
+        "outer_limit_rad": 0.115,
+        "bend_scale_m": 0.025353441178798678,
+        "lattice_modifier": "Breeze | shared branch space",
+        "lattice_target": "Acer | higher resolution sway · leeward shoulder",
+        "leaf_modifier": "Growth · stations and cohorts",
+        "original_leaf_group": "Maple | A Quieter Fall · Retimed leaf flight 01",
+        "actors_on_original_wood_cage": 19581,
+        "calibration_sample": [
+          {
+            "frame": 2696,
+            "visible_source_sample": 720,
+            "projected_bend_p50_mm": 10.932651348412037,
+            "projected_bend_p90_mm": 31.665707379579544
+          },
+          {
+            "frame": 2700,
+            "visible_source_sample": 720,
+            "projected_bend_p50_mm": 8.398621808737516,
+            "projected_bend_p90_mm": 22.637001052498817
+          },
+          {
+            "frame": 2704,
+            "visible_source_sample": 720,
+            "projected_bend_p50_mm": 7.12745008058846,
+            "projected_bend_p90_mm": 18.1332403793931
+          }
+        ],
+        "observed_p75_local_wind_travel_mm": 20.296119153499603,
+        "travel_windows": [
+          {
+            "frames": [
+              2696,
+              2700,
+              2704
+            ],
+            "simultaneously_active": 720,
+            "sampled_travel_mm": 20.296119153499603
+          }
+        ]
+      }
+    ],
+    "note": "Signed response is the difference between the original aging wood/leaf cage and the diagnostic copy with only selected existing wind curves suppressed. A leaf’s own rest-facing plane determines whether a local bend can move that leaf. No target is globally synchronized, and the larger old lattice keeps its previous settings."
+  },
+  "reference_cage": {
+    "original": "Acer | higher resolution sway · leeward shoulder",
+    "reference": "Maple | Fork Wind · Still-reading branch cage",
+    "wind_keys_removed": [
+      "01 | Low prevailing gust",
+      "02 | Side-to-side release",
+      "03 | Canopy lag",
+      "04 | Leeward tips",
+      "07 | Air over the outer fans",
+      "08 | Returning undercurrent",
+      "11 | Breath through the forks",
+      "12 | Rebound along the grain",
+      "19 | Gusts between the branches"
+    ],
+    "retained_shape_channels": [
+      "key_blocks[\"05 | Crown shelves · mature habit\"].value",
+      "key_blocks[\"06 | Spread into the light\"].value",
+      "key_blocks[\"09 | Young arms follow the opening\"].value",
+      "key_blocks[\"10 | Weight of a green crown\"].value",
+      "key_blocks[\"13 | Fans of light\"].value",
+      "key_blocks[\"14 | Looking for the light\"].value",
+      "key_blocks[\"15 | Headroom at the fork\"].value",
+      "key_blocks[\"16 | Layered crown\"].value",
+      "key_blocks[\"17 | Reaching beyond the shade\"].value",
+      "key_blocks[\"18 | First lean and recovery\"].value"
+    ],
+    "same_original_action": true
+  },
+  "scope": "Compare the original native cage with a diagnostic copy in which only selected inherited wind shape channels are absent. Restore exact input coordinates before the original lattice and add restrained signed angular response to the original leaf-facing field only. No original vertices or wind rigs replaced. The original seasonal, axis, flight and calendar paths remain.",
+  "window": "Native leaf-bearing phase only and exact bypass from day 101; unchanged dawn/handoff up to F5. Fade out F2748–2772 before the earlier wind animation stops varying; later inherited canopy positions stay exact."
+}
