@@ -383,7 +383,8 @@ struct SoundWordBubble: View {
     }
 
     private func cueTitle(_ clip: String) -> String {
-        switch clip {
+        let kind = clip.hasPrefix("foley_") ? String(clip.dropFirst("foley_".count)) : clip
+        switch kind {
         case "sea": return "Sea"
         case "rain": return "Rain"
         case "wind": return "Wind"

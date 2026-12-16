@@ -9,7 +9,7 @@ import wave
 ROOT = Path(__file__).resolve().parents[2]
 BINS = 32
 names = ("sea", "rain", "wind", "bird", "heart", "bell", "ember", "thunder", "steps", "glass",
-         "note0", "note1", "note2", "note3", "note4")
+         "note0", "note1", "note2", "note3", "note4", "foley_sea", "foley_rain", "foley_glass")
 wav_dir = ROOT / "apps/shared/message-effects"
 
 def envelope(clip: str) -> tuple[list[float], list[float]]:

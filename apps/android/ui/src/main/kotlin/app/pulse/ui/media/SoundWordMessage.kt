@@ -459,7 +459,7 @@ fun SoundWordMessage(
     }
 }
 
-private fun soundWordCueTitle(clip: String) = when (clip) {
+private fun soundWordCueTitle(clip: String) = when (clip.removePrefix("foley_")) {
     "sea" -> "Sea"
     "rain" -> "Rain"
     "wind" -> "Wind"

@@ -41,8 +41,8 @@ enum SoundWordScore {
             .replacingOccurrences(of: "\u{FE0F}", with: "")
     }
 
-    /// Words with no honest match stay silent. These are the same locally bundled
-    /// original Foley textures, not new speech, uploads or remote audio references.
+    /// Words with no honest match stay silent. The Foley clips are bundled
+    /// locally; the message contains no speech, upload or remote audio URL.
     private static let foleyClips: [String: String] = {
         let families: [(String, String)] = [
             ("sea", "sea ocean oceans wave waves beach beaches seawater সমুদ্র সমুদ্রে সমুদ্রের সাগর সাগরে সাগরের ঢেউ ঢেউয়ের shomudro somudro sagor shagor dheu 🌊"),
@@ -58,7 +58,8 @@ enum SoundWordScore {
         ]
         var result: [String: String] = [:]
         for (clip, aliases) in families {
-            for alias in aliases.split(separator: " ") { result[foleyKey(String(alias))] = clip }
+            let semanticClip = ["sea", "rain", "glass"].contains(clip) ? "foley_\(clip)" : clip
+            for alias in aliases.split(separator: " ") { result[foleyKey(String(alias))] = semanticClip }
         }
         return result
     }()
