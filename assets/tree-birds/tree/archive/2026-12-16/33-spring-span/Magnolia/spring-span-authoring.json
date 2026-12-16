@@ -1,0 +1,78 @@
+{
+  "name": "Magnolia Spring Span",
+  "parent_SHA256": "e71d66d4eb59a1758d12a4bd0e72c74dbe5db109d71d4b6ef5aefbba478a7d5d",
+  "published_parent_commit": "6496e72eee05f6cf7c8cc45f93ca875fc44b05de",
+  "master_SHA256": "2327d539c51ceefd9581ad8e0a6b8eb2711317abb04b2590e208a682279b012b",
+  "master_bytes": 103619087,
+  "scope": {
+    "01": [
+      {
+        "emitter": "Leaf • living calendar",
+        "mesh": "Leaf • living calendar • anchors",
+        "original_tree": "Afterlight · 01 / Leaf • living calendar",
+        "active_copy": "Spring Span · 01 / Leaf • living calendar",
+        "points": 23643,
+        "modified_socket": "Rooted to the branch / Scale",
+        "clock": "Season • day of year minus existing start",
+        "exact_return_by_authored_leaf_day": 29,
+        "canonical_frame_window": [
+          1145,
+          9904
+        ],
+        "socket_position": "Unchanged; original transform origin.",
+        "planting": "01"
+      },
+      {
+        "emitter": "Field / Soft terminal leaves",
+        "mesh": "Field / Soft terminal leaves • stations",
+        "original_tree": "Afterlight · 01 / Field / Soft terminal leaves",
+        "active_copy": "Spring Span · 01 / Field / Soft terminal leaves",
+        "points": 22865,
+        "modified_socket": "Rooted to the branch / Scale",
+        "clock": "Season • day of year minus existing start",
+        "exact_return_by_authored_leaf_day": 29,
+        "canonical_frame_window": [
+          1145,
+          9904
+        ],
+        "socket_position": "Unchanged; original transform origin.",
+        "planting": "01"
+      }
+    ],
+    "04": [
+      {
+        "emitter": "P / Leaf • living calendar",
+        "mesh": "Leaf • living calendar • anchors.001",
+        "original_tree": "Afterlight · 04 / P / Leaf • living calendar",
+        "active_copy": "Spring Span · 04 / P / Leaf • living calendar",
+        "points": 23643,
+        "modified_socket": "Rooted to the branch / Scale",
+        "clock": "Season • day of year minus existing start",
+        "exact_return_by_authored_leaf_day": 29,
+        "canonical_frame_window": [
+          1145,
+          9904
+        ],
+        "socket_position": "Unchanged; original transform origin.",
+        "planting": "04"
+      },
+      {
+        "emitter": "Profile / Soft terminal leaves",
+        "mesh": "Profile / Soft terminal leaves • stations",
+        "original_tree": "Afterlight · 04 / Profile / Soft terminal leaves",
+        "active_copy": "Spring Span · 04 / Profile / Soft terminal leaves",
+        "points": 6811,
+        "modified_socket": "Rooted to the branch / Scale",
+        "clock": "Season • day of year minus existing start",
+        "exact_return_by_authored_leaf_day": 29,
+        "canonical_frame_window": [
+          1145,
+          9904
+        ],
+        "socket_position": "Unchanged; original transform origin.",
+        "planting": "04"
+      }
+    ]
+  },
+  "unaffected": "Original donor meshes, timeline, leaf attachment, first-year and nursery geometry, after-day-29 leaf matrices, position, rotation, longitudinal scale, autumn flight, Afterlight ground."
+}

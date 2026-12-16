@@ -1,0 +1,614 @@
+{
+  "edition": "Magnolia Spring Span",
+  "publication_includes": "Byte-exact Blender editable, all original replay and authoring source, essential native and summary review receipts",
+  "master_SHA256": "2327d539c51ceefd9581ad8e0a6b8eb2711317abb04b2590e208a682279b012b",
+  "native_source_dependencies": {
+    "storage": "Seven source maps remain packed in the exact Blender master; no detached visual files needed.",
+    "sha256": {
+      "grass_ground_diff_2k.jpg": "4272bddc71a7fa659d1deeb13a9df8c42e68a5ac8cde7523187e4a081e028258",
+      "grass_ground_disp_1k.jpg": "7363f35a24809de03f965ca6afaf1786722473c5155b16548cd3f04ea25b3a95",
+      "japanese_camphor_bark_diff_1k.jpg": "100c1c052c9b0305c4d95bcb845a2bdc44cd261946aac16146319e2f5fcb4fbc",
+      "japanese_camphor_bark_disp_1k.jpg": "3eb5173523127128178947e9b9d10e466f5d6d0fc8876aeb2ec4e7bdfc771a8e",
+      "japanese_hackberry_bark_diff_1k.jpg": "7fe83e97d403417c736af39f5b7713d0d887d2f985ec9078054579b402040540",
+      "japanese_hackberry_bark_disp_1k.jpg": "c604aad7eb167babb35eb06d62ff6e5f315717ea32ef4de5784645108b8f88a8",
+      "meadow_2_2k.hdr": "18155b1114a567d3abcae29a89a4e8c12cb56fcda1edbb107fa79137f9a673f2"
+    }
+  },
+  "original_full_review": {
+    "filename": "Magnolia-Spring-Span-Portable.zip",
+    "archive_SHA256": "8ba0e31a35daad11f9463dc357e940a63ddbab4dbd4e62e9fcc1b7cd41a02039",
+    "manifest_SHA256": "9874f9c463fc5c9d8e78441e983a87b4643037f6342e48adc2a24dcf2c826858",
+    "count": 116,
+    "bytes": 132659444,
+    "state": "Unmodified separate private review bundle carries every raw visual and review sidecar."
+  },
+  "review_compositing_overlay": {
+    "path": "renders/Verge-Front.png",
+    "sha256": "17760f309e28961a006dab7cf025970c35f5d3c008ae379e7f84dffc39ecffa2",
+    "scope": "Existing Verge source for a phone-review composite only. Not loaded by Blender, used by the editable authoring pass or needed for native verification. Kept with review materials."
+  },
+  "unchanged_files": [
+    "Magnolia-Spring-Span.blend",
+    "media-proof.json",
+    "profile-safe-areas.json",
+    "proof/readback-978-556.json",
+    "proof/span-01.json",
+    "proof/span-04.json",
+    "review-settings.json",
+    "source/author.py",
+    "source/capture/accepted-optics.json",
+    "source/capture/clear-optics-01.json",
+    "source/capture/clear-optics-04.json",
+    "source/capture/old-leaf-register-01.json",
+    "source/capture/old-leaf-register-04.json",
+    "source/check-span.py",
+    "source/discover.py",
+    "source/lineage.py",
+    "source/photos.py",
+    "source/portable-pack.py",
+    "source/profile.cjs",
+    "source/reference-notes.md",
+    "source/reframe.py",
+    "source/register.py",
+    "source/reproduce.sh",
+    "source/review.py",
+    "source/spring_nodes.py",
+    "spring-span-authoring.json"
+  ],
+  "replaced_review_documents": {
+    "original": "Original README and SHA256SUMS remain in the full review bundle.",
+    "publication": "New README and SHA256SUMS describe this publication subset only."
+  },
+  "separated_counts": {
+    "composited_phone_mockup": 6,
+    "individual_review_capture_sidecar": 38,
+    "matched_parent_render_still": 4,
+    "original_review_document_or_manifest": 2,
+    "presentation_board": 4,
+    "rendered_native_still": 34,
+    "review_film": 1,
+    "review_only_phone_composite_overlay": 1
+  },
+  "separated": [
+    {
+      "path": "From-The-First-Leaves.png",
+      "category": "presentation_board",
+      "sha256": "f718d68e094122dcb49a09cece07b64c9d5214cb249baab1060785680e36d18c",
+      "bytes": 1887055
+    },
+    {
+      "path": "Magnolia-Profile-Autumn.png",
+      "category": "composited_phone_mockup",
+      "sha256": "c46a59159dd61997f9e021e3f74488ca70ab2f61c72c4de193cc947923553d85",
+      "bytes": 1008445
+    },
+    {
+      "path": "Magnolia-Profile-Bloom.png",
+      "category": "composited_phone_mockup",
+      "sha256": "5e337c00e8f8dcf4d4a500e034ee324365a0b1e12aba458ecf7001753e24e753",
+      "bytes": 951359
+    },
+    {
+      "path": "Magnolia-Profile-First.png",
+      "category": "composited_phone_mockup",
+      "sha256": "dbf47685803a0b0509db63b37cfc4aaee1dda0eb205d57caf1de5e377dde1d5f",
+      "bytes": 564158
+    },
+    {
+      "path": "Magnolia-Profile-Form.png",
+      "category": "composited_phone_mockup",
+      "sha256": "d60fee1b7575752383373ce47e895aca861b26d7be38dca5376badb1335b6a06",
+      "bytes": 642949
+    },
+    {
+      "path": "Magnolia-Profile-Opening.png",
+      "category": "composited_phone_mockup",
+      "sha256": "fa0b29c86785142d2205bfd9aa08617c491ceb196ba6a6db8f91f4c823c8f38e",
+      "bytes": 959312
+    },
+    {
+      "path": "Magnolia-Profile-Winter.png",
+      "category": "composited_phone_mockup",
+      "sha256": "166c8287aa7a57d28ae89c8e20869f806204a92244ebf2a671d48f64e214ab73",
+      "bytes": 860957
+    },
+    {
+      "path": "Magnolia-Spring-Span.mp4",
+      "category": "review_film",
+      "sha256": "28c89fc8e9f19a8983204739de0881b473e4e6279ce7ff8a4d468d9fdb6b9af8",
+      "bytes": 2253957
+    },
+    {
+      "path": "README.md",
+      "category": "original_review_document_or_manifest",
+      "sha256": "0833c87f60ab7706c34558cabc9ffb102bb72370b7484f5430393e047f0d02e8",
+      "bytes": 3720
+    },
+    {
+      "path": "SHA256SUMS",
+      "category": "original_review_document_or_manifest",
+      "sha256": "9874f9c463fc5c9d8e78441e983a87b4643037f6342e48adc2a24dcf2c826858",
+      "bytes": 10355
+    },
+    {
+      "path": "Spring-Span-Comparison.png",
+      "category": "presentation_board",
+      "sha256": "beb6f9adda2d6657ff19e2e1c521a084625b93e65bef6311a5293be4d14bdbe1",
+      "bytes": 926879
+    },
+    {
+      "path": "Spring-Span-Profile.png",
+      "category": "presentation_board",
+      "sha256": "9f47833667d668747a7eb01c14a943d5607fd93d85e043869a5f8075993e0448",
+      "bytes": 293290
+    },
+    {
+      "path": "The-Same-Leaf-In-Spring.png",
+      "category": "presentation_board",
+      "sha256": "f7d3d8ec72b48c90b8319c99ee69239af9aa4bca94a4faa657f593f0a8d7897f",
+      "bytes": 1017128
+    },
+    {
+      "path": "baseline/Mature-Opening.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "785dbf1aed3cbbdcc328e89314fcfac4cb13ca811742669cba4fbe9d3f1a7016",
+      "bytes": 1292
+    },
+    {
+      "path": "baseline/Mature-Opening.png",
+      "category": "matched_parent_render_still",
+      "sha256": "c187482fb1d22a4a14ba2b7fc4b9b4c22a7a6ecbbd958ef14c0fb2a275d5805c",
+      "bytes": 357156
+    },
+    {
+      "path": "baseline/Middle-Opening.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "343a3093790f64fa35ec762cd79e7412a9683e08925b126ca0197af532882180",
+      "bytes": 1192
+    },
+    {
+      "path": "baseline/Middle-Opening.png",
+      "category": "matched_parent_render_still",
+      "sha256": "962c66d8d1a0ff6cb6c9f71697e1fc7d85ba4c5951a2525e479fce33e4e5b356",
+      "bytes": 347127
+    },
+    {
+      "path": "baseline/Older-Opening.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "d9c3f63169576e6e0b0f278afb090ff13952587c06d8df67e497642ae278e44a",
+      "bytes": 1170
+    },
+    {
+      "path": "baseline/Older-Opening.png",
+      "category": "matched_parent_render_still",
+      "sha256": "1a479b13fc7b8bc92ccbfecdaf0066e34130cea34e6837e303b94e9075cbf7bd",
+      "bytes": 317775
+    },
+    {
+      "path": "baseline/Trained-Opening.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "111ed2f9994b3e0fb0bbb796dacfebce9b325184bdb88af9be3f2d8d3582a76c",
+      "bytes": 1228
+    },
+    {
+      "path": "baseline/Trained-Opening.png",
+      "category": "matched_parent_render_still",
+      "sha256": "7d64009c745810799d970c2a5bd61814eb25db81de5f3894f03a0c924331c641",
+      "bytes": 367891
+    },
+    {
+      "path": "proof/Crown-Autumn.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "45acf644da92ee7625bb152745c90418d802122c5e71582b3c78e34ef73a249f",
+      "bytes": 1064
+    },
+    {
+      "path": "proof/Crown-Bloom.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "0750a1204420f256b33adb32df7f9642041e22a31957a2e48d8b629463e0af5a",
+      "bytes": 1067
+    },
+    {
+      "path": "proof/Crown-Opening.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "86c2ae142bea354ea7f46bbf49005d4f8d5eebae222d2dc3d5a1af767ead4ec8",
+      "bytes": 1067
+    },
+    {
+      "path": "proof/Crown-Summer.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "04e0885fd425bf039f2f7d348bf8f6c124f5ad111fb7bc57bc43e2b3cf349059",
+      "bytes": 1064
+    },
+    {
+      "path": "proof/Crown-Winter.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "d6370f7c9eaeb7327327c0114aa375cb58522818542d08ed5ba62030727b8b77",
+      "bytes": 1064
+    },
+    {
+      "path": "proof/Ease-10.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "0fe28e90db2f06758711f1f21081296b7c9b478a602e1508645b83d799e9ac22",
+      "bytes": 1281
+    },
+    {
+      "path": "proof/Ease-11.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "6e4c1eeab7268d04364259cc1391b42eabe8437550251f96d7576006f1c8aecf",
+      "bytes": 1281
+    },
+    {
+      "path": "proof/Ease-12.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "aaff3438bf23577d1f6868cbb01a12a0d9c15d1e91f17117fbd7593f34f56e27",
+      "bytes": 1281
+    },
+    {
+      "path": "proof/Ease-13.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "9007e514e57d3eda82d8a99bd44f65d9ec79009af7f4eba5d131deaec843c710",
+      "bytes": 1281
+    },
+    {
+      "path": "proof/Ease-14.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "516a53a2777c67b6f9eee58107d0edcb26b3a90403c5b0423d15628f4cdce4b6",
+      "bytes": 1281
+    },
+    {
+      "path": "proof/Ease-15.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "ff00daecb77f66ce5b6af8a632b8e9df79bfafbfa6f378de950549783d7d9598",
+      "bytes": 1281
+    },
+    {
+      "path": "proof/Ease-16.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "d9f9782de5c6d56a7802e6df044b3a51767df4559c91540d18460af69e579122",
+      "bytes": 1281
+    },
+    {
+      "path": "proof/Ease-8.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "5fe108cd1a775518950fc512c7a09443620edd88d33e79705cc456cc832bf9b6",
+      "bytes": 1278
+    },
+    {
+      "path": "proof/Ease-9.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "bd636b6d778cfc60887cdf750cbc4bbc1b922493cbbf8a8dff87fcf551a4ffe6",
+      "bytes": 1278
+    },
+    {
+      "path": "proof/First-Leaf.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "edd47b2d6bcd5a27ecbdcb7cc6f290f719360373287ee9930198ffb9b16e558c",
+      "bytes": 1010
+    },
+    {
+      "path": "proof/First-Rest.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "c024ffd7708d5d66fb328551392d43b14592a0c08224fd68c2e8ffd6fdf9fec4",
+      "bytes": 1013
+    },
+    {
+      "path": "proof/First-Shoot.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "01b21d334a88c4a812ad370b71c84b16d0f8549bd521c744c972a940f2d26175",
+      "bytes": 1014
+    },
+    {
+      "path": "proof/Mature-Full.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "18ac1e9050692179289af63972821208a8b6ab268d2826b518d0c696e56744d4",
+      "bytes": 1288
+    },
+    {
+      "path": "proof/Mature-Opening.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "1c11067643aefc62c17d800a746c2587a12bfc2b054cd7c4089336dfe2f1fb04",
+      "bytes": 1292
+    },
+    {
+      "path": "proof/Mature-Settling.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "1e3697dddb81dffcfe1b8a351642ba7c6900c77c9c49c3eb30c1980e0852bc25",
+      "bytes": 1297
+    },
+    {
+      "path": "proof/Middle-Crown.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "253d59afc94aa12f3370ef04a254b413bd9cd5295d56bf8059ca667c8fbdff8a",
+      "bytes": 1065
+    },
+    {
+      "path": "proof/Middle-Full.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "b4d7014bcc61dd0ffb1fdc5c6c4042ad72ee28c68ef21e6938d2c04a91bc9273",
+      "bytes": 1185
+    },
+    {
+      "path": "proof/Middle-Opening.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "8a81effacc2dbb8dbeb611085b6b77d6813dd5b988153adbc4fecfc130a0821b",
+      "bytes": 1192
+    },
+    {
+      "path": "proof/Nursery-First.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "abbd5639fa2c006222b58f88e98763df4ced05783faa364453dd33f590edab90",
+      "bytes": 1185
+    },
+    {
+      "path": "proof/Older-Full.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "9c5146ff3f35d9595e6f499a4af4f7c39283eacded6e833222ce2df4a383efb6",
+      "bytes": 1284
+    },
+    {
+      "path": "proof/Older-Opening.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "a6df57c9b9b11ad4e79053e4c756fa10b750cac1584d3ca7d76f670d0d3553a6",
+      "bytes": 1202
+    },
+    {
+      "path": "proof/Phone-Autumn.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "8e6df16dae277c5f2726c47bd4177678310783267a27bf1f6db3a56f450f40c3",
+      "bytes": 1003
+    },
+    {
+      "path": "proof/Phone-Blossom.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "ff3bb0c20c6866237f5585e58b740e2c26b8e040ad61b457e9dd215bdbd3a226",
+      "bytes": 1004
+    },
+    {
+      "path": "proof/Phone-First.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "f25e8bcabec7b8c0f225794a301ab5f8904c5bfeaf0ca7393d2b9c726e425756",
+      "bytes": 938
+    },
+    {
+      "path": "proof/Phone-Form.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "c7c4ba9d7e40ce5cfae753a36386a0a5a5ac704e8efb4e0027ad1a3909f9ce0a",
+      "bytes": 938
+    },
+    {
+      "path": "proof/Phone-Opening.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "da2a36a6fd25aec89927afcc00638401541edf7075e8f08c7f2e59ea4d1f94fa",
+      "bytes": 1004
+    },
+    {
+      "path": "proof/Phone-Winter.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "9584eeb133c5b745aea357cfd6d0de641c9f82f339043d01f90f4d98443182eb",
+      "bytes": 1003
+    },
+    {
+      "path": "proof/Second-Growth.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "7359ceece4fa38339f49fb76bb4e421867b22fefff00102778e65f78dde8e6c0",
+      "bytes": 1066
+    },
+    {
+      "path": "proof/Trained-Opening.json",
+      "category": "individual_review_capture_sidecar",
+      "sha256": "3774c449248492b73320d651c68dec620f4d44fb3a4b49fd98018cc61b2e51de",
+      "bytes": 1228
+    },
+    {
+      "path": "renders/Crown-Autumn.png",
+      "category": "rendered_native_still",
+      "sha256": "186e5a26d56a95aef3c1a6e13c467b25ad10c42d4098562b60668e3549d0949e",
+      "bytes": 544814
+    },
+    {
+      "path": "renders/Crown-Bloom.png",
+      "category": "rendered_native_still",
+      "sha256": "8e11a3bd35817815893214f1bd99ae408db31fb4c720c9e3f39871c813b9714c",
+      "bytes": 514509
+    },
+    {
+      "path": "renders/Crown-Opening.png",
+      "category": "rendered_native_still",
+      "sha256": "6e6606acd3a6d69a933e9f72f44d36e73bd2c64983ff7a5cf2bed6e616d398b1",
+      "bytes": 519607
+    },
+    {
+      "path": "renders/Crown-Summer.png",
+      "category": "rendered_native_still",
+      "sha256": "22fc15abbc3ea7bd574b4a61e321344884da7671cd3a195ff2dbac22506df3c6",
+      "bytes": 526064
+    },
+    {
+      "path": "renders/Crown-Winter.png",
+      "category": "rendered_native_still",
+      "sha256": "af8f8d74d954be2ffc86131638785ee64978b94f90ed4ff18d651e1525507eeb",
+      "bytes": 469123
+    },
+    {
+      "path": "renders/Ease-10.png",
+      "category": "rendered_native_still",
+      "sha256": "ef80bfa0f23acbe69854e39db98cc33c5045d54a2d229bf5da7c41c1aac12510",
+      "bytes": 219890
+    },
+    {
+      "path": "renders/Ease-11.png",
+      "category": "rendered_native_still",
+      "sha256": "6b851998532ce008b5351940a00ae4ab2561d632043364f47565cb5ddbd40a80",
+      "bytes": 228011
+    },
+    {
+      "path": "renders/Ease-12.png",
+      "category": "rendered_native_still",
+      "sha256": "8371f9e31d28e3a8bba8644a8e63e68c0eee47e1a35688f3757164d1f244e3f6",
+      "bytes": 237283
+    },
+    {
+      "path": "renders/Ease-13.png",
+      "category": "rendered_native_still",
+      "sha256": "63e83bd380d09a8f6d02eb9c4ed41b7ab5d6ba33bce46573acac1d6e9169e0f6",
+      "bytes": 243427
+    },
+    {
+      "path": "renders/Ease-14.png",
+      "category": "rendered_native_still",
+      "sha256": "4efda736f9c9a5203106526f227259397b8844ed9c1833b49a0978ba4f922094",
+      "bytes": 249479
+    },
+    {
+      "path": "renders/Ease-15.png",
+      "category": "rendered_native_still",
+      "sha256": "2166b15d51534db0f02dde6f2b738178c703df4ff5fea7cee2441d6ec18b3b26",
+      "bytes": 254040
+    },
+    {
+      "path": "renders/Ease-16.png",
+      "category": "rendered_native_still",
+      "sha256": "cc40aad8f23a08fcdc7be6a77dd4df347db956380d6663f94fc6f8517e31144a",
+      "bytes": 254346
+    },
+    {
+      "path": "renders/Ease-8.png",
+      "category": "rendered_native_still",
+      "sha256": "0ff51cad18963ea2c0183344d0b45fbbba7897455077bccda69052400f6c2e1b",
+      "bytes": 205779
+    },
+    {
+      "path": "renders/Ease-9.png",
+      "category": "rendered_native_still",
+      "sha256": "b90b19b55bd480deb667118c3dd6d63beb1b3eb7608a673e181dcbc975572e6d",
+      "bytes": 212816
+    },
+    {
+      "path": "renders/First-Leaf.png",
+      "category": "rendered_native_still",
+      "sha256": "c3c6c5af0e587f0379ca39f6c579a9a402a7d6e6f2188ad92a165b6095e86581",
+      "bytes": 448163
+    },
+    {
+      "path": "renders/First-Rest.png",
+      "category": "rendered_native_still",
+      "sha256": "f64ba2ef3b3cdef664f50f2ec037aadcbb1656d1606e071458223ee3e4feab76",
+      "bytes": 450815
+    },
+    {
+      "path": "renders/First-Shoot.png",
+      "category": "rendered_native_still",
+      "sha256": "ce671ef40ebc84c0c9c9c40b2619678a85577cdc49a5b92564d1999361478c8f",
+      "bytes": 398921
+    },
+    {
+      "path": "renders/Mature-Full.png",
+      "category": "rendered_native_still",
+      "sha256": "b58c0eba7572ff398a2eff935280491e372f93f0908de97aed0bb5d9563447b9",
+      "bytes": 464787
+    },
+    {
+      "path": "renders/Mature-Opening.png",
+      "category": "rendered_native_still",
+      "sha256": "177766164d617d2b959643ca25152fab0b2730b707fa5d33bc238fc7e09be7fd",
+      "bytes": 357740
+    },
+    {
+      "path": "renders/Mature-Settling.png",
+      "category": "rendered_native_still",
+      "sha256": "ef7ef1755ea77d8f8dda84b87fa43ca08f682ab980dae4985f28a51dc75ef3c0",
+      "bytes": 432562
+    },
+    {
+      "path": "renders/Middle-Crown.png",
+      "category": "rendered_native_still",
+      "sha256": "ebabddc6f0a5d8a815af65ddaf2012f0e60df23c7364b482bbb310ed738290c7",
+      "bytes": 494502
+    },
+    {
+      "path": "renders/Middle-Full.png",
+      "category": "rendered_native_still",
+      "sha256": "75327856da3f6acce9f19bf18e186056adaf282abee3b2ccb9c1627650e5e7ae",
+      "bytes": 411945
+    },
+    {
+      "path": "renders/Middle-Opening.png",
+      "category": "rendered_native_still",
+      "sha256": "e211d926af81dd2ee1599be26580c0c4ee77f0e1ee26b4373c3e7605264e8615",
+      "bytes": 342992
+    },
+    {
+      "path": "renders/Nursery-First.png",
+      "category": "rendered_native_still",
+      "sha256": "0ca4d134ed512e7b057f1a4151377c295796d44962f7eb08ae1cb7032d4332ef",
+      "bytes": 488017
+    },
+    {
+      "path": "renders/Older-Full.png",
+      "category": "rendered_native_still",
+      "sha256": "72c2823405979173fc27ca1a56c3e1bebc0bff17334173af134a8247c9cfd990",
+      "bytes": 416562
+    },
+    {
+      "path": "renders/Older-Opening.png",
+      "category": "rendered_native_still",
+      "sha256": "22924329fc9e1132fc317adc4c29ab0ddcf841bbb2aa829c0775b2893fc778ac",
+      "bytes": 323074
+    },
+    {
+      "path": "renders/Phone-Autumn.png",
+      "category": "rendered_native_still",
+      "sha256": "aa3555f0a2dc2ce5a754353c1bc9233ad290c78e18821fa3a1271365b8571a2a",
+      "bytes": 1225545
+    },
+    {
+      "path": "renders/Phone-Blossom.png",
+      "category": "rendered_native_still",
+      "sha256": "1fdca1ba1869e1a7621d7a58b9db556f21c71073c9fdaa98e5f9fb019f5c5b02",
+      "bytes": 1118126
+    },
+    {
+      "path": "renders/Phone-First.png",
+      "category": "rendered_native_still",
+      "sha256": "2f26fc05177009b156f927ca1fc9e9eec3da0897fbad2e86ca2098f57521ac6b",
+      "bytes": 554678
+    },
+    {
+      "path": "renders/Phone-Form.png",
+      "category": "rendered_native_still",
+      "sha256": "8083e8b0c4b712e79f817341da67926928d6d388a8b8298da7bd7dad12c69de1",
+      "bytes": 619076
+    },
+    {
+      "path": "renders/Phone-Opening.png",
+      "category": "rendered_native_still",
+      "sha256": "7e61d8558b4728e1e300f099caf6a6041dc5a7f7f593d7f4700a262cd14b5a30",
+      "bytes": 1069669
+    },
+    {
+      "path": "renders/Phone-Winter.png",
+      "category": "rendered_native_still",
+      "sha256": "644e40c6b219a952d55ce8eac06620105d0af919deb5a6fc1b00b185b126909c",
+      "bytes": 1067166
+    },
+    {
+      "path": "renders/Second-Growth.png",
+      "category": "rendered_native_still",
+      "sha256": "ff628ade4e0302fe7f1956401117a01bc3e92941958a14a8b66b3d567bbc8ec1",
+      "bytes": 549335
+    },
+    {
+      "path": "renders/Trained-Opening.png",
+      "category": "rendered_native_still",
+      "sha256": "03a7ff321b6fe2d5ca5c3429ead4f88dcfa0b92e3c78c0915b94305f5a3572fe",
+      "bytes": 364677
+    },
+    {
+      "path": "renders/Verge-Front.png",
+      "category": "review_only_phone_composite_overlay",
+      "sha256": "17760f309e28961a006dab7cf025970c35f5d3c008ae379e7f84dffc39ecffa2",
+      "bytes": 740256
+    }
+  ]
+}

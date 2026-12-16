@@ -1,0 +1,18 @@
+{
+  "keys": [
+    "Mature-Opening",
+    "Mature-Settling",
+    "Mature-Full",
+    "Older-Full",
+    "Ease-8",
+    "Ease-9",
+    "Ease-10",
+    "Ease-11",
+    "Ease-12",
+    "Ease-13",
+    "Ease-14",
+    "Ease-15",
+    "Ease-16"
+  ],
+  "scope": "Camera only, anchored on the precise archived leaf. Original captures retained separately during QA."
+}

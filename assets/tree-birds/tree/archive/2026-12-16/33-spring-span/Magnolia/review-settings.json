@@ -1,0 +1,316 @@
+{
+  "matched": [
+    "Middle-Opening",
+    "Older-Opening",
+    "Mature-Opening",
+    "Trained-Opening"
+  ],
+  "portraits": [
+    "First",
+    "Form",
+    "Blossom",
+    "Opening",
+    "Autumn",
+    "Winter"
+  ],
+  "boards": [
+    {
+      "name": "The-Same-Leaf-In-Spring",
+      "title": "The same leaf in spring",
+      "sub": "Later spring leaves gain length first. Their width catches up on the original clock.",
+      "cells": [
+        [
+          "renders/Mature-Opening",
+          "Older leaf / first opening"
+        ],
+        [
+          "renders/Mature-Settling",
+          "Same registered petiole / next stage"
+        ],
+        [
+          "renders/Mature-Full",
+          "Original width / reached"
+        ],
+        [
+          "renders/Middle-Opening",
+          "Year 16 / tender"
+        ],
+        [
+          "renders/Middle-Full",
+          "Year 16 / fully opened"
+        ],
+        [
+          "renders/Trained-Opening",
+          "The trained branch / opening"
+        ]
+      ],
+      "cols": 3,
+      "w": 364,
+      "portrait": false
+    },
+    {
+      "name": "Spring-Span-Comparison",
+      "title": "Same age, same optical lens",
+      "sub": "The exact same leaves in Lamina and Spring Span. Stalk position, dates and length are preserved.",
+      "cells": [
+        [
+          "baseline/Middle-Opening",
+          "Lamina / young leaf on year-16 wood"
+        ],
+        [
+          "renders/Middle-Opening",
+          "Spring Span / same native leaf"
+        ],
+        [
+          "baseline/Mature-Opening",
+          "Lamina / later orchard branch"
+        ],
+        [
+          "renders/Mature-Opening",
+          "Spring Span / the same later branch"
+        ]
+      ],
+      "cols": 2,
+      "w": 520,
+      "portrait": false
+    },
+    {
+      "name": "From-The-First-Leaves",
+      "title": "From the first leaves",
+      "sub": "The original beginning and winter rest belong to the same dated mature crown.",
+      "cells": [
+        [
+          "renders/First-Shoot",
+          "First original shoot"
+        ],
+        [
+          "renders/First-Leaf",
+          "First set of leaves"
+        ],
+        [
+          "renders/First-Rest",
+          "First winter"
+        ],
+        [
+          "renders/Second-Growth",
+          "Second-year original return"
+        ],
+        [
+          "renders/Middle-Crown",
+          "Year 16"
+        ],
+        [
+          "renders/Crown-Bloom",
+          "Mature flowering"
+        ],
+        [
+          "renders/Crown-Opening",
+          "Leaf expansion"
+        ],
+        [
+          "renders/Crown-Summer",
+          "Mature summer"
+        ],
+        [
+          "renders/Crown-Winter",
+          "Mature winter"
+        ]
+      ],
+      "cols": 3,
+      "w": 364,
+      "portrait": false
+    },
+    {
+      "name": "Spring-Span-Profile",
+      "title": "The original trained magnolia",
+      "sub": "Blender art inside an illustrated phone layout. Not an app or device capture.",
+      "cells": [
+        [
+          "Magnolia-Profile-First",
+          "First leaves"
+        ],
+        [
+          "Magnolia-Profile-Form",
+          "Next spring"
+        ],
+        [
+          "Magnolia-Profile-Bloom",
+          "Mature flowers"
+        ],
+        [
+          "Magnolia-Profile-Opening",
+          "Leaves widening"
+        ],
+        [
+          "Magnolia-Profile-Autumn",
+          "Autumn"
+        ],
+        [
+          "Magnolia-Profile-Winter",
+          "Winter"
+        ]
+      ],
+      "cols": 6,
+      "w": 222,
+      "portrait": true
+    }
+  ],
+  "story": [
+    {
+      "image": "First-Shoot",
+      "caption": "The first shoot",
+      "cue": "YEAR 1 / 978",
+      "hold": 21
+    },
+    {
+      "image": "First-Leaf",
+      "caption": "First leaves on their original seats",
+      "cue": "YEAR 1 / 1014",
+      "hold": 18
+    },
+    {
+      "image": "First-Rest",
+      "caption": "Bark remembers the first winter",
+      "cue": "YEAR 1 / 1144",
+      "hold": 18
+    },
+    {
+      "image": "Nursery-First",
+      "caption": "Next spring on the same plant",
+      "cue": "YEAR 2 / 1267",
+      "hold": 19
+    },
+    {
+      "image": "Second-Growth",
+      "caption": "The original young crown",
+      "cue": "YEAR 2 / 1326",
+      "hold": 18
+    },
+    {
+      "image": "Middle-Opening",
+      "caption": "A narrow opening blade",
+      "cue": "YEAR 16 / 6374",
+      "hold": 18
+    },
+    {
+      "image": "Middle-Full",
+      "caption": "The wider, established leaf",
+      "cue": "YEAR 16 / 6400",
+      "hold": 18
+    },
+    {
+      "image": "Middle-Crown",
+      "caption": "A stronger framework",
+      "cue": "YEAR 16 / 6436",
+      "hold": 18
+    },
+    {
+      "image": "Older-Opening",
+      "caption": "Another spring on the adult wood",
+      "cue": "YEAR 24 / 9307",
+      "hold": 18
+    },
+    {
+      "image": "Older-Full",
+      "caption": "Older wood, the same opening rhythm",
+      "cue": "YEAR 24 / 9331",
+      "hold": 18
+    },
+    {
+      "image": "Crown-Bloom",
+      "caption": "Flowers before the mature leaves",
+      "cue": "YEAR 25 / 9617",
+      "hold": 18
+    },
+    {
+      "image": "Ease-8",
+      "caption": "Same lens, width catches up",
+      "cue": "9673",
+      "hold": 2
+    },
+    {
+      "image": "Ease-9",
+      "caption": "Same lens, width catches up",
+      "cue": "9674",
+      "hold": 2
+    },
+    {
+      "image": "Ease-10",
+      "caption": "Same lens, width catches up",
+      "cue": "9675",
+      "hold": 2
+    },
+    {
+      "image": "Ease-11",
+      "caption": "Same lens, width catches up",
+      "cue": "9676",
+      "hold": 2
+    },
+    {
+      "image": "Ease-12",
+      "caption": "Same lens, width catches up",
+      "cue": "9677",
+      "hold": 2
+    },
+    {
+      "image": "Ease-13",
+      "caption": "Same lens, width catches up",
+      "cue": "9678",
+      "hold": 2
+    },
+    {
+      "image": "Ease-14",
+      "caption": "Same lens, width catches up",
+      "cue": "9679",
+      "hold": 2
+    },
+    {
+      "image": "Ease-15",
+      "caption": "Same lens, width catches up",
+      "cue": "9680",
+      "hold": 2
+    },
+    {
+      "image": "Ease-16",
+      "caption": "Same lens, width catches up",
+      "cue": "9681",
+      "hold": 2
+    },
+    {
+      "image": "Mature-Settling",
+      "caption": "The margins are still expanding",
+      "cue": "YEAR 25 / 9682",
+      "hold": 18
+    },
+    {
+      "image": "Crown-Opening",
+      "caption": "The same crown puts out leaves",
+      "cue": "YEAR 25 / 9682",
+      "hold": 18
+    },
+    {
+      "image": "Mature-Full",
+      "caption": "The original full blade again",
+      "cue": "YEAR 25 / 9700",
+      "hold": 18
+    },
+    {
+      "image": "Crown-Summer",
+      "caption": "Settled summer crown",
+      "cue": "YEAR 25 / 9721",
+      "hold": 18
+    },
+    {
+      "image": "Crown-Autumn",
+      "caption": "Autumn on its original clock",
+      "cue": "YEAR 25 / 9826",
+      "hold": 18
+    },
+    {
+      "image": "Crown-Winter",
+      "caption": "The old branches in winter",
+      "cue": "YEAR 25 / 9904",
+      "hold": 25
+    }
+  ]
+}

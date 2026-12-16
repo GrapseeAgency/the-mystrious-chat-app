@@ -1,0 +1,363 @@
+{
+  "master_SHA256": "2327d539c51ceefd9581ad8e0a6b8eb2711317abb04b2590e208a682279b012b",
+  "native_transition": {
+    "direct_images": 9,
+    "camera": "fixed physical prior-parent camera at leaf-age day 12",
+    "start": 9673,
+    "end": 9681,
+    "adjacent": [
+      {
+        "left": 9673,
+        "right": 9674,
+        "pixels_changed_gt4": 43370,
+        "mean_absolute_255": 8.966129302978516
+      },
+      {
+        "left": 9674,
+        "right": 9675,
+        "pixels_changed_gt4": 53126,
+        "mean_absolute_255": 10.708768844604492
+      },
+      {
+        "left": 9675,
+        "right": 9676,
+        "pixels_changed_gt4": 65274,
+        "mean_absolute_255": 13.190827369689941
+      },
+      {
+        "left": 9676,
+        "right": 9677,
+        "pixels_changed_gt4": 78303,
+        "mean_absolute_255": 15.659286499023438
+      },
+      {
+        "left": 9677,
+        "right": 9678,
+        "pixels_changed_gt4": 91259,
+        "mean_absolute_255": 17.036888122558594
+      },
+      {
+        "left": 9678,
+        "right": 9679,
+        "pixels_changed_gt4": 104680,
+        "mean_absolute_255": 18.64711570739746
+      },
+      {
+        "left": 9679,
+        "right": 9680,
+        "pixels_changed_gt4": 117668,
+        "mean_absolute_255": 19.987579345703125
+      },
+      {
+        "left": 9680,
+        "right": 9681,
+        "pixels_changed_gt4": 127736,
+        "mean_absolute_255": 19.964496612548828
+      }
+    ],
+    "scope": "Nine consecutive Blender samples at a locked same-leaf lens; every frame is native and encoded. Pixel changes include other inherited seasonal motion and shading in frame."
+  },
+  "matched_native_views": {
+    "Middle-Opening": {
+      "different_pixels_over_4_255": 19179,
+      "difference_box_xyxy": [
+        220,
+        40,
+        474,
+        453
+      ],
+      "affected_fraction_of_image": 0.058618392097413076,
+      "MAE_255": 1.1140459775924683
+    },
+    "Older-Opening": {
+      "different_pixels_over_4_255": 95153,
+      "difference_box_xyxy": [
+        0,
+        0,
+        571,
+        571
+      ],
+      "affected_fraction_of_image": 0.29082412342901853,
+      "MAE_255": 4.062750816345215
+    },
+    "Mature-Opening": {
+      "different_pixels_over_4_255": 128053,
+      "difference_box_xyxy": [
+        0,
+        0,
+        571,
+        571
+      ],
+      "affected_fraction_of_image": 0.3913791627952467,
+      "MAE_255": 5.502929210662842
+    },
+    "Trained-Opening": {
+      "different_pixels_over_4_255": 64413,
+      "difference_box_xyxy": [
+        0,
+        0,
+        445,
+        391
+      ],
+      "affected_fraction_of_image": 0.1968708738813634,
+      "MAE_255": 3.1547691822052
+    }
+  },
+  "portrait_edges": {
+    "First": {
+      "left_px": 299,
+      "right_px": 158,
+      "top_px": 914,
+      "alpha_threshold": 16
+    },
+    "Form": {
+      "left_px": 293,
+      "right_px": 104,
+      "top_px": 835,
+      "alpha_threshold": 16
+    },
+    "Blossom": {
+      "left_px": 19,
+      "right_px": 7,
+      "top_px": 300,
+      "alpha_threshold": 16
+    },
+    "Opening": {
+      "left_px": 26,
+      "right_px": 10,
+      "top_px": 309,
+      "alpha_threshold": 16
+    },
+    "Autumn": {
+      "left_px": 33,
+      "right_px": 7,
+      "top_px": 308,
+      "alpha_threshold": 16
+    },
+    "Winter": {
+      "left_px": 25,
+      "right_px": 16,
+      "top_px": 308,
+      "alpha_threshold": 16
+    }
+  },
+  "checked_native_stills": 34,
+  "credited_verge_SHA256": "17760f309e28961a006dab7cf025970c35f5d3c008ae379e7f84dffc39ecffa2",
+  "film": {
+    "SHA256": "28c89fc8e9f19a8983204739de0881b473e4e6279ce7ff8a4d468d9fdb6b9af8",
+    "duration_s": 27.916667,
+    "fps": 12,
+    "decoded_frames": 335,
+    "distinct_native_images": 26,
+    "shots": [
+      {
+        "image": "First-Shoot",
+        "caption": "The first shoot",
+        "cue": "YEAR 1 / 978",
+        "hold": 21,
+        "PNG_SHA256": "ce671ef40ebc84c0c9c9c40b2619678a85577cdc49a5b92564d1999361478c8f",
+        "maximum_decoded_MAE": 1.5040957927703857
+      },
+      {
+        "image": "First-Leaf",
+        "caption": "First leaves on their original seats",
+        "cue": "YEAR 1 / 1014",
+        "hold": 18,
+        "PNG_SHA256": "c3c6c5af0e587f0379ca39f6c579a9a402a7d6e6f2188ad92a165b6095e86581",
+        "maximum_decoded_MAE": 1.6541963815689087
+      },
+      {
+        "image": "First-Rest",
+        "caption": "Bark remembers the first winter",
+        "cue": "YEAR 1 / 1144",
+        "hold": 18,
+        "PNG_SHA256": "f64ba2ef3b3cdef664f50f2ec037aadcbb1656d1606e071458223ee3e4feab76",
+        "maximum_decoded_MAE": 1.4043620824813843
+      },
+      {
+        "image": "Nursery-First",
+        "caption": "Next spring on the same plant",
+        "cue": "YEAR 2 / 1267",
+        "hold": 19,
+        "PNG_SHA256": "0ca4d134ed512e7b057f1a4151377c295796d44962f7eb08ae1cb7032d4332ef",
+        "maximum_decoded_MAE": 1.6667866706848145
+      },
+      {
+        "image": "Second-Growth",
+        "caption": "The original young crown",
+        "cue": "YEAR 2 / 1326",
+        "hold": 18,
+        "PNG_SHA256": "ff628ade4e0302fe7f1956401117a01bc3e92941958a14a8b66b3d567bbc8ec1",
+        "maximum_decoded_MAE": 1.898078441619873
+      },
+      {
+        "image": "Middle-Opening",
+        "caption": "A narrow opening blade",
+        "cue": "YEAR 16 / 6374",
+        "hold": 18,
+        "PNG_SHA256": "e211d926af81dd2ee1599be26580c0c4ee77f0e1ee26b4373c3e7605264e8615",
+        "maximum_decoded_MAE": 1.340053677558899
+      },
+      {
+        "image": "Middle-Full",
+        "caption": "The wider, established leaf",
+        "cue": "YEAR 16 / 6400",
+        "hold": 18,
+        "PNG_SHA256": "75327856da3f6acce9f19bf18e186056adaf282abee3b2ccb9c1627650e5e7ae",
+        "maximum_decoded_MAE": 1.345213770866394
+      },
+      {
+        "image": "Middle-Crown",
+        "caption": "A stronger framework",
+        "cue": "YEAR 16 / 6436",
+        "hold": 18,
+        "PNG_SHA256": "ebabddc6f0a5d8a815af65ddaf2012f0e60df23c7364b482bbb310ed738290c7",
+        "maximum_decoded_MAE": 1.7606675624847412
+      },
+      {
+        "image": "Older-Opening",
+        "caption": "Another spring on the adult wood",
+        "cue": "YEAR 24 / 9307",
+        "hold": 18,
+        "PNG_SHA256": "22924329fc9e1132fc317adc4c29ab0ddcf841bbb2aa829c0775b2893fc778ac",
+        "maximum_decoded_MAE": 1.343954086303711
+      },
+      {
+        "image": "Older-Full",
+        "caption": "Older wood, the same opening rhythm",
+        "cue": "YEAR 24 / 9331",
+        "hold": 18,
+        "PNG_SHA256": "72c2823405979173fc27ca1a56c3e1bebc0bff17334173af134a8247c9cfd990",
+        "maximum_decoded_MAE": 1.5765786170959473
+      },
+      {
+        "image": "Crown-Bloom",
+        "caption": "Flowers before the mature leaves",
+        "cue": "YEAR 25 / 9617",
+        "hold": 18,
+        "PNG_SHA256": "8e11a3bd35817815893214f1bd99ae408db31fb4c720c9e3f39871c813b9714c",
+        "maximum_decoded_MAE": 1.9546273946762085
+      },
+      {
+        "image": "Ease-8",
+        "caption": "Same lens, width catches up",
+        "cue": "9673",
+        "hold": 2,
+        "PNG_SHA256": "0ff51cad18963ea2c0183344d0b45fbbba7897455077bccda69052400f6c2e1b",
+        "maximum_decoded_MAE": 1.4603452682495117
+      },
+      {
+        "image": "Ease-9",
+        "caption": "Same lens, width catches up",
+        "cue": "9674",
+        "hold": 2,
+        "PNG_SHA256": "b90b19b55bd480deb667118c3dd6d63beb1b3eb7608a673e181dcbc975572e6d",
+        "maximum_decoded_MAE": 1.490409255027771
+      },
+      {
+        "image": "Ease-10",
+        "caption": "Same lens, width catches up",
+        "cue": "9675",
+        "hold": 2,
+        "PNG_SHA256": "ef80bfa0f23acbe69854e39db98cc33c5045d54a2d229bf5da7c41c1aac12510",
+        "maximum_decoded_MAE": 1.5403269529342651
+      },
+      {
+        "image": "Ease-11",
+        "caption": "Same lens, width catches up",
+        "cue": "9676",
+        "hold": 2,
+        "PNG_SHA256": "6b851998532ce008b5351940a00ae4ab2561d632043364f47565cb5ddbd40a80",
+        "maximum_decoded_MAE": 1.583829402923584
+      },
+      {
+        "image": "Ease-12",
+        "caption": "Same lens, width catches up",
+        "cue": "9677",
+        "hold": 2,
+        "PNG_SHA256": "8371f9e31d28e3a8bba8644a8e63e68c0eee47e1a35688f3757164d1f244e3f6",
+        "maximum_decoded_MAE": 1.6456276178359985
+      },
+      {
+        "image": "Ease-13",
+        "caption": "Same lens, width catches up",
+        "cue": "9678",
+        "hold": 2,
+        "PNG_SHA256": "63e83bd380d09a8f6d02eb9c4ed41b7ab5d6ba33bce46573acac1d6e9169e0f6",
+        "maximum_decoded_MAE": 1.6471890211105347
+      },
+      {
+        "image": "Ease-14",
+        "caption": "Same lens, width catches up",
+        "cue": "9679",
+        "hold": 2,
+        "PNG_SHA256": "4efda736f9c9a5203106526f227259397b8844ed9c1833b49a0978ba4f922094",
+        "maximum_decoded_MAE": 1.6864620447158813
+      },
+      {
+        "image": "Ease-15",
+        "caption": "Same lens, width catches up",
+        "cue": "9680",
+        "hold": 2,
+        "PNG_SHA256": "2166b15d51534db0f02dde6f2b738178c703df4ff5fea7cee2441d6ec18b3b26",
+        "maximum_decoded_MAE": 1.7356972694396973
+      },
+      {
+        "image": "Ease-16",
+        "caption": "Same lens, width catches up",
+        "cue": "9681",
+        "hold": 2,
+        "PNG_SHA256": "cc40aad8f23a08fcdc7be6a77dd4df347db956380d6663f94fc6f8517e31144a",
+        "maximum_decoded_MAE": 1.759721040725708
+      },
+      {
+        "image": "Mature-Settling",
+        "caption": "The margins are still expanding",
+        "cue": "YEAR 25 / 9682",
+        "hold": 18,
+        "PNG_SHA256": "ef7ef1755ea77d8f8dda84b87fa43ca08f682ab980dae4985f28a51dc75ef3c0",
+        "maximum_decoded_MAE": 1.6235517263412476
+      },
+      {
+        "image": "Crown-Opening",
+        "caption": "The same crown puts out leaves",
+        "cue": "YEAR 25 / 9682",
+        "hold": 18,
+        "PNG_SHA256": "6e6606acd3a6d69a933e9f72f44d36e73bd2c64983ff7a5cf2bed6e616d398b1",
+        "maximum_decoded_MAE": 2.1029412746429443
+      },
+      {
+        "image": "Mature-Full",
+        "caption": "The original full blade again",
+        "cue": "YEAR 25 / 9700",
+        "hold": 18,
+        "PNG_SHA256": "b58c0eba7572ff398a2eff935280491e372f93f0908de97aed0bb5d9563447b9",
+        "maximum_decoded_MAE": 1.6381207704544067
+      },
+      {
+        "image": "Crown-Summer",
+        "caption": "Settled summer crown",
+        "cue": "YEAR 25 / 9721",
+        "hold": 18,
+        "PNG_SHA256": "22fc15abbc3ea7bd574b4a61e321344884da7671cd3a195ff2dbac22506df3c6",
+        "maximum_decoded_MAE": 1.9817055463790894
+      },
+      {
+        "image": "Crown-Autumn",
+        "caption": "Autumn on its original clock",
+        "cue": "YEAR 25 / 9826",
+        "hold": 18,
+        "PNG_SHA256": "186e5a26d56a95aef3c1a6e13c467b25ad10c42d4098562b60668e3549d0949e",
+        "maximum_decoded_MAE": 2.6361489295959473
+      },
+      {
+        "image": "Crown-Winter",
+        "caption": "The old branches in winter",
+        "cue": "YEAR 25 / 9904",
+        "hold": 25,
+        "PNG_SHA256": "af8f8d74d954be2ffc86131638785ee64978b94f90ed4ff18d651e1525507eeb",
+        "maximum_decoded_MAE": 1.4360939264297485
+      }
+    ]
+  }
+}

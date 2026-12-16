@@ -1,0 +1,1821 @@
+{
+  "source_SHA256": "e71d66d4eb59a1758d12a4bd0e72c74dbe5db109d71d4b6ef5aefbba478a7d5d",
+  "master_SHA256": "2327d539c51ceefd9581ad8e0a6b8eb2711317abb04b2590e208a682279b012b",
+  "planting": "01",
+  "frames": [
+    556,
+    997,
+    1251,
+    1267,
+    1312,
+    1326,
+    3516,
+    6366,
+    6371,
+    6374,
+    6375,
+    6382,
+    6385,
+    6388,
+    6399,
+    6400,
+    6436,
+    9298,
+    9303,
+    9307,
+    9314,
+    9320,
+    9331,
+    9356,
+    9617,
+    9666,
+    9671,
+    9674,
+    9675,
+    9682,
+    9688,
+    9699,
+    9700,
+    9721,
+    9826,
+    9904
+  ],
+  "sampled_instances": 916491,
+  "width_changed": 460160,
+  "exact_full_transform": 456331,
+  "records": [
+    {
+      "f": 556,
+      "emitter": "Leaf • living calendar",
+      "original_foliage_count": 22759,
+      "changed_width_count": 0,
+      "unchanged_count": 22759,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {
+        "middle": {
+          "point": 18015,
+          "donor": "Blade 02 • lamina and veins",
+          "predicted_width": 1.0,
+          "measured_width": 1.0,
+          "attachment": [
+            -0.07165494561195374,
+            -1.1410213708877563,
+            2.9742519855499268
+          ]
+        },
+        "24": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 1.0,
+          "measured_width": 1.0,
+          "attachment": [
+            2.590791702270508,
+            -3.768490791320801,
+            6.589755535125732
+          ]
+        },
+        "25": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 1.0,
+          "measured_width": 1.0,
+          "attachment": [
+            2.590791702270508,
+            -3.768490791320801,
+            6.589755535125732
+          ]
+        }
+      }
+    },
+    {
+      "f": 556,
+      "emitter": "Field / Soft terminal leaves",
+      "original_foliage_count": 22865,
+      "changed_width_count": 0,
+      "unchanged_count": 22865,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 1251,
+      "emitter": "Field / Nursery flush",
+      "original_foliage_count": 1,
+      "changed_width_count": 0,
+      "unchanged_count": 1,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 1267,
+      "emitter": "Field / Nursery flush",
+      "original_foliage_count": 6,
+      "changed_width_count": 0,
+      "unchanged_count": 6,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 1312,
+      "emitter": "Leaf • living calendar",
+      "original_foliage_count": 2,
+      "changed_width_count": 0,
+      "unchanged_count": 2,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 1312,
+      "emitter": "Field / Nursery flush",
+      "original_foliage_count": 16,
+      "changed_width_count": 0,
+      "unchanged_count": 16,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 1326,
+      "emitter": "Leaf • living calendar",
+      "original_foliage_count": 2,
+      "changed_width_count": 0,
+      "unchanged_count": 2,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 1326,
+      "emitter": "Field / Nursery flush",
+      "original_foliage_count": 16,
+      "changed_width_count": 0,
+      "unchanged_count": 16,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 3516,
+      "emitter": "Leaf • living calendar",
+      "original_foliage_count": 25,
+      "changed_width_count": 0,
+      "unchanged_count": 25,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 3516,
+      "emitter": "Field / Nursery flush",
+      "original_foliage_count": 1056,
+      "changed_width_count": 0,
+      "unchanged_count": 1056,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 6366,
+      "emitter": "Leaf • living calendar",
+      "original_foliage_count": 780,
+      "changed_width_count": 780,
+      "unchanged_count": 0,
+      "expected_width_min": 0.5768042206764221,
+      "native_width_min": 0.5768042206764221,
+      "max_y_column_variance": 3.259629011154175e-09,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {
+        "middle": {
+          "point": 18015,
+          "donor": "Blade 02 • lamina and veins",
+          "predicted_width": 0.6999668478965759,
+          "measured_width": 0.6999669075012207,
+          "attachment": [
+            -0.07096320390701294,
+            -1.1379287242889404,
+            2.9791598320007324
+          ]
+        }
+      }
+    },
+    {
+      "f": 6366,
+      "emitter": "Field / Soft terminal leaves",
+      "original_foliage_count": 224,
+      "changed_width_count": 224,
+      "unchanged_count": 0,
+      "expected_width_min": 0.5883252024650574,
+      "native_width_min": 0.5883252620697021,
+      "max_y_column_variance": 1.4901161193847656e-08,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 6366,
+      "emitter": "Field / Nursery flush",
+      "original_foliage_count": 4478,
+      "changed_width_count": 0,
+      "unchanged_count": 4478,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 6371,
+      "emitter": "Leaf • living calendar",
+      "original_foliage_count": 3416,
+      "changed_width_count": 3416,
+      "unchanged_count": 0,
+      "expected_width_min": 0.575086236000061,
+      "native_width_min": 0.5750858783721924,
+      "max_y_column_variance": 2.2351741790771484e-08,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {
+        "middle": {
+          "point": 18015,
+          "donor": "Blade 02 • lamina and veins",
+          "predicted_width": 0.732918918132782,
+          "measured_width": 0.732918918132782,
+          "attachment": [
+            -0.0609971359372139,
+            -1.1442703008651733,
+            2.9789836406707764
+          ]
+        }
+      }
+    },
+    {
+      "f": 6371,
+      "emitter": "Field / Soft terminal leaves",
+      "original_foliage_count": 442,
+      "changed_width_count": 442,
+      "unchanged_count": 0,
+      "expected_width_min": 0.5746618509292603,
+      "native_width_min": 0.5746616721153259,
+      "max_y_column_variance": 2.9802322387695312e-08,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 6371,
+      "emitter": "Field / Nursery flush",
+      "original_foliage_count": 5650,
+      "changed_width_count": 0,
+      "unchanged_count": 5650,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 6374,
+      "emitter": "Leaf • living calendar",
+      "original_foliage_count": 5076,
+      "changed_width_count": 5076,
+      "unchanged_count": 0,
+      "expected_width_min": 0.5796116590499878,
+      "native_width_min": 0.5796117782592773,
+      "max_y_column_variance": 4.470348358154297e-08,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {
+        "middle": {
+          "point": 18015,
+          "donor": "Blade 02 • lamina and veins",
+          "predicted_width": 0.7676334381103516,
+          "measured_width": 0.7676333785057068,
+          "attachment": [
+            -0.056124716997146606,
+            -1.1476231813430786,
+            2.9788105487823486
+          ]
+        }
+      }
+    },
+    {
+      "f": 6374,
+      "emitter": "Field / Soft terminal leaves",
+      "original_foliage_count": 589,
+      "changed_width_count": 589,
+      "unchanged_count": 0,
+      "expected_width_min": 0.5796130299568176,
+      "native_width_min": 0.5796132683753967,
+      "max_y_column_variance": 5.960464477539063e-08,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 6374,
+      "emitter": "Field / Nursery flush",
+      "original_foliage_count": 5817,
+      "changed_width_count": 0,
+      "unchanged_count": 5817,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 6375,
+      "emitter": "Leaf • living calendar",
+      "original_foliage_count": 5643,
+      "changed_width_count": 5643,
+      "unchanged_count": 0,
+      "expected_width_min": 0.5833231806755066,
+      "native_width_min": 0.5833232402801514,
+      "max_y_column_variance": 2.9802322387695312e-08,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {
+        "middle": {
+          "point": 18015,
+          "donor": "Blade 02 • lamina and veins",
+          "predicted_width": 0.7808960676193237,
+          "measured_width": 0.780896008014679,
+          "attachment": [
+            -0.05500802397727966,
+            -1.1482025384902954,
+            2.9786317348480225
+          ]
+        }
+      }
+    },
+    {
+      "f": 6375,
+      "emitter": "Field / Soft terminal leaves",
+      "original_foliage_count": 631,
+      "changed_width_count": 631,
+      "unchanged_count": 0,
+      "expected_width_min": 0.5841252207756042,
+      "native_width_min": 0.5841253995895386,
+      "max_y_column_variance": 5.960464477539063e-08,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 6375,
+      "emitter": "Field / Nursery flush",
+      "original_foliage_count": 5830,
+      "changed_width_count": 0,
+      "unchanged_count": 5830,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 6382,
+      "emitter": "Leaf • living calendar",
+      "original_foliage_count": 9842,
+      "changed_width_count": 9842,
+      "unchanged_count": 0,
+      "expected_width_min": 0.5850289463996887,
+      "native_width_min": 0.5850289463996887,
+      "max_y_column_variance": 1.4901161193847656e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {
+        "middle": {
+          "point": 18015,
+          "donor": "Blade 02 • lamina and veins",
+          "predicted_width": 0.8837348222732544,
+          "measured_width": 0.8837348222732544,
+          "attachment": [
+            -0.05294597148895264,
+            -1.1461528539657593,
+            2.976278066635132
+          ]
+        }
+      }
+    },
+    {
+      "f": 6382,
+      "emitter": "Field / Soft terminal leaves",
+      "original_foliage_count": 1069,
+      "changed_width_count": 1066,
+      "unchanged_count": 3,
+      "expected_width_min": 0.5838963389396667,
+      "native_width_min": 0.583896279335022,
+      "max_y_column_variance": 1.7881393432617188e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 6382,
+      "emitter": "Field / Nursery flush",
+      "original_foliage_count": 5990,
+      "changed_width_count": 0,
+      "unchanged_count": 5990,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 6385,
+      "emitter": "Leaf • living calendar",
+      "original_foliage_count": 10226,
+      "changed_width_count": 10226,
+      "unchanged_count": 0,
+      "expected_width_min": 0.6261283755302429,
+      "native_width_min": 0.6261283755302429,
+      "max_y_column_variance": 1.7881393432617188e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {
+        "middle": {
+          "point": 18015,
+          "donor": "Blade 02 • lamina and veins",
+          "predicted_width": 0.9258384108543396,
+          "measured_width": 0.9258385300636292,
+          "attachment": [
+            -0.05296405777335167,
+            -1.1452893018722534,
+            2.975625991821289
+          ]
+        }
+      }
+    },
+    {
+      "f": 6385,
+      "emitter": "Field / Soft terminal leaves",
+      "original_foliage_count": 1209,
+      "changed_width_count": 1170,
+      "unchanged_count": 39,
+      "expected_width_min": 0.5954858064651489,
+      "native_width_min": 0.5954858660697937,
+      "max_y_column_variance": 1.1920928955078125e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 6385,
+      "emitter": "Field / Nursery flush",
+      "original_foliage_count": 6039,
+      "changed_width_count": 0,
+      "unchanged_count": 6039,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 6388,
+      "emitter": "Leaf • living calendar",
+      "original_foliage_count": 10508,
+      "changed_width_count": 10448,
+      "unchanged_count": 60,
+      "expected_width_min": 0.6928757429122925,
+      "native_width_min": 0.6928756237030029,
+      "max_y_column_variance": 1.7881393432617188e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {
+        "middle": {
+          "point": 18015,
+          "donor": "Blade 02 • lamina and veins",
+          "predicted_width": 0.9615646004676819,
+          "measured_width": 0.9615646004676819,
+          "attachment": [
+            -0.0539320670068264,
+            -1.1445815563201904,
+            2.9752042293548584
+          ]
+        }
+      }
+    },
+    {
+      "f": 6388,
+      "emitter": "Field / Soft terminal leaves",
+      "original_foliage_count": 1306,
+      "changed_width_count": 1168,
+      "unchanged_count": 138,
+      "expected_width_min": 0.6533961892127991,
+      "native_width_min": 0.6533962488174438,
+      "max_y_column_variance": 1.1920928955078125e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 6388,
+      "emitter": "Field / Nursery flush",
+      "original_foliage_count": 6128,
+      "changed_width_count": 0,
+      "unchanged_count": 6128,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 6399,
+      "emitter": "Leaf • living calendar",
+      "original_foliage_count": 11346,
+      "changed_width_count": 6504,
+      "unchanged_count": 4842,
+      "expected_width_min": 0.8998944759368896,
+      "native_width_min": 0.8998945355415344,
+      "max_y_column_variance": 2.384185791015625e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {
+        "middle": {
+          "point": 18015,
+          "donor": "Blade 02 • lamina and veins",
+          "predicted_width": 1.0,
+          "measured_width": 1.0,
+          "attachment": [
+            -0.07053839415311813,
+            -1.1330264806747437,
+            2.9720711708068848
+          ]
+        }
+      }
+    },
+    {
+      "f": 6399,
+      "emitter": "Field / Soft terminal leaves",
+      "original_foliage_count": 1387,
+      "changed_width_count": 605,
+      "unchanged_count": 782,
+      "expected_width_min": 0.8720619678497314,
+      "native_width_min": 0.8720619678497314,
+      "max_y_column_variance": 1.1920928955078125e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 6399,
+      "emitter": "Field / Nursery flush",
+      "original_foliage_count": 6102,
+      "changed_width_count": 0,
+      "unchanged_count": 6102,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 6400,
+      "emitter": "Leaf • living calendar",
+      "original_foliage_count": 11410,
+      "changed_width_count": 5836,
+      "unchanged_count": 5574,
+      "expected_width_min": 0.9124500155448914,
+      "native_width_min": 0.9124500751495361,
+      "max_y_column_variance": 1.7881393432617188e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {
+        "middle": {
+          "point": 18015,
+          "donor": "Blade 02 • lamina and veins",
+          "predicted_width": 1.0,
+          "measured_width": 1.0,
+          "attachment": [
+            -0.07140325754880905,
+            -1.1324704885482788,
+            2.971947193145752
+          ]
+        }
+      }
+    },
+    {
+      "f": 6400,
+      "emitter": "Field / Soft terminal leaves",
+      "original_foliage_count": 1387,
+      "changed_width_count": 556,
+      "unchanged_count": 831,
+      "expected_width_min": 0.8857254981994629,
+      "native_width_min": 0.8857254981994629,
+      "max_y_column_variance": 1.1920928955078125e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 6400,
+      "emitter": "Field / Nursery flush",
+      "original_foliage_count": 6096,
+      "changed_width_count": 0,
+      "unchanged_count": 6096,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 6436,
+      "emitter": "Leaf • living calendar",
+      "original_foliage_count": 12226,
+      "changed_width_count": 0,
+      "unchanged_count": 12226,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {
+        "middle": {
+          "point": 18015,
+          "donor": "Blade 02 • lamina and veins",
+          "predicted_width": 1.0,
+          "measured_width": 1.0,
+          "attachment": [
+            -0.0794147327542305,
+            -1.133090853691101,
+            2.970379590988159
+          ]
+        }
+      }
+    },
+    {
+      "f": 6436,
+      "emitter": "Field / Soft terminal leaves",
+      "original_foliage_count": 1387,
+      "changed_width_count": 0,
+      "unchanged_count": 1387,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 6436,
+      "emitter": "Field / Nursery flush",
+      "original_foliage_count": 5957,
+      "changed_width_count": 0,
+      "unchanged_count": 5957,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 9298,
+      "emitter": "Leaf • living calendar",
+      "original_foliage_count": 15385,
+      "changed_width_count": 15385,
+      "unchanged_count": 0,
+      "expected_width_min": 0.5810163021087646,
+      "native_width_min": 0.5810163021087646,
+      "max_y_column_variance": 4.470348358154297e-08,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {
+        "middle": {
+          "point": 18015,
+          "donor": "Blade 02 • lamina and veins",
+          "predicted_width": 0.7868620753288269,
+          "measured_width": 0.7868620753288269,
+          "attachment": [
+            -0.09013359993696213,
+            -1.1453343629837036,
+            2.978203058242798
+          ]
+        },
+        "24": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 0.6532173156738281,
+          "measured_width": 0.6532174944877625,
+          "attachment": [
+            2.5384838581085205,
+            -3.7848093509674072,
+            6.657772541046143
+          ]
+        },
+        "25": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 0.6532173156738281,
+          "measured_width": 0.6532174944877625,
+          "attachment": [
+            2.5384838581085205,
+            -3.7848093509674072,
+            6.657772541046143
+          ]
+        }
+      }
+    },
+    {
+      "f": 9298,
+      "emitter": "Field / Soft terminal leaves",
+      "original_foliage_count": 12881,
+      "changed_width_count": 12881,
+      "unchanged_count": 0,
+      "expected_width_min": 0.5816430449485779,
+      "native_width_min": 0.5816430449485779,
+      "max_y_column_variance": 8.940696716308594e-08,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 9298,
+      "emitter": "Field / Nursery flush",
+      "original_foliage_count": 214,
+      "changed_width_count": 0,
+      "unchanged_count": 214,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 9303,
+      "emitter": "Leaf • living calendar",
+      "original_foliage_count": 22700,
+      "changed_width_count": 22700,
+      "unchanged_count": 0,
+      "expected_width_min": 0.5781683325767517,
+      "native_width_min": 0.5781684517860413,
+      "max_y_column_variance": 1.1920928955078125e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {
+        "middle": {
+          "point": 18015,
+          "donor": "Blade 02 • lamina and veins",
+          "predicted_width": 0.8634234070777893,
+          "measured_width": 0.8634234666824341,
+          "attachment": [
+            -0.08969540894031525,
+            -1.1448320150375366,
+            2.976701498031616
+          ]
+        },
+        "24": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 0.7042425274848938,
+          "measured_width": 0.7042425870895386,
+          "attachment": [
+            2.53928279876709,
+            -3.78607439994812,
+            6.639091968536377
+          ]
+        },
+        "25": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 0.7042425274848938,
+          "measured_width": 0.7042425870895386,
+          "attachment": [
+            2.53928279876709,
+            -3.78607439994812,
+            6.639091968536377
+          ]
+        }
+      }
+    },
+    {
+      "f": 9303,
+      "emitter": "Field / Soft terminal leaves",
+      "original_foliage_count": 17063,
+      "changed_width_count": 17044,
+      "unchanged_count": 19,
+      "expected_width_min": 0.5789451003074646,
+      "native_width_min": 0.5789451003074646,
+      "max_y_column_variance": 1.7881393432617188e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 9303,
+      "emitter": "Field / Nursery flush",
+      "original_foliage_count": 178,
+      "changed_width_count": 0,
+      "unchanged_count": 178,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 9307,
+      "emitter": "Leaf • living calendar",
+      "original_foliage_count": 22771,
+      "changed_width_count": 22771,
+      "unchanged_count": 0,
+      "expected_width_min": 0.6222199201583862,
+      "native_width_min": 0.6222198009490967,
+      "max_y_column_variance": 1.7881393432617188e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {
+        "middle": {
+          "point": 18015,
+          "donor": "Blade 02 • lamina and veins",
+          "predicted_width": 0.9231000542640686,
+          "measured_width": 0.9231001734733582,
+          "attachment": [
+            -0.0876772403717041,
+            -1.1457566022872925,
+            2.976034641265869
+          ]
+        },
+        "24": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 0.7744116187095642,
+          "measured_width": 0.7744116187095642,
+          "attachment": [
+            2.5395140647888184,
+            -3.786433458328247,
+            6.621638774871826
+          ]
+        },
+        "25": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 0.7744116187095642,
+          "measured_width": 0.7744116187095642,
+          "attachment": [
+            2.5395140647888184,
+            -3.786433458328247,
+            6.621638774871826
+          ]
+        }
+      }
+    },
+    {
+      "f": 9307,
+      "emitter": "Field / Soft terminal leaves",
+      "original_foliage_count": 19068,
+      "changed_width_count": 18506,
+      "unchanged_count": 562,
+      "expected_width_min": 0.5862043499946594,
+      "native_width_min": 0.5862043499946594,
+      "max_y_column_variance": 1.7881393432617188e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 9307,
+      "emitter": "Field / Nursery flush",
+      "original_foliage_count": 156,
+      "changed_width_count": 0,
+      "unchanged_count": 156,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 9314,
+      "emitter": "Leaf • living calendar",
+      "original_foliage_count": 22774,
+      "changed_width_count": 21119,
+      "unchanged_count": 1655,
+      "expected_width_min": 0.7915062308311462,
+      "native_width_min": 0.7915061712265015,
+      "max_y_column_variance": 2.384185791015625e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {
+        "middle": {
+          "point": 18015,
+          "donor": "Blade 02 • lamina and veins",
+          "predicted_width": 0.9934144020080566,
+          "measured_width": 0.9934144020080566,
+          "attachment": [
+            -0.09053787589073181,
+            -1.142035722732544,
+            2.9738478660583496
+          ]
+        },
+        "24": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 0.9112796783447266,
+          "measured_width": 0.911279559135437,
+          "attachment": [
+            2.542929172515869,
+            -3.790958881378174,
+            6.590532302856445
+          ]
+        },
+        "25": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 0.9112796783447266,
+          "measured_width": 0.911279559135437,
+          "attachment": [
+            2.542929172515869,
+            -3.790958881378174,
+            6.590532302856445
+          ]
+        }
+      }
+    },
+    {
+      "f": 9314,
+      "emitter": "Field / Soft terminal leaves",
+      "original_foliage_count": 19565,
+      "changed_width_count": 14430,
+      "unchanged_count": 5135,
+      "expected_width_min": 0.7418633103370667,
+      "native_width_min": 0.7418634295463562,
+      "max_y_column_variance": 1.7881393432617188e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 9314,
+      "emitter": "Field / Nursery flush",
+      "original_foliage_count": 122,
+      "changed_width_count": 0,
+      "unchanged_count": 122,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 9320,
+      "emitter": "Leaf • living calendar",
+      "original_foliage_count": 22775,
+      "changed_width_count": 14018,
+      "unchanged_count": 8757,
+      "expected_width_min": 0.8912913799285889,
+      "native_width_min": 0.8912913799285889,
+      "max_y_column_variance": 2.384185791015625e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {
+        "middle": {
+          "point": 18015,
+          "donor": "Blade 02 • lamina and veins",
+          "predicted_width": 1.0,
+          "measured_width": 1.0,
+          "attachment": [
+            -0.09466423839330673,
+            -1.1384822130203247,
+            2.9723682403564453
+          ]
+        },
+        "24": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 0.9902932047843933,
+          "measured_width": 0.9902930855751038,
+          "attachment": [
+            2.5483553409576416,
+            -3.796490430831909,
+            6.566440582275391
+          ]
+        },
+        "25": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 0.9902932047843933,
+          "measured_width": 0.9902930855751038,
+          "attachment": [
+            2.5483553409576416,
+            -3.796490430831909,
+            6.566440582275391
+          ]
+        }
+      }
+    },
+    {
+      "f": 9320,
+      "emitter": "Field / Soft terminal leaves",
+      "original_foliage_count": 19565,
+      "changed_width_count": 9505,
+      "unchanged_count": 10060,
+      "expected_width_min": 0.8620962500572205,
+      "native_width_min": 0.8620963096618652,
+      "max_y_column_variance": 1.4901161193847656e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 9320,
+      "emitter": "Field / Nursery flush",
+      "original_foliage_count": 94,
+      "changed_width_count": 0,
+      "unchanged_count": 94,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 9331,
+      "emitter": "Leaf • living calendar",
+      "original_foliage_count": 22778,
+      "changed_width_count": 1012,
+      "unchanged_count": 21766,
+      "expected_width_min": 0.9968422055244446,
+      "native_width_min": 0.9968423843383789,
+      "max_y_column_variance": 1.1920928955078125e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {
+        "middle": {
+          "point": 18015,
+          "donor": "Blade 02 • lamina and veins",
+          "predicted_width": 1.0,
+          "measured_width": 1.0,
+          "attachment": [
+            -0.09662681818008423,
+            -1.131106972694397,
+            2.9703447818756104
+          ]
+        },
+        "24": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 1.0,
+          "measured_width": 1.0,
+          "attachment": [
+            2.548614501953125,
+            -3.7997372150421143,
+            6.536972999572754
+          ]
+        },
+        "25": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 1.0,
+          "measured_width": 1.0,
+          "attachment": [
+            2.548614501953125,
+            -3.7997372150421143,
+            6.536972999572754
+          ]
+        }
+      }
+    },
+    {
+      "f": 9331,
+      "emitter": "Field / Soft terminal leaves",
+      "original_foliage_count": 19565,
+      "changed_width_count": 1469,
+      "unchanged_count": 18096,
+      "expected_width_min": 0.986645519733429,
+      "native_width_min": 0.986645519733429,
+      "max_y_column_variance": 1.7881393432617188e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 9331,
+      "emitter": "Field / Nursery flush",
+      "original_foliage_count": 58,
+      "changed_width_count": 0,
+      "unchanged_count": 58,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 9356,
+      "emitter": "Leaf • living calendar",
+      "original_foliage_count": 22773,
+      "changed_width_count": 0,
+      "unchanged_count": 22773,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {
+        "middle": {
+          "point": 18015,
+          "donor": "Blade 02 • lamina and veins",
+          "predicted_width": 1.0,
+          "measured_width": 1.0,
+          "attachment": [
+            -0.0731455385684967,
+            -1.135499119758606,
+            2.970670461654663
+          ]
+        },
+        "24": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 1.0,
+          "measured_width": 1.0,
+          "attachment": [
+            2.561114549636841,
+            -3.803004741668701,
+            6.533918857574463
+          ]
+        },
+        "25": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 1.0,
+          "measured_width": 1.0,
+          "attachment": [
+            2.561114549636841,
+            -3.803004741668701,
+            6.533918857574463
+          ]
+        }
+      }
+    },
+    {
+      "f": 9356,
+      "emitter": "Field / Soft terminal leaves",
+      "original_foliage_count": 19565,
+      "changed_width_count": 0,
+      "unchanged_count": 19565,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 9666,
+      "emitter": "Leaf • living calendar",
+      "original_foliage_count": 16049,
+      "changed_width_count": 16049,
+      "unchanged_count": 0,
+      "expected_width_min": 0.5792260766029358,
+      "native_width_min": 0.5792261362075806,
+      "max_y_column_variance": 5.960464477539063e-08,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {
+        "middle": {
+          "point": 18015,
+          "donor": "Blade 02 • lamina and veins",
+          "predicted_width": 0.7934484481811523,
+          "measured_width": 0.7934484481811523,
+          "attachment": [
+            -0.07791249454021454,
+            -1.1434426307678223,
+            2.9788191318511963
+          ]
+        },
+        "24": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 0.655464768409729,
+          "measured_width": 0.6554650664329529,
+          "attachment": [
+            2.559802293777466,
+            -3.777146339416504,
+            6.656168460845947
+          ]
+        },
+        "25": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 0.655464768409729,
+          "measured_width": 0.6554650664329529,
+          "attachment": [
+            2.559802293777466,
+            -3.777146339416504,
+            6.656168460845947
+          ]
+        }
+      }
+    },
+    {
+      "f": 9666,
+      "emitter": "Field / Soft terminal leaves",
+      "original_foliage_count": 16412,
+      "changed_width_count": 16412,
+      "unchanged_count": 0,
+      "expected_width_min": 0.5800532102584839,
+      "native_width_min": 0.5800532698631287,
+      "max_y_column_variance": 1.7881393432617188e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 9671,
+      "emitter": "Leaf • living calendar",
+      "original_foliage_count": 22798,
+      "changed_width_count": 22798,
+      "unchanged_count": 0,
+      "expected_width_min": 0.5804407596588135,
+      "native_width_min": 0.5804406404495239,
+      "max_y_column_variance": 1.1920928955078125e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {
+        "middle": {
+          "point": 18015,
+          "donor": "Blade 02 • lamina and veins",
+          "predicted_width": 0.8736860156059265,
+          "measured_width": 0.8736860752105713,
+          "attachment": [
+            -0.07385394722223282,
+            -1.1408486366271973,
+            2.976811170578003
+          ]
+        },
+        "24": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 0.7145249843597412,
+          "measured_width": 0.7145251631736755,
+          "attachment": [
+            2.5722603797912598,
+            -3.7734570503234863,
+            6.635725498199463
+          ]
+        },
+        "25": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 0.7145249843597412,
+          "measured_width": 0.7145251631736755,
+          "attachment": [
+            2.5722603797912598,
+            -3.7734570503234863,
+            6.635725498199463
+          ]
+        }
+      }
+    },
+    {
+      "f": 9671,
+      "emitter": "Field / Soft terminal leaves",
+      "original_foliage_count": 21423,
+      "changed_width_count": 21360,
+      "unchanged_count": 63,
+      "expected_width_min": 0.5756927728652954,
+      "native_width_min": 0.5756928324699402,
+      "max_y_column_variance": 1.7881393432617188e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 9674,
+      "emitter": "Leaf • living calendar",
+      "original_foliage_count": 22798,
+      "changed_width_count": 22798,
+      "unchanged_count": 0,
+      "expected_width_min": 0.6182678937911987,
+      "native_width_min": 0.6182677149772644,
+      "max_y_column_variance": 1.7881393432617188e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {
+        "middle": {
+          "point": 18015,
+          "donor": "Blade 02 • lamina and veins",
+          "predicted_width": 0.9201074838638306,
+          "measured_width": 0.920107364654541,
+          "attachment": [
+            -0.06780358403921127,
+            -1.1388306617736816,
+            2.9755754470825195
+          ]
+        },
+        "24": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 0.7702606320381165,
+          "measured_width": 0.770260751247406,
+          "attachment": [
+            2.5771303176879883,
+            -3.774235725402832,
+            6.622470378875732
+          ]
+        },
+        "25": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 0.7702606320381165,
+          "measured_width": 0.770260751247406,
+          "attachment": [
+            2.5771303176879883,
+            -3.774235725402832,
+            6.622470378875732
+          ]
+        }
+      }
+    },
+    {
+      "f": 9674,
+      "emitter": "Field / Soft terminal leaves",
+      "original_foliage_count": 22865,
+      "changed_width_count": 22273,
+      "unchanged_count": 592,
+      "expected_width_min": 0.583835244178772,
+      "native_width_min": 0.583835244178772,
+      "max_y_column_variance": 1.1920928955078125e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 9675,
+      "emitter": "Leaf • living calendar",
+      "original_foliage_count": 22797,
+      "changed_width_count": 22797,
+      "unchanged_count": 0,
+      "expected_width_min": 0.6387456655502319,
+      "native_width_min": 0.6387456059455872,
+      "max_y_column_variance": 2.086162567138672e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {
+        "middle": {
+          "point": 18015,
+          "donor": "Blade 02 • lamina and veins",
+          "predicted_width": 0.9342790842056274,
+          "measured_width": 0.9342790842056274,
+          "attachment": [
+            -0.06575778871774673,
+            -1.1384681463241577,
+            2.9752626419067383
+          ]
+        },
+        "24": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 0.7906146049499512,
+          "measured_width": 0.790614664554596,
+          "attachment": [
+            2.5778183937072754,
+            -3.7747175693511963,
+            6.617908477783203
+          ]
+        },
+        "25": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 0.7906146049499512,
+          "measured_width": 0.790614664554596,
+          "attachment": [
+            2.5778183937072754,
+            -3.7747175693511963,
+            6.617908477783203
+          ]
+        }
+      }
+    },
+    {
+      "f": 9675,
+      "emitter": "Field / Soft terminal leaves",
+      "original_foliage_count": 22865,
+      "changed_width_count": 21905,
+      "unchanged_count": 960,
+      "expected_width_min": 0.5971457958221436,
+      "native_width_min": 0.5971457958221436,
+      "max_y_column_variance": 1.4901161193847656e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 9682,
+      "emitter": "Leaf • living calendar",
+      "original_foliage_count": 22769,
+      "changed_width_count": 20304,
+      "unchanged_count": 2465,
+      "expected_width_min": 0.8144341111183167,
+      "native_width_min": 0.8144341111183167,
+      "max_y_column_variance": 2.384185791015625e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {
+        "middle": {
+          "point": 18015,
+          "donor": "Blade 02 • lamina and veins",
+          "predicted_width": 0.9978746771812439,
+          "measured_width": 0.9978746771812439,
+          "attachment": [
+            -0.06429312378168106,
+            -1.1375981569290161,
+            2.9736526012420654
+          ]
+        },
+        "24": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 0.9304364323616028,
+          "measured_width": 0.9304361939430237,
+          "attachment": [
+            2.5801448822021484,
+            -3.7803168296813965,
+            6.5857696533203125
+          ]
+        },
+        "25": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 0.9304364323616028,
+          "measured_width": 0.9304361939430237,
+          "attachment": [
+            2.5801448822021484,
+            -3.7803168296813965,
+            6.5857696533203125
+          ]
+        }
+      }
+    },
+    {
+      "f": 9682,
+      "emitter": "Field / Soft terminal leaves",
+      "original_foliage_count": 22865,
+      "changed_width_count": 15780,
+      "unchanged_count": 7085,
+      "expected_width_min": 0.769551157951355,
+      "native_width_min": 0.769551157951355,
+      "max_y_column_variance": 2.384185791015625e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 9688,
+      "emitter": "Leaf • living calendar",
+      "original_foliage_count": 22759,
+      "changed_width_count": 11960,
+      "unchanged_count": 10799,
+      "expected_width_min": 0.9098339676856995,
+      "native_width_min": 0.9098340272903442,
+      "max_y_column_variance": 2.384185791015625e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {
+        "middle": {
+          "point": 18015,
+          "donor": "Blade 02 • lamina and veins",
+          "predicted_width": 1.0,
+          "measured_width": 1.0,
+          "attachment": [
+            -0.07477892935276031,
+            -1.1345562934875488,
+            2.972026824951172
+          ]
+        },
+        "24": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 0.9978134632110596,
+          "measured_width": 0.9978135228157043,
+          "attachment": [
+            2.5941596031188965,
+            -3.787729501724243,
+            6.561493396759033
+          ]
+        },
+        "25": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 0.9978134632110596,
+          "measured_width": 0.9978135228157043,
+          "attachment": [
+            2.5941596031188965,
+            -3.787729501724243,
+            6.561493396759033
+          ]
+        }
+      }
+    },
+    {
+      "f": 9688,
+      "emitter": "Field / Soft terminal leaves",
+      "original_foliage_count": 22865,
+      "changed_width_count": 9743,
+      "unchanged_count": 13122,
+      "expected_width_min": 0.8818084597587585,
+      "native_width_min": 0.8818085789680481,
+      "max_y_column_variance": 1.7881393432617188e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 9699,
+      "emitter": "Leaf • living calendar",
+      "original_foliage_count": 22759,
+      "changed_width_count": 0,
+      "unchanged_count": 22759,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {
+        "middle": {
+          "point": 18015,
+          "donor": "Blade 02 • lamina and veins",
+          "predicted_width": 1.0,
+          "measured_width": 1.0,
+          "attachment": [
+            -0.07932981848716736,
+            -1.1293703317642212,
+            2.9705440998077393
+          ]
+        },
+        "24": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 1.0,
+          "measured_width": 1.0,
+          "attachment": [
+            2.6003451347351074,
+            -3.794264554977417,
+            6.534674167633057
+          ]
+        },
+        "25": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 1.0,
+          "measured_width": 1.0,
+          "attachment": [
+            2.6003451347351074,
+            -3.794264554977417,
+            6.534674167633057
+          ]
+        }
+      }
+    },
+    {
+      "f": 9699,
+      "emitter": "Field / Soft terminal leaves",
+      "original_foliage_count": 22865,
+      "changed_width_count": 693,
+      "unchanged_count": 22172,
+      "expected_width_min": 0.9962307214736938,
+      "native_width_min": 0.9962307810783386,
+      "max_y_column_variance": 1.1920928955078125e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 9700,
+      "emitter": "Leaf • living calendar",
+      "original_foliage_count": 22759,
+      "changed_width_count": 0,
+      "unchanged_count": 22759,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {
+        "middle": {
+          "point": 18015,
+          "donor": "Blade 02 • lamina and veins",
+          "predicted_width": 1.0,
+          "measured_width": 1.0,
+          "attachment": [
+            -0.08038020133972168,
+            -1.1285520792007446,
+            2.9703688621520996
+          ]
+        },
+        "24": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 1.0,
+          "measured_width": 1.0,
+          "attachment": [
+            2.5999062061309814,
+            -3.7952497005462646,
+            6.534239292144775
+          ]
+        },
+        "25": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 1.0,
+          "measured_width": 1.0,
+          "attachment": [
+            2.5999062061309814,
+            -3.7952497005462646,
+            6.534239292144775
+          ]
+        }
+      }
+    },
+    {
+      "f": 9700,
+      "emitter": "Field / Soft terminal leaves",
+      "original_foliage_count": 22865,
+      "changed_width_count": 226,
+      "unchanged_count": 22639,
+      "expected_width_min": 0.9990460276603699,
+      "native_width_min": 0.9990460872650146,
+      "max_y_column_variance": 1.1920928955078125e-07,
+      "frames_with_identity": false,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 9721,
+      "emitter": "Leaf • living calendar",
+      "original_foliage_count": 22759,
+      "changed_width_count": 0,
+      "unchanged_count": 22759,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {
+        "middle": {
+          "point": 18015,
+          "donor": "Blade 02 • lamina and veins",
+          "predicted_width": 1.0,
+          "measured_width": 1.0,
+          "attachment": [
+            -0.08468709141016006,
+            -1.1336479187011719,
+            2.970241069793701
+          ]
+        },
+        "24": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 1.0,
+          "measured_width": 1.0,
+          "attachment": [
+            2.5732357501983643,
+            -3.7996506690979004,
+            6.534476280212402
+          ]
+        },
+        "25": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 1.0,
+          "measured_width": 1.0,
+          "attachment": [
+            2.5732357501983643,
+            -3.7996506690979004,
+            6.534476280212402
+          ]
+        }
+      }
+    },
+    {
+      "f": 9721,
+      "emitter": "Field / Soft terminal leaves",
+      "original_foliage_count": 22865,
+      "changed_width_count": 0,
+      "unchanged_count": 22865,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    },
+    {
+      "f": 9826,
+      "emitter": "Leaf • living calendar",
+      "original_foliage_count": 22627,
+      "changed_width_count": 0,
+      "unchanged_count": 22627,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {
+        "middle": {
+          "point": 18015,
+          "donor": "Blade 02 • lamina and veins",
+          "predicted_width": 1.0,
+          "measured_width": 1.0,
+          "attachment": [
+            -0.06582257151603699,
+            -1.135920763015747,
+            2.972747325897217
+          ]
+        },
+        "24": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 1.0,
+          "measured_width": 1.0,
+          "attachment": [
+            2.586608648300171,
+            -3.791783571243286,
+            6.562730312347412
+          ]
+        },
+        "25": {
+          "point": 5344,
+          "donor": "Blade 10 • lamina and veins",
+          "predicted_width": 1.0,
+          "measured_width": 1.0,
+          "attachment": [
+            2.586608648300171,
+            -3.791783571243286,
+            6.562730312347412
+          ]
+        }
+      }
+    },
+    {
+      "f": 9826,
+      "emitter": "Field / Soft terminal leaves",
+      "original_foliage_count": 22738,
+      "changed_width_count": 0,
+      "unchanged_count": 22738,
+      "expected_width_min": 1.0,
+      "native_width_min": 1.0,
+      "max_y_column_variance": 0.0,
+      "frames_with_identity": true,
+      "verified_exact_other_columns": true,
+      "registered_cinematic_leaves": {}
+    }
+  ],
+  "scope": "Same evaluated leaf-emitter instance order, donor and count. Original position, X and Z columns byte equal; young Y matches the original per-leaf clock. Parent anatomy beyond the modeled cases is not claimed."
+}
