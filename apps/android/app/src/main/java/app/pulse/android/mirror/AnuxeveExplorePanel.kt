@@ -280,12 +280,16 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
         val pref=draft?:saved
         Text("Choose who can discover you. No GPS or precise location is collected.",style=MaterialTheme.typography.bodySmall)
         FlowRow(horizontalArrangement=Arrangement.spacedBy(4.dp)){
-            listOf("off" to "Hidden","region" to "Region","global" to "Worldwide").forEach{(mode,label)->
+            listOf("off" to "Hidden","region" to "Nearby","global" to "Worldwide").forEach{(mode,label)->
                 FilterChip(selected=pref.visibility==mode,onClick={retireDirectory();draft=pref.copy(visibility=mode,region=if(mode=="region")pref.region?:"" else null,
                     worldwideRegion=pref.worldwideRegion.takeIf { mode=="global" })},label={Text(label)},enabled=!busy)
             }
         }
         if(pref.visibility=="region")OutlinedTextField(value=pref.region.orEmpty(),onValueChange={retireDirectory();draft=pref.copy(region=it.take(64))},label={Text("Province or state")},singleLine=true,enabled=!busy,modifier=Modifier.fillMaxWidth())
+        if (pref.visibility == "region") {
+            Text("Nearby matches people who chose the same province or state. It does not show distance or use GPS.",
+                style=MaterialTheme.typography.bodySmall)
+        }
         if(pref.visibility=="global" && supportsRegionFilter){
             OutlinedTextField(pref.worldwideRegion.orEmpty(),{retireDirectory();draft=pref.copy(worldwideRegion=it.take(64))},
                 label={Text("Share a broad region (optional)")},singleLine=true,enabled=!busy,modifier=Modifier.fillMaxWidth())
@@ -303,7 +307,7 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
                     saveError=null
                 }){Text("Review my draft against the latest settings")}
             }
-            if(!regionValid)Text("Enter a province or state to use Region.")
+            if(!regionValid)Text("Enter a province or state to use Nearby.")
             if(!worldwideValid){
                 Text("Remove the optional region to use this server.")
                 TextButton(enabled=!busy,onClick={retireDirectory();draft=pref.copy(worldwideRegion=null)}){Text("Remove region from draft")}
@@ -334,6 +338,7 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
         if (privacyPending()) Text("Save or discard the privacy change before browsing.")
         if(saved?.visibility=="off")Text("You are hidden from Explore.")
         else if(saved!=null){
+            if (saved.visibility == "region") Text("People in your chosen region", style=MaterialTheme.typography.titleSmall)
             if(saved.visibility=="global") DiscoveryBoostControl(bound, owner, epoch) { after="";browseRetry++ }
             val searchKeys = KeyboardOptions(imeAction = ImeAction.Search)
             val searchActions = KeyboardActions(onSearch = { submitSearch() })

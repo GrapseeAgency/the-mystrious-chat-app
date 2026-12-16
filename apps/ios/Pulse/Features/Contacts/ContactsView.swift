@@ -752,6 +752,10 @@ struct AnuxeveExplorePanel: View {
                         if pref.visibility=="region"{
                             TextField("Province or state",text:Binding(get:{pref.region ?? ""},set:{v in var next=pref;next.region=String(v.prefix(64));retireDirectory();draft=next})).textFieldStyle(.roundedBorder).disabled(saveIntent != nil)
                         }
+                        if pref.visibility == "region" {
+                            Text("Nearby matches people who chose the same province or state. It does not show distance or use GPS.")
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
                         if pref.visibility=="global" && supportsRegionFilter {
                             TextField("Share a broad region (optional)",text:Binding(get:{pref.worldwideRegion ?? ""},set:{v in
                                 var next=pref;next.worldwideRegion=String(v.prefix(64));retireDirectory();draft=next
@@ -786,6 +790,10 @@ struct AnuxeveExplorePanel: View {
                         if privacyPending { Text("Save or discard the privacy change before browsing.").font(.caption) }
                         if confirmed?.visibility=="off"{Text("You are hidden from Explore.").font(.caption)}
                         else if confirmed != nil{
+                            if confirmed?.visibility == "region" {
+                                Text("People in your chosen region").font(.subheadline.weight(.semibold))
+                                    .accessibilityAddTraits(.isHeader)
+                            }
                             if confirmed?.visibility=="global" {
                                 DiscoveryBoostControl(session:session, gatewayAPI:session.api, ownerEpoch:session.sessionGeneration) {
                                     if currentSettings { after="";browseRetry+=1 }
@@ -951,7 +959,7 @@ struct AnuxeveExplorePanel: View {
         }
     }
     @ViewBuilder private var visibilityOptions:some View{
-        Text("Hidden").tag("off");Text("Region").tag("region");Text("Worldwide").tag("global")
+        Text("Hidden").tag("off");Text("Nearby").tag("region");Text("Worldwide").tag("global")
     }
     private func current(_ gen: UUID, _ client: PulseAPIClient) -> Bool {
         !Task.isCancelled && gen == session.sessionGeneration && client.userId == session.viewer?.id &&

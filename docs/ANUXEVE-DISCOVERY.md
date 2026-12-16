@@ -3,3 +3,5 @@ Apply 20261202_anuxeve_auth.sql then 20261202_anuxeve_discovery.sql on an isolat
 
 
 Native Explore uses the full @username for an exact lookup. The gateway only opts into exact matching when asked for handleMatch=exact-v1 and returns that mode in the proof. Existing prefix clients continue to work. The result is still limited to the reviewed discovery scope and optional broad region; blocked, private, hidden and out-of-scope accounts are indistinguishable from a missing account. No boosted results or continuation are accepted for exact lookup.
+
+Native Nearby is the existing signed region mode, explained in the visibility picker. It matches only a region the person consciously entered and saved. It never reads device location, displays peer coordinates, or purports to give distance.
