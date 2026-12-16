@@ -890,6 +890,7 @@ fun VideoStoryStage(
     load: suspend () -> String,
     onProgress: (Float, Boolean) -> Unit,
     touchNavigation: (@Composable () -> Unit)? = null,
+    onFirstFrame: (() -> Unit)? = null,
     onUnavailable: (() -> Unit)? = null,
     onFinish: () -> Unit,
 ) = StoryVideoPlayback(
@@ -898,7 +899,7 @@ fun VideoStoryStage(
     lifecycle = lifecycle, paused = paused, muted = false, showCaption = showCaption,
     showSoundtrackControl = showSoundtrackControl, soundtrackAudible = soundtrackAudible,
     audioPrivacy=audioPrivacy, owns = owns, load = load, onProgress = onProgress,
-    touchNavigation = touchNavigation, onUnavailable = onUnavailable, onFinish = onFinish,
+    touchNavigation = touchNavigation, onFirstFrame = onFirstFrame, onUnavailable = onUnavailable, onFinish = onFinish,
 )
 
 @Composable
@@ -982,6 +983,7 @@ private fun StoryVideoPlayback(
     load: suspend () -> String,
     onProgress: (Float, Boolean) -> Unit,
     touchNavigation: (@Composable () -> Unit)? = null,
+    onFirstFrame: (() -> Unit)? = null,
     onUnavailable: (() -> Unit)? = null,
     onFinish: () -> Unit,
 ) {
@@ -995,12 +997,14 @@ private fun StoryVideoPlayback(
     var prepared by remember(identity) { mutableStateOf(false) }
     var unavailable by remember(identity) { mutableStateOf(false) }
     var surfaceFramePlayer by remember(identity) { mutableStateOf<android.media.MediaPlayer?>(null) }
+    var reportedFramePlayer by remember(identity) { mutableStateOf<android.media.MediaPlayer?>(null) }
     val finish by androidx.compose.runtime.rememberUpdatedState(onFinish)
     val report by androidx.compose.runtime.rememberUpdatedState(onProgress)
     val soundPress = remember(identity) { MutableInteractionSource() }
     val holdingSoundControl by soundPress.collectIsPressedAsState()
     val pauseNow by androidx.compose.runtime.rememberUpdatedState(paused || holdingSoundControl)
     val ownsCurrent by androidx.compose.runtime.rememberUpdatedState(owns)
+    val reportFirstFrame by androidx.compose.runtime.rememberUpdatedState(onFirstFrame)
     val reportUnavailable by androidx.compose.runtime.rememberUpdatedState(onUnavailable)
     fun failPlayback() {
         if (unavailable) return
@@ -1011,11 +1015,19 @@ private fun StoryVideoPlayback(
     }
     fun hasFrameForCurrentPlayer(): Boolean =
         engine != null && surfaceFramePlayer === engine && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+    fun reportVisibleFrame() {
+        val active = surfaceFramePlayer ?: return
+        if (unavailable || pauseNow || reportedFramePlayer === active || !hasFrameForCurrentPlayer() ||
+            !ownsCurrent()) return
+        reportedFramePlayer = active
+        reportFirstFrame?.invoke()
+    }
     fun framePresented(player: android.media.MediaPlayer) {
         if (unavailable || engine !== player || !ownsCurrent() ||
             !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return
         surfaceFramePlayer = player
         if (pauseNow) return
+        reportVisibleFrame()
         val playing = runCatching { player.isPlaying }.getOrDefault(false)
         val duration = runCatching { player.duration }.getOrDefault(0)
         val position = runCatching { player.currentPosition }.getOrDefault(0)
@@ -1080,6 +1092,7 @@ private fun StoryVideoPlayback(
                     val duration = filtered?.durationMs ?: original?.duration ?: 0
                     val position = filtered?.positionMs ?: original?.currentPosition ?: 0
                     val playing = filtered?.isPlayingVideo ?: original?.isPlaying ?: false
+                    reportVisibleFrame()
                     if (duration > 0) report((position.toFloat() / duration).coerceIn(0f, 1f), playing && hasFrameForCurrentPlayer())
                     delay(100)
                 }
@@ -1117,6 +1130,7 @@ private fun StoryVideoPlayback(
                         onComplete = {
                             if (!unavailable && !pauseNow && ownsCurrent() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
                                 if (hasFrameForCurrentPlayer()) {
+                                    reportVisibleFrame()
                                     report(1f, true)
                                     finish()
                                 } else {
@@ -1152,6 +1166,7 @@ private fun StoryVideoPlayback(
                         setOnCompletionListener {
                             if (!unavailable && !pauseNow && ownsCurrent() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
                                 if (hasFrameForCurrentPlayer()) {
+                                    reportVisibleFrame()
                                     report(1f, true)
                                     finish()
                                 } else {

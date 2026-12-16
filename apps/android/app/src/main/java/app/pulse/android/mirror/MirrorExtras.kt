@@ -547,6 +547,8 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
     var failedVideoAttempt by remember(owner, videoId, videoAuthor, videoPath) {
         mutableStateOf<java.util.UUID?>(null)
     }
+    var firstFrameAttempt by remember(owner, videoId, videoAuthor, videoPath) { mutableStateOf<java.util.UUID?>(null) }
+    var slowVideoAttempt by remember(owner, videoId, videoAuthor, videoPath) { mutableStateOf<java.util.UUID?>(null) }
     val videoFailed = video != null && (videoPath.isNullOrBlank() || failedVideoAttempt == videoAttempt)
     var videoProgress by remember(owner, videoId, videoAuthor, videoPath) { mutableStateOf(0f) }
     var soundtrackAudible by remember(owner, videoId, videoAuthor, videoPath) { mutableStateOf(false) }
@@ -564,7 +566,21 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
             active.userId == videoAuthor && active.story.id == videoId && active.story.videoPath == videoPath &&
             access.currentNow() && ownsVideo() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
     }
+    fun mayWaitForVideo(attempt: java.util.UUID): Boolean =
+        playbackEnabled && ownsVideoAttempt(attempt) && !videoPath.isNullOrBlank() &&
+            failedVideoAttempt != attempt && firstFrameAttempt != attempt && !machine.state.value.paused &&
+            confirmDelete == null && viewersFor == null && constellationFor == null && !deleting && actionError == null
+    val waitingAttempt = videoAttempt.takeIf { mayWaitForVideo(it) }
+    LaunchedEffect(waitingAttempt) {
+        if (slowVideoAttempt != waitingAttempt) slowVideoAttempt = null
+        val attempt = waitingAttempt ?: return@LaunchedEffect
+        // This only offers recovery. Slow media keeps its current decoder and can still start normally.
+        delay(12_000)
+        if (mayWaitForVideo(attempt)) slowVideoAttempt = attempt
+    }
     fun resetVideoReadiness() {
+        firstFrameAttempt = null
+        slowVideoAttempt = null
         videoReadyId = null
         videoProgress = 0f
         soundtrackAudible = false
@@ -708,7 +724,13 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
                         onProgress = { point, playing ->
                             if (ownsVideoAttempt(attempt) && failedVideoAttempt != attempt) {
                                 videoProgress = point
-                                if (playing) videoReadyId = video.id
+                                if (playing && firstFrameAttempt == attempt) videoReadyId = video.id
+                            }
+                        },
+                        onFirstFrame = {
+                            if (ownsVideoAttempt(attempt) && failedVideoAttempt != attempt) {
+                                firstFrameAttempt = attempt
+                                slowVideoAttempt = null
                             }
                         },
                         onUnavailable = {
@@ -725,19 +747,25 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
                         },
                     )
                 }
-            } else if (canPlay) {
-                fun mayRecover(): Boolean = ownsVideoAttempt(attempt) && confirmDelete == null &&
-                    viewersFor == null && constellationFor == null && !deleting && actionError == null
+            }
+            val stillOpening = waitingAttempt == attempt && slowVideoAttempt == attempt
+            if (canPlay && (videoFailed || stillOpening)) {
+                fun mayRecover(): Boolean = playbackEnabled && ownsVideoAttempt(attempt) && confirmDelete == null &&
+                    viewersFor == null && constellationFor == null && !deleting && actionError == null &&
+                    (videoPath.isNullOrBlank() || failedVideoAttempt == attempt ||
+                        (slowVideoAttempt == attempt && mayWaitForVideo(attempt)))
                 Column(
                     Modifier.align(Alignment.Center).padding(24.dp).widthIn(max = 320.dp)
                         .background(Color.Black, RoundedCornerShape(18.dp)).padding(18.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    Text("Video couldn’t play", color = Color.White,
+                    Text(if (stillOpening) "Still opening video" else "Video couldn’t play", color = Color.White,
                         modifier = Modifier.semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite })
+                    if (stillOpening) Text("You can keep waiting or try again.", color = Color.White,
+                        textAlign = TextAlign.Center)
                     if (!videoPath.isNullOrBlank()) androidx.compose.material3.TextButton(onClick = {
-                        if (mayRecover() && failedVideoAttempt == attempt) {
+                        if (mayRecover()) {
                             resetVideoReadiness()
                             failedVideoAttempt = null
                             videoAttempt = java.util.UUID.randomUUID()
