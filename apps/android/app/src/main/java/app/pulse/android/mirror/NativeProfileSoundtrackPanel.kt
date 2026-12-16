@@ -95,6 +95,17 @@ internal fun NativeProfileSoundtrackPanel(
     var error by remember(bound, subject, epoch) { mutableStateOf<String?>(null) }
     var removalRevision by remember(bound, subject, epoch) { mutableStateOf<Long?>(null) }
     var receiptFence by remember(bound, subject, epoch) { mutableStateOf(UUID.randomUUID()) }
+    var draftReviewVisit by remember(bound, subject, epoch) { mutableStateOf(UUID.randomUUID()) }
+    var draftReview by remember(bound, subject, epoch) { mutableStateOf<Pair<Long, UUID>?>(null) }
+
+    fun requiresDraftReview(saved: ProfileSoundtrack): Boolean {
+        val settings = saved.settings ?: return false
+        val pending = pendingSave?.takeIf { it.key == uploadKey }
+        if (pending?.confirmed(viewer, "profile-soundtrack", saved.clip?.path, settings.revision,
+                settings.visibility) == true) return false
+        return (pending != null && settings.revision > pending.revision) ||
+            draftReview?.let { it.first != settings.revision || it.second != draftReviewVisit } == true
+    }
 
     fun stopPlayback() {
         playback?.cancel(); playback = null; playing=false;previewing=false;previewAudible=false
@@ -199,19 +210,75 @@ internal fun NativeProfileSoundtrackPanel(
             visibility = fresh?.settings?.visibility ?: "private"
         }
         receipt=fresh
-        if (own && fresh?.settings?.canUpload != true) forgetExcerptSource()
+        if (own && fresh?.settings?.canUpload == false) forgetExcerptSource()
         if(own){
             val observed=observeProfileAudioPublication(bound,viewer,"profile-soundtrack",fresh?.clip?.path,fresh?.settings?.revision,fresh?.settings?.visibility){
                 foreground()&&receiptFence==fence
             }
+            currentCoroutineContext().ensureActive()
+            if (!foreground() || receiptFence != fence) return
             if(observed!=null&&(observed.message!=null||recovery?.pending!=null))recovery=observed
         }
         val pending = pendingSave
         if (pending != null && pending.key == uploadKey &&
             pending.confirmed(viewer, "profile-soundtrack", fresh?.clip?.path, fresh?.settings?.revision, fresh?.settings?.visibility)) {
             pendingSave = null; candidate = null; dryDraft = null; draftEditLocked = false; uploadKey = null
+            draftReview = null
             forgetExcerptSource()
             visibility = pending.visibility; error = null
+        }
+    }
+
+    // A newer signed revision makes the old request inapplicable, but cannot
+    // say whether it once landed. Review the saved state without writing it.
+    fun reviewDraft(reviewed: ProfileSoundtrack) {
+        val bytes = candidate ?: return
+        val settings = reviewed.settings ?: return
+        if (!foreground() || !own || action != null || receipt != reviewed || !settings.canUpload ||
+            !requiresDraftReview(reviewed)) return
+        val old = pendingSave
+        val key = uploadKey
+        val visit = draftReviewVisit
+        val audience = visibility
+        stopPlayback()
+        val fence = UUID.randomUUID()
+        receiptFence = fence
+        error = null
+        fun here() = foreground() && draftReviewVisit == visit && receiptFence == fence
+        action = scope.launch {
+            try {
+                refresh(reconciling = true)
+                if (!here() || candidate !== bytes || pendingSave != old || uploadKey != key) return@launch
+                val fresh = receipt
+                val checked = fresh?.settings
+                if (fresh == null || checked == null || !checked.canUpload ||
+                    checked.revision != settings.revision || checked.visibility != settings.visibility ||
+                    checked.assetId != settings.assetId || fresh.clip != reviewed.clip ||
+                    !requiresDraftReview(fresh)) {
+                    error = "Review the latest saved audio before preparing this draft."
+                    return@launch
+                }
+                val recorded = bound.pendingProfileAudioPublication("profile-soundtrack").getOrThrow()
+                currentCoroutineContext().ensureActive()
+                if (!here()) return@launch
+                if (recorded != null) {
+                    if (recorded != old || recorded.revision >= settings.revision) {
+                        error = "Resolve the other audio save before preparing this draft."
+                        return@launch
+                    }
+                    bound.clearProfileAudioPublication("profile-soundtrack", recorded).getOrThrow()
+                    currentCoroutineContext().ensureActive()
+                }
+                if (!here() || receipt != fresh || candidate !== bytes || pendingSave != old ||
+                    uploadKey != key || visibility != audience) return@launch
+                pendingSave = null
+                recovery = null
+                uploadKey = UUID.randomUUID().toString()
+                draftEditLocked = false
+                draftReview = settings.revision to visit
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { if (here()) error = "Couldn’t prepare a new save. Your draft is unchanged." }
+            finally { if (action === currentCoroutineContext()[Job]) action = null }
         }
     }
 
@@ -219,7 +286,7 @@ internal fun NativeProfileSoundtrackPanel(
         val launched = pickerEpoch
         pickerEpoch = null
         if (uri != null && launched != null && launched == epoch && current() && own &&
-            receipt?.settings?.canUpload == true && action == null) {
+            receipt?.settings?.canUpload == true && action == null && pendingSave == null) {
             stopPlayback()
             receiptFence = UUID.randomUUID()
             action = scope.launch {
@@ -227,12 +294,12 @@ internal fun NativeProfileSoundtrackPanel(
                     val (source, clip) = readSoundtrack(context, uri)
                     ensureActive()
                     if (current() && lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) &&
-                        receipt?.settings?.canUpload == true) {
+                        receipt?.settings?.canUpload == true && pendingSave == null) {
                         candidate = clip; dryDraft = null; draftEditLocked = false
                         forgetExcerptSource()
                         excerptSource = source.takeIf { it.maximumStep > 0 }
-                        pendingSave?.let{bound.clearProfileAudioPublication("profile-soundtrack",it)}
-                        recovery=null;pendingSave=null;uploadKey=UUID.randomUUID().toString()
+                        draftReview = null
+                        uploadKey=UUID.randomUUID().toString()
                         visibility = "private"
                         error = null
                     }
@@ -243,11 +310,14 @@ internal fun NativeProfileSoundtrackPanel(
         }
     }
 
-    fun save(remove:Boolean=false,sharingOnly:Boolean=false,onlyMe:Boolean=false,reviewedRevision:Long?=null) {
-        val settings = receipt?.settings ?: return
+    fun save(remove: Boolean = false, sharingOnly: Boolean = false, onlyMe: Boolean = false,
+        reviewedRevision: Long? = null, approvedDraft: Pair<Long, UUID>? = null, approvedBytes: ByteArray? = null,
+        approvedRevision: Long? = null, approvedAudience: String? = null) {
+        val shown = receipt ?: return
+        val settings = shown.settings ?: return
         val bytes = candidate
         val key = uploadKey
-        val existing = receipt?.clip
+        val existing = shown.clip
         val desiredVisibility=if(remove||onlyMe)"private" else visibility
         if (!foreground() || !own || action != null) return
         if (remove && reviewedRevision != settings.revision) return
@@ -255,9 +325,15 @@ internal fun NativeProfileSoundtrackPanel(
         if(!remove&&!sharingOnly&&(!settings.canUpload||bytes==null||key==null||
                 requestedExcerpt!=appliedExcerpt||
                 bytes.size !in 16_044..480_044 || bytes.size % 2 != 0))return
+        val review = draftReview.takeIf { !remove && !sharingOnly }
+        if (!remove && !sharingOnly && (requiresDraftReview(shown) || approvedDraft != review ||
+            approvedBytes !== bytes || approvedRevision != settings.revision || approvedAudience != desiredVisibility)) return
+        fun ownsSave() = foreground() && (review == null || (draftReview == review &&
+            review.second == draftReviewVisit && receipt?.settings?.revision == settings.revision &&
+            receipt?.settings?.canUpload == true))
         val pending = pendingSave?.takeIf { !remove && !sharingOnly && it.key == key }
         if (pending != null && (pending.revision != settings.revision || pending.visibility != desiredVisibility)) {
-            error = "Review the previous save or discard this draft before making a different change."
+            error = "The earlier save isn’t confirmed. Retry only the same choice."
             return
         }
         stopPlayback()
@@ -265,10 +341,10 @@ internal fun NativeProfileSoundtrackPanel(
         receiptFence = UUID.randomUUID()
         action = scope.launch {
             try {
-                if (!foreground()) return@launch
+                if (!ownsSave()) return@launch
                 if (pending != null) {
                     refresh(reconciling = true)
-                    if (!foreground() || pendingSave?.key != key || receipt?.settings?.revision != settings.revision) return@launch
+                    if (!ownsSave() || pendingSave?.key != key || receipt?.settings?.revision != settings.revision) return@launch
                 }
                 val saved=if(sharingOnly){
                     bound.updateProfileSoundtrackVisibility(desiredVisibility,settings.revision,settings.assetId){foreground()}.getOrThrow().also{
@@ -279,27 +355,28 @@ internal fun NativeProfileSoundtrackPanel(
                         val encoded=withContext(Dispatchers.Default){
                             "data:audio/wav;base64," + Base64.encodeToString(checkNotNull(bytes),Base64.NO_WRAP)
                         }
-                        if (!foreground()) return@launch
+                        if (!ownsSave()) return@launch
                         bound.stageNativeVoiceBio(encoded,checkNotNull(key)).getOrThrow()
                     }
-                    if(!foreground())return@launch
+                    if(!ownsSave())return@launch
                     if(path!=null){
                         val publication=pending?:PendingProfileAudioSave(path,checkNotNull(key),settings.revision,desiredVisibility,
                             profileAudioPublicationDigest(bytes))
-                        if(!foreground())return@launch
+                        if(!ownsSave())return@launch
                         bound.recordProfileAudioPublication("profile-soundtrack",publication).getOrThrow()
                         pendingSave=publication
                     }
-                    if(!foreground())return@launch
+                    if(!ownsSave())return@launch
                     bound.saveProfileSoundtrack(path,desiredVisibility,settings.revision).getOrThrow()
                 }
-                if (!foreground()) return@launch
+                if (!ownsSave()) return@launch
                 receipt=saved;visibility=saved.settings?.visibility?:"private"
                 pendingSave?.takeIf{it.confirmed(viewer,"profile-soundtrack",saved.clip?.path,saved.settings?.revision,saved.settings?.visibility)}?.let{
                     bound.clearProfileAudioPublication("profile-soundtrack",it);recovery=null
                 }
                 if(!sharingOnly){
                     candidate=null;dryDraft=null;draftEditLocked=false;uploadKey=null;pendingSave=null
+                    draftReview = null
                     forgetExcerptSource()
                 }
                 error=null
@@ -332,6 +409,7 @@ internal fun NativeProfileSoundtrackPanel(
     DisposableEffect(bound, subject, epoch, lifecycle) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_PAUSE) {
+                draftReviewVisit = UUID.randomUUID()
                 removalRevision = null
                 loopClip = false
                 stopPlayback()
@@ -407,17 +485,21 @@ internal fun NativeProfileSoundtrackPanel(
                 Text("Choose a mono or stereo 16-bit PCM WAV, 0.5–45 seconds and up to 8 MiB. Pick a 15-second excerpt from a longer file. Only the draft clip can be uploaded.",
                     style = MaterialTheme.typography.bodySmall, color = BotanicalChrome.muted)
                 Text("Upload only audio you have permission to share.", style = MaterialTheme.typography.bodySmall)
-                TextButton(enabled = action == null, onClick = {
-                    if (foreground()) {
+                TextButton(enabled = action == null && pendingSave == null, onClick = {
+                    if (foreground() && pendingSave == null) {
                         pickerEpoch = epoch
                         picker.launch(arrayOf("audio/wav", "audio/x-wav", "audio/wave"))
                     }
                 }) { Text(if (candidate == null) "Choose WAV" else "Replace selected file") }
                 Row {
-                    TextButton(enabled = action == null, onClick = { visibility = "private" }) {
+                    TextButton(enabled = action == null && pendingSave == null, onClick = {
+                        if (foreground() && pendingSave == null) visibility = "private"
+                    }) {
                         Text(if (visibility == "private") "Only me (selected)" else "Only me")
                     }
-                    TextButton(enabled = action == null, onClick = { visibility = "connections" }) {
+                    TextButton(enabled = action == null && pendingSave == null, onClick = {
+                        if (foreground() && pendingSave == null) visibility = "connections"
+                    }) {
                         Text(if (visibility == "connections") "Connections (selected)" else "Connections")
                     }
                 }
@@ -469,9 +551,30 @@ internal fun NativeProfileSoundtrackPanel(
                         TextButton(enabled = excerptReady && action == null && playback == null, onClick = { audition(repeatJoin = true) }) {
                             Text("Preview loop join · two plays")
                         }
+                        val reviewNeeded = requiresDraftReview(loaded)
+                        val approvedReview = draftReview
+                        val approvedAudience = visibility
+                        if (reviewNeeded) {
+                            if (!settings.hasRecording) Text("No custom audio is currently saved.",
+                                style = MaterialTheme.typography.bodySmall)
+                            Text("This keeps your selected audio and audience without publishing it.",
+                                style = MaterialTheme.typography.bodySmall)
+                        } else if (draftReview != null && pendingSave == null) {
+                            Text("Draft ready for a new save. Nothing was published by reviewing.",
+                                style = MaterialTheme.typography.bodySmall)
+                        }
                         Row {
-                            Button(enabled = excerptReady && action == null, onClick = { save() }) {
-                                Text(if (visibility == "connections") "Publish to connections" else "Save private audio")
+                            if (reviewNeeded) {
+                                Button(enabled = action == null, onClick = { reviewDraft(loaded) }) {
+                                    Text("Keep draft for a new save")
+                                }
+                            } else {
+                                Button(enabled = excerptReady && action == null, onClick = {
+                                    save(approvedDraft = approvedReview, approvedBytes = selectedDraft,
+                                        approvedRevision = settings.revision, approvedAudience = approvedAudience)
+                                }) {
+                                    Text(if (visibility == "connections") "Publish to connections" else "Save private audio")
+                                }
                             }
                             TextButton(enabled = action == null, onClick = {
                                 stopPlayback()
@@ -479,6 +582,7 @@ internal fun NativeProfileSoundtrackPanel(
                                 forgetExcerptSource()
                                 uploadKey = null
                                 pendingSave = null
+                                draftReview = null
                                 visibility = receipt?.settings?.visibility ?: "private"
                             }) { Text("Discard") }
                         }

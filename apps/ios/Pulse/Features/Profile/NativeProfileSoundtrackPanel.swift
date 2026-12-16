@@ -127,6 +127,12 @@ struct NativeProfileSoundtrackPanel: View {
     @State private var pickerScope: PulseProfileSignedScope?
     @State private var removalRevision: Int?
     @State private var receiptFence = UUID()
+    @State private var draftReviewVisit = UUID()
+    @State private var draftReview: DraftReview?
+    private struct DraftReview: Equatable {
+        let revision: Int
+        let visit: UUID
+    }
     @State private var error: String?
     @State private var action: Task<Void, Never>?
     @State private var playback: Task<Void, Never>?
@@ -144,6 +150,15 @@ struct NativeProfileSoundtrackPanel: View {
     private var hasCurrentReview: Bool { reviewedScope != nil && reviewedScope == audioScope }
 
     private var own: Bool { session.viewer?.id == subject }
+
+    private func requiresDraftReview(_ saved: ProfileSoundtrackReceipt) -> Bool {
+        guard let settings = saved.settings else { return false }
+        let pending = pendingSave.flatMap { $0.key == uploadKey ? $0 : nil }
+        if pending?.confirmed(owner: saved.viewerId, route: "profile-soundtrack", actualPath: saved.clip?.path,
+                              actualRevision: settings.revision, actualVisibility: settings.visibility) == true { return false }
+        return pending.map { settings.revision > $0.revision } == true ||
+            draftReview.map { $0.revision != settings.revision || $0.visit != draftReviewVisit } == true
+    }
     private func current(_ epoch: UUID, api: PulseAPIClient) -> Bool {
         guard !Task.isCancelled, let scope = PulseProfileSignedScope(epoch, api, viewer: session.viewer?.id, subject: subject) else { return false }
         return audioScope == scope
@@ -187,13 +202,17 @@ struct NativeProfileSoundtrackPanel: View {
                             .font(.caption).foregroundStyle(.secondary)
                         Text("Upload only audio you have permission to share.").font(.caption).foregroundStyle(.secondary)
                         Button(candidate == nil ? "Choose WAV" : "Replace selected file") {
+                            guard pendingSave == nil else { return }
                             pickerScope = audioScope
                             pickerOpen = true
-                        }.disabled(action != nil)
-                        Picker(candidate==nil ? "Profile audio audience":"Audience for this draft",selection:$visibility) {
+                        }.disabled(action != nil || pendingSave != nil)
+                        Picker(candidate == nil ? "Profile audio audience" : "Audience for this draft",
+                               selection: Binding(get: { visibility }, set: {
+                                   if scenePhase == .active, session.isForeground, pendingSave == nil, action == nil { visibility = $0 }
+                               })) {
                             Text("Only me").tag("private")
                             Text("Connections").tag("connections")
-                        }.disabled(action != nil)
+                        }.disabled(action != nil || pendingSave != nil)
                         if let candidate {
                             let excerptReady = requestedExcerpt == appliedExcerpt
                             Text("Draft length: \(soundtrackSeconds(ProfileSoundtrackWav.durationMillis(candidate)))").font(.caption)
@@ -211,15 +230,32 @@ struct NativeProfileSoundtrackPanel: View {
                             }.disabled(!excerptReady || action != nil || (playback != nil && !previewing))
                             Button("Preview loop join · two plays") { audition(candidate, repeatJoin: true) }
                                 .disabled(!excerptReady || action != nil || playback != nil)
+                            let reviewNeeded = requiresDraftReview(receipt)
+                            let approvedReview = draftReview, approvedAudience = visibility
+                            if reviewNeeded {
+                                if !settings.hasRecording {
+                                    Text("No custom audio is currently saved.").font(.caption).foregroundStyle(.secondary)
+                                }
+                                Text("This keeps your selected audio and audience without publishing it.")
+                                    .font(.caption).foregroundStyle(.secondary)
+                            } else if draftReview != nil && pendingSave == nil {
+                                Text("Draft ready for a new save. Nothing was published by reviewing.")
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
                             AdaptiveProfileAudioActions {
-                                Button(visibility == "connections" ? "Publish to connections" : "Save private audio") {
-                                    save(settings)
-                                }.buttonStyle(.borderedProminent).disabled(!excerptReady)
+                                if reviewNeeded {
+                                    Button("Keep draft for a new save") { reviewDraft(receipt) }
+                                        .buttonStyle(.borderedProminent)
+                                } else {
+                                    Button(visibility == "connections" ? "Publish to connections" : "Save private audio") {
+                                        save(settings, approvedDraft: approvedReview, approvedBytes: candidate, approvedAudience: approvedAudience)
+                                    }.buttonStyle(.borderedProminent).disabled(!excerptReady)
+                                }
                                 Button("Discard") {
                                     stopPlayback()
                                     self.candidate = nil; dryDraft = nil; draftEditLocked = false
                                     forgetExcerptSource()
-                                    uploadKey = nil; pendingSave = nil
+                                    uploadKey = nil; pendingSave = nil; draftReview = nil
                                     visibility = receipt.settings?.visibility ?? "private"
                                 }
                             }.disabled(action != nil)
@@ -245,7 +281,7 @@ struct NativeProfileSoundtrackPanel: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .fileImporter(isPresented: $pickerOpen, allowedContentTypes: [.wav]) { result in
             guard let picked = pickerScope, picked == audioScope, hasCurrentReview, own,
-                  action == nil, receipt?.settings?.canUpload == true else { return }
+                  action == nil, pendingSave == nil, receipt?.settings?.canUpload == true else { return }
             pickerScope = nil
             switch result {
             case .success(let url): importFile(url, epoch: picked.epoch)
@@ -271,7 +307,13 @@ struct NativeProfileSoundtrackPanel: View {
         }
         .modifier(PulseProfileOutputProtection(stop:stopPlayback))
         .onChange(of: scenePhase) { _, value in
-            if value != .active { removalRevision = nil; loopClip = false; stopPlayback(); forgetExcerptSource() }
+            if value != .active {
+                draftReviewVisit = UUID()
+                removalRevision = nil; loopClip = false; stopPlayback(); forgetExcerptSource()
+            }
+        }
+        .onChange(of: session.isForeground) { _, active in
+            if !active { draftReviewVisit = UUID() }
         }
         .onDisappear { reset() }
         .onChange(of: audioScope) { _, _ in reset(); loadGeneration = UUID() }
@@ -290,19 +332,19 @@ struct NativeProfileSoundtrackPanel: View {
             visibility = next?.settings?.visibility ?? "private"
         }
         receipt=next
-        if own, next?.settings?.canUpload != true { forgetExcerptSource() }
+        if own, next?.settings?.canUpload == false { forgetExcerptSource() }
         if own {
             let observed=await observeProfileAudioPublication(api:api,lane:"profile-soundtrack",path:next?.clip?.path,
                 revision:next?.settings?.revision,visibility:next?.settings?.visibility){
                 current(epoch,api)&&scenePhase == .active&&receiptFence==fence
             }
-            guard current(epoch,api),receiptFence==fence else{return}
+            guard current(epoch, api), scenePhase == .active, receiptFence == fence else { return }
             if observed != nil||recovery?.pending != nil{recovery=observed}
         }
         if let pendingSave, pendingSave.key == uploadKey,
            pendingSave.confirmed(owner: api.userId, route: "profile-soundtrack", actualPath: next?.clip?.path,
                                  actualRevision: next?.settings?.revision, actualVisibility: next?.settings?.visibility) {
-            self.pendingSave = nil; candidate = nil; dryDraft = nil; draftEditLocked = false
+            self.pendingSave = nil; candidate = nil; dryDraft = nil; draftEditLocked = false; draftReview = nil
             forgetExcerptSource()
             uploadKey = nil; visibility = pendingSave.visibility; error = nil
         }
@@ -321,8 +363,8 @@ struct NativeProfileSoundtrackPanel: View {
                     try await work.value
                 } onCancel: { work.cancel() }
                 guard current(epoch, api), scenePhase == .active, session.isForeground,
-                      receipt?.settings?.canUpload == true else { return }
-                candidate = clip; dryDraft = nil; draftEditLocked = false
+                      receipt?.settings?.canUpload == true, pendingSave == nil else { return }
+                candidate = clip; dryDraft = nil; draftEditLocked = false; draftReview = nil
                 forgetExcerptSource()
                 if source.maximumStep > 0 { excerptSource = source }
                 pendingSave = nil; uploadKey = UUID().uuidString.lowercased()
@@ -417,9 +459,60 @@ struct NativeProfileSoundtrackPanel: View {
         }
     }
 
-    private func save(_ settings:ProfileSoundtrackReceipt.Settings,remove:Bool=false,sharingOnly:Bool=false,onlyMe:Bool=false,reviewedRevision:Int?=nil) {
+    // Review an exact current owner receipt without making another request
+    // to publish. A newer revision does not prove the earlier save succeeded.
+    private func reviewDraft(_ reviewed: ProfileSoundtrackReceipt) {
+        guard hasCurrentReview, own, scenePhase == .active, session.isForeground, action == nil,
+              let bytes = candidate, let settings = reviewed.settings, settings.canUpload,
+              receipt?.settings?.revision == settings.revision, receipt?.clip == reviewed.clip,
+              requiresDraftReview(reviewed) else { return }
+        let api = session.api, epoch = session.sessionGeneration, old = pendingSave, key = uploadKey
+        let visit = draftReviewVisit, audience = visibility
+        stopPlayback()
+        let fence = UUID()
+        receiptFence = fence
+        error = nil
+        func here() -> Bool {
+            current(epoch, api) && hasCurrentReview && scenePhase == .active && session.isForeground &&
+                receiptFence == fence && draftReviewVisit == visit
+        }
+        action = Task {
+            defer { if current(epoch, api), receiptFence == fence { action = nil } }
+            do {
+                await refresh(epoch, api: api, reconciling: true)
+                guard here(), candidate == bytes, pendingSave == old, uploadKey == key else { return }
+                guard let fresh = receipt, let checked = fresh.settings, checked.canUpload,
+                      checked.revision == settings.revision, checked.visibility == settings.visibility,
+                      checked.assetId == settings.assetId, fresh.clip == reviewed.clip,
+                      requiresDraftReview(fresh) else {
+                    error = "Review the latest saved audio before preparing this draft."
+                    return
+                }
+                let journal = PulseProfileAudioPublicationJournal(owner: api.userId, gateway: api.baseURL, lane: "profile-soundtrack")
+                if let recorded = try journal.pending() {
+                    guard recorded == old, recorded.revision < settings.revision else {
+                        error = "Resolve the other audio save before preparing this draft."
+                        return
+                    }
+                    try journal.remove(recorded)
+                }
+                guard here(), visibility == audience else { return }
+                pendingSave = nil
+                recovery = nil
+                uploadKey = UUID().uuidString.lowercased()
+                draftEditLocked = false
+                draftReview = DraftReview(revision: settings.revision, visit: visit)
+            } catch {
+                if here() { error = "Couldn’t prepare a new save. Your draft is unchanged." }
+            }
+        }
+    }
+
+    private func save(_ settings: ProfileSoundtrackReceipt.Settings, remove: Bool = false, sharingOnly: Bool = false,
+                      onlyMe: Bool = false, reviewedRevision: Int? = nil, approvedDraft: DraftReview? = nil,
+                      approvedBytes: Data? = nil, approvedAudience: String? = nil) {
         let desired=remove || onlyMe ? "private" : visibility
-        guard hasCurrentReview,own,action==nil,scenePhase == .active else{return}
+        guard hasCurrentReview,own,action==nil,scenePhase == .active, let shown = receipt else{return}
         if remove, reviewedRevision != settings.revision { return }
         if sharingOnly{guard settings.hasRecording,desired=="private" || settings.canUpload else{return}}
         else if !remove {
@@ -427,10 +520,21 @@ struct NativeProfileSoundtrackPanel: View {
                   (16_044...480_044).contains(candidate.count), candidate.count.isMultiple(of: 2) else { return }
         }
         let api=session.api,epoch=session.sessionGeneration
-        let selected=candidate,key=uploadKey,previous=receipt?.clip
+        let selected=candidate,key=uploadKey,previous=shown.clip
+        let review = !remove && !sharingOnly ? draftReview : nil
+        if !remove && !sharingOnly {
+            guard !requiresDraftReview(shown), approvedDraft == review, approvedBytes == selected,
+                  approvedAudience == desired, shown.settings?.revision == settings.revision else { return }
+        }
+        func ownsSave() -> Bool {
+            guard current(epoch, api), scenePhase == .active else { return false }
+            guard let review else { return true }
+            return hasCurrentReview && session.isForeground && draftReview == review && review.visit == draftReviewVisit &&
+                receipt?.settings?.revision == settings.revision && receipt?.settings?.canUpload == true
+        }
         let pending = !remove && !sharingOnly && pendingSave?.key == key ? pendingSave : nil
         if let pending, pending.revision != settings.revision || pending.visibility != desired {
-            error = "Review the previous save or discard this draft before making a different change."
+            error = "The earlier save isn’t confirmed. Retry only the same choice."
             return
         }
         stopPlayback(); error = nil
@@ -439,10 +543,10 @@ struct NativeProfileSoundtrackPanel: View {
         action = Task {
             defer { if current(epoch, api) { action = nil } }
             do {
-                guard current(epoch,api),scenePhase == .active else{return}
+                guard ownsSave() else{return}
                 if pending != nil {
                     await refresh(epoch, api: api, reconciling: true)
-                    guard current(epoch, api), scenePhase == .active, pendingSave?.key == key,
+                    guard ownsSave(), pendingSave?.key == key,
                           receipt?.settings?.revision == settings.revision else { return }
                 }
                 let next:ProfileSoundtrackReceipt
@@ -460,7 +564,7 @@ struct NativeProfileSoundtrackPanel: View {
                     else if let selected,let key{
                         path=try await api.stageProfileAudio(selected, clientKey: key)
                     }else{return}
-                    guard current(epoch,api),scenePhase == .active else{return}
+                    guard ownsSave() else{return}
                     if let path,let key{
                         let publication=pending ?? PendingProfileAudioSave(path:path,key:key,revision:settings.revision,visibility:desired,
                             digest:PendingProfileAudioSave.digestOf(selected))
@@ -469,7 +573,7 @@ struct NativeProfileSoundtrackPanel: View {
                     }
                     next=try await api.saveProfileSoundtrack(path:path,visibility:desired,revision:settings.revision)
                 }
-                guard current(epoch,api),scenePhase == .active else{return}
+                guard ownsSave() else{return}
                 if let pendingSave,pendingSave.confirmed(owner:api.userId,route:"profile-soundtrack",actualPath:next.clip?.path,
                     actualRevision:next.settings?.revision,actualVisibility:next.settings?.visibility){
                     try? PulseProfileAudioPublicationJournal(owner:api.userId,gateway:api.baseURL,lane:"profile-soundtrack").remove(pendingSave)
@@ -477,7 +581,7 @@ struct NativeProfileSoundtrackPanel: View {
                 }
                 receipt=next;visibility=next.settings?.visibility ?? "private"
                 if !sharingOnly {
-                    candidate=nil;dryDraft=nil;draftEditLocked=false;uploadKey=nil;pendingSave=nil
+                    candidate=nil;dryDraft=nil;draftEditLocked=false;uploadKey=nil;pendingSave=nil;draftReview=nil
                     forgetExcerptSource()
                 }
             } catch let failure as PulseAPIClient.Failure {
@@ -643,6 +747,7 @@ struct NativeProfileSoundtrackPanel: View {
         receipt=nil;reviewedScope=nil;candidate=nil;dryDraft=nil;draftEditLocked=false
         forgetExcerptSource()
         uploadKey=nil;pendingSave=nil;pickerScope=nil;recovery=nil
+        draftReview=nil;draftReviewVisit=UUID()
         receiptFence = UUID()
         visibility = "private"; pickerOpen = false; removalRevision = nil; error = nil
     }
