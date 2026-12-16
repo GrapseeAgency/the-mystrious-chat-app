@@ -3010,6 +3010,7 @@ struct MirrorRoomView: View {
                 .padding(.horizontal, 12).padding(.bottom, 6)
             }
 
+            mirrorTryDraft
             mirrorSoundPreview
             if let review = replyReview, !recording { mirrorReplyBanner(review) }
 
@@ -4453,6 +4454,27 @@ struct MirrorRoomView: View {
         guard let scope = treatmentDestination() else { return false }
         do { return try scope.store.savedComposerTreatment(owner: scope.owner, room: row.id) == nil }
         catch { return false }
+    }
+
+    @ViewBuilder private var mirrorTryDraft: some View {
+        if let name = armedEffect, let effect = ArmedInteraction(rawValue: name), effect != .soundword,
+           effect != .whisperline || row.isDirectChat,
+           roomSoundWord.allowsControls, treatmentReady, !treatmentNeedsReview, !anonNext,
+           !recording, localAttachment == nil, plainTreatmentReview == nil, !maskHeldHere,
+           treatmentDestination() != nil, let marker = savedTreatment, marker.effect == name,
+           let receipt = draftJournal?.captureReceipt() {
+            let exact = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !exact.isEmpty, exact.utf16.count <= 2000 {
+                TryDraftInteraction(session: session, treatment: effect, text: exact) {
+                    roomSoundWord.allowsControls && treatmentReady && !treatmentNeedsReview && !anonNext &&
+                    !recording && localAttachment == nil && plainTreatmentReview == nil && !maskHeldHere &&
+                    treatmentDestination() != nil && savedTreatment == marker && armedEffect == name &&
+                    draftJournal?.matches(receipt) == true &&
+                    draft.trimmingCharacters(in: .whitespacesAndNewlines) == exact
+                }
+                .id(receipt.previewID).id(marker.id)
+            }
+        }
     }
 
     private var mirrorMayPreviewSoundWord: Bool {
@@ -6131,14 +6153,8 @@ struct MirrorRoomSheetView: View {
         case .reactionObjects:
             MirrorPanel(title: "Reaction objects") {
                 MirrorPanelScroll {
-                    MirrorPanelHint("Explosive emoji · tap to send without replacing your draft.")
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 48))]) {
-                        ForEach(PulseEmojiBurstStyle.popEmoji, id: \.self) { emoji in
-                            Button { onSendEmojiPop(emoji) } label: {
-                                Text(emoji).font(.title).frame(minWidth: 48, minHeight: 48)
-                            }.accessibilityLabel("Send explosive emoji " + emoji)
-                        }
-                    }
+                    MirrorPanelHint("Explosive emoji send separately and leave your draft intact.")
+                    ExplosiveEmojiSelection(onSend: onSendEmojiPop)
                     ForEach(PulseReactionObject.allCases, id: \.rawValue) { reaction in
                         HStack(spacing: 12) {
                             if let poster = reaction.poster {

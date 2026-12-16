@@ -1672,19 +1672,9 @@ struct ThreadView: View {
                     }
                 }
                 Section {
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 44), spacing: 8)], spacing: 8) {
-                        ForEach(PulseEmojiBurstStyle.popEmoji, id: \.self) { emoji in
-                            Button {
-                                sendThreadExpression(.emoji(emoji), review: review)
-                            } label: {
-                                Text(emoji).font(.title2)
-                                    .frame(maxWidth: .infinity, minHeight: 44)
-                                    .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 10))
-                            }
-                            .buttonStyle(.borderless)
-                            .accessibilityLabel("Send explosive " + emoji)
-                        }
-                    }
+                    ExplosiveEmojiSelection { emoji in
+                        sendThreadExpression(.emoji(emoji), review: review)
+                    }.id(review.id)
                 } header: {
                     Text("Explosive emoji")
                 } footer: {

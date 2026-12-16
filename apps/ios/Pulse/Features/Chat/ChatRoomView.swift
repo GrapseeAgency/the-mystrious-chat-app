@@ -633,6 +633,11 @@ private struct RoomContent: View {
     @State private var reactionTarget: WireChatMessage?
     @State private var stickerOpen = false
     @State private var emojiPickerOpen = false
+    private struct EmojiTryout: Identifiable {
+        let id = UUID()
+        let scope: ReviewedRoomMediaScope
+    }
+    @State private var emojiTryout: EmojiTryout?
     @State private var composerCaret = PulseComposerCaret()
     @State private var whoReactedOpen = false
     @State private var whoReactedMessage: WireChatMessage?
@@ -698,7 +703,7 @@ private struct RoomContent: View {
             lightbox != nil || reactionTarget != nil || whoReactedOpen
         let roomSurface = pinsOpen || searchOpen || showFileImporter || showPhotoPicker || showCamera || pollBuilderOpen ||
             safetyOpen || dmInfoOpen || groupInfoOpen || departureEpoch != nil || scheduleOpen || scheduledManagerOpen ||
-            stickerOpen || emojiPickerOpen || locationOpen || phrasesOpen || leaderboardOpen
+            stickerOpen || emojiPickerOpen || emojiTryout != nil || locationOpen || phrasesOpen || leaderboardOpen
         let collaboration = wave7.redPacketCreateOpen || wave7.redPacketDetailId != nil || wave7.gameCreateOpen || wave7.tournamentCreateOpen ||
             wave7.kanbanOpen || wave7.whiteboardOpen || wave7.eventsOpen || wave7.remindersOpen
         return messageSurface || roomSurface || collaboration || viewModel.staged != nil ||
@@ -1355,6 +1360,31 @@ private struct RoomContent: View {
         }
         // The app's own emoji artwork: categories in WhatsApp's order, CLDR search, recents.
         // A tap inserts the character at the caret.
+        .sheet(item: $emojiTryout) { review in
+            NavigationStack {
+                ScrollView {
+                    ExplosiveEmojiSelection { emoji in
+                        guard emojiTryout?.id == review.id, scenePhase == .active,
+                              review.scope.currentStore(session, requireVisible: true) != nil,
+                              review.scope.topic == viewModel.activeTopicId, !broadcastLocked,
+                              !viewModel.maskTransmissionHeld else {
+                            emojiTryout = nil
+                            session.toasts.show("Return to the original chat to send this emoji.")
+                            return
+                        }
+                        emojiTryout = nil
+                        viewModel.sendPaletteItem(emoji, effect: "emoji_pop", session: session)
+                    }.padding()
+                }
+                .navigationTitle("Explosive emoji")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Close") { emojiTryout = nil }
+                    }
+                }
+            }
+        }
         .sheet(isPresented: $emojiPickerOpen) {
             PulseEmojiPickerSheet { char in
                 guard session.activeRoomId == conversation.id, viewModel.editingTarget == nil else { return }
@@ -2791,8 +2821,13 @@ private struct RoomContent: View {
         if let armed = viewModel.armedInteraction, viewModel.treatmentReady {
             armedInteractionBar(armed)
             let presentation = roomSoundWord
+            if armed != .soundword, removeEffectReview == nil, presentation.allowsControls,
+               let preview = viewModel.interactiveDraftPreview(armed), preview.text.utf16.count <= 2000 {
+                TryDraftInteraction(session: session, treatment: armed, text: preview.text, owns: preview.owns)
+                    .id(preview.revision).id(preview.choice)
+            }
             if armed == .soundword, removeEffectReview == nil, presentation.allowsControls,
-               let preview = viewModel.soundWordDraftPreview() {
+               let preview = viewModel.interactiveDraftPreview(.soundword) {
                 SoundWordBubble(content: preview.text, expiresAt: nil, allowWordTones: false,
                                 draftPreview: true, ownsPlayback: {
                                     removeEffectReview == nil && presentation.stillCurrent() && preview.owns()
@@ -3297,9 +3332,12 @@ private struct RoomContent: View {
         var express: [UIMenuElement] = [
             item("Emoji", "smiley") { emojiPickerOpen = true },
             item("Stickers", "face.smiling") { stickerOpen = true },
-            UIMenu(title: "Explosive emoji", image: UIImage(systemName: "sparkles"), children: PulseEmojiBurstStyle.popEmoji.map { emoji in
-                item("Send " + emoji, "burst") { viewModel.sendPaletteItem(emoji, effect: "emoji_pop", session: session) }
-            }),
+            item("Explosive emoji", "sparkles") {
+                guard !viewModel.maskTransmissionHeld, !broadcastLocked, scenePhase == .active,
+                      let scope = ReviewedRoomMediaScope(session: session, room: conversation.id, visit: readVisitID,
+                                                         topic: viewModel.activeTopicId) else { return }
+                emojiTryout = EmojiTryout(scope: scope)
+            },
             UIMenu(title: "Reaction objects", image: nil, children: PulseReactionObject.allCases.map { reaction in
                 UIAction(title: reaction.rawValue, image: reaction.poster?.withRenderingMode(.alwaysOriginal)) { _ in
                     guard session.sessionGeneration == epoch, session.activeRoomId == conversation.id,
@@ -4875,20 +4913,21 @@ final class RoomViewModel: ObservableObject {
     private var savedTreatment: PulseComposerTreatment?
     private var canSendReviewedDraft: Bool { treatmentReady && !treatmentNeedsReview }
 
-    private var mayPreviewSoundWord: Bool {
-        canSendReviewedDraft && armedInteraction == .soundword && !maskTransmissionHeld && !dmBlocked &&
+    private func mayPreviewInteraction(_ effect: ArmedInteraction) -> Bool {
+        canSendReviewedDraft && armedInteraction == effect && !maskTransmissionHeld && !dmBlocked &&
+        (effect != .whisperline || (!isGroupRoom && !isNotebookRoom)) &&
         !isRecording && !anonOn && editingTarget == nil && staged == nil
     }
 
-    fileprivate func soundWordDraftPreview() -> (text: String, choice: UUID, revision: PulseDraftReceipt.PreviewID, owns: () -> Bool)? {
-        guard mayPreviewSoundWord, let session, session.ready,
+    fileprivate func interactiveDraftPreview(_ effect: ArmedInteraction) -> (text: String, choice: UUID, revision: PulseDraftReceipt.PreviewID, owns: () -> Bool)? {
+        guard mayPreviewInteraction(effect), let session, session.ready,
               let scope = treatmentStore(session, active: true), draftJournalStore == ObjectIdentifier(scope.store),
-              let marker = savedTreatment, marker.effect == "soundword",
+              let marker = savedTreatment, marker.effect == effect.rawValue,
               let receipt = draftJournal?.captureReceipt() else { return nil }
         let exact = draft.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !exact.isEmpty else { return nil }
         return (exact, marker.id, receipt.previewID, { [weak self, weak session] in
-            guard let self, let session, session.ready, self.mayPreviewSoundWord,
+            guard let self, let session, session.ready, self.mayPreviewInteraction(effect),
                   let current = self.treatmentStore(session, active: true),
                   self.draftJournalStore == ObjectIdentifier(current.store) else { return false }
             return self.savedTreatment == marker && self.draftJournal?.matches(receipt) == true &&
@@ -9089,6 +9128,7 @@ struct AnuxeveInteractiveMessage: View {
     let magic: Bool
     let mine: Bool
     var expiresAt: String? = nil
+    var touchOnly = false
     @AppStorage(MagicGestureDeviceSettings.swipe) private var showSwipe = true
     @Environment(\.scenePhase) private var revealPhase
     @Environment(\.pulsePreciseMagicThread) private var preciseThread
@@ -9193,7 +9233,7 @@ struct AnuxeveInteractiveMessage: View {
                                      progress: trackSwipe, contact: trackContact,
                                      threadDrag: preciseThread ? trackThreadDrag : nil, reveal: reveal)
                     .disabled(revealPhase != .active || opening)
-                    if !opening {
+                    if !opening && !touchOnly {
                         Group {
                             if showShake { AnuxeveShakeReveal(sensitivity: sensitivity, reveal: reveal, reportProgress: { shake = $0 }) }
                             if showBlow { AnuxeveBlowReveal(reveal: reveal, reportProgress: { breath = $0 }) }
@@ -9784,4 +9824,110 @@ nonisolated private func drawRetainedReplyPDF(_ input: Data, page index: Int) th
     CGImageDestinationAddImage(destination, image, [kCGImageDestinationLossyCompressionQuality: 0.85] as CFDictionary)
     guard CGImageDestinationFinalize(destination), (1...1_500_000).contains(bytes.length) else { throw invalid }
     return (pdf.numberOfPages, bytes as Data)
+}
+
+
+/// Uses the actual receiving controls on a checked draft, without inventing a
+/// message, recording a receipt or attaching any microphone/motion listeners.
+@MainActor
+struct TryDraftInteraction: View {
+    @ObservedObject var session: PulseSession
+    let treatment: ArmedInteraction
+    let text: String
+    let owns: () -> Bool
+    @Environment(\.scenePhase) private var phase
+    @State private var open = false
+
+    private var current: Bool {
+        phase == .active && session.isForeground && session.ready && owns()
+    }
+
+    var body: some View {
+        Button {
+            if current { open = true }
+        } label: {
+            Label("Try " + treatment.title, systemImage: treatment.symbol)
+                .font(.subheadline.weight(.medium)).frame(minHeight: 44)
+        }
+        .buttonStyle(.borderless)
+        .sheet(isPresented: $open) {
+            NavigationStack {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 16) {
+                        Text("Draft preview · not sent").font(.footnote).foregroundStyle(.secondary)
+                        if current {
+                            switch treatment {
+                            case .explosive:
+                                AnuxeveExplosiveReveal(content: text, mine: false, expiresAt: nil)
+                            case .magic:
+                                Text("Touch only here. No microphone or motion input.")
+                                    .font(.footnote).foregroundStyle(.secondary)
+                                AnuxeveInteractiveMessage(content: text, magic: true, mine: false, touchOnly: true)
+                            case .whisperline:
+                                AnuxeveWhisperlineView(content: text, mine: false, expiresAt: nil)
+                            case .soundword:
+                                EmptyView() // SoundWord keeps the inline audition instead.
+                            }
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding().privacySensitive()
+                }
+                .navigationTitle(treatment.title)
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("Back to draft") { open = false }
+                    }
+                }
+            }
+            .presentationDetents([.large])
+        }
+        .onChange(of: current) { _, valid in if !valid { open = false } }
+    }
+}
+
+/// The chooser never sends through a tap on the animated artwork. The surrounding
+/// room or thread keeps the signed destination and rechecks it at the explicit Send.
+struct ExplosiveEmojiSelection: View {
+    var onSend: (String) -> Void
+    @Environment(\.scenePhase) private var phase
+    @State private var choice: String?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Choose an emoji to try it before sending.").font(.footnote).foregroundStyle(.secondary)
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 48), spacing: 8)], spacing: 8) {
+                ForEach(PulseEmojiBurstStyle.popEmoji, id: \.self) { emoji in
+                    Button { choice = emoji } label: {
+                        Text(emoji).font(.title2).frame(maxWidth: .infinity, minHeight: 48)
+                            .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 10))
+                            .overlay { if choice == emoji { RoundedRectangle(cornerRadius: 10).stroke(Color.accentColor, lineWidth: 2) } }
+                    }
+                    .buttonStyle(.borderless)
+                    .accessibilityLabel("Try explosive " + emoji)
+                    .accessibilityAddTraits(choice == emoji ? .isSelected : [])
+                }
+            }
+            if phase == .active, let emoji = choice {
+                ExplosiveEmojiBubble(emoji: emoji, expiresAt: nil).id(emoji)
+                ViewThatFits(in: .horizontal) {
+                    HStack { actions(emoji) }
+                    VStack(alignment: .leading) { actions(emoji) }
+                }
+            }
+        }
+        .onChange(of: phase) { _, value in if value != .active { choice = nil } }
+    }
+
+    @ViewBuilder private func actions(_ emoji: String) -> some View {
+        Button {
+            guard phase == .active, choice == emoji else { return }
+            choice = nil
+            onSend(emoji)
+        } label: { Text("Send " + emoji).frame(minHeight: 44) }
+            .buttonStyle(.borderless)
+        Button { choice = nil } label: { Text("Cancel").frame(minHeight: 44) }
+            .buttonStyle(.borderless)
+    }
 }

@@ -13,6 +13,8 @@ import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -283,13 +285,33 @@ fun ExplosiveEmoji(emoji: String, color: Color, expiresAtMs: Long? = null) {
 
 @Composable
 fun ExplosiveEmojiPicker(color: androidx.compose.ui.graphics.Color, enabled: Boolean, onPick: (String) -> Unit) {
+    val lifecycle = LocalLifecycleOwner.current
+    val phase by lifecycle.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
+    var selection by remember(enabled) { mutableStateOf<String?>(null) }
+    val canChoose = enabled && phase.isAtLeast(Lifecycle.State.RESUMED)
+    LaunchedEffect(canChoose) { if (!canChoose) selection = null }
     androidx.compose.foundation.layout.Column {
-        Text("Explosive emoji · tap to send", fontSize = 13.sp, color = color)
+        Text("Explosive emoji · choose to try", fontSize = 13.sp, color = color)
         androidx.compose.foundation.layout.Row(Modifier.horizontalScroll(rememberScrollState())) {
             app.pulse.protocol.PulseWave7Logic.popEmoji.forEach { emoji ->
-                Box(Modifier.size(50.dp).clickable(enabled = enabled, role = Role.Button,
-                    onClickLabel = "Send explosive emoji", onClick = { onPick(emoji) }),
+                Box(Modifier.size(50.dp).clickable(enabled = canChoose, role = Role.Button,
+                    onClickLabel = "Try explosive emoji", onClick = { selection = emoji }),
                     contentAlignment = Alignment.Center) { Text(emoji, fontSize = 27.sp) }
+            }
+        }
+        val selected = selection
+        if (canChoose && selected != null) {
+            key(selected) { ExplosiveEmoji(selected, color) }
+            androidx.compose.foundation.layout.Row(Modifier.horizontalScroll(rememberScrollState())) {
+                Text("Send $selected", color = color, fontSize = 14.sp,
+                    modifier = Modifier.heightIn(min = 48.dp).clickable(role = Role.Button) {
+                        if (selection == selected && enabled && lifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                            selection = null
+                            onPick(selected)
+                        }
+                    }.padding(12.dp))
+                Text("Cancel", color = color, fontSize = 14.sp,
+                    modifier = Modifier.heightIn(min = 48.dp).clickable(role = Role.Button) { selection = null }.padding(12.dp))
             }
         }
     }

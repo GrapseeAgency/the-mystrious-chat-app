@@ -50,7 +50,7 @@ import kotlin.math.sin
 /** UI-only Magic message; an inactive room never retains a revealed body. */
 @Composable
 fun MagicGestureMessage(id: String, content: String, color: Color, expiresAtMs: Long? = null,
-                        preciseThread: Boolean = false) {
+                        preciseThread: Boolean = false, touchOnly: Boolean = false) {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val window = LocalWindowInfo.current
     val focused = window.isWindowFocused
@@ -166,7 +166,7 @@ fun MagicGestureMessage(id: String, content: String, color: Color, expiresAtMs: 
                         color = color.copy(alpha = .92f), fontSize = 12.sp)
                 }
             }
-            if (!opening) key(id, content, lifecycle) {
+            if (!opening && !touchOnly) key(id, content, lifecycle) {
                 if (gestures.shake) AnuxeveShakeReveal(id, content, color, gestures.sensitivity, reveal, reportProgress = { shake = it })
                 if (gestures.blow) AnuxeveBlowReveal(id, content, color, reveal, reportProgress = { breath = it })
             }

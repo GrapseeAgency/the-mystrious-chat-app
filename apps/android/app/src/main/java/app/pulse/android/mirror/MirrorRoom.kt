@@ -3255,6 +3255,27 @@ internal fun MirrorRoom(
                                 else prepareTreatment(null)
                             },
                         )
+                        if (armed.interactiveTitle != null && armed != MirrorMessageEffect.SOUNDWORD && treatmentScope != null &&
+                            (armed != MirrorMessageEffect.WHISPERLINE || (!isGroup && !isNotebook)) &&
+                            ownsRoomSound() && !trayOpen && removeEffectReview == null && foreground.isAtLeast(Lifecycle.State.RESUMED) &&
+                            savedTreatment?.effect == armed.wire && draftValue.text.isNotBlank() &&
+                            !needsTreatmentReview && !treatmentBusy && !sending && !broadcastLocked &&
+                            !recording && !voiceBusy && !maskHoldsComposer() && !anonNext && editing == null &&
+                            pendingPhoto == null && pendingDocument == null && captionFor == null) {
+                            val exact = draftValue.text.trim()
+                            val revision = composerDraft.revision
+                            val token = repository.captureDraftToken(groupId)
+                            val choice = savedTreatment
+                            if (token != null && exact.length <= 2000) androidx.compose.runtime.key(choice, token, revision) {
+                                MirrorDraftTryout(armed, exact) {
+                                    ownsRoomSound() && ownsTreatment(treatmentScope) && !sending && !treatmentBusy && treatmentLoaded &&
+                                        !needsTreatmentReview && pendingEffect == armed && savedTreatment == choice &&
+                                        composerDraft.revision == revision && repository.captureDraftToken(groupId) == token &&
+                                        !recording && !voiceBusy && !maskHoldsComposer() && !anonNext && editing == null &&
+                                        pendingPhoto == null && pendingDocument == null && captionFor == null
+                                }
+                            }
+                        }
                         if (armed == MirrorMessageEffect.SOUNDWORD && treatmentScope != null &&
                             savedTreatment?.effect == armed.wire && draftValue.text.isNotBlank() &&
                             !needsTreatmentReview && !treatmentBusy && !sending && !broadcastLocked &&
@@ -4558,6 +4579,50 @@ internal fun MirrorRoom(
     ) {
         if (effectRoomOpen && effectOwnerCurrent()) roomEffects.visible(visibleMessages)?.let { run ->
             MirrorMessageEffectsLayer(active = run, onDone = { roomEffects.finished(run.nonce, readRows.value) })
+        }
+    }
+}
+
+/** A draft never becomes a Message. This surface cannot enqueue, mark read or ask for a sensor. */
+@Composable
+private fun MirrorDraftTryout(effect: MirrorMessageEffect, text: String, ownsDraft: () -> Boolean) {
+    val title = effect.interactiveTitle ?: return
+    val lifecycle = LocalLifecycleOwner.current
+    var showing by remember { mutableStateOf(false) }
+    val key = remember { java.util.UUID.randomUUID().toString() }
+    val current by androidx.compose.runtime.rememberUpdatedState(ownsDraft)
+    androidx.compose.material3.TextButton(onClick = {
+        if (current() && lifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) showing = true
+    }) {
+        Text("Try $title", color = BotanicalChrome.text, fontSize = 13.sp)
+    }
+    if (!showing || !current()) return
+    androidx.compose.ui.window.Dialog(onDismissRequest = { showing = false },
+        properties = androidx.compose.ui.window.DialogProperties(securePolicy = androidx.compose.ui.window.SecureFlagPolicy.SecureOn)) {
+        val active = lifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+        val focused = androidx.compose.ui.platform.LocalWindowInfo.current.isWindowFocused
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(MirrorArt.Bg)
+            .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(22.dp))
+            .verticalScroll(rememberScrollState()).padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text("Draft preview · not sent", color = MirrorArt.TextSoft, fontSize = 12.sp)
+            if (active && focused && current()) {
+                Text(title, color = MirrorArt.Text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+                when (effect) {
+                    MirrorMessageEffect.EXPLOSIVE -> app.pulse.ui.media.ExplosiveLetters(
+                        id = key, content = text, mine = false, color = MirrorArt.Text)
+                    MirrorMessageEffect.MAGIC -> {
+                        Text("Touch only here. No microphone or motion input.", color = MirrorArt.TextSoft, fontSize = 12.sp)
+                        app.pulse.ui.media.MagicGestureMessage(key, text, MirrorArt.Text,
+                            preciseThread = true, touchOnly = true)
+                    }
+                    MirrorMessageEffect.WHISPERLINE -> app.pulse.ui.media.AnuxeveWhisperline(
+                        key, text, MirrorArt.Text, mine = false, expiresAtMs = null)
+                    else -> Unit
+                }
+            }
+            androidx.compose.material3.TextButton(onClick = { showing = false }) {
+                Text("Back to draft", color = MirrorArt.Accent2)
+            }
         }
     }
 }
