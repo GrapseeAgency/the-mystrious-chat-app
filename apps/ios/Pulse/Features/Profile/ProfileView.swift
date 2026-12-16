@@ -1107,9 +1107,9 @@ struct AnuxeveProfileScene: View {
 
         static func at(_ date: Date) -> Self {
             switch Calendar.autoupdatingCurrent.component(.hour, from: date) {
-            case 7..<10: return .morning
+            case 5..<10: return .morning
             case 10..<17: return .daylight
-            case 17..<20: return .dusk
+            case 17..<21: return .dusk
             default: return .night
             }
         }
@@ -1125,7 +1125,7 @@ struct AnuxeveProfileScene: View {
 
         static func nextBoundary(after date: Date) -> Date? {
             let calendar = Calendar.autoupdatingCurrent
-            return [7, 10, 17, 20].compactMap { hour in
+            return [5, 10, 17, 21].compactMap { hour in
                 calendar.nextDate(after: date, matching: DateComponents(hour: hour, minute: 0, second: 0),
                     matchingPolicy: .nextTime, repeatedTimePolicy: .first, direction: .forward)
             }.min()
@@ -1183,6 +1183,17 @@ struct AnuxeveProfileScene: View {
                   let phase = sample.phase
                   Canvas { context, size in
                     let w = size.width, h = size.height, scale = min(w/360, h/132)
+                    let fraction = min(0.04, max(-0.04, settled + moving / max(1, w) * 0.22))
+                    let travel = canPan ? w * fraction : 0
+                    // Begin each plane from the original context. No flat image translation.
+                    var sky = context
+                    sky.translateBy(x: travel * 0.16, y: 0)
+                    var cloud = context
+                    cloud.translateBy(x: travel * 0.38, y: 0)
+                    var middle = context
+                    middle.translateBy(x: travel * 0.62, y: 0)
+                    var foreground = context
+                    foreground.translateBy(x: travel, y: 0)
                     func pt(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x*w, y: y*h) }
                     let center: CGPoint = {
                         switch dayPart {
@@ -1191,8 +1202,8 @@ struct AnuxeveProfileScene: View {
                         case .dusk: return pt(0.667,0.568)
                         case .night:
                             // An illustrated westward arc, using only the viewing device’s clock.
-                            let nightAge = Double((wallMinute - 20 * 60 + 1440) % 1440)
-                            let fraction = min(1, max(0, nightAge / 660))
+                            let nightAge = Double((wallMinute - 21 * 60 + 1440) % 1440)
+                            let fraction = min(1, max(0, nightAge / 480))
                             return pt(CGFloat(0.24 + 0.53 * fraction), CGFloat(0.376 - 0.205 * sin(.pi * fraction)))
                         }
                     }()
@@ -1201,7 +1212,7 @@ struct AnuxeveProfileScene: View {
                     }
                     let light = color(palette[4])
                     if softLight {
-                        ProfileSkyLight.halo(context, center: center, unit: scale, color: light, night: night, opening: sample.opening)
+                        ProfileSkyLight.halo(sky, center: center, unit: scale, color: light, night: night, opening: sample.opening)
                     }
                     if night {
                         for (index, star) in [(0.067,0.14),(0.15,0.30),(0.24,0.11),(0.35,0.25),(0.43,0.10),(0.52,0.36),(0.77,0.15),(0.87,0.32),(0.94,0.09)].enumerated() {
@@ -1211,7 +1222,7 @@ struct AnuxeveProfileScene: View {
                             let alpha = !softLight ? 0.95 : animated ? bright : 0.74
                             let point = pt(CGFloat(star.0), CGFloat(star.1))
                             if hypot(point.x - center.x, point.y - center.y) > 23 * scale {
-                                context.fill(circle(point, index % 3 == 0 ? 1.28 : 0.82), with: .color(light.opacity(alpha)))
+                                sky.fill(circle(point, index % 3 == 0 ? 1.28 : 0.82), with: .color(light.opacity(alpha)))
                             }
                         }
                         var moon = Path()
@@ -1219,38 +1230,35 @@ struct AnuxeveProfileScene: View {
                         moon.addCurve(to: CGPoint(x:center.x+17*scale,y:center.y+11*scale), control1: CGPoint(x:center.x-15*scale,y:center.y-20*scale), control2: CGPoint(x:center.x-23*scale,y:center.y+20*scale))
                         moon.addCurve(to: CGPoint(x:center.x+8*scale,y:center.y-17*scale), control1: CGPoint(x:center.x+scale,y:center.y+10*scale), control2: CGPoint(x:center.x-scale,y:center.y-7*scale))
                         moon.closeSubpath()
-                        context.fill(moon, with: .color(light))
+                        sky.fill(moon, with: .color(light))
                     } else {
-                        context.fill(circle(center,17), with: .color(light))
-                        drawProfileSwallows(into: context, size: size, scale: scale, phase: phase, moving: animated,
+                        sky.fill(circle(center,17), with: .color(light))
+                        drawProfileSwallows(into: sky, size: size, scale: scale, phase: phase, moving: animated,
                             ink: color(palette[3]), solid: !softLight)
                     }
                     if softLight {
-                        ProfileSkyLight.cirrus(context, size: size, tone: light, night: night, phase: phase, opening: sample.opening)
+                        ProfileSkyLight.cirrus(cloud, size: size, tone: light, night: night,
+                            phase: dayPart == .daylight ? phase * 1.3 : phase, opening: sample.opening)
                     }
                     var hills = Path()
                     hills.move(to:pt(0,0.795)); hills.addQuadCurve(to:pt(0.283,0.697),control:pt(0.13,0.50)); hills.addQuadCurve(to:pt(0.583,0.659),control:pt(0.43,0.88)); hills.addQuadCurve(to:pt(1,0.674),control:pt(0.78,0.49)); hills.addLine(to:pt(1,1)); hills.addLine(to:pt(0,1)); hills.closeSubpath()
-                    context.fill(hills, with:.color(color(palette[2])))
+                    middle.fill(hills, with:.color(color(palette[2])))
                     var land = Path()
                     land.move(to:pt(0,0.879)); land.addQuadCurve(to:pt(0.347,0.833),control:pt(0.18,0.67)); land.addQuadCurve(to:pt(0.678,0.795),control:pt(0.51,0.98)); land.addQuadCurve(to:pt(1,0.818),control:pt(0.84,0.65)); land.addLine(to:pt(1,1)); land.addLine(to:pt(0,1)); land.closeSubpath()
-                    context.fill(land, with:.color(color(palette[3])))
+                    foreground.fill(land, with:.color(color(palette[3])))
                     if theme=="ocean"{
-                        context.fill(Path(CGRect(x:0,y:h*0.63,width:w,height:h*0.37)),with:.color(color(palette[2])))
-                        for i in 0..<5{let y=h*(0.68+CGFloat(i)*0.07);var wave=Path();wave.move(to:CGPoint(x:0,y:y));for j in 0..<4{wave.addQuadCurve(to:CGPoint(x:w*CGFloat(j+1)/4,y:y),control:CGPoint(x:w*(CGFloat(j)+0.5)/4,y:y-h*0.04))};context.stroke(wave,with:.color(color(palette[i%2==0 ? 4:3]).opacity(0.65)),lineWidth:2*scale)}
+                        foreground.fill(Path(CGRect(x:0,y:h*0.63,width:w,height:h*0.37)),with:.color(color(palette[2])))
+                        for i in 0..<5{let y=h*(0.68+CGFloat(i)*0.07);var wave=Path();wave.move(to:CGPoint(x:0,y:y));for j in 0..<4{wave.addQuadCurve(to:CGPoint(x:w*CGFloat(j+1)/4,y:y),control:CGPoint(x:w*(CGFloat(j)+0.5)/4,y:y-h*0.04))};foreground.stroke(wave,with:.color(color(palette[i%2==0 ? 4:3]).opacity(0.65)),lineWidth:2*scale)}
                     }else if theme=="city"{
-                        context.fill(Path(CGRect(x:0,y:h*0.8,width:w,height:h*0.2)),with:.color(color(palette[3])))
-                        for (i,v) in [32,55,42,72,48,64,35,56,42,68,37,48].enumerated(){let bh=CGFloat(v)*h/132,left=w*(CGFloat(i)+0.08)/12,top=h*0.833-bh;context.fill(Path(CGRect(x:left,y:top,width:w*0.069,height:bh)),with:.color(color(palette[i%2==0 ? 2:3])));for j in 0..<(v/12){context.fill(Path(CGRect(x:left+w*0.018,y:top+h*(0.045+CGFloat(j)*0.09),width:w*0.008,height:h*0.038)),with:.color(light.opacity(0.65)))}}
+                        foreground.fill(Path(CGRect(x:0,y:h*0.8,width:w,height:h*0.2)),with:.color(color(palette[3])))
+                        for (i,v) in [32,55,42,72,48,64,35,56,42,68,37,48].enumerated(){let bh=CGFloat(v)*h/132,left=w*(CGFloat(i)+0.08)/12,top=h*0.833-bh;foreground.fill(Path(CGRect(x:left,y:top,width:w*0.069,height:bh)),with:.color(color(palette[i%2==0 ? 2:3])));for j in 0..<(v/12){foreground.fill(Path(CGRect(x:left+w*0.018,y:top+h*(0.045+CGFloat(j)*0.09),width:w*0.008,height:h*0.038)),with:.color(light.opacity(0.65)))}}
                     }else if theme=="forest"{
-                        for (i,x) in [0.067,0.145,0.258,0.797,0.90,0.97].enumerated(){let x=CGFloat(x),top=0.51+CGFloat(i%3)*0.07;var tree=Path();tree.move(to:pt(x,top));for p in [(x-0.055,0.8),(x-0.023,0.8),(x-0.07,0.96),(x+0.07,0.96),(x+0.023,0.8),(x+0.055,0.8)]{tree.addLine(to:pt(p.0,p.1))};tree.closeSubpath();context.fill(tree,with:.color(color(palette[3])))}
+                        for (i,x) in [0.067,0.145,0.258,0.797,0.90,0.97].enumerated(){let x=CGFloat(x),top=0.51+CGFloat(i%3)*0.07;var tree=Path();tree.move(to:pt(x,top));for p in [(x-0.055,0.8),(x-0.023,0.8),(x-0.07,0.96),(x+0.07,0.96),(x+0.023,0.8),(x+0.055,0.8)]{tree.addLine(to:pt(p.0,p.1))};tree.closeSubpath();foreground.fill(tree,with:.color(color(palette[3])))}
                     }
                   }
                 }
             }
-            .visualEffect { image, geometry in
-                let fraction = min(0.04, max(-0.04, settled + moving / max(1, geometry.size.width) * 0.22))
-                image.scaleEffect(x: canPan ? 1.10 : 1.0, y: 1)
-                    .offset(x: canPan ? geometry.size.width * fraction : 0)
-            }
+            .scaleEffect(x: canPan ? 1.10 : 1.0, y: 1)
             .clipped()
         }
         .onGeometryChange(for: Bool.self) { proxy in

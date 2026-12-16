@@ -10,19 +10,23 @@ internal enum class ProfileDayPhase {
 
     companion object {
         fun forHour(hour: Int): ProfileDayPhase = when (hour) {
-            in 7..9 -> Morning
+            in 5..9 -> Morning
             in 10..16 -> Daylight
-            in 17..19 -> Dusk
+            in 17..20 -> Dusk
             else -> Night
         }
+
+        // The night occupies eight civil hours across midnight.
+        fun nightFraction(minute: Int): Float =
+            ((minute - 21 * 60 + 1440) % 1440 / 480f).coerceIn(0f, 1f)
 
         fun millisUntilNext(now: ZonedDateTime): Long {
             val today = now.toLocalDate()
             val zone = now.zone
-            val target = sequenceOf(7, 10, 17, 20)
+            val target = sequenceOf(5, 10, 17, 21)
                 .map { today.atTime(LocalTime.of(it, 0)).atZone(zone) }
                 .firstOrNull { it.toInstant().isAfter(now.toInstant()) }
-                ?: today.plusDays(1).atTime(7, 0).atZone(zone)
+                ?: today.plusDays(1).atTime(5, 0).atZone(zone)
             return Duration.between(now.toInstant(), target.toInstant()).toMillis().coerceAtLeast(1)
         }
     }
