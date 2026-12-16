@@ -73,6 +73,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -104,6 +105,7 @@ import app.pulse.domain.model.allowsDetachedInteractionBody
 import app.pulse.domain.model.Automation
 import app.pulse.domain.sync.RoomControlGate
 import app.pulse.domain.model.ConvTheme
+import app.pulse.domain.model.ConvThemeReview
 import app.pulse.domain.model.Conversation
 import app.pulse.domain.model.ConversationMember
 import app.pulse.domain.model.GroupMeta
@@ -567,7 +569,7 @@ internal fun MirrorRoomInfoPage(
     onOpenManager: () -> Unit,
     // R72 - the web #/user/:id page (member row tap = openProfileForUser)
     onOpenUser: (String) -> Unit = {},
-    onCompareTheme: ((ConvTheme?) -> Unit)? = null,
+    onCompareTheme: ((MirrorThemeComparisonDraft) -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -958,17 +960,33 @@ internal fun MirrorRoomInfoPage(
             themeBusy = false
         }
     }
-    fun commitTheme(theme: ConvTheme?) {
-        val reviewed = themeBasis ?: return
-        if (themeBusy || reviewed.unconfirmed || theme == reviewed.value) return
+    fun commitTheme(theme: ConvTheme?, reviewed: ConvThemeReview, maySubmit: () -> Boolean,
+        settled: (Boolean) -> Unit): Boolean {
+        fun ownsEditor() = themeOpen && statsEpoch != null &&
+            repository.viewerId == viewerId && repository.attachmentSessionKey() == statsEpoch
+        if (!ownsEditor() || !maySubmit() || themeBusy || themeBasis != reviewed ||
+            reviewed.unconfirmed || theme == reviewed.value) return false
         themeBusy = true; themeError = null
         scope.launch {
-            val result = themeAction { repository.setReviewedConvTheme(conversationId, theme, reviewed) }
-            themeBasis = result.getOrNull() ?: themeAction { repository.refreshConvTheme(conversationId) }.getOrNull()
-                ?: reviewed.copy(unconfirmed = true)
-            themeError = result.exceptionOrNull()?.message
-            themeBusy = false
+            var confirmed = false
+            try {
+                if (!ownsEditor() || !maySubmit() || themeBasis != reviewed) return@launch
+                val result = themeAction { repository.setReviewedConvTheme(conversationId, theme, reviewed) }
+                currentCoroutineContext().ensureActive()
+                if (!ownsEditor()) return@launch
+                val latest = result.getOrNull() ?: themeAction { repository.refreshConvTheme(conversationId) }.getOrNull()
+                currentCoroutineContext().ensureActive()
+                if (!ownsEditor()) return@launch
+                themeBasis = latest ?: reviewed.copy(unconfirmed = true)
+                themeError = result.exceptionOrNull()?.message
+                // Equal current wallpaper after a failed write is not an acknowledgement.
+                confirmed = result.getOrNull()?.let { !it.unconfirmed && it.value == theme } == true
+            } finally {
+                themeBusy = false
+                if (ownsEditor()) settled(confirmed)
+            }
         }
+        return true
     }
 
     fun copyInvite(code: String) {
@@ -2409,11 +2427,25 @@ private fun InfoThemePicker(
     globalWallpaper: String?,
     confirmed: Boolean,
     enabled: Boolean,
-    onCommit: (ConvTheme?) -> Unit,
-    onCompare: ((ConvTheme?) -> Unit)?,
+    onCommit: (ConvTheme?, ConvThemeReview, () -> Boolean, (Boolean) -> Unit) -> Boolean,
+    onCompare: ((MirrorThemeComparisonDraft) -> Unit)?,
 ) {
-    data class Draft(val value: ConvTheme?, val basis: app.pulse.domain.model.ConvThemeReview)
+    data class Draft(val value: ConvTheme?, val basis: ConvThemeReview)
     var draft by remember { mutableStateOf<Draft?>(null) }
+    val latestReview by rememberUpdatedState(review)
+    val latestEnabled by rememberUpdatedState(enabled)
+    val commit by rememberUpdatedState(onCommit)
+    val mounted = remember { java.util.concurrent.atomic.AtomicBoolean(true) }
+    androidx.compose.runtime.DisposableEffect(mounted) { onDispose { mounted.set(false) } }
+    fun isSameDraft(choice: Draft) = mounted.get() && draft === choice
+    fun matchesBasis(choice: Draft) = isSameDraft(choice) && choice.basis == latestReview
+    fun canSave(choice: Draft) = latestEnabled && matchesBasis(choice)
+    fun save(choice: Draft, maySubmit: () -> Boolean, settled: (Boolean) -> Unit): Boolean {
+        if (!canSave(choice) || !maySubmit()) return false
+        // The coroutine checks the same draft again even though its own
+        // action intentionally disables the editor during the request.
+        return commit(choice.value, choice.basis, { matchesBasis(choice) && maySubmit() }, settled)
+    }
     // A server refresh may replace the basis; do not convert an old preview into a new write.
     val override = if (draft != null) draft?.value else review?.value
     val effectiveWallpaper = override?.wallpaper ?: globalWallpaper ?: "none"
@@ -2570,11 +2602,20 @@ private fun InfoThemePicker(
             } else {
                 if (onCompare != null) {
                     androidx.compose.material3.OutlinedButton(enabled = enabled, onClick = {
-                        if (enabled && draft == choice && choice.basis == review) onCompare(choice.value)
+                        if (canSave(choice)) onCompare(MirrorThemeComparisonDraft(
+                            value = choice.value,
+                            canSave = { canSave(choice) },
+                            canDiscard = { isSameDraft(choice) && latestEnabled },
+                            save = { current, settled -> save(choice, current, settled) },
+                            discard = {
+                                if (!isSameDraft(choice) || !latestEnabled) false
+                                else { draft = null; true }
+                            },
+                        ))
                     }) { Text("Compare in conversation") }
                 }
                 androidx.compose.material3.Button(enabled = enabled, onClick = {
-                    if (choice.basis == review) onCommit(choice.value)
+                    save(choice, { true }, {})
                 }) { Text("Save for this chat") }
             }
         }

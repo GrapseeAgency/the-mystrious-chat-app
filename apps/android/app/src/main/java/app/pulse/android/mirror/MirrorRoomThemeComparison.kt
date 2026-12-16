@@ -12,10 +12,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -46,6 +48,15 @@ import app.pulse.domain.model.ConvTheme
 
 /** A present preview can carry a null override (reviewing a reset), unlike no preview. */
 internal data class MirrorRoomThemePreview(val choice: ConvTheme?, val fraction: Float)
+
+/** A ticket for the exact still-mounted editor draft; null value is an explicit reset. */
+internal class MirrorThemeComparisonDraft(
+    val value: ConvTheme?,
+    val canSave: () -> Boolean,
+    val canDiscard: () -> Boolean,
+    val save: (maySubmit: () -> Boolean, settled: (Boolean) -> Unit) -> Boolean,
+    val discard: () -> Boolean,
+)
 
 /** A drag is a clipped view of the same two full-size washes, never a restyled picture. */
 internal fun DrawScope.drawMirrorRoomThemeComparison(
@@ -80,22 +91,32 @@ internal fun DrawScope.drawMirrorRoomThemeComparison(
 internal fun MirrorRoomThemeComparisonHost(
     active: Boolean,
     fraction: Float,
+    saving: Boolean,
+    reset: Boolean,
+    draftCanSave: Boolean,
+    draftCanDiscard: Boolean,
     onFraction: (Float) -> Unit,
     onDismiss: () -> Unit,
+    onSave: () -> Unit,
+    onDiscard: () -> Unit,
     content: @Composable () -> Unit,
 ) {
     Box(Modifier.fillMaxSize()) {
         // Clear the underlying semantics tree, including routine room and shell controls.
         Box(Modifier.fillMaxSize().then(if (active) Modifier.clearAndSetSemantics {} else Modifier)) { content() }
         if (active) {
-            MirrorRoomThemeComparisonControls(fraction, onFraction, onDismiss)
+            MirrorRoomThemeComparisonControls(fraction, saving, reset, draftCanSave, draftCanDiscard,
+                onFraction, onDismiss, onSave, onDiscard)
         }
     }
 }
 
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
-private fun MirrorRoomThemeComparisonControls(fraction: Float, onFraction: (Float) -> Unit, onDismiss: () -> Unit) {
+private fun MirrorRoomThemeComparisonControls(
+    fraction: Float, saving: Boolean, reset: Boolean, draftCanSave: Boolean, draftCanDiscard: Boolean,
+    onFraction: (Float) -> Unit, onDismiss: () -> Unit, onSave: () -> Unit, onDiscard: () -> Unit,
+) {
     val focus = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
     val backFocus = remember { FocusRequester() }
@@ -129,16 +150,28 @@ private fun MirrorRoomThemeComparisonControls(fraction: Float, onFraction: (Floa
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             Text("Compare chat appearance", color = BotanicalChrome.text, fontWeight = FontWeight.SemiBold)
-            Text("Not saved. Chat controls are paused.", color = BotanicalChrome.muted)
+            Text(when {
+                saving -> "Confirming your chat theme…"
+                !draftCanSave -> "Return to the editor to review the current choice."
+                fraction != 1f -> "Show the full preview to save it. Chat controls are paused."
+                else -> "Only you see this. Chat controls are paused."
+            }, color = BotanicalChrome.muted)
             Slider(
                 value = fraction,
+                enabled = !saving,
                 onValueChange = onFraction,
                 modifier = Modifier.fillMaxWidth().semantics { contentDescription = "Saved to preview wallpaper" },
             )
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                TextButton(onClick = { onFraction(0f) }) { Text("Saved", color = BotanicalChrome.text) }
-                TextButton(onClick = { onFraction(1f) }) { Text("Preview", color = BotanicalChrome.text) }
+                TextButton(enabled = !saving, onClick = { onFraction(0f) }) { Text("Saved", color = BotanicalChrome.text) }
+                TextButton(enabled = !saving, onClick = { onFraction(1f) }) { Text("Preview", color = BotanicalChrome.text) }
             }
+            Button(onClick = onSave, enabled = !saving && draftCanSave && fraction == 1f,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                Text(if (reset) "Reset to Appearance" else "Save for this chat")
+            }
+            TextButton(onClick = onDiscard, enabled = !saving && draftCanDiscard,
+                modifier = Modifier.heightIn(min = 48.dp)) { Text("Discard preview") }
             TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End).focusRequester(backFocus)) {
                 Text("Back to theme editor", color = BotanicalChrome.text)
             }

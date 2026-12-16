@@ -73,7 +73,6 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import app.pulse.android.SessionViewModel
 import app.pulse.domain.model.Conversation
-import app.pulse.domain.model.ConvTheme
 import app.pulse.domain.sync.miniChatPreview
 import app.pulse.domain.model.Message
 import app.pulse.domain.model.QuickPhrase
@@ -95,7 +94,9 @@ internal enum class MirrorTab { Chats, Hub, Contacts, Profile }
 /** One typer in flight - the relay's typing event with a 4s expiry stamp. */
 private data class MirrorTyper(val conversationId: String, val userId: String, val userName: String, val expiresAt: Long)
 
-private class MirrorThemeComparison(val room: String, val owner: String, val epoch: String, val value: ConvTheme?)
+private class MirrorThemeComparison(val room: String, val owner: String, val epoch: String, val draft: MirrorThemeComparisonDraft) {
+    var saving by mutableStateOf(false)
+}
 
 /**
  * R64 - native mirror root with the web's LIVE WIRE: typing events from the
@@ -285,7 +286,7 @@ internal fun MirrorRoot(
         mutableStateOf<MirrorThemeComparison?>(null)
     }
     var themeReveal by remember(themeComparison) { mutableStateOf(1f) }
-    val comparisonWindowFocused = androidx.compose.ui.platform.LocalWindowInfo.current.isWindowFocused
+    val comparisonWindow = androidx.compose.ui.platform.LocalWindowInfo.current
     val comparisonFocus = androidx.compose.ui.platform.LocalFocusManager.current
     val closeThemeComparison by androidx.compose.runtime.rememberUpdatedState<() -> Unit>({ themeComparison = null })
     androidx.compose.runtime.DisposableEffect(lifecycleOwner) {
@@ -722,12 +723,13 @@ internal fun MirrorRoot(
         repository.viewerId == owner && viewerId == owner && repository.attachmentSessionKey() == epoch &&
             dockLifecycle.isAtLeast(Lifecycle.State.RESUMED) &&
             lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
-            comparisonWindowFocused && readingEnabled &&
+            comparisonWindow.isWindowFocused && readingEnabled &&
             openRoom?.id == room && roomShown?.id == room && roomInfoFor?.id == room &&
             closingRoomId != room && retiredRoom != room && roomOpenRequest == null &&
             pendingJump == null && viewingStory == null && managerFor == null && userPageFor == null &&
             !settingsOpen && !profileEditOpen && !profileSavedOpen && !callsOpen && !spotlightOpen
 
+    val latestComparisonScope by androidx.compose.runtime.rememberUpdatedState(::canCompareRoomTheme)
     val requestedComparison = themeComparison
     val comparison = requestedComparison?.takeIf { canCompareRoomTheme(it.room, it.owner, it.epoch) }
     LaunchedEffect(requestedComparison, comparison) {
@@ -753,8 +755,36 @@ internal fun MirrorRoot(
     MirrorRoomThemeComparisonHost(
         active = comparison != null,
         fraction = themeReveal,
-        onFraction = { if (comparison != null && themeComparison === comparison) themeReveal = it },
+        saving = comparison?.saving == true,
+        reset = comparison?.draft?.value == null,
+        draftCanSave = comparison?.draft?.canSave() == true,
+        draftCanDiscard = comparison?.draft?.canDiscard() == true,
+        onFraction = { if (comparison != null && themeComparison === comparison && !comparison.saving) themeReveal = it },
         onDismiss = { if (comparison != null && themeComparison === comparison) themeComparison = null },
+        onSave = {
+            if (comparison != null) {
+                fun ownsChoice() = themeComparison === comparison && themeReveal == 1f &&
+                    latestComparisonScope(comparison.room, comparison.owner, comparison.epoch)
+                if (!comparison.saving && ownsChoice() && comparison.draft.canSave()) {
+                    comparison.saving = true
+                    val started = comparison.draft.save(::ownsChoice) { confirmed ->
+                        comparison.saving = false
+                        if (ownsChoice()) {
+                            themeComparison = null
+                            if (confirmed) roomInfoFor = null
+                        }
+                    }
+                    if (!started) comparison.saving = false
+                }
+            }
+        },
+        onDiscard = {
+            if (comparison != null && themeComparison === comparison && !comparison.saving &&
+                canCompareRoomTheme(comparison.room, comparison.owner, comparison.epoch) &&
+                comparison.draft.discard()) {
+                themeComparison = null
+            }
+        },
     ) {
     Box(
         Modifier
@@ -1173,7 +1203,7 @@ internal fun MirrorRoot(
                             !settingsOpen && !profileEditOpen && !profileSavedOpen && !callsOpen && !spotlightOpen,
                         accountRouter = repository,
                         visualThemePreview = comparison?.takeIf { it.room == convo.id }?.let {
-                            MirrorRoomThemePreview(it.value, themeReveal)
+                            MirrorRoomThemePreview(it.draft.value, themeReveal)
                         },
                         viewerId = viewerId.orEmpty(),
                         typers = roomTypers,
@@ -1239,10 +1269,10 @@ internal fun MirrorRoot(
                             onOpenUser = { roomInfoFor = null; userPageFor = it },
                             onCompareTheme = if (compareOwner != null && compareEpoch != null &&
                                 canCompareRoomTheme(convo.id, compareOwner, compareEpoch)) {
-                                { value ->
-                                    if (canCompareRoomTheme(convo.id, compareOwner, compareEpoch)) {
+                                { draft ->
+                                    if (draft.canSave() && latestComparisonScope(convo.id, compareOwner, compareEpoch)) {
                                         comparisonFocus.clearFocus(force = true)
-                                        themeComparison = MirrorThemeComparison(convo.id, compareOwner, compareEpoch, value)
+                                        themeComparison = MirrorThemeComparison(convo.id, compareOwner, compareEpoch, draft)
                                     }
                                 }
                             } else null,
