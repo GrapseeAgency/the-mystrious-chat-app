@@ -1,0 +1,2290 @@
+{
+  "input_sha256": "8c5bfe39d60c1cf3250bdf505518fc6d199e97c7278bcd1222187e8b9528bd9d",
+  "output_sha256": "452358bdfe6dd1d469bed03f324bb0035ef3bac4ca731abcce646386f30e30f4",
+  "preserved_controls": {
+    "original_cage_vertices": 3176339,
+    "original_key_blocks": 11880,
+    "editorial_mesh_cage": "44fe14a7a1ff4d67e82a000e555f872e2af7c6ce3b92c75ca83385c9b8aefda2",
+    "original_shape_actions": "e51f66ba33bfd5ab53bb8ac011bfdae315c1a0b7bd8ab6865587ee138985cdfd",
+    "optics": "ad2b2fa5aff39a946183c15cf4d1070b95ca573f2e5db4ad22062ef5d3aec2c6",
+    "original_wind_and_litter": "ee5960aaf7e5818827f444ac65145dee1b31b0352f5b6e6d6a639e21645caede"
+  },
+  "chapter": "crown",
+  "rows": [
+    {
+      "frame": 337,
+      "maximum_template_mm": 0.9166038632392883,
+      "maximum_upper_petiole_mm": 0.11271665245294571,
+      "max_world_lamina_bound_mm": 1.2313707543521726,
+      "instances_with_active_geometry": 739,
+      "detail": [
+        {
+          "template": "Blade 00 | source leaf",
+          "upper_petiole_max_mm": 0.06060841679573059,
+          "blade_max_mm": 0.48133358359336853,
+          "seats_exact": 158,
+          "instance_count": 32
+        },
+        {
+          "template": "Blade 01 | source leaf",
+          "upper_petiole_max_mm": 0.021564848721027374,
+          "blade_max_mm": 0.6321540474891663,
+          "seats_exact": 175,
+          "instance_count": 29
+        },
+        {
+          "template": "Blade 02 | source leaf",
+          "upper_petiole_max_mm": 0.11271665245294571,
+          "blade_max_mm": 0.6574146151542664,
+          "seats_exact": 150,
+          "instance_count": 44
+        },
+        {
+          "template": "Blade 03 | source leaf",
+          "upper_petiole_max_mm": 0.07023396342992783,
+          "blade_max_mm": 0.8984593152999878,
+          "seats_exact": 160,
+          "instance_count": 29
+        },
+        {
+          "template": "Blade 04 | source leaf",
+          "upper_petiole_max_mm": 0.02459930069744587,
+          "blade_max_mm": 0.21504394710063934,
+          "seats_exact": 160,
+          "instance_count": 32
+        },
+        {
+          "template": "Blade 05 | source leaf",
+          "upper_petiole_max_mm": 0.017425762489438057,
+          "blade_max_mm": 0.14238272607326508,
+          "seats_exact": 160,
+          "instance_count": 22
+        },
+        {
+          "template": "Blade 06 | source leaf",
+          "upper_petiole_max_mm": 0.0803239718079567,
+          "blade_max_mm": 0.5079988837242126,
+          "seats_exact": 150,
+          "instance_count": 34
+        },
+        {
+          "template": "Blade 07 | source leaf",
+          "upper_petiole_max_mm": 0.08352562040090561,
+          "blade_max_mm": 0.9166038632392883,
+          "seats_exact": 160,
+          "instance_count": 39
+        },
+        {
+          "template": "Blade 08 | source leaf",
+          "upper_petiole_max_mm": 0.04456739127635956,
+          "blade_max_mm": 0.7701829671859741,
+          "seats_exact": 168,
+          "instance_count": 40
+        },
+        {
+          "template": "Blade 09 | source leaf",
+          "upper_petiole_max_mm": 0.016665956005454063,
+          "blade_max_mm": 0.24281534552574158,
+          "seats_exact": 160,
+          "instance_count": 26
+        },
+        {
+          "template": "Blade 10 | source leaf",
+          "upper_petiole_max_mm": 0.05134733393788338,
+          "blade_max_mm": 0.5087745189666748,
+          "seats_exact": 160,
+          "instance_count": 29
+        },
+        {
+          "template": "Blade 11 | source leaf",
+          "upper_petiole_max_mm": 0.041420046240091324,
+          "blade_max_mm": 0.8796598315238953,
+          "seats_exact": 170,
+          "instance_count": 38
+        },
+        {
+          "template": "Blade 12 | source leaf",
+          "upper_petiole_max_mm": 0.02984747104346752,
+          "blade_max_mm": 0.40948107838630676,
+          "seats_exact": 160,
+          "instance_count": 31
+        },
+        {
+          "template": "Blade 13 | source leaf",
+          "upper_petiole_max_mm": 0.004705923143774271,
+          "blade_max_mm": 0.21534042060375214,
+          "seats_exact": 190,
+          "instance_count": 40
+        },
+        {
+          "template": "Blade 14 | source leaf",
+          "upper_petiole_max_mm": 0.02942565083503723,
+          "blade_max_mm": 0.5220149159431458,
+          "seats_exact": 175,
+          "instance_count": 40
+        },
+        {
+          "template": "Blade 15 | source leaf",
+          "upper_petiole_max_mm": 0.03692173957824707,
+          "blade_max_mm": 0.7270222306251526,
+          "seats_exact": 175,
+          "instance_count": 42
+        },
+        {
+          "template": "Blade 16 | source leaf",
+          "upper_petiole_max_mm": 0.033272530883550644,
+          "blade_max_mm": 0.8239307999610901,
+          "seats_exact": 179,
+          "instance_count": 38
+        },
+        {
+          "template": "Blade 17 | source leaf",
+          "upper_petiole_max_mm": 0.0030229357071220875,
+          "blade_max_mm": 0.06396514177322388,
+          "seats_exact": 175,
+          "instance_count": 31
+        },
+        {
+          "template": "Blade 18 | source leaf",
+          "upper_petiole_max_mm": 0.0030789147131145,
+          "blade_max_mm": 0.2894708812236786,
+          "seats_exact": 210,
+          "instance_count": 33
+        },
+        {
+          "template": "Blade 19 | source leaf",
+          "upper_petiole_max_mm": 0.02826661616563797,
+          "blade_max_mm": 0.5496951937675476,
+          "seats_exact": 175,
+          "instance_count": 27
+        },
+        {
+          "template": "Blade 20 | source leaf",
+          "upper_petiole_max_mm": 0.02650097757577896,
+          "blade_max_mm": 0.6907048225402832,
+          "seats_exact": 184,
+          "instance_count": 42
+        },
+        {
+          "template": "Blade 21 | source leaf",
+          "upper_petiole_max_mm": 0.006188743282109499,
+          "blade_max_mm": 0.49081897735595703,
+          "seats_exact": 203,
+          "instance_count": 21
+        }
+      ],
+      "counts": {
+        "06 • Whip and scaffold foliage": 23,
+        "07 • Copper terminal flush": 5,
+        "Nurse wood | alternating serrate blades": 297,
+        "Spring extensions | leader and eight scaffolds": 198,
+        "Short shoots | alternate foliage": 216
+      },
+      "ancestors": "e2e0318b4da41a70aa093e5871931d4d897c3d5de48625d43d9ffb88f04cd42f",
+      "pose_hash": "16c459c69a0c24585334a51c9c7d80962b4350724fc165f5570b73e7fe715eac"
+    },
+    {
+      "frame": 533,
+      "maximum_template_mm": 2.0499815940856934,
+      "maximum_upper_petiole_mm": 0.18681485950946808,
+      "max_world_lamina_bound_mm": 2.703505087853018,
+      "instances_with_active_geometry": 1154,
+      "detail": [
+        {
+          "template": "Blade 00 | source leaf",
+          "upper_petiole_max_mm": 0.11675109714269638,
+          "blade_max_mm": 0.9276998043060303,
+          "seats_exact": 158,
+          "instance_count": 58
+        },
+        {
+          "template": "Blade 01 | source leaf",
+          "upper_petiole_max_mm": 0.0015510699013248086,
+          "blade_max_mm": 0.04551616311073303,
+          "seats_exact": 175,
+          "instance_count": 58
+        },
+        {
+          "template": "Blade 02 | source leaf",
+          "upper_petiole_max_mm": 0.12062770128250122,
+          "blade_max_mm": 0.7067738175392151,
+          "seats_exact": 150,
+          "instance_count": 59
+        },
+        {
+          "template": "Blade 03 | source leaf",
+          "upper_petiole_max_mm": 0.08752983063459396,
+          "blade_max_mm": 1.1200469732284546,
+          "seats_exact": 160,
+          "instance_count": 45
+        },
+        {
+          "template": "Blade 04 | source leaf",
+          "upper_petiole_max_mm": 0.16079343855381012,
+          "blade_max_mm": 1.4199377298355103,
+          "seats_exact": 160,
+          "instance_count": 49
+        },
+        {
+          "template": "Blade 05 | source leaf",
+          "upper_petiole_max_mm": 0.035537488758563995,
+          "blade_max_mm": 0.29068952798843384,
+          "seats_exact": 160,
+          "instance_count": 38
+        },
+        {
+          "template": "Blade 06 | source leaf",
+          "upper_petiole_max_mm": 0.13993225991725922,
+          "blade_max_mm": 0.8891869783401489,
+          "seats_exact": 150,
+          "instance_count": 56
+        },
+        {
+          "template": "Blade 07 | source leaf",
+          "upper_petiole_max_mm": 0.18681485950946808,
+          "blade_max_mm": 2.0499815940856934,
+          "seats_exact": 160,
+          "instance_count": 47
+        },
+        {
+          "template": "Blade 08 | source leaf",
+          "upper_petiole_max_mm": 0.06406278163194656,
+          "blade_max_mm": 1.107325553894043,
+          "seats_exact": 168,
+          "instance_count": 50
+        },
+        {
+          "template": "Blade 09 | source leaf",
+          "upper_petiole_max_mm": 0.0464373342692852,
+          "blade_max_mm": 0.6795356273651123,
+          "seats_exact": 160,
+          "instance_count": 43
+        },
+        {
+          "template": "Blade 10 | source leaf",
+          "upper_petiole_max_mm": 0.054714322090148926,
+          "blade_max_mm": 0.5400879979133606,
+          "seats_exact": 160,
+          "instance_count": 39
+        },
+        {
+          "template": "Blade 11 | source leaf",
+          "upper_petiole_max_mm": 0.0570257343351841,
+          "blade_max_mm": 1.2170175313949585,
+          "seats_exact": 170,
+          "instance_count": 60
+        },
+        {
+          "template": "Blade 12 | source leaf",
+          "upper_petiole_max_mm": 0.10465952008962631,
+          "blade_max_mm": 1.434510350227356,
+          "seats_exact": 160,
+          "instance_count": 64
+        },
+        {
+          "template": "Blade 13 | source leaf",
+          "upper_petiole_max_mm": 0.012885837815701962,
+          "blade_max_mm": 0.5909774899482727,
+          "seats_exact": 190,
+          "instance_count": 64
+        },
+        {
+          "template": "Blade 14 | source leaf",
+          "upper_petiole_max_mm": 0.02857416495680809,
+          "blade_max_mm": 0.5068657994270325,
+          "seats_exact": 175,
+          "instance_count": 44
+        },
+        {
+          "template": "Blade 15 | source leaf",
+          "upper_petiole_max_mm": 0.04900439828634262,
+          "blade_max_mm": 0.9650105237960815,
+          "seats_exact": 175,
+          "instance_count": 51
+        },
+        {
+          "template": "Blade 16 | source leaf",
+          "upper_petiole_max_mm": 0.042406678199768066,
+          "blade_max_mm": 1.0556142330169678,
+          "seats_exact": 179,
+          "instance_count": 41
+        },
+        {
+          "template": "Blade 17 | source leaf",
+          "upper_petiole_max_mm": 0.06065541133284569,
+          "blade_max_mm": 1.281538486480713,
+          "seats_exact": 175,
+          "instance_count": 67
+        },
+        {
+          "template": "Blade 18 | source leaf",
+          "upper_petiole_max_mm": 0.00011828079004772007,
+          "blade_max_mm": 0.011162174865603447,
+          "seats_exact": 210,
+          "instance_count": 73
+        },
+        {
+          "template": "Blade 19 | source leaf",
+          "upper_petiole_max_mm": 0.06818917393684387,
+          "blade_max_mm": 1.3206812143325806,
+          "seats_exact": 175,
+          "instance_count": 40
+        },
+        {
+          "template": "Blade 20 | source leaf",
+          "upper_petiole_max_mm": 0.06933752447366714,
+          "blade_max_mm": 1.8113170862197876,
+          "seats_exact": 184,
+          "instance_count": 58
+        },
+        {
+          "template": "Blade 21 | source leaf",
+          "upper_petiole_max_mm": 0.010222367011010647,
+          "blade_max_mm": 0.8109280467033386,
+          "seats_exact": 203,
+          "instance_count": 50
+        }
+      ],
+      "counts": {
+        "06 • Whip and scaffold foliage": 62,
+        "07 • Copper terminal flush": 5,
+        "Nurse wood | alternating serrate blades": 228,
+        "Nurse wood | first drifting petals": 27,
+        "Spring extensions | leader and eight scaffolds": 684,
+        "Short shoots | alternate foliage": 175,
+        "Short shoots | scatter": 7
+      },
+      "ancestors": "1a310b373d26ef4403e6ce9873d021c80dc9df1111de0bd9f02e221cfa536916",
+      "pose_hash": "0489d52e04c16247610da4b702fd6e955b13ef650680fbb527c07f37d0690a38"
+    },
+    {
+      "frame": 649,
+      "maximum_template_mm": 5.085647106170654,
+      "maximum_upper_petiole_mm": 0.49879395961761475,
+      "max_world_lamina_bound_mm": 6.706922925072789,
+      "instances_with_active_geometry": 2169,
+      "detail": [
+        {
+          "template": "Blade 00 | source leaf",
+          "upper_petiole_max_mm": 0.3420877456665039,
+          "blade_max_mm": 2.7145659923553467,
+          "seats_exact": 158,
+          "instance_count": 104
+        },
+        {
+          "template": "Blade 01 | source leaf",
+          "upper_petiole_max_mm": 0.05901484936475754,
+          "blade_max_mm": 1.7303948402404785,
+          "seats_exact": 175,
+          "instance_count": 103
+        },
+        {
+          "template": "Blade 02 | source leaf",
+          "upper_petiole_max_mm": 0.49879395961761475,
+          "blade_max_mm": 2.9073450565338135,
+          "seats_exact": 150,
+          "instance_count": 103
+        },
+        {
+          "template": "Blade 03 | source leaf",
+          "upper_petiole_max_mm": 0.34625735878944397,
+          "blade_max_mm": 4.422335624694824,
+          "seats_exact": 160,
+          "instance_count": 90
+        },
+        {
+          "template": "Blade 04 | source leaf",
+          "upper_petiole_max_mm": 0.2502482533454895,
+          "blade_max_mm": 2.214765787124634,
+          "seats_exact": 160,
+          "instance_count": 91
+        },
+        {
+          "template": "Blade 05 | source leaf",
+          "upper_petiole_max_mm": 0.02466423064470291,
+          "blade_max_mm": 0.20145775377750397,
+          "seats_exact": 160,
+          "instance_count": 87
+        },
+        {
+          "template": "Blade 06 | source leaf",
+          "upper_petiole_max_mm": 0.35489317774772644,
+          "blade_max_mm": 2.2463793754577637,
+          "seats_exact": 150,
+          "instance_count": 107
+        },
+        {
+          "template": "Blade 07 | source leaf",
+          "upper_petiole_max_mm": 0.46430590748786926,
+          "blade_max_mm": 5.085647106170654,
+          "seats_exact": 160,
+          "instance_count": 99
+        },
+        {
+          "template": "Blade 08 | source leaf",
+          "upper_petiole_max_mm": 0.22662456333637238,
+          "blade_max_mm": 3.9353160858154297,
+          "seats_exact": 168,
+          "instance_count": 92
+        },
+        {
+          "template": "Blade 09 | source leaf",
+          "upper_petiole_max_mm": 0.003436208702623844,
+          "blade_max_mm": 0.05016647279262543,
+          "seats_exact": 160,
+          "instance_count": 88
+        },
+        {
+          "template": "Blade 10 | source leaf",
+          "upper_petiole_max_mm": 0.22537675499916077,
+          "blade_max_mm": 2.2134416103363037,
+          "seats_exact": 160,
+          "instance_count": 87
+        },
+        {
+          "template": "Blade 11 | source leaf",
+          "upper_petiole_max_mm": 0.21050812304019928,
+          "blade_max_mm": 4.48322868347168,
+          "seats_exact": 170,
+          "instance_count": 103
+        },
+        {
+          "template": "Blade 12 | source leaf",
+          "upper_petiole_max_mm": 0.19679082930088043,
+          "blade_max_mm": 2.6976311206817627,
+          "seats_exact": 160,
+          "instance_count": 109
+        },
+        {
+          "template": "Blade 13 | source leaf",
+          "upper_petiole_max_mm": 0.03089251182973385,
+          "blade_max_mm": 1.417162299156189,
+          "seats_exact": 190,
+          "instance_count": 102
+        },
+        {
+          "template": "Blade 14 | source leaf",
+          "upper_petiole_max_mm": 0.10739286988973618,
+          "blade_max_mm": 1.8974841833114624,
+          "seats_exact": 175,
+          "instance_count": 88
+        },
+        {
+          "template": "Blade 15 | source leaf",
+          "upper_petiole_max_mm": 0.17178449034690857,
+          "blade_max_mm": 3.392479419708252,
+          "seats_exact": 175,
+          "instance_count": 106
+        },
+        {
+          "template": "Blade 16 | source leaf",
+          "upper_petiole_max_mm": 0.1644519865512848,
+          "blade_max_mm": 4.0900654792785645,
+          "seats_exact": 179,
+          "instance_count": 96
+        },
+        {
+          "template": "Blade 17 | source leaf",
+          "upper_petiole_max_mm": 0.0761219710111618,
+          "blade_max_mm": 1.6069062948226929,
+          "seats_exact": 175,
+          "instance_count": 102
+        },
+        {
+          "template": "Blade 18 | source leaf",
+          "upper_petiole_max_mm": 0.010476360097527504,
+          "blade_max_mm": 0.9862672090530396,
+          "seats_exact": 210,
+          "instance_count": 116
+        },
+        {
+          "template": "Blade 19 | source leaf",
+          "upper_petiole_max_mm": 0.14198623597621918,
+          "blade_max_mm": 2.754162073135376,
+          "seats_exact": 175,
+          "instance_count": 90
+        },
+        {
+          "template": "Blade 20 | source leaf",
+          "upper_petiole_max_mm": 0.15754923224449158,
+          "blade_max_mm": 4.115670204162598,
+          "seats_exact": 184,
+          "instance_count": 104
+        },
+        {
+          "template": "Blade 21 | source leaf",
+          "upper_petiole_max_mm": 0.03280756622552872,
+          "blade_max_mm": 2.586646318435669,
+          "seats_exact": 203,
+          "instance_count": 102
+        }
+      ],
+      "counts": {
+        "06 • Whip and scaffold foliage": 323,
+        "01 • Flowering spurs": 12,
+        "04 • Leaf fans": 64,
+        "05 • Scattered petals": 2,
+        "Nurse wood | alternating serrate blades": 406,
+        "Spring extensions | leader and eight scaffolds": 1055,
+        "Short shoots | alternate foliage": 321
+      },
+      "ancestors": "3811566740f4caf0f9e6d1cd5e20fbe949ec477b4d2595bff171e31a52725eee",
+      "pose_hash": "dd05b7010e8e4f1b493f08cefb8243a6c49dc70170ff0299dfb7ce454562c76e"
+    },
+    {
+      "frame": 843,
+      "maximum_template_mm": 1.7512450218200684,
+      "maximum_upper_petiole_mm": 0.2268885225057602,
+      "max_world_lamina_bound_mm": 2.299728962238862,
+      "instances_with_active_geometry": 6695,
+      "detail": [
+        {
+          "template": "Blade 00 | source leaf",
+          "upper_petiole_max_mm": 0.01802869141101837,
+          "blade_max_mm": 0.14340533316135406,
+          "seats_exact": 158,
+          "instance_count": 306
+        },
+        {
+          "template": "Blade 01 | source leaf",
+          "upper_petiole_max_mm": 0.05757875367999077,
+          "blade_max_mm": 1.6919852495193481,
+          "seats_exact": 175,
+          "instance_count": 302
+        },
+        {
+          "template": "Blade 02 | source leaf",
+          "upper_petiole_max_mm": 0.2268885225057602,
+          "blade_max_mm": 1.3317372798919678,
+          "seats_exact": 150,
+          "instance_count": 312
+        },
+        {
+          "template": "Blade 03 | source leaf",
+          "upper_petiole_max_mm": 0.10854081809520721,
+          "blade_max_mm": 1.3884586095809937,
+          "seats_exact": 160,
+          "instance_count": 295
+        },
+        {
+          "template": "Blade 04 | source leaf",
+          "upper_petiole_max_mm": 0.020274851471185684,
+          "blade_max_mm": 0.17882244288921356,
+          "seats_exact": 160,
+          "instance_count": 270
+        },
+        {
+          "template": "Blade 05 | source leaf",
+          "upper_petiole_max_mm": 0.1045917198061943,
+          "blade_max_mm": 0.8574376702308655,
+          "seats_exact": 160,
+          "instance_count": 328
+        },
+        {
+          "template": "Blade 06 | source leaf",
+          "upper_petiole_max_mm": 0.18210774660110474,
+          "blade_max_mm": 1.1598505973815918,
+          "seats_exact": 150,
+          "instance_count": 307
+        },
+        {
+          "template": "Blade 07 | source leaf",
+          "upper_petiole_max_mm": 0.1597779244184494,
+          "blade_max_mm": 1.7512450218200684,
+          "seats_exact": 160,
+          "instance_count": 311
+        },
+        {
+          "template": "Blade 08 | source leaf",
+          "upper_petiole_max_mm": 0.045098934322595596,
+          "blade_max_mm": 0.7784269452095032,
+          "seats_exact": 168,
+          "instance_count": 306
+        },
+        {
+          "template": "Blade 09 | source leaf",
+          "upper_petiole_max_mm": 0.04281371831893921,
+          "blade_max_mm": 0.6280986070632935,
+          "seats_exact": 160,
+          "instance_count": 303
+        },
+        {
+          "template": "Blade 10 | source leaf",
+          "upper_petiole_max_mm": 0.1338353306055069,
+          "blade_max_mm": 1.3215070962905884,
+          "seats_exact": 160,
+          "instance_count": 288
+        },
+        {
+          "template": "Blade 11 | source leaf",
+          "upper_petiole_max_mm": 0.07962190359830856,
+          "blade_max_mm": 1.6963480710983276,
+          "seats_exact": 170,
+          "instance_count": 318
+        },
+        {
+          "template": "Blade 12 | source leaf",
+          "upper_petiole_max_mm": 0.04242531210184097,
+          "blade_max_mm": 0.5830046534538269,
+          "seats_exact": 160,
+          "instance_count": 317
+        },
+        {
+          "template": "Blade 13 | source leaf",
+          "upper_petiole_max_mm": 0.005180192645639181,
+          "blade_max_mm": 0.2377990335226059,
+          "seats_exact": 190,
+          "instance_count": 303
+        },
+        {
+          "template": "Blade 14 | source leaf",
+          "upper_petiole_max_mm": 0.07574894279241562,
+          "blade_max_mm": 1.3450335264205933,
+          "seats_exact": 175,
+          "instance_count": 271
+        },
+        {
+          "template": "Blade 15 | source leaf",
+          "upper_petiole_max_mm": 0.0685943216085434,
+          "blade_max_mm": 1.3453339338302612,
+          "seats_exact": 175,
+          "instance_count": 308
+        },
+        {
+          "template": "Blade 16 | source leaf",
+          "upper_petiole_max_mm": 0.04541090130805969,
+          "blade_max_mm": 1.1317960023880005,
+          "seats_exact": 179,
+          "instance_count": 305
+        },
+        {
+          "template": "Blade 17 | source leaf",
+          "upper_petiole_max_mm": 0.00791100412607193,
+          "blade_max_mm": 0.16774193942546844,
+          "seats_exact": 175,
+          "instance_count": 318
+        },
+        {
+          "template": "Blade 18 | source leaf",
+          "upper_petiole_max_mm": 0.009963068179786205,
+          "blade_max_mm": 0.9402064681053162,
+          "seats_exact": 210,
+          "instance_count": 322
+        },
+        {
+          "template": "Blade 19 | source leaf",
+          "upper_petiole_max_mm": 0.06569770723581314,
+          "blade_max_mm": 1.2696925401687622,
+          "seats_exact": 175,
+          "instance_count": 297
+        },
+        {
+          "template": "Blade 20 | source leaf",
+          "upper_petiole_max_mm": 0.047524284571409225,
+          "blade_max_mm": 1.2411887645721436,
+          "seats_exact": 184,
+          "instance_count": 301
+        },
+        {
+          "template": "Blade 21 | source leaf",
+          "upper_petiole_max_mm": 0.004021161701530218,
+          "blade_max_mm": 0.3206503093242645,
+          "seats_exact": 203,
+          "instance_count": 307
+        }
+      ],
+      "counts": {
+        "06 • Whip and scaffold foliage": 1364,
+        "01 • Flowering spurs": 356,
+        "03 • Axillary clusters": 23,
+        "04 • Leaf fans": 3264,
+        "05 • Scattered petals": 1083,
+        "Nurse wood | alternating serrate blades": 483,
+        "Nurse wood | first drifting petals": 27,
+        "Spring extensions | leader and eight scaffolds": 1095,
+        "Short shoots | alternate foliage": 488,
+        "Short shoots | scatter": 7,
+        "Pioneer | Fan 07 | B02": 1
+      },
+      "ancestors": "8e9ac937f5d70bc0eec5318f0384d880f2abd4f426c3ecd66f2d3a260789834a",
+      "pose_hash": "5e10a133844a9d77c193c374dc3a69d1d7bc766ed017acac128e7c38627a39d0"
+    },
+    {
+      "frame": 949,
+      "maximum_template_mm": 0.9199811220169067,
+      "maximum_upper_petiole_mm": 0.1052764281630516,
+      "max_world_lamina_bound_mm": 1.2882940842932769,
+      "instances_with_active_geometry": 7200,
+      "detail": [
+        {
+          "template": "Blade 00 | source leaf",
+          "upper_petiole_max_mm": 0.1052764281630516,
+          "blade_max_mm": 0.8399547338485718,
+          "seats_exact": 158,
+          "instance_count": 340
+        },
+        {
+          "template": "Blade 01 | source leaf",
+          "upper_petiole_max_mm": 0.031314779072999954,
+          "blade_max_mm": 0.9199811220169067,
+          "seats_exact": 175,
+          "instance_count": 306
+        },
+        {
+          "template": "Blade 02 | source leaf",
+          "upper_petiole_max_mm": 0.0259378794580698,
+          "blade_max_mm": 0.15186722576618195,
+          "seats_exact": 150,
+          "instance_count": 330
+        },
+        {
+          "template": "Blade 03 | source leaf",
+          "upper_petiole_max_mm": 0.0317656509578228,
+          "blade_max_mm": 0.4066576659679413,
+          "seats_exact": 160,
+          "instance_count": 283
+        },
+        {
+          "template": "Blade 04 | source leaf",
+          "upper_petiole_max_mm": 0.033519137650728226,
+          "blade_max_mm": 0.29411476850509644,
+          "seats_exact": 160,
+          "instance_count": 309
+        },
+        {
+          "template": "Blade 05 | source leaf",
+          "upper_petiole_max_mm": 0.07393815368413925,
+          "blade_max_mm": 0.606475293636322,
+          "seats_exact": 160,
+          "instance_count": 354
+        },
+        {
+          "template": "Blade 06 | source leaf",
+          "upper_petiole_max_mm": 0.0770162045955658,
+          "blade_max_mm": 0.4882490634918213,
+          "seats_exact": 150,
+          "instance_count": 321
+        },
+        {
+          "template": "Blade 07 | source leaf",
+          "upper_petiole_max_mm": 0.009635391645133495,
+          "blade_max_mm": 0.1057858094573021,
+          "seats_exact": 160,
+          "instance_count": 320
+        },
+        {
+          "template": "Blade 08 | source leaf",
+          "upper_petiole_max_mm": 0.04351690039038658,
+          "blade_max_mm": 0.7507784962654114,
+          "seats_exact": 168,
+          "instance_count": 348
+        },
+        {
+          "template": "Blade 09 | source leaf",
+          "upper_petiole_max_mm": 0.020928626880049706,
+          "blade_max_mm": 0.30646347999572754,
+          "seats_exact": 160,
+          "instance_count": 325
+        },
+        {
+          "template": "Blade 10 | source leaf",
+          "upper_petiole_max_mm": 0.04390234872698784,
+          "blade_max_mm": 0.43518897891044617,
+          "seats_exact": 160,
+          "instance_count": 315
+        },
+        {
+          "template": "Blade 11 | source leaf",
+          "upper_petiole_max_mm": 0.004544803407043219,
+          "blade_max_mm": 0.09665054082870483,
+          "seats_exact": 170,
+          "instance_count": 343
+        },
+        {
+          "template": "Blade 12 | source leaf",
+          "upper_petiole_max_mm": 0.007343343924731016,
+          "blade_max_mm": 0.10118293017148972,
+          "seats_exact": 160,
+          "instance_count": 334
+        },
+        {
+          "template": "Blade 13 | source leaf",
+          "upper_petiole_max_mm": 0.015094034373760223,
+          "blade_max_mm": 0.6903181076049805,
+          "seats_exact": 190,
+          "instance_count": 331
+        },
+        {
+          "template": "Blade 14 | source leaf",
+          "upper_petiole_max_mm": 0.03805529698729515,
+          "blade_max_mm": 0.6773641705513,
+          "seats_exact": 175,
+          "instance_count": 301
+        },
+        {
+          "template": "Blade 15 | source leaf",
+          "upper_petiole_max_mm": 0.004863366484642029,
+          "blade_max_mm": 0.09543907642364502,
+          "seats_exact": 175,
+          "instance_count": 334
+        },
+        {
+          "template": "Blade 16 | source leaf",
+          "upper_petiole_max_mm": 0.020909657701849937,
+          "blade_max_mm": 0.5203272104263306,
+          "seats_exact": 179,
+          "instance_count": 302
+        },
+        {
+          "template": "Blade 17 | source leaf",
+          "upper_petiole_max_mm": 0.01958291418850422,
+          "blade_max_mm": 0.4164350628852844,
+          "seats_exact": 175,
+          "instance_count": 357
+        },
+        {
+          "template": "Blade 18 | source leaf",
+          "upper_petiole_max_mm": 0.004468228202313185,
+          "blade_max_mm": 0.4209977090358734,
+          "seats_exact": 210,
+          "instance_count": 338
+        },
+        {
+          "template": "Blade 19 | source leaf",
+          "upper_petiole_max_mm": 0.02843250334262848,
+          "blade_max_mm": 0.551483690738678,
+          "seats_exact": 175,
+          "instance_count": 353
+        },
+        {
+          "template": "Blade 20 | source leaf",
+          "upper_petiole_max_mm": 0.0004839373577851802,
+          "blade_max_mm": 0.012617516331374645,
+          "seats_exact": 184,
+          "instance_count": 313
+        },
+        {
+          "template": "Blade 21 | source leaf",
+          "upper_petiole_max_mm": 0.00812168512493372,
+          "blade_max_mm": 0.6501926779747009,
+          "seats_exact": 203,
+          "instance_count": 343
+        }
+      ],
+      "counts": {
+        "01 • Flowering spurs": 834,
+        "03 • Axillary clusters": 248,
+        "04 • Leaf fans": 6947,
+        "05 • Scattered petals": 2085,
+        "Pioneer | Fan 01 | B03": 45,
+        "Pioneer | Fan 02 | B03": 16,
+        "Pioneer | Fan 03 | B05": 32,
+        "Pioneer | Fan 06 | B04": 37,
+        "Pioneer | Fan 07 | B02": 112,
+        "Pioneer | Fan 12 | B06": 11
+      },
+      "ancestors": "ed2ba19f8b5e857797c4594d4a6a154ba4687fd651747cd47b9632aa9875589e",
+      "pose_hash": "45a039cdacfc7048866c1a9f86db1a120c801e3df7c5fa5721ccfd1df67b9226"
+    },
+    {
+      "frame": 1282,
+      "maximum_template_mm": 2.3227052688598633,
+      "maximum_upper_petiole_mm": 0.22656764090061188,
+      "max_world_lamina_bound_mm": 3.3567078379016824,
+      "instances_with_active_geometry": 41685,
+      "detail": [
+        {
+          "template": "Blade 00 | source leaf",
+          "upper_petiole_max_mm": 0.11025534570217133,
+          "blade_max_mm": 0.8745596408843994,
+          "seats_exact": 158,
+          "instance_count": 1889
+        },
+        {
+          "template": "Blade 01 | source leaf",
+          "upper_petiole_max_mm": 0.029043886810541153,
+          "blade_max_mm": 0.8514797687530518,
+          "seats_exact": 175,
+          "instance_count": 1860
+        },
+        {
+          "template": "Blade 02 | source leaf",
+          "upper_petiole_max_mm": 0.22656764090061188,
+          "blade_max_mm": 1.3283770084381104,
+          "seats_exact": 150,
+          "instance_count": 1928
+        },
+        {
+          "template": "Blade 03 | source leaf",
+          "upper_petiole_max_mm": 0.14849498867988586,
+          "blade_max_mm": 1.895684838294983,
+          "seats_exact": 160,
+          "instance_count": 1783
+        },
+        {
+          "template": "Blade 04 | source leaf",
+          "upper_petiole_max_mm": 0.10786477476358414,
+          "blade_max_mm": 0.951500654220581,
+          "seats_exact": 160,
+          "instance_count": 1815
+        },
+        {
+          "template": "Blade 05 | source leaf",
+          "upper_petiole_max_mm": 0.04639090597629547,
+          "blade_max_mm": 0.37900716066360474,
+          "seats_exact": 160,
+          "instance_count": 1908
+        },
+        {
+          "template": "Blade 06 | source leaf",
+          "upper_petiole_max_mm": 0.15939383208751678,
+          "blade_max_mm": 1.0092006921768188,
+          "seats_exact": 150,
+          "instance_count": 1859
+        },
+        {
+          "template": "Blade 07 | source leaf",
+          "upper_petiole_max_mm": 0.2120630443096161,
+          "blade_max_mm": 2.3227052688598633,
+          "seats_exact": 160,
+          "instance_count": 2005
+        },
+        {
+          "template": "Blade 08 | source leaf",
+          "upper_petiole_max_mm": 0.08436796814203262,
+          "blade_max_mm": 1.458873987197876,
+          "seats_exact": 168,
+          "instance_count": 2013
+        },
+        {
+          "template": "Blade 09 | source leaf",
+          "upper_petiole_max_mm": 0.001487251021899283,
+          "blade_max_mm": 0.021773286163806915,
+          "seats_exact": 160,
+          "instance_count": 1905
+        },
+        {
+          "template": "Blade 10 | source leaf",
+          "upper_petiole_max_mm": 0.11893191188573837,
+          "blade_max_mm": 1.1674108505249023,
+          "seats_exact": 160,
+          "instance_count": 1835
+        },
+        {
+          "template": "Blade 11 | source leaf",
+          "upper_petiole_max_mm": 0.09932172298431396,
+          "blade_max_mm": 2.112060546875,
+          "seats_exact": 170,
+          "instance_count": 1888
+        },
+        {
+          "template": "Blade 12 | source leaf",
+          "upper_petiole_max_mm": 0.08193384110927582,
+          "blade_max_mm": 1.1229661703109741,
+          "seats_exact": 160,
+          "instance_count": 1894
+        },
+        {
+          "template": "Blade 13 | source leaf",
+          "upper_petiole_max_mm": 0.007374845445156097,
+          "blade_max_mm": 0.3385518193244934,
+          "seats_exact": 190,
+          "instance_count": 1897
+        },
+        {
+          "template": "Blade 14 | source leaf",
+          "upper_petiole_max_mm": 0.05163467302918434,
+          "blade_max_mm": 0.9129701256752014,
+          "seats_exact": 175,
+          "instance_count": 1839
+        },
+        {
+          "template": "Blade 15 | source leaf",
+          "upper_petiole_max_mm": 0.07584959268569946,
+          "blade_max_mm": 1.4890501499176025,
+          "seats_exact": 175,
+          "instance_count": 1830
+        },
+        {
+          "template": "Blade 16 | source leaf",
+          "upper_petiole_max_mm": 0.0670909434556961,
+          "blade_max_mm": 1.6707183122634888,
+          "seats_exact": 179,
+          "instance_count": 1872
+        },
+        {
+          "template": "Blade 17 | source leaf",
+          "upper_petiole_max_mm": 0.031921327114105225,
+          "blade_max_mm": 0.6739042401313782,
+          "seats_exact": 175,
+          "instance_count": 1995
+        },
+        {
+          "template": "Blade 18 | source leaf",
+          "upper_petiole_max_mm": 0.00674364622682333,
+          "blade_max_mm": 0.6345096230506897,
+          "seats_exact": 210,
+          "instance_count": 1924
+        },
+        {
+          "template": "Blade 19 | source leaf",
+          "upper_petiole_max_mm": 0.06467492133378983,
+          "blade_max_mm": 1.2529042959213257,
+          "seats_exact": 175,
+          "instance_count": 1879
+        },
+        {
+          "template": "Blade 20 | source leaf",
+          "upper_petiole_max_mm": 0.07087486237287521,
+          "blade_max_mm": 1.851345181465149,
+          "seats_exact": 184,
+          "instance_count": 1890
+        },
+        {
+          "template": "Blade 21 | source leaf",
+          "upper_petiole_max_mm": 0.011237847618758678,
+          "blade_max_mm": 0.888971745967865,
+          "seats_exact": 203,
+          "instance_count": 1977
+        }
+      ],
+      "counts": {
+        "01 • Flowering spurs": 4176,
+        "03 • Axillary clusters": 1251,
+        "04 • Leaf fans": 32713,
+        "05 • Scattered petals": 4,
+        "Fan | clustered flowers": 270,
+        "Fan | alternate blades": 8972
+      },
+      "ancestors": "dbd67fa38fdbfcdc5982777542144c248755430ccb13eba38e1a714108b807e0",
+      "pose_hash": "8cf1524d68a84d7d0b4c5eccca4dbebaa8acce863be4823a132fa4ec2050ff70"
+    },
+    {
+      "frame": 1327,
+      "maximum_template_mm": 0.0,
+      "maximum_upper_petiole_mm": 0.0,
+      "max_world_lamina_bound_mm": 0.0,
+      "instances_with_active_geometry": 0,
+      "detail": [
+        {
+          "template": "Blade 00 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 158,
+          "instance_count": 0
+        },
+        {
+          "template": "Blade 01 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 175,
+          "instance_count": 0
+        },
+        {
+          "template": "Blade 02 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 150,
+          "instance_count": 0
+        },
+        {
+          "template": "Blade 03 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 160,
+          "instance_count": 0
+        },
+        {
+          "template": "Blade 04 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 160,
+          "instance_count": 0
+        },
+        {
+          "template": "Blade 05 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 160,
+          "instance_count": 0
+        },
+        {
+          "template": "Blade 06 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 150,
+          "instance_count": 0
+        },
+        {
+          "template": "Blade 07 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 160,
+          "instance_count": 0
+        },
+        {
+          "template": "Blade 08 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 168,
+          "instance_count": 0
+        },
+        {
+          "template": "Blade 09 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 160,
+          "instance_count": 0
+        },
+        {
+          "template": "Blade 10 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 160,
+          "instance_count": 0
+        },
+        {
+          "template": "Blade 11 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 170,
+          "instance_count": 0
+        },
+        {
+          "template": "Blade 12 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 160,
+          "instance_count": 0
+        },
+        {
+          "template": "Blade 13 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 190,
+          "instance_count": 0
+        },
+        {
+          "template": "Blade 14 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 175,
+          "instance_count": 0
+        },
+        {
+          "template": "Blade 15 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 175,
+          "instance_count": 0
+        },
+        {
+          "template": "Blade 16 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 179,
+          "instance_count": 0
+        },
+        {
+          "template": "Blade 17 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 175,
+          "instance_count": 0
+        },
+        {
+          "template": "Blade 18 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 210,
+          "instance_count": 0
+        },
+        {
+          "template": "Blade 19 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 175,
+          "instance_count": 0
+        },
+        {
+          "template": "Blade 20 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 184,
+          "instance_count": 0
+        },
+        {
+          "template": "Blade 21 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 203,
+          "instance_count": 0
+        }
+      ],
+      "counts": {
+        "01 • Flowering spurs": 4471,
+        "02 • Imbricate buds": 19760,
+        "Fan | dormant buds": 4486,
+        "Renewal | resting tips 1": 282
+      },
+      "ancestors": "040ac2e8c9e34a1e3388b4fa58e7b57ef1271270ea63ca726a88c0126e895de7",
+      "pose_hash": "20e85989800d07dc7c95792120f87880823f5599fe521a95d4c61eb3a73951a8"
+    },
+    {
+      "frame": 1382,
+      "maximum_template_mm": 0.0,
+      "maximum_upper_petiole_mm": 0.0,
+      "max_world_lamina_bound_mm": 0.0,
+      "instances_with_active_geometry": 0,
+      "detail": [
+        {
+          "template": "Blade 00 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 158,
+          "instance_count": 19
+        },
+        {
+          "template": "Blade 01 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 175,
+          "instance_count": 26
+        },
+        {
+          "template": "Blade 02 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 150,
+          "instance_count": 28
+        },
+        {
+          "template": "Blade 03 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 160,
+          "instance_count": 19
+        },
+        {
+          "template": "Blade 04 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 160,
+          "instance_count": 25
+        },
+        {
+          "template": "Blade 05 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 160,
+          "instance_count": 29
+        },
+        {
+          "template": "Blade 06 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 150,
+          "instance_count": 31
+        },
+        {
+          "template": "Blade 07 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 160,
+          "instance_count": 27
+        },
+        {
+          "template": "Blade 08 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 168,
+          "instance_count": 19
+        },
+        {
+          "template": "Blade 09 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 160,
+          "instance_count": 18
+        },
+        {
+          "template": "Blade 10 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 160,
+          "instance_count": 25
+        },
+        {
+          "template": "Blade 11 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 170,
+          "instance_count": 23
+        },
+        {
+          "template": "Blade 12 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 160,
+          "instance_count": 30
+        },
+        {
+          "template": "Blade 13 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 190,
+          "instance_count": 26
+        },
+        {
+          "template": "Blade 14 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 175,
+          "instance_count": 26
+        },
+        {
+          "template": "Blade 15 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 175,
+          "instance_count": 24
+        },
+        {
+          "template": "Blade 16 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 179,
+          "instance_count": 29
+        },
+        {
+          "template": "Blade 17 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 175,
+          "instance_count": 40
+        },
+        {
+          "template": "Blade 18 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 210,
+          "instance_count": 26
+        },
+        {
+          "template": "Blade 19 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 175,
+          "instance_count": 35
+        },
+        {
+          "template": "Blade 20 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 184,
+          "instance_count": 26
+        },
+        {
+          "template": "Blade 21 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 203,
+          "instance_count": 27
+        }
+      ],
+      "counts": {
+        "01 • Flowering spurs": 4471,
+        "03 • Axillary clusters": 19824,
+        "04 • Leaf fans": 352,
+        "05 • Scattered petals": 383,
+        "Renewal | wood retained over winter": 3,
+        "Fan | clustered flowers": 4483,
+        "Fan | alternate blades": 226,
+        "Fan | falling petals": 81,
+        "Renewal | resting tips 1": 282
+      },
+      "ancestors": "01918e444272490081a93f8e347ca5f57f291d1b333a1a4e17b15122d2ae3370",
+      "pose_hash": "0ee69d26e0aadde0a430fa6113c19ca13ed007174b3352a00ad43d2e821e89b9"
+    },
+    {
+      "frame": 1403,
+      "maximum_template_mm": 1.1057122945785522,
+      "maximum_upper_petiole_mm": 0.13482622802257538,
+      "max_world_lamina_bound_mm": 0.9394805152549516,
+      "instances_with_active_geometry": 44584,
+      "detail": [
+        {
+          "template": "Blade 00 | source leaf",
+          "upper_petiole_max_mm": 0.04649832472205162,
+          "blade_max_mm": 0.3692380487918854,
+          "seats_exact": 158,
+          "instance_count": 2038
+        },
+        {
+          "template": "Blade 01 | source leaf",
+          "upper_petiole_max_mm": 0.03757485747337341,
+          "blade_max_mm": 1.1057122945785522,
+          "seats_exact": 175,
+          "instance_count": 1992
+        },
+        {
+          "template": "Blade 02 | source leaf",
+          "upper_petiole_max_mm": 0.08911964297294617,
+          "blade_max_mm": 0.5173135995864868,
+          "seats_exact": 150,
+          "instance_count": 2062
+        },
+        {
+          "template": "Blade 03 | source leaf",
+          "upper_petiole_max_mm": 0.012792542576789856,
+          "blade_max_mm": 0.1633666753768921,
+          "seats_exact": 160,
+          "instance_count": 1905
+        },
+        {
+          "template": "Blade 04 | source leaf",
+          "upper_petiole_max_mm": 0.01355311181396246,
+          "blade_max_mm": 0.11971718072891235,
+          "seats_exact": 160,
+          "instance_count": 1941
+        },
+        {
+          "template": "Blade 05 | source leaf",
+          "upper_petiole_max_mm": 0.060761477798223495,
+          "blade_max_mm": 0.49908268451690674,
+          "seats_exact": 160,
+          "instance_count": 2039
+        },
+        {
+          "template": "Blade 06 | source leaf",
+          "upper_petiole_max_mm": 0.13482622802257538,
+          "blade_max_mm": 0.8589276671409607,
+          "seats_exact": 150,
+          "instance_count": 1999
+        },
+        {
+          "template": "Blade 07 | source leaf",
+          "upper_petiole_max_mm": 0.0792708694934845,
+          "blade_max_mm": 0.8638836741447449,
+          "seats_exact": 160,
+          "instance_count": 2145
+        },
+        {
+          "template": "Blade 08 | source leaf",
+          "upper_petiole_max_mm": 0.009242821484804153,
+          "blade_max_mm": 0.16133174300193787,
+          "seats_exact": 168,
+          "instance_count": 2146
+        },
+        {
+          "template": "Blade 09 | source leaf",
+          "upper_petiole_max_mm": 0.014977759681642056,
+          "blade_max_mm": 0.2188476175069809,
+          "seats_exact": 160,
+          "instance_count": 2050
+        },
+        {
+          "template": "Blade 10 | source leaf",
+          "upper_petiole_max_mm": 0.06800238788127899,
+          "blade_max_mm": 0.6703279614448547,
+          "seats_exact": 160,
+          "instance_count": 1961
+        },
+        {
+          "template": "Blade 11 | source leaf",
+          "upper_petiole_max_mm": 0.02054918371140957,
+          "blade_max_mm": 0.43691548705101013,
+          "seats_exact": 170,
+          "instance_count": 1998
+        },
+        {
+          "template": "Blade 12 | source leaf",
+          "upper_petiole_max_mm": 0.028451472520828247,
+          "blade_max_mm": 0.3927875757217407,
+          "seats_exact": 160,
+          "instance_count": 2013
+        },
+        {
+          "template": "Blade 13 | source leaf",
+          "upper_petiole_max_mm": 0.008793129585683346,
+          "blade_max_mm": 0.4024108052253723,
+          "seats_exact": 190,
+          "instance_count": 2027
+        },
+        {
+          "template": "Blade 14 | source leaf",
+          "upper_petiole_max_mm": 0.05277692899107933,
+          "blade_max_mm": 0.9328593611717224,
+          "seats_exact": 175,
+          "instance_count": 1959
+        },
+        {
+          "template": "Blade 15 | source leaf",
+          "upper_petiole_max_mm": 0.028265178203582764,
+          "blade_max_mm": 0.5587617754936218,
+          "seats_exact": 175,
+          "instance_count": 1960
+        },
+        {
+          "template": "Blade 16 | source leaf",
+          "upper_petiole_max_mm": 0.001463068649172783,
+          "blade_max_mm": 0.03632152080535889,
+          "seats_exact": 179,
+          "instance_count": 2003
+        },
+        {
+          "template": "Blade 17 | source leaf",
+          "upper_petiole_max_mm": 0.003584071760997176,
+          "blade_max_mm": 0.07607734203338623,
+          "seats_exact": 175,
+          "instance_count": 2110
+        },
+        {
+          "template": "Blade 18 | source leaf",
+          "upper_petiole_max_mm": 0.004835807718336582,
+          "blade_max_mm": 0.45623472332954407,
+          "seats_exact": 210,
+          "instance_count": 2069
+        },
+        {
+          "template": "Blade 19 | source leaf",
+          "upper_petiole_max_mm": 0.053302839398384094,
+          "blade_max_mm": 1.027951955795288,
+          "seats_exact": 175,
+          "instance_count": 2025
+        },
+        {
+          "template": "Blade 20 | source leaf",
+          "upper_petiole_max_mm": 0.024257108569145203,
+          "blade_max_mm": 0.6317307949066162,
+          "seats_exact": 184,
+          "instance_count": 2023
+        },
+        {
+          "template": "Blade 21 | source leaf",
+          "upper_petiole_max_mm": 0.002835936611518264,
+          "blade_max_mm": 0.22413159906864166,
+          "seats_exact": 203,
+          "instance_count": 2119
+        }
+      ],
+      "counts": {
+        "01 • Flowering spurs": 4471,
+        "03 • Axillary clusters": 17892,
+        "04 • Leaf fans": 35186,
+        "05 • Scattered petals": 11067,
+        "Renewal | wood retained over winter": 281,
+        "Fan | clustered flowers": 3982,
+        "Fan | alternate blades": 8840,
+        "Fan | falling petals": 2517,
+        "Renewal | petioles and blades": 558,
+        "Renewal | resting tips 1": 239
+      },
+      "ancestors": "be94f892f87695efe8ed8436526644d02d6c1de36410f2c368fb796b57c311d1",
+      "pose_hash": "9c8c81473aa73b2983773c15248a8dab9cf832ab21415702e37c3b2196344234"
+    },
+    {
+      "frame": 1419,
+      "maximum_template_mm": 3.8661282062530518,
+      "maximum_upper_petiole_mm": 0.30171045660972595,
+      "max_world_lamina_bound_mm": 5.287913756172393,
+      "instances_with_active_geometry": 45979,
+      "detail": [
+        {
+          "template": "Blade 00 | source leaf",
+          "upper_petiole_max_mm": 0.26008540391921997,
+          "blade_max_mm": 2.0767955780029297,
+          "seats_exact": 158,
+          "instance_count": 2089
+        },
+        {
+          "template": "Blade 01 | source leaf",
+          "upper_petiole_max_mm": 0.13155563175678253,
+          "blade_max_mm": 3.8661282062530518,
+          "seats_exact": 175,
+          "instance_count": 2066
+        },
+        {
+          "template": "Blade 02 | source leaf",
+          "upper_petiole_max_mm": 0.22744131088256836,
+          "blade_max_mm": 1.3331024646759033,
+          "seats_exact": 150,
+          "instance_count": 2134
+        },
+        {
+          "template": "Blade 03 | source leaf",
+          "upper_petiole_max_mm": 0.01162711437791586,
+          "blade_max_mm": 0.14873361587524414,
+          "seats_exact": 160,
+          "instance_count": 1964
+        },
+        {
+          "template": "Blade 04 | source leaf",
+          "upper_petiole_max_mm": 0.23063449561595917,
+          "blade_max_mm": 2.0341508388519287,
+          "seats_exact": 160,
+          "instance_count": 2022
+        },
+        {
+          "template": "Blade 05 | source leaf",
+          "upper_petiole_max_mm": 0.30171045660972595,
+          "blade_max_mm": 2.47635817527771,
+          "seats_exact": 160,
+          "instance_count": 2101
+        },
+        {
+          "template": "Blade 06 | source leaf",
+          "upper_petiole_max_mm": 0.20529402792453766,
+          "blade_max_mm": 1.3025099039077759,
+          "seats_exact": 150,
+          "instance_count": 2062
+        },
+        {
+          "template": "Blade 07 | source leaf",
+          "upper_petiole_max_mm": 0.011280033737421036,
+          "blade_max_mm": 0.12375374883413315,
+          "seats_exact": 160,
+          "instance_count": 2194
+        },
+        {
+          "template": "Blade 08 | source leaf",
+          "upper_petiole_max_mm": 0.06983701139688492,
+          "blade_max_mm": 1.2058264017105103,
+          "seats_exact": 168,
+          "instance_count": 2214
+        },
+        {
+          "template": "Blade 09 | source leaf",
+          "upper_petiole_max_mm": 0.15996500849723816,
+          "blade_max_mm": 2.345644235610962,
+          "seats_exact": 160,
+          "instance_count": 2120
+        },
+        {
+          "template": "Blade 10 | source leaf",
+          "upper_petiole_max_mm": 0.19184868037700653,
+          "blade_max_mm": 1.8934060335159302,
+          "seats_exact": 160,
+          "instance_count": 2023
+        },
+        {
+          "template": "Blade 11 | source leaf",
+          "upper_petiole_max_mm": 0.04042428731918335,
+          "blade_max_mm": 0.8608854413032532,
+          "seats_exact": 170,
+          "instance_count": 2048
+        },
+        {
+          "template": "Blade 12 | source leaf",
+          "upper_petiole_max_mm": 0.08248977363109589,
+          "blade_max_mm": 1.136025309562683,
+          "seats_exact": 160,
+          "instance_count": 2082
+        },
+        {
+          "template": "Blade 13 | source leaf",
+          "upper_petiole_max_mm": 0.044091179966926575,
+          "blade_max_mm": 2.0165772438049316,
+          "seats_exact": 190,
+          "instance_count": 2077
+        },
+        {
+          "template": "Blade 14 | source leaf",
+          "upper_petiole_max_mm": 0.1322403997182846,
+          "blade_max_mm": 2.3523192405700684,
+          "seats_exact": 175,
+          "instance_count": 2030
+        },
+        {
+          "template": "Blade 15 | source leaf",
+          "upper_petiole_max_mm": 0.049314990639686584,
+          "blade_max_mm": 0.9667707681655884,
+          "seats_exact": 175,
+          "instance_count": 2013
+        },
+        {
+          "template": "Blade 16 | source leaf",
+          "upper_petiole_max_mm": 0.012350027449429035,
+          "blade_max_mm": 0.30780401825904846,
+          "seats_exact": 179,
+          "instance_count": 2062
+        },
+        {
+          "template": "Blade 17 | source leaf",
+          "upper_petiole_max_mm": 0.1207960918545723,
+          "blade_max_mm": 2.560943365097046,
+          "seats_exact": 175,
+          "instance_count": 2175
+        },
+        {
+          "template": "Blade 18 | source leaf",
+          "upper_petiole_max_mm": 0.02140428125858307,
+          "blade_max_mm": 2.0190656185150146,
+          "seats_exact": 210,
+          "instance_count": 2140
+        },
+        {
+          "template": "Blade 19 | source leaf",
+          "upper_petiole_max_mm": 0.049029625952243805,
+          "blade_max_mm": 0.9485566020011902,
+          "seats_exact": 175,
+          "instance_count": 2097
+        },
+        {
+          "template": "Blade 20 | source leaf",
+          "upper_petiole_max_mm": 0.01960870809853077,
+          "blade_max_mm": 0.5113090872764587,
+          "seats_exact": 184,
+          "instance_count": 2076
+        },
+        {
+          "template": "Blade 21 | source leaf",
+          "upper_petiole_max_mm": 0.017477786168456078,
+          "blade_max_mm": 1.3977547883987427,
+          "seats_exact": 203,
+          "instance_count": 2190
+        }
+      ],
+      "counts": {
+        "01 • Flowering spurs": 4471,
+        "03 • Axillary clusters": 2162,
+        "04 • Leaf fans": 35521,
+        "05 • Scattered petals": 11316,
+        "Renewal | wood retained over winter": 282,
+        "Fan | clustered flowers": 361,
+        "Fan | alternate blades": 8972,
+        "Fan | falling petals": 2541,
+        "Renewal | petioles and blades": 1486,
+        "Renewal | resting tips 1": 5
+      },
+      "ancestors": "e939d24022bc20275e48adc6e4e9df42389a4dca1472d35f1c60ab85dba9c04c",
+      "pose_hash": "ea37c6ceb1b8712be5e43ae43ebeedf1ecf08ef6bd7ae4a8c21ad823cea0699d"
+    },
+    {
+      "frame": 1449,
+      "maximum_template_mm": 0.9770413041114807,
+      "maximum_upper_petiole_mm": 0.07980673015117645,
+      "max_world_lamina_bound_mm": 1.3990621152893452,
+      "instances_with_active_geometry": 46449,
+      "detail": [
+        {
+          "template": "Blade 00 | source leaf",
+          "upper_petiole_max_mm": 0.07276156544685364,
+          "blade_max_mm": 0.5783373117446899,
+          "seats_exact": 158,
+          "instance_count": 2120
+        },
+        {
+          "template": "Blade 01 | source leaf",
+          "upper_petiole_max_mm": 0.03331804275512695,
+          "blade_max_mm": 0.9770413041114807,
+          "seats_exact": 175,
+          "instance_count": 2092
+        },
+        {
+          "template": "Blade 02 | source leaf",
+          "upper_petiole_max_mm": 0.018168460577726364,
+          "blade_max_mm": 0.10661860555410385,
+          "seats_exact": 150,
+          "instance_count": 2157
+        },
+        {
+          "template": "Blade 03 | source leaf",
+          "upper_petiole_max_mm": 0.027094576507806778,
+          "blade_max_mm": 0.3461833894252777,
+          "seats_exact": 160,
+          "instance_count": 1984
+        },
+        {
+          "template": "Blade 04 | source leaf",
+          "upper_petiole_max_mm": 0.07980673015117645,
+          "blade_max_mm": 0.7040007710456848,
+          "seats_exact": 160,
+          "instance_count": 2043
+        },
+        {
+          "template": "Blade 05 | source leaf",
+          "upper_petiole_max_mm": 0.05336093157529831,
+          "blade_max_mm": 0.4365321695804596,
+          "seats_exact": 160,
+          "instance_count": 2113
+        },
+        {
+          "template": "Blade 06 | source leaf",
+          "upper_petiole_max_mm": 0.04393058270215988,
+          "blade_max_mm": 0.27788686752319336,
+          "seats_exact": 150,
+          "instance_count": 2080
+        },
+        {
+          "template": "Blade 07 | source leaf",
+          "upper_petiole_max_mm": 0.03530909866094589,
+          "blade_max_mm": 0.38718727231025696,
+          "seats_exact": 160,
+          "instance_count": 2216
+        },
+        {
+          "template": "Blade 08 | source leaf",
+          "upper_petiole_max_mm": 0.028541075065732002,
+          "blade_max_mm": 0.493121862411499,
+          "seats_exact": 168,
+          "instance_count": 2231
+        },
+        {
+          "template": "Blade 09 | source leaf",
+          "upper_petiole_max_mm": 0.04398481920361519,
+          "blade_max_mm": 0.6443994641304016,
+          "seats_exact": 160,
+          "instance_count": 2137
+        },
+        {
+          "template": "Blade 10 | source leaf",
+          "upper_petiole_max_mm": 0.021156540140509605,
+          "blade_max_mm": 0.20803463459014893,
+          "seats_exact": 160,
+          "instance_count": 2052
+        },
+        {
+          "template": "Blade 11 | source leaf",
+          "upper_petiole_max_mm": 0.014038239605724812,
+          "blade_max_mm": 0.298730731010437,
+          "seats_exact": 170,
+          "instance_count": 2062
+        },
+        {
+          "template": "Blade 12 | source leaf",
+          "upper_petiole_max_mm": 0.030247533693909645,
+          "blade_max_mm": 0.415363609790802,
+          "seats_exact": 160,
+          "instance_count": 2102
+        },
+        {
+          "template": "Blade 13 | source leaf",
+          "upper_petiole_max_mm": 0.010367130860686302,
+          "blade_max_mm": 0.47506681084632874,
+          "seats_exact": 190,
+          "instance_count": 2099
+        },
+        {
+          "template": "Blade 14 | source leaf",
+          "upper_petiole_max_mm": 0.030570052564144135,
+          "blade_max_mm": 0.5415416955947876,
+          "seats_exact": 175,
+          "instance_count": 2047
+        },
+        {
+          "template": "Blade 15 | source leaf",
+          "upper_petiole_max_mm": 0.0008896062499843538,
+          "blade_max_mm": 0.017462922260165215,
+          "seats_exact": 175,
+          "instance_count": 2037
+        },
+        {
+          "template": "Blade 16 | source leaf",
+          "upper_petiole_max_mm": 0.015027929097414017,
+          "blade_max_mm": 0.3745449185371399,
+          "seats_exact": 179,
+          "instance_count": 2089
+        },
+        {
+          "template": "Blade 17 | source leaf",
+          "upper_petiole_max_mm": 0.038162149488925934,
+          "blade_max_mm": 0.8059350252151489,
+          "seats_exact": 175,
+          "instance_count": 2201
+        },
+        {
+          "template": "Blade 18 | source leaf",
+          "upper_petiole_max_mm": 0.0033531798981130123,
+          "blade_max_mm": 0.31558945775032043,
+          "seats_exact": 210,
+          "instance_count": 2157
+        },
+        {
+          "template": "Blade 19 | source leaf",
+          "upper_petiole_max_mm": 0.007825018838047981,
+          "blade_max_mm": 0.15185828506946564,
+          "seats_exact": 175,
+          "instance_count": 2114
+        },
+        {
+          "template": "Blade 20 | source leaf",
+          "upper_petiole_max_mm": 0.017446717247366905,
+          "blade_max_mm": 0.45564237236976624,
+          "seats_exact": 184,
+          "instance_count": 2098
+        },
+        {
+          "template": "Blade 21 | source leaf",
+          "upper_petiole_max_mm": 0.005398445297032595,
+          "blade_max_mm": 0.42864570021629333,
+          "seats_exact": 203,
+          "instance_count": 2218
+        }
+      ],
+      "counts": {
+        "01 • Flowering spurs": 4471,
+        "03 • Axillary clusters": 1367,
+        "04 • Leaf fans": 35521,
+        "05 • Scattered petals": 6775,
+        "Renewal | wood retained over winter": 246,
+        "Fan | clustered flowers": 272,
+        "Fan | alternate blades": 8972,
+        "Fan | falling petals": 1321,
+        "Renewal | petioles and blades": 1956
+      },
+      "ancestors": "c1cd31ef467eb488dcc6848bc416dacc71d0e65e595f1f33152178be3e0aadde",
+      "pose_hash": "eb804baa91cee83b8b3f0df3d68fa2ddef441328d584719a442b4e74b931598a"
+    },
+    {
+      "frame": 1456,
+      "maximum_template_mm": 2.280082941055298,
+      "maximum_upper_petiole_mm": 0.20991744101047516,
+      "max_world_lamina_bound_mm": 3.2951110694341392,
+      "instances_with_active_geometry": 46450,
+      "detail": [
+        {
+          "template": "Blade 00 | source leaf",
+          "upper_petiole_max_mm": 0.12098435312509537,
+          "blade_max_mm": 0.9607608914375305,
+          "seats_exact": 158,
+          "instance_count": 2120
+        },
+        {
+          "template": "Blade 01 | source leaf",
+          "upper_petiole_max_mm": 0.03690570592880249,
+          "blade_max_mm": 1.082107424736023,
+          "seats_exact": 175,
+          "instance_count": 2092
+        },
+        {
+          "template": "Blade 02 | source leaf",
+          "upper_petiole_max_mm": 0.2056163251399994,
+          "blade_max_mm": 1.1972739696502686,
+          "seats_exact": 150,
+          "instance_count": 2157
+        },
+        {
+          "template": "Blade 03 | source leaf",
+          "upper_petiole_max_mm": 0.11978265643119812,
+          "blade_max_mm": 1.5317665338516235,
+          "seats_exact": 160,
+          "instance_count": 1984
+        },
+        {
+          "template": "Blade 04 | source leaf",
+          "upper_petiole_max_mm": 0.11510416120290756,
+          "blade_max_mm": 1.0185779333114624,
+          "seats_exact": 160,
+          "instance_count": 2043
+        },
+        {
+          "template": "Blade 05 | source leaf",
+          "upper_petiole_max_mm": 0.004425607621669769,
+          "blade_max_mm": 0.03613490238785744,
+          "seats_exact": 160,
+          "instance_count": 2113
+        },
+        {
+          "template": "Blade 06 | source leaf",
+          "upper_petiole_max_mm": 0.20991744101047516,
+          "blade_max_mm": 1.3298827409744263,
+          "seats_exact": 150,
+          "instance_count": 2080
+        },
+        {
+          "template": "Blade 07 | source leaf",
+          "upper_petiole_max_mm": 0.20792068541049957,
+          "blade_max_mm": 2.280082941055298,
+          "seats_exact": 160,
+          "instance_count": 2216
+        },
+        {
+          "template": "Blade 08 | source leaf",
+          "upper_petiole_max_mm": 0.08039069175720215,
+          "blade_max_mm": 1.3943005800247192,
+          "seats_exact": 168,
+          "instance_count": 2231
+        },
+        {
+          "template": "Blade 09 | source leaf",
+          "upper_petiole_max_mm": 0.001635695924051106,
+          "blade_max_mm": 0.023822739720344543,
+          "seats_exact": 160,
+          "instance_count": 2137
+        },
+        {
+          "template": "Blade 10 | source leaf",
+          "upper_petiole_max_mm": 0.09623315930366516,
+          "blade_max_mm": 0.9486290216445923,
+          "seats_exact": 160,
+          "instance_count": 2052
+        },
+        {
+          "template": "Blade 11 | source leaf",
+          "upper_petiole_max_mm": 0.07397780567407608,
+          "blade_max_mm": 1.5778217315673828,
+          "seats_exact": 170,
+          "instance_count": 2062
+        },
+        {
+          "template": "Blade 12 | source leaf",
+          "upper_petiole_max_mm": 0.09901944547891617,
+          "blade_max_mm": 1.3552769422531128,
+          "seats_exact": 160,
+          "instance_count": 2102
+        },
+        {
+          "template": "Blade 13 | source leaf",
+          "upper_petiole_max_mm": 0.010865529999136925,
+          "blade_max_mm": 0.4977852702140808,
+          "seats_exact": 190,
+          "instance_count": 2100
+        },
+        {
+          "template": "Blade 14 | source leaf",
+          "upper_petiole_max_mm": 0.06466180086135864,
+          "blade_max_mm": 1.1445595026016235,
+          "seats_exact": 175,
+          "instance_count": 2047
+        },
+        {
+          "template": "Blade 15 | source leaf",
+          "upper_petiole_max_mm": 0.07358428090810776,
+          "blade_max_mm": 1.4548519849777222,
+          "seats_exact": 175,
+          "instance_count": 2037
+        },
+        {
+          "template": "Blade 16 | source leaf",
+          "upper_petiole_max_mm": 0.057236991822719574,
+          "blade_max_mm": 1.4181315898895264,
+          "seats_exact": 179,
+          "instance_count": 2089
+        },
+        {
+          "template": "Blade 17 | source leaf",
+          "upper_petiole_max_mm": 0.0338204950094223,
+          "blade_max_mm": 0.7140310406684875,
+          "seats_exact": 175,
+          "instance_count": 2201
+        },
+        {
+          "template": "Blade 18 | source leaf",
+          "upper_petiole_max_mm": 0.0037726755253970623,
+          "blade_max_mm": 0.3557415306568146,
+          "seats_exact": 210,
+          "instance_count": 2157
+        },
+        {
+          "template": "Blade 19 | source leaf",
+          "upper_petiole_max_mm": 0.08550910651683807,
+          "blade_max_mm": 1.6574896574020386,
+          "seats_exact": 175,
+          "instance_count": 2114
+        },
+        {
+          "template": "Blade 20 | source leaf",
+          "upper_petiole_max_mm": 0.07146301120519638,
+          "blade_max_mm": 1.864871621131897,
+          "seats_exact": 184,
+          "instance_count": 2098
+        },
+        {
+          "template": "Blade 21 | source leaf",
+          "upper_petiole_max_mm": 0.011801572516560555,
+          "blade_max_mm": 0.9317430853843689,
+          "seats_exact": 203,
+          "instance_count": 2218
+        }
+      ],
+      "counts": {
+        "01 • Flowering spurs": 4471,
+        "03 • Axillary clusters": 1367,
+        "04 • Leaf fans": 35521,
+        "05 • Scattered petals": 2100,
+        "Renewal | wood retained over winter": 150,
+        "Fan | clustered flowers": 272,
+        "Fan | alternate blades": 8972,
+        "Fan | falling petals": 232,
+        "Renewal | petioles and blades": 1957
+      },
+      "ancestors": "66762cdfad1822513f7d6820676c8f27e695feb9ed520573812d6b9a5d517ef0",
+      "pose_hash": "f0ae29a038aacad8936f6623bc65ba2a1553c3b7dc59f4e3070f52526fccaa2b"
+    },
+    {
+      "frame": 1469,
+      "maximum_template_mm": 0.0,
+      "maximum_upper_petiole_mm": 0.0,
+      "max_world_lamina_bound_mm": 0.0,
+      "instances_with_active_geometry": 0,
+      "detail": [
+        {
+          "template": "Blade 00 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 158,
+          "instance_count": 2120
+        },
+        {
+          "template": "Blade 01 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 175,
+          "instance_count": 2092
+        },
+        {
+          "template": "Blade 02 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 150,
+          "instance_count": 2157
+        },
+        {
+          "template": "Blade 03 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 160,
+          "instance_count": 1984
+        },
+        {
+          "template": "Blade 04 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 160,
+          "instance_count": 2043
+        },
+        {
+          "template": "Blade 05 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 160,
+          "instance_count": 2113
+        },
+        {
+          "template": "Blade 06 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 150,
+          "instance_count": 2080
+        },
+        {
+          "template": "Blade 07 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 160,
+          "instance_count": 2216
+        },
+        {
+          "template": "Blade 08 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 168,
+          "instance_count": 2231
+        },
+        {
+          "template": "Blade 09 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 160,
+          "instance_count": 2137
+        },
+        {
+          "template": "Blade 10 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 160,
+          "instance_count": 2052
+        },
+        {
+          "template": "Blade 11 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 170,
+          "instance_count": 2062
+        },
+        {
+          "template": "Blade 12 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 160,
+          "instance_count": 2102
+        },
+        {
+          "template": "Blade 13 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 190,
+          "instance_count": 2100
+        },
+        {
+          "template": "Blade 14 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 175,
+          "instance_count": 2047
+        },
+        {
+          "template": "Blade 15 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 175,
+          "instance_count": 2037
+        },
+        {
+          "template": "Blade 16 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 179,
+          "instance_count": 2089
+        },
+        {
+          "template": "Blade 17 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 175,
+          "instance_count": 2201
+        },
+        {
+          "template": "Blade 18 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 210,
+          "instance_count": 2157
+        },
+        {
+          "template": "Blade 19 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 175,
+          "instance_count": 2114
+        },
+        {
+          "template": "Blade 20 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 184,
+          "instance_count": 2098
+        },
+        {
+          "template": "Blade 21 | source leaf",
+          "upper_petiole_max_mm": 0.0,
+          "blade_max_mm": 0.0,
+          "seats_exact": 203,
+          "instance_count": 2218
+        }
+      ],
+      "counts": {
+        "01 • Flowering spurs": 4471,
+        "03 • Axillary clusters": 1297,
+        "04 • Leaf fans": 35521,
+        "Fan | clustered flowers": 256,
+        "Fan | alternate blades": 8972,
+        "Renewal | petioles and blades": 1957
+      },
+      "ancestors": "b5cc591958dc482e860d28e9c3a8549045c4e704a0a2b1b3689b759a134fc078",
+      "pose_hash": "5619b9cbdf0d76025634f95a00f7fd55916ec72f8f9e6c7db8222b69aa7df78b"
+    }
+  ],
+  "qualification": "Maximum world displacement is bounded by measured local template delta multiplied by a conservative original instance transform norm. These do not measure CFD, leaf collisions, field timing, or literal orchard aerodynamics."
+}

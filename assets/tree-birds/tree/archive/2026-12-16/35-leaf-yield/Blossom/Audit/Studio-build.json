@@ -1,0 +1,689 @@
+{
+  "input_name": "Yoshino-Living-Seam-Studio.blend",
+  "input_sha256": "8c5bfe39d60c1cf3250bdf505518fc6d199e97c7278bcd1222187e8b9528bd9d",
+  "output": "Yoshino-Leaf-Yield-Studio.blend",
+  "output_sha256": "452358bdfe6dd1d469bed03f324bb0035ef3bac4ca731abcce646386f30e30f4",
+  "output_bytes": 66372835,
+  "method": "Do not replace existing rib torsion. Bend the native already-deployed leaf in the petiole above a protected socket. The branch wind remains exact.",
+  "inherited_breeze": "Yoshino | irregular breeze, loading and recovery",
+  "guarded_living_windows": [
+    [
+      1.0,
+      23.0,
+      4.0,
+      5.5
+    ],
+    [
+      93.0,
+      132.0,
+      6.0,
+      7.0
+    ],
+    [
+      198.0,
+      237.0,
+      6.0,
+      7.0
+    ],
+    [
+      303.0,
+      342.0,
+      6.0,
+      7.0
+    ],
+    [
+      408.0,
+      447.0,
+      6.0,
+      7.0
+    ],
+    [
+      513.0,
+      552.0,
+      6.0,
+      7.0
+    ],
+    [
+      618.0,
+      657.0,
+      6.0,
+      7.0
+    ],
+    [
+      723.0,
+      762.0,
+      6.0,
+      7.0
+    ],
+    [
+      828.0,
+      867.0,
+      6.0,
+      7.0
+    ],
+    [
+      933.0,
+      972.0,
+      6.0,
+      7.0
+    ],
+    [
+      1038.0,
+      1077.0,
+      6.0,
+      7.0
+    ],
+    [
+      1143.0,
+      1182.0,
+      6.0,
+      7.0
+    ],
+    [
+      1248.0,
+      1287.0,
+      6.0,
+      7.0
+    ],
+    [
+      1389.0,
+      1469.0,
+      6.0,
+      10.0
+    ],
+    [
+      1632.0,
+      1698.0,
+      6.0,
+      7.0
+    ]
+  ],
+  "breeze_samples": [
+    [
+      1.0,
+      0.0,
+      0.09147227020263672,
+      -0.006791159439086916
+    ],
+    [
+      5.0,
+      1.0,
+      0.3549272097423965,
+      -0.0256760615800242
+    ],
+    [
+      7.0,
+      1.0,
+      0.38775045736990443,
+      -0.017244817870697905
+    ],
+    [
+      10.0,
+      1.0,
+      0.40832857191668853,
+      0.02325669045133833
+    ],
+    [
+      14.0,
+      1.0,
+      0.47215013009681917,
+      0.0736182135264618
+    ],
+    [
+      22.0,
+      0.0449050300836381,
+      0.323489937689739,
+      -0.09356780608187514
+    ],
+    [
+      113.0,
+      1.0,
+      0.24168084996303557,
+      0.004942800801026697
+    ],
+    [
+      216.0,
+      1.0,
+      -0.288847353938913,
+      0.060438584418687866
+    ],
+    [
+      337.0,
+      0.8552983875766048,
+      0.045486262362701466,
+      0.022634548205032218
+    ],
+    [
+      843.0,
+      1.0,
+      -0.14732436626970452,
+      0.031369142184660546
+    ],
+    [
+      1403.0,
+      1.0,
+      0.10931127678807727,
+      -0.0899141320345445
+    ],
+    [
+      1419.0,
+      1.0,
+      -0.007016874056328741,
+      0.23131327408210492
+    ],
+    [
+      1456.0,
+      1.0,
+      0.16017104098855248,
+      0.0036809372940569286
+    ],
+    [
+      1469.0,
+      0.0,
+      0.09840688168891565,
+      -0.08951670982857826
+    ],
+    [
+      1522.0,
+      0.0,
+      -0.03226709290155418,
+      0.10045497315538708
+    ],
+    [
+      1567.0,
+      0.0,
+      0.04520392284893214,
+      -0.22518440562252512
+    ],
+    [
+      1632.0,
+      0.0,
+      0.17119879117314396,
+      0.1489126267254666
+    ],
+    [
+      1646.0,
+      1.0,
+      -0.1783030536091149,
+      -0.1902088415898229
+    ],
+    [
+      1685.0,
+      1.0,
+      -0.013680331091933107,
+      0.05541090832747829
+    ],
+    [
+      1702.0,
+      0.0,
+      0.3130120767189271,
+      -0.12421318347505793
+    ]
+  ],
+  "templates": [
+    {
+      "template": "Blade 00 | source leaf",
+      "vertices": 1808,
+      "protected_seat_vertices": 158,
+      "root_index": 807,
+      "hinge_weights_sha256": "a0ef4ef077efa1cd797352ef7778c809122249e17cbc510f0d4a6e2b2a548772",
+      "native_rib_action": "KeyAction.003",
+      "variables": {
+        "Cross axis": [
+          0.986604455198414,
+          0.1631307726415859,
+          -1.0745976472997625e-08
+        ],
+        "Socket index": 807,
+        "East weight": 0.028378085085172013,
+        "North weight": 0.09767800954580198,
+        "Release east": -0.004933941112473639,
+        "Release north": 0.010360451679530263,
+        "Lamina length": 0.0992225110530854
+      }
+    },
+    {
+      "template": "Blade 01 | source leaf",
+      "vertices": 1869,
+      "protected_seat_vertices": 175,
+      "root_index": 861,
+      "hinge_weights_sha256": "e59f8a3c9f9e8b0474805697af21db2ff80c20b1b76308551caafa7d583ab827",
+      "native_rib_action": "Key.001Action.008",
+      "variables": {
+        "Cross axis": [
+          0.9814584959160886,
+          -0.19167477871156818,
+          -2.105512646723359e-08
+        ],
+        "Socket index": 861,
+        "East weight": 0.047125462054774914,
+        "North weight": -0.09538366489891828,
+        "Release east": 0.013239778190618466,
+        "Release north": 0.009586612218515644,
+        "Lamina length": 0.13023732602596286
+      }
+    },
+    {
+      "template": "Blade 02 | source leaf",
+      "vertices": 1930,
+      "protected_seat_vertices": 150,
+      "root_index": 915,
+      "hinge_weights_sha256": "7f18b36e102ff000443661188056bf32941cd12daacf556552fe6d86537f4450",
+      "native_rib_action": "Key.002Action.003",
+      "variables": {
+        "Cross axis": [
+          0.7651232254945344,
+          -0.6438838791341461,
+          6.291361323438822e-08
+        ],
+        "Socket index": 915,
+        "East weight": -0.07811051666981571,
+        "North weight": 0.030321429362838614,
+        "Release east": -0.013023606870845963,
+        "Release north": -0.012074274620455737,
+        "Lamina length": 0.08278255164623344
+      }
+    },
+    {
+      "template": "Blade 03 | source leaf",
+      "vertices": 1991,
+      "protected_seat_vertices": 160,
+      "root_index": 969,
+      "hinge_weights_sha256": "b5b529363a1e97980f762b16770da9423c559ce6cb9577cad18375e65e859961",
+      "native_rib_action": "Key.003Action.003",
+      "variables": {
+        "Cross axis": [
+          0.9532422276972733,
+          0.30220730523059736,
+          1.9728818990209268e-08
+        ],
+        "Socket index": 969,
+        "East weight": 0.08852996920967836,
+        "North weight": 0.03447493885101165,
+        "Release east": 0.01280133671300196,
+        "Release north": 0.013740111181054507,
+        "Lamina length": 0.08999788761138917
+      }
+    },
+    {
+      "template": "Blade 04 | source leaf",
+      "vertices": 2052,
+      "protected_seat_vertices": 160,
+      "root_index": 1020,
+      "hinge_weights_sha256": "c35e00e783e550ce59f1b165f1809ec5a7cf58d92821326d2ffb1ac7f73eb004",
+      "native_rib_action": "Key.004Action.003",
+      "variables": {
+        "Cross axis": [
+          0.8847077019706775,
+          0.4661462024663109,
+          -1.2580701066795638e-08
+        ],
+        "Socket index": 1020,
+        "East weight": -0.04849569475224706,
+        "North weight": -0.09842156223562507,
+        "Release east": 0.014047271227688323,
+        "Release north": -0.00534736820728305,
+        "Lamina length": 0.07958341389894526
+      }
+    },
+    {
+      "template": "Blade 05 | source leaf",
+      "vertices": 1843,
+      "protected_seat_vertices": 160,
+      "root_index": 804,
+      "hinge_weights_sha256": "fd89d8feacb43ffa6a1b53d9df672030e59d219b43727f80e2bfb9d362676868",
+      "native_rib_action": "Key.005Action.003",
+      "variables": {
+        "Cross axis": [
+          0.9895538797231468,
+          0.1441635152348483,
+          7.479915342287361e-09
+        ],
+        "Socket index": 804,
+        "East weight": -0.02468590212280754,
+        "North weight": 0.0846320206396029,
+        "Release east": -0.014231284573930787,
+        "Release north": 0.0016791479429435398,
+        "Lamina length": 0.10282012075185805
+      }
+    },
+    {
+      "template": "Blade 06 | source leaf",
+      "vertices": 1904,
+      "protected_seat_vertices": 150,
+      "root_index": 858,
+      "hinge_weights_sha256": "3e0917502a4c851c3153843d0e20ef40d958e70eb36d489cf2230f19ca7d7e59",
+      "native_rib_action": "Key.006Action.003",
+      "variables": {
+        "Cross axis": [
+          0.9171639690855136,
+          0.39851004229668524,
+          -3.7186207068814104e-08
+        ],
+        "Socket index": 858,
+        "East weight": 0.07575051269413152,
+        "North weight": -0.045960360989080185,
+        "Release east": 0.0031939628109923183,
+        "Release north": 0.014294433099751527,
+        "Lamina length": 0.07984495908021962
+      }
+    },
+    {
+      "template": "Blade 07 | source leaf",
+      "vertices": 1916,
+      "protected_seat_vertices": 160,
+      "root_index": 915,
+      "hinge_weights_sha256": "202dbf9d1690e06d08a0b347e35a30db29fd0a707b5ba90933f10aa3c2769173",
+      "native_rib_action": "Key.007Action.002",
+      "variables": {
+        "Cross axis": [
+          0.9782323565304195,
+          -0.20751254573384736,
+          -4.041009562747007e-10
+        ],
+        "Socket index": 915,
+        "East weight": -0.10774346799219084,
+        "North weight": -0.02142300790730812,
+        "Release east": -0.0028429284493033716,
+        "Release north": -0.014437271802692789,
+        "Lamina length": 0.1027186438441283
+      }
+    },
+    {
+      "template": "Blade 08 | source leaf",
+      "vertices": 1977,
+      "protected_seat_vertices": 168,
+      "root_index": 966,
+      "hinge_weights_sha256": "88471990e167d837e442ec9783fe71b0f40221f5373d84cbaac378c4614d4606",
+      "native_rib_action": "Key.008Action.002",
+      "variables": {
+        "Cross axis": [
+          0.965492257374105,
+          -0.26043175872127106,
+          1.7069068311587625e-08
+        ],
+        "Socket index": 966,
+        "East weight": 0.05587635843904972,
+        "North weight": 0.07617196352476845,
+        "Release east": 0.0024905627697674264,
+        "Release north": 0.013597449151732098,
+        "Lamina length": 0.10050763189792661
+      }
+    },
+    {
+      "template": "Blade 09 | source leaf",
+      "vertices": 2038,
+      "protected_seat_vertices": 160,
+      "root_index": 1020,
+      "hinge_weights_sha256": "0c9237fcc05f4ff824b2eec6e0b83cce6fbc275a15b3d099bba66b18d5c7cb81",
+      "native_rib_action": "Key.009Action.002",
+      "variables": {
+        "Cross axis": [
+          0.8591477662783866,
+          0.5117275795761438,
+          0.0
+        ],
+        "Socket index": 1020,
+        "East weight": 0.009119634942616497,
+        "North weight": -0.08353857338599743,
+        "Release east": 0.016220637117306088,
+        "Release north": 0.004315021556547891,
+        "Lamina length": 0.08906912058591843
+      }
+    },
+    {
+      "template": "Blade 10 | source leaf",
+      "vertices": 1829,
+      "protected_seat_vertices": 160,
+      "root_index": 807,
+      "hinge_weights_sha256": "e05689b1f3856f109086019dc6cbb28dc3fdc8326cae7a34dbcccab32dafa142",
+      "native_rib_action": "Key.010Action.002",
+      "variables": {
+        "Cross axis": [
+          0.9941103707653974,
+          0.10837237072558586,
+          0.0
+        ],
+        "Socket index": 807,
+        "East weight": -0.08022823138836079,
+        "North weight": 0.07042676950454307,
+        "Release east": -0.016151416540584187,
+        "Release north": -0.007748848122784118,
+        "Lamina length": 0.07662371546030045
+      }
+    },
+    {
+      "template": "Blade 11 | source leaf",
+      "vertices": 1890,
+      "protected_seat_vertices": 170,
+      "root_index": 861,
+      "hinge_weights_sha256": "01f83bf63dc81ca65c633ec722e79ce1554543913c0028de89fe8dca52f8de1b",
+      "native_rib_action": "Key.011Action.002",
+      "variables": {
+        "Cross axis": [
+          0.9510444387840513,
+          0.30905416266073454,
+          3.2353024046410986e-08
+        ],
+        "Socket index": 861,
+        "East weight": 0.10119234248302722,
+        "North weight": 0.002145466455896048,
+        "Release east": 0.016074632400627977,
+        "Release north": 0.010655255541443111,
+        "Lamina length": 0.09171502292156229
+      }
+    },
+    {
+      "template": "Blade 12 | source leaf",
+      "vertices": 1951,
+      "protected_seat_vertices": 160,
+      "root_index": 912,
+      "hinge_weights_sha256": "36608c9b01bfc6c5c815472a14df79b911a63eec4ed40c18cd986aef799de4f3",
+      "native_rib_action": "Key.012Action.002",
+      "variables": {
+        "Cross axis": [
+          0.9498275948526956,
+          -0.3127739440176284,
+          -3.2944793502933116e-08
+        ],
+        "Socket index": 912,
+        "East weight": -0.05955849493548642,
+        "North weight": -0.05692892161369514,
+        "Release east": 0.008811466861684467,
+        "Release north": -0.010380227109467831,
+        "Lamina length": 0.0890691727399827
+      }
+    },
+    {
+      "template": "Blade 13 | source leaf",
+      "vertices": 2012,
+      "protected_seat_vertices": 190,
+      "root_index": 1082,
+      "hinge_weights_sha256": "9870427094122805d42823925883e1d322eda27a131afca7a1ab394869c06e2b",
+      "native_rib_action": "Key.013Action.002",
+      "variables": {
+        "Cross axis": [
+          0.8492842870831795,
+          -0.5279357912792194,
+          -2.336942122904425e-08
+        ],
+        "Socket index": 1082,
+        "East weight": 0.0067062044731220375,
+        "North weight": 0.10094190765700932,
+        "Release east": -0.009111268786587565,
+        "Release north": 0.007408201995619807,
+        "Lamina length": 0.08415758609771737
+      }
+    },
+    {
+      "template": "Blade 14 | source leaf",
+      "vertices": 2024,
+      "protected_seat_vertices": 175,
+      "root_index": 1019,
+      "hinge_weights_sha256": "53de49f81e617cda31b6ede097fb6c8d1f1005162d75c640b641f70cdc1b496b",
+      "native_rib_action": "Key.014Action.002",
+      "variables": {
+        "Cross axis": [
+          0.040126432023591535,
+          -0.9991946104003242,
+          2.0707926619461676e-08
+        ],
+        "Socket index": 1019,
+        "East weight": 0.06675701156898936,
+        "North weight": -0.0833522960011014,
+        "Release east": 0.009985551192669981,
+        "Release north": 0.012058584864442012,
+        "Lamina length": 0.08807131648063662
+      }
+    },
+    {
+      "template": "Blade 15 | source leaf",
+      "vertices": 1815,
+      "protected_seat_vertices": 175,
+      "root_index": 921,
+      "hinge_weights_sha256": "1db0bee26f882e1f6d87691ef8b663f0458779a6fba701f1d47a4f09a7a001f3",
+      "native_rib_action": "Key.015Action.002",
+      "variables": {
+        "Cross axis": [
+          0.7606382215903216,
+          0.6491760130010272,
+          -5.81966952205587e-08
+        ],
+        "Socket index": 921,
+        "East weight": -0.08306726958874917,
+        "North weight": 0.012883930521102309,
+        "Release east": -0.009698979246776936,
+        "Release north": -0.013731045694533778,
+        "Lamina length": 0.08741270750761072
+      }
+    },
+    {
+      "template": "Blade 16 | source leaf",
+      "vertices": 1876,
+      "protected_seat_vertices": 179,
+      "root_index": 974,
+      "hinge_weights_sha256": "8da3e2ad93e9e918c7fc26b3e816c999a8d9e9302d7a27f309142b1d6c93036e",
+      "native_rib_action": "Key.016Action.002",
+      "variables": {
+        "Cross axis": [
+          0.8713952860707123,
+          0.49058154817903754,
+          -4.689335893609708e-09
+        ],
+        "Socket index": 974,
+        "East weight": 0.07857115571663438,
+        "North weight": 0.0523524648978291,
+        "Release east": 0.009407865356054639,
+        "Release north": 0.014468913885719676,
+        "Lamina length": 0.08653145283460617
+      }
+    },
+    {
+      "template": "Blade 17 | source leaf",
+      "vertices": 1937,
+      "protected_seat_vertices": 175,
+      "root_index": 1028,
+      "hinge_weights_sha256": "94e72ebc1c3bb6c6d592c8e482a9decd6a85fe82341786d77ee1d519cecf8b53",
+      "native_rib_action": "Key.017Action.002",
+      "variables": {
+        "Cross axis": [
+          0.9626684871146838,
+          0.27068317996566804,
+          1.2823518696210205e-09
+        ],
+        "Socket index": 1028,
+        "East weight": -0.026265973753577275,
+        "North weight": -0.10667874065961899,
+        "Release east": 0.01589817509703228,
+        "Release north": -0.001707248489781741,
+        "Lamina length": 0.08719800412654885
+      }
+    },
+    {
+      "template": "Blade 18 | source leaf",
+      "vertices": 1998,
+      "protected_seat_vertices": 210,
+      "root_index": 1081,
+      "hinge_weights_sha256": "8d107dfec93ba1f970cfe62b4ab0d65216adcebbef8396d6667123853ed7a65a",
+      "native_rib_action": "Key.018Action.002",
+      "variables": {
+        "Cross axis": [
+          0.9532818953030557,
+          -0.3020821545331902,
+          1.3900824432692162e-08
+        ],
+        "Socket index": 1081,
+        "East weight": -0.04251696283341653,
+        "North weight": 0.07778689881458246,
+        "Release east": -0.015990001983446182,
+        "Release north": -0.0020753633449634933,
+        "Lamina length": 0.08238098025321973
+      }
+    },
+    {
+      "template": "Blade 19 | source leaf",
+      "vertices": 2059,
+      "protected_seat_vertices": 175,
+      "root_index": 1135,
+      "hinge_weights_sha256": "17ceb0c8ee0360166e47eb07beb48bcc418bcbb5d371e054a076e864c90cb312",
+      "native_rib_action": "Key.019Action.002",
+      "variables": {
+        "Cross axis": [
+          0.9455928610751755,
+          -0.3253523337608974,
+          -3.9012764871202375e-08
+        ],
+        "Socket index": 1135,
+        "East weight": 0.08339040411487296,
+        "North weight": -0.028465603723096027,
+        "Release east": -0.0014258434943850888,
+        "Release north": 0.01443987330167167,
+        "Lamina length": 0.0875287950038918
+      }
+    },
+    {
+      "template": "Blade 20 | source leaf",
+      "vertices": 1850,
+      "protected_seat_vertices": 184,
+      "root_index": 914,
+      "hinge_weights_sha256": "1108872f50f8196d03e2edae99f2e48eefd363ee2a5f16a5fd3590114e4a1736",
+      "native_rib_action": "Key.020Action.002",
+      "variables": {
+        "Cross axis": [
+          0.42329683898059983,
+          0.905991051892364,
+          -3.207853234906235e-10
+        ],
+        "Socket index": 914,
+        "East weight": -0.10049653992800286,
+        "North weight": -0.04399929895115304,
+        "Release east": 0.0017812136804364021,
+        "Release north": -0.013607249726953678,
+        "Lamina length": 0.08622290939092636
+      }
+    },
+    {
+      "template": "Blade 21 | source leaf",
+      "vertices": 1862,
+      "protected_seat_vertices": 203,
+      "root_index": 861,
+      "hinge_weights_sha256": "18af86f68f4e04838a68fadbd3b5da2f440bff9507d58e7e031e46b2173685a2",
+      "native_rib_action": "Key.021Action.002",
+      "variables": {
+        "Cross axis": [
+          0.9859117304258068,
+          0.167266433598587,
+          -1.8775402514488616e-09
+        ],
+        "Socket index": 861,
+        "East weight": 0.03845651397599029,
+        "North weight": 0.08693339116049255,
+        "Release east": -0.002135749740126608,
+        "Release north": 0.011848459586813248,
+        "Lamina length": 0.08296972513198853
+      }
+    }
+  ],
+  "opening_and_fall_unmodified": true,
+  "reference": "https://doi.org/10.1098/rsif.2018.0010"
+}

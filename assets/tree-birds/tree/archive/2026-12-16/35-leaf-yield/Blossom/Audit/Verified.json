@@ -1,0 +1,137 @@
+{
+  "views": {
+    "Studio": {
+      "file": "Yoshino-Leaf-Yield-Studio.blend",
+      "bytes": 66372835,
+      "sha256": "452358bdfe6dd1d469bed03f324bb0035ef3bac4ca731abcce646386f30e30f4",
+      "dates": 39,
+      "pinned_leaf_vertices": 3757,
+      "original": {
+        "original_cage_vertices": 3176339,
+        "original_key_blocks": 11880,
+        "editorial_mesh_cage": "44fe14a7a1ff4d67e82a000e555f872e2af7c6ce3b92c75ca83385c9b8aefda2",
+        "original_shape_actions": "e51f66ba33bfd5ab53bb8ac011bfdae315c1a0b7bd8ab6865587ee138985cdfd",
+        "optics": "ad2b2fa5aff39a946183c15cf4d1070b95ca573f2e5db4ad22062ef5d3aec2c6",
+        "original_wind_and_litter": "ee5960aaf7e5818827f444ac65145dee1b31b0352f5b6e6d6a639e21645caede"
+      },
+      "maximum_world_bounded_delta_mm": 6.890514425344585,
+      "active_comparison": {
+        "7": {
+          "maximum_template_mm": 3.8652586936950684,
+          "maximum_upper_petiole_mm": 0.4047031104564667,
+          "max_world_lamina_bound_mm": 4.582915115952268,
+          "instances_with_active_geometry": 33
+        },
+        "216": {
+          "maximum_template_mm": 3.5462851524353027,
+          "maximum_upper_petiole_mm": 0.3688236474990845,
+          "max_world_lamina_bound_mm": 4.5812714632449625,
+          "instances_with_active_geometry": 330
+        },
+        "1456": {
+          "maximum_template_mm": 2.280082941055298,
+          "maximum_upper_petiole_mm": 0.20991744101047516,
+          "max_world_lamina_bound_mm": 3.2951110694341392,
+          "instances_with_active_geometry": 46450
+        },
+        "1646": {
+          "maximum_template_mm": 2.7697227001190186,
+          "maximum_upper_petiole_mm": 0.34618449211120605,
+          "max_world_lamina_bound_mm": 2.7985902124520234,
+          "instances_with_active_geometry": 47352
+        }
+      },
+      "unchanged_leaf_control_poses": [
+        1,
+        24,
+        40,
+        49,
+        1327,
+        1382,
+        1469,
+        1480,
+        1498,
+        1522,
+        1549,
+        1567,
+        1623,
+        1632,
+        1699,
+        1702
+      ],
+      "winter_carry": [
+        5850,
+        5850,
+        5846,
+        883
+      ]
+    },
+    "Profile": {
+      "file": "Yoshino-Leaf-Yield-Profile.blend",
+      "bytes": 96328010,
+      "sha256": "d5b181f8d16f6068b1941f09080ac6179c9d9f09ee843431653c3ae780f2053a",
+      "dates": 39,
+      "pinned_leaf_vertices": 3757,
+      "original": {
+        "original_cage_vertices": 4363338,
+        "original_key_blocks": 11274,
+        "editorial_mesh_cage": "891c131d7089a0bec3f8b4b0440dddbf826921a831cb89f1c5a7c23b370efee5",
+        "original_shape_actions": "cf804d51095a368c61e4882d2c751b9f6ecd3f88b26f04bc449e30be0eb83c4f",
+        "optics": "9799ce292234b7bb1632460a27e50994e2829484cd9aeae80fac9e82e5512b64",
+        "original_wind_and_litter": "ee5960aaf7e5818827f444ac65145dee1b31b0352f5b6e6d6a639e21645caede"
+      },
+      "maximum_world_bounded_delta_mm": 6.890514425344585,
+      "active_comparison": {
+        "7": {
+          "maximum_template_mm": 3.8652586936950684,
+          "maximum_upper_petiole_mm": 0.4047031104564667,
+          "max_world_lamina_bound_mm": 4.582915115952268,
+          "instances_with_active_geometry": 33
+        },
+        "216": {
+          "maximum_template_mm": 3.5462851524353027,
+          "maximum_upper_petiole_mm": 0.3688236474990845,
+          "max_world_lamina_bound_mm": 4.5812714632449625,
+          "instances_with_active_geometry": 330
+        },
+        "1456": {
+          "maximum_template_mm": 2.280082941055298,
+          "maximum_upper_petiole_mm": 0.20991744101047516,
+          "max_world_lamina_bound_mm": 3.2951110694341392,
+          "instances_with_active_geometry": 46450
+        },
+        "1646": {
+          "maximum_template_mm": 2.7697227001190186,
+          "maximum_upper_petiole_mm": 0.34618449211120605,
+          "max_world_lamina_bound_mm": 2.7985902124520234,
+          "instances_with_active_geometry": 47352
+        }
+      },
+      "unchanged_leaf_control_poses": [
+        1,
+        24,
+        40,
+        49,
+        1327,
+        1382,
+        1469,
+        1480,
+        1498,
+        1522,
+        1549,
+        1567,
+        1623,
+        1632,
+        1699,
+        1702
+      ],
+      "winter_carry": [
+        5850,
+        5850,
+        5846,
+        883
+      ]
+    }
+  },
+  "matched_native_views": 4
+}

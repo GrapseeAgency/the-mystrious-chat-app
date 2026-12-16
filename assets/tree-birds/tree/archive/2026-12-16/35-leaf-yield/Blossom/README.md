@@ -1,0 +1,13 @@
+# Yoshino · Leaf Yield
+
+The same planted Yoshino from [Living Seam](https://github.com/GrapseeAgency/the-mystrious-chat-app/commit/fa806a7c5c88bf129413a94cfc6d11f6257257b4), from its small shoot through its established orchard crown and the returning spring. This is a local motion study, not a new tree, a revised age calendar, or a live-app asset.
+
+The 22 original blade templates already had different rib-torsion tracks. In their stored rib keys, the median maximum movement was 6.72 mm in the leaf mesh but only 0.010 mm in the petiole, the stalk holding it to the twig. Leaf Yield keeps those fast, distinct blade tracks. A small slower bend now begins above the same fixed socket, passes through the upper petiole and carries the already-animated blade with it. It samples the existing woody breeze, not a separate wind timeline. The same mechanism is visible on the small shoot, the young branching form, the green mature crown and returning spring leaves.
+
+No raw source mesh, age key, inherited motion action, petiole root attachment, old flower/leaf instance transform, camera, or bark/ground object is replaced. The young and mature living windows fade back to the previous result. The attached-lamina correction is off at the opening and ending poses and at the sampled autumn release and winter rest dates. The separately authored retained litter meshes are not modified. The matched studio readback bounds the largest additional world-space leaf movement at 6.89 mm across the sampled dates. At the mature summer comparison (frame 1456), the bound is 3.30 mm across 46,450 original leaf instances. The same readback holds all 3,757 template socket points fixed. These are scene measurements, not field values. This is a small authored visual motion layer, not a botanical simulation, field-measured Yoshino coefficients or a no-collision claim.
+
+- **Studio:** compare the original first shoot and growing branch, then the established garden-wall and two-summers cameras. Each master retains the former Living Seam editable join.
+- **Profile:** the unchanged 390 × 844 Blender profile composition, not a live app screenshot.
+- **Audit:** matched Blender close-ups are temporary. The permanent archive keeps the source editables, actual camera/dimension/source receipts, native before/after readbacks and the SHA-256 manifest.
+
+The motion design is informed by [the whole-tree wind-tunnel study on leaf flutter and branch buffeting](https://doi.org/10.1098/rsif.2018.0010). The researchers' test specimen was a young cherry identified in their methods as Prunus cerasus, not this Yoshino. No test coefficient is assigned to this model.
