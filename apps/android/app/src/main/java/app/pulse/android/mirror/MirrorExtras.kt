@@ -70,6 +70,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
@@ -535,19 +536,44 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
     val index = state.index
     val stories = state.flat.map { it.story }
     val story = state.current?.story
-    var videoProgress by remember(story?.id) { mutableStateOf(0f) }
-    var soundtrackAudible by remember(story?.id) { mutableStateOf(false) }
+    val video = story?.takeIf { it.isVideo || it.kind == "video" }
+    val videoAuthor = state.current?.userId
+    val videoId = video?.id
+    val videoPath = video?.videoPath
+    var videoAttempt by remember(owner, videoId, videoAuthor, videoPath) {
+        mutableStateOf(java.util.UUID.randomUUID())
+    }
+    var failedVideoAttempt by remember(owner, videoId, videoAuthor, videoPath) {
+        mutableStateOf<java.util.UUID?>(null)
+    }
+    val videoFailed = video != null && (videoPath.isNullOrBlank() || failedVideoAttempt == videoAttempt)
+    var videoProgress by remember(owner, videoId, videoAuthor, videoPath) { mutableStateOf(0f) }
+    var soundtrackAudible by remember(owner, videoId, videoAuthor, videoPath) { mutableStateOf(false) }
     var listening by remember(owner, story?.id, state.current?.userId) { mutableStateOf(false) }
-    var videoReadyId by remember(story?.id) { mutableStateOf<String?>(null) }
+    var videoReadyId by remember(owner, videoId, videoAuthor, videoPath) { mutableStateOf<String?>(null) }
     val phase by lifecycle.currentStateFlow.collectAsState()
     val access = app.pulse.feature.stories.rememberStoryPresentationAccess(story?.id, state.current?.userId, owner,
         playbackEnabled && phase.isAtLeast(Lifecycle.State.RESUMED), owns = { ownsVideo() },
         resolve = { id, author -> requireNotNull(videoAccount).storyPresentationLease(id, author) })
     val canPlay = access.isCurrent && playbackEnabled && confirmDelete == null && viewersFor == null &&
         constellationFor == null && !deleting && actionError == null
+    fun ownsVideoAttempt(attempt: java.util.UUID): Boolean {
+        val active = machine.state.value.current ?: return false
+        return video != null && videoAttempt == attempt && !machine.state.value.dismissed &&
+            active.userId == videoAuthor && active.story.id == videoId && active.story.videoPath == videoPath &&
+            access.currentNow() && ownsVideo() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+    }
+    fun resetVideoReadiness() {
+        videoReadyId = null
+        videoProgress = 0f
+        soundtrackAudible = false
+    }
     LaunchedEffect(access.isCurrent) {
         if (!access.isCurrent) {
-            videoReadyId = null; confirmDelete = null; viewersFor = null; constellationFor = null
+            videoAttempt = java.util.UUID.randomUUID()
+            failedVideoAttempt = null
+            resetVideoReadiness()
+            confirmDelete = null; viewersFor = null; constellationFor = null
         }
     }
     LaunchedEffect(machine,phase,playbackEnabled) {
@@ -605,8 +631,10 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
             (needsPhoto&&(!photoVisible||!photoReady))||(!video&&!needsPhoto&&!textReady))return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             val latest=machine.state.value.current?.story
-            if(owner==null||repository.attachmentSessionKey()!=owner||latest?.id!=selected.id||latest?.imagePath!=selected.imagePath||
-                (selected.expiresAtEpochMs>0&&selected.expiresAtEpochMs<=System.currentTimeMillis()))return@repeatOnLifecycle
+            if (owner == null || repository.attachmentSessionKey() != owner || machine.state.value.dismissed ||
+                latest?.id != selected.id || latest?.imagePath != selected.imagePath || latest?.videoPath != selected.videoPath ||
+                (video && (videoReadyId != selected.id || failedVideoAttempt == videoAttempt)) ||
+                (selected.expiresAtEpochMs > 0 && selected.expiresAtEpochMs <= System.currentTimeMillis())) return@repeatOnLifecycle
             val markAccount = videoAccount?.takeIf { access.currentNow() && ownsVideo() } ?: return@repeatOnLifecycle
             val policy = access.receiptPolicyNow() ?: return@repeatOnLifecycle
             val result = markAccount.markDisplayedStoryViewed(mark.storyId, displayedExpiry, policy)
@@ -654,32 +682,62 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
             ),
     ) {
         if(needsPhoto)tapZones()
-        if (story != null && story.isVideo) {
-            androidx.compose.runtime.key(story.id) {
-                app.pulse.feature.stories.VideoStoryStage(
-                    story, lifecycle, !canPlay || state.paused, showCaption = false,
-                    showSoundtrackControl = false, soundtrackAudible = soundtrackAudible, audioPrivacy=audioPrivacy,
-                    owns = { access.currentNow() && ownsVideo() && machine.state.value.current?.story?.id == story.id },
-                    load = {
-                        val bound = videoAccount?.takeIf { access.currentNow() && ownsVideo() } ?: throw IllegalStateException("Story playback session changed")
-                        bound.downloadStoryVideo(story.id, requireNotNull(story.videoPath)).getOrThrow()
-                    },
-                    onProgress = { point, playing ->
-                        if (access.currentNow() && ownsVideo() && machine.state.value.current?.story?.id == story.id) {
-                            videoProgress = point
-                            if (playing) videoReadyId = story.id
+        if (video != null) {
+            val attempt = videoAttempt
+            if (!videoFailed && !videoPath.isNullOrBlank()) {
+                androidx.compose.runtime.key(video.id, videoAuthor, videoPath, attempt) {
+                    app.pulse.feature.stories.VideoStoryStage(
+                        video, lifecycle, !canPlay || state.paused, showCaption = false,
+                        showSoundtrackControl = false, soundtrackAudible = soundtrackAudible, audioPrivacy = audioPrivacy,
+                        owns = { ownsVideoAttempt(attempt) && failedVideoAttempt != attempt },
+                        load = {
+                            val bound = videoAccount?.takeIf { ownsVideoAttempt(attempt) && failedVideoAttempt != attempt }
+                                ?: throw kotlinx.coroutines.CancellationException("Story playback session changed")
+                            bound.downloadStoryVideo(video.id, videoPath).getOrThrow()
+                        },
+                        onProgress = { point, playing ->
+                            if (ownsVideoAttempt(attempt) && failedVideoAttempt != attempt) {
+                                videoProgress = point
+                                if (playing) videoReadyId = video.id
+                            }
+                        },
+                        onUnavailable = {
+                            if (ownsVideoAttempt(attempt)) {
+                                failedVideoAttempt = attempt
+                                resetVideoReadiness()
+                            }
+                        },
+                        onFinish = {
+                            if (ownsVideoAttempt(attempt) && failedVideoAttempt != attempt && canPlay &&
+                                !machine.state.value.paused && videoAuthor != null) {
+                                machine.on(StoryViewerInput.VideoCompleted(video.id, videoAuthor))
+                            }
+                        },
+                    )
+                }
+            } else if (canPlay) {
+                fun mayRecover(): Boolean = ownsVideoAttempt(attempt) && confirmDelete == null &&
+                    viewersFor == null && constellationFor == null && !deleting && actionError == null
+                Column(
+                    Modifier.align(Alignment.Center).padding(24.dp).widthIn(max = 320.dp)
+                        .background(Color.Black, RoundedCornerShape(18.dp)).padding(18.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    Text("Video couldn’t play", color = Color.White,
+                        modifier = Modifier.semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite })
+                    if (!videoPath.isNullOrBlank()) androidx.compose.material3.TextButton(onClick = {
+                        if (mayRecover() && failedVideoAttempt == attempt) {
+                            resetVideoReadiness()
+                            failedVideoAttempt = null
+                            videoAttempt = java.util.UUID.randomUUID()
                         }
-                    },
-                    onFinish = {
-                        val current = machine.state.value.current
-                        if (access.currentNow() && ownsVideo() && canPlay && current != null && current.story.id == story.id) {
-                            machine.on(StoryViewerInput.VideoCompleted(story.id, current.userId))
-                        }
-                    },
-                )
+                    }) { Text("Try video again", color = Color.White) }
+                    androidx.compose.material3.TextButton(onClick = {
+                        if (mayRecover()) machine.on(StoryViewerInput.TapNext)
+                    }) { Text("Next story", color = Color.White) }
+                }
             }
-        }else if(story!=null&&story.kind=="video"){
-            Text("Video unavailable",color=Color.White,modifier=Modifier.align(Alignment.Center))
         }else if(story!=null&&photoVisible){
             androidx.compose.runtime.key(story.id,story.imagePath,photoAttempt) {
                 app.pulse.feature.stories.StoryPhotoStage(story.id,story.imagePath,story.caption,
@@ -698,10 +756,10 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
                     showCaption=false)
             }
         }
-        if(!needsPhoto) tapZones()
+        if (!needsPhoto && !videoFailed) tapZones()
         if (story != null && story.music != null && playbackReady &&
-            (!state.paused || listening || (state.linkFinished && !story.isVideo)) &&
-            (!story.isVideo || videoReadyId == story.id)) {
+            (!state.paused || listening || (state.linkFinished && video == null)) &&
+            (video == null || (!videoFailed && videoReadyId == story.id))) {
             val author = state.current?.userId
             val video = story.isVideo || story.kind == "video"
             androidx.compose.runtime.key(story.id, author) {
@@ -770,7 +828,7 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
                     } else if (i == index) {
                         Box(
                             Modifier
-                                .fillMaxWidth(if (state.linkFinished) 1f else if (story?.isVideo == true) videoProgress else state.progress)
+                                .fillMaxWidth(if (state.linkFinished) 1f else if (video != null) videoProgress else state.progress)
                                 .height(2.5.dp)
                                 .background(MirrorArt.Text.copy(alpha = 0.9f)),
                         )
@@ -830,7 +888,7 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
                 MirrorLucideIcon("LX", tint = MirrorArt.Text, modifier = Modifier.size(20.dp))
             }
         }
-        if (!story?.caption.isNullOrBlank()) {
+        if (!story?.caption.isNullOrBlank() && (video == null || (!videoFailed && videoReadyId == video.id))) {
             Text(
                 story?.caption.orEmpty(),
                 color = MirrorArt.Text,

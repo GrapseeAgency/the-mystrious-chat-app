@@ -887,13 +887,15 @@ fun VideoStoryStage(
     owns: () -> Boolean,
     load: suspend () -> String,
     onProgress: (Float, Boolean) -> Unit,
+    onUnavailable: (() -> Unit)? = null,
     onFinish: () -> Unit,
 ) = StoryVideoPlayback(
     identity = story.id, caption = story.caption, music = story.music,
     sticker = story.videoSticker, videoFilter = story.videoFilter,
     lifecycle = lifecycle, paused = paused, muted = false, showCaption = showCaption,
     showSoundtrackControl = showSoundtrackControl, soundtrackAudible = soundtrackAudible,
-    audioPrivacy=audioPrivacy, owns = owns, load = load, onProgress = onProgress, onFinish = onFinish,
+    audioPrivacy=audioPrivacy, owns = owns, load = load, onProgress = onProgress,
+    onUnavailable = onUnavailable, onFinish = onFinish,
 )
 
 @Composable
@@ -976,6 +978,7 @@ private fun StoryVideoPlayback(
     owns: () -> Boolean,
     load: suspend () -> String,
     onProgress: (Float, Boolean) -> Unit,
+    onUnavailable: (() -> Unit)? = null,
     onFinish: () -> Unit,
 ) {
     var local by remember(identity) { mutableStateOf<String?>(null) }
@@ -992,10 +995,18 @@ private fun StoryVideoPlayback(
     val report by androidx.compose.runtime.rememberUpdatedState(onProgress)
     val pauseNow by androidx.compose.runtime.rememberUpdatedState(paused)
     val ownsCurrent by androidx.compose.runtime.rememberUpdatedState(owns)
+    val reportUnavailable by androidx.compose.runtime.rememberUpdatedState(onUnavailable)
+    fun failPlayback() {
+        if (unavailable) return
+        unavailable = true
+        surfaceFramePlayer = null
+        runCatching { engine?.setVolume(0f, 0f) }
+        if (ownsCurrent()) reportUnavailable?.invoke()
+    }
     fun hasFrameForCurrentPlayer(): Boolean =
         engine != null && surfaceFramePlayer === engine && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
     fun framePresented(player: android.media.MediaPlayer) {
-        if (engine !== player || !ownsCurrent() ||
+        if (unavailable || engine !== player || !ownsCurrent() ||
             !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return
         surfaceFramePlayer = player
         if (pauseNow) return
@@ -1034,13 +1045,13 @@ private fun StoryVideoPlayback(
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
-            unavailable = true
+            failPlayback()
         }
     }
     androidx.compose.runtime.DisposableEffect(identity) {
         onDispose {
-            view?.stopPlayback()
-            texture?.close()
+            runCatching { view?.stopPlayback() }
+            runCatching { texture?.close() }
             local?.let { java.io.File(it).delete() }
         }
     }
@@ -1096,10 +1107,15 @@ private fun StoryVideoPlayback(
                             aspect = ratio
                         },
                         onFrame = ::framePresented,
-                        onFailure = { surfaceFramePlayer = null; unavailable = true },
+                        onFailure = ::failPlayback,
                         onComplete = {
-                            if (!pauseNow && ownsCurrent() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
-                                report(1f, hasFrameForCurrentPlayer()); finish()
+                            if (!unavailable && !pauseNow && ownsCurrent() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                                if (hasFrameForCurrentPlayer()) {
+                                    report(1f, true)
+                                    finish()
+                                } else {
+                                    failPlayback()
+                                }
                             }
                         }).also { texture = it }
                 },
@@ -1126,11 +1142,15 @@ private fun StoryVideoPlayback(
                                 isAttachedToWindow && isShown && width > 0 && height > 0) framePresented(player)
                             false
                         }
-                        setOnErrorListener { _, _, _ -> surfaceFramePlayer = null; engine = null; unavailable = true; true }
+                        setOnErrorListener { _, _, _ -> failPlayback(); true }
                         setOnCompletionListener {
-                            if (!pauseNow && ownsCurrent() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
-                                report(1f, hasFrameForCurrentPlayer())
-                                finish()
+                            if (!unavailable && !pauseNow && ownsCurrent() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                                if (hasFrameForCurrentPlayer()) {
+                                    report(1f, true)
+                                    finish()
+                                } else {
+                                    failPlayback()
+                                }
                             }
                         }
                         setVideoPath(file)
