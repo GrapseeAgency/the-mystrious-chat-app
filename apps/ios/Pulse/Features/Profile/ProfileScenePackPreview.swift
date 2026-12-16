@@ -112,6 +112,12 @@ private func checkedPackReceipt(_ receipt: PrivateScenePackReceipt, owner: Strin
     return receipt
 }
 
+private enum PackDraftReview {
+    case openSaved(Int)
+    case replace(Int, String)
+    case close
+}
+
 /// The authenticated private slot is separate from the active profile scene.
 @MainActor
 struct ProfileScenePackPreview: View {
@@ -131,8 +137,9 @@ struct ProfileScenePackPreview: View {
     @State private var composing = true
     @State private var selectedLayer = 0
     @State private var layerUndo: PackLayerUndo?
-    @State private var closeDraft = false
+    @State private var draftReview: PackDraftReview?
     @State private var stored: PrivateScenePackReceipt?
+    @State private var knownRevision = 0
     @State private var pending: PrivateScenePackWrite?
     @State private var command: UUID?
     @State private var work: Task<Void, Never>?
@@ -148,6 +155,16 @@ struct ProfileScenePackPreview: View {
 
     private var editing: Bool { enabled && command == nil && pending == nil && phase == .active && authority != nil }
     private var localPreview: Bool { scenePreviewAllowed || stored?.canSave == true }
+    private var hasLocalDraft: Bool { !openedSaved && (!source.isEmpty || pack != nil) }
+
+    private var draftReviewTitle: String {
+        switch draftReview {
+        case .openSaved: "Discard local edits and open the saved pack?"
+        case .replace: "Replace the saved private pack?"
+        case .close: pending != nil ? "Close without confirmation?" : "Discard this local draft?"
+        case nil: ""
+        }
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -155,13 +172,13 @@ struct ProfileScenePackPreview: View {
             Text("Save stores one pack on your account only. It never appears on your profile or to connections.")
                 .font(.caption).foregroundStyle(.secondary)
             if let snapshot = stored, snapshot.hasPack {
-                if let saved = snapshot.pack {
+                Text(snapshot.canSave ? "A private pack is saved on your account." : "A private pack is saved but unavailable to open.")
+                    .font(.caption).foregroundStyle(.secondary)
+                if snapshot.pack != nil {
                     Button("Open saved pack") {
-                        guard editing, stored?.revision == snapshot.revision else { return }
-                        source = saved.recipe
-                        pack = try? parseScenePack(saved.recipe)
-                        composing = true; selectedLayer = 0; layerUndo = nil
-                        openedSaved = true; pan = 0; compare = false; problem = nil
+                        guard editing, stored?.revision == snapshot.revision, stored?.canSave == true else { return }
+                        if hasLocalDraft { draftReview = .openSaved(snapshot.revision) }
+                        else { openSaved(snapshot.revision) }
                     }.buttonStyle(.borderless).disabled(!editing)
                 }
                 Button("Delete saved pack", role: .destructive) {
@@ -180,7 +197,7 @@ struct ProfileScenePackPreview: View {
                 }
             }
             Button("Close pack editor") {
-                if pending != nil || (!openedSaved && (!source.isEmpty || pack != nil)) { closeDraft = true }
+                if pending != nil || hasLocalDraft { draftReview = .close }
                 else { close() }
             }.buttonStyle(.borderless).disabled(command != nil)
         }
@@ -195,27 +212,67 @@ struct ProfileScenePackPreview: View {
             Button("Keep pack", role: .cancel) { deleteReview = nil }
             Button("Delete saved pack", role: .destructive) {
                 deleteReview = nil
-                if editing, let latest = stored, latest.revision == reviewed, latest.canDelete {
-                    runCommand(.init(operationId: UUID().uuidString.lowercased(), expectedRevision: reviewed, recipe: nil))
+                guard editing else { return }
+                guard let latest = stored, latest.revision == reviewed, latest.canDelete else {
+                    status = "The saved pack changed before deletion. Refresh and review it again."
+                    return
                 }
+                runCommand(.init(operationId: UUID().uuidString.lowercased(), expectedRevision: reviewed, recipe: nil))
             }
         } message: { _ in
             Text("This removes it from your account across devices. Your displayed profile scene won’t change.")
         }
-        .confirmationDialog(pending != nil ? "Close without confirmation?" : "Discard this local draft?", isPresented: $closeDraft,
-                            titleVisibility: .visible) {
-            Button("Close editor", role: .destructive, action: close)
+        .confirmationDialog(draftReviewTitle, isPresented: Binding(
+            get: { draftReview != nil }, set: { if !$0 { draftReview = nil } }
+        ), titleVisibility: .visible, presenting: draftReview) { review in
+            switch review {
+            case .openSaved(let revision):
+                Button("Discard and open", role: .destructive) { openSaved(revision) }
+            case .replace(let revision, let recipe):
+                Button("Replace saved pack", role: .destructive) { saveDraft(revision, recipe) }
+            case .close:
+                Button("Close editor", role: .destructive, action: close)
+            }
             Button("Keep editing", role: .cancel) {}
-        } message: {
-            Text(pending != nil ? "A pending request may have completed. Reopen the editor to check your saved pack."
-                 : "Closing discards these local edits. Your saved private pack stays as it is.")
+        } message: { review in
+            switch review {
+            case .openSaved:
+                Text("Your draft has not been saved. Opening the account copy will replace this local draft.")
+            case .replace:
+                Text("This draft will replace the current saved pack on all your devices. Your profile won’t change.")
+            case .close:
+                Text(pending != nil ? "A pending request may have completed. Reopen the editor to check your saved pack."
+                     : "Closing discards these local edits. Your saved private pack stays as it is.")
+            }
         }
+    }
+
+    private func openSaved(_ revision: Int) {
+        guard editing else { return }
+        guard let latest = stored, latest.revision == revision, latest.canSave,
+              let saved = latest.pack, let loaded = try? parseScenePack(saved.recipe) else {
+            status = "The saved pack changed before it could be opened. Refresh to confirm."
+            return
+        }
+        source = saved.recipe; pack = loaded; composing = true; selectedLayer = 0; layerUndo = nil
+        openedSaved = true; pan = 0; compare = false; problem = nil
+    }
+
+    private func saveDraft(_ revision: Int, _ recipe: String) {
+        guard editing else { return }
+        guard !compare, let latest = stored, latest.canSave, latest.revision == revision,
+              latest.pack?.recipe != recipe, pack.map(canonicalPackRecipe) == recipe else {
+            status = "The draft or saved pack changed before confirmation. Review it and try again."
+            return
+        }
+        runCommand(.init(operationId: UUID().uuidString.lowercased(), expectedRevision: revision, recipe: recipe))
     }
 
     @ViewBuilder
     private var editor: some View {
         Text("Compose a private draft or paste a v1 recipe. Nothing changes on your profile.")
             .font(.caption).foregroundStyle(.secondary)
+        if hasLocalDraft { Text("Local draft not saved to your account.").font(.caption.weight(.medium)) }
         Picker("Editing mode", selection: Binding(get: { composing }, set: changeMode)) {
             Text("Compose").tag(true)
             Text("Recipe").tag(false)
@@ -229,28 +286,35 @@ struct ProfileScenePackPreview: View {
                 if design.marks.isEmpty {
                     Text("Add at least one paint layer to save a pack.").font(.caption).foregroundStyle(.secondary)
                 }
-                if pack != nil {
-                    Button("Discard local draft", action: clearRecipe).buttonStyle(.borderless).disabled(!editing)
+                if hasLocalDraft {
+                    Button("Discard local draft") { if editing { clearRecipe() } }.buttonStyle(.borderless).disabled(!editing)
                 }
             }
             if let snapshot = stored, snapshot.canSave, !design.marks.isEmpty {
                 let canonical = canonicalPackRecipe(design)
                 Button(snapshot.hasPack ? "Replace saved private pack" : "Save private pack") {
-                    guard editing, stored?.revision == snapshot.revision,
+                    guard editing, !compare, stored?.revision == snapshot.revision, stored?.canSave == true,
                           pack.map(canonicalPackRecipe) == canonical else { return }
-                    runCommand(.init(operationId: UUID().uuidString.lowercased(), expectedRevision: snapshot.revision, recipe: canonical))
-                }.buttonStyle(.borderedProminent).disabled(!editing || canonical == snapshot.pack?.recipe)
+                    if snapshot.hasPack { draftReview = .replace(snapshot.revision, canonical) }
+                    else { saveDraft(snapshot.revision, canonical) }
+                }.buttonStyle(.borderedProminent).disabled(!editing || compare || canonical == snapshot.pack?.recipe)
             }
         }
     }
 
     @ViewBuilder
     private var recipeEditor: some View {
-        Text("Paste a Scene Pack v1 recipe to preview it. Edits stay here until you press Save private pack.")
+        Text("Paste a Scene Pack v1 recipe to preview it. Edits stay here until you save.")
             .font(.caption).foregroundStyle(.secondary)
+        if pack?.marks.isEmpty == true {
+            Text("This draft needs a paint layer before it becomes a recipe. Return to Compose to add one.")
+                .font(.caption).foregroundStyle(.secondary)
+        }
         TextEditor(text: Binding(get: { source }, set: { text in
+            guard editing, !composing, text != source else { return }
             if text.utf8.prefix(scenePackLimit + 1).count <= scenePackLimit {
                 source = text; problem = nil; pack = nil; openedSaved = false
+                selectedLayer = 0; layerUndo = nil; compare = false; pan = 0
             } else { problem = "Paste no more than 1,536 ASCII characters." }
         }))
         .font(.system(.body, design: .monospaced))
@@ -274,8 +338,8 @@ struct ProfileScenePackPreview: View {
         HStack {
             Button("Preview pack", action: preview).buttonStyle(.borderedProminent)
                 .disabled(!editing || source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-            Button("Clear recipe", action: clearRecipe)
-                .buttonStyle(.borderless).disabled(!editing || (source.isEmpty && problem == nil))
+            Button("Clear recipe") { if editing { clearRecipe() } }
+                .buttonStyle(.borderless).disabled(!editing || (source.isEmpty && pack == nil && problem == nil))
         }
     }
 
@@ -399,12 +463,12 @@ struct ProfileScenePackPreview: View {
 
     private func changeMode(_ visual: Bool) {
         guard editing, localPreview, visual != composing else { return }
-        if visual && !source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            do { pack = try parseScenePack(source); selectedLayer = 0; problem = nil }
+        if visual && !source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && pack.map(canonicalPackRecipe) != source {
+            do { pack = try parseScenePack(source); selectedLayer = 0; layerUndo = nil; problem = nil }
             catch { problem = "Fix the recipe or clear it before opening the visual editor."; return }
         }
         composing = visual
-        compare = false; pan = 0; layerUndo = nil
+        compare = false; pan = 0
     }
 
     private func changeComposition(layerChange: Bool = false, _ edit: (inout PrivateScenePack) -> Void) {
@@ -451,13 +515,16 @@ struct ProfileScenePackPreview: View {
 
     private func reset() {
         work?.cancel(); work = nil; command = nil
-        stored = nil; pending = nil; status = nil; deleteReview = nil; closeDraft = false; composing = true; clearRecipe()
+        stored = nil; knownRevision = 0; pending = nil; status = nil; deleteReview = nil; draftReview = nil
+        composing = true; clearRecipe()
     }
 
     private func preview() {
-        guard editing else { return }
+        guard editing, !composing, !source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
         do {
-            pack = try parseScenePack(source)
+            if pack.map(canonicalPackRecipe) != source {
+                pack = try parseScenePack(source); selectedLayer = 0; layerUndo = nil
+            }
             pan = 0; compare = false; problem = nil
         } catch let error as ScenePackFormat {
             pack = nil; problem = error.message
@@ -466,8 +533,18 @@ struct ProfileScenePackPreview: View {
         }
     }
 
+    private func cannotVerify() {
+        stored = nil
+        if openedSaved { clearRecipe() }
+        status = pending == nil ? "Couldn’t verify the current saved pack. Refresh to confirm."
+            : "Change not confirmed. Refresh or retry the same request."
+    }
+
     private func observe(_ next: PrivateScenePackReceipt?, request: PrivateScenePackWrite?) {
-        let previous = stored
+        let revisionBeforeRead = knownRevision
+        // A vanished or older reply must not rewind an acknowledged owner revision.
+        guard (next?.revision ?? 0) >= revisionBeforeRead else { cannotVerify(); return }
+        if let next { knownRevision = next.revision }
         stored = next
         if let request, next?.confirms(request) == true {
             pending = nil; layerUndo = nil
@@ -480,19 +557,20 @@ struct ProfileScenePackPreview: View {
             }
         } else if let request, let next, next.revision != request.expectedRevision {
             pending = nil
-            openedSaved = false
-            status = "The pack changed elsewhere. Review the current saved pack before trying again."
+            status = "No matching receipt. The saved revision changed; refresh or review it before replacing."
         } else if let request, let next, request.recipe != nil && !next.canSave {
             pending = nil
-            status = "Private saving is unavailable. Nothing was confirmed."
+            status = "Private saving is unavailable. The earlier request wasn’t confirmed."
         } else if request != nil {
             status = "Change not confirmed. Refresh or retry the same request."
-        } else if next?.canSave == true { status = nil }
-        else {
+        } else if let next, next.canSave {
+            status = revisionBeforeRead > 0 && next.revision > revisionBeforeRead
+                ? "The saved pack changed since your last check." : nil
+        } else {
             status = next?.hasPack == true ? "Saved pack inactive. You can still delete it."
                 : "Private storage isn’t available; eligible owners can still preview locally."
         }
-        if openedSaved && (next?.canSave != true || (request == nil && next?.pack?.recipe != previous?.pack?.recipe)) {
+        if openedSaved && (next?.canSave != true || next?.pack?.recipe != source) {
             clearRecipe()
         }
     }
@@ -527,12 +605,7 @@ struct ProfileScenePackPreview: View {
                 let next = try response.map { try checkedPackReceipt($0, owner: subject) }
                 observe(next, request: request ?? pending)
             } catch {
-                if valid() {
-                    stored = nil
-                    if openedSaved { clearRecipe() }
-                    status = pending == nil ? "Couldn’t read your saved pack. Refresh to confirm."
-                        : "Change not confirmed. Refresh or retry the same request."
-                }
+                if valid() { cannotVerify() }
             }
         }
     }

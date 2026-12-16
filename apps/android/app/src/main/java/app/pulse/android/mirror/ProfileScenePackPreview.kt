@@ -142,10 +142,13 @@ internal fun ProfileScenePackPreview(
     var selection by remember { mutableIntStateOf(0) }
     var layerUndo by remember { mutableStateOf<PackLayerUndo?>(null) }
     var stored by remember { mutableStateOf<PrivateScenePackReceipt?>(null) }
+    var knownRevision by remember { mutableLongStateOf(0L) }
     var pending by remember { mutableStateOf<PrivateScenePackWrite?>(null) }
     var command by remember { mutableStateOf<Any?>(null) }
     var status by remember { mutableStateOf<String?>(null) }
     var deleteReview by remember { mutableStateOf<Long?>(null) }
+    var openReview by remember { mutableStateOf<Long?>(null) }
+    var replaceReview by remember { mutableStateOf<Pair<Long, String>?>(null) }
     var closeDraft by remember { mutableStateOf(false) }
     var openedSaved by remember { mutableStateOf(false) }
 
@@ -154,8 +157,21 @@ internal fun ProfileScenePackPreview(
         selection = 0; layerUndo = null
     }
 
+    fun cannotVerify() {
+        stored = null
+        if (openedSaved) clearRecipe()
+        status = if (pending == null) "Couldn’t verify the current saved pack. Refresh to confirm."
+        else "Change not confirmed. Refresh or retry the same request."
+    }
+
     fun observe(next: PrivateScenePackReceipt?, request: PrivateScenePackWrite?) {
-        val previous = stored
+        val revisionBeforeRead = knownRevision
+        // A vanished or older reply must not rewind an acknowledged owner revision.
+        if ((next?.revision ?: 0L) < revisionBeforeRead) {
+            cannotVerify()
+            return
+        }
+        if (next != null) knownRevision = next.revision
         stored = next
         if (request != null && next?.confirms(request) == true) {
             pending = null; layerUndo = null
@@ -169,19 +185,20 @@ internal fun ProfileScenePackPreview(
             }
         } else if (request != null && next != null && next.revision != request.expectedRevision) {
             pending = null
-            status = "The pack changed elsewhere. Review the current saved pack before trying again."
+            status = "No matching receipt. The saved revision changed; refresh or review it before replacing."
         } else if (request != null && next != null && request.recipe != null && !next.canSave) {
             pending = null
-            status = "Private saving is unavailable. Nothing was confirmed."
+            status = "Private saving is unavailable. The earlier request wasn’t confirmed."
         } else if (request != null) {
             status = "Change not confirmed. Refresh or retry the same request."
         } else if (next?.canSave == true) {
-            status = null
+            status = if (revisionBeforeRead > 0 && next.revision > revisionBeforeRead)
+                "The saved pack changed since your last check." else null
         } else {
             status = if (next?.hasPack == true) "Saved pack inactive. You can still delete it."
             else "Private storage isn’t available; eligible owners can still preview locally."
         }
-        if (openedSaved && (next?.canSave != true || (request == null && next?.pack?.recipe != previous?.pack?.recipe))) {
+        if (openedSaved && (next?.canSave != true || next.pack?.recipe != source)) {
             clearRecipe()
         }
     }
@@ -212,12 +229,7 @@ internal fun ProfileScenePackPreview(
                 if (valid()) observe(next, request ?: pending)
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) {
-                if (valid()) {
-                    stored = null
-                    if (openedSaved) clearRecipe()
-                    status = if (pending == null) "Couldn’t read your saved pack. Refresh to confirm."
-                    else "Change not confirmed. Refresh or retry the same request."
-                }
+                if (valid()) cannotVerify()
             } finally { if (command === id) command = null }
         }
     }
@@ -225,40 +237,65 @@ internal fun ProfileScenePackPreview(
     LaunchedEffect(account, subject) { runCommand() }
 
     val localPreview = scenePreviewAllowed || stored?.canSave == true
-    val editing = command == null && pending == null
+    fun canEditNow() = current() && command == null && pending == null
+    fun hasLocalDraft() = !openedSaved && (source.isNotEmpty() || pack != null)
+
+    fun openSaved(revision: Long) {
+        if (!canEditNow()) return
+        val saved = stored?.takeIf { it.revision == revision && it.canSave }?.pack
+        if (saved == null) {
+            status = "The saved pack changed before it could be opened. Refresh to confirm."
+            return
+        }
+        source = saved.recipe; pack = parseScenePack(saved.recipe)
+        composing = true; selection = 0; layerUndo = null
+        openedSaved = true; pan = 0f; compare = false; problem = null
+    }
+
+    fun saveDraft(revision: Long, canonical: String) {
+        if (!canEditNow()) return
+        val latest = stored
+        if (compare || latest?.canSave != true || latest.revision != revision ||
+            latest.pack?.recipe == canonical || pack?.canonicalRecipe() != canonical) {
+            status = "The draft or saved pack changed before confirmation. Review it and try again."
+            return
+        }
+        runCommand(PrivateScenePackWrite(UUID.randomUUID().toString(), revision, canonical))
+    }
+
+    val editing = canEditNow()
     Text("Private scene pack", style = MaterialTheme.typography.titleMedium)
     Text("Save stores one pack on your account only. It never appears on your profile or to connections.",
         style = MaterialTheme.typography.bodySmall)
     val snapshot = stored
     if (snapshot?.hasPack == true) {
-        if (snapshot.pack != null && editing) {
-            TextButton(onClick = {
-                val saved = snapshot.pack ?: return@TextButton
-                if (current() && stored == snapshot && command == null && pending == null) {
-                    source = saved.recipe; pack = parseScenePack(saved.recipe)
-                    composing = true; selection = 0; layerUndo = null
-                    openedSaved = true; pan = 0f; compare = false; problem = null
+        Text(if (snapshot.canSave) "A private pack is saved on your account." else "A private pack is saved but unavailable to open.",
+            style = MaterialTheme.typography.bodySmall)
+        if (snapshot.pack != null) {
+            TextButton(enabled = editing, onClick = {
+                if (canEditNow() && stored == snapshot) {
+                    if (hasLocalDraft()) openReview = snapshot.revision else openSaved(snapshot.revision)
                 }
             }) { Text("Open saved pack") }
         }
         TextButton(enabled = editing && snapshot.canDelete, onClick = {
-            if (current() && stored == snapshot) deleteReview = snapshot.revision
+            if (canEditNow() && stored == snapshot) deleteReview = snapshot.revision
         }) { Text("Delete saved pack") }
     }
     fun changeMode(visual: Boolean) {
-        if (!current() || !editing || !localPreview || composing == visual) return
-        if (visual && source.isNotBlank()) {
-            try { pack = parseScenePack(source); selection = 0; problem = null }
+        if (!canEditNow() || !localPreview || composing == visual) return
+        if (visual && source.isNotBlank() && pack?.canonicalRecipe() != source) {
+            try { pack = parseScenePack(source); selection = 0; layerUndo = null; problem = null }
             catch (invalid: ScenePackFormat) { problem = "Fix the recipe or clear it before opening the visual editor."; return }
         }
         composing = visual
-        compare = false; pan = 0f; layerUndo = null
+        compare = false; pan = 0f
     }
 
     // One draft, one renderer and one wire recipe: visual controls do not
     // introduce a second persistence or preview format.
     fun updateComposition(next: PrivateScenePack, layerChange: Boolean = false) {
-        if (!current() || command != null || pending != null || !localPreview || !composing) return
+        if (!canEditNow() || !localPreview || !composing) return
         layerUndo = if (layerChange) PackLayerUndo(pack, selection) else null
         pack = next
         source = if (next.marks.isEmpty()) "" else next.canonicalRecipe()
@@ -278,14 +315,23 @@ internal fun ProfileScenePackPreview(
 
     if (localPreview) {
         Text("Compose a private draft or paste a v1 recipe. Nothing changes on your profile.", style = MaterialTheme.typography.bodySmall)
+        if (hasLocalDraft()) Text("Local draft not saved to your account.", style = MaterialTheme.typography.labelMedium)
         PackChoices("Editing mode", listOf(true to "Compose", false to "Recipe"), composing, editing, ::changeMode)
         if (!composing) {
-            Text("Paste a Scene Pack v1 recipe to preview it. Edits stay here until you press Save private pack.",
+            Text("Paste a Scene Pack v1 recipe to preview it. Edits stay here until you save.",
                 style = MaterialTheme.typography.bodySmall)
+            if (pack?.marks?.isEmpty() == true) {
+                Text("This draft needs a paint layer before it becomes a recipe. Return to Compose to add one.",
+                    style = MaterialTheme.typography.bodySmall)
+            }
             OutlinedTextField(
                 value = source, onValueChange = { text ->
-                    if (text.length <= PackLimit) { source = text; problem = null; pack = null; openedSaved = false }
-                    else problem = "Paste no more than 1,536 ASCII characters."
+                    if (canEditNow() && !composing && text != source) {
+                        if (text.length <= PackLimit) {
+                            source = text; problem = null; pack = null; openedSaved = false
+                            selection = 0; layerUndo = null; compare = false; pan = 0f
+                        } else problem = "Paste no more than 1,536 ASCII characters."
+                    }
                 },
                 enabled = editing, label = { Text("Scene pack recipe") }, minLines = 4, maxLines = 6,
                 modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii, autoCorrectEnabled = false),
@@ -305,15 +351,19 @@ paint ridge 765 850 300 355447 60 2""", fontFamily = FontFamily.Monospace, style
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(onClick = {
-                    try {
-                        pack = parseScenePack(source)
-                        pan = 0f; compare = false; problem = null
-                    } catch (invalid: ScenePackFormat) {
-                        pack = null; problem = invalid.message
+                    if (canEditNow() && !composing && source.isNotBlank()) {
+                        try {
+                            if (pack?.canonicalRecipe() != source) {
+                                pack = parseScenePack(source); selection = 0; layerUndo = null
+                            }
+                            pan = 0f; compare = false; problem = null
+                        } catch (invalid: ScenePackFormat) {
+                            pack = null; problem = invalid.message
+                        }
                     }
                 }, enabled = editing && source.isNotBlank()) { Text("Preview pack") }
-                TextButton(onClick = ::clearRecipe,
-                    enabled = editing && (source.isNotEmpty() || problem != null)) { Text("Clear recipe") }
+                TextButton(onClick = { if (canEditNow()) clearRecipe() },
+                    enabled = editing && (source.isNotEmpty() || pack != null || problem != null)) { Text("Clear recipe") }
             }
         }
         problem?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
@@ -352,14 +402,14 @@ paint ridge 765 850 300 355447 60 2""", fontFamily = FontFamily.Monospace, style
                     select = { selection = it },
                     add = { shape ->
                         val latest = pack ?: emptyPackComposition
-                        if (latest.marks.size < 8) {
+                        if (canEditNow() && composing && latest.marks.size < 8) {
                             updateComposition(latest.copy(marks = latest.marks + startingPaint(shape, latest.marks.size)), layerChange = true)
                             selection = latest.marks.size
                         }
                     },
                     remove = {
                         val latest = pack
-                        if (latest != null && selection in latest.marks.indices) {
+                        if (canEditNow() && composing && latest != null && selection in latest.marks.indices) {
                             updateComposition(latest.copy(marks = latest.marks.filterIndexed { index, _ -> index != selection }), layerChange = true)
                             selection = selection.coerceAtMost((latest.marks.size - 2).coerceAtLeast(0))
                         }
@@ -367,23 +417,23 @@ paint ridge 765 850 300 355447 60 2""", fontFamily = FontFamily.Monospace, style
                     changePaint = ::updatePaint)
                 layerUndo?.let { prior ->
                     TextButton(enabled = editing, onClick = {
-                        if (editing && current() && layerUndo === prior) {
+                        if (canEditNow() && composing && layerUndo === prior) {
                             updateComposition(prior.previous ?: emptyPackComposition)
                             selection = prior.selection
                         }
                     }) { Text("Undo layer change") }
                 }
                 if (design.marks.isEmpty()) Text("Add at least one paint layer to save a pack.", style = MaterialTheme.typography.bodySmall)
-                if (pack != null) TextButton(onClick = ::clearRecipe, enabled = editing) { Text("Discard local draft") }
+                if (hasLocalDraft()) TextButton(onClick = { if (canEditNow()) clearRecipe() }, enabled = editing) { Text("Discard local draft") }
             }
             if (snapshot?.canSave == true && design.marks.isNotEmpty()) {
                 val canonical = design.canonicalRecipe()
                 Button(onClick = {
-                    if (current() && stored == snapshot && command == null && pending == null &&
-                        pack?.canonicalRecipe() == canonical) {
-                        runCommand(PrivateScenePackWrite(UUID.randomUUID().toString(), snapshot.revision, canonical))
+                    if (canEditNow() && stored == snapshot && !compare && pack?.canonicalRecipe() == canonical) {
+                        if (snapshot.hasPack) replaceReview = snapshot.revision to canonical
+                        else saveDraft(snapshot.revision, canonical)
                     }
-                }, enabled = editing && canonical != snapshot.pack?.recipe) {
+                }, enabled = editing && !compare && canonical != snapshot.pack?.recipe) {
                     Text(if (snapshot.hasPack) "Replace saved private pack" else "Save private pack")
                 }
             }
@@ -398,7 +448,7 @@ paint ridge 765 850 300 355447 60 2""", fontFamily = FontFamily.Monospace, style
         }
     }
     TextButton(onClick = {
-        if (pending != null || (!openedSaved && (source.isNotBlank() || pack != null))) closeDraft = true else onClose()
+        if (pending != null || hasLocalDraft()) closeDraft = true else onClose()
     }, enabled = command == null) { Text("Close pack editor") }
 
     if (closeDraft) AlertDialog(
@@ -410,6 +460,26 @@ paint ridge 765 850 300 355447 60 2""", fontFamily = FontFamily.Monospace, style
         confirmButton = { TextButton(onClick = { closeDraft = false; onClose() }) { Text("Close editor") } },
     )
 
+    openReview?.let { revision ->
+        AlertDialog(onDismissRequest = { openReview = null },
+            title = { Text("Discard local edits and open the saved pack?") },
+            text = { Text("Your draft has not been saved. Opening the account copy will replace this local draft.") },
+            dismissButton = { TextButton(onClick = { openReview = null }) { Text("Keep editing") } },
+            confirmButton = {
+                TextButton(onClick = { openReview = null; openSaved(revision) }) { Text("Discard and open") }
+            })
+    }
+
+    replaceReview?.let { (revision, canonical) ->
+        AlertDialog(onDismissRequest = { replaceReview = null },
+            title = { Text("Replace the saved private pack?") },
+            text = { Text("This draft will replace the current saved pack on all your devices. Your profile won’t change.") },
+            dismissButton = { TextButton(onClick = { replaceReview = null }) { Text("Keep editing") } },
+            confirmButton = {
+                TextButton(onClick = { replaceReview = null; saveDraft(revision, canonical) }) { Text("Replace saved pack") }
+            })
+    }
+
     deleteReview?.let { reviewed ->
         AlertDialog(onDismissRequest = { deleteReview = null },
             title = { Text("Delete saved private pack?") },
@@ -419,8 +489,10 @@ paint ridge 765 850 300 355447 60 2""", fontFamily = FontFamily.Monospace, style
                 TextButton(onClick = {
                     deleteReview = null
                     val latest = stored
-                    if (current() && editing && latest != null && latest.revision == reviewed && latest.canDelete) {
-                        runCommand(PrivateScenePackWrite(UUID.randomUUID().toString(), reviewed, null))
+                    if (canEditNow()) {
+                        if (latest != null && latest.revision == reviewed && latest.canDelete) {
+                            runCommand(PrivateScenePackWrite(UUID.randomUUID().toString(), reviewed, null))
+                        } else status = "The saved pack changed before deletion. Refresh and review it again."
                     }
                 }) { Text("Delete saved pack") }
             })
