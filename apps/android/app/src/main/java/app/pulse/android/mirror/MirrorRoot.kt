@@ -258,8 +258,16 @@ internal fun MirrorRoot(
     }
     var channelsOpen by remember { mutableStateOf(false) }
     var newChatOpen by remember { mutableStateOf(false) }
-    var composerOpen by remember { mutableStateOf(false) }
+    val storyComposeEpoch = repository.attachmentSessionKey()
+    var composerOpen by remember(repository, viewerId, storyComposeEpoch) { mutableStateOf(false) }
     var viewingStory by remember(viewerId) { mutableStateOf<StoryGroup?>(null) }
+    fun openStoryComposer() {
+        if (composerOpen || viewingStory != null || !readingEnabled || viewerId.isNullOrBlank() ||
+            storyComposeEpoch == null || lifecycleOwner.lifecycle.currentState != Lifecycle.State.RESUMED ||
+            repository.attachmentSessionKey() != storyComposeEpoch ||
+            repository.boundStoryComposer()?.attachmentSessionKey() != storyComposeEpoch) return
+        composerOpen = true
+    }
 
     // R64 - kebab destinations + row options (all REAL repository-backed)
     var groupOpen by remember { mutableStateOf(false) }
@@ -783,7 +791,7 @@ internal fun MirrorRoot(
                             isYou = true,
                             unseen = myGroup != null,
                             badge = 0,
-                            hasPhoto = myGroup != null,
+                            hasActiveStory = myGroup != null,
                             background = myGroup?.stories?.firstOrNull()?.background ?: "emerald",
                             photoStory = myGroup?.stories?.lastOrNull { it.isImage },
                         ),
@@ -800,7 +808,7 @@ internal fun MirrorRoot(
                                 isYou = false,
                                 unseen = !g.allSeen,
                                 badge = if (g.allSeen) 0 else g.stories.size,
-                                hasPhoto = g.stories.any { it.imagePath != null },
+                                hasActiveStory = g.stories.isNotEmpty(),
                                 background = g.stories.firstOrNull()?.background ?: g.user?.color ?: "emerald",
                                 authorId = g.user?.id,
                                 authorPhoto = g.user?.id?.let(storyAuthorPhotos::get),
@@ -813,7 +821,7 @@ internal fun MirrorRoot(
                     val group = if (card.isYou) myGroup else card.authorId?.let { id ->
                         otherGroups.firstOrNull { it.user?.id == id }
                     }
-                    if (group != null) viewingStory = group else if (card.isYou) composerOpen = true
+                    if (group != null) viewingStory = group else if (card.isYou) openStoryComposer()
                 }
                 // R73 - web tab slide (main-shell.tsx:425-488): direction-aware
                 // ±24px slide + fade, 0.22s swift-out, AnimatePresence custom=dir.
@@ -884,6 +892,7 @@ internal fun MirrorRoot(
                             activeFolderId = activeFolderId,
                             onFolder = { activeFolderId = it },
                             onStory = ::openStoryCard,
+                            onAddStory = if (storyComposeEpoch != null && readingEnabled) ::openStoryComposer else null,
                             onOpenConversation = { row -> openById(row.id) },
                             onRowOptions = { row -> conversations.firstOrNull { it.id == row.id }?.let { rowOptions = it } },
                             typingIds = typers.map { it.conversationId }.toSet(),
@@ -1011,7 +1020,7 @@ internal fun MirrorRoot(
                         // an active story, otherwise the composer (You card parity)
                         onStories = {
                             val mine = stories.firstOrNull { it.mine }
-                            if (mine != null) viewingStory = mine else composerOpen = true
+                            if (mine != null) viewingStory = mine else openStoryComposer()
                         },
                         // R71 - Settings + Appearance open the REAL settings screen
                         onSettings = { settingsOpen = true },

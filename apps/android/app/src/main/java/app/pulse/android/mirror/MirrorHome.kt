@@ -109,7 +109,7 @@ internal data class MirrorStoryCard(
     val isYou: Boolean,
     val unseen: Boolean,
     val badge: Int,
-    val hasPhoto: Boolean,
+    val hasActiveStory: Boolean,
     val background: String,
     val authorId: String? = null,
     val authorPhoto: String? = null,
@@ -257,6 +257,7 @@ internal fun MirrorHome(
     activeFolderId: String?,
     onFolder: (String?) -> Unit,
     onStory: (MirrorStoryCard) -> Unit,
+    onAddStory: (() -> Unit)?,
     onOpenConversation: (ConversationRow) -> Unit,
     onRowOptions: (ConversationRow) -> Unit,
     typingIds: Set<String> = emptySet(),
@@ -406,13 +407,24 @@ internal fun MirrorHome(
                         MirrorHeaderIconButton("LKebab", "More options", onKebab)
                     }
 
+                    val ownStory = stories.firstOrNull { it.isYou }
+                    val otherStories = stories.filterNot { it.isYou }
                     androidx.compose.foundation.lazy.LazyRow(
                         modifier = Modifier.fillMaxWidth(),
                         contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 4.dp),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        items(stories.size, key = { index -> stories[index].authorId ?: "story-slot-$index" }) { index ->
-                            val story = stories[index]
+                        if (ownStory != null) item(key = "own-story") {
+                            MirrorStoryCardCell(ownStory, repository, onClick = { onStory(ownStory) })
+                        }
+                        // Keep compose and view separate full-size targets while a story is live.
+                        if (ownStory?.hasActiveStory == true && onAddStory != null) item(key = "add-story") {
+                            MirrorAddStoryCell(onAddStory)
+                        }
+                        items(otherStories.size, key = { index ->
+                            "peer-story:" + (otherStories[index].authorId ?: "slot-" + index)
+                        }) { index ->
+                            val story = otherStories[index]
                             MirrorStoryCardCell(story, repository, onClick = { onStory(story) })
                         }
                     }
@@ -669,17 +681,21 @@ private fun MirrorHeaderIconButton(glyph: String, label: String, onClick: () -> 
 
 /**
  * Story cell - web StoryRingCell: w-14 column, 46x60 rounded-14 card.
- * You = white/6 tile + centered Plus; unseen = 2dp accent/85 ring; seen =
+ * Empty You = centered Plus; an active You tile opens the viewer. Unseen = 2dp accent/85 ring; seen =
  * 1dp hairline ring; card interior falls back to the dark initials tile the
  * web renders when a story has no photo; red count badge top-right.
  */
 @Composable
 internal fun MirrorStoryCardCell(story: MirrorStoryCard, repository: PulseRepository? = null, onClick: () -> Unit) {
+    val creationOnly = story.isYou && !story.hasActiveStory
+    val actionLabel = when {
+        creationOnly -> "Add story"
+        story.isYou -> "View your stories"
+        else -> "View stories by " + story.label
+    }
     Column(
-        Modifier
-            .width(47.dp)
-            .clip(RoundedCornerShape(16.dp))
-            .clickable(onClick = onClick),
+        Modifier.width(47.dp).clip(RoundedCornerShape(16.dp))
+            .clickable(onClickLabel = actionLabel, role = androidx.compose.ui.semantics.Role.Button, onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(
@@ -687,10 +703,10 @@ internal fun MirrorStoryCardCell(story: MirrorStoryCard, repository: PulseReposi
                 .size(width = 44.dp, height = 57.dp)
                 .clip(RoundedCornerShape(9.dp))
                 .border(
-                    width = if (story.isYou) 0.dp else if (story.unseen) 2.dp else 1.dp,
+                    width = if (creationOnly) 0.dp else if (story.unseen) 2.dp else 1.dp,
                     brush = SolidColor(
                         when {
-                            story.isYou -> Color.Transparent
+                            creationOnly -> Color.Transparent
                             story.unseen -> MirrorArt.Accent.copy(alpha = 0.85f)
                             else -> MirrorArt.Hairline
                         },
@@ -704,7 +720,7 @@ internal fun MirrorStoryCardCell(story: MirrorStoryCard, repository: PulseReposi
             contentAlignment = Alignment.Center,
         ) {
             when {
-                story.isYou -> MirrorLucideIcon(
+                creationOnly -> MirrorLucideIcon(
                     "LPlus",
                     tint = MirrorArt.Dim,
                     modifier = Modifier.size(20.dp),
@@ -745,12 +761,6 @@ internal fun MirrorStoryCardCell(story: MirrorStoryCard, repository: PulseReposi
                     }
                 }
             }
-            if (story.isYou && path != null) {
-                Box(Modifier.align(Alignment.BottomEnd).padding(3.dp).size(16.dp).clip(CircleShape)
-                    .background(MirrorArt.Panel), contentAlignment = Alignment.Center) {
-                    MirrorLucideIcon("LPlus", tint = MirrorArt.Text, modifier = Modifier.size(12.dp))
-                }
-            }
             if (!story.isYou && story.badge > 0) {
                 // web: absolute right-1 top-1 h-[15px] min-w-[15px] px-1 text-[9px] bold art-badge
                 Box(
@@ -785,6 +795,25 @@ internal fun MirrorStoryCardCell(story: MirrorStoryCard, repository: PulseReposi
             modifier = Modifier.fillMaxWidth(),
             textAlign = TextAlign.Center,
         )
+    }
+}
+
+@Composable
+private fun MirrorAddStoryCell(onAdd: () -> Unit) {
+    Column(
+        Modifier.width(50.dp).clip(RoundedCornerShape(16.dp))
+            .clickable(onClickLabel = "Add story", role = androidx.compose.ui.semantics.Role.Button, onClick = onAdd),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(
+            Modifier.size(width = 44.dp, height = 57.dp).clip(RoundedCornerShape(9.dp)).background(MirrorArt.Chip),
+            contentAlignment = Alignment.Center,
+        ) {
+            MirrorLucideIcon("LPlus", tint = MirrorArt.Text, modifier = Modifier.size(20.dp), strokeWidth = 2.2f)
+        }
+        Spacer(Modifier.height(4.dp))
+        Text("Add story", color = MirrorArt.Dim, fontSize = 10.5.sp, lineHeight = 13.sp, maxLines = 2,
+            modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
     }
 }
 
