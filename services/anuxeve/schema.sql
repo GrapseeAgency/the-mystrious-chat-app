@@ -3234,3 +3234,40 @@ CREATE TRIGGER update_index_description_change AFTER INSERT OR DELETE OR UPDATE 
  FOR EACH ROW EXECUTE FUNCTION update_index_description_change();
 CREATE INDEX IF NOT EXISTS update_discovery_publication_age ON update_discovery_docs(published_at,post_id);
 COMMIT;
+
+BEGIN;
+-- Owner-only private scene slot. There is no audience or profile projection.
+CREATE TABLE IF NOT EXISTS native_private_scene_packs(
+ account_id text PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+ revision bigint NOT NULL CHECK(revision BETWEEN 1 AND 9007199254740991),
+ reviewed_revision bigint NOT NULL CHECK(reviewed_revision>=0 AND reviewed_revision=revision-1),
+ operation_id text NOT NULL CHECK(operation_id ~ '^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$'),
+ mutation_kind text NOT NULL CHECK(mutation_kind IN ('save','delete')),
+ recipe bytea,
+ digest bytea,
+ CHECK((recipe IS NULL)=(digest IS NULL)),
+ CHECK((mutation_kind='delete')=(recipe IS NULL)),
+ CHECK(recipe IS NULL OR octet_length(recipe) BETWEEN 1 AND 1536),
+ CHECK(digest IS NULL OR octet_length(digest)=32)
+);
+
+-- This account_id table must not fall through the generic sender_id fence.
+-- Reviewed account cleanup deletes the whole row without using this writer.
+CREATE OR REPLACE FUNCTION anuxeve_fence_private_scene_pack()
+RETURNS trigger LANGUAGE plpgsql AS $pack_fence$
+BEGIN
+ IF TG_OP='UPDATE' THEN
+  IF NEW.account_id IS DISTINCT FROM OLD.account_id THEN
+   RAISE EXCEPTION 'Invalid private scene owner' USING ERRCODE='PDE01';
+  END IF;
+ END IF;
+ PERFORM 1 FROM accounts WHERE id=NEW.account_id FOR SHARE;
+ IF NOT FOUND OR anuxeve_account_erasure_in_progress(NEW.account_id) THEN
+  RAISE EXCEPTION 'Account unavailable' USING ERRCODE='PDE01';
+ END IF;
+ RETURN NEW;
+END $pack_fence$;
+DROP TRIGGER IF EXISTS anuxeve_fence_erasing_private_scene_pack ON native_private_scene_packs;
+CREATE TRIGGER anuxeve_fence_erasing_private_scene_pack BEFORE INSERT OR UPDATE ON native_private_scene_packs
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_fence_private_scene_pack();
+COMMIT;

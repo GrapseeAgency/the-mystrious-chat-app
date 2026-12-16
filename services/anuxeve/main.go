@@ -50,6 +50,7 @@ type server struct {
  accountDeletionIntake bool
  accountDeletionOrigin string
  profileTreeEnabled bool // opt-in organ-frame API; no legacy profile changes
+ privateScenePackEnabled bool // private owner save capability; cleanup is independent
  maskTransportEnabled bool // default off; set only after the Mask schema contract is verified
  db *sql.DB
  secret []byte
@@ -600,6 +601,8 @@ func (s *server) routes() http.Handler{
  route(m,"POST /api/anuxeve/profile-style/{subject}",s.nativeSaveStyle)
  s.profileTreeRoutes(m)
  route(m,"GET /api/anuxeve/profile-world/{subject}",s.nativeWorld)
+ route(m,"GET /api/anuxeve/me/profile-scene-pack",s.nativePrivateScenePack)
+ route(m,"PATCH /api/anuxeve/me/profile-scene-pack",s.nativePrivateScenePack)
  route(m,"GET /api/anuxeve/priority-contacts",s.nativePriorityContacts)
  route(m,"GET /api/anuxeve/priority-contacts/{peer}",s.nativePriorityContact)
  route(m,"PATCH /api/anuxeve/priority-contacts/{peer}",s.nativePriorityContact)
@@ -799,6 +802,7 @@ func main(){
   if err!=nil||!s.updatesEnabled{log.Print("Updates unavailable until its schema is ready")}
  }
  s.accountDeletionIntake=os.Getenv("ANUXEVE_ACCOUNT_DELETION_INTAKE")=="true"
+ s.privateScenePackEnabled=os.Getenv("ANUXEVE_PRIVATE_SCENE_PACK_ENABLED")=="true"
  s.accountDeletionOrigin=deletionPublicOrigin(os.Getenv("ANUXEVE_ACCOUNT_DELETION_PUBLIC_ORIGIN"))
  address:=os.Getenv("ANUXEVE_LISTEN");if strings.TrimSpace(address)==""{address="127.0.0.1:8080"}
  httpServer:=&http.Server{Addr:address,Handler:s.routes(),ReadHeaderTimeout:5*time.Second,ReadTimeout:15*time.Second,WriteTimeout:25*time.Second,IdleTimeout:60*time.Second,MaxHeaderBytes:16<<10}

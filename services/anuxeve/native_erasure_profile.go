@@ -70,6 +70,24 @@ func (s *server) eraseNativeProfileBatch(ctx context.Context, owner, operation s
 			return nativeProfileErasureBatch{}, err
 		}
 	}
+	// Private packs are never exposed to others and have no report-linked
+	// version. Remove the complete owner-only slot, including its latest
+	// receipt, in this reviewed isolated scope regardless of serving flag.
+	packInstalled, err := privateScenePackTable(ctx, tx)
+	if err != nil {
+		return nativeProfileErasureBatch{}, err
+	}
+	if packInstalled {
+		result, err := tx.ExecContext(ctx, "DELETE FROM native_private_scene_packs WHERE account_id=$1", owner)
+		if err != nil {
+			return nativeProfileErasureBatch{}, err
+		}
+		rows, err := result.RowsAffected()
+		if err != nil {
+			return nativeProfileErasureBatch{}, err
+		}
+		out.ProfileChanged = out.ProfileChanged || rows > 0
+	}
 	err = tx.QueryRowContext(ctx, `SELECT
  EXISTS(SELECT 1 FROM accounts WHERE id=$1 AND (avatar_path IS NOT NULL OR cover_path IS NOT NULL OR about<>''))
  OR EXISTS(SELECT 1 FROM profile_media WHERE owner_id=$1)
@@ -82,6 +100,13 @@ func (s *server) eraseNativeProfileBatch(ctx context.Context, owner, operation s
 		owner, profileAudioShareKey("voice-bio"), profileAudioShareKey("profile-soundtrack")).Scan(&out.ProfileMediaRemain)
 	if err != nil {
 		return nativeProfileErasureBatch{}, err
+	}
+	if packInstalled {
+		var packRemains bool
+		if err = tx.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM native_private_scene_packs WHERE account_id=$1)", owner).Scan(&packRemains); err != nil {
+			return nativeProfileErasureBatch{}, err
+		}
+		out.ProfileMediaRemain = out.ProfileMediaRemain || packRemains
 	}
 	if out.DiscoveryWithdrawn || out.ProfileChanged || out.ImagesCleared > 0 {
 		if _, err = tx.ExecContext(ctx, "INSERT INTO account_events(account_id) VALUES($1)", owner); err != nil {

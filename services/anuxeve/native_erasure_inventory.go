@@ -215,6 +215,11 @@ func inspectNativeErasureInventory(ctx context.Context, db *sql.DB, scope native
 		out.Problem = "snapshot_unavailable"
 		return out
 	}
+	packSchema, packPresent, err := privateScenePackExists(ctx, tx, scope.Owner)
+	if err != nil {
+		out.Problem = "snapshot_unavailable"
+		return out
+	}
 	if err = tx.Commit(); err != nil {
 		out.Problem = "snapshot_unavailable"
 		return out
@@ -227,6 +232,15 @@ func inspectNativeErasureInventory(ctx context.Context, db *sql.DB, scope native
 	for i, yes := range present {
 		if yes {
 			out.Remaining = append(out.Remaining, nativeErasureInventoryCategories[i])
+		}
+	}
+	// Scope is independent of the serving flag. Old databases with no
+	// private pack table do not break the existing inventory query.
+	if packSchema {
+		const category = "private_scene_pack_or_write_receipt"
+		out.Observed = append(out.Observed, category)
+		if packPresent {
+			out.Remaining = append(out.Remaining, category)
 		}
 	}
 	out.RetainedThreadRoots = markers
