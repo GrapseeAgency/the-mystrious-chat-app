@@ -1,0 +1,269 @@
+{
+  "master_sha256": "c62568380331128f5a8fced3af58996dce7ced3272f2d4949e71c3bb610953bc",
+  "parent_sha256": "9c094f5ba6e1f9d8b442a5d1abc7cd92dd98f13dcd68d16141dd253aebad098d",
+  "same_geometry_and_clock_domains": {
+    "identities": "d3a1363230ce92fb387c432d78ca8ff57fee01b896858c60496f998df6ce34cb",
+    "structure": "a86d0ec2a7511211f782e4b4d9c9fb233e76e55623944ecd2ff61eee8757a96e",
+    "leaves": "07b0df642be35d49a67b778b948308a140ffd23f80c359f26d98b913ef5e4160",
+    "flowers": "70f3725d1d1d46f43b1088369ba3c447856676714b13676ebaf450fbebbd8f08",
+    "nodes": "390be9ecd5c2b6017e7d7a7eda7fab58cb41919558640ba658ff2ca96d57b608",
+    "archive": "a88f33038302991e58d027767e4e54b5952ce4d5a9f5a2b28218a0c6bc640a95"
+  },
+  "all_native_profile_dates": 155,
+  "worst_normalized_phone_inset": 0.01221,
+  "text_overlap_changed_dates": {},
+  "spring_phone_render_note": "All original visible florets retained; their subpixel calyx tessellation is transiently reduced only in the phone proof.",
+  "calendar_scene_strips": [
+    {
+      "strip": "01 \u00b7 Rooted cutting through spring return",
+      "saved_source": "Uke \u2022 Japanese wisteria",
+      "review_dates": [
+        1,
+        1090
+      ],
+      "source_dates": [
+        1,
+        1090
+      ],
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "kind": "SCENE"
+    },
+    {
+      "strip": "02 \u00b7 Flowering through another winter",
+      "saved_source": "Uke \u2022 Japanese wisteria",
+      "review_dates": [
+        1091,
+        1451
+      ],
+      "source_dates": [
+        729,
+        1089
+      ],
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "kind": "SCENE"
+    },
+    {
+      "strip": "03 \u00b7 One more turn of the old vine",
+      "saved_source": "Uke \u2022 Japanese wisteria",
+      "review_dates": [
+        1452,
+        1815
+      ],
+      "source_dates": [
+        729,
+        1092
+      ],
+      "camera": "20 \u00b7 Wisteria | full specimen",
+      "kind": "SCENE"
+    }
+  ],
+  "same_527_gauges_sha256": "14f140c040425b71f1b365705b04a1acee23b8f9ace1a104647e6d937a3e7f13",
+  "retained_musubi_collars": 138,
+  "retained_fruit_metadata": {
+    "live pods": 68,
+    "seed kernels": 204,
+    "spent husks": 68,
+    "fruit stalk marks": 68
+  },
+  "anatomy": {
+    "master_sha256": "ecb282cdf17606826ac4b7f68cf4e231e696aa93731e4fc8ea16c534aba673a5",
+    "native_objects_authored": 4340,
+    "live_sampled_objects": 144,
+    "all_sampled_poses": 1774,
+    "insertion_error_mm_max": 1.6588564593650227e-06,
+    "retained_pedicel_and_petal_faces_exact_per_pose": 213404,
+    "all_sampled_lobe_deltas_mm": [
+      0.6251211686249754,
+      0.891717951301465,
+      1.2894026997260097,
+      1.7605249612047333,
+      2.8037180743066523
+    ],
+    "scope": "Calyx evaluated on the original editable joints, with exact terminal-pedicel and old non-calyx surfaces. This is not a collision solver, field measurement or live device test."
+  },
+  "matched_stills": {
+    "Uke-Early-Cup": {
+      "optical_comparison": "full native field in both shots",
+      "prior_sha256": "febd3d3d029df8cb1447500f6abc7ea92e031adad941b004bd340d766c1964cf",
+      "now_sha256": "1c99eef2c4fea6bcf878b71c539bf33112398ec1e603442361c418d6bf73bfa9",
+      "pixels_changed_delta20": 4009,
+      "mean_rgb_change": 0.44528984160035695,
+      "size": [
+        904,
+        714
+      ]
+    },
+    "Uke-Open-Cup": {
+      "optical_comparison": "same optics and frame; distant off-field florets omitted in Uke proof only",
+      "prior_sha256": "c34abb7467a0e42ce018d82b21a8f1d495a6a4f144b5e2bd18cc55e66681aa04",
+      "now_sha256": "89e62be32d114d7e0b3b974941ca106f18a7b2ed7593d3a808d623336faa6769",
+      "pixels_changed_delta20": 39180,
+      "mean_rgb_change": 3.0596983631210595,
+      "size": [
+        904,
+        714
+      ]
+    },
+    "Uke-Return-Cup": {
+      "optical_comparison": "same optics and frame; distant off-field florets omitted in Uke proof only",
+      "prior_sha256": "bd7e265585bf52e27b794dcebb5bf55b7e56ff95d70bc5a462564fc8f407fdfe",
+      "now_sha256": "3a8d7d448ff4c325cc59961d3679f1ccdc8410c69cdf2e3a5cc5512c35f1a04d",
+      "pixels_changed_delta20": 2030,
+      "mean_rgb_change": 0.7354599208451226,
+      "size": [
+        986,
+        785
+      ]
+    },
+    "Uke-One-Seated-Flower": {
+      "prior_sha256": "5644831a17cd236d144e2d4f65c4518cb541943553c32ce1f4955de6d06fdf35",
+      "now_sha256": "144c91a0b1de7c92739791934c612b4932a9e965cfec02d6e142ca54323055ef",
+      "pixels_changed_delta20": 6625,
+      "mean_rgb_change": 0.9476654298082869,
+      "size": [
+        770,
+        616
+      ]
+    }
+  },
+  "pixel_exact_early_control_stills": {
+    "Cutting": {
+      "prior_sha256": "0999f73761c6682e85c8a9087e9843c078c912abefe50a31991ed992a1dddf89",
+      "now_sha256": "2f38f6ec79b760141f26a29a5b83a060cd553e97ff293fc9f2ddf3fabd9e9a19",
+      "native_rgb_identical": true
+    },
+    "Young-Cane": {
+      "prior_sha256": "db2efe1b191aef5a7c5efd8a73f2bcc7cc1c8ac622ac797e4589e0a3249baabe",
+      "now_sha256": "bbe23ac9fbdb54cdca925347dffc335139e1e523a260a2585aa286f50630e149",
+      "native_rgb_identical": true
+    },
+    "Old-Wood": {
+      "prior_sha256": "39634c24e7a86008edd39c3df65334abe10c838a9d412eafc53d99b47f1d21b7",
+      "now_sha256": "874df35685169a47433e22eb62fb80cb8ce7506b495372c056b33f9c72e13291",
+      "native_rgb_identical": true
+    }
+  },
+  "stills": {
+    "Uke-Cutting": {
+      "frame": 4,
+      "camera": 34,
+      "samples": 6,
+      "size": [
+        913,
+        685
+      ],
+      "sha256": "2f38f6ec79b760141f26a29a5b83a060cd553e97ff293fc9f2ddf3fabd9e9a19"
+    },
+    "Uke-Young-Cane": {
+      "frame": 93,
+      "camera": 43,
+      "samples": 6,
+      "size": [
+        627,
+        835
+      ],
+      "sha256": "bbe23ac9fbdb54cdca925347dffc335139e1e523a260a2585aa286f50630e149"
+    },
+    "Uke-Old-Wood": {
+      "frame": 620,
+      "camera": 72,
+      "samples": 7,
+      "size": [
+        828,
+        745
+      ],
+      "sha256": "874df35685169a47433e22eb62fb80cb8ce7506b495372c056b33f9c72e13291"
+    },
+    "Uke-Early-Cup": {
+      "frame": 668,
+      "camera": 84,
+      "samples": 6,
+      "size": [
+        904,
+        714
+      ],
+      "sha256": "1c99eef2c4fea6bcf878b71c539bf33112398ec1e603442361c418d6bf73bfa9"
+    },
+    "Uke-Open-Cup": {
+      "frame": 696,
+      "camera": 84,
+      "samples": 7,
+      "size": [
+        904,
+        714
+      ],
+      "sha256": "89e62be32d114d7e0b3b974941ca106f18a7b2ed7593d3a808d623336faa6769"
+    },
+    "Uke-Return-Cup": {
+      "frame": 1068,
+      "camera": 83,
+      "samples": 8,
+      "size": [
+        986,
+        785
+      ],
+      "sha256": "3a8d7d448ff4c325cc59961d3679f1ccdc8410c69cdf2e3a5cc5512c35f1a04d"
+    },
+    "Uke-Turning-Leaf": {
+      "frame": 902,
+      "camera": 81,
+      "samples": 7,
+      "size": [
+        800,
+        704
+      ],
+      "sha256": "3a9ae254fdb8ca498984bdfa3951930a1042e99de75ad40667e4f93d66f1cfb3"
+    },
+    "Uke-Opening-Valve": {
+      "frame": 947,
+      "camera": 77,
+      "samples": 7,
+      "size": [
+        843,
+        728
+      ],
+      "sha256": "53cefbf244d0254fd9c1ad2d65e230797226ad09c64c78ffea149cbd38c3790d"
+    },
+    "Uke-One-Seated-Flower": {
+      "frame": 668,
+      "camera": 85,
+      "samples": 8,
+      "size": [
+        770,
+        616
+      ],
+      "sha256": "144c91a0b1de7c92739791934c612b4932a9e965cfec02d6e142ca54323055ef"
+    },
+    "Uke-Spring-Profile": {
+      "frame": 726,
+      "camera": 21,
+      "samples": 7,
+      "size": [
+        631,
+        1245
+      ],
+      "sha256": "c3ed57585e31711ccec767ea9a5495d2588d3915bcaaf1360a8d41df90e34476"
+    },
+    "Uke-Autumn-Profile": {
+      "frame": 886,
+      "camera": 21,
+      "samples": 6,
+      "size": [
+        631,
+        1245
+      ],
+      "sha256": "5254bcbc0f5307b551dddc8348cbed9183293e96a66ecfdfe7c7648cf0761719"
+    },
+    "Uke-Winter-Profile": {
+      "frame": 978,
+      "camera": 21,
+      "samples": 6,
+      "size": [
+        631,
+        1245
+      ],
+      "sha256": "a9f08140abf8b7728611d72ffa020037b0e223c754b1801fdb3a3ccef71c85a9"
+    }
+  },
+  "scope": "Revise only the sepal cups driven by native flower geometry and clocks. This is not a simulation of more years, newly authored living wood, or a live app."
+}
