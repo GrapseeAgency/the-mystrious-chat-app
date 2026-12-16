@@ -222,6 +222,22 @@ struct NativeVoiceBioPanel: View {
                             .font(.caption).foregroundStyle(.secondary)
                     }
                     if settings.canRecord {
+                        if let review = audioScope {
+                            let revision = settings.revision
+                            AnuxeveAuraStudio(review: review, revision: revision, idle: recorder == nil && action == nil,
+                                owns: {
+                                    own && hasCurrentReview && audioScope == review && scenePhase == .active
+                                    && recorder == nil && action == nil && self.receipt?.settings?.canRecord == true
+                                    && self.receipt?.settings?.revision == revision
+                                }, confirm: {
+                                    let api = session.api
+                                    guard own, hasCurrentReview, audioScope == review, scenePhase == .active else { return false }
+                                    let reviewed = try? await api.nativeVoiceBio(subject: subject)
+                                    guard let current = reviewed?.settings, current.canRecord,
+                                          current.revision == revision else { return false }
+                                    return own && hasCurrentReview && audioScope == review && scenePhase == .active
+                                })
+                        }
                         Picker(candidate==nil ? "Voice bio audience":"Audience for this draft",selection:$visibility) {
                             Text("Only me").tag("private")
                             Text("Connections").tag("connections")

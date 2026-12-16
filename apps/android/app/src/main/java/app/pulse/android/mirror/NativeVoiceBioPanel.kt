@@ -437,6 +437,20 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
                 style=MaterialTheme.typography.bodySmall,color=MirrorArt.TextSoft)
         }
         if (own && settings?.canRecord == true) {
+            val reviewRevision = settings.revision
+            AnuxeveAuraStudio(
+                reviewKey = Triple(epoch, subject, reviewRevision),
+                idle = recording == null && playback == null && mutation == null,
+                owns = {
+                    own && owns() && receipt?.settings?.canRecord == true &&
+                        receipt?.settings?.revision == reviewRevision &&
+                        recording == null && playback == null && mutation == null
+                },
+                confirm = {
+                    val reviewed = bound.nativeVoiceBio(subject).getOrNull()?.settings
+                    own && owns() && reviewed != null && reviewed.canRecord && reviewed.revision == reviewRevision
+                },
+            )
             Text(if(candidate!=null)"Audience for this draft" else "Voice bio audience",
                 style=MaterialTheme.typography.bodySmall,color=MirrorArt.TextSoft)
             FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
