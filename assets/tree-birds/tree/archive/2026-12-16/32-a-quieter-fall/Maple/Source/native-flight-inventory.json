@@ -1,0 +1,4075 @@
+{
+  "master_sha256": "73aa1ea3367459f4d8f8e1760c53c0b799ac7b00475172cbe8b2b0eb39abf6b8",
+  "groups": {
+    "Acer | keep dormant buds only on live axes": {
+      "users": 1,
+      "labels": [
+        "Synthetic day",
+        "Unfold opposite pairs",
+        "Detach and settle",
+        "Bud opens towards light",
+        "Litter breakdown",
+        "Map Range",
+        "Release only after abscission",
+        "Current cohort · never realize",
+        "Persistent axillary buds",
+        "Swell"
+      ],
+      "nodes": {
+        "Days since release": {
+          "type": "ShaderNodeMath",
+          "operation": "SUBTRACT",
+          "range_type": null,
+          "clamp": null,
+          "inputs": {
+            "Value": [
+              "abscission",
+              "Attribute"
+            ]
+          },
+          "out": {
+            "Value": [
+              [
+                "Detach and settle",
+                "Value"
+              ],
+              [
+                "Litter breakdown",
+                "Value"
+              ],
+              [
+                "Airborne until its own arrival",
+                "Value"
+              ]
+            ]
+          }
+        },
+        "Detach and settle": {
+          "type": "ShaderNodeMapRange",
+          "operation": null,
+          "range_type": "SMOOTHERSTEP",
+          "clamp": true,
+          "inputs": {
+            "Value": [
+              "Days since release",
+              "Value"
+            ],
+            "From Min": 0.0,
+            "From Max": [
+              "float_days",
+              "Attribute"
+            ],
+            "To Min": 0.0,
+            "To Max": 1.0
+          },
+          "out": {
+            "Result": [
+              [
+                "Vector Math.002",
+                "Scale"
+              ],
+              [
+                "Vector Math.003",
+                "Scale"
+              ],
+              [
+                "Math.009",
+                "Value"
+              ],
+              [
+                "Free fall | fan opens",
+                "Value"
+              ]
+            ]
+          }
+        },
+        "Current cohort · never realize": {
+          "type": "GeometryNodeInstanceOnPoints",
+          "operation": null,
+          "range_type": null,
+          "clamp": null,
+          "inputs": {
+            "Points": [
+              "First green | a fan at its own bud",
+              "Leaves"
+            ],
+            "Selection": [
+              "Math.019",
+              "Value"
+            ],
+            "Instance": [
+              "19 original palmate prototypes",
+              "Instances"
+            ],
+            "Pick Instance": true,
+            "Instance Index": [
+              "variant",
+              "Attribute"
+            ],
+            "Rotation": [
+              "First green | a fan at its own bud",
+              "Open"
+            ],
+            "Scale": [
+              "First green | a fan at its own bud",
+              "Scale"
+            ]
+          },
+          "out": {
+            "Instances": [
+              [
+                "Join Geometry",
+                "Geometry"
+              ]
+            ]
+          }
+        },
+        "Local frame · retain the clearing calendar": {
+          "type": "ShaderNodeMath",
+          "operation": "SUBTRACT",
+          "range_type": null,
+          "clamp": null,
+          "inputs": {
+            "Value": 1800.0
+          },
+          "out": {
+            "Value": [
+              [
+                "Math",
+                "Value"
+              ],
+              [
+                "Math.001",
+                "Value"
+              ],
+              [
+                "Math.002",
+                "Value"
+              ],
+              [
+                "Math.004",
+                "Value"
+              ],
+              [
+                "Math.020",
+                "Value"
+              ],
+              [
+                "Air | moving front",
+                "Value"
+              ],
+              [
+                "Eddy | a wind across October",
+                "Value"
+              ],
+              [
+                "First green | a fan at its own bud",
+                "Local frame"
+              ]
+            ]
+          }
+        },
+        "Airborne until its own arrival": {
+          "type": "ShaderNodeMath",
+          "operation": "LESS_THAN",
+          "range_type": null,
+          "clamp": null,
+          "inputs": {
+            "Value": [
+              "float_days",
+              "Attribute"
+            ]
+          },
+          "out": {
+            "Value": [
+              [
+                "Live chord",
+                "Value"
+              ]
+            ]
+          }
+        },
+        "The previous leaf is still here": {
+          "type": "GeometryNodeGroup",
+          "operation": null,
+          "range_type": null,
+          "clamp": null,
+          "inputs": {
+            "Autumn": [
+              "Group Input",
+              "Stations"
+            ]
+          },
+          "out": {
+            "Autumn": [
+              [
+                "Join Geometry",
+                "Geometry"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "Acer | unfolding on the first internodes": {
+      "users": 2,
+      "labels": [
+        "Synthetic day",
+        "Unfold opposite pairs",
+        "Detach and settle",
+        "Bud opens towards light",
+        "Litter breakdown",
+        "Map Range",
+        "Release only after abscission",
+        "Current cohort · never realize",
+        "Persistent axillary buds",
+        "Swell",
+        "Expand after the tip arrives",
+        "Reach | early clasp"
+      ],
+      "nodes": {
+        "Days since release": {
+          "type": "ShaderNodeMath",
+          "operation": "SUBTRACT",
+          "range_type": null,
+          "clamp": null,
+          "inputs": {
+            "Value": [
+              "abscission",
+              "Attribute"
+            ]
+          },
+          "out": {
+            "Value": [
+              [
+                "Detach and settle",
+                "Value"
+              ],
+              [
+                "Litter breakdown",
+                "Value"
+              ],
+              [
+                "Airborne until its own arrival",
+                "Value"
+              ]
+            ]
+          }
+        },
+        "Detach and settle": {
+          "type": "ShaderNodeMapRange",
+          "operation": null,
+          "range_type": "SMOOTHERSTEP",
+          "clamp": true,
+          "inputs": {
+            "Value": [
+              "Days since release",
+              "Value"
+            ],
+            "From Min": 0.0,
+            "From Max": [
+              "float_days",
+              "Attribute"
+            ],
+            "To Min": 0.0,
+            "To Max": 1.0
+          },
+          "out": {
+            "Result": [
+              [
+                "Vector Math.002",
+                "Scale"
+              ],
+              [
+                "Vector Math.003",
+                "Scale"
+              ],
+              [
+                "Math.009",
+                "Value"
+              ],
+              [
+                "Free fall | fan opens",
+                "Value"
+              ]
+            ]
+          }
+        },
+        "Current cohort · never realize": {
+          "type": "GeometryNodeInstanceOnPoints",
+          "operation": null,
+          "range_type": null,
+          "clamp": null,
+          "inputs": {
+            "Points": [
+              "First green | a fan at its own bud",
+              "Leaves"
+            ],
+            "Selection": [
+              "Math.019",
+              "Value"
+            ],
+            "Instance": [
+              "19 original palmate prototypes",
+              "Instances"
+            ],
+            "Pick Instance": true,
+            "Instance Index": [
+              "variant",
+              "Attribute"
+            ],
+            "Rotation": [
+              "First green | a fan at its own bud",
+              "Open"
+            ],
+            "Scale": [
+              "First green | a fan at its own bud",
+              "Scale"
+            ]
+          },
+          "out": {
+            "Instances": [
+              [
+                "Join Geometry",
+                "Geometry"
+              ]
+            ]
+          }
+        },
+        "Local frame · retain the clearing calendar": {
+          "type": "ShaderNodeMath",
+          "operation": "SUBTRACT",
+          "range_type": null,
+          "clamp": null,
+          "inputs": {
+            "Value": 1800.0
+          },
+          "out": {
+            "Value": [
+              [
+                "Math",
+                "Value"
+              ],
+              [
+                "Math.001",
+                "Value"
+              ],
+              [
+                "Math.002",
+                "Value"
+              ],
+              [
+                "Math.004",
+                "Value"
+              ],
+              [
+                "Math.020",
+                "Value"
+              ],
+              [
+                "Age of this petiole",
+                "Value"
+              ],
+              [
+                "Before the socket retires",
+                "Value"
+              ],
+              [
+                "Air | moving front",
+                "Value"
+              ],
+              [
+                "Eddy | a wind across October",
+                "Value"
+              ],
+              [
+                "First green | a fan at its own bud",
+                "Local frame"
+              ]
+            ]
+          }
+        },
+        "Airborne until its own arrival": {
+          "type": "ShaderNodeMath",
+          "operation": "LESS_THAN",
+          "range_type": null,
+          "clamp": null,
+          "inputs": {
+            "Value": [
+              "float_days",
+              "Attribute"
+            ]
+          },
+          "out": {
+            "Value": [
+              [
+                "Live chord",
+                "Value"
+              ]
+            ]
+          }
+        },
+        "The previous leaf is still here": {
+          "type": "GeometryNodeGroup",
+          "operation": null,
+          "range_type": null,
+          "clamp": null,
+          "inputs": {
+            "Autumn": [
+              "Group Input",
+              "Stations"
+            ]
+          },
+          "out": {
+            "Autumn": [
+              [
+                "Join Geometry",
+                "Geometry"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "Acer | yearly flush · flutter · release · winter buds": {
+      "users": 9,
+      "labels": [
+        "Synthetic day",
+        "Unfold opposite pairs",
+        "Detach and settle",
+        "Bud opens towards light",
+        "Litter breakdown",
+        "Map Range",
+        "Release only after abscission",
+        "Current cohort · never realize",
+        "Persistent axillary buds",
+        "Swell"
+      ],
+      "nodes": {
+        "Days since release": {
+          "type": "ShaderNodeMath",
+          "operation": "SUBTRACT",
+          "range_type": null,
+          "clamp": null,
+          "inputs": {
+            "Value": [
+              "abscission",
+              "Attribute"
+            ]
+          },
+          "out": {
+            "Value": [
+              [
+                "Detach and settle",
+                "Value"
+              ],
+              [
+                "Litter breakdown",
+                "Value"
+              ],
+              [
+                "Airborne until its own arrival",
+                "Value"
+              ]
+            ]
+          }
+        },
+        "Detach and settle": {
+          "type": "ShaderNodeMapRange",
+          "operation": null,
+          "range_type": "SMOOTHERSTEP",
+          "clamp": true,
+          "inputs": {
+            "Value": [
+              "Days since release",
+              "Value"
+            ],
+            "From Min": 0.0,
+            "From Max": [
+              "float_days",
+              "Attribute"
+            ],
+            "To Min": 0.0,
+            "To Max": 1.0
+          },
+          "out": {
+            "Result": [
+              [
+                "Vector Math.002",
+                "Scale"
+              ],
+              [
+                "Vector Math.003",
+                "Scale"
+              ],
+              [
+                "Math.009",
+                "Value"
+              ],
+              [
+                "Free fall | fan opens",
+                "Value"
+              ]
+            ]
+          }
+        },
+        "Current cohort · never realize": {
+          "type": "GeometryNodeInstanceOnPoints",
+          "operation": null,
+          "range_type": null,
+          "clamp": null,
+          "inputs": {
+            "Points": [
+              "First green | a fan at its own bud",
+              "Leaves"
+            ],
+            "Selection": [
+              "Math.019",
+              "Value"
+            ],
+            "Instance": [
+              "19 original palmate prototypes",
+              "Instances"
+            ],
+            "Pick Instance": true,
+            "Instance Index": [
+              "variant",
+              "Attribute"
+            ],
+            "Rotation": [
+              "First green | a fan at its own bud",
+              "Open"
+            ],
+            "Scale": [
+              "First green | a fan at its own bud",
+              "Scale"
+            ]
+          },
+          "out": {
+            "Instances": [
+              [
+                "Join Geometry",
+                "Geometry"
+              ]
+            ]
+          }
+        },
+        "Local frame · retain the clearing calendar": {
+          "type": "ShaderNodeMath",
+          "operation": "SUBTRACT",
+          "range_type": null,
+          "clamp": null,
+          "inputs": {
+            "Value": 1800.0
+          },
+          "out": {
+            "Value": [
+              [
+                "Math",
+                "Value"
+              ],
+              [
+                "Math.001",
+                "Value"
+              ],
+              [
+                "Math.002",
+                "Value"
+              ],
+              [
+                "Math.004",
+                "Value"
+              ],
+              [
+                "Math.020",
+                "Value"
+              ],
+              [
+                "Air | moving front",
+                "Value"
+              ],
+              [
+                "Eddy | a wind across October",
+                "Value"
+              ],
+              [
+                "First green | a fan at its own bud",
+                "Local frame"
+              ]
+            ]
+          }
+        },
+        "Airborne until its own arrival": {
+          "type": "ShaderNodeMath",
+          "operation": "LESS_THAN",
+          "range_type": null,
+          "clamp": null,
+          "inputs": {
+            "Value": [
+              "float_days",
+              "Attribute"
+            ]
+          },
+          "out": {
+            "Value": [
+              [
+                "Live chord",
+                "Value"
+              ]
+            ]
+          }
+        },
+        "The previous leaf is still here": {
+          "type": "GeometryNodeGroup",
+          "operation": null,
+          "range_type": null,
+          "clamp": null,
+          "inputs": {
+            "Autumn": [
+              "Group Input",
+              "Stations"
+            ]
+          },
+          "out": {
+            "Autumn": [
+              [
+                "Join Geometry",
+                "Geometry"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "Windrows | memory of the last leaf": {
+      "users": 3,
+      "labels": [
+        "Clock from the tree",
+        "Glide along the grass",
+        "Light recoil",
+        "The bank catches it",
+        "Bank takes the paper",
+        "Over the old floor",
+        "A leaf remains after the tree moves on"
+      ],
+      "nodes": {}
+    }
+  },
+  "banks": {
+    "Acer | renewal on source sockets": {
+      "n": 1838,
+      "groups": [
+        "Acer | keep dormant buds only on live axes"
+      ],
+      "attrs": [
+        ".select_vert",
+        "abscission",
+        "amplitude",
+        "bud_birth",
+        "bud_break",
+        "bud_facing",
+        "bud_mask",
+        "chord_before_summer",
+        "chord_m",
+        "fg_compact",
+        "first_flush",
+        "float_days",
+        "ground_facing",
+        "landing_delta",
+        "landing_point_m",
+        "last_flush",
+        "old_abscission",
+        "old_bud_break",
+        "position",
+        "rest_facing",
+        "retention",
+        "sharp_face",
+        "shoot_id",
+        "spent_at",
+        "sway",
+        "variant",
+        "wr_age_limit",
+        "wr_shelter",
+        "wr_slide",
+        "wr_touch"
+      ],
+      "stats": {
+        "first_flush": [
+          [
+            128.5
+          ],
+          [
+            128.5
+          ],
+          [
+            128.5
+          ],
+          [
+            128.5
+          ],
+          [
+            128.5
+          ],
+          [
+            128.5
+          ],
+          [
+            128.5
+          ]
+        ],
+        "last_flush": [
+          [
+            308.5
+          ],
+          [
+            488.5
+          ],
+          [
+            488.5
+          ],
+          [
+            668.5
+          ],
+          [
+            1028.5
+          ],
+          [
+            1028.5
+          ],
+          [
+            1028.5
+          ]
+        ],
+        "abscission": [
+          [
+            129.0
+          ],
+          [
+            139.2087615966797
+          ],
+          [
+            143.5751609802246
+          ],
+          [
+            148.30350494384766
+          ],
+          [
+            152.96141052246094
+          ],
+          [
+            156.52308807373046
+          ],
+          [
+            159.0
+          ]
+        ],
+        "float_days": [
+          [
+            4.65805721282959
+          ],
+          [
+            6.318336343765259
+          ],
+          [
+            7.018551468849182
+          ],
+          [
+            7.625956773757935
+          ],
+          [
+            8.230842351913452
+          ],
+          [
+            8.841204738616943
+          ],
+          [
+            10.571459770202637
+          ]
+        ],
+        "landing_delta": [
+          [
+            -0.4896577000617981,
+            -0.5998578071594238,
+            -3.7767891883850098
+          ],
+          [
+            -0.3448501855134964,
+            -0.48388324975967406,
+            -2.8210918426513674
+          ],
+          [
+            -0.11848329938948154,
+            -0.3036269396543503,
+            -2.4065346121788025
+          ],
+          [
+            0.24687116593122482,
+            0.02831435203552246,
+            -2.00092089176178
+          ],
+          [
+            0.5901135057210922,
+            0.34303830564022064,
+            -1.6242628991603851
+          ],
+          [
+            0.7872828841209412,
+            0.5402886867523192,
+            -1.1286031007766724
+          ],
+          [
+            0.9481814503669739,
+            0.6792428493499756,
+            -0.12440498173236847
+          ]
+        ],
+        "wr_touch": [
+          [
+            -2.352978229522705,
+            -3.1150968074798584,
+            0.0009482567547820508
+          ],
+          [
+            -0.8143666625022887,
+            -1.238209307193756,
+            0.005068047996610403
+          ],
+          [
+            -0.33849524706602097,
+            -0.7311532944440842,
+            0.009967849589884281
+          ],
+          [
+            0.33255448937416077,
+            -0.3013215661048889,
+            0.017286342568695545
+          ],
+          [
+            0.8467950522899628,
+            0.34962227940559387,
+            0.029130715876817703
+          ],
+          [
+            1.3280248403549193,
+            0.8328124999999998,
+            0.04125654324889183
+          ],
+          [
+            2.7388031482696533,
+            2.314221143722534,
+            0.0691719725728035
+          ]
+        ],
+        "sway": [
+          [
+            -5.198148727416992
+          ],
+          [
+            -2.9299195051193236
+          ],
+          [
+            -1.938395380973816
+          ],
+          [
+            -0.9466868937015533
+          ],
+          [
+            -0.1396096870303154
+          ],
+          [
+            0.5632954239845275
+          ],
+          [
+            2.7900314331054688
+          ]
+        ],
+        "chord_m": [
+          [
+            0.013000000268220901
+          ],
+          [
+            0.013000000268220901
+          ],
+          [
+            0.016894378699362278
+          ],
+          [
+            0.02485968079417944
+          ],
+          [
+            0.03651117812842131
+          ],
+          [
+            0.04706296995282173
+          ],
+          [
+            0.0860000029206276
+          ]
+        ]
+      },
+      "source_z": [
+        0.13451619446277618,
+        1.1380178809165955,
+        1.6343745291233063,
+        2.0109264850616455,
+        2.4169507026672363,
+        2.8300650119781494,
+        3.7887110710144043
+      ],
+      "height_against_old_landing": [
+        0.12663812935352325,
+        1.1197261810302734,
+        1.6162050366401672,
+        1.9951066970825195,
+        2.3997037410736084,
+        2.8032304525375364,
+        3.7715892791748047
+      ],
+      "cole": [
+        "06 | Leaf stations · select by point"
+      ],
+      "actual_old_height_from_landing_delta": [
+        0.12440498173236847,
+        1.1286031007766724,
+        1.6242628991603851,
+        2.00092089176178,
+        2.4065346121788025,
+        2.821091842651367,
+        3.7767891883850098
+      ],
+      "local_study": "bank-01.npz"
+    },
+    "Acer | cohort stations 1": {
+      "n": 2369,
+      "groups": [
+        "Acer | yearly flush · flutter · release · winter buds"
+      ],
+      "attrs": [
+        ".select_vert",
+        "abscission",
+        "amplitude",
+        "bud_birth",
+        "bud_break",
+        "bud_facing",
+        "bud_mask",
+        "chord_before_summer",
+        "chord_m",
+        "fg_compact",
+        "first_flush",
+        "float_days",
+        "ground_facing",
+        "landing_delta",
+        "landing_point_m",
+        "last_flush",
+        "old_abscission",
+        "old_bud_break",
+        "position",
+        "prior_to_flight_abscission",
+        "prior_to_flight_chord_m",
+        "prior_to_flight_rest_facing",
+        "rest_facing",
+        "retention",
+        "sharp_face",
+        "shoot_id",
+        "sway",
+        "variant",
+        "wr_age_limit",
+        "wr_shelter",
+        "wr_slide",
+        "wr_touch"
+      ],
+      "stats": {
+        "first_flush": [
+          [
+            128.5
+          ],
+          [
+            128.5
+          ],
+          [
+            128.5
+          ],
+          [
+            128.5
+          ],
+          [
+            128.5
+          ],
+          [
+            128.5
+          ],
+          [
+            128.5
+          ]
+        ],
+        "last_flush": [
+          [
+            488.5
+          ],
+          [
+            488.5
+          ],
+          [
+            668.5
+          ],
+          [
+            668.5
+          ],
+          [
+            1028.5
+          ],
+          [
+            1028.5
+          ],
+          [
+            1028.5
+          ]
+        ],
+        "abscission": [
+          [
+            128.0
+          ],
+          [
+            138.94366455078125
+          ],
+          [
+            143.39541625976562
+          ],
+          [
+            148.23931884765625
+          ],
+          [
+            153.0027618408203
+          ],
+          [
+            156.7258728027344
+          ],
+          [
+            159.0
+          ]
+        ],
+        "float_days": [
+          [
+            5.497721195220947
+          ],
+          [
+            6.659338283538818
+          ],
+          [
+            7.244497299194336
+          ],
+          [
+            7.969329833984375
+          ],
+          [
+            8.646279335021973
+          ],
+          [
+            9.17889862060547
+          ],
+          [
+            10.560333251953125
+          ]
+        ],
+        "landing_delta": [
+          [
+            -0.48949486017227173,
+            -0.5997104644775391,
+            -3.879289388656616
+          ],
+          [
+            -0.35821011662483215,
+            -0.47284292578697207,
+            -3.073308563232422
+          ],
+          [
+            -0.14368122816085815,
+            -0.2727696895599365,
+            -2.7104127407073975
+          ],
+          [
+            0.19371774792671204,
+            0.044428370893001556,
+            -2.238466262817383
+          ],
+          [
+            0.5851016044616699,
+            0.3677111268043518,
+            -1.8056572675704956
+          ],
+          [
+            0.8116090774536133,
+            0.5556613206863406,
+            -1.3156818151474
+          ],
+          [
+            0.9495006799697876,
+            0.6788586378097534,
+            -0.8306747078895569
+          ]
+        ],
+        "wr_touch": [
+          [
+            -2.542532205581665,
+            -3.2975430488586426,
+            0.0008376205223612487
+          ],
+          [
+            -1.3073738098144532,
+            -1.4089297533035279,
+            0.004115091823041439
+          ],
+          [
+            -0.6880343556404114,
+            -0.702306866645813,
+            0.0075569176115095615
+          ],
+          [
+            0.14290423691272736,
+            -0.04124724492430687,
+            0.014713745564222336
+          ],
+          [
+            0.9410886764526367,
+            0.6861593127250671,
+            0.026860587298870087
+          ],
+          [
+            1.655324816703797,
+            1.1727442741394047,
+            0.04117011576890946
+          ],
+          [
+            3.445749044418335,
+            2.515662431716919,
+            0.08469685167074203
+          ]
+        ],
+        "sway": [
+          [
+            -5.357759475708008
+          ],
+          [
+            -3.5854413986206053
+          ],
+          [
+            -2.707839012145996
+          ],
+          [
+            -1.5145710706710815
+          ],
+          [
+            -0.34176531434059143
+          ],
+          [
+            0.6420307874679578
+          ],
+          [
+            3.020660400390625
+          ]
+        ],
+        "chord_m": [
+          [
+            0.010999999940395355
+          ],
+          [
+            0.01228931751102209
+          ],
+          [
+            0.018269367516040802
+          ],
+          [
+            0.027601707726716995
+          ],
+          [
+            0.04057980328798294
+          ],
+          [
+            0.054826966673135774
+          ],
+          [
+            0.08500000089406967
+          ]
+        ]
+      },
+      "source_z": [
+        0.7663116455078125,
+        1.1854603290557861,
+        1.7407772541046143,
+        2.134784698486328,
+        2.613684892654419,
+        2.9494216442108154,
+        3.6397576332092285
+      ],
+      "height_against_old_landing": [
+        0.7161890864372253,
+        1.1594118118286132,
+        1.7231239080429077,
+        2.125135898590088,
+        2.5903501510620117,
+        2.917443943023682,
+        3.6333577632904053
+      ],
+      "cole": [
+        "06 | Leaf stations · select by point"
+      ],
+      "actual_old_height_from_landing_delta": [
+        0.8306747078895569,
+        1.3156818151474,
+        1.8056572675704956,
+        2.238466262817383,
+        2.7104127407073975,
+        3.073308563232423,
+        3.879289388656616
+      ],
+      "local_study": "bank-02.npz"
+    },
+    "Acer | cohort stations 2": {
+      "n": 4912,
+      "groups": [
+        "Acer | yearly flush · flutter · release · winter buds"
+      ],
+      "attrs": [
+        ".select_vert",
+        "abscission",
+        "amplitude",
+        "bud_birth",
+        "bud_break",
+        "bud_facing",
+        "bud_mask",
+        "chord_before_summer",
+        "chord_m",
+        "fg_compact",
+        "first_flush",
+        "float_days",
+        "ground_facing",
+        "landing_delta",
+        "landing_point_m",
+        "last_flush",
+        "old_abscission",
+        "old_bud_break",
+        "position",
+        "prior_to_flight_abscission",
+        "prior_to_flight_chord_m",
+        "prior_to_flight_rest_facing",
+        "rest_facing",
+        "retention",
+        "sharp_face",
+        "shoot_id",
+        "sway",
+        "variant",
+        "wr_age_limit",
+        "wr_shelter",
+        "wr_slide",
+        "wr_touch"
+      ],
+      "stats": {
+        "first_flush": [
+          [
+            308.5
+          ],
+          [
+            308.5
+          ],
+          [
+            308.5
+          ],
+          [
+            308.5
+          ],
+          [
+            308.5
+          ],
+          [
+            308.5
+          ],
+          [
+            308.5
+          ]
+        ],
+        "last_flush": [
+          [
+            668.5
+          ],
+          [
+            668.5
+          ],
+          [
+            848.5
+          ],
+          [
+            848.5
+          ],
+          [
+            1208.5
+          ],
+          [
+            1208.5
+          ],
+          [
+            1208.5
+          ]
+        ],
+        "abscission": [
+          [
+            128.0
+          ],
+          [
+            138.34999389648436
+          ],
+          [
+            142.64629745483398
+          ],
+          [
+            147.18414306640625
+          ],
+          [
+            151.90298461914062
+          ],
+          [
+            155.70393981933594
+          ],
+          [
+            159.0
+          ]
+        ],
+        "float_days": [
+          [
+            5.718708038330078
+          ],
+          [
+            7.044212722778321
+          ],
+          [
+            7.6095274686813354
+          ],
+          [
+            8.225831985473633
+          ],
+          [
+            8.88213038444519
+          ],
+          [
+            9.43683319091797
+          ],
+          [
+            10.56973934173584
+          ]
+        ],
+        "landing_delta": [
+          [
+            -0.4896285831928253,
+            -0.5992541313171387,
+            -3.8932406902313232
+          ],
+          [
+            -0.34508583843708035,
+            -0.467185240983963,
+            -3.2652581691741944
+          ],
+          [
+            -0.1300143003463745,
+            -0.27050188183784485,
+            -2.877709150314331
+          ],
+          [
+            0.24334564805030823,
+            0.04364453814923763,
+            -2.4406667947769165
+          ],
+          [
+            0.5870673209428787,
+            0.36293724179267883,
+            -2.0323946475982666
+          ],
+          [
+            0.8107678771018983,
+            0.5453324854373933,
+            -1.6192202448844906
+          ],
+          [
+            0.9499437808990479,
+            0.6796868443489075,
+            -0.9888593554496765
+          ]
+        ],
+        "wr_touch": [
+          [
+            -2.9700794219970703,
+            -3.4359827041625977,
+            0.0007170269382186234
+          ],
+          [
+            -1.4682658314704895,
+            -1.6119413018226623,
+            0.003861405444331467
+          ],
+          [
+            -0.8131801933050156,
+            -0.8861119002103806,
+            0.006539015215821564
+          ],
+          [
+            0.05790877901017666,
+            0.00831256783567369,
+            0.012391743250191212
+          ],
+          [
+            1.1295669376850128,
+            0.7961390465497971,
+            0.02363411244004965
+          ],
+          [
+            1.8385211110115052,
+            1.3637567281723029,
+            0.037666448205709496
+          ],
+          [
+            3.5756168365478516,
+            2.7812132835388184,
+            0.08146752417087555
+          ]
+        ],
+        "sway": [
+          [
+            -5.864796161651611
+          ],
+          [
+            -3.881954312324524
+          ],
+          [
+            -2.9603905081748962
+          ],
+          [
+            -1.720893383026123
+          ],
+          [
+            -0.3449989855289459
+          ],
+          [
+            0.7538802504539491
+          ],
+          [
+            3.2340145111083984
+          ]
+        ],
+        "chord_m": [
+          [
+            0.010999999940395355
+          ],
+          [
+            0.012629173696041107
+          ],
+          [
+            0.01826116256415844
+          ],
+          [
+            0.027437904849648476
+          ],
+          [
+            0.04154121968895197
+          ],
+          [
+            0.05784388631582261
+          ],
+          [
+            0.08500000089406967
+          ]
+        ]
+      },
+      "source_z": [
+        0.8771514296531677,
+        1.5108647346496582,
+        1.980225920677185,
+        2.348001003265381,
+        2.772066593170166,
+        3.138432025909424,
+        3.889502763748169
+      ],
+      "height_against_old_landing": [
+        0.8269209265708923,
+        1.4896408200263977,
+        1.9644814431667328,
+        2.337398648262024,
+        2.7508342266082764,
+        3.103932332992554,
+        3.8748128414154053
+      ],
+      "cole": [
+        "06 | Leaf stations · select by point"
+      ],
+      "actual_old_height_from_landing_delta": [
+        0.9888593554496765,
+        1.619220244884491,
+        2.0323946475982666,
+        2.4406667947769165,
+        2.877709150314331,
+        3.2652581691741953,
+        3.8932406902313232
+      ],
+      "local_study": "bank-03.npz"
+    },
+    "Acer | cohort stations 3": {
+      "n": 9221,
+      "groups": [
+        "Acer | yearly flush · flutter · release · winter buds"
+      ],
+      "attrs": [
+        ".select_vert",
+        "abscission",
+        "amplitude",
+        "bud_birth",
+        "bud_break",
+        "bud_facing",
+        "bud_mask",
+        "chord_before_summer",
+        "chord_m",
+        "fg_compact",
+        "first_flush",
+        "float_days",
+        "ground_facing",
+        "landing_delta",
+        "landing_point_m",
+        "last_flush",
+        "old_abscission",
+        "old_bud_break",
+        "position",
+        "prior_to_flight_abscission",
+        "prior_to_flight_chord_m",
+        "prior_to_flight_rest_facing",
+        "rest_facing",
+        "retention",
+        "sharp_face",
+        "shoot_id",
+        "sway",
+        "variant",
+        "wr_age_limit",
+        "wr_shelter",
+        "wr_slide",
+        "wr_touch"
+      ],
+      "stats": {
+        "first_flush": [
+          [
+            488.5
+          ],
+          [
+            488.5
+          ],
+          [
+            488.5
+          ],
+          [
+            488.5
+          ],
+          [
+            488.5
+          ],
+          [
+            488.5
+          ],
+          [
+            488.5
+          ]
+        ],
+        "last_flush": [
+          [
+            1388.5
+          ],
+          [
+            1388.5
+          ],
+          [
+            1388.5
+          ],
+          [
+            1388.5
+          ],
+          [
+            1388.5
+          ],
+          [
+            1388.5
+          ],
+          [
+            1388.5
+          ]
+        ],
+        "abscission": [
+          [
+            128.0
+          ],
+          [
+            137.9256591796875
+          ],
+          [
+            142.34039306640625
+          ],
+          [
+            147.16416931152344
+          ],
+          [
+            151.79078674316406
+          ],
+          [
+            155.3078155517578
+          ],
+          [
+            159.0
+          ]
+        ],
+        "float_days": [
+          [
+            6.059625625610352
+          ],
+          [
+            7.164464473724365
+          ],
+          [
+            7.691649436950684
+          ],
+          [
+            8.325804710388184
+          ],
+          [
+            9.025838851928711
+          ],
+          [
+            9.573142051696777
+          ],
+          [
+            10.972079277038574
+          ]
+        ],
+        "landing_delta": [
+          [
+            -0.48980796337127686,
+            -0.599974513053894,
+            -4.077121257781982
+          ],
+          [
+            -0.34547728300094604,
+            -0.4755575954914093,
+            -3.3878912925720215
+          ],
+          [
+            -0.12693411111831665,
+            -0.27875328063964844,
+            -2.9808201789855957
+          ],
+          [
+            0.22528301179409027,
+            0.044222332537174225,
+            -2.518094778060913
+          ],
+          [
+            0.5938819050788879,
+            0.35495415329933167,
+            -2.0928149223327637
+          ],
+          [
+            0.8029240369796753,
+            0.5485793352127075,
+            -1.6980558633804321
+          ],
+          [
+            0.9499695301055908,
+            0.6799637675285339,
+            -1.113855242729187
+          ]
+        ],
+        "wr_touch": [
+          [
+            -3.371314764022827,
+            -3.6112844944000244,
+            0.0006431552465073764
+          ],
+          [
+            -1.6622631549835205,
+            -1.8162301778793335,
+            0.0038144835270941257
+          ],
+          [
+            -0.9404182434082031,
+            -1.0194889307022095,
+            0.006470525171607733
+          ],
+          [
+            0.05913854017853737,
+            0.04282994568347931,
+            0.012139289639890194
+          ],
+          [
+            1.247217059135437,
+            0.9112472534179688,
+            0.022092068567872047
+          ],
+          [
+            2.0999457836151123,
+            1.5772669315338135,
+            0.0346948467195034
+          ],
+          [
+            4.054508209228516,
+            3.122396230697632,
+            0.08094193786382675
+          ]
+        ],
+        "sway": [
+          [
+            -6.8238525390625
+          ],
+          [
+            -4.223040580749512
+          ],
+          [
+            -3.2330996990203857
+          ],
+          [
+            -1.8899034261703491
+          ],
+          [
+            -0.20468394458293915
+          ],
+          [
+            1.0017653703689575
+          ],
+          [
+            3.882633924484253
+          ]
+        ],
+        "chord_m": [
+          [
+            0.010999999940395355
+          ],
+          [
+            0.013376612216234207
+          ],
+          [
+            0.01909569278359413
+          ],
+          [
+            0.02960827387869358
+          ],
+          [
+            0.04373228922486305
+          ],
+          [
+            0.05839328095316887
+          ],
+          [
+            0.08500000089406967
+          ]
+        ]
+      },
+      "source_z": [
+        1.0483551025390625,
+        1.6572725772857666,
+        2.0462939739227295,
+        2.476501226425171,
+        2.9154350757598877,
+        3.285839557647705,
+        3.811678409576416
+      ],
+      "height_against_old_landing": [
+        1.008790135383606,
+        1.6440531015396118,
+        2.0318069458007812,
+        2.4664969444274902,
+        2.8995842933654785,
+        3.265840768814087,
+        3.805727005004883
+      ],
+      "cole": [
+        "06 | Leaf stations · select by point"
+      ],
+      "actual_old_height_from_landing_delta": [
+        1.113855242729187,
+        1.6980558633804321,
+        2.0928149223327637,
+        2.518094778060913,
+        2.9808201789855957,
+        3.3878912925720215,
+        4.077121257781982
+      ],
+      "local_study": "bank-04.npz"
+    },
+    "Acer | cohort stations 4": {
+      "n": 15593,
+      "groups": [
+        "Acer | yearly flush · flutter · release · winter buds"
+      ],
+      "attrs": [
+        ".select_vert",
+        "abscission",
+        "amplitude",
+        "bud_birth",
+        "bud_break",
+        "bud_facing",
+        "bud_mask",
+        "chord_before_summer",
+        "chord_m",
+        "fg_compact",
+        "first_flush",
+        "float_days",
+        "ground_facing",
+        "landing_delta",
+        "landing_point_m",
+        "last_flush",
+        "old_abscission",
+        "old_bud_break",
+        "position",
+        "prior_to_flight_abscission",
+        "prior_to_flight_chord_m",
+        "prior_to_flight_rest_facing",
+        "rest_facing",
+        "retention",
+        "sharp_face",
+        "shoot_id",
+        "sway",
+        "variant",
+        "wr_age_limit",
+        "wr_shelter",
+        "wr_slide",
+        "wr_touch"
+      ],
+      "stats": {
+        "first_flush": [
+          [
+            668.5
+          ],
+          [
+            668.5
+          ],
+          [
+            668.5
+          ],
+          [
+            668.5
+          ],
+          [
+            668.5
+          ],
+          [
+            668.5
+          ],
+          [
+            668.5
+          ]
+        ],
+        "last_flush": [
+          [
+            1568.5
+          ],
+          [
+            1568.5
+          ],
+          [
+            1568.5
+          ],
+          [
+            1568.5
+          ],
+          [
+            1568.5
+          ],
+          [
+            1568.5
+          ],
+          [
+            1568.5
+          ]
+        ],
+        "abscission": [
+          [
+            128.0
+          ],
+          [
+            137.46353454589843
+          ],
+          [
+            141.974609375
+          ],
+          [
+            146.8319549560547
+          ],
+          [
+            151.428466796875
+          ],
+          [
+            155.1990753173828
+          ],
+          [
+            159.0
+          ]
+        ],
+        "float_days": [
+          [
+            5.976902961730957
+          ],
+          [
+            7.162277507781982
+          ],
+          [
+            7.723877906799316
+          ],
+          [
+            8.4053373336792
+          ],
+          [
+            9.134176254272461
+          ],
+          [
+            9.73778419494629
+          ],
+          [
+            11.217742919921875
+          ]
+        ],
+        "landing_delta": [
+          [
+            -0.4899224638938904,
+            -0.5998800992965698,
+            -4.348663330078125
+          ],
+          [
+            -0.34066824316978456,
+            -0.4675126552581787,
+            -3.4968138694763184
+          ],
+          [
+            -0.12156190723180771,
+            -0.27501970529556274,
+            -3.0698349475860596
+          ],
+          [
+            0.23738080263137817,
+            0.038928765803575516,
+            -2.554263114929199
+          ],
+          [
+            0.594609797000885,
+            0.358806848526001,
+            -2.106020927429199
+          ],
+          [
+            0.8032075643539429,
+            0.5483088850975036,
+            -1.7126746177673335
+          ],
+          [
+            0.949912965297699,
+            0.6799169182777405,
+            -1.1609916687011719
+          ]
+        ],
+        "wr_touch": [
+          [
+            -3.550624132156372,
+            -3.8035404682159424,
+            0.0006523282499983907
+          ],
+          [
+            -1.827039885520935,
+            -2.036262464523315,
+            0.003961763251572848
+          ],
+          [
+            -1.0161573886871338,
+            -1.167472243309021,
+            0.006760530639439821
+          ],
+          [
+            0.04980185255408287,
+            0.05642389506101608,
+            0.012567704543471336
+          ],
+          [
+            1.3448745012283325,
+            1.0797516107559204,
+            0.022193655371665955
+          ],
+          [
+            2.2728488922119143,
+            1.8220518589019778,
+            0.03423149436712266
+          ],
+          [
+            4.012759208679199,
+            3.522871732711792,
+            0.07426751405000687
+          ]
+        ],
+        "sway": [
+          [
+            -6.974279403686523
+          ],
+          [
+            -4.521087265014648
+          ],
+          [
+            -3.486233949661255
+          ],
+          [
+            -1.9398283958435059
+          ],
+          [
+            -0.06871846318244934
+          ],
+          [
+            1.3116432905197144
+          ],
+          [
+            4.458159923553467
+          ]
+        ],
+        "chord_m": [
+          [
+            0.010999999940395355
+          ],
+          [
+            0.01476680114865303
+          ],
+          [
+            0.021595699712634087
+          ],
+          [
+            0.03337801992893219
+          ],
+          [
+            0.04877259209752083
+          ],
+          [
+            0.06360381245613099
+          ],
+          [
+            0.08500000089406967
+          ]
+        ]
+      },
+      "source_z": [
+        1.147905707359314,
+        1.7115919113159181,
+        2.1095738410949707,
+        2.545865058898926,
+        3.0131924152374268,
+        3.4333927631378174,
+        4.089541435241699
+      ],
+      "height_against_old_landing": [
+        1.1237636804580688,
+        1.6994693279266357,
+        2.0992515087127686,
+        2.5352184772491455,
+        2.9910480976104736,
+        3.4087452411651613,
+        4.073328971862793
+      ],
+      "cole": [
+        "06 | Leaf stations · select by point"
+      ],
+      "actual_old_height_from_landing_delta": [
+        1.1609916687011719,
+        1.712674617767334,
+        2.106020927429199,
+        2.554263114929199,
+        3.0698349475860596,
+        3.4968138694763184,
+        4.348663330078125
+      ],
+      "local_study": "bank-05.npz"
+    },
+    "Acer | Opposite pairs · pendant bough": {
+      "n": 64,
+      "groups": [
+        "Acer | yearly flush · flutter · release · winter buds"
+      ],
+      "attrs": [
+        ".select_vert",
+        "abscission",
+        "amplitude",
+        "bud_birth",
+        "bud_break",
+        "bud_facing",
+        "bud_mask",
+        "chord_before_summer",
+        "chord_m",
+        "fg_compact",
+        "first_flush",
+        "float_days",
+        "ground_facing",
+        "landing_delta",
+        "landing_point_m",
+        "last_flush",
+        "old_abscission",
+        "old_bud_break",
+        "position",
+        "prior_to_flight_abscission",
+        "prior_to_flight_chord_m",
+        "prior_to_flight_rest_facing",
+        "rest_facing",
+        "retention",
+        "sharp_face",
+        "shoot_id",
+        "sway",
+        "variant",
+        "wr_age_limit",
+        "wr_shelter",
+        "wr_slide",
+        "wr_touch"
+      ],
+      "stats": {
+        "first_flush": [
+          [
+            488.5
+          ],
+          [
+            488.5
+          ],
+          [
+            488.5
+          ],
+          [
+            488.5
+          ],
+          [
+            488.5
+          ],
+          [
+            488.5
+          ],
+          [
+            488.5
+          ]
+        ],
+        "last_flush": [
+          [
+            1200.5
+          ],
+          [
+            1200.5
+          ],
+          [
+            1200.5
+          ],
+          [
+            1200.5
+          ],
+          [
+            1200.5
+          ],
+          [
+            1200.5
+          ],
+          [
+            1200.5
+          ]
+        ],
+        "abscission": [
+          [
+            133.3477325439453
+          ],
+          [
+            135.71214752197267
+          ],
+          [
+            138.5167694091797
+          ],
+          [
+            144.78496551513672
+          ],
+          [
+            148.51847076416016
+          ],
+          [
+            154.11079711914064
+          ],
+          [
+            157.35333251953125
+          ]
+        ],
+        "float_days": [
+          [
+            6.4518632888793945
+          ],
+          [
+            6.697394943237304
+          ],
+          [
+            7.098565220832825
+          ],
+          [
+            7.752743721008301
+          ],
+          [
+            8.62637186050415
+          ],
+          [
+            8.916162395477295
+          ],
+          [
+            9.259869575500488
+          ]
+        ],
+        "landing_delta": [
+          [
+            -0.23882444202899933,
+            -0.19864141941070557,
+            -1.8664089441299438
+          ],
+          [
+            -0.1125744193792343,
+            -0.14880629777908325,
+            -1.835128915309906
+          ],
+          [
+            0.012102052569389343,
+            -0.03467982728034258,
+            -1.7664216458797455
+          ],
+          [
+            0.18500280380249023,
+            0.12885648012161255,
+            -1.660987675189972
+          ],
+          [
+            0.3583460748195648,
+            0.20810536295175552,
+            -1.5144432187080383
+          ],
+          [
+            0.44409478902816774,
+            0.28157382905483247,
+            -1.3647153615951537
+          ],
+          [
+            0.5060212016105652,
+            0.32664254307746887,
+            -1.2999792098999023
+          ]
+        ],
+        "wr_touch": [
+          [
+            -0.4810618758201599,
+            -1.259994626045227,
+            0.002572665922343731
+          ],
+          [
+            -0.2928124070167541,
+            -1.0387983441352844,
+            0.00974132837727666
+          ],
+          [
+            0.4455926939845085,
+            -0.8793788552284241,
+            0.017198806628584862
+          ],
+          [
+            0.8460277616977692,
+            -0.6078124940395355,
+            0.0211857371032238
+          ],
+          [
+            1.30910062789917,
+            -0.26389632374048233,
+            0.03078367281705141
+          ],
+          [
+            1.7939030051231384,
+            0.15758556425571446,
+            0.03812110051512718
+          ],
+          [
+            2.1017777919769287,
+            0.369798868894577,
+            0.06543435156345367
+          ]
+        ],
+        "sway": [
+          [
+            -2.3126938343048096
+          ],
+          [
+            -1.740311074256897
+          ],
+          [
+            -0.8140406012535095
+          ],
+          [
+            0.0270080529153347
+          ],
+          [
+            1.1669946908950806
+          ],
+          [
+            2.017368602752686
+          ],
+          [
+            2.3935399055480957
+          ]
+        ],
+        "chord_m": [
+          [
+            0.017679374665021896
+          ],
+          [
+            0.02296454254537821
+          ],
+          [
+            0.026204502675682306
+          ],
+          [
+            0.03146429359912872
+          ],
+          [
+            0.0565161369740963
+          ],
+          [
+            0.07715210840106011
+          ],
+          [
+            0.08500000089406967
+          ]
+        ]
+      },
+      "source_z": [
+        1.0585057735443115,
+        1.0585057735443115,
+        1.2801690101623535,
+        1.4243123531341553,
+        1.4243123531341553,
+        1.4741417169570923,
+        1.4741417169570923
+      ],
+      "height_against_old_landing": [
+        1.0300612449645996,
+        1.0391426086425781,
+        1.2458367347717285,
+        1.401463508605957,
+        1.4138686060905457,
+        1.4363707542419433,
+        1.4604612588882446
+      ],
+      "cole": [
+        "10 | Bole and pendant bough"
+      ],
+      "actual_old_height_from_landing_delta": [
+        1.2999792098999023,
+        1.3647153615951537,
+        1.5144432187080383,
+        1.660987675189972,
+        1.7664216458797455,
+        1.835128915309906,
+        1.8664089441299438
+      ],
+      "local_study": "bank-06.npz"
+    },
+    "Kaede | fine paired mounts": {
+      "n": 332,
+      "groups": [
+        "Acer | yearly flush · flutter · release · winter buds"
+      ],
+      "attrs": [
+        ".select_vert",
+        "abscission",
+        "amplitude",
+        "before_spacing_chord_m",
+        "before_spacing_rest_facing",
+        "bud_birth",
+        "bud_break",
+        "bud_facing",
+        "bud_mask",
+        "chord_before_summer",
+        "chord_m",
+        "fg_compact",
+        "first_flush",
+        "float_days",
+        "ground_facing",
+        "landing_delta",
+        "landing_point_m",
+        "last_flush",
+        "old_abscission",
+        "old_bud_break",
+        "position",
+        "prior_to_flight_abscission",
+        "prior_to_flight_chord_m",
+        "prior_to_flight_rest_facing",
+        "rest_facing",
+        "retention",
+        "sharp_face",
+        "shoot_id",
+        "sway",
+        "variant",
+        "wr_age_limit",
+        "wr_shelter",
+        "wr_slide",
+        "wr_touch"
+      ],
+      "stats": {
+        "first_flush": [
+          [
+            488.5
+          ],
+          [
+            488.5
+          ],
+          [
+            488.5
+          ],
+          [
+            488.5
+          ],
+          [
+            488.5
+          ],
+          [
+            488.5
+          ],
+          [
+            488.5
+          ]
+        ],
+        "last_flush": [
+          [
+            1200.5
+          ],
+          [
+            1200.5
+          ],
+          [
+            1200.5
+          ],
+          [
+            1200.5
+          ],
+          [
+            1200.5
+          ],
+          [
+            1200.5
+          ],
+          [
+            1200.5
+          ]
+        ],
+        "abscission": [
+          [
+            131.43296813964844
+          ],
+          [
+            135.50037078857423
+          ],
+          [
+            138.37134170532227
+          ],
+          [
+            144.3547134399414
+          ],
+          [
+            150.75976181030273
+          ],
+          [
+            154.30310668945313
+          ],
+          [
+            159.0
+          ]
+        ],
+        "float_days": [
+          [
+            6.000450134277344
+          ],
+          [
+            6.4169456481933596
+          ],
+          [
+            7.149507284164429
+          ],
+          [
+            8.115734577178955
+          ],
+          [
+            8.948538541793823
+          ],
+          [
+            9.435053920745851
+          ],
+          [
+            9.895377159118652
+          ]
+        ],
+        "landing_delta": [
+          [
+            -0.12962937355041504,
+            -0.23994314670562744,
+            -2.568023920059204
+          ],
+          [
+            -0.03980898857116699,
+            -0.20039138048887253,
+            -2.487766885757446
+          ],
+          [
+            0.05542513728141785,
+            -0.12348752841353416,
+            -2.3429216146469116
+          ],
+          [
+            0.21000754833221436,
+            -0.019496917724609375,
+            -1.8098440170288086
+          ],
+          [
+            0.37077832221984863,
+            0.08741050958633423,
+            -1.7120437920093536
+          ],
+          [
+            0.4714658975601198,
+            0.1377487897872925,
+            -1.3155423402786253
+          ],
+          [
+            0.5589036345481873,
+            0.18852829933166504,
+            -1.0983126163482666
+          ]
+        ],
+        "wr_touch": [
+          [
+            -3.008789539337158,
+            -0.8120343685150146,
+            0.002287766896188259
+          ],
+          [
+            -2.547294592857361,
+            -0.462895268201828,
+            0.006067873304709792
+          ],
+          [
+            -2.1906051635742188,
+            -0.22379783913493156,
+            0.009617452276870608
+          ],
+          [
+            -1.214447796344757,
+            0.01692291349172592,
+            0.013683503959327936
+          ],
+          [
+            2.062889039516449,
+            1.4382659494876862,
+            0.0195307619869709
+          ],
+          [
+            2.6222716093063356,
+            2.043365406990051,
+            0.02754450850188733
+          ],
+          [
+            2.998494863510132,
+            2.360602855682373,
+            0.062318865209817886
+          ]
+        ],
+        "sway": [
+          [
+            -7.104682445526123
+          ],
+          [
+            -5.877682065963745
+          ],
+          [
+            -4.912339806556702
+          ],
+          [
+            -3.3783559799194336
+          ],
+          [
+            -1.9252248406410217
+          ],
+          [
+            -0.2640071034431445
+          ],
+          [
+            4.466097831726074
+          ]
+        ],
+        "chord_m": [
+          [
+            0.016727017238736153
+          ],
+          [
+            0.024615268781781198
+          ],
+          [
+            0.030108033679425716
+          ],
+          [
+            0.03831572085618973
+          ],
+          [
+            0.0452853087335825
+          ],
+          [
+            0.0524674978107214
+          ],
+          [
+            0.07255994528532028
+          ]
+        ]
+      },
+      "source_z": [
+        1.0585057735443115,
+        1.1911424398422241,
+        1.5624523162841797,
+        1.745934009552002,
+        2.5,
+        2.5,
+        2.5
+      ],
+      "height_against_old_landing": [
+        0.9986883997917175,
+        1.1692524194717406,
+        1.5494002997875214,
+        1.7293463349342346,
+        2.4789913296699524,
+        2.4901830434799193,
+        2.4977121353149414
+      ],
+      "cole": [
+        "13 | Scaffold · silver bark and sheltered forks"
+      ],
+      "actual_old_height_from_landing_delta": [
+        1.0983126163482666,
+        1.3155423402786255,
+        1.7120437920093536,
+        1.8098440170288086,
+        2.3429216146469116,
+        2.4877668857574466,
+        2.568023920059204
+      ],
+      "local_study": "bank-07.npz"
+    },
+    "Acer | young leaf pairs · original node stations": {
+      "n": 5508,
+      "groups": [
+        "Acer | unfolding on the first internodes"
+      ],
+      "attrs": [
+        ".select_vert",
+        "abscission",
+        "amplitude",
+        "bud_birth",
+        "bud_break",
+        "bud_facing",
+        "bud_mask",
+        "chord_before_summer",
+        "chord_m",
+        "emergence",
+        "extension_end",
+        "fg_compact",
+        "finding_crown_owner_slot",
+        "first_flush",
+        "float_days",
+        "folded_socket",
+        "ground_facing",
+        "landing_delta",
+        "landing_point_m",
+        "last_flush",
+        "position",
+        "previous_bud_birth",
+        "previous_opening",
+        "rest_facing",
+        "retention",
+        "sharp_face",
+        "shoot_id",
+        "sway",
+        "variant",
+        "wr_age_limit",
+        "wr_shelter",
+        "wr_slide",
+        "wr_touch"
+      ],
+      "stats": {
+        "first_flush": [
+          [
+            -1833.4659423828125
+          ],
+          [
+            -1079.859619140625
+          ],
+          [
+            -767.03466796875
+          ],
+          [
+            -564.5486755371094
+          ],
+          [
+            -389.3056945800781
+          ],
+          [
+            -326.29766845703125
+          ],
+          [
+            -152.91937255859375
+          ]
+        ],
+        "last_flush": [
+          [
+            -1491.0
+          ],
+          [
+            -771.0
+          ],
+          [
+            -411.0
+          ],
+          [
+            -51.0
+          ],
+          [
+            -51.0
+          ],
+          [
+            -51.0
+          ],
+          [
+            -51.0
+          ]
+        ],
+        "abscission": [
+          [
+            124.97240447998047
+          ],
+          [
+            131.3327621459961
+          ],
+          [
+            134.73789596557617
+          ],
+          [
+            140.96070861816406
+          ],
+          [
+            146.99617767333984
+          ],
+          [
+            150.51036987304687
+          ],
+          [
+            155.23048400878906
+          ]
+        ],
+        "float_days": [
+          [
+            5.197454929351807
+          ],
+          [
+            6.550229740142822
+          ],
+          [
+            7.492173671722412
+          ],
+          [
+            8.714966297149658
+          ],
+          [
+            9.946784257888794
+          ],
+          [
+            10.848443031311035
+          ],
+          [
+            12.960271835327148
+          ]
+        ],
+        "landing_delta": [
+          [
+            -0.3398587107658386,
+            -0.24997597932815552,
+            -3.778271436691284
+          ],
+          [
+            -0.2504891693592071,
+            -0.20110752284526826,
+            -2.6018174648284913
+          ],
+          [
+            -0.11738193035125732,
+            -0.12539374083280563,
+            -2.080229640007019
+          ],
+          [
+            0.11671513319015503,
+            0.006215736269950867,
+            -1.4726200699806213
+          ],
+          [
+            0.3574191629886627,
+            0.13681203499436378,
+            -0.6490477174520493
+          ],
+          [
+            0.4948859125375748,
+            0.2157803550362587,
+            -0.38361872136592856
+          ],
+          [
+            0.5897058248519897,
+            0.2696886956691742,
+            -0.09748022258281708
+          ]
+        ],
+        "wr_touch": [
+          [
+            -2.2851781845092773,
+            -2.887981414794922,
+            0.0007651111227460206
+          ],
+          [
+            -0.7272924184799193,
+            -1.1312019228935242,
+            0.01565677858889103
+          ],
+          [
+            -0.27265214174985886,
+            -0.6158184856176376,
+            0.025889122858643532
+          ],
+          [
+            0.23071906715631485,
+            -0.28483787178993225,
+            0.039309728890657425
+          ],
+          [
+            0.5716806203126907,
+            0.20394530147314072,
+            0.05243758764117956
+          ],
+          [
+            0.9841341495513917,
+            0.7422481000423432,
+            0.06369319707155228
+          ],
+          [
+            2.4370245933532715,
+            2.1557207107543945,
+            0.09825219959020615
+          ]
+        ],
+        "sway": [
+          [
+            -3.141073226928711
+          ],
+          [
+            -2.505434513092041
+          ],
+          [
+            -1.5946076810359955
+          ],
+          [
+            0.024190619587898254
+          ],
+          [
+            1.5435172021389008
+          ],
+          [
+            2.507365417480469
+          ],
+          [
+            3.141385316848755
+          ]
+        ],
+        "chord_m": [
+          [
+            0.030937129631638527
+          ],
+          [
+            0.04599163569509983
+          ],
+          [
+            0.05661457497626543
+          ],
+          [
+            0.06765500828623772
+          ],
+          [
+            0.07812030799686909
+          ],
+          [
+            0.08679996728897095
+          ],
+          [
+            0.10862130671739578
+          ]
+        ]
+      },
+      "source_z": [
+        0.11033451557159424,
+        0.3928926050662994,
+        0.6582824289798737,
+        1.4837697744369507,
+        2.0911405086517334,
+        2.6109179973602297,
+        3.786314010620117
+      ],
+      "height_against_old_landing": [
+        0.04324620962142944,
+        0.35238873958587646,
+        0.6243939399719238,
+        1.4434402585029602,
+        2.050119161605835,
+        2.5698512315750124,
+        3.7850522994995117
+      ],
+      "cole": [
+        "15 | Nursery · ten springs before the clearing"
+      ],
+      "actual_old_height_from_landing_delta": [
+        0.09748022258281708,
+        0.38361872136592867,
+        0.6490477174520493,
+        1.4726200699806213,
+        2.080229640007019,
+        2.6018174648284913,
+        3.778271436691284
+      ],
+      "local_study": "bank-08.npz"
+    },
+    "Acer | sheltered lateral fans": {
+      "n": 3214,
+      "groups": [
+        "Acer | unfolding on the first internodes"
+      ],
+      "attrs": [
+        ".select_vert",
+        "abscission",
+        "amplitude",
+        "bud_birth",
+        "bud_break",
+        "bud_facing",
+        "bud_mask",
+        "chord_m",
+        "emergence",
+        "extension_end",
+        "fg_compact",
+        "first_flush",
+        "float_days",
+        "folded_socket",
+        "ground_facing",
+        "landing_delta",
+        "landing_point_m",
+        "last_flush",
+        "position",
+        "prior_to_flight_chord_m",
+        "prior_to_flight_last_flush",
+        "rest_facing",
+        "retention",
+        "sharp_face",
+        "shoot_id",
+        "sway",
+        "variant",
+        "wr_age_limit",
+        "wr_shelter",
+        "wr_slide",
+        "wr_touch"
+      ],
+      "stats": {
+        "first_flush": [
+          [
+            -1463.64111328125
+          ],
+          [
+            -746.4554565429687
+          ],
+          [
+            -554.1602478027344
+          ],
+          [
+            -375.4821472167969
+          ],
+          [
+            -204.95970916748047
+          ],
+          [
+            -183.474446105957
+          ],
+          [
+            -169.08836364746094
+          ]
+        ],
+        "last_flush": [
+          [
+            669.0
+          ],
+          [
+            669.0
+          ],
+          [
+            1021.0
+          ],
+          [
+            1021.0
+          ],
+          [
+            1021.0
+          ],
+          [
+            1021.0
+          ],
+          [
+            1021.0
+          ]
+        ],
+        "abscission": [
+          [
+            124.37296295166016
+          ],
+          [
+            129.82688903808594
+          ],
+          [
+            133.4269676208496
+          ],
+          [
+            138.9913101196289
+          ],
+          [
+            144.64678955078125
+          ],
+          [
+            148.1765335083008
+          ],
+          [
+            153.29783630371094
+          ]
+        ],
+        "float_days": [
+          [
+            5.942246437072754
+          ],
+          [
+            7.033514213562012
+          ],
+          [
+            7.625231146812439
+          ],
+          [
+            8.545035362243652
+          ],
+          [
+            9.425544261932373
+          ],
+          [
+            10.070360565185547
+          ],
+          [
+            11.337387084960938
+          ]
+        ],
+        "landing_delta": [
+          [
+            -0.35951149463653564,
+            -0.34961915016174316,
+            -3.5509464740753174
+          ],
+          [
+            -0.24880545139312743,
+            -0.28264144659042356,
+            -2.760912036895752
+          ],
+          [
+            -0.10029976069927216,
+            -0.18221906572580338,
+            -2.367944598197937
+          ],
+          [
+            0.1829962134361267,
+            -0.01583076734095812,
+            -1.951055884361267
+          ],
+          [
+            0.47409936785697937,
+            0.14477847889065742,
+            -1.3463301062583923
+          ],
+          [
+            0.6337752878665924,
+            0.24387260675430297,
+            -0.828137981891632
+          ],
+          [
+            0.7389147281646729,
+            0.309810996055603,
+            -0.5186453461647034
+          ]
+        ],
+        "wr_touch": [
+          [
+            -2.26491641998291,
+            -2.48620867729187,
+            0.0006416253163479269
+          ],
+          [
+            -0.8032286822795868,
+            -1.3220060825347901,
+            0.00862411679700017
+          ],
+          [
+            -0.25604425370693207,
+            -0.8490321040153503,
+            0.016795140225440264
+          ],
+          [
+            0.3315659761428833,
+            -0.3760959059000015,
+            0.028335006907582283
+          ],
+          [
+            0.7826264947652817,
+            0.2529270425438881,
+            0.04265027306973934
+          ],
+          [
+            1.2576482534408573,
+            0.8125792205333711,
+            0.053770520538091664
+          ],
+          [
+            2.448434352874756,
+            1.9829328060150146,
+            0.08222133666276932
+          ]
+        ],
+        "sway": [
+          [
+            -2.9862499237060547
+          ],
+          [
+            -1.7831297159194945
+          ],
+          [
+            -1.0389376878738403
+          ],
+          [
+            -0.04763701371848583
+          ],
+          [
+            0.9601366072893143
+          ],
+          [
+            1.7109028339385988
+          ],
+          [
+            2.9781713485717773
+          ]
+        ],
+        "chord_m": [
+          [
+            0.02552609331905842
+          ],
+          [
+            0.03641720339655876
+          ],
+          [
+            0.040830749087035656
+          ],
+          [
+            0.046793270856142044
+          ],
+          [
+            0.05348882079124451
+          ],
+          [
+            0.05944031327962875
+          ],
+          [
+            0.07758735865354538
+          ]
+        ]
+      },
+      "source_z": [
+        0.5340335965156555,
+        0.8409624993801117,
+        1.3533623814582825,
+        1.9634877443313599,
+        2.3799312114715576,
+        2.7693825483322145,
+        3.5653581619262695
+      ],
+      "height_against_old_landing": [
+        0.4943179190158844,
+        0.812094920873642,
+        1.3271948993206024,
+        1.9316500425338745,
+        2.342085361480713,
+        2.7487042903900147,
+        3.5510597229003906
+      ],
+      "cole": [
+        "17 | Laterals in the light"
+      ],
+      "actual_old_height_from_landing_delta": [
+        0.5186453461647034,
+        0.8281379818916321,
+        1.3463301062583923,
+        1.951055884361267,
+        2.367944598197937,
+        2.7609120368957525,
+        3.5509464740753174
+      ],
+      "local_study": "bank-09.npz"
+    },
+    "First green | four pairs to a shoot": {
+      "n": 1728,
+      "groups": [
+        "Acer | yearly flush · flutter · release · winter buds"
+      ],
+      "attrs": [
+        ".select_vert",
+        "abscission",
+        "amplitude",
+        "bud_birth",
+        "bud_break",
+        "bud_facing",
+        "bud_mask",
+        "chord_m",
+        "fg_axis",
+        "fg_base",
+        "fg_compact",
+        "fg_socket",
+        "fg_time",
+        "first_flush",
+        "float_days",
+        "ground_facing",
+        "landing_delta",
+        "landing_point_m",
+        "last_flush",
+        "position",
+        "rest_facing",
+        "retention",
+        "sharp_face",
+        "shoot_id",
+        "sway",
+        "variant",
+        "wr_age_limit",
+        "wr_shelter",
+        "wr_slide",
+        "wr_touch"
+      ],
+      "stats": {
+        "first_flush": [
+          [
+            859.6456909179688
+          ],
+          [
+            866.9794677734375
+          ],
+          [
+            871.7122192382812
+          ],
+          [
+            876.9824523925781
+          ],
+          [
+            883.1293182373047
+          ],
+          [
+            888.9360046386719
+          ],
+          [
+            904.7000732421875
+          ]
+        ],
+        "last_flush": [
+          [
+            1028.5
+          ],
+          [
+            1028.5
+          ],
+          [
+            1028.5
+          ],
+          [
+            1028.5
+          ],
+          [
+            1028.5
+          ],
+          [
+            1028.5
+          ],
+          [
+            1028.5
+          ]
+        ],
+        "abscission": [
+          [
+            138.001953125
+          ],
+          [
+            139.7469268798828
+          ],
+          [
+            142.3459129333496
+          ],
+          [
+            146.50838470458984
+          ],
+          [
+            150.4860382080078
+          ],
+          [
+            153.2724853515625
+          ],
+          [
+            154.9977264404297
+          ]
+        ],
+        "float_days": [
+          [
+            6.006163597106934
+          ],
+          [
+            6.517717409133911
+          ],
+          [
+            7.288273811340332
+          ],
+          [
+            8.573160648345947
+          ],
+          [
+            9.802948474884033
+          ],
+          [
+            10.497646617889403
+          ],
+          [
+            10.996716499328613
+          ]
+        ],
+        "landing_delta": [
+          [
+            -0.29994553327560425,
+            -0.31943273544311523,
+            -4.348299980163574
+          ],
+          [
+            -0.23048138320446016,
+            -0.2677104949951172,
+            -3.943325710296631
+          ],
+          [
+            -0.1215374767780304,
+            -0.18420934677124023,
+            -3.7102620005607605
+          ],
+          [
+            0.07114307582378387,
+            -0.041978687047958374,
+            -3.452828526496887
+          ],
+          [
+            0.26356887072324753,
+            0.09288939833641052,
+            -3.2204160690307617
+          ],
+          [
+            0.37095082402229307,
+            0.1840802177786827,
+            -2.967725896835327
+          ],
+          [
+            0.4493483304977417,
+            0.23991996049880981,
+            -2.3016819953918457
+          ]
+        ],
+        "wr_touch": [
+          [
+            -3.158987283706665,
+            -3.746406078338623,
+            0.008011908270418644
+          ],
+          [
+            -1.5199541807174681,
+            -2.8179393529891965,
+            0.009714879188686609
+          ],
+          [
+            -0.9514137357473373,
+            -2.3792514204978943,
+            0.012293713400140405
+          ],
+          [
+            -0.07333626225590706,
+            -1.2022130489349365,
+            0.016578475944697857
+          ],
+          [
+            1.0072097480297089,
+            1.2926031053066254,
+            0.020832963287830353
+          ],
+          [
+            2.08726794719696,
+            1.9526842236518855,
+            0.023379520513117313
+          ],
+          [
+            3.7603445053100586,
+            3.0089991092681885,
+            0.024982644245028496
+          ]
+        ],
+        "sway": [
+          [
+            -3.135746955871582
+          ],
+          [
+            -2.5316861391067507
+          ],
+          [
+            -1.5633417069911957
+          ],
+          [
+            -0.047293247655034065
+          ],
+          [
+            1.5024318397045135
+          ],
+          [
+            2.500216174125671
+          ],
+          [
+            3.134655237197876
+          ]
+        ],
+        "chord_m": [
+          [
+            0.02799026481807232
+          ],
+          [
+            0.03548203632235527
+          ],
+          [
+            0.039273202419281006
+          ],
+          [
+            0.04389594495296478
+          ],
+          [
+            0.0492941290140152
+          ],
+          [
+            0.053836445510387416
+          ],
+          [
+            0.06448553502559662
+          ]
+        ]
+      },
+      "source_z": [
+        2.32340931892395,
+        2.985194206237793,
+        3.2364370822906494,
+        3.4669911861419678,
+        3.726528763771057,
+        3.959115982055664,
+        4.361147403717041
+      ],
+      "height_against_old_landing": [
+        2.3016819953918457,
+        2.967725896835327,
+        3.2204160690307617,
+        3.452828526496887,
+        3.7102620005607605,
+        3.943325710296631,
+        4.348299980163574
+      ],
+      "cole": [
+        "22 | First green · extension and return"
+      ],
+      "actual_old_height_from_landing_delta": [
+        2.3016819953918457,
+        2.967725896835327,
+        3.2204160690307617,
+        3.452828526496887,
+        3.7102620005607605,
+        3.943325710296631,
+        4.348299980163574
+      ],
+      "local_study": "bank-10.npz"
+    },
+    "After the Rain | Three pairs on new wood": {
+      "n": 3030,
+      "groups": [
+        "Acer | yearly flush · flutter · release · winter buds"
+      ],
+      "attrs": [
+        ".select_vert",
+        "abscission",
+        "amplitude",
+        "ar_index",
+        "ar_mid",
+        "ar_open",
+        "bud_birth",
+        "bud_break",
+        "bud_facing",
+        "bud_mask",
+        "chord_m",
+        "fg_compact",
+        "fg_socket",
+        "first_flush",
+        "float_days",
+        "ground_facing",
+        "landing_delta",
+        "landing_point_m",
+        "last_flush",
+        "position",
+        "rest_facing",
+        "retention",
+        "sharp_face",
+        "shoot_id",
+        "sway",
+        "variant",
+        "wr_age_limit",
+        "wr_shelter",
+        "wr_slide",
+        "wr_touch"
+      ],
+      "stats": {
+        "first_flush": [
+          [
+            1037.1373291015625
+          ],
+          [
+            1039.1883544921875
+          ],
+          [
+            1043.0518798828125
+          ],
+          [
+            1046.6908569335938
+          ],
+          [
+            1050.01806640625
+          ],
+          [
+            1053.9334594726563
+          ],
+          [
+            1060.235107421875
+          ]
+        ],
+        "last_flush": [
+          [
+            1208.5
+          ],
+          [
+            1208.5
+          ],
+          [
+            1208.5
+          ],
+          [
+            1208.5
+          ],
+          [
+            1208.5
+          ],
+          [
+            1208.5
+          ],
+          [
+            1208.5
+          ]
+        ],
+        "abscission": [
+          [
+            137.0063934326172
+          ],
+          [
+            138.911865234375
+          ],
+          [
+            141.75659942626953
+          ],
+          [
+            146.49168395996094
+          ],
+          [
+            151.3937225341797
+          ],
+          [
+            154.12818450927733
+          ],
+          [
+            155.98951721191406
+          ]
+        ],
+        "float_days": [
+          [
+            6.000863075256348
+          ],
+          [
+            6.487898063659668
+          ],
+          [
+            7.214166760444641
+          ],
+          [
+            8.483608722686768
+          ],
+          [
+            9.69117283821106
+          ],
+          [
+            10.494475746154786
+          ],
+          [
+            10.998653411865234
+          ]
+        ],
+        "landing_delta": [
+          [
+            -0.359493613243103,
+            -0.39257901906967163,
+            -4.454693794250488
+          ],
+          [
+            -0.1426626667380333,
+            -0.21843540370464323,
+            -4.046224737167359
+          ],
+          [
+            -0.045835694298148155,
+            -0.13573803007602692,
+            -3.8175914883613586
+          ],
+          [
+            0.11526483669877052,
+            -0.009315104223787785,
+            -3.5450472831726074
+          ],
+          [
+            0.2728053256869316,
+            0.11363613232970238,
+            -3.275959014892578
+          ],
+          [
+            0.3668264597654342,
+            0.1965316891670227,
+            -3.030807232856751
+          ],
+          [
+            0.533912181854248,
+            0.396701455116272,
+            -2.3448688983917236
+          ]
+        ],
+        "wr_touch": [
+          [
+            -3.0776660442352295,
+            -3.6114253997802734,
+            0.009005552157759666
+          ],
+          [
+            -1.5018237948417663,
+            -2.765933656692505,
+            0.010272307880222797
+          ],
+          [
+            -0.871793732047081,
+            -2.311574697494507,
+            0.012297190260142088
+          ],
+          [
+            0.03625709190964699,
+            -0.9439893364906311,
+            0.01595913991332054
+          ],
+          [
+            1.07703697681427,
+            1.4804401099681854,
+            0.01950721675530076
+          ],
+          [
+            2.1339601993560793,
+            2.0561633825302126,
+            0.02157668713480234
+          ],
+          [
+            3.8377726078033447,
+            3.070394992828369,
+            0.022999560460448265
+          ]
+        ],
+        "sway": [
+          [
+            -3.1405420303344727
+          ],
+          [
+            -2.505303072929382
+          ],
+          [
+            -1.5564146935939789
+          ],
+          [
+            -0.014586801640689373
+          ],
+          [
+            1.5355555415153503
+          ],
+          [
+            2.500824403762817
+          ],
+          [
+            3.1410462856292725
+          ]
+        ],
+        "chord_m": [
+          [
+            0.027735019102692604
+          ],
+          [
+            0.03316692411899567
+          ],
+          [
+            0.035721330903470516
+          ],
+          [
+            0.039460329338908195
+          ],
+          [
+            0.0435512475669384
+          ],
+          [
+            0.0467496283352375
+          ],
+          [
+            0.05755973234772682
+          ]
+        ]
+      },
+      "source_z": [
+        0.005072131287306547,
+        0.013498318381607533,
+        0.022656238172203302,
+        0.04284209385514259,
+        0.08125265501439571,
+        0.1222405955195427,
+        0.22554618120193481
+      ],
+      "height_against_old_landing": [
+        -0.016172707080841064,
+        -0.002640221919864415,
+        0.006827957928180695,
+        0.02762746624648571,
+        0.06530902162194252,
+        0.1053194426000118,
+        0.21595902740955353
+      ],
+      "cole": [
+        "29 | After the Rain · wood from last year’s buds"
+      ],
+      "actual_old_height_from_landing_delta": [
+        2.3448688983917236,
+        3.0308072328567506,
+        3.275959014892578,
+        3.5450472831726074,
+        3.8175914883613586,
+        4.046224737167359,
+        4.454693794250488
+      ],
+      "local_study": "bank-11.npz"
+    },
+    "Under Silver Wood | Paired leaves after the second winter": {
+      "n": 1824,
+      "groups": [
+        "Acer | yearly flush · flutter · release · winter buds"
+      ],
+      "attrs": [
+        ".select_vert",
+        "abscission",
+        "amplitude",
+        "ar_index",
+        "ar_mid",
+        "ar_open",
+        "bud_birth",
+        "bud_break",
+        "bud_facing",
+        "bud_mask",
+        "chord_m",
+        "fg_compact",
+        "fg_socket",
+        "first_flush",
+        "float_days",
+        "ground_facing",
+        "landing_delta",
+        "landing_point_m",
+        "last_flush",
+        "position",
+        "rest_facing",
+        "retention",
+        "sharp_face",
+        "shoot_id",
+        "sway",
+        "variant",
+        "wr_age_limit",
+        "wr_shelter",
+        "wr_slide",
+        "wr_touch"
+      ],
+      "stats": {
+        "first_flush": [
+          [
+            1217.187255859375
+          ],
+          [
+            1218.6169921875
+          ],
+          [
+            1219.9008178710938
+          ],
+          [
+            1224.279052734375
+          ],
+          [
+            1227.1670837402344
+          ],
+          [
+            1230.6315795898438
+          ],
+          [
+            1237.8052978515625
+          ]
+        ],
+        "last_flush": [
+          [
+            1388.5
+          ],
+          [
+            1388.5
+          ],
+          [
+            1388.5
+          ],
+          [
+            1388.5
+          ],
+          [
+            1388.5
+          ],
+          [
+            1388.5
+          ],
+          [
+            1388.5
+          ]
+        ],
+        "abscission": [
+          [
+            139.00543212890625
+          ],
+          [
+            140.73509826660157
+          ],
+          [
+            142.9068717956543
+          ],
+          [
+            146.95360565185547
+          ],
+          [
+            150.83722686767578
+          ],
+          [
+            153.3368942260742
+          ],
+          [
+            154.9989013671875
+          ]
+        ],
+        "float_days": [
+          [
+            6.50033712387085
+          ],
+          [
+            6.903589344024658
+          ],
+          [
+            7.588595390319824
+          ],
+          [
+            8.783027648925781
+          ],
+          [
+            9.940410137176514
+          ],
+          [
+            10.64153594970703
+          ],
+          [
+            11.096909523010254
+          ]
+        ],
+        "landing_delta": [
+          [
+            -0.38657671213150024,
+            -0.398707777261734,
+            -4.6038031578063965
+          ],
+          [
+            -0.20636834651231764,
+            -0.2010947048664093,
+            -4.3162788391113285
+          ],
+          [
+            -0.0888590719550848,
+            -0.09473589435219765,
+            -4.134735465049744
+          ],
+          [
+            0.11708128452301025,
+            0.06818195432424545,
+            -3.8790658712387085
+          ],
+          [
+            0.3078214228153229,
+            0.2475409284234047,
+            -3.6441067457199097
+          ],
+          [
+            0.4223316103219986,
+            0.3550035715103149,
+            -3.3843013525009153
+          ],
+          [
+            0.5742343664169312,
+            0.5372579097747803,
+            -2.177649736404419
+          ]
+        ],
+        "wr_touch": [
+          [
+            -3.439666986465454,
+            -3.591820240020752,
+            0.009008258581161499
+          ],
+          [
+            -2.1833523750305175,
+            -2.675753855705261,
+            0.010111845470964909
+          ],
+          [
+            -1.599073588848114,
+            -2.2501500844955444,
+            0.011684687109664083
+          ],
+          [
+            -0.6641798913478851,
+            -1.1086718440055847,
+            0.014084579423069954
+          ],
+          [
+            0.44340434670448303,
+            1.5039701163768768,
+            0.016501008067280054
+          ],
+          [
+            1.5919903635978705,
+            2.1725351572036744,
+            0.01803684141486883
+          ],
+          [
+            3.626910448074341,
+            3.0774707794189453,
+            0.018994687125086784
+          ]
+        ],
+        "sway": [
+          [
+            -3.1301839351654053
+          ],
+          [
+            -2.4817658424377442
+          ],
+          [
+            -1.4994338154792786
+          ],
+          [
+            0.05117466859519482
+          ],
+          [
+            1.584820032119751
+          ],
+          [
+            2.4612464189529417
+          ],
+          [
+            3.140399217605591
+          ]
+        ],
+        "chord_m": [
+          [
+            0.0312191229313612
+          ],
+          [
+            0.03451111726462841
+          ],
+          [
+            0.037610345520079136
+          ],
+          [
+            0.043220795691013336
+          ],
+          [
+            0.0488468911498785
+          ],
+          [
+            0.051991967856884
+          ],
+          [
+            0.05601925030350685
+          ]
+        ]
+      },
+      "source_z": [
+        0.014079681597650051,
+        0.02464362606406212,
+        0.03247456066310406,
+        0.05302056856453419,
+        0.07942478358745575,
+        0.10424865037202835,
+        0.15569046139717102
+      ],
+      "height_against_old_landing": [
+        -0.0029962854459881783,
+        0.010461260005831719,
+        0.01836265902966261,
+        0.039362313225865364,
+        0.06489042192697525,
+        0.09087772816419601,
+        0.14429040253162384
+      ],
+      "cole": [
+        "32 | Under Silver Wood · the next branch order"
+      ],
+      "actual_old_height_from_landing_delta": [
+        2.177649736404419,
+        3.3843013525009153,
+        3.6441067457199097,
+        3.8790658712387085,
+        4.134735465049744,
+        4.3162788391113285,
+        4.6038031578063965
+      ],
+      "local_study": "bank-12.npz"
+    }
+  },
+  "scene": "Maple | Between the Lobes"
+}

@@ -1,0 +1,45 @@
+{
+  "camera": "LC",
+  "frame": 2985,
+  "scene": "Maple | Between the Lobes",
+  "view": "Maple portrait \u00b7 first fork to crown",
+  "label": "The same native low fall, turning and reaching its old ground",
+  "resolution": [
+    480,
+    360
+  ],
+  "ortho": 6.0,
+  "lens": 70.0,
+  "world": [
+    [
+      0.9526591897010803,
+      -0.0427110530436039,
+      0.30102524161338806,
+      1.231881856918335
+    ],
+    [
+      0.30404019355773926,
+      0.13382801413536072,
+      -0.9432123899459839,
+      -3.5145630836486816
+    ],
+    [
+      -1.623397416494754e-08,
+      0.9900837540626526,
+      0.14047837257385254,
+      0.9562114477157593
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "fstop": 2.799999952316284,
+  "use_dof": false,
+  "exposure": -0.18000000715255737,
+  "samples": 4,
+  "elapsed": 8.073,
+  "excluded_other_photo_layers_in_unsaved_render": true
+}

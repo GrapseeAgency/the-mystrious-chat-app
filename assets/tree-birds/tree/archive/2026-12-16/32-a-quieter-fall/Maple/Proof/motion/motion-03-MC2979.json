@@ -1,0 +1,45 @@
+{
+  "camera": "MC",
+  "frame": 2979,
+  "scene": "Maple | Between the Lobes",
+  "view": "Maple portrait \u00b7 first fork to crown",
+  "label": "An original mature maple leaf falls into the clearing",
+  "resolution": [
+    294,
+    636
+  ],
+  "ortho": 7.3933210372924805,
+  "lens": 62.0,
+  "world": [
+    [
+      0.9986295104026794,
+      -0.010702499188482761,
+      0.05122995749115944,
+      2.480809211730957
+    ],
+    [
+      0.0523359514772892,
+      0.2042158544063568,
+      -0.9775258898735046,
+      -46.7552490234375
+    ],
+    [
+      2.7319413398174675e-10,
+      0.9788673520088196,
+      0.2044961154460907,
+      13.060033798217773
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "fstop": 2.799999952316284,
+  "use_dof": false,
+  "exposure": -0.18000000715255737,
+  "samples": 4,
+  "elapsed": 8.365,
+  "excluded_other_photo_layers_in_unsaved_render": true
+}

@@ -1,0 +1,350 @@
+{
+  "output_sha256": "50e002333bcd8e8dfc075a05ff527bd282aa1b87ffe1372d4cd68db033de06b2",
+  "parent_sha256": "73aa1ea3367459f4d8f8e1760c53c0b799ac7b00475172cbe8b2b0eb39abf6b8",
+  "exact_cameras": 72,
+  "exact_view_layers_and_render_resolutions": true,
+  "exact_original_litter_and_flight_group_wiring": [
+    "Windrows | memory of the last leaf",
+    "Acer | keep dormant buds only on live axes",
+    "Acer | yearly flush · flutter · release · winter buds",
+    "Acer | unfolding on the first internodes"
+  ],
+  "exact_original_strips": [
+    [
+      "Maple | Where the Wing Fell · origin",
+      "Where the Wing Fell | OA · Lift from the seedbed",
+      1,
+      168
+    ],
+    [
+      "Maple | Between the Lobes",
+      "F · From the first fork",
+      168,
+      3288
+    ]
+  ],
+  "original_natively_sampled_station_frame_observations": 7800,
+  "max_phase_difference_from_reference_math": 5.364418029785156e-07,
+  "max_unchanged_or_outside_flight_delta_mm": 0.0,
+  "max_native_arrival_delta_mm": 0.0,
+  "max_to_original_touch_point_at_arrival_mm": 0.00011090170914940245,
+  "groups": [
+    {
+      "group": "Maple | A Quieter Fall · Retimed leaf flight 02",
+      "witness_bank": "Acer | sheltered lateral fans",
+      "phase_type": "SMOOTHERSTEP",
+      "source_records": 300,
+      "sampled_native_timeline": [
+        {
+          "frame": 1,
+          "sample_records": 300,
+          "eligible_leaf_records": 0,
+          "airborne_old": 0,
+          "airborne_new": 0,
+          "strict_outside_flight_positions": 300,
+          "position_delta_outside_flight_mm": 0.0
+        },
+        {
+          "frame": 19,
+          "sample_records": 300,
+          "eligible_leaf_records": 0,
+          "airborne_old": 0,
+          "airborne_new": 0,
+          "strict_outside_flight_positions": 300,
+          "position_delta_outside_flight_mm": 0.0
+        },
+        {
+          "frame": 740,
+          "sample_records": 300,
+          "eligible_leaf_records": 3,
+          "airborne_old": 0,
+          "airborne_new": 0,
+          "strict_outside_flight_positions": 300,
+          "position_delta_outside_flight_mm": 0.0
+        },
+        {
+          "frame": 2450,
+          "sample_records": 300,
+          "eligible_leaf_records": 300,
+          "airborne_old": 1,
+          "airborne_new": 1,
+          "strict_outside_flight_positions": 300,
+          "position_delta_outside_flight_mm": 0.0
+        },
+        {
+          "frame": 2468,
+          "sample_records": 300,
+          "eligible_leaf_records": 300,
+          "airborne_old": 0,
+          "airborne_new": 0,
+          "strict_outside_flight_positions": 300,
+          "position_delta_outside_flight_mm": 0.0
+        },
+        {
+          "frame": 2580,
+          "sample_records": 300,
+          "eligible_leaf_records": 245,
+          "airborne_old": 0,
+          "airborne_new": 0,
+          "strict_outside_flight_positions": 300,
+          "position_delta_outside_flight_mm": 0.0
+        },
+        {
+          "frame": 2598,
+          "sample_records": 300,
+          "eligible_leaf_records": 245,
+          "airborne_old": 22,
+          "airborne_new": 3,
+          "strict_outside_flight_positions": 278,
+          "position_delta_outside_flight_mm": 0.0
+        },
+        {
+          "frame": 2612,
+          "sample_records": 300,
+          "eligible_leaf_records": 245,
+          "airborne_old": 89,
+          "airborne_new": 57,
+          "strict_outside_flight_positions": 193,
+          "position_delta_outside_flight_mm": 0.0
+        },
+        {
+          "frame": 2620,
+          "sample_records": 300,
+          "eligible_leaf_records": 245,
+          "airborne_old": 87,
+          "airborne_new": 70,
+          "strict_outside_flight_positions": 196,
+          "position_delta_outside_flight_mm": 0.0
+        },
+        {
+          "frame": 2634,
+          "sample_records": 300,
+          "eligible_leaf_records": 245,
+          "airborne_old": 0,
+          "airborne_new": 0,
+          "strict_outside_flight_positions": 300,
+          "position_delta_outside_flight_mm": 0.0
+        },
+        {
+          "frame": 2650,
+          "sample_records": 300,
+          "eligible_leaf_records": 245,
+          "airborne_old": 0,
+          "airborne_new": 0,
+          "strict_outside_flight_positions": 300,
+          "position_delta_outside_flight_mm": 0.0
+        },
+        {
+          "frame": 2778,
+          "sample_records": 300,
+          "eligible_leaf_records": 245,
+          "airborne_old": 22,
+          "airborne_new": 3,
+          "strict_outside_flight_positions": 278,
+          "position_delta_outside_flight_mm": 0.0
+        },
+        {
+          "frame": 2790,
+          "sample_records": 300,
+          "eligible_leaf_records": 245,
+          "airborne_old": 81,
+          "airborne_new": 54,
+          "strict_outside_flight_positions": 200,
+          "position_delta_outside_flight_mm": 0.0
+        },
+        {
+          "frame": 2798,
+          "sample_records": 300,
+          "eligible_leaf_records": 245,
+          "airborne_old": 100,
+          "airborne_new": 74,
+          "strict_outside_flight_positions": 182,
+          "position_delta_outside_flight_mm": 0.0
+        },
+        {
+          "frame": 2819,
+          "sample_records": 300,
+          "eligible_leaf_records": 245,
+          "airborne_old": 0,
+          "airborne_new": 0,
+          "strict_outside_flight_positions": 300,
+          "position_delta_outside_flight_mm": 0.0
+        },
+        {
+          "frame": 2930,
+          "sample_records": 300,
+          "eligible_leaf_records": 0,
+          "airborne_old": 0,
+          "airborne_new": 0,
+          "strict_outside_flight_positions": 300,
+          "position_delta_outside_flight_mm": 0.0
+        },
+        {
+          "frame": 2972,
+          "sample_records": 300,
+          "eligible_leaf_records": 0,
+          "airborne_old": 0,
+          "airborne_new": 0,
+          "strict_outside_flight_positions": 193,
+          "position_delta_outside_flight_mm": 0.0
+        },
+        {
+          "frame": 2976,
+          "sample_records": 300,
+          "eligible_leaf_records": 0,
+          "airborne_old": 0,
+          "airborne_new": 0,
+          "strict_outside_flight_positions": 178,
+          "position_delta_outside_flight_mm": 0.0
+        },
+        {
+          "frame": 2982,
+          "sample_records": 300,
+          "eligible_leaf_records": 0,
+          "airborne_old": 0,
+          "airborne_new": 0,
+          "strict_outside_flight_positions": 225,
+          "position_delta_outside_flight_mm": 0.0
+        },
+        {
+          "frame": 2986,
+          "sample_records": 300,
+          "eligible_leaf_records": 0,
+          "airborne_old": 0,
+          "airborne_new": 0,
+          "strict_outside_flight_positions": 280,
+          "position_delta_outside_flight_mm": 0.0
+        },
+        {
+          "frame": 2990,
+          "sample_records": 300,
+          "eligible_leaf_records": 0,
+          "airborne_old": 0,
+          "airborne_new": 0,
+          "strict_outside_flight_positions": 299,
+          "position_delta_outside_flight_mm": 0.0
+        },
+        {
+          "frame": 2994,
+          "sample_records": 300,
+          "eligible_leaf_records": 0,
+          "airborne_old": 0,
+          "airborne_new": 0,
+          "strict_outside_flight_positions": 300,
+          "position_delta_outside_flight_mm": 0.0
+        },
+        {
+          "frame": 3002,
+          "sample_records": 300,
+          "eligible_leaf_records": 0,
+          "airborne_old": 0,
+          "airborne_new": 0,
+          "strict_outside_flight_positions": 300,
+          "position_delta_outside_flight_mm": 0.0
+        },
+        {
+          "frame": 3004,
+          "sample_records": 300,
+          "eligible_leaf_records": 0,
+          "airborne_old": 0,
+          "airborne_new": 0,
+          "strict_outside_flight_positions": 300,
+          "position_delta_outside_flight_mm": 0.0
+        },
+        {
+          "frame": 3026,
+          "sample_records": 300,
+          "eligible_leaf_records": 0,
+          "airborne_old": 0,
+          "airborne_new": 0,
+          "strict_outside_flight_positions": 300,
+          "position_delta_outside_flight_mm": 0.0
+        },
+        {
+          "frame": 3098,
+          "sample_records": 300,
+          "eligible_leaf_records": 0,
+          "airborne_old": 0,
+          "airborne_new": 0,
+          "strict_outside_flight_positions": 300,
+          "position_delta_outside_flight_mm": 0.0
+        }
+      ],
+      "original_arrivals_checked": [
+        {
+          "station_index": 150,
+          "first_shared_original_arrival_frame": 2797.642105102539,
+          "original_and_new_end_position_delta_mm": 0.0,
+          "residual_to_original_marked_touch_mm": 2.7939677238464355e-05
+        },
+        {
+          "station_index": 1239,
+          "first_shared_original_arrival_frame": 2795.3186950683594,
+          "original_and_new_end_position_delta_mm": 0.0,
+          "residual_to_original_marked_touch_mm": 6.032785648812933e-05
+        },
+        {
+          "station_index": 3145,
+          "first_shared_original_arrival_frame": 2791.835403442383,
+          "original_and_new_end_position_delta_mm": 0.0,
+          "residual_to_original_marked_touch_mm": 6.854559586599862e-05
+        },
+        {
+          "station_index": 1779,
+          "first_shared_original_arrival_frame": 2794.2398529052734,
+          "original_and_new_end_position_delta_mm": 0.0,
+          "residual_to_original_marked_touch_mm": 9.313225746154785e-06
+        },
+        {
+          "station_index": 1182,
+          "first_shared_original_arrival_frame": 2789.036407470703,
+          "original_and_new_end_position_delta_mm": 0.0,
+          "residual_to_original_marked_touch_mm": 1.4901161193847656e-05
+        },
+        {
+          "station_index": 1825,
+          "first_shared_original_arrival_frame": 2786.688751220703,
+          "original_and_new_end_position_delta_mm": 0.0,
+          "residual_to_original_marked_touch_mm": 0.00011090170914940245
+        },
+        {
+          "station_index": 3138,
+          "first_shared_original_arrival_frame": 2801.718765258789,
+          "original_and_new_end_position_delta_mm": 0.0,
+          "residual_to_original_marked_touch_mm": 3.725290298461914e-05
+        },
+        {
+          "station_index": 2560,
+          "first_shared_original_arrival_frame": 2806.1720428466797,
+          "original_and_new_end_position_delta_mm": 0.0,
+          "residual_to_original_marked_touch_mm": 3.0034250642074767e-05
+        },
+        {
+          "station_index": 1735,
+          "first_shared_original_arrival_frame": 2806.488815307617,
+          "original_and_new_end_position_delta_mm": 0.0,
+          "residual_to_original_marked_touch_mm": 9.071674611504932e-05
+        },
+        {
+          "station_index": 2889,
+          "first_shared_original_arrival_frame": 2789.917266845703,
+          "original_and_new_end_position_delta_mm": 0.0,
+          "residual_to_original_marked_touch_mm": 3.259629011154175e-05
+        },
+        {
+          "station_index": 2203,
+          "first_shared_original_arrival_frame": 2784.264678955078,
+          "original_and_new_end_position_delta_mm": 0.0,
+          "residual_to_original_marked_touch_mm": 3.725290298461914e-05
+        },
+        {
+          "station_index": 2013,
+          "first_shared_original_arrival_frame": 2792.7832946777344,
+          "original_and_new_end_position_delta_mm": 0.0,
+          "residual_to_original_marked_touch_mm": 0.00010133885552932043
+        }
+      ]
+    }
+  ],
+  "note": "Native Blender calculates the preserved source-site fields and positions using exact reopened graphs. The test is on sampled original point records, in an unsaved dependency-light witness scene. It is not a collision solver or a count of every rendered blade."
+}

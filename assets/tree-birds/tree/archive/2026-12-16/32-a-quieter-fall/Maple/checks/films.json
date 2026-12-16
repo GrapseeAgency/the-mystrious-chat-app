@@ -1,0 +1,888 @@
+{
+  "portrait": {
+    "file": "Maple-A-Quieter-Fall.mp4",
+    "sha256": "68225d231309378b282d70f7294970297df9ea797894a69e3e65eb3920125023",
+    "resolution": [
+      390,
+      844
+    ],
+    "fps": 8,
+    "frames": 89,
+    "distinct_source_images": 27,
+    "distinct_decoded": 78,
+    "duration": 11.125,
+    "ledger": [
+      {
+        "path": "Proof/retained/retained-00-MO0001.png",
+        "sha256": "dbcf8a053f31ed409dfabf0cfe21397f5d7d2eaf44d6f8d25cea795d30c40016",
+        "kind": "real native hold",
+        "original_frame": 1,
+        "camera": "MO",
+        "output_frame": 0
+      },
+      {
+        "path": "Proof/retained/retained-00-MO0001.png",
+        "sha256": "dbcf8a053f31ed409dfabf0cfe21397f5d7d2eaf44d6f8d25cea795d30c40016",
+        "kind": "real native hold",
+        "original_frame": 1,
+        "camera": "MO",
+        "output_frame": 1
+      },
+      {
+        "path": "Proof/retained/retained-00-MO0001.png",
+        "sha256": "dbcf8a053f31ed409dfabf0cfe21397f5d7d2eaf44d6f8d25cea795d30c40016",
+        "kind": "real native hold",
+        "original_frame": 1,
+        "camera": "MO",
+        "output_frame": 2
+      },
+      {
+        "path": "Proof/retained/retained-00-MO0001.png",
+        "sha256": "dbcf8a053f31ed409dfabf0cfe21397f5d7d2eaf44d6f8d25cea795d30c40016",
+        "kind": "real native hold",
+        "original_frame": 1,
+        "camera": "MO",
+        "output_frame": 3
+      },
+      {
+        "path": "Proof/retained/retained-00-MO0001.png",
+        "sha256": "dbcf8a053f31ed409dfabf0cfe21397f5d7d2eaf44d6f8d25cea795d30c40016",
+        "kind": "real native hold",
+        "original_frame": 1,
+        "camera": "MO",
+        "output_frame": 4
+      },
+      {
+        "path": "Proof/retained/retained-00-MO0001.png",
+        "sha256": "dbcf8a053f31ed409dfabf0cfe21397f5d7d2eaf44d6f8d25cea795d30c40016",
+        "kind": "real native hold",
+        "original_frame": 1,
+        "camera": "MO",
+        "output_frame": 5
+      },
+      {
+        "path": "Proof/retained/retained-01-MO0066.png",
+        "sha256": "32fa773dad1c4ebf31d0232a338d9f7e628864e1d4e40b4756a4f159b98036ed",
+        "kind": "real native hold",
+        "original_frame": 66,
+        "camera": "MO",
+        "output_frame": 6
+      },
+      {
+        "path": "Proof/retained/retained-01-MO0066.png",
+        "sha256": "32fa773dad1c4ebf31d0232a338d9f7e628864e1d4e40b4756a4f159b98036ed",
+        "kind": "real native hold",
+        "original_frame": 66,
+        "camera": "MO",
+        "output_frame": 7
+      },
+      {
+        "path": "Proof/retained/retained-01-MO0066.png",
+        "sha256": "32fa773dad1c4ebf31d0232a338d9f7e628864e1d4e40b4756a4f159b98036ed",
+        "kind": "real native hold",
+        "original_frame": 66,
+        "camera": "MO",
+        "output_frame": 8
+      },
+      {
+        "path": "Proof/retained/retained-01-MO0066.png",
+        "sha256": "32fa773dad1c4ebf31d0232a338d9f7e628864e1d4e40b4756a4f159b98036ed",
+        "kind": "real native hold",
+        "original_frame": 66,
+        "camera": "MO",
+        "output_frame": 9
+      },
+      {
+        "path": "Proof/retained/retained-01-MO0066.png",
+        "sha256": "32fa773dad1c4ebf31d0232a338d9f7e628864e1d4e40b4756a4f159b98036ed",
+        "kind": "real native hold",
+        "original_frame": 66,
+        "camera": "MO",
+        "output_frame": 10
+      },
+      {
+        "path": "Proof/retained/retained-01-MO0066.png",
+        "sha256": "32fa773dad1c4ebf31d0232a338d9f7e628864e1d4e40b4756a4f159b98036ed",
+        "kind": "real native hold",
+        "original_frame": 66,
+        "camera": "MO",
+        "output_frame": 11
+      },
+      {
+        "path": "Proof/retained/retained-02-MC0001.png",
+        "sha256": "f35898c655fe20f472cae978b0f5a1968d1a66ba47e8cdc93b5d6b2ff395a256",
+        "kind": "real native hold",
+        "original_frame": 1,
+        "camera": "MC",
+        "output_frame": 12
+      },
+      {
+        "path": "Proof/retained/retained-02-MC0001.png",
+        "sha256": "f35898c655fe20f472cae978b0f5a1968d1a66ba47e8cdc93b5d6b2ff395a256",
+        "kind": "real native hold",
+        "original_frame": 1,
+        "camera": "MC",
+        "output_frame": 13
+      },
+      {
+        "path": "Proof/retained/retained-02-MC0001.png",
+        "sha256": "f35898c655fe20f472cae978b0f5a1968d1a66ba47e8cdc93b5d6b2ff395a256",
+        "kind": "real native hold",
+        "original_frame": 1,
+        "camera": "MC",
+        "output_frame": 14
+      },
+      {
+        "path": "Proof/retained/retained-02-MC0001.png",
+        "sha256": "f35898c655fe20f472cae978b0f5a1968d1a66ba47e8cdc93b5d6b2ff395a256",
+        "kind": "real native hold",
+        "original_frame": 1,
+        "camera": "MC",
+        "output_frame": 15
+      },
+      {
+        "path": "Proof/retained/retained-02-MC0001.png",
+        "sha256": "f35898c655fe20f472cae978b0f5a1968d1a66ba47e8cdc93b5d6b2ff395a256",
+        "kind": "real native hold",
+        "original_frame": 1,
+        "camera": "MC",
+        "output_frame": 16
+      },
+      {
+        "path": "Proof/retained/retained-02-MC0001.png",
+        "sha256": "f35898c655fe20f472cae978b0f5a1968d1a66ba47e8cdc93b5d6b2ff395a256",
+        "kind": "real native hold",
+        "original_frame": 1,
+        "camera": "MC",
+        "output_frame": 17
+      },
+      {
+        "path": "Proof/retained/retained-03-MC0365.png",
+        "sha256": "0696c80e21ed40e3cc7645acfce9631c3e68f260da8d1c36d9d19b2216fd01e8",
+        "kind": "real native hold",
+        "original_frame": 365,
+        "camera": "MC",
+        "output_frame": 18
+      },
+      {
+        "path": "Proof/retained/retained-03-MC0365.png",
+        "sha256": "0696c80e21ed40e3cc7645acfce9631c3e68f260da8d1c36d9d19b2216fd01e8",
+        "kind": "real native hold",
+        "original_frame": 365,
+        "camera": "MC",
+        "output_frame": 19
+      },
+      {
+        "path": "Proof/retained/retained-03-MC0365.png",
+        "sha256": "0696c80e21ed40e3cc7645acfce9631c3e68f260da8d1c36d9d19b2216fd01e8",
+        "kind": "real native hold",
+        "original_frame": 365,
+        "camera": "MC",
+        "output_frame": 20
+      },
+      {
+        "path": "Proof/retained/retained-03-MC0365.png",
+        "sha256": "0696c80e21ed40e3cc7645acfce9631c3e68f260da8d1c36d9d19b2216fd01e8",
+        "kind": "real native hold",
+        "original_frame": 365,
+        "camera": "MC",
+        "output_frame": 21
+      },
+      {
+        "path": "Proof/retained/retained-03-MC0365.png",
+        "sha256": "0696c80e21ed40e3cc7645acfce9631c3e68f260da8d1c36d9d19b2216fd01e8",
+        "kind": "real native hold",
+        "original_frame": 365,
+        "camera": "MC",
+        "output_frame": 22
+      },
+      {
+        "path": "Proof/retained/retained-03-MC0365.png",
+        "sha256": "0696c80e21ed40e3cc7645acfce9631c3e68f260da8d1c36d9d19b2216fd01e8",
+        "kind": "real native hold",
+        "original_frame": 365,
+        "camera": "MC",
+        "output_frame": 23
+      },
+      {
+        "path": "Proof/retained/retained-04-MC0900.png",
+        "sha256": "1119a52b35905e089fe29bad12bbaba4775879a7cd754b7bc275eed290615451",
+        "kind": "real native hold",
+        "original_frame": 900,
+        "camera": "MC",
+        "output_frame": 24
+      },
+      {
+        "path": "Proof/retained/retained-04-MC0900.png",
+        "sha256": "1119a52b35905e089fe29bad12bbaba4775879a7cd754b7bc275eed290615451",
+        "kind": "real native hold",
+        "original_frame": 900,
+        "camera": "MC",
+        "output_frame": 25
+      },
+      {
+        "path": "Proof/retained/retained-04-MC0900.png",
+        "sha256": "1119a52b35905e089fe29bad12bbaba4775879a7cd754b7bc275eed290615451",
+        "kind": "real native hold",
+        "original_frame": 900,
+        "camera": "MC",
+        "output_frame": 26
+      },
+      {
+        "path": "Proof/retained/retained-04-MC0900.png",
+        "sha256": "1119a52b35905e089fe29bad12bbaba4775879a7cd754b7bc275eed290615451",
+        "kind": "real native hold",
+        "original_frame": 900,
+        "camera": "MC",
+        "output_frame": 27
+      },
+      {
+        "path": "Proof/retained/retained-04-MC0900.png",
+        "sha256": "1119a52b35905e089fe29bad12bbaba4775879a7cd754b7bc275eed290615451",
+        "kind": "real native hold",
+        "original_frame": 900,
+        "camera": "MC",
+        "output_frame": 28
+      },
+      {
+        "path": "Proof/retained/retained-04-MC0900.png",
+        "sha256": "1119a52b35905e089fe29bad12bbaba4775879a7cd754b7bc275eed290615451",
+        "kind": "real native hold",
+        "original_frame": 900,
+        "camera": "MC",
+        "output_frame": 29
+      },
+      {
+        "path": "Proof/retained/retained-05-MC2400.png",
+        "sha256": "174e1659dd877ac22b44c29a74ede8e24d828757787a125abf3241b3c612eb3a",
+        "kind": "real native hold",
+        "original_frame": 2400,
+        "camera": "MC",
+        "output_frame": 30
+      },
+      {
+        "path": "Proof/retained/retained-05-MC2400.png",
+        "sha256": "174e1659dd877ac22b44c29a74ede8e24d828757787a125abf3241b3c612eb3a",
+        "kind": "real native hold",
+        "original_frame": 2400,
+        "camera": "MC",
+        "output_frame": 31
+      },
+      {
+        "path": "Proof/retained/retained-05-MC2400.png",
+        "sha256": "174e1659dd877ac22b44c29a74ede8e24d828757787a125abf3241b3c612eb3a",
+        "kind": "real native hold",
+        "original_frame": 2400,
+        "camera": "MC",
+        "output_frame": 32
+      },
+      {
+        "path": "Proof/retained/retained-05-MC2400.png",
+        "sha256": "174e1659dd877ac22b44c29a74ede8e24d828757787a125abf3241b3c612eb3a",
+        "kind": "real native hold",
+        "original_frame": 2400,
+        "camera": "MC",
+        "output_frame": 33
+      },
+      {
+        "path": "Proof/retained/retained-05-MC2400.png",
+        "sha256": "174e1659dd877ac22b44c29a74ede8e24d828757787a125abf3241b3c612eb3a",
+        "kind": "real native hold",
+        "original_frame": 2400,
+        "camera": "MC",
+        "output_frame": 34
+      },
+      {
+        "path": "Proof/retained/retained-05-MC2400.png",
+        "sha256": "174e1659dd877ac22b44c29a74ede8e24d828757787a125abf3241b3c612eb3a",
+        "kind": "real native hold",
+        "original_frame": 2400,
+        "camera": "MC",
+        "output_frame": 35
+      },
+      {
+        "path": "Proof/mature-fall/mature-fall-00-MC2609.png",
+        "sha256": "4b43a86461075edccdb6d8102628648134fad0570050df8b828b5a5f8cf099bc",
+        "kind": "real native hold",
+        "original_frame": 2609,
+        "camera": "MC",
+        "output_frame": 36
+      },
+      {
+        "path": "Proof/mature-fall/mature-fall-00-MC2609.png",
+        "sha256": "4b43a86461075edccdb6d8102628648134fad0570050df8b828b5a5f8cf099bc",
+        "kind": "real native hold",
+        "original_frame": 2609,
+        "camera": "MC",
+        "output_frame": 37
+      },
+      {
+        "path": "Proof/mature-fall/mature-fall-00-MC2609.png",
+        "sha256": "4b43a86461075edccdb6d8102628648134fad0570050df8b828b5a5f8cf099bc",
+        "kind": "real native hold",
+        "original_frame": 2609,
+        "camera": "MC",
+        "output_frame": 38
+      },
+      {
+        "path": "Proof/mature-fall/mature-fall-00-MC2609.png",
+        "sha256": "4b43a86461075edccdb6d8102628648134fad0570050df8b828b5a5f8cf099bc",
+        "kind": "real native hold",
+        "original_frame": 2609,
+        "camera": "MC",
+        "output_frame": 39
+      },
+      {
+        "path": "Proof/mature-fall/mature-fall-00-MC2609.png",
+        "sha256": "4b43a86461075edccdb6d8102628648134fad0570050df8b828b5a5f8cf099bc",
+        "kind": "real native hold",
+        "original_frame": 2609,
+        "camera": "MC",
+        "output_frame": 40
+      },
+      {
+        "path": "Proof/mature-fall/mature-fall-01-MC2792.png",
+        "sha256": "143dd5e528a3d76f85bed765123642c585d7c0fa7df0afde55c70195121143bb",
+        "kind": "real native hold",
+        "original_frame": 2792,
+        "camera": "MC",
+        "output_frame": 41
+      },
+      {
+        "path": "Proof/mature-fall/mature-fall-01-MC2792.png",
+        "sha256": "143dd5e528a3d76f85bed765123642c585d7c0fa7df0afde55c70195121143bb",
+        "kind": "real native hold",
+        "original_frame": 2792,
+        "camera": "MC",
+        "output_frame": 42
+      },
+      {
+        "path": "Proof/mature-fall/mature-fall-01-MC2792.png",
+        "sha256": "143dd5e528a3d76f85bed765123642c585d7c0fa7df0afde55c70195121143bb",
+        "kind": "real native hold",
+        "original_frame": 2792,
+        "camera": "MC",
+        "output_frame": 43
+      },
+      {
+        "path": "Proof/mature-fall/mature-fall-01-MC2792.png",
+        "sha256": "143dd5e528a3d76f85bed765123642c585d7c0fa7df0afde55c70195121143bb",
+        "kind": "real native hold",
+        "original_frame": 2792,
+        "camera": "MC",
+        "output_frame": 44
+      },
+      {
+        "path": "Proof/mature-fall/mature-fall-01-MC2792.png",
+        "sha256": "143dd5e528a3d76f85bed765123642c585d7c0fa7df0afde55c70195121143bb",
+        "kind": "real native hold",
+        "original_frame": 2792,
+        "camera": "MC",
+        "output_frame": 45
+      },
+      {
+        "path": "Proof/motion/motion-00-MC2976.png",
+        "sha256": "f9fcd2b5bc0d4be99ae7f1305ccfe800273daf1254e42ef8ac13ff407343357d",
+        "kind": "consecutive native flight",
+        "original_frame": 2976,
+        "camera": "MC",
+        "output_frame": 46
+      },
+      {
+        "path": "Proof/motion/motion-01-MC2977.png",
+        "sha256": "635e84d4eca75b7c1291641efed2326f20d0476d8a1291ae676a5e0574018787",
+        "kind": "consecutive native flight",
+        "original_frame": 2977,
+        "camera": "MC",
+        "output_frame": 47
+      },
+      {
+        "path": "Proof/motion/motion-02-MC2978.png",
+        "sha256": "d328ab720f90d54bf2d3977d495621eeae2f7732165ff64f5c6f203ab5df2914",
+        "kind": "consecutive native flight",
+        "original_frame": 2978,
+        "camera": "MC",
+        "output_frame": 48
+      },
+      {
+        "path": "Proof/motion/motion-03-MC2979.png",
+        "sha256": "6988f943e762ad6dc19390360feac2a4d8d36c6e0adc0accc5f69f248b4c52cf",
+        "kind": "consecutive native flight",
+        "original_frame": 2979,
+        "camera": "MC",
+        "output_frame": 49
+      },
+      {
+        "path": "Proof/motion/motion-04-MC2980.png",
+        "sha256": "dae89b5b8775904610675674b6b71a3767b6dc25c0db37e2017955339bb5f99b",
+        "kind": "consecutive native flight",
+        "original_frame": 2980,
+        "camera": "MC",
+        "output_frame": 50
+      },
+      {
+        "path": "Proof/motion/motion-05-MC2981.png",
+        "sha256": "b87baab94a1aeba22cb772e3af96b50db4dcf71cf9e71a42ec620298a28d897e",
+        "kind": "consecutive native flight",
+        "original_frame": 2981,
+        "camera": "MC",
+        "output_frame": 51
+      },
+      {
+        "path": "Proof/motion/motion-06-MC2982.png",
+        "sha256": "7be830082e4e0039525a53c6d258281e3533fe3d891b40ec5522e0662855a379",
+        "kind": "consecutive native flight",
+        "original_frame": 2982,
+        "camera": "MC",
+        "output_frame": 52
+      },
+      {
+        "path": "Proof/motion/motion-07-MC2983.png",
+        "sha256": "2f80b252e1eff43bf9eeae9b47abf61aa28a373382a8a681bf2c9459b18d7963",
+        "kind": "consecutive native flight",
+        "original_frame": 2983,
+        "camera": "MC",
+        "output_frame": 53
+      },
+      {
+        "path": "Proof/motion/motion-08-MC2984.png",
+        "sha256": "be622625651a1e763ccfc5a4a8aadf8079a7fff85f33faedee8aeadbe99edb4b",
+        "kind": "consecutive native flight",
+        "original_frame": 2984,
+        "camera": "MC",
+        "output_frame": 54
+      },
+      {
+        "path": "Proof/motion/motion-09-MC2985.png",
+        "sha256": "3f103ccf556eb25df17e7f94c653779853c75feb6e8828040ad5e20424fba7e1",
+        "kind": "consecutive native flight",
+        "original_frame": 2985,
+        "camera": "MC",
+        "output_frame": 55
+      },
+      {
+        "path": "Proof/motion/motion-10-MC2986.png",
+        "sha256": "e9d51139959a00ff69522185c35521d87cd5573dde03c1c5a06e423fe73fc922",
+        "kind": "consecutive native flight",
+        "original_frame": 2986,
+        "camera": "MC",
+        "output_frame": 56
+      },
+      {
+        "path": "Proof/motion/motion-11-MC2987.png",
+        "sha256": "26bab9a074b8b8ad461d6e794dea1934d2e838a606700d1096f1c75ac0a5bdba",
+        "kind": "consecutive native flight",
+        "original_frame": 2987,
+        "camera": "MC",
+        "output_frame": 57
+      },
+      {
+        "path": "Proof/match/match-02-MC2990.png",
+        "sha256": "10506489da1d5f523d05daeee935b9cc2801a1acee18be8d7f6dc5e427813c4c",
+        "kind": "real native hold",
+        "original_frame": 2990,
+        "camera": "MC",
+        "output_frame": 58
+      },
+      {
+        "path": "Proof/match/match-02-MC2990.png",
+        "sha256": "10506489da1d5f523d05daeee935b9cc2801a1acee18be8d7f6dc5e427813c4c",
+        "kind": "real native hold",
+        "original_frame": 2990,
+        "camera": "MC",
+        "output_frame": 59
+      },
+      {
+        "path": "Proof/match/match-02-MC2990.png",
+        "sha256": "10506489da1d5f523d05daeee935b9cc2801a1acee18be8d7f6dc5e427813c4c",
+        "kind": "real native hold",
+        "original_frame": 2990,
+        "camera": "MC",
+        "output_frame": 60
+      },
+      {
+        "path": "Proof/match/match-02-MC2990.png",
+        "sha256": "10506489da1d5f523d05daeee935b9cc2801a1acee18be8d7f6dc5e427813c4c",
+        "kind": "real native hold",
+        "original_frame": 2990,
+        "camera": "MC",
+        "output_frame": 61
+      },
+      {
+        "path": "Proof/match/match-03-MC2994.png",
+        "sha256": "e78ba213093398cac5daa014ff08fa4c5248f2fb7a56a1709c5fe240f7de1c87",
+        "kind": "real native hold",
+        "original_frame": 2994,
+        "camera": "MC",
+        "output_frame": 62
+      },
+      {
+        "path": "Proof/match/match-03-MC2994.png",
+        "sha256": "e78ba213093398cac5daa014ff08fa4c5248f2fb7a56a1709c5fe240f7de1c87",
+        "kind": "real native hold",
+        "original_frame": 2994,
+        "camera": "MC",
+        "output_frame": 63
+      },
+      {
+        "path": "Proof/match/match-03-MC2994.png",
+        "sha256": "e78ba213093398cac5daa014ff08fa4c5248f2fb7a56a1709c5fe240f7de1c87",
+        "kind": "real native hold",
+        "original_frame": 2994,
+        "camera": "MC",
+        "output_frame": 64
+      },
+      {
+        "path": "Proof/match/match-03-MC2994.png",
+        "sha256": "e78ba213093398cac5daa014ff08fa4c5248f2fb7a56a1709c5fe240f7de1c87",
+        "kind": "real native hold",
+        "original_frame": 2994,
+        "camera": "MC",
+        "output_frame": 65
+      },
+      {
+        "path": "Proof/match/match-04-MC2998.png",
+        "sha256": "714136ca493ab196c88cefa70a7561c76267673823368f1f5c24c1920d1f0386",
+        "kind": "real native hold",
+        "original_frame": 2998,
+        "camera": "MC",
+        "output_frame": 66
+      },
+      {
+        "path": "Proof/match/match-04-MC2998.png",
+        "sha256": "714136ca493ab196c88cefa70a7561c76267673823368f1f5c24c1920d1f0386",
+        "kind": "real native hold",
+        "original_frame": 2998,
+        "camera": "MC",
+        "output_frame": 67
+      },
+      {
+        "path": "Proof/match/match-04-MC2998.png",
+        "sha256": "714136ca493ab196c88cefa70a7561c76267673823368f1f5c24c1920d1f0386",
+        "kind": "real native hold",
+        "original_frame": 2998,
+        "camera": "MC",
+        "output_frame": 68
+      },
+      {
+        "path": "Proof/match/match-04-MC2998.png",
+        "sha256": "714136ca493ab196c88cefa70a7561c76267673823368f1f5c24c1920d1f0386",
+        "kind": "real native hold",
+        "original_frame": 2998,
+        "camera": "MC",
+        "output_frame": 69
+      },
+      {
+        "path": "Proof/match/match-05-MC3002.png",
+        "sha256": "5880adb4f442a436b621265a75910fb5fc4db71f3f17bfdcdef2e4e002cf78bc",
+        "kind": "real native hold",
+        "original_frame": 3002,
+        "camera": "MC",
+        "output_frame": 70
+      },
+      {
+        "path": "Proof/match/match-05-MC3002.png",
+        "sha256": "5880adb4f442a436b621265a75910fb5fc4db71f3f17bfdcdef2e4e002cf78bc",
+        "kind": "real native hold",
+        "original_frame": 3002,
+        "camera": "MC",
+        "output_frame": 71
+      },
+      {
+        "path": "Proof/match/match-05-MC3002.png",
+        "sha256": "5880adb4f442a436b621265a75910fb5fc4db71f3f17bfdcdef2e4e002cf78bc",
+        "kind": "real native hold",
+        "original_frame": 3002,
+        "camera": "MC",
+        "output_frame": 72
+      },
+      {
+        "path": "Proof/match/match-05-MC3002.png",
+        "sha256": "5880adb4f442a436b621265a75910fb5fc4db71f3f17bfdcdef2e4e002cf78bc",
+        "kind": "real native hold",
+        "original_frame": 3002,
+        "camera": "MC",
+        "output_frame": 73
+      },
+      {
+        "path": "Proof/outcome/outcome-01-MC3004.png",
+        "sha256": "7323658bd3b903e1d8928cb39620eb0fbf6daeca0bc74c1581833edfaf0d321e",
+        "kind": "real native hold",
+        "original_frame": 3004,
+        "camera": "MC",
+        "output_frame": 74
+      },
+      {
+        "path": "Proof/outcome/outcome-01-MC3004.png",
+        "sha256": "7323658bd3b903e1d8928cb39620eb0fbf6daeca0bc74c1581833edfaf0d321e",
+        "kind": "real native hold",
+        "original_frame": 3004,
+        "camera": "MC",
+        "output_frame": 75
+      },
+      {
+        "path": "Proof/outcome/outcome-01-MC3004.png",
+        "sha256": "7323658bd3b903e1d8928cb39620eb0fbf6daeca0bc74c1581833edfaf0d321e",
+        "kind": "real native hold",
+        "original_frame": 3004,
+        "camera": "MC",
+        "output_frame": 76
+      },
+      {
+        "path": "Proof/outcome/outcome-01-MC3004.png",
+        "sha256": "7323658bd3b903e1d8928cb39620eb0fbf6daeca0bc74c1581833edfaf0d321e",
+        "kind": "real native hold",
+        "original_frame": 3004,
+        "camera": "MC",
+        "output_frame": 77
+      },
+      {
+        "path": "Proof/outcome/outcome-01-MC3004.png",
+        "sha256": "7323658bd3b903e1d8928cb39620eb0fbf6daeca0bc74c1581833edfaf0d321e",
+        "kind": "real native hold",
+        "original_frame": 3004,
+        "camera": "MC",
+        "output_frame": 78
+      },
+      {
+        "path": "Proof/outcome/outcome-02-MC3026.png",
+        "sha256": "19441a44eb97ea4f8aa37764bb5849443109e1eb6b941a060ac17801388397c5",
+        "kind": "real native hold",
+        "original_frame": 3026,
+        "camera": "MC",
+        "output_frame": 79
+      },
+      {
+        "path": "Proof/outcome/outcome-02-MC3026.png",
+        "sha256": "19441a44eb97ea4f8aa37764bb5849443109e1eb6b941a060ac17801388397c5",
+        "kind": "real native hold",
+        "original_frame": 3026,
+        "camera": "MC",
+        "output_frame": 80
+      },
+      {
+        "path": "Proof/outcome/outcome-02-MC3026.png",
+        "sha256": "19441a44eb97ea4f8aa37764bb5849443109e1eb6b941a060ac17801388397c5",
+        "kind": "real native hold",
+        "original_frame": 3026,
+        "camera": "MC",
+        "output_frame": 81
+      },
+      {
+        "path": "Proof/outcome/outcome-02-MC3026.png",
+        "sha256": "19441a44eb97ea4f8aa37764bb5849443109e1eb6b941a060ac17801388397c5",
+        "kind": "real native hold",
+        "original_frame": 3026,
+        "camera": "MC",
+        "output_frame": 82
+      },
+      {
+        "path": "Proof/outcome/outcome-02-MC3026.png",
+        "sha256": "19441a44eb97ea4f8aa37764bb5849443109e1eb6b941a060ac17801388397c5",
+        "kind": "real native hold",
+        "original_frame": 3026,
+        "camera": "MC",
+        "output_frame": 83
+      },
+      {
+        "path": "Proof/retained/retained-06-MC3098.png",
+        "sha256": "e7718dae44e91bdd021d4b18445aa8b91c6028d342db56eea7dbe26c6634287c",
+        "kind": "real native hold",
+        "original_frame": 3098,
+        "camera": "MC",
+        "output_frame": 84
+      },
+      {
+        "path": "Proof/retained/retained-06-MC3098.png",
+        "sha256": "e7718dae44e91bdd021d4b18445aa8b91c6028d342db56eea7dbe26c6634287c",
+        "kind": "real native hold",
+        "original_frame": 3098,
+        "camera": "MC",
+        "output_frame": 85
+      },
+      {
+        "path": "Proof/retained/retained-06-MC3098.png",
+        "sha256": "e7718dae44e91bdd021d4b18445aa8b91c6028d342db56eea7dbe26c6634287c",
+        "kind": "real native hold",
+        "original_frame": 3098,
+        "camera": "MC",
+        "output_frame": 86
+      },
+      {
+        "path": "Proof/retained/retained-06-MC3098.png",
+        "sha256": "e7718dae44e91bdd021d4b18445aa8b91c6028d342db56eea7dbe26c6634287c",
+        "kind": "real native hold",
+        "original_frame": 3098,
+        "camera": "MC",
+        "output_frame": 87
+      },
+      {
+        "path": "Proof/retained/retained-06-MC3098.png",
+        "sha256": "e7718dae44e91bdd021d4b18445aa8b91c6028d342db56eea7dbe26c6634287c",
+        "kind": "real native hold",
+        "original_frame": 3098,
+        "camera": "MC",
+        "output_frame": 88
+      }
+    ]
+  },
+  "close": {
+    "file": "Maple-At-the-Leaf-Bed.mp4",
+    "sha256": "2abb026f9c7d2d67a7024411c2d51006779d0e41d4626c9f50f2a2ac28bdc870",
+    "resolution": [
+      480,
+      360
+    ],
+    "fps": 8,
+    "frames": 18,
+    "distinct_source_images": 12,
+    "distinct_decoded": 16,
+    "duration": 2.25,
+    "ledger": [
+      {
+        "path": "Proof/close-motion/close-motion-00-LC2978.png",
+        "sha256": "032080bb70e102c0563347909ad4f622a5182e4ef873d51fc0eef700b7ba4cac",
+        "kind": "consecutive native flight",
+        "original_frame": 2978,
+        "camera": "LC",
+        "output_frame": 0
+      },
+      {
+        "path": "Proof/close-motion/close-motion-00-LC2978.png",
+        "sha256": "032080bb70e102c0563347909ad4f622a5182e4ef873d51fc0eef700b7ba4cac",
+        "kind": "consecutive native flight",
+        "original_frame": 2978,
+        "camera": "LC",
+        "output_frame": 1
+      },
+      {
+        "path": "Proof/close-motion/close-motion-00-LC2978.png",
+        "sha256": "032080bb70e102c0563347909ad4f622a5182e4ef873d51fc0eef700b7ba4cac",
+        "kind": "consecutive native flight",
+        "original_frame": 2978,
+        "camera": "LC",
+        "output_frame": 2
+      },
+      {
+        "path": "Proof/close-motion/close-motion-00-LC2978.png",
+        "sha256": "032080bb70e102c0563347909ad4f622a5182e4ef873d51fc0eef700b7ba4cac",
+        "kind": "consecutive native flight",
+        "original_frame": 2978,
+        "camera": "LC",
+        "output_frame": 3
+      },
+      {
+        "path": "Proof/close-motion/close-motion-01-LC2979.png",
+        "sha256": "0fa9e162fbc9f9751cc8a713afdae8f32d15acd1e185696e4fc57e90fc8cf900",
+        "kind": "consecutive native flight",
+        "original_frame": 2979,
+        "camera": "LC",
+        "output_frame": 4
+      },
+      {
+        "path": "Proof/close-motion/close-motion-02-LC2980.png",
+        "sha256": "94981c4fbde2972f5681278d1a153b97173f8dc7f91aff39bf51636bb0f9e040",
+        "kind": "consecutive native flight",
+        "original_frame": 2980,
+        "camera": "LC",
+        "output_frame": 5
+      },
+      {
+        "path": "Proof/close-motion/close-motion-03-LC2981.png",
+        "sha256": "e1710f47033cd5b052d9881277e3356e868e7d63e3cf18743d8327d36d1b766c",
+        "kind": "consecutive native flight",
+        "original_frame": 2981,
+        "camera": "LC",
+        "output_frame": 6
+      },
+      {
+        "path": "Proof/close-motion/close-motion-04-LC2982.png",
+        "sha256": "8321f551b2b104b4e0e6eeb19da451bb70813b381d99556400511777042972ae",
+        "kind": "consecutive native flight",
+        "original_frame": 2982,
+        "camera": "LC",
+        "output_frame": 7
+      },
+      {
+        "path": "Proof/close-motion/close-motion-05-LC2983.png",
+        "sha256": "5584e5de94db47a8bb45e6dd93c55d14704f5f28f4f42333a03924ac9175bced",
+        "kind": "consecutive native flight",
+        "original_frame": 2983,
+        "camera": "LC",
+        "output_frame": 8
+      },
+      {
+        "path": "Proof/close-motion/close-motion-06-LC2984.png",
+        "sha256": "d5a7056ec25821ac4cc74697d71f19b4b6d2a33ac0bf9f8c44c01eb0ca4b73b1",
+        "kind": "consecutive native flight",
+        "original_frame": 2984,
+        "camera": "LC",
+        "output_frame": 9
+      },
+      {
+        "path": "Proof/close-motion/close-motion-07-LC2985.png",
+        "sha256": "2c9b702798e94fa41a399e7f8ea49d7f05e97de214a80a3adbbb5307882c3ee0",
+        "kind": "consecutive native flight",
+        "original_frame": 2985,
+        "camera": "LC",
+        "output_frame": 10
+      },
+      {
+        "path": "Proof/close-motion/close-motion-08-LC2986.png",
+        "sha256": "bd515b7e5c03c2198acbe70b5736305e9797447456f2a5f0d0190433242ca1b1",
+        "kind": "consecutive native flight",
+        "original_frame": 2986,
+        "camera": "LC",
+        "output_frame": 11
+      },
+      {
+        "path": "Proof/close-motion/close-motion-09-LC2987.png",
+        "sha256": "1716b68b0862b64601ad7fbabc99769e4f3a25f8d7c8bb116072ed0551055423",
+        "kind": "consecutive native flight",
+        "original_frame": 2987,
+        "camera": "LC",
+        "output_frame": 12
+      },
+      {
+        "path": "Proof/close-motion/close-motion-10-LC2988.png",
+        "sha256": "276314bae35788c7e463e8f83ad418251d9a556d9b500b8a37e6ffdd98704b2c",
+        "kind": "consecutive native flight",
+        "original_frame": 2988,
+        "camera": "LC",
+        "output_frame": 13
+      },
+      {
+        "path": "Proof/close-motion/close-motion-11-LC2989.png",
+        "sha256": "e39ad8adbe212ed90207ec0f28ff17b9e7236f9557b5209fa67934e37eeaac51",
+        "kind": "consecutive native flight",
+        "original_frame": 2989,
+        "camera": "LC",
+        "output_frame": 14
+      },
+      {
+        "path": "Proof/close-motion/close-motion-11-LC2989.png",
+        "sha256": "e39ad8adbe212ed90207ec0f28ff17b9e7236f9557b5209fa67934e37eeaac51",
+        "kind": "consecutive native flight",
+        "original_frame": 2989,
+        "camera": "LC",
+        "output_frame": 15
+      },
+      {
+        "path": "Proof/close-motion/close-motion-11-LC2989.png",
+        "sha256": "e39ad8adbe212ed90207ec0f28ff17b9e7236f9557b5209fa67934e37eeaac51",
+        "kind": "consecutive native flight",
+        "original_frame": 2989,
+        "camera": "LC",
+        "output_frame": 16
+      },
+      {
+        "path": "Proof/close-motion/close-motion-11-LC2989.png",
+        "sha256": "e39ad8adbe212ed90207ec0f28ff17b9e7236f9557b5209fa67934e37eeaac51",
+        "kind": "consecutive native flight",
+        "original_frame": 2989,
+        "camera": "LC",
+        "output_frame": 17
+      }
+    ]
+  }
+}

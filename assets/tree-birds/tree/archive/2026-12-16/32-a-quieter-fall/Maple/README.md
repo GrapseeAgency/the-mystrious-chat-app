@@ -1,0 +1,21 @@
+# Maple | A Quieter Fall
+
+The original Japanese maple’s adult autumn no longer holds so many leaves in the same red curtain. Low leaves have less air to cross. Higher leaves keep a longer turn. Each blade still reaches its own existing landing place on the same date; the moss, litter and winter are not reset. The closer shots show the original movement near the ground, not a fade or a second tree.
+
+The seasonal control changes **flight progression only** for the existing adult canopy from native source frame 2469. It reads each leaf’s retained model-space span from its original attachment region down toward its own landing. The calibration is an artistic model of variable descent, not a field measurement or a fluid solver. Where a trip takes less time, the blade leaves a little later so its original ground handoff, litter and settled positions remain. The existing flutter/rotation and wood motion still drive their original shapes.
+
+The source timing model’s final-autumn peak changes from **13,870 to 9,888** concurrent eligible flights (about **28.7%** lower; those peaks occur on different native frames, 2980 and 2981). This is a count of original leaf-site timing records, not a mask count of pixels. The three mature autumns use the same bounded rule. Sprouting, the slow young shoots, the canopy and its material calendar, locked phone framing, regular landscape view, dormant buds, flowers and wing seeds remain from the previous editable.
+
+## Native review
+
+- [A Quieter Fall](Maple-A-Quieter-Fall.mp4): **11.12s** from wing and young tree to the repeated mature autumns, quiet winter and return. Native photographs of held age stations and twelve un-interpolated consecutive fall poses.
+- [At the Leaf Bed](Maple-At-the-Leaf-Bed.mp4): **2.25s** of the same lower view, with twelve consecutive native frames.
+- [Matched portrait](Maple-A-Quieter-Fall.png) · [Matched close-up](Maple-Same-Leaf-Bed.png) · [The same tree from wing to next leaf](Maple-From-Wing-to-Next-Leaf.png).
+
+**Reopened Blender verification.** The archive retains **19,966 inherited meshes** and **72** original native camera registrations, including the two optional portrait cameras. A dependency-light native readback evaluates the exact stored old and new node graphs on **15,600 sampled original leaf-site poses**, with a largest old/new position difference of **0.000000 mm** where neither leaf is mid-flight. Near their original arrival clocks, the sampled leaf endpoints match to **0.000000 mm**. The complete old ground-litter graph, its touch locations and original age tracks are unchanged. Same-camera rendered differences are documented separately; the pre-autumn, settled winter and returning spring controls are pixel-identical in the sample. The earlier autumn also verifies 7,800 observations on the still-active sheltered branches. At native frame 2798, the sample's eligible in-air count is 100 before and 74 after. [Earlier adult branch proof](checks/native-flight-intact-lateral-fans.json).
+
+The full timeline and default editable views remain. Use **MC** with **Maple portrait · first fork to crown** at **390 × 844** to see the earlier published portrait without changing its lens or the actual tree. The temporary low proof lens is not a replacement camera in the master. Wind is inherited authored motion and flight timing is illustrative. An experimental study of nonuniform flutter and tumbling is useful physical context, but does not calibrate these Japanese maple animations ([Andersen et al., Journal of Fluid Mechanics](https://doi.org/10.1017/S0022112005005847)). This is a native Blender chapter, not a live app or a claim of full biological completion.
+
+- [Timing counts](checks/old-and-new-schedule.json) · [Exact native field readback](checks/native-flight.json) · [Recorded original optics and leaf stages](checks/authored.json) · [Native matched images](checks/native-matched-photos.json) · [Lineage](checks/identity.json).
+
+Direct predecessor: [Maple | In the Same Clearing on GitHub main](https://github.com/GrapseeAgency/the-mystrious-chat-app/commit/37b14f849f64bb164f95baa200b21bbce972e0bd), exact editable SHA-256 `73aa1ea3367459f4d8f8e1760c53c0b799ac7b00475172cbe8b2b0eb39abf6b8`. The additive Blender master is **100,779,689 bytes**. [Manifest](SHA256SUMS).

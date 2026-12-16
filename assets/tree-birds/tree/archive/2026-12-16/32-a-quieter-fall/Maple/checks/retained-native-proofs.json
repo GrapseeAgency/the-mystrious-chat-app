@@ -1,0 +1,157 @@
+{
+  "source_exact_main": "37b14f849f64bb164f95baa200b21bbce972e0bd",
+  "parent_manifest": "bd145c149878375219cfca034f8f3fcbe816777bf608c31febe181ac264c2a66",
+  "unchanged_files": [
+    {
+      "source": "Proof/fall/fall-00-MC2982.png",
+      "path": "Proof/old-match/match-00-MC2982.png",
+      "sha256": "78b5cc7c2e17137f3438c4b3186f2539be7f393f277cb9e6abdbe8a415bf4c43"
+    },
+    {
+      "source": "Proof/fall/fall-00-MC2982.json",
+      "path": "Proof/old-match/match-00-MC2982.json",
+      "sha256": "e331542d58b620538bf6afe298a17bbfd82e4779b468d2df058617363de03aa8"
+    },
+    {
+      "source": "Proof/fall/fall-01-MC2986.png",
+      "path": "Proof/old-match/match-01-MC2986.png",
+      "sha256": "0a5192b20eeddaeac2a38860834d3a37c5581907c73c87538ba7f4a25210de8a"
+    },
+    {
+      "source": "Proof/fall/fall-01-MC2986.json",
+      "path": "Proof/old-match/match-01-MC2986.json",
+      "sha256": "3f64c6d844cb6137f2927b98f90e80d9df7d08cc721878841ac5e111e6e15b28"
+    },
+    {
+      "source": "Proof/fall/fall-02-MC2990.png",
+      "path": "Proof/old-match/match-02-MC2990.png",
+      "sha256": "602723ee3528f88b9496a09fa8cdd6d8f5661eb15e454ea04a6eec309d4b1353"
+    },
+    {
+      "source": "Proof/fall/fall-02-MC2990.json",
+      "path": "Proof/old-match/match-02-MC2990.json",
+      "sha256": "d6c237e574c655fb2ca63ef3519c9a25d190cbf5c9b0f3e5ab4799f0f1ea8118"
+    },
+    {
+      "source": "Proof/fall/fall-03-MC2994.png",
+      "path": "Proof/old-match/match-03-MC2994.png",
+      "sha256": "87753cf61dbb3a1b4bc7dab8b19af4d3fe2c3cbe76470d2c056b79f9e44a5654"
+    },
+    {
+      "source": "Proof/fall/fall-03-MC2994.json",
+      "path": "Proof/old-match/match-03-MC2994.json",
+      "sha256": "9ccfa6aacb5f46f5090e21e590846c77134955250adffe795bd8dd5b48a1e943"
+    },
+    {
+      "source": "Proof/fall/fall-04-MC2998.png",
+      "path": "Proof/old-match/match-04-MC2998.png",
+      "sha256": "f19bc442dcb303aaea0830538bfad196f7d87a06971a59c83d1e57f725362a74"
+    },
+    {
+      "source": "Proof/fall/fall-04-MC2998.json",
+      "path": "Proof/old-match/match-04-MC2998.json",
+      "sha256": "1049f078d69f6f1efaabe84f029165d637afce4159997bee11053eece3c6a627"
+    },
+    {
+      "source": "Proof/fall/fall-05-MC3002.png",
+      "path": "Proof/old-match/match-05-MC3002.png",
+      "sha256": "6f758f86a4bf4575dc30cb4b2517df9e54fa063ea276e2de0694da5fee83782b"
+    },
+    {
+      "source": "Proof/fall/fall-05-MC3002.json",
+      "path": "Proof/old-match/match-05-MC3002.json",
+      "sha256": "ec8f004e7eb04ba91bd082680f738f02093af0792655d73e192e8d5d4054aacc"
+    },
+    {
+      "source": "Proof/rank/rank-00-MO0001.png",
+      "path": "Proof/retained/retained-00-MO0001.png",
+      "sha256": "dbcf8a053f31ed409dfabf0cfe21397f5d7d2eaf44d6f8d25cea795d30c40016"
+    },
+    {
+      "source": "Proof/rank/rank-00-MO0001.json",
+      "path": "Proof/retained/retained-00-MO0001.json",
+      "sha256": "1d6a4083e2755ac30d2169f889cb9c314fd9f83149c5668459e01d310aa4e57b"
+    },
+    {
+      "source": "Proof/rank/rank-01-MO0066.png",
+      "path": "Proof/retained/retained-01-MO0066.png",
+      "sha256": "32fa773dad1c4ebf31d0232a338d9f7e628864e1d4e40b4756a4f159b98036ed"
+    },
+    {
+      "source": "Proof/rank/rank-01-MO0066.json",
+      "path": "Proof/retained/retained-01-MO0066.json",
+      "sha256": "ed546d3e8daf9244e5331887f05db6726b4496c911e40d54c0d39469f756764c"
+    },
+    {
+      "source": "Proof/compare-new/compare-new-01-MC0001.png",
+      "path": "Proof/retained/retained-02-MC0001.png",
+      "sha256": "f35898c655fe20f472cae978b0f5a1968d1a66ba47e8cdc93b5d6b2ff395a256"
+    },
+    {
+      "source": "Proof/compare-new/compare-new-01-MC0001.json",
+      "path": "Proof/retained/retained-02-MC0001.json",
+      "sha256": "1af363913051f0d76d6fe0e52db5a6e7dcfc92d733bbb1dc776d9e8820dfba80"
+    },
+    {
+      "source": "Proof/rank/rank-07-MC0365.png",
+      "path": "Proof/retained/retained-03-MC0365.png",
+      "sha256": "0696c80e21ed40e3cc7645acfce9631c3e68f260da8d1c36d9d19b2216fd01e8"
+    },
+    {
+      "source": "Proof/rank/rank-07-MC0365.json",
+      "path": "Proof/retained/retained-03-MC0365.json",
+      "sha256": "f3fa5170d573ccde46a1f6b88fe5058f96f7cfd76dc7c5921e4a231e72545c91"
+    },
+    {
+      "source": "Proof/rank/rank-08-MC0900.png",
+      "path": "Proof/retained/retained-04-MC0900.png",
+      "sha256": "1119a52b35905e089fe29bad12bbaba4775879a7cd754b7bc275eed290615451"
+    },
+    {
+      "source": "Proof/rank/rank-08-MC0900.json",
+      "path": "Proof/retained/retained-04-MC0900.json",
+      "sha256": "b0368b06e782ef69b38dac2626e25449dc1e65bbc7836e3742682b589a925e53"
+    },
+    {
+      "source": "Proof/rank/rank-09-MC2400.png",
+      "path": "Proof/retained/retained-05-MC2400.png",
+      "sha256": "174e1659dd877ac22b44c29a74ede8e24d828757787a125abf3241b3c612eb3a"
+    },
+    {
+      "source": "Proof/rank/rank-09-MC2400.json",
+      "path": "Proof/retained/retained-05-MC2400.json",
+      "sha256": "bc634a512679b943b81e3bea9a8e86725e22fa1e533e563ee6a84a6339d74d62"
+    },
+    {
+      "source": "Proof/compare-new/compare-new-06-MC3004.png",
+      "path": "Proof/control-old/outcome-01-MC3004.png",
+      "sha256": "a7d2004c1db2e813f452ef1a8db1d8444f36796a21297a21381123bc0d7fbc0b"
+    },
+    {
+      "source": "Proof/compare-new/compare-new-06-MC3004.json",
+      "path": "Proof/control-old/outcome-01-MC3004.json",
+      "sha256": "4cba0357a2998a0da2600ed3e5ef3b0bd3ec0ff99c1425b0b3bba13121775863"
+    },
+    {
+      "source": "Proof/rank/rank-10-MC3026.png",
+      "path": "Proof/control-old/outcome-02-MC3026.png",
+      "sha256": "755140b678675909f0754c048513591206b4d9a4f96d6c78ec3e7a763f729817"
+    },
+    {
+      "source": "Proof/rank/rank-10-MC3026.json",
+      "path": "Proof/control-old/outcome-02-MC3026.json",
+      "sha256": "b8006bdd50db8eb9a77588e71fc178e01f6443895ed955624aaa04230aed0abc"
+    },
+    {
+      "source": "Proof/compare-new/compare-new-07-MC3098.png",
+      "path": "Proof/retained/retained-06-MC3098.png",
+      "sha256": "e7718dae44e91bdd021d4b18445aa8b91c6028d342db56eea7dbe26c6634287c"
+    },
+    {
+      "source": "Proof/compare-new/compare-new-07-MC3098.json",
+      "path": "Proof/retained/retained-06-MC3098.json",
+      "sha256": "61b2bba8bf5d895a9b8f15cc74b0719142f966c069c8a381e6bd9dd295b082de"
+    }
+  ],
+  "reason": "Exact old native matches or unchanged seed, young and green views; no synthetic footage."
+}

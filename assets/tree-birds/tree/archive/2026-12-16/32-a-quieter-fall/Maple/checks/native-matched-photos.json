@@ -1,0 +1,116 @@
+{
+  "whole_portrait": [
+    {
+      "view": "MC2982",
+      "before": "78b5cc7c2e17137f3438c4b3186f2539be7f393f277cb9e6abdbe8a415bf4c43",
+      "after": "ccfb370baf4efbb180925b5ef88d4316acaaa0476dd221c2e2ee75deef7bb187",
+      "same_native_optics": true,
+      "mean_rgb_difference": 3.094093084335327,
+      "peak_channel_difference": 211.0,
+      "exact_image": false
+    },
+    {
+      "view": "MC2986",
+      "before": "0a5192b20eeddaeac2a38860834d3a37c5581907c73c87538ba7f4a25210de8a",
+      "after": "1e3b48d54b99f1aec255659bbb35c3a48293cb68a6c991c1956913e6ab65d1a7",
+      "same_native_optics": true,
+      "mean_rgb_difference": 2.761791706085205,
+      "peak_channel_difference": 217.0,
+      "exact_image": false
+    },
+    {
+      "view": "MC2990",
+      "before": "602723ee3528f88b9496a09fa8cdd6d8f5661eb15e454ea04a6eec309d4b1353",
+      "after": "10506489da1d5f523d05daeee935b9cc2801a1acee18be8d7f6dc5e427813c4c",
+      "same_native_optics": true,
+      "mean_rgb_difference": 1.6461355686187744,
+      "peak_channel_difference": 201.0,
+      "exact_image": false
+    },
+    {
+      "view": "MC2994",
+      "before": "87753cf61dbb3a1b4bc7dab8b19af4d3fe2c3cbe76470d2c056b79f9e44a5654",
+      "after": "e78ba213093398cac5daa014ff08fa4c5248f2fb7a56a1709c5fe240f7de1c87",
+      "same_native_optics": true,
+      "mean_rgb_difference": 0.3460697829723358,
+      "peak_channel_difference": 160.0,
+      "exact_image": false
+    },
+    {
+      "view": "MC2998",
+      "before": "f19bc442dcb303aaea0830538bfad196f7d87a06971a59c83d1e57f725362a74",
+      "after": "714136ca493ab196c88cefa70a7561c76267673823368f1f5c24c1920d1f0386",
+      "same_native_optics": true,
+      "mean_rgb_difference": 6.481143645942211e-05,
+      "peak_channel_difference": 1.0,
+      "exact_image": false
+    },
+    {
+      "view": "MC3002",
+      "before": "6f758f86a4bf4575dc30cb4b2517df9e54fa063ea276e2de0694da5fee83782b",
+      "after": "5880adb4f442a436b621265a75910fb5fc4db71f3f17bfdcdef2e4e002cf78bc",
+      "same_native_optics": true,
+      "mean_rgb_difference": 0.0,
+      "peak_channel_difference": 0.0,
+      "exact_image": true
+    }
+  ],
+  "close": [
+    {
+      "view": "LC2979",
+      "before": "476cee039ba7f03dfaf1c082a1ce2c71d8677ce64c95fdfc6eeb6258941286e7",
+      "after": "2586f3e7e136cf1d7891e3bdf6e34a37ccf6621a400e5a17470411d496028b82",
+      "same_native_optics": true,
+      "mean_rgb_difference": 20.715070724487305,
+      "peak_channel_difference": 238.0,
+      "exact_image": false
+    },
+    {
+      "view": "LC2984",
+      "before": "f2c86dc925f7d8e78100132ef644fa850951dc8860357c1c1edda6c1c71ac3c0",
+      "after": "0388a1722b3dffd47aaca906413e025f14381ed2de5aa2c187d04f7188d47d65",
+      "same_native_optics": true,
+      "mean_rgb_difference": 21.318605422973633,
+      "peak_channel_difference": 237.0,
+      "exact_image": false
+    },
+    {
+      "view": "LC2989",
+      "before": "87b6cc5f27e418db897e8c7fe2acdc2d723c70c7a86e116d11e977bd5868a4af",
+      "after": "7a07b1d9d5d52b13bd2e263f4bc5143932868d41da8537deb389c25b243f06e7",
+      "same_native_optics": true,
+      "mean_rgb_difference": 15.987791061401367,
+      "peak_channel_difference": 229.0,
+      "exact_image": false
+    }
+  ],
+  "unchanged_other_seasons": [
+    {
+      "view": "MC2930",
+      "before": "87e26493101c67e58cbf4c9c6c65abb2534549d8158fd134c56c2ad62c00707d",
+      "after": "9854da1bd499e6b26fc99b164570818cddeb183f7c26ded635e3d65a1dec8385",
+      "same_native_optics": true,
+      "mean_rgb_difference": 0.0,
+      "peak_channel_difference": 0.0,
+      "exact_image": true
+    },
+    {
+      "view": "MC3004",
+      "before": "a7d2004c1db2e813f452ef1a8db1d8444f36796a21297a21381123bc0d7fbc0b",
+      "after": "7323658bd3b903e1d8928cb39620eb0fbf6daeca0bc74c1581833edfaf0d321e",
+      "same_native_optics": true,
+      "mean_rgb_difference": 0.0,
+      "peak_channel_difference": 0.0,
+      "exact_image": true
+    },
+    {
+      "view": "MC3026",
+      "before": "755140b678675909f0754c048513591206b4d9a4f96d6c78ec3e7a763f729817",
+      "after": "19441a44eb97ea4f8aa37764bb5849443109e1eb6b941a060ac17801388397c5",
+      "same_native_optics": true,
+      "mean_rgb_difference": 0.0,
+      "peak_channel_difference": 0.0,
+      "exact_image": true
+    }
+  ]
+}
