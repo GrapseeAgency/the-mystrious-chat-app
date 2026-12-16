@@ -1158,7 +1158,6 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
  }
  @State private var recoveryCheck:GlobalSendResolution?
  @State private var cancelReview:String?
- @State private var globalTailVisible=false
  @State private var confirmedPost:String?
  private var busy:Bool{intent != nil || recoveryCheck != nil || membershipWork != nil}
  private var journal:PulseGlobalSendJournal{.init(owner:scope.owner,gateway:scope.gateway)}
@@ -1300,45 +1299,17 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
        .disabled(busy || p.membership == nil || !membershipReady || pendingMembership != nil || !trackingReady || pendingSend != nil)
       }
       if p.membership==nil{Text("This server doesn’t support reviewed membership changes.").font(.caption)}
-      ScrollViewReader{proxy in
-       if before.isEmpty, let post = confirmedPost, p.messages.contains(where: { $0.id == post && $0.authorId == scope.owner }) {
-        Button("Find my published post") {
-         guard before.isEmpty, freshPage()?.messages.contains(where: { $0.id == post && $0.authorId == scope.owner }) == true else { return }
-         proxy.scrollTo(post, anchor: .center)
-        }.disabled(busy)
-       }
-       ScrollView{
-        LazyVStack(alignment:.leading,spacing:10){
-         if p.messages.isEmpty{Text("No visible messages yet.").font(.caption)}
-         ForEach(Array(p.messages.reversed())){m in
-          VStack(alignment:.leading,spacing:4){
-           Text(m.name+(m.username.map{" · @"+$0} ?? "")).font(.caption.weight(.semibold))
-           if m.id == confirmedPost, m.authorId == scope.owner {
-            Text("Your confirmed post").font(.caption2.weight(.semibold)).foregroundStyle(PulseTheme.accent)
-           }
-           Text(m.content).font(.subheadline)
-           if m.authorId != session.viewer?.id{
-            Menu("Report"){ForEach(["spam","harassment","unsafe","other"],id:\.self){reason in Button(reason.capitalized){intent=AnuxeveGlobalAction(action:"report",messageId:m.id,reason:reason)}}}.font(.caption).disabled(busy)
-           }else if p.canRemoveOwnMessages == true{
-            Button("Remove",role:.destructive){removeId=m.id;actionError=nil}.font(.caption).disabled(busy)
-           }
-           Divider()
-          }.frame(maxWidth:.infinity,alignment:.leading).id(m.id)
-         }
-         Color.clear.frame(height:1).id("global-chat-newest")
-          .onAppear{globalTailVisible=true}
-          .onDisappear{globalTailVisible=false}
-        }
-       }
-       .defaultScrollAnchor(before.isEmpty ? .bottom : .top)
-       .frame(maxHeight:360)
-       if before.isEmpty,!globalTailVisible,!p.messages.isEmpty{
-        Button("Jump to newest"){proxy.scrollTo("global-chat-newest",anchor:.bottom)}.disabled(busy)
-       }
-      }.id(before)
+      if p.suspended {
+       Text("Feed access is suspended.")
+      } else {
+       GlobalChatTimeline(page:p,owner:scope.owner,latest:before.isEmpty,busy:busy,confirmedPost:confirmedPost,
+          fresh:{freshPage()},report:{id,reason in
+           intent=AnuxeveGlobalAction(action:"report",messageId:id,reason:reason)
+          },remove:{id in removeId=id;actionError=nil})
+        .id(before)
+      }
       if let cursor=p.nextCursor{Button("Older messages"){if freshPage()?.nextCursor==cursor{older(cursor)}}.disabled(busy)}
-      if p.suspended{Text("Sending is suspended.")}
-      else if pendingSend.map(hasExactDraft) ?? true {
+      if !p.suspended, pendingSend.map(hasExactDraft) ?? true {
        let content=AnuxeveGlobalText.trimmed(draft)
        TextField("Public message",text:Binding(get:{draft},set:{
         let clipped=AnuxeveGlobalText.clip($0)
@@ -1666,5 +1637,116 @@ private struct DiscoveryBoostControl:View {
     private func current(_ epoch:UUID,_ api:PulseAPIClient)->Bool{
         !Task.isCancelled && epoch == ownerEpoch && session.sessionGeneration == epoch && session.viewer?.id == api.userId &&
             session.api.baseURL == api.baseURL && session.api.authToken == api.authToken && api.authToken?.isEmpty == false
+    }
+}
+
+
+/// Layout, not LazyVStack prefetch, determines whether the end of Global Chat is visible.
+/// Only identifiers and rectangles travel through this preference; never bodies or names.
+private struct GlobalViewportKey: PreferenceKey {
+    static let defaultValue: [String: CGRect] = [:]
+    static func reduce(value: inout [String: CGRect], nextValue: () -> [String: CGRect]) {
+        value.merge(nextValue(), uniquingKeysWith: { _, latest in latest })
+    }
+}
+
+@MainActor
+private struct GlobalChatTimeline: View {
+    let page: AnuxeveGlobalPage
+    let owner: String
+    let latest: Bool
+    let busy: Bool
+    let confirmedPost: String?
+    let fresh: () -> AnuxeveGlobalPage?
+    let report: (String, String) -> Void
+    let remove: (String) -> Void
+    @State private var viewportID = UUID()
+    @State private var newestVisibleID: String?
+    @State private var endVisible = true
+
+    private var jumpTitle: String {
+        guard let id = newestVisibleID, let count = page.messages.firstIndex(where: { $0.id == id }), count > 0
+        else { return "Jump to newest" }
+        return "\(count) newer · Jump to newest"
+    }
+
+    private func measure(_ id: String) -> some View {
+        GeometryReader { geometry in
+            Color.clear.preference(key: GlobalViewportKey.self, value: [id: geometry.frame(in: .named(viewportID))])
+        }.allowsHitTesting(false)
+    }
+
+    private func updateViewport(_ frames: [String: CGRect]) {
+        guard latest, let box = frames["viewport"], box.height > 0 else { return }
+        let first = page.messages.first { message in
+            guard let frame = frames[message.id] else { return false }
+            return frame.maxY > box.minY && frame.minY < box.maxY
+        }
+        let end = frames["tail"].map { $0.maxY <= box.maxY + 1 && $0.maxY > box.minY } ?? false
+        if newestVisibleID != first?.id { newestVisibleID = first?.id }
+        if endVisible != end { endVisible = end }
+    }
+
+    var body: some View {
+        ScrollViewReader { proxy in
+            if latest, let post = confirmedPost, page.messages.contains(where: { $0.id == post && $0.authorId == owner }) {
+                Button("Find my published post") {
+                    guard latest, fresh()?.messages.contains(where: { $0.id == post && $0.authorId == owner }) == true else { return }
+                    proxy.scrollTo(post, anchor: .center)
+                }.disabled(busy)
+            }
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 10) {
+                    if page.messages.isEmpty { Text("No visible messages yet.").font(.caption) }
+                    ForEach(Array(page.messages.reversed())) { message in
+                        row(message).background { if latest { measure(message.id) } }.id(message.id)
+                    }
+                    Color.clear.frame(height: 1).background { if latest { measure("tail") } }.id("global-chat-newest")
+                }
+            }
+            .defaultScrollAnchor(latest ? .bottom : .top)
+            .frame(maxHeight: 360)
+            .background { if latest { measure("viewport") } }
+            .coordinateSpace(name: viewportID)
+            .onPreferenceChange(GlobalViewportKey.self) { updateViewport($0) }
+            if latest, !endVisible, !page.messages.isEmpty {
+                Button(jumpTitle) {
+                    guard !busy, let live = fresh(), live.joined, !live.suspended, !live.messages.isEmpty else { return }
+                    proxy.scrollTo("global-chat-newest", anchor: .bottom)
+                }.disabled(busy)
+            }
+        }
+    }
+
+    private func row(_ message: AnuxeveGlobalMessage) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(message.name + (message.username.map { " · @" + $0 } ?? ""))
+                .font(.caption.weight(.semibold))
+            if let stamp = PulseFormat.date(message.createdAt) {
+                Text(stamp.formatted(date: .abbreviated, time: .shortened)).font(.caption2).foregroundStyle(.secondary)
+            }
+            if message.id == confirmedPost && message.authorId == owner {
+                Text("Your confirmed post").font(.caption2.weight(.semibold)).foregroundStyle(PulseTheme.accent)
+            }
+            Text(message.content).font(.subheadline)
+            if message.authorId != owner {
+                Menu("Report") {
+                    ForEach(["spam","harassment","unsafe","other"], id: \.self) { reason in
+                        Button(reason.capitalized) {
+                            guard !busy, let live = fresh(), live.joined, !live.suspended,
+                                  live.messages.contains(where: { $0.id == message.id && $0.authorId != owner }) else { return }
+                            report(message.id, reason)
+                        }
+                    }
+                }.font(.caption).frame(minHeight: 44).disabled(busy)
+            } else if page.canRemoveOwnMessages == true {
+                Button("Remove", role: .destructive) {
+                    guard !busy, let live = fresh(), live.joined, !live.suspended, live.canRemoveOwnMessages == true,
+                          live.messages.contains(where: { $0.id == message.id && $0.authorId == owner }) else { return }
+                    remove(message.id)
+                }.font(.caption).frame(minHeight: 44).disabled(busy)
+            }
+            Divider()
+        }.frame(maxWidth: .infinity, alignment: .leading)
     }
 }

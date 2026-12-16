@@ -348,7 +348,8 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
         }
        },enabled=!busy&&p.membership!=null&&membershipReady&&pendingMembership==null&&trackingReady&&pendingSend==null){Text("Leave")}}
     if(p.membership==null)Text("This server doesn’t support reviewed membership changes.")
-    if(p.messages.isEmpty())Text("No visible messages yet.")
+    if(p.suspended)Text("Feed access is suspended.")
+    else if(p.messages.isEmpty())Text("No visible messages yet.")
     else key(before) {
      val newestPage=before.isEmpty()
      val timeline=rememberLazyListState()
@@ -361,6 +362,17 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
        if (freshPage() === signedPage && before.isEmpty() && confirmedPost == id) timeline.scrollToItem(currentIndex)
       }
      }){Text("Find my published post")}
+     // Count only newer rows below this viewport. Do not infer an unread receipt or
+     // carry a count across a removal, block, membership change or expired feed.
+     val newestVisible by remember(timeline){
+      derivedStateOf {
+       val layout=timeline.layoutInfo
+       layout.visibleItemsInfo.firstOrNull { item ->
+        item.offset < layout.viewportEndOffset && item.offset+item.size > layout.viewportStartOffset
+       }?.key as? String
+      }
+     }
+     val newerBelow=if(newestPage)p.messages.indexOfFirst { it.id==newestVisible } else -1
      val atNewest by remember(timeline){
       derivedStateOf{timeline.firstVisibleItemIndex==0&&timeline.firstVisibleItemScrollOffset==0}
      }
@@ -369,22 +381,39 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
       items(if(newestPage)p.messages else p.messages.asReversed(),key={it.id}){m->
        Column(Modifier.fillMaxWidth().padding(vertical=4.dp)){
         Text(m.name+(m.username?.let{" · @"+it}?:""),style=MaterialTheme.typography.labelMedium)
+        val stamp=remember(m.createdAt,java.util.TimeZone.getDefault().id){
+         runCatching {
+          val instant=java.time.Instant.parse(m.createdAt)
+          java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM,java.text.DateFormat.SHORT)
+           .format(java.util.Date(instant.toEpochMilli()))
+         }.getOrNull()
+        }
+        if(stamp!=null)Text(stamp,style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
         if(m.id==confirmedPost && m.authorId==owner)
          Text("Your confirmed post",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.primary)
         Text(m.content,style=MaterialTheme.typography.bodyMedium)
-        if(m.authorId!=owner)TextButton(onClick={report=m.id},enabled=!busy){Text("Report")}
-        else if(p.canRemoveOwnMessages)TextButton(onClick={remove=m.id;actionError=null},enabled=!busy){Text("Remove")}
+        if(m.authorId!=owner)TextButton(onClick={
+         val live=freshPage()
+         if(!busy&&live!=null&&live.joined&&!live.suspended&&live.messages.any { it.id==m.id&&it.authorId!=owner })report=m.id
+        },enabled=!busy){Text("Report")}
+        else if(p.canRemoveOwnMessages)TextButton(onClick={
+         val live=freshPage()
+         if(!busy&&live!=null&&live.joined&&!live.suspended&&live.canRemoveOwnMessages&&
+             live.messages.any { it.id==m.id&&it.authorId==owner }){remove=m.id;actionError=null}
+        },enabled=!busy){Text("Remove")}
         HorizontalDivider()
        }
       }
      }
      if(newestPage&&!atNewest)TextButton(enabled=!busy,onClick={
-      scope.launch{timeline.scrollToItem(0)}
-     }){Text("Jump to newest")}
+      scope.launch{
+       val live=freshPage()
+       if(!busy&&before.isEmpty()&&live?.joined==true&&!live.suspended&&live.messages.isNotEmpty())timeline.scrollToItem(0)
+      }
+     }){Text(if(newerBelow>0)"$newerBelow newer · Jump to newest" else "Jump to newest")}
     }
     p.nextCursor?.let{cursor->TextButton(onClick={if(freshPage()?.nextCursor==cursor)older(cursor)},enabled=!busy){Text("Older messages")}}
-    if(p.suspended)Text("Sending is suspended.")
-    else if(restored == null){
+    if(!p.suspended&&restored == null){
      val content=AnuxeveGlobalText.trimmed(draft)
      OutlinedTextField(value=draft,onValueChange={
       val clipped=AnuxeveGlobalText.clip(it)
