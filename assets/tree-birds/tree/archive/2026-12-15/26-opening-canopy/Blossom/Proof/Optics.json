@@ -1,0 +1,170 @@
+{
+  "pairs": [
+    {
+      "frame": 212,
+      "view": "stem",
+      "before": "Before/stem-0212.png",
+      "after": "Studio/stem-0212.png",
+      "registered": true,
+      "changed_pixels": 244860,
+      "pixels": 371712,
+      "rgb_rmse_255": 16.75247075659544,
+      "exact_rgb_control": false
+    },
+    {
+      "frame": 216,
+      "view": "stem",
+      "before": "Before/stem-0216.png",
+      "after": "Studio/stem-0216.png",
+      "registered": true,
+      "changed_pixels": 297425,
+      "pixels": 371712,
+      "rgb_rmse_255": 24.167041221449086,
+      "exact_rgb_control": false
+    },
+    {
+      "frame": 224,
+      "view": "stem",
+      "before": "Before/stem-0224.png",
+      "after": "Studio/stem-0224.png",
+      "registered": true,
+      "changed_pixels": 260533,
+      "pixels": 371712,
+      "rgb_rmse_255": 13.879090943257575,
+      "exact_rgb_control": false
+    },
+    {
+      "frame": 113,
+      "view": "bud",
+      "before": "Before/bud-0113.png",
+      "after": "Studio/bud-0113.png",
+      "registered": true,
+      "changed_pixels": 265136,
+      "pixels": 371712,
+      "rgb_rmse_255": 24.32138089399401,
+      "exact_rgb_control": false
+    },
+    {
+      "frame": 533,
+      "view": "wall",
+      "before": "Before/wall-0533.png",
+      "after": "Studio/wall-0533.png",
+      "registered": true,
+      "changed_pixels": 46271,
+      "pixels": 375200,
+      "rgb_rmse_255": 3.156251059940571,
+      "exact_rgb_control": false
+    },
+    {
+      "frame": 843,
+      "view": "wall",
+      "before": "Before/wall-0843.png",
+      "after": "Studio/wall-0843.png",
+      "registered": true,
+      "changed_pixels": 85482,
+      "pixels": 375200,
+      "rgb_rmse_255": 3.504471962856973,
+      "exact_rgb_control": false
+    },
+    {
+      "frame": 949,
+      "view": "wall",
+      "before": "Before/wall-0949.png",
+      "after": "Studio/wall-0949.png",
+      "registered": true,
+      "changed_pixels": 84073,
+      "pixels": 375200,
+      "rgb_rmse_255": 4.535811954356998,
+      "exact_rgb_control": false
+    },
+    {
+      "frame": 1403,
+      "view": "wall",
+      "before": "Before/wall-1403.png",
+      "after": "Studio/wall-1403.png",
+      "registered": true,
+      "changed_pixels": 32828,
+      "pixels": 375200,
+      "rgb_rmse_255": 0.3013842147795166,
+      "exact_rgb_control": false
+    },
+    {
+      "frame": 1419,
+      "view": "near",
+      "before": "Before/near-1419.png",
+      "after": "Studio/near-1419.png",
+      "registered": true,
+      "changed_pixels": 359169,
+      "pixels": 371712,
+      "rgb_rmse_255": 21.85484114340628,
+      "exact_rgb_control": false
+    },
+    {
+      "frame": 1645,
+      "view": "near",
+      "before": "Before/near-1645.png",
+      "after": "Studio/near-1645.png",
+      "registered": true,
+      "changed_pixels": 130212,
+      "pixels": 371712,
+      "rgb_rmse_255": 2.183858925326389,
+      "exact_rgb_control": false
+    },
+    {
+      "frame": 1456,
+      "view": "wall",
+      "before": "Before/wall-1456.png",
+      "after": "Studio/wall-1456.png",
+      "registered": true,
+      "changed_pixels": 0,
+      "pixels": 375200,
+      "rgb_rmse_255": 0.0,
+      "exact_rgb_control": true
+    },
+    {
+      "frame": 1522,
+      "view": "wall",
+      "before": "Before/wall-1522.png",
+      "after": "Studio/wall-1522.png",
+      "registered": true,
+      "changed_pixels": 0,
+      "pixels": 375200,
+      "rgb_rmse_255": 0.0,
+      "exact_rgb_control": true
+    },
+    {
+      "frame": 843,
+      "view": "phone",
+      "before": "Portrait-Before/phone-0843.png",
+      "after": "Portrait/phone-0843.png",
+      "registered": true,
+      "changed_pixels": 89291,
+      "pixels": 329160,
+      "rgb_rmse_255": 9.548824918157027,
+      "exact_rgb_control": false
+    },
+    {
+      "frame": 949,
+      "view": "phone",
+      "before": "Portrait-Before/phone-0949.png",
+      "after": "Portrait/phone-0949.png",
+      "registered": true,
+      "changed_pixels": 75573,
+      "pixels": 329160,
+      "rgb_rmse_255": 5.425548258498332,
+      "exact_rgb_control": false
+    },
+    {
+      "frame": 1403,
+      "view": "phone",
+      "before": "Portrait-Before/phone-1403.png",
+      "after": "Portrait/phone-1403.png",
+      "registered": true,
+      "changed_pixels": 25712,
+      "pixels": 329160,
+      "rgb_rmse_255": 0.3156476046114043,
+      "exact_rgb_control": false
+    }
+  ],
+  "scope": "Native matched images have identical camera matrices, image dimensions, focus and sample counts. RGB difference measures image change including cast shadows and transmission, not branch displacement, leaf coverage, or realism."
+}
