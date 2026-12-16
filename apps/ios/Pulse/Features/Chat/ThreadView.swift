@@ -86,6 +86,7 @@ struct ThreadView: View {
     @State private var attachmentRecoveryChecked = false
     @State private var attachmentParked = false
     @State private var expressionReview: ThreadExpressionReview?
+    @State private var auditionReview: UUID?
     @State private var threadRecorder: VoiceRecorder?
     @State private var voicePermissionPending = false
     @State private var recordedAt: TimeInterval?
@@ -245,7 +246,7 @@ struct ThreadView: View {
 
     private func withThreadExpressions<Content: View>(_ content: Content) -> some View {
         content
-            .sheet(item: $expressionReview) { review in
+            .sheet(item: $expressionReview, onDismiss: { auditionReview = nil }) { review in
                 threadExpressions(review)
             }
             .onChange(of: threadExpressionScope) { _, current in
@@ -1666,8 +1667,24 @@ struct ThreadView: View {
                 }
                 if !review.text.isEmpty {
                     Section("Current draft") {
-                        Text(review.text)
-                            .textSelection(.enabled)
+                        if auditionReview == review.id, canAudition(review) {
+                            SoundWordBubble(content: review.text, expiresAt: parent?.expiresAt,
+                                allowWordTones: false, ownsPlayback: { auditionReview == review.id && canAudition(review) })
+                                .id(review.id)
+                        } else {
+                            Text(review.text).textSelection(.enabled)
+                        }
+                        if canAudition(review) {
+                            Button {
+                                guard canAudition(review) else { return }
+                                auditionReview = auditionReview == review.id ? nil : review.id
+                            } label: {
+                                Label(auditionReview == review.id ? "Close sound preview" : "Preview SoundWord sounds",
+                                      systemImage: "waveform")
+                            }.buttonStyle(.borderless)
+                            Text("Local preview only. Nothing is sent.")
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
                     }
                 }
             }
@@ -1688,6 +1705,13 @@ struct ThreadView: View {
             }
         }
         .presentationDetents([.large])
+    }
+
+    private func canAudition(_ review: ThreadExpressionReview) -> Bool {
+        expressionReview?.id == review.id && threadExpressionScope == review.scope &&
+            !review.text.isEmpty && review.text.utf16.count <= 2000 && draftRevision == review.draftRevision &&
+            draft.trimmingCharacters(in: .whitespacesAndNewlines) == review.text &&
+            review.receipt.map { draftJournal?.matches($0) == true } == true
     }
 
     private func sendThreadExpression(_ expression: ThreadExpression, review: ThreadExpressionReview) {

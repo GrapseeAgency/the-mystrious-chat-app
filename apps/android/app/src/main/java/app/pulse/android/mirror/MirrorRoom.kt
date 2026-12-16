@@ -3237,6 +3237,25 @@ internal fun MirrorRoom(
                                 else prepareTreatment(null)
                             },
                         )
+                        if (armed == MirrorMessageEffect.SOUNDWORD && treatmentScope != null &&
+                            savedTreatment?.effect == armed.wire && draftValue.text.isNotBlank() &&
+                            !needsTreatmentReview && !treatmentBusy && !sending && !broadcastLocked &&
+                            !recording && !voiceBusy && !maskHoldsComposer() && !anonNext && editing == null &&
+                            pendingPhoto == null && pendingDocument == null && captionFor == null) {
+                            val exact = draftValue.text.trim()
+                            val revision = composerDraft.revision
+                            val token = repository.captureDraftToken(groupId)
+                            val choice = savedTreatment
+                            if (token != null) androidx.compose.runtime.key(choice, token, revision) {
+                                app.pulse.ui.media.SoundWordMessage(exact, BotanicalChrome.muted, null,
+                                    allowWordTones = false, draftPreview = true, playbackAllowed = {
+                                        ownsTreatment(treatmentScope) && !sending && !treatmentBusy && treatmentLoaded &&
+                                            !needsTreatmentReview && pendingEffect == armed && savedTreatment == choice &&
+                                            composerDraft.revision == revision && repository.captureDraftToken(groupId) == token &&
+                                            !recording && !voiceBusy && !maskHoldsComposer() && !anonNext && editing == null
+                                    })
+                            }
+                        }
                     }
                     replySelection?.let { selection ->
                         val target = selection.message
@@ -3576,7 +3595,7 @@ internal fun MirrorRoom(
                                 MirrorMessageEffect.MAGIC -> "Magic Gesture"
                                 else -> effect.wire.replaceFirstChar { it.uppercase() }
                             }, when (effect) {
-                                MirrorMessageEffect.SOUNDWORD -> "Hear each word · try sea or rain"
+                                MirrorMessageEffect.SOUNDWORD -> "Hear matching sounds · try sea or rain"
                                 MirrorMessageEffect.EXPLOSIVE -> "They can drag the letters back together"
                                 MirrorMessageEffect.MAGIC -> "They swipe, shake, blow, or tap to reveal"
                                 else -> "Apply to the next message"

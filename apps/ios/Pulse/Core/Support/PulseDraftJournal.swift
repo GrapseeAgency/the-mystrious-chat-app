@@ -3,6 +3,14 @@ import Foundation
 struct PulseDraftReceipt {
     fileprivate let owner: UUID
     fileprivate let draft: PulseDraftConsumption
+
+    // Reset an in-progress local preview even if a later edit restores the same text.
+    // This is a view identity only. A send still requires matches(_:) and the outbox fence.
+    struct PreviewID: Hashable {
+        fileprivate let owner: UUID
+        fileprivate let revision: UInt64
+    }
+    var previewID: PreviewID { PreviewID(owner: owner, revision: draft.revision) }
 }
 
 /// The main-actor front buffer makes a rapid reopen see the last keystroke even

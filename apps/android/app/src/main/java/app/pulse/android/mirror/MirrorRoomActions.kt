@@ -510,6 +510,7 @@ private enum class ThreadReplyEffect(val wire: String, val title: String) {
 private class ThreadExpressionReview(
     val composerRevision: Long,
     val token: app.pulse.domain.model.ComposerDraftToken?,
+    val body: String,
 )
 
 /** web ThreadSheet chat-room.tsx:6234 - parent + replies + reply composer. */
@@ -920,16 +921,22 @@ internal fun MirrorThreadSheet(
         LaunchedEffect(mayOfferExpressions) {
             if (!mayOfferExpressions) expressionReview = null
         }
+        fun sameReviewedDraft(review: ThreadExpressionReview): Boolean =
+            review.token != null && draftToken == review.token && composer.revision == review.composerRevision &&
+                draft.text.trim() == review.body && threadRepository.captureThreadDraftToken(room, rootId) == review.token
+
+        fun ownsDraftAudition(review: ThreadExpressionReview): Boolean =
+            expressionReview === review && !sending && ownsThreadExpression() && sameReviewedDraft(review)
+
         fun sendThreadExpression(review: ThreadExpressionReview, effect: ThreadReplyEffect?, emoji: String? = null) {
             if (sending || expressionReview !== review || !ownsThreadExpression()) return
             val typed = effect != null
             val token = if (typed) review.token else null
-            val body = if (typed) draft.text.trim() else emoji ?: return
+            val body = if (typed) review.body else emoji ?: return
             fun reviewIsCurrent(): Boolean =
                 expressionReview === review && ownsThreadExpression() &&
                     (effect != ThreadReplyEffect.WHISPER || privateWhisperline) &&
-                    (!typed || (token != null && draftToken == token && composer.revision == review.composerRevision &&
-                        threadRepository.captureThreadDraftToken(room, rootId) == token))
+                    (!typed || sameReviewedDraft(review))
             if (!reviewIsCurrent()) {
                 expressionReview = null
                 error = "The thread or draft changed. Review the reply again. Nothing was queued."
@@ -1065,20 +1072,28 @@ internal fun MirrorThreadSheet(
                 val review = expressionReview
                 if (review == null) {
                     TextButton(enabled = mayOfferExpressions && !sending, onClick = {
-                        if (ownsThreadExpression() && !sending) expressionReview = ThreadExpressionReview(composer.revision, draftToken)
+                        if (ownsThreadExpression() && !sending) {
+                            expressionReview = ThreadExpressionReview(composer.revision, draftToken, draft.text.trim())
+                        }
                     }) { Text("Reply effects") }
                 } else {
-                    Column(Modifier.fillMaxWidth().background(MirrorArt.White7, RoundedCornerShape(12.dp))
+                    Column(Modifier.fillMaxWidth().heightIn(max = 220.dp).verticalScroll(rememberScrollState())
+                        .background(MirrorArt.White7, RoundedCornerShape(12.dp))
                         .padding(horizontal = 10.dp, vertical = 4.dp)) {
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween) {
                             Text("Send once in this thread", color = MirrorArt.Text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                             TextButton(onClick = { expressionReview = null }) { Text("Close") }
                         }
-                        val draftChanged = review.composerRevision != composer.revision || review.token != draftToken
+                        val draftChanged = review.composerRevision != composer.revision || review.token != draftToken ||
+                            review.body != draft.text.trim()
                         val canSendEffect = mayOfferExpressions && !sending && !draftChanged &&
                             review.token != null && draft.text.isNotBlank()
                         if (draftChanged) Text("Draft changed. Reopen these choices to send it.", color = MirrorArt.TextSoft, fontSize = 12.sp)
+                        if (canSendEffect && ownsDraftAudition(review)) {
+                            app.pulse.ui.media.SoundWordMessage(review.body, MirrorArt.TextSoft, currentRoot?.expiresAtEpochMs,
+                                allowWordTones = false, draftPreview = true, playbackAllowed = { ownsDraftAudition(review) })
+                        }
                         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
                             ThreadReplyEffect.entries.filter { it != ThreadReplyEffect.WHISPER || privateWhisperline }.forEach { effect ->
                                 TextButton(enabled = canSendEffect, onClick = { sendThreadExpression(review, effect) }) {

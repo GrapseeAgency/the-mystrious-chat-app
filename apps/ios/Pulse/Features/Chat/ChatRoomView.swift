@@ -2759,7 +2759,15 @@ private struct RoomContent: View {
                 Button("Check saved choice") { viewModel.checkInteractionDraft(session: session, reclaim: true) }.font(.caption)
             }.padding(.horizontal, 8)
         }
-        if let armed = viewModel.armedInteraction, viewModel.treatmentReady { armedInteractionBar(armed) }
+        if let armed = viewModel.armedInteraction, viewModel.treatmentReady {
+            armedInteractionBar(armed)
+            if armed == .soundword, removeEffectReview == nil, let preview = viewModel.soundWordDraftPreview() {
+                SoundWordBubble(content: preview.text, expiresAt: nil, allowWordTones: false,
+                                draftPreview: true, ownsPlayback: preview.owns)
+                    .id(preview.revision).id(preview.choice)
+                    .padding(.horizontal, 8)
+            }
+        }
         if let reply = viewModel.replyTarget {
             replyBar(reply)
         }
@@ -4833,6 +4841,27 @@ final class RoomViewModel: ObservableObject {
     @Published private(set) var treatmentReadError: String?
     private var savedTreatment: PulseComposerTreatment?
     private var canSendReviewedDraft: Bool { treatmentReady && !treatmentNeedsReview }
+
+    private var mayPreviewSoundWord: Bool {
+        canSendReviewedDraft && armedInteraction == .soundword && !maskTransmissionHeld && !dmBlocked &&
+        !isRecording && !anonOn && editingTarget == nil && staged == nil
+    }
+
+    fileprivate func soundWordDraftPreview() -> (text: String, choice: UUID, revision: PulseDraftReceipt.PreviewID, owns: () -> Bool)? {
+        guard mayPreviewSoundWord, let session, session.ready,
+              let scope = treatmentStore(session, active: true), draftJournalStore == ObjectIdentifier(scope.store),
+              let marker = savedTreatment, marker.effect == "soundword",
+              let receipt = draftJournal?.captureReceipt() else { return nil }
+        let exact = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !exact.isEmpty else { return nil }
+        return (exact, marker.id, receipt.previewID, { [weak self, weak session] in
+            guard let self, let session, session.ready, self.mayPreviewSoundWord,
+                  let current = self.treatmentStore(session, active: true),
+                  self.draftJournalStore == ObjectIdentifier(current.store) else { return false }
+            return self.savedTreatment == marker && self.draftJournal?.matches(receipt) == true &&
+                self.draft.trimmingCharacters(in: .whitespacesAndNewlines) == exact
+        })
+    }
 
     private func treatmentStore(_ session: PulseSession, active: Bool) -> (owner: String, store: PulseStore)? {
         guard acceptsAttachmentSession(session, conversationId: conversationId),

@@ -2845,6 +2845,7 @@ struct MirrorRoomView: View {
                 .padding(.horizontal, 12).padding(.bottom, 6)
             }
 
+            mirrorSoundPreview
             if let review = replyReview, !recording { mirrorReplyBanner(review) }
 
             // R102 - the attachments tray (web 5140-5213): an inline block
@@ -4164,6 +4165,29 @@ struct MirrorRoomView: View {
         guard let scope = treatmentDestination() else { return false }
         do { return try scope.store.savedComposerTreatment(owner: scope.owner, room: row.id) == nil }
         catch { return false }
+    }
+
+    private var mirrorMayPreviewSoundWord: Bool {
+        armedEffect == "soundword" && treatmentReady && !treatmentNeedsReview && !anonNext &&
+        !recording && localAttachment == nil && plainTreatmentReview == nil && !trayOpen &&
+        activeSheet == nil && maskReview == nil && treatmentDestination() != nil
+    }
+
+    @ViewBuilder private var mirrorSoundPreview: some View {
+        if mirrorMayPreviewSoundWord, let marker = savedTreatment, marker.effect == "soundword",
+           let receipt = draftJournal?.captureReceipt() {
+            let exact = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !exact.isEmpty {
+                SoundWordBubble(content: exact, expiresAt: nil, allowWordTones: false, draftPreview: true,
+                                ownsPlayback: {
+                                    mirrorMayPreviewSoundWord && savedTreatment == marker &&
+                                    draftJournal?.matches(receipt) == true &&
+                                    draft.trimmingCharacters(in: .whitespacesAndNewlines) == exact
+                                })
+                    .id(receipt.previewID).id(marker.id)
+                    .padding(.horizontal, 14)
+            }
+        }
     }
 
     private func reviewPlainMirrorDraft() {

@@ -53,8 +53,9 @@ private final class SoundWordPlayer: NSObject, ObservableObject, AVAudioPlayerDe
         return min(1, max(0, audio.currentTime / audio.duration))
     }
 
-    func play(_ score: [SoundWordScore.Cue], exact: SoundWordRequest, expiry: Date?) {
-        guard score.indices.contains(exact.at), (expiry ?? .distantFuture) > Date() else { return }
+    func play(_ score: [SoundWordScore.Cue], exact: SoundWordRequest, expiry: Date?,
+              ownsPlayback: @escaping () -> Bool) {
+        guard ownsPlayback(), score.indices.contains(exact.at), (expiry ?? .distantFuture) > Date() else { return }
         Self.active?.stop()
         request = exact
         failure = nil
@@ -62,11 +63,14 @@ private final class SoundWordPlayer: NSObject, ObservableObject, AVAudioPlayerDe
         else { fail("Audio is in use"); return }
         output = lease
         Self.active = self
-        playCue(score, at: exact.at, sequence: exact.sequence, expiry: expiry, from: exact.from)
+        playCue(score, at: exact.at, sequence: exact.sequence, expiry: expiry,
+                from: exact.from, ownsPlayback: ownsPlayback)
     }
 
-    private func playCue(_ score: [SoundWordScore.Cue], at i: Int, sequence: Bool, expiry: Date?, from: Double = 0) {
-        guard Self.active === self, output?.active == true, score.indices.contains(i), (expiry ?? .distantFuture) > Date() else {
+    private func playCue(_ score: [SoundWordScore.Cue], at i: Int, sequence: Bool, expiry: Date?,
+                         from: Double = 0, ownsPlayback: @escaping () -> Bool) {
+        guard Self.active === self, output?.active == true, ownsPlayback(),
+              score.indices.contains(i), (expiry ?? .distantFuture) > Date() else {
             stop()
             return
         }
@@ -82,7 +86,9 @@ private final class SoundWordPlayer: NSObject, ObservableObject, AVAudioPlayerDe
         guard player.play() else { fail("Sound unavailable"); return }
         index = i
         if sequence && i + 1 < score.count {
-            next = { [weak self] in self?.playCue(score, at: i + 1, sequence: true, expiry: expiry) }
+            next = { [weak self] in
+                self?.playCue(score, at: i + 1, sequence: true, expiry: expiry, ownsPlayback: ownsPlayback)
+            }
         }
     }
 
@@ -106,6 +112,9 @@ private final class SoundWordPlayer: NSObject, ObservableObject, AVAudioPlayerDe
 struct SoundWordBubble: View {
     let content: String
     let expiresAt: String?
+    let allowWordTones: Bool
+    let draftPreview: Bool
+    let ownsPlayback: () -> Bool
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var systemReduced
     @Environment(\.pulseAnimationIntensity) private var intensity
@@ -114,32 +123,50 @@ struct SoundWordBubble: View {
     @State private var expired = false
     @State private var chosen = 0
     @State private var seek = 0.0
-    private let score: [SoundWordScore.Cue]
+    @State private var useTones = false
+    private let foley: [SoundWordScore.Cue]
+    private let original: [SoundWordScore.Cue]
+    private let foleyScript: AttributedString
+    private let toneScript: AttributedString
     private let expiry: Date?
-    private let script: AttributedString
 
-    init(content: String, expiresAt: String?) {
+    init(content: String, expiresAt: String?, allowWordTones: Bool = true, draftPreview: Bool = false,
+         ownsPlayback: @escaping () -> Bool = { true }) {
         self.content = content
         self.expiresAt = expiresAt
+        self.allowWordTones = allowWordTones
+        self.draftPreview = draftPreview
+        self.ownsPlayback = ownsPlayback
         expiry = expiresAt.map { PulseFormat.date($0) ?? .distantPast }
-        let cues = SoundWordScore.score(content)
-        score = cues
+        let matching = SoundWordScore.foleyScore(content)
+        let historical = allowWordTones ? SoundWordScore.score(content) : []
+        foley = matching
+        original = historical
+        foleyScript = draftPreview ? AttributedString("") : Self.makeScript(content, matching, track: "sounds")
+        toneScript = historical.isEmpty ? AttributedString("") : Self.makeScript(content, historical, track: "tones")
+    }
+
+    private static func makeScript(_ content: String, _ cues: [SoundWordScore.Cue], track: String) -> AttributedString {
         var text = AttributedString(content)
         for (i, cue) in cues.enumerated() {
             guard let lo = AttributedString.Index(cue.range.lowerBound, within: text),
                   let hi = AttributedString.Index(cue.range.upperBound, within: text) else { continue }
-            // A locally authored control, never a user-supplied URL.
-            text[lo..<hi].link = URL(string: "soundword://play/\(i)")
+            // Only local cue ranges are links; a late action for the other track cannot select a different word.
+            text[lo..<hi].link = URL(string: "soundword://\(track)/\(i)")
         }
-        script = text
+        return text
     }
 
-    private var selected: Int { player.index ?? chosen }
-    private var canPlay: Bool { scenePhase == .active && !expired && (expiry ?? .distantFuture) > Date() }
+    private var isToneTrack: Bool { useTones && allowWordTones }
+    private var score: [SoundWordScore.Cue] { isToneTrack ? original : foley }
+    private var track: String { isToneTrack ? "tones" : "sounds" }
+    private var maySwitch: Bool { allowWordTones && !original.isEmpty && (isToneTrack || original != foley) }
+    private var selected: Int { min(max(0, player.index ?? chosen), max(0, score.count - 1)) }
+    private var canPlay: Bool { scenePhase == .active && !expired && (expiry ?? .distantFuture) > Date() && ownsPlayback() }
     private var trackMoves: Bool { !systemReduced && !appReduced && intensity != .still && canPlay }
 
     private var highlighted: AttributedString {
-        var text = script
+        var text = isToneTrack ? toneScript : foleyScript
         if score.indices.contains(selected),
            let lo = AttributedString.Index(score[selected].range.lowerBound, within: text),
            let hi = AttributedString.Index(score[selected].range.upperBound, within: text) {
@@ -150,38 +177,46 @@ struct SoundWordBubble: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            if expired || !score.indices.contains(selected) || (expiry ?? .distantFuture) <= Date() {
+            if expired || (expiry ?? .distantFuture) <= Date() {
                 Text("SoundWord unavailable").font(.footnote)
+            } else if draftPreview {
+                draftTransport
             } else {
                 Text(highlighted)
                     .tint(.primary)
                     .fixedSize(horizontal: false, vertical: true)
                     .environment(\.openURL, OpenURLAction { url in
-                        guard canPlay, url.scheme == "soundword", url.host == "play",
+                        guard canPlay, url.scheme == "soundword", url.host == track,
                               let offset = Int(url.lastPathComponent), score.indices.contains(offset) else { return .discarded }
                         playWord(offset)
                         return .handled
                     })
-                inkPanel
-                let retry = player.failure
-                let playing = player.index != nil
-                Button {
-                    if playing { player.stop() }
-                    else if player.failure == retry, player.index == nil {
-                        present(retry?.exact ?? SoundWordRequest(at: 0, sequence: true))
-                    }
-                } label: {
-                    Label(retry.map { $0.reason + " · " + $0.retryLabel } ??
-                            (playing ? "Stop playback" : "Play every word"),
-                          systemImage: playing ? "stop.fill" : "play.fill")
-                    .font(.caption.weight(.semibold))
-                    .frame(minHeight: 44)
-                    .contentShape(Rectangle())
+                if score.isEmpty {
+                    Text("No matching sounds in this message.").font(.caption).foregroundStyle(.secondary)
+                } else {
+                    inkPanel
+                    sequenceButton
                 }
-                .buttonStyle(.plain)
+                if maySwitch {
+                    Button {
+                        guard canPlay else { return }
+                        player.stop()
+                        chosen = 0
+                        seek = 0
+                        useTones.toggle()
+                    } label: {
+                        Text(isToneTrack ? "Use matching sounds" : "Use original word tones")
+                            .font(.caption).frame(minHeight: 44)
+                    }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(.secondary)
+                    .accessibilityHint(isToneTrack ? "Words without a matching sound stay quiet." :
+                                       "Adds a tone to words without a matching sound.")
+                }
             }
         }
         .task(id: expiry) {
+            expired = (expiry ?? .distantFuture) <= Date()
             guard let expiry else { return }
             while !Task.isCancelled, expiry > Date() {
                 do { try await Task.sleep(for: .seconds(min(3600, max(0, expiry.timeIntervalSinceNow)))) }
@@ -191,8 +226,67 @@ struct SoundWordBubble: View {
         }
         .modifier(PulseProfileOutputProtection(stop: { player.interrupt("Playback interrupted or output changed") }))
         .onChange(of: player.index) { _, next in if let next { chosen = next } }
-        .onChange(of: scenePhase) { _, phase in if phase != .active { player.stop(); seek = 0 } }
+        .onChange(of: canPlay) { _, permitted in if !permitted { player.stop(); seek = 0 } }
+        .onChange(of: content) { _, _ in player.stop(); chosen = 0; seek = 0; useTones = false }
+        .onChange(of: expiry) { _, _ in player.stop(); chosen = 0; seek = 0 }
         .onDisappear { player.stop() }
+    }
+
+    // Keep preview small enough to leave the editor, keyboard and Send within reach.
+    // No audio is attached; the ordinary signed message still carries the exact text.
+    @ViewBuilder private var draftTransport: some View {
+        if score.isEmpty {
+            Text("No matching sounds yet. Try sea, rain or পাখি.").font(.caption).foregroundStyle(.secondary)
+        } else {
+            let playing = player.index != nil
+            let slot = playing ? selected : 0
+            let cue = score[slot]
+            let retry = player.failure
+            let prompt = score.count == 1 ? "Preview · " + cueTitle(cue.clip) : "Preview \(score.count) sounds"
+            Button {
+                if playing { player.stop() }
+                else if player.failure == retry, player.index == nil {
+                    present(retry?.exact ?? SoundWordRequest(at: 0, sequence: true))
+                }
+            } label: {
+                HStack(spacing: 8) {
+                    Label(playing ? "Stop · " + cueTitle(cue.clip) : (retry.map { $0.reason + " · Retry" } ?? prompt),
+                          systemImage: playing ? "stop.fill" : "play.fill")
+                        .font(.caption.weight(.semibold))
+                    Spacer(minLength: 4)
+                    TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: !trackMoves || !playing)) { _ in
+                        inkStrip(clip: cue.clip, position: trackMoves ? player.playhead(for: slot) : nil)
+                    }
+                    .frame(width: 76, height: 30).accessibilityHidden(true)
+                }
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .disabled(!canPlay)
+            .accessibilityHint("Local sound preview. Does not send your draft.")
+        }
+    }
+
+    private var sequenceButton: some View {
+        let retry = player.failure
+        let playing = player.index != nil
+        let playLabel = isToneTrack ? "Play every word" : "Play matching sounds"
+        return Button {
+            if playing { player.stop() }
+            else if player.failure == retry, player.index == nil {
+                present(retry?.exact ?? SoundWordRequest(at: 0, sequence: true))
+            }
+        } label: {
+            Label(retry.map { $0.reason + " · " +
+                    ($0.exact.sequence && !isToneTrack ? "Retry matching sounds" : $0.retryLabel) } ??
+                    (playing ? "Stop playback" : playLabel),
+                  systemImage: playing ? "stop.fill" : "play.fill")
+            .font(.caption.weight(.semibold))
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 
     private var inkPanel: some View {
@@ -229,12 +323,12 @@ struct SoundWordBubble: View {
                 .font(.caption2)
 
             HStack {
-                step("Select previous word", icon: "chevron.left", to: slot - 1)
+                step(isToneTrack ? "Select previous word" : "Select previous match", icon: "chevron.left", to: slot - 1)
                 VStack(spacing: 2) {
                     Text(String(content[cue.range])).font(.subheadline).lineLimit(1)
-                    Text("\(slot + 1) of \(score.count)").font(.caption2)
+                    Text("\(slot + 1) of \(score.count) \(isToneTrack ? "words" : "sounds")").font(.caption2)
                 }.frame(maxWidth: .infinity).accessibilityElement(children: .combine)
-                step("Select next word", icon: "chevron.right", to: slot + 1)
+                step(isToneTrack ? "Select next word" : "Select next match", icon: "chevron.right", to: slot + 1)
             }
             Button {
                 playWord(slot, from: player.index == nil ? seek : 0)
@@ -285,7 +379,7 @@ struct SoundWordBubble: View {
         guard canPlay, score.indices.contains(exact.at) else { return }
         chosen = exact.at
         seek = exact.from
-        player.play(score, exact: exact, expiry: expiry)
+        player.play(score, exact: exact, expiry: expiry, ownsPlayback: ownsPlayback)
     }
 
     private func cueTitle(_ clip: String) -> String {
@@ -625,7 +719,7 @@ enum ArmedInteraction: String {
         switch self {
         case .explosive: return "They can drag the letters back together."
         case .magic: return "They can swipe, shake, blow, or tap to reveal."
-        case .soundword: return "They can play each word’s cue."
+        case .soundword: return "They can play the sounds that match your words."
         case .whisperline: return "A note for this private chat."
         }
     }

@@ -41,7 +41,7 @@ object PulseSlash {
         SlashCommand("/effects echo", "[text]", "Send with expanding echo rings"),
         SlashCommand("/effects sparkles", "[text]", "Send with twinkling sparkles"),
         SlashCommand("/effects explosive", "[text]", "Send movable letters"),
-        SlashCommand("/effects soundword", "[text]", "Play a sound for every word"),
+        SlashCommand("/effects soundword", "[text]", "Play matching word sounds"),
         SlashCommand("/effects magic", "[text]", "Send a visual-only reveal"),
         SlashCommand("/help", "", "Show every command"),
     )
