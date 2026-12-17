@@ -160,6 +160,7 @@ internal fun OfflineProfileStudio(active: Boolean, openSettings: () -> Unit, lea
     var draft by remember(store) { mutableStateOf<DeviceProfile?>(null) }
     var working by remember { mutableStateOf(false) }
     var notice by remember { mutableStateOf<String?>(null) }
+    var treeGallery by remember { mutableStateOf(false) }
     var exitReview by remember { mutableStateOf(false) }
     var discardReview by remember { mutableStateOf<DeviceProfile?>(null) }
     var interaction by remember { mutableStateOf(0) }
@@ -179,6 +180,7 @@ internal fun OfflineProfileStudio(active: Boolean, openSettings: () -> Unit, lea
     LaunchedEffect(active) {
         if (!active) {
             audio.stopPreview()
+            treeGallery = false
             discardReview = null
             exitReview = false
         }
@@ -191,6 +193,11 @@ internal fun OfflineProfileStudio(active: Boolean, openSettings: () -> Unit, lea
             interaction++
         }
         draft = next
+    }
+
+    if (treeGallery && active) {
+        OfflineTreeGallery(onClose = { treeGallery = false })
+        return
     }
 
     val original = saved
@@ -209,6 +216,12 @@ internal fun OfflineProfileStudio(active: Boolean, openSettings: () -> Unit, lea
             }
             Text("Private to this install. Nothing here changes a signed account or is shown to other people.",
                 style = MaterialTheme.typography.bodyMedium)
+            if (editing == null) TextButton(onClick = {
+                if (currentVisit && !working && draft == null && discardReview == null && !exitReview) {
+                    audio.stopPreview()
+                    treeGallery = true
+                }
+            }, enabled = active && !working) { Text("Explore the tree gallery") }
             notice?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
             if (original == null || profile == null) {
                 if (working) Text("Reading the profile on this device…")

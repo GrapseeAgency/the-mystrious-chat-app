@@ -25,6 +25,7 @@ android {
     namespace = "app.pulse.android"
     sourceSets.getByName("main").java.srcDir(if (offlineDemo) "src/offlineDemo/java" else "src/connected/java")
     if (offlineDemo) {
+        sourceSets.getByName("main").assets.srcDir("src/offlineDemo/assets")
         sourceSets.getByName("release").manifest.srcFile("src/offlineDemo/AndroidManifest.xml")
         sourceSets.getByName("debug").manifest.srcFile("src/offlineDemo/AndroidManifest.xml")
     }
