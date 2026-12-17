@@ -94,6 +94,9 @@ internal enum class MirrorTab { Chats, Hub, Contacts, Profile }
 /** One typer in flight - the relay's typing event with a 4s expiry stamp. */
 private data class MirrorTyper(val conversationId: String, val userId: String, val userName: String, val expiresAt: Long)
 
+/** A reader can survive a feed withdrawal, but the visit never retains story data. */
+private class MirrorStoryVisit(val author: String, val viewer: String, val epoch: String)
+
 private class MirrorThemeComparison(val room: String, val owner: String, val epoch: String, val draft: MirrorThemeComparisonDraft) {
     var saving by mutableStateOf(false)
 }
@@ -207,10 +210,16 @@ internal fun MirrorRoot(
     var savedNavOwner by rememberSaveable { mutableStateOf<String?>(null) }
     var restorationSettled by rememberSaveable { mutableStateOf(false) }
 
-    var stories by remember(viewerId) { mutableStateOf<List<StoryGroup>>(emptyList()) }
+    val storyFeedEpoch = repository.attachmentSessionKey()
+    var stories by remember(repository, viewerId, storyFeedEpoch) { mutableStateOf<List<StoryGroup>>(emptyList()) }
     var folders by remember(viewerId) { mutableStateOf<List<MirrorFolderChip>>(emptyList()) }
     val storyScope = androidx.compose.runtime.rememberCoroutineScope()
-    val storyReads = remember(viewerId) { app.pulse.domain.sync.RoomControlGate { repository.attachmentSessionKey() } }
+    val storyReads = remember(repository, viewerId, storyFeedEpoch) {
+        app.pulse.domain.sync.RoomControlGate { repository.attachmentSessionKey() }
+    }
+    androidx.compose.runtime.DisposableEffect(storyReads) {
+        onDispose { storyReads.invalidate() }
+    }
 
     // R72 - the settings "Default list filter" row now DRIVES this filter
     // (web chats-tab.tsx:795 applies the persisted listFilter on load).
@@ -259,9 +268,26 @@ internal fun MirrorRoot(
     }
     var channelsOpen by remember { mutableStateOf(false) }
     var newChatOpen by remember { mutableStateOf(false) }
-    val storyComposeEpoch = repository.attachmentSessionKey()
+    val storyComposeEpoch = storyFeedEpoch
     var composerOpen by remember(repository, viewerId, storyComposeEpoch) { mutableStateOf(false) }
-    var viewingStory by remember(viewerId) { mutableStateOf<StoryGroup?>(null) }
+    var viewingStory by remember(repository, viewerId, storyFeedEpoch) { mutableStateOf<MirrorStoryVisit?>(null) }
+    val storyReading by androidx.compose.runtime.rememberUpdatedState(readingEnabled)
+    fun ownsStoryAccount(visit: MirrorStoryVisit): Boolean =
+        viewerId == visit.viewer && repository.viewerId == visit.viewer && repository.attachmentSessionKey() == visit.epoch
+    fun ownsStoryVisit(visit: MirrorStoryVisit): Boolean = viewingStory === visit && ownsStoryAccount(visit)
+    fun storyGroupFor(visit: MirrorStoryVisit): StoryGroup? =
+        stories.firstOrNull { it.user?.id == visit.author && it.stories.isNotEmpty() }
+            .takeIf { ownsStoryVisit(visit) }
+    fun openStoryGroup(group: StoryGroup) {
+        val author = group.user?.id?.takeIf { it.isNotBlank() } ?: return
+        val owner = viewerId ?: return
+        val epoch = storyFeedEpoch ?: return
+        val visit = MirrorStoryVisit(author, owner, epoch)
+        if (!storyReading || viewingStory != null || !ownsStoryAccount(visit) ||
+            lifecycleOwner.lifecycle.currentState != Lifecycle.State.RESUMED ||
+            stories.none { it.user?.id == author && it.stories.isNotEmpty() }) return
+        viewingStory = visit
+    }
     fun openStoryComposer() {
         if (composerOpen || viewingStory != null || !readingEnabled || viewerId.isNullOrBlank() ||
             lifecycleOwner.lifecycle.currentState != Lifecycle.State.RESUMED) return
@@ -808,16 +834,26 @@ internal fun MirrorRoot(
     ) {
         when {
             viewingStory != null -> {
-                viewingStory?.let { selected ->
-                    val current = stories.firstOrNull { it.user?.id == selected.user?.id }
-                    if (current != null) {
-                        MirrorStoryViewer(group = current, repository = repository, playbackEnabled = readingEnabled,
-                            onDismiss = { viewingStory = null }, onDeleted = { id ->
-                                storyReads.invalidate()
-                                stories = stories.map { it.copy(stories = it.stories.filterNot { row -> row.id == id }) }.filter { it.stories.isNotEmpty() }
-                            })
+                viewingStory?.let { visit ->
+                    if (ownsStoryVisit(visit)) androidx.compose.runtime.key(visit) {
+                        // Deliver the feed withdrawal to the same reducer rather than dropping
+                        // the viewer. With no signed group the child owns no media or receipts.
+                        MirrorStoryViewer(
+                            group = storyGroupFor(visit), author = visit.author, repository = repository,
+                            ownsVisit = { ownsStoryVisit(visit) },
+                            canPresentFeed = { storyReading && storyGroupFor(visit) != null },
+                            playbackEnabled = readingEnabled,
+                            onDismiss = { if (viewingStory === visit) viewingStory = null },
+                            onDeleted = { id ->
+                                if (ownsStoryAccount(visit)) {
+                                    storyReads.invalidate()
+                                    stories = stories.map { it.copy(stories = it.stories.filterNot { row -> row.id == id }) }
+                                        .filter { it.stories.isNotEmpty() }
+                                }
+                            },
+                        )
                     } else {
-                        LaunchedEffect(selected.user?.id) { viewingStory = null }
+                        LaunchedEffect(visit) { if (viewingStory === visit) viewingStory = null }
                     }
                 }
             }
@@ -863,7 +899,7 @@ internal fun MirrorRoot(
                     val group = if (card.isYou) myGroup else card.authorId?.let { id ->
                         otherGroups.firstOrNull { it.user?.id == id }
                     }
-                    if (group != null) viewingStory = group else if (card.isYou) openStoryComposer()
+                    if (group != null) openStoryGroup(group) else if (card.isYou) openStoryComposer()
                 }
                 // R73 - web tab slide (main-shell.tsx:425-488): direction-aware
                 // ±24px slide + fade, 0.22s swift-out, AnimatePresence custom=dir.
@@ -1079,7 +1115,7 @@ internal fun MirrorRoot(
                         // an active story, otherwise the composer (You card parity)
                         onStories = {
                             val mine = stories.firstOrNull { it.mine }
-                            if (mine != null) viewingStory = mine else openStoryComposer()
+                            if (mine != null) openStoryGroup(mine) else openStoryComposer()
                         },
                         // R71 - Settings + Appearance open the REAL settings screen
                         onSettings = { settingsOpen = true },

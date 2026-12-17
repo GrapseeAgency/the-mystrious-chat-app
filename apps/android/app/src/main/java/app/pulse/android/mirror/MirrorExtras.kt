@@ -503,25 +503,39 @@ private fun MirrorKebabItem(
 /** Full-screen story viewer: real progress bars, tap zones, view marking. */
 @Composable
 internal fun MirrorStoryViewer(
-    group: StoryGroup,
+    group: StoryGroup?,
+    author: String,
     repository: PulseRepository,
+    ownsVisit: () -> Boolean,
+    canPresentFeed: () -> Boolean,
     onDismiss: () -> Unit,
     playbackEnabled: Boolean = true,
     onDeleted: (String) -> Unit = {},
 ) {
     val owner = repository.attachmentSessionKey()
-    androidx.compose.runtime.key(owner, group.user?.id) {
-        MirrorOwnedStoryViewer(group, repository, onDismiss, playbackEnabled, onDeleted)
+    androidx.compose.runtime.key(owner, author) {
+        MirrorOwnedStoryViewer(group, author, repository, ownsVisit, canPresentFeed, onDismiss, playbackEnabled, onDeleted)
     }
 }
 
 @Composable
-private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepository, onDismiss: () -> Unit, playbackEnabled: Boolean, onDeleted: (String) -> Unit) {
+private fun MirrorOwnedStoryViewer(
+    group: StoryGroup?,
+    author: String,
+    repository: PulseRepository,
+    ownsVisit: () -> Boolean,
+    canPresentFeed: () -> Boolean,
+    onDismiss: () -> Unit,
+    playbackEnabled: Boolean,
+    onDeleted: (String) -> Unit,
+) {
     val owner = remember { repository.attachmentSessionKey() }
     val account = remember { repository.boundToCurrentAccount() }
     val videoAccount = remember(repository, owner) { repository.boundStoryComposer() }
-    fun ownsVideo() = owner != null && repository.attachmentSessionKey() == owner &&
-        videoAccount?.attachmentSessionKey() == owner
+    val visitCurrent by androidx.compose.runtime.rememberUpdatedState(ownsVisit)
+    val feedCurrent by androidx.compose.runtime.rememberUpdatedState(canPresentFeed)
+    fun ownsViewer() = owner != null && repository.attachmentSessionKey() == owner && visitCurrent()
+    fun ownsVideo() = ownsViewer() && feedCurrent() && videoAccount?.attachmentSessionKey() == owner
     val actionScope = androidx.compose.runtime.rememberCoroutineScope()
     var confirmDelete by remember { mutableStateOf<String?>(null) }
     var viewersFor by remember { mutableStateOf<String?>(null) }
@@ -529,9 +543,12 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
     var deleting by remember { mutableStateOf(false) }
     var actionError by remember { mutableStateOf<String?>(null) }
     var deletedIds by remember { mutableStateOf(emptySet<String>()) }
-    val visibleGroup = group.copy(stories = group.stories.filterNot { it.id in deletedIds })
+    val visibleGroups = listOfNotNull(group?.let { feed ->
+        feed.copy(stories = feed.stories.filterNot { it.id in deletedIds })
+    })
+    val mayPresentFeed = group != null && feedCurrent() && ownsViewer()
     val lifecycle = LocalLifecycleOwner.current.lifecycle
-    val machine = remember(group.user?.id) { StoryViewerStateMachine(group.user?.id) }
+    val machine = remember(author) { StoryViewerStateMachine(author) }
     val audioPrivacy=app.pulse.feature.stories.rememberStoryAudioPrivacy()
     val state by machine.state.collectAsStateWithLifecycle()
     val index = state.index
@@ -556,7 +573,7 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
     var videoReadyId by remember(owner, videoId, videoAuthor, videoPath) { mutableStateOf<String?>(null) }
     val phase by lifecycle.currentStateFlow.collectAsState()
     val access = app.pulse.feature.stories.rememberStoryPresentationAccess(story?.id, state.current?.userId, owner,
-        playbackEnabled && phase.isAtLeast(Lifecycle.State.RESUMED), owns = { ownsVideo() },
+        mayPresentFeed && playbackEnabled && phase.isAtLeast(Lifecycle.State.RESUMED), owns = { ownsVideo() },
         resolve = { id, author -> requireNotNull(videoAccount).storyPresentationLease(id, author) })
     val canPlay = access.isCurrent && playbackEnabled && confirmDelete == null && viewersFor == null &&
         constellationFor == null && !deleting && actionError == null
@@ -607,19 +624,19 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
     val playbackReady = canPlay && (!needsPhoto || photoReady) && (textStory == null || textReady)
     val autoPlay = playbackReady && !listening && !state.linkFinished
 
-    LaunchedEffect(machine, visibleGroup) {
-        machine.on(StoryViewerInput.GroupsUpdated(listOf(visibleGroup), System.currentTimeMillis()))
+    LaunchedEffect(machine, visibleGroups) {
+        machine.on(StoryViewerInput.GroupsUpdated(visibleGroups, System.currentTimeMillis()))
     }
     // Expiry continues while a modal pauses playback; privacy deadlines are not playback time.
-    LaunchedEffect(machine, lifecycle, visibleGroup) {
+    LaunchedEffect(machine, lifecycle, visibleGroups) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             while (isActive) {
-                machine.on(StoryViewerInput.GroupsUpdated(listOf(visibleGroup), System.currentTimeMillis()))
+                machine.on(StoryViewerInput.GroupsUpdated(visibleGroups, System.currentTimeMillis()))
                 delay(1_000)
             }
         }
     }
-    LaunchedEffect(machine, lifecycle, autoPlay, visibleGroup) {
+    LaunchedEffect(machine, lifecycle, autoPlay, visibleGroups) {
         machine.on(StoryViewerInput.PlaybackBlocked(true, SystemClock.elapsedRealtime()))
         if (!autoPlay) return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
@@ -678,16 +695,22 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
         }
     }
     state.starlinkLoss?.let { loss ->
-        fun ownsInterruption() = ownsVideo() && playbackEnabled && lifecycle.currentState == Lifecycle.State.RESUMED &&
+        fun ownsInterruption() = ownsViewer() && playbackEnabled && lifecycle.currentState == Lifecycle.State.RESUMED &&
             machine.state.value.starlinkLoss == loss
         app.pulse.feature.stories.StarlinkInterruptionGate(
-            state.canRecoverStarlinkStart, state.canContinueAfterStarlink,
+            mayPresentFeed && state.canRecoverStarlinkStart, mayPresentFeed && state.canContinueAfterStarlink,
             onRecover = { toStart ->
-                if (ownsInterruption())
+                if (ownsInterruption() && ownsVideo())
                     machine.on(StoryViewerInput.RecoverInterruptedStarlink(loss, toStart, System.currentTimeMillis()))
             },
             onClose = { if (ownsInterruption()) onDismiss() },
         )
+        return
+    }
+    // The signed feed can disappear before the reducer processes GroupsUpdated.
+    // During that frame do not render the previous author, caption, media or controls.
+    if (group == null || !mayPresentFeed) {
+        Box(Modifier.fillMaxSize().background(Color.Black))
         return
     }
     if (story != null && !access.isCurrent) {
@@ -1003,9 +1026,8 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
                 currentPresentation = { access.currentNow() }) { viewersFor = null }
         }
     }
-    val author = group.user?.id
     val anchor = constellationFor
-    if (owner != null && videoAccount != null && author != null && anchor != null && story?.id == anchor) {
+    if (owner != null && videoAccount != null && anchor != null && story?.id == anchor) {
         app.pulse.feature.stories.StoryConstellationSheet(
             anchor, author, videoAccount, owner, stories.map { it.id }.toSet(),
             owns = { ownsVideo() },
