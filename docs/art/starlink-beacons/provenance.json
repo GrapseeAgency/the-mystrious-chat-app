@@ -1,0 +1,71 @@
+{
+  "tests": "Authoring/reference calculations, not device pixel or interaction proof.",
+  "fixtures": 7545,
+  "distinct_fixture_placements": 1176,
+  "minimum_touch_gap": 16.98555509958844,
+  "minimum_touch_to_root_gap": 28.97999999999999,
+  "minimum_viewport_margin": 7.68,
+  "board_sha256": "a9165bb0ba1de57e40ddf7a0fa6e1986f604c7971196224f827b908878a49be0",
+  "plates": {
+    "anchor": {
+      "sha256": "96a246c6a1faa7ef55336119be2e78bd12de120a0bf1f4aec87ab759c3ed836f",
+      "width": 128,
+      "height": 128,
+      "bytes": 15470,
+      "bbox": [
+        16,
+        14,
+        112,
+        113
+      ],
+      "transparent_pixels": 8994,
+      "partial_pixels": 2707,
+      "independent_rerender": {
+        "max_8bit_component_delta": 1,
+        "changed_pixels": 2
+      }
+    },
+    "link": {
+      "sha256": "2831f48698e688e34e7677a20448ce334d358f73c2067a25c9037ce103c3417e",
+      "width": 128,
+      "height": 128,
+      "bytes": 15493,
+      "bbox": [
+        16,
+        14,
+        112,
+        113
+      ],
+      "transparent_pixels": 9041,
+      "partial_pixels": 2658,
+      "independent_rerender": {
+        "max_8bit_component_delta": 1,
+        "changed_pixels": 4
+      }
+    }
+  },
+  "editable": {
+    "blender": "4.3.2",
+    "renderer": "Cycles CPU",
+    "samples": 192,
+    "raw_dimensions": [
+      192,
+      192
+    ],
+    "mesh_vertices": 16230,
+    "material_count": 10,
+    "light_count": 3,
+    "external_inputs": 0,
+    "sha256": "f512722812899082f3b365fce2fd0629aefc41274b953ea0a60632636cd237b2"
+  },
+  "source_assets": {
+    "make_beacons.py": "612df91a3f358a726ec5b3c3221079369c4331534a03e20848adf3a1ac73d1d6",
+    "finish_beacons.py": "e0ca17ed08572580c9a0030b333796d7ec16e09473838ee6dc5a1e2691924198"
+  },
+  "processing": {
+    "ffmpeg": "7.1.6",
+    "Pillow": "13.0.0",
+    "numpy": "2.3.5"
+  },
+  "warning": "Reference artist/geometry optics only; no handset, app frame, running viewer, or live backend."
+}

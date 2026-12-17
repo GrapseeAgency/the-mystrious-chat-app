@@ -42,6 +42,7 @@ struct CrossAuthorStarlinkPanel:View {
     var body:some View {
         Group {
             if let fresh, fresh.canManage || fresh.links.contains(where:{ $0.live }) {
+                let links = fresh.links.filter(\.live)
                 VStack(alignment:.leading,spacing:12) {
                     Text("Shared constellations").font(.title3.weight(.semibold)).accessibilityAddTraits(.isHeader)
                     if fresh.canManage {
@@ -51,7 +52,9 @@ struct CrossAuthorStarlinkPanel:View {
                     if let review {
                         reviewCard(review)
                     }
-                    ForEach(fresh.links.filter(\.live)) { row in
+                    SharedStarlinkChart(origin: source.story, links: links,
+                                        enabled: actionID == nil && review == nil, open: open)
+                    ForEach(links) { row in
                         noteRow(row) {
                             Button("Open") { open(row) }.disabled(actionID != nil || review != nil)
                             if fresh.canManage { action("Unlink", .revoke, row) }
@@ -219,6 +222,87 @@ struct CrossAuthorStarlinkPanel:View {
             } catch {
                 if owns() { note = "Couldn’t open this shared story. Try again." }
             }
+        }
+    }
+}
+
+/// Decorative light is local; a star is an alternate button for a currently signed link.
+private struct SharedStarlinkChart: View {
+    let origin: String
+    let links: [CrossStarlinkRow]
+    let enabled: Bool
+    let open: (CrossStarlinkRow) -> Void
+
+    private func seed(_ id: String) -> UInt32 {
+        id.utf8.reduce(UInt32(2_166_136_261)) { ($0 ^ UInt32($1)) &* 16_777_619 }
+    }
+    private func slot(_ id: String, _ index: Int, _ count: Int) -> CGPoint {
+        let h = seed(origin + "/" + id)
+        let x: CGFloat
+        switch count {
+        case 1: x = (h & 1) == 0 ? 0.27 : 0.73
+        case 2: x = index == 0 ? 0.21 : 0.79
+        default: x = [0.18, 0.50, 0.82][index]
+        }
+        let y: CGFloat = count == 3 ? [0.35, 0.235, 0.36][index] : (index == 0 ? 0.27 : 0.34)
+        return CGPoint(x: x + CGFloat(Int(h % 9) - 4) * 0.004,
+                       y: y + CGFloat(Int((h >> 8) % 11) - 5) * 0.009)
+    }
+
+    var body: some View {
+        let ordered = links.sorted { first, second in
+            let l = seed(origin + "/" + first.ref.story), r = seed(origin + "/" + second.ref.story)
+            return l == r ? first.ref.story < second.ref.story : l < r
+        }
+        if !ordered.isEmpty && ordered.count <= 3 {
+            ViewThatFits(in: .horizontal) {
+                map(for: ordered).frame(minWidth: 228).frame(height: 172)
+                Color.clear.frame(height: 0).accessibilityHidden(true) // list remains available
+            }
+        }
+    }
+
+    private func map(for ordered: [CrossStarlinkRow]) -> some View {
+        GeometryReader { geo in
+            let start = CGPoint(x: geo.size.width * 0.50, y: geo.size.height * 0.745)
+            let stops = ordered.enumerated().map { index, row in
+                let p = slot(row.ref.story, index, ordered.count)
+                return CGPoint(x: p.x * geo.size.width, y: p.y * geo.size.height)
+            }
+            ZStack(alignment: .topLeading) {
+                Canvas { context, _ in
+                    for end in stops {
+                        let dx = end.x - start.x, rise = start.y - end.y
+                        var trace = Path()
+                        trace.move(to: start)
+                        trace.addCurve(to: end,
+                            control1: CGPoint(x: start.x + dx * 0.18, y: start.y - rise * 0.35),
+                            control2: CGPoint(x: end.x - dx * 0.20, y: end.y + rise * 0.27))
+                        context.stroke(trace, with: .color(Color(red: 0.298, green: 0.443, blue: 0.769).opacity(0.20)),
+                                       style: StrokeStyle(lineWidth: 4.5, lineCap: .round))
+                        context.stroke(trace, with: .color(Color(red: 0.682, green: 0.729, blue: 0.882).opacity(0.72)),
+                                       style: StrokeStyle(lineWidth: 0.8, lineCap: .round))
+                    }
+                }.allowsHitTesting(false).accessibilityHidden(true)
+                Image("StarlinkBeaconAnchor").resizable().interpolation(.high)
+                    .frame(width: 52, height: 52).position(start)
+                    .allowsHitTesting(false).accessibilityHidden(true)
+                ForEach(Array(ordered.enumerated()), id: \.element.id) { index, row in
+                    Button { open(row) } label: {
+                        Image("StarlinkBeaconLink").resizable().interpolation(.high)
+                            .frame(width: 46, height: 46).frame(width: 50, height: 50)
+                            .contentShape(Circle())
+                    }
+                    .buttonStyle(.plain).disabled(!enabled)
+                    .accessibilityLabel("\(row.authorName) · \(row.label)")
+                    .accessibilityHint("Opens the linked Story.")
+                    .position(stops[index])
+                }
+            }
+            .background(LinearGradient(colors: [Color(red: 0.078, green: 0.110, blue: 0.204),
+                                                 Color(red: 0.035, green: 0.051, blue: 0.098)],
+                                       startPoint: .top, endPoint: .bottom))
+            .clipShape(RoundedRectangle(cornerRadius: 16))
         }
     }
 }

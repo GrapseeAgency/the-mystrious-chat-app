@@ -2,14 +2,27 @@ package app.pulse.feature.stories
 
 import android.os.SystemClock
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -107,7 +120,14 @@ internal fun CrossAuthorStarlinkPanel(
                 page = null; deadline = 0; review = null
             } else {
                 page = next
-                deadline = started + next.displayForMs
+                // Retire the whole snapshot by its first live member's expiry,
+                // not just when the reader tries to tap that link.
+                val nowWall = System.currentTimeMillis()
+                val nowMonotonic = SystemClock.elapsedRealtime()
+                val firstExpiry = (next.links + next.requests + next.candidates).mapNotNull {
+                    runCatching { java.time.Instant.parse(it.expiresAt).toEpochMilli() - nowWall }.getOrNull()
+                }.filter { it > 0 }.minOrNull()
+                deadline = minOf(started + next.displayForMs, firstExpiry?.let { nowMonotonic + it } ?: Long.MAX_VALUE)
                 review?.let { if (!eligible(it.node, it.action)) review = null }
             }
             delay(maxOf(7_000, (refused?.retryAfter ?: 0).toLong() * 1_000))
@@ -164,7 +184,9 @@ internal fun CrossAuthorStarlinkPanel(
     }
 
     val shown = fresh() ?: return
-    if (!shown.canManage && shown.links.isEmpty()) return
+    val now = System.currentTimeMillis()
+    val links = shown.links.filter { it.isLive(now) }
+    if (!shown.canManage && links.isEmpty()) return
     Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = .48f)) {
         Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
             Text("Shared constellation", style = MaterialTheme.typography.titleMedium)
@@ -172,19 +194,9 @@ internal fun CrossAuthorStarlinkPanel(
                 "Both story owners must agree. A person can only open a link if they can already see both stories.",
                 style = MaterialTheme.typography.bodySmall,
             )
-            if (shown.links.isNotEmpty()) {
-                val ink = MaterialTheme.colorScheme.primary
-                Canvas(Modifier.fillMaxWidth().height(38.dp)) {
-                    val root = Offset(size.width * .16f, size.height * .55f)
-                    drawCircle(ink, 4.dp.toPx(), root)
-                    shown.links.forEachIndexed { index, _ ->
-                        val peer = Offset(size.width * (.48f + index * .18f),
-                            size.height * if (index % 2 == 0) .27f else .72f)
-                        drawLine(ink.copy(alpha = .55f), root, peer, strokeWidth = 1.dp.toPx())
-                        drawCircle(ink, 3.dp.toPx(), peer)
-                    }
-                }
-                shown.links.forEach { node ->
+            if (links.isNotEmpty()) {
+                SharedStarlinkChart(story, links, enabled && working == null && review == null) { node -> choose(node, "open") }
+                links.forEach { node ->
                     SharedStoryRow(node, "Linked", enabled && working == null, "Open", { choose(node, "open") })
                     if (shown.canManage) TextButton(enabled = enabled && working == null,
                         onClick = { choose(node,"revoke") }) { Text("Unlink ${node.authorName}’s Story") }
@@ -259,5 +271,88 @@ private fun SharedStoryRow(node: CrossStarlinkNode, status: String, enabled: Boo
             Text(status, style = MaterialTheme.typography.bodySmall)
         }
         TextButton(enabled = enabled, onClick = onClick) { Text(action) }
+    }
+}
+
+/** Same UTF-8 FNV-1a recipe on both platforms. It only places visible link IDs. */
+private fun starlinkBeaconSeed(id: String): UInt {
+    var value = 2166136261u
+    for (byte in id.encodeToByteArray()) value = (value xor byte.toUByte().toUInt()) * 16777619u
+    return value
+}
+
+private data class SharedStarPosition(val x: Float, val y: Float)
+
+private fun sharedStarPosition(root: String, id: String, index: Int, count: Int): SharedStarPosition {
+    val h = starlinkBeaconSeed(root + "/" + id)
+    val x = when (count) {
+        1 -> if ((h and 1u) == 0u) .27f else .73f
+        2 -> if (index == 0) .21f else .79f
+        else -> listOf(.18f, .50f, .82f)[index]
+    }
+    val y = when (count) {
+        3 -> listOf(.35f, .235f, .36f)[index]
+        else -> if (index == 0) .27f else .34f
+    }
+    return SharedStarPosition(
+        x + ((h % 9u).toInt() - 4) * .004f,
+        y + (((h shr 8) % 11u).toInt() - 5) * .009f,
+    )
+}
+
+@Composable
+private fun SharedStarlinkChart(
+    story: String,
+    links: List<CrossStarlinkNode>,
+    enabled: Boolean,
+    choose: (CrossStarlinkNode) -> Unit,
+) {
+    if (links.isEmpty() || links.size > 3) return
+    val ordered = remember(story, links) {
+        links.sortedWith(compareBy<CrossStarlinkNode> { starlinkBeaconSeed(story + "/" + it.id) }.thenBy { it.id })
+    }
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        if (maxWidth < 228.dp) return@BoxWithConstraints // the native row list remains available
+        val width = maxWidth
+        val height = 172.dp
+        val anchor = SharedStarPosition(.50f, .745f)
+        val slots = ordered.mapIndexed { index, node ->
+            node to sharedStarPosition(story, node.id, index, ordered.size)
+        }
+        Box(
+            Modifier.fillMaxWidth().height(height).clip(RoundedCornerShape(16.dp))
+                .background(Brush.verticalGradient(listOf(Color(0xff141c34), Color(0xff090d19)))),
+        ) {
+            Canvas(Modifier.matchParentSize()) {
+                val start = Offset(size.width * anchor.x, size.height * anchor.y)
+                for ((_, slot) in slots) {
+                    val end = Offset(size.width * slot.x, size.height * slot.y)
+                    val dx = end.x - start.x
+                    val rise = start.y - end.y
+                    val line = Path().apply {
+                        moveTo(start.x, start.y)
+                        cubicTo(start.x + dx * .18f, start.y - rise * .35f,
+                            end.x - dx * .20f, end.y + rise * .27f, end.x, end.y)
+                    }
+                    drawPath(line, Color(0x334c71c4), style = Stroke(width = 4.5.dp.toPx(), cap = StrokeCap.Round))
+                    drawPath(line, Color(0xb7aebae1), style = Stroke(width = .8.dp.toPx(), cap = StrokeCap.Round))
+                }
+            }
+            Image(
+                painterResource(R.drawable.starlink_beacon_anchor), contentDescription = null,
+                modifier = Modifier.offset(x = width * anchor.x - 26.dp, y = height * anchor.y - 26.dp).size(52.dp),
+            )
+            for ((node, slot) in slots) {
+                Box(
+                    Modifier.offset(x = width * slot.x - 25.dp, y = height * slot.y - 25.dp)
+                        .size(50.dp).clip(CircleShape)
+                        .clickable(enabled = enabled, role = Role.Button, onClickLabel = "Open linked Story") { choose(node) }
+                        .semantics { contentDescription = node.authorName + " · " + node.label },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Image(painterResource(R.drawable.starlink_beacon_link), contentDescription = null, modifier = Modifier.size(46.dp))
+                }
+            }
+        }
     }
 }
