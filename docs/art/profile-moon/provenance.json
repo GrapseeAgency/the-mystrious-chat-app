@@ -1,0 +1,31 @@
+{
+  "official_inputs": [
+    {
+      "name": "lroc_color_2k.jpg",
+      "sha256": "f7130a1822681fa7512d7dcfd40db8c10b9ba4f06777910348698260ed7a2170",
+      "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004700/a004720/lroc_color_2k.jpg"
+    },
+    {
+      "name": "ldem_4.tif",
+      "sha256": "330afa2556a86fd05ac6ba2f912f246600fdade35de2a0d90593d50d07b01b65",
+      "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004700/a004720/ldem_4.tif"
+    }
+  ],
+  "publishable_one_path": {
+    "path": "apps/android/ui/src/main/res/drawable-nodpi/profile_moon_lunar.png",
+    "mode": "100644",
+    "git_blob": "ad36880d8f8e4e028e27f1ae0be58d37e7cab602",
+    "bytes": 32502,
+    "sha256": "6c72c387adb69bdd3a2df938f4cb264de6f5a6fdf3d669eb579a5a753324acbf",
+    "size_px": [
+      256,
+      256
+    ]
+  },
+  "replay": {
+    "production_png_byte_exact": true,
+    "decompressed_blender_idat_exact": "02c2745faace45213e9dc8698d01359243ee04628ee5e813e6b2275b27563267",
+    "raw_container_byte_exact": false,
+    "device_or_apk": false
+  }
+}

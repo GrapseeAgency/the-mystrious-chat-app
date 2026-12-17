@@ -9,6 +9,12 @@ internal object OfflineDemoMode {
     suspend fun prepare(context: Context): DemoIdentity = error("Offline demo route is not available")
     @Composable fun Entry(session: SessionViewModel) = Unit
     @Composable fun LocalStories(close: () -> Unit) = Unit
-    @Composable fun LocalProfile(active: Boolean, openSettings: () -> Unit, leaveDemo: () -> Unit) = Unit
+    @Composable fun LocalProfile(
+        active: Boolean,
+        openSettings: () -> Unit,
+        leaveDemo: () -> Unit,
+        editRequested: Boolean,
+        onEditRequestConsumed: () -> Unit,
+    ) = Unit
     @Composable fun LocalEffects(close: () -> Unit) = Unit
 }

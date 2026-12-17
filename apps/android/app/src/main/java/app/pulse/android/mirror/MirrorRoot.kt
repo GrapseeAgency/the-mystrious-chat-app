@@ -324,6 +324,7 @@ internal fun MirrorRoot(
     // R71 - the web SettingsScreen + profile sub-surfaces (profile-tab.tsx)
     var settingsOpen by remember { mutableStateOf(false) }
     var profileEditOpen by remember { mutableStateOf(false) }
+    var offlineProfileEditRequested by remember { mutableStateOf(false) }
     var profileRefresh by remember { mutableStateOf(0) }
     var profileSavedOpen by remember { mutableStateOf(false) }
 
@@ -952,6 +953,8 @@ internal fun MirrorRoot(
                                     !kebabOpen && !newChatOpen && !groupOpen,
                                 openSettings = { settingsOpen = true },
                                 leaveDemo = session::signOutCurrent,
+                                editRequested = offlineProfileEditRequested,
+                                onEditRequestConsumed = { offlineProfileEditRequested = false },
                             )
                         } else
                         androidx.compose.runtime.key(viewerId, repository.attachmentSessionKey(), profileRefresh) {
@@ -1348,7 +1351,12 @@ internal fun MirrorRoot(
                 viewerId = viewerId.orEmpty(),
                 onEditProfile = {
                     settingsOpen = false
-                    profileEditOpen = true
+                    if (app.pulse.android.OfflineDemoMode.enabled) {
+                        tab = MirrorTab.Profile
+                        offlineProfileEditRequested = true
+                    } else {
+                        profileEditOpen = true
+                    }
                 },
                 onOpenHub = {
                     settingsOpen = false

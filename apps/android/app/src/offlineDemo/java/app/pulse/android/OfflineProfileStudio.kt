@@ -3,30 +3,21 @@ package app.pulse.android
 import android.content.Context
 import android.content.pm.PackageManager
 import android.util.AtomicFile
-import androidx.compose.foundation.BorderStroke
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -41,16 +32,22 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import app.pulse.android.mirror.ProfileBioText
+import androidx.compose.ui.graphics.Color
+import app.pulse.android.mirror.MirrorAccountCard
+import app.pulse.android.mirror.MirrorAccountRow
+import app.pulse.android.mirror.MirrorArt
+import app.pulse.android.mirror.MirrorCoverHeader
+import app.pulse.android.mirror.MirrorProfileActions
+import app.pulse.android.mirror.MirrorProfileIdentity
+import app.pulse.android.mirror.MirrorProfileSurface
+import app.pulse.android.mirror.MirrorSectionLabel
 import app.pulse.feature.stories.StoryMusicPreview
 import app.pulse.feature.stories.rememberStoryAudioPrivacy
 import app.pulse.feature.stories.storySoundtrackChoices
-import app.pulse.ui.TimeAwareProfileScene
 import java.io.DataInputStream
 import java.io.DataOutputStream
 import java.io.File
@@ -150,7 +147,13 @@ private class DeviceProfileStore(context: Context) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun OfflineProfileStudio(active: Boolean, openSettings: () -> Unit, leaveDemo: () -> Unit) {
+internal fun OfflineProfileStudio(
+    active: Boolean,
+    openSettings: () -> Unit,
+    leaveDemo: () -> Unit,
+    editRequested: Boolean,
+    onEditRequestConsumed: () -> Unit,
+) {
     val context = LocalContext.current.applicationContext
     val store = remember(context) { DeviceProfileStore(context) }
     val scope = rememberCoroutineScope()
@@ -204,54 +207,93 @@ internal fun OfflineProfileStudio(active: Boolean, openSettings: () -> Unit, lea
     val editing = draft
     val profile = if (editing == null) original else editing.copy(name = editing.name.trim())
     val safeToListen = active && !working && discardReview == null && !exitReview
-    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-        Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()
-            .verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 106.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                Text("Local Profile", style = MaterialTheme.typography.headlineSmall)
-                TextButton(onClick = {
-                    if (currentVisit && !working) { audio.stopPreview(); openSettings() }
-                }, enabled = active && !working) { Text("Settings") }
-            }
-            Text("Private to this install. Nothing here changes a signed account or is shown to other people.",
-                style = MaterialTheme.typography.bodyMedium)
-            if (editing == null) TextButton(onClick = {
-                if (currentVisit && !working && draft == null && discardReview == null && !exitReview) {
+    val readyToInteract = active && !working && discardReview == null && !exitReview
+    val visualActive = active && discardReview == null && !exitReview
+    fun beginEdit() {
+        val reviewed = saved ?: return
+        if (!currentVisit || working || draft != null || discardReview != null || exitReview || treeGallery) return
+        audio.stopPreview()
+        notice = null
+        draft = reviewed.copy()
+    }
+    fun cancelEdit() {
+        val current = draft ?: return
+        if (!currentVisit || working || discardReview != null || exitReview || treeGallery) return
+        audio.stopPreview()
+        if (current.copy(name = current.name.trim()) == saved) draft = null else discardReview = current
+    }
+    BackHandler(enabled = active && editing != null && readyToInteract) { cancelEdit() }
+    LaunchedEffect(editRequested, readyToInteract, original) {
+        if (editRequested && readyToInteract && original != null) {
+            beginEdit()
+            onEditRequestConsumed()
+        }
+    }
+    MirrorProfileSurface(content = { scroll ->
+        // The same production cover, avatar ring, identity order, bio ink and edit pill.
+        // Device-owned fields are never promoted into a UserProfile or signed viewer.
+        MirrorCoverHeader(
+            sceneTheme = profile?.scene ?: "classic",
+            layoutStyle = profile?.layout,
+            scrollOffset = { scroll.value },
+            allowsSceneMotion = visualActive,
+            onKebab = if (readyToInteract && editing == null) ({
+                if (currentVisit && !working && draft == null && !exitReview && discardReview == null) {
                     audio.stopPreview()
-                    treeGallery = true
+                    openSettings()
                 }
-            }, enabled = active && !working) { Text("Explore the tree gallery") }
-            notice?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
-            if (original == null || profile == null) {
-                if (working) Text("Reading the profile on this device…")
-                else TextButton(onClick = ::refresh, enabled = active) { Text("Read again") }
-            } else {
-                if (editing != null) Text("Unsaved preview · Save before leaving this tab", style = MaterialTheme.typography.labelLarge)
-                DeviceProfileCard(profile, visualActive = active && !exitReview && discardReview == null)
-                Text("The sky follows the time on this device.", style = MaterialTheme.typography.bodySmall)
-                if (profile.track != "none" && safeToListen) {
-                    Text(profile.track.trackTitle(), style = MaterialTheme.typography.titleSmall)
-                    key(interaction, editing != null, profile.track) {
-                        if (editing != null) {
-                            StoryMusicPreview(profile.track, audioPrivacy = audio, draftPlaybackAllowed = {
-                                currentVisit && draft?.track == profile.track && !working && discardReview == null && !exitReview
-                            })
-                        } else {
-                            StoryMusicPreview(profile.track, audioPrivacy = audio, playbackAllowed = {
-                                currentVisit && draft == null && saved === original && !working && discardReview == null && !exitReview
-                            })
+            }) else null,
+            kebabDescription = "Settings",
+        )
+        if (original == null || profile == null) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 16.dp)) {
+                if (working) Text("Reading your profile on this device…")
+                else {
+                    notice?.let { Text(it) }
+                    TextButton(onClick = ::refresh, enabled = active) { Text("Read again") }
+                }
+            }
+        } else {
+            MirrorProfileIdentity(
+                name = profile.name.ifBlank { "Your profile" },
+                avatarName = profile.name,
+                bio = profile.bio,
+                bioFont = profile.font,
+                bioGradient = profile.gradient,
+                bioAnimated = profile.animateInk && visualActive,
+                details = {
+                    Spacer(Modifier.height(10.dp))
+                    Text(if (editing != null) "Unsaved preview" else "Only on this device",
+                        color = MirrorArt.TextSoft, style = MaterialTheme.typography.labelMedium)
+                    if (profile.track != "none" && safeToListen) {
+                        Text(profile.track.trackTitle(), color = MirrorArt.Text, style = MaterialTheme.typography.titleSmall)
+                        key(interaction, editing != null, profile.track) {
+                            if (editing != null) {
+                                StoryMusicPreview(profile.track, audioPrivacy = audio, draftPlaybackAllowed = {
+                                    currentVisit && draft?.track == profile.track && !working && discardReview == null && !exitReview
+                                })
+                            } else {
+                                StoryMusicPreview(profile.track, audioPrivacy = audio, playbackAllowed = {
+                                    currentVisit && draft == null && saved === original && !working && discardReview == null && !exitReview
+                                })
+                            }
                         }
                     }
-                }
-                if (editing == null) {
-                    Button(onClick = {
-                        if (currentVisit && !working && saved === original && draft == null) {
-                            audio.stopPreview(); notice = null; draft = original.copy()
-                        }
-                    }, enabled = active && !working) { Text("Customize this profile") }
-                } else {
-                    val editable = active && !working
+                    Spacer(Modifier.height(10.dp))
+                },
+                actions = {
+                    if (editing == null) MirrorProfileActions(onEditProfile = if (readyToInteract) ::beginEdit else null)
+                    notice?.let {
+                        Spacer(Modifier.height(8.dp))
+                        Text(it, color = MirrorArt.TextSoft, style = MaterialTheme.typography.bodyMedium)
+                    }
+                },
+            )
+            if (editing != null) {
+                MirrorSectionLabel("EDIT PROFILE")
+                Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    val editable = readyToInteract
                     OutlinedTextField(editing.name, { value ->
                         if (value.length <= MAX_PROFILE_NAME && value.none { it.isISOControl() }) replaceDraft(editing, editing.copy(name = value))
                     }, label = { Text("Display name") }, singleLine = true, modifier = Modifier.fillMaxWidth(), enabled = editable)
@@ -277,7 +319,8 @@ internal fun OfflineProfileStudio(active: Boolean, openSettings: () -> Unit, lea
                     }
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button(onClick = commit@{
-                            if (!currentVisit || working || draft !== editing || saved !== original || profile == original) return@commit
+                            if (!currentVisit || working || draft !== editing || saved !== original || profile == original ||
+                                discardReview != null || exitReview || treeGallery) return@commit
                             audio.stopPreview()
                             working = true; notice = null
                             scope.launch {
@@ -288,24 +331,44 @@ internal fun OfflineProfileStudio(active: Boolean, openSettings: () -> Unit, lea
                                     notice = "Saved on this device."
                                 } catch (cancelled: CancellationException) { throw cancelled }
                                 catch (_: Exception) {
-                                    notice = "Couldn’t confirm the save. Reopen Local Profile to check before retrying."
+                                    notice = "Couldn’t confirm the save. Reopen Profile to check before retrying."
                                 } finally { working = false }
                             }
                         }, enabled = editable && profile != original) { Text("Save on this device") }
-                        TextButton(onClick = {
-                            if (currentVisit && !working && draft === editing) {
-                                audio.stopPreview()
-                                if (profile == original) draft = null else discardReview = editing
-                            }
-                        }, enabled = editable) { Text("Cancel editing") }
+                        TextButton(onClick = { cancelEdit() }, enabled = editable) { Text("Cancel editing") }
+                    }
+                }
+            } else {
+                MirrorSectionLabel("ON THIS DEVICE")
+                Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
+                    MirrorAccountCard {
+                        MirrorAccountRow(
+                            phosphor = "PStar", iconTint = MirrorArt.Accent2, circleTint = MirrorArt.Chip,
+                            title = "Explore the tree gallery", subtitle = "Four trees, from early growth through the seasons",
+                            titleTint = MirrorArt.Text,
+                            onClick = if (readyToInteract) ({
+                                if (currentVisit && !working && draft == null && !exitReview && discardReview == null) {
+                                    audio.stopPreview()
+                                    treeGallery = true
+                                }
+                            }) else null,
+                        )
+                        MirrorAccountRow(
+                            phosphor = "PSignOut", iconTint = MirrorArt.Red, circleTint = Color(0x1FFF453A),
+                            title = "Exit offline demo", subtitle = "Your saved profile and stories stay on this device",
+                            titleTint = MirrorArt.Red,
+                            onClick = if (readyToInteract) ({
+                                if (currentVisit && !working && draft == null && !exitReview && discardReview == null) {
+                                    audio.stopPreview()
+                                    exitReview = true
+                                }
+                            }) else null,
+                        )
                     }
                 }
             }
-            if (editing == null) TextButton(onClick = {
-                if (currentVisit && !working) { audio.stopPreview(); exitReview = true }
-            }, enabled = active && !working) { Text("Exit offline demo") }
         }
-    }
+    })
     discardReview?.let { reviewed ->
         fun cancel() { if (discardReview === reviewed) discardReview = null }
         AlertDialog(onDismissRequest = ::cancel, title = { Text("Discard the unsaved profile?") },
@@ -345,44 +408,5 @@ private fun LocalProfileToggle(label: String, checked: Boolean, enabled: Boolean
         Text(label, style = MaterialTheme.typography.titleSmall)
         Switch(checked = checked, onCheckedChange = onChange, enabled = enabled,
             modifier = Modifier.semantics { contentDescription = label })
-    }
-}
-
-@Composable
-private fun DeviceProfileCard(value: DeviceProfile, visualActive: Boolean) {
-    val palette = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(24.dp)
-    val name = value.name.ifBlank { "Your local profile" }
-    val first = value.name.takeIf { it.isNotEmpty() }?.let { String(Character.toChars(it.codePointAt(0))) } ?: "✦"
-    val height = when (value.layout) { "immersive" -> 360.dp; "dynamic" -> 260.dp; else -> 196.dp }
-    if (value.layout == "classic") ProfileNamePlate(name, first, Modifier.fillMaxWidth())
-    Box(Modifier.fillMaxWidth().height(height).clip(shape)) {
-        TimeAwareProfileScene(theme = value.scene, interactive = visualActive && value.layout == "immersive",
-            allowsMotion = visualActive)
-        if (value.layout != "classic") ProfileNamePlate(name, first,
-            Modifier.align(Alignment.BottomStart).padding(horizontal = 12.dp, vertical = 12.dp))
-    }
-    if (value.bio.isNotBlank()) Surface(Modifier.fillMaxWidth(), shape = shape, color = palette.surfaceContainerLow,
-        border = BorderStroke(1.dp, palette.outlineVariant)) {
-        ProfileBioText(value.bio, style = null, foreground = palette.onSurface, accent = palette.primary,
-            modifier = Modifier.padding(16.dp), typeface = value.font,
-            useGradient = value.gradient, animate = value.animateInk && visualActive)
-    }
-}
-
-@Composable
-private fun ProfileNamePlate(name: String, first: String, modifier: Modifier) {
-    val palette = MaterialTheme.colorScheme
-    Surface(modifier, shape = RoundedCornerShape(22.dp), color = palette.surface) {
-        Row(Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-            Surface(Modifier.size(38.dp), shape = CircleShape, color = palette.primaryContainer) {
-                Box(contentAlignment = Alignment.Center) {
-                    Text(first, style = MaterialTheme.typography.titleMedium, color = palette.onPrimaryContainer)
-                }
-            }
-            Text(name, style = MaterialTheme.typography.titleMedium, color = palette.onSurface,
-                modifier = Modifier.padding(end = 10.dp))
-        }
     }
 }

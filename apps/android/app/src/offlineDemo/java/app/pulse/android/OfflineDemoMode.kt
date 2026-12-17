@@ -78,8 +78,14 @@ internal object OfflineDemoMode {
     fun LocalStories(close: () -> Unit) = OfflineStoryStudio(close)
 
     @Composable
-    fun LocalProfile(active: Boolean, openSettings: () -> Unit, leaveDemo: () -> Unit) =
-        OfflineProfileStudio(active, openSettings, leaveDemo)
+    fun LocalProfile(
+        active: Boolean,
+        openSettings: () -> Unit,
+        leaveDemo: () -> Unit,
+        editRequested: Boolean,
+        onEditRequestConsumed: () -> Unit,
+    ) =
+        OfflineProfileStudio(active, openSettings, leaveDemo, editRequested, onEditRequestConsumed)
     @Composable
     fun LocalEffects(close: () -> Unit) = OfflineEffectStudio(close)
 

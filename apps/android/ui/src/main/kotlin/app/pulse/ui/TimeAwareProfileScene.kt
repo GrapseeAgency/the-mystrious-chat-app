@@ -30,7 +30,9 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.scale as scalePaint
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
@@ -224,6 +226,7 @@ fun TimeAwareProfileScene(theme: String = "classic", allowsMotion: Boolean = tru
     val gentle = LocalPulseGentleMotion.current
     val raisedContrast = LocalPulseHighContrast.current
     val cirrus = if (raisedContrast) null else ImageBitmap.imageResource(R.drawable.profile_cirrus)
+    val lunarPlate = ImageBitmap.imageResource(R.drawable.profile_moon_lunar)
     val context = LocalContext.current
     var skyClock by remember { mutableStateOf(SkyClock.now()) }
     val phaseOfDay = ProfileDayPhase.forHour(skyClock.civil.hour)
@@ -275,6 +278,7 @@ fun TimeAwareProfileScene(theme: String = "classic", allowsMotion: Boolean = tru
         }
     }
     val panning = interactive && animate && theme != "classic"
+    val panoramaScaleX = if (panning) 1.10f else 1f
     var pan by remember(theme, panning) { mutableStateOf(0f) }
     val semantics = Modifier.semantics {
         contentDescription = if (panning) "Interactive profile scene" else "Profile scene"
@@ -300,7 +304,7 @@ fun TimeAwareProfileScene(theme: String = "classic", allowsMotion: Boolean = tru
         }.then(semantics).then(gesture)) {
     Canvas(Modifier.fillMaxSize().graphicsLayer {
         // The overscan covers the widest foreground displacement at either edge.
-        scaleX = if (panning) 1.10f else 1f
+        scaleX = panoramaScaleX
     }) {
         val phase = if (animate) frameSeconds else 0.0
         val opening = if (animate) profileOpeningLift(openingAge) * (if (gentle) .45f else 1f) else 0f
@@ -328,7 +332,10 @@ fun TimeAwareProfileScene(theme: String = "classic", allowsMotion: Boolean = tru
             val moonInk = Color(0xFFE5EDF0)
             if (cirrus != null) {
                 skyGlow(Offset(w * light.hazeX, h * .68f), maxOf(w * .57f, h * 1.18f), scene[2], light.haze)
-                skyGlow(sun, 68f * scale * (1f - .055f * opening), scene[5], light.sun * .33f)
+                val horizonWarmth = skyCurve(.39, .83, light.sunY.toDouble()).toFloat()
+                val scattered = lerp(scene[5], Color(0xFFF8A16B), horizonWarmth * .52f)
+                skyGlow(sun, (49f + 19f * horizonWarmth) * scale * (1f - .055f * opening),
+                    scattered, light.sun * (.21f + .14f * horizonWarmth))
                 skyGlow(moon, 44f * scale, moonInk, light.moon * .17f)
             }
             if (light.stars > .001f) skyStars.forEachIndexed { index, (x, y) ->
@@ -343,21 +350,37 @@ fun TimeAwareProfileScene(theme: String = "classic", allowsMotion: Boolean = tru
                     (if (index % 3 == 0) 1.16f else .77f) * scale, point)
             }
             if (light.sun > .001f) {
-                val rx = scale * 14.5f
-                val ry = rx * (1f - .13f * skyCurve(.49, .83, light.sunY.toDouble()).toFloat())
-                drawOval(scene[5].copy(alpha = light.sun), topLeft = sun - Offset(rx, ry), size = Size(rx * 2, ry * 2))
+                // Illustrative exposure rather than the previous large, uniform pasted disc.
+                // Keep the same arc, opacity and cloud foreground across the whole day.
+                val warmth = skyCurve(.39, .83, light.sunY.toDouble()).toFloat()
+                val rx = scale * (8f + 1.65f * warmth)
+                val ry = rx * (1f - .15f * warmth)
+                val tint = scene[5]
+                val bounds = Size(rx * 2, ry * 2)
+                if (raisedContrast) {
+                    drawOval(tint.copy(alpha = light.sun), topLeft = sun - Offset(rx, ry), size = bounds)
+                } else {
+                    val core = lerp(tint, Color(0xFFFFF8DB), .29f - .15f * warmth)
+                    val rim = lerp(tint, Color(0xFFF09B64), .2f + .27f * warmth)
+                    val disc = Brush.radialGradient(
+                        0f to core, .64f to tint, .87f to rim,
+                        1f to rim.copy(alpha = .18f),
+                        center = sun, radius = rx,
+                    )
+                    drawOval(disc, topLeft = sun - Offset(rx, ry), size = bounds, alpha = light.sun)
+                }
             }
             if (light.moon > .001f) {
-                val moonUnit = scale * .78f
-                val crescent = Path().apply {
-                    moveTo(moon.x + 8f * moonUnit, moon.y - 17f * moonUnit)
-                    cubicTo(moon.x - 15f * moonUnit, moon.y - 20f * moonUnit, moon.x - 23f * moonUnit,
-                        moon.y + 20f * moonUnit, moon.x + 17f * moonUnit, moon.y + 11f * moonUnit)
-                    cubicTo(moon.x + moonUnit, moon.y + 10f * moonUnit, moon.x - moonUnit,
-                        moon.y - 7f * moonUnit, moon.x + 8f * moonUnit, moon.y - 17f * moonUnit)
-                    close()
+                // NASA LRO color + LOLA relief rendered in Blender (see asset credits).
+                // Keep the authored square and alpha: the orbit changes position/visibility, not its phase.
+                val sizePx = (31f * scale).roundToInt().coerceAtLeast(1)
+                // Cancel the panorama overscan's anisotropy around this disk only.
+                // Its center still travels with the panorama and the rest of the layers.
+                scalePaint(scaleX = 1f / panoramaScaleX, scaleY = 1f, pivot = moon) {
+                    translate(moon.x - sizePx / 2f, moon.y - sizePx / 2f) {
+                        drawImage(lunarPlate, dstSize = IntSize(sizePx, sizePx), alpha = light.moon)
+                    }
                 }
-                drawPath(crescent, moonInk.copy(alpha = light.moon * .91f))
             }
         }
         if (cirrus != null) translate(left = travel * .38f) {
