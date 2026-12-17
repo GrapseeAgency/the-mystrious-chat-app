@@ -176,7 +176,14 @@ func (s *server) discover(w http.ResponseWriter,r *http.Request)error{
     THEN normalize(a.region, NFC) COLLATE "C" =
          normalize(CASE WHEN current_setting('server_encoding')='UTF8' THEN $3::text END, NFC) COLLATE "C"
     ELSE false END)
-   AND ($6='' OR ($2='global' AND worldwide_region=$6))
+   AND ($6='' OR ($2='global' AND (a.worldwide_region=$6 OR CASE
+    -- Worldwide's separate shared label is also a spelling comparison,
+    -- not a place alias. Never fall back to the private Nearby label.
+    WHEN a.worldwide_region IS NOT NULL AND a.worldwide_region<>$6
+      AND current_setting('server_encoding')='UTF8'
+    THEN normalize(a.worldwide_region, NFC) COLLATE "C" =
+         normalize(CASE WHEN current_setting('server_encoding')='UTF8' THEN $6::text END, NFC) COLLATE "C"
+    ELSE false END)))
    AND (($10 AND username=$5)
     OR (NOT $10 AND (($7 AND $5<>'' AND strpos(username,$5)=1)
       OR (NOT $7 AND ($5='' OR strpos(lower(name),$5)>0 OR strpos(username,$5)>0)))))
