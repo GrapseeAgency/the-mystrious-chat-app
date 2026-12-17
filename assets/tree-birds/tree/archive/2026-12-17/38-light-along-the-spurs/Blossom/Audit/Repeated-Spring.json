@@ -1,0 +1,262 @@
+{
+  "earlier_exact_parent_sha": "898dcde87ed0479f99faea49fd6fbff6a412f72ca75ac358e78e8c4d98bcc815",
+  "repeated_matching_source_poses": [
+    {
+      "first_frame": 1332,
+      "return_frame": 1573,
+      "banks": {
+        "03 • Axillary clusters": {
+          "count_both": 101,
+          "earlier_scale_area": 0.031178735584809658,
+          "return_scale_area": 0.031215719367921224
+        },
+        "Fan | clustered flowers": {
+          "count_both": 14,
+          "earlier_scale_area": 0.002714572350825506,
+          "return_scale_area": 0.0027145717764582855
+        }
+      }
+    },
+    {
+      "first_frame": 1338,
+      "return_frame": 1579,
+      "banks": {
+        "03 • Axillary clusters": {
+          "count_both": 1920,
+          "earlier_scale_area": 40.19613602128676,
+          "return_scale_area": 40.1961366726422
+        },
+        "Fan | clustered flowers": {
+          "count_both": 445,
+          "earlier_scale_area": 5.276315612548352,
+          "return_scale_area": 5.276315576765612
+        }
+      }
+    },
+    {
+      "first_frame": 1342,
+      "return_frame": 1583,
+      "banks": {
+        "03 • Axillary clusters": {
+          "count_both": 5540,
+          "earlier_scale_area": 383.6387767688217,
+          "return_scale_area": 383.6387799840453
+        },
+        "Fan | clustered flowers": {
+          "count_both": 1436,
+          "earlier_scale_area": 61.66360507459662,
+          "return_scale_area": 61.66360457462734
+        }
+      }
+    },
+    {
+      "first_frame": 1346,
+      "return_frame": 1587,
+      "banks": {
+        "03 • Axillary clusters": {
+          "count_both": 10292,
+          "earlier_scale_area": 1923.442039883079,
+          "return_scale_area": 1923.4420305452568
+        },
+        "Fan | clustered flowers": {
+          "count_both": 2760,
+          "earlier_scale_area": 357.7549292434257,
+          "return_scale_area": 357.7549280121459
+        }
+      }
+    },
+    {
+      "first_frame": 1350,
+      "return_frame": 1591,
+      "banks": {
+        "03 • Axillary clusters": {
+          "count_both": 14976,
+          "earlier_scale_area": 6302.807513717109,
+          "return_scale_area": 6302.807512604682
+        },
+        "Fan | clustered flowers": {
+          "count_both": 3859,
+          "earlier_scale_area": 1290.1166483208672,
+          "return_scale_area": 1290.1166307320061
+        }
+      }
+    },
+    {
+      "first_frame": 1354,
+      "return_frame": 1595,
+      "banks": {
+        "03 • Axillary clusters": {
+          "count_both": 18372,
+          "earlier_scale_area": 15047.913474072437,
+          "return_scale_area": 15047.91344609961
+        },
+        "Fan | clustered flowers": {
+          "count_both": 4320,
+          "earlier_scale_area": 3260.645404260157,
+          "return_scale_area": 3260.6454329311564
+        }
+      }
+    },
+    {
+      "first_frame": 1358,
+      "return_frame": 1599,
+      "banks": {
+        "03 • Axillary clusters": {
+          "count_both": 19660,
+          "earlier_scale_area": 28017.229335084143,
+          "return_scale_area": 28017.229333764157
+        },
+        "Fan | clustered flowers": {
+          "count_both": 4466,
+          "earlier_scale_area": 6193.480562396944,
+          "return_scale_area": 6193.480522995926
+        }
+      }
+    },
+    {
+      "first_frame": 1362,
+      "return_frame": 1603,
+      "banks": {
+        "03 • Axillary clusters": {
+          "count_both": 19824,
+          "earlier_scale_area": 42668.63830744004,
+          "return_scale_area": 42668.63838537544
+        },
+        "Fan | clustered flowers": {
+          "count_both": 4486,
+          "earlier_scale_area": 9286.551051087707,
+          "return_scale_area": 9286.551017569873
+        }
+      }
+    },
+    {
+      "first_frame": 1366,
+      "return_frame": 1607,
+      "banks": {
+        "03 • Axillary clusters": {
+          "count_both": 19824,
+          "earlier_scale_area": 55435.19443934318,
+          "return_scale_area": 55435.19419612829
+        },
+        "Fan | clustered flowers": {
+          "count_both": 4486,
+          "earlier_scale_area": 11569.194800455123,
+          "return_scale_area": 11569.194819321856
+        }
+      }
+    },
+    {
+      "first_frame": 1370,
+      "return_frame": 1611,
+      "banks": {
+        "03 • Axillary clusters": {
+          "count_both": 19824,
+          "earlier_scale_area": 63886.748195931315,
+          "return_scale_area": 63886.74824782461
+        },
+        "Fan | clustered flowers": {
+          "count_both": 4486,
+          "earlier_scale_area": 12698.836164824665,
+          "return_scale_area": 12698.836107544601
+        }
+      }
+    },
+    {
+      "first_frame": 1374,
+      "return_frame": 1615,
+      "banks": {
+        "03 • Axillary clusters": {
+          "count_both": 19824,
+          "earlier_scale_area": 67728.87881273031,
+          "return_scale_area": 67728.87861713767
+        },
+        "Fan | clustered flowers": {
+          "count_both": 4486,
+          "earlier_scale_area": 13060.628498211503,
+          "return_scale_area": 13060.628503873944
+        }
+      }
+    },
+    {
+      "first_frame": 1378,
+      "return_frame": 1619,
+      "banks": {
+        "03 • Axillary clusters": {
+          "count_both": 19824,
+          "earlier_scale_area": 68710.55708745122,
+          "return_scale_area": 68710.55727508664
+        },
+        "Fan | clustered flowers": {
+          "count_both": 4483,
+          "earlier_scale_area": 13126.505639463663,
+          "return_scale_area": 13126.505625158548
+        }
+      }
+    },
+    {
+      "first_frame": 1382,
+      "return_frame": 1623,
+      "banks": {
+        "03 • Axillary clusters": {
+          "count_both": 19824,
+          "earlier_scale_area": 68611.78877335787,
+          "return_scale_area": 68611.78876692057
+        },
+        "Fan | clustered flowers": {
+          "count_both": 4483,
+          "earlier_scale_area": 13108.441074818373,
+          "return_scale_area": 13108.441095918417
+        }
+      }
+    },
+    {
+      "first_frame": 1386,
+      "return_frame": 1627,
+      "banks": {
+        "03 • Axillary clusters": {
+          "count_both": 19836,
+          "earlier_scale_area": 67137.01554747602,
+          "return_scale_area": 67137.01549918189
+        },
+        "Fan | clustered flowers": {
+          "count_both": 4485,
+          "earlier_scale_area": 12855.509754370938,
+          "return_scale_area": 12855.509765844825
+        }
+      }
+    },
+    {
+      "first_frame": 1391,
+      "return_frame": 1632,
+      "banks": {
+        "03 • Axillary clusters": {
+          "count_both": 19955,
+          "earlier_scale_area": 59858.22156387929,
+          "return_scale_area": 59858.22161390226
+        },
+        "Fan | clustered flowers": {
+          "count_both": 4513,
+          "earlier_scale_area": 11299.738076157575,
+          "return_scale_area": 11299.73809889652
+        }
+      }
+    },
+    {
+      "first_frame": 1403,
+      "return_frame": 1644,
+      "banks": {
+        "03 • Axillary clusters": {
+          "count_both": 17892,
+          "earlier_scale_area": 18198.285745232257,
+          "return_scale_area": 18198.285789122012
+        },
+        "Fan | clustered flowers": {
+          "count_both": 3982,
+          "earlier_scale_area": 2256.847702815692,
+          "return_scale_area": 2256.847714260052
+        }
+      }
+    }
+  ],
+  "scope": "Native field instance sums, not individual flower counts or measured projection."
+}

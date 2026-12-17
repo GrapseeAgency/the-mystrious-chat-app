@@ -1,0 +1,11 @@
+# Magnolia · Where the Hull Comes to Rest
+
+An additive continuation of [Falling Follicle on main](https://github.com/GrapseeAgency/the-mystrious-chat-app/commit/cc33c5fe457f1102639bda72dd235e2b9e05622b), tag **tree-magnolia-38-the-falling-follicle**. It leaves the exact same living magnolia, inherited first-winter Afterlight litter, roots, seedbed, juvenile wood, flowers, cameras and calendar in place.
+
+The parent solved the earlier in-place miniaturization of ripe fruit. A smaller but real continuity problem remained after landing: the ground position still inherited canopy wind, so the same spent hulls moved laterally across the authored grade after their flight. In the mature comparison the old bodies moved as far as 72 mm across four documented landed poses; some native hulls penetrated the nominal soil plane while others hovered slightly above it. This revision unwinds canopy movement during the end of the previous fall towards the same wind-free station plus its original drift; it seats the ripe aggregate on its own lowest native geometry near the old grade. Native actual fruit in each represented age receives its own measured contact calibration. Its original release, turns, pre-flight poses, selected stems, donor shape, drying scale, and retirement dates are unchanged.
+
+The existing first autumn-to-spring floor already works: it has all eight original direct Afterlight blade actors in each planting through onset of the second foliage. Those are not counted by a leaf-instance-only report. The now-rejected initial extra-litter trial is not in this edition and was not published.
+
+The [USA National Phenology Network](https://mynpn.usanpn.org/npnapps/species/Magnolia/soulangeana) distinguishes ripe, opening fruit from mature fruit or seed drop. It does not specify this artwork’s motion, timing or contact. This package measures native ground-tangent geometry in the two existing planting coordinate systems. It is not cloth or terrain collision simulation, wind speed reconstruction, field-reproductive dynamics, seed release, or a live app/device result.
+
+The native artwork, source, calendar and proof are in this folder. Native image comparisons use either original cameras or fixed temporary study lenses; the temporary images are outside the source folder.

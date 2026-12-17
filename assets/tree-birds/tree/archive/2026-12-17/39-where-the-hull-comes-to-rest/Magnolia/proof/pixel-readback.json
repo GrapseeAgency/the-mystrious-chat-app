@@ -1,0 +1,17 @@
+{
+  "paired_native_pixels": {
+    "Rest-start": {
+      "pixels": 129600,
+      "changed_pixels": 51118,
+      "diff_12": 9458,
+      "peak": 143
+    },
+    "Rest-hold": {
+      "pixels": 129600,
+      "changed_pixels": 44460,
+      "diff_12": 5839,
+      "peak": 175
+    }
+  },
+  "scope": "Matched Blender images, not phone UX or collision evidence."
+}

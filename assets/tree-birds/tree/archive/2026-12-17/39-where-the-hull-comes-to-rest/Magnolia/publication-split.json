@@ -1,0 +1,8 @@
+{
+  "scope": "Native source and exact receipts only, without review images, screen captures or movies.",
+  "edited_master_sha256": "163c9ae17fc0fee89a84b66b22e8db44f4d61143087aad374106f763f2667b0d",
+  "native_pairs": [
+    "Rest-hold",
+    "Rest-start"
+  ]
+}

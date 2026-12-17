@@ -1,0 +1,2398 @@
+{
+  "parent_sha256": "828dd4e017e80349c2296a08449b7b04be01a9896b72fa158d7b7a1a97e693b7",
+  "master_sha256": "417eb9d91ac685db21db916d9657a903ae3e36c7ddfb7a6a29ddbff026604e88",
+  "pods_with_exact_controller_signature": 65,
+  "existing_identity_and_support_links": [
+    [
+      "A · arm0.side0.shoot0__n0__pod__9",
+      "Shoulder 0 · support pivot",
+      "A · arm0.side0.shoot0__n0__pod__9Action"
+    ],
+    [
+      "A · arm0.side0.shoot0__n1__pod__9",
+      "Shoulder 0 · support pivot",
+      "A · arm0.side0.shoot0__n1__pod__9Action"
+    ],
+    [
+      "A · arm0.side0.shoot0__n2__pod__9",
+      "Shoulder 0 · support pivot",
+      "A · arm0.side0.shoot0__n2__pod__9Action"
+    ],
+    [
+      "A · arm0.side0__n4__pod__9",
+      "Shoulder 0 · support pivot",
+      "A · arm0.side0__n4__pod__9Action"
+    ],
+    [
+      "A · arm0.side1.shoot0__n2__pod__9",
+      "Shoulder 0 · support pivot",
+      "A · arm0.side1.shoot0__n2__pod__9Action"
+    ],
+    [
+      "A · arm0.side1.shoot1__n1__pod__9",
+      "Shoulder 0 · support pivot",
+      "A · arm0.side1.shoot1__n1__pod__9Action"
+    ],
+    [
+      "A · arm0.side2.shoot0__n0__pod__9",
+      "Shoulder 0 · support pivot",
+      "A · arm0.side2.shoot0__n0__pod__9Action"
+    ],
+    [
+      "A · arm0.side2.shoot1__n0__pod__9",
+      "Shoulder 0 · support pivot",
+      "A · arm0.side2.shoot1__n0__pod__9Action"
+    ],
+    [
+      "A · arm0.side2.shoot1__n1__pod__9",
+      "Shoulder 0 · support pivot",
+      "A · arm0.side2.shoot1__n1__pod__9Action"
+    ],
+    [
+      "A · arm0.side2.shoot1__n5__pod__9",
+      "Shoulder 0 · support pivot",
+      "A · arm0.side2.shoot1__n5__pod__9Action"
+    ],
+    [
+      "A · arm0__n1__pod__9",
+      "Shoulder 0 · support pivot",
+      "A · arm0__n1__pod__9Action"
+    ],
+    [
+      "A · arm0__n6__pod__9",
+      "Shoulder 0 · support pivot",
+      "A · arm0__n6__pod__9Action"
+    ],
+    [
+      "A · arm1.side0.shoot0__n0__pod__9",
+      "Shoulder 1 · support pivot",
+      "A · arm1.side0.shoot0__n0__pod__9Action"
+    ],
+    [
+      "A · arm1.side1.shoot0__n0__pod__9",
+      "Shoulder 1 · support pivot",
+      "A · arm1.side1.shoot0__n0__pod__9Action"
+    ],
+    [
+      "A · arm1.side1.shoot0__n2__pod__9",
+      "Shoulder 1 · support pivot",
+      "A · arm1.side1.shoot0__n2__pod__9Action"
+    ],
+    [
+      "A · arm1.side1.shoot0__n6__pod__9",
+      "Shoulder 1 · support pivot",
+      "A · arm1.side1.shoot0__n6__pod__9Action"
+    ],
+    [
+      "A · arm1.side2.shoot0__n0__pod__9",
+      "Shoulder 1 · support pivot",
+      "A · arm1.side2.shoot0__n0__pod__9Action"
+    ],
+    [
+      "A · arm1.side2.shoot0__n2__pod__9",
+      "Shoulder 1 · support pivot",
+      "A · arm1.side2.shoot0__n2__pod__9Action"
+    ],
+    [
+      "A · arm1.side2.shoot0__n4__pod__9",
+      "Shoulder 1 · support pivot",
+      "A · arm1.side2.shoot0__n4__pod__9Action"
+    ],
+    [
+      "A · arm1.side2.shoot1__n2__pod__9",
+      "Shoulder 1 · support pivot",
+      "A · arm1.side2.shoot1__n2__pod__9Action"
+    ],
+    [
+      "A · arm1.side2__n4__pod__9",
+      "Shoulder 1 · support pivot",
+      "A · arm1.side2__n4__pod__9Action"
+    ],
+    [
+      "A · arm1.side2__n5__pod__9",
+      "Shoulder 1 · support pivot",
+      "A · arm1.side2__n5__pod__9Action"
+    ],
+    [
+      "A · arm1.side2__n6__pod__9",
+      "Shoulder 1 · support pivot",
+      "A · arm1.side2__n6__pod__9Action"
+    ],
+    [
+      "A · arm1__n1__pod__9",
+      "Shoulder 1 · support pivot",
+      "A · arm1__n1__pod__9Action"
+    ],
+    [
+      "A · arm1__n4__pod__9",
+      "Shoulder 1 · support pivot",
+      "A · arm1__n4__pod__9Action"
+    ],
+    [
+      "A · arm1__n5__pod__9",
+      "Shoulder 1 · support pivot",
+      "A · arm1__n5__pod__9Action"
+    ],
+    [
+      "A · arm1__n6__pod__9",
+      "Shoulder 1 · support pivot",
+      "A · arm1__n6__pod__9Action"
+    ],
+    [
+      "A · arm2.bridge.spur__n0__pod__9",
+      "Shoulder 2 · support pivot",
+      "A · arm2.bridge.spur__n0__pod__9Action"
+    ],
+    [
+      "A · arm2.bridge.spur__n5__pod__9",
+      "Shoulder 2 · support pivot",
+      "A · arm2.bridge.spur__n5__pod__9Action"
+    ],
+    [
+      "A · arm2.bridge.spur__n6__pod__9",
+      "Shoulder 2 · support pivot",
+      "A · arm2.bridge.spur__n6__pod__9Action"
+    ],
+    [
+      "A · arm2.bridge__n2__pod__9",
+      "Shoulder 2 · support pivot",
+      "A · arm2.bridge__n2__pod__9Action"
+    ],
+    [
+      "A · arm2.side0.shoot0__n5__pod__9",
+      "Shoulder 2 · support pivot",
+      "A · arm2.side0.shoot0__n5__pod__9Action"
+    ],
+    [
+      "A · arm2.side0.shoot0__n6__pod__9",
+      "Shoulder 2 · support pivot",
+      "A · arm2.side0.shoot0__n6__pod__9Action"
+    ],
+    [
+      "A · arm2.side0.shoot1__n3__pod__9",
+      "Shoulder 2 · support pivot",
+      "A · arm2.side0.shoot1__n3__pod__9Action"
+    ],
+    [
+      "A · arm2.side1__n4__pod__9",
+      "Shoulder 2 · support pivot",
+      "A · arm2.side1__n4__pod__9Action"
+    ],
+    [
+      "A · arm2.side1__n6__pod__9",
+      "Shoulder 2 · support pivot",
+      "A · arm2.side1__n6__pod__9Action"
+    ],
+    [
+      "A · arm2.side2.shoot1__n5__pod__9",
+      "Shoulder 2 · support pivot",
+      "A · arm2.side2.shoot1__n5__pod__9Action"
+    ],
+    [
+      "A · arm2.side2.shoot1__n6__pod__9",
+      "Shoulder 2 · support pivot",
+      "A · arm2.side2.shoot1__n6__pod__9Action"
+    ],
+    [
+      "A · arm2.side2__n0__pod__9",
+      "Shoulder 2 · support pivot",
+      "A · arm2.side2__n0__pod__9Action"
+    ],
+    [
+      "A · arm2.side2__n4__pod__9",
+      "Shoulder 2 · support pivot",
+      "A · arm2.side2__n4__pod__9Action"
+    ],
+    [
+      "A · arm2__n5__pod__9",
+      "Shoulder 2 · support pivot",
+      "A · arm2__n5__pod__9Action"
+    ],
+    [
+      "A · arm3.side0.shoot0__n0__pod__9",
+      "Shoulder 3 · support pivot",
+      "A · arm3.side0.shoot0__n0__pod__9Action"
+    ],
+    [
+      "A · arm3.side0.shoot0__n3__pod__9",
+      "Shoulder 3 · support pivot",
+      "A · arm3.side0.shoot0__n3__pod__9Action"
+    ],
+    [
+      "A · arm3.side0.shoot0__n5__pod__9",
+      "Shoulder 3 · support pivot",
+      "A · arm3.side0.shoot0__n5__pod__9Action"
+    ],
+    [
+      "A · arm3.side0__n2__pod__9",
+      "Shoulder 3 · support pivot",
+      "A · arm3.side0__n2__pod__9Action"
+    ],
+    [
+      "A · arm3.side1.shoot0__n2__pod__9",
+      "Shoulder 3 · support pivot",
+      "A · arm3.side1.shoot0__n2__pod__9Action"
+    ],
+    [
+      "A · arm3.side1.shoot0__n6__pod__9",
+      "Shoulder 3 · support pivot",
+      "A · arm3.side1.shoot0__n6__pod__9Action"
+    ],
+    [
+      "A · arm3.side1.shoot1__n2__pod__9",
+      "Shoulder 3 · support pivot",
+      "A · arm3.side1.shoot1__n2__pod__9Action"
+    ],
+    [
+      "A · arm3.side1__n4__pod__9",
+      "Shoulder 3 · support pivot",
+      "A · arm3.side1__n4__pod__9Action"
+    ],
+    [
+      "A · arm3.side2.shoot0__n4__pod__9",
+      "Shoulder 3 · support pivot",
+      "A · arm3.side2.shoot0__n4__pod__9Action"
+    ],
+    [
+      "A · arm3.side2.shoot0__n6__pod__9",
+      "Shoulder 3 · support pivot",
+      "A · arm3.side2.shoot0__n6__pod__9Action"
+    ],
+    [
+      "A · arm3.side2__n0__pod__9",
+      "Shoulder 3 · support pivot",
+      "A · arm3.side2__n0__pod__9Action"
+    ],
+    [
+      "A · arm3.side2__n2__pod__9",
+      "Shoulder 3 · support pivot",
+      "A · arm3.side2__n2__pod__9Action"
+    ],
+    [
+      "A · arm3.side2__n4__pod__9",
+      "Shoulder 3 · support pivot",
+      "A · arm3.side2__n4__pod__9Action"
+    ],
+    [
+      "A · arm3.side2__n5__pod__9",
+      "Shoulder 3 · support pivot",
+      "A · arm3.side2__n5__pod__9Action"
+    ],
+    [
+      "A · arm3.side2__n6__pod__9",
+      "Shoulder 3 · support pivot",
+      "A · arm3.side2__n6__pod__9Action"
+    ],
+    [
+      "A · arm3__n3__pod__9",
+      "Shoulder 3 · support pivot",
+      "A · arm3__n3__pod__9Action"
+    ],
+    [
+      "A · arm3__n4__pod__9",
+      "Shoulder 3 · support pivot",
+      "A · arm3__n4__pod__9Action"
+    ],
+    [
+      "A · arm3__n5__pod__9",
+      "Shoulder 3 · support pivot",
+      "A · arm3__n5__pod__9Action"
+    ],
+    [
+      "A · arm4.side0.shoot0__n2__pod__9",
+      "Shoulder 4 · support pivot",
+      "A · arm4.side0.shoot0__n2__pod__9Action"
+    ],
+    [
+      "A · arm4.side0__n4__pod__9",
+      "Shoulder 4 · support pivot",
+      "A · arm4.side0__n4__pod__9Action"
+    ],
+    [
+      "A · arm4.side1__n2__pod__9",
+      "Shoulder 4 · support pivot",
+      "A · arm4.side1__n2__pod__9Action"
+    ],
+    [
+      "A · arm4.side2__n0__pod__9",
+      "Shoulder 4 · support pivot",
+      "A · arm4.side2__n0__pod__9Action"
+    ],
+    [
+      "A · arm4__n5__pod__9",
+      "Shoulder 4 · support pivot",
+      "A · arm4__n5__pod__9Action"
+    ],
+    [
+      "A · arm5.side2__n4__pod__9",
+      "Shoulder 5 · support pivot",
+      "A · arm5.side2__n4__pod__9Action"
+    ]
+  ],
+  "exact_saved_scalar_samples": 13236,
+  "exact_zero_controller_checks_before_first_visible_seed_through_spring": 96693,
+  "rest_mesh_checks": 88,
+  "fixed_contact_vertices_across_measured_poses": 9101,
+  "matched_geometry_and_visibility_poses": 143,
+  "matched_pose_count_by_arm": {
+    "0": 2,
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 1
+  },
+  "stable_cameras_and_no_added_edge_crossing": true,
+  "sampled_minimum_native_inset": 0.11389488044147833,
+  "peak_body_movement_mm": 1.5099331015186612,
+  "measurements": [
+    {
+      "subject": "A · arm0.side2.shoot0__n0__pod__9",
+      "first_seed": 846.0,
+      "old_split": 961.0,
+      "old_shell_transfer": 984.0,
+      "parent": "Shoulder 0 · support pivot",
+      "matched_cage_and_render_tissue": [
+        {
+          "native_date": 777.951394,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 80,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 789.5,
+          "world_body_shift_mm": 1.2134673082234473,
+          "exact_contact_points": 80,
+          "matched_optics": {
+            "20": [
+              0.1377932009458675,
+              0.1377932009458675
+            ],
+            "21": [
+              0.11825741171714743,
+              0.11825741171714743
+            ],
+            "22": [
+              0.1377932009458675,
+              0.1377932009458675
+            ],
+            "25": [
+              0.1377932009458675,
+              0.1377932009458675
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 791,
+          "world_body_shift_mm": 1.346605557129592,
+          "exact_contact_points": 80,
+          "matched_optics": {
+            "20": [
+              0.13778594573938813,
+              0.13778594573938813
+            ],
+            "21": [
+              0.11825009532916303,
+              0.11825009532916303
+            ],
+            "22": [
+              0.13778594573938813,
+              0.13778594573938813
+            ],
+            "25": [
+              0.13778594573938813,
+              0.13778594573938813
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 791.5,
+          "world_body_shift_mm": 1.3516069501997425,
+          "exact_contact_points": 80,
+          "matched_optics": {
+            "20": [
+              0.13778424786374588,
+              0.13778424786374588
+            ],
+            "21": [
+              0.11824838313572195,
+              0.11824838313572195
+            ],
+            "22": [
+              0.13778424786374588,
+              0.13778424786374588
+            ],
+            "25": [
+              0.13778424786374588,
+              0.13778424786374588
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 793.25,
+          "world_body_shift_mm": 1.3063481420409764,
+          "exact_contact_points": 80,
+          "matched_optics": {
+            "20": [
+              0.13778137015466713,
+              0.13778137015466713
+            ],
+            "21": [
+              0.11824548115957745,
+              0.11824548115957745
+            ],
+            "22": [
+              0.13778137015466713,
+              0.13778137015466713
+            ],
+            "25": [
+              0.13778137015466713,
+              0.13778137015466713
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 817.0,
+          "world_body_shift_mm": 0.5146351368666653,
+          "exact_contact_points": 80,
+          "matched_optics": {
+            "20": [
+              0.13983273284945086,
+              0.13983273284945086
+            ],
+            "21": [
+              0.1203141425290924,
+              0.1203141425290924
+            ],
+            "22": [
+              0.13983273284945086,
+              0.13983273284945086
+            ],
+            "25": [
+              0.13983273284945086,
+              0.13983273284945086
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 843.25,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 80,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 846.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 80,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 961.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 80,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 983.875,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 84,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 984.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 0,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 1018.0,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 23,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 1084.0,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 23,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        }
+      ],
+      "crest": 791
+    },
+    {
+      "subject": "A · arm0.side2.shoot1__n5__pod__9",
+      "first_seed": 835.0,
+      "old_split": 957.0,
+      "old_shell_transfer": 982.0,
+      "parent": "Shoulder 0 · support pivot",
+      "matched_cage_and_render_tissue": [
+        {
+          "native_date": 776.882424,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 88,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 787.5,
+          "world_body_shift_mm": 1.1875049975574559,
+          "exact_contact_points": 88,
+          "matched_optics": {
+            "20": [
+              0.13874526227813505,
+              0.13874526227813505
+            ],
+            "21": [
+              0.1192175015659484,
+              0.1192175015659484
+            ],
+            "22": [
+              0.13874526227813505,
+              0.13874526227813505
+            ],
+            "25": [
+              0.13874526227813505,
+              0.13874526227813505
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 789,
+          "world_body_shift_mm": 1.4248445082373145,
+          "exact_contact_points": 88,
+          "matched_optics": {
+            "20": [
+              0.1387331505803111,
+              0.1387331505803111
+            ],
+            "21": [
+              0.11920528773293321,
+              0.11920528773293321
+            ],
+            "22": [
+              0.1387331505803111,
+              0.1387331505803111
+            ],
+            "25": [
+              0.1387331505803111,
+              0.1387331505803111
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 789.5,
+          "world_body_shift_mm": 1.4575114389798285,
+          "exact_contact_points": 88,
+          "matched_optics": {
+            "20": [
+              0.13873041453801027,
+              0.13873041453801027
+            ],
+            "21": [
+              0.1192025286182104,
+              0.1192025286182104
+            ],
+            "22": [
+              0.13873041453801027,
+              0.13873041453801027
+            ],
+            "25": [
+              0.13873041453801027,
+              0.13873041453801027
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 791.25,
+          "world_body_shift_mm": 1.5099331015186612,
+          "exact_contact_points": 88,
+          "matched_optics": {
+            "20": [
+              0.1387251010480064,
+              0.1387251010480064
+            ],
+            "21": [
+              0.11919717032075461,
+              0.11919717032075461
+            ],
+            "22": [
+              0.1387251010480064,
+              0.1387251010480064
+            ],
+            "25": [
+              0.1387251010480064,
+              0.1387251010480064
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 810.5,
+          "world_body_shift_mm": 1.059112596977417,
+          "exact_contact_points": 88,
+          "matched_optics": {
+            "20": [
+              0.14092662493582397,
+              0.14092662493582397
+            ],
+            "21": [
+              0.1214172591584688,
+              0.1214172591584688
+            ],
+            "22": [
+              0.14092662493582397,
+              0.14092662493582397
+            ],
+            "25": [
+              0.14092662493582397,
+              0.14092662493582397
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 832.25,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 88,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 835.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 88,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 957.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 88,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 981.875,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 88,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 982.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 0,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 1018.0,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 23,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 1084.0,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 23,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        }
+      ],
+      "crest": 789
+    },
+    {
+      "subject": "A · arm1.side1.shoot0__n0__pod__9",
+      "first_seed": 850.0,
+      "old_split": 941.0,
+      "old_shell_transfer": 959.0,
+      "parent": "Shoulder 1 · support pivot",
+      "matched_cage_and_render_tissue": [
+        {
+          "native_date": 788.684121,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 78,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 799.5,
+          "world_body_shift_mm": 0.6028336493277819,
+          "exact_contact_points": 78,
+          "matched_optics": {
+            "20": [
+              0.14358875642909508,
+              0.14358875642909508
+            ],
+            "21": [
+              0.12410183980074263,
+              0.12410183980074263
+            ],
+            "22": [
+              0.14358875642909508,
+              0.14358875642909508
+            ],
+            "25": [
+              0.14358875642909508,
+              0.14358875642909508
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 801,
+          "world_body_shift_mm": 0.7192421347910376,
+          "exact_contact_points": 78,
+          "matched_optics": {
+            "20": [
+              0.14315341115520575,
+              0.14315341115520575
+            ],
+            "21": [
+              0.12366282335923973,
+              0.12366282335923973
+            ],
+            "22": [
+              0.14315341115520575,
+              0.14315341115520575
+            ],
+            "25": [
+              0.14315341115520575,
+              0.14315341115520575
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 801.5,
+          "world_body_shift_mm": 0.7184985494440135,
+          "exact_contact_points": 78,
+          "matched_optics": {
+            "20": [
+              0.14301371589548,
+              0.14301371589548
+            ],
+            "21": [
+              0.12352195008118227,
+              0.12352195008118227
+            ],
+            "22": [
+              0.14301371589548,
+              0.14301371589548
+            ],
+            "25": [
+              0.14301371589548,
+              0.14301371589548
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 803.25,
+          "world_body_shift_mm": 0.6336796742340756,
+          "exact_contact_points": 78,
+          "matched_optics": {
+            "20": [
+              0.14257568010913763,
+              0.14257568010913763
+            ],
+            "21": [
+              0.12308022043874706,
+              0.12308022043874706
+            ],
+            "22": [
+              0.14257568010913763,
+              0.14257568010913763
+            ],
+            "25": [
+              0.14257568010913763,
+              0.14257568010913763
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 824.0,
+          "world_body_shift_mm": 0.1642366814224984,
+          "exact_contact_points": 76,
+          "matched_optics": {
+            "20": [
+              0.14163877403173092,
+              0.14163877403173092
+            ],
+            "21": [
+              0.12213541364562197,
+              0.12213541364562197
+            ],
+            "22": [
+              0.14163877403173092,
+              0.14163877403173092
+            ],
+            "25": [
+              0.14163877403173092,
+              0.14163877403173092
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 847.25,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 74,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 850.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 73,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 941.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 73,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 958.875,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 80,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 959.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 0,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 1018.0,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 23,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 1084.0,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 23,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        }
+      ],
+      "crest": 801
+    },
+    {
+      "subject": "A · arm1.side1.shoot0__n2__pod__9",
+      "first_seed": 836.0,
+      "old_split": 929.0,
+      "old_shell_transfer": 955.0,
+      "parent": "Shoulder 1 · support pivot",
+      "matched_cage_and_render_tissue": [
+        {
+          "native_date": 776.382424,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 80,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 785.5,
+          "world_body_shift_mm": 0.5935687498515035,
+          "exact_contact_points": 80,
+          "matched_optics": {
+            "20": [
+              0.14236108193136998,
+              0.14236108193136998
+            ],
+            "21": [
+              0.12286381260338719,
+              0.12286381260338719
+            ],
+            "22": [
+              0.14236108193136998,
+              0.14236108193136998
+            ],
+            "25": [
+              0.14236108193136998,
+              0.14236108193136998
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 787,
+          "world_body_shift_mm": 0.6959636940339313,
+          "exact_contact_points": 80,
+          "matched_optics": {
+            "20": [
+              0.142425144026195,
+              0.142425144026195
+            ],
+            "21": [
+              0.1229284149192778,
+              0.1229284149192778
+            ],
+            "22": [
+              0.142425144026195,
+              0.142425144026195
+            ],
+            "25": [
+              0.142425144026195,
+              0.142425144026195
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 787.5,
+          "world_body_shift_mm": 0.6963918670186854,
+          "exact_contact_points": 80,
+          "matched_optics": {
+            "20": [
+              0.142440570096377,
+              0.142440570096377
+            ],
+            "21": [
+              0.12294397107399885,
+              0.12294397107399885
+            ],
+            "22": [
+              0.142440570096377,
+              0.142440570096377
+            ],
+            "25": [
+              0.142440570096377,
+              0.142440570096377
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 789.25,
+          "world_body_shift_mm": 0.6227459401653296,
+          "exact_contact_points": 80,
+          "matched_optics": {
+            "20": [
+              0.14247508946202786,
+              0.14247508946202786
+            ],
+            "21": [
+              0.12297878153360386,
+              0.12297878153360386
+            ],
+            "22": [
+              0.14247508946202786,
+              0.14247508946202786
+            ],
+            "25": [
+              0.14247508946202786,
+              0.14247508946202786
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 810.0,
+          "world_body_shift_mm": 0.802420057053161,
+          "exact_contact_points": 80,
+          "matched_optics": {
+            "20": [
+              0.13955650878664172,
+              0.13955650878664172
+            ],
+            "21": [
+              0.12003558913162804,
+              0.12003558913162804
+            ],
+            "22": [
+              0.13955650878664172,
+              0.13955650878664172
+            ],
+            "25": [
+              0.13955650878664172,
+              0.13955650878664172
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 833.25,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 80,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 836.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 80,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 929.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 80,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 954.875,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 84,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 955.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 0,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 1018.0,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 23,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 1084.0,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 23,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        }
+      ],
+      "crest": 787
+    },
+    {
+      "subject": "A · arm2.bridge.spur__n0__pod__9",
+      "first_seed": 838.0,
+      "old_split": 931.0,
+      "old_shell_transfer": 949.0,
+      "parent": "Shoulder 2 · support pivot",
+      "matched_cage_and_render_tissue": [
+        {
+          "native_date": 778.701394,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 80,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 786.5,
+          "world_body_shift_mm": 0.5340269143395028,
+          "exact_contact_points": 80,
+          "matched_optics": {
+            "20": [
+              0.13346715027096506,
+              0.13346715027096506
+            ],
+            "21": [
+              0.11389488044147833,
+              0.11389488044147833
+            ],
+            "22": [
+              0.13346715027096506,
+              0.13346715027096506
+            ],
+            "25": [
+              0.13346715027096506,
+              0.13346715027096506
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 788,
+          "world_body_shift_mm": 0.6292570497114249,
+          "exact_contact_points": 80,
+          "matched_optics": {
+            "20": [
+              0.13353568466444932,
+              0.13353568466444932
+            ],
+            "21": [
+              0.11396399276990493,
+              0.11396399276990493
+            ],
+            "22": [
+              0.13353568466444932,
+              0.13353568466444932
+            ],
+            "25": [
+              0.13353568466444932,
+              0.13353568466444932
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 788.5,
+          "world_body_shift_mm": 0.6274380785477813,
+          "exact_contact_points": 80,
+          "matched_optics": {
+            "20": [
+              0.1335600455974718,
+              0.1335600455974718
+            ],
+            "21": [
+              0.11398855913313133,
+              0.11398855913313133
+            ],
+            "22": [
+              0.1335600455974718,
+              0.1335600455974718
+            ],
+            "25": [
+              0.1335600455974718,
+              0.1335600455974718
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 790.25,
+          "world_body_shift_mm": 0.5362287606955076,
+          "exact_contact_points": 80,
+          "matched_optics": {
+            "20": [
+              0.13364825920550594,
+              0.13364825920550594
+            ],
+            "21": [
+              0.11407751662644527,
+              0.11407751662644527
+            ],
+            "22": [
+              0.13364825920550594,
+              0.13364825920550594
+            ],
+            "25": [
+              0.13364825920550594,
+              0.13364825920550594
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 811.5,
+          "world_body_shift_mm": 0.2283335674785344,
+          "exact_contact_points": 80,
+          "matched_optics": {
+            "20": [
+              0.13405655922143206,
+              0.13405655922143206
+            ],
+            "21": [
+              0.11448925974347984,
+              0.11448925974347984
+            ],
+            "22": [
+              0.13405655922143206,
+              0.13405655922143206
+            ],
+            "25": [
+              0.13405655922143206,
+              0.13405655922143206
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 835.25,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 80,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 838.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 80,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 931.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 80,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 948.875,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 80,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 949.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 0,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 1018.0,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 23,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 1084.0,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 23,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        }
+      ],
+      "crest": 788
+    },
+    {
+      "subject": "A · arm2.side0.shoot0__n5__pod__9",
+      "first_seed": 858.0,
+      "old_split": 934.0,
+      "old_shell_transfer": 952.0,
+      "parent": "Shoulder 2 · support pivot",
+      "matched_cage_and_render_tissue": [
+        {
+          "native_date": 790.503091,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 88,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 834.5,
+          "world_body_shift_mm": 1.27398902303066,
+          "exact_contact_points": 88,
+          "matched_optics": {
+            "20": [
+              0.1634535684816777,
+              0.1634535684816777
+            ],
+            "21": [
+              0.14413416729229106,
+              0.14413416729229106
+            ],
+            "22": [
+              0.1634535684816777,
+              0.1634535684816777
+            ],
+            "25": [
+              0.1634535684816777,
+              0.1634535684816777
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 836,
+          "world_body_shift_mm": 1.3645263081606025,
+          "exact_contact_points": 88,
+          "matched_optics": {
+            "20": [
+              0.16277852664585468,
+              0.16277852664585468
+            ],
+            "21": [
+              0.14345343298230068,
+              0.14345343298230068
+            ],
+            "22": [
+              0.16277852664585468,
+              0.16277852664585468
+            ],
+            "25": [
+              0.16277852664585468,
+              0.16277852664585468
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 836.5,
+          "world_body_shift_mm": 1.3214697960118027,
+          "exact_contact_points": 88,
+          "matched_optics": {
+            "20": [
+              0.1625705230642805,
+              0.1625705230642805
+            ],
+            "21": [
+              0.14324367535386306,
+              0.14324367535386306
+            ],
+            "22": [
+              0.1625705230642805,
+              0.1625705230642805
+            ],
+            "25": [
+              0.1625705230642805,
+              0.1625705230642805
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 838.25,
+          "world_body_shift_mm": 1.0271122049056882,
+          "exact_contact_points": 88,
+          "matched_optics": {
+            "20": [
+              0.16195418820873897,
+              0.16195418820873897
+            ],
+            "21": [
+              0.14262214308675764,
+              0.14262214308675764
+            ],
+            "22": [
+              0.16195418820873897,
+              0.16195418820873897
+            ],
+            "25": [
+              0.16195418820873897,
+              0.16195418820873897
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 845.5,
+          "world_body_shift_mm": 0.661740143819454,
+          "exact_contact_points": 88,
+          "matched_optics": {
+            "20": [
+              0.16239090892403285,
+              0.16239090892403285
+            ],
+            "21": [
+              0.14306254656844947,
+              0.14306254656844947
+            ],
+            "22": [
+              0.16239090892403285,
+              0.16239090892403285
+            ],
+            "25": [
+              0.16239090892403285,
+              0.16239090892403285
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 855.25,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 88,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 858.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 88,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 934.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 88,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 951.875,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 88,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 952.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 0,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 1018.0,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 23,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 1084.0,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 23,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        }
+      ],
+      "crest": 836
+    },
+    {
+      "subject": "A · arm3.side1.shoot0__n2__pod__9",
+      "first_seed": 838.0,
+      "old_split": 966.0,
+      "old_shell_transfer": 984.0,
+      "parent": "Shoulder 3 · support pivot",
+      "matched_cage_and_render_tissue": [
+        {
+          "native_date": 778.701394,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 80,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 787.5,
+          "world_body_shift_mm": 1.0742393712337368,
+          "exact_contact_points": 80,
+          "matched_optics": {
+            "20": [
+              0.2022757328715989,
+              0.2022757328715989
+            ],
+            "21": [
+              0.18328371015889577,
+              0.18328371015889577
+            ],
+            "22": [
+              0.2022757328715989,
+              0.2022757328715989
+            ],
+            "25": [
+              0.2022757328715989,
+              0.2022757328715989
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 789,
+          "world_body_shift_mm": 1.2213447860817634,
+          "exact_contact_points": 80,
+          "matched_optics": {
+            "20": [
+              0.20229243441761702,
+              0.20229243441761702
+            ],
+            "21": [
+              0.1833005525452503,
+              0.1833005525452503
+            ],
+            "22": [
+              0.20229243441761702,
+              0.20229243441761702
+            ],
+            "25": [
+              0.20229243441761702,
+              0.20229243441761702
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 789.5,
+          "world_body_shift_mm": 1.2163288400538517,
+          "exact_contact_points": 80,
+          "matched_optics": {
+            "20": [
+              0.20229413842088512,
+              0.20229413842088512
+            ],
+            "21": [
+              0.18330227091799017,
+              0.18330227091799017
+            ],
+            "22": [
+              0.20229413842088512,
+              0.20229413842088512
+            ],
+            "25": [
+              0.20229413842088512,
+              0.20229413842088512
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 791.25,
+          "world_body_shift_mm": 1.066353288190645,
+          "exact_contact_points": 80,
+          "matched_optics": {
+            "20": [
+              0.2022890678751289,
+              0.2022890678751289
+            ],
+            "21": [
+              0.18329715761347565,
+              0.18329715761347565
+            ],
+            "22": [
+              0.2022890678751289,
+              0.2022890678751289
+            ],
+            "25": [
+              0.2022890678751289,
+              0.2022890678751289
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 812.0,
+          "world_body_shift_mm": 0.12959202076770865,
+          "exact_contact_points": 80,
+          "matched_optics": {
+            "20": [
+              0.20198932783801382,
+              0.20198932783801382
+            ],
+            "21": [
+              0.18299488993684598,
+              0.18299488993684598
+            ],
+            "22": [
+              0.20198932783801382,
+              0.20198932783801382
+            ],
+            "25": [
+              0.20198932783801382,
+              0.20198932783801382
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 835.25,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 80,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 838.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 80,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 966.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 80,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 983.875,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 84,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 984.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 0,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 1018.0,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 23,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 1084.0,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 23,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        }
+      ],
+      "crest": 789
+    },
+    {
+      "subject": "A · arm3.side1.shoot1__n2__pod__9",
+      "first_seed": 842.0,
+      "old_split": 925.0,
+      "old_shell_transfer": 951.0,
+      "parent": "Shoulder 3 · support pivot",
+      "matched_cage_and_render_tissue": [
+        {
+          "native_date": 777.451394,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 88,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 786.5,
+          "world_body_shift_mm": 1.1586003645325929,
+          "exact_contact_points": 88,
+          "matched_optics": {
+            "20": [
+              0.2001915287400799,
+              0.2001915287400799
+            ],
+            "21": [
+              0.181181930408284,
+              0.181181930408284
+            ],
+            "22": [
+              0.2001915287400799,
+              0.2001915287400799
+            ],
+            "25": [
+              0.2001915287400799,
+              0.2001915287400799
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 788,
+          "world_body_shift_mm": 1.4132446567843275,
+          "exact_contact_points": 88,
+          "matched_optics": {
+            "20": [
+              0.2002117771218504,
+              0.2002117771218504
+            ],
+            "21": [
+              0.1812023495400496,
+              0.1812023495400496
+            ],
+            "22": [
+              0.2002117771218504,
+              0.2002117771218504
+            ],
+            "25": [
+              0.2002117771218504,
+              0.2002117771218504
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 788.5,
+          "world_body_shift_mm": 1.4495271539001071,
+          "exact_contact_points": 88,
+          "matched_optics": {
+            "20": [
+              0.20021325344823848,
+              0.20021325344823848
+            ],
+            "21": [
+              0.18120383831596215,
+              0.18120383831596215
+            ],
+            "22": [
+              0.20021325344823848,
+              0.20021325344823848
+            ],
+            "25": [
+              0.20021325344823848,
+              0.20021325344823848
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 790.25,
+          "world_body_shift_mm": 1.436733812687647,
+          "exact_contact_points": 88,
+          "matched_optics": {
+            "20": [
+              0.20020232913443553,
+              0.20020232913443553
+            ],
+            "21": [
+              0.1811928218799072,
+              0.1811928218799072
+            ],
+            "22": [
+              0.20020232913443553,
+              0.20020232913443553
+            ],
+            "25": [
+              0.20020232913443553,
+              0.20020232913443553
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 813.5,
+          "world_body_shift_mm": 0.1441571636291713,
+          "exact_contact_points": 87,
+          "matched_optics": {
+            "20": [
+              0.19953632130196547,
+              0.19953632130196547
+            ],
+            "21": [
+              0.180521197754964,
+              0.180521197754964
+            ],
+            "22": [
+              0.19953632130196547,
+              0.19953632130196547
+            ],
+            "25": [
+              0.19953632130196547,
+              0.19953632130196547
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 839.25,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 84,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 842.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 84,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 925.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 84,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 950.875,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 85,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 951.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 0,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 1018.0,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 23,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 1084.0,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 23,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        }
+      ],
+      "crest": 788
+    },
+    {
+      "subject": "A · arm4.side0.shoot0__n2__pod__9",
+      "first_seed": 861.0,
+      "old_split": 938.0,
+      "old_shell_transfer": 964.0,
+      "parent": "Shoulder 4 · support pivot",
+      "matched_cage_and_render_tissue": [
+        {
+          "native_date": 791.253091,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 88,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 832.5,
+          "world_body_shift_mm": 0.9268178667703477,
+          "exact_contact_points": 87,
+          "matched_optics": {
+            "20": [
+              0.23937319996069878,
+              0.23937319996069878
+            ],
+            "21": [
+              0.22069401174486886,
+              0.22069401174486886
+            ],
+            "22": [
+              0.23937319996069878,
+              0.23937319996069878
+            ],
+            "25": [
+              0.23937319996069878,
+              0.23937319996069878
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 834,
+          "world_body_shift_mm": 0.9586384292352976,
+          "exact_contact_points": 87,
+          "matched_optics": {
+            "20": [
+              0.23924044586449184,
+              0.23924044586449184
+            ],
+            "21": [
+              0.22056013816358233,
+              0.22056013816358233
+            ],
+            "22": [
+              0.23924044586449184,
+              0.23924044586449184
+            ],
+            "25": [
+              0.23924044586449184,
+              0.23924044586449184
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 834.5,
+          "world_body_shift_mm": 0.9351479360905958,
+          "exact_contact_points": 87,
+          "matched_optics": {
+            "20": [
+              0.2391938682619315,
+              0.2391938682619315
+            ],
+            "21": [
+              0.2205131677827003,
+              0.2205131677827003
+            ],
+            "22": [
+              0.2391938682619315,
+              0.2391938682619315
+            ],
+            "25": [
+              0.2391938682619315,
+              0.2391938682619315
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 836.25,
+          "world_body_shift_mm": 0.7674024120693091,
+          "exact_contact_points": 87,
+          "matched_optics": {
+            "20": [
+              0.23902956361763406,
+              0.23902956361763406
+            ],
+            "21": [
+              0.22034747759473194,
+              0.22034747759473194
+            ],
+            "22": [
+              0.23902956361763406,
+              0.23902956361763406
+            ],
+            "25": [
+              0.23902956361763406,
+              0.23902956361763406
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 846.0,
+          "world_body_shift_mm": 0.559238564759537,
+          "exact_contact_points": 85,
+          "matched_optics": {
+            "20": [
+              0.23872729270657278,
+              0.23872729270657278
+            ],
+            "21": [
+              0.22004265770187215,
+              0.22004265770187215
+            ],
+            "22": [
+              0.23872729270657278,
+              0.23872729270657278
+            ],
+            "25": [
+              0.23872729270657278,
+              0.23872729270657278
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 858.25,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 84,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 861.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 84,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 938.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 84,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 963.875,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 88,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 964.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 0,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 1018.0,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 23,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 1084.0,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 23,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        }
+      ],
+      "crest": 834
+    },
+    {
+      "subject": "A · arm4.side0__n4__pod__9",
+      "first_seed": 861.0,
+      "old_split": 944.0,
+      "old_shell_transfer": 967.0,
+      "parent": "Shoulder 4 · support pivot",
+      "matched_cage_and_render_tissue": [
+        {
+          "native_date": 791.253091,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 32,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 833.5,
+          "world_body_shift_mm": 0.8700747750683924,
+          "exact_contact_points": 32,
+          "matched_optics": {
+            "20": [
+              0.24674679169807767,
+              0.24674679169807767
+            ],
+            "21": [
+              0.22812978330319805,
+              0.22812978330319805
+            ],
+            "22": [
+              0.24674679169807767,
+              0.24674679169807767
+            ],
+            "25": [
+              0.24674679169807767,
+              0.24674679169807767
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 835,
+          "world_body_shift_mm": 0.8903491268949908,
+          "exact_contact_points": 32,
+          "matched_optics": {
+            "20": [
+              0.24662347827900172,
+              0.24662347827900172
+            ],
+            "21": [
+              0.2280054300101242,
+              0.2280054300101242
+            ],
+            "22": [
+              0.24662347827900172,
+              0.24662347827900172
+            ],
+            "25": [
+              0.24662347827900172,
+              0.24662347827900172
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 835.5,
+          "world_body_shift_mm": 0.869339851029315,
+          "exact_contact_points": 32,
+          "matched_optics": {
+            "20": [
+              0.24658161421496277,
+              0.24658161421496277
+            ],
+            "21": [
+              0.2279632129159611,
+              0.2279632129159611
+            ],
+            "22": [
+              0.24658161421496277,
+              0.24658161421496277
+            ],
+            "25": [
+              0.24658161421496277,
+              0.24658161421496277
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 837.25,
+          "world_body_shift_mm": 0.7179181401949147,
+          "exact_contact_points": 32,
+          "matched_optics": {
+            "20": [
+              0.24644075588262548,
+              0.24644075588262548
+            ],
+            "21": [
+              0.22782116675736547,
+              0.22782116675736547
+            ],
+            "22": [
+              0.24644075588262548,
+              0.24644075588262548
+            ],
+            "25": [
+              0.24644075588262548,
+              0.24644075588262548
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 846.5,
+          "world_body_shift_mm": 0.4684525173566771,
+          "exact_contact_points": 32,
+          "matched_optics": {
+            "20": [
+              0.2463033873968284,
+              0.2463033873968284
+            ],
+            "21": [
+              0.22768263987439163,
+              0.22768263987439163
+            ],
+            "22": [
+              0.2463033873968284,
+              0.2463033873968284
+            ],
+            "25": [
+              0.2463033873968284,
+              0.2463033873968284
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 858.25,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 32,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 861.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 32,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 944.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 32,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 966.875,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 46,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 967.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 0,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 1018.0,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 22,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 1084.0,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 22,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        }
+      ],
+      "crest": 835
+    },
+    {
+      "subject": "A · arm5.side2__n4__pod__9",
+      "first_seed": 845.0,
+      "old_split": 943.0,
+      "old_shell_transfer": 968.0,
+      "parent": "Shoulder 5 · support pivot",
+      "matched_cage_and_render_tissue": [
+        {
+          "native_date": 786.046182,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 80,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 818.5,
+          "world_body_shift_mm": 0.46268791245548196,
+          "exact_contact_points": 80,
+          "matched_optics": {
+            "20": [
+              0.15916635938541795,
+              0.15916635938541795
+            ],
+            "21": [
+              0.1398108051374573,
+              0.1398108051374573
+            ],
+            "22": [
+              0.15916635938541795,
+              0.15916635938541795
+            ],
+            "25": [
+              0.15916635938541795,
+              0.15916635938541795
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 820,
+          "world_body_shift_mm": 0.4833375581428353,
+          "exact_contact_points": 80,
+          "matched_optics": {
+            "20": [
+              0.1591514896104122,
+              0.1591514896104122
+            ],
+            "21": [
+              0.1397958099690232,
+              0.1397958099690232
+            ],
+            "22": [
+              0.1591514896104122,
+              0.1591514896104122
+            ],
+            "25": [
+              0.1591514896104122,
+              0.1591514896104122
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 820.5,
+          "world_body_shift_mm": 0.48134576758880804,
+          "exact_contact_points": 80,
+          "matched_optics": {
+            "20": [
+              0.15914812136510276,
+              0.15914812136510276
+            ],
+            "21": [
+              0.13979241332006764,
+              0.13979241332006764
+            ],
+            "22": [
+              0.15914812136510276,
+              0.15914812136510276
+            ],
+            "25": [
+              0.15914812136510276,
+              0.15914812136510276
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 822.25,
+          "world_body_shift_mm": 0.45554188902828563,
+          "exact_contact_points": 80,
+          "matched_optics": {
+            "20": [
+              0.15914015013571797,
+              0.15914015013571797
+            ],
+            "21": [
+              0.1397843748711196,
+              0.1397843748711196
+            ],
+            "22": [
+              0.15914015013571797,
+              0.15914015013571797
+            ],
+            "25": [
+              0.15914015013571797,
+              0.15914015013571797
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 831.0,
+          "world_body_shift_mm": 0.019197751689824065,
+          "exact_contact_points": 80,
+          "matched_optics": {
+            "20": [
+              0.1590358395818539,
+              0.1590358395818539
+            ],
+            "21": [
+              0.13967918469009505,
+              0.13967918469009505
+            ],
+            "22": [
+              0.1590358395818539,
+              0.1590358395818539
+            ],
+            "25": [
+              0.1590358395818539,
+              0.1590358395818539
+            ]
+          },
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 842.25,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 80,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 845.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 80,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 943.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 80,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 967.875,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 80,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 968.5,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 0,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 1018.0,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 23,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        },
+        {
+          "native_date": 1084.0,
+          "world_body_shift_mm": 0.0,
+          "exact_contact_points": 23,
+          "matched_optics": {},
+          "same_object_and_seed_husk_world_transforms": true
+        }
+      ],
+      "crest": 820
+    }
+  ],
+  "readback_mode": "stock reopen of separate Tare",
+  "scope": "Matched disable/enable of the added Geometry Nodes only, in the original stock Blender engine. No whole-plant collision, field wind or device claim. Original visible seed, valve opening, shell transfer, landing, dormant canopy and next spring inherit exactly zero from this field."
+}

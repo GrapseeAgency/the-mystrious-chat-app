@@ -1,0 +1,70 @@
+{
+  "parent_SHA256": "002fa23474244fcae5739b3ac081c2a03ab86849b94708885104d7693c6ceb52",
+  "parent_commit": "cc33c5fe457f1102639bda72dd235e2b9e05622b",
+  "parent_tag": "tree-magnolia-38-the-falling-follicle",
+  "master_SHA256": "163c9ae17fc0fee89a84b66b22e8db44f4d61143087aad374106f763f2667b0d",
+  "master_bytes": 103782307,
+  "Blender_version": "4.3.2",
+  "calibration_SHA256": "26fa7e690ff733474e92dfb65bf297e23a0d8917697ac06ed8036cb45e1d6b68",
+  "author_python_SHA256": "80454758cabdc6f3828869fb84cc50bf21551a3874ea1c2359ff5cde026f48a4",
+  "changes": [
+    {
+      "scene": "01 • Magnolia | Orchard",
+      "actor": "Field / Fruit set",
+      "existing_group": "01 • The Falling Follicle · old fruit sites",
+      "additive_group": "01 • Where the Hull Comes to Rest",
+      "stationary_tangent_clearance_model_m": 0.00045,
+      "native_form_ground": 0.0,
+      "existing_stations": 28,
+      "actual_sampled_fruit_years": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "blend_out_original_canopy_sway": [
+        0.36,
+        1.0
+      ],
+      "final_contact_window_only": [
+        0.8,
+        1.0
+      ],
+      "fall_calendar_from_source": true
+    },
+    {
+      "scene": "04 • Anuxeve | Light-trained form",
+      "actor": "Profile / Fruit set",
+      "existing_group": "04 • The Falling Follicle · old fruit sites",
+      "additive_group": "04 • Where the Hull Comes to Rest",
+      "stationary_tangent_clearance_model_m": 0.00045,
+      "native_form_ground": -0.044,
+      "existing_stations": 12,
+      "actual_sampled_fruit_years": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "blend_out_original_canopy_sway": [
+        0.36,
+        1.0
+      ],
+      "final_contact_window_only": [
+        0.8,
+        1.0
+      ],
+      "fall_calendar_from_source": true
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "warm": {
+    "site": [
+      1.3126330375671387,
+      -1.3619881868362427,
+      6.517125129699707
+    ],
+    "beam": [
+      0.9382190704345703,
+      -0.2894505560398102,
+      0.18964003026485443
+    ],
+    "distance": 0.86,
+    "lens": 69.0,
+    "original_nearby_corymbs": 16,
+    "basis_frame": 1594,
+    "original_bank": "03 • Axillary clusters",
+    "template": "Cluster 07 | 3 flowers",
+    "original_open_scale": 0.22529678473777345,
+    "projected_nearest_m": 0.10139244049787521,
+    "prior_raw_index": 9303,
+    "relative": 0.8692642450332642
+  },
+  "cool": {
+    "site": [
+      -1.5163393020629883,
+      1.1520134210586548,
+      4.699849605560303
+    ],
+    "beam": [
+      0.9382190704345703,
+      -0.2894505560398102,
+      0.18964003026485443
+    ],
+    "distance": 0.86,
+    "lens": 69.0,
+    "original_nearby_corymbs": 31,
+    "basis_frame": 1594,
+    "original_bank": "03 • Axillary clusters",
+    "template": "Cluster 14 | 2 flowers",
+    "original_open_scale": 0.7982450936462651,
+    "projected_nearest_m": 0.04273424297571182,
+    "prior_raw_index": 3881,
+    "relative": -0.956570029258728
+  }
+}

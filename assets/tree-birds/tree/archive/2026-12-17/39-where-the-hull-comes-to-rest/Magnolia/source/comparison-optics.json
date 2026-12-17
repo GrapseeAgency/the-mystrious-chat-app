@@ -1,0 +1,84 @@
+{
+  "Rest-start": {
+    "tag": "01",
+    "frame": 9844,
+    "lens": 60,
+    "origin": [
+      -1.5318361043930053,
+      -5.162575073242188,
+      0.173
+    ],
+    "aim": [
+      -1.3158361043930054,
+      -4.848575073242188,
+      0.019
+    ],
+    "size": [
+      360,
+      360
+    ],
+    "samples": 16,
+    "instance_focus": "3"
+  },
+  "Rest-hold": {
+    "tag": "01",
+    "frame": 9849,
+    "lens": 60,
+    "origin": [
+      -1.5318361043930053,
+      -5.162575073242188,
+      0.173
+    ],
+    "aim": [
+      -1.3158361043930054,
+      -4.848575073242188,
+      0.019
+    ],
+    "size": [
+      360,
+      360
+    ],
+    "samples": 16,
+    "instance_focus": "3"
+  },
+  "Original-first-growth": {
+    "tag": "01",
+    "frame": 1272,
+    "origin": [
+      0.14,
+      -0.7,
+      0.34
+    ],
+    "aim": [
+      0,
+      0,
+      0.158
+    ],
+    "lens": 57,
+    "size": [
+      390,
+      390
+    ],
+    "samples": 21
+  },
+  "Mature-frame-inherited": {
+    "tag": "04",
+    "frame": 9849,
+    "stock": "Grove \u2022 full profile",
+    "size": [
+      276,
+      544
+    ],
+    "samples": 13
+  },
+  "Before-drop-control": {
+    "tag": "04",
+    "frame": 9825,
+    "stock": "Grove \u2022 full profile",
+    "size": [
+      276,
+      544
+    ],
+    "samples": 13
+  }
+}

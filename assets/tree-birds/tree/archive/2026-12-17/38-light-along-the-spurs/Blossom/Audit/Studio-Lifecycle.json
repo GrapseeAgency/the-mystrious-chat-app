@@ -1,0 +1,1054 @@
+{
+  "source_sha256": "898dcde87ed0479f99faea49fd6fbff6a412f72ca75ac358e78e8c4d98bcc815",
+  "current_sha256": "e3a815de55a4551ef73c3a5fbaade316f97450c15b6cc3b397e9e01b21c4aba7",
+  "same_native_tree_and_lens": true,
+  "observations": [
+    {
+      "stage": "first planted graft",
+      "frame": 1,
+      "reference": {
+        "whole_permanent_wood_pose_sha256": "4241743af93f488f2e1eb78df8d0a9d387c9dd4277bd6e6bc8462b39b144393b",
+        "visible_permanent_axes": 1,
+        "wood_min_m": [
+          -0.0009851495269685984,
+          -0.033219289034605026,
+          -0.000354908435838297
+        ],
+        "wood_max_m": [
+          0.07409635186195374,
+          0.004183019977062941,
+          0.5476317405700684
+        ],
+        "bole_span_at_20cm_mm": [
+          9.132657874639637,
+          9.176226683196472
+        ],
+        "camera": {
+          "name": "Yoshino | from a single bud",
+          "world": [
+            [
+              0.9990646243095398,
+              0.032211173325777054,
+              -0.028849590569734573,
+              0.06558346003293991
+            ],
+            [
+              -0.04324186220765114,
+              0.7442103624343872,
+              -0.6665441393852234,
+              -0.059178225696086884
+            ],
+            [
+              -6.119309503560544e-09,
+              0.6671682000160217,
+              0.7449070811271667,
+              0.5791981816291809
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "optics": [
+            84.0,
+            36.0,
+            24.0,
+            0.0,
+            0.0,
+            "PERSP",
+            960,
+            720
+          ],
+          "projected_world_box_corners_ndc_xy": [
+            [
+              -3.5569534301757812,
+              -2.071056604385376
+            ],
+            [
+              0.91949862241745,
+              1.7430825233459473
+            ]
+          ]
+        },
+        "attached_leaf_instances": 18,
+        "bloom_bank_instances": 0,
+        "petal_motion_bank_instances": 0,
+        "selected_floor_layer_instances": 0,
+        "bloom_bank_scale_area_proxy": 0
+      },
+      "edition_differences": {},
+      "wood_and_view_exact": true
+    },
+    {
+      "stage": "early growing stem",
+      "frame": 233,
+      "reference": {
+        "whole_permanent_wood_pose_sha256": "b3e5529f0cbf5f064fe945e9a8edd750bef022f0743ce4c102c7707a348910d8",
+        "visible_permanent_axes": 3,
+        "wood_min_m": [
+          -0.24095937609672546,
+          -0.054226793348789215,
+          -0.00045387650607153773
+        ],
+        "wood_max_m": [
+          0.13692009449005127,
+          0.15652018785476685,
+          3.323127031326294
+        ],
+        "bole_span_at_20cm_mm": [
+          37.59885261117699,
+          37.779311404113805
+        ],
+        "camera": {
+          "name": "Yoshino | from a single bud",
+          "world": [
+            [
+              0.9990646243095398,
+              0.032211173325777054,
+              -0.028849590569734573,
+              -0.005118081346154213
+            ],
+            [
+              -0.04324186220765114,
+              0.7442103624343872,
+              -0.6665441393852234,
+              0.0005055814981460571
+            ],
+            [
+              -6.119309503560544e-09,
+              0.6671682000160217,
+              0.7449070811271667,
+              0.7770097255706787
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "optics": [
+            84.0,
+            36.0,
+            24.0,
+            0.0,
+            0.0,
+            "PERSP",
+            960,
+            720
+          ],
+          "projected_world_box_corners_ndc_xy": [
+            [
+              -0.5156879425048828,
+              -2.792112350463867
+            ],
+            [
+              1.1156964302062988,
+              -1.3018399477005005
+            ]
+          ]
+        },
+        "attached_leaf_instances": 302,
+        "bloom_bank_instances": 0,
+        "petal_motion_bank_instances": 0,
+        "selected_floor_layer_instances": 0,
+        "bloom_bank_scale_area_proxy": 0
+      },
+      "edition_differences": {},
+      "wood_and_view_exact": true
+    },
+    {
+      "stage": "juvenile scaffold",
+      "frame": 547,
+      "reference": {
+        "whole_permanent_wood_pose_sha256": "982577e32e4243c8beb63f771ab6e8cddcbf9e060ea04050c3dadec63b3d4ce0",
+        "visible_permanent_axes": 23,
+        "wood_min_m": [
+          -1.3428839445114136,
+          -0.7762395143508911,
+          -0.0005462912959046662
+        ],
+        "wood_max_m": [
+          0.8828979134559631,
+          0.8990376591682434,
+          6.427465915679932
+        ],
+        "bole_span_at_20cm_mm": [
+          95.24505107661022,
+          96.2692756489156
+        ],
+        "camera": {
+          "name": "Yoshino | from a single bud",
+          "world": [
+            [
+              0.9990646243095398,
+              0.032211173325777054,
+              -0.028849590569734573,
+              -0.045229196548461914
+            ],
+            [
+              -0.04324186220765114,
+              0.7442103624343872,
+              -0.6665441393852234,
+              0.03034026362001896
+            ],
+            [
+              -6.119309503560544e-09,
+              0.6671682000160217,
+              0.7449070811271667,
+              0.07505189627408981
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "optics": [
+            84.0,
+            36.0,
+            24.0,
+            0.0,
+            0.0,
+            "PERSP",
+            960,
+            720
+          ],
+          "projected_world_box_corners_ndc_xy": [
+            [
+              -4.706000328063965,
+              -3.2055327892303467
+            ],
+            [
+              6.174562454223633,
+              4.749201774597168
+            ]
+          ]
+        },
+        "attached_leaf_instances": 569,
+        "bloom_bank_instances": 0,
+        "petal_motion_bank_instances": 0,
+        "selected_floor_layer_instances": 0,
+        "bloom_bank_scale_area_proxy": 0
+      },
+      "edition_differences": {},
+      "wood_and_view_exact": true
+    },
+    {
+      "stage": "established young canopy",
+      "frame": 843,
+      "reference": {
+        "whole_permanent_wood_pose_sha256": "533eb5aad9fa63f082f4b60067be371576f75a147e8165d3dd952d19a753eb7f",
+        "visible_permanent_axes": 264,
+        "wood_min_m": [
+          -1.8913490772247314,
+          -1.340753436088562,
+          -0.0004942463710904121
+        ],
+        "wood_max_m": [
+          1.3696154356002808,
+          1.9414829015731812,
+          7.409550666809082
+        ],
+        "bole_span_at_20cm_mm": [
+          199.92506315150888,
+          204.49533863721274
+        ],
+        "camera": {
+          "name": "Yoshino | from a single bud",
+          "world": [
+            [
+              0.9990646243095398,
+              0.032211173325777054,
+              -0.028849590569734573,
+              -0.04560377448797226
+            ],
+            [
+              -0.04324186220765114,
+              0.7442103624343872,
+              -0.6665441393852234,
+              0.03007241152226925
+            ],
+            [
+              -6.119309503560544e-09,
+              0.6671682000160217,
+              0.7449070811271667,
+              0.07514399290084839
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "optics": [
+            84.0,
+            36.0,
+            24.0,
+            0.0,
+            0.0,
+            "PERSP",
+            960,
+            720
+          ],
+          "projected_world_box_corners_ndc_xy": [
+            [
+              -3.709696054458618,
+              -4.2705183029174805
+            ],
+            [
+              5.073137283325195,
+              4.40557861328125
+            ]
+          ]
+        },
+        "attached_leaf_instances": 5599,
+        "bloom_bank_instances": 23,
+        "petal_motion_bank_instances": 1083,
+        "selected_floor_layer_instances": 475,
+        "bloom_bank_scale_area_proxy": 0.1342440778881624
+      },
+      "edition_differences": {},
+      "wood_and_view_exact": true
+    },
+    {
+      "stage": "first mature spring",
+      "frame": 1382,
+      "reference": {
+        "whole_permanent_wood_pose_sha256": "92adca06ac3b39430b56203ec6b79f93e9ea8495083bb95700648bb6c23e99b7",
+        "visible_permanent_axes": 1503,
+        "wood_min_m": [
+          -2.1998300552368164,
+          -1.8540654182434082,
+          -0.0003961699840147048
+        ],
+        "wood_max_m": [
+          1.9513918161392212,
+          2.103257417678833,
+          7.538858413696289
+        ],
+        "bole_span_at_20cm_mm": [
+          367.6189718539396,
+          376.04390216281064
+        ],
+        "camera": {
+          "name": "Yoshino | from a single bud",
+          "world": [
+            [
+              0.9990646243095398,
+              0.032211173325777054,
+              -0.028849590569734573,
+              -0.04598125070333481
+            ],
+            [
+              -0.04324186220765114,
+              0.7442103624343872,
+              -0.6665441393852234,
+              0.02978803776204586
+            ],
+            [
+              -6.119309503560544e-09,
+              0.6671682000160217,
+              0.7449070811271667,
+              0.07525074481964111
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "optics": [
+            84.0,
+            36.0,
+            24.0,
+            0.0,
+            0.0,
+            "PERSP",
+            960,
+            720
+          ],
+          "projected_world_box_corners_ndc_xy": [
+            [
+              -3.7447762489318848,
+              -4.47392463684082
+            ],
+            [
+              4.329587936401367,
+              4.282592296600342
+            ]
+          ]
+        },
+        "attached_leaf_instances": 578,
+        "bloom_bank_instances": 24307,
+        "petal_motion_bank_instances": 464,
+        "selected_floor_layer_instances": 0,
+        "bloom_bank_scale_area_proxy": 81720.22984817624
+      },
+      "edition_differences": {},
+      "wood_and_view_exact": true
+    },
+    {
+      "stage": "summer canopy",
+      "frame": 1456,
+      "reference": {
+        "whole_permanent_wood_pose_sha256": "41db82c0bd37e10563532bb71b3085ed26deeb78d81321bad8fd32cdda37fd2e",
+        "visible_permanent_axes": 1503,
+        "wood_min_m": [
+          -2.2439637184143066,
+          -1.858520269393921,
+          -0.0003926028439309448
+        ],
+        "wood_max_m": [
+          1.9845341444015503,
+          2.1140177249908447,
+          7.52197790145874
+        ],
+        "bole_span_at_20cm_mm": [
+          378.89389238476343,
+          387.30373608497814
+        ],
+        "camera": {
+          "name": "Yoshino | from a single bud",
+          "world": [
+            [
+              0.9990646243095398,
+              0.032211173325777054,
+              -0.028849590569734573,
+              -0.045990951359272
+            ],
+            [
+              -0.04324186220765114,
+              0.7442103624343872,
+              -0.6665441393852234,
+              0.0297760721296072
+            ],
+            [
+              -6.119309503560544e-09,
+              0.6671682000160217,
+              0.7449070811271667,
+              0.07525479793548584
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "optics": [
+            84.0,
+            36.0,
+            24.0,
+            0.0,
+            0.0,
+            "PERSP",
+            960,
+            720
+          ],
+          "projected_world_box_corners_ndc_xy": [
+            [
+              -3.80530047416687,
+              -4.497403621673584
+            ],
+            [
+              4.397690773010254,
+              4.282052516937256
+            ]
+          ]
+        },
+        "attached_leaf_instances": 46450,
+        "bloom_bank_instances": 1639,
+        "petal_motion_bank_instances": 3422,
+        "selected_floor_layer_instances": 0,
+        "bloom_bank_scale_area_proxy": 5051.761058457196
+      },
+      "edition_differences": {},
+      "wood_and_view_exact": true
+    },
+    {
+      "stage": "autumn transition",
+      "frame": 1522,
+      "reference": {
+        "whole_permanent_wood_pose_sha256": "26ab76fedab858c27d08c66459eff4aff4d36f32230906219a9e6594563cb7f9",
+        "visible_permanent_axes": 1503,
+        "wood_min_m": [
+          -2.221499443054199,
+          -1.8237895965576172,
+          -0.00039139293949119747
+        ],
+        "wood_max_m": [
+          1.9654698371887207,
+          2.084578514099121,
+          7.523638725280762
+        ],
+        "bole_span_at_20cm_mm": [
+          380.9762458026158,
+          389.3847444593884
+        ],
+        "camera": {
+          "name": "Yoshino | from a single bud",
+          "world": [
+            [
+              0.9990646243095398,
+              0.032211173325777054,
+              -0.028849590569734573,
+              -0.04599526524543762
+            ],
+            [
+              -0.04324186220765114,
+              0.7442103624343872,
+              -0.6665441393852234,
+              0.02977144531905651
+            ],
+            [
+              -6.119309503560544e-09,
+              0.6671682000160217,
+              0.7449070811271667,
+              0.07525621354579926
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "optics": [
+            84.0,
+            36.0,
+            24.0,
+            0.0,
+            0.0,
+            "PERSP",
+            960,
+            720
+          ],
+          "projected_world_box_corners_ndc_xy": [
+            [
+              -3.8493432998657227,
+              -4.455277919769287
+            ],
+            [
+              4.433036804199219,
+              4.288271903991699
+            ]
+          ]
+        },
+        "attached_leaf_instances": 46184,
+        "bloom_bank_instances": 0,
+        "petal_motion_bank_instances": 0,
+        "selected_floor_layer_instances": 0,
+        "bloom_bank_scale_area_proxy": 0
+      },
+      "edition_differences": {},
+      "wood_and_view_exact": true
+    },
+    {
+      "stage": "winter rest",
+      "frame": 1567,
+      "reference": {
+        "whole_permanent_wood_pose_sha256": "0ee51e7bdf122136d335f0e9e6434e243c61975824a6b31e3b676c72e840bd75",
+        "visible_permanent_axes": 1503,
+        "wood_min_m": [
+          -2.2031493186950684,
+          -1.842186450958252,
+          -0.00040178396739065647
+        ],
+        "wood_max_m": [
+          1.9168282747268677,
+          2.0468318462371826,
+          7.5498247146606445
+        ],
+        "bole_span_at_20cm_mm": [
+          380.976697567142,
+          389.36673117873084
+        ],
+        "camera": {
+          "name": "Yoshino | from a single bud",
+          "world": [
+            [
+              0.9990646243095398,
+              0.032211173325777054,
+              -0.028849590569734573,
+              -0.04601210355758667
+            ],
+            [
+              -0.04324186220765114,
+              0.7442103624343872,
+              -0.6665441393852234,
+              0.029780900105834007
+            ],
+            [
+              -6.119309503560544e-09,
+              0.6671682000160217,
+              0.7449070811271667,
+              0.07524585723876953
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "optics": [
+            84.0,
+            36.0,
+            24.0,
+            0.0,
+            0.0,
+            "PERSP",
+            960,
+            720
+          ],
+          "projected_world_box_corners_ndc_xy": [
+            [
+              -3.6986911296844482,
+              -4.391374588012695
+            ],
+            [
+              4.3605732917785645,
+              4.284481525421143
+            ]
+          ]
+        },
+        "attached_leaf_instances": 0,
+        "bloom_bank_instances": 0,
+        "petal_motion_bank_instances": 0,
+        "selected_floor_layer_instances": 5850,
+        "bloom_bank_scale_area_proxy": 0
+      },
+      "edition_differences": {},
+      "wood_and_view_exact": true
+    },
+    {
+      "stage": "return opening, half-step before",
+      "frame": 1590.5,
+      "reference": {
+        "whole_permanent_wood_pose_sha256": "3845e7361c26b978672a233fc2a8db819ff32e0f5d845e9455d49b42a4c68664",
+        "visible_permanent_axes": 1503,
+        "wood_min_m": [
+          -2.241816759109497,
+          -1.8444435596466064,
+          -0.00038735117414034903
+        ],
+        "wood_max_m": [
+          1.9075311422348022,
+          2.0436060428619385,
+          7.552926063537598
+        ],
+        "bole_span_at_20cm_mm": [
+          380.9750612019849,
+          389.3930511687784
+        ],
+        "camera": {
+          "name": "Yoshino | from a single bud",
+          "world": [
+            [
+              0.9990646243095398,
+              0.032211173325777054,
+              -0.028849590569734573,
+              -0.046005189418792725
+            ],
+            [
+              -0.04324186220765114,
+              0.7442103624343872,
+              -0.6665441393852234,
+              0.029758496209979057
+            ],
+            [
+              -6.119309503560544e-09,
+              0.6671682000160217,
+              0.7449070811271667,
+              0.07526077330112457
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "optics": [
+            84.0,
+            36.0,
+            24.0,
+            0.0,
+            0.0,
+            "PERSP",
+            960,
+            720
+          ],
+          "projected_world_box_corners_ndc_xy": [
+            [
+              -3.673312187194824,
+              -4.385395050048828
+            ],
+            [
+              4.424155235290527,
+              4.284002304077148
+            ]
+          ]
+        },
+        "attached_leaf_instances": 0,
+        "bloom_bank_instances": 18318,
+        "petal_motion_bank_instances": 0,
+        "selected_floor_layer_instances": 5850,
+        "bloom_bank_scale_area_proxy": 6668.699103094502
+      },
+      "edition_differences": {
+        "bloom_bank_instances": {
+          "reference": 18318,
+          "edit": 18054
+        },
+        "bloom_bank_scale_area_proxy": {
+          "reference": 6668.699103094502,
+          "edit": 7248.679221041828
+        }
+      },
+      "wood_and_view_exact": true
+    },
+    {
+      "stage": "return opening",
+      "frame": 1591,
+      "reference": {
+        "whole_permanent_wood_pose_sha256": "197d8eb5c9e660646ce9e6784273c56ee451baf22cf5fd8353faeef3c1dbffd5",
+        "visible_permanent_axes": 1503,
+        "wood_min_m": [
+          -2.242231607437134,
+          -1.844606876373291,
+          -0.00038745332858525217
+        ],
+        "wood_max_m": [
+          1.9070442914962769,
+          2.043027877807617,
+          7.552899360656738
+        ],
+        "bole_span_at_20cm_mm": [
+          380.97506833720576,
+          389.39288065832164
+        ],
+        "camera": {
+          "name": "Yoshino | from a single bud",
+          "world": [
+            [
+              0.9990646243095398,
+              0.032211173325777054,
+              -0.028849590569734573,
+              -0.04600510001182556
+            ],
+            [
+              -0.04324186220765114,
+              0.7442103624343872,
+              -0.6665441393852234,
+              0.029758723452687263
+            ],
+            [
+              -6.119309503560544e-09,
+              0.6671682000160217,
+              0.7449070811271667,
+              0.07526064664125443
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "optics": [
+            84.0,
+            36.0,
+            24.0,
+            0.0,
+            0.0,
+            "PERSP",
+            960,
+            720
+          ],
+          "projected_world_box_corners_ndc_xy": [
+            [
+              -3.6718759536743164,
+              -4.384603977203369
+            ],
+            [
+              4.424533843994141,
+              4.283968925476074
+            ]
+          ]
+        },
+        "attached_leaf_instances": 0,
+        "bloom_bank_instances": 18963,
+        "petal_motion_bank_instances": 0,
+        "selected_floor_layer_instances": 5850,
+        "bloom_bank_scale_area_proxy": 7603.013620618923
+      },
+      "edition_differences": {
+        "bloom_bank_instances": {
+          "reference": 18963,
+          "edit": 18743
+        },
+        "bloom_bank_scale_area_proxy": {
+          "reference": 7603.013620618923,
+          "edit": 8186.97084330701
+        }
+      },
+      "wood_and_view_exact": true
+    },
+    {
+      "stage": "return opening, half-step after",
+      "frame": 1591.5,
+      "reference": {
+        "whole_permanent_wood_pose_sha256": "244a9f3f14cc23c23a76432c2434e42eb31d84dad9711a73f7b6308d580b58c5",
+        "visible_permanent_axes": 1503,
+        "wood_min_m": [
+          -2.2424190044403076,
+          -1.8443529605865479,
+          -0.0003876565024256706
+        ],
+        "wood_max_m": [
+          1.9071025848388672,
+          2.042664051055908,
+          7.552452564239502
+        ],
+        "bole_span_at_20cm_mm": [
+          380.9750885984939,
+          389.3924981511493
+        ],
+        "camera": {
+          "name": "Yoshino | from a single bud",
+          "world": [
+            [
+              0.9990646243095398,
+              0.032211173325777054,
+              -0.028849590569734573,
+              -0.046005114912986755
+            ],
+            [
+              -0.04324186220765114,
+              0.7442103624343872,
+              -0.6665441393852234,
+              0.029759077355265617
+            ],
+            [
+              -6.119309503560544e-09,
+              0.6671682000160217,
+              0.7449070811271667,
+              0.0752604529261589
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "optics": [
+            84.0,
+            36.0,
+            24.0,
+            0.0,
+            0.0,
+            "PERSP",
+            960,
+            720
+          ],
+          "projected_world_box_corners_ndc_xy": [
+            [
+              -3.6725995540618896,
+              -4.384288311004639
+            ],
+            [
+              4.425412654876709,
+              4.28401517868042
+            ]
+          ]
+        },
+        "attached_leaf_instances": 0,
+        "bloom_bank_instances": 19559,
+        "petal_motion_bank_instances": 0,
+        "selected_floor_layer_instances": 5850,
+        "bloom_bank_scale_area_proxy": 8625.185670579616
+      },
+      "edition_differences": {
+        "bloom_bank_instances": {
+          "reference": 19559,
+          "edit": 19386
+        },
+        "bloom_bank_scale_area_proxy": {
+          "reference": 8625.185670579616,
+          "edit": 9207.529881029574
+        }
+      },
+      "wood_and_view_exact": true
+    },
+    {
+      "stage": "later spring, after pocket correction has ended",
+      "frame": 1623,
+      "reference": {
+        "whole_permanent_wood_pose_sha256": "db2d08383423aee9759e0e786ba0fbbd8231aa7455cde7d8769bb5c464b4c27b",
+        "visible_permanent_axes": 1503,
+        "wood_min_m": [
+          -2.2170321941375732,
+          -1.839505672454834,
+          -0.0004037449252791703
+        ],
+        "wood_max_m": [
+          1.9526946544647217,
+          2.082721471786499,
+          7.519479274749756
+        ],
+        "bole_span_at_20cm_mm": [
+          380.97701171969186,
+          389.36309137282007
+        ],
+        "camera": {
+          "name": "Yoshino | from a single bud",
+          "world": [
+            [
+              0.9990646243095398,
+              0.032211173325777054,
+              -0.028849590569734573,
+              -0.046011894941329956
+            ],
+            [
+              -0.04324186220765114,
+              0.7442103624343872,
+              -0.6665441393852234,
+              0.029784539714455605
+            ],
+            [
+              -6.119309503560544e-09,
+              0.6671682000160217,
+              0.7449070811271667,
+              0.07524380087852478
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "optics": [
+            84.0,
+            36.0,
+            24.0,
+            0.0,
+            0.0,
+            "PERSP",
+            960,
+            720
+          ],
+          "projected_world_box_corners_ndc_xy": [
+            [
+              -3.782771587371826,
+              -4.4536004066467285
+            ],
+            [
+              4.390899658203125,
+              4.285254955291748
+            ]
+          ]
+        },
+        "attached_leaf_instances": 578,
+        "bloom_bank_instances": 24494,
+        "petal_motion_bank_instances": 464,
+        "selected_floor_layer_instances": 5846,
+        "bloom_bank_scale_area_proxy": 82212.10164818168
+      },
+      "edition_differences": {},
+      "wood_and_view_exact": true
+    },
+    {
+      "stage": "summer after return",
+      "frame": 1702,
+      "reference": {
+        "whole_permanent_wood_pose_sha256": "adb434af78f6c74ef79f9b410b7c3a8afd60a12f64a29300a81ade7278525492",
+        "visible_permanent_axes": 1503,
+        "wood_min_m": [
+          -2.2729055881500244,
+          -1.872273325920105,
+          -0.00039485361776314676
+        ],
+        "wood_max_m": [
+          2.065574884414673,
+          2.1767616271972656,
+          7.606947422027588
+        ],
+        "bole_span_at_20cm_mm": [
+          393.4030417490389,
+          401.7899998337
+        ],
+        "camera": {
+          "name": "Yoshino | from a single bud",
+          "world": [
+            [
+              0.9990646243095398,
+              0.032211173325777054,
+              -0.028849590569734573,
+              -0.046017616987228394
+            ],
+            [
+              -0.04324186220765114,
+              0.7442103624343872,
+              -0.6665441393852234,
+              0.029835084453225136
+            ],
+            [
+              -6.119309503560544e-09,
+              0.6671682000160217,
+              0.7449070811271667,
+              0.07525214552879333
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "optics": [
+            84.0,
+            36.0,
+            24.0,
+            0.0,
+            0.0,
+            "PERSP",
+            960,
+            720
+          ],
+          "projected_world_box_corners_ndc_xy": [
+            [
+              -3.9450621604919434,
+              -4.554172515869141
+            ],
+            [
+              4.418757438659668,
+              4.280210018157959
+            ]
+          ]
+        },
+        "attached_leaf_instances": 48883,
+        "bloom_bank_instances": 1651,
+        "petal_motion_bank_instances": 309,
+        "selected_floor_layer_instances": 883,
+        "bloom_bank_scale_area_proxy": 4109.5190193338785
+      },
+      "edition_differences": {},
+      "wood_and_view_exact": true
+    }
+  ],
+  "limits": [
+    "Exact decoded Blender samples, not a device or new frame renders.",
+    "Camera projected bound is the full permanent-wood world box, not an occlusion-resolved image silhouette.",
+    "Most woody motion, leaf flutter and ground/season succession are inherited authored mechanics, not independently simulated.",
+    "Aperture follows normalized stage-scale rather than individual petals visibly unfolding. Short subframes exercise that phase entry, not a season-long dynamics or collision test."
+  ]
+}

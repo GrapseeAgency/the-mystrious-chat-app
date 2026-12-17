@@ -1,0 +1,21 @@
+{
+  "scope": "Streamed decoded Blender contents with overlap for exact pattern scanning. No published byte changed.",
+  "files": [
+    {
+      "filename": "Yoshino-Light-Along-the-Spurs-Studio.blend",
+      "bytes": 79057025,
+      "sha256": "e3a815de55a4551ef73c3a5fbaade316f97450c15b6cc3b397e9e01b21c4aba7",
+      "decoded_bytes": 507945078,
+      "decoded_sha256": "71224d713c2809d7d0a1452143d48dc4c33806246bd919b373ef133af49c570d",
+      "host_or_private_patterns_found": []
+    },
+    {
+      "filename": "Yoshino-Light-Along-the-Spurs-Profile.blend",
+      "bytes": 91956621,
+      "sha256": "3b7ae8478bac3db4baa408c77d6a95ab780303d4386c9dede9436ff1bb8d8d56",
+      "decoded_bytes": 570791066,
+      "decoded_sha256": "0eb82082c933711462fb5027dc767a739bf601c543df1cfc3147eeac724b1e0c",
+      "host_or_private_patterns_found": []
+    }
+  ]
+}

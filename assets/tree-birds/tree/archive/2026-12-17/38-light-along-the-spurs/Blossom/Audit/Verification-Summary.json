@@ -1,0 +1,551 @@
+{
+  "views": {
+    "Studio": {
+      "exact_master_sha256": "e3a815de55a4551ef73c3a5fbaade316f97450c15b6cc3b397e9e01b21c4aba7",
+      "native_dates": 46,
+      "rooted_sites": 24310,
+      "original_three_flight_stations_exact": 3,
+      "changed_opening_dates": 14,
+      "calendars_and_cameras_exact": true,
+      "changed_axillary_corymbs_at_1591": 14029,
+      "exact_paired_return_field": {
+        "03 • Axillary clusters": {
+          "the_same_bud_bank": "02 • Imbricate buds",
+          "paired_native_station_count": 19824,
+          "float_field_sha256": "a9dedca38b4b97f7f39f64235a5c286dcdcc35aa5cf05d03021d93829c940068",
+          "exact_protected_ids": []
+        },
+        "Fan | clustered flowers": {
+          "the_same_bud_bank": "Fan | dormant buds",
+          "paired_native_station_count": 4486,
+          "float_field_sha256": "df1d131e30245b536be284572fbfa9a79a30b83732e7b02a2e343a949515dddf",
+          "exact_protected_ids": [
+            450,
+            464,
+            513
+          ]
+        }
+      },
+      "relative_axillary_scale_area_proxies_percent": {
+        "1591": {
+          "exposure_facing_percent": 58.11084823494417,
+          "shade_facing_percent": -24.141621008224668
+        },
+        "1594": {
+          "exposure_facing_percent": 41.320387317168404,
+          "shade_facing_percent": -20.996492558984382
+        },
+        "1597": {
+          "exposure_facing_percent": 29.308763755023026,
+          "shade_facing_percent": -17.655943983219867
+        },
+        "1619": {
+          "exposure_facing_percent": 0.0,
+          "shade_facing_percent": 0.0
+        }
+      },
+      "chosen_worst_spatial_drift_m": 0.0,
+      "original_protected_misc_dates": [
+        1,
+        58,
+        78,
+        181,
+        1282,
+        1358,
+        1382,
+        1456,
+        1522,
+        1567,
+        1571,
+        1619,
+        1623,
+        1688,
+        1702
+      ],
+      "whole_tree_same_lens_lifecycle": [
+        {
+          "frame": 1,
+          "stage": "first planted graft",
+          "wood_height_m": 0.5476,
+          "visible_permanent_axes": 1,
+          "attached_leaf_instances": 18,
+          "observed_lens": "Yoshino | from a single bud"
+        },
+        {
+          "frame": 233,
+          "stage": "early growing stem",
+          "wood_height_m": 3.3231,
+          "visible_permanent_axes": 3,
+          "attached_leaf_instances": 302,
+          "observed_lens": "Yoshino | from a single bud"
+        },
+        {
+          "frame": 547,
+          "stage": "juvenile scaffold",
+          "wood_height_m": 6.4275,
+          "visible_permanent_axes": 23,
+          "attached_leaf_instances": 569,
+          "observed_lens": "Yoshino | from a single bud"
+        },
+        {
+          "frame": 843,
+          "stage": "established young canopy",
+          "wood_height_m": 7.4096,
+          "visible_permanent_axes": 264,
+          "attached_leaf_instances": 5599,
+          "observed_lens": "Yoshino | from a single bud"
+        },
+        {
+          "frame": 1382,
+          "stage": "first mature spring",
+          "wood_height_m": 7.5389,
+          "visible_permanent_axes": 1503,
+          "attached_leaf_instances": 578,
+          "observed_lens": "Yoshino | from a single bud"
+        },
+        {
+          "frame": 1456,
+          "stage": "summer canopy",
+          "wood_height_m": 7.522,
+          "visible_permanent_axes": 1503,
+          "attached_leaf_instances": 46450,
+          "observed_lens": "Yoshino | from a single bud"
+        },
+        {
+          "frame": 1522,
+          "stage": "autumn transition",
+          "wood_height_m": 7.5236,
+          "visible_permanent_axes": 1503,
+          "attached_leaf_instances": 46184,
+          "observed_lens": "Yoshino | from a single bud"
+        },
+        {
+          "frame": 1567,
+          "stage": "winter rest",
+          "wood_height_m": 7.5498,
+          "visible_permanent_axes": 1503,
+          "attached_leaf_instances": 0,
+          "observed_lens": "Yoshino | from a single bud"
+        },
+        {
+          "frame": 1590.5,
+          "stage": "return opening, half-step before",
+          "wood_height_m": 7.5529,
+          "visible_permanent_axes": 1503,
+          "attached_leaf_instances": 0,
+          "observed_lens": "Yoshino | from a single bud"
+        },
+        {
+          "frame": 1591,
+          "stage": "return opening",
+          "wood_height_m": 7.5529,
+          "visible_permanent_axes": 1503,
+          "attached_leaf_instances": 0,
+          "observed_lens": "Yoshino | from a single bud"
+        },
+        {
+          "frame": 1591.5,
+          "stage": "return opening, half-step after",
+          "wood_height_m": 7.5525,
+          "visible_permanent_axes": 1503,
+          "attached_leaf_instances": 0,
+          "observed_lens": "Yoshino | from a single bud"
+        },
+        {
+          "frame": 1623,
+          "stage": "later spring, after pocket correction has ended",
+          "wood_height_m": 7.5195,
+          "visible_permanent_axes": 1503,
+          "attached_leaf_instances": 578,
+          "observed_lens": "Yoshino | from a single bud"
+        },
+        {
+          "frame": 1702,
+          "stage": "summer after return",
+          "wood_height_m": 7.6069,
+          "visible_permanent_axes": 1503,
+          "attached_leaf_instances": 48883,
+          "observed_lens": "Yoshino | from a single bud"
+        }
+      ],
+      "exact_named_lens_samples": 39
+    },
+    "Profile": {
+      "exact_master_sha256": "3b7ae8478bac3db4baa408c77d6a95ab780303d4386c9dede9436ff1bb8d8d56",
+      "native_dates": 46,
+      "rooted_sites": 24310,
+      "original_three_flight_stations_exact": 3,
+      "changed_opening_dates": 14,
+      "calendars_and_cameras_exact": true,
+      "changed_axillary_corymbs_at_1591": 14029,
+      "exact_paired_return_field": {
+        "03 • Axillary clusters": {
+          "the_same_bud_bank": "02 • Imbricate buds",
+          "paired_native_station_count": 19824,
+          "float_field_sha256": "a9dedca38b4b97f7f39f64235a5c286dcdcc35aa5cf05d03021d93829c940068",
+          "exact_protected_ids": []
+        },
+        "Fan | clustered flowers": {
+          "the_same_bud_bank": "Fan | dormant buds",
+          "paired_native_station_count": 4486,
+          "float_field_sha256": "df1d131e30245b536be284572fbfa9a79a30b83732e7b02a2e343a949515dddf",
+          "exact_protected_ids": [
+            450,
+            464,
+            513
+          ]
+        }
+      },
+      "relative_axillary_scale_area_proxies_percent": {
+        "1591": {
+          "exposure_facing_percent": 58.11084823494417,
+          "shade_facing_percent": -24.141621008224668
+        },
+        "1594": {
+          "exposure_facing_percent": 41.320387317168404,
+          "shade_facing_percent": -20.996492558984382
+        },
+        "1597": {
+          "exposure_facing_percent": 29.308763755023026,
+          "shade_facing_percent": -17.655943983219867
+        },
+        "1619": {
+          "exposure_facing_percent": 0.0,
+          "shade_facing_percent": 0.0
+        }
+      },
+      "chosen_worst_spatial_drift_m": 0.0,
+      "original_protected_misc_dates": [
+        1,
+        58,
+        78,
+        181,
+        1282,
+        1358,
+        1382,
+        1456,
+        1522,
+        1567,
+        1571,
+        1619,
+        1623,
+        1688,
+        1702
+      ],
+      "whole_tree_same_lens_lifecycle": [
+        {
+          "frame": 1,
+          "stage": "first planted graft",
+          "wood_height_m": 0.5476,
+          "visible_permanent_axes": 1,
+          "attached_leaf_instances": 18,
+          "observed_lens": "Profile | 390 × 844"
+        },
+        {
+          "frame": 233,
+          "stage": "early growing stem",
+          "wood_height_m": 3.3231,
+          "visible_permanent_axes": 3,
+          "attached_leaf_instances": 302,
+          "observed_lens": "Profile | 390 × 844"
+        },
+        {
+          "frame": 547,
+          "stage": "juvenile scaffold",
+          "wood_height_m": 6.4275,
+          "visible_permanent_axes": 23,
+          "attached_leaf_instances": 569,
+          "observed_lens": "Profile | 390 × 844"
+        },
+        {
+          "frame": 843,
+          "stage": "established young canopy",
+          "wood_height_m": 7.4096,
+          "visible_permanent_axes": 264,
+          "attached_leaf_instances": 5599,
+          "observed_lens": "Profile | 390 × 844"
+        },
+        {
+          "frame": 1382,
+          "stage": "first mature spring",
+          "wood_height_m": 7.5389,
+          "visible_permanent_axes": 1503,
+          "attached_leaf_instances": 578,
+          "observed_lens": "Profile | 390 × 844"
+        },
+        {
+          "frame": 1456,
+          "stage": "summer canopy",
+          "wood_height_m": 7.522,
+          "visible_permanent_axes": 1503,
+          "attached_leaf_instances": 46450,
+          "observed_lens": "Profile | 390 × 844"
+        },
+        {
+          "frame": 1522,
+          "stage": "autumn transition",
+          "wood_height_m": 7.5236,
+          "visible_permanent_axes": 1503,
+          "attached_leaf_instances": 46184,
+          "observed_lens": "Profile | 390 × 844"
+        },
+        {
+          "frame": 1567,
+          "stage": "winter rest",
+          "wood_height_m": 7.5498,
+          "visible_permanent_axes": 1503,
+          "attached_leaf_instances": 0,
+          "observed_lens": "Profile | 390 × 844"
+        },
+        {
+          "frame": 1590.5,
+          "stage": "return opening, half-step before",
+          "wood_height_m": 7.5529,
+          "visible_permanent_axes": 1503,
+          "attached_leaf_instances": 0,
+          "observed_lens": "Profile | 390 × 844"
+        },
+        {
+          "frame": 1591,
+          "stage": "return opening",
+          "wood_height_m": 7.5529,
+          "visible_permanent_axes": 1503,
+          "attached_leaf_instances": 0,
+          "observed_lens": "Profile | 390 × 844"
+        },
+        {
+          "frame": 1591.5,
+          "stage": "return opening, half-step after",
+          "wood_height_m": 7.5525,
+          "visible_permanent_axes": 1503,
+          "attached_leaf_instances": 0,
+          "observed_lens": "Profile | 390 × 844"
+        },
+        {
+          "frame": 1623,
+          "stage": "later spring, after pocket correction has ended",
+          "wood_height_m": 7.5195,
+          "visible_permanent_axes": 1503,
+          "attached_leaf_instances": 578,
+          "observed_lens": "Profile | 390 × 844"
+        },
+        {
+          "frame": 1702,
+          "stage": "summer after return",
+          "wood_height_m": 7.6069,
+          "visible_permanent_axes": 1503,
+          "attached_leaf_instances": 48883,
+          "observed_lens": "Profile | 390 × 844"
+        }
+      ],
+      "exact_named_lens_samples": 39
+    }
+  },
+  "same_exact_before_after_camera_setup": [
+    {
+      "view": "orchard",
+      "native_frame": 1591.0,
+      "shot": "garden",
+      "rgb_max_delta_ge_16_pixels": 3533,
+      "rgb_max_delta_ge_8_pixels": 14285,
+      "source_camera_world": [
+        [
+          0.7547094821929932,
+          -0.06815101951360703,
+          0.6525097489356995,
+          11.655860900878906
+        ],
+        [
+          0.6560591459274292,
+          0.07839865237474442,
+          -0.7506264448165894,
+          -13.7179536819458
+        ],
+        [
+          7.211107089233337e-08,
+          0.9945899248123169,
+          0.10387930274009705,
+          5.899953842163086
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_optics": [
+        50.0,
+        36.0,
+        24.0,
+        0.0,
+        0.0,
+        false,
+        10.0,
+        2.799999952316284
+      ],
+      "source_size": [
+        518,
+        620
+      ],
+      "rendered_image_hashes": [
+        "c4925fcfcc726170bb41c159fae877e98057b71211c57248e5bab15016ae910a",
+        "90518f3656968aa04c5c24ebffc60e5b7bc98f31ab181d8d0f7c6fd1f1843161"
+      ]
+    },
+    {
+      "view": "orchard",
+      "native_frame": 1598.0,
+      "shot": "garden",
+      "rgb_max_delta_ge_16_pixels": 5003,
+      "rgb_max_delta_ge_8_pixels": 18375,
+      "source_camera_world": [
+        [
+          0.7547094821929932,
+          -0.06815101951360703,
+          0.6525097489356995,
+          11.655860900878906
+        ],
+        [
+          0.6560591459274292,
+          0.07839865237474442,
+          -0.7506264448165894,
+          -13.7179536819458
+        ],
+        [
+          7.211107089233337e-08,
+          0.9945899248123169,
+          0.10387930274009705,
+          5.899953842163086
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_optics": [
+        50.0,
+        36.0,
+        24.0,
+        0.0,
+        0.0,
+        false,
+        10.0,
+        2.799999952316284
+      ],
+      "source_size": [
+        518,
+        620
+      ],
+      "rendered_image_hashes": [
+        "078766ff02c0ed890800e2cbec37b5d003e48cf1c832a7a0fce42eb9ec0570f1",
+        "7432db79000f504edd8d70f201e4020b07bfd76bd724a15067db0e03a954a16b"
+      ]
+    },
+    {
+      "view": "close",
+      "native_frame": 1594.0,
+      "shot": "warm",
+      "rgb_max_delta_ge_16_pixels": 59382,
+      "rgb_max_delta_ge_8_pixels": 85701,
+      "source_camera_world": [
+        [
+          0.29479995369911194,
+          -0.1812121421098709,
+          0.9382191300392151,
+          2.1195015907287598
+        ],
+        [
+          0.9555590152740479,
+          0.055905748158693314,
+          -0.28945043683052063,
+          -1.6109156608581543
+        ],
+        [
+          8.987841937369012e-08,
+          0.981853723526001,
+          0.1896398961544037,
+          6.680215358734131
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_optics": [
+        69.0,
+        36.0,
+        24.0,
+        0.0,
+        0.0,
+        false,
+        10.0,
+        2.799999952316284
+      ],
+      "source_size": [
+        530,
+        420
+      ],
+      "rendered_image_hashes": [
+        "51aa4b2bdab899c50f61d71440790808e8388c43cc670cb09cac05e51b158651",
+        "36a0a424f0153ee65d3767e7d52fc308825bdf23a56f9c3e14e313958e5ac83a"
+      ]
+    },
+    {
+      "view": "close",
+      "native_frame": 1594.0,
+      "shot": "cool",
+      "rgb_max_delta_ge_16_pixels": 18907,
+      "rgb_max_delta_ge_8_pixels": 23050,
+      "source_camera_world": [
+        [
+          0.29479995369911194,
+          -0.1812121421098709,
+          0.9382191300392151,
+          -0.7094708681106567
+        ],
+        [
+          0.9555590152740479,
+          0.055905748158693314,
+          -0.28945043683052063,
+          0.9030859470367432
+        ],
+        [
+          8.987841937369012e-08,
+          0.981853723526001,
+          0.1896398961544037,
+          4.862939834594727
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_optics": [
+        69.0,
+        36.0,
+        24.0,
+        0.0,
+        0.0,
+        false,
+        10.0,
+        2.799999952316284
+      ],
+      "source_size": [
+        530,
+        420
+      ],
+      "rendered_image_hashes": [
+        "d5ff14c19d4c9370b288f1257d7301ca224132e40e3feed9353cb1f53ac36734",
+        "871f0654ccf32018900d8780847c0b4b943298a8de42721e9c4983bfd7b7da86"
+      ]
+    }
+  ],
+  "original_inside_tree_retained": true
+}

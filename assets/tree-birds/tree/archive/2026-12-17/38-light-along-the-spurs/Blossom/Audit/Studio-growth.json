@@ -1,0 +1,918 @@
+{
+  "prior_sha": "898dcde87ed0479f99faea49fd6fbff6a412f72ca75ac358e78e8c4d98bcc815",
+  "current_sha": "e3a815de55a4551ef73c3a5fbaade316f97450c15b6cc3b397e9e01b21c4aba7",
+  "chapter": "growth",
+  "unchanged_archived_data": {
+    "cage": "f837138a01867e8b9ea04de27010ade5e1dd2192a7e912853ec64c95d87e57e9",
+    "shape_keys": "f2773638be64d6c9c2ecb673fdebb3ec8efcd311b617930a4f7fed1b88693295",
+    "cameras": "22ee3f7592beefc3d410515cb12d67634fecb9b0242bd38e74d06fbbc53d23e8",
+    "unchanged_annual_clocks": "f9435d47b976138e09737869c5ef5c4436af62e7efc980412a5e277ea073afa3",
+    "vertex_count": 3717186,
+    "shape_key_count": 11880
+  },
+  "paired_return_field": {
+    "03 • Axillary clusters": {
+      "the_same_bud_bank": "02 • Imbricate buds",
+      "paired_native_station_count": 19824,
+      "float_field_sha256": "a9dedca38b4b97f7f39f64235a5c286dcdcc35aa5cf05d03021d93829c940068",
+      "exact_protected_ids": []
+    },
+    "Fan | clustered flowers": {
+      "the_same_bud_bank": "Fan | dormant buds",
+      "paired_native_station_count": 4486,
+      "float_field_sha256": "df1d131e30245b536be284572fbfa9a79a30b83732e7b02a2e343a949515dddf",
+      "exact_protected_ids": [
+        450,
+        464,
+        513
+      ]
+    }
+  },
+  "retained_prior_native_links": {
+    "03 • Axillary clusters": {
+      "original_group": "Yoshino • 03 • Axillary clusters",
+      "unchanged_link_sources": {
+        "Map Range.002": [
+          [
+            "Math.001",
+            "Value"
+          ]
+        ],
+        "Map Range.003": [
+          [
+            "Math.001",
+            "Value"
+          ]
+        ],
+        "Map Range.004": [
+          [
+            "Math.001",
+            "Value"
+          ]
+        ]
+      }
+    },
+    "02 • Imbricate buds": {
+      "original_group": "Yoshino • 02 • Imbricate buds",
+      "unchanged_link_sources": {
+        "Map Range.003": [
+          [
+            "Math.001",
+            "Value"
+          ]
+        ]
+      }
+    },
+    "Fan | clustered flowers": {
+      "original_group": "Flight | Fan | clustered flowers",
+      "unchanged_link_sources": {
+        "Map Range.002": [
+          [
+            "Math.001",
+            "Value"
+          ]
+        ],
+        "Map Range.003": [
+          [
+            "Math.001",
+            "Value"
+          ]
+        ],
+        "Map Range.004": [
+          [
+            "Math.001",
+            "Value"
+          ]
+        ]
+      }
+    },
+    "Fan | dormant buds": {
+      "original_group": "Yoshino • 02 • Imbricate buds",
+      "unchanged_link_sources": {
+        "Map Range.003": [
+          [
+            "Math.001",
+            "Value"
+          ]
+        ]
+      }
+    }
+  },
+  "rows": [
+    {
+      "frame": 1,
+      "wood_and_protected_realized_and_other_instances_exact": true,
+      "altered_opening_window": false,
+      "banks": {
+        "Fan | clustered flowers": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "Fan | dormant buds": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "02 • Imbricate buds": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "03 • Axillary clusters": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        }
+      }
+    },
+    {
+      "frame": 22,
+      "wood_and_protected_realized_and_other_instances_exact": true,
+      "altered_opening_window": false,
+      "banks": {
+        "Fan | clustered flowers": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "Fan | dormant buds": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "02 • Imbricate buds": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "03 • Axillary clusters": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        }
+      }
+    },
+    {
+      "frame": 58,
+      "wood_and_protected_realized_and_other_instances_exact": true,
+      "altered_opening_window": false,
+      "banks": {
+        "Fan | clustered flowers": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "Fan | dormant buds": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "02 • Imbricate buds": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "03 • Axillary clusters": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        }
+      }
+    },
+    {
+      "frame": 78,
+      "wood_and_protected_realized_and_other_instances_exact": true,
+      "altered_opening_window": false,
+      "banks": {
+        "Fan | clustered flowers": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "Fan | dormant buds": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "02 • Imbricate buds": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "03 • Axillary clusters": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        }
+      }
+    },
+    {
+      "frame": 181,
+      "wood_and_protected_realized_and_other_instances_exact": true,
+      "altered_opening_window": false,
+      "banks": {
+        "Fan | clustered flowers": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "Fan | dormant buds": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "02 • Imbricate buds": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "03 • Axillary clusters": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        }
+      }
+    },
+    {
+      "frame": 233,
+      "wood_and_protected_realized_and_other_instances_exact": true,
+      "altered_opening_window": false,
+      "banks": {
+        "Fan | clustered flowers": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "Fan | dormant buds": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "02 • Imbricate buds": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "03 • Axillary clusters": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        }
+      }
+    },
+    {
+      "frame": 442,
+      "wood_and_protected_realized_and_other_instances_exact": true,
+      "altered_opening_window": false,
+      "banks": {
+        "Fan | clustered flowers": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "Fan | dormant buds": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "02 • Imbricate buds": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "03 • Axillary clusters": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        }
+      }
+    },
+    {
+      "frame": 547,
+      "wood_and_protected_realized_and_other_instances_exact": true,
+      "altered_opening_window": false,
+      "banks": {
+        "Fan | clustered flowers": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "Fan | dormant buds": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "02 • Imbricate buds": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "03 • Axillary clusters": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        }
+      }
+    },
+    {
+      "frame": 843,
+      "wood_and_protected_realized_and_other_instances_exact": true,
+      "altered_opening_window": false,
+      "banks": {
+        "Fan | clustered flowers": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "Fan | dormant buds": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "02 • Imbricate buds": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "03 • Axillary clusters": {
+          "common_native_station_pose_points": 23,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {
+            "n": 23,
+            "scale2": 0.1342440778881624,
+            "shade_facing_proxy": 0.0027093036646306246,
+            "exposure_facing_proxy": 0.13153477422353177
+          },
+          "current": {
+            "n": 23,
+            "scale2": 0.1342440778881624,
+            "shade_facing_proxy": 0.0027093036646306246,
+            "exposure_facing_proxy": 0.13153477422353177
+          }
+        }
+      }
+    },
+    {
+      "frame": 1282,
+      "wood_and_protected_realized_and_other_instances_exact": true,
+      "altered_opening_window": false,
+      "banks": {
+        "Fan | clustered flowers": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "Fan | dormant buds": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "02 • Imbricate buds": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "03 • Axillary clusters": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        }
+      }
+    },
+    {
+      "frame": 1327,
+      "wood_and_protected_realized_and_other_instances_exact": true,
+      "altered_opening_window": false,
+      "banks": {
+        "Fan | clustered flowers": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "Fan | dormant buds": {
+          "common_native_station_pose_points": 4486,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {
+            "n": 4486,
+            "scale2": 2768.2946596369147,
+            "shade_facing_proxy": 1362.6074050962925,
+            "exposure_facing_proxy": 1405.6872545406222
+          },
+          "current": {
+            "n": 4486,
+            "scale2": 2768.2946596369147,
+            "shade_facing_proxy": 1362.6074050962925,
+            "exposure_facing_proxy": 1405.6872545406222
+          }
+        },
+        "02 • Imbricate buds": {
+          "common_native_station_pose_points": 19760,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {
+            "n": 19760,
+            "scale2": 14122.768261785033,
+            "shade_facing_proxy": 8314.784976137085,
+            "exposure_facing_proxy": 5807.983285647948
+          },
+          "current": {
+            "n": 19760,
+            "scale2": 14122.768261785033,
+            "shade_facing_proxy": 8314.784976137085,
+            "exposure_facing_proxy": 5807.983285647948
+          }
+        },
+        "03 • Axillary clusters": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        }
+      }
+    },
+    {
+      "frame": 1354,
+      "wood_and_protected_realized_and_other_instances_exact": true,
+      "altered_opening_window": false,
+      "banks": {
+        "Fan | clustered flowers": {
+          "common_native_station_pose_points": 4320,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {
+            "n": 4320,
+            "scale2": 3260.645404260157,
+            "shade_facing_proxy": 1614.0545615302553,
+            "exposure_facing_proxy": 1646.590842729902
+          },
+          "current": {
+            "n": 4320,
+            "scale2": 3260.645404260157,
+            "shade_facing_proxy": 1614.0545615302553,
+            "exposure_facing_proxy": 1646.590842729902
+          }
+        },
+        "Fan | dormant buds": {
+          "common_native_station_pose_points": 4127,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {
+            "n": 4127,
+            "scale2": 6970.909645531913,
+            "shade_facing_proxy": 3118.3673066525134,
+            "exposure_facing_proxy": 3852.5423388793997
+          },
+          "current": {
+            "n": 4127,
+            "scale2": 6970.909645531913,
+            "shade_facing_proxy": 3118.3673066525134,
+            "exposure_facing_proxy": 3852.5423388793997
+          }
+        },
+        "02 • Imbricate buds": {
+          "common_native_station_pose_points": 18271,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {
+            "n": 18271,
+            "scale2": 49634.17880129411,
+            "shade_facing_proxy": 26473.06899271334,
+            "exposure_facing_proxy": 23161.109808580746
+          },
+          "current": {
+            "n": 18271,
+            "scale2": 49634.17880129411,
+            "shade_facing_proxy": 26473.06899271334,
+            "exposure_facing_proxy": 23161.109808580746
+          }
+        },
+        "03 • Axillary clusters": {
+          "common_native_station_pose_points": 18372,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {
+            "n": 18372,
+            "scale2": 15047.913474072448,
+            "shade_facing_proxy": 9269.276651603792,
+            "exposure_facing_proxy": 5778.636822468656
+          },
+          "current": {
+            "n": 18372,
+            "scale2": 15047.913474072448,
+            "shade_facing_proxy": 9269.276651603792,
+            "exposure_facing_proxy": 5778.636822468656
+          }
+        }
+      }
+    },
+    {
+      "frame": 1358,
+      "wood_and_protected_realized_and_other_instances_exact": true,
+      "altered_opening_window": false,
+      "banks": {
+        "Fan | clustered flowers": {
+          "common_native_station_pose_points": 4466,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {
+            "n": 4466,
+            "scale2": 6193.480562396944,
+            "shade_facing_proxy": 3109.398537729861,
+            "exposure_facing_proxy": 3084.082024667084
+          },
+          "current": {
+            "n": 4466,
+            "scale2": 6193.480562396944,
+            "shade_facing_proxy": 3109.398537729861,
+            "exposure_facing_proxy": 3084.082024667084
+          }
+        },
+        "Fan | dormant buds": {
+          "common_native_station_pose_points": 3221,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {
+            "n": 3221,
+            "scale2": 2620.7107029689605,
+            "shade_facing_proxy": 977.7357930617115,
+            "exposure_facing_proxy": 1642.9749099072487
+          },
+          "current": {
+            "n": 3221,
+            "scale2": 2620.7107029689605,
+            "shade_facing_proxy": 977.7357930617115,
+            "exposure_facing_proxy": 1642.9749099072487
+          }
+        },
+        "02 • Imbricate buds": {
+          "common_native_station_pose_points": 14926,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {
+            "n": 14926,
+            "scale2": 24050.906066667867,
+            "shade_facing_proxy": 11984.235099216248,
+            "exposure_facing_proxy": 12066.670967451615
+          },
+          "current": {
+            "n": 14926,
+            "scale2": 24050.906066667867,
+            "shade_facing_proxy": 11984.235099216248,
+            "exposure_facing_proxy": 12066.670967451615
+          }
+        },
+        "03 • Axillary clusters": {
+          "common_native_station_pose_points": 19660,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {
+            "n": 19660,
+            "scale2": 28017.229335084154,
+            "shade_facing_proxy": 17007.13974974435,
+            "exposure_facing_proxy": 11010.089585339798
+          },
+          "current": {
+            "n": 19660,
+            "scale2": 28017.229335084154,
+            "shade_facing_proxy": 17007.13974974435,
+            "exposure_facing_proxy": 11010.089585339798
+          }
+        }
+      }
+    },
+    {
+      "frame": 1374,
+      "wood_and_protected_realized_and_other_instances_exact": true,
+      "altered_opening_window": false,
+      "banks": {
+        "Fan | clustered flowers": {
+          "common_native_station_pose_points": 4486,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {
+            "n": 4486,
+            "scale2": 13060.628498211503,
+            "shade_facing_proxy": 6422.739397823811,
+            "exposure_facing_proxy": 6637.889100387692
+          },
+          "current": {
+            "n": 4486,
+            "scale2": 13060.628498211503,
+            "shade_facing_proxy": 6422.739397823811,
+            "exposure_facing_proxy": 6637.889100387692
+          }
+        },
+        "Fan | dormant buds": {
+          "common_native_station_pose_points": 28,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {
+            "n": 28,
+            "scale2": 0.08447221379398684,
+            "shade_facing_proxy": 0.0,
+            "exposure_facing_proxy": 0.08447221379398684
+          },
+          "current": {
+            "n": 28,
+            "scale2": 0.08447221379398684,
+            "shade_facing_proxy": 0.0,
+            "exposure_facing_proxy": 0.08447221379398684
+          }
+        },
+        "02 • Imbricate buds": {
+          "common_native_station_pose_points": 246,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {
+            "n": 246,
+            "scale2": 1.872553726086128,
+            "shade_facing_proxy": 0.28491598961457143,
+            "exposure_facing_proxy": 1.5876377364715566
+          },
+          "current": {
+            "n": 246,
+            "scale2": 1.872553726086128,
+            "shade_facing_proxy": 0.28491598961457143,
+            "exposure_facing_proxy": 1.5876377364715566
+          }
+        },
+        "03 • Axillary clusters": {
+          "common_native_station_pose_points": 19824,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {
+            "n": 19824,
+            "scale2": 67728.87881273031,
+            "shade_facing_proxy": 38737.79351067543,
+            "exposure_facing_proxy": 28991.085302054882
+          },
+          "current": {
+            "n": 19824,
+            "scale2": 67728.87881273031,
+            "shade_facing_proxy": 38737.79351067543,
+            "exposure_facing_proxy": 28991.085302054882
+          }
+        }
+      }
+    },
+    {
+      "frame": 1382,
+      "wood_and_protected_realized_and_other_instances_exact": true,
+      "altered_opening_window": false,
+      "banks": {
+        "Fan | clustered flowers": {
+          "common_native_station_pose_points": 4483,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {
+            "n": 4483,
+            "scale2": 13108.441074818373,
+            "shade_facing_proxy": 6384.310310870409,
+            "exposure_facing_proxy": 6724.130763947964
+          },
+          "current": {
+            "n": 4483,
+            "scale2": 13108.441074818373,
+            "shade_facing_proxy": 6384.310310870409,
+            "exposure_facing_proxy": 6724.130763947964
+          }
+        },
+        "Fan | dormant buds": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "02 • Imbricate buds": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "03 • Axillary clusters": {
+          "common_native_station_pose_points": 19824,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {
+            "n": 19824,
+            "scale2": 68611.78877335787,
+            "shade_facing_proxy": 39105.6909866333,
+            "exposure_facing_proxy": 29506.097786724567
+          },
+          "current": {
+            "n": 19824,
+            "scale2": 68611.78877335787,
+            "shade_facing_proxy": 39105.6909866333,
+            "exposure_facing_proxy": 29506.097786724567
+          }
+        }
+      }
+    },
+    {
+      "frame": 1403,
+      "wood_and_protected_realized_and_other_instances_exact": true,
+      "altered_opening_window": false,
+      "banks": {
+        "Fan | clustered flowers": {
+          "common_native_station_pose_points": 3759,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {
+            "n": 3759,
+            "scale2": 2215.5499320924273,
+            "shade_facing_proxy": 911.6995270315384,
+            "exposure_facing_proxy": 1303.8504050608885
+          },
+          "current": {
+            "n": 3759,
+            "scale2": 2215.5499320924273,
+            "shade_facing_proxy": 911.6995270315384,
+            "exposure_facing_proxy": 1303.8504050608885
+          }
+        },
+        "Fan | dormant buds": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "02 • Imbricate buds": {
+          "common_native_station_pose_points": 0,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {},
+          "current": {}
+        },
+        "03 • Axillary clusters": {
+          "common_native_station_pose_points": 16887,
+          "scale_changed_on_common": 0,
+          "largest_anchor_displacement_m": 0.0,
+          "rotation_quaternion_element_delta": 0.0,
+          "prior": {
+            "n": 16887,
+            "scale2": 17959.12883868359,
+            "shade_facing_proxy": 9267.923749876702,
+            "exposure_facing_proxy": 8691.205088806857
+          },
+          "current": {
+            "n": 16887,
+            "scale2": 17959.12883868359,
+            "shade_facing_proxy": 9267.923749876702,
+            "exposure_facing_proxy": 8691.205088806857
+          }
+        }
+      }
+    }
+  ],
+  "scope": "Native scale and anchor proxies, protected original geometry, not botanical simulation."
+}
