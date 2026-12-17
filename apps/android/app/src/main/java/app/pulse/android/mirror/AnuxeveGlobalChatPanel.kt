@@ -38,9 +38,11 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String,canP
  var pendingMembership by remember(bound,boundary){mutableStateOf<GlobalMembershipIntent?>(null)}
  var restoredMembershipCheck by remember(bound,boundary){mutableStateOf<GlobalMembershipIntent?>(null)}
  var membershipReady by remember(bound,boundary){mutableStateOf(false)}
+ var membershipLoadDeferred by remember(bound,boundary){mutableStateOf(false)}
  var membershipError by remember(bound,boundary){mutableStateOf<String?>(null)}
  var membershipRetry by remember(bound,boundary){mutableStateOf(0)}
  var trackingReady by remember(bound,boundary){mutableStateOf(false)}
+ var trackingLoadDeferred by remember(bound,boundary){mutableStateOf(false)}
  var autoCheckedPublicSend by remember(bound,boundary){mutableStateOf<String?>(null)}
  var trackingError by remember(bound,boundary){mutableStateOf<String?>(null)}
  var trackingRevision by remember(bound,boundary){mutableIntStateOf(0)}
@@ -66,15 +68,19 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String,canP
   visit=Any()
   page=null;pageDeadline=0L;pageError=null;actionError=null;notice=null;confirmedPost=null
   report=null;remove=null;cancelReview=null;leaveReview=null
-  membershipReady=false;restoredMembershipCheck=null;membershipError=null
-  trackingReady=false;autoCheckedPublicSend=null;trackingError=null
+  membershipReady=false;membershipLoadDeferred=false;restoredMembershipCheck=null;membershipError=null
+  trackingReady=false;trackingLoadDeferred=false;autoCheckedPublicSend=null;trackingError=null
  }
  fun endWork(ticket:Any){
   if(working!==ticket)return
   working=null
   // An operation from a covered visit may have completed or recorded its
   // intent. The new visit rereads its journals, never resends it.
-  if(shownVisit!==visit&&open&&visible()){membershipRetry++;trackingRevision++}
+  if(open&&visible()){
+   // The parallel local reads can also be displaced by a same-visit receipt check.
+   if(shownVisit!==visit||membershipLoadDeferred)membershipRetry++
+   if(shownVisit!==visit||trackingLoadDeferred)trackingRevision++
+  }
  }
  val presented=phase==Lifecycle.State.RESUMED&&visible()
  DisposableEffect(mounted,presented){
@@ -96,13 +102,16 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String,canP
   }
  }
  LaunchedEffect(bound,boundary,open,membershipRetry,presented,shownVisit){
-  if(!owns()||working!=null)return@LaunchedEffect
+  if(!owns())return@LaunchedEffect
+  if(working!=null){membershipLoadDeferred=true;return@LaunchedEffect}
+  membershipLoadDeferred=false
   membershipReady=false;pendingMembership=null;restoredMembershipCheck=null
   membershipError=null
   try {
    val saved=bound.pendingGlobalMembership(boundary)
    currentCoroutineContext().ensureActive()
-   if(owns()&&working==null){
+   if(owns()){
+    if(working!=null){membershipLoadDeferred=true;return@LaunchedEffect}
     pendingMembership=saved;membershipReady=true
     restoredMembershipCheck=saved
    }
@@ -110,13 +119,16 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String,canP
   catch(_:Exception){if(owns()) membershipError="Couldn’t load membership recovery."}
  }
  LaunchedEffect(bound,boundary,open,trackingRevision,presented,shownVisit){
-  if(!owns()||working!=null)return@LaunchedEffect
+  if(!owns())return@LaunchedEffect
+  if(working!=null){trackingLoadDeferred=true;return@LaunchedEffect}
+  trackingLoadDeferred=false
   trackingReady=false;autoCheckedPublicSend=null
   trackingError=null
   try{
    val previous=bound.pendingGlobalSend(boundary)
    currentCoroutineContext().ensureActive()
-   if(!owns()||working!=null)return@LaunchedEffect
+   if(!owns())return@LaunchedEffect
+   if(working!=null){trackingLoadDeferred=true;return@LaunchedEffect}
    pendingSend=previous;trackingReady=true
   }catch(cancelled:CancellationException){throw cancelled}
   catch(_:Exception){if(owns())trackingError="Couldn’t read public-send recovery. No new message was sent."}

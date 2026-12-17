@@ -179,11 +179,12 @@ public struct PulseAPIClient: Sendable {
             }
         } catch { return nil }
     }
-    private func signedFreshRead<T: Decodable>(_ path: String, timeoutCap: TimeInterval = 6) async throws -> T {
+    private func signedFreshRead<T: Decodable>(_ path: String, timeoutCap: TimeInterval = 6,
+                                                mayDispatch: (@MainActor @Sendable () -> Bool)? = nil) async throws -> T {
         guard authToken?.isEmpty == false, !userId.isEmpty else { throw Failure(kind: .auth, message: "Sign in again.") }
         var request = URLRequest(url: url(path), cachePolicy: .reloadIgnoringLocalCacheData)
         request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
-        let data = try await send(request, timeoutCap: timeoutCap, rejectsRedirects: true)
+        let data = try await send(request, timeoutCap: timeoutCap, rejectsRedirects: true, mayDispatch: mayDispatch)
         return try decoder.decode(T.self, from: data)
     }
 
@@ -2725,7 +2726,8 @@ public struct PulseAPIClient: Sendable {
             throw error
         }
     }
-    public func anuxeveGlobalPage(before:String,known:AnuxeveGlobalPage?=nil) async throws -> AnuxeveGlobalPage? {
+    public func anuxeveGlobalPage(before:String,known:AnuxeveGlobalPage?=nil,
+                                  mayDispatch: (@MainActor @Sendable () -> Bool)? = nil) async throws -> AnuxeveGlobalPage? {
         guard authToken?.isEmpty == false, !userId.isEmpty else {
             throw Failure(kind: .auth, message: "Sign in to read Global Chat.")
         }
@@ -2735,7 +2737,7 @@ public struct PulseAPIClient: Sendable {
         request.httpMethod="GET"
         request.setValue("no-cache, no-store",forHTTPHeaderField:"Cache-Control")
         do{
-            let data=try await send(request,rejectsRedirects:true)
+            let data=try await send(request,rejectsRedirects:true,mayDispatch:mayDispatch)
             let page=try decoder.decode(AnuxeveGlobalPage.self,from:data)
             if page.feedSnapshotVersion==nil {
                 let object=try JSONSerialization.jsonObject(with:data) as? [String:Any]
@@ -2750,17 +2752,18 @@ public struct PulseAPIClient: Sendable {
             return adopted
         }catch let failure as Failure where failure.kind == .notFound{return nil}
     }
-    func globalMembership() async throws -> GlobalMembershipReceipt {
-        let receipt: GlobalMembershipReceipt = try await signedFreshRead("/api/anuxeve/global-chat/membership")
+    func globalMembership(mayDispatch: (@MainActor @Sendable () -> Bool)? = nil) async throws -> GlobalMembershipReceipt {
+        let receipt: GlobalMembershipReceipt = try await signedFreshRead("/api/anuxeve/global-chat/membership",mayDispatch:mayDispatch)
         guard receipt.valid(owner:userId) else { throw Failure(kind:.validation,message:"Membership was not confirmed.") }
         return receipt
     }
 
-    func changeGlobalMembership(_ intent:GlobalMembershipIntent,cancel:Bool) async throws -> GlobalMembershipReceipt {
+    func changeGlobalMembership(_ intent:GlobalMembershipIntent,cancel:Bool,
+                                mayDispatch: (@MainActor @Sendable () -> Bool)? = nil) async throws -> GlobalMembershipReceipt {
         guard intent.valid else { throw Failure(kind:.validation,message:"Review the current Global Chat membership.") }
         let body:[String:Any] = ["userId":userId,"join":intent.join,"rulesVersion":intent.rulesVersion,
                                  "reviewedRevision":intent.reviewedRevision,"operationId":intent.operationId,"cancel":cancel]
-        let raw=try await postRaw("/api/anuxeve/global-chat/membership",body:body,rejectsRedirects:true)
+        let raw=try await postRaw("/api/anuxeve/global-chat/membership",body:body,rejectsRedirects:true,mayDispatch:mayDispatch)
         let receipt=try decoder.decode(GlobalMembershipReceipt.self,from:raw)
         guard receipt.confirms(owner:userId,intent:intent) else {
             throw Failure(kind:.validation,message:"Membership change was not confirmed.")
@@ -2768,16 +2771,18 @@ public struct PulseAPIClient: Sendable {
         return receipt
     }
 
-    public func anuxeveGlobalAction(_ action:AnuxeveGlobalAction) async throws -> AnuxeveGlobalReceipt{
+    public func anuxeveGlobalAction(_ action:AnuxeveGlobalAction,
+                                    mayDispatch: (@MainActor @Sendable () -> Bool)? = nil) async throws -> AnuxeveGlobalReceipt{
         var body:[String:Any]=["action":action.action]
         if let v=action.content{body["content"]=v};if let v=action.clientId{body["clientId"]=v}
         if let v=action.messageId{body["messageId"]=v};if let v=action.reason{body["reason"]=v};if let v=action.rulesVersion{body["rulesVersion"]=v}
-        let data=try await postRaw("/api/anuxeve/global-chat",body:body,rejectsRedirects:true)
+        let data=try await postRaw("/api/anuxeve/global-chat",body:body,rejectsRedirects:true,mayDispatch:mayDispatch)
         let r=try decoder.decode(AnuxeveGlobalReceipt.self,from:data)
         guard r.confirmed(owner:userId,request:action) else{throw Failure(kind:.validation,message:"Action not confirmed.")}
         return r
     }
-    func anuxeveGlobalModerationReceipt(_ action: AnuxeveGlobalAction) async throws -> Bool {
+    func anuxeveGlobalModerationReceipt(_ action: AnuxeveGlobalAction,
+                                         mayDispatch: (@MainActor @Sendable () -> Bool)? = nil) async throws -> Bool {
         struct Proof: Decodable {
             let version: Int
             let viewerId: String
@@ -2790,7 +2795,7 @@ public struct PulseAPIClient: Sendable {
               let id = action.messageId, !id.isEmpty else { throw CocoaError(.coderInvalidValue) }
         let reason = action.reason ?? ""
         let data = try await postRaw("/api/anuxeve/global-chat/action-receipt",
-            body: ["action": action.action, "messageId": id, "reason": reason], rejectsRedirects: true)
+            body: ["action": action.action, "messageId": id, "reason": reason], rejectsRedirects: true, mayDispatch: mayDispatch)
         let proof = try decoder.decode(Proof.self, from: data)
         guard proof.version == 1, proof.viewerId == userId, proof.action == action.action,
               proof.messageId == id, proof.reason == reason else { throw CocoaError(.coderInvalidValue) }
@@ -2798,20 +2803,23 @@ public struct PulseAPIClient: Sendable {
         return proof.confirmed
     }
 
-    func anuxeveGlobalSendReceipt(clientId: String) async throws -> AnuxeveGlobalSendReceipt {
+    func anuxeveGlobalSendReceipt(clientId: String,
+                                  mayDispatch: (@MainActor @Sendable () -> Bool)? = nil) async throws -> AnuxeveGlobalSendReceipt {
         let invalid = Failure(kind: .validation, message: "Global Chat receipt not confirmed.")
         guard AnuxeveGlobalSendReceipt.validId(clientId) else { throw invalid }
-        let data = try await postRaw("/api/anuxeve/global-chat/receipt?resolution=2", body: ["clientId": clientId], rejectsRedirects: true)
+        let data = try await postRaw("/api/anuxeve/global-chat/receipt?resolution=2", body: ["clientId": clientId],
+                                     rejectsRedirects: true, mayDispatch: mayDispatch)
         let receipt = try decoder.decode(AnuxeveGlobalSendReceipt.self, from: data)
         guard receipt.confirmed(owner: userId, clientId: clientId) else { throw invalid }
         return receipt
     }
 
-    func cancelAnuxeveGlobalSend(clientId: String) async throws -> AnuxeveGlobalSendReceipt {
+    func cancelAnuxeveGlobalSend(clientId: String,
+                                 mayDispatch: (@MainActor @Sendable () -> Bool)? = nil) async throws -> AnuxeveGlobalSendReceipt {
         let invalid = Failure(kind: .validation, message: "Public send cancellation was not confirmed.")
         guard authToken?.isEmpty == false, AnuxeveGlobalSendReceipt.validId(clientId) else { throw invalid }
         let data = try await postRaw("/api/anuxeve/global-chat/cancel-send",
-            body: ["clientId": clientId], rejectsRedirects: true)
+            body: ["clientId": clientId], rejectsRedirects: true, mayDispatch: mayDispatch)
         let receipt = try decoder.decode(AnuxeveGlobalSendReceipt.self, from: data)
         guard receipt.confirmed(owner: userId, clientId: clientId), receipt.state != "notObserved" else { throw invalid }
         try Task.checkCancellation()
@@ -8180,7 +8188,8 @@ public struct PulseAPIClient: Sendable {
     }
 
     private func postRaw(_ path: String, body: [String: Any], timeoutCap: TimeInterval = 6,
-                         rejectsRedirects: Bool = false, signInPlatform: String? = nil, noStore: Bool = false) async throws -> Data {
+                         rejectsRedirects: Bool = false, signInPlatform: String? = nil, noStore: Bool = false,
+                          mayDispatch: (@MainActor @Sendable () -> Bool)? = nil) async throws -> Data {
         var request = URLRequest(url: url(path))
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
@@ -8190,7 +8199,7 @@ public struct PulseAPIClient: Sendable {
             request.setValue("no-cache, no-store",forHTTPHeaderField:"Cache-Control")
         }
         request.httpBody = try JSONSerialization.data(withJSONObject: body)
-        return try await send(request, timeoutCap: timeoutCap, rejectsRedirects: rejectsRedirects)
+        return try await send(request, timeoutCap: timeoutCap, rejectsRedirects: rejectsRedirects, mayDispatch: mayDispatch)
     }
 
     private func patchRaw(_ path: String, body: [String: Any], rejectsRedirects: Bool = false) async throws -> Data {
@@ -8251,12 +8260,17 @@ public struct PulseAPIClient: Sendable {
     /// Shared transport: status check + tolerant error-body enrichment.
     /// `timeoutCap` caps the request timeout (default 6 s - the house
     /// fail-fast rule); ONLY the voice-transcribe call raises it to 60 s.
-    private func send(_ request: URLRequest, timeoutCap: TimeInterval = 6, rejectsRedirects: Bool = false) async throws -> Data {
+    private func send(_ request: URLRequest, timeoutCap: TimeInterval = 6, rejectsRedirects: Bool = false,
+                      mayDispatch: (@MainActor @Sendable () -> Bool)? = nil) async throws -> Data {
         // Wave 8 - Bearer attach lives on the request-building seam
         // (unit-tested): every outbound call, no exceptions.
         var request = Self.authorized(request, token: authToken)
         // Fail fast - an unreachable gateway must never spin for a minute.
         request.timeoutInterval = min(request.timeoutInterval, timeoutCap)
+        if let mayDispatch {
+            guard await mayDispatch() else { throw CancellationError() }
+            try Task.checkCancellation()
+        }
         let (data, response) = try await session.data(for: request, delegate: rejectsRedirects ? SignedGatewayNoRedirect() : nil)
         guard let http = response as? HTTPURLResponse else { throw Failure(kind: .network, message: nil) }
         guard (200..<300).contains(http.statusCode) else {
