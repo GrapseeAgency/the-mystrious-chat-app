@@ -1349,7 +1349,8 @@ struct AnuxeveProfileScene: View {
                                  gentle: intensity == .gentle)
         Group {
             TimelineView(.animation(minimumInterval: 1.0 / 24, paused: !animated)) { _ in
-                let motionSample = motion.sample(moving: animated, at: ContinuousClock().now)
+                let frameTime = ContinuousClock().now
+                let motionSample = motion.sample(moving: animated, at: frameTime)
                 let phase = motionSample.phase
                 let minute = skyClock.minute(running: animated, visible: clockKey.active)
                 let palette = skyPalette(minute)
@@ -1452,13 +1453,28 @@ struct AnuxeveProfileScene: View {
                     if softLight {
                         let width = max(w * 1.055, h * 2.90), height = width * 0.25
                         // Constant wind time across phases; illumination follows civil time.
-                        let air = animated ? CGFloat(0.012 * sin(phase * 0.054) + 0.004 * sin(phase * 0.104)) : 0
-                        let x = (w-width)*0.5 + w * (air - 0.013 * motionSample.opening)
-                        let y = h * (0.37 - 0.009 * motionSample.opening) - height * 0.46
                         cloud.opacity = light.cloud * (1 - 0.21 * Double(motionSample.opening))
                         var image = cloud.resolve(Image("ProfileCirrus").renderingMode(.template))
                         image.shading = .color(palette[6])
-                        cloud.draw(image, in: CGRect(x: x, y: y, width: width, height: height))
+                        if theme == "classic" {
+                            // Opening still eases opacity; position is carried
+                            // visible time and a fixed altitude. Side strips tile.
+                            let y = h * 0.37 - height * 0.46
+                            let phase = motion.carriedPhase(at: frameTime)
+                            let fraction = phase.truncatingRemainder(dividingBy: 420) / 420
+                            let origin = (w - width) * 0.5 + width * CGFloat(fraction)
+                            for index in -1...1 {
+                                let x = origin + CGFloat(index) * width
+                                if x < w && x + width > 0 {
+                                    cloud.draw(image, in: CGRect(x: x, y: y, width: width, height: height))
+                                }
+                            }
+                        } else {
+                            let air = animated ? CGFloat(0.012 * sin(phase * 0.054) + 0.004 * sin(phase * 0.104)) : 0
+                            let x = (w-width)*0.5 + w * (air - 0.013 * motionSample.opening)
+                            let y = h * (0.37 - 0.009 * motionSample.opening) - height * 0.46
+                            cloud.draw(image, in: CGRect(x: x, y: y, width: width, height: height))
+                        }
                     }
                     skySwallows(birds, size: size, opacity: light.swallows, clock: phase, moving: animated,
                                  scale: scale, ink: palette[4], strong: !softLight)

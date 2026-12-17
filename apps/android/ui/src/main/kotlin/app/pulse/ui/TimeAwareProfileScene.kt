@@ -407,12 +407,31 @@ fun TimeAwareProfileScene(theme: String = "classic", allowsMotion: Boolean = tru
             val height = width * .25f
             // Constant wind time across dawn/noon/dusk. The ice bank gets the
             // current light pigment instead of switching between day/night decals.
-            val air = if (animate) (.012 * sin(phase * .054) + .004 * sin(phase * .104)).toFloat() else 0f
-            val x = (w - width) * .50f + w * (air - .013f * opening)
-            val y = h * (.37f - .009f * opening) - height * .46f
-            translate(x, y) {
-                drawImage(cirrus, dstSize = IntSize(width.roundToInt(), height.roundToInt()),
-                    alpha = light.cloud * (1f - .21f * opening), colorFilter = ColorFilter.tint(scene[6]))
+            if (theme == "classic") {
+                // Position depends on carried visible time, not opening opacity.
+                // The authored alpha is clear at both sides for seamless tiling.
+                val y = h * .37f - height * .46f
+                val tile = width.roundToInt()
+                val step = tile.toFloat()
+                val shift = step * ((frameSeconds % 420.0) / 420.0).toFloat()
+                val origin = (w - step) * .50f + shift
+                val raster = IntSize(tile, height.roundToInt())
+                val pigment = ColorFilter.tint(scene[6])
+                for (index in -1..1) {
+                    val x = origin + index * step
+                    if (x < w && x + step > 0f) translate(x, y) {
+                        drawImage(cirrus, dstSize = raster, alpha = light.cloud * (1f - .21f * opening),
+                            colorFilter = pigment)
+                    }
+                }
+            } else {
+                val air = if (animate) (.012 * sin(phase * .054) + .004 * sin(phase * .104)).toFloat() else 0f
+                val x = (w - width) * .50f + w * (air - .013f * opening)
+                val y = h * (.37f - .009f * opening) - height * .46f
+                translate(x, y) {
+                    drawImage(cirrus, dstSize = IntSize(width.roundToInt(), height.roundToInt()),
+                        alpha = light.cloud * (1f - .21f * opening), colorFilter = ColorFilter.tint(scene[6]))
+                }
             }
         }
         translate(left = travel * .48f) {

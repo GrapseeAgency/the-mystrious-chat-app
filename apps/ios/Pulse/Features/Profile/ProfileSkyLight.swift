@@ -37,6 +37,11 @@ struct ProfileSkyMotion {
         }
     }
 
+    /// Freeze the cirrus at its last visible phase instead of centering it.
+    func carriedPhase(at now: ContinuousClock.Instant) -> Double {
+        accumulated + (runningSince.map { seconds($0, now) * rate } ?? 0)
+    }
+
     func sample(moving: Bool, at now: ContinuousClock.Instant) -> (phase: Double, opening: CGFloat) {
         guard moving, let start = runningSince else { return (0, 0) }
         let phase = accumulated + seconds(start, now) * rate
