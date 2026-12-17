@@ -1,0 +1,746 @@
+{
+  "role": "after",
+  "matched_pairs": [
+    {
+      "before": {
+        "media_sha256": "7665d240c15ae894c8639d71533fc8e419c086c34235377f88901d034acd6dda",
+        "source_sha256": "1f5be5c356d74f451015cd70989f145d77b9161ab8c043fc9020de8841458f78",
+        "role": "before",
+        "trial_not_saved": false,
+        "settings": {
+          "frame": 812,
+          "optic": "orchard",
+          "scene": "Maple | Between the Lobes",
+          "camera": "F · From the first fork",
+          "matrix": [
+            [
+              0.9783263206481934,
+              -0.03099706396460533,
+              0.2047358602285385,
+              2.099735736846924
+            ],
+            [
+              0.2070690542459488,
+              0.1464499980211258,
+              -0.9673027396202087,
+              -9.384397506713867
+            ],
+            [
+              1.9833466813334866e-10,
+              0.9887322187423706,
+              0.14969441294670105,
+              2.597008466720581
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "lens": 86.0,
+          "ortho": 6.0,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "frame_size": [
+            480,
+            360
+          ],
+          "samples": 5,
+          "exposure": -0.18000000715255737
+        }
+      },
+      "after": {
+        "media_sha256": "0c6898f4482564e45a0d502ca573a7cb81548e9ca0003489156b70514dd36f3d",
+        "source_sha256": "8543e4de4adbb2b559628827b6fc8df01462bcbbcb1c9945f9cf4a6e4c9704c3",
+        "role": "after",
+        "trial_not_saved": false,
+        "settings": {
+          "frame": 812,
+          "optic": "orchard",
+          "scene": "Maple | Between the Lobes",
+          "camera": "F · From the first fork",
+          "matrix": [
+            [
+              0.9783263206481934,
+              -0.03099706396460533,
+              0.2047358602285385,
+              2.099735736846924
+            ],
+            [
+              0.2070690542459488,
+              0.1464499980211258,
+              -0.9673027396202087,
+              -9.384397506713867
+            ],
+            [
+              1.9833466813334866e-10,
+              0.9887322187423706,
+              0.14969441294670105,
+              2.597008466720581
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "lens": 86.0,
+          "ortho": 6.0,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "frame_size": [
+            480,
+            360
+          ],
+          "samples": 5,
+          "exposure": -0.18000000715255737
+        }
+      },
+      "frame": 812,
+      "optic": "orchard",
+      "changed_pixels_over_threshold_4": 5485,
+      "fraction_over_threshold_4": 0.03174189814814815,
+      "changed_bounds_px": [
+        86,
+        66,
+        369,
+        359
+      ],
+      "crown_proxy_roi": [
+        0.055,
+        0.025,
+        0.948,
+        0.725
+      ],
+      "before_red_in_region": 5953,
+      "previously_red_now_gold_or_olive_px": 1493,
+      "previously_red_still_red_px": 4460,
+      "percent_old_red_retains_old_band": 74.92020829833697,
+      "protected_non_autumn": false,
+      "original_framing_exact": true,
+      "pixel_arrays_exact": false
+    },
+    {
+      "before": {
+        "media_sha256": "53e4c069f51490d0e70a09a0a6c6ea74661d6fa8c714c5d8b594ae2d2a9871b8",
+        "source_sha256": "1f5be5c356d74f451015cd70989f145d77b9161ab8c043fc9020de8841458f78",
+        "role": "before",
+        "trial_not_saved": false,
+        "settings": {
+          "frame": 2957,
+          "optic": "orchard",
+          "scene": "Maple | Between the Lobes",
+          "camera": "F · From the first fork",
+          "matrix": [
+            [
+              0.9783263206481934,
+              -0.040427304804325104,
+              0.2030842900276184,
+              3.762381076812744
+            ],
+            [
+              0.2070690542459488,
+              0.19100421667099,
+              -0.9594997763633728,
+              -17.959402084350586
+            ],
+            [
+              3.450899654922068e-08,
+              0.9807563424110413,
+              0.1952356994152069,
+              5.833348274230957
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "lens": 86.0,
+          "ortho": 6.0,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "frame_size": [
+            480,
+            360
+          ],
+          "samples": 5,
+          "exposure": -0.18000000715255737
+        }
+      },
+      "after": {
+        "media_sha256": "a8a235dc85d121571337aaf1d7115664faa6da89fa3009afc17260ede1620ef7",
+        "source_sha256": "8543e4de4adbb2b559628827b6fc8df01462bcbbcb1c9945f9cf4a6e4c9704c3",
+        "role": "after",
+        "trial_not_saved": false,
+        "settings": {
+          "frame": 2957,
+          "optic": "orchard",
+          "scene": "Maple | Between the Lobes",
+          "camera": "F · From the first fork",
+          "matrix": [
+            [
+              0.9783263206481934,
+              -0.040427304804325104,
+              0.2030842900276184,
+              3.762381076812744
+            ],
+            [
+              0.2070690542459488,
+              0.19100421667099,
+              -0.9594997763633728,
+              -17.959402084350586
+            ],
+            [
+              3.450899654922068e-08,
+              0.9807563424110413,
+              0.1952356994152069,
+              5.833348274230957
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "lens": 86.0,
+          "ortho": 6.0,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "frame_size": [
+            480,
+            360
+          ],
+          "samples": 5,
+          "exposure": -0.18000000715255737
+        }
+      },
+      "frame": 2957,
+      "optic": "orchard",
+      "changed_pixels_over_threshold_4": 36791,
+      "fraction_over_threshold_4": 0.21291087962962962,
+      "changed_bounds_px": [
+        32,
+        30,
+        450,
+        313
+      ],
+      "crown_proxy_roi": [
+        0.055,
+        0.025,
+        0.948,
+        0.725
+      ],
+      "before_red_in_region": 37787,
+      "previously_red_now_gold_or_olive_px": 14356,
+      "previously_red_still_red_px": 23366,
+      "percent_old_red_retains_old_band": 61.83608119194432,
+      "protected_non_autumn": false,
+      "original_framing_exact": true,
+      "pixel_arrays_exact": false
+    },
+    {
+      "before": {
+        "media_sha256": "c56150e011d352e45180b6d3c3500a6541e3732c96a8267f04b05b9c8dc90461",
+        "source_sha256": "1f5be5c356d74f451015cd70989f145d77b9161ab8c043fc9020de8841458f78",
+        "role": "before",
+        "trial_not_saved": false,
+        "settings": {
+          "frame": 2972,
+          "optic": "orchard",
+          "scene": "Maple | Between the Lobes",
+          "camera": "F · From the first fork",
+          "matrix": [
+            [
+              0.9783263206481934,
+              -0.040427304804325104,
+              0.2030842900276184,
+              3.762381076812744
+            ],
+            [
+              0.2070690542459488,
+              0.19100421667099,
+              -0.9594997763633728,
+              -17.959402084350586
+            ],
+            [
+              3.450899654922068e-08,
+              0.9807563424110413,
+              0.1952356994152069,
+              5.833348274230957
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "lens": 86.0,
+          "ortho": 6.0,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "frame_size": [
+            480,
+            360
+          ],
+          "samples": 5,
+          "exposure": -0.18000000715255737
+        }
+      },
+      "after": {
+        "media_sha256": "15d949a948b63c6d9ac527bac481ae1fad59d50356ae909824910b38a48e283b",
+        "source_sha256": "8543e4de4adbb2b559628827b6fc8df01462bcbbcb1c9945f9cf4a6e4c9704c3",
+        "role": "after",
+        "trial_not_saved": false,
+        "settings": {
+          "frame": 2972,
+          "optic": "orchard",
+          "scene": "Maple | Between the Lobes",
+          "camera": "F · From the first fork",
+          "matrix": [
+            [
+              0.9783263206481934,
+              -0.040427304804325104,
+              0.2030842900276184,
+              3.762381076812744
+            ],
+            [
+              0.2070690542459488,
+              0.19100421667099,
+              -0.9594997763633728,
+              -17.959402084350586
+            ],
+            [
+              3.450899654922068e-08,
+              0.9807563424110413,
+              0.1952356994152069,
+              5.833348274230957
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "lens": 86.0,
+          "ortho": 6.0,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "frame_size": [
+            480,
+            360
+          ],
+          "samples": 5,
+          "exposure": -0.18000000715255737
+        }
+      },
+      "frame": 2972,
+      "optic": "orchard",
+      "changed_pixels_over_threshold_4": 24523,
+      "fraction_over_threshold_4": 0.14191550925925925,
+      "changed_bounds_px": [
+        35,
+        32,
+        467,
+        359
+      ],
+      "crown_proxy_roi": [
+        0.055,
+        0.025,
+        0.948,
+        0.725
+      ],
+      "before_red_in_region": 47950,
+      "previously_red_now_gold_or_olive_px": 7563,
+      "previously_red_still_red_px": 40364,
+      "percent_old_red_retains_old_band": 84.17935349322211,
+      "protected_non_autumn": false,
+      "original_framing_exact": true,
+      "pixel_arrays_exact": false
+    },
+    {
+      "before": {
+        "media_sha256": "798604972079a46207a6296383e446b39d5be09b2d2c1b2dedf829b3ed8e96d0",
+        "source_sha256": "1f5be5c356d74f451015cd70989f145d77b9161ab8c043fc9020de8841458f78",
+        "role": "before",
+        "trial_not_saved": false,
+        "settings": {
+          "frame": 2972,
+          "optic": "phone",
+          "scene": "Maple | Between the Lobes",
+          "camera": "Maple | In the Same Clearing · MC · the same growing crown ·",
+          "matrix": [
+            [
+              0.9986295104026794,
+              -0.010702499188482761,
+              0.05122995749115944,
+              2.480809211730957
+            ],
+            [
+              0.0523359514772892,
+              0.2042158544063568,
+              -0.9775258898735046,
+              -46.7552490234375
+            ],
+            [
+              2.7319413398174675e-10,
+              0.9788673520088196,
+              0.2044961154460907,
+              13.060033798217773
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "lens": 62.0,
+          "ortho": 7.3933210372924805,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "frame_size": [
+            320,
+            690
+          ],
+          "samples": 5,
+          "exposure": -0.18000000715255737
+        }
+      },
+      "after": {
+        "media_sha256": "ee13503e322eb2f054aedad402b131e141703f7292513b89eb99c18897fb1cc3",
+        "source_sha256": "8543e4de4adbb2b559628827b6fc8df01462bcbbcb1c9945f9cf4a6e4c9704c3",
+        "role": "after",
+        "trial_not_saved": false,
+        "settings": {
+          "frame": 2972,
+          "optic": "phone",
+          "scene": "Maple | Between the Lobes",
+          "camera": "Maple | In the Same Clearing · MC · the same growing crown ·",
+          "matrix": [
+            [
+              0.9986295104026794,
+              -0.010702499188482761,
+              0.05122995749115944,
+              2.480809211730957
+            ],
+            [
+              0.0523359514772892,
+              0.2042158544063568,
+              -0.9775258898735046,
+              -46.7552490234375
+            ],
+            [
+              2.7319413398174675e-10,
+              0.9788673520088196,
+              0.2044961154460907,
+              13.060033798217773
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "lens": 62.0,
+          "ortho": 7.3933210372924805,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "frame_size": [
+            320,
+            690
+          ],
+          "samples": 5,
+          "exposure": -0.18000000715255737
+        }
+      },
+      "frame": 2972,
+      "optic": "phone",
+      "changed_pixels_over_threshold_4": 12430,
+      "fraction_over_threshold_4": 0.05629528985507246,
+      "changed_bounds_px": [
+        11,
+        276,
+        316,
+        508
+      ],
+      "crown_proxy_roi": [
+        0.057,
+        0.29,
+        0.957,
+        0.64
+      ],
+      "before_red_in_region": 24392,
+      "previously_red_now_gold_or_olive_px": 3148,
+      "previously_red_still_red_px": 21244,
+      "percent_old_red_retains_old_band": 87.09412922269597,
+      "protected_non_autumn": false,
+      "original_framing_exact": true,
+      "pixel_arrays_exact": false
+    },
+    {
+      "before": {
+        "media_sha256": "9d14076ab86f47b64bff6d87144c5fe14deaadcfd935fc31018667efcec05438",
+        "source_sha256": "1f5be5c356d74f451015cd70989f145d77b9161ab8c043fc9020de8841458f78",
+        "role": "before",
+        "trial_not_saved": false,
+        "settings": {
+          "frame": 2897,
+          "optic": "orchard",
+          "scene": "Maple | Between the Lobes",
+          "camera": "F · From the first fork",
+          "matrix": [
+            [
+              0.9783263206481934,
+              -0.040427304804325104,
+              0.2030842900276184,
+              3.762381076812744
+            ],
+            [
+              0.2070690542459488,
+              0.19100421667099,
+              -0.9594997763633728,
+              -17.959402084350586
+            ],
+            [
+              3.450899654922068e-08,
+              0.9807563424110413,
+              0.1952356994152069,
+              5.833348274230957
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "lens": 86.0,
+          "ortho": 6.0,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "frame_size": [
+            480,
+            360
+          ],
+          "samples": 5,
+          "exposure": -0.18000000715255737
+        }
+      },
+      "after": {
+        "media_sha256": "d72be8391a9a9a09545d4b6faa51f10617f76eb1486b99df41785ab46daa848d",
+        "source_sha256": "8543e4de4adbb2b559628827b6fc8df01462bcbbcb1c9945f9cf4a6e4c9704c3",
+        "role": "after",
+        "trial_not_saved": false,
+        "settings": {
+          "frame": 2897,
+          "optic": "orchard",
+          "scene": "Maple | Between the Lobes",
+          "camera": "F · From the first fork",
+          "matrix": [
+            [
+              0.9783263206481934,
+              -0.040427304804325104,
+              0.2030842900276184,
+              3.762381076812744
+            ],
+            [
+              0.2070690542459488,
+              0.19100421667099,
+              -0.9594997763633728,
+              -17.959402084350586
+            ],
+            [
+              3.450899654922068e-08,
+              0.9807563424110413,
+              0.1952356994152069,
+              5.833348274230957
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "lens": 86.0,
+          "ortho": 6.0,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "frame_size": [
+            480,
+            360
+          ],
+          "samples": 5,
+          "exposure": -0.18000000715255737
+        }
+      },
+      "frame": 2897,
+      "optic": "orchard",
+      "changed_pixels_over_threshold_4": 0,
+      "fraction_over_threshold_4": 0.0,
+      "changed_bounds_px": null,
+      "crown_proxy_roi": [
+        0.055,
+        0.025,
+        0.948,
+        0.725
+      ],
+      "before_red_in_region": 0,
+      "previously_red_now_gold_or_olive_px": 0,
+      "previously_red_still_red_px": 0,
+      "percent_old_red_retains_old_band": 0.0,
+      "protected_non_autumn": true,
+      "original_framing_exact": true,
+      "pixel_arrays_exact": true
+    },
+    {
+      "before": {
+        "media_sha256": "d5c2fbccbde6400ebf28f3b0d57ebe9287869492ed0110be7e4a1305c233b15b",
+        "source_sha256": "1f5be5c356d74f451015cd70989f145d77b9161ab8c043fc9020de8841458f78",
+        "role": "before",
+        "trial_not_saved": false,
+        "settings": {
+          "frame": 3004,
+          "optic": "orchard",
+          "scene": "Maple | Between the Lobes",
+          "camera": "F · From the first fork",
+          "matrix": [
+            [
+              0.9783263206481934,
+              -0.040427304804325104,
+              0.2030842900276184,
+              3.762381076812744
+            ],
+            [
+              0.2070690542459488,
+              0.19100421667099,
+              -0.9594997763633728,
+              -17.959402084350586
+            ],
+            [
+              3.450899654922068e-08,
+              0.9807563424110413,
+              0.1952356994152069,
+              5.833348274230957
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "lens": 86.0,
+          "ortho": 6.0,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "frame_size": [
+            480,
+            360
+          ],
+          "samples": 5,
+          "exposure": -0.18000000715255737
+        }
+      },
+      "after": {
+        "media_sha256": "369184d92db1017ac2837c2f1c1122e886bf51b718414cec650b78690ff368be",
+        "source_sha256": "8543e4de4adbb2b559628827b6fc8df01462bcbbcb1c9945f9cf4a6e4c9704c3",
+        "role": "after",
+        "trial_not_saved": false,
+        "settings": {
+          "frame": 3004,
+          "optic": "orchard",
+          "scene": "Maple | Between the Lobes",
+          "camera": "F · From the first fork",
+          "matrix": [
+            [
+              0.9783263206481934,
+              -0.040427304804325104,
+              0.2030842900276184,
+              3.762381076812744
+            ],
+            [
+              0.2070690542459488,
+              0.19100421667099,
+              -0.9594997763633728,
+              -17.959402084350586
+            ],
+            [
+              3.450899654922068e-08,
+              0.9807563424110413,
+              0.1952356994152069,
+              5.833348274230957
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "lens": 86.0,
+          "ortho": 6.0,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "frame_size": [
+            480,
+            360
+          ],
+          "samples": 5,
+          "exposure": -0.18000000715255737
+        }
+      },
+      "frame": 3004,
+      "optic": "orchard",
+      "changed_pixels_over_threshold_4": 0,
+      "fraction_over_threshold_4": 0.0,
+      "changed_bounds_px": null,
+      "crown_proxy_roi": [
+        0.055,
+        0.025,
+        0.948,
+        0.725
+      ],
+      "before_red_in_region": 83,
+      "previously_red_now_gold_or_olive_px": 0,
+      "previously_red_still_red_px": 83,
+      "percent_old_red_retains_old_band": 100.0,
+      "protected_non_autumn": true,
+      "original_framing_exact": true,
+      "pixel_arrays_exact": true
+    }
+  ],
+  "scope": "Actual paired native Blender stills. Hue bands are a fixed image measurement over a crown-region proxy, not literal counts of leaves or a continuous film."
+}

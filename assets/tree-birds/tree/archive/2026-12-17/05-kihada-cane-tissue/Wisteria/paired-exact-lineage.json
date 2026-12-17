@@ -1,0 +1,26 @@
+{
+  "parent": "347b310abd6d7d0f2b60cbe5a4a9cf01f28cdaf2932e1274abd0d63c3a476e8d",
+  "portable": "b398e3be430971c104c5e55cbea096f66394eeacae4acd81150c0d76491e67ca",
+  "counts": {
+    "objects": 12631,
+    "meshes": 11565,
+    "shape keys": 7536,
+    "actions": 17044,
+    "node_groups": 15,
+    "materials": 89
+  },
+  "fingerprints": {
+    "plant objects": "3893030f287c253066e0240c6d01ab6df5a6f39088f99036997554d9a9e128c5",
+    "optics": "52946c2b930a161aa72eeaaa29df9b5624da1406f6ca07c2114f2a9657851048",
+    "original object driver links": "fe747c7426e12af99305e1ca8a4034c1b915becafd7381bed1240e7caaee0cb6",
+    "native editable surfaces": "e7d8cfba7c64088eb6df0af4a79681fa6d16ff1d5c018ddbfb8b1f397efa2feb",
+    "all inherited named mesh fields": "56fe492e5a52ebbd7d4ffb358f8c640c0ca520016a7c754446030aed85c5c105",
+    "Awase native pair-opening byte colours": "82a043082b811077ccbf3a641ad9302e7ce86f9af6e5099e6964ffa92b67ae24",
+    "shape coordinates": "440878445e3161b16c52d3b7069c4f722e4acf75bbc4a42754ebba06100db1fa",
+    "stored action curves": "5fb235b198ba12915a2a97b2220cab345c6fb2eb1719e186483f90e6d0cde1a2",
+    "original scene and calendar": "fb5fd7da0307ef6635738c28b7442f011c2c5bbb82f740e350a6b8d18976fa4b",
+    "assigned materials and existing optics": "4a8da553a23def39dba4d5f57b34fa7b51787fcb839f2e8c0a3d1147ce636da1",
+    "original geometry node graphs": "4bd0a51d7514e04aa9cc34b6debf83c8aca1073af58c2bd91e0786e8d4945fb0"
+  },
+  "scope": "All existing objects, cameras, native shape coordinates, mesh topology and inherited named data, original stored action curves, animations, calendar, original materials and Geometry Nodes links. Exact old material is used in the normalized comparison for only the two added Kihada object-level shader overrides; underlying data-level material checked unchanged. Only new Kihada attributes and materials are excluded."
+}

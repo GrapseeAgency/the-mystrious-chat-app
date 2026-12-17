@@ -1,0 +1,7 @@
+# Kihada | Skin of the cane
+
+The same trained Japanese wisteria from [published Ochiba](https://github.com/GrapseeAgency/the-mystrious-chat-app/tree/fadde8e7721ccdb5539ad62667614dfafbe3fe0c/assets/tree-birds/tree/archive/2026-12-17/04-ochiba-late-descent/Wisteria). Originally, its growing crown arms and many of their side shoots emerged already wearing fully grown grey or cinnamon bark. That made the young wood look placed there rather than grown out of the cutting.
+
+The existing arms now carry muted, softer olive tissue at the parts that have actually just elongated. Older portions near the supporting wood retain their original surface. As each part matures, its color and sheen give way to that same native bark, not a substitute. The movement of the arms, their geometry, parent attachments, foliage, flowers, fruit and fall remain untouched. Six original main arms and their side wood are covered. Small already-formed nubs, the earlier treated Fuyume shoots and the original cutting/return work are left alone.
+
+[Editable stock Blender master](Wisteria-Kihada.blend) · [Inherited structure and optics](paired-exact-lineage.json) · [Whole-life states](paired-whole-life.json) · [Native surface and coordinate readback](paired-stem-readback.json). Native matched images are review material, not app footage. The timing is an authored cue keyed against this model's existing growth, not a measured species clock or a new biological season.

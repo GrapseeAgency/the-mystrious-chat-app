@@ -1,0 +1,615 @@
+{
+  "input_sha": "de553fa778980115d570a797da22e46bcb000cb7768f921b6b097a3ebac507f5",
+  "output_sha": "dcab3b4f3f66b6d282909e354f9fc2036f8bb23d8bfa37497c6cc8df70c14715",
+  "chapter": "nursery",
+  "original_mesh_and_action_signatures": {
+    "original_data_digest": "741aba8c3f4641a9d725dfdf1fdbe0a0e57c9286fd9f0a5331cda8e8ac6df256",
+    "unchanged_cameras_digest": "24d98699e54f3d68417b5485dd68ae28e35c6a4dc8ecb62c5673cb4cc38526ba",
+    "original_shapes_digest": "01564cfd6310715468abdbdb035dc413e10b023618519721182f5d9f8b6b717d",
+    "original_annual_actions_digest": "3dee9bb66890a87c3652c8f6724c1d323146c74901f49f37108e25361cd3ac17",
+    "mesh_vertices": 4904185,
+    "key_count": 11274
+  },
+  "original_same_donor_flight_samples": {
+    "frame_half_steps": [
+      835.5,
+      836,
+      836.5
+    ],
+    "native_original_donors": {
+      "05 • Scattered petals": {
+        "actual_original_seats_followed": 772,
+        "new_native_downward_steps_p": 1.0,
+        "old_native_downward_steps_p": 1.0,
+        "p95_height_change_in_old_motion_m": 0.34892462491989135,
+        "p95_height_change_in_current_motion_m": 0.4766628384590146,
+        "p95_advance_from_existing_arc_m": 1.7055842287188419,
+        "normalized_original_progress_never_goes_back": true
+      },
+      "Nurse wood | first drifting petals": {
+        "actual_original_seats_followed": 27,
+        "new_native_downward_steps_p": 1.0,
+        "old_native_downward_steps_p": 1.0,
+        "p95_height_change_in_old_motion_m": 0.16369022727012633,
+        "p95_height_change_in_current_motion_m": 0.22124260067939755,
+        "p95_advance_from_existing_arc_m": 0.8728224976865213,
+        "normalized_original_progress_never_goes_back": true
+      }
+    }
+  },
+  "native_pose_rows": [
+    {
+      "frame": 1,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {}
+    },
+    {
+      "frame": 8,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {}
+    },
+    {
+      "frame": 22,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {}
+    },
+    {
+      "frame": 60,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {}
+    },
+    {
+      "frame": 100,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {}
+    },
+    {
+      "frame": 233,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {}
+    },
+    {
+      "frame": 547,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {}
+    },
+    {
+      "frame": 727,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {
+        "05 • Scattered petals": {
+          "same_old_visible_sites": 15,
+          "same_transform": 1,
+          "moving_positions_changed": 14,
+          "max_origin_travel_same_date_m": 0.8267757380452958,
+          "median_delta_height_m": -0.313657283782959,
+          "percent_flight_moved_down": 86.66666666666667,
+          "old_above_lawn_13cm": 15,
+          "new_above_lawn_13cm": 15,
+          "old_above_lawn_50cm": 15,
+          "new_above_lawn_50cm": 15,
+          "old_earliest_occurrence": 2.7991089820861816,
+          "new_earliest_occurrence": 1.9809861183166504,
+          "old_apparent_size_held_max_axis_delta": 2.6579362188972055e-07,
+          "trace": {}
+        },
+        "Nurse wood | first drifting petals": {
+          "same_old_visible_sites": 16,
+          "same_transform": 0,
+          "moving_positions_changed": 16,
+          "max_origin_travel_same_date_m": 0.5417294055708746,
+          "median_delta_height_m": -0.185854971408844,
+          "percent_flight_moved_down": 87.5,
+          "old_above_lawn_13cm": 16,
+          "new_above_lawn_13cm": 16,
+          "old_above_lawn_50cm": 16,
+          "new_above_lawn_50cm": 16,
+          "old_earliest_occurrence": 1.657576322555542,
+          "new_earliest_occurrence": 1.4478168487548828,
+          "old_apparent_size_held_max_axis_delta": 3.547748490539959e-07,
+          "trace": {}
+        }
+      }
+    },
+    {
+      "frame": 832,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {
+        "05 • Scattered petals": {
+          "same_old_visible_sites": 567,
+          "same_transform": 37,
+          "moving_positions_changed": 529,
+          "max_origin_travel_same_date_m": 1.782213002982257,
+          "median_delta_height_m": -0.42783260345458984,
+          "percent_flight_moved_down": 88.71252204585538,
+          "old_above_lawn_13cm": 567,
+          "new_above_lawn_13cm": 567,
+          "old_above_lawn_50cm": 567,
+          "new_above_lawn_50cm": 567,
+          "old_earliest_occurrence": 2.257694959640503,
+          "new_earliest_occurrence": 0.90447998046875,
+          "old_apparent_size_held_max_axis_delta": 6.386104176581142e-07,
+          "trace": {}
+        },
+        "Nurse wood | first drifting petals": {
+          "same_old_visible_sites": 16,
+          "same_transform": 0,
+          "moving_positions_changed": 16,
+          "max_origin_travel_same_date_m": 0.5365865706415767,
+          "median_delta_height_m": -0.18588632345199585,
+          "percent_flight_moved_down": 87.5,
+          "old_above_lawn_13cm": 16,
+          "new_above_lawn_13cm": 16,
+          "old_above_lawn_50cm": 16,
+          "new_above_lawn_50cm": 16,
+          "old_earliest_occurrence": 1.6577379703521729,
+          "new_earliest_occurrence": 1.4512157440185547,
+          "old_apparent_size_held_max_axis_delta": 1.7254709017144876e-07,
+          "trace": {}
+        }
+      }
+    },
+    {
+      "frame": 835.5,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {
+        "05 • Scattered petals": {
+          "same_old_visible_sites": 775,
+          "same_transform": 3,
+          "moving_positions_changed": 772,
+          "max_origin_travel_same_date_m": 1.9686687285656683,
+          "median_delta_height_m": -1.1237802505493164,
+          "percent_flight_moved_down": 99.09677419354838,
+          "old_above_lawn_13cm": 775,
+          "new_above_lawn_13cm": 764,
+          "old_above_lawn_50cm": 775,
+          "new_above_lawn_50cm": 695,
+          "old_earliest_occurrence": 0.5815262794494629,
+          "new_earliest_occurrence": 0.028805255889892578,
+          "old_apparent_size_held_max_axis_delta": 5.550514345920021e-07,
+          "trace": {
+            "begin": 3,
+            "begin_max_matrix_error": 0.0,
+            "landed": 0,
+            "landed_max_matrix_error": 0.0,
+            "exact_existing_detail_flight_samples": 0,
+            "existing_detail_flight_max_matrix_error": 0.0,
+            "actual_registered_source_points": 775,
+            "unique_donor_storage_id_verified": true,
+            "max_donor_eps_m": 0.0,
+            "excluded_recently_overlapped_source_stations": 0,
+            "other_unbound_stations": 0,
+            "registered_while_already_released": 772
+          }
+        },
+        "Nurse wood | first drifting petals": {
+          "same_old_visible_sites": 27,
+          "same_transform": 0,
+          "moving_positions_changed": 27,
+          "max_origin_travel_same_date_m": 0.9129779994687572,
+          "median_delta_height_m": -0.45755863189697266,
+          "percent_flight_moved_down": 100.0,
+          "old_above_lawn_13cm": 27,
+          "new_above_lawn_13cm": 27,
+          "old_above_lawn_50cm": 27,
+          "new_above_lawn_50cm": 24,
+          "old_earliest_occurrence": 1.0385916233062744,
+          "new_earliest_occurrence": 0.38948798179626465,
+          "old_apparent_size_held_max_axis_delta": 3.642858261709847e-07,
+          "trace": {
+            "begin": 0,
+            "begin_max_matrix_error": 0.0,
+            "landed": 0,
+            "landed_max_matrix_error": 0.0,
+            "exact_existing_detail_flight_samples": 0,
+            "existing_detail_flight_max_matrix_error": 0.0,
+            "actual_registered_source_points": 27,
+            "unique_donor_storage_id_verified": true,
+            "max_donor_eps_m": 0.0,
+            "excluded_recently_overlapped_source_stations": 0,
+            "other_unbound_stations": 0,
+            "registered_while_already_released": 27
+          }
+        }
+      }
+    },
+    {
+      "frame": 836,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {
+        "05 • Scattered petals": {
+          "same_old_visible_sites": 780,
+          "same_transform": 4,
+          "moving_positions_changed": 776,
+          "max_origin_travel_same_date_m": 1.9781081500870987,
+          "median_delta_height_m": -1.1638184785842896,
+          "percent_flight_moved_down": 99.23076923076923,
+          "old_above_lawn_13cm": 780,
+          "new_above_lawn_13cm": 759,
+          "old_above_lawn_50cm": 778,
+          "new_above_lawn_50cm": 662,
+          "old_earliest_occurrence": 0.39205121994018555,
+          "new_earliest_occurrence": 0.025394439697265625,
+          "old_apparent_size_held_max_axis_delta": 5.36481630009078e-07,
+          "trace": {
+            "begin": 4,
+            "begin_max_matrix_error": 0.0,
+            "landed": 0,
+            "landed_max_matrix_error": 0.0,
+            "exact_existing_detail_flight_samples": 0,
+            "existing_detail_flight_max_matrix_error": 0.0,
+            "actual_registered_source_points": 780,
+            "unique_donor_storage_id_verified": true,
+            "max_donor_eps_m": 0.0,
+            "excluded_recently_overlapped_source_stations": 0,
+            "other_unbound_stations": 0,
+            "registered_while_already_released": 776
+          }
+        },
+        "Nurse wood | first drifting petals": {
+          "same_old_visible_sites": 27,
+          "same_transform": 0,
+          "moving_positions_changed": 27,
+          "max_origin_travel_same_date_m": 0.9141497207765755,
+          "median_delta_height_m": -0.5228185653686523,
+          "percent_flight_moved_down": 100.0,
+          "old_above_lawn_13cm": 27,
+          "new_above_lawn_13cm": 27,
+          "old_above_lawn_50cm": 27,
+          "new_above_lawn_50cm": 20,
+          "old_earliest_occurrence": 0.9209012985229492,
+          "new_earliest_occurrence": 0.28891921043395996,
+          "old_apparent_size_held_max_axis_delta": 3.751932469153729e-07,
+          "trace": {
+            "begin": 0,
+            "begin_max_matrix_error": 0.0,
+            "landed": 0,
+            "landed_max_matrix_error": 0.0,
+            "exact_existing_detail_flight_samples": 0,
+            "existing_detail_flight_max_matrix_error": 0.0,
+            "actual_registered_source_points": 27,
+            "unique_donor_storage_id_verified": true,
+            "max_donor_eps_m": 0.0,
+            "excluded_recently_overlapped_source_stations": 0,
+            "other_unbound_stations": 0,
+            "registered_while_already_released": 27
+          }
+        }
+      }
+    },
+    {
+      "frame": 836.5,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {
+        "05 • Scattered petals": {
+          "same_old_visible_sites": 786,
+          "same_transform": 3,
+          "moving_positions_changed": 783,
+          "max_origin_travel_same_date_m": 1.961937033495274,
+          "median_delta_height_m": -1.1893224716186523,
+          "percent_flight_moved_down": 99.10941475826972,
+          "old_above_lawn_13cm": 786,
+          "new_above_lawn_13cm": 743,
+          "old_above_lawn_50cm": 780,
+          "new_above_lawn_50cm": 614,
+          "old_earliest_occurrence": 0.23792266845703125,
+          "new_earliest_occurrence": 0.023072242736816406,
+          "old_apparent_size_held_max_axis_delta": 5.655656007963472e-07,
+          "trace": {
+            "begin": 3,
+            "begin_max_matrix_error": 0.0,
+            "landed": 0,
+            "landed_max_matrix_error": 0.0,
+            "exact_existing_detail_flight_samples": 0,
+            "existing_detail_flight_max_matrix_error": 0.0,
+            "actual_registered_source_points": 786,
+            "unique_donor_storage_id_verified": true,
+            "max_donor_eps_m": 0.0,
+            "excluded_recently_overlapped_source_stations": 0,
+            "other_unbound_stations": 0,
+            "registered_while_already_released": 783
+          }
+        },
+        "Nurse wood | first drifting petals": {
+          "same_old_visible_sites": 27,
+          "same_transform": 0,
+          "moving_positions_changed": 27,
+          "max_origin_travel_same_date_m": 0.8876482933974656,
+          "median_delta_height_m": -0.5774072408676147,
+          "percent_flight_moved_down": 100.0,
+          "old_above_lawn_13cm": 27,
+          "new_above_lawn_13cm": 27,
+          "old_above_lawn_50cm": 27,
+          "new_above_lawn_50cm": 17,
+          "old_earliest_occurrence": 0.8050847053527832,
+          "new_earliest_occurrence": 0.20636165142059326,
+          "old_apparent_size_held_max_axis_delta": 2.9402741708040026e-07,
+          "trace": {
+            "begin": 0,
+            "begin_max_matrix_error": 0.0,
+            "landed": 0,
+            "landed_max_matrix_error": 0.0,
+            "exact_existing_detail_flight_samples": 0,
+            "existing_detail_flight_max_matrix_error": 0.0,
+            "actual_registered_source_points": 27,
+            "unique_donor_storage_id_verified": true,
+            "max_donor_eps_m": 0.0,
+            "excluded_recently_overlapped_source_stations": 0,
+            "other_unbound_stations": 0,
+            "registered_while_already_released": 27
+          }
+        }
+      }
+    },
+    {
+      "frame": 838,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {
+        "05 • Scattered petals": {
+          "same_old_visible_sites": 872,
+          "same_transform": 0,
+          "moving_positions_changed": 871,
+          "max_origin_travel_same_date_m": 2.0252076033010393,
+          "median_delta_height_m": -1.2167596817016602,
+          "percent_flight_moved_down": 99.77064220183486,
+          "old_above_lawn_13cm": 864,
+          "new_above_lawn_13cm": 679,
+          "old_above_lawn_50cm": 813,
+          "new_above_lawn_50cm": 519,
+          "old_earliest_occurrence": 0.02540111541748047,
+          "new_earliest_occurrence": 0.01703786849975586,
+          "old_apparent_size_held_max_axis_delta": 6.935536518426488e-07,
+          "trace": {}
+        },
+        "Nurse wood | first drifting petals": {
+          "same_old_visible_sites": 27,
+          "same_transform": 0,
+          "moving_positions_changed": 27,
+          "max_origin_travel_same_date_m": 0.8250331434544401,
+          "median_delta_height_m": -0.6144485473632812,
+          "percent_flight_moved_down": 100.0,
+          "old_above_lawn_13cm": 27,
+          "new_above_lawn_13cm": 20,
+          "old_above_lawn_50cm": 26,
+          "new_above_lawn_50cm": 12,
+          "old_earliest_occurrence": 0.48222434520721436,
+          "new_earliest_occurrence": 0.062171220779418945,
+          "old_apparent_size_held_max_axis_delta": 6.643776975234772e-07,
+          "trace": {}
+        }
+      }
+    },
+    {
+      "frame": 840,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {
+        "05 • Scattered petals": {
+          "same_old_visible_sites": 983,
+          "same_transform": 36,
+          "moving_positions_changed": 947,
+          "max_origin_travel_same_date_m": 2.062963698194911,
+          "median_delta_height_m": -1.0055720806121826,
+          "percent_flight_moved_down": 94.3031536113937,
+          "old_above_lawn_13cm": 859,
+          "new_above_lawn_13cm": 525,
+          "old_above_lawn_50cm": 700,
+          "new_above_lawn_50cm": 333,
+          "old_earliest_occurrence": 0.017307758331298828,
+          "new_earliest_occurrence": 0.01606130599975586,
+          "old_apparent_size_held_max_axis_delta": 7.049675554426926e-07,
+          "trace": {}
+        },
+        "Nurse wood | first drifting petals": {
+          "same_old_visible_sites": 27,
+          "same_transform": 0,
+          "moving_positions_changed": 27,
+          "max_origin_travel_same_date_m": 0.8990372593516537,
+          "median_delta_height_m": -0.5188509225845337,
+          "percent_flight_moved_down": 100.0,
+          "old_above_lawn_13cm": 27,
+          "new_above_lawn_13cm": 12,
+          "old_above_lawn_50cm": 15,
+          "new_above_lawn_50cm": 0,
+          "old_earliest_occurrence": 0.15892648696899414,
+          "new_earliest_occurrence": 0.017968416213989258,
+          "old_apparent_size_held_max_axis_delta": 3.8603298602168934e-07,
+          "trace": {}
+        }
+      }
+    },
+    {
+      "frame": 843,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {
+        "05 • Scattered petals": {
+          "same_old_visible_sites": 1083,
+          "same_transform": 380,
+          "moving_positions_changed": 702,
+          "max_origin_travel_same_date_m": 2.0215910976708082,
+          "median_delta_height_m": -0.10989713668823242,
+          "percent_flight_moved_down": 61.12650046168052,
+          "old_above_lawn_13cm": 550,
+          "new_above_lawn_13cm": 168,
+          "old_above_lawn_50cm": 356,
+          "new_above_lawn_50cm": 41,
+          "old_earliest_occurrence": 0.01606130599975586,
+          "new_earliest_occurrence": 0.016002178192138672,
+          "old_apparent_size_held_max_axis_delta": 7.565071638016008e-07,
+          "trace": {}
+        },
+        "Nurse wood | first drifting petals": {
+          "same_old_visible_sites": 27,
+          "same_transform": 7,
+          "moving_positions_changed": 20,
+          "max_origin_travel_same_date_m": 0.44400570319027144,
+          "median_delta_height_m": -0.0986253023147583,
+          "percent_flight_moved_down": 59.25925925925925,
+          "old_above_lawn_13cm": 13,
+          "new_above_lawn_13cm": 0,
+          "old_above_lawn_50cm": 0,
+          "new_above_lawn_50cm": 0,
+          "old_earliest_occurrence": 0.017968416213989258,
+          "new_earliest_occurrence": 0.017573833465576172,
+          "old_apparent_size_held_max_axis_delta": 3.1199765371248134e-07,
+          "trace": {}
+        }
+      }
+    },
+    {
+      "frame": 848,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {
+        "05 • Scattered petals": {
+          "same_old_visible_sites": 1161,
+          "same_transform": 1114,
+          "moving_positions_changed": 46,
+          "max_origin_travel_same_date_m": 0.46772955480101625,
+          "median_delta_height_m": 0.0,
+          "percent_flight_moved_down": 3.1869078380706286,
+          "old_above_lawn_13cm": 16,
+          "new_above_lawn_13cm": 0,
+          "old_above_lawn_50cm": 0,
+          "new_above_lawn_50cm": 0,
+          "old_earliest_occurrence": 0.016000747680664062,
+          "new_earliest_occurrence": 0.016000747680664062,
+          "old_apparent_size_held_max_axis_delta": 7.079934345455285e-07,
+          "trace": {}
+        },
+        "Nurse wood | first drifting petals": {
+          "same_old_visible_sites": 27,
+          "same_transform": 27,
+          "moving_positions_changed": 0,
+          "max_origin_travel_same_date_m": 0.0,
+          "median_delta_height_m": 0.0,
+          "percent_flight_moved_down": 0.0,
+          "old_above_lawn_13cm": 0,
+          "new_above_lawn_13cm": 0,
+          "old_above_lawn_50cm": 0,
+          "new_above_lawn_50cm": 0,
+          "old_earliest_occurrence": 0.016083955764770508,
+          "new_earliest_occurrence": 0.016083955764770508,
+          "old_apparent_size_held_max_axis_delta": 0.0,
+          "trace": {}
+        }
+      }
+    },
+    {
+      "frame": 852,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {
+        "05 • Scattered petals": {
+          "same_old_visible_sites": 1184,
+          "same_transform": 1184,
+          "moving_positions_changed": 0,
+          "max_origin_travel_same_date_m": 0.0,
+          "median_delta_height_m": 0.0,
+          "percent_flight_moved_down": 0.0,
+          "old_above_lawn_13cm": 0,
+          "new_above_lawn_13cm": 0,
+          "old_above_lawn_50cm": 0,
+          "new_above_lawn_50cm": 0,
+          "old_earliest_occurrence": 0.016000747680664062,
+          "new_earliest_occurrence": 0.016000747680664062,
+          "old_apparent_size_held_max_axis_delta": 0.0,
+          "trace": {
+            "begin": 0,
+            "begin_max_matrix_error": 0.0,
+            "landed": 1184,
+            "landed_max_matrix_error": 0.0,
+            "exact_existing_detail_flight_samples": 0,
+            "existing_detail_flight_max_matrix_error": 0.0,
+            "actual_registered_source_points": 1184,
+            "unique_donor_storage_id_verified": true,
+            "max_donor_eps_m": 0.0,
+            "excluded_recently_overlapped_source_stations": 0,
+            "other_unbound_stations": 0,
+            "registered_while_already_released": 0
+          }
+        },
+        "Nurse wood | first drifting petals": {
+          "same_old_visible_sites": 27,
+          "same_transform": 27,
+          "moving_positions_changed": 0,
+          "max_origin_travel_same_date_m": 0.0,
+          "median_delta_height_m": 0.0,
+          "percent_flight_moved_down": 0.0,
+          "old_above_lawn_13cm": 0,
+          "new_above_lawn_13cm": 0,
+          "old_above_lawn_50cm": 0,
+          "new_above_lawn_50cm": 0,
+          "old_earliest_occurrence": 0.016083955764770508,
+          "new_earliest_occurrence": 0.016083955764770508,
+          "old_apparent_size_held_max_axis_delta": 0.0,
+          "trace": {
+            "begin": 0,
+            "begin_max_matrix_error": 0.0,
+            "landed": 27,
+            "landed_max_matrix_error": 0.0,
+            "exact_existing_detail_flight_samples": 0,
+            "existing_detail_flight_max_matrix_error": 0.0,
+            "actual_registered_source_points": 27,
+            "unique_donor_storage_id_verified": true,
+            "max_donor_eps_m": 0.0,
+            "excluded_recently_overlapped_source_stations": 0,
+            "other_unbound_stations": 0,
+            "registered_while_already_released": 0
+          }
+        }
+      }
+    },
+    {
+      "frame": 862,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {
+        "05 • Scattered petals": {
+          "same_old_visible_sites": 1,
+          "same_transform": 1,
+          "moving_positions_changed": 0,
+          "max_origin_travel_same_date_m": 0.0,
+          "median_delta_height_m": 0.0,
+          "percent_flight_moved_down": 0.0,
+          "old_above_lawn_13cm": 0,
+          "new_above_lawn_13cm": 0,
+          "old_above_lawn_50cm": 0,
+          "new_above_lawn_50cm": 0,
+          "old_earliest_occurrence": 0.022282123565673828,
+          "new_earliest_occurrence": 0.022282123565673828,
+          "old_apparent_size_held_max_axis_delta": 0.0,
+          "trace": {}
+        }
+      }
+    },
+    {
+      "frame": 1012,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {}
+    },
+    {
+      "frame": 1282,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {
+        "05 • Scattered petals": {
+          "same_old_visible_sites": 4,
+          "same_transform": 4,
+          "moving_positions_changed": 0,
+          "max_origin_travel_same_date_m": 0.0,
+          "median_delta_height_m": 0.0,
+          "percent_flight_moved_down": 0.0,
+          "old_above_lawn_13cm": 0,
+          "new_above_lawn_13cm": 0,
+          "old_above_lawn_50cm": 0,
+          "new_above_lawn_50cm": 0,
+          "old_earliest_occurrence": 0.022282123565673828,
+          "new_earliest_occurrence": 0.022282123565673828,
+          "old_apparent_size_held_max_axis_delta": 0.0,
+          "trace": {}
+        }
+      }
+    },
+    {
+      "frame": 1327,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {}
+    }
+  ]
+}

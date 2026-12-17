@@ -1,0 +1,16 @@
+{
+  "accepted": true,
+  "review": "Actual first red seed of the photographed fruit is visibly displaced from the old split with the thin line attached to the same old lip. Other fruit surfaces retain the original look. This optical check does not measure ground contact or prove seed dispersal.",
+  "frame": 9822,
+  "donor": "Fruit 00 • split follicles",
+  "existing_native_seat": 2,
+  "locked_optics_equal": true,
+  "seed_and_thread_parameters_match_protected_case": true,
+  "changed_pixels_over_8_levels": 3718,
+  "native_source_before_SHA256": "68414c19c984c0999e2426d3869e37bbf873a906f023e2f07ce6c6fc8b9439e8",
+  "native_temporary_pilot_SHA256": "c9fbf7a1a93b19edb56ea07cd04afbcc6a10eaeb7cf4a4bc8381f6be7f0536ba",
+  "size": [
+    448,
+    420
+  ]
+}

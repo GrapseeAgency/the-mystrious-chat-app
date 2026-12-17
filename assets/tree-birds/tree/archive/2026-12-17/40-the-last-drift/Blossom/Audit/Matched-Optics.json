@@ -1,0 +1,258 @@
+{
+  "title": "The Last Drift / exact native before and after",
+  "views": [
+    {
+      "body": "Studio",
+      "stage": "young",
+      "native_frame": 836,
+      "unchanged_optics": [
+        "ORTHO",
+        50.0,
+        36.0,
+        24.0,
+        0.0,
+        0.0,
+        0.10000000149011612,
+        1000.0,
+        false,
+        10.0,
+        2.799999952316284
+      ],
+      "same_original_scene_camera": "Yoshino | whole specimen",
+      "exact_same_world_camera": [
+        [
+          0.7547094821929932,
+          -0.06815101951360703,
+          0.6525097489356995,
+          11.655856132507324
+        ],
+        [
+          0.6560591459274292,
+          0.07839865237474442,
+          -0.7506264448165894,
+          -13.717951774597168
+        ],
+        [
+          7.211107089233337e-08,
+          0.9945899248123169,
+          0.10387930274009705,
+          5.900000095367432
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canvas": [
+        470,
+        590
+      ],
+      "both_input_masters": [
+        "3ef740ad53ceee0513da9a30d4a7287bcd74a6ae56a6c91112a37e1c489d7af1",
+        "ff37f74dc2ec466a2715c740df2efbc0318c06500b976e1557366bbdaa90b461"
+      ],
+      "source_png_sha256s": [
+        "2b5c8239ef678e6d6ac20d2dfe6afd76fbba04c7d1cda61052a70387d399e212",
+        "115027044ef9feb7cf8c10608460fab1a8f4a5defdf26b9fa5e9418f5cf767c1"
+      ],
+      "cpu_render_threads": [
+        4,
+        4
+      ],
+      "rgb_delta16_pixels": 560,
+      "rgb_delta8_pixels": 1534
+    },
+    {
+      "body": "Studio",
+      "stage": "crossing",
+      "native_frame": 1415,
+      "unchanged_optics": [
+        "ORTHO",
+        50.0,
+        36.0,
+        24.0,
+        0.0,
+        0.0,
+        0.10000000149011612,
+        1000.0,
+        false,
+        10.0,
+        2.799999952316284
+      ],
+      "same_original_scene_camera": "Yoshino | at the garden wall",
+      "exact_same_world_camera": [
+        [
+          0.7547094821929932,
+          -0.06815101951360703,
+          0.6525097489356995,
+          11.655860900878906
+        ],
+        [
+          0.6560591459274292,
+          0.07839865237474442,
+          -0.7506264448165894,
+          -13.7179536819458
+        ],
+        [
+          7.211107089233337e-08,
+          0.9945899248123169,
+          0.10387930274009705,
+          5.899953842163086
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canvas": [
+        518,
+        620
+      ],
+      "both_input_masters": [
+        "3ef740ad53ceee0513da9a30d4a7287bcd74a6ae56a6c91112a37e1c489d7af1",
+        "ff37f74dc2ec466a2715c740df2efbc0318c06500b976e1557366bbdaa90b461"
+      ],
+      "source_png_sha256s": [
+        "3bfa1cd2c0a64817a686d67419497a40119fabebe3c658646136fa6f824b097c",
+        "20133fe68dc0a1d8f8b7649edb9311f9ae13de78f3ae232a7db3fd089257565c"
+      ],
+      "cpu_render_threads": [
+        4,
+        4
+      ],
+      "rgb_delta16_pixels": 15860,
+      "rgb_delta8_pixels": 26770
+    },
+    {
+      "body": "Studio",
+      "stage": "settling",
+      "native_frame": 1422,
+      "unchanged_optics": [
+        "ORTHO",
+        50.0,
+        36.0,
+        24.0,
+        0.0,
+        0.0,
+        0.10000000149011612,
+        1000.0,
+        false,
+        10.0,
+        2.799999952316284
+      ],
+      "same_original_scene_camera": "Yoshino | at the garden wall",
+      "exact_same_world_camera": [
+        [
+          0.7547094821929932,
+          -0.06815101951360703,
+          0.6525097489356995,
+          11.655860900878906
+        ],
+        [
+          0.6560591459274292,
+          0.07839865237474442,
+          -0.7506264448165894,
+          -13.7179536819458
+        ],
+        [
+          7.211107089233337e-08,
+          0.9945899248123169,
+          0.10387930274009705,
+          5.899953842163086
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canvas": [
+        518,
+        620
+      ],
+      "both_input_masters": [
+        "3ef740ad53ceee0513da9a30d4a7287bcd74a6ae56a6c91112a37e1c489d7af1",
+        "ff37f74dc2ec466a2715c740df2efbc0318c06500b976e1557366bbdaa90b461"
+      ],
+      "source_png_sha256s": [
+        "ebb38204e133e14cffa41c6a24853887f9a13363a943fce6cb63dd44aaefe850",
+        "a45dfe9342a28780e7c2069afb1a8d7831d6c3c50948e5f3f167fcb134832d25"
+      ],
+      "cpu_render_threads": [
+        4,
+        4
+      ],
+      "rgb_delta16_pixels": 8141,
+      "rgb_delta8_pixels": 13666
+    },
+    {
+      "body": "Profile",
+      "stage": "portrait",
+      "native_frame": 1663,
+      "unchanged_optics": [
+        "ORTHO",
+        50.0,
+        36.0,
+        24.0,
+        0.0,
+        0.0,
+        0.10000000149011612,
+        1000.0,
+        false,
+        10.0,
+        2.799999952316284
+      ],
+      "same_original_scene_camera": "Profile | 390 × 844",
+      "exact_same_world_camera": [
+        [
+          0.406736820936203,
+          -0.25180724263191223,
+          0.8781561851501465,
+          14.635178565979004
+        ],
+        [
+          0.9135453701019287,
+          0.11211192607879639,
+          -0.3909805119037628,
+          -7.745254039764404
+        ],
+        [
+          -4.923992946714861e-08,
+          0.9612616896629333,
+          0.2756373882293701,
+          7.690479278564453
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "canvas": [
+        390,
+        844
+      ],
+      "both_input_masters": [
+        "de553fa778980115d570a797da22e46bcb000cb7768f921b6b097a3ebac507f5",
+        "dcab3b4f3f66b6d282909e354f9fc2036f8bb23d8bfa37497c6cc8df70c14715"
+      ],
+      "source_png_sha256s": [
+        "41fdf80e261b3c903cd92084fab49cf0590cae25e252bd5d369f1dc4a1821f15",
+        "6ed30879cdf1109017d6535f2348205a49d714538f8ef53634a96b080b20dc73"
+      ],
+      "cpu_render_threads": [
+        4,
+        2
+      ],
+      "rgb_delta16_pixels": 10402,
+      "rgb_delta8_pixels": 16759
+    }
+  ],
+  "scope": "Actual native editable Studio and Profile rendered with exactly the same original optics. Image differences are a comparison guide, not a measured mass or climate rate."
+}

@@ -1,0 +1,534 @@
+{
+  "source_revision_sha256": "4cd5ea7799fe8c13be9d73dad83ba3d7aea2a513acca784f4f3ec80b661f06ad",
+  "master_sha256": "1530c7af0b502fff8de4de9e6725e150cb1792dec2390e6e163e34b60d3ad4c4",
+  "Blender": "4.3.2",
+  "scene": "04 • Anuxeve | Light-trained form",
+  "frames": [
+    {
+      "frame": 962,
+      "unchanged_existing_materials_and_poses": true,
+      "nonfruit_instance_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "direct_seedling_wood_root_litter_hash": "175f8067d01c552d73dfcfbf5007ecc1b5598c076b7f2748cffa3de98fc4dc19",
+      "camera_hash": "922807cf177957c059a0a80218aebc31a7f805831de6035c2574ac557a679924",
+      "original_fruits": 0,
+      "samples": {}
+    },
+    {
+      "frame": 1058,
+      "unchanged_existing_materials_and_poses": true,
+      "nonfruit_instance_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "direct_seedling_wood_root_litter_hash": "9f6c8327685993a3f264f754f2059ef8d4a4d9f87df7b7303dec710fe93d1c42",
+      "camera_hash": "26d9c5ccb860ff6cd16eaf41fdabbb05672bfa11b752ba73c4f93d38323a11da",
+      "original_fruits": 0,
+      "samples": {}
+    },
+    {
+      "frame": 1144,
+      "unchanged_existing_materials_and_poses": true,
+      "nonfruit_instance_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "direct_seedling_wood_root_litter_hash": "0f032cfd80d9203857052d9e81db206a46ea506a609dee4767cda8126700403f",
+      "camera_hash": "488badd893afdbe0bc05c86db7ce7143561ab4081726beea2963fba9cb1bf8a0",
+      "original_fruits": 0,
+      "samples": {}
+    },
+    {
+      "frame": 1191,
+      "unchanged_existing_materials_and_poses": true,
+      "nonfruit_instance_hash": "f19829beb2c3eb3a2d69015e7d5f81957e9a75fb1728efb3360dfb2e03753421",
+      "direct_seedling_wood_root_litter_hash": "6fdcffd927ba34abd9d837d6f592f3e052680a291d08a829fcb903d751d5c15f",
+      "camera_hash": "ae192c588688e2e0493f49dff62cf4210d87771d84435aa2470329a9d3679231",
+      "original_fruits": 0,
+      "samples": {}
+    },
+    {
+      "frame": 2056,
+      "unchanged_existing_materials_and_poses": true,
+      "nonfruit_instance_hash": "b34594f61bf037dad7ea88f929b19d2b12879ff0d2af22fd27f58118cd0416a7",
+      "direct_seedling_wood_root_litter_hash": "9f42c99d736efaf970bf8db5c1bd54a0043caa211d7b4ae364ee30086d3ad670",
+      "camera_hash": "455fd7e3f40fb9272cb8c705e1769b794b0ce668ac6864fe29486ede6d7385bf",
+      "original_fruits": 0,
+      "samples": {}
+    },
+    {
+      "frame": 2604,
+      "unchanged_existing_materials_and_poses": true,
+      "nonfruit_instance_hash": "220f03990ca221c2b4055adba981269463ad7a1ed3e15a0d3edbc4c9eb704312",
+      "direct_seedling_wood_root_litter_hash": "3a3000ad324a12a46173912f57428a83afd5f1f7731095e30cfb3fac8bf6f75d",
+      "camera_hash": "5f1c636fe131f98f465835b749a373c70d51eb3246c7dd82b7be7e07d399b0df",
+      "original_fruits": 0,
+      "samples": {}
+    },
+    {
+      "frame": 4246,
+      "unchanged_existing_materials_and_poses": true,
+      "nonfruit_instance_hash": "c7a74a24da94c9277dc0facc1704241547e00419e575eacadb92899af3585bb7",
+      "direct_seedling_wood_root_litter_hash": "02fd58ba52443782fc69649edefe0a8ea75d32ce659e0d3be00b34685f2bf3df",
+      "camera_hash": "88f90e8e647abe4e072372ab6b26ac11efbe93bcae66e3b10908b80bb162f86f",
+      "original_fruits": 0,
+      "samples": {}
+    },
+    {
+      "frame": 7092,
+      "unchanged_existing_materials_and_poses": true,
+      "nonfruit_instance_hash": "5924feaf21e94633184ac958ebbdfcaa8a4009271a23b39d9daaebd1b5acea9f",
+      "direct_seedling_wood_root_litter_hash": "298ab2474b74e9c8ac3c0b1d671bb41bbbc4fac1e28e4a1484b81125d9b19db8",
+      "camera_hash": "2cd19211900fdb467af6c9a7bdbf5bf253d1d24a0b746a83e8063efba09ef0df",
+      "original_fruits": 0,
+      "samples": {}
+    },
+    {
+      "frame": 8301,
+      "unchanged_existing_materials_and_poses": true,
+      "nonfruit_instance_hash": "7fba03ce3ee53a6871c58b43bc3fc38258b0a2152b33fe702446dc21f7850d38",
+      "direct_seedling_wood_root_litter_hash": "01bba727679b10a54279e688de969a53c09d89caba4ba38b6c864eb923f8415b",
+      "camera_hash": "cf484acf471bb606237f5ed4f4a581a29a284c59b2d65bea381b3a71907de105",
+      "original_fruits": 2,
+      "samples": {
+        "Fruit 01 • split follicles": {
+          "civil_clock": 222.0,
+          "cones": 1,
+          "one_seed_vertices": 0,
+          "silk_vertices": 0,
+          "pull_mm": 0.0,
+          "min_changed_whole_fruit_support_mm": 0.0,
+          "max_changed_whole_fruit_support_mm": 0.0
+        },
+        "Fruit 00 • split follicles": {
+          "civil_clock": 222.0,
+          "cones": 1,
+          "one_seed_vertices": 0,
+          "silk_vertices": 0,
+          "pull_mm": 0.0,
+          "min_changed_whole_fruit_support_mm": 0.0,
+          "max_changed_whole_fruit_support_mm": 0.0
+        }
+      }
+    },
+    {
+      "frame": 8342,
+      "unchanged_existing_materials_and_poses": true,
+      "nonfruit_instance_hash": "875b358753edbef998038faf7c201bb92961cf18026647deaa9c38d6457e06ae",
+      "direct_seedling_wood_root_litter_hash": "162f420938fd35b777db6abe2c27d6f00c4746b147912b0e4f46ae610d36ba7c",
+      "camera_hash": "ad5562a565e97a0ff7e346c6851d5206601ebe15307dda8a790e93b55a280c9c",
+      "original_fruits": 2,
+      "samples": {
+        "Fruit 01 • split follicles": {
+          "civil_clock": 259.6153869628906,
+          "cones": 1,
+          "one_seed_vertices": 0,
+          "silk_vertices": 0,
+          "pull_mm": 0.0,
+          "min_changed_whole_fruit_support_mm": 0.0,
+          "max_changed_whole_fruit_support_mm": 0.0
+        },
+        "Fruit 00 • split follicles": {
+          "civil_clock": 259.6153869628906,
+          "cones": 1,
+          "one_seed_vertices": 0,
+          "silk_vertices": 0,
+          "pull_mm": 0.0,
+          "min_changed_whole_fruit_support_mm": 0.0,
+          "max_changed_whole_fruit_support_mm": 0.0
+        }
+      }
+    },
+    {
+      "frame": 8357,
+      "unchanged_existing_materials_and_poses": true,
+      "nonfruit_instance_hash": "bc80cc52bed18a08d7eb82db765a725c0b88f2a926568719df76958e6357b389",
+      "direct_seedling_wood_root_litter_hash": "daee187287be2959e1c9c6670eb20f82451a9e80a7253f0d679dd1c92eaec716",
+      "camera_hash": "0aa21b09ed81b0365540cc8c6d179f956a4fc7ed7daa494f5aa68635e83e87c9",
+      "original_fruits": 2,
+      "samples": {
+        "Fruit 01 • split follicles": {
+          "civil_clock": 274.0,
+          "cones": 1,
+          "one_seed_vertices": 81,
+          "silk_vertices": 0,
+          "pull_mm": 0.003979587290814379,
+          "min_changed_whole_fruit_support_mm": 0.0,
+          "max_changed_whole_fruit_support_mm": 0.0
+        },
+        "Fruit 00 • split follicles": {
+          "civil_clock": 274.0,
+          "cones": 1,
+          "one_seed_vertices": 81,
+          "silk_vertices": 0,
+          "pull_mm": 0.6760777905583382,
+          "min_changed_whole_fruit_support_mm": 0.0,
+          "max_changed_whole_fruit_support_mm": 0.0
+        }
+      }
+    },
+    {
+      "frame": 8365,
+      "unchanged_existing_materials_and_poses": true,
+      "nonfruit_instance_hash": "030cc4b227575b2cb8bab1eff470044fc96df18e4af743b1427a6b8ad9da7fcc",
+      "direct_seedling_wood_root_litter_hash": "72eacbe867cac2a4b7be3896c3bd87bd050d3800f16e43e163ba2f4bc73a0d78",
+      "camera_hash": "f43cb2f7230c999c871c79e97d47db6d5f15ccd8c33d1f99082e5f0f391cb176",
+      "original_fruits": 2,
+      "samples": {
+        "Fruit 01 • split follicles": {
+          "civil_clock": 282.0,
+          "cones": 1,
+          "one_seed_vertices": 81,
+          "silk_vertices": 10,
+          "pull_mm": 11.603405699133873,
+          "min_changed_whole_fruit_support_mm": -9.38442256032257,
+          "max_changed_whole_fruit_support_mm": -9.38442256032257
+        },
+        "Fruit 00 • split follicles": {
+          "civil_clock": 282.0,
+          "cones": 1,
+          "one_seed_vertices": 81,
+          "silk_vertices": 10,
+          "pull_mm": 11.67262066155672,
+          "min_changed_whole_fruit_support_mm": 0.0,
+          "max_changed_whole_fruit_support_mm": 0.0
+        }
+      }
+    },
+    {
+      "frame": 8370,
+      "unchanged_existing_materials_and_poses": true,
+      "nonfruit_instance_hash": "e037cc52dc5cc2758a2b350232b660e86c258c5e233bb38e0cd13aa935da24a8",
+      "direct_seedling_wood_root_litter_hash": "9852bbe5364ace5f3328134a40f10463994f8cca9a11a6486a430b542f07d001",
+      "camera_hash": "d0396bc8f41ba6092b75036ca051864923c9791c784da418c9baf9037e3b53b1",
+      "original_fruits": 2,
+      "samples": {
+        "Fruit 01 • split follicles": {
+          "civil_clock": 287.0,
+          "cones": 1,
+          "one_seed_vertices": 81,
+          "silk_vertices": 10,
+          "pull_mm": 11.67262066155672,
+          "min_changed_whole_fruit_support_mm": -9.441011698218205,
+          "max_changed_whole_fruit_support_mm": -9.441011698218205
+        },
+        "Fruit 00 • split follicles": {
+          "civil_clock": 287.0,
+          "cones": 1,
+          "one_seed_vertices": 81,
+          "silk_vertices": 10,
+          "pull_mm": 11.67262066155672,
+          "min_changed_whole_fruit_support_mm": 0.0,
+          "max_changed_whole_fruit_support_mm": 0.0
+        }
+      }
+    },
+    {
+      "frame": 8390,
+      "unchanged_existing_materials_and_poses": true,
+      "nonfruit_instance_hash": "18b98a996e6e8475a43e8bb9fd910245738466a410fd6b4617c58777faaa1f0b",
+      "direct_seedling_wood_root_litter_hash": "b428322c22bde5ad0520c9805d85e0510669047d8fce444182af0997048c6b0f",
+      "camera_hash": "cd305f09bac8f0105156ff171d8b8d9ac32bbc4acdf3abfdd760a1932fa8d6e6",
+      "original_fruits": 2,
+      "samples": {
+        "Fruit 01 • split follicles": {
+          "civil_clock": 307.0,
+          "cones": 1,
+          "one_seed_vertices": 81,
+          "silk_vertices": 10,
+          "pull_mm": 11.67262066155672,
+          "min_changed_whole_fruit_support_mm": 0.0,
+          "max_changed_whole_fruit_support_mm": 0.0
+        },
+        "Fruit 00 • split follicles": {
+          "civil_clock": 307.0,
+          "cones": 1,
+          "one_seed_vertices": 81,
+          "silk_vertices": 10,
+          "pull_mm": 11.67262066155672,
+          "min_changed_whole_fruit_support_mm": 0.0,
+          "max_changed_whole_fruit_support_mm": 0.0
+        }
+      }
+    },
+    {
+      "frame": 9539,
+      "unchanged_existing_materials_and_poses": true,
+      "nonfruit_instance_hash": "c64333eebaa4629cc866ea059007991468ca66e9db3b77fd210a838a43069f6a",
+      "direct_seedling_wood_root_litter_hash": "b052bdcf82f1abfe1d697ae8a41751e0df6718695480e8b6f12923ab85a544e5",
+      "camera_hash": "a7c79e1c4e518a96463ef12be9551a6363564694f2e7543b2ba2e99df12a4644",
+      "original_fruits": 0,
+      "samples": {}
+    },
+    {
+      "frame": 9617,
+      "unchanged_existing_materials_and_poses": true,
+      "nonfruit_instance_hash": "c31a88f021fb2bf1d118db5a8612d1a6a4ffa4679d3509c38acc871e6cca9651",
+      "direct_seedling_wood_root_litter_hash": "20d9c3bf39ed3518c6954c1429006ee4d13fbf419a517d541eaa599cff411469",
+      "camera_hash": "1399134ef117fecc4fbf00e2771c59c459c386b126b56239ddfedc8e3d123c4d",
+      "original_fruits": 0,
+      "samples": {}
+    },
+    {
+      "frame": 9721,
+      "unchanged_existing_materials_and_poses": true,
+      "nonfruit_instance_hash": "0378b3a01722efadb7f1dcd4562813e9fe079ad38d2a46f867e1620d002fedbd",
+      "direct_seedling_wood_root_litter_hash": "9cb6677101aa126b4b7055c7771a362618f140393ae8f054137d8195fc9b0e22",
+      "camera_hash": "1399134ef117fecc4fbf00e2771c59c459c386b126b56239ddfedc8e3d123c4d",
+      "original_fruits": 5,
+      "samples": {
+        "Fruit 00 • split follicles": {
+          "civil_clock": 182.0,
+          "cones": 3,
+          "one_seed_vertices": 0,
+          "silk_vertices": 0,
+          "pull_mm": 0.0,
+          "min_changed_whole_fruit_support_mm": 0.0,
+          "max_changed_whole_fruit_support_mm": 0.0
+        },
+        "Fruit 01 • split follicles": {
+          "civil_clock": 182.0,
+          "cones": 1,
+          "one_seed_vertices": 0,
+          "silk_vertices": 0,
+          "pull_mm": 0.0,
+          "min_changed_whole_fruit_support_mm": 0.0,
+          "max_changed_whole_fruit_support_mm": 0.0
+        },
+        "Fruit 02 • split follicles": {
+          "civil_clock": 182.0,
+          "cones": 1,
+          "one_seed_vertices": 0,
+          "silk_vertices": 0,
+          "pull_mm": 0.0,
+          "min_changed_whole_fruit_support_mm": 0.0,
+          "max_changed_whole_fruit_support_mm": 0.0
+        }
+      }
+    },
+    {
+      "frame": 9761,
+      "unchanged_existing_materials_and_poses": true,
+      "nonfruit_instance_hash": "a99806701ec1a204bf61d089c179e8f250e441a5ea868a97a24db9ea5ae1264e",
+      "direct_seedling_wood_root_litter_hash": "6b560cba36233c3b0ad95e6295d261a8eb63482fbdd824f0a561125f92b4e5d3",
+      "camera_hash": "1399134ef117fecc4fbf00e2771c59c459c386b126b56239ddfedc8e3d123c4d",
+      "original_fruits": 5,
+      "samples": {
+        "Fruit 00 • split follicles": {
+          "civil_clock": 222.0,
+          "cones": 3,
+          "one_seed_vertices": 0,
+          "silk_vertices": 0,
+          "pull_mm": 0.0,
+          "min_changed_whole_fruit_support_mm": 0.0,
+          "max_changed_whole_fruit_support_mm": 0.0
+        },
+        "Fruit 01 • split follicles": {
+          "civil_clock": 222.0,
+          "cones": 1,
+          "one_seed_vertices": 0,
+          "silk_vertices": 0,
+          "pull_mm": 0.0,
+          "min_changed_whole_fruit_support_mm": 0.0,
+          "max_changed_whole_fruit_support_mm": 0.0
+        },
+        "Fruit 02 • split follicles": {
+          "civil_clock": 222.0,
+          "cones": 1,
+          "one_seed_vertices": 0,
+          "silk_vertices": 0,
+          "pull_mm": 0.0,
+          "min_changed_whole_fruit_support_mm": 0.0,
+          "max_changed_whole_fruit_support_mm": 0.0
+        }
+      }
+    },
+    {
+      "frame": 9799,
+      "unchanged_existing_materials_and_poses": true,
+      "nonfruit_instance_hash": "d8a711f5940d349df35ae8628c04cd4270061716d5a2fccf2ab232dde2b121aa",
+      "direct_seedling_wood_root_litter_hash": "00901b2b00da2b02b18d361f1b07d2a4adae2771ef4631646f5111ec7b14ead7",
+      "camera_hash": "1399134ef117fecc4fbf00e2771c59c459c386b126b56239ddfedc8e3d123c4d",
+      "original_fruits": 5,
+      "samples": {
+        "Fruit 00 • split follicles": {
+          "civil_clock": 260.0,
+          "cones": 3,
+          "one_seed_vertices": 0,
+          "silk_vertices": 0,
+          "pull_mm": 0.0,
+          "min_changed_whole_fruit_support_mm": 0.0,
+          "max_changed_whole_fruit_support_mm": 0.0
+        },
+        "Fruit 01 • split follicles": {
+          "civil_clock": 260.0,
+          "cones": 1,
+          "one_seed_vertices": 0,
+          "silk_vertices": 0,
+          "pull_mm": 0.0,
+          "min_changed_whole_fruit_support_mm": 0.0,
+          "max_changed_whole_fruit_support_mm": 0.0
+        },
+        "Fruit 02 • split follicles": {
+          "civil_clock": 260.0,
+          "cones": 1,
+          "one_seed_vertices": 0,
+          "silk_vertices": 0,
+          "pull_mm": 0.0,
+          "min_changed_whole_fruit_support_mm": 0.0,
+          "max_changed_whole_fruit_support_mm": 0.0
+        }
+      }
+    },
+    {
+      "frame": 9813,
+      "unchanged_existing_materials_and_poses": true,
+      "nonfruit_instance_hash": "59ce4fcddc77f8b2fa2d552075c0d5df34d4a6403f397bf07c60e22a9996e394",
+      "direct_seedling_wood_root_litter_hash": "bcc9f3bb5e89e2da29454d8bb3043fe1f90b68368d93fa7148375024afab976c",
+      "camera_hash": "1399134ef117fecc4fbf00e2771c59c459c386b126b56239ddfedc8e3d123c4d",
+      "original_fruits": 5,
+      "samples": {
+        "Fruit 00 • split follicles": {
+          "civil_clock": 274.0,
+          "cones": 3,
+          "one_seed_vertices": 81,
+          "silk_vertices": 0,
+          "pull_mm": 0.6760777905583382,
+          "min_changed_whole_fruit_support_mm": 0.0,
+          "max_changed_whole_fruit_support_mm": 0.0
+        },
+        "Fruit 01 • split follicles": {
+          "civil_clock": 274.0,
+          "cones": 1,
+          "one_seed_vertices": 81,
+          "silk_vertices": 0,
+          "pull_mm": 0.003979587290814379,
+          "min_changed_whole_fruit_support_mm": 0.0,
+          "max_changed_whole_fruit_support_mm": 0.0
+        },
+        "Fruit 02 • split follicles": {
+          "civil_clock": 274.0,
+          "cones": 1,
+          "one_seed_vertices": 0,
+          "silk_vertices": 0,
+          "pull_mm": 0.0,
+          "min_changed_whole_fruit_support_mm": 0.0,
+          "max_changed_whole_fruit_support_mm": 0.0
+        }
+      }
+    },
+    {
+      "frame": 9821,
+      "unchanged_existing_materials_and_poses": true,
+      "nonfruit_instance_hash": "4446d87f522422758fdbe721d0eafa43000b1dc02a2195e60502b0afa56f66f3",
+      "direct_seedling_wood_root_litter_hash": "aa45750d2b2c0c12048bb9af77638df9d01cb07fe71c79b352e4a9ece451c1df",
+      "camera_hash": "1399134ef117fecc4fbf00e2771c59c459c386b126b56239ddfedc8e3d123c4d",
+      "original_fruits": 5,
+      "samples": {
+        "Fruit 00 • split follicles": {
+          "civil_clock": 282.0,
+          "cones": 3,
+          "one_seed_vertices": 81,
+          "silk_vertices": 10,
+          "pull_mm": 11.67262066155672,
+          "min_changed_whole_fruit_support_mm": 0.0,
+          "max_changed_whole_fruit_support_mm": 0.0
+        },
+        "Fruit 01 • split follicles": {
+          "civil_clock": 282.0,
+          "cones": 1,
+          "one_seed_vertices": 81,
+          "silk_vertices": 10,
+          "pull_mm": 11.603405699133873,
+          "min_changed_whole_fruit_support_mm": -9.38442256032257,
+          "max_changed_whole_fruit_support_mm": -9.38442256032257
+        },
+        "Fruit 02 • split follicles": {
+          "civil_clock": 282.0,
+          "cones": 1,
+          "one_seed_vertices": 81,
+          "silk_vertices": 10,
+          "pull_mm": 11.039464734494686,
+          "min_changed_whole_fruit_support_mm": 0.0,
+          "max_changed_whole_fruit_support_mm": 0.0
+        }
+      }
+    },
+    {
+      "frame": 9826,
+      "unchanged_existing_materials_and_poses": true,
+      "nonfruit_instance_hash": "82ae7994f836333805ca1ed37f8fdfd5d70caf01dad342e9f22b9344ea5f2dda",
+      "direct_seedling_wood_root_litter_hash": "78c778bce8b9c64c09c43111c27f3baafbdfe0bcd172b354c404efc2d75b6cd8",
+      "camera_hash": "1399134ef117fecc4fbf00e2771c59c459c386b126b56239ddfedc8e3d123c4d",
+      "original_fruits": 5,
+      "samples": {
+        "Fruit 00 • split follicles": {
+          "civil_clock": 287.0,
+          "cones": 3,
+          "one_seed_vertices": 81,
+          "silk_vertices": 10,
+          "pull_mm": 11.67262066155672,
+          "min_changed_whole_fruit_support_mm": 0.0,
+          "max_changed_whole_fruit_support_mm": 0.0
+        },
+        "Fruit 01 • split follicles": {
+          "civil_clock": 287.0,
+          "cones": 1,
+          "one_seed_vertices": 81,
+          "silk_vertices": 10,
+          "pull_mm": 11.67262066155672,
+          "min_changed_whole_fruit_support_mm": -9.441011698218205,
+          "max_changed_whole_fruit_support_mm": -9.441011698218205
+        },
+        "Fruit 02 • split follicles": {
+          "civil_clock": 287.0,
+          "cones": 1,
+          "one_seed_vertices": 81,
+          "silk_vertices": 10,
+          "pull_mm": 11.672619730234146,
+          "min_changed_whole_fruit_support_mm": 0.0,
+          "max_changed_whole_fruit_support_mm": 0.0
+        }
+      }
+    },
+    {
+      "frame": 9846,
+      "unchanged_existing_materials_and_poses": true,
+      "nonfruit_instance_hash": "7d2a3abbf78747194add86a0dc549157d58f3811a171b05d8f9f4be1f523a029",
+      "direct_seedling_wood_root_litter_hash": "9610d0db1f745858fe798d3c4b23e305ef9ea8f6a14309bf916b7572a49d5174",
+      "camera_hash": "1399134ef117fecc4fbf00e2771c59c459c386b126b56239ddfedc8e3d123c4d",
+      "original_fruits": 5,
+      "samples": {
+        "Fruit 00 • split follicles": {
+          "civil_clock": 307.0,
+          "cones": 3,
+          "one_seed_vertices": 81,
+          "silk_vertices": 10,
+          "pull_mm": 11.67262066155672,
+          "min_changed_whole_fruit_support_mm": 0.0,
+          "max_changed_whole_fruit_support_mm": 0.0
+        },
+        "Fruit 01 • split follicles": {
+          "civil_clock": 307.0,
+          "cones": 1,
+          "one_seed_vertices": 81,
+          "silk_vertices": 10,
+          "pull_mm": 11.67262066155672,
+          "min_changed_whole_fruit_support_mm": 0.0,
+          "max_changed_whole_fruit_support_mm": 0.0
+        },
+        "Fruit 02 • split follicles": {
+          "civil_clock": 307.0,
+          "cones": 1,
+          "one_seed_vertices": 81,
+          "silk_vertices": 10,
+          "pull_mm": 11.672619730234146,
+          "min_changed_whole_fruit_support_mm": 0.0,
+          "max_changed_whole_fruit_support_mm": 0.0
+        }
+      }
+    },
+    {
+      "frame": 9904,
+      "unchanged_existing_materials_and_poses": true,
+      "nonfruit_instance_hash": "b12883bfd0bb48cdaba0f222a595b4bca40f38823993cc6a1a358524087ffd0c",
+      "direct_seedling_wood_root_litter_hash": "e15847b1e3f9a9582892daf13e098a48d5112603a48b78d85eabf45e1fa71473",
+      "camera_hash": "1399134ef117fecc4fbf00e2771c59c459c386b126b56239ddfedc8e3d123c4d",
+      "original_fruits": 0,
+      "samples": {}
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "native_young_view": {
+    "frames": 354,
+    "native_stock_blender_4_3_2": true,
+    "reason": "Exact before/after native optics of same saved living Wisteria",
+    "scanned_dimensions": [
+      680,
+      620
+    ],
+    "visible_pixel_delta": 5023,
+    "green_gain": 3929,
+    "max_rgb_difference": 120,
+    "scope": "RGB bytes, not scene-linear reflectance or a lab measurement",
+    "delta_bounding_box": [
+      0,
+      53,
+      407,
+      359
+    ],
+    "source_images": [
+      {
+        "name": "close-0354-old.png",
+        "bytes": 670460,
+        "sha256": "ecd53ce5715af628632fec359acd87e4fe31220eb2d69e1ecbf63048bf1e400e"
+      },
+      {
+        "name": "close-0354-new.png",
+        "bytes": 670539,
+        "sha256": "0c45e2906e90ba689cbcf2e1c0c43b1d64a7f6c003573124abd5bf74552b7e95"
+      }
+    ],
+    "receipt_image": {
+      "name": "Kihada-Native-New-Tissue-Comparison.jpg",
+      "bytes": 210709,
+      "sha256": "95e516c5dd2e39fc0e908f874d8e403c06f75a9cb266fc3dcc1036301444f8bc"
+    },
+    "fixed_lens": {
+      "frame": 354,
+      "subject": "A · arm4",
+      "location": [
+        0.45594361424446106,
+        -1.5763661861419678,
+        4.787954807281494
+      ],
+      "rotation": [
+        0.794895350933075,
+        0.5737006068229675,
+        0.11558667570352554,
+        0.16015201807022095
+      ],
+      "scale": 0.5682266807556152,
+      "axes_m": [
+        0.5630590500896178,
+        0.3386729764179277,
+        0.28273785639759463
+      ]
+    }
+  },
+  "native_older_rest": {
+    "frames": 622,
+    "native_stock_blender_4_3_2": true,
+    "reason": "Exact before/after native optics of same saved living Wisteria",
+    "scanned_dimensions": [
+      680,
+      620
+    ],
+    "visible_pixel_delta": 0,
+    "green_gain": 0,
+    "max_rgb_difference": 0,
+    "scope": "RGB bytes, not scene-linear reflectance or a lab measurement",
+    "delta_bounding_box": null,
+    "source_images": [
+      {
+        "name": "close-0622-oldcontrol.png",
+        "bytes": 596406,
+        "sha256": "2319f062b5b39f874a16234797a501c48b12ca518e84556fda205dc470e1ee81"
+      },
+      {
+        "name": "close-0622-newcontrol.png",
+        "bytes": 596406,
+        "sha256": "c82b09ac589686115158d568d07bf7e8ce0de4382448948adb04cea1835cee82"
+      }
+    ],
+    "receipt_image": {
+      "name": "Kihada-Original-Bark-After-Hardening.jpg",
+      "bytes": 158617,
+      "sha256": "50ec2febdeaa7dbf42e32eb6900a595e9a35836e5077cb1343c87c969f91d2e7"
+    },
+    "fixed_lens": {
+      "frame": 622,
+      "subject": "A · arm4",
+      "location": [
+        0.4186565577983856,
+        -1.530577540397644,
+        4.775484085083008
+      ],
+      "rotation": [
+        0.794895350933075,
+        0.5737006068229675,
+        0.11558667570352554,
+        0.16015201807022095
+      ],
+      "scale": 0.5989599323272705,
+      "axes_m": [
+        0.6535095359761285,
+        0.44713644046114354,
+        0.28950986086388575
+      ]
+    }
+  },
+  "scope": "Temporary review images not part of this source package. First close proof used a direct native edit that is decoded equal to the published compressed edited master; the older Kihada control was rendered from the portable exact Wisteria-Kihada.blend."
+}

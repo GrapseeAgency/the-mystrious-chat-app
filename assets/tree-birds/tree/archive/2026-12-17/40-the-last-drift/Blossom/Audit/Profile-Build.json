@@ -1,0 +1,247 @@
+{
+  "title": "Yoshino · The Last Drift",
+  "base_commit": "fadde8e7721ccdb5539ad62667614dfafbe3fe0c",
+  "original_source": "Yoshino-The-Shape-of-a-New-Leaf-Profile.blend",
+  "input_sha256": "de553fa778980115d570a797da22e46bcb000cb7768f921b6b097a3ebac507f5",
+  "continuation": [
+    {
+      "bank": "05 • Scattered petals",
+      "old_nodes": "Spring litter | weather after the landing | orchard",
+      "output_nodes": "The Last Drift | orchard",
+      "old_seats": 19824,
+      "recipe": {
+        "role": "orchard",
+        "original_progress": "Map Range.001",
+        "retimed_motion_socket_links": [
+          [
+            "Math.012",
+            "Value"
+          ],
+          [
+            "Math.015",
+            "Value"
+          ],
+          [
+            "Math.023",
+            "Value"
+          ],
+          [
+            "Math.028",
+            "Value"
+          ],
+          [
+            "Math.032",
+            "Value_001"
+          ],
+          [
+            "Math.033",
+            "Value"
+          ],
+          [
+            "Math.035",
+            "Value"
+          ],
+          [
+            "Vector Math.004",
+            "Scale"
+          ]
+        ],
+        "protected_original_age_links": [
+          [
+            "Math.053",
+            "Value"
+          ]
+        ],
+        "old_interpolation": "SMOOTHSTEP",
+        "maximum_single_axis_addition_m": [
+          0.225,
+          0.135,
+          0.0
+        ],
+        "old_emission_and_ground_scale_geometry_and_visibility_untouched": true
+      }
+    },
+    {
+      "bank": "Fan | falling petals",
+      "old_nodes": "Spring litter | weather after the landing | fan",
+      "output_nodes": "The Last Drift | lateral fans",
+      "old_seats": 4486,
+      "recipe": {
+        "role": "lateral fans",
+        "original_progress": "Map Range.001",
+        "retimed_motion_socket_links": [
+          [
+            "Math.012",
+            "Value"
+          ],
+          [
+            "Math.015",
+            "Value"
+          ],
+          [
+            "Math.023",
+            "Value"
+          ],
+          [
+            "Math.028",
+            "Value"
+          ],
+          [
+            "Math.032",
+            "Value_001"
+          ],
+          [
+            "Math.033",
+            "Value"
+          ],
+          [
+            "Math.035",
+            "Value"
+          ],
+          [
+            "Vector Math.004",
+            "Scale"
+          ]
+        ],
+        "protected_original_age_links": [
+          [
+            "Math.063",
+            "Value"
+          ]
+        ],
+        "old_interpolation": "SMOOTHSTEP",
+        "maximum_single_axis_addition_m": [
+          0.225,
+          0.135,
+          0.0
+        ],
+        "old_emission_and_ground_scale_geometry_and_visibility_untouched": true
+      }
+    },
+    {
+      "bank": "Nurse wood | first drifting petals",
+      "old_nodes": "Yoshino • 05 • Scattered petals",
+      "output_nodes": "The Last Drift | young nursery",
+      "old_seats": 49,
+      "recipe": {
+        "role": "young nursery",
+        "original_progress": "Map Range.001",
+        "retimed_motion_socket_links": [
+          [
+            "Math.012",
+            "Value"
+          ],
+          [
+            "Math.015",
+            "Value"
+          ],
+          [
+            "Math.023",
+            "Value"
+          ],
+          [
+            "Math.028",
+            "Value"
+          ],
+          [
+            "Math.032",
+            "Value_001"
+          ],
+          [
+            "Math.033",
+            "Value"
+          ],
+          [
+            "Math.035",
+            "Value"
+          ],
+          [
+            "Vector Math.004",
+            "Scale"
+          ]
+        ],
+        "protected_original_age_links": [],
+        "old_interpolation": "SMOOTHSTEP",
+        "maximum_single_axis_addition_m": [
+          0.225,
+          0.135,
+          0.0
+        ],
+        "old_emission_and_ground_scale_geometry_and_visibility_untouched": true
+      }
+    },
+    {
+      "bank": "Renewal | their petal fall",
+      "old_nodes": "Spring litter | weather after the landing | orchard",
+      "output_nodes": "The Last Drift | orchard",
+      "old_seats": 187,
+      "recipe": {
+        "role": "orchard",
+        "original_progress": "Map Range.001",
+        "retimed_motion_socket_links": [
+          [
+            "Math.012",
+            "Value"
+          ],
+          [
+            "Math.015",
+            "Value"
+          ],
+          [
+            "Math.023",
+            "Value"
+          ],
+          [
+            "Math.028",
+            "Value"
+          ],
+          [
+            "Math.032",
+            "Value_001"
+          ],
+          [
+            "Math.033",
+            "Value"
+          ],
+          [
+            "Math.035",
+            "Value"
+          ],
+          [
+            "Vector Math.004",
+            "Scale"
+          ]
+        ],
+        "protected_original_age_links": [
+          [
+            "Math.053",
+            "Value"
+          ]
+        ],
+        "old_interpolation": "SMOOTHSTEP",
+        "maximum_single_axis_addition_m": [
+          0.225,
+          0.135,
+          0.0
+        ],
+        "old_emission_and_ground_scale_geometry_and_visibility_untouched": true
+      }
+    }
+  ],
+  "bounds": {
+    "vertical_curve": "u=1-max(0,1-p/c)^2, c in [0.865,0.942]; earlier native lawn contact at zero tangent speed; old smooth lift-off and exact original start and final position",
+    "horizontal_arc_m": [
+      0.225,
+      0.135
+    ],
+    "angular_phase_only_original_tumble": true
+  },
+  "scope": "Native art-direction for the existing petal flights; no new airborne sources, gravity calibration, rain, or collision simulation.",
+  "output_file": "Yoshino-The-Last-Drift-Profile.blend",
+  "output_bytes": 92149701,
+  "output_sha256": "dcab3b4f3f66b6d282909e354f9fc2036f8bb23d8bfa37497c6cc8df70c14715",
+  "retained_initial_native_save": {
+    "bytes": 109146146,
+    "sha256": "8551d1a38b025726922cbdc7790d7111825e24a4b778b96121f99d30703531c4"
+  }
+}

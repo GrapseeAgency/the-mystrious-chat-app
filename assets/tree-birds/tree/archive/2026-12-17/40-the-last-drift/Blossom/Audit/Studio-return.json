@@ -1,0 +1,859 @@
+{
+  "input_sha": "3ef740ad53ceee0513da9a30d4a7287bcd74a6ae56a6c91112a37e1c489d7af1",
+  "output_sha": "ff37f74dc2ec466a2715c740df2efbc0318c06500b976e1557366bbdaa90b461",
+  "chapter": "return",
+  "original_mesh_and_action_signatures": {
+    "original_data_digest": "675c363ce7812997e7bdf898197e77dff9e69f8a26d8b860f885bbb6b91e3553",
+    "unchanged_cameras_digest": "fddeebed02a23fae0d1dd34b7fa55165e4705ba81385ce0d1159367d95c3714d",
+    "original_shapes_digest": "3a25c697c527d9b0e0a64c18df8a7a63bc53a0ee4e5526c210c805fa4a3dda7e",
+    "original_annual_actions_digest": "84b92a09156a48086652b7bd2db98895187518c191da1fbb051dd0c3ff26c97f",
+    "mesh_vertices": 3717186,
+    "key_count": 11880
+  },
+  "original_same_donor_flight_samples": {
+    "frame_half_steps": [
+      1655.5,
+      1656,
+      1656.5
+    ],
+    "native_original_donors": {
+      "05 • Scattered petals": {
+        "actual_original_seats_followed": 10414,
+        "new_native_downward_steps_p": 1.0,
+        "old_native_downward_steps_p": 1.0,
+        "p95_height_change_in_old_motion_m": 0.1663577318191528,
+        "p95_height_change_in_current_motion_m": 0.19366049766540527,
+        "p95_advance_from_existing_arc_m": 1.917383467479004,
+        "normalized_original_progress_never_goes_back": true
+      },
+      "Fan | falling petals": {
+        "actual_original_seats_followed": 2323,
+        "new_native_downward_steps_p": 1.0,
+        "old_native_downward_steps_p": 1.0,
+        "p95_height_change_in_old_motion_m": 0.1632125973701477,
+        "p95_height_change_in_current_motion_m": 0.17201626300811768,
+        "p95_advance_from_existing_arc_m": 1.848463906108734,
+        "normalized_original_progress_never_goes_back": true
+      },
+      "Renewal | their petal fall": {
+        "actual_original_seats_followed": 94,
+        "new_native_downward_steps_p": 1.0,
+        "old_native_downward_steps_p": 1.0,
+        "p95_height_change_in_old_motion_m": 0.1671142578125,
+        "p95_height_change_in_current_motion_m": 0.17099730968475343,
+        "p95_advance_from_existing_arc_m": 1.9149349494259889,
+        "normalized_original_progress_never_goes_back": true
+      }
+    }
+  },
+  "native_pose_rows": [
+    {
+      "frame": 1568,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {}
+    },
+    {
+      "frame": 1580,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {}
+    },
+    {
+      "frame": 1591,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {}
+    },
+    {
+      "frame": 1611,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {}
+    },
+    {
+      "frame": 1623,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {
+        "05 • Scattered petals": {
+          "same_old_visible_sites": 383,
+          "same_transform": 112,
+          "moving_positions_changed": 270,
+          "max_origin_travel_same_date_m": 0.31360068253596923,
+          "median_delta_height_m": -0.009430885314941406,
+          "percent_flight_moved_down": 48.56396866840731,
+          "old_above_lawn_13cm": 383,
+          "new_above_lawn_13cm": 383,
+          "old_above_lawn_50cm": 383,
+          "new_above_lawn_50cm": 383,
+          "old_earliest_occurrence": 3.8609352111816406,
+          "new_earliest_occurrence": 3.793675184249878,
+          "old_apparent_size_held_max_axis_delta": 5.791483118633423e-07,
+          "trace": {}
+        },
+        "Fan | falling petals": {
+          "same_old_visible_sites": 81,
+          "same_transform": 26,
+          "moving_positions_changed": 54,
+          "max_origin_travel_same_date_m": 0.3785330650887557,
+          "median_delta_height_m": -0.006606578826904297,
+          "percent_flight_moved_down": 48.148148148148145,
+          "old_above_lawn_13cm": 81,
+          "new_above_lawn_13cm": 81,
+          "old_above_lawn_50cm": 81,
+          "new_above_lawn_50cm": 81,
+          "old_earliest_occurrence": 4.337793350219727,
+          "new_earliest_occurrence": 4.337793350219727,
+          "old_apparent_size_held_max_axis_delta": 3.2099985336486725e-07,
+          "trace": {}
+        }
+      }
+    },
+    {
+      "frame": 1634,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {
+        "05 • Scattered petals": {
+          "same_old_visible_sites": 6094,
+          "same_transform": 499,
+          "moving_positions_changed": 5577,
+          "max_origin_travel_same_date_m": 1.9203434471556633,
+          "median_delta_height_m": -0.25746655464172363,
+          "percent_flight_moved_down": 83.75451263537906,
+          "old_above_lawn_13cm": 6094,
+          "new_above_lawn_13cm": 6094,
+          "old_above_lawn_50cm": 6094,
+          "new_above_lawn_50cm": 6094,
+          "old_earliest_occurrence": 2.2856955528259277,
+          "new_earliest_occurrence": 0.9930031299591064,
+          "old_apparent_size_held_max_axis_delta": 7.81429656093735e-07,
+          "trace": {
+            "begin": 498,
+            "begin_max_matrix_error": 0.0,
+            "landed": 0,
+            "landed_max_matrix_error": 0.0,
+            "exact_existing_detail_flight_samples": 0,
+            "existing_detail_flight_max_matrix_error": 0.0,
+            "actual_registered_source_points": 6094,
+            "unique_donor_storage_id_verified": true,
+            "max_donor_eps_m": 0.0,
+            "excluded_recently_overlapped_source_stations": 0,
+            "other_unbound_stations": 0,
+            "registered_while_already_released": 5596
+          }
+        },
+        "Fan | falling petals": {
+          "same_old_visible_sites": 1663,
+          "same_transform": 155,
+          "moving_positions_changed": 1506,
+          "max_origin_travel_same_date_m": 1.97953985306924,
+          "median_delta_height_m": -0.23807144165039062,
+          "percent_flight_moved_down": 82.501503307276,
+          "old_above_lawn_13cm": 1663,
+          "new_above_lawn_13cm": 1663,
+          "old_above_lawn_50cm": 1663,
+          "new_above_lawn_50cm": 1663,
+          "old_earliest_occurrence": 2.749445676803589,
+          "new_earliest_occurrence": 1.269637107849121,
+          "old_apparent_size_held_max_axis_delta": 7.68376392512593e-07,
+          "trace": {
+            "begin": 155,
+            "begin_max_matrix_error": 0.0,
+            "landed": 0,
+            "landed_max_matrix_error": 0.0,
+            "exact_existing_detail_flight_samples": 0,
+            "existing_detail_flight_max_matrix_error": 0.0,
+            "actual_registered_source_points": 1663,
+            "unique_donor_storage_id_verified": true,
+            "max_donor_eps_m": 0.0,
+            "excluded_recently_overlapped_source_stations": 0,
+            "other_unbound_stations": 0,
+            "registered_while_already_released": 1508
+          }
+        },
+        "Renewal | their petal fall": {
+          "same_old_visible_sites": 40,
+          "same_transform": 7,
+          "moving_positions_changed": 33,
+          "max_origin_travel_same_date_m": 0.3447715224141555,
+          "median_delta_height_m": -0.06478118896484375,
+          "percent_flight_moved_down": 75.0,
+          "old_above_lawn_13cm": 40,
+          "new_above_lawn_13cm": 40,
+          "old_above_lawn_50cm": 40,
+          "new_above_lawn_50cm": 40,
+          "old_earliest_occurrence": 4.191043853759766,
+          "new_earliest_occurrence": 3.930485486984253,
+          "old_apparent_size_held_max_axis_delta": 2.3444056385102385e-07,
+          "trace": {
+            "begin": 7,
+            "begin_max_matrix_error": 0.0,
+            "landed": 0,
+            "landed_max_matrix_error": 0.0,
+            "exact_existing_detail_flight_samples": 0,
+            "existing_detail_flight_max_matrix_error": 0.0,
+            "actual_registered_source_points": 40,
+            "unique_donor_storage_id_verified": true,
+            "max_donor_eps_m": 0.0,
+            "excluded_recently_overlapped_source_stations": 0,
+            "other_unbound_stations": 0,
+            "registered_while_already_released": 33
+          }
+        }
+      }
+    },
+    {
+      "frame": 1649,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {
+        "05 • Scattered petals": {
+          "same_old_visible_sites": 11316,
+          "same_transform": 4,
+          "moving_positions_changed": 11312,
+          "max_origin_travel_same_date_m": 2.1414752591444977,
+          "median_delta_height_m": -1.3121992349624634,
+          "percent_flight_moved_down": 99.83209614704843,
+          "old_above_lawn_13cm": 11248,
+          "new_above_lawn_13cm": 9990,
+          "old_above_lawn_50cm": 10907,
+          "new_above_lawn_50cm": 8262,
+          "old_earliest_occurrence": 0.020726680755615234,
+          "new_earliest_occurrence": 0.016314029693603516,
+          "old_apparent_size_held_max_axis_delta": 8.20434748804999e-07,
+          "trace": {}
+        },
+        "Fan | falling petals": {
+          "same_old_visible_sites": 2541,
+          "same_transform": 0,
+          "moving_positions_changed": 2541,
+          "max_origin_travel_same_date_m": 2.194065630333483,
+          "median_delta_height_m": -1.3777592182159424,
+          "percent_flight_moved_down": 99.96064541519087,
+          "old_above_lawn_13cm": 2530,
+          "new_above_lawn_13cm": 2217,
+          "old_above_lawn_50cm": 2450,
+          "new_above_lawn_50cm": 1724,
+          "old_earliest_occurrence": 0.03340721130371094,
+          "new_earliest_occurrence": 0.016051292419433594,
+          "old_apparent_size_held_max_axis_delta": 6.547516941957099e-07,
+          "trace": {}
+        },
+        "Renewal | their petal fall": {
+          "same_old_visible_sites": 94,
+          "same_transform": 0,
+          "moving_positions_changed": 94,
+          "max_origin_travel_same_date_m": 1.9759332596378472,
+          "median_delta_height_m": -1.4412850141525269,
+          "percent_flight_moved_down": 100.0,
+          "old_above_lawn_13cm": 94,
+          "new_above_lawn_13cm": 94,
+          "old_above_lawn_50cm": 94,
+          "new_above_lawn_50cm": 88,
+          "old_earliest_occurrence": 1.3795113563537598,
+          "new_earliest_occurrence": 0.2858548164367676,
+          "old_apparent_size_held_max_axis_delta": 5.233622284439576e-07,
+          "trace": {}
+        }
+      }
+    },
+    {
+      "frame": 1655.5,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {
+        "05 • Scattered petals": {
+          "same_old_visible_sites": 11316,
+          "same_transform": 616,
+          "moving_positions_changed": 10699,
+          "max_origin_travel_same_date_m": 2.191349279266398,
+          "median_delta_height_m": -1.0936331748962402,
+          "percent_flight_moved_down": 92.62990455991516,
+          "old_above_lawn_13cm": 9911,
+          "new_above_lawn_13cm": 6198,
+          "old_above_lawn_50cm": 8282,
+          "new_above_lawn_50cm": 3901,
+          "old_earliest_occurrence": 0.016025543212890625,
+          "new_earliest_occurrence": 0.016005516052246094,
+          "old_apparent_size_held_max_axis_delta": 9.560471605496446e-07,
+          "trace": {
+            "begin": 0,
+            "begin_max_matrix_error": 0.0,
+            "landed": 616,
+            "landed_max_matrix_error": 0.0,
+            "exact_existing_detail_flight_samples": 0,
+            "existing_detail_flight_max_matrix_error": 0.0,
+            "actual_registered_source_points": 11316,
+            "unique_donor_storage_id_verified": true,
+            "max_donor_eps_m": 0.0,
+            "excluded_recently_overlapped_source_stations": 0,
+            "other_unbound_stations": 0,
+            "registered_while_already_released": 10700
+          }
+        },
+        "Fan | falling petals": {
+          "same_old_visible_sites": 2541,
+          "same_transform": 144,
+          "moving_positions_changed": 2396,
+          "max_origin_travel_same_date_m": 2.1397319047408794,
+          "median_delta_height_m": -0.8903465270996094,
+          "percent_flight_moved_down": 92.16843762298308,
+          "old_above_lawn_13cm": 2191,
+          "new_above_lawn_13cm": 1162,
+          "old_above_lawn_50cm": 1729,
+          "new_above_lawn_50cm": 560,
+          "old_earliest_occurrence": 0.016051292419433594,
+          "new_earliest_occurrence": 0.016014575958251953,
+          "old_apparent_size_held_max_axis_delta": 5.805532894420651e-07,
+          "trace": {
+            "begin": 0,
+            "begin_max_matrix_error": 0.0,
+            "landed": 144,
+            "landed_max_matrix_error": 0.0,
+            "exact_existing_detail_flight_samples": 0,
+            "existing_detail_flight_max_matrix_error": 0.0,
+            "actual_registered_source_points": 2541,
+            "unique_donor_storage_id_verified": true,
+            "max_donor_eps_m": 0.0,
+            "excluded_recently_overlapped_source_stations": 0,
+            "other_unbound_stations": 0,
+            "registered_while_already_released": 2397
+          }
+        },
+        "Renewal | their petal fall": {
+          "same_old_visible_sites": 94,
+          "same_transform": 0,
+          "moving_positions_changed": 94,
+          "max_origin_travel_same_date_m": 2.1209210895288453,
+          "median_delta_height_m": -1.3259799480438232,
+          "percent_flight_moved_down": 100.0,
+          "old_above_lawn_13cm": 94,
+          "new_above_lawn_13cm": 66,
+          "old_above_lawn_50cm": 89,
+          "new_above_lawn_50cm": 46,
+          "old_earliest_occurrence": 0.31919145584106445,
+          "new_earliest_occurrence": 0.016971111297607422,
+          "old_apparent_size_held_max_axis_delta": 4.6898839600739706e-07,
+          "trace": {
+            "begin": 0,
+            "begin_max_matrix_error": 0.0,
+            "landed": 0,
+            "landed_max_matrix_error": 0.0,
+            "exact_existing_detail_flight_samples": 0,
+            "existing_detail_flight_max_matrix_error": 0.0,
+            "actual_registered_source_points": 94,
+            "unique_donor_storage_id_verified": true,
+            "max_donor_eps_m": 0.0,
+            "excluded_recently_overlapped_source_stations": 0,
+            "other_unbound_stations": 0,
+            "registered_while_already_released": 94
+          }
+        }
+      }
+    },
+    {
+      "frame": 1656,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {
+        "05 • Scattered petals": {
+          "same_old_visible_sites": 11316,
+          "same_transform": 755,
+          "moving_positions_changed": 10558,
+          "max_origin_travel_same_date_m": 2.1712382393377974,
+          "median_delta_height_m": -1.0282927751541138,
+          "percent_flight_moved_down": 91.28667373630257,
+          "old_above_lawn_13cm": 9686,
+          "new_above_lawn_13cm": 5824,
+          "old_above_lawn_50cm": 7980,
+          "new_above_lawn_50cm": 3577,
+          "old_earliest_occurrence": 0.016024112701416016,
+          "new_earliest_occurrence": 0.016005516052246094,
+          "old_apparent_size_held_max_axis_delta": 7.89925366895261e-07,
+          "trace": {
+            "begin": 0,
+            "begin_max_matrix_error": 0.0,
+            "landed": 755,
+            "landed_max_matrix_error": 0.0,
+            "exact_existing_detail_flight_samples": 0,
+            "existing_detail_flight_max_matrix_error": 0.0,
+            "actual_registered_source_points": 11316,
+            "unique_donor_storage_id_verified": true,
+            "max_donor_eps_m": 0.0,
+            "excluded_recently_overlapped_source_stations": 0,
+            "other_unbound_stations": 0,
+            "registered_while_already_released": 10561
+          }
+        },
+        "Fan | falling petals": {
+          "same_old_visible_sites": 2541,
+          "same_transform": 175,
+          "moving_positions_changed": 2365,
+          "max_origin_travel_same_date_m": 2.1393751424244205,
+          "median_delta_height_m": -0.8082597255706787,
+          "percent_flight_moved_down": 90.39748130657222,
+          "old_above_lawn_13cm": 2134,
+          "new_above_lawn_13cm": 1054,
+          "old_above_lawn_50cm": 1650,
+          "new_above_lawn_50cm": 505,
+          "old_earliest_occurrence": 0.016051292419433594,
+          "new_earliest_occurrence": 0.016014575958251953,
+          "old_apparent_size_held_max_axis_delta": 6.912060579455925e-07,
+          "trace": {
+            "begin": 0,
+            "begin_max_matrix_error": 0.0,
+            "landed": 175,
+            "landed_max_matrix_error": 0.0,
+            "exact_existing_detail_flight_samples": 0,
+            "existing_detail_flight_max_matrix_error": 0.0,
+            "actual_registered_source_points": 2541,
+            "unique_donor_storage_id_verified": true,
+            "max_donor_eps_m": 0.0,
+            "excluded_recently_overlapped_source_stations": 0,
+            "other_unbound_stations": 0,
+            "registered_while_already_released": 2366
+          }
+        },
+        "Renewal | their petal fall": {
+          "same_old_visible_sites": 94,
+          "same_transform": 0,
+          "moving_positions_changed": 94,
+          "max_origin_travel_same_date_m": 2.1393149921874084,
+          "median_delta_height_m": -1.296032190322876,
+          "percent_flight_moved_down": 100.0,
+          "old_above_lawn_13cm": 94,
+          "new_above_lawn_13cm": 61,
+          "old_above_lawn_50cm": 85,
+          "new_above_lawn_50cm": 40,
+          "old_earliest_occurrence": 0.261629581451416,
+          "new_earliest_occurrence": 0.016971111297607422,
+          "old_apparent_size_held_max_axis_delta": 3.9928727368909733e-07,
+          "trace": {
+            "begin": 0,
+            "begin_max_matrix_error": 0.0,
+            "landed": 0,
+            "landed_max_matrix_error": 0.0,
+            "exact_existing_detail_flight_samples": 0,
+            "existing_detail_flight_max_matrix_error": 0.0,
+            "actual_registered_source_points": 94,
+            "unique_donor_storage_id_verified": true,
+            "max_donor_eps_m": 0.0,
+            "excluded_recently_overlapped_source_stations": 0,
+            "other_unbound_stations": 0,
+            "registered_while_already_released": 94
+          }
+        }
+      }
+    },
+    {
+      "frame": 1656.5,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {
+        "05 • Scattered petals": {
+          "same_old_visible_sites": 11316,
+          "same_transform": 902,
+          "moving_positions_changed": 10412,
+          "max_origin_travel_same_date_m": 2.1431822103344724,
+          "median_delta_height_m": -0.9537420272827148,
+          "percent_flight_moved_down": 89.66949452103216,
+          "old_above_lawn_13cm": 9433,
+          "new_above_lawn_13cm": 5493,
+          "old_above_lawn_50cm": 7656,
+          "new_above_lawn_50cm": 3231,
+          "old_earliest_occurrence": 0.016024112701416016,
+          "new_earliest_occurrence": 0.016005516052246094,
+          "old_apparent_size_held_max_axis_delta": 9.403513308026135e-07,
+          "trace": {
+            "begin": 0,
+            "begin_max_matrix_error": 0.0,
+            "landed": 902,
+            "landed_max_matrix_error": 0.0,
+            "exact_existing_detail_flight_samples": 0,
+            "existing_detail_flight_max_matrix_error": 0.0,
+            "actual_registered_source_points": 11316,
+            "unique_donor_storage_id_verified": true,
+            "max_donor_eps_m": 0.0,
+            "excluded_recently_overlapped_source_stations": 0,
+            "other_unbound_stations": 0,
+            "registered_while_already_released": 10414
+          }
+        },
+        "Fan | falling petals": {
+          "same_old_visible_sites": 2541,
+          "same_transform": 218,
+          "moving_positions_changed": 2320,
+          "max_origin_travel_same_date_m": 2.1373389226358883,
+          "median_delta_height_m": -0.7277460098266602,
+          "percent_flight_moved_down": 88.98071625344353,
+          "old_above_lawn_13cm": 2060,
+          "new_above_lawn_13cm": 950,
+          "old_above_lawn_50cm": 1572,
+          "new_above_lawn_50cm": 435,
+          "old_earliest_occurrence": 0.016051292419433594,
+          "new_earliest_occurrence": 0.016014575958251953,
+          "old_apparent_size_held_max_axis_delta": 6.956194391616322e-07,
+          "trace": {
+            "begin": 0,
+            "begin_max_matrix_error": 0.0,
+            "landed": 218,
+            "landed_max_matrix_error": 0.0,
+            "exact_existing_detail_flight_samples": 0,
+            "existing_detail_flight_max_matrix_error": 0.0,
+            "actual_registered_source_points": 2541,
+            "unique_donor_storage_id_verified": true,
+            "max_donor_eps_m": 0.0,
+            "excluded_recently_overlapped_source_stations": 0,
+            "other_unbound_stations": 0,
+            "registered_while_already_released": 2323
+          }
+        },
+        "Renewal | their petal fall": {
+          "same_old_visible_sites": 94,
+          "same_transform": 0,
+          "moving_positions_changed": 94,
+          "max_origin_travel_same_date_m": 2.1475928549362577,
+          "median_delta_height_m": -1.246677041053772,
+          "percent_flight_moved_down": 100.0,
+          "old_above_lawn_13cm": 94,
+          "new_above_lawn_13cm": 58,
+          "old_above_lawn_50cm": 84,
+          "new_above_lawn_50cm": 35,
+          "old_earliest_occurrence": 0.20951128005981445,
+          "new_earliest_occurrence": 0.016971111297607422,
+          "old_apparent_size_held_max_axis_delta": 4.647645287514379e-07,
+          "trace": {
+            "begin": 0,
+            "begin_max_matrix_error": 0.0,
+            "landed": 0,
+            "landed_max_matrix_error": 0.0,
+            "exact_existing_detail_flight_samples": 0,
+            "existing_detail_flight_max_matrix_error": 0.0,
+            "actual_registered_source_points": 94,
+            "unique_donor_storage_id_verified": true,
+            "max_donor_eps_m": 0.0,
+            "excluded_recently_overlapped_source_stations": 0,
+            "other_unbound_stations": 0,
+            "registered_while_already_released": 94
+          }
+        }
+      }
+    },
+    {
+      "frame": 1663,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {
+        "05 • Scattered petals": {
+          "same_old_visible_sites": 11316,
+          "same_transform": 4401,
+          "moving_positions_changed": 6905,
+          "max_origin_travel_same_date_m": 2.111538859218739,
+          "median_delta_height_m": -0.05688190460205078,
+          "percent_flight_moved_down": 56.786850477200424,
+          "old_above_lawn_13cm": 5280,
+          "new_above_lawn_13cm": 1432,
+          "old_above_lawn_50cm": 3261,
+          "new_above_lawn_50cm": 383,
+          "old_earliest_occurrence": 0.016002178192138672,
+          "new_earliest_occurrence": 0.016002178192138672,
+          "old_apparent_size_held_max_axis_delta": 8.076641979659627e-07,
+          "trace": {
+            "begin": 0,
+            "begin_max_matrix_error": 0.0,
+            "landed": 4401,
+            "landed_max_matrix_error": 0.0,
+            "exact_existing_detail_flight_samples": 0,
+            "existing_detail_flight_max_matrix_error": 0.0,
+            "actual_registered_source_points": 11316,
+            "unique_donor_storage_id_verified": true,
+            "max_donor_eps_m": 0.0,
+            "excluded_recently_overlapped_source_stations": 0,
+            "other_unbound_stations": 0,
+            "registered_while_already_released": 6915
+          }
+        },
+        "Fan | falling petals": {
+          "same_old_visible_sites": 2541,
+          "same_transform": 1171,
+          "moving_positions_changed": 1366,
+          "max_origin_travel_same_date_m": 1.9826144645328816,
+          "median_delta_height_m": -0.004401206970214844,
+          "percent_flight_moved_down": 47.89452971271153,
+          "old_above_lawn_13cm": 892,
+          "new_above_lawn_13cm": 162,
+          "old_above_lawn_50cm": 436,
+          "new_above_lawn_50cm": 44,
+          "old_earliest_occurrence": 0.016014575958251953,
+          "new_earliest_occurrence": 0.016005992889404297,
+          "old_apparent_size_held_max_axis_delta": 7.782552999824333e-07,
+          "trace": {
+            "begin": 0,
+            "begin_max_matrix_error": 0.0,
+            "landed": 1171,
+            "landed_max_matrix_error": 0.0,
+            "exact_existing_detail_flight_samples": 0,
+            "existing_detail_flight_max_matrix_error": 0.0,
+            "actual_registered_source_points": 2541,
+            "unique_donor_storage_id_verified": true,
+            "max_donor_eps_m": 0.0,
+            "excluded_recently_overlapped_source_stations": 0,
+            "other_unbound_stations": 0,
+            "registered_while_already_released": 1370
+          }
+        },
+        "Renewal | their petal fall": {
+          "same_old_visible_sites": 94,
+          "same_transform": 21,
+          "moving_positions_changed": 73,
+          "max_origin_travel_same_date_m": 1.4863300268868338,
+          "median_delta_height_m": -0.27953267097473145,
+          "percent_flight_moved_down": 70.2127659574468,
+          "old_above_lawn_13cm": 55,
+          "new_above_lawn_13cm": 13,
+          "old_above_lawn_50cm": 36,
+          "new_above_lawn_50cm": 0,
+          "old_earliest_occurrence": 0.016971111297607422,
+          "new_earliest_occurrence": 0.0167388916015625,
+          "old_apparent_size_held_max_axis_delta": 4.662873780425514e-07,
+          "trace": {
+            "begin": 0,
+            "begin_max_matrix_error": 0.0,
+            "landed": 21,
+            "landed_max_matrix_error": 0.0,
+            "exact_existing_detail_flight_samples": 0,
+            "existing_detail_flight_max_matrix_error": 0.0,
+            "actual_registered_source_points": 94,
+            "unique_donor_storage_id_verified": true,
+            "max_donor_eps_m": 0.0,
+            "excluded_recently_overlapped_source_stations": 0,
+            "other_unbound_stations": 0,
+            "registered_while_already_released": 73
+          }
+        }
+      }
+    },
+    {
+      "frame": 1670,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {
+        "05 • Scattered petals": {
+          "same_old_visible_sites": 11316,
+          "same_transform": 9083,
+          "moving_positions_changed": 2224,
+          "max_origin_travel_same_date_m": 1.405481290701942,
+          "median_delta_height_m": 0.0,
+          "percent_flight_moved_down": 16.171792152704136,
+          "old_above_lawn_13cm": 1089,
+          "new_above_lawn_13cm": 29,
+          "old_above_lawn_50cm": 293,
+          "new_above_lawn_50cm": 0,
+          "old_earliest_occurrence": 0.016002178192138672,
+          "new_earliest_occurrence": 0.016000747680664062,
+          "old_apparent_size_held_max_axis_delta": 7.983596836957929e-07,
+          "trace": {}
+        },
+        "Fan | falling petals": {
+          "same_old_visible_sites": 2541,
+          "same_transform": 2287,
+          "moving_positions_changed": 253,
+          "max_origin_travel_same_date_m": 1.1699627477195904,
+          "median_delta_height_m": 0.0,
+          "percent_flight_moved_down": 7.870916961826052,
+          "old_above_lawn_13cm": 118,
+          "new_above_lawn_13cm": 3,
+          "old_above_lawn_50cm": 30,
+          "new_above_lawn_50cm": 0,
+          "old_earliest_occurrence": 0.016005992889404297,
+          "new_earliest_occurrence": 0.016005992889404297,
+          "old_apparent_size_held_max_axis_delta": 4.2023110979894085e-07,
+          "trace": {}
+        },
+        "Renewal | their petal fall": {
+          "same_old_visible_sites": 94,
+          "same_transform": 72,
+          "moving_positions_changed": 22,
+          "max_origin_travel_same_date_m": 0.23585337368908307,
+          "median_delta_height_m": 0.0,
+          "percent_flight_moved_down": 17.02127659574468,
+          "old_above_lawn_13cm": 8,
+          "new_above_lawn_13cm": 0,
+          "old_above_lawn_50cm": 0,
+          "new_above_lawn_50cm": 0,
+          "old_earliest_occurrence": 0.0167388916015625,
+          "new_earliest_occurrence": 0.0167388916015625,
+          "old_apparent_size_held_max_axis_delta": 5.513552432390156e-07,
+          "trace": {}
+        }
+      }
+    },
+    {
+      "frame": 1679,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {
+        "05 • Scattered petals": {
+          "same_old_visible_sites": 11262,
+          "same_transform": 11251,
+          "moving_positions_changed": 10,
+          "max_origin_travel_same_date_m": 0.023819078822650372,
+          "median_delta_height_m": 0.0,
+          "percent_flight_moved_down": 0.02663825253063399,
+          "old_above_lawn_13cm": 0,
+          "new_above_lawn_13cm": 0,
+          "old_above_lawn_50cm": 0,
+          "new_above_lawn_50cm": 0,
+          "old_earliest_occurrence": 0.016000747680664062,
+          "new_earliest_occurrence": 0.016000747680664062,
+          "old_apparent_size_held_max_axis_delta": 5.015271662411891e-07,
+          "trace": {
+            "begin": 0,
+            "begin_max_matrix_error": 0.0,
+            "landed": 11251,
+            "landed_max_matrix_error": 0.0,
+            "exact_existing_detail_flight_samples": 0,
+            "existing_detail_flight_max_matrix_error": 0.0,
+            "actual_registered_source_points": 11262,
+            "unique_donor_storage_id_verified": true,
+            "max_donor_eps_m": 0.0,
+            "excluded_recently_overlapped_source_stations": 0,
+            "other_unbound_stations": 0,
+            "registered_while_already_released": 11
+          }
+        },
+        "Fan | falling petals": {
+          "same_old_visible_sites": 2488,
+          "same_transform": 2488,
+          "moving_positions_changed": 0,
+          "max_origin_travel_same_date_m": 0.0,
+          "median_delta_height_m": 0.0,
+          "percent_flight_moved_down": 0.0,
+          "old_above_lawn_13cm": 0,
+          "new_above_lawn_13cm": 0,
+          "old_above_lawn_50cm": 0,
+          "new_above_lawn_50cm": 0,
+          "old_earliest_occurrence": 0.016005992889404297,
+          "new_earliest_occurrence": 0.016005992889404297,
+          "old_apparent_size_held_max_axis_delta": 0.0,
+          "trace": {
+            "begin": 0,
+            "begin_max_matrix_error": 0.0,
+            "landed": 2488,
+            "landed_max_matrix_error": 0.0,
+            "exact_existing_detail_flight_samples": 0,
+            "existing_detail_flight_max_matrix_error": 0.0,
+            "actual_registered_source_points": 2488,
+            "unique_donor_storage_id_verified": true,
+            "max_donor_eps_m": 0.0,
+            "excluded_recently_overlapped_source_stations": 0,
+            "other_unbound_stations": 0,
+            "registered_while_already_released": 0
+          }
+        },
+        "Renewal | their petal fall": {
+          "same_old_visible_sites": 94,
+          "same_transform": 94,
+          "moving_positions_changed": 0,
+          "max_origin_travel_same_date_m": 0.0,
+          "median_delta_height_m": 0.0,
+          "percent_flight_moved_down": 0.0,
+          "old_above_lawn_13cm": 0,
+          "new_above_lawn_13cm": 0,
+          "old_above_lawn_50cm": 0,
+          "new_above_lawn_50cm": 0,
+          "old_earliest_occurrence": 0.0167388916015625,
+          "new_earliest_occurrence": 0.0167388916015625,
+          "old_apparent_size_held_max_axis_delta": 0.0,
+          "trace": {
+            "begin": 0,
+            "begin_max_matrix_error": 0.0,
+            "landed": 94,
+            "landed_max_matrix_error": 0.0,
+            "exact_existing_detail_flight_samples": 0,
+            "existing_detail_flight_max_matrix_error": 0.0,
+            "actual_registered_source_points": 94,
+            "unique_donor_storage_id_verified": true,
+            "max_donor_eps_m": 0.0,
+            "excluded_recently_overlapped_source_stations": 0,
+            "other_unbound_stations": 0,
+            "registered_while_already_released": 0
+          }
+        }
+      }
+    },
+    {
+      "frame": 1702,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {
+        "05 • Scattered petals": {
+          "same_old_visible_sites": 285,
+          "same_transform": 285,
+          "moving_positions_changed": 0,
+          "max_origin_travel_same_date_m": 0.0,
+          "median_delta_height_m": 0.0,
+          "percent_flight_moved_down": 0.0,
+          "old_above_lawn_13cm": 0,
+          "new_above_lawn_13cm": 0,
+          "old_above_lawn_50cm": 0,
+          "new_above_lawn_50cm": 0,
+          "old_earliest_occurrence": 0.016092300415039062,
+          "new_earliest_occurrence": 0.016092300415039062,
+          "old_apparent_size_held_max_axis_delta": 0.0,
+          "trace": {
+            "begin": 0,
+            "begin_max_matrix_error": 0.0,
+            "landed": 285,
+            "landed_max_matrix_error": 0.0,
+            "exact_existing_detail_flight_samples": 0,
+            "existing_detail_flight_max_matrix_error": 0.0,
+            "actual_registered_source_points": 285,
+            "unique_donor_storage_id_verified": true,
+            "max_donor_eps_m": 0.0,
+            "excluded_recently_overlapped_source_stations": 0,
+            "other_unbound_stations": 0,
+            "registered_while_already_released": 0
+          }
+        },
+        "Fan | falling petals": {
+          "same_old_visible_sites": 30,
+          "same_transform": 30,
+          "moving_positions_changed": 0,
+          "max_origin_travel_same_date_m": 0.0,
+          "median_delta_height_m": 0.0,
+          "percent_flight_moved_down": 0.0,
+          "old_above_lawn_13cm": 0,
+          "new_above_lawn_13cm": 0,
+          "old_above_lawn_50cm": 0,
+          "new_above_lawn_50cm": 0,
+          "old_earliest_occurrence": 0.01683187484741211,
+          "new_earliest_occurrence": 0.01683187484741211,
+          "old_apparent_size_held_max_axis_delta": 0.0,
+          "trace": {
+            "begin": 0,
+            "begin_max_matrix_error": 0.0,
+            "landed": 30,
+            "landed_max_matrix_error": 0.0,
+            "exact_existing_detail_flight_samples": 0,
+            "existing_detail_flight_max_matrix_error": 0.0,
+            "actual_registered_source_points": 30,
+            "unique_donor_storage_id_verified": true,
+            "max_donor_eps_m": 0.0,
+            "excluded_recently_overlapped_source_stations": 0,
+            "other_unbound_stations": 0,
+            "registered_while_already_released": 0
+          }
+        }
+      }
+    },
+    {
+      "frame": 1715,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {}
+    },
+    {
+      "frame": 1744,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {}
+    },
+    {
+      "frame": 1775,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {}
+    },
+    {
+      "frame": 1807,
+      "native_other_plant_motion_and_wood_exact": true,
+      "banks": {}
+    }
+  ]
+}

@@ -1,0 +1,666 @@
+{
+  "parent_commit": "fadde8e7721ccdb5539ad62667614dfafbe3fe0c",
+  "parent_sha256": "1f5be5c356d74f451015cd70989f145d77b9161ab8c043fc9020de8841458f78",
+  "parent_git_blob": "db05eae963f6b422f6d056558f9eac6d4745285a",
+  "survey_sha256": "5844ab74a6806adb245455933d599835dab106354575acf887a999dba34e4241",
+  "stateless_original_attributes": {
+    "actors": [
+      {
+        "actor": "Acer | renewal on source sockets",
+        "mesh": "Acer | renewal on source sockets",
+        "stations": 1838,
+        "attribute_sha256": "6c62c3905c2e1e7045ebfe872b64156b6007a992566af6cbaab8aba4bee5615b",
+        "range": [
+          0.17000000178813934,
+          1.0
+        ],
+        "shelter_p": [
+          0.0,
+          0.5469934685291268,
+          0.9049429361521817,
+          0.9998687508309887,
+          0.9999987811327904,
+          0.9999999999230175
+        ]
+      },
+      {
+        "actor": "Acer | cohort stations 1",
+        "mesh": "Acer | cohort stations 1",
+        "stations": 2369,
+        "attribute_sha256": "fa9405293e9813a1861234030351133c5351228fbe9fad952c2263a0645f73cb",
+        "range": [
+          0.17159990966320038,
+          1.0
+        ],
+        "shelter_p": [
+          0.0019276104562619969,
+          0.43183044722154235,
+          0.7964775272609429,
+          0.9984050305940428,
+          0.9999964030785216,
+          0.9999999997349803
+        ]
+      },
+      {
+        "actor": "Acer | cohort stations 2",
+        "mesh": "Acer | cohort stations 2",
+        "stations": 4912,
+        "attribute_sha256": "fa2d6cba7d41658238d200bd8f37ffe595b8ab8761cb94477b4d9e7333d00450",
+        "range": [
+          0.17000000178813934,
+          1.0
+        ],
+        "shelter_p": [
+          0.0,
+          0.3105989867302276,
+          0.6945820427142598,
+          0.9735931988539146,
+          0.9999977175766178,
+          0.9999999967183227
+        ]
+      },
+      {
+        "actor": "Acer | cohort stations 3",
+        "mesh": "Acer | cohort stations 3",
+        "stations": 9221,
+        "attribute_sha256": "9dd11c6df17a69917115bb6b15c0733dd7a5fab3f529e7a1ae66407f2e469023",
+        "range": [
+          0.17000000178813934,
+          1.0
+        ],
+        "shelter_p": [
+          0.0,
+          0.21828713807651845,
+          0.6624456362272493,
+          0.9677978664068541,
+          0.9999995754630736,
+          0.999999999998622
+        ]
+      },
+      {
+        "actor": "Acer | cohort stations 4",
+        "mesh": "Acer | cohort stations 4",
+        "stations": 15593,
+        "attribute_sha256": "449f19dba4045e4a427a2655ac6c1396f80961ea4a4b759015e13b6b9912821f",
+        "range": [
+          0.17000000178813934,
+          1.0
+        ],
+        "shelter_p": [
+          0.0,
+          0.0646526557675038,
+          0.4281249472580173,
+          0.9796222545654983,
+          0.9999998512655406,
+          0.9999999999997651
+        ]
+      },
+      {
+        "actor": "Acer | Opposite pairs · pendant bough",
+        "mesh": "Acer | Opposite pairs · pendant bough",
+        "stations": 64,
+        "attribute_sha256": "2c9394fb8e8559f6f924468f6147b258e4d1788e4d1048608c18313d674e3d6e",
+        "range": [
+          0.9999987483024597,
+          1.0
+        ],
+        "shelter_p": [
+          0.9999984842589851,
+          0.9999985665853975,
+          0.9999985665853975,
+          0.9999999638950678,
+          0.9999999937356703,
+          0.9999999937356703
+        ]
+      },
+      {
+        "actor": "Kaede | fine paired mounts",
+        "mesh": "Kaede | fine paired mounts",
+        "stations": 332,
+        "attribute_sha256": "59db0d18820e86bd02199d2518bdfb4676cc0de400a8ee025648a975f20b9684",
+        "range": [
+          0.628301203250885,
+          1.0
+        ],
+        "shelter_p": [
+          0.55217009820162,
+          0.55217009820162,
+          0.6173092301145806,
+          0.9999999784803189,
+          0.9999999937356703,
+          0.9999999937356703
+        ]
+      },
+      {
+        "actor": "Acer | young leaf pairs · original node stations",
+        "mesh": "Acer | first opposite leaves",
+        "stations": 5508,
+        "attribute_sha256": "6926ca128903fda65296ecef3a0d3a935f0e58f82617fbeed8180cb163de1918",
+        "range": [
+          0.17000000178813934,
+          1.0
+        ],
+        "shelter_p": [
+          0.0,
+          0.11683117484485489,
+          0.5459167527227895,
+          0.9629888241671098,
+          0.9999628065806508,
+          0.9999999994718499
+        ]
+      },
+      {
+        "actor": "Acer | sheltered lateral fans",
+        "mesh": "Acer | on the short lateral shoots",
+        "stations": 3214,
+        "attribute_sha256": "e483b9fcd94ad0a5daaa709f362f16039fc7363226a57d0a73ce12af9284415e",
+        "range": [
+          0.17394620180130005,
+          0.9999998211860657
+        ],
+        "shelter_p": [
+          0.0047544677673188596,
+          0.4435823139664309,
+          0.7650208042862866,
+          0.9806765468304437,
+          0.9998648047748198,
+          0.9999997497047219
+        ]
+      },
+      {
+        "actor": "First green | four pairs to a shoot",
+        "mesh": "First green | four pairs to a shoot",
+        "stations": 1728,
+        "attribute_sha256": "db0637e98df23d4d5194e266bfdec4d5f9b13377f9fa3bee8eb856e16624eca9",
+        "range": [
+          0.17000000178813934,
+          0.9999890327453613
+        ],
+        "shelter_p": [
+          0.0,
+          0.0008151419588645006,
+          0.009964484290171534,
+          0.11121257892079378,
+          0.7352779604935459,
+          0.9999867640097045
+        ]
+      },
+      {
+        "actor": "After the Rain | Three pairs on new wood",
+        "mesh": "After the Rain | Three pairs on new wood",
+        "stations": 3030,
+        "attribute_sha256": "3899fe90f28800aa0916034bacbdd1c8700c8eb0b20296096c7c02203c3bf224",
+        "range": [
+          0.17000000178813934,
+          1.0
+        ],
+        "shelter_p": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.9999999941250654,
+          0.9999999994572591
+        ]
+      },
+      {
+        "actor": "Under Silver Wood | Paired leaves after the second winter",
+        "mesh": "Under Silver Wood | Paired leaves after the second winter",
+        "stations": 1824,
+        "attribute_sha256": "e398620c0d3e70a543f45c8d0817b3fc4080528e5527ef6e5b954990ddf02e56",
+        "range": [
+          0.17000000178813934,
+          0.17000000178813934
+        ],
+        "shelter_p": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "point_count": 49633,
+    "same_existing_sun_ray_world": [
+      -0.7332145571708679,
+      0.2127283215522766,
+      0.6458661556243896
+    ],
+    "estimated_reference_seasons": [
+      {
+        "source_autumn_frame": 92,
+        "recorded_station_candidates": 48,
+        "projected_bin_width_m": 0.11,
+        "overlying_proxy_p": [
+          0.0,
+          0.0,
+          0.21000000000000002,
+          2.780000000000001,
+          9.760000000000002
+        ]
+      },
+      {
+        "source_autumn_frame": 272,
+        "recorded_station_candidates": 126,
+        "projected_bin_width_m": 0.11,
+        "overlying_proxy_p": [
+          0.0,
+          0.0,
+          0.78,
+          4.36,
+          15.040000000000003
+        ]
+      },
+      {
+        "source_autumn_frame": 452,
+        "recorded_station_candidates": 220,
+        "projected_bin_width_m": 0.11,
+        "overlying_proxy_p": [
+          0.0,
+          0.0,
+          0.32,
+          4.756000000000003,
+          17.400000000000002
+        ]
+      },
+      {
+        "source_autumn_frame": 632,
+        "recorded_station_candidates": 298,
+        "projected_bin_width_m": 0.11,
+        "overlying_proxy_p": [
+          0.0,
+          0.0,
+          1.28,
+          5.264000000000004,
+          20.639999999999997
+        ]
+      },
+      {
+        "source_autumn_frame": 812,
+        "recorded_station_candidates": 580,
+        "projected_bin_width_m": 0.11,
+        "overlying_proxy_p": [
+          0.0,
+          0.0,
+          1.6800000000000002,
+          6.016000000000004,
+          23.58
+        ]
+      },
+      {
+        "source_autumn_frame": 992,
+        "recorded_station_candidates": 1288,
+        "projected_bin_width_m": 0.13168714542031287,
+        "overlying_proxy_p": [
+          0.0,
+          0.5760000000000014,
+          4.13,
+          12.296000000000024,
+          42.660000000000004
+        ]
+      },
+      {
+        "source_autumn_frame": 1172,
+        "recorded_station_candidates": 2210,
+        "projected_bin_width_m": 0.15680179244399067,
+        "overlying_proxy_p": [
+          0.0,
+          2.2120000000000006,
+          8.7,
+          27.716000000000005,
+          93.94000000000001
+        ]
+      },
+      {
+        "source_autumn_frame": 1352,
+        "recorded_station_candidates": 3930,
+        "projected_bin_width_m": 0.17109560864925383,
+        "overlying_proxy_p": [
+          0.0,
+          5.28,
+          19.5,
+          53.98800000000002,
+          181.78000000000003
+        ]
+      },
+      {
+        "source_autumn_frame": 1532,
+        "recorded_station_candidates": 5764,
+        "projected_bin_width_m": 0.1838489911580086,
+        "overlying_proxy_p": [
+          0.0,
+          9.23,
+          33.040000000000006,
+          81.16000000000003,
+          257.89
+        ]
+      },
+      {
+        "source_autumn_frame": 1712,
+        "recorded_station_candidates": 6198,
+        "projected_bin_width_m": 0.1850913986134529,
+        "overlying_proxy_p": [
+          0.0,
+          8.856000000000003,
+          31.84,
+          72.34,
+          248.56000000000003
+        ]
+      },
+      {
+        "source_autumn_frame": 1892,
+        "recorded_station_candidates": 3214,
+        "projected_bin_width_m": 0.18016301361322404,
+        "overlying_proxy_p": [
+          0.0,
+          3.94,
+          14.700000000000001,
+          36.620000000000005,
+          139.29999999999998
+        ]
+      },
+      {
+        "source_autumn_frame": 2072,
+        "recorded_station_candidates": 7421,
+        "projected_bin_width_m": 0.17409835803508758,
+        "overlying_proxy_p": [
+          0.0,
+          9.06,
+          33.71,
+          74.96000000000001,
+          242.39000000000001
+        ]
+      },
+      {
+        "source_autumn_frame": 2252,
+        "recorded_station_candidates": 12290,
+        "projected_bin_width_m": 0.1682460770201683,
+        "overlying_proxy_p": [
+          0.0,
+          12.450000000000003,
+          44.56999999999999,
+          92.76000000000002,
+          276.28
+        ]
+      },
+      {
+        "source_autumn_frame": 2432,
+        "recorded_station_candidates": 21088,
+        "projected_bin_width_m": 0.16399014008045196,
+        "overlying_proxy_p": [
+          0.0,
+          16.002000000000045,
+          55.99,
+          116.42,
+          309.6
+        ]
+      },
+      {
+        "source_autumn_frame": 2612,
+        "recorded_station_candidates": 33721,
+        "projected_bin_width_m": 0.15984651017189028,
+        "overlying_proxy_p": [
+          0.0,
+          19.650000000000002,
+          65.99,
+          133.65,
+          364.5399999999999
+        ]
+      },
+      {
+        "source_autumn_frame": 2792,
+        "recorded_station_candidates": 33675,
+        "projected_bin_width_m": 0.16511585998535155,
+        "overlying_proxy_p": [
+          0.0,
+          19.770000000000003,
+          65.04000000000002,
+          132.83200000000002,
+          352.20000000000005
+        ]
+      },
+      {
+        "source_autumn_frame": 2972,
+        "recorded_station_candidates": 28097,
+        "projected_bin_width_m": 0.16654595482349396,
+        "overlying_proxy_p": [
+          0.0,
+          16.610000000000003,
+          56.559999999999995,
+          113.61,
+          322.7
+        ]
+      }
+    ],
+    "shade_percentiles": [
+      0.0,
+      5.684154663970411e-06,
+      0.07241551525771923,
+      0.5199024587583233,
+      0.965175455322433,
+      0.9999938124856009,
+      0.9999999999997651
+    ]
+  },
+  "shader": {
+    "living_material": "Maple | At the Leaf Seat · Lamina at the vascular fan",
+    "litter_material_untouched": "Windrows | a winter on the lawn",
+    "existing_source": [
+      "Crown | branch by branch",
+      "Value"
+    ],
+    "target": [
+      "Math.009",
+      "Value"
+    ],
+    "original_edges_sha256": "63491a2a688f9040ed11330dbb647eaed8bbf4069d07837301c389e9a83b4f52",
+    "original_clock_sha256": "ae9f622a668735a39bbabf94d91cbc9c9885046dc6e5b981ba80420649cb2b8a",
+    "added_own_nodes": [
+      "Maple | Under the Scarlet · Shelter stays with its original le",
+      "Maple | Under the Scarlet · Open edges keep the original colou",
+      "Maple | Under the Scarlet · No uniform brown wash",
+      "Maple | Under the Scarlet · After the existing autumn begins",
+      "Maple | Under the Scarlet · Exact bypass once the old dry-down",
+      "Maple | Under the Scarlet · Only while the canopy is turning",
+      "Maple | Under the Scarlet · Interior shelter delays existing r",
+      "Maple | Under the Scarlet · The original olive and amber persi",
+      "Maple | Under the Scarlet · Original pigment plus sheltered la"
+    ],
+    "amplitude": 0.4
+  },
+  "native_original_leaf_slot_binding": [
+    {
+      "prototype": "Leaf · seven lobes · 00",
+      "source_slot": 0,
+      "preserved_modifier": "Between the Lobes | Follow the same stalk and blade",
+      "preserved_geometry_group": "Maple | At the Leaf Seat · One continuous petiole",
+      "preserved_replace_node": "Soften the start of the original rays",
+      "geometry_input": "Retain blade and hairs without the old petiole",
+      "actual_evaluated_lamina_material": "Maple | At the Leaf Seat · Lamina at the vascular fan",
+      "unmodified_datablock_fallback": "Lamina | two surfaces; mottled pigment and translucent edges"
+    },
+    {
+      "prototype": "Leaf · seven lobes · 01",
+      "source_slot": 0,
+      "preserved_modifier": "Between the Lobes | Follow the same stalk and blade",
+      "preserved_geometry_group": "Maple | At the Leaf Seat · One continuous petiole",
+      "preserved_replace_node": "Soften the start of the original rays",
+      "geometry_input": "Retain blade and hairs without the old petiole",
+      "actual_evaluated_lamina_material": "Maple | At the Leaf Seat · Lamina at the vascular fan",
+      "unmodified_datablock_fallback": "Lamina | two surfaces; mottled pigment and translucent edges"
+    },
+    {
+      "prototype": "Leaf · seven lobes · 02",
+      "source_slot": 0,
+      "preserved_modifier": "Between the Lobes | Follow the same stalk and blade",
+      "preserved_geometry_group": "Maple | At the Leaf Seat · One continuous petiole",
+      "preserved_replace_node": "Soften the start of the original rays",
+      "geometry_input": "Retain blade and hairs without the old petiole",
+      "actual_evaluated_lamina_material": "Maple | At the Leaf Seat · Lamina at the vascular fan",
+      "unmodified_datablock_fallback": "Lamina | two surfaces; mottled pigment and translucent edges"
+    },
+    {
+      "prototype": "Leaf · seven lobes · 03",
+      "source_slot": 0,
+      "preserved_modifier": "Between the Lobes | Follow the same stalk and blade",
+      "preserved_geometry_group": "Maple | At the Leaf Seat · One continuous petiole",
+      "preserved_replace_node": "Soften the start of the original rays",
+      "geometry_input": "Retain blade and hairs without the old petiole",
+      "actual_evaluated_lamina_material": "Maple | At the Leaf Seat · Lamina at the vascular fan",
+      "unmodified_datablock_fallback": "Lamina | two surfaces; mottled pigment and translucent edges"
+    },
+    {
+      "prototype": "Leaf · seven lobes · 04",
+      "source_slot": 0,
+      "preserved_modifier": "Between the Lobes | Follow the same stalk and blade",
+      "preserved_geometry_group": "Maple | At the Leaf Seat · One continuous petiole",
+      "preserved_replace_node": "Soften the start of the original rays",
+      "geometry_input": "Retain blade and hairs without the old petiole",
+      "actual_evaluated_lamina_material": "Maple | At the Leaf Seat · Lamina at the vascular fan",
+      "unmodified_datablock_fallback": "Lamina | two surfaces; mottled pigment and translucent edges"
+    },
+    {
+      "prototype": "Leaf · seven lobes · 05",
+      "source_slot": 0,
+      "preserved_modifier": "Between the Lobes | Follow the same stalk and blade",
+      "preserved_geometry_group": "Maple | At the Leaf Seat · One continuous petiole",
+      "preserved_replace_node": "Soften the start of the original rays",
+      "geometry_input": "Retain blade and hairs without the old petiole",
+      "actual_evaluated_lamina_material": "Maple | At the Leaf Seat · Lamina at the vascular fan",
+      "unmodified_datablock_fallback": "Lamina | two surfaces; mottled pigment and translucent edges"
+    },
+    {
+      "prototype": "Leaf · seven lobes · 06",
+      "source_slot": 0,
+      "preserved_modifier": "Between the Lobes | Follow the same stalk and blade",
+      "preserved_geometry_group": "Maple | At the Leaf Seat · One continuous petiole",
+      "preserved_replace_node": "Soften the start of the original rays",
+      "geometry_input": "Retain blade and hairs without the old petiole",
+      "actual_evaluated_lamina_material": "Maple | At the Leaf Seat · Lamina at the vascular fan",
+      "unmodified_datablock_fallback": "Lamina | two surfaces; mottled pigment and translucent edges"
+    },
+    {
+      "prototype": "Leaf · seven lobes · 07",
+      "source_slot": 0,
+      "preserved_modifier": "Between the Lobes | Follow the same stalk and blade",
+      "preserved_geometry_group": "Maple | At the Leaf Seat · One continuous petiole",
+      "preserved_replace_node": "Soften the start of the original rays",
+      "geometry_input": "Retain blade and hairs without the old petiole",
+      "actual_evaluated_lamina_material": "Maple | At the Leaf Seat · Lamina at the vascular fan",
+      "unmodified_datablock_fallback": "Lamina | two surfaces; mottled pigment and translucent edges"
+    },
+    {
+      "prototype": "Leaf · seven lobes · 08",
+      "source_slot": 0,
+      "preserved_modifier": "Between the Lobes | Follow the same stalk and blade",
+      "preserved_geometry_group": "Maple | At the Leaf Seat · One continuous petiole",
+      "preserved_replace_node": "Soften the start of the original rays",
+      "geometry_input": "Retain blade and hairs without the old petiole",
+      "actual_evaluated_lamina_material": "Maple | At the Leaf Seat · Lamina at the vascular fan",
+      "unmodified_datablock_fallback": "Lamina | two surfaces; mottled pigment and translucent edges"
+    },
+    {
+      "prototype": "Leaf · seven lobes · 09",
+      "source_slot": 0,
+      "preserved_modifier": "Between the Lobes | Follow the same stalk and blade",
+      "preserved_geometry_group": "Maple | At the Leaf Seat · One continuous petiole",
+      "preserved_replace_node": "Soften the start of the original rays",
+      "geometry_input": "Retain blade and hairs without the old petiole",
+      "actual_evaluated_lamina_material": "Maple | At the Leaf Seat · Lamina at the vascular fan",
+      "unmodified_datablock_fallback": "Lamina | two surfaces; mottled pigment and translucent edges"
+    },
+    {
+      "prototype": "Leaf · seven lobes · 10",
+      "source_slot": 0,
+      "preserved_modifier": "Between the Lobes | Follow the same stalk and blade",
+      "preserved_geometry_group": "Maple | At the Leaf Seat · One continuous petiole",
+      "preserved_replace_node": "Soften the start of the original rays",
+      "geometry_input": "Retain blade and hairs without the old petiole",
+      "actual_evaluated_lamina_material": "Maple | At the Leaf Seat · Lamina at the vascular fan",
+      "unmodified_datablock_fallback": "Lamina | two surfaces; mottled pigment and translucent edges"
+    },
+    {
+      "prototype": "Leaf · seven lobes · 11",
+      "source_slot": 0,
+      "preserved_modifier": "Between the Lobes | Follow the same stalk and blade",
+      "preserved_geometry_group": "Maple | At the Leaf Seat · One continuous petiole",
+      "preserved_replace_node": "Soften the start of the original rays",
+      "geometry_input": "Retain blade and hairs without the old petiole",
+      "actual_evaluated_lamina_material": "Maple | At the Leaf Seat · Lamina at the vascular fan",
+      "unmodified_datablock_fallback": "Lamina | two surfaces; mottled pigment and translucent edges"
+    },
+    {
+      "prototype": "Leaf · seven lobes · 12",
+      "source_slot": 0,
+      "preserved_modifier": "Between the Lobes | Follow the same stalk and blade",
+      "preserved_geometry_group": "Maple | At the Leaf Seat · One continuous petiole",
+      "preserved_replace_node": "Soften the start of the original rays",
+      "geometry_input": "Retain blade and hairs without the old petiole",
+      "actual_evaluated_lamina_material": "Maple | At the Leaf Seat · Lamina at the vascular fan",
+      "unmodified_datablock_fallback": "Lamina | two surfaces; mottled pigment and translucent edges"
+    },
+    {
+      "prototype": "Leaf · seven lobes · 13",
+      "source_slot": 0,
+      "preserved_modifier": "Between the Lobes | Follow the same stalk and blade",
+      "preserved_geometry_group": "Maple | At the Leaf Seat · One continuous petiole",
+      "preserved_replace_node": "Soften the start of the original rays",
+      "geometry_input": "Retain blade and hairs without the old petiole",
+      "actual_evaluated_lamina_material": "Maple | At the Leaf Seat · Lamina at the vascular fan",
+      "unmodified_datablock_fallback": "Lamina | two surfaces; mottled pigment and translucent edges"
+    },
+    {
+      "prototype": "Leaf · seven lobes · 14",
+      "source_slot": 0,
+      "preserved_modifier": "Between the Lobes | Follow the same stalk and blade",
+      "preserved_geometry_group": "Maple | At the Leaf Seat · One continuous petiole",
+      "preserved_replace_node": "Soften the start of the original rays",
+      "geometry_input": "Retain blade and hairs without the old petiole",
+      "actual_evaluated_lamina_material": "Maple | At the Leaf Seat · Lamina at the vascular fan",
+      "unmodified_datablock_fallback": "Lamina | two surfaces; mottled pigment and translucent edges"
+    },
+    {
+      "prototype": "Leaf · seven lobes · 15",
+      "source_slot": 0,
+      "preserved_modifier": "Between the Lobes | Follow the same stalk and blade",
+      "preserved_geometry_group": "Maple | At the Leaf Seat · One continuous petiole",
+      "preserved_replace_node": "Soften the start of the original rays",
+      "geometry_input": "Retain blade and hairs without the old petiole",
+      "actual_evaluated_lamina_material": "Maple | At the Leaf Seat · Lamina at the vascular fan",
+      "unmodified_datablock_fallback": "Lamina | two surfaces; mottled pigment and translucent edges"
+    },
+    {
+      "prototype": "Leaf · seven lobes · 16",
+      "source_slot": 0,
+      "preserved_modifier": "Between the Lobes | Follow the same stalk and blade",
+      "preserved_geometry_group": "Maple | At the Leaf Seat · One continuous petiole",
+      "preserved_replace_node": "Soften the start of the original rays",
+      "geometry_input": "Retain blade and hairs without the old petiole",
+      "actual_evaluated_lamina_material": "Maple | At the Leaf Seat · Lamina at the vascular fan",
+      "unmodified_datablock_fallback": "Lamina | two surfaces; mottled pigment and translucent edges"
+    },
+    {
+      "prototype": "Leaf · seven lobes · 17",
+      "source_slot": 0,
+      "preserved_modifier": "Between the Lobes | Follow the same stalk and blade",
+      "preserved_geometry_group": "Maple | At the Leaf Seat · One continuous petiole",
+      "preserved_replace_node": "Soften the start of the original rays",
+      "geometry_input": "Retain blade and hairs without the old petiole",
+      "actual_evaluated_lamina_material": "Maple | At the Leaf Seat · Lamina at the vascular fan",
+      "unmodified_datablock_fallback": "Lamina | two surfaces; mottled pigment and translucent edges"
+    },
+    {
+      "prototype": "Leaf · seven lobes · 18",
+      "source_slot": 0,
+      "preserved_modifier": "Between the Lobes | Follow the same stalk and blade",
+      "preserved_geometry_group": "Maple | At the Leaf Seat · One continuous petiole",
+      "preserved_replace_node": "Soften the start of the original rays",
+      "geometry_input": "Retain blade and hairs without the old petiole",
+      "actual_evaluated_lamina_material": "Maple | At the Leaf Seat · Lamina at the vascular fan",
+      "unmodified_datablock_fallback": "Lamina | two surfaces; mottled pigment and translucent edges"
+    }
+  ],
+  "scope": "A fixed autumn shading proxy derived from original blade stations and lighting direction. A single additive, gated remap of the live lamina pigment input; all meshes, point positions, original shader actions, leaf opening/release clocks, wood, wind, buds/flowers and litter remain as authored. The measured plant studies do not calibrate this illustration."
+}

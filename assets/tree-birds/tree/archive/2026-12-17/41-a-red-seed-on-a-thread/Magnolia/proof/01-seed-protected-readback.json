@@ -1,0 +1,390 @@
+[
+  {
+    "frame": 1058,
+    "unchanged_existing_materials_and_poses": true,
+    "nonfruit_instance_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "camera_hash": "d7d41f7fa0d3addc6402392cb370bc7871534d87c7214b36ff9407b21bf242f4",
+    "original_fruits": 0,
+    "samples": {}
+  },
+  {
+    "frame": 1144,
+    "unchanged_existing_materials_and_poses": true,
+    "nonfruit_instance_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "camera_hash": "5fcebe2dbe83787652ebde8117ea04c913046ff89c9b1107c5e99ba309fad101",
+    "original_fruits": 0,
+    "samples": {}
+  },
+  {
+    "frame": 2056,
+    "unchanged_existing_materials_and_poses": true,
+    "nonfruit_instance_hash": "b312880d09f244e29440aa940ef8a91452f46550bca3ab24687e5c34cd785122",
+    "camera_hash": "0afba97fa3797845db8e8293ec42232c93b39e336bae78e74d81c45802f10f30",
+    "original_fruits": 0,
+    "samples": {}
+  },
+  {
+    "frame": 2604,
+    "unchanged_existing_materials_and_poses": true,
+    "nonfruit_instance_hash": "c9b67c8b64fe5a84b3af012f95a804718ed5b79d2e09fa12219a5a4db0d03bf5",
+    "camera_hash": "37a2c6fd226e7e39b4b77e0cda6963e72a22dcd0ed519c8012af8e96dcef6678",
+    "original_fruits": 0,
+    "samples": {}
+  },
+  {
+    "frame": 4246,
+    "unchanged_existing_materials_and_poses": true,
+    "nonfruit_instance_hash": "7b183a1863b466909d145ea272c46a6ee7a7dff32727e816b5d0ed6740ea73d1",
+    "camera_hash": "c169ea3cfb46d34aa69ec457b0010166832849f9284fb1753d7380975a6d470c",
+    "original_fruits": 0,
+    "samples": {}
+  },
+  {
+    "frame": 8301,
+    "unchanged_existing_materials_and_poses": true,
+    "nonfruit_instance_hash": "35ef90c5dd506613561e60c2ec3b4a610c84d2b79854d23f012b8ddc08f6dd6b",
+    "camera_hash": "4c1694693764373badffb18b1e8d49aa71cbbf573c1467ae56c15e9441d14fcf",
+    "original_fruits": 3,
+    "samples": {
+      "Fruit 01 • split follicles": {
+        "civil_clock": 222.0,
+        "cones": 2,
+        "one_seed_vertices": 0,
+        "silk_vertices": 0,
+        "pull_mm": 0.0,
+        "min_changed_whole_fruit_support_mm": 0.0
+      },
+      "Fruit 00 • split follicles": {
+        "civil_clock": 222.0,
+        "cones": 1,
+        "one_seed_vertices": 0,
+        "silk_vertices": 0,
+        "pull_mm": 0.0,
+        "min_changed_whole_fruit_support_mm": 0.0
+      }
+    }
+  },
+  {
+    "frame": 8342,
+    "unchanged_existing_materials_and_poses": true,
+    "nonfruit_instance_hash": "aa4876c4b50cbb9e25a439ebd7584460b9e810ca405fafbf138eb1de5e5044c0",
+    "camera_hash": "4c1694693764373badffb18b1e8d49aa71cbbf573c1467ae56c15e9441d14fcf",
+    "original_fruits": 3,
+    "samples": {
+      "Fruit 01 • split follicles": {
+        "civil_clock": 259.6153869628906,
+        "cones": 2,
+        "one_seed_vertices": 0,
+        "silk_vertices": 0,
+        "pull_mm": 0.0,
+        "min_changed_whole_fruit_support_mm": 0.0
+      },
+      "Fruit 00 • split follicles": {
+        "civil_clock": 259.6153869628906,
+        "cones": 1,
+        "one_seed_vertices": 0,
+        "silk_vertices": 0,
+        "pull_mm": 0.0,
+        "min_changed_whole_fruit_support_mm": 0.0
+      }
+    }
+  },
+  {
+    "frame": 8357,
+    "unchanged_existing_materials_and_poses": true,
+    "nonfruit_instance_hash": "42a1434fabcf1653a35756a7a6c242671ba61f7c73d8dbb5f6513bb7f3667d18",
+    "camera_hash": "4c1694693764373badffb18b1e8d49aa71cbbf573c1467ae56c15e9441d14fcf",
+    "original_fruits": 3,
+    "samples": {
+      "Fruit 01 • split follicles": {
+        "civil_clock": 274.0,
+        "cones": 2,
+        "one_seed_vertices": 81,
+        "silk_vertices": 0,
+        "pull_mm": 0.003979587290814379,
+        "min_changed_whole_fruit_support_mm": 0.0
+      },
+      "Fruit 00 • split follicles": {
+        "civil_clock": 274.0,
+        "cones": 1,
+        "one_seed_vertices": 81,
+        "silk_vertices": 0,
+        "pull_mm": 0.6760777905583382,
+        "min_changed_whole_fruit_support_mm": 0.0
+      }
+    }
+  },
+  {
+    "frame": 8365,
+    "unchanged_existing_materials_and_poses": true,
+    "nonfruit_instance_hash": "ecc1746d78751b7b023133d76c0c08ba38505b19d324e33fa97fbeb6f7f44755",
+    "camera_hash": "4c1694693764373badffb18b1e8d49aa71cbbf573c1467ae56c15e9441d14fcf",
+    "original_fruits": 3,
+    "samples": {
+      "Fruit 01 • split follicles": {
+        "civil_clock": 282.0,
+        "cones": 2,
+        "one_seed_vertices": 81,
+        "silk_vertices": 10,
+        "pull_mm": 11.603405699133873,
+        "min_changed_whole_fruit_support_mm": 0.0
+      },
+      "Fruit 00 • split follicles": {
+        "civil_clock": 282.0,
+        "cones": 1,
+        "one_seed_vertices": 81,
+        "silk_vertices": 10,
+        "pull_mm": 11.67262066155672,
+        "min_changed_whole_fruit_support_mm": 0.0
+      }
+    }
+  },
+  {
+    "frame": 8370,
+    "unchanged_existing_materials_and_poses": true,
+    "nonfruit_instance_hash": "3dd4257ba20c68253e63ba08ddcd3fab899d091828510807f749ef398670ecc2",
+    "camera_hash": "4c1694693764373badffb18b1e8d49aa71cbbf573c1467ae56c15e9441d14fcf",
+    "original_fruits": 3,
+    "samples": {
+      "Fruit 01 • split follicles": {
+        "civil_clock": 287.0,
+        "cones": 2,
+        "one_seed_vertices": 81,
+        "silk_vertices": 10,
+        "pull_mm": 11.67262066155672,
+        "min_changed_whole_fruit_support_mm": 0.0
+      },
+      "Fruit 00 • split follicles": {
+        "civil_clock": 287.0,
+        "cones": 1,
+        "one_seed_vertices": 81,
+        "silk_vertices": 10,
+        "pull_mm": 11.67262066155672,
+        "min_changed_whole_fruit_support_mm": 0.0
+      }
+    }
+  },
+  {
+    "frame": 8390,
+    "unchanged_existing_materials_and_poses": true,
+    "nonfruit_instance_hash": "632a167d97902bcea7749f199622e67329237d7e3895021abd70e3cb89a128f4",
+    "camera_hash": "4c1694693764373badffb18b1e8d49aa71cbbf573c1467ae56c15e9441d14fcf",
+    "original_fruits": 3,
+    "samples": {
+      "Fruit 01 • split follicles": {
+        "civil_clock": 307.0,
+        "cones": 2,
+        "one_seed_vertices": 81,
+        "silk_vertices": 10,
+        "pull_mm": 11.67262066155672,
+        "min_changed_whole_fruit_support_mm": 0.0
+      },
+      "Fruit 00 • split follicles": {
+        "civil_clock": 307.0,
+        "cones": 1,
+        "one_seed_vertices": 81,
+        "silk_vertices": 10,
+        "pull_mm": 11.67262066155672,
+        "min_changed_whole_fruit_support_mm": 0.0
+      }
+    }
+  },
+  {
+    "frame": 9761,
+    "unchanged_existing_materials_and_poses": true,
+    "nonfruit_instance_hash": "9b6a53c25600b59dcd1708dafe9dd99fe2d448cd69902d5f013864d5dde9f2d4",
+    "camera_hash": "b3fc0259d7145ac05945354ae369088cc3dd6372b4e1f47bf6a6d710bce2f6cc",
+    "original_fruits": 10,
+    "samples": {
+      "Fruit 00 • split follicles": {
+        "civil_clock": 222.0,
+        "cones": 4,
+        "one_seed_vertices": 0,
+        "silk_vertices": 0,
+        "pull_mm": 0.0,
+        "min_changed_whole_fruit_support_mm": 0.0
+      },
+      "Fruit 01 • split follicles": {
+        "civil_clock": 222.0,
+        "cones": 3,
+        "one_seed_vertices": 0,
+        "silk_vertices": 0,
+        "pull_mm": 0.0,
+        "min_changed_whole_fruit_support_mm": 0.0
+      },
+      "Fruit 02 • split follicles": {
+        "civil_clock": 222.0,
+        "cones": 3,
+        "one_seed_vertices": 0,
+        "silk_vertices": 0,
+        "pull_mm": 0.0,
+        "min_changed_whole_fruit_support_mm": 0.0
+      }
+    }
+  },
+  {
+    "frame": 9799,
+    "unchanged_existing_materials_and_poses": true,
+    "nonfruit_instance_hash": "a0ed0fc83d3ce3263810fc1ccc3a016e1e7d572f3c2e4853814a421ca2d5618b",
+    "camera_hash": "b3fc0259d7145ac05945354ae369088cc3dd6372b4e1f47bf6a6d710bce2f6cc",
+    "original_fruits": 10,
+    "samples": {
+      "Fruit 00 • split follicles": {
+        "civil_clock": 260.0,
+        "cones": 4,
+        "one_seed_vertices": 0,
+        "silk_vertices": 0,
+        "pull_mm": 0.0,
+        "min_changed_whole_fruit_support_mm": 0.0
+      },
+      "Fruit 01 • split follicles": {
+        "civil_clock": 260.0,
+        "cones": 3,
+        "one_seed_vertices": 0,
+        "silk_vertices": 0,
+        "pull_mm": 0.0,
+        "min_changed_whole_fruit_support_mm": 0.0
+      },
+      "Fruit 02 • split follicles": {
+        "civil_clock": 260.0,
+        "cones": 3,
+        "one_seed_vertices": 0,
+        "silk_vertices": 0,
+        "pull_mm": 0.0,
+        "min_changed_whole_fruit_support_mm": 0.0
+      }
+    }
+  },
+  {
+    "frame": 9813,
+    "unchanged_existing_materials_and_poses": true,
+    "nonfruit_instance_hash": "89834d89f13ec62349f869392ff564a267e7a6f6af4dd45465afe6679e76dd7e",
+    "camera_hash": "b3fc0259d7145ac05945354ae369088cc3dd6372b4e1f47bf6a6d710bce2f6cc",
+    "original_fruits": 10,
+    "samples": {
+      "Fruit 00 • split follicles": {
+        "civil_clock": 274.0,
+        "cones": 4,
+        "one_seed_vertices": 81,
+        "silk_vertices": 0,
+        "pull_mm": 0.6760777905583382,
+        "min_changed_whole_fruit_support_mm": 0.0
+      },
+      "Fruit 01 • split follicles": {
+        "civil_clock": 274.0,
+        "cones": 3,
+        "one_seed_vertices": 81,
+        "silk_vertices": 0,
+        "pull_mm": 0.003979587290814379,
+        "min_changed_whole_fruit_support_mm": 0.0
+      },
+      "Fruit 02 • split follicles": {
+        "civil_clock": 274.0,
+        "cones": 3,
+        "one_seed_vertices": 0,
+        "silk_vertices": 0,
+        "pull_mm": 0.0,
+        "min_changed_whole_fruit_support_mm": 0.0
+      }
+    }
+  },
+  {
+    "frame": 9821,
+    "unchanged_existing_materials_and_poses": true,
+    "nonfruit_instance_hash": "1792956d5f38eb9b442af6071bacec05030f458fa99f7b6041805c09288c49e9",
+    "camera_hash": "b3fc0259d7145ac05945354ae369088cc3dd6372b4e1f47bf6a6d710bce2f6cc",
+    "original_fruits": 10,
+    "samples": {
+      "Fruit 00 • split follicles": {
+        "civil_clock": 282.0,
+        "cones": 4,
+        "one_seed_vertices": 81,
+        "silk_vertices": 10,
+        "pull_mm": 11.67262066155672,
+        "min_changed_whole_fruit_support_mm": 0.0
+      },
+      "Fruit 01 • split follicles": {
+        "civil_clock": 282.0,
+        "cones": 3,
+        "one_seed_vertices": 81,
+        "silk_vertices": 10,
+        "pull_mm": 11.603405699133873,
+        "min_changed_whole_fruit_support_mm": 0.0
+      },
+      "Fruit 02 • split follicles": {
+        "civil_clock": 282.0,
+        "cones": 3,
+        "one_seed_vertices": 81,
+        "silk_vertices": 10,
+        "pull_mm": 11.039464734494686,
+        "min_changed_whole_fruit_support_mm": 0.0
+      }
+    }
+  },
+  {
+    "frame": 9826,
+    "unchanged_existing_materials_and_poses": true,
+    "nonfruit_instance_hash": "09dffd5380fc241bb762bbe53b503bef1b80e85ce1600f33c0e1fd5554501773",
+    "camera_hash": "b3fc0259d7145ac05945354ae369088cc3dd6372b4e1f47bf6a6d710bce2f6cc",
+    "original_fruits": 10,
+    "samples": {
+      "Fruit 00 • split follicles": {
+        "civil_clock": 287.0,
+        "cones": 4,
+        "one_seed_vertices": 81,
+        "silk_vertices": 10,
+        "pull_mm": 11.67262066155672,
+        "min_changed_whole_fruit_support_mm": 0.0
+      },
+      "Fruit 01 • split follicles": {
+        "civil_clock": 287.0,
+        "cones": 3,
+        "one_seed_vertices": 81,
+        "silk_vertices": 10,
+        "pull_mm": 11.67262066155672,
+        "min_changed_whole_fruit_support_mm": 0.0
+      },
+      "Fruit 02 • split follicles": {
+        "civil_clock": 287.0,
+        "cones": 3,
+        "one_seed_vertices": 81,
+        "silk_vertices": 10,
+        "pull_mm": 11.672619730234146,
+        "min_changed_whole_fruit_support_mm": 0.0
+      }
+    }
+  },
+  {
+    "frame": 9846,
+    "unchanged_existing_materials_and_poses": true,
+    "nonfruit_instance_hash": "903da78c5a20e6e79735671bef77dee8692826c465b2f114a5f038765b14f03d",
+    "camera_hash": "b3fc0259d7145ac05945354ae369088cc3dd6372b4e1f47bf6a6d710bce2f6cc",
+    "original_fruits": 10,
+    "samples": {
+      "Fruit 00 • split follicles": {
+        "civil_clock": 307.0,
+        "cones": 4,
+        "one_seed_vertices": 81,
+        "silk_vertices": 10,
+        "pull_mm": 11.67262066155672,
+        "min_changed_whole_fruit_support_mm": 0.0
+      },
+      "Fruit 01 • split follicles": {
+        "civil_clock": 307.0,
+        "cones": 3,
+        "one_seed_vertices": 81,
+        "silk_vertices": 10,
+        "pull_mm": 11.67262066155672,
+        "min_changed_whole_fruit_support_mm": 0.0
+      },
+      "Fruit 02 • split follicles": {
+        "civil_clock": 307.0,
+        "cones": 3,
+        "one_seed_vertices": 81,
+        "silk_vertices": 10,
+        "pull_mm": 11.672619730234146,
+        "min_changed_whole_fruit_support_mm": 0.0
+      }
+    }
+  }
+]

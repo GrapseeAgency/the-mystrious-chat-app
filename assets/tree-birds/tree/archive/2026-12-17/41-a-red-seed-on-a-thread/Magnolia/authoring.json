@@ -1,0 +1,16 @@
+{
+  "source_commit": "fadde8e7721ccdb5539ad62667614dfafbe3fe0c",
+  "source_tag": "tree-magnolia-40-each-branch-keeps-its-years",
+  "source_sha256": "4cd5ea7799fe8c13be9d73dad83ba3d7aea2a513acca784f4f3ec80b661f06ad",
+  "master_sha256": "1530c7af0b502fff8de4de9e6725e150cb1792dec2390e6e163e34b60d3ad4c4",
+  "master_bytes": 103842321,
+  "blender": "4.3.2",
+  "protected_rig": "c8b8c44b0a85cf9f5da0abe681b0d966204189d1aa28d6a8d5e8f527d5fd9806",
+  "prior_ground_controls": "aa8d2a11370207ac06536c8ecdbd9b4bbcfd650470f62dfef9a41caa3e57ee65",
+  "geometry_readback": "9b199671239176166c1c05b082d2e7618f883b38f26507e79a15b64d8cad3225",
+  "planting_pilot_checks": {
+    "01": "a668b872c06e92e31b649d5222ff863e305bb8b0dc4d45bd7d1245243b3131b6",
+    "04": "871606cfa6f546ca636bd7b098b95b5f65517ce2b241fa0c77b65fd5e07d1018"
+  },
+  "visual_gate": "090a9704b7afc52efaf7c74b2777103744df8dc4279f78aeba448db244f6572e"
+}

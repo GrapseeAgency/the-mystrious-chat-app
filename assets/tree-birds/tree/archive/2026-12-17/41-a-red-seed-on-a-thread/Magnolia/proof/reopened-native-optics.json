@@ -1,0 +1,44 @@
+{
+  "accepted": true,
+  "raw_reopened_image_SHA256": "e39b3f5428269f9d80949fa754a8ca9e0eb15b25bdaae716b9dd374e57e0b791",
+  "old_comparison_native_image_SHA256": "68414c19c984c0999e2426d3869e37bbf873a906f023e2f07ce6c6fc8b9439e8",
+  "previous_native_review_image_SHA256": "c9fbf7a1a93b19edb56ea07cd04afbcc6a10eaeb7cf4a4bc8381f6be7f0536ba",
+  "master_sha256": "1530c7af0b502fff8de4de9e6725e150cb1792dec2390e6e163e34b60d3ad4c4",
+  "locked_camera": [
+    [
+      -0.5264769792556763,
+      -0.337295800447464,
+      0.7804188132286072,
+      2.776407241821289
+    ],
+    [
+      0.8501893877983093,
+      -0.20886920392513275,
+      0.4832718074321747,
+      -3.879120349884033
+    ],
+    [
+      -1.0404129113794625e-07,
+      0.917935311794281,
+      0.3967301547527313,
+      7.078774452209473
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "same_site": 2,
+  "frame": 9822,
+  "matches_reviewed_appearance": true,
+  "exact_native_review_pixels": false,
+  "changed_pixels_over_5_since_visual_review": 0,
+  "changed_pixels_over_8_from_original": 3718,
+  "dimensions": [
+    448,
+    420
+  ],
+  "review_images_excluded_from_source": true
+}

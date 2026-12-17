@@ -1,0 +1,101 @@
+{
+  "Fruit 00 • split follicles": {
+    "orig_seed_vertices": 81,
+    "opened_source_seed_center": [
+      0.028487464413046837,
+      0.008630754426121712,
+      0.08204922080039978
+    ],
+    "opened_source_pole": [
+      0.029134955257177353,
+      0.006620319094508886,
+      0.08591015636920929
+    ],
+    "origin_lip": [
+      0.02769625373184681,
+      0.0006968308007344604,
+      0.08768527209758759
+    ],
+    "candidate_shift_m": [
+      0.007656330242753029,
+      0.0023196134716272354,
+      -0.008500000461935997
+    ],
+    "surface_test_insides": 0,
+    "closest_evaluated_seed_to_old_shell_m": 0.00674990052357316,
+    "old_lip_gap_m": 0.006297118496149778,
+    "prior_contact_orientations": 60,
+    "min_predicted_gap_to_old_support_m": 0.0012004649850845817,
+    "clock": [
+      272.0,
+      282.0
+    ],
+    "rig": "Fruit 00 · a fine seed thread"
+  },
+  "Fruit 01 • split follicles": {
+    "orig_seed_vertices": 81,
+    "opened_source_seed_center": [
+      0.01011599414050579,
+      0.01952281780540943,
+      0.041576843708753586
+    ],
+    "opened_source_pole": [
+      0.009041502140462399,
+      0.01909756474196911,
+      0.04543785750865936
+    ],
+    "origin_lip": [
+      0.01006335113197565,
+      0.014054210856556892,
+      0.041980717331171036
+    ],
+    "candidate_shift_m": [
+      0.003680545138195157,
+      0.007103069685399532,
+      -0.008500000461935997
+    ],
+    "surface_test_insides": 0,
+    "closest_evaluated_seed_to_old_shell_m": 0.004838277120143175,
+    "old_lip_gap_m": 0.006055326201021671,
+    "prior_contact_orientations": 56,
+    "min_predicted_gap_to_old_support_m": 0.00990684426291159,
+    "clock": [
+      273.7,
+      282.8
+    ],
+    "rig": "Fruit 01 · a fine seed thread"
+  },
+  "Fruit 02 • split follicles": {
+    "orig_seed_vertices": 81,
+    "opened_source_seed_center": [
+      -0.017217548564076424,
+      0.0033796841744333506,
+      0.06529952585697174
+    ],
+    "opened_source_pole": [
+      -0.018043776974081993,
+      0.0014358644839376211,
+      0.069160595536232
+    ],
+    "origin_lip": [
+      -0.016518039628863335,
+      -0.0047264089807868,
+      0.07075268030166626
+    ],
+    "candidate_shift_m": [
+      -0.007850191555917263,
+      0.0015409376937896013,
+      -0.008500000461935997
+    ],
+    "surface_test_insides": 0,
+    "closest_evaluated_seed_to_old_shell_m": 0.002152788918465376,
+    "old_lip_gap_m": 0.006657549645751715,
+    "prior_contact_orientations": 43,
+    "min_predicted_gap_to_old_support_m": 0.007167989935934575,
+    "clock": [
+      275.4,
+      283.6
+    ],
+    "rig": "Fruit 02 · a fine seed thread"
+  }
+}

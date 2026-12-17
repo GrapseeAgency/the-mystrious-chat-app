@@ -1,0 +1,21 @@
+{
+  "scope": "Streamed decoded Blender contents with overlap for exact pattern scanning. No published byte changed.",
+  "files": [
+    {
+      "filename": "Yoshino-The-Last-Drift-Studio.blend",
+      "bytes": 79225109,
+      "sha256": "ff37f74dc2ec466a2715c740df2efbc0318c06500b976e1557366bbdaa90b461",
+      "decoded_bytes": 511259970,
+      "decoded_sha256": "dc75bed16c14a9357feb46fa02821e07b3f4ad2ee5c859f50f0721eaa16b0a75",
+      "host_or_private_patterns_found": []
+    },
+    {
+      "filename": "Yoshino-The-Last-Drift-Profile.blend",
+      "bytes": 92149701,
+      "sha256": "dcab3b4f3f66b6d282909e354f9fc2036f8bb23d8bfa37497c6cc8df70c14715",
+      "decoded_bytes": 574105958,
+      "decoded_sha256": "ba7ed01228554eefb4195e178bc3c5ce974be292476d05e5984e758e7b904086",
+      "host_or_private_patterns_found": []
+    }
+  ]
+}

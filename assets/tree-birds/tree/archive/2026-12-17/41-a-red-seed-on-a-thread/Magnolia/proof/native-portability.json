@@ -1,0 +1,16 @@
+{
+  "packed_sha256": "1530c7af0b502fff8de4de9e6725e150cb1792dec2390e6e163e34b60d3ad4c4",
+  "bytes": 103842321,
+  "decoded_sha256": "fba4fa640fefe6bb72366255626418706183a71f2341259bca1109fe7f9cc7ec",
+  "decoded_bytes": 405595793,
+  "independent_frames": 256,
+  "host_path_matches": {
+    "workspace_root": 0,
+    "executor_home": 0,
+    "local_home": 0,
+    "windows_home": 0,
+    "file_scheme": 0,
+    "sandbox_scheme": 0,
+    "ssh_id_path": 0
+  }
+}

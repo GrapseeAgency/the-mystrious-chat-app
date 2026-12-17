@@ -1,0 +1,3910 @@
+{
+  "source_sha256": "3ef740ad53ceee0513da9a30d4a7287bcd74a6ae56a6c91112a37e1c489d7af1",
+  "foundation": "Direct original Blender dependency graph, not a render overlay or inferred phase",
+  "old_height_thresholds_m": [
+    -100,
+    0.009,
+    0.04,
+    0.13,
+    0.5,
+    2,
+    100
+  ],
+  "native_samples": {
+    "first": [
+      {
+        "frame": 1,
+        "original_leaf_instances": 18,
+        "original_particle_and_fruit_banks": {}
+      },
+      {
+        "frame": 60,
+        "original_leaf_instances": 22,
+        "original_particle_and_fruit_banks": {}
+      },
+      {
+        "frame": 101,
+        "original_leaf_instances": 54,
+        "original_particle_and_fruit_banks": {}
+      },
+      {
+        "frame": 233,
+        "original_leaf_instances": 302,
+        "original_particle_and_fruit_banks": {}
+      },
+      {
+        "frame": 547,
+        "original_leaf_instances": 569,
+        "original_particle_and_fruit_banks": {}
+      },
+      {
+        "frame": 836,
+        "original_leaf_instances": 4679,
+        "original_particle_and_fruit_banks": {
+          "05 • Scattered petals": {
+            "original_instances": 780,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                2,
+                2.8484922349452972
+              ],
+              [
+                145,
+                374.83006459102035
+              ],
+              [
+                633,
+                1376.1093909288174
+              ]
+            ]
+          },
+          "Nurse wood | first drifting petals": {
+            "original_instances": 27,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                21,
+                54.6143553853035
+              ],
+              [
+                6,
+                16.463523626327515
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1282,
+        "original_leaf_instances": 41685,
+        "original_particle_and_fruit_banks": {
+          "fruit | 03 • Axillary clusters": {
+            "original_instances": 1251,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                1251,
+                2283.333154194296
+              ]
+            ]
+          },
+          "05 • Scattered petals": {
+            "original_instances": 4,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                4,
+                2.8769772328018917e-05
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ]
+            ]
+          },
+          "fruit | Fan | clustered flowers": {
+            "original_instances": 270,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                270,
+                367.8233393141745
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1327,
+        "original_leaf_instances": 0,
+        "original_particle_and_fruit_banks": {}
+      },
+      {
+        "frame": 1342,
+        "original_leaf_instances": 0,
+        "original_particle_and_fruit_banks": {}
+      },
+      {
+        "frame": 1354,
+        "original_leaf_instances": 0,
+        "original_particle_and_fruit_banks": {}
+      },
+      {
+        "frame": 1374,
+        "original_leaf_instances": 0,
+        "original_particle_and_fruit_banks": {}
+      },
+      {
+        "frame": 1382,
+        "original_leaf_instances": 578,
+        "original_particle_and_fruit_banks": {
+          "05 • Scattered petals": {
+            "original_instances": 383,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                383,
+                905.2549581839958
+              ]
+            ]
+          },
+          "Fan | falling petals": {
+            "original_instances": 81,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                81,
+                136.47605119058608
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1390,
+        "original_leaf_instances": 13349,
+        "original_particle_and_fruit_banks": {
+          "fruit | 03 • Axillary clusters": {
+            "original_instances": 92,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                92,
+                0.705719681518076
+              ]
+            ]
+          },
+          "05 • Scattered petals": {
+            "original_instances": 3974,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                3974,
+                11934.220802902128
+              ]
+            ]
+          },
+          "fruit | Fan | clustered flowers": {
+            "original_instances": 18,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                18,
+                0.07298291922325006
+              ]
+            ]
+          },
+          "Fan | falling petals": {
+            "original_instances": 1068,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                1068,
+                2712.3664409263074
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1403,
+        "original_leaf_instances": 44584,
+        "original_particle_and_fruit_banks": {
+          "fruit | 03 • Axillary clusters": {
+            "original_instances": 1005,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                1005,
+                239.1569065486941
+              ]
+            ]
+          },
+          "05 • Scattered petals": {
+            "original_instances": 11067,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                10,
+                38.253477811813354
+              ],
+              [
+                961,
+                3404.2333198189735
+              ],
+              [
+                10096,
+                34411.79883635266
+              ]
+            ]
+          },
+          "fruit | Fan | clustered flowers": {
+            "original_instances": 223,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                223,
+                41.29777072326556
+              ]
+            ]
+          },
+          "Fan | falling petals": {
+            "original_instances": 2517,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                218,
+                630.980658352375
+              ],
+              [
+                2299,
+                6720.298990720348
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1408,
+        "original_leaf_instances": 45365,
+        "original_particle_and_fruit_banks": {
+          "fruit | 03 • Axillary clusters": {
+            "original_instances": 1302,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                1302,
+                733.2162249198356
+              ]
+            ]
+          },
+          "05 • Scattered petals": {
+            "original_instances": 11316,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                9,
+                34.25898993015289
+              ],
+              [
+                59,
+                209.37635892629623
+              ],
+              [
+                343,
+                1233.4091406464577
+              ],
+              [
+                2815,
+                9864.131248652935
+              ],
+              [
+                8090,
+                27895.536022260785
+              ]
+            ]
+          },
+          "fruit | Fan | clustered flowers": {
+            "original_instances": 265,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                265,
+                131.2679915146864
+              ]
+            ]
+          },
+          "Fan | falling petals": {
+            "original_instances": 2541,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                1,
+                2.156720280647278
+              ],
+              [
+                10,
+                30.377447962760925
+              ],
+              [
+                81,
+                220.9860789179802
+              ],
+              [
+                773,
+                2343.4565623402596
+              ],
+              [
+                1676,
+                4855.410021364689
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1415,
+        "original_leaf_instances": 45790,
+        "original_particle_and_fruit_banks": {
+          "fruit | 03 • Axillary clusters": {
+            "original_instances": 1367,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                1367,
+                2054.1163049706956
+              ]
+            ]
+          },
+          "05 • Scattered petals": {
+            "original_instances": 11316,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                725,
+                2609.696221768856
+              ],
+              [
+                907,
+                3166.722529530525
+              ],
+              [
+                1703,
+                5942.890417873859
+              ],
+              [
+                4479,
+                15527.870469331741
+              ],
+              [
+                3502,
+                12003.82221597433
+              ]
+            ]
+          },
+          "fruit | Fan | clustered flowers": {
+            "original_instances": 272,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                272,
+                373.5133186597377
+              ]
+            ]
+          },
+          "Fan | falling petals": {
+            "original_instances": 2541,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                180,
+                516.1110194325447
+              ],
+              [
+                227,
+                676.8014675974846
+              ],
+              [
+                485,
+                1485.0326591134071
+              ],
+              [
+                1152,
+                3430.9828975200653
+              ],
+              [
+                497,
+                1343.4587822258472
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1422,
+        "original_leaf_instances": 46102,
+        "original_particle_and_fruit_banks": {
+          "fruit | 03 • Axillary clusters": {
+            "original_instances": 1367,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                1367,
+                3581.591028701514
+              ]
+            ]
+          },
+          "05 • Scattered petals": {
+            "original_instances": 11316,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                3563,
+                12363.607309997082
+              ],
+              [
+                2477,
+                8584.529061555862
+              ],
+              [
+                2025,
+                7030.817302405834
+              ],
+              [
+                2819,
+                9729.404505550861
+              ],
+              [
+                432,
+                1435.814800620079
+              ]
+            ]
+          },
+          "fruit | Fan | clustered flowers": {
+            "original_instances": 272,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                272,
+                637.004288803786
+              ]
+            ]
+          },
+          "Fan | falling petals": {
+            "original_instances": 2541,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                939,
+                2789.2833573818207
+              ],
+              [
+                711,
+                2111.5898175239563
+              ],
+              [
+                456,
+                1351.3402431607246
+              ],
+              [
+                387,
+                1057.2237407565117
+              ],
+              [
+                48,
+                110.66599017381668
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1430,
+        "original_leaf_instances": 46308,
+        "original_particle_and_fruit_banks": {
+          "fruit | 03 • Axillary clusters": {
+            "original_instances": 1367,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                1367,
+                4565.534915536642
+              ]
+            ]
+          },
+          "05 • Scattered petals": {
+            "original_instances": 11316,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                7300,
+                22984.11778446287
+              ],
+              [
+                3284,
+                10557.895281389356
+              ],
+              [
+                565,
+                1955.9653012156487
+              ],
+              [
+                167,
+                547.8720079064369
+              ],
+              [
+                0,
+                0.0
+              ]
+            ]
+          },
+          "fruit | Fan | clustered flowers": {
+            "original_instances": 272,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                272,
+                773.4305936396122
+              ]
+            ]
+          },
+          "Fan | falling petals": {
+            "original_instances": 2541,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                1740,
+                4462.197906278074
+              ],
+              [
+                718,
+                1878.4107715934515
+              ],
+              [
+                65,
+                162.53086131811142
+              ],
+              [
+                18,
+                37.42496907711029
+              ],
+              [
+                0,
+                0.0
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1438,
+        "original_leaf_instances": 46404,
+        "original_particle_and_fruit_banks": {
+          "fruit | 03 • Axillary clusters": {
+            "original_instances": 1367,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                1367,
+                4721.170142710209
+              ]
+            ]
+          },
+          "05 • Scattered petals": {
+            "original_instances": 11266,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                8237,
+                17063.043108397567
+              ],
+              [
+                3029,
+                6417.428327700426
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ]
+            ]
+          },
+          "fruit | Fan | clustered flowers": {
+            "original_instances": 272,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                272,
+                787.2449276447296
+              ]
+            ]
+          },
+          "Fan | falling petals": {
+            "original_instances": 2514,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                1821,
+                2419.3532641026923
+              ],
+              [
+                693,
+                949.0869836322278
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1448,
+        "original_leaf_instances": 46448,
+        "original_particle_and_fruit_banks": {
+          "fruit | 03 • Axillary clusters": {
+            "original_instances": 1367,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                1367,
+                4711.725547969341
+              ]
+            ]
+          },
+          "05 • Scattered petals": {
+            "original_instances": 8457,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                6142,
+                3415.021239994223
+              ],
+              [
+                2315,
+                1293.9994840287663
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ]
+            ]
+          },
+          "fruit | Fan | clustered flowers": {
+            "original_instances": 272,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                272,
+                786.2226009964943
+              ]
+            ]
+          },
+          "Fan | falling petals": {
+            "original_instances": 1607,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                1155,
+                252.51134870627834
+              ],
+              [
+                452,
+                108.31659120566863
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1456,
+        "original_leaf_instances": 46450,
+        "original_particle_and_fruit_banks": {
+          "fruit | 03 • Axillary clusters": {
+            "original_instances": 1367,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                1367,
+                4332.340479902923
+              ]
+            ]
+          },
+          "05 • Scattered petals": {
+            "original_instances": 3129,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                2257,
+                185.28607256783184
+              ],
+              [
+                872,
+                65.2388387107455
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ]
+            ]
+          },
+          "fruit | Fan | clustered flowers": {
+            "original_instances": 272,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                272,
+                719.4205785542727
+              ]
+            ]
+          },
+          "Fan | falling petals": {
+            "original_instances": 293,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                203,
+                8.22622261137479
+              ],
+              [
+                90,
+                3.0824310833300643
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1464,
+        "original_leaf_instances": 46450,
+        "original_particle_and_fruit_banks": {
+          "fruit | 03 • Axillary clusters": {
+            "original_instances": 1363,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                1363,
+                2821.4458292490526
+              ]
+            ]
+          },
+          "05 • Scattered petals": {
+            "original_instances": 119,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                94,
+                0.23076164701679946
+              ],
+              [
+                25,
+                0.06316107301281804
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ]
+            ]
+          },
+          "fruit | Fan | clustered flowers": {
+            "original_instances": 272,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                272,
+                437.1756781638487
+              ]
+            ]
+          },
+          "Fan | falling petals": {
+            "original_instances": 8,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                5,
+                0.00015940415674720043
+              ],
+              [
+                3,
+                6.67760711792198e-06
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1475,
+        "original_leaf_instances": 46450,
+        "original_particle_and_fruit_banks": {
+          "fruit | 03 • Axillary clusters": {
+            "original_instances": 947,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                947,
+                453.9194100495803
+              ]
+            ]
+          },
+          "fruit | Fan | clustered flowers": {
+            "original_instances": 178,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                178,
+                47.146110497997824
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1490,
+        "original_leaf_instances": 46450,
+        "original_particle_and_fruit_banks": {
+          "fruit | 03 • Axillary clusters": {
+            "original_instances": 15,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                15,
+                0.02340292947803846
+              ]
+            ]
+          },
+          "fruit | Fan | clustered flowers": {
+            "original_instances": 1,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                1,
+                0.002155692782253027
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1522,
+        "original_leaf_instances": 46184,
+        "original_particle_and_fruit_banks": {}
+      },
+      {
+        "frame": 1545,
+        "original_leaf_instances": 28360,
+        "original_particle_and_fruit_banks": {}
+      },
+      {
+        "frame": 1567,
+        "original_leaf_instances": 0,
+        "original_particle_and_fruit_banks": {}
+      }
+    ],
+    "return": [
+      {
+        "frame": 1568,
+        "original_leaf_instances": 0,
+        "original_particle_and_fruit_banks": {}
+      },
+      {
+        "frame": 1570,
+        "original_leaf_instances": 0,
+        "original_particle_and_fruit_banks": {}
+      },
+      {
+        "frame": 1588,
+        "original_leaf_instances": 0,
+        "original_particle_and_fruit_banks": {}
+      },
+      {
+        "frame": 1599,
+        "original_leaf_instances": 0,
+        "original_particle_and_fruit_banks": {}
+      },
+      {
+        "frame": 1611,
+        "original_leaf_instances": 0,
+        "original_particle_and_fruit_banks": {}
+      },
+      {
+        "frame": 1623,
+        "original_leaf_instances": 578,
+        "original_particle_and_fruit_banks": {
+          "05 • Scattered petals": {
+            "original_instances": 383,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                383,
+                905.254967795476
+              ]
+            ]
+          },
+          "Fan | falling petals": {
+            "original_instances": 81,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                81,
+                136.47605601833683
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1631,
+        "original_leaf_instances": 13468,
+        "original_particle_and_fruit_banks": {
+          "fruit | 03 • Axillary clusters": {
+            "original_instances": 92,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                92,
+                0.7057196842055191
+              ]
+            ]
+          },
+          "05 • Scattered petals": {
+            "original_instances": 3974,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                3974,
+                11934.220789294039
+              ]
+            ]
+          },
+          "fruit | Fan | clustered flowers": {
+            "original_instances": 18,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                18,
+                0.07298291633674125
+              ]
+            ]
+          },
+          "Fan | falling petals": {
+            "original_instances": 1068,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                1068,
+                2712.366445394016
+              ]
+            ]
+          },
+          "Renewal | their petal fall": {
+            "original_instances": 16,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                16,
+                23.987194682217932
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1634,
+        "original_leaf_instances": 24027,
+        "original_particle_and_fruit_banks": {
+          "fruit | 03 • Axillary clusters": {
+            "original_instances": 240,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                240,
+                4.874943947061638
+              ]
+            ]
+          },
+          "05 • Scattered petals": {
+            "original_instances": 6093,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                6093,
+                19059.766731963617
+              ]
+            ]
+          },
+          "fruit | Fan | clustered flowers": {
+            "original_instances": 56,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                56,
+                0.6463364408928101
+              ]
+            ]
+          },
+          "Fan | falling petals": {
+            "original_instances": 1663,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                1663,
+                4429.2329599002405
+              ]
+            ]
+          },
+          "Renewal | their petal fall": {
+            "original_instances": 40,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                40,
+                83.24036158499075
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1640,
+        "original_leaf_instances": 42223,
+        "original_particle_and_fruit_banks": {
+          "fruit | 03 • Axillary clusters": {
+            "original_instances": 689,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                689,
+                70.46402489955449
+              ]
+            ]
+          },
+          "05 • Scattered petals": {
+            "original_instances": 9835,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                174,
+                618.1435525417328
+              ],
+              [
+                9661,
+                31998.002869900254
+              ]
+            ]
+          },
+          "fruit | Fan | clustered flowers": {
+            "original_instances": 149,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                149,
+                11.611013950244796
+              ]
+            ]
+          },
+          "Fan | falling petals": {
+            "original_instances": 2378,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                25,
+                72.96590399742126
+              ],
+              [
+                2353,
+                6837.546516797241
+              ]
+            ]
+          },
+          "fruit | Renewal | flowers on last year’s wood": {
+            "original_instances": 5,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                5,
+                0.03578840449335985
+              ]
+            ]
+          },
+          "Renewal | their petal fall": {
+            "original_instances": 81,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                81,
+                198.5416374206543
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1649,
+        "original_leaf_instances": 47800,
+        "original_particle_and_fruit_banks": {
+          "fruit | 03 • Axillary clusters": {
+            "original_instances": 1302,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                1302,
+                733.2162284679233
+              ]
+            ]
+          },
+          "05 • Scattered petals": {
+            "original_instances": 11316,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                9,
+                34.25898838043213
+              ],
+              [
+                59,
+                209.3763808608055
+              ],
+              [
+                341,
+                1227.4618777036667
+              ],
+              [
+                2816,
+                9862.355168581009
+              ],
+              [
+                8091,
+                27903.259319434874
+              ]
+            ]
+          },
+          "fruit | Fan | clustered flowers": {
+            "original_instances": 265,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                265,
+                131.2679917991136
+              ]
+            ]
+          },
+          "Fan | falling petals": {
+            "original_instances": 2541,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                1,
+                2.1567198038101196
+              ],
+              [
+                10,
+                30.37744802236557
+              ],
+              [
+                80,
+                218.75376278162003
+              ],
+              [
+                770,
+                2332.946390926838
+              ],
+              [
+                1680,
+                4868.152513206005
+              ]
+            ]
+          },
+          "fruit | Renewal | flowers on last year’s wood": {
+            "original_instances": 12,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                12,
+                2.6467235171658103
+              ]
+            ]
+          },
+          "Renewal | their petal fall": {
+            "original_instances": 94,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                9,
+                21.65262722969055
+              ],
+              [
+                85,
+                225.7077134847641
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1655,
+        "original_leaf_instances": 48247,
+        "original_particle_and_fruit_banks": {
+          "fruit | 03 • Axillary clusters": {
+            "original_instances": 1367,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                1367,
+                1830.9809006921714
+              ]
+            ]
+          },
+          "05 • Scattered petals": {
+            "original_instances": 11316,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                507,
+                1816.1785743832588
+              ],
+              [
+                721,
+                2571.0774306058884
+              ],
+              [
+                1495,
+                5192.516783773899
+              ],
+              [
+                4465,
+                15510.28592556715
+              ],
+              [
+                4128,
+                14160.943201065063
+              ]
+            ]
+          },
+          "fruit | Fan | clustered flowers": {
+            "original_instances": 272,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                272,
+                333.0587143266457
+              ]
+            ]
+          },
+          "Fan | falling petals": {
+            "original_instances": 2541,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                122,
+                348.7365801334381
+              ],
+              [
+                177,
+                524.0498768091202
+              ],
+              [
+                426,
+                1298.780205309391
+              ],
+              [
+                1171,
+                3490.958124190569
+              ],
+              [
+                645,
+                1789.862045764923
+              ]
+            ]
+          },
+          "fruit | Renewal | flowers on last year’s wood": {
+            "original_instances": 12,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                12,
+                9.715051252394915
+              ]
+            ]
+          },
+          "Renewal | their petal fall": {
+            "original_instances": 94,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                4,
+                9.870325446128845
+              ],
+              [
+                46,
+                117.78826731443405
+              ],
+              [
+                44,
+                119.70175909996033
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1660,
+        "original_leaf_instances": 48446,
+        "original_particle_and_fruit_banks": {
+          "fruit | 03 • Axillary clusters": {
+            "original_instances": 1367,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                1367,
+                2964.275113636628
+              ]
+            ]
+          },
+          "05 • Scattered petals": {
+            "original_instances": 11316,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                2166,
+                7601.227092087269
+              ],
+              [
+                1766,
+                6181.323761224747
+              ],
+              [
+                2118,
+                7320.0426025390625
+              ],
+              [
+                3891,
+                13500.928777396679
+              ],
+              [
+                1375,
+                4638.191396892071
+              ]
+            ]
+          },
+          "fruit | Fan | clustered flowers": {
+            "original_instances": 272,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                272,
+                534.1003004610538
+              ]
+            ]
+          },
+          "Fan | falling petals": {
+            "original_instances": 2541,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                565,
+                1676.1243309378624
+              ],
+              [
+                498,
+                1516.7288954257965
+              ],
+              [
+                591,
+                1753.7671782672405
+              ],
+              [
+                720,
+                2079.223222106695
+              ],
+              [
+                167,
+                422.1037826538086
+              ]
+            ]
+          },
+          "fruit | Renewal | flowers on last year’s wood": {
+            "original_instances": 12,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                12,
+                18.75523403286934
+              ]
+            ]
+          },
+          "Renewal | their petal fall": {
+            "original_instances": 94,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                5,
+                13.011287689208984
+              ],
+              [
+                9,
+                22.153734028339386
+              ],
+              [
+                24,
+                61.71621745824814
+              ],
+              [
+                45,
+                122.73922520875931
+              ],
+              [
+                11,
+                27.73987454175949
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1670,
+        "original_leaf_instances": 48708,
+        "original_particle_and_fruit_banks": {
+          "fruit | 03 • Axillary clusters": {
+            "original_instances": 1367,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                1367,
+                4500.885423511267
+              ]
+            ]
+          },
+          "05 • Scattered petals": {
+            "original_instances": 11316,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                6951,
+                22524.77053836733
+              ],
+              [
+                3276,
+                10850.079682976007
+              ],
+              [
+                796,
+                2724.951027393341
+              ],
+              [
+                293,
+                984.5368441343307
+              ],
+              [
+                0,
+                0.0
+              ]
+            ]
+          },
+          "fruit | Fan | clustered flowers": {
+            "original_instances": 272,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                272,
+                766.7360085248947
+              ]
+            ]
+          },
+          "Fan | falling petals": {
+            "original_instances": 2541,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                1700,
+                4445.323519518599
+              ],
+              [
+                723,
+                1938.020436808467
+              ],
+              [
+                88,
+                222.3837702870369
+              ],
+              [
+                30,
+                64.29516285657883
+              ],
+              [
+                0,
+                0.0
+              ]
+            ]
+          },
+          "fruit | Renewal | flowers on last year’s wood": {
+            "original_instances": 12,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                12,
+                31.111075937747955
+              ]
+            ]
+          },
+          "Renewal | their petal fall": {
+            "original_instances": 94,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                61,
+                155.89323049783707
+              ],
+              [
+                25,
+                67.88493782281876
+              ],
+              [
+                8,
+                20.89763307571411
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1682,
+        "original_leaf_instances": 48857,
+        "original_particle_and_fruit_banks": {
+          "fruit | 03 • Axillary clusters": {
+            "original_instances": 1367,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                1367,
+                4722.177318453789
+              ]
+            ]
+          },
+          "05 • Scattered petals": {
+            "original_instances": 11036,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                8064,
+                12914.83402584161
+              ],
+              [
+                2972,
+                4967.200992948352
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ]
+            ]
+          },
+          "fruit | Fan | clustered flowers": {
+            "original_instances": 272,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                272,
+                787.3218986988068
+              ]
+            ]
+          },
+          "Fan | falling petals": {
+            "original_instances": 2366,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                1707,
+                1400.178526985333
+              ],
+              [
+                659,
+                587.1766987139472
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ]
+            ]
+          },
+          "fruit | Renewal | flowers on last year’s wood": {
+            "original_instances": 12,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                12,
+                32.32604259252548
+              ]
+            ]
+          },
+          "Renewal | their petal fall": {
+            "original_instances": 94,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                70,
+                76.20449792032014
+              ],
+              [
+                24,
+                36.59622042812407
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1690,
+        "original_leaf_instances": 48883,
+        "original_particle_and_fruit_banks": {
+          "fruit | 03 • Axillary clusters": {
+            "original_instances": 1367,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                1367,
+                4702.497918784618
+              ]
+            ]
+          },
+          "05 • Scattered petals": {
+            "original_instances": 8099,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                5854,
+                2906.5379910029524
+              ],
+              [
+                2245,
+                1146.5386463088942
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ]
+            ]
+          },
+          "fruit | Fan | clustered flowers": {
+            "original_instances": 272,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                272,
+                784.9241307377815
+              ]
+            ]
+          },
+          "Fan | falling petals": {
+            "original_instances": 1314,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                939,
+                181.65215223630042
+              ],
+              [
+                375,
+                82.85139314761028
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ]
+            ]
+          },
+          "fruit | Renewal | flowers on last year’s wood": {
+            "original_instances": 12,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                12,
+                32.326037526130676
+              ]
+            ]
+          },
+          "Renewal | their petal fall": {
+            "original_instances": 73,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                51,
+                8.43394022302401
+              ],
+              [
+                22,
+                6.054927854334839
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1695,
+        "original_leaf_instances": 48883,
+        "original_particle_and_fruit_banks": {
+          "fruit | 03 • Axillary clusters": {
+            "original_instances": 1367,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                1367,
+                4518.1918877363205
+              ]
+            ]
+          },
+          "05 • Scattered petals": {
+            "original_instances": 4683,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                3381,
+                552.6406814652919
+              ],
+              [
+                1302,
+                217.47477660898994
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ]
+            ]
+          },
+          "fruit | Fan | clustered flowers": {
+            "original_instances": 272,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                272,
+                753.3137817382812
+              ]
+            ]
+          },
+          "Fan | falling petals": {
+            "original_instances": 499,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                344,
+                25.43552854215264
+              ],
+              [
+                155,
+                10.762392996105037
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ]
+            ]
+          },
+          "fruit | Renewal | flowers on last year’s wood": {
+            "original_instances": 12,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                12,
+                32.32569283246994
+              ]
+            ]
+          },
+          "Renewal | their petal fall": {
+            "original_instances": 38,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                24,
+                0.5042904035827149
+              ],
+              [
+                14,
+                0.4936014591390503
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1702,
+        "original_leaf_instances": 48883,
+        "original_particle_and_fruit_banks": {
+          "fruit | 03 • Axillary clusters": {
+            "original_instances": 1367,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                1367,
+                3511.4511817835737
+              ]
+            ]
+          },
+          "05 • Scattered petals": {
+            "original_instances": 280,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                220,
+                1.2226704171708889
+              ],
+              [
+                60,
+                0.27530709071494996
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ]
+            ]
+          },
+          "fruit | Fan | clustered flowers": {
+            "original_instances": 272,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                272,
+                570.3447821578011
+              ]
+            ]
+          },
+          "Fan | falling petals": {
+            "original_instances": 29,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                20,
+                0.06605089391906205
+              ],
+              [
+                9,
+                0.026353580036211355
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ]
+            ]
+          },
+          "fruit | Renewal | flowers on last year’s wood": {
+            "original_instances": 12,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                12,
+                27.72305539250374
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1707,
+        "original_leaf_instances": 48883,
+        "original_particle_and_fruit_banks": {
+          "fruit | 03 • Axillary clusters": {
+            "original_instances": 1349,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                1349,
+                2320.482534268428
+              ]
+            ]
+          },
+          "fruit | Fan | clustered flowers": {
+            "original_instances": 269,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                269,
+                342.5551699523494
+              ]
+            ]
+          },
+          "fruit | Renewal | flowers on last year’s wood": {
+            "original_instances": 12,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                12,
+                18.185550019145012
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1715,
+        "original_leaf_instances": 48883,
+        "original_particle_and_fruit_banks": {
+          "fruit | 03 • Axillary clusters": {
+            "original_instances": 1033,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                1033,
+                588.3490051500773
+              ]
+            ]
+          },
+          "fruit | Fan | clustered flowers": {
+            "original_instances": 195,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                195,
+                64.05804489036109
+              ]
+            ]
+          },
+          "fruit | Renewal | flowers on last year’s wood": {
+            "original_instances": 11,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                11,
+                3.7177339595364174
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1728,
+        "original_leaf_instances": 48883,
+        "original_particle_and_fruit_banks": {
+          "fruit | 03 • Axillary clusters": {
+            "original_instances": 94,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                94,
+                0.9750005166754363
+              ]
+            ]
+          },
+          "fruit | Fan | clustered flowers": {
+            "original_instances": 8,
+            "old_lawn_height_bands": [
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                0,
+                0.0
+              ],
+              [
+                8,
+                0.05704584934005652
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1744,
+        "original_leaf_instances": 48883,
+        "original_particle_and_fruit_banks": {}
+      },
+      {
+        "frame": 1760,
+        "original_leaf_instances": 48832,
+        "original_particle_and_fruit_banks": {}
+      },
+      {
+        "frame": 1775,
+        "original_leaf_instances": 41911,
+        "original_particle_and_fruit_banks": {}
+      },
+      {
+        "frame": 1785,
+        "original_leaf_instances": 31021,
+        "original_particle_and_fruit_banks": {}
+      },
+      {
+        "frame": 1800,
+        "original_leaf_instances": 14430,
+        "original_particle_and_fruit_banks": {}
+      },
+      {
+        "frame": 1807,
+        "original_leaf_instances": 6723,
+        "original_particle_and_fruit_banks": {}
+      }
+    ]
+  }
+}
