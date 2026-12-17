@@ -1,0 +1,528 @@
+{
+  "scene": "01 • Magnolia | Orchard",
+  "Blender": "4.3.2",
+  "baseline": "1530c7af0b502fff8de4de9e6725e150cb1792dec2390e6e163e34b60d3ad4c4",
+  "master": null,
+  "dates": [
+    {
+      "frame": 962,
+      "tepal_instances": 0,
+      "settled_shape_changes": 0,
+      "exact_unaffected": {
+        "cameras": "aee894505d2adc734c60a6ba008c4faca72469c04e7737cad3ad28b4cb2f8de8",
+        "branches_seedling_root_litter": "c3a2fde6c0393f4e3b8bee639a694af1ee4f18fb52e6c6cd1e870825fc385c37",
+        "other_visible_instances": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "frame": 1058,
+      "tepal_instances": 0,
+      "settled_shape_changes": 0,
+      "exact_unaffected": {
+        "cameras": "9e73936231a6b8fb1a557c7088a6962928a9d3b426e7198997003171ed1b4309",
+        "branches_seedling_root_litter": "08b32f8ea22c7427ca4c311a377b8d6e1851b80a37f0472cc131379ed0736c0a",
+        "other_visible_instances": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "frame": 1144,
+      "tepal_instances": 0,
+      "settled_shape_changes": 0,
+      "exact_unaffected": {
+        "cameras": "6fbe0466388812614d21bd6f4652bea1f7d11173cf2c801adee7bccee9383760",
+        "branches_seedling_root_litter": "e5812b00e01e6c9e193b5a7e9a217fdf0891e11b1a13b1ff8f44443802f19945",
+        "other_visible_instances": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "frame": 1272,
+      "tepal_instances": 0,
+      "settled_shape_changes": 0,
+      "exact_unaffected": {
+        "cameras": "6cd39542d4c7895a78c82793d7b429c7e2d16fa1f507b8be3afb9ed3e7aa4a4a",
+        "branches_seedling_root_litter": "c785f94ad8e4a55e96fb933e84635a49b16ccaf7a4066eb5977dcc79afa324c0",
+        "other_visible_instances": "684e513e2c9c7bd6fbfbc2df4d367716c7a5143cc122348cffc04cc561036ccb"
+      }
+    },
+    {
+      "frame": 2604,
+      "tepal_instances": 0,
+      "settled_shape_changes": 0,
+      "exact_unaffected": {
+        "cameras": "5bfe24f19f2a4aff42cf55a239e3f532f1fa99b0bd81427967c79f40016d2784",
+        "branches_seedling_root_litter": "aa3ee5b06b9510901c081ddb0da69024003c703dbd8732ebef15d8c60b22c7e0",
+        "other_visible_instances": "c9b67c8b64fe5a84b3af012f95a804718ed5b79d2e09fa12219a5a4db0d03bf5"
+      }
+    },
+    {
+      "frame": 3780,
+      "tepal_instances": 558,
+      "settled_shape_changes": 75,
+      "center_and_rotation_preserved": true,
+      "exact_unaffected": {
+        "cameras": "1d47c5e5ef7478f97a54a677830fa26beb0cfa7f8504fdd35957c692c390ff60",
+        "branches_seedling_root_litter": "f73ee4b8bbf9dc4dbbd1d8908918dce36bc94b161838500ea88f22cc3d8e7c2d",
+        "other_visible_instances": "92798687454cee388b537a28324e9f5e5e450a8a61166c4b8de63db23539a290"
+      },
+      "axis_change_p05_p50_p95": [
+        [
+          1.0,
+          0.7799999713897705,
+          0.699999988079071
+        ],
+        [
+          1.0,
+          0.961565375328064,
+          0.947589099407196
+        ],
+        [
+          1.0,
+          0.9999958753585816,
+          0.9999944865703583
+        ]
+      ],
+      "model_datum_m": 0.0,
+      "new_under_datum_count": 0,
+      "worst_support": [
+        0.02815522998571396,
+        0.028155231848359108,
+        1.862645149230957e-09,
+        "Field / Early cups",
+        "Tepal 10.00 • attached to ground",
+        [
+          0.2292919009923935,
+          -0.08564762026071548,
+          0.029792102053761482
+        ]
+      ]
+    },
+    {
+      "frame": 3790,
+      "tepal_instances": 524,
+      "settled_shape_changes": 315,
+      "center_and_rotation_preserved": true,
+      "exact_unaffected": {
+        "cameras": "193e61628397b5d5dc62f9c9722e109337002de579d72c3cc6f06a2bc897e51a",
+        "branches_seedling_root_litter": "82efba35733f77bfc27580b636f65f22dbd1def3ea2a127d2f1c450e324cdae3",
+        "other_visible_instances": "a66f274d46c22624097aa94f4a5523c009665393553e78bbc76df4e5d656aaef"
+      },
+      "axis_change_p05_p50_p95": [
+        [
+          1.0,
+          0.44188664853572845,
+          0.33963407576084137
+        ],
+        [
+          1.0,
+          0.7799999117851257,
+          0.699999988079071
+        ],
+        [
+          1.957334911823273,
+          0.9842966139316559,
+          0.9785862863063813
+        ]
+      ],
+      "model_datum_m": 0.0,
+      "new_under_datum_count": 0,
+      "worst_support": [
+        0.029511885717511177,
+        0.029511909931898117,
+        2.421438694000244e-08,
+        "Field / Early cups",
+        "Tepal 07.03 • attached to ground",
+        [
+          -0.546650767326355,
+          0.06098494306206703,
+          0.04161723330616951
+        ]
+      ]
+    },
+    {
+      "frame": 3795,
+      "tepal_instances": 415,
+      "settled_shape_changes": 295,
+      "center_and_rotation_preserved": true,
+      "exact_unaffected": {
+        "cameras": "a2c4ce48ae483c1b72f658bd1c78d6b933ab8d92cb7a392ce3bc44fff237385a",
+        "branches_seedling_root_litter": "795fb53b12ab787e8a88e147eff166e7949fb7cf3e3a68d46c78f94d317fc725",
+        "other_visible_instances": "b1c9a81a848ddc858cff92affc7445ad7da116e8362168ac9688ca3b21aef331"
+      },
+      "axis_change_p05_p50_p95": [
+        [
+          1.0,
+          0.37571240961551666,
+          0.27627357840538025
+        ],
+        [
+          1.010133981704712,
+          0.7733734846115112,
+          0.6924400329589844
+        ],
+        [
+          2.3709339618682863,
+          0.9793956458568573,
+          0.971903133392334
+        ]
+      ],
+      "model_datum_m": 0.0,
+      "new_under_datum_count": 0,
+      "worst_support": [
+        0.02759072557091713,
+        0.02759077027440071,
+        4.470348358154297e-08,
+        "Field / Early cups",
+        "Tepal 04.05 • attached to ground",
+        [
+          -0.8581852912902832,
+          -0.9001854658126831,
+          0.04152672365307808
+        ]
+      ]
+    },
+    {
+      "frame": 7094,
+      "tepal_instances": 9148,
+      "settled_shape_changes": 7759,
+      "center_and_rotation_preserved": true,
+      "exact_unaffected": {
+        "cameras": "6cd5e419924f45d38b2d7e8d1a5a95fd55a67c6f88fff003adacdca59edc8d25",
+        "branches_seedling_root_litter": "1fa93e1bb8ee74a48b0e082ca1c9bf93a881f50d533e7a39f7f6a383f17fd1db",
+        "other_visible_instances": "4d46254b7d3e9d3a2d0d9953458c8584a48f47e74259bbb5679810eb73a84a7c"
+      },
+      "axis_change_p05_p50_p95": [
+        [
+          1.0,
+          0.34690338969230655,
+          0.249599127471447
+        ],
+        [
+          1.01405668258667,
+          0.7708413600921631,
+          0.6895558834075928
+        ],
+        [
+          2.605345845222472,
+          0.985591185092926,
+          0.98035169839859
+        ]
+      ],
+      "model_datum_m": 0.0,
+      "new_under_datum_count": 0,
+      "worst_support": [
+        0.020519429817795753,
+        0.020519429817795753,
+        0.0,
+        "Field / Side flowers",
+        "Tepal 14.05 • attached to ground",
+        [
+          -0.38927870988845825,
+          2.1017332077026367,
+          0.020538073033094406
+        ]
+      ]
+    },
+    {
+      "frame": 9539,
+      "tepal_instances": 0,
+      "settled_shape_changes": 0,
+      "exact_unaffected": {
+        "cameras": "881f824f199fad26ce2cde9f88343260d3b0d864026f2bf91f3144d2e3e2c616",
+        "branches_seedling_root_litter": "56fd81b2b49f80a688dae52a0e3ee4953a631de879142cdbb6d1a3bc35c26f75",
+        "other_visible_instances": "11fe20b4d7320d7ab12f90ef174364e69e42ed65015e6d9d73bcd6bc6a286a10"
+      }
+    },
+    {
+      "frame": 9614,
+      "tepal_instances": 56016,
+      "settled_shape_changes": 331,
+      "center_and_rotation_preserved": true,
+      "exact_unaffected": {
+        "cameras": "bb40e701b8bac7bbee7ebbed52bd165803e79b4a0a658d1f963303517020dfe8",
+        "branches_seedling_root_litter": "8ea4e2d3744c916ce86142b0339b056c4ca3b7ae65a008a9c99aaf4850c4bf54",
+        "other_visible_instances": "6408379b4c402153cd5734ee1de13ed40b745eacac56a66cad3a1975225226d8"
+      },
+      "axis_change_p05_p50_p95": [
+        [
+          1.0,
+          0.7799999713897705,
+          0.699999988079071
+        ],
+        [
+          1.0,
+          0.9771381616592407,
+          0.9688247442245483
+        ],
+        [
+          1.0,
+          0.9999914467334747,
+          0.999988317489624
+        ]
+      ],
+      "model_datum_m": 0.0,
+      "new_under_datum_count": 0,
+      "worst_support": [
+        0.028518304228782654,
+        0.028518306091427803,
+        1.862645149230957e-09,
+        "Field / Side flowers",
+        "Tepal 01.00 • attached to ground",
+        [
+          0.9416311979293823,
+          1.5759966373443604,
+          0.034483011811971664
+        ]
+      ]
+    },
+    {
+      "frame": 9627,
+      "tepal_instances": 55167,
+      "settled_shape_changes": 17308,
+      "center_and_rotation_preserved": true,
+      "exact_unaffected": {
+        "cameras": "34cbe26019e7485857ec82492734caea7de38a19bbaff37bb42a12eda73d5fee",
+        "branches_seedling_root_litter": "53e4165873d0cb657404f27c363f6a7277d30c938aa1cb3c44814805b6fd2e29",
+        "other_visible_instances": "423f4a0345a587ad76bd01d6a5b64f0babc3200a97b43d5a0ad06fa822aad985"
+      },
+      "axis_change_p05_p50_p95": [
+        [
+          1.0,
+          0.5544872462749482,
+          0.45339421182870865
+        ],
+        [
+          1.0,
+          0.7844279110431671,
+          0.70603808760643
+        ],
+        [
+          1.4967493116855612,
+          0.9988276362419128,
+          0.9984012991189957
+        ]
+      ],
+      "model_datum_m": 0.0,
+      "new_under_datum_count": 0,
+      "worst_support": [
+        0.006235120352357626,
+        0.006235120352357626,
+        0.0,
+        "Field / Side flowers",
+        "Tepal 01.04 • attached to ground",
+        [
+          -3.1536927223205566,
+          1.440953254699707,
+          0.006242051720619202
+        ]
+      ]
+    },
+    {
+      "frame": 9633,
+      "tepal_instances": 49948,
+      "settled_shape_changes": 26481,
+      "center_and_rotation_preserved": true,
+      "exact_unaffected": {
+        "cameras": "7ea0d2240467102b0d542ac12e60acb43c165680cba0a99789a2718f9fee535a",
+        "branches_seedling_root_litter": "c6519477d7a8c8124e3b57ad8c6efa13340bee96111fbc9da07acc20bc523528",
+        "other_visible_instances": "b00a49b4e44edfe6d31bed3c8d429b7c73463a127d5756cddbcded6467d36567"
+      },
+      "axis_change_p05_p50_p95": [
+        [
+          1.0,
+          0.4146959185600281,
+          0.3132610619068146
+        ],
+        [
+          1.0,
+          0.7799999713897705,
+          0.699999988079071
+        ],
+        [
+          2.1098389625549316,
+          0.9968417286872864,
+          0.9956933856010437
+        ]
+      ],
+      "model_datum_m": 0.0,
+      "new_under_datum_count": 0,
+      "worst_support": [
+        0.008105828426778316,
+        0.008105828426778316,
+        0.0,
+        "Field / Side flowers",
+        "Tepal 11.02 • attached to ground",
+        [
+          -3.5019326210021973,
+          -2.1051089763641357,
+          0.00814227107912302
+        ]
+      ]
+    },
+    {
+      "frame": 9640,
+      "tepal_instances": 35882,
+      "settled_shape_changes": 27929,
+      "center_and_rotation_preserved": true,
+      "exact_unaffected": {
+        "cameras": "1f890bc17e579d5a6fde20aaaa3b33fb4486eab7120a8059198aadf221d64b48",
+        "branches_seedling_root_litter": "1e429c202603c357df68fb7767e64590dfb45ea6ad13cf8c87f793db0e9bd1ea",
+        "other_visible_instances": "7da4130c1c452023ebb8c9440571acdd0d1ae40aa348cdb0e2201084c6be93db"
+      },
+      "axis_change_p05_p50_p95": [
+        [
+          1.0,
+          0.36998393535614016,
+          0.2709235310554504
+        ],
+        [
+          1.0030714273452759,
+          0.7779784202575684,
+          0.6976919770240784
+        ],
+        [
+          2.4143751144409173,
+          0.9923752903938293,
+          0.9896027088165283
+        ]
+      ],
+      "model_datum_m": 0.0,
+      "new_under_datum_count": 0,
+      "worst_support": [
+        0.006144230253994465,
+        0.006144230253994465,
+        0.0,
+        "Field / Side flowers",
+        "Tepal 13.00 • attached to ground",
+        [
+          -2.8741917610168457,
+          -2.0758883953094482,
+          0.0061571490950882435
+        ]
+      ]
+    },
+    {
+      "frame": 9648,
+      "tepal_instances": 16865,
+      "settled_shape_changes": 16626,
+      "center_and_rotation_preserved": true,
+      "exact_unaffected": {
+        "cameras": "ba667587421d5dd8adf174e026593d9140ce2d446d07473955c426edae378656",
+        "branches_seedling_root_litter": "3da87e8cf1086a6dc94ba6a792aed40e688c9408f02c2620751284d0a28a53dd",
+        "other_visible_instances": "38bd8a0ed67bc2401daeddb173ed3eb779504d01f2c1d215008ecbcc8af5302a"
+      },
+      "axis_change_p05_p50_p95": [
+        [
+          1.0,
+          0.31235960125923157,
+          0.218406543135643
+        ],
+        [
+          1.0851579308509827,
+          0.7278837859630585,
+          0.6410247683525085
+        ],
+        [
+          2.949181020259857,
+          0.9051909148693085,
+          0.870714858174324
+        ]
+      ],
+      "model_datum_m": 0.0,
+      "new_under_datum_count": 0,
+      "worst_support": [
+        0.007144227623939514,
+        0.007144233211874962,
+        5.587935447692871e-09,
+        "Field / Side flowers",
+        "Tepal 14.06 • attached to ground",
+        [
+          -2.6733317375183105,
+          0.29140353202819824,
+          0.023055043071508408
+        ]
+      ]
+    },
+    {
+      "frame": 9656,
+      "tepal_instances": 3104,
+      "settled_shape_changes": 3104,
+      "center_and_rotation_preserved": true,
+      "exact_unaffected": {
+        "cameras": "452580134563c5a35438c1e27992d8cacdf719bc078e16616fdb52d27720567c",
+        "branches_seedling_root_litter": "af5e3bccd7aa829c37cc21115f7e9c5392658e7d3e17c54407b3c55dc59ba5bd",
+        "other_visible_instances": "4e405728bf678912a98744da66bc548702a74f6ffa9b19e7f8feb3765b27f683"
+      },
+      "axis_change_p05_p50_p95": [
+        [
+          1.0000334858894349,
+          0.22491225600242615,
+          0.14378764629364013
+        ],
+        [
+          1.4670773148536682,
+          0.5639618933200836,
+          0.463277205824852
+        ],
+        [
+          4.347885274887084,
+          0.7799779176712036,
+          0.6999748378992081
+        ]
+      ],
+      "model_datum_m": 0.0,
+      "new_under_datum_count": 0,
+      "worst_support": [
+        0.02644319459795952,
+        0.026445209980010986,
+        2.0153820514678955e-06,
+        "Field / Side flowers",
+        "Tepal 12.06 • attached to ground",
+        [
+          -2.8312036991119385,
+          -2.750288963317871,
+          0.026445850729942322
+        ]
+      ]
+    },
+    {
+      "frame": 9674,
+      "tepal_instances": 0,
+      "settled_shape_changes": 0,
+      "exact_unaffected": {
+        "cameras": "1fd28653b3fbe03bc61f0b4cc8c35ac410856b3daeb82e2812c2b76d50e76d5a",
+        "branches_seedling_root_litter": "c3379b952fcf5a74c709b05ec7191146095f9f85ba84e601dbb66091b8410c63",
+        "other_visible_instances": "1f03904075a8d53080ed530d9976809cb4e5ba118ac086cfe1307fb4732b68ca"
+      }
+    },
+    {
+      "frame": 9721,
+      "tepal_instances": 0,
+      "settled_shape_changes": 0,
+      "exact_unaffected": {
+        "cameras": "eacdd0d15b2a9e7d3513c5c65a26325e76ebe12be7e0fa528ea42972ed9c560a",
+        "branches_seedling_root_litter": "c5bdb756c6e7b620c56a640d202f0a1136514a93592f2e4628629f857f2860e2",
+        "other_visible_instances": "5734100ea870e6fb8209787d514823f53895ee0c8d67998cb4169f70e5cad53e"
+      }
+    },
+    {
+      "frame": 9826,
+      "tepal_instances": 0,
+      "settled_shape_changes": 0,
+      "exact_unaffected": {
+        "cameras": "eacdd0d15b2a9e7d3513c5c65a26325e76ebe12be7e0fa528ea42972ed9c560a",
+        "branches_seedling_root_litter": "86427ea0ca97040d58b58e54f1e233760c325c9e82bd4c6bd2d76db04b70504f",
+        "other_visible_instances": "9b3b568bbb13278d4e44f5c91311aee12e350d8edc12b5ad7b28044be617d4d8"
+      }
+    },
+    {
+      "frame": 9904,
+      "tepal_instances": 0,
+      "settled_shape_changes": 0,
+      "exact_unaffected": {
+        "cameras": "eacdd0d15b2a9e7d3513c5c65a26325e76ebe12be7e0fa528ea42972ed9c560a",
+        "branches_seedling_root_litter": "b462a5cf28994cf1ced469df93e20f047aa3073399d53b67a5582388a0fa50f1",
+        "other_visible_instances": "495743cd8ef7de043eb3d841c1532712ef979941690cd88d389bbbf6dfb17940"
+      }
+    }
+  ]
+}

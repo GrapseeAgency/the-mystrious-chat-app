@@ -1,0 +1,1082 @@
+{
+  "parent": "b398e3be430971c104c5e55cbea096f66394eeacae4acd81150c0d76491e67ca",
+  "portable": "58b615e05782fac2f8d203bd7f8de9fd8afab84ee19897d564a2bdd4f4988566",
+  "fixed_key_seats": {
+    "1.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 110,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "29.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 110,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "80.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 110,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "94.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 109,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.015813434256898008
+    },
+    "101.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 100,
+      "actual_shifted_count": 7,
+      "max_world_delta_mm": 2.843678003294441
+    },
+    "107.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 95,
+      "actual_shifted_count": 14,
+      "max_world_delta_mm": 3.1888941064789016
+    },
+    "111.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 96,
+      "actual_shifted_count": 12,
+      "max_world_delta_mm": 2.8888360537921365
+    },
+    "111.55": {
+      "observed_count": 2,
+      "protected_vertex_observations": 1467,
+      "same_release_or_outside_count": 2,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "111.875": {
+      "observed_count": 2,
+      "protected_vertex_observations": 1467,
+      "same_release_or_outside_count": 2,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "112.0": {
+      "observed_count": 2,
+      "protected_vertex_observations": 1467,
+      "same_release_or_outside_count": 2,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "112.125": {
+      "observed_count": 2,
+      "protected_vertex_observations": 1467,
+      "same_release_or_outside_count": 2,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "114.55": {
+      "observed_count": 1,
+      "protected_vertex_observations": 773,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "114.875": {
+      "observed_count": 1,
+      "protected_vertex_observations": 773,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "115.0": {
+      "observed_count": 1,
+      "protected_vertex_observations": 773,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "115.125": {
+      "observed_count": 1,
+      "protected_vertex_observations": 773,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "115.55": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "115.875": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "116.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 102,
+      "actual_shifted_count": 5,
+      "max_world_delta_mm": 2.4902479263094714
+    },
+    "116.125": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "116.55": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "116.875": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "117.0": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "117.125": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "117.55": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "117.875": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "118.0": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "118.125": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "118.55": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "118.875": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "119.0": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "119.125": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "120.55": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "120.875": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "121.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 109,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.06616989580582093
+    },
+    "121.125": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "125.0": {
+      "observed_count": 1,
+      "protected_vertex_observations": 773,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "128.0": {
+      "observed_count": 1,
+      "protected_vertex_observations": 773,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "129.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 110,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "130.0": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "133.0": {
+      "observed_count": 2,
+      "protected_vertex_observations": 1309,
+      "same_release_or_outside_count": 2,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "134.0": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "136.0": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "155.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 110,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "178.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 110,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "217.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 110,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "320.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 110,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "420.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 110,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "527.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 110,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "547.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 85,
+      "actual_shifted_count": 24,
+      "max_world_delta_mm": 4.47206927506677
+    },
+    "548.216626": {
+      "observed_count": 1,
+      "protected_vertex_observations": 773,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "548.541626": {
+      "observed_count": 1,
+      "protected_vertex_observations": 773,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "548.666626": {
+      "observed_count": 1,
+      "protected_vertex_observations": 773,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "548.791626": {
+      "observed_count": 1,
+      "protected_vertex_observations": 773,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "550.55": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "550.875": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "551.0": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "551.125": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "554.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 84,
+      "actual_shifted_count": 25,
+      "max_world_delta_mm": 4.117653278113352
+    },
+    "557.55": {
+      "observed_count": 1,
+      "protected_vertex_observations": 773,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "557.875": {
+      "observed_count": 1,
+      "protected_vertex_observations": 773,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "558.0": {
+      "observed_count": 1,
+      "protected_vertex_observations": 773,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "558.125": {
+      "observed_count": 1,
+      "protected_vertex_observations": 773,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "561.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 84,
+      "actual_shifted_count": 22,
+      "max_world_delta_mm": 4.60913755254594
+    },
+    "565.88562": {
+      "observed_count": 1,
+      "protected_vertex_observations": 773,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "566.540894": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "566.883374": {
+      "observed_count": 1,
+      "protected_vertex_observations": 773,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "567.208374": {
+      "observed_count": 1,
+      "protected_vertex_observations": 773,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "567.333374": {
+      "observed_count": 1,
+      "protected_vertex_observations": 773,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "567.458374": {
+      "observed_count": 1,
+      "protected_vertex_observations": 773,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "570.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 84,
+      "actual_shifted_count": 25,
+      "max_world_delta_mm": 4.636123468027324
+    },
+    "573.883374": {
+      "observed_count": 2,
+      "protected_vertex_observations": 1309,
+      "same_release_or_outside_count": 2,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "574.208374": {
+      "observed_count": 2,
+      "protected_vertex_observations": 1309,
+      "same_release_or_outside_count": 2,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "574.333374": {
+      "observed_count": 2,
+      "protected_vertex_observations": 1309,
+      "same_release_or_outside_count": 2,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "574.458374": {
+      "observed_count": 2,
+      "protected_vertex_observations": 1309,
+      "same_release_or_outside_count": 2,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "576.216626": {
+      "observed_count": 1,
+      "protected_vertex_observations": 773,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "576.541626": {
+      "observed_count": 1,
+      "protected_vertex_observations": 773,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "576.579956": {
+      "observed_count": 1,
+      "protected_vertex_observations": 773,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "576.666626": {
+      "observed_count": 1,
+      "protected_vertex_observations": 773,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "576.791626": {
+      "observed_count": 1,
+      "protected_vertex_observations": 773,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "580.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 89,
+      "actual_shifted_count": 20,
+      "max_world_delta_mm": 4.609004082069745
+    },
+    "581.428955": {
+      "observed_count": 1,
+      "protected_vertex_observations": 773,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "588.278625": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "592.55": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "592.875": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "593.0": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "593.125": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "593.479736": {
+      "observed_count": 1,
+      "protected_vertex_observations": 773,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "594.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 105,
+      "actual_shifted_count": 4,
+      "max_world_delta_mm": 4.2795319068726565
+    },
+    "594.031799": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "609.634094": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "622.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 110,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "686.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 110,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "726.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 110,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "810.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 110,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "853.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 110,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "874.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 99,
+      "actual_shifted_count": 10,
+      "max_world_delta_mm": 4.8255317552345245
+    },
+    "883.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 89,
+      "actual_shifted_count": 19,
+      "max_world_delta_mm": 4.308388271158393
+    },
+    "885.55": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "885.875": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "886.0": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "886.125": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "887.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 89,
+      "actual_shifted_count": 21,
+      "max_world_delta_mm": 4.073582902475659
+    },
+    "893.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 84,
+      "actual_shifted_count": 26,
+      "max_world_delta_mm": 4.212483352779761
+    },
+    "897.149976": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "897.474976": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "897.599976": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "897.724976": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "898.806824": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "899.950024": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "900.275024": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "900.400024": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "900.525024": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "901.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 87,
+      "actual_shifted_count": 22,
+      "max_world_delta_mm": 4.5507846294300895
+    },
+    "910.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 82,
+      "actual_shifted_count": 25,
+      "max_world_delta_mm": 4.554949456667441
+    },
+    "916.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 85,
+      "actual_shifted_count": 24,
+      "max_world_delta_mm": 4.83497311127893
+    },
+    "916.149976": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "916.474976": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "916.599976": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "916.724976": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "917.121765": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "917.149976": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "917.474976": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "917.599976": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "917.724976": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "919.237915": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "922.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 92,
+      "actual_shifted_count": 16,
+      "max_world_delta_mm": 4.50187945534138
+    },
+    "926.950024": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "927.275024": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "927.400024": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "927.525024": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "929.55": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "929.875": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "930.0": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "930.125": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "931.020996": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "932.087891": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "938.349988": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "938.674988": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "938.799988": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "938.924988": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "940.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 110,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "940.185791": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "947.745056": {
+      "observed_count": 1,
+      "protected_vertex_observations": 694,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "951.994629": {
+      "observed_count": 1,
+      "protected_vertex_observations": 615,
+      "same_release_or_outside_count": 1,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "955.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 110,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "978.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 110,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "1016.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 110,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "1084.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 110,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    },
+    "1092.0": {
+      "observed_count": 110,
+      "protected_vertex_observations": 76419,
+      "same_release_or_outside_count": 110,
+      "actual_shifted_count": 0,
+      "max_world_delta_mm": 0.0
+    }
+  },
+  "existing_release_windows": 123,
+  "real_sites": 110,
+  "all_world_pose_checks": 4627,
+  "shifted_pose_count": 321,
+  "shifted_actor_count": 110,
+  "native_boundary_controls": 120,
+  "required_static_posed_matches": 4276,
+  "peak_normal_travel_world_mm": 4.83497311127893,
+  "triangle_checks": {
+    "paired_visible_moving_triangles": 194506,
+    "normal_changes_over_right_angle": 0,
+    "worst_cosine": 0.8157181143760681,
+    "featured_frame_summaries": {
+      "111.0": {
+        "checked_triangles": 6442,
+        "triangles_rotating_over_right_angle": 0
+      },
+      "887.0": {
+        "checked_triangles": 12898,
+        "triangles_rotating_over_right_angle": 0
+      }
+    }
+  },
+  "retired_hidden_cache_isolated": [
+    {
+      "actor": "A · arm0.side0.shoot1__n0__leaf__9",
+      "frame": 622.0,
+      "old_file_hidden_cache_delta_mm": 0.15848877266370792,
+      "isolated_layer_world_delta_mm": 0.0
+    }
+  ],
+  "frame_count": 149,
+  "scope": "Stock Blender actual inherited material-pair geometry in the viewport depsgraph, raw movable lamina positions and exact holdout patches. Visible authored routes and quiet boundary positions must match the exact published parent. Any retired hidden cage cache drift is recorded separately and accepted only if toggling the source layer in the reopened portable stock evaluator proves exactly zero geometric contribution. Paired matched render evidence independent. Nonlinear shadow/whole-scene collisions are not simulated or claimed."
+}

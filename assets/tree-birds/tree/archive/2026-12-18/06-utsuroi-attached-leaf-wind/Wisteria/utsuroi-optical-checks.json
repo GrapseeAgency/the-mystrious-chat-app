@@ -1,0 +1,101 @@
+{
+  "visual_readback": {
+    "111": {
+      "frame": 111,
+      "inputs": [
+        {
+          "name": "close-0111-old.png",
+          "bytes": 516368,
+          "sha256": "ae4e9778f719baefc77e121226ffefbbf291d6df4731cd32bc2b5bbca705c540"
+        },
+        {
+          "name": "close-0111-new.png",
+          "bytes": 517186,
+          "sha256": "b497499eedbcb1e0dbf474e88ad1f1f65e533bbe8f69ced586b326b4698c9870"
+        }
+      ],
+      "fixed_lens": {
+        "frame": 111,
+        "subject": "Leaf • young lateral 00.05",
+        "location": [
+          0.4162883162498474,
+          -1.183701992034912,
+          1.918454885482788
+        ],
+        "rotation": [
+          0.895078718662262,
+          0.3550277650356293,
+          0.09947336465120316,
+          0.2507874071598053
+        ],
+        "scale": 0.17
+      },
+      "source_px": [
+        680,
+        620
+      ],
+      "sample_count_changed_gt10": 5302,
+      "max_channel_delta": 202,
+      "bbox": [
+        230,
+        0,
+        679,
+        399
+      ],
+      "comparison": {
+        "name": "Utsuroi-Native-Pair-0111.jpg",
+        "bytes": 126373,
+        "sha256": "31972397e11db808c707f7a1fddbda2628f9fdd314fdc806d53ec583068c7a5c"
+      }
+    },
+    "887": {
+      "frame": 887,
+      "inputs": [
+        {
+          "name": "close-0887-old.png",
+          "bytes": 938601,
+          "sha256": "be9b6f3ac2c6c5adf295b88808c47d68f907314f062be2b79ec1b73d35e298a5"
+        },
+        {
+          "name": "close-0887-new.png",
+          "bytes": 938522,
+          "sha256": "bca7453a1c2861dd8d4d51bb80ea352ae8cd0fa0c0bd0f30aa354c3a013e1b9b"
+        }
+      ],
+      "fixed_lens": {
+        "frame": 887,
+        "subject": "A · arm3.side2.shoot1__n0__leaf__9",
+        "location": [
+          0.042407453060150146,
+          -1.8195788860321045,
+          6.128612518310547
+        ],
+        "rotation": [
+          0.895078718662262,
+          0.3550277650356293,
+          0.09947336465120316,
+          0.2507874071598053
+        ],
+        "scale": 0.4598303079605103
+      },
+      "source_px": [
+        680,
+        620
+      ],
+      "sample_count_changed_gt10": 11726,
+      "max_channel_delta": 200,
+      "bbox": [
+        49,
+        0,
+        666,
+        619
+      ],
+      "comparison": {
+        "name": "Utsuroi-Native-Pair-0887.jpg",
+        "bytes": 368931,
+        "sha256": "9ab948c6ada9f585f4ca238f5e024ecb67f24c8b22ccce667d5d9d6cd719d36e"
+      }
+    }
+  },
+  "scope": "Matched native Blender optics. No change to source cameras; the temporary study lens is the same for both images at each date. These images are review material not included in the publication."
+}

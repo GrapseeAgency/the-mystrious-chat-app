@@ -1,0 +1,95 @@
+{
+  "accepted": true,
+  "matched_native_camera": true,
+  "observed": "The photographed brown tepal at the same source seat is visibly thinner and narrower across the old middle, while a longer torn-looking silhouette remains along its original pointed axis. Older grass and underlying spring debris are inherited. No new bodies or material color shifts.",
+  "unchanged_original_crop_matrices": true,
+  "changed_rgb_pixels_over_8": 79675,
+  "clear_original_growth_gap": "uniform rest miniaturization",
+  "before": {
+    "mode": "old",
+    "scene": "01 • Magnolia | Orchard",
+    "frame": 9640,
+    "original_site": [
+      0.8983005881309509,
+      0.5469843745231628,
+      0.037293411791324615
+    ],
+    "donor": "Tepal 10.02 • attached to ground",
+    "lens": 75,
+    "dimensions": [
+      456,
+      400
+    ],
+    "native_camera_matrix": [
+      [
+        0.08120308071374893,
+        0.8277462720870972,
+        -0.5551956295967102,
+        0.786889910697937
+      ],
+      [
+        -0.9966976046562195,
+        0.06743821501731873,
+        -0.04523302614688873,
+        0.5598254203796387
+      ],
+      [
+        -6.635127647314221e-08,
+        0.5570352077484131,
+        0.8304888606071472,
+        0.20129340887069702
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "image_sha256": "081b78cb353e091620bbb56baade060279d193dcd6427aa5767f61e9c0251ef6"
+  },
+  "after_pilot": {
+    "mode": "pilot",
+    "scene": "01 • Magnolia | Orchard",
+    "frame": 9640,
+    "original_site": [
+      0.8983005881309509,
+      0.5469843745231628,
+      0.037293411791324615
+    ],
+    "donor": "Tepal 10.02 • attached to ground",
+    "lens": 75,
+    "dimensions": [
+      456,
+      400
+    ],
+    "native_camera_matrix": [
+      [
+        0.08120308071374893,
+        0.8277462720870972,
+        -0.5551956295967102,
+        0.786889910697937
+      ],
+      [
+        -0.9966976046562195,
+        0.06743821501731873,
+        -0.04523302614688873,
+        0.5598254203796387
+      ],
+      [
+        -6.635127647314221e-08,
+        0.5570352077484131,
+        0.8304888606071472,
+        0.20129340887069702
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "image_sha256": "2d8532b046950092f70f0227d40cb407b40b68f603696cd574a168fb98670315"
+  },
+  "preview_private_only": true
+}

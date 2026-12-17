@@ -1,0 +1,1098 @@
+{
+  "body_sha256": "99896830b3a27dbf3573dcea3a11c15a0dc370dbe195d64f41c3b7226f036e25",
+  "previous_sha256": "ff37f74dc2ec466a2715c740df2efbc0318c06500b976e1557366bbdaa90b461",
+  "chapter": "orchard",
+  "preserved_exact_original_physical_sources_and_optics": {
+    "original_data_digest": "bf3059483868510519d6d447127307e10e36f81af2f1dc6f9bff7b6e6b0849bf",
+    "unchanged_cameras_digest": "fddeebed02a23fae0d1dd34b7fa55165e4705ba81385ce0d1159367d95c3714d",
+    "original_shapes_digest": "3a25c697c527d9b0e0a64c18df8a7a63bc53a0ee4e5526c210c805fa4a3dda7e",
+    "original_annual_actions_digest": "3ba3f5057d7a938976b435b11b361f7d6456cee442181f7eb5000f2ec589be1b",
+    "mesh_vertices": 3717186,
+    "key_count": 11880
+  },
+  "rows": [
+    {
+      "frame": 1327,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "01 • Flowering spurs": 4471,
+          "02 • Imbricate buds": 19760,
+          "Fan | dormant buds": 4486,
+          "Renewal | resting tips 1": 282,
+          "Original young autumn leaves | Under the Young Wood": 475
+        },
+        "all_visible_instances_identical_signature": "3f5390740c163ce0dc285f91180d5925a784845297de8ffd7dbcd38aff7d3bea"
+      },
+      "original_stations_sample": null
+    },
+    {
+      "frame": 1342,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "01 • Flowering spurs": 4471,
+          "02 • Imbricate buds": 19824,
+          "03 • Axillary clusters": 5540,
+          "Fan | dormant buds": 4486,
+          "Fan | clustered flowers": 1436,
+          "Renewal | resting tips 1": 282,
+          "Original young autumn leaves | Under the Young Wood": 475
+        },
+        "all_visible_instances_identical_signature": "b5ec6cf6f230e6b6ddc43fd198135b33cd5e765dc5152d3e14c1717c4c497310"
+      },
+      "original_stations_sample": null
+    },
+    {
+      "frame": 1354,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "01 • Flowering spurs": 4471,
+          "02 • Imbricate buds": 18271,
+          "03 • Axillary clusters": 18372,
+          "Fan | dormant buds": 4127,
+          "Fan | clustered flowers": 4320,
+          "Renewal | resting tips 1": 282,
+          "Original young autumn leaves | Under the Young Wood": 475
+        },
+        "all_visible_instances_identical_signature": "65b631a002d624b136ce9df10c50f4173288956d94d03f635bc1654b6a08b286"
+      },
+      "original_stations_sample": null
+    },
+    {
+      "frame": 1390,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "01 • Flowering spurs": 4471,
+          "03 • Axillary clusters": 19916,
+          "04 • Leaf fans": 9846,
+          "05 • Scattered petals": 3974,
+          "Renewal | wood retained over winter": 101,
+          "Fan | clustered flowers": 4501,
+          "Fan | alternate blades": 3491,
+          "Fan | falling petals": 1068,
+          "Renewal | petioles and blades": 12,
+          "Renewal | resting tips 1": 282
+        },
+        "all_visible_instances_identical_signature": "c61d0399392dbc54f0a84c69d5e73edda6bcb1f8accbbac0e0bb2795b9d1a887"
+      },
+      "original_stations_sample": null
+    },
+    {
+      "frame": 1422,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "01 • Flowering spurs": 4471,
+          "03 • Axillary clusters": 1490,
+          "04 • Leaf fans": 35521,
+          "05 • Scattered petals": 11316,
+          "Renewal | wood retained over winter": 282,
+          "Fan | clustered flowers": 287,
+          "Fan | alternate blades": 8972,
+          "Fan | falling petals": 2541,
+          "Renewal | petioles and blades": 1609
+        },
+        "all_visible_instances_identical_signature": "597e7887dc22fa3d6c0f8b43e32707144268428867fb42a9b70fec78a786864b"
+      },
+      "original_stations_sample": {
+        "04 • Leaf fans": {
+          "registered_original_visible_sites": 35521,
+          "registered_on_original_shoot": 35521,
+          "barely_delayed": 0,
+          "strong_local_delay": 0,
+          "point_color_update": 0,
+          "original_base_Pigment_style00": 0.0,
+          "derived_phase_offset_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 0,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Fan | alternate blades": {
+          "registered_original_visible_sites": 8972,
+          "registered_on_original_shoot": 8972,
+          "barely_delayed": 0,
+          "strong_local_delay": 0,
+          "point_color_update": 0,
+          "original_base_Pigment_style00": 0.0,
+          "derived_phase_offset_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 0,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Renewal | petioles and blades": {
+          "registered_original_visible_sites": 1609,
+          "registered_on_original_shoot": 1609,
+          "barely_delayed": 0,
+          "strong_local_delay": 0,
+          "point_color_update": 0,
+          "original_base_Pigment_style00": 0.0,
+          "derived_phase_offset_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 0,
+          "original_post_flight_largest_absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 1456,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "01 • Flowering spurs": 4471,
+          "03 • Axillary clusters": 1367,
+          "04 • Leaf fans": 35521,
+          "05 • Scattered petals": 3129,
+          "Renewal | wood retained over winter": 150,
+          "Fan | clustered flowers": 272,
+          "Fan | alternate blades": 8972,
+          "Fan | falling petals": 293,
+          "Renewal | petioles and blades": 1957
+        },
+        "all_visible_instances_identical_signature": "298fb6c3cff3218f8b401d1bd9606d80bacdccfe2da3b97f6b98778414c54ba3"
+      },
+      "original_stations_sample": null
+    },
+    {
+      "frame": 1475,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "01 • Flowering spurs": 4471,
+          "03 • Axillary clusters": 947,
+          "04 • Leaf fans": 35521,
+          "Fan | clustered flowers": 178,
+          "Fan | alternate blades": 8972,
+          "Renewal | petioles and blades": 1957,
+          "Renewal | resting tips 2": 754
+        },
+        "all_visible_instances_identical_signature": "6a3480ec972c88b4e3518f2b17388b22dfc61ac83482fa7faff997704ccb0198"
+      },
+      "original_stations_sample": {
+        "04 • Leaf fans": {
+          "registered_original_visible_sites": 35521,
+          "registered_on_original_shoot": 35521,
+          "barely_delayed": 0,
+          "strong_local_delay": 0,
+          "point_color_update": 0,
+          "original_base_Pigment_style00": 0.0,
+          "derived_phase_offset_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 0,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Fan | alternate blades": {
+          "registered_original_visible_sites": 8972,
+          "registered_on_original_shoot": 8972,
+          "barely_delayed": 0,
+          "strong_local_delay": 0,
+          "point_color_update": 0,
+          "original_base_Pigment_style00": 0.0,
+          "derived_phase_offset_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 0,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Renewal | petioles and blades": {
+          "registered_original_visible_sites": 1957,
+          "registered_on_original_shoot": 1957,
+          "barely_delayed": 0,
+          "strong_local_delay": 0,
+          "point_color_update": 0,
+          "original_base_Pigment_style00": 0.0,
+          "derived_phase_offset_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 0,
+          "original_post_flight_largest_absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 1485,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "01 • Flowering spurs": 4471,
+          "03 • Axillary clusters": 197,
+          "04 • Leaf fans": 35521,
+          "Fan | clustered flowers": 27,
+          "Fan | alternate blades": 8972,
+          "Renewal | petioles and blades": 1957,
+          "Renewal | resting tips 2": 754
+        },
+        "all_visible_instances_identical_signature": "624610c515f7a6c3cf7d3a924a086a521548791ca613a0e61abc8d5f318abec9"
+      },
+      "original_stations_sample": null
+    },
+    {
+      "frame": 1495,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "01 • Flowering spurs": 4471,
+          "04 • Leaf fans": 35521,
+          "Fan | alternate blades": 8972,
+          "Renewal | petioles and blades": 1957,
+          "Renewal | resting tips 2": 754
+        },
+        "all_visible_instances_identical_signature": "355cae43a1116244e33adadf64e1c18522fe11c24ff8cba0ae78fbafa1acea51"
+      },
+      "original_stations_sample": {
+        "04 • Leaf fans": {
+          "registered_original_visible_sites": 35521,
+          "registered_on_original_shoot": 34485,
+          "barely_delayed": 6476,
+          "strong_local_delay": 24475,
+          "point_color_update": 34177,
+          "original_base_Pigment_style00": 0.3571459650993347,
+          "derived_phase_offset_quantiles": [
+            -0.272604920114971,
+            -0.2670021668480789,
+            -0.15820554023331726,
+            -0.00825415909362212,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 1036,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Fan | alternate blades": {
+          "registered_original_visible_sites": 8972,
+          "registered_on_original_shoot": 8591,
+          "barely_delayed": 2191,
+          "strong_local_delay": 5529,
+          "point_color_update": 8493,
+          "original_base_Pigment_style00": 0.3571459650993347,
+          "derived_phase_offset_quantiles": [
+            -0.272604920114971,
+            -0.2636871527928215,
+            -0.1404726834089507,
+            -0.0032599643519102433,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 381,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Renewal | petioles and blades": {
+          "registered_original_visible_sites": 1957,
+          "registered_on_original_shoot": 1906,
+          "barely_delayed": 505,
+          "strong_local_delay": 1212,
+          "point_color_update": 1890,
+          "original_base_Pigment_style00": 0.3571459650993347,
+          "derived_phase_offset_quantiles": [
+            -0.272604920114971,
+            -0.26391411698532236,
+            -0.14094871987871804,
+            -0.004876154375612428,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 51,
+          "original_post_flight_largest_absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 1500,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "01 • Flowering spurs": 4471,
+          "04 • Leaf fans": 35521,
+          "Fan | alternate blades": 8972,
+          "Renewal | petioles and blades": 1957,
+          "Renewal | resting tips 2": 754
+        },
+        "all_visible_instances_identical_signature": "b76128c7604914fa168628976b83bc6cc00707653e1018c972b656c29b41682d"
+      },
+      "original_stations_sample": null
+    },
+    {
+      "frame": 1504.5,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "01 • Flowering spurs": 4471,
+          "04 • Leaf fans": 35521,
+          "Fan | alternate blades": 8972,
+          "Renewal | petioles and blades": 1957,
+          "Renewal | resting tips 2": 754
+        },
+        "all_visible_instances_identical_signature": "70b71e2722da42d9bca135a5bc0142955fb2d2de9bc1ef18cc78a9caaf250726"
+      },
+      "original_stations_sample": {
+        "04 • Leaf fans": {
+          "registered_original_visible_sites": 35521,
+          "registered_on_original_shoot": 29500,
+          "barely_delayed": 6651,
+          "strong_local_delay": 19753,
+          "point_color_update": 28830,
+          "original_base_Pigment_style00": 0.5771773457527161,
+          "derived_phase_offset_quantiles": [
+            -0.4054281471390737,
+            -0.3749441596502272,
+            -0.1143360424469009,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 6021,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Fan | alternate blades": {
+          "registered_original_visible_sites": 8972,
+          "registered_on_original_shoot": 7310,
+          "barely_delayed": 2112,
+          "strong_local_delay": 4409,
+          "point_color_update": 7154,
+          "original_base_Pigment_style00": 0.5771773457527161,
+          "derived_phase_offset_quantiles": [
+            -0.4054281471390737,
+            -0.3647187803656544,
+            -0.07451020334518876,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 1662,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Renewal | petioles and blades": {
+          "registered_original_visible_sites": 1957,
+          "registered_on_original_shoot": 1620,
+          "barely_delayed": 474,
+          "strong_local_delay": 965,
+          "point_color_update": 1578,
+          "original_base_Pigment_style00": 0.5771773457527161,
+          "derived_phase_offset_quantiles": [
+            -0.4054281471390737,
+            -0.3677774602155946,
+            -0.07538409665330303,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 337,
+          "original_post_flight_largest_absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 1505,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "01 • Flowering spurs": 4471,
+          "04 • Leaf fans": 35521,
+          "Fan | alternate blades": 8972,
+          "Renewal | petioles and blades": 1957,
+          "Renewal | resting tips 2": 754
+        },
+        "all_visible_instances_identical_signature": "df507d5a057a6fa3ffaa551ea65d91dd19854b9def75adce5609238c89a6d549"
+      },
+      "original_stations_sample": {
+        "04 • Leaf fans": {
+          "registered_original_visible_sites": 35521,
+          "registered_on_original_shoot": 29151,
+          "barely_delayed": 6641,
+          "strong_local_delay": 19439,
+          "point_color_update": 28492,
+          "original_base_Pigment_style00": 0.5871670842170715,
+          "derived_phase_offset_quantiles": [
+            -0.40839889020259196,
+            -0.3759390644905996,
+            -0.10966167490226622,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 6370,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Fan | alternate blades": {
+          "registered_original_visible_sites": 8972,
+          "registered_on_original_shoot": 7212,
+          "barely_delayed": 2113,
+          "strong_local_delay": 4326,
+          "point_color_update": 7077,
+          "original_base_Pigment_style00": 0.5871670842170715,
+          "derived_phase_offset_quantiles": [
+            -0.40839889020259196,
+            -0.36507583668724025,
+            -0.06966491411061616,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 1760,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Renewal | petioles and blades": {
+          "registered_original_visible_sites": 1957,
+          "registered_on_original_shoot": 1594,
+          "barely_delayed": 465,
+          "strong_local_delay": 946,
+          "point_color_update": 1554,
+          "original_base_Pigment_style00": 0.5871670842170715,
+          "derived_phase_offset_quantiles": [
+            -0.40839889020259196,
+            -0.36941035779023,
+            -0.0700946335705588,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 363,
+          "original_post_flight_largest_absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 1505.5,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "01 • Flowering spurs": 4471,
+          "04 • Leaf fans": 35521,
+          "Fan | alternate blades": 8972,
+          "Renewal | petioles and blades": 1957,
+          "Renewal | resting tips 2": 754
+        },
+        "all_visible_instances_identical_signature": "63549ede73d55976cd232416f518c91c4e8c63931c5769e251355a6e3fcdea92"
+      },
+      "original_stations_sample": {
+        "04 • Leaf fans": {
+          "registered_original_visible_sites": 35521,
+          "registered_on_original_shoot": 28774,
+          "barely_delayed": 6589,
+          "strong_local_delay": 19116,
+          "point_color_update": 28122,
+          "original_base_Pigment_style00": 0.5970253348350525,
+          "derived_phase_offset_quantiles": [
+            -0.41100128306655026,
+            -0.37660364088018816,
+            -0.10481176831065857,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 6747,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Fan | alternate blades": {
+          "registered_original_visible_sites": 8972,
+          "registered_on_original_shoot": 7145,
+          "barely_delayed": 2109,
+          "strong_local_delay": 4249,
+          "point_color_update": 6990,
+          "original_base_Pigment_style00": 0.5970253348350525,
+          "derived_phase_offset_quantiles": [
+            -0.41100128306655026,
+            -0.3652905371355833,
+            -0.06508181202258162,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 1827,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Renewal | petioles and blades": {
+          "registered_original_visible_sites": 1957,
+          "registered_on_original_shoot": 1574,
+          "barely_delayed": 467,
+          "strong_local_delay": 930,
+          "point_color_update": 1543,
+          "original_base_Pigment_style00": 0.5970253348350525,
+          "derived_phase_offset_quantiles": [
+            -0.41100128306655026,
+            -0.36971565435194115,
+            -0.06362884935524532,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 383,
+          "original_post_flight_largest_absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 1515,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "01 • Flowering spurs": 4471,
+          "04 • Leaf fans": 35521,
+          "Fan | alternate blades": 8971,
+          "Renewal | petioles and blades": 1957,
+          "Renewal | resting tips 2": 754
+        },
+        "all_visible_instances_identical_signature": "2fdfc24798823b0cac3fd3cd66954ec23fef6b3e3e926c63934ce25df2ee4079"
+      },
+      "original_stations_sample": null
+    },
+    {
+      "frame": 1518,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "01 • Flowering spurs": 4471,
+          "04 • Leaf fans": 35504,
+          "Fan | alternate blades": 8959,
+          "Renewal | petioles and blades": 1957,
+          "Renewal | resting tips 2": 754
+        },
+        "all_visible_instances_identical_signature": "d32cc57bdcc5f5743b37e3cdd68c9e5308966f80b7f0278b58bb47183b299ce9"
+      },
+      "original_stations_sample": {
+        "04 • Leaf fans": {
+          "registered_original_visible_sites": 35504,
+          "registered_on_original_shoot": 20199,
+          "barely_delayed": 6498,
+          "strong_local_delay": 10768,
+          "point_color_update": 19556,
+          "original_base_Pigment_style00": 0.8114101886749268,
+          "derived_phase_offset_quantiles": [
+            -0.3686027554300411,
+            -0.25692664872181664,
+            -0.001667461904451128,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 15305,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Fan | alternate blades": {
+          "registered_original_visible_sites": 8959,
+          "registered_on_original_shoot": 4928,
+          "barely_delayed": 1947,
+          "strong_local_delay": 2255,
+          "point_color_update": 4777,
+          "original_base_Pigment_style00": 0.8114101886749268,
+          "derived_phase_offset_quantiles": [
+            -0.3686027554300411,
+            -0.2368993962712127,
+            -0.00042406211022054385,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 4031,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Renewal | petioles and blades": {
+          "registered_original_visible_sites": 1957,
+          "registered_on_original_shoot": 1086,
+          "barely_delayed": 402,
+          "strong_local_delay": 521,
+          "point_color_update": 1050,
+          "original_base_Pigment_style00": 0.8114101886749268,
+          "derived_phase_offset_quantiles": [
+            -0.36860241934034366,
+            -0.2430081152503496,
+            -0.0008588000667497359,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 871,
+          "original_post_flight_largest_absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 1524.5,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "01 • Flowering spurs": 4471,
+          "04 • Leaf fans": 34999,
+          "Fan | alternate blades": 8765,
+          "Renewal | petioles and blades": 1935,
+          "Renewal | resting tips 2": 754
+        },
+        "all_visible_instances_identical_signature": "945c49fb0ea3c3bc2e21ce6d92ab7d7c82b21d86c1f431ae7704c52663984761"
+      },
+      "original_stations_sample": {
+        "04 • Leaf fans": {
+          "registered_original_visible_sites": 35002,
+          "registered_on_original_shoot": 15697,
+          "barely_delayed": 6993,
+          "strong_local_delay": 5501,
+          "point_color_update": 15024,
+          "original_base_Pigment_style00": 0.902238667011261,
+          "derived_phase_offset_quantiles": [
+            -0.2787202117703923,
+            -0.1277041089717624,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 19305,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Fan | alternate blades": {
+          "registered_original_visible_sites": 8768,
+          "registered_on_original_shoot": 3808,
+          "barely_delayed": 1974,
+          "strong_local_delay": 1125,
+          "point_color_update": 3625,
+          "original_base_Pigment_style00": 0.902238667011261,
+          "derived_phase_offset_quantiles": [
+            -0.27866490877159655,
+            -0.10349772273790582,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 4960,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Renewal | petioles and blades": {
+          "registered_original_visible_sites": 1935,
+          "registered_on_original_shoot": 850,
+          "barely_delayed": 437,
+          "strong_local_delay": 270,
+          "point_color_update": 814,
+          "original_base_Pigment_style00": 0.902238667011261,
+          "derived_phase_offset_quantiles": [
+            -0.2737438001229146,
+            -0.11843487300646457,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 1085,
+          "original_post_flight_largest_absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 1525,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "01 • Flowering spurs": 4471,
+          "04 • Leaf fans": 34906,
+          "Fan | alternate blades": 8740,
+          "Renewal | petioles and blades": 1931,
+          "Renewal | resting tips 2": 754
+        },
+        "all_visible_instances_identical_signature": "35f3c4e28a98968eb26400492f3d3a997e0ec9e24b79c55bd8972e977b9c09a8"
+      },
+      "original_stations_sample": {
+        "04 • Leaf fans": {
+          "registered_original_visible_sites": 34908,
+          "registered_on_original_shoot": 15374,
+          "barely_delayed": 7071,
+          "strong_local_delay": 5096,
+          "point_color_update": 14693,
+          "original_base_Pigment_style00": 0.908545196056366,
+          "derived_phase_offset_quantiles": [
+            -0.27054973192060866,
+            -0.11800203776687301,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 19534,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Fan | alternate blades": {
+          "registered_original_visible_sites": 8740,
+          "registered_on_original_shoot": 3716,
+          "barely_delayed": 1954,
+          "strong_local_delay": 1032,
+          "point_color_update": 3521,
+          "original_base_Pigment_style00": 0.908545196056366,
+          "derived_phase_offset_quantiles": [
+            -0.27050871435535073,
+            -0.09443337236133337,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 5024,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Renewal | petioles and blades": {
+          "registered_original_visible_sites": 1931,
+          "registered_on_original_shoot": 835,
+          "barely_delayed": 423,
+          "strong_local_delay": 254,
+          "point_color_update": 787,
+          "original_base_Pigment_style00": 0.908545196056366,
+          "derived_phase_offset_quantiles": [
+            -0.2655569910927799,
+            -0.1060654422452867,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 1096,
+          "original_post_flight_largest_absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 1525.5,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "01 • Flowering spurs": 4471,
+          "04 • Leaf fans": 34796,
+          "Fan | alternate blades": 8701,
+          "Renewal | petioles and blades": 1928,
+          "Renewal | resting tips 2": 754
+        },
+        "all_visible_instances_identical_signature": "9448d761da51edd18ba8a5f24fef57f1dc84550b83ba926a56443073eee4386c"
+      },
+      "original_stations_sample": {
+        "04 • Leaf fans": {
+          "registered_original_visible_sites": 34796,
+          "registered_on_original_shoot": 15004,
+          "barely_delayed": 7156,
+          "strong_local_delay": 4691,
+          "point_color_update": 14377,
+          "original_base_Pigment_style00": 0.9147466421127319,
+          "derived_phase_offset_quantiles": [
+            -0.2622561193658833,
+            -0.10889806057708029,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 19792,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Fan | alternate blades": {
+          "registered_original_visible_sites": 8701,
+          "registered_on_original_shoot": 3616,
+          "barely_delayed": 1955,
+          "strong_local_delay": 934,
+          "point_color_update": 3434,
+          "original_base_Pigment_style00": 0.9147466421127319,
+          "derived_phase_offset_quantiles": [
+            -0.26222324702921085,
+            -0.08593974579916722,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 5085,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Renewal | petioles and blades": {
+          "registered_original_visible_sites": 1928,
+          "registered_on_original_shoot": 818,
+          "barely_delayed": 423,
+          "strong_local_delay": 230,
+          "point_color_update": 767,
+          "original_base_Pigment_style00": 0.9147466421127319,
+          "derived_phase_offset_quantiles": [
+            -0.2573465451008451,
+            -0.09879224986597004,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 1110,
+          "original_post_flight_largest_absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 1535,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "01 • Flowering spurs": 4471,
+          "02 • Imbricate buds": 573,
+          "04 • Leaf fans": 29812,
+          "Fan | dormant buds": 117,
+          "Fan | alternate blades": 7357,
+          "Renewal | petioles and blades": 1651,
+          "Renewal | resting tips 2": 754
+        },
+        "all_visible_instances_identical_signature": "8ce9a97dc3db51886bb9f57ca72a9a5e8cd4f8e50cf7ae8e507f6d4b7a2a3d76"
+      },
+      "original_stations_sample": null
+    },
+    {
+      "frame": 1542,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "01 • Flowering spurs": 4471,
+          "02 • Imbricate buds": 5550,
+          "04 • Leaf fans": 24311,
+          "Fan | dormant buds": 1437,
+          "Fan | alternate blades": 5930,
+          "Renewal | petioles and blades": 1309,
+          "Renewal | resting tips 2": 754
+        },
+        "all_visible_instances_identical_signature": "d7ffd3d5e7e055cf33980427276aad5d76c40e50a69b167bc49aa4ada999e4f4"
+      },
+      "original_stations_sample": {
+        "04 • Leaf fans": {
+          "registered_original_visible_sites": 24316,
+          "registered_on_original_shoot": 3769,
+          "barely_delayed": 2890,
+          "strong_local_delay": 0,
+          "point_color_update": 2890,
+          "original_base_Pigment_style00": 1.0521992444992065,
+          "derived_phase_offset_quantiles": [
+            -0.003463846716543429,
+            -8.29219964373351e-06,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 20547,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Fan | alternate blades": {
+          "registered_original_visible_sites": 5930,
+          "registered_on_original_shoot": 791,
+          "barely_delayed": 570,
+          "strong_local_delay": 0,
+          "point_color_update": 570,
+          "original_base_Pigment_style00": 1.0521992444992065,
+          "derived_phase_offset_quantiles": [
+            -0.0027937802328265996,
+            -5.877082759002121e-07,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 5139,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Renewal | petioles and blades": {
+          "registered_original_visible_sites": 1309,
+          "registered_on_original_shoot": 181,
+          "barely_delayed": 126,
+          "strong_local_delay": 0,
+          "point_color_update": 126,
+          "original_base_Pigment_style00": 1.0521992444992065,
+          "derived_phase_offset_quantiles": [
+            -0.001625257517502574,
+            -4.546373823158801e-07,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 1128,
+          "original_post_flight_largest_absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 1545,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "01 • Flowering spurs": 4471,
+          "02 • Imbricate buds": 9076,
+          "04 • Leaf fans": 21869,
+          "Fan | dormant buds": 2427,
+          "Fan | alternate blades": 5301,
+          "Renewal | petioles and blades": 1190,
+          "Renewal | basal flower buds": 51,
+          "Renewal | resting tips 2": 754
+        },
+        "all_visible_instances_identical_signature": "dd05ee2f0d8e63da96e65876bdf09c087f04c43b1bbaf34157f6218099f18dd0"
+      },
+      "original_stations_sample": null
+    },
+    {
+      "frame": 1551,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "01 • Flowering spurs": 4471,
+          "02 • Imbricate buds": 15995,
+          "04 • Leaf fans": 12790,
+          "Fan | dormant buds": 4031,
+          "Fan | alternate blades": 3109,
+          "Renewal | petioles and blades": 929,
+          "Renewal | basal flower buds": 142,
+          "Renewal | resting tips 2": 754,
+          "Original autumn leaves | What Winter Keeps": 5850
+        },
+        "all_visible_instances_identical_signature": "985f4c984d2236c8548808c5742edc6a87d05f4f2963dca871cd83efb8e2a3c0"
+      },
+      "original_stations_sample": {
+        "04 • Leaf fans": {
+          "registered_original_visible_sites": 12794,
+          "registered_on_original_shoot": 380,
+          "barely_delayed": 0,
+          "strong_local_delay": 0,
+          "point_color_update": 0,
+          "original_base_Pigment_style00": 1.076508641242981,
+          "derived_phase_offset_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 12414,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Fan | alternate blades": {
+          "registered_original_visible_sites": 3110,
+          "registered_on_original_shoot": 65,
+          "barely_delayed": 0,
+          "strong_local_delay": 0,
+          "point_color_update": 0,
+          "original_base_Pigment_style00": 1.076508641242981,
+          "derived_phase_offset_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 3045,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Renewal | petioles and blades": {
+          "registered_original_visible_sites": 929,
+          "registered_on_original_shoot": 13,
+          "barely_delayed": 0,
+          "strong_local_delay": 0,
+          "point_color_update": 0,
+          "original_base_Pigment_style00": 1.076508641242981,
+          "derived_phase_offset_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 916,
+          "original_post_flight_largest_absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 1558,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "01 • Flowering spurs": 4471,
+          "02 • Imbricate buds": 19661,
+          "04 • Leaf fans": 8790,
+          "Fan | dormant buds": 4466,
+          "Fan | alternate blades": 2054,
+          "Renewal | petioles and blades": 587,
+          "Renewal | basal flower buds": 187,
+          "Renewal | resting tips 2": 754,
+          "Original autumn leaves | What Winter Keeps": 5850
+        },
+        "all_visible_instances_identical_signature": "7051566f020afe322137b07c7cd02f65edf15e8c872be2a48a2d82ed8aa199e4"
+      },
+      "original_stations_sample": null
+    },
+    {
+      "frame": 1567,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "01 • Flowering spurs": 4471,
+          "02 • Imbricate buds": 19824,
+          "Fan | dormant buds": 4486,
+          "Renewal | basal flower buds": 187,
+          "Renewal | resting tips 2": 754,
+          "Original autumn leaves | What Winter Keeps": 5850
+        },
+        "all_visible_instances_identical_signature": "110be665c10cf2e1dc56163402d69798d6f24845ba111dd5983b858bee8ac058"
+      },
+      "original_stations_sample": {}
+    }
+  ],
+  "registered_temporal_fields": [
+    {
+      "frames": [
+        1504.5,
+        1505,
+        1505.5
+      ],
+      "banks": {
+        "04 • Leaf fans": {
+          "original_station_tracks": 28122,
+          "largest_pigment_change_per_half_frame": 0.02904402513342219,
+          "p95_pigment_change_per_half_frame": 0.022484010028995166,
+          "still_attached_half_steps": 56244,
+          "largest_attached_pigment_change_per_half_frame": 0.02904402513342219,
+          "actual_early_release_half_steps": 0,
+          "largest_original_release_catch_up_per_half_frame": 0.0,
+          "minimum_original_release_progress_increment": 0.0,
+          "minimum_change_per_half_frame": 0.00480344005220007
+        },
+        "Fan | alternate blades": {
+          "original_station_tracks": 6990,
+          "largest_pigment_change_per_half_frame": 0.02899650288965966,
+          "p95_pigment_change_per_half_frame": 0.023041154153070856,
+          "still_attached_half_steps": 13980,
+          "largest_attached_pigment_change_per_half_frame": 0.02899650288965966,
+          "actual_early_release_half_steps": 0,
+          "largest_original_release_catch_up_per_half_frame": 0.0,
+          "minimum_original_release_progress_increment": 0.0,
+          "minimum_change_per_half_frame": 0.005928722130817188
+        },
+        "Renewal | petioles and blades": {
+          "original_station_tracks": 1543,
+          "largest_pigment_change_per_half_frame": 0.027672164246704323,
+          "p95_pigment_change_per_half_frame": 0.0222844874941691,
+          "still_attached_half_steps": 3086,
+          "largest_attached_pigment_change_per_half_frame": 0.027672164246704323,
+          "actual_early_release_half_steps": 0,
+          "largest_original_release_catch_up_per_half_frame": 0.0,
+          "minimum_original_release_progress_increment": 0.0,
+          "minimum_change_per_half_frame": 0.002267475049627654
+        }
+      }
+    },
+    {
+      "frames": [
+        1524.5,
+        1525,
+        1525.5
+      ],
+      "banks": {
+        "04 • Leaf fans": {
+          "original_station_tracks": 14377,
+          "largest_pigment_change_per_half_frame": 0.022301963749057796,
+          "p95_pigment_change_per_half_frame": 0.020487737264446058,
+          "still_attached_half_steps": 28754,
+          "largest_attached_pigment_change_per_half_frame": 0.022301963749057796,
+          "actual_early_release_half_steps": 0,
+          "largest_original_release_catch_up_per_half_frame": 0.0,
+          "minimum_original_release_progress_increment": 0.0,
+          "minimum_change_per_half_frame": 0.006206997675371473
+        },
+        "Fan | alternate blades": {
+          "original_station_tracks": 3434,
+          "largest_pigment_change_per_half_frame": 0.02229662285641132,
+          "p95_pigment_change_per_half_frame": 0.0200918405930657,
+          "still_attached_half_steps": 6868,
+          "largest_attached_pigment_change_per_half_frame": 0.02229662285641132,
+          "actual_early_release_half_steps": 0,
+          "largest_original_release_catch_up_per_half_frame": 0.0,
+          "minimum_original_release_progress_increment": 0.0,
+          "minimum_change_per_half_frame": 0.005806522869370223
+        },
+        "Renewal | petioles and blades": {
+          "original_station_tracks": 767,
+          "largest_pigment_change_per_half_frame": 0.021974549002618637,
+          "p95_pigment_change_per_half_frame": 0.020068390501564098,
+          "still_attached_half_steps": 1534,
+          "largest_attached_pigment_change_per_half_frame": 0.021974549002618637,
+          "actual_early_release_half_steps": 0,
+          "largest_original_release_catch_up_per_half_frame": 0.0,
+          "minimum_original_release_progress_increment": 0.0,
+          "minimum_change_per_half_frame": 0.005495275523697107
+        }
+      }
+    }
+  ]
+}

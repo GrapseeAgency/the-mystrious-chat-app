@@ -1,0 +1,55 @@
+{
+  "parent_sha256": "1530c7af0b502fff8de4de9e6725e150cb1792dec2390e6e163e34b60d3ad4c4",
+  "actors": [
+    [
+      "01 • Magnolia | Orchard",
+      "Flower • before leaves",
+      "Annual growth • native keys"
+    ],
+    [
+      "01 • Magnolia | Orchard",
+      "Field / Side flowers",
+      "Same calendar"
+    ],
+    [
+      "01 • Magnolia | Orchard",
+      "Field / Early cups",
+      "Spring • before the permanent crown"
+    ],
+    [
+      "04 • Anuxeve | Light-trained form",
+      "P / Flower • before leaves",
+      "Annual growth • native keys"
+    ],
+    [
+      "04 • Anuxeve | Light-trained form",
+      "Profile / Side flowers",
+      "Same calendar"
+    ],
+    [
+      "04 • Anuxeve | Light-trained form",
+      "Profile / Early cups",
+      "Spring • before the permanent crown"
+    ]
+  ],
+  "old_group": "Flower • before leaves",
+  "new_group": "Flower • before leaves • When the Cup Leaves the Tree",
+  "shared_original_calendar": "Flower • before leavesAction",
+  "retained": {
+    "visible_guard": "Tepal base size",
+    "old_retire_envelope": "Let the floor clear",
+    "original_trajectory": "From mount to ground",
+    "original_orientation": "Actual pose",
+    "survey_unchanged_before": 1145
+  },
+  "new_response": {
+    "duration_ratio": 0.78,
+    "initial_settled_hold_modeled_days": 0.08,
+    "minimum_response_window_end_modeled_days": 0.4,
+    "breadth_loss_at_full_hold": 0.22,
+    "thickness_loss_at_full_hold": 0.3,
+    "clearing_scale_exponent_x": 0.74,
+    "clearing_scale_exponent_y": 1.22,
+    "clearing_scale_exponent_z": 1.28
+  }
+}

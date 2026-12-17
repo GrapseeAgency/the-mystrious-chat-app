@@ -1,0 +1,1775 @@
+{
+  "native_previous_body": "Yoshino-The-Last-Drift-Studio.blend",
+  "annual_windows": [
+    [
+      -38,
+      104
+    ],
+    [
+      67,
+      104
+    ],
+    [
+      172,
+      104
+    ],
+    [
+      277,
+      104
+    ],
+    [
+      382,
+      104
+    ],
+    [
+      487,
+      104
+    ],
+    [
+      592,
+      104
+    ],
+    [
+      697,
+      104
+    ],
+    [
+      802,
+      104
+    ],
+    [
+      907,
+      104
+    ],
+    [
+      1012,
+      104
+    ],
+    [
+      1117,
+      104
+    ],
+    [
+      1222,
+      104
+    ],
+    [
+      1327,
+      240
+    ],
+    [
+      1568,
+      240
+    ]
+  ],
+  "bin_height_cuts_m": [
+    0.076,
+    0.5,
+    2,
+    4,
+    6
+  ],
+  "original_bank_observations": [
+    {
+      "frame": 1,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {},
+        "06 • Whip and scaffold foliage": {
+          "1": 7,
+          "2": 2
+        },
+        "07 • Copper terminal flush": {
+          "2": 5
+        },
+        "Fan | alternate blades": {},
+        "Nurse wood | alternating serrate blades": {
+          "1": 4
+        },
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {},
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 0.0,
+        "Yoshino | leaf flush 01": 0.0,
+        "Yoshino | leaf flush 02": 0.0,
+        "Yoshino | leaf flush 03": 0.0,
+        "Yoshino | leaf flush 04": 0.0,
+        "Yoshino | leaf flush 05": 0.0,
+        "Yoshino | leaf flush 06": 0.0,
+        "Yoshino | leaf flush 07": 0.0,
+        "Yoshino | leaf flush 08": 0.0,
+        "Yoshino | leaf flush 09": 0.0
+      }
+    },
+    {
+      "frame": 40,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {},
+        "06 • Whip and scaffold foliage": {
+          "1": 6,
+          "0": 4,
+          "2": 12
+        },
+        "07 • Copper terminal flush": {
+          "2": 5
+        },
+        "Fan | alternate blades": {},
+        "Nurse wood | alternating serrate blades": {
+          "1": 9,
+          "0": 4,
+          "2": 28
+        },
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {},
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 0.6258506774902344,
+        "Yoshino | leaf flush 01": 0.7045812010765076,
+        "Yoshino | leaf flush 02": 0.8032800555229187,
+        "Yoshino | leaf flush 03": 0.7668156027793884,
+        "Yoshino | leaf flush 04": 0.6506779789924622,
+        "Yoshino | leaf flush 05": 0.6471449732780457,
+        "Yoshino | leaf flush 06": 0.7624977231025696,
+        "Yoshino | leaf flush 07": 0.8048652410507202,
+        "Yoshino | leaf flush 08": 0.7096788883209229,
+        "Yoshino | leaf flush 09": 0.6260106563568115
+      }
+    },
+    {
+      "frame": 48,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {},
+        "06 • Whip and scaffold foliage": {
+          "1": 4,
+          "0": 11,
+          "2": 8
+        },
+        "07 • Copper terminal flush": {
+          "2": 3,
+          "0": 2
+        },
+        "Fan | alternate blades": {},
+        "Nurse wood | alternating serrate blades": {
+          "1": 6,
+          "0": 21,
+          "2": 19
+        },
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {},
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 0.9142736196517944,
+        "Yoshino | leaf flush 01": 0.9643546342849731,
+        "Yoshino | leaf flush 02": 1.0153369903564453,
+        "Yoshino | leaf flush 03": 0.9998105764389038,
+        "Yoshino | leaf flush 04": 0.9305558800697327,
+        "Yoshino | leaf flush 05": 0.9282605051994324,
+        "Yoshino | leaf flush 06": 0.9976571798324585,
+        "Yoshino | leaf flush 07": 1.0159207582473755,
+        "Yoshino | leaf flush 08": 0.9674060344696045,
+        "Yoshino | leaf flush 09": 0.9143795967102051
+      }
+    },
+    {
+      "frame": 56,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {},
+        "06 • Whip and scaffold foliage": {
+          "0": 8,
+          "1": 2,
+          "2": 4
+        },
+        "07 • Copper terminal flush": {
+          "2": 1,
+          "0": 3
+        },
+        "Fan | alternate blades": {},
+        "Nurse wood | alternating serrate blades": {
+          "1": 5,
+          "0": 21,
+          "2": 3
+        },
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {},
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 1.0598160028457642,
+        "Yoshino | leaf flush 01": 1.0705145597457886,
+        "Yoshino | leaf flush 02": 1.0754400491714478,
+        "Yoshino | leaf flush 03": 1.0743528604507446,
+        "Yoshino | leaf flush 04": 1.0636357069015503,
+        "Yoshino | leaf flush 05": 1.0631191730499268,
+        "Yoshino | leaf flush 06": 1.074203610420227,
+        "Yoshino | leaf flush 07": 1.0754811763763428,
+        "Yoshino | leaf flush 08": 1.0710760354995728,
+        "Yoshino | leaf flush 09": 1.0598422288894653
+      }
+    },
+    {
+      "frame": 64,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {},
+        "06 • Whip and scaffold foliage": {
+          "0": 6
+        },
+        "07 • Copper terminal flush": {
+          "0": 1
+        },
+        "Fan | alternate blades": {},
+        "Nurse wood | alternating serrate blades": {
+          "0": 8
+        },
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {},
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {
+          "0": 28
+        }
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 0.47191837430000305,
+        "Yoshino | leaf flush 01": 0.47191837430000305,
+        "Yoshino | leaf flush 02": 0.47191837430000305,
+        "Yoshino | leaf flush 03": 0.47191837430000305,
+        "Yoshino | leaf flush 04": 0.47191837430000305,
+        "Yoshino | leaf flush 05": 0.47191837430000305,
+        "Yoshino | leaf flush 06": 0.47191837430000305,
+        "Yoshino | leaf flush 07": 0.47191837430000305,
+        "Yoshino | leaf flush 08": 0.47191837430000305,
+        "Yoshino | leaf flush 09": 0.47191837430000305
+      }
+    },
+    {
+      "frame": 67,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {},
+        "06 • Whip and scaffold foliage": {},
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {},
+        "Nurse wood | alternating serrate blades": {},
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {},
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {
+          "0": 28
+        }
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 0.0,
+        "Yoshino | leaf flush 01": 0.0,
+        "Yoshino | leaf flush 02": 0.0,
+        "Yoshino | leaf flush 03": 0.0,
+        "Yoshino | leaf flush 04": 0.0,
+        "Yoshino | leaf flush 05": 0.0,
+        "Yoshino | leaf flush 06": 0.0,
+        "Yoshino | leaf flush 07": 0.0,
+        "Yoshino | leaf flush 08": 0.0,
+        "Yoshino | leaf flush 09": 0.0
+      }
+    },
+    {
+      "frame": 152,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {},
+        "06 • Whip and scaffold foliage": {
+          "0": 2,
+          "2": 9,
+          "3": 5
+        },
+        "07 • Copper terminal flush": {
+          "3": 3,
+          "0": 2
+        },
+        "Fan | alternate blades": {},
+        "Nurse wood | alternating serrate blades": {
+          "2": 43,
+          "0": 35,
+          "1": 1,
+          "3": 1
+        },
+        "Short shoots | alternate foliage": {
+          "2": 31,
+          "0": 23,
+          "1": 1
+        },
+        "Renewal | petioles and blades": {},
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 0.8847504258155823,
+        "Yoshino | leaf flush 01": 0.9393222332000732,
+        "Yoshino | leaf flush 02": 0.9998204708099365,
+        "Yoshino | leaf flush 03": 0.9800786972045898,
+        "Yoshino | leaf flush 04": 0.9023221731185913,
+        "Yoshino | leaf flush 05": 0.8998361825942993,
+        "Yoshino | leaf flush 06": 0.9774627685546875,
+        "Yoshino | leaf flush 07": 1.0005738735198975,
+        "Yoshino | leaf flush 08": 0.9427036643028259,
+        "Yoshino | leaf flush 09": 0.8848639130592346
+      }
+    },
+    {
+      "frame": 165,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {},
+        "06 • Whip and scaffold foliage": {
+          "0": 7,
+          "1": 1
+        },
+        "07 • Copper terminal flush": {
+          "0": 2
+        },
+        "Fan | alternate blades": {},
+        "Nurse wood | alternating serrate blades": {
+          "0": 21,
+          "2": 2,
+          "1": 1
+        },
+        "Short shoots | alternate foliage": {
+          "0": 8,
+          "1": 2,
+          "2": 3
+        },
+        "Renewal | petioles and blades": {},
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {
+          "0": 54
+        }
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 1.0786728858947754,
+        "Yoshino | leaf flush 01": 1.0796386003494263,
+        "Yoshino | leaf flush 02": 1.0798890590667725,
+        "Yoshino | leaf flush 03": 1.0798625946044922,
+        "Yoshino | leaf flush 04": 1.0790282487869263,
+        "Yoshino | leaf flush 05": 1.078980803489685,
+        "Yoshino | leaf flush 06": 1.0798590183258057,
+        "Yoshino | leaf flush 07": 1.0798901319503784,
+        "Yoshino | leaf flush 08": 1.0796866416931152,
+        "Yoshino | leaf flush 09": 1.0786752700805664
+      }
+    },
+    {
+      "frame": 171,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {},
+        "06 • Whip and scaffold foliage": {},
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {},
+        "Nurse wood | alternating serrate blades": {},
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {},
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {
+          "0": 54
+        }
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 0.0,
+        "Yoshino | leaf flush 01": 0.0,
+        "Yoshino | leaf flush 02": 0.0,
+        "Yoshino | leaf flush 03": 0.0,
+        "Yoshino | leaf flush 04": 0.0,
+        "Yoshino | leaf flush 05": 0.0,
+        "Yoshino | leaf flush 06": 0.0,
+        "Yoshino | leaf flush 07": 0.0,
+        "Yoshino | leaf flush 08": 0.0,
+        "Yoshino | leaf flush 09": 0.0
+      }
+    },
+    {
+      "frame": 874,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {
+          "5": 2387,
+          "4": 2994,
+          "3": 185,
+          "2": 8,
+          "1": 3,
+          "0": 8
+        },
+        "06 • Whip and scaffold foliage": {
+          "3": 3,
+          "4": 4
+        },
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {},
+        "Nurse wood | alternating serrate blades": {
+          "2": 22,
+          "3": 458,
+          "0": 2,
+          "1": 1
+        },
+        "Short shoots | alternate foliage": {
+          "2": 17,
+          "3": 497,
+          "0": 2
+        },
+        "Renewal | petioles and blades": {},
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 0.30718860030174255,
+        "Yoshino | leaf flush 01": 0.4223560690879822,
+        "Yoshino | leaf flush 02": 0.5562807321548462,
+        "Yoshino | leaf flush 03": 0.5088379979133606,
+        "Yoshino | leaf flush 04": 0.3435967266559601,
+        "Yoshino | leaf flush 05": 0.3383892774581909,
+        "Yoshino | leaf flush 06": 0.5030730366706848,
+        "Yoshino | leaf flush 07": 0.55829918384552,
+        "Yoshino | leaf flush 08": 0.42966872453689575,
+        "Yoshino | leaf flush 09": 0.30741989612579346
+      }
+    },
+    {
+      "frame": 884,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {
+          "5": 1488,
+          "0": 1637,
+          "2": 144,
+          "1": 84,
+          "4": 1982,
+          "3": 250
+        },
+        "06 • Whip and scaffold foliage": {
+          "0": 2,
+          "3": 1,
+          "4": 4
+        },
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {},
+        "Nurse wood | alternating serrate blades": {
+          "2": 28,
+          "0": 155,
+          "1": 8,
+          "3": 292
+        },
+        "Short shoots | alternate foliage": {
+          "2": 26,
+          "0": 158,
+          "3": 327,
+          "1": 5
+        },
+        "Renewal | petioles and blades": {},
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 0.7841100692749023,
+        "Yoshino | leaf flush 01": 0.8501567840576172,
+        "Yoshino | leaf flush 02": 0.9323588609695435,
+        "Yoshino | leaf flush 03": 0.9028348326683044,
+        "Yoshino | leaf flush 04": 0.8049420118331909,
+        "Yoshino | leaf flush 05": 0.8019737005233765,
+        "Yoshino | leaf flush 06": 0.8992194533348083,
+        "Yoshino | leaf flush 07": 0.9335947036743164,
+        "Yoshino | leaf flush 08": 0.8543943762779236,
+        "Yoshino | leaf flush 09": 0.7842457890510559
+      }
+    },
+    {
+      "frame": 890,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {
+          "5": 859,
+          "1": 76,
+          "0": 2794,
+          "2": 115,
+          "4": 1142,
+          "3": 216
+        },
+        "06 • Whip and scaffold foliage": {
+          "0": 3,
+          "3": 1,
+          "4": 3
+        },
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {},
+        "Nurse wood | alternating serrate blades": {
+          "2": 26,
+          "0": 233,
+          "1": 9,
+          "3": 170
+        },
+        "Short shoots | alternate foliage": {
+          "2": 28,
+          "0": 241,
+          "3": 190,
+          "1": 12
+        },
+        "Renewal | petioles and blades": {},
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 0.9663647413253784,
+        "Yoshino | leaf flush 01": 1.0063929557800293,
+        "Yoshino | leaf flush 02": 1.0398266315460205,
+        "Yoshino | leaf flush 03": 1.0302479267120361,
+        "Yoshino | leaf flush 04": 0.9797287583351135,
+        "Yoshino | leaf flush 05": 0.9778630137443542,
+        "Yoshino | leaf flush 06": 1.0289340019226074,
+        "Yoshino | leaf flush 07": 1.0401889085769653,
+        "Yoshino | leaf flush 08": 1.0087169408798218,
+        "Yoshino | leaf flush 09": 0.9664537906646729
+      }
+    },
+    {
+      "frame": 896,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {
+          "0": 2618,
+          "5": 259,
+          "2": 137,
+          "3": 141,
+          "4": 346,
+          "1": 77
+        },
+        "06 • Whip and scaffold foliage": {
+          "0": 5
+        },
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {},
+        "Nurse wood | alternating serrate blades": {
+          "2": 26,
+          "0": 230,
+          "3": 40,
+          "1": 9
+        },
+        "Short shoots | alternate foliage": {
+          "0": 245,
+          "2": 22,
+          "3": 50,
+          "1": 16
+        },
+        "Renewal | petioles and blades": {},
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 1.0598161220550537,
+        "Yoshino | leaf flush 01": 1.0705143213272095,
+        "Yoshino | leaf flush 02": 1.0754400491714478,
+        "Yoshino | leaf flush 03": 1.074352741241455,
+        "Yoshino | leaf flush 04": 1.0636357069015503,
+        "Yoshino | leaf flush 05": 1.063118815422058,
+        "Yoshino | leaf flush 06": 1.074203610420227,
+        "Yoshino | leaf flush 07": 1.0754811763763428,
+        "Yoshino | leaf flush 08": 1.0710760354995728,
+        "Yoshino | leaf flush 09": 1.0598423480987549
+      }
+    },
+    {
+      "frame": 906,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {},
+        "06 • Whip and scaffold foliage": {},
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {},
+        "Nurse wood | alternating serrate blades": {},
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {},
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {
+          "0": 475
+        }
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 0.0,
+        "Yoshino | leaf flush 01": 0.0,
+        "Yoshino | leaf flush 02": 0.0,
+        "Yoshino | leaf flush 03": 0.0,
+        "Yoshino | leaf flush 04": 0.0,
+        "Yoshino | leaf flush 05": 0.0,
+        "Yoshino | leaf flush 06": 0.0,
+        "Yoshino | leaf flush 07": 0.0,
+        "Yoshino | leaf flush 08": 0.0,
+        "Yoshino | leaf flush 09": 0.0
+      }
+    },
+    {
+      "frame": 1354,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {},
+        "06 • Whip and scaffold foliage": {},
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {},
+        "Nurse wood | alternating serrate blades": {},
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {},
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {
+          "0": 475
+        }
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 0.0,
+        "Yoshino | leaf flush 01": 0.0,
+        "Yoshino | leaf flush 02": 0.0,
+        "Yoshino | leaf flush 03": 0.0,
+        "Yoshino | leaf flush 04": 0.0,
+        "Yoshino | leaf flush 05": 0.0,
+        "Yoshino | leaf flush 06": 0.0,
+        "Yoshino | leaf flush 07": 0.0,
+        "Yoshino | leaf flush 08": 0.0,
+        "Yoshino | leaf flush 09": 0.0
+      }
+    },
+    {
+      "frame": 1422,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {
+          "5": 17243,
+          "4": 17875,
+          "3": 403
+        },
+        "06 • Whip and scaffold foliage": {},
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {
+          "4": 4592,
+          "5": 4348,
+          "3": 32
+        },
+        "Nurse wood | alternating serrate blades": {},
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {
+          "5": 756,
+          "4": 853
+        },
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 0.0,
+        "Yoshino | leaf flush 01": 0.0,
+        "Yoshino | leaf flush 02": 0.0,
+        "Yoshino | leaf flush 03": 0.0,
+        "Yoshino | leaf flush 04": 0.0,
+        "Yoshino | leaf flush 05": 0.0,
+        "Yoshino | leaf flush 06": 0.0,
+        "Yoshino | leaf flush 07": 0.0,
+        "Yoshino | leaf flush 08": 0.0,
+        "Yoshino | leaf flush 09": 0.0
+      }
+    },
+    {
+      "frame": 1460,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {
+          "5": 17214,
+          "4": 17844,
+          "3": 463
+        },
+        "06 • Whip and scaffold foliage": {},
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {
+          "4": 4558,
+          "5": 4376,
+          "3": 38
+        },
+        "Nurse wood | alternating serrate blades": {},
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {
+          "5": 923,
+          "4": 1034
+        },
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 0.0,
+        "Yoshino | leaf flush 01": 0.0,
+        "Yoshino | leaf flush 02": 0.0,
+        "Yoshino | leaf flush 03": 0.0,
+        "Yoshino | leaf flush 04": 0.0,
+        "Yoshino | leaf flush 05": 0.0,
+        "Yoshino | leaf flush 06": 0.0,
+        "Yoshino | leaf flush 07": 0.0,
+        "Yoshino | leaf flush 08": 0.0,
+        "Yoshino | leaf flush 09": 0.0
+      }
+    },
+    {
+      "frame": 1485,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {
+          "5": 17248,
+          "4": 17815,
+          "3": 458
+        },
+        "06 • Whip and scaffold foliage": {},
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {
+          "4": 4565,
+          "5": 4367,
+          "2": 1,
+          "0": 1,
+          "3": 38
+        },
+        "Nurse wood | alternating serrate blades": {},
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {
+          "5": 921,
+          "4": 1036
+        },
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 0.09787674248218536,
+        "Yoshino | leaf flush 01": 0.2047107219696045,
+        "Yoshino | leaf flush 02": 0.36665841937065125,
+        "Yoshino | leaf flush 03": 0.3062064051628113,
+        "Yoshino | leaf flush 04": 0.12795865535736084,
+        "Yoshino | leaf flush 05": 0.12345583736896515,
+        "Yoshino | leaf flush 06": 0.29900309443473816,
+        "Yoshino | leaf flush 07": 0.3692518472671509,
+        "Yoshino | leaf flush 08": 0.21264833211898804,
+        "Yoshino | leaf flush 09": 0.09805969148874283
+      }
+    },
+    {
+      "frame": 1500,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {
+          "5": 16062,
+          "0": 1609,
+          "3": 775,
+          "4": 16619,
+          "2": 321,
+          "1": 135
+        },
+        "06 • Whip and scaffold foliage": {},
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {
+          "4": 4153,
+          "3": 132,
+          "1": 36,
+          "0": 572,
+          "2": 99,
+          "5": 3980
+        },
+        "Nurse wood | alternating serrate blades": {},
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {
+          "5": 848,
+          "4": 997,
+          "0": 56,
+          "3": 30,
+          "2": 17,
+          "1": 9
+        },
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 0.4806980788707733,
+        "Yoshino | leaf flush 01": 0.5748898983001709,
+        "Yoshino | leaf flush 02": 0.6861624717712402,
+        "Yoshino | leaf flush 03": 0.6460897326469421,
+        "Yoshino | leaf flush 04": 0.5107151865959167,
+        "Yoshino | leaf flush 05": 0.506458580493927,
+        "Yoshino | leaf flush 06": 0.6412855982780457,
+        "Yoshino | leaf flush 07": 0.687892735004425,
+        "Yoshino | leaf flush 08": 0.5808782577514648,
+        "Yoshino | leaf flush 09": 0.4808933734893799
+      }
+    },
+    {
+      "frame": 1505,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {
+          "5": 14618,
+          "4": 15140,
+          "0": 4078,
+          "3": 941,
+          "2": 471,
+          "1": 273
+        },
+        "06 • Whip and scaffold foliage": {},
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {
+          "4": 3763,
+          "0": 1215,
+          "3": 153,
+          "2": 105,
+          "1": 57,
+          "5": 3679
+        },
+        "Nurse wood | alternating serrate blades": {},
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {
+          "5": 784,
+          "4": 903,
+          "2": 40,
+          "0": 165,
+          "3": 42,
+          "1": 23
+        },
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 0.5871670842170715,
+        "Yoshino | leaf flush 01": 0.6696057915687561,
+        "Yoshino | leaf flush 02": 0.7710902094841003,
+        "Yoshino | leaf flush 03": 0.733715832233429,
+        "Yoshino | leaf flush 04": 0.6132604479789734,
+        "Yoshino | leaf flush 05": 0.6095525026321411,
+        "Yoshino | leaf flush 06": 0.7292980551719666,
+        "Yoshino | leaf flush 07": 0.7727200984954834,
+        "Yoshino | leaf flush 08": 0.6749109625816345,
+        "Yoshino | leaf flush 09": 0.5873363614082336
+      }
+    },
+    {
+      "frame": 1515,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {
+          "5": 11295,
+          "0": 10906,
+          "4": 11603,
+          "1": 326,
+          "2": 514,
+          "3": 877
+        },
+        "06 • Whip and scaffold foliage": {},
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {
+          "4": 2809,
+          "0": 2944,
+          "1": 66,
+          "2": 131,
+          "3": 145,
+          "5": 2876
+        },
+        "Nurse wood | alternating serrate blades": {},
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {
+          "5": 599,
+          "0": 550,
+          "4": 683,
+          "1": 38,
+          "2": 43,
+          "3": 44
+        },
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 0.764542818069458,
+        "Yoshino | leaf flush 01": 0.8323305249214172,
+        "Yoshino | leaf flush 02": 0.9174022078514099,
+        "Yoshino | leaf flush 03": 0.8866143226623535,
+        "Yoshino | leaf flush 04": 0.785866379737854,
+        "Yoshino | leaf flush 05": 0.7828243374824524,
+        "Yoshino | leaf flush 06": 0.8828719258308411,
+        "Yoshino | leaf flush 07": 0.9187029600143433,
+        "Yoshino | leaf flush 08": 0.8367027640342712,
+        "Yoshino | leaf flush 09": 0.7646804451942444
+      }
+    },
+    {
+      "frame": 1525,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {
+          "5": 7973,
+          "0": 17297,
+          "2": 491,
+          "3": 715,
+          "4": 8126,
+          "1": 304
+        },
+        "06 • Whip and scaffold foliage": {},
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {
+          "4": 1950,
+          "0": 4464,
+          "3": 149,
+          "2": 114,
+          "1": 82,
+          "5": 1981
+        },
+        "Nurse wood | alternating serrate blades": {},
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {
+          "5": 412,
+          "3": 50,
+          "0": 910,
+          "4": 493,
+          "2": 40,
+          "1": 26
+        },
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 0.908545196056366,
+        "Yoshino | leaf flush 01": 0.9595523476600647,
+        "Yoshino | leaf flush 02": 1.012449026107788,
+        "Yoshino | leaf flush 03": 0.99612957239151,
+        "Yoshino | leaf flush 04": 0.9250941276550293,
+        "Yoshino | leaf flush 05": 0.9227598309516907,
+        "Yoshino | leaf flush 06": 0.9938771724700928,
+        "Yoshino | leaf flush 07": 1.0130590200424194,
+        "Yoshino | leaf flush 08": 0.9626717567443848,
+        "Yoshino | leaf flush 09": 0.9086533784866333
+      }
+    },
+    {
+      "frame": 1535,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {
+          "0": 19276,
+          "5": 4556,
+          "1": 288,
+          "2": 477,
+          "4": 4612,
+          "3": 603
+        },
+        "06 • Whip and scaffold foliage": {},
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {
+          "4": 1048,
+          "0": 4874,
+          "1": 52,
+          "3": 127,
+          "2": 119,
+          "5": 1137
+        },
+        "Nurse wood | alternating serrate blades": {},
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {
+          "5": 245,
+          "0": 1014,
+          "3": 49,
+          "4": 269,
+          "2": 49,
+          "1": 25
+        },
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 1.0105499029159546,
+        "Yoshino | leaf flush 01": 1.0387754440307617,
+        "Yoshino | leaf flush 02": 1.05812406539917,
+        "Yoshino | leaf flush 03": 1.0529084205627441,
+        "Yoshino | leaf flush 04": 1.0202821493148804,
+        "Yoshino | leaf flush 05": 1.0189436674118042,
+        "Yoshino | leaf flush 06": 1.0521928071975708,
+        "Yoshino | leaf flush 07": 1.0583217144012451,
+        "Yoshino | leaf flush 08": 1.0403412580490112,
+        "Yoshino | leaf flush 09": 1.010615348815918
+      }
+    },
+    {
+      "frame": 1542,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {
+          "0": 18619,
+          "5": 2313,
+          "1": 272,
+          "3": 509,
+          "4": 2204,
+          "2": 394
+        },
+        "06 • Whip and scaffold foliage": {},
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {
+          "0": 4669,
+          "4": 473,
+          "3": 119,
+          "2": 100,
+          "1": 57,
+          "5": 512
+        },
+        "Nurse wood | alternating serrate blades": {},
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {
+          "5": 114,
+          "0": 936,
+          "4": 144,
+          "2": 47,
+          "1": 25,
+          "3": 43
+        },
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 1.0521992444992065,
+        "Yoshino | leaf flush 01": 1.0660778284072876,
+        "Yoshino | leaf flush 02": 1.0731016397476196,
+        "Yoshino | leaf flush 03": 1.071456789970398,
+        "Yoshino | leaf flush 04": 1.0571197271347046,
+        "Yoshino | leaf flush 05": 1.056451678276062,
+        "Yoshino | leaf flush 06": 1.0712311267852783,
+        "Yoshino | leaf flush 07": 1.0731639862060547,
+        "Yoshino | leaf flush 08": 1.0668141841888428,
+        "Yoshino | leaf flush 09": 1.0522329807281494
+      }
+    },
+    {
+      "frame": 1545,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {
+          "0": 18035,
+          "5": 1430,
+          "4": 1372,
+          "3": 431,
+          "2": 387,
+          "1": 214
+        },
+        "06 • Whip and scaffold foliage": {},
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {
+          "0": 4506,
+          "3": 89,
+          "4": 253,
+          "2": 88,
+          "1": 48,
+          "5": 317
+        },
+        "Nurse wood | alternating serrate blades": {},
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {
+          "5": 61,
+          "0": 927,
+          "1": 26,
+          "3": 36,
+          "4": 97,
+          "2": 43
+        },
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 1.063452124595642,
+        "Yoshino | leaf flush 01": 1.0725297927856445,
+        "Yoshino | leaf flush 02": 1.0764821767807007,
+        "Yoshino | leaf flush 03": 1.0756434202194214,
+        "Yoshino | leaf flush 04": 1.066705346107483,
+        "Yoshino | leaf flush 05": 1.0662657022476196,
+        "Yoshino | leaf flush 06": 1.0755283832550049,
+        "Yoshino | leaf flush 07": 1.0765140056610107,
+        "Yoshino | leaf flush 08": 1.073002815246582,
+        "Yoshino | leaf flush 09": 1.063474416732788
+      }
+    },
+    {
+      "frame": 1551,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {
+          "0": 11728,
+          "2": 169,
+          "3": 170,
+          "5": 299,
+          "1": 121,
+          "4": 303
+        },
+        "06 • Whip and scaffold foliage": {},
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {
+          "0": 2919,
+          "3": 27,
+          "1": 28,
+          "4": 39,
+          "2": 37,
+          "5": 59
+        },
+        "Nurse wood | alternating serrate blades": {},
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {
+          "0": 831,
+          "1": 16,
+          "3": 26,
+          "2": 22,
+          "4": 21,
+          "5": 13
+        },
+        "Original autumn leaves | What Winter Keeps": {
+          "0": 5850
+        },
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 1.076508641242981,
+        "Yoshino | leaf flush 01": 1.078856110572815,
+        "Yoshino | leaf flush 02": 1.0795689821243286,
+        "Yoshino | leaf flush 03": 1.0794663429260254,
+        "Yoshino | leaf flush 04": 1.077366828918457,
+        "Yoshino | leaf flush 05": 1.0772517919540405,
+        "Yoshino | leaf flush 06": 1.079452395439148,
+        "Yoshino | leaf flush 07": 1.0795730352401733,
+        "Yoshino | leaf flush 08": 1.0789742469787598,
+        "Yoshino | leaf flush 09": 1.0765148401260376
+      }
+    },
+    {
+      "frame": 1558,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {
+          "0": 8722,
+          "2": 21,
+          "4": 6,
+          "1": 23,
+          "3": 14,
+          "5": 4
+        },
+        "06 • Whip and scaffold foliage": {},
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {
+          "0": 2042,
+          "1": 4,
+          "2": 4,
+          "5": 2,
+          "3": 2
+        },
+        "Nurse wood | alternating serrate blades": {},
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {
+          "0": 576,
+          "1": 6,
+          "3": 2,
+          "2": 3
+        },
+        "Original autumn leaves | What Winter Keeps": {
+          "0": 5850
+        },
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 1.045465350151062,
+        "Yoshino | leaf flush 01": 1.045465350151062,
+        "Yoshino | leaf flush 02": 1.045465350151062,
+        "Yoshino | leaf flush 03": 1.045465350151062,
+        "Yoshino | leaf flush 04": 1.045465350151062,
+        "Yoshino | leaf flush 05": 1.045465350151062,
+        "Yoshino | leaf flush 06": 1.045465350151062,
+        "Yoshino | leaf flush 07": 1.045465350151062,
+        "Yoshino | leaf flush 08": 1.045465350151062,
+        "Yoshino | leaf flush 09": 1.045465350151062
+      }
+    },
+    {
+      "frame": 1567,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {},
+        "06 • Whip and scaffold foliage": {},
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {},
+        "Nurse wood | alternating serrate blades": {},
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {},
+        "Original autumn leaves | What Winter Keeps": {
+          "0": 5850
+        },
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 0.0,
+        "Yoshino | leaf flush 01": 0.0,
+        "Yoshino | leaf flush 02": 0.0,
+        "Yoshino | leaf flush 03": 0.0,
+        "Yoshino | leaf flush 04": 0.0,
+        "Yoshino | leaf flush 05": 0.0,
+        "Yoshino | leaf flush 06": 0.0,
+        "Yoshino | leaf flush 07": 0.0,
+        "Yoshino | leaf flush 08": 0.0,
+        "Yoshino | leaf flush 09": 0.0
+      }
+    },
+    {
+      "frame": 1568,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {},
+        "06 • Whip and scaffold foliage": {},
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {},
+        "Nurse wood | alternating serrate blades": {},
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {},
+        "Original autumn leaves | What Winter Keeps": {
+          "0": 5850
+        },
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 0.0,
+        "Yoshino | leaf flush 01": 0.0,
+        "Yoshino | leaf flush 02": 0.0,
+        "Yoshino | leaf flush 03": 0.0,
+        "Yoshino | leaf flush 04": 0.0,
+        "Yoshino | leaf flush 05": 0.0,
+        "Yoshino | leaf flush 06": 0.0,
+        "Yoshino | leaf flush 07": 0.0,
+        "Yoshino | leaf flush 08": 0.0,
+        "Yoshino | leaf flush 09": 0.0
+      }
+    },
+    {
+      "frame": 1598,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {},
+        "06 • Whip and scaffold foliage": {},
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {},
+        "Nurse wood | alternating serrate blades": {},
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {},
+        "Original autumn leaves | What Winter Keeps": {
+          "0": 5850
+        },
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 0.0,
+        "Yoshino | leaf flush 01": 0.0,
+        "Yoshino | leaf flush 02": 0.0,
+        "Yoshino | leaf flush 03": 0.0,
+        "Yoshino | leaf flush 04": 0.0,
+        "Yoshino | leaf flush 05": 0.0,
+        "Yoshino | leaf flush 06": 0.0,
+        "Yoshino | leaf flush 07": 0.0,
+        "Yoshino | leaf flush 08": 0.0,
+        "Yoshino | leaf flush 09": 0.0
+      }
+    },
+    {
+      "frame": 1663,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {
+          "5": 17438,
+          "4": 17628,
+          "3": 455
+        },
+        "06 • Whip and scaffold foliage": {},
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {
+          "4": 4460,
+          "5": 4474,
+          "3": 38
+        },
+        "Nurse wood | alternating serrate blades": {},
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {
+          "5": 1901,
+          "4": 2142
+        },
+        "Original autumn leaves | What Winter Keeps": {
+          "0": 3839
+        },
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 0.0,
+        "Yoshino | leaf flush 01": 0.0,
+        "Yoshino | leaf flush 02": 0.0,
+        "Yoshino | leaf flush 03": 0.0,
+        "Yoshino | leaf flush 04": 0.0,
+        "Yoshino | leaf flush 05": 0.0,
+        "Yoshino | leaf flush 06": 0.0,
+        "Yoshino | leaf flush 07": 0.0,
+        "Yoshino | leaf flush 08": 0.0,
+        "Yoshino | leaf flush 09": 0.0
+      }
+    },
+    {
+      "frame": 1702,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {
+          "5": 17597,
+          "4": 17490,
+          "3": 434
+        },
+        "06 • Whip and scaffold foliage": {},
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {
+          "4": 4516,
+          "5": 4422,
+          "3": 34
+        },
+        "Nurse wood | alternating serrate blades": {},
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {
+          "5": 2050,
+          "4": 2340
+        },
+        "Original autumn leaves | What Winter Keeps": {
+          "0": 883
+        },
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 0.0,
+        "Yoshino | leaf flush 01": 0.0,
+        "Yoshino | leaf flush 02": 0.0,
+        "Yoshino | leaf flush 03": 0.0,
+        "Yoshino | leaf flush 04": 0.0,
+        "Yoshino | leaf flush 05": 0.0,
+        "Yoshino | leaf flush 06": 0.0,
+        "Yoshino | leaf flush 07": 0.0,
+        "Yoshino | leaf flush 08": 0.0,
+        "Yoshino | leaf flush 09": 0.0
+      }
+    },
+    {
+      "frame": 1726,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {
+          "5": 17595,
+          "4": 17494,
+          "3": 432
+        },
+        "06 • Whip and scaffold foliage": {},
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {
+          "4": 4518,
+          "5": 4418,
+          "2": 1,
+          "0": 1,
+          "3": 34
+        },
+        "Nurse wood | alternating serrate blades": {},
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {
+          "5": 2050,
+          "4": 2340
+        },
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 0.09787674248218536,
+        "Yoshino | leaf flush 01": 0.2047107219696045,
+        "Yoshino | leaf flush 02": 0.36665841937065125,
+        "Yoshino | leaf flush 03": 0.3062064051628113,
+        "Yoshino | leaf flush 04": 0.12795865535736084,
+        "Yoshino | leaf flush 05": 0.12345583736896515,
+        "Yoshino | leaf flush 06": 0.29900309443473816,
+        "Yoshino | leaf flush 07": 0.3692518472671509,
+        "Yoshino | leaf flush 08": 0.21264833211898804,
+        "Yoshino | leaf flush 09": 0.09805969148874283
+      }
+    },
+    {
+      "frame": 1742,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {
+          "5": 16141,
+          "0": 2007,
+          "4": 16037,
+          "2": 332,
+          "3": 821,
+          "1": 183
+        },
+        "06 • Whip and scaffold foliage": {},
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {
+          "4": 4006,
+          "1": 55,
+          "2": 83,
+          "0": 688,
+          "3": 130,
+          "5": 4010
+        },
+        "Nurse wood | alternating serrate blades": {},
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {
+          "5": 1869,
+          "4": 2175,
+          "0": 199,
+          "3": 65,
+          "2": 57,
+          "1": 25
+        },
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 0.503233790397644,
+        "Yoshino | leaf flush 01": 0.5947926640510559,
+        "Yoshino | leaf flush 02": 0.7036462426185608,
+        "Yoshino | leaf flush 03": 0.6642875075340271,
+        "Yoshino | leaf flush 04": 0.5323801636695862,
+        "Yoshino | leaf flush 05": 0.5282456874847412,
+        "Yoshino | leaf flush 06": 0.6595831513404846,
+        "Yoshino | leaf flush 07": 0.7053508758544922,
+        "Yoshino | leaf flush 08": 0.6006252765655518,
+        "Yoshino | leaf flush 09": 0.5034233331680298
+      }
+    },
+    {
+      "frame": 1746,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {
+          "5": 14896,
+          "4": 14887,
+          "0": 4078,
+          "3": 916,
+          "2": 471,
+          "1": 273
+        },
+        "06 • Whip and scaffold foliage": {},
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {
+          "4": 3724,
+          "0": 1215,
+          "3": 149,
+          "2": 105,
+          "1": 57,
+          "5": 3722
+        },
+        "Nurse wood | alternating serrate blades": {},
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {
+          "5": 1743,
+          "3": 101,
+          "4": 2019,
+          "2": 74,
+          "0": 419,
+          "1": 34
+        },
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 0.5871670842170715,
+        "Yoshino | leaf flush 01": 0.6696057915687561,
+        "Yoshino | leaf flush 02": 0.7710902094841003,
+        "Yoshino | leaf flush 03": 0.733715832233429,
+        "Yoshino | leaf flush 04": 0.6132604479789734,
+        "Yoshino | leaf flush 05": 0.6095525026321411,
+        "Yoshino | leaf flush 06": 0.7292980551719666,
+        "Yoshino | leaf flush 07": 0.7727200984954834,
+        "Yoshino | leaf flush 08": 0.6749109625816345,
+        "Yoshino | leaf flush 09": 0.5873363614082336
+      }
+    },
+    {
+      "frame": 1756,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {
+          "5": 11490,
+          "0": 10906,
+          "4": 11424,
+          "1": 326,
+          "2": 514,
+          "3": 861
+        },
+        "06 • Whip and scaffold foliage": {},
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {
+          "4": 2843,
+          "0": 2944,
+          "1": 66,
+          "2": 131,
+          "3": 144,
+          "5": 2843
+        },
+        "Nurse wood | alternating serrate blades": {},
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {
+          "3": 117,
+          "5": 1350,
+          "0": 1182,
+          "4": 1567,
+          "2": 116,
+          "1": 58
+        },
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 0.764542818069458,
+        "Yoshino | leaf flush 01": 0.8323305249214172,
+        "Yoshino | leaf flush 02": 0.9174022078514099,
+        "Yoshino | leaf flush 03": 0.8866143226623535,
+        "Yoshino | leaf flush 04": 0.785866379737854,
+        "Yoshino | leaf flush 05": 0.7828243374824524,
+        "Yoshino | leaf flush 06": 0.8828719258308411,
+        "Yoshino | leaf flush 07": 0.9187029600143433,
+        "Yoshino | leaf flush 08": 0.8367027640342712,
+        "Yoshino | leaf flush 09": 0.7646804451942444
+      }
+    },
+    {
+      "frame": 1766,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {
+          "5": 8133,
+          "0": 17297,
+          "2": 491,
+          "3": 723,
+          "4": 7958,
+          "1": 304
+        },
+        "06 • Whip and scaffold foliage": {},
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {
+          "4": 1929,
+          "0": 4464,
+          "3": 151,
+          "2": 114,
+          "1": 82,
+          "5": 2000
+        },
+        "Nurse wood | alternating serrate blades": {},
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {
+          "0": 2012,
+          "5": 944,
+          "3": 106,
+          "4": 1138,
+          "2": 83,
+          "1": 44
+        },
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 0.908545196056366,
+        "Yoshino | leaf flush 01": 0.9595523476600647,
+        "Yoshino | leaf flush 02": 1.012449026107788,
+        "Yoshino | leaf flush 03": 0.99612957239151,
+        "Yoshino | leaf flush 04": 0.9250941276550293,
+        "Yoshino | leaf flush 05": 0.9227598309516907,
+        "Yoshino | leaf flush 06": 0.9938771724700928,
+        "Yoshino | leaf flush 07": 1.0130590200424194,
+        "Yoshino | leaf flush 08": 0.9626717567443848,
+        "Yoshino | leaf flush 09": 0.9086533784866333
+      }
+    },
+    {
+      "frame": 1783,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {
+          "0": 18619,
+          "5": 2342,
+          "1": 272,
+          "3": 512,
+          "4": 2172,
+          "2": 394
+        },
+        "06 • Whip and scaffold foliage": {},
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {
+          "0": 4669,
+          "4": 471,
+          "3": 120,
+          "2": 101,
+          "1": 57,
+          "5": 512
+        },
+        "Nurse wood | alternating serrate blades": {},
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {
+          "0": 2161,
+          "5": 262,
+          "3": 117,
+          "4": 320,
+          "1": 52,
+          "2": 98
+        },
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 1.0521992444992065,
+        "Yoshino | leaf flush 01": 1.0660778284072876,
+        "Yoshino | leaf flush 02": 1.0731016397476196,
+        "Yoshino | leaf flush 03": 1.071456789970398,
+        "Yoshino | leaf flush 04": 1.0571197271347046,
+        "Yoshino | leaf flush 05": 1.056451678276062,
+        "Yoshino | leaf flush 06": 1.0712311267852783,
+        "Yoshino | leaf flush 07": 1.0731639862060547,
+        "Yoshino | leaf flush 08": 1.0668141841888428,
+        "Yoshino | leaf flush 09": 1.0522329807281494
+      }
+    },
+    {
+      "frame": 1786,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {
+          "0": 18035,
+          "5": 1457,
+          "4": 1341,
+          "3": 434,
+          "2": 388,
+          "1": 214
+        },
+        "06 • Whip and scaffold foliage": {},
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {
+          "0": 4506,
+          "3": 89,
+          "4": 252,
+          "2": 88,
+          "1": 48,
+          "5": 318
+        },
+        "Nurse wood | alternating serrate blades": {},
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {
+          "0": 2147,
+          "4": 220,
+          "5": 150,
+          "3": 86,
+          "2": 93,
+          "1": 37
+        },
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 1.063452124595642,
+        "Yoshino | leaf flush 01": 1.0725297927856445,
+        "Yoshino | leaf flush 02": 1.0764821767807007,
+        "Yoshino | leaf flush 03": 1.0756434202194214,
+        "Yoshino | leaf flush 04": 1.066705346107483,
+        "Yoshino | leaf flush 05": 1.0662657022476196,
+        "Yoshino | leaf flush 06": 1.0755283832550049,
+        "Yoshino | leaf flush 07": 1.0765140056610107,
+        "Yoshino | leaf flush 08": 1.073002815246582,
+        "Yoshino | leaf flush 09": 1.063474416732788
+      }
+    },
+    {
+      "frame": 1792,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {
+          "0": 15992,
+          "2": 169,
+          "3": 170,
+          "5": 308,
+          "1": 121,
+          "4": 294
+        },
+        "06 • Whip and scaffold foliage": {},
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {
+          "0": 3916,
+          "3": 28,
+          "1": 28,
+          "4": 37,
+          "2": 37,
+          "5": 60
+        },
+        "Nurse wood | alternating serrate blades": {},
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {
+          "0": 1888,
+          "3": 49,
+          "2": 53,
+          "4": 57,
+          "1": 40,
+          "5": 22
+        },
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 1.076508641242981,
+        "Yoshino | leaf flush 01": 1.078856110572815,
+        "Yoshino | leaf flush 02": 1.0795689821243286,
+        "Yoshino | leaf flush 03": 1.0794663429260254,
+        "Yoshino | leaf flush 04": 1.077366828918457,
+        "Yoshino | leaf flush 05": 1.0772517919540405,
+        "Yoshino | leaf flush 06": 1.079452395439148,
+        "Yoshino | leaf flush 07": 1.0795730352401733,
+        "Yoshino | leaf flush 08": 1.0789742469787598,
+        "Yoshino | leaf flush 09": 1.0765148401260376
+      }
+    },
+    {
+      "frame": 1799,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {
+          "0": 11389,
+          "2": 21,
+          "4": 7,
+          "1": 23,
+          "3": 13,
+          "5": 4
+        },
+        "06 • Whip and scaffold foliage": {},
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {
+          "0": 2669,
+          "1": 4,
+          "2": 4,
+          "5": 2,
+          "3": 2
+        },
+        "Nurse wood | alternating serrate blades": {},
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {
+          "0": 1400,
+          "2": 8,
+          "1": 7,
+          "3": 3,
+          "4": 1
+        },
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 1.045465350151062,
+        "Yoshino | leaf flush 01": 1.045465350151062,
+        "Yoshino | leaf flush 02": 1.045465350151062,
+        "Yoshino | leaf flush 03": 1.045465350151062,
+        "Yoshino | leaf flush 04": 1.045465350151062,
+        "Yoshino | leaf flush 05": 1.045465350151062,
+        "Yoshino | leaf flush 06": 1.045465350151062,
+        "Yoshino | leaf flush 07": 1.045465350151062,
+        "Yoshino | leaf flush 08": 1.045465350151062,
+        "Yoshino | leaf flush 09": 1.045465350151062
+      }
+    },
+    {
+      "frame": 1807,
+      "previous_actual_instance_height_bands": {
+        "04 • Leaf fans": {
+          "0": 5057
+        },
+        "06 • Whip and scaffold foliage": {},
+        "07 • Copper terminal flush": {},
+        "Fan | alternate blades": {
+          "0": 1090
+        },
+        "Nurse wood | alternating serrate blades": {},
+        "Short shoots | alternate foliage": {},
+        "Renewal | petioles and blades": {
+          "0": 575,
+          "1": 1
+        },
+        "Original autumn leaves | What Winter Keeps": {},
+        "Original young autumn leaves | Under the Young Wood": {}
+      },
+      "original_living_color_values": {
+        "Yoshino | leaf flush 00": 0.02977907657623291,
+        "Yoshino | leaf flush 01": 0.02977907657623291,
+        "Yoshino | leaf flush 02": 0.02977907657623291,
+        "Yoshino | leaf flush 03": 0.02977907657623291,
+        "Yoshino | leaf flush 04": 0.02977907657623291,
+        "Yoshino | leaf flush 05": 0.02977907657623291,
+        "Yoshino | leaf flush 06": 0.02977907657623291,
+        "Yoshino | leaf flush 07": 0.02977907657623291,
+        "Yoshino | leaf flush 08": 0.02977907657623291,
+        "Yoshino | leaf flush 09": 0.02977907657623291
+      }
+    }
+  ]
+}

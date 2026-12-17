@@ -1,0 +1,1286 @@
+{
+  "body_sha256": "99896830b3a27dbf3573dcea3a11c15a0dc370dbe195d64f41c3b7226f036e25",
+  "previous_sha256": "ff37f74dc2ec466a2715c740df2efbc0318c06500b976e1557366bbdaa90b461",
+  "chapter": "scaffold",
+  "preserved_exact_original_physical_sources_and_optics": {
+    "original_data_digest": "bf3059483868510519d6d447127307e10e36f81af2f1dc6f9bff7b6e6b0849bf",
+    "unchanged_cameras_digest": "fddeebed02a23fae0d1dd34b7fa55165e4705ba81385ce0d1159367d95c3714d",
+    "original_shapes_digest": "3a25c697c527d9b0e0a64c18df8a7a63bc53a0ee4e5526c210c805fa4a3dda7e",
+    "original_annual_actions_digest": "3ba3f5057d7a938976b435b11b361f7d6456cee442181f7eb5000f2ec589be1b",
+    "mesh_vertices": 3717186,
+    "key_count": 11880
+  },
+  "rows": [
+    {
+      "frame": 1,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "06 • Whip and scaffold foliage": 9,
+          "07 • Copper terminal flush": 5,
+          "Nurse wood | alternating serrate blades": 4,
+          "Spring extensions | leader and eight scaffolds": 7
+        },
+        "all_visible_instances_identical_signature": "9f9f35a1dc69663926bd4f6ccac2678df71652bd102b88b520f6430d2781f22b"
+      },
+      "original_stations_sample": null
+    },
+    {
+      "frame": 8,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "06 • Whip and scaffold foliage": 11,
+          "07 • Copper terminal flush": 5,
+          "Nurse wood | alternating serrate blades": 8,
+          "Spring extensions | leader and eight scaffolds": 11
+        },
+        "all_visible_instances_identical_signature": "a65f2f39e78ba0882e33fe383ae87170d52e0fca2b66e6c3bfc06b0c5f0b3b80"
+      },
+      "original_stations_sample": null
+    },
+    {
+      "frame": 22,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "06 • Whip and scaffold foliage": 16,
+          "07 • Copper terminal flush": 5,
+          "Nurse wood | alternating serrate blades": 19,
+          "Spring extensions | leader and eight scaffolds": 18
+        },
+        "all_visible_instances_identical_signature": "8b6890020bf7af2fa8ab1eaa74d5e14f2780c0f82f4e6784141076c7515d5483"
+      },
+      "original_stations_sample": {
+        "06 • Whip and scaffold foliage": {
+          "registered_original_visible_sites": 16,
+          "registered_on_original_shoot": 16,
+          "barely_delayed": 0,
+          "strong_local_delay": 0,
+          "point_color_update": 0,
+          "original_base_Pigment_style00": 0.0,
+          "derived_phase_offset_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 0,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "07 • Copper terminal flush": {
+          "registered_original_visible_sites": 5,
+          "registered_on_original_shoot": 5,
+          "barely_delayed": 0,
+          "strong_local_delay": 0,
+          "point_color_update": 0,
+          "original_base_Pigment_style00": 0.0,
+          "derived_phase_offset_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 0,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Nurse wood | alternating serrate blades": {
+          "registered_original_visible_sites": 19,
+          "registered_on_original_shoot": 19,
+          "barely_delayed": 0,
+          "strong_local_delay": 0,
+          "point_color_update": 0,
+          "original_base_Pigment_style00": 0.0,
+          "derived_phase_offset_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 0,
+          "original_post_flight_largest_absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 34,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "06 • Whip and scaffold foliage": 20,
+          "07 • Copper terminal flush": 5,
+          "Nurse wood | alternating serrate blades": 34,
+          "Spring extensions | leader and eight scaffolds": 24
+        },
+        "all_visible_instances_identical_signature": "4241b1c2ed63cfd744f32a7d69a5f62a4ea75e419b8d1ab5f00cff8456318870"
+      },
+      "original_stations_sample": null
+    },
+    {
+      "frame": 40,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "06 • Whip and scaffold foliage": 22,
+          "07 • Copper terminal flush": 5,
+          "Nurse wood | alternating serrate blades": 41,
+          "Spring extensions | leader and eight scaffolds": 27
+        },
+        "all_visible_instances_identical_signature": "06bf7fd0f93f5c943c264c17f87e515e031b86fffdc0c55a618ee23824d0d558"
+      },
+      "original_stations_sample": {
+        "06 • Whip and scaffold foliage": {
+          "registered_original_visible_sites": 22,
+          "registered_on_original_shoot": 15,
+          "barely_delayed": 1,
+          "strong_local_delay": 11,
+          "point_color_update": 13,
+          "original_base_Pigment_style00": 0.6258506774902344,
+          "derived_phase_offset_quantiles": [
+            -0.4155111584477383,
+            -0.41239534005281325,
+            -0.12877430445377977,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 7,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "07 • Copper terminal flush": {
+          "registered_original_visible_sites": 5,
+          "registered_on_original_shoot": 5,
+          "barely_delayed": 1,
+          "strong_local_delay": 4,
+          "point_color_update": 5,
+          "original_base_Pigment_style00": 0.6258506774902344,
+          "derived_phase_offset_quantiles": [
+            -0.39613568741442007,
+            -0.39053350123213226,
+            -0.3257101834274212,
+            -0.05333041671064262,
+            -0.0001352772493627108
+          ],
+          "protected_free_flight_and_terminal_points": 0,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Nurse wood | alternating serrate blades": {
+          "registered_original_visible_sites": 41,
+          "registered_on_original_shoot": 35,
+          "barely_delayed": 5,
+          "strong_local_delay": 25,
+          "point_color_update": 35,
+          "original_base_Pigment_style00": 0.6258506774902344,
+          "derived_phase_offset_quantiles": [
+            -0.4158297729143628,
+            -0.40854278294582247,
+            -0.3446188143581753,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 6,
+          "original_post_flight_largest_absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 47.5,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "06 • Whip and scaffold foliage": 23,
+          "07 • Copper terminal flush": 5,
+          "Nurse wood | alternating serrate blades": 46,
+          "Spring extensions | leader and eight scaffolds": 34
+        },
+        "all_visible_instances_identical_signature": "b290ab393effe9aa906a1316726cbffa866da4981d46c1342580e8ecb71166e8"
+      },
+      "original_stations_sample": {
+        "06 • Whip and scaffold foliage": {
+          "registered_original_visible_sites": 23,
+          "registered_on_original_shoot": 12,
+          "barely_delayed": 2,
+          "strong_local_delay": 10,
+          "point_color_update": 12,
+          "original_base_Pigment_style00": 0.8997857570648193,
+          "derived_phase_offset_quantiles": [
+            -0.2628456604740514,
+            -0.23793500641035695,
+            -0.0020173386885072447,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 11,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "07 • Copper terminal flush": {
+          "registered_original_visible_sites": 5,
+          "registered_on_original_shoot": 2,
+          "barely_delayed": 1,
+          "strong_local_delay": 1,
+          "point_color_update": 2,
+          "original_base_Pigment_style00": 0.8997857570648193,
+          "derived_phase_offset_quantiles": [
+            -0.25948346709492914,
+            -0.15846223803501203,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 3,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Nurse wood | alternating serrate blades": {
+          "registered_original_visible_sites": 46,
+          "registered_on_original_shoot": 21,
+          "barely_delayed": 7,
+          "strong_local_delay": 10,
+          "point_color_update": 18,
+          "original_base_Pigment_style00": 0.8997857570648193,
+          "derived_phase_offset_quantiles": [
+            -0.27784418787187676,
+            -0.23909735569772028,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 25,
+          "original_post_flight_largest_absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 48,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "06 • Whip and scaffold foliage": 23,
+          "07 • Copper terminal flush": 5,
+          "Nurse wood | alternating serrate blades": 46,
+          "Spring extensions | leader and eight scaffolds": 32
+        },
+        "all_visible_instances_identical_signature": "6e366a230296a39475afa200ba6a78d84fda2fba899f1bf2607035bcdc5239a8"
+      },
+      "original_stations_sample": {
+        "06 • Whip and scaffold foliage": {
+          "registered_original_visible_sites": 23,
+          "registered_on_original_shoot": 12,
+          "barely_delayed": 2,
+          "strong_local_delay": 8,
+          "point_color_update": 12,
+          "original_base_Pigment_style00": 0.9142736196517944,
+          "derived_phase_offset_quantiles": [
+            -0.24413882514875654,
+            -0.20834593854920608,
+            -0.0001883722709482366,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 11,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "07 • Copper terminal flush": {
+          "registered_original_visible_sites": 5,
+          "registered_on_original_shoot": 2,
+          "barely_delayed": 1,
+          "strong_local_delay": 1,
+          "point_color_update": 2,
+          "original_base_Pigment_style00": 0.9142736196517944,
+          "derived_phase_offset_quantiles": [
+            -0.23463692369443656,
+            -0.14153086833709128,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 3,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Nurse wood | alternating serrate blades": {
+          "registered_original_visible_sites": 46,
+          "registered_on_original_shoot": 18,
+          "barely_delayed": 7,
+          "strong_local_delay": 9,
+          "point_color_update": 17,
+          "original_base_Pigment_style00": 0.9142736196517944,
+          "derived_phase_offset_quantiles": [
+            -0.2590980195910436,
+            -0.2066445450025402,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 28,
+          "original_post_flight_largest_absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 48.5,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "06 • Whip and scaffold foliage": 23,
+          "07 • Copper terminal flush": 5,
+          "Nurse wood | alternating serrate blades": 43,
+          "Spring extensions | leader and eight scaffolds": 32
+        },
+        "all_visible_instances_identical_signature": "d55b257a293d5c8f2bf805e3535e1c4838533c5cd8ee54f90d7d834573dc02bd"
+      },
+      "original_stations_sample": {
+        "06 • Whip and scaffold foliage": {
+          "registered_original_visible_sites": 23,
+          "registered_on_original_shoot": 12,
+          "barely_delayed": 2,
+          "strong_local_delay": 7,
+          "point_color_update": 11,
+          "original_base_Pigment_style00": 0.9281947016716003,
+          "derived_phase_offset_quantiles": [
+            -0.22352051912986065,
+            -0.17738715924657214,
+            -1.0935696792557792e-16,
+            -1.0935696792557792e-16,
+            -1.0935696792557792e-16
+          ],
+          "protected_free_flight_and_terminal_points": 11,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "07 • Copper terminal flush": {
+          "registered_original_visible_sites": 5,
+          "registered_on_original_shoot": 2,
+          "barely_delayed": 1,
+          "strong_local_delay": 1,
+          "point_color_update": 2,
+          "original_base_Pigment_style00": 0.9281947016716003,
+          "derived_phase_offset_quantiles": [
+            -0.20720496697204022,
+            -0.12439168053582195,
+            -1.0935696792557792e-16,
+            -1.0935696792557792e-16,
+            -1.0935696792557792e-16
+          ],
+          "protected_free_flight_and_terminal_points": 3,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Nurse wood | alternating serrate blades": {
+          "registered_original_visible_sites": 43,
+          "registered_on_original_shoot": 17,
+          "barely_delayed": 6,
+          "strong_local_delay": 9,
+          "point_color_update": 15,
+          "original_base_Pigment_style00": 0.9281947016716003,
+          "derived_phase_offset_quantiles": [
+            -0.2397819626674755,
+            -0.1750194074193431,
+            -1.0935696792557792e-16,
+            -1.0935696792557792e-16,
+            -1.0935696792557792e-16
+          ],
+          "protected_free_flight_and_terminal_points": 26,
+          "original_post_flight_largest_absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 56,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "06 • Whip and scaffold foliage": 14,
+          "07 • Copper terminal flush": 4,
+          "Nurse wood | alternating serrate blades": 29,
+          "Spring extensions | leader and eight scaffolds": 24
+        },
+        "all_visible_instances_identical_signature": "2c81345a64c58379989ef2ae6f3ba41630994b77f2f9be79afba422d21ec55fc"
+      },
+      "original_stations_sample": {
+        "06 • Whip and scaffold foliage": {
+          "registered_original_visible_sites": 14,
+          "registered_on_original_shoot": 2,
+          "barely_delayed": 0,
+          "strong_local_delay": 0,
+          "point_color_update": 0,
+          "original_base_Pigment_style00": 1.0598160028457642,
+          "derived_phase_offset_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 12,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "07 • Copper terminal flush": {
+          "registered_original_visible_sites": 4,
+          "registered_on_original_shoot": 1,
+          "barely_delayed": 0,
+          "strong_local_delay": 0,
+          "point_color_update": 0,
+          "original_base_Pigment_style00": 1.0598160028457642,
+          "derived_phase_offset_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 3,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Nurse wood | alternating serrate blades": {
+          "registered_original_visible_sites": 29,
+          "registered_on_original_shoot": 4,
+          "barely_delayed": 0,
+          "strong_local_delay": 0,
+          "point_color_update": 0,
+          "original_base_Pigment_style00": 1.0598160028457642,
+          "derived_phase_offset_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 25,
+          "original_post_flight_largest_absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 64,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "06 • Whip and scaffold foliage": 6,
+          "07 • Copper terminal flush": 1,
+          "Nurse wood | alternating serrate blades": 8,
+          "Spring extensions | leader and eight scaffolds": 4,
+          "Original young autumn leaves | Under the Young Wood": 28
+        },
+        "all_visible_instances_identical_signature": "6e58bd619a6d6908b258836a6b084e03980b86d4123c114bcd83118f75368e75"
+      },
+      "original_stations_sample": {
+        "06 • Whip and scaffold foliage": {
+          "registered_original_visible_sites": 6,
+          "registered_on_original_shoot": 0,
+          "barely_delayed": 0,
+          "strong_local_delay": 0,
+          "point_color_update": 0,
+          "original_base_Pigment_style00": 0.47191837430000305,
+          "derived_phase_offset_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 6,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "07 • Copper terminal flush": {
+          "registered_original_visible_sites": 1,
+          "registered_on_original_shoot": 0,
+          "barely_delayed": 0,
+          "strong_local_delay": 0,
+          "point_color_update": 0,
+          "original_base_Pigment_style00": 0.47191837430000305,
+          "derived_phase_offset_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 1,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Nurse wood | alternating serrate blades": {
+          "registered_original_visible_sites": 8,
+          "registered_on_original_shoot": 0,
+          "barely_delayed": 0,
+          "strong_local_delay": 0,
+          "point_color_update": 0,
+          "original_base_Pigment_style00": 0.47191837430000305,
+          "derived_phase_offset_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 8,
+          "original_post_flight_largest_absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 67,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "Original young autumn leaves | Under the Young Wood": 28
+        },
+        "all_visible_instances_identical_signature": "651c5f30711cc5a9d276297bab3ad4d82f6c1ec7db3421ea4df3167e1c214260"
+      },
+      "original_stations_sample": {}
+    },
+    {
+      "frame": 91,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "Original young autumn leaves | Under the Young Wood": 28
+        },
+        "all_visible_instances_identical_signature": "1d1582290dc6aea763c64202c13b874430ecf949fe136d16348df046560f31c6"
+      },
+      "original_stations_sample": null
+    },
+    {
+      "frame": 120,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "06 • Whip and scaffold foliage": 17,
+          "07 • Copper terminal flush": 5,
+          "Nurse wood | alternating serrate blades": 56,
+          "Spring extensions | leader and eight scaffolds": 56,
+          "Short shoots | alternate foliage": 42,
+          "Original young autumn leaves | Under the Young Wood": 5
+        },
+        "all_visible_instances_identical_signature": "cbfa6ec8c5aa7724e6ba330a781c64f1b6a01ed983067457555a943ab5f5ddcc"
+      },
+      "original_stations_sample": null
+    },
+    {
+      "frame": 146,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "06 • Whip and scaffold foliage": 16,
+          "07 • Copper terminal flush": 5,
+          "Nurse wood | alternating serrate blades": 81,
+          "Spring extensions | leader and eight scaffolds": 70,
+          "Short shoots | alternate foliage": 56
+        },
+        "all_visible_instances_identical_signature": "ebbd29ebadff76ff010e1ea93ba0e935ae1ec2ec35e9bb0dfc0a0b42610563a1"
+      },
+      "original_stations_sample": null
+    },
+    {
+      "frame": 155,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "06 • Whip and scaffold foliage": 16,
+          "07 • Copper terminal flush": 5,
+          "Nurse wood | alternating serrate blades": 75,
+          "Spring extensions | leader and eight scaffolds": 67,
+          "Short shoots | alternate foliage": 52
+        },
+        "all_visible_instances_identical_signature": "62e5f4c8678ba4146ada6894b31f83b011c1a50a23789ddcf116babc723b07ab"
+      },
+      "original_stations_sample": null
+    },
+    {
+      "frame": 165,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "06 • Whip and scaffold foliage": 8,
+          "07 • Copper terminal flush": 2,
+          "Nurse wood | alternating serrate blades": 24,
+          "Spring extensions | leader and eight scaffolds": 25,
+          "Short shoots | alternate foliage": 13,
+          "Original young autumn leaves | Under the Young Wood": 54
+        },
+        "all_visible_instances_identical_signature": "01208d8a637d28872af3294c921ca6717f3824e8aef3d8164c4d5917bb5743fe"
+      },
+      "original_stations_sample": null
+    },
+    {
+      "frame": 171,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "Original young autumn leaves | Under the Young Wood": 54
+        },
+        "all_visible_instances_identical_signature": "ab558a46bfd2c4f40c681410a22602ed7912ea8bd73a24909595dd38ae47cd40"
+      },
+      "original_stations_sample": null
+    },
+    {
+      "frame": 233,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "06 • Whip and scaffold foliage": 18,
+          "07 • Copper terminal flush": 5,
+          "Nurse wood | alternating serrate blades": 183,
+          "Spring extensions | leader and eight scaffolds": 116,
+          "Short shoots | alternate foliage": 96
+        },
+        "all_visible_instances_identical_signature": "26ee2cb131931fb98555f62a5733ef39959832ab3a22a46f2ef64df2a4349f53"
+      },
+      "original_stations_sample": null
+    },
+    {
+      "frame": 547,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "06 • Whip and scaffold foliage": 83,
+          "07 • Copper terminal flush": 5,
+          "Nurse wood | alternating serrate blades": 273,
+          "Spring extensions | leader and eight scaffolds": 805,
+          "Short shoots | alternate foliage": 208
+        },
+        "all_visible_instances_identical_signature": "84745b766fd4b40ae68057aafc16b4567e61d4287b3c9f80785709acd9f92970"
+      },
+      "original_stations_sample": null
+    },
+    {
+      "frame": 727,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "06 • Whip and scaffold foliage": 303,
+          "01 • Flowering spurs": 23,
+          "03 • Axillary clusters": 36,
+          "04 • Leaf fans": 45,
+          "05 • Scattered petals": 15,
+          "Nurse wood | alternating serrate blades": 266,
+          "Nurse wood | first axillary flowers": 49,
+          "Nurse wood | first drifting petals": 16,
+          "Spring extensions | leader and eight scaffolds": 742,
+          "Short shoots | alternate foliage": 227,
+          "Short shoots | axillary flowers": 11,
+          "Short shoots | scatter": 5,
+          "Original young autumn leaves | Under the Young Wood": 475
+        },
+        "all_visible_instances_identical_signature": "ef6e52c8703c12515d1acebefdca33c28a16db1d651efa4307c3cd0f35e45b82"
+      },
+      "original_stations_sample": null
+    },
+    {
+      "frame": 836,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "06 • Whip and scaffold foliage": 1331,
+          "01 • Flowering spurs": 317,
+          "03 • Axillary clusters": 1012,
+          "04 • Leaf fans": 2392,
+          "05 • Scattered petals": 780,
+          "Nurse wood | alternating serrate blades": 480,
+          "Nurse wood | first axillary flowers": 41,
+          "Nurse wood | first drifting petals": 27,
+          "Spring extensions | leader and eight scaffolds": 1095,
+          "Short shoots | alternate foliage": 476,
+          "Short shoots | axillary flowers": 9,
+          "Short shoots | scatter": 7,
+          "Original young autumn leaves | Under the Young Wood": 475
+        },
+        "all_visible_instances_identical_signature": "b9e1ab026952d17f3fff89313c07ea1e6ed4f5ab3d0a569c0bf38f26c72e9de0"
+      },
+      "original_stations_sample": null
+    },
+    {
+      "frame": 873,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "06 • Whip and scaffold foliage": 7,
+          "01 • Flowering spurs": 561,
+          "04 • Leaf fans": 5485,
+          "Nurse wood | alternating serrate blades": 483,
+          "Spring extensions | leader and eight scaffolds": 1095,
+          "Short shoots | alternate foliage": 516,
+          "Pioneer | Fan 01 | B03": 18,
+          "Pioneer | Fan 03 | B05": 14,
+          "Pioneer | Fan 06 | B04": 18,
+          "Pioneer | Fan 07 | B02": 36
+        },
+        "all_visible_instances_identical_signature": "46be528d293410c3f83725c08b9140d0b4d2b261599ecca2b9d2338b2e4f35c2"
+      },
+      "original_stations_sample": null
+    },
+    {
+      "frame": 882,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "06 • Whip and scaffold foliage": 7,
+          "01 • Flowering spurs": 561,
+          "04 • Leaf fans": 5585,
+          "Nurse wood | alternating serrate blades": 483,
+          "Spring extensions | leader and eight scaffolds": 1095,
+          "Short shoots | alternate foliage": 516,
+          "Pioneer | Fan 01 | B03": 18,
+          "Pioneer | Fan 03 | B05": 15,
+          "Pioneer | Fan 06 | B04": 18,
+          "Pioneer | Fan 07 | B02": 36
+        },
+        "all_visible_instances_identical_signature": "2e0b273509d4ed186eb46e8587e375d00612b949d829989cc824aed04f608d1f"
+      },
+      "original_stations_sample": {
+        "04 • Leaf fans": {
+          "registered_original_visible_sites": 5585,
+          "registered_on_original_shoot": 3896,
+          "barely_delayed": 937,
+          "strong_local_delay": 2531,
+          "point_color_update": 3784,
+          "original_base_Pigment_style00": 0.7084727883338928,
+          "derived_phase_offset_quantiles": [
+            -0.4148730432061483,
+            -0.3628662287654901,
+            -0.045468429418287694,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 1689,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "06 • Whip and scaffold foliage": {
+          "registered_original_visible_sites": 7,
+          "registered_on_original_shoot": 5,
+          "barely_delayed": 1,
+          "strong_local_delay": 3,
+          "point_color_update": 5,
+          "original_base_Pigment_style00": 0.7084727883338928,
+          "derived_phase_offset_quantiles": [
+            -0.29155626726254663,
+            -0.283925501259306,
+            -0.07406090698159093,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 2,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Nurse wood | alternating serrate blades": {
+          "registered_original_visible_sites": 483,
+          "registered_on_original_shoot": 325,
+          "barely_delayed": 59,
+          "strong_local_delay": 241,
+          "point_color_update": 321,
+          "original_base_Pigment_style00": 0.7084727883338928,
+          "derived_phase_offset_quantiles": [
+            -0.4148730432061483,
+            -0.40974235912779133,
+            -0.079580786092118,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 158,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Short shoots | alternate foliage": {
+          "registered_original_visible_sites": 516,
+          "registered_on_original_shoot": 350,
+          "barely_delayed": 43,
+          "strong_local_delay": 278,
+          "point_color_update": 346,
+          "original_base_Pigment_style00": 0.7084727883338928,
+          "derived_phase_offset_quantiles": [
+            -0.4148730432061483,
+            -0.4114476980226897,
+            -0.11468196829633248,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 166,
+          "original_post_flight_largest_absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 889.5,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "06 • Whip and scaffold foliage": 7,
+          "01 • Flowering spurs": 561,
+          "04 • Leaf fans": 5293,
+          "Nurse wood | alternating serrate blades": 446,
+          "Spring extensions | leader and eight scaffolds": 1030,
+          "Short shoots | alternate foliage": 480,
+          "Pioneer | Fan 01 | B03": 18,
+          "Pioneer | Fan 03 | B05": 13,
+          "Pioneer | Fan 06 | B04": 17,
+          "Pioneer | Fan 07 | B02": 32
+        },
+        "all_visible_instances_identical_signature": "bc4bc9d26e33b3c2c0b469d80a022d5ef737c3562861a8b2903853ff761e3f4b"
+      },
+      "original_stations_sample": {
+        "04 • Leaf fans": {
+          "registered_original_visible_sites": 5293,
+          "registered_on_original_shoot": 1991,
+          "barely_delayed": 1100,
+          "strong_local_delay": 411,
+          "point_color_update": 1881,
+          "original_base_Pigment_style00": 0.9542590975761414,
+          "derived_phase_offset_quantiles": [
+            -0.20260308838043886,
+            -0.06608617247416632,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 3302,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "06 • Whip and scaffold foliage": {
+          "registered_original_visible_sites": 7,
+          "registered_on_original_shoot": 3,
+          "barely_delayed": 3,
+          "strong_local_delay": 0,
+          "point_color_update": 3,
+          "original_base_Pigment_style00": 0.9542590975761414,
+          "derived_phase_offset_quantiles": [
+            -0.01944851976158567,
+            -0.011924326293100895,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 4,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Nurse wood | alternating serrate blades": {
+          "registered_original_visible_sites": 446,
+          "registered_on_original_shoot": 172,
+          "barely_delayed": 82,
+          "strong_local_delay": 48,
+          "point_color_update": 166,
+          "original_base_Pigment_style00": 0.9542590975761414,
+          "derived_phase_offset_quantiles": [
+            -0.20115152073630369,
+            -0.08581787040762423,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 274,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Short shoots | alternate foliage": {
+          "registered_original_visible_sites": 480,
+          "registered_on_original_shoot": 191,
+          "barely_delayed": 86,
+          "strong_local_delay": 62,
+          "point_color_update": 184,
+          "original_base_Pigment_style00": 0.9542590975761414,
+          "derived_phase_offset_quantiles": [
+            -0.20254218309034494,
+            -0.09714572387345437,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 289,
+          "original_post_flight_largest_absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 890,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "06 • Whip and scaffold foliage": 7,
+          "01 • Flowering spurs": 561,
+          "04 • Leaf fans": 5202,
+          "Nurse wood | alternating serrate blades": 438,
+          "Spring extensions | leader and eight scaffolds": 1016,
+          "Short shoots | alternate foliage": 471,
+          "Pioneer | Fan 01 | B03": 18,
+          "Pioneer | Fan 03 | B05": 12,
+          "Pioneer | Fan 06 | B04": 17,
+          "Pioneer | Fan 07 | B02": 32
+        },
+        "all_visible_instances_identical_signature": "c529ca4ed0936802511c45d34252a4a249327b92114541690bbd5cbb90124289"
+      },
+      "original_stations_sample": {
+        "04 • Leaf fans": {
+          "registered_original_visible_sites": 5203,
+          "registered_on_original_shoot": 1863,
+          "barely_delayed": 1106,
+          "strong_local_delay": 275,
+          "point_color_update": 1748,
+          "original_base_Pigment_style00": 0.9663647413253784,
+          "derived_phase_offset_quantiles": [
+            -0.18111402091702408,
+            -0.05013523105249625,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 3340,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "06 • Whip and scaffold foliage": {
+          "registered_original_visible_sites": 7,
+          "registered_on_original_shoot": 3,
+          "barely_delayed": 3,
+          "strong_local_delay": 0,
+          "point_color_update": 3,
+          "original_base_Pigment_style00": 0.9663647413253784,
+          "derived_phase_offset_quantiles": [
+            -0.010802873169038999,
+            -0.006934954379265955,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 4,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Nurse wood | alternating serrate blades": {
+          "registered_original_visible_sites": 438,
+          "registered_on_original_shoot": 163,
+          "barely_delayed": 84,
+          "strong_local_delay": 35,
+          "point_color_update": 155,
+          "original_base_Pigment_style00": 0.9663647413253784,
+          "derived_phase_offset_quantiles": [
+            -0.17773683617593328,
+            -0.06560532025947093,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 275,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Short shoots | alternate foliage": {
+          "registered_original_visible_sites": 471,
+          "registered_on_original_shoot": 180,
+          "barely_delayed": 88,
+          "strong_local_delay": 43,
+          "point_color_update": 168,
+          "original_base_Pigment_style00": 0.9663647413253784,
+          "derived_phase_offset_quantiles": [
+            -0.18037895894243403,
+            -0.07381728139149411,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 291,
+          "original_post_flight_largest_absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 890.5,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "06 • Whip and scaffold foliage": 7,
+          "01 • Flowering spurs": 561,
+          "02 • Imbricate buds": 3,
+          "04 • Leaf fans": 5101,
+          "Nurse wood | alternating serrate blades": 428,
+          "Spring extensions | leader and eight scaffolds": 995,
+          "Short shoots | alternate foliage": 464,
+          "Pioneer | Fan 01 | B03": 17,
+          "Pioneer | Fan 03 | B05": 12,
+          "Pioneer | Fan 06 | B04": 16,
+          "Pioneer | Fan 07 | B02": 31
+        },
+        "all_visible_instances_identical_signature": "bf0a3040dcadbed6887482bd41f61493d5d561cd05332119de3d69d07721a356"
+      },
+      "original_stations_sample": {
+        "04 • Leaf fans": {
+          "registered_original_visible_sites": 5102,
+          "registered_on_original_shoot": 1727,
+          "barely_delayed": 1161,
+          "strong_local_delay": 178,
+          "point_color_update": 1624,
+          "original_base_Pigment_style00": 0.9778265953063965,
+          "derived_phase_offset_quantiles": [
+            -0.16100222769174263,
+            -0.03636134590832697,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 3375,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "06 • Whip and scaffold foliage": {
+          "registered_original_visible_sites": 7,
+          "registered_on_original_shoot": 3,
+          "barely_delayed": 3,
+          "strong_local_delay": 0,
+          "point_color_update": 3,
+          "original_base_Pigment_style00": 0.9778265953063965,
+          "derived_phase_offset_quantiles": [
+            -0.005186928576449168,
+            -0.003582006523156119,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 4,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Nurse wood | alternating serrate blades": {
+          "registered_original_visible_sites": 428,
+          "registered_on_original_shoot": 151,
+          "barely_delayed": 92,
+          "strong_local_delay": 28,
+          "point_color_update": 143,
+          "original_base_Pigment_style00": 0.9778265953063965,
+          "derived_phase_offset_quantiles": [
+            -0.1531350161322562,
+            -0.046365912119102376,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 277,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Short shoots | alternate foliage": {
+          "registered_original_visible_sites": 464,
+          "registered_on_original_shoot": 165,
+          "barely_delayed": 92,
+          "strong_local_delay": 26,
+          "point_color_update": 156,
+          "original_base_Pigment_style00": 0.9778265953063965,
+          "derived_phase_offset_quantiles": [
+            -0.1569842517764063,
+            -0.05628420027795338,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 299,
+          "original_post_flight_largest_absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 896,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "06 • Whip and scaffold foliage": 5,
+          "01 • Flowering spurs": 561,
+          "02 • Imbricate buds": 1116,
+          "04 • Leaf fans": 3578,
+          "Nurse wood | alternating serrate blades": 305,
+          "Nurse wood | first buds": 19,
+          "Spring extensions | leader and eight scaffolds": 704,
+          "Short shoots | alternate foliage": 333,
+          "Short shoots | winter tips": 3,
+          "Pioneer | Fan 01 | B03": 11,
+          "Pioneer | Fan 03 | B05": 10,
+          "Pioneer | Fan 06 | B04": 11,
+          "Pioneer | Fan 07 | B02": 19
+        },
+        "all_visible_instances_identical_signature": "bc3a6a40291106b5e1c5aca23297e45733c27bbe8217417d69c45fdb552e164a"
+      },
+      "original_stations_sample": {
+        "04 • Leaf fans": {
+          "registered_original_visible_sites": 3579,
+          "registered_on_original_shoot": 440,
+          "barely_delayed": 0,
+          "strong_local_delay": 0,
+          "point_color_update": 0,
+          "original_base_Pigment_style00": 1.0598161220550537,
+          "derived_phase_offset_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 3139,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "06 • Whip and scaffold foliage": {
+          "registered_original_visible_sites": 5,
+          "registered_on_original_shoot": 0,
+          "barely_delayed": 0,
+          "strong_local_delay": 0,
+          "point_color_update": 0,
+          "original_base_Pigment_style00": 1.0598161220550537,
+          "derived_phase_offset_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 5,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Nurse wood | alternating serrate blades": {
+          "registered_original_visible_sites": 305,
+          "registered_on_original_shoot": 35,
+          "barely_delayed": 0,
+          "strong_local_delay": 0,
+          "point_color_update": 0,
+          "original_base_Pigment_style00": 1.0598161220550537,
+          "derived_phase_offset_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 270,
+          "original_post_flight_largest_absolute_delta": 0.0
+        },
+        "Short shoots | alternate foliage": {
+          "registered_original_visible_sites": 333,
+          "registered_on_original_shoot": 43,
+          "barely_delayed": 0,
+          "strong_local_delay": 0,
+          "point_color_update": 0,
+          "original_base_Pigment_style00": 1.0598161220550537,
+          "derived_phase_offset_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "protected_free_flight_and_terminal_points": 290,
+          "original_post_flight_largest_absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "frame": 906,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "01 • Flowering spurs": 561,
+          "02 • Imbricate buds": 3000,
+          "Nurse wood | first buds": 38,
+          "Short shoots | winter tips": 3,
+          "Original young autumn leaves | Under the Young Wood": 475
+        },
+        "all_visible_instances_identical_signature": "54b2d340a89224d35ee8d3a5bfd1c57b5c0cde3a460c108d19f54ea9d4ba8f8f"
+      },
+      "original_stations_sample": {}
+    },
+    {
+      "frame": 1012,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "01 • Flowering spurs": 1269,
+          "02 • Imbricate buds": 4758,
+          "Fan | dormant buds": 27,
+          "Original young autumn leaves | Under the Young Wood": 475
+        },
+        "all_visible_instances_identical_signature": "bbff8f0417a5a3d70b07f498e6e1a6c6b72a12ff6df2f6781036b7a4388f69f9"
+      },
+      "original_stations_sample": null
+    },
+    {
+      "frame": 1282,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "01 • Flowering spurs": 4176,
+          "03 • Axillary clusters": 1251,
+          "04 • Leaf fans": 32713,
+          "05 • Scattered petals": 4,
+          "Fan | clustered flowers": 270,
+          "Fan | alternate blades": 8972
+        },
+        "all_visible_instances_identical_signature": "f6532539b319507964c5e40d5733fe6abdb908bf333acaa120c9eac4bc0a9c33"
+      },
+      "original_stations_sample": null
+    },
+    {
+      "frame": 1327,
+      "physical_before_after_equal": {
+        "visible_banks": {
+          "01 • Flowering spurs": 4471,
+          "02 • Imbricate buds": 19760,
+          "Fan | dormant buds": 4486,
+          "Renewal | resting tips 1": 282,
+          "Original young autumn leaves | Under the Young Wood": 475
+        },
+        "all_visible_instances_identical_signature": "3f5390740c163ce0dc285f91180d5925a784845297de8ffd7dbcd38aff7d3bea"
+      },
+      "original_stations_sample": null
+    }
+  ],
+  "registered_temporal_fields": [
+    {
+      "frames": [
+        47.5,
+        48,
+        48.5
+      ],
+      "banks": {
+        "06 • Whip and scaffold foliage": {
+          "original_station_tracks": 11,
+          "largest_pigment_change_per_half_frame": 0.050877206099177785,
+          "p95_pigment_change_per_half_frame": 0.048199355330987556,
+          "still_attached_half_steps": 22,
+          "largest_attached_pigment_change_per_half_frame": 0.050877206099177785,
+          "actual_early_release_half_steps": 0,
+          "largest_original_release_catch_up_per_half_frame": 0.0,
+          "minimum_original_release_progress_increment": 0.0,
+          "minimum_change_per_half_frame": 0.025407277598120448
+        },
+        "07 • Copper terminal flush": {
+          "original_station_tracks": 2,
+          "largest_pigment_change_per_half_frame": 0.04135303874220231,
+          "p95_pigment_change_per_half_frame": 0.041050243828992104,
+          "still_attached_half_steps": 4,
+          "largest_attached_pigment_change_per_half_frame": 0.04135303874220231,
+          "actual_early_release_half_steps": 0,
+          "largest_original_release_catch_up_per_half_frame": 0.0,
+          "minimum_original_release_progress_increment": 0.0,
+          "minimum_change_per_half_frame": 0.015621116439384686
+        },
+        "Nurse wood | alternating serrate blades": {
+          "original_station_tracks": 15,
+          "largest_pigment_change_per_half_frame": 0.050373665537672974,
+          "p95_pigment_change_per_half_frame": 0.04878766665986946,
+          "still_attached_half_steps": 30,
+          "largest_attached_pigment_change_per_half_frame": 0.050373665537672974,
+          "actual_early_release_half_steps": 0,
+          "largest_original_release_catch_up_per_half_frame": 0.0,
+          "minimum_original_release_progress_increment": 0.0,
+          "minimum_change_per_half_frame": 0.017346097424824403
+        }
+      }
+    },
+    {
+      "frames": [
+        889.5,
+        890,
+        890.5
+      ],
+      "banks": {
+        "04 • Leaf fans": {
+          "original_station_tracks": 1624,
+          "largest_pigment_change_per_half_frame": 0.042572810676455686,
+          "p95_pigment_change_per_half_frame": 0.03884715854494175,
+          "still_attached_half_steps": 3248,
+          "largest_attached_pigment_change_per_half_frame": 0.042572810676455686,
+          "actual_early_release_half_steps": 0,
+          "largest_original_release_catch_up_per_half_frame": 0.0,
+          "minimum_original_release_progress_increment": 0.0,
+          "minimum_change_per_half_frame": 0.011481034753860975
+        },
+        "06 • Whip and scaffold foliage": {
+          "original_station_tracks": 3,
+          "largest_pigment_change_per_half_frame": 0.02075129034178369,
+          "p95_pigment_change_per_half_frame": 0.019832917399739747,
+          "still_attached_half_steps": 6,
+          "largest_attached_pigment_change_per_half_frame": 0.02075129034178369,
+          "actual_early_release_half_steps": 0,
+          "largest_original_release_catch_up_per_half_frame": 0.0,
+          "minimum_original_release_progress_increment": 0.0,
+          "minimum_change_per_half_frame": 0.013306137346141278
+        },
+        "Nurse wood | alternating serrate blades": {
+          "original_station_tracks": 143,
+          "largest_pigment_change_per_half_frame": 0.042562128535827304,
+          "p95_pigment_change_per_half_frame": 0.04074914306676272,
+          "still_attached_half_steps": 286,
+          "largest_attached_pigment_change_per_half_frame": 0.042562128535827304,
+          "actual_early_release_half_steps": 0,
+          "largest_original_release_catch_up_per_half_frame": 0.0,
+          "minimum_original_release_progress_increment": 0.0,
+          "minimum_change_per_half_frame": 0.011663247095384355
+        },
+        "Short shoots | alternate foliage": {
+          "original_station_tracks": 156,
+          "largest_pigment_change_per_half_frame": 0.04249879098143883,
+          "p95_pigment_change_per_half_frame": 0.04053373257894458,
+          "still_attached_half_steps": 312,
+          "largest_attached_pigment_change_per_half_frame": 0.04249879098143883,
+          "actual_early_release_half_steps": 0,
+          "largest_original_release_catch_up_per_half_frame": 0.0,
+          "minimum_original_release_progress_increment": 0.0,
+          "minimum_change_per_half_frame": 0.011614222984644096
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "parent_sha256": "8543e4de4adbb2b559628827b6fc8df01462bcbbcb1c9945f9cf4a6e4c9704c3",
+  "layer": "Maple portrait · first fork to crown",
+  "poses": {
+    "fresh": {
+      "camera": "H · Beneath the keys | 7",
+      "frame": 2515,
+      "resolution": [
+        592,
+        448
+      ],
+      "samples": 7
+    },
+    "fresh_oblique": {
+      "camera": "P · Under the raceme | 07",
+      "frame": 2520,
+      "resolution": [
+        592,
+        448
+      ],
+      "samples": 7
+    },
+    "ripening": {
+      "camera": "H · Beneath the keys | 7",
+      "frame": 2564,
+      "resolution": [
+        592,
+        448
+      ],
+      "samples": 7
+    },
+    "flight": {
+      "camera": "Q · One wing to the grass",
+      "frame": 2609,
+      "resolution": [
+        592,
+        448
+      ],
+      "samples": 7
+    }
+  }
+}

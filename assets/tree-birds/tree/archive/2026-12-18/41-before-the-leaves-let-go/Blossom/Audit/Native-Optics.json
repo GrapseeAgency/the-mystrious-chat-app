@@ -1,0 +1,305 @@
+{
+  "native_optics_compared": [
+    {
+      "stage": "first",
+      "frame": 40,
+      "body": "Studio",
+      "unchanged_original_camera": "Yoshino | growing leader",
+      "canvas": [
+        430,
+        550
+      ],
+      "original_optics": [
+        "ORTHO",
+        50.0,
+        36.0,
+        24.0,
+        0.0,
+        0.0,
+        0.10000000149011612,
+        1000.0,
+        true,
+        18.0,
+        2.781543016433716
+      ],
+      "exact_same_camera_matrix": [
+        [
+          0.7547094821929932,
+          -0.030829032883048058,
+          0.6553343534469604,
+          11.809062957763672
+        ],
+        [
+          0.6560591459274292,
+          0.03546462580561638,
+          -0.7538757920265198,
+          -13.584772109985352
+        ],
+        [
+          7.211107089233337e-08,
+          0.9988952875137329,
+          0.04699115827679634,
+          1.5933035612106323
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "shooting_samples": 8,
+      "original_and_after_master_sha": [
+        "ff37f74dc2ec466a2715c740df2efbc0318c06500b976e1557366bbdaa90b461",
+        "99896830b3a27dbf3573dcea3a11c15a0dc370dbe195d64f41c3b7226f036e25"
+      ],
+      "original_and_after_render_sha": [
+        "d98900998ec85f4cb1be6076d9a7859c285caa7a1b5d2d0df5401d4c5ac0ac44",
+        "5761c925226887ddce73cd5376516b2530b4255f105099b44fdd2ecdd1bcc071"
+      ],
+      "strong_rgb16_delta_pixels": 1964,
+      "rgb8_delta_pixels": 2567
+    },
+    {
+      "stage": "scaffold",
+      "frame": 882,
+      "body": "Studio",
+      "unchanged_original_camera": "Yoshino | whole specimen",
+      "canvas": [
+        430,
+        550
+      ],
+      "original_optics": [
+        "ORTHO",
+        50.0,
+        36.0,
+        24.0,
+        0.0,
+        0.0,
+        0.10000000149011612,
+        1000.0,
+        false,
+        10.0,
+        2.799999952316284
+      ],
+      "exact_same_camera_matrix": [
+        [
+          0.7547094821929932,
+          -0.06815101951360703,
+          0.6525097489356995,
+          11.655856132507324
+        ],
+        [
+          0.6560591459274292,
+          0.07839865237474442,
+          -0.7506264448165894,
+          -13.717951774597168
+        ],
+        [
+          7.211107089233337e-08,
+          0.9945899248123169,
+          0.10387930274009705,
+          5.900000095367432
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "shooting_samples": 8,
+      "original_and_after_master_sha": [
+        "ff37f74dc2ec466a2715c740df2efbc0318c06500b976e1557366bbdaa90b461",
+        "99896830b3a27dbf3573dcea3a11c15a0dc370dbe195d64f41c3b7226f036e25"
+      ],
+      "original_and_after_render_sha": [
+        "e29cbb0b39e844ebcb3f5ba9a2a2ecb12f8726067b8c21b9fdfa52fe7cf981ea",
+        "3f3eddcf5fae3c5ef80cf7a771883a8f168f4710a7c392471b1695b3bbcc4496"
+      ],
+      "strong_rgb16_delta_pixels": 6519,
+      "rgb8_delta_pixels": 10351
+    },
+    {
+      "stage": "goldstart",
+      "frame": 1505,
+      "body": "Studio",
+      "unchanged_original_camera": "Yoshino | at the garden wall",
+      "canvas": [
+        440,
+        550
+      ],
+      "original_optics": [
+        "ORTHO",
+        50.0,
+        36.0,
+        24.0,
+        0.0,
+        0.0,
+        0.10000000149011612,
+        1000.0,
+        false,
+        10.0,
+        2.799999952316284
+      ],
+      "exact_same_camera_matrix": [
+        [
+          0.7547094821929932,
+          -0.06815101951360703,
+          0.6525097489356995,
+          11.655860900878906
+        ],
+        [
+          0.6560591459274292,
+          0.07839865237474442,
+          -0.7506264448165894,
+          -13.7179536819458
+        ],
+        [
+          7.211107089233337e-08,
+          0.9945899248123169,
+          0.10387930274009705,
+          5.899953842163086
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "shooting_samples": 8,
+      "original_and_after_master_sha": [
+        "ff37f74dc2ec466a2715c740df2efbc0318c06500b976e1557366bbdaa90b461",
+        "99896830b3a27dbf3573dcea3a11c15a0dc370dbe195d64f41c3b7226f036e25"
+      ],
+      "original_and_after_render_sha": [
+        "7b7dee533d049fe4da90034fc9de85db84d3d8d2fce310ef890d623ea97eb340",
+        "5cea6cc14ee684bf88c991c35d40945734e121eae23be9508303ef470959d9a8"
+      ],
+      "strong_rgb16_delta_pixels": 23761,
+      "rgb8_delta_pixels": 34559
+    },
+    {
+      "stage": "goldmiddle",
+      "frame": 1525,
+      "body": "Studio",
+      "unchanged_original_camera": "Yoshino | at the garden wall",
+      "canvas": [
+        440,
+        550
+      ],
+      "original_optics": [
+        "ORTHO",
+        50.0,
+        36.0,
+        24.0,
+        0.0,
+        0.0,
+        0.10000000149011612,
+        1000.0,
+        false,
+        10.0,
+        2.799999952316284
+      ],
+      "exact_same_camera_matrix": [
+        [
+          0.7547094821929932,
+          -0.06815101951360703,
+          0.6525097489356995,
+          11.655860900878906
+        ],
+        [
+          0.6560591459274292,
+          0.07839865237474442,
+          -0.7506264448165894,
+          -13.7179536819458
+        ],
+        [
+          7.211107089233337e-08,
+          0.9945899248123169,
+          0.10387930274009705,
+          5.899953842163086
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "shooting_samples": 9,
+      "original_and_after_master_sha": [
+        "ff37f74dc2ec466a2715c740df2efbc0318c06500b976e1557366bbdaa90b461",
+        "99896830b3a27dbf3573dcea3a11c15a0dc370dbe195d64f41c3b7226f036e25"
+      ],
+      "original_and_after_render_sha": [
+        "068fd1aa4f19a0cfe59eea87671bc3dfda8b8e9755eac1357db22815ad28fcc2",
+        "9a81b4b8a23ac5c4bb856c81cfb79257de22ed9bd9d92a3c44a59ae7b4a16d6f"
+      ],
+      "strong_rgb16_delta_pixels": 616,
+      "rgb8_delta_pixels": 3556
+    },
+    {
+      "stage": "portrait",
+      "frame": 1746,
+      "body": "Profile",
+      "unchanged_original_camera": "Profile | 390 × 844",
+      "canvas": [
+        390,
+        844
+      ],
+      "original_optics": [
+        "ORTHO",
+        50.0,
+        36.0,
+        24.0,
+        0.0,
+        0.0,
+        0.10000000149011612,
+        1000.0,
+        false,
+        10.0,
+        2.799999952316284
+      ],
+      "exact_same_camera_matrix": [
+        [
+          0.406736820936203,
+          -0.25180724263191223,
+          0.8781561851501465,
+          14.635178565979004
+        ],
+        [
+          0.9135453701019287,
+          0.11211192607879639,
+          -0.3909805119037628,
+          -7.745254039764404
+        ],
+        [
+          -4.923992946714861e-08,
+          0.9612616896629333,
+          0.2756373882293701,
+          7.690479278564453
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "shooting_samples": 8,
+      "original_and_after_master_sha": [
+        "dcab3b4f3f66b6d282909e354f9fc2036f8bb23d8bfa37497c6cc8df70c14715",
+        "6f4b3ddd6121633fef5d9db3ffc3b0dd6e4da05b34224c7d545b2b989ec385f1"
+      ],
+      "original_and_after_render_sha": [
+        "6ab2d8ab5bcd8d67169e05ea5ad7b65c6c31535fdc97c044e77a409de962678e",
+        "219dcdfb6456c38f101808c756e3ddbbb35c0de033399a202137da1cff6dc236"
+      ],
+      "strong_rgb16_delta_pixels": 19459,
+      "rgb8_delta_pixels": 33477
+    }
+  ],
+  "scope": "Actual native rendering before/after exact views. The stills are review-only and not part of the source release."
+}

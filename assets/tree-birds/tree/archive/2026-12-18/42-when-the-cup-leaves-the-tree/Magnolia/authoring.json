@@ -1,0 +1,15 @@
+{
+  "source_commit": "9651710f2bfd3d97660fbe8a6a27b410e61a8e65",
+  "source_tag": "tree-magnolia-41-a-red-seed-on-a-thread",
+  "source_sha256": "1530c7af0b502fff8de4de9e6725e150cb1792dec2390e6e163e34b60d3ad4c4",
+  "master_sha256": "650f209fdd3ebd73130647545c008f5fb8559c7f6b7895856ce880e32d6cee3f",
+  "master_bytes": 103869364,
+  "Blender": "4.3.2",
+  "authored_rig_sha256": "00393de383db94b3c879569b50c1c49be06377e1f4769f45498b002d0ced128e",
+  "pilot_geometry_sha256": "aa9bba564a7c34460e72eb2612ec27b4c52701f23e02da8e8822862adfc2908f",
+  "native_pilot_gates": {
+    "01": "a90d70d27bff330d56df09fdc30a427ee8c42c796616df697286afcb53c174d1",
+    "04": "e389ca790cd5446b833785a0f62e05804a0aa96ff6a66e4d4cbbb6d8105ac26c"
+  },
+  "visual_pilot_sha256": "8aa5442c0db156b85f491038ec28cee78a1f41ce50aed02ae49f7ee366a6e2c7"
+}

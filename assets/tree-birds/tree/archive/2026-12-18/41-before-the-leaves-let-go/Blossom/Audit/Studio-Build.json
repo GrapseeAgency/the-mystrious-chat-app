@@ -1,0 +1,215 @@
+{
+  "title": "Yoshino · Before the Leaves Let Go",
+  "previous_commit": "9651710f2bfd3d97660fbe8a6a27b410e61a8e65",
+  "previous_body": "Yoshino-The-Last-Drift-Studio.blend",
+  "previous_sha256": "ff37f74dc2ec466a2715c740df2efbc0318c06500b976e1557366bbdaa90b461",
+  "banks": [
+    {
+      "bank": "04 • Leaf fans",
+      "source_count": 35521,
+      "original_group": "The Shape of a New Leaf | orchard",
+      "editable_successor_group": "Before the Leaves Let Go | orchard"
+    },
+    {
+      "bank": "06 • Whip and scaffold foliage",
+      "source_count": 1398,
+      "original_group": "The Shape of a New Leaf | young tips",
+      "editable_successor_group": "Before the Leaves Let Go | young tips"
+    },
+    {
+      "bank": "07 • Copper terminal flush",
+      "source_count": 5,
+      "original_group": "The Shape of a New Leaf | Yoshino • 07 • Copper terminal fl",
+      "editable_successor_group": "Before the Leaves Let Go | Yoshino • 07 • Copper terminal f"
+    },
+    {
+      "bank": "Fan | alternate blades",
+      "source_count": 8972,
+      "original_group": "The Shape of a New Leaf | orchard",
+      "editable_successor_group": "Before the Leaves Let Go | orchard"
+    },
+    {
+      "bank": "Nurse wood | alternating serrate blades",
+      "source_count": 841,
+      "original_group": "The Shape of a New Leaf | young tips",
+      "editable_successor_group": "Before the Leaves Let Go | young tips"
+    },
+    {
+      "bank": "Short shoots | alternate foliage",
+      "source_count": 751,
+      "original_group": "The Shape of a New Leaf | young tips",
+      "editable_successor_group": "Before the Leaves Let Go | young tips"
+    },
+    {
+      "bank": "Renewal | petioles and blades",
+      "source_count": 6347,
+      "original_group": "Renewal | blades unfolding with the growing shoot",
+      "editable_successor_group": "Before the Leaves Let Go | Renewal | blades unfolding with the "
+    }
+  ],
+  "original_template_material_slots": [
+    [
+      "Blade 00 | source leaf",
+      0,
+      "Yoshino | leaf flush 00",
+      "Before the Leaves Let Go | leaf flush 00"
+    ],
+    [
+      "Blade 01 | source leaf",
+      0,
+      "Yoshino | leaf flush 01",
+      "Before the Leaves Let Go | leaf flush 01"
+    ],
+    [
+      "Blade 02 | source leaf",
+      0,
+      "Yoshino | leaf flush 02",
+      "Before the Leaves Let Go | leaf flush 02"
+    ],
+    [
+      "Blade 03 | source leaf",
+      0,
+      "Yoshino | leaf flush 03",
+      "Before the Leaves Let Go | leaf flush 03"
+    ],
+    [
+      "Blade 04 | source leaf",
+      0,
+      "Yoshino | leaf flush 04",
+      "Before the Leaves Let Go | leaf flush 04"
+    ],
+    [
+      "Blade 05 | source leaf",
+      0,
+      "Yoshino | leaf flush 05",
+      "Before the Leaves Let Go | leaf flush 05"
+    ],
+    [
+      "Blade 06 | source leaf",
+      0,
+      "Yoshino | leaf flush 06",
+      "Before the Leaves Let Go | leaf flush 06"
+    ],
+    [
+      "Blade 07 | source leaf",
+      0,
+      "Yoshino | leaf flush 07",
+      "Before the Leaves Let Go | leaf flush 07"
+    ],
+    [
+      "Blade 08 | source leaf",
+      0,
+      "Yoshino | leaf flush 08",
+      "Before the Leaves Let Go | leaf flush 08"
+    ],
+    [
+      "Blade 09 | source leaf",
+      0,
+      "Yoshino | leaf flush 09",
+      "Before the Leaves Let Go | leaf flush 09"
+    ],
+    [
+      "Blade 10 | source leaf",
+      0,
+      "Yoshino | leaf flush 00",
+      "Before the Leaves Let Go | leaf flush 00"
+    ],
+    [
+      "Blade 11 | source leaf",
+      0,
+      "Yoshino | leaf flush 01",
+      "Before the Leaves Let Go | leaf flush 01"
+    ],
+    [
+      "Blade 12 | source leaf",
+      0,
+      "Yoshino | leaf flush 02",
+      "Before the Leaves Let Go | leaf flush 02"
+    ],
+    [
+      "Blade 13 | source leaf",
+      0,
+      "Yoshino | leaf flush 03",
+      "Before the Leaves Let Go | leaf flush 03"
+    ],
+    [
+      "Blade 14 | source leaf",
+      0,
+      "Yoshino | leaf flush 04",
+      "Before the Leaves Let Go | leaf flush 04"
+    ],
+    [
+      "Blade 15 | source leaf",
+      0,
+      "Yoshino | leaf flush 05",
+      "Before the Leaves Let Go | leaf flush 05"
+    ],
+    [
+      "Blade 16 | source leaf",
+      0,
+      "Yoshino | leaf flush 06",
+      "Before the Leaves Let Go | leaf flush 06"
+    ],
+    [
+      "Blade 17 | source leaf",
+      0,
+      "Yoshino | leaf flush 07",
+      "Before the Leaves Let Go | leaf flush 07"
+    ],
+    [
+      "Blade 18 | source leaf",
+      0,
+      "Yoshino | leaf flush 08",
+      "Before the Leaves Let Go | leaf flush 08"
+    ],
+    [
+      "Blade 19 | source leaf",
+      0,
+      "Yoshino | leaf flush 09",
+      "Before the Leaves Let Go | leaf flush 09"
+    ],
+    [
+      "Blade 20 | source leaf",
+      0,
+      "Yoshino | leaf flush 00",
+      "Before the Leaves Let Go | leaf flush 00"
+    ],
+    [
+      "Blade 21 | source leaf",
+      0,
+      "Yoshino | leaf flush 01",
+      "Before the Leaves Let Go | leaf flush 01"
+    ]
+  ],
+  "exposure_coefficients": {
+    "canopy_side": 0.48,
+    "local_pocket": 0.43,
+    "individual": 0.09,
+    "native_shelter_weight_range": [
+      0.02,
+      1.0
+    ]
+  },
+  "existing_season_envelope": [
+    0.52,
+    0.6,
+    0.92,
+    0.97
+  ],
+  "pigment_phase_bounds": [
+    0.07,
+    1.055
+  ],
+  "maximum_delay_exponent": 3.42,
+  "inherited_palette_samples_per_face_per_original_material": 25,
+  "old_local_release_threshold": 0.81,
+  "exact_pigment_convergence_before_release": 0.807,
+  "original_leaf_approach_interval": [
+    0.708,
+    0.807
+  ],
+  "preserved": "Original stem, blade, scales, motion, release, settled litter, spring scenes, color keys, camera positions and material textures. Shelter delays (never advances) the original color with a monotone power curve and both inherited key palettes, and smoothly passes through the previous value by release.",
+  "output": "Yoshino-Before-the-Leaves-Let-Go-Studio.blend",
+  "bytes": 79581233,
+  "sha256": "99896830b3a27dbf3573dcea3a11c15a0dc370dbe195d64f41c3b7226f036e25"
+}

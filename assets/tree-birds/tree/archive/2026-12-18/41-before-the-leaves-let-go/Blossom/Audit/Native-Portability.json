@@ -1,0 +1,21 @@
+{
+  "scope": "Streamed decoded Blender contents with overlap for exact pattern scanning. No published byte changed.",
+  "files": [
+    {
+      "filename": "Yoshino-Before-the-Leaves-Let-Go-Studio.blend",
+      "bytes": 79581233,
+      "sha256": "99896830b3a27dbf3573dcea3a11c15a0dc370dbe195d64f41c3b7226f036e25",
+      "decoded_bytes": 517846549,
+      "decoded_sha256": "1a4ad05d843114b00d2fca995baf8291a444ce0177a4739662465698ab828fc0",
+      "host_or_private_patterns_found": []
+    },
+    {
+      "filename": "Yoshino-Before-the-Leaves-Let-Go-Profile.blend",
+      "bytes": 92473097,
+      "sha256": "6f4b3ddd6121633fef5d9db3ffc3b0dd6e4da05b34224c7d545b2b989ec385f1",
+      "decoded_bytes": 580692537,
+      "decoded_sha256": "6da3e2347a2b8d4da92e645ef54c4146944b1a74b226f0aa32e3c5bc93814b1b",
+      "host_or_private_patterns_found": []
+    }
+  ]
+}

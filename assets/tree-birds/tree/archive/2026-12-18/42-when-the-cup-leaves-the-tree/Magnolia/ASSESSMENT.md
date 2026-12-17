@@ -1,0 +1,9 @@
+# Measured continuity
+
+In the parent’s exact native orchard scene, 6,946 observations of stationary tepals show uniform shrink between f9633 and f9640. At a tracked example all three dimensions reached approximately 44% of their earlier size while the same body kept its position and rotation. The inherited drying color was already present; this edition changes the geometry of the drying tissue, not its color.
+
+The exact native editables reopen at 46 dates, including both earlier archive checks, first shoot and winter, juvenile and established springs, and mature bloom, summer, autumn and winter. Across 491,269 tepal observations, 106,052 show the new post-landing shape. Original centers, rotations, visible counts and the original donor meshes are fixed at the sampled dates. Camera matrices, direct seedling/trunk/roots/litter records, and unaffected native instance transforms match. At the sampled f9648 orchard date the median affected body has local length/breadth/depth ratios 1.085 / 0.728 / 0.641 against the old pose. The existing visibility envelope, projected drifts and parent annual scenes do not change.
+
+Across the observed affected bodies, no new crossing of the modeled ground datum occurred and the worst measured change in the lower vertex support was 0.000000 mm. This checks a historical ground guide, not collisions with every blade of grass or every frame. The matched close image was made in native Blender at f9640 on the exact new file, with the same camera and original seat. It shows the dry margins tucking in and the body keeping its length while the old scene remains around it. All review images stay separate from these source files.
+
+The edit changes settled tepals only. It is not a claim that every feature of a real magnolia or the running phone app is complete.

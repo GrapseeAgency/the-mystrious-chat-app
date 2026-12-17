@@ -1,0 +1,2554 @@
+{
+  "parent_commit": "9651710f2bfd3d97660fbe8a6a27b410e61a8e65",
+  "parent_sha256": "8543e4de4adbb2b559628827b6fc8df01462bcbbcb1c9945f9cf4a6e4c9704c3",
+  "parent_git_blob": "7d9d5ba4c0fc5c38f17ad7675ae630bd626e005a",
+  "unchanged_native_membrane": "Acer | translucent wing",
+  "treated_existing_rib": "Acer | raised wing rib",
+  "unchanged_nutlet": "Acer | nutlet turns umber",
+  "actors": [
+    {
+      "name": "Windborne | 00 / 00 / -1",
+      "old_exact_shows_at": [
+        2486.789306640625,
+        2666.789306640625,
+        2846.789306640625,
+        3026.789306640625
+      ],
+      "old_folded_shape_fully_open_at": [
+        2522.789306640625,
+        2702.789306640625,
+        2882.789306640625,
+        3062.789306640625
+      ],
+      "stored_birth": 2486.789306640625,
+      "original_release": 2588,
+      "original_touchdown": 2604,
+      "original_parent_stigma": "Stigma seat 00/00",
+      "original_shape_action": "Key.3668Action",
+      "original_placement_action": "Windborne | 00 / 00 / -1Action.001",
+      "original_mesh": "A single key | 00 · 00 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 00 / 00 / 1",
+      "old_exact_shows_at": [
+        2486.789306640625,
+        2666.789306640625,
+        2846.789306640625,
+        3026.789306640625
+      ],
+      "old_folded_shape_fully_open_at": [
+        2522.789306640625,
+        2702.789306640625,
+        2882.789306640625,
+        3062.789306640625
+      ],
+      "stored_birth": 2486.789306640625,
+      "original_release": 2586,
+      "original_touchdown": 2597,
+      "original_parent_stigma": "Stigma seat 00/00",
+      "original_shape_action": "Key.3669Action",
+      "original_placement_action": "Windborne | 00 / 00 / 1Action.001",
+      "original_mesh": "A single key | 00 · 00 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 00 / 04 / -1",
+      "old_exact_shows_at": [
+        2487.4375,
+        2667.4375,
+        2847.4375,
+        3027.4375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2523.4375,
+        2703.4375,
+        2883.4375,
+        3063.4375
+      ],
+      "stored_birth": 2487.4375,
+      "original_release": 2584,
+      "original_touchdown": 2599,
+      "original_parent_stigma": "Stigma seat 00/04",
+      "original_shape_action": "Key.3670Action",
+      "original_placement_action": "Windborne | 00 / 04 / -1Action.001",
+      "original_mesh": "A single key | 00 · 04 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 00 / 04 / 1",
+      "old_exact_shows_at": [
+        2487.4375,
+        2667.4375,
+        2847.4375,
+        3027.4375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2523.4375,
+        2703.4375,
+        2883.4375,
+        3063.4375
+      ],
+      "stored_birth": 2487.4375,
+      "original_release": 2590,
+      "original_touchdown": 2602,
+      "original_parent_stigma": "Stigma seat 00/04",
+      "original_shape_action": "Key.3671Action",
+      "original_placement_action": "Windborne | 00 / 04 / 1Action.001",
+      "original_mesh": "A single key | 00 · 04 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 00 / 07 / -1",
+      "old_exact_shows_at": [
+        2486.615234375,
+        2666.615234375,
+        2846.615234375,
+        3026.615234375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2522.615234375,
+        2702.615234375,
+        2882.615234375,
+        3062.615234375
+      ],
+      "stored_birth": 2486.615234375,
+      "original_release": 2594,
+      "original_touchdown": 2607,
+      "original_parent_stigma": "Stigma seat 00/07",
+      "original_shape_action": "Key.3672Action",
+      "original_placement_action": "Windborne | 00 / 07 / -1Action.001",
+      "original_mesh": "A single key | 00 · 07 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 00 / 07 / 1",
+      "old_exact_shows_at": [
+        2486.615234375,
+        2666.615234375,
+        2846.615234375,
+        3026.615234375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2522.615234375,
+        2702.615234375,
+        2882.615234375,
+        3062.615234375
+      ],
+      "stored_birth": 2486.615234375,
+      "original_release": 2590,
+      "original_touchdown": 2601,
+      "original_parent_stigma": "Stigma seat 00/07",
+      "original_shape_action": "Key.3673Action",
+      "original_placement_action": "Windborne | 00 / 07 / 1Action.001",
+      "original_mesh": "A single key | 00 · 07 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 01 / 00 / -1",
+      "old_exact_shows_at": [
+        2487.38720703125,
+        2667.38720703125,
+        2847.38720703125,
+        3027.38720703125
+      ],
+      "old_folded_shape_fully_open_at": [
+        2523.38720703125,
+        2703.38720703125,
+        2883.38720703125,
+        3063.38720703125
+      ],
+      "stored_birth": 2487.38720703125,
+      "original_release": 2588,
+      "original_touchdown": 2605,
+      "original_parent_stigma": "Stigma seat 01/00",
+      "original_shape_action": "Key.3674Action",
+      "original_placement_action": "Windborne | 01 / 00 / -1Action.001",
+      "original_mesh": "A single key | 01 · 00 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 01 / 00 / 1",
+      "old_exact_shows_at": [
+        2487.38720703125,
+        2667.38720703125,
+        2847.38720703125,
+        3027.38720703125
+      ],
+      "old_folded_shape_fully_open_at": [
+        2523.38720703125,
+        2703.38720703125,
+        2883.38720703125,
+        3063.38720703125
+      ],
+      "stored_birth": 2487.38720703125,
+      "original_release": 2600,
+      "original_touchdown": 2613,
+      "original_parent_stigma": "Stigma seat 01/00",
+      "original_shape_action": "Key.3675Action",
+      "original_placement_action": "Windborne | 01 / 00 / 1Action.001",
+      "original_mesh": "A single key | 01 · 00 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 01 / 05 / -1",
+      "old_exact_shows_at": [
+        2488.5595703125,
+        2668.5595703125,
+        2848.5595703125,
+        3028.5595703125
+      ],
+      "old_folded_shape_fully_open_at": [
+        2524.5595703125,
+        2704.5595703125,
+        2884.5595703125,
+        3064.5595703125
+      ],
+      "stored_birth": 2488.5595703125,
+      "original_release": 2600,
+      "original_touchdown": 2615,
+      "original_parent_stigma": "Stigma seat 01/05",
+      "original_shape_action": "Key.3676Action",
+      "original_placement_action": "Windborne | 01 / 05 / -1Action.001",
+      "original_mesh": "A single key | 01 · 05 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 01 / 05 / 1",
+      "old_exact_shows_at": [
+        2488.5595703125,
+        2668.5595703125,
+        2848.5595703125,
+        3028.5595703125
+      ],
+      "old_folded_shape_fully_open_at": [
+        2524.5595703125,
+        2704.5595703125,
+        2884.5595703125,
+        3064.5595703125
+      ],
+      "stored_birth": 2488.5595703125,
+      "original_release": 2582,
+      "original_touchdown": 2600,
+      "original_parent_stigma": "Stigma seat 01/05",
+      "original_shape_action": "Key.3677Action",
+      "original_placement_action": "Windborne | 01 / 05 / 1Action.001",
+      "original_mesh": "A single key | 01 · 05 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 01 / 12 / -1",
+      "old_exact_shows_at": [
+        2489.2275390625,
+        2669.2275390625,
+        2849.2275390625,
+        3029.2275390625
+      ],
+      "old_folded_shape_fully_open_at": [
+        2525.2275390625,
+        2705.2275390625,
+        2885.2275390625,
+        3065.2275390625
+      ],
+      "stored_birth": 2489.2275390625,
+      "original_release": 2590,
+      "original_touchdown": 2608,
+      "original_parent_stigma": "Stigma seat 01/12",
+      "original_shape_action": "Key.3678Action",
+      "original_placement_action": "Windborne | 01 / 12 / -1Action.001",
+      "original_mesh": "A single key | 01 · 12 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 01 / 12 / 1",
+      "old_exact_shows_at": [
+        2489.2275390625,
+        2669.2275390625,
+        2849.2275390625,
+        3029.2275390625
+      ],
+      "old_folded_shape_fully_open_at": [
+        2525.2275390625,
+        2705.2275390625,
+        2885.2275390625,
+        3065.2275390625
+      ],
+      "stored_birth": 2489.2275390625,
+      "original_release": 2590,
+      "original_touchdown": 2605,
+      "original_parent_stigma": "Stigma seat 01/12",
+      "original_shape_action": "Key.3679Action",
+      "original_placement_action": "Windborne | 01 / 12 / 1Action.001",
+      "original_mesh": "A single key | 01 · 12 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 02 / 00 / -1",
+      "old_exact_shows_at": [
+        2487.6240234375,
+        2667.6240234375,
+        2847.6240234375,
+        3027.6240234375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2523.6240234375,
+        2703.6240234375,
+        2883.6240234375,
+        3063.6240234375
+      ],
+      "stored_birth": 2487.6240234375,
+      "original_release": 2588,
+      "original_touchdown": 2604,
+      "original_parent_stigma": "Stigma seat 02/00",
+      "original_shape_action": "Key.3680Action",
+      "original_placement_action": "Windborne | 02 / 00 / -1Action.001",
+      "original_mesh": "A single key | 02 · 00 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 02 / 00 / 1",
+      "old_exact_shows_at": [
+        2487.6240234375,
+        2667.6240234375,
+        2847.6240234375,
+        3027.6240234375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2523.6240234375,
+        2703.6240234375,
+        2883.6240234375,
+        3063.6240234375
+      ],
+      "stored_birth": 2487.6240234375,
+      "original_release": 2580,
+      "original_touchdown": 2597,
+      "original_parent_stigma": "Stigma seat 02/00",
+      "original_shape_action": "Key.3681Action",
+      "original_placement_action": "Windborne | 02 / 00 / 1Action.001",
+      "original_mesh": "A single key | 02 · 00 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 02 / 05 / -1",
+      "old_exact_shows_at": [
+        2488.73291015625,
+        2668.73291015625,
+        2848.73291015625,
+        3028.73291015625
+      ],
+      "old_folded_shape_fully_open_at": [
+        2524.73291015625,
+        2704.73291015625,
+        2884.73291015625,
+        3064.73291015625
+      ],
+      "stored_birth": 2488.73291015625,
+      "original_release": 2600,
+      "original_touchdown": 2611,
+      "original_parent_stigma": "Stigma seat 02/05",
+      "original_shape_action": "Key.3682Action",
+      "original_placement_action": "Windborne | 02 / 05 / -1Action.001",
+      "original_mesh": "A single key | 02 · 05 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 02 / 05 / 1",
+      "old_exact_shows_at": [
+        2488.73291015625,
+        2668.73291015625,
+        2848.73291015625,
+        3028.73291015625
+      ],
+      "old_folded_shape_fully_open_at": [
+        2524.73291015625,
+        2704.73291015625,
+        2884.73291015625,
+        3064.73291015625
+      ],
+      "stored_birth": 2488.73291015625,
+      "original_release": 2578,
+      "original_touchdown": 2589,
+      "original_parent_stigma": "Stigma seat 02/05",
+      "original_shape_action": "Key.3683Action",
+      "original_placement_action": "Windborne | 02 / 05 / 1Action.001",
+      "original_mesh": "A single key | 02 · 05 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 02 / 06 / -1",
+      "old_exact_shows_at": [
+        2489.51708984375,
+        2669.51708984375,
+        2849.51708984375,
+        3029.51708984375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2525.51708984375,
+        2705.51708984375,
+        2885.51708984375,
+        3065.51708984375
+      ],
+      "stored_birth": 2489.51708984375,
+      "original_release": 2596,
+      "original_touchdown": 2614,
+      "original_parent_stigma": "Stigma seat 02/06",
+      "original_shape_action": "Key.3684Action",
+      "original_placement_action": "Windborne | 02 / 06 / -1Action.001",
+      "original_mesh": "A single key | 02 · 06 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 02 / 06 / 1",
+      "old_exact_shows_at": [
+        2489.51708984375,
+        2669.51708984375,
+        2849.51708984375,
+        3029.51708984375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2525.51708984375,
+        2705.51708984375,
+        2885.51708984375,
+        3065.51708984375
+      ],
+      "stored_birth": 2489.51708984375,
+      "original_release": 2592,
+      "original_touchdown": 2604,
+      "original_parent_stigma": "Stigma seat 02/06",
+      "original_shape_action": "Key.3685Action",
+      "original_placement_action": "Windborne | 02 / 06 / 1Action.001",
+      "original_mesh": "A single key | 02 · 06 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 03 / 00 / -1",
+      "old_exact_shows_at": [
+        2485.7333984375,
+        2665.7333984375,
+        2845.7333984375,
+        3025.7333984375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2521.7333984375,
+        2701.7333984375,
+        2881.7333984375,
+        3061.7333984375
+      ],
+      "stored_birth": 2485.7333984375,
+      "original_release": 2594,
+      "original_touchdown": 2608,
+      "original_parent_stigma": "Stigma seat 03/00",
+      "original_shape_action": "Key.3686Action",
+      "original_placement_action": "Windborne | 03 / 00 / -1Action.001",
+      "original_mesh": "A single key | 03 · 00 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 03 / 00 / 1",
+      "old_exact_shows_at": [
+        2485.7333984375,
+        2665.7333984375,
+        2845.7333984375,
+        3025.7333984375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2521.7333984375,
+        2701.7333984375,
+        2881.7333984375,
+        3061.7333984375
+      ],
+      "stored_birth": 2485.7333984375,
+      "original_release": 2586,
+      "original_touchdown": 2603,
+      "original_parent_stigma": "Stigma seat 03/00",
+      "original_shape_action": "Key.3687Action",
+      "original_placement_action": "Windborne | 03 / 00 / 1Action.001",
+      "original_mesh": "A single key | 03 · 00 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 03 / 03 / -1",
+      "old_exact_shows_at": [
+        2485.786865234375,
+        2665.786865234375,
+        2845.786865234375,
+        3025.786865234375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2521.786865234375,
+        2701.786865234375,
+        2881.786865234375,
+        3061.786865234375
+      ],
+      "stored_birth": 2485.786865234375,
+      "original_release": 2590,
+      "original_touchdown": 2603,
+      "original_parent_stigma": "Stigma seat 03/03",
+      "original_shape_action": "Key.3688Action",
+      "original_placement_action": "Windborne | 03 / 03 / -1Action.001",
+      "original_mesh": "A single key | 03 · 03 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 03 / 03 / 1",
+      "old_exact_shows_at": [
+        2485.786865234375,
+        2665.786865234375,
+        2845.786865234375,
+        3025.786865234375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2521.786865234375,
+        2701.786865234375,
+        2881.786865234375,
+        3061.786865234375
+      ],
+      "stored_birth": 2485.786865234375,
+      "original_release": 2584,
+      "original_touchdown": 2600,
+      "original_parent_stigma": "Stigma seat 03/03",
+      "original_shape_action": "Key.3689Action",
+      "original_placement_action": "Windborne | 03 / 03 / 1Action.001",
+      "original_mesh": "A single key | 03 · 03 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 03 / 06 / -1",
+      "old_exact_shows_at": [
+        2486.762451171875,
+        2666.762451171875,
+        2846.762451171875,
+        3026.762451171875
+      ],
+      "old_folded_shape_fully_open_at": [
+        2522.762451171875,
+        2702.762451171875,
+        2882.762451171875,
+        3062.762451171875
+      ],
+      "stored_birth": 2486.762451171875,
+      "original_release": 2578,
+      "original_touchdown": 2591,
+      "original_parent_stigma": "Stigma seat 03/06",
+      "original_shape_action": "Key.3690Action",
+      "original_placement_action": "Windborne | 03 / 06 / -1Action.001",
+      "original_mesh": "A single key | 03 · 06 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 03 / 06 / 1",
+      "old_exact_shows_at": [
+        2486.762451171875,
+        2666.762451171875,
+        2846.762451171875,
+        3026.762451171875
+      ],
+      "old_folded_shape_fully_open_at": [
+        2522.762451171875,
+        2702.762451171875,
+        2882.762451171875,
+        3062.762451171875
+      ],
+      "stored_birth": 2486.762451171875,
+      "original_release": 2592,
+      "original_touchdown": 2603,
+      "original_parent_stigma": "Stigma seat 03/06",
+      "original_shape_action": "Key.3691Action",
+      "original_placement_action": "Windborne | 03 / 06 / 1Action.001",
+      "original_mesh": "A single key | 03 · 06 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 04 / 00 / -1",
+      "old_exact_shows_at": [
+        2485.894775390625,
+        2665.894775390625,
+        2845.894775390625,
+        3025.894775390625
+      ],
+      "old_folded_shape_fully_open_at": [
+        2521.894775390625,
+        2701.894775390625,
+        2881.894775390625,
+        3061.894775390625
+      ],
+      "stored_birth": 2485.894775390625,
+      "original_release": 2586,
+      "original_touchdown": 2601,
+      "original_parent_stigma": "Stigma seat 04/00",
+      "original_shape_action": "Key.3692Action",
+      "original_placement_action": "Windborne | 04 / 00 / -1Action.001",
+      "original_mesh": "A single key | 04 · 00 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 04 / 00 / 1",
+      "old_exact_shows_at": [
+        2485.894775390625,
+        2665.894775390625,
+        2845.894775390625,
+        3025.894775390625
+      ],
+      "old_folded_shape_fully_open_at": [
+        2521.894775390625,
+        2701.894775390625,
+        2881.894775390625,
+        3061.894775390625
+      ],
+      "stored_birth": 2485.894775390625,
+      "original_release": 2580,
+      "original_touchdown": 2592,
+      "original_parent_stigma": "Stigma seat 04/00",
+      "original_shape_action": "Key.3693Action",
+      "original_placement_action": "Windborne | 04 / 00 / 1Action.001",
+      "original_mesh": "A single key | 04 · 00 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 04 / 02 / -1",
+      "old_exact_shows_at": [
+        2487.901611328125,
+        2667.901611328125,
+        2847.901611328125,
+        3027.901611328125
+      ],
+      "old_folded_shape_fully_open_at": [
+        2523.901611328125,
+        2703.901611328125,
+        2883.901611328125,
+        3063.901611328125
+      ],
+      "stored_birth": 2487.901611328125,
+      "original_release": 2594,
+      "original_touchdown": 2612,
+      "original_parent_stigma": "Stigma seat 04/02",
+      "original_shape_action": "Key.3694Action",
+      "original_placement_action": "Windborne | 04 / 02 / -1Action.001",
+      "original_mesh": "A single key | 04 · 02 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 04 / 02 / 1",
+      "old_exact_shows_at": [
+        2487.901611328125,
+        2667.901611328125,
+        2847.901611328125,
+        3027.901611328125
+      ],
+      "old_folded_shape_fully_open_at": [
+        2523.901611328125,
+        2703.901611328125,
+        2883.901611328125,
+        3063.901611328125
+      ],
+      "stored_birth": 2487.901611328125,
+      "original_release": 2594,
+      "original_touchdown": 2611,
+      "original_parent_stigma": "Stigma seat 04/02",
+      "original_shape_action": "Key.3695Action",
+      "original_placement_action": "Windborne | 04 / 02 / 1Action.001",
+      "original_mesh": "A single key | 04 · 02 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 04 / 08 / -1",
+      "old_exact_shows_at": [
+        2487.39208984375,
+        2667.39208984375,
+        2847.39208984375,
+        3027.39208984375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2523.39208984375,
+        2703.39208984375,
+        2883.39208984375,
+        3063.39208984375
+      ],
+      "stored_birth": 2487.39208984375,
+      "original_release": 2578,
+      "original_touchdown": 2593,
+      "original_parent_stigma": "Stigma seat 04/08",
+      "original_shape_action": "Key.3696Action",
+      "original_placement_action": "Windborne | 04 / 08 / -1Action.001",
+      "original_mesh": "A single key | 04 · 08 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 04 / 08 / 1",
+      "old_exact_shows_at": [
+        2487.39208984375,
+        2667.39208984375,
+        2847.39208984375,
+        3027.39208984375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2523.39208984375,
+        2703.39208984375,
+        2883.39208984375,
+        3063.39208984375
+      ],
+      "stored_birth": 2487.39208984375,
+      "original_release": 2598,
+      "original_touchdown": 2615,
+      "original_parent_stigma": "Stigma seat 04/08",
+      "original_shape_action": "Key.3697Action",
+      "original_placement_action": "Windborne | 04 / 08 / 1Action.001",
+      "original_mesh": "A single key | 04 · 08 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 05 / 00 / -1",
+      "old_exact_shows_at": [
+        2489.154052734375,
+        2669.154052734375,
+        2849.154052734375,
+        3029.154052734375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2525.154052734375,
+        2705.154052734375,
+        2885.154052734375,
+        3065.154052734375
+      ],
+      "stored_birth": 2489.154052734375,
+      "original_release": 2588,
+      "original_touchdown": 2604,
+      "original_parent_stigma": "Stigma seat 05/00",
+      "original_shape_action": "Key.3698Action",
+      "original_placement_action": "Windborne | 05 / 00 / -1Action.001",
+      "original_mesh": "A single key | 05 · 00 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 05 / 00 / 1",
+      "old_exact_shows_at": [
+        2489.154052734375,
+        2669.154052734375,
+        2849.154052734375,
+        3029.154052734375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2525.154052734375,
+        2705.154052734375,
+        2885.154052734375,
+        3065.154052734375
+      ],
+      "stored_birth": 2489.154052734375,
+      "original_release": 2594,
+      "original_touchdown": 2609,
+      "original_parent_stigma": "Stigma seat 05/00",
+      "original_shape_action": "Key.3699Action",
+      "original_placement_action": "Windborne | 05 / 00 / 1Action.001",
+      "original_mesh": "A single key | 05 · 00 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 05 / 02 / -1",
+      "old_exact_shows_at": [
+        2488.4345703125,
+        2668.4345703125,
+        2848.4345703125,
+        3028.4345703125
+      ],
+      "old_folded_shape_fully_open_at": [
+        2524.4345703125,
+        2704.4345703125,
+        2884.4345703125,
+        3064.4345703125
+      ],
+      "stored_birth": 2488.4345703125,
+      "original_release": 2588,
+      "original_touchdown": 2602,
+      "original_parent_stigma": "Stigma seat 05/02",
+      "original_shape_action": "Key.3700Action",
+      "original_placement_action": "Windborne | 05 / 02 / -1Action.001",
+      "original_mesh": "A single key | 05 · 02 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 05 / 02 / 1",
+      "old_exact_shows_at": [
+        2488.4345703125,
+        2668.4345703125,
+        2848.4345703125,
+        3028.4345703125
+      ],
+      "old_folded_shape_fully_open_at": [
+        2524.4345703125,
+        2704.4345703125,
+        2884.4345703125,
+        3064.4345703125
+      ],
+      "stored_birth": 2488.4345703125,
+      "original_release": 2588,
+      "original_touchdown": 2606,
+      "original_parent_stigma": "Stigma seat 05/02",
+      "original_shape_action": "Key.3701Action",
+      "original_placement_action": "Windborne | 05 / 02 / 1Action.001",
+      "original_mesh": "A single key | 05 · 02 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 05 / 10 / -1",
+      "old_exact_shows_at": [
+        2489.390625,
+        2669.390625,
+        2849.390625,
+        3029.390625
+      ],
+      "old_folded_shape_fully_open_at": [
+        2525.390625,
+        2705.390625,
+        2885.390625,
+        3065.390625
+      ],
+      "stored_birth": 2489.390625,
+      "original_release": 2578,
+      "original_touchdown": 2589,
+      "original_parent_stigma": "Stigma seat 05/10",
+      "original_shape_action": "Key.3702Action",
+      "original_placement_action": "Windborne | 05 / 10 / -1Action.001",
+      "original_mesh": "A single key | 05 · 10 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 05 / 10 / 1",
+      "old_exact_shows_at": [
+        2489.390625,
+        2669.390625,
+        2849.390625,
+        3029.390625
+      ],
+      "old_folded_shape_fully_open_at": [
+        2525.390625,
+        2705.390625,
+        2885.390625,
+        3065.390625
+      ],
+      "stored_birth": 2489.390625,
+      "original_release": 2596,
+      "original_touchdown": 2611,
+      "original_parent_stigma": "Stigma seat 05/10",
+      "original_shape_action": "Key.3703Action",
+      "original_placement_action": "Windborne | 05 / 10 / 1Action.001",
+      "original_mesh": "A single key | 05 · 10 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 06 / 00 / -1",
+      "old_exact_shows_at": [
+        2485.86865234375,
+        2665.86865234375,
+        2845.86865234375,
+        3025.86865234375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2521.86865234375,
+        2701.86865234375,
+        2881.86865234375,
+        3061.86865234375
+      ],
+      "stored_birth": 2485.86865234375,
+      "original_release": 2594,
+      "original_touchdown": 2606,
+      "original_parent_stigma": "Stigma seat 06/00",
+      "original_shape_action": "Key.3704Action",
+      "original_placement_action": "Windborne | 06 / 00 / -1Action.001",
+      "original_mesh": "A single key | 06 · 00 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 06 / 00 / 1",
+      "old_exact_shows_at": [
+        2485.86865234375,
+        2665.86865234375,
+        2845.86865234375,
+        3025.86865234375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2521.86865234375,
+        2701.86865234375,
+        2881.86865234375,
+        3061.86865234375
+      ],
+      "stored_birth": 2485.86865234375,
+      "original_release": 2588,
+      "original_touchdown": 2603,
+      "original_parent_stigma": "Stigma seat 06/00",
+      "original_shape_action": "Key.3705Action",
+      "original_placement_action": "Windborne | 06 / 00 / 1Action.001",
+      "original_mesh": "A single key | 06 · 00 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 06 / 04 / -1",
+      "old_exact_shows_at": [
+        2486.7509765625,
+        2666.7509765625,
+        2846.7509765625,
+        3026.7509765625
+      ],
+      "old_folded_shape_fully_open_at": [
+        2522.7509765625,
+        2702.7509765625,
+        2882.7509765625,
+        3062.7509765625
+      ],
+      "stored_birth": 2486.7509765625,
+      "original_release": 2586,
+      "original_touchdown": 2597,
+      "original_parent_stigma": "Stigma seat 06/04",
+      "original_shape_action": "Key.3706Action",
+      "original_placement_action": "Windborne | 06 / 04 / -1Action.001",
+      "original_mesh": "A single key | 06 · 04 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 06 / 04 / 1",
+      "old_exact_shows_at": [
+        2486.7509765625,
+        2666.7509765625,
+        2846.7509765625,
+        3026.7509765625
+      ],
+      "old_folded_shape_fully_open_at": [
+        2522.7509765625,
+        2702.7509765625,
+        2882.7509765625,
+        3062.7509765625
+      ],
+      "stored_birth": 2486.7509765625,
+      "original_release": 2602,
+      "original_touchdown": 2614,
+      "original_parent_stigma": "Stigma seat 06/04",
+      "original_shape_action": "Key.3707Action",
+      "original_placement_action": "Windborne | 06 / 04 / 1Action.001",
+      "original_mesh": "A single key | 06 · 04 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 06 / 11 / -1",
+      "old_exact_shows_at": [
+        2485.73291015625,
+        2665.73291015625,
+        2845.73291015625,
+        3025.73291015625
+      ],
+      "old_folded_shape_fully_open_at": [
+        2521.73291015625,
+        2701.73291015625,
+        2881.73291015625,
+        3061.73291015625
+      ],
+      "stored_birth": 2485.73291015625,
+      "original_release": 2582,
+      "original_touchdown": 2593,
+      "original_parent_stigma": "Stigma seat 06/11",
+      "original_shape_action": "Key.3708Action",
+      "original_placement_action": "Windborne | 06 / 11 / -1Action.001",
+      "original_mesh": "A single key | 06 · 11 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 06 / 11 / 1",
+      "old_exact_shows_at": [
+        2485.73291015625,
+        2665.73291015625,
+        2845.73291015625,
+        3025.73291015625
+      ],
+      "old_folded_shape_fully_open_at": [
+        2521.73291015625,
+        2701.73291015625,
+        2881.73291015625,
+        3061.73291015625
+      ],
+      "stored_birth": 2485.73291015625,
+      "original_release": 2580,
+      "original_touchdown": 2598,
+      "original_parent_stigma": "Stigma seat 06/11",
+      "original_shape_action": "Key.3709Action",
+      "original_placement_action": "Windborne | 06 / 11 / 1Action.001",
+      "original_mesh": "A single key | 06 · 11 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 07 / 00 / -1",
+      "old_exact_shows_at": [
+        2489.09814453125,
+        2669.09814453125,
+        2849.09814453125,
+        3029.09814453125
+      ],
+      "old_folded_shape_fully_open_at": [
+        2525.09814453125,
+        2705.09814453125,
+        2885.09814453125,
+        3065.09814453125
+      ],
+      "stored_birth": 2489.09814453125,
+      "original_release": 2578,
+      "original_touchdown": 2590,
+      "original_parent_stigma": "Stigma seat 07/00",
+      "original_shape_action": "Key.3710Action",
+      "original_placement_action": "Windborne | 07 / 00 / -1Action.001",
+      "original_mesh": "A single key | 07 · 00 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 07 / 00 / 1",
+      "old_exact_shows_at": [
+        2489.09814453125,
+        2669.09814453125,
+        2849.09814453125,
+        3029.09814453125
+      ],
+      "old_folded_shape_fully_open_at": [
+        2525.09814453125,
+        2705.09814453125,
+        2885.09814453125,
+        3065.09814453125
+      ],
+      "stored_birth": 2489.09814453125,
+      "original_release": 2584,
+      "original_touchdown": 2597,
+      "original_parent_stigma": "Stigma seat 07/00",
+      "original_shape_action": "Key.3711Action",
+      "original_placement_action": "Windborne | 07 / 00 / 1Action.001",
+      "original_mesh": "A single key | 07 · 00 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 07 / 03 / -1",
+      "old_exact_shows_at": [
+        2489.475830078125,
+        2669.475830078125,
+        2849.475830078125,
+        3029.475830078125
+      ],
+      "old_folded_shape_fully_open_at": [
+        2525.475830078125,
+        2705.475830078125,
+        2885.475830078125,
+        3065.475830078125
+      ],
+      "stored_birth": 2489.475830078125,
+      "original_release": 2578,
+      "original_touchdown": 2596,
+      "original_parent_stigma": "Stigma seat 07/03",
+      "original_shape_action": "Key.3712Action",
+      "original_placement_action": "Windborne | 07 / 03 / -1Action.001",
+      "original_mesh": "A single key | 07 · 03 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 07 / 03 / 1",
+      "old_exact_shows_at": [
+        2489.475830078125,
+        2669.475830078125,
+        2849.475830078125,
+        3029.475830078125
+      ],
+      "old_folded_shape_fully_open_at": [
+        2525.475830078125,
+        2705.475830078125,
+        2885.475830078125,
+        3065.475830078125
+      ],
+      "stored_birth": 2489.475830078125,
+      "original_release": 2588,
+      "original_touchdown": 2603,
+      "original_parent_stigma": "Stigma seat 07/03",
+      "original_shape_action": "Key.3713Action",
+      "original_placement_action": "Windborne | 07 / 03 / 1Action.001",
+      "original_mesh": "A single key | 07 · 03 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 07 / 09 / -1",
+      "old_exact_shows_at": [
+        2487.677734375,
+        2667.677734375,
+        2847.677734375,
+        3027.677734375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2523.677734375,
+        2703.677734375,
+        2883.677734375,
+        3063.677734375
+      ],
+      "stored_birth": 2487.677734375,
+      "original_release": 2602,
+      "original_touchdown": 2619,
+      "original_parent_stigma": "Stigma seat 07/09",
+      "original_shape_action": "Key.3714Action",
+      "original_placement_action": "Windborne | 07 / 09 / -1Action.001",
+      "original_mesh": "A single key | 07 · 09 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 07 / 09 / 1",
+      "old_exact_shows_at": [
+        2487.677734375,
+        2667.677734375,
+        2847.677734375,
+        3027.677734375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2523.677734375,
+        2703.677734375,
+        2883.677734375,
+        3063.677734375
+      ],
+      "stored_birth": 2487.677734375,
+      "original_release": 2592,
+      "original_touchdown": 2605,
+      "original_parent_stigma": "Stigma seat 07/09",
+      "original_shape_action": "Key.3715Action",
+      "original_placement_action": "Windborne | 07 / 09 / 1Action.001",
+      "original_mesh": "A single key | 07 · 09 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 08 / 00 / -1",
+      "old_exact_shows_at": [
+        2486.704833984375,
+        2666.704833984375,
+        2846.704833984375,
+        3026.704833984375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2522.704833984375,
+        2702.704833984375,
+        2882.704833984375,
+        3062.704833984375
+      ],
+      "stored_birth": 2486.704833984375,
+      "original_release": 2602,
+      "original_touchdown": 2613,
+      "original_parent_stigma": "Stigma seat 08/00",
+      "original_shape_action": "Key.3716Action",
+      "original_placement_action": "Windborne | 08 / 00 / -1Action.001",
+      "original_mesh": "A single key | 08 · 00 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 08 / 00 / 1",
+      "old_exact_shows_at": [
+        2486.704833984375,
+        2666.704833984375,
+        2846.704833984375,
+        3026.704833984375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2522.704833984375,
+        2702.704833984375,
+        2882.704833984375,
+        3062.704833984375
+      ],
+      "stored_birth": 2486.704833984375,
+      "original_release": 2592,
+      "original_touchdown": 2604,
+      "original_parent_stigma": "Stigma seat 08/00",
+      "original_shape_action": "Key.3717Action",
+      "original_placement_action": "Windborne | 08 / 00 / 1Action.001",
+      "original_mesh": "A single key | 08 · 00 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 08 / 05 / -1",
+      "old_exact_shows_at": [
+        2486.1962890625,
+        2666.1962890625,
+        2846.1962890625,
+        3026.1962890625
+      ],
+      "old_folded_shape_fully_open_at": [
+        2522.1962890625,
+        2702.1962890625,
+        2882.1962890625,
+        3062.1962890625
+      ],
+      "stored_birth": 2486.1962890625,
+      "original_release": 2590,
+      "original_touchdown": 2604,
+      "original_parent_stigma": "Stigma seat 08/05",
+      "original_shape_action": "Key.3718Action",
+      "original_placement_action": "Windborne | 08 / 05 / -1Action.001",
+      "original_mesh": "A single key | 08 · 05 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 08 / 05 / 1",
+      "old_exact_shows_at": [
+        2486.1962890625,
+        2666.1962890625,
+        2846.1962890625,
+        3026.1962890625
+      ],
+      "old_folded_shape_fully_open_at": [
+        2522.1962890625,
+        2702.1962890625,
+        2882.1962890625,
+        3062.1962890625
+      ],
+      "stored_birth": 2486.1962890625,
+      "original_release": 2592,
+      "original_touchdown": 2605,
+      "original_parent_stigma": "Stigma seat 08/05",
+      "original_shape_action": "Key.3719Action",
+      "original_placement_action": "Windborne | 08 / 05 / 1Action.001",
+      "original_mesh": "A single key | 08 · 05 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 08 / 08 / -1",
+      "old_exact_shows_at": [
+        2486.62060546875,
+        2666.62060546875,
+        2846.62060546875,
+        3026.62060546875
+      ],
+      "old_folded_shape_fully_open_at": [
+        2522.62060546875,
+        2702.62060546875,
+        2882.62060546875,
+        3062.62060546875
+      ],
+      "stored_birth": 2486.62060546875,
+      "original_release": 2580,
+      "original_touchdown": 2592,
+      "original_parent_stigma": "Stigma seat 08/08",
+      "original_shape_action": "Key.3720Action",
+      "original_placement_action": "Windborne | 08 / 08 / -1Action.001",
+      "original_mesh": "A single key | 08 · 08 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 08 / 08 / 1",
+      "old_exact_shows_at": [
+        2486.62060546875,
+        2666.62060546875,
+        2846.62060546875,
+        3026.62060546875
+      ],
+      "old_folded_shape_fully_open_at": [
+        2522.62060546875,
+        2702.62060546875,
+        2882.62060546875,
+        3062.62060546875
+      ],
+      "stored_birth": 2486.62060546875,
+      "original_release": 2580,
+      "original_touchdown": 2596,
+      "original_parent_stigma": "Stigma seat 08/08",
+      "original_shape_action": "Key.3721Action",
+      "original_placement_action": "Windborne | 08 / 08 / 1Action.001",
+      "original_mesh": "A single key | 08 · 08 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 09 / 00 / -1",
+      "old_exact_shows_at": [
+        2488.286865234375,
+        2668.286865234375,
+        2848.286865234375,
+        3028.286865234375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2524.286865234375,
+        2704.286865234375,
+        2884.286865234375,
+        3064.286865234375
+      ],
+      "stored_birth": 2488.286865234375,
+      "original_release": 2602,
+      "original_touchdown": 2620,
+      "original_parent_stigma": "Stigma seat 09/00",
+      "original_shape_action": "Key.3722Action",
+      "original_placement_action": "Windborne | 09 / 00 / -1Action.001",
+      "original_mesh": "A single key | 09 · 00 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 09 / 00 / 1",
+      "old_exact_shows_at": [
+        2488.286865234375,
+        2668.286865234375,
+        2848.286865234375,
+        3028.286865234375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2524.286865234375,
+        2704.286865234375,
+        2884.286865234375,
+        3064.286865234375
+      ],
+      "stored_birth": 2488.286865234375,
+      "original_release": 2586,
+      "original_touchdown": 2597,
+      "original_parent_stigma": "Stigma seat 09/00",
+      "original_shape_action": "Key.3723Action",
+      "original_placement_action": "Windborne | 09 / 00 / 1Action.001",
+      "original_mesh": "A single key | 09 · 00 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 09 / 03 / -1",
+      "old_exact_shows_at": [
+        2489.043212890625,
+        2669.043212890625,
+        2849.043212890625,
+        3029.043212890625
+      ],
+      "old_folded_shape_fully_open_at": [
+        2525.043212890625,
+        2705.043212890625,
+        2885.043212890625,
+        3065.043212890625
+      ],
+      "stored_birth": 2489.043212890625,
+      "original_release": 2588,
+      "original_touchdown": 2601,
+      "original_parent_stigma": "Stigma seat 09/03",
+      "original_shape_action": "Key.3724Action",
+      "original_placement_action": "Windborne | 09 / 03 / -1Action.001",
+      "original_mesh": "A single key | 09 · 03 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 09 / 03 / 1",
+      "old_exact_shows_at": [
+        2489.043212890625,
+        2669.043212890625,
+        2849.043212890625,
+        3029.043212890625
+      ],
+      "old_folded_shape_fully_open_at": [
+        2525.043212890625,
+        2705.043212890625,
+        2885.043212890625,
+        3065.043212890625
+      ],
+      "stored_birth": 2489.043212890625,
+      "original_release": 2596,
+      "original_touchdown": 2607,
+      "original_parent_stigma": "Stigma seat 09/03",
+      "original_shape_action": "Key.3725Action",
+      "original_placement_action": "Windborne | 09 / 03 / 1Action.001",
+      "original_mesh": "A single key | 09 · 03 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 09 / 06 / -1",
+      "old_exact_shows_at": [
+        2488.689208984375,
+        2668.689208984375,
+        2848.689208984375,
+        3028.689208984375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2524.689208984375,
+        2704.689208984375,
+        2884.689208984375,
+        3064.689208984375
+      ],
+      "stored_birth": 2488.689208984375,
+      "original_release": 2596,
+      "original_touchdown": 2612,
+      "original_parent_stigma": "Stigma seat 09/06",
+      "original_shape_action": "Key.3726Action",
+      "original_placement_action": "Windborne | 09 / 06 / -1Action.001",
+      "original_mesh": "A single key | 09 · 06 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 09 / 06 / 1",
+      "old_exact_shows_at": [
+        2488.689208984375,
+        2668.689208984375,
+        2848.689208984375,
+        3028.689208984375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2524.689208984375,
+        2704.689208984375,
+        2884.689208984375,
+        3064.689208984375
+      ],
+      "stored_birth": 2488.689208984375,
+      "original_release": 2602,
+      "original_touchdown": 2619,
+      "original_parent_stigma": "Stigma seat 09/06",
+      "original_shape_action": "Key.3727Action",
+      "original_placement_action": "Windborne | 09 / 06 / 1Action.001",
+      "original_mesh": "A single key | 09 · 06 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 10 / 00 / -1",
+      "old_exact_shows_at": [
+        2485.962890625,
+        2665.962890625,
+        2845.962890625,
+        3025.962890625
+      ],
+      "old_folded_shape_fully_open_at": [
+        2521.962890625,
+        2701.962890625,
+        2881.962890625,
+        3061.962890625
+      ],
+      "stored_birth": 2485.962890625,
+      "original_release": 2596,
+      "original_touchdown": 2608,
+      "original_parent_stigma": "Stigma seat 10/00",
+      "original_shape_action": "Key.3728Action",
+      "original_placement_action": "Windborne | 10 / 00 / -1Action.001",
+      "original_mesh": "A single key | 10 · 00 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 10 / 00 / 1",
+      "old_exact_shows_at": [
+        2485.962890625,
+        2665.962890625,
+        2845.962890625,
+        3025.962890625
+      ],
+      "old_folded_shape_fully_open_at": [
+        2521.962890625,
+        2701.962890625,
+        2881.962890625,
+        3061.962890625
+      ],
+      "stored_birth": 2485.962890625,
+      "original_release": 2584,
+      "original_touchdown": 2600,
+      "original_parent_stigma": "Stigma seat 10/00",
+      "original_shape_action": "Key.3729Action",
+      "original_placement_action": "Windborne | 10 / 00 / 1Action.001",
+      "original_mesh": "A single key | 10 · 00 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 10 / 04 / -1",
+      "old_exact_shows_at": [
+        2486.74462890625,
+        2666.74462890625,
+        2846.74462890625,
+        3026.74462890625
+      ],
+      "old_folded_shape_fully_open_at": [
+        2522.74462890625,
+        2702.74462890625,
+        2882.74462890625,
+        3062.74462890625
+      ],
+      "stored_birth": 2486.74462890625,
+      "original_release": 2594,
+      "original_touchdown": 2605,
+      "original_parent_stigma": "Stigma seat 10/04",
+      "original_shape_action": "Key.3730Action",
+      "original_placement_action": "Windborne | 10 / 04 / -1Action.001",
+      "original_mesh": "A single key | 10 · 04 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 10 / 04 / 1",
+      "old_exact_shows_at": [
+        2486.74462890625,
+        2666.74462890625,
+        2846.74462890625,
+        3026.74462890625
+      ],
+      "old_folded_shape_fully_open_at": [
+        2522.74462890625,
+        2702.74462890625,
+        2882.74462890625,
+        3062.74462890625
+      ],
+      "stored_birth": 2486.74462890625,
+      "original_release": 2596,
+      "original_touchdown": 2611,
+      "original_parent_stigma": "Stigma seat 10/04",
+      "original_shape_action": "Key.3731Action",
+      "original_placement_action": "Windborne | 10 / 04 / 1Action.001",
+      "original_mesh": "A single key | 10 · 04 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 10 / 07 / -1",
+      "old_exact_shows_at": [
+        2486.70068359375,
+        2666.70068359375,
+        2846.70068359375,
+        3026.70068359375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2522.70068359375,
+        2702.70068359375,
+        2882.70068359375,
+        3062.70068359375
+      ],
+      "stored_birth": 2486.70068359375,
+      "original_release": 2598,
+      "original_touchdown": 2612,
+      "original_parent_stigma": "Stigma seat 10/07",
+      "original_shape_action": "Key.3732Action",
+      "original_placement_action": "Windborne | 10 / 07 / -1Action.001",
+      "original_mesh": "A single key | 10 · 07 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 10 / 07 / 1",
+      "old_exact_shows_at": [
+        2486.70068359375,
+        2666.70068359375,
+        2846.70068359375,
+        3026.70068359375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2522.70068359375,
+        2702.70068359375,
+        2882.70068359375,
+        3062.70068359375
+      ],
+      "stored_birth": 2486.70068359375,
+      "original_release": 2594,
+      "original_touchdown": 2605,
+      "original_parent_stigma": "Stigma seat 10/07",
+      "original_shape_action": "Key.3733Action",
+      "original_placement_action": "Windborne | 10 / 07 / 1Action.001",
+      "original_mesh": "A single key | 10 · 07 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 11 / 00 / -1",
+      "old_exact_shows_at": [
+        2488.657470703125,
+        2668.657470703125,
+        2848.657470703125,
+        3028.657470703125
+      ],
+      "old_folded_shape_fully_open_at": [
+        2524.657470703125,
+        2704.657470703125,
+        2884.657470703125,
+        3064.657470703125
+      ],
+      "stored_birth": 2488.657470703125,
+      "original_release": 2584,
+      "original_touchdown": 2596,
+      "original_parent_stigma": "Stigma seat 11/00",
+      "original_shape_action": "Key.3734Action",
+      "original_placement_action": "Windborne | 11 / 00 / -1Action.001",
+      "original_mesh": "A single key | 11 · 00 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 11 / 00 / 1",
+      "old_exact_shows_at": [
+        2488.657470703125,
+        2668.657470703125,
+        2848.657470703125,
+        3028.657470703125
+      ],
+      "old_folded_shape_fully_open_at": [
+        2524.657470703125,
+        2704.657470703125,
+        2884.657470703125,
+        3064.657470703125
+      ],
+      "stored_birth": 2488.657470703125,
+      "original_release": 2602,
+      "original_touchdown": 2616,
+      "original_parent_stigma": "Stigma seat 11/00",
+      "original_shape_action": "Key.3735Action",
+      "original_placement_action": "Windborne | 11 / 00 / 1Action.001",
+      "original_mesh": "A single key | 11 · 00 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 11 / 05 / -1",
+      "old_exact_shows_at": [
+        2489.15380859375,
+        2669.15380859375,
+        2849.15380859375,
+        3029.15380859375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2525.15380859375,
+        2705.15380859375,
+        2885.15380859375,
+        3065.15380859375
+      ],
+      "stored_birth": 2489.15380859375,
+      "original_release": 2588,
+      "original_touchdown": 2601,
+      "original_parent_stigma": "Stigma seat 11/05",
+      "original_shape_action": "Key.3736Action",
+      "original_placement_action": "Windborne | 11 / 05 / -1Action.001",
+      "original_mesh": "A single key | 11 · 05 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 11 / 05 / 1",
+      "old_exact_shows_at": [
+        2489.15380859375,
+        2669.15380859375,
+        2849.15380859375,
+        3029.15380859375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2525.15380859375,
+        2705.15380859375,
+        2885.15380859375,
+        3065.15380859375
+      ],
+      "stored_birth": 2489.15380859375,
+      "original_release": 2598,
+      "original_touchdown": 2610,
+      "original_parent_stigma": "Stigma seat 11/05",
+      "original_shape_action": "Key.3737Action",
+      "original_placement_action": "Windborne | 11 / 05 / 1Action.001",
+      "original_mesh": "A single key | 11 · 05 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 11 / 08 / -1",
+      "old_exact_shows_at": [
+        2488.64013671875,
+        2668.64013671875,
+        2848.64013671875,
+        3028.64013671875
+      ],
+      "old_folded_shape_fully_open_at": [
+        2524.64013671875,
+        2704.64013671875,
+        2884.64013671875,
+        3064.64013671875
+      ],
+      "stored_birth": 2488.64013671875,
+      "original_release": 2582,
+      "original_touchdown": 2593,
+      "original_parent_stigma": "Stigma seat 11/08",
+      "original_shape_action": "Key.3738Action",
+      "original_placement_action": "Windborne | 11 / 08 / -1Action.001",
+      "original_mesh": "A single key | 11 · 08 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 11 / 08 / 1",
+      "old_exact_shows_at": [
+        2488.64013671875,
+        2668.64013671875,
+        2848.64013671875,
+        3028.64013671875
+      ],
+      "old_folded_shape_fully_open_at": [
+        2524.64013671875,
+        2704.64013671875,
+        2884.64013671875,
+        3064.64013671875
+      ],
+      "stored_birth": 2488.64013671875,
+      "original_release": 2580,
+      "original_touchdown": 2593,
+      "original_parent_stigma": "Stigma seat 11/08",
+      "original_shape_action": "Key.3739Action",
+      "original_placement_action": "Windborne | 11 / 08 / 1Action.001",
+      "original_mesh": "A single key | 11 · 08 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 12 / 00 / -1",
+      "old_exact_shows_at": [
+        2486.98583984375,
+        2666.98583984375,
+        2846.98583984375,
+        3026.98583984375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2522.98583984375,
+        2702.98583984375,
+        2882.98583984375,
+        3062.98583984375
+      ],
+      "stored_birth": 2486.98583984375,
+      "original_release": 2588,
+      "original_touchdown": 2601,
+      "original_parent_stigma": "Stigma seat 12/00",
+      "original_shape_action": "Key.3740Action",
+      "original_placement_action": "Windborne | 12 / 00 / -1Action.001",
+      "original_mesh": "A single key | 12 · 00 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 12 / 00 / 1",
+      "old_exact_shows_at": [
+        2486.98583984375,
+        2666.98583984375,
+        2846.98583984375,
+        3026.98583984375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2522.98583984375,
+        2702.98583984375,
+        2882.98583984375,
+        3062.98583984375
+      ],
+      "stored_birth": 2486.98583984375,
+      "original_release": 2586,
+      "original_touchdown": 2604,
+      "original_parent_stigma": "Stigma seat 12/00",
+      "original_shape_action": "Key.3741Action",
+      "original_placement_action": "Windborne | 12 / 00 / 1Action.001",
+      "original_mesh": "A single key | 12 · 00 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 12 / 05 / -1",
+      "old_exact_shows_at": [
+        2487.615966796875,
+        2667.615966796875,
+        2847.615966796875,
+        3027.615966796875
+      ],
+      "old_folded_shape_fully_open_at": [
+        2523.615966796875,
+        2703.615966796875,
+        2883.615966796875,
+        3063.615966796875
+      ],
+      "stored_birth": 2487.615966796875,
+      "original_release": 2598,
+      "original_touchdown": 2610,
+      "original_parent_stigma": "Stigma seat 12/05",
+      "original_shape_action": "Key.3742Action",
+      "original_placement_action": "Windborne | 12 / 05 / -1Action.001",
+      "original_mesh": "A single key | 12 · 05 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 12 / 05 / 1",
+      "old_exact_shows_at": [
+        2487.615966796875,
+        2667.615966796875,
+        2847.615966796875,
+        3027.615966796875
+      ],
+      "old_folded_shape_fully_open_at": [
+        2523.615966796875,
+        2703.615966796875,
+        2883.615966796875,
+        3063.615966796875
+      ],
+      "stored_birth": 2487.615966796875,
+      "original_release": 2582,
+      "original_touchdown": 2593,
+      "original_parent_stigma": "Stigma seat 12/05",
+      "original_shape_action": "Key.3743Action",
+      "original_placement_action": "Windborne | 12 / 05 / 1Action.001",
+      "original_mesh": "A single key | 12 · 05 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 12 / 06 / -1",
+      "old_exact_shows_at": [
+        2486.092529296875,
+        2666.092529296875,
+        2846.092529296875,
+        3026.092529296875
+      ],
+      "old_folded_shape_fully_open_at": [
+        2522.092529296875,
+        2702.092529296875,
+        2882.092529296875,
+        3062.092529296875
+      ],
+      "stored_birth": 2486.092529296875,
+      "original_release": 2602,
+      "original_touchdown": 2614,
+      "original_parent_stigma": "Stigma seat 12/06",
+      "original_shape_action": "Key.3744Action",
+      "original_placement_action": "Windborne | 12 / 06 / -1Action.001",
+      "original_mesh": "A single key | 12 · 06 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 12 / 06 / 1",
+      "old_exact_shows_at": [
+        2486.092529296875,
+        2666.092529296875,
+        2846.092529296875,
+        3026.092529296875
+      ],
+      "old_folded_shape_fully_open_at": [
+        2522.092529296875,
+        2702.092529296875,
+        2882.092529296875,
+        3062.092529296875
+      ],
+      "stored_birth": 2486.092529296875,
+      "original_release": 2600,
+      "original_touchdown": 2615,
+      "original_parent_stigma": "Stigma seat 12/06",
+      "original_shape_action": "Key.3745Action",
+      "original_placement_action": "Windborne | 12 / 06 / 1Action.001",
+      "original_mesh": "A single key | 12 · 06 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 13 / 00 / -1",
+      "old_exact_shows_at": [
+        2488.369384765625,
+        2668.369384765625,
+        2848.369384765625,
+        3028.369384765625
+      ],
+      "old_folded_shape_fully_open_at": [
+        2524.369384765625,
+        2704.369384765625,
+        2884.369384765625,
+        3064.369384765625
+      ],
+      "stored_birth": 2488.369384765625,
+      "original_release": 2582,
+      "original_touchdown": 2593,
+      "original_parent_stigma": "Stigma seat 13/00",
+      "original_shape_action": "Key.3746Action",
+      "original_placement_action": "Windborne | 13 / 00 / -1Action.001",
+      "original_mesh": "A single key | 13 · 00 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 13 / 00 / 1",
+      "old_exact_shows_at": [
+        2488.369384765625,
+        2668.369384765625,
+        2848.369384765625,
+        3028.369384765625
+      ],
+      "old_folded_shape_fully_open_at": [
+        2524.369384765625,
+        2704.369384765625,
+        2884.369384765625,
+        3064.369384765625
+      ],
+      "stored_birth": 2488.369384765625,
+      "original_release": 2602,
+      "original_touchdown": 2613,
+      "original_parent_stigma": "Stigma seat 13/00",
+      "original_shape_action": "Key.3747Action",
+      "original_placement_action": "Windborne | 13 / 00 / 1Action.001",
+      "original_mesh": "A single key | 13 · 00 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 13 / 03 / -1",
+      "old_exact_shows_at": [
+        2485.9609375,
+        2665.9609375,
+        2845.9609375,
+        3025.9609375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2521.9609375,
+        2701.9609375,
+        2881.9609375,
+        3061.9609375
+      ],
+      "stored_birth": 2485.9609375,
+      "original_release": 2602,
+      "original_touchdown": 2620,
+      "original_parent_stigma": "Stigma seat 13/03",
+      "original_shape_action": "Key.3748Action",
+      "original_placement_action": "Windborne | 13 / 03 / -1Action.001",
+      "original_mesh": "A single key | 13 · 03 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 13 / 03 / 1",
+      "old_exact_shows_at": [
+        2485.9609375,
+        2665.9609375,
+        2845.9609375,
+        3025.9609375
+      ],
+      "old_folded_shape_fully_open_at": [
+        2521.9609375,
+        2701.9609375,
+        2881.9609375,
+        3061.9609375
+      ],
+      "stored_birth": 2485.9609375,
+      "original_release": 2588,
+      "original_touchdown": 2599,
+      "original_parent_stigma": "Stigma seat 13/03",
+      "original_shape_action": "Key.3749Action",
+      "original_placement_action": "Windborne | 13 / 03 / 1Action.001",
+      "original_mesh": "A single key | 13 · 03 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 13 / 06 / -1",
+      "old_exact_shows_at": [
+        2488.328857421875,
+        2668.328857421875,
+        2848.328857421875,
+        3028.328857421875
+      ],
+      "old_folded_shape_fully_open_at": [
+        2524.328857421875,
+        2704.328857421875,
+        2884.328857421875,
+        3064.328857421875
+      ],
+      "stored_birth": 2488.328857421875,
+      "original_release": 2590,
+      "original_touchdown": 2604,
+      "original_parent_stigma": "Stigma seat 13/06",
+      "original_shape_action": "Key.3750Action",
+      "original_placement_action": "Windborne | 13 / 06 / -1Action.001",
+      "original_mesh": "A single key | 13 · 06 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 13 / 06 / 1",
+      "old_exact_shows_at": [
+        2488.328857421875,
+        2668.328857421875,
+        2848.328857421875,
+        3028.328857421875
+      ],
+      "old_folded_shape_fully_open_at": [
+        2524.328857421875,
+        2704.328857421875,
+        2884.328857421875,
+        3064.328857421875
+      ],
+      "stored_birth": 2488.328857421875,
+      "original_release": 2586,
+      "original_touchdown": 2600,
+      "original_parent_stigma": "Stigma seat 13/06",
+      "original_shape_action": "Key.3751Action",
+      "original_placement_action": "Windborne | 13 / 06 / 1Action.001",
+      "original_mesh": "A single key | 13 · 06 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 14 / 00 / -1",
+      "old_exact_shows_at": [
+        2489.337158203125,
+        2669.337158203125,
+        2849.337158203125,
+        3029.337158203125
+      ],
+      "old_folded_shape_fully_open_at": [
+        2525.337158203125,
+        2705.337158203125,
+        2885.337158203125,
+        3065.337158203125
+      ],
+      "stored_birth": 2489.337158203125,
+      "original_release": 2596,
+      "original_touchdown": 2607,
+      "original_parent_stigma": "Stigma seat 14/00",
+      "original_shape_action": "Key.3752Action",
+      "original_placement_action": "Windborne | 14 / 00 / -1Action.001",
+      "original_mesh": "A single key | 14 · 00 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 14 / 00 / 1",
+      "old_exact_shows_at": [
+        2489.337158203125,
+        2669.337158203125,
+        2849.337158203125,
+        3029.337158203125
+      ],
+      "old_folded_shape_fully_open_at": [
+        2525.337158203125,
+        2705.337158203125,
+        2885.337158203125,
+        3065.337158203125
+      ],
+      "stored_birth": 2489.337158203125,
+      "original_release": 2588,
+      "original_touchdown": 2604,
+      "original_parent_stigma": "Stigma seat 14/00",
+      "original_shape_action": "Key.3753Action",
+      "original_placement_action": "Windborne | 14 / 00 / 1Action.001",
+      "original_mesh": "A single key | 14 · 00 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 14 / 02 / -1",
+      "old_exact_shows_at": [
+        2486.67822265625,
+        2666.67822265625,
+        2846.67822265625,
+        3026.67822265625
+      ],
+      "old_folded_shape_fully_open_at": [
+        2522.67822265625,
+        2702.67822265625,
+        2882.67822265625,
+        3062.67822265625
+      ],
+      "stored_birth": 2486.67822265625,
+      "original_release": 2596,
+      "original_touchdown": 2610,
+      "original_parent_stigma": "Stigma seat 14/02",
+      "original_shape_action": "Key.3754Action",
+      "original_placement_action": "Windborne | 14 / 02 / -1Action.001",
+      "original_mesh": "A single key | 14 · 02 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 14 / 02 / 1",
+      "old_exact_shows_at": [
+        2486.67822265625,
+        2666.67822265625,
+        2846.67822265625,
+        3026.67822265625
+      ],
+      "old_folded_shape_fully_open_at": [
+        2522.67822265625,
+        2702.67822265625,
+        2882.67822265625,
+        3062.67822265625
+      ],
+      "stored_birth": 2486.67822265625,
+      "original_release": 2590,
+      "original_touchdown": 2603,
+      "original_parent_stigma": "Stigma seat 14/02",
+      "original_shape_action": "Key.3755Action",
+      "original_placement_action": "Windborne | 14 / 02 / 1Action.001",
+      "original_mesh": "A single key | 14 · 02 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 14 / 07 / -1",
+      "old_exact_shows_at": [
+        2487.89697265625,
+        2667.89697265625,
+        2847.89697265625,
+        3027.89697265625
+      ],
+      "old_folded_shape_fully_open_at": [
+        2523.89697265625,
+        2703.89697265625,
+        2883.89697265625,
+        3063.89697265625
+      ],
+      "stored_birth": 2487.89697265625,
+      "original_release": 2584,
+      "original_touchdown": 2598,
+      "original_parent_stigma": "Stigma seat 14/07",
+      "original_shape_action": "Key.3756Action",
+      "original_placement_action": "Windborne | 14 / 07 / -1Action.001",
+      "original_mesh": "A single key | 14 · 07 · -1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    },
+    {
+      "name": "Windborne | 14 / 07 / 1",
+      "old_exact_shows_at": [
+        2487.89697265625,
+        2667.89697265625,
+        2847.89697265625,
+        3027.89697265625
+      ],
+      "old_folded_shape_fully_open_at": [
+        2523.89697265625,
+        2703.89697265625,
+        2883.89697265625,
+        3063.89697265625
+      ],
+      "stored_birth": 2487.89697265625,
+      "original_release": 2602,
+      "original_touchdown": 2619,
+      "original_parent_stigma": "Stigma seat 14/07",
+      "original_shape_action": "Key.3757Action",
+      "original_placement_action": "Windborne | 14 / 07 / 1Action.001",
+      "original_mesh": "A single key | 14 · 07 · 1",
+      "original_slots": [
+        "Acer | nutlet turns umber",
+        "Acer | translucent wing",
+        "Acer | raised wing rib"
+      ]
+    }
+  ],
+  "clocks": {
+    "original_membrane_action": "Shader NodetreeAction.017",
+    "added_group": "Maple | Threads Before the Wind · Exact membrane samples",
+    "added_action": "Maple | Threads Before the Wind · Inherited fruit colour and s",
+    "colour_channels": [
+      {
+        "face": 0,
+        "channel": 0,
+        "original": "nodes[\"Fruit | colour 0\"].outputs[0].default_value",
+        "added": "nodes[\"Maple | Threads Before the Wind · Existing membrane face 0\"].outputs[0].default_value",
+        "keys_sha256": "0b3d39f2da2dd002fe45517ec50bce0060d547a6f87ee2c792d521349f0ffc14",
+        "sample_count": 47,
+        "max_inherited_colour_proxy_delta": 0.0
+      },
+      {
+        "face": 0,
+        "channel": 1,
+        "original": "nodes[\"Fruit | colour 0\"].outputs[0].default_value",
+        "added": "nodes[\"Maple | Threads Before the Wind · Existing membrane face 0\"].outputs[0].default_value",
+        "keys_sha256": "6e048228edb95ae9fe46e982eb6088a98be9f3806a731c290a9b5228868051a1",
+        "sample_count": 47,
+        "max_inherited_colour_proxy_delta": 0.0
+      },
+      {
+        "face": 0,
+        "channel": 2,
+        "original": "nodes[\"Fruit | colour 0\"].outputs[0].default_value",
+        "added": "nodes[\"Maple | Threads Before the Wind · Existing membrane face 0\"].outputs[0].default_value",
+        "keys_sha256": "8c74fb5efef1f439bfc90e0d19550ae846e1cd40763b25b45fbfdb4b0ddf261c",
+        "sample_count": 47,
+        "max_inherited_colour_proxy_delta": 0.0
+      },
+      {
+        "face": 0,
+        "channel": 3,
+        "original": "nodes[\"Fruit | colour 0\"].outputs[0].default_value",
+        "added": "nodes[\"Maple | Threads Before the Wind · Existing membrane face 0\"].outputs[0].default_value",
+        "keys_sha256": "db96e9f468f287ab1a9baf8a695e8979dc93cbd847faccc7e95710b064c7a311",
+        "sample_count": 47,
+        "max_inherited_colour_proxy_delta": 0.0
+      },
+      {
+        "face": 1,
+        "channel": 0,
+        "original": "nodes[\"Fruit | colour 1\"].outputs[0].default_value",
+        "added": "nodes[\"Maple | Threads Before the Wind · Existing membrane face 1\"].outputs[0].default_value",
+        "keys_sha256": "0b3d39f2da2dd002fe45517ec50bce0060d547a6f87ee2c792d521349f0ffc14",
+        "sample_count": 47,
+        "max_inherited_colour_proxy_delta": 0.0
+      },
+      {
+        "face": 1,
+        "channel": 1,
+        "original": "nodes[\"Fruit | colour 1\"].outputs[0].default_value",
+        "added": "nodes[\"Maple | Threads Before the Wind · Existing membrane face 1\"].outputs[0].default_value",
+        "keys_sha256": "6e048228edb95ae9fe46e982eb6088a98be9f3806a731c290a9b5228868051a1",
+        "sample_count": 47,
+        "max_inherited_colour_proxy_delta": 0.0
+      },
+      {
+        "face": 1,
+        "channel": 2,
+        "original": "nodes[\"Fruit | colour 1\"].outputs[0].default_value",
+        "added": "nodes[\"Maple | Threads Before the Wind · Existing membrane face 1\"].outputs[0].default_value",
+        "keys_sha256": "8c74fb5efef1f439bfc90e0d19550ae846e1cd40763b25b45fbfdb4b0ddf261c",
+        "sample_count": 47,
+        "max_inherited_colour_proxy_delta": 0.0
+      },
+      {
+        "face": 1,
+        "channel": 3,
+        "original": "nodes[\"Fruit | colour 1\"].outputs[0].default_value",
+        "added": "nodes[\"Maple | Threads Before the Wind · Existing membrane face 1\"].outputs[0].default_value",
+        "keys_sha256": "db96e9f468f287ab1a9baf8a695e8979dc93cbd847faccc7e95710b064c7a311",
+        "sample_count": 47,
+        "max_inherited_colour_proxy_delta": 0.0
+      }
+    ],
+    "added_frame_keys": [
+      1,
+      3120
+    ]
+  },
+  "original_rib_edges_sha256": "0e35fe83cd7083f82fe37bd98492790413b353f80c2b33f76ffbc04ecb901365",
+  "replaced_edges": [
+    {
+      "from_before": [
+        "Fruit | sunlit vein 0",
+        "Color"
+      ],
+      "to": [
+        "Principled BSDF",
+        "Base Color"
+      ]
+    },
+    {
+      "from_before": [
+        "Fruit | sunlit vein 1",
+        "Color"
+      ],
+      "to": [
+        "Acer | raised wing rib | tender back",
+        "Color"
+      ]
+    }
+  ],
+  "annual_original_cycle": 180,
+  "original_full_extension_delay": 36,
+  "fresh_window_nominal_age": [
+    33,
+    59
+  ],
+  "maximum_new_mix": 0.61,
+  "scope": "Optical tissue continuity only: the same raised ridge already on each growing wing reads as part of its neighbouring membrane. Original shape, first mounting, flights, release, landing, existing camera and other organs remain unchanged. Variety and natural tissue colour differ; this is not a field calibration."
+}

@@ -1,0 +1,359 @@
+{
+  "registered_original_donor": 11421,
+  "original_donor_bank": "04 • Leaf fans",
+  "native_original_prototype": "Blade 01 | source leaf",
+  "original_body_style": "Yoshino | leaf flush 01",
+  "actual_unchanged_donor_original_world_matrices": [
+    [
+      [
+        0.9737012982368469,
+        -0.10002996027469635,
+        -0.39892300963401794,
+        -1.9467524290084839
+      ],
+      [
+        0.3690255880355835,
+        0.6651152968406677,
+        0.7339492440223694,
+        0.06329776346683502
+      ],
+      [
+        0.18156450986862183,
+        -0.8153867125511169,
+        0.6476254463195801,
+        4.246394157409668
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    [
+      [
+        0.9739323258399963,
+        -0.10253921151161194,
+        -0.397720068693161,
+        -1.9472520351409912
+      ],
+      [
+        0.3689252436161041,
+        0.6682707667350769,
+        0.7311280369758606,
+        0.061521295458078384
+      ],
+      [
+        0.18052621185779572,
+        -0.8124898076057434,
+        0.6515446305274963,
+        4.2434844970703125
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    [
+      [
+        0.9741448163986206,
+        -0.10499687492847443,
+        -0.3965568244457245,
+        -1.947751522064209
+      ],
+      [
+        0.36887481808662415,
+        0.6712548732757568,
+        0.7284146547317505,
+        0.05967821925878525
+      ],
+      [
+        0.17947986721992493,
+        -0.8097111582756042,
+        0.6552819609642029,
+        4.240624904632568
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    [
+      [
+        0.9742420315742493,
+        -0.10621117800474167,
+        -0.39599424600601196,
+        -1.948019027709961
+      ],
+      [
+        0.3688744902610779,
+        0.6726803779602051,
+        0.7270987033843994,
+        0.05876569822430611
+      ],
+      [
+        0.17895208299160004,
+        -0.8083688020706177,
+        0.6570813059806824,
+        4.239133358001709
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    [
+      [
+        0.9743335843086243,
+        -0.10741984844207764,
+        -0.3954424262046814,
+        -1.9482934474945068
+      ],
+      [
+        0.36889195442199707,
+        0.674060046672821,
+        0.7258108854293823,
+        0.05791907012462616
+      ],
+      [
+        0.17841649055480957,
+        -0.8070587515830994,
+        0.6588350534439087,
+        4.237565994262695
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    [
+      [
+        0.9744172692298889,
+        -0.10859493166208267,
+        -0.3949149250984192,
+        -1.9486113786697388
+      ],
+      [
+        0.36893075704574585,
+        0.675345778465271,
+        0.7245948910713196,
+        0.05659976229071617
+      ],
+      [
+        0.1778784692287445,
+        -0.8058255910873413,
+        0.6604877710342407,
+        4.236248016357422
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    [
+      [
+        0.9673997759819031,
+        -0.12739761173725128,
+        -0.4063831865787506,
+        -1.9479279518127441
+      ],
+      [
+        0.38674867153167725,
+        0.6851293444633484,
+        0.7058774828910828,
+        0.055133964866399765
+      ],
+      [
+        0.17833369970321655,
+        -0.7947373390197754,
+        0.673668622970581,
+        4.231189727783203
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    [
+      [
+        0.7733048796653748,
+        -0.44999539852142334,
+        -0.5627997517585754,
+        -1.93532133102417
+      ],
+      [
+        0.6666824817657471,
+        0.7600781917572021,
+        0.30831053853034973,
+        0.0456889383494854
+      ],
+      [
+        0.27344807982444763,
+        -0.5805386304855347,
+        0.8399052619934082,
+        4.125131607055664
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    [
+      [
+        0.17138370871543884,
+        -1.0307259559631348,
+        -0.15959812700748444,
+        -1.900038480758667
+      ],
+      [
+        0.9911507368087769,
+        0.2113092690706253,
+        -0.30034738779067993,
+        0.035014741122722626
+      ],
+      [
+        0.3247888684272766,
+        -0.1009569838643074,
+        1.0007795095443726,
+        3.8573415279388428
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  ],
+  "old_registered_private_trial_sha256": "ccef404e799dc7134ee9106dd862b42edae24b0adb9ba855aa26f8ef10cf169b",
+  "new_master_sha256": "99896830b3a27dbf3573dcea3a11c15a0dc370dbe195d64f41c3b7226f036e25",
+  "all_six_review_lenses_exactly_matched": true,
+  "saved_witness_six_rgb_arrays_equal_to_approved_native_trial": true,
+  "original_candidate_peak_quarter_frame_step": 0.42054373508111315,
+  "final_peak_quarter_frame_step": 0.004504163088115631,
+  "render_scope": "Centered original native source instance, matched diagnostic camera per subframe, extraneous leaf banks temporarily hidden during the proof only. Evidence is not itself a different tree or animation driver.",
+  "registered_subframes": {
+    "1503.5": {
+      "actual_unchanged_raw_release_clock": 0.8019639253616333,
+      "actual_original_normalized_flight": 0.0,
+      "coincident_actual_native_pose": true,
+      "same_pose_old_and_final_color_phase": [
+        0.22557135634627984,
+        0.6414730214861988
+      ],
+      "old_and_new_native_surface_frames": null
+    },
+    "1504.0": {
+      "actual_unchanged_raw_release_clock": 0.8040473461151123,
+      "actual_original_normalized_flight": 0.0,
+      "coincident_actual_native_pose": true,
+      "same_pose_old_and_final_color_phase": [
+        0.2342745120797587,
+        0.6513722469200394
+      ],
+      "old_and_new_native_surface_frames": null
+    },
+    "1504.5": {
+      "actual_unchanged_raw_release_clock": 0.8061306476593018,
+      "actual_original_normalized_flight": 0.0,
+      "coincident_actual_native_pose": true,
+      "same_pose_old_and_final_color_phase": [
+        0.24321660087940394,
+        0.6606270481927071
+      ],
+      "old_and_new_native_surface_frames": null
+    },
+    "1504.75": {
+      "actual_unchanged_raw_release_clock": 0.8071722984313965,
+      "actual_original_normalized_flight": 0.0,
+      "coincident_actual_native_pose": true,
+      "same_pose_old_and_final_color_phase": [
+        0.24777507409365485,
+        0.6651312112808228
+      ],
+      "old_and_new_native_surface_frames": [
+        "d2e1482a3fea8b56c66eac90c9f1f6bcd93291d0529ef0a04727a7dfc7478c43",
+        "ac5967e977b97da8da95799b2112ccf6e4ce1328c834a43976d0c811c917b837"
+      ]
+    },
+    "1505.0": {
+      "actual_unchanged_raw_release_clock": 0.8082139492034912,
+      "actual_original_normalized_flight": 0.0,
+      "coincident_actual_native_pose": true,
+      "same_pose_old_and_final_color_phase": [
+        0.25238783928459235,
+        0.6696057915687561
+      ],
+      "old_and_new_native_surface_frames": [
+        "c95b65abd70b4a8a802949a9b9b9f974f5eb691bdc0cc17a749d23dc1ee019f1",
+        "a26340f0ac7ec1d702504f5eae81e909b9467407433c70dcfac3f81d7630bfa4"
+      ]
+    },
+    "1505.25": {
+      "actual_unchanged_raw_release_clock": 0.8092555999755859,
+      "actual_original_normalized_flight": 0.0,
+      "coincident_actual_native_pose": true,
+      "same_pose_old_and_final_color_phase": [
+        0.25709009417309037,
+        0.6740564703941345
+      ],
+      "old_and_new_native_surface_frames": [
+        "2a3cad6d99c6b5985be6e5e103698793de539a16ed30bb7a97579c15c83445ed",
+        "b19c84f68ace61d69d53e14309ee1a782c57b8c12b4c8d46364c502d7ebf280e"
+      ]
+    },
+    "1505.5": {
+      "actual_unchanged_raw_release_clock": 0.8102972507476807,
+      "actual_original_normalized_flight": 0.0021946770139038563,
+      "coincident_actual_native_pose": true,
+      "same_pose_old_and_final_color_phase": [
+        0.26234399790152235,
+        0.6784835457801819
+      ],
+      "old_and_new_native_surface_frames": [
+        "38af67456f8f351db53e1711d5da8e3d9de82277dc8c129a73c2aec4be5d0ace",
+        "e534f9947c20c77edda48be17b976f7a2bd9ebe2fc61fe2ce30ad2ae35f60853"
+      ]
+    },
+    "1505.75": {
+      "actual_unchanged_raw_release_clock": 0.8113390207290649,
+      "actual_original_normalized_flight": 0.04164229333400726,
+      "coincident_actual_native_pose": true,
+      "same_pose_old_and_final_color_phase": [
+        0.6828877329826355,
+        0.6828877329826355
+      ],
+      "old_and_new_native_surface_frames": [
+        "da5c7e0e2e6d6b9607d356b113036f7e73161da00fb1c522acef8442fae7d6ce",
+        "22346430afdae3ebcceb70ea1a68809a9ad0bf7f5c734d7ae9fd8e28c9d41966"
+      ]
+    },
+    "1506.0": {
+      "actual_unchanged_raw_release_clock": 0.8123806715011597,
+      "actual_original_normalized_flight": 0.12248756736516953,
+      "coincident_actual_native_pose": true,
+      "same_pose_old_and_final_color_phase": [
+        0.687269389629364,
+        0.687269389629364
+      ],
+      "old_and_new_native_surface_frames": [
+        "19bbbce3c4496f9f68c91b83bd67cc8c942beceb7bb54ddcba389011a3cddd3e",
+        "85ab32f3b4ee06c24e4e344bc16dcd90836cd3fe9336b853e3ec5368542be92c"
+      ]
+    }
+  }
+}

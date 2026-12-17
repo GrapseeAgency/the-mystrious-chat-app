@@ -1,0 +1,663 @@
+{
+  "editable_sha256": "d206151efa2dda24c0ddd7b582854d541d3d1a5ede8923d30545058c9d2fb77f",
+  "parent_sha256": "8543e4de4adbb2b559628827b6fc8df01462bcbbcb1c9945f9cf4a6e4c9704c3",
+  "parent_commit": "9651710f2bfd3d97660fbe8a6a27b410e61a8e65",
+  "exact_wings": [
+    {
+      "name": "Windborne | 00 / 00 / -1",
+      "parent_stigma": "Stigma seat 00/00",
+      "native_age_field": 2486.789306640625,
+      "release": 2588,
+      "touchdown": 2604
+    },
+    {
+      "name": "Windborne | 00 / 00 / 1",
+      "parent_stigma": "Stigma seat 00/00",
+      "native_age_field": 2486.789306640625,
+      "release": 2586,
+      "touchdown": 2597
+    },
+    {
+      "name": "Windborne | 00 / 04 / -1",
+      "parent_stigma": "Stigma seat 00/04",
+      "native_age_field": 2487.4375,
+      "release": 2584,
+      "touchdown": 2599
+    },
+    {
+      "name": "Windborne | 00 / 04 / 1",
+      "parent_stigma": "Stigma seat 00/04",
+      "native_age_field": 2487.4375,
+      "release": 2590,
+      "touchdown": 2602
+    },
+    {
+      "name": "Windborne | 00 / 07 / -1",
+      "parent_stigma": "Stigma seat 00/07",
+      "native_age_field": 2486.615234375,
+      "release": 2594,
+      "touchdown": 2607
+    },
+    {
+      "name": "Windborne | 00 / 07 / 1",
+      "parent_stigma": "Stigma seat 00/07",
+      "native_age_field": 2486.615234375,
+      "release": 2590,
+      "touchdown": 2601
+    },
+    {
+      "name": "Windborne | 01 / 00 / -1",
+      "parent_stigma": "Stigma seat 01/00",
+      "native_age_field": 2487.38720703125,
+      "release": 2588,
+      "touchdown": 2605
+    },
+    {
+      "name": "Windborne | 01 / 00 / 1",
+      "parent_stigma": "Stigma seat 01/00",
+      "native_age_field": 2487.38720703125,
+      "release": 2600,
+      "touchdown": 2613
+    },
+    {
+      "name": "Windborne | 01 / 05 / -1",
+      "parent_stigma": "Stigma seat 01/05",
+      "native_age_field": 2488.5595703125,
+      "release": 2600,
+      "touchdown": 2615
+    },
+    {
+      "name": "Windborne | 01 / 05 / 1",
+      "parent_stigma": "Stigma seat 01/05",
+      "native_age_field": 2488.5595703125,
+      "release": 2582,
+      "touchdown": 2600
+    },
+    {
+      "name": "Windborne | 01 / 12 / -1",
+      "parent_stigma": "Stigma seat 01/12",
+      "native_age_field": 2489.2275390625,
+      "release": 2590,
+      "touchdown": 2608
+    },
+    {
+      "name": "Windborne | 01 / 12 / 1",
+      "parent_stigma": "Stigma seat 01/12",
+      "native_age_field": 2489.2275390625,
+      "release": 2590,
+      "touchdown": 2605
+    },
+    {
+      "name": "Windborne | 02 / 00 / -1",
+      "parent_stigma": "Stigma seat 02/00",
+      "native_age_field": 2487.6240234375,
+      "release": 2588,
+      "touchdown": 2604
+    },
+    {
+      "name": "Windborne | 02 / 00 / 1",
+      "parent_stigma": "Stigma seat 02/00",
+      "native_age_field": 2487.6240234375,
+      "release": 2580,
+      "touchdown": 2597
+    },
+    {
+      "name": "Windborne | 02 / 05 / -1",
+      "parent_stigma": "Stigma seat 02/05",
+      "native_age_field": 2488.73291015625,
+      "release": 2600,
+      "touchdown": 2611
+    },
+    {
+      "name": "Windborne | 02 / 05 / 1",
+      "parent_stigma": "Stigma seat 02/05",
+      "native_age_field": 2488.73291015625,
+      "release": 2578,
+      "touchdown": 2589
+    },
+    {
+      "name": "Windborne | 02 / 06 / -1",
+      "parent_stigma": "Stigma seat 02/06",
+      "native_age_field": 2489.51708984375,
+      "release": 2596,
+      "touchdown": 2614
+    },
+    {
+      "name": "Windborne | 02 / 06 / 1",
+      "parent_stigma": "Stigma seat 02/06",
+      "native_age_field": 2489.51708984375,
+      "release": 2592,
+      "touchdown": 2604
+    },
+    {
+      "name": "Windborne | 03 / 00 / -1",
+      "parent_stigma": "Stigma seat 03/00",
+      "native_age_field": 2485.7333984375,
+      "release": 2594,
+      "touchdown": 2608
+    },
+    {
+      "name": "Windborne | 03 / 00 / 1",
+      "parent_stigma": "Stigma seat 03/00",
+      "native_age_field": 2485.7333984375,
+      "release": 2586,
+      "touchdown": 2603
+    },
+    {
+      "name": "Windborne | 03 / 03 / -1",
+      "parent_stigma": "Stigma seat 03/03",
+      "native_age_field": 2485.786865234375,
+      "release": 2590,
+      "touchdown": 2603
+    },
+    {
+      "name": "Windborne | 03 / 03 / 1",
+      "parent_stigma": "Stigma seat 03/03",
+      "native_age_field": 2485.786865234375,
+      "release": 2584,
+      "touchdown": 2600
+    },
+    {
+      "name": "Windborne | 03 / 06 / -1",
+      "parent_stigma": "Stigma seat 03/06",
+      "native_age_field": 2486.762451171875,
+      "release": 2578,
+      "touchdown": 2591
+    },
+    {
+      "name": "Windborne | 03 / 06 / 1",
+      "parent_stigma": "Stigma seat 03/06",
+      "native_age_field": 2486.762451171875,
+      "release": 2592,
+      "touchdown": 2603
+    },
+    {
+      "name": "Windborne | 04 / 00 / -1",
+      "parent_stigma": "Stigma seat 04/00",
+      "native_age_field": 2485.894775390625,
+      "release": 2586,
+      "touchdown": 2601
+    },
+    {
+      "name": "Windborne | 04 / 00 / 1",
+      "parent_stigma": "Stigma seat 04/00",
+      "native_age_field": 2485.894775390625,
+      "release": 2580,
+      "touchdown": 2592
+    },
+    {
+      "name": "Windborne | 04 / 02 / -1",
+      "parent_stigma": "Stigma seat 04/02",
+      "native_age_field": 2487.901611328125,
+      "release": 2594,
+      "touchdown": 2612
+    },
+    {
+      "name": "Windborne | 04 / 02 / 1",
+      "parent_stigma": "Stigma seat 04/02",
+      "native_age_field": 2487.901611328125,
+      "release": 2594,
+      "touchdown": 2611
+    },
+    {
+      "name": "Windborne | 04 / 08 / -1",
+      "parent_stigma": "Stigma seat 04/08",
+      "native_age_field": 2487.39208984375,
+      "release": 2578,
+      "touchdown": 2593
+    },
+    {
+      "name": "Windborne | 04 / 08 / 1",
+      "parent_stigma": "Stigma seat 04/08",
+      "native_age_field": 2487.39208984375,
+      "release": 2598,
+      "touchdown": 2615
+    },
+    {
+      "name": "Windborne | 05 / 00 / -1",
+      "parent_stigma": "Stigma seat 05/00",
+      "native_age_field": 2489.154052734375,
+      "release": 2588,
+      "touchdown": 2604
+    },
+    {
+      "name": "Windborne | 05 / 00 / 1",
+      "parent_stigma": "Stigma seat 05/00",
+      "native_age_field": 2489.154052734375,
+      "release": 2594,
+      "touchdown": 2609
+    },
+    {
+      "name": "Windborne | 05 / 02 / -1",
+      "parent_stigma": "Stigma seat 05/02",
+      "native_age_field": 2488.4345703125,
+      "release": 2588,
+      "touchdown": 2602
+    },
+    {
+      "name": "Windborne | 05 / 02 / 1",
+      "parent_stigma": "Stigma seat 05/02",
+      "native_age_field": 2488.4345703125,
+      "release": 2588,
+      "touchdown": 2606
+    },
+    {
+      "name": "Windborne | 05 / 10 / -1",
+      "parent_stigma": "Stigma seat 05/10",
+      "native_age_field": 2489.390625,
+      "release": 2578,
+      "touchdown": 2589
+    },
+    {
+      "name": "Windborne | 05 / 10 / 1",
+      "parent_stigma": "Stigma seat 05/10",
+      "native_age_field": 2489.390625,
+      "release": 2596,
+      "touchdown": 2611
+    },
+    {
+      "name": "Windborne | 06 / 00 / -1",
+      "parent_stigma": "Stigma seat 06/00",
+      "native_age_field": 2485.86865234375,
+      "release": 2594,
+      "touchdown": 2606
+    },
+    {
+      "name": "Windborne | 06 / 00 / 1",
+      "parent_stigma": "Stigma seat 06/00",
+      "native_age_field": 2485.86865234375,
+      "release": 2588,
+      "touchdown": 2603
+    },
+    {
+      "name": "Windborne | 06 / 04 / -1",
+      "parent_stigma": "Stigma seat 06/04",
+      "native_age_field": 2486.7509765625,
+      "release": 2586,
+      "touchdown": 2597
+    },
+    {
+      "name": "Windborne | 06 / 04 / 1",
+      "parent_stigma": "Stigma seat 06/04",
+      "native_age_field": 2486.7509765625,
+      "release": 2602,
+      "touchdown": 2614
+    },
+    {
+      "name": "Windborne | 06 / 11 / -1",
+      "parent_stigma": "Stigma seat 06/11",
+      "native_age_field": 2485.73291015625,
+      "release": 2582,
+      "touchdown": 2593
+    },
+    {
+      "name": "Windborne | 06 / 11 / 1",
+      "parent_stigma": "Stigma seat 06/11",
+      "native_age_field": 2485.73291015625,
+      "release": 2580,
+      "touchdown": 2598
+    },
+    {
+      "name": "Windborne | 07 / 00 / -1",
+      "parent_stigma": "Stigma seat 07/00",
+      "native_age_field": 2489.09814453125,
+      "release": 2578,
+      "touchdown": 2590
+    },
+    {
+      "name": "Windborne | 07 / 00 / 1",
+      "parent_stigma": "Stigma seat 07/00",
+      "native_age_field": 2489.09814453125,
+      "release": 2584,
+      "touchdown": 2597
+    },
+    {
+      "name": "Windborne | 07 / 03 / -1",
+      "parent_stigma": "Stigma seat 07/03",
+      "native_age_field": 2489.475830078125,
+      "release": 2578,
+      "touchdown": 2596
+    },
+    {
+      "name": "Windborne | 07 / 03 / 1",
+      "parent_stigma": "Stigma seat 07/03",
+      "native_age_field": 2489.475830078125,
+      "release": 2588,
+      "touchdown": 2603
+    },
+    {
+      "name": "Windborne | 07 / 09 / -1",
+      "parent_stigma": "Stigma seat 07/09",
+      "native_age_field": 2487.677734375,
+      "release": 2602,
+      "touchdown": 2619
+    },
+    {
+      "name": "Windborne | 07 / 09 / 1",
+      "parent_stigma": "Stigma seat 07/09",
+      "native_age_field": 2487.677734375,
+      "release": 2592,
+      "touchdown": 2605
+    },
+    {
+      "name": "Windborne | 08 / 00 / -1",
+      "parent_stigma": "Stigma seat 08/00",
+      "native_age_field": 2486.704833984375,
+      "release": 2602,
+      "touchdown": 2613
+    },
+    {
+      "name": "Windborne | 08 / 00 / 1",
+      "parent_stigma": "Stigma seat 08/00",
+      "native_age_field": 2486.704833984375,
+      "release": 2592,
+      "touchdown": 2604
+    },
+    {
+      "name": "Windborne | 08 / 05 / -1",
+      "parent_stigma": "Stigma seat 08/05",
+      "native_age_field": 2486.1962890625,
+      "release": 2590,
+      "touchdown": 2604
+    },
+    {
+      "name": "Windborne | 08 / 05 / 1",
+      "parent_stigma": "Stigma seat 08/05",
+      "native_age_field": 2486.1962890625,
+      "release": 2592,
+      "touchdown": 2605
+    },
+    {
+      "name": "Windborne | 08 / 08 / -1",
+      "parent_stigma": "Stigma seat 08/08",
+      "native_age_field": 2486.62060546875,
+      "release": 2580,
+      "touchdown": 2592
+    },
+    {
+      "name": "Windborne | 08 / 08 / 1",
+      "parent_stigma": "Stigma seat 08/08",
+      "native_age_field": 2486.62060546875,
+      "release": 2580,
+      "touchdown": 2596
+    },
+    {
+      "name": "Windborne | 09 / 00 / -1",
+      "parent_stigma": "Stigma seat 09/00",
+      "native_age_field": 2488.286865234375,
+      "release": 2602,
+      "touchdown": 2620
+    },
+    {
+      "name": "Windborne | 09 / 00 / 1",
+      "parent_stigma": "Stigma seat 09/00",
+      "native_age_field": 2488.286865234375,
+      "release": 2586,
+      "touchdown": 2597
+    },
+    {
+      "name": "Windborne | 09 / 03 / -1",
+      "parent_stigma": "Stigma seat 09/03",
+      "native_age_field": 2489.043212890625,
+      "release": 2588,
+      "touchdown": 2601
+    },
+    {
+      "name": "Windborne | 09 / 03 / 1",
+      "parent_stigma": "Stigma seat 09/03",
+      "native_age_field": 2489.043212890625,
+      "release": 2596,
+      "touchdown": 2607
+    },
+    {
+      "name": "Windborne | 09 / 06 / -1",
+      "parent_stigma": "Stigma seat 09/06",
+      "native_age_field": 2488.689208984375,
+      "release": 2596,
+      "touchdown": 2612
+    },
+    {
+      "name": "Windborne | 09 / 06 / 1",
+      "parent_stigma": "Stigma seat 09/06",
+      "native_age_field": 2488.689208984375,
+      "release": 2602,
+      "touchdown": 2619
+    },
+    {
+      "name": "Windborne | 10 / 00 / -1",
+      "parent_stigma": "Stigma seat 10/00",
+      "native_age_field": 2485.962890625,
+      "release": 2596,
+      "touchdown": 2608
+    },
+    {
+      "name": "Windborne | 10 / 00 / 1",
+      "parent_stigma": "Stigma seat 10/00",
+      "native_age_field": 2485.962890625,
+      "release": 2584,
+      "touchdown": 2600
+    },
+    {
+      "name": "Windborne | 10 / 04 / -1",
+      "parent_stigma": "Stigma seat 10/04",
+      "native_age_field": 2486.74462890625,
+      "release": 2594,
+      "touchdown": 2605
+    },
+    {
+      "name": "Windborne | 10 / 04 / 1",
+      "parent_stigma": "Stigma seat 10/04",
+      "native_age_field": 2486.74462890625,
+      "release": 2596,
+      "touchdown": 2611
+    },
+    {
+      "name": "Windborne | 10 / 07 / -1",
+      "parent_stigma": "Stigma seat 10/07",
+      "native_age_field": 2486.70068359375,
+      "release": 2598,
+      "touchdown": 2612
+    },
+    {
+      "name": "Windborne | 10 / 07 / 1",
+      "parent_stigma": "Stigma seat 10/07",
+      "native_age_field": 2486.70068359375,
+      "release": 2594,
+      "touchdown": 2605
+    },
+    {
+      "name": "Windborne | 11 / 00 / -1",
+      "parent_stigma": "Stigma seat 11/00",
+      "native_age_field": 2488.657470703125,
+      "release": 2584,
+      "touchdown": 2596
+    },
+    {
+      "name": "Windborne | 11 / 00 / 1",
+      "parent_stigma": "Stigma seat 11/00",
+      "native_age_field": 2488.657470703125,
+      "release": 2602,
+      "touchdown": 2616
+    },
+    {
+      "name": "Windborne | 11 / 05 / -1",
+      "parent_stigma": "Stigma seat 11/05",
+      "native_age_field": 2489.15380859375,
+      "release": 2588,
+      "touchdown": 2601
+    },
+    {
+      "name": "Windborne | 11 / 05 / 1",
+      "parent_stigma": "Stigma seat 11/05",
+      "native_age_field": 2489.15380859375,
+      "release": 2598,
+      "touchdown": 2610
+    },
+    {
+      "name": "Windborne | 11 / 08 / -1",
+      "parent_stigma": "Stigma seat 11/08",
+      "native_age_field": 2488.64013671875,
+      "release": 2582,
+      "touchdown": 2593
+    },
+    {
+      "name": "Windborne | 11 / 08 / 1",
+      "parent_stigma": "Stigma seat 11/08",
+      "native_age_field": 2488.64013671875,
+      "release": 2580,
+      "touchdown": 2593
+    },
+    {
+      "name": "Windborne | 12 / 00 / -1",
+      "parent_stigma": "Stigma seat 12/00",
+      "native_age_field": 2486.98583984375,
+      "release": 2588,
+      "touchdown": 2601
+    },
+    {
+      "name": "Windborne | 12 / 00 / 1",
+      "parent_stigma": "Stigma seat 12/00",
+      "native_age_field": 2486.98583984375,
+      "release": 2586,
+      "touchdown": 2604
+    },
+    {
+      "name": "Windborne | 12 / 05 / -1",
+      "parent_stigma": "Stigma seat 12/05",
+      "native_age_field": 2487.615966796875,
+      "release": 2598,
+      "touchdown": 2610
+    },
+    {
+      "name": "Windborne | 12 / 05 / 1",
+      "parent_stigma": "Stigma seat 12/05",
+      "native_age_field": 2487.615966796875,
+      "release": 2582,
+      "touchdown": 2593
+    },
+    {
+      "name": "Windborne | 12 / 06 / -1",
+      "parent_stigma": "Stigma seat 12/06",
+      "native_age_field": 2486.092529296875,
+      "release": 2602,
+      "touchdown": 2614
+    },
+    {
+      "name": "Windborne | 12 / 06 / 1",
+      "parent_stigma": "Stigma seat 12/06",
+      "native_age_field": 2486.092529296875,
+      "release": 2600,
+      "touchdown": 2615
+    },
+    {
+      "name": "Windborne | 13 / 00 / -1",
+      "parent_stigma": "Stigma seat 13/00",
+      "native_age_field": 2488.369384765625,
+      "release": 2582,
+      "touchdown": 2593
+    },
+    {
+      "name": "Windborne | 13 / 00 / 1",
+      "parent_stigma": "Stigma seat 13/00",
+      "native_age_field": 2488.369384765625,
+      "release": 2602,
+      "touchdown": 2613
+    },
+    {
+      "name": "Windborne | 13 / 03 / -1",
+      "parent_stigma": "Stigma seat 13/03",
+      "native_age_field": 2485.9609375,
+      "release": 2602,
+      "touchdown": 2620
+    },
+    {
+      "name": "Windborne | 13 / 03 / 1",
+      "parent_stigma": "Stigma seat 13/03",
+      "native_age_field": 2485.9609375,
+      "release": 2588,
+      "touchdown": 2599
+    },
+    {
+      "name": "Windborne | 13 / 06 / -1",
+      "parent_stigma": "Stigma seat 13/06",
+      "native_age_field": 2488.328857421875,
+      "release": 2590,
+      "touchdown": 2604
+    },
+    {
+      "name": "Windborne | 13 / 06 / 1",
+      "parent_stigma": "Stigma seat 13/06",
+      "native_age_field": 2488.328857421875,
+      "release": 2586,
+      "touchdown": 2600
+    },
+    {
+      "name": "Windborne | 14 / 00 / -1",
+      "parent_stigma": "Stigma seat 14/00",
+      "native_age_field": 2489.337158203125,
+      "release": 2596,
+      "touchdown": 2607
+    },
+    {
+      "name": "Windborne | 14 / 00 / 1",
+      "parent_stigma": "Stigma seat 14/00",
+      "native_age_field": 2489.337158203125,
+      "release": 2588,
+      "touchdown": 2604
+    },
+    {
+      "name": "Windborne | 14 / 02 / -1",
+      "parent_stigma": "Stigma seat 14/02",
+      "native_age_field": 2486.67822265625,
+      "release": 2596,
+      "touchdown": 2610
+    },
+    {
+      "name": "Windborne | 14 / 02 / 1",
+      "parent_stigma": "Stigma seat 14/02",
+      "native_age_field": 2486.67822265625,
+      "release": 2590,
+      "touchdown": 2603
+    },
+    {
+      "name": "Windborne | 14 / 07 / -1",
+      "parent_stigma": "Stigma seat 14/07",
+      "native_age_field": 2487.89697265625,
+      "release": 2584,
+      "touchdown": 2598
+    },
+    {
+      "name": "Windborne | 14 / 07 / 1",
+      "parent_stigma": "Stigma seat 14/07",
+      "native_age_field": 2487.89697265625,
+      "release": 2602,
+      "touchdown": 2619
+    }
+  ],
+  "clock_phase_checks": 2160,
+  "original_visible_yearly_passes": 360,
+  "exact_no_tint_release_and_landing_checks": 720,
+  "unchanged_original_membrane_and_nutlet": true,
+  "exact_source_membrane_channel_proxy_max_delta": {
+    "0:0": 0.0,
+    "0:1": 0.0,
+    "0:2": 0.0,
+    "0:3": 0.0,
+    "1:0": 0.0,
+    "1:1": 0.0,
+    "1:2": 0.0,
+    "1:3": 0.0
+  },
+  "original_object_slot_and_material_interfaces_unchanged": true,
+  "source_holdout": {
+    "2515": [
+      0.61,
+      0.61
+    ],
+    "2520": [
+      0.6093445622539637,
+      0.61
+    ]
+  },
+  "scope": "Readback compares original fruit-shape clocks and sampled pigment source curves; exact global stored motion is measured separately. The visible change is confirmed only in matched authored optics."
+}

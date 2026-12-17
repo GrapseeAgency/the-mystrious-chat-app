@@ -1,0 +1,3441 @@
+{
+  "published_parent_commit": "9651710f2bfd3d97660fbe8a6a27b410e61a8e65",
+  "published_parent_sha256": "b398e3be430971c104c5e55cbea096f66394eeacae4acd81150c0d76491e67ca",
+  "groups": {
+    "('mature', 0)": 60,
+    "('mature', 1)": 64,
+    "('mature', 2)": 72,
+    "('mature', 3)": 65,
+    "('mature', 4)": 47,
+    "('mature', 5)": 28,
+    "('trained', 0)": 57,
+    "('trained', 1)": 62,
+    "('trained', 2)": 71,
+    "('trained', 3)": 62,
+    "('trained', 4)": 52,
+    "('trained', 5)": 30,
+    "('young', -1)": 39
+  },
+  "selected": {
+    "A · arm0.side1.shoot1__n0__leaf__9": {
+      "data": "arm0.side1.shoot1__n0__leaf__9.001",
+      "stem_arm": 0,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 0 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004664895433505274,
+      "phase": 9.757736228815684,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 863.75,
+          "fully_settled_by": 885.55,
+          "exact_native_release": 886.0,
+          "original_visible_end": 898.8068237304688,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm0.side1.shoot0__n1__leaf__9": {
+      "data": "arm0.side1.shoot0__n1__leaf__9.001",
+      "stem_arm": 0,
+      "leaflets": 17,
+      "native_ancestry": "Shoulder 0 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.003919948573927383,
+      "phase": 1.12047868108388,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 865.950012,
+          "fully_settled_by": 886.7500122070312,
+          "exact_native_release": 887.2000122070312,
+          "original_visible_end": 899.8582153320312,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm0.side0__n6__leaf__9": {
+      "data": "arm0.side0__n6__leaf__9.001",
+      "stem_arm": 0,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 0 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0037746648193510866,
+      "phase": 1.515602164323349,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 867.35,
+          "fully_settled_by": 892.55,
+          "exact_native_release": 893.0,
+          "original_visible_end": 909.8671264648438,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm0__n1__leaf__9": {
+      "data": "arm0__n1__leaf__9.001",
+      "stem_arm": 0,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 0 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004274644074815941,
+      "phase": 11.773784160095682,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 884.849976,
+          "fully_settled_by": 907.1499755859375,
+          "exact_native_release": 907.5999755859375,
+          "original_visible_end": 921.6956176757812,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        },
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 541.683374,
+          "fully_settled_by": 566.8833740234375,
+          "exact_native_release": 567.3333740234375,
+          "original_visible_end": 581.428955078125,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm0__n2__leaf__9": {
+      "data": "arm0__n2__leaf__9.001",
+      "stem_arm": 0,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 0 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.003974904847674748,
+      "phase": 9.485504745851621,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 884.949976,
+          "fully_settled_by": 910.1499755859375,
+          "exact_native_release": 910.5999755859375,
+          "original_visible_end": 925.5711059570312,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm0.side1.shoot1__n4__leaf__9": {
+      "data": "arm0.side1.shoot1__n4__leaf__9.001",
+      "stem_arm": 0,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 0 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004401992053795139,
+      "phase": 5.701737285056556,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 875.750024,
+          "fully_settled_by": 900.9500244140625,
+          "exact_native_release": 901.4000244140625,
+          "original_visible_end": 917.2506713867188,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm0.side2__n2__leaf__9": {
+      "data": "arm0.side2__n2__leaf__9.001",
+      "stem_arm": 0,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 0 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.003915368982920276,
+      "phase": 5.211093294250568,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 908.550012,
+          "fully_settled_by": 933.7500122070312,
+          "exact_native_release": 934.2000122070312,
+          "original_visible_end": 947.6986083984375,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm0.side2__n6__leaf__9": {
+      "data": "arm0.side2__n6__leaf__9.001",
+      "stem_arm": 0,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 0 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004803533136822175,
+      "phase": 10.952710670175197,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 913.149988,
+          "fully_settled_by": 938.3499877929687,
+          "exact_native_release": 938.7999877929688,
+          "original_visible_end": 951.99462890625,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        },
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 573.35,
+          "fully_settled_by": 598.55,
+          "exact_native_release": 599.0,
+          "original_visible_end": 612.1947021484375,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm0.side0.shoot1__n3__leaf__9": {
+      "data": "arm0.side0.shoot1__n3__leaf__9.001",
+      "stem_arm": 0,
+      "leaflets": 17,
+      "native_ancestry": "Shoulder 0 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0048473724335309516,
+      "phase": 11.830780461856811,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 908.949976,
+          "fully_settled_by": 934.1499755859375,
+          "exact_native_release": 934.5999755859375,
+          "original_visible_end": 952.809326171875,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm1.side1.shoot1__n3__leaf__9": {
+      "data": "arm1.side1.shoot1__n3__leaf__9.001",
+      "stem_arm": 1,
+      "leaflets": 17,
+      "native_ancestry": "Shoulder 1 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0038090726227753497,
+      "phase": 12.41665788144261,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 873.949976,
+          "fully_settled_by": 899.1499755859375,
+          "exact_native_release": 899.5999755859375,
+          "original_visible_end": 917.3505859375,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm1.side1__n1__leaf__9": {
+      "data": "arm1.side1__n1__leaf__9.001",
+      "stem_arm": 1,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 1 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0034348121997282866,
+      "phase": 11.394257678974945,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 868.949976,
+          "fully_settled_by": 894.1499755859375,
+          "exact_native_release": 894.5999755859375,
+          "original_visible_end": 910.0743408203125,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm1.side0.shoot0__n4__leaf__9": {
+      "data": "arm1.side0.shoot0__n4__leaf__9.001",
+      "stem_arm": 1,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 1 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004218260852833805,
+      "phase": 6.6026318563620165,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 874.900024,
+          "fully_settled_by": 896.9500244140625,
+          "exact_native_release": 897.4000244140625,
+          "original_visible_end": 914.8623657226562,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm1__n1__leaf__9": {
+      "data": "arm1__n1__leaf__9.001",
+      "stem_arm": 1,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 1 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.00477610534650183,
+      "phase": 3.782737460402478,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 884.949976,
+          "fully_settled_by": 910.1499755859375,
+          "exact_native_release": 910.5999755859375,
+          "original_visible_end": 928.4931030273438,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        },
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 544.016626,
+          "fully_settled_by": 569.2166259765625,
+          "exact_native_release": 569.6666259765625,
+          "original_visible_end": 587.5597534179688,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm1.side1.shoot0__n2__leaf__9": {
+      "data": "arm1.side1.shoot0__n2__leaf__9.001",
+      "stem_arm": 1,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 1 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0045150937828270475,
+      "phase": 1.5288946217691746,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 894.750024,
+          "fully_settled_by": 919.9500244140625,
+          "exact_native_release": 920.4000244140625,
+          "original_visible_end": 932.614990234375,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm1__n6__leaf__9": {
+      "data": "arm1__n6__leaf__9.001",
+      "stem_arm": 1,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 1 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.003661021538535371,
+      "phase": 7.334116421484881,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 890.550012,
+          "fully_settled_by": 915.7500122070312,
+          "exact_native_release": 916.2000122070312,
+          "original_visible_end": 932.8199462890625,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        },
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 551.016626,
+          "fully_settled_by": 576.2166259765625,
+          "exact_native_release": 576.6666259765625,
+          "original_visible_end": 593.28662109375,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm1.side0__n2__leaf__9": {
+      "data": "arm1.side0__n2__leaf__9.001",
+      "stem_arm": 1,
+      "leaflets": 17,
+      "native_ancestry": "Shoulder 1 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0041085435969774944,
+      "phase": 1.0251893138105956,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 901.750024,
+          "fully_settled_by": 926.9500244140625,
+          "exact_native_release": 927.4000244140625,
+          "original_visible_end": 940.185791015625,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm1.side0__n4__leaf__9": {
+      "data": "arm1.side0__n4__leaf__9.001",
+      "stem_arm": 1,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 1 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004130469392805935,
+      "phase": 8.245025456474401,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 895.949976,
+          "fully_settled_by": 921.1499755859375,
+          "exact_native_release": 921.5999755859375,
+          "original_visible_end": 936.2823486328125,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm1.side1__n4__leaf__9": {
+      "data": "arm1.side1__n4__leaf__9.001",
+      "stem_arm": 1,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 1 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004715874928193138,
+      "phase": 10.263183143516812,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 901.550012,
+          "fully_settled_by": 926.7500122070312,
+          "exact_native_release": 927.2000122070312,
+          "original_visible_end": 945.7030639648438,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        },
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 562.683374,
+          "fully_settled_by": 587.8833740234375,
+          "exact_native_release": 588.3333740234375,
+          "original_visible_end": 606.83642578125,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm2__n3__leaf__9": {
+      "data": "arm2__n3__leaf__9.001",
+      "stem_arm": 2,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 2 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.003759854240822572,
+      "phase": 12.743384943982443,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 872.750024,
+          "fully_settled_by": 897.9500244140625,
+          "exact_native_release": 898.4000244140625,
+          "original_visible_end": 913.0994262695312,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm2.side0.shoot0__n4__leaf__9": {
+      "data": "arm2.side0.shoot0__n4__leaf__9.001",
+      "stem_arm": 2,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 2 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Aoba • waterline",
+          "SUBSURF"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0038263954674188035,
+      "phase": 1.2908258273477726,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 869.550012,
+          "fully_settled_by": 894.7500122070312,
+          "exact_native_release": 895.2000122070312,
+          "original_visible_end": 907.8275756835938,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm2.side1.shoot1__n1__leaf__9": {
+      "data": "arm2.side1.shoot1__n1__leaf__9.001",
+      "stem_arm": 2,
+      "leaflets": 17,
+      "native_ancestry": "Shoulder 2 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004632559572470505,
+      "phase": 0.019655817192899022,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 872.149988,
+          "fully_settled_by": 897.3499877929687,
+          "exact_native_release": 897.7999877929688,
+          "original_visible_end": 913.5526123046875,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm2__n5__leaf__9": {
+      "data": "arm2__n5__leaf__9.001",
+      "stem_arm": 2,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 2 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004046622804353624,
+      "phase": 5.811385321386947,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 893.149988,
+          "fully_settled_by": 918.3499877929687,
+          "exact_native_release": 918.7999877929688,
+          "original_visible_end": 931.81201171875,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm2.side1.shoot1__n3__leaf__9": {
+      "data": "arm2.side1.shoot1__n3__leaf__9.001",
+      "stem_arm": 2,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 2 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0038055957769289606,
+      "phase": 5.8725317762867855,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 891.949976,
+          "fully_settled_by": 917.1499755859375,
+          "exact_native_release": 917.5999755859375,
+          "original_visible_end": 932.087890625,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm2.side1.shoot1__n2__leaf__9": {
+      "data": "arm2.side1.shoot1__n2__leaf__9.001",
+      "stem_arm": 2,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 2 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0038781515063201428,
+      "phase": 4.489801012093621,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 888.35,
+          "fully_settled_by": 913.55,
+          "exact_native_release": 914.0,
+          "original_visible_end": 932.1520385742188,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm2.side0.shoot0__n6__leaf__9": {
+      "data": "arm2.side0.shoot0__n6__leaf__9.001",
+      "stem_arm": 2,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 2 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Aoba • waterline",
+          "SUBSURF"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004497443212475033,
+      "phase": 0.1889884821579299,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 909.550012,
+          "fully_settled_by": 934.7500122070312,
+          "exact_native_release": 935.2000122070312,
+          "original_visible_end": 950.557861328125,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm2.side2.shoot1__n5__leaf__9": {
+      "data": "arm2.side2.shoot1__n5__leaf__9.001",
+      "stem_arm": 2,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 2 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004714841099785371,
+      "phase": 4.110869794644152,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 905.550012,
+          "fully_settled_by": 930.7500122070312,
+          "exact_native_release": 931.2000122070312,
+          "original_visible_end": 947.8074340820312,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm2.side1.shoot0__n3__leaf__9": {
+      "data": "arm2.side1.shoot0__n3__leaf__9.001",
+      "stem_arm": 2,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 2 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004316273382542719,
+      "phase": 10.500318670296185,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 902.149988,
+          "fully_settled_by": 927.3499877929687,
+          "exact_native_release": 927.7999877929688,
+          "original_visible_end": 942.4259033203125,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm3.side2.shoot1__n0__leaf__9": {
+      "data": "arm3.side2.shoot1__n0__leaf__9.001",
+      "stem_arm": 3,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 3 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004836141253620419,
+      "phase": 9.905806431524876,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 877.650024,
+          "fully_settled_by": 896.9500244140625,
+          "exact_native_release": 897.4000244140625,
+          "original_visible_end": 910.9752807617188,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm3.side2__n0__leaf__9": {
+      "data": "arm3.side2__n0__leaf__9.001",
+      "stem_arm": 3,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 3 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0038153720722802383,
+      "phase": 3.1679474313668785,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 864.049988,
+          "fully_settled_by": 885.3499877929687,
+          "exact_native_release": 885.7999877929688,
+          "original_visible_end": 899.2994384765625,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm3.side2__n5__leaf__9": {
+      "data": "arm3.side2__n5__leaf__9.001",
+      "stem_arm": 3,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 3 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0048700556617160455,
+      "phase": 11.597317881788433,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 867.299988,
+          "fully_settled_by": 883.3499877929687,
+          "exact_native_release": 883.7999877929688,
+          "original_visible_end": 899.0445556640625,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm3.side0.shoot0__n1__leaf__9": {
+      "data": "arm3.side0.shoot0__n1__leaf__9.001",
+      "stem_arm": 3,
+      "leaflets": 17,
+      "native_ancestry": "Shoulder 3 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004493056437278413,
+      "phase": 4.667012158005268,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 890.949976,
+          "fully_settled_by": 916.1499755859375,
+          "exact_native_release": 916.5999755859375,
+          "original_visible_end": 931.02099609375,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm3.side2.shoot1__n2__leaf__9": {
+      "data": "arm3.side2.shoot1__n2__leaf__9.001",
+      "stem_arm": 3,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 3 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004304815144325796,
+      "phase": 12.97404752554699,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 882.349976,
+          "fully_settled_by": 906.1499755859375,
+          "exact_native_release": 906.5999755859375,
+          "original_visible_end": 924.2584228515625,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm3.side2.shoot0__n5__leaf__9": {
+      "data": "arm3.side2.shoot0__n5__leaf__9.001",
+      "stem_arm": 3,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 3 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Aoba • waterline",
+          "SUBSURF"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0035625197534129302,
+      "phase": 1.8958547701816668,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 888.750024,
+          "fully_settled_by": 913.9500244140625,
+          "exact_native_release": 914.4000244140625,
+          "original_visible_end": 927.1956787109375,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm3__n2__leaf__9": {
+      "data": "arm3__n2__leaf__9.001",
+      "stem_arm": 3,
+      "leaflets": 17,
+      "native_ancestry": "Shoulder 3 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004490155734026375,
+      "phase": 12.007501727903147,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 897.35,
+          "fully_settled_by": 922.55,
+          "exact_native_release": 923.0,
+          "original_visible_end": 942.0579833984375,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        },
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 558.016626,
+          "fully_settled_by": 583.2166259765625,
+          "exact_native_release": 583.6666259765625,
+          "original_visible_end": 602.7246704101562,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm3.side0__n2__leaf__9": {
+      "data": "arm3.side0__n2__leaf__9.001",
+      "stem_arm": 3,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 3 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.003799891610559982,
+      "phase": 12.023700092459027,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 900.750024,
+          "fully_settled_by": 925.9500244140625,
+          "exact_native_release": 926.4000244140625,
+          "original_visible_end": 941.0923461914062,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm3.inflex__n2__leaf__9": {
+      "data": "arm3.inflex__n2__leaf__9.001",
+      "stem_arm": 3,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 3 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004510873975514172,
+      "phase": 7.964774256098265,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 908.550012,
+          "fully_settled_by": 933.7500122070312,
+          "exact_native_release": 934.2000122070312,
+          "original_visible_end": 951.9911499023438,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm4.side0.shoot0__n5__leaf__9": {
+      "data": "arm4.side0.shoot0__n5__leaf__9.001",
+      "stem_arm": 4,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 4 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004855062365893987,
+      "phase": 8.023489356977747,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 876.949976,
+          "fully_settled_by": 902.1499755859375,
+          "exact_native_release": 902.5999755859375,
+          "original_visible_end": 917.7459716796875,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm4.side0.shoot0__n4__leaf__9": {
+      "data": "arm4.side0.shoot0__n4__leaf__9.001",
+      "stem_arm": 4,
+      "leaflets": 17,
+      "native_ancestry": "Shoulder 4 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0037926235904201452,
+      "phase": 9.887842221625112,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 874.750024,
+          "fully_settled_by": 899.9500244140625,
+          "exact_native_release": 900.4000244140625,
+          "original_visible_end": 919.2379150390625,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        },
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 538.333374,
+          "fully_settled_by": 559.8833740234375,
+          "exact_native_release": 560.3333740234375,
+          "original_visible_end": 579.1712646484375,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm4.side0.shoot0__n6__leaf__9": {
+      "data": "arm4.side0.shoot0__n6__leaf__9.001",
+      "stem_arm": 4,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 4 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004391138445467488,
+      "phase": 0.021719103684117808,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 875.550012,
+          "fully_settled_by": 900.7500122070312,
+          "exact_native_release": 901.2000122070312,
+          "original_visible_end": 916.7308349609375,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm4.side0.shoot0__n1__leaf__9": {
+      "data": "arm4.side0.shoot0__n1__leaf__9.001",
+      "stem_arm": 4,
+      "leaflets": 17,
+      "native_ancestry": "Shoulder 4 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.003671310238254096,
+      "phase": 3.775542360678209,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 880.750024,
+          "fully_settled_by": 905.9500244140625,
+          "exact_native_release": 906.4000244140625,
+          "original_visible_end": 921.9720458984375,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm4.side2.shoot0__n0__leaf__9": {
+      "data": "arm4.side2.shoot0__n0__leaf__9.001",
+      "stem_arm": 4,
+      "leaflets": 17,
+      "native_ancestry": "Shoulder 4 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0035996076193404404,
+      "phase": 2.9793082673520104,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 888.550012,
+          "fully_settled_by": 913.7500122070312,
+          "exact_native_release": 914.2000122070312,
+          "original_visible_end": 928.1453247070312,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        },
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 548.683374,
+          "fully_settled_by": 573.8833740234375,
+          "exact_native_release": 574.3333740234375,
+          "original_visible_end": 588.2786254882812,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm4.side0__n5__leaf__9": {
+      "data": "arm4.side0__n5__leaf__9.001",
+      "stem_arm": 4,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 4 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0037844583739723215,
+      "phase": 1.2437196442027856,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 883.400024,
+          "fully_settled_by": 902.9500244140625,
+          "exact_native_release": 903.4000244140625,
+          "original_visible_end": 920.146240234375,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        },
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 538.666626,
+          "fully_settled_by": 562.2166259765625,
+          "exact_native_release": 562.6666259765625,
+          "original_visible_end": 579.4129638671875,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm4.side1.shoot0__n0__leaf__9": {
+      "data": "arm4.side1.shoot0__n0__leaf__9.001",
+      "stem_arm": 4,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 4 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004409797878821799,
+      "phase": 0.5244338657996696,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 907.750024,
+          "fully_settled_by": 932.9500244140625,
+          "exact_native_release": 933.4000244140625,
+          "original_visible_end": 949.0107421875,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm4__n2__leaf__9": {
+      "data": "arm4__n2__leaf__9.001",
+      "stem_arm": 4,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 4 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004722863152581934,
+      "phase": 3.362830848284725,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 896.35,
+          "fully_settled_by": 921.55,
+          "exact_native_release": 922.0,
+          "original_visible_end": 937.820068359375,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        },
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 558.016626,
+          "fully_settled_by": 583.2166259765625,
+          "exact_native_release": 583.6666259765625,
+          "original_visible_end": 599.4867553710938,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm4.side2__n5__leaf__9": {
+      "data": "arm4.side2__n5__leaf__9.001",
+      "stem_arm": 4,
+      "leaflets": 17,
+      "native_ancestry": "Shoulder 4 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004833961246519806,
+      "phase": 0.41756470231748294,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 893.949976,
+          "fully_settled_by": 919.1499755859375,
+          "exact_native_release": 919.5999755859375,
+          "original_visible_end": 936.7489624023438,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        },
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 555.683374,
+          "fully_settled_by": 580.8833740234375,
+          "exact_native_release": 581.3333740234375,
+          "original_visible_end": 598.4822998046875,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm5.side1__n0__leaf__9": {
+      "data": "arm5.side1__n0__leaf__9.001",
+      "stem_arm": 5,
+      "leaflets": 17,
+      "native_ancestry": "Shoulder 5 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Sawa · brush relief 04",
+          "NODES"
+        ],
+        [
+          "Aoba • waterline",
+          "SUBSURF"
+        ]
+      ],
+      "native_mod_count": 3,
+      "amplitude_m": 0.004321181241660654,
+      "phase": 13.4545238207687,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 874.099976,
+          "fully_settled_by": 897.1499755859375,
+          "exact_native_release": 897.5999755859375,
+          "original_visible_end": 917.1217651367188,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm5.side0__n3__leaf__9": {
+      "data": "arm5.side0__n3__leaf__9.001",
+      "stem_arm": 5,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 5 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Aoba • waterline",
+          "SUBSURF"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0036123197180014848,
+      "phase": 10.352432897396486,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 877.650024,
+          "fully_settled_by": 895.9500244140625,
+          "exact_native_release": 896.4000244140625,
+          "original_visible_end": 914.8617553710938,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm5.side0__n1__leaf__9": {
+      "data": "arm5.side0__n1__leaf__9.001",
+      "stem_arm": 5,
+      "leaflets": 17,
+      "native_ancestry": "Shoulder 5 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Aoba • waterline",
+          "SUBSURF"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.003946734262408394,
+      "phase": 9.6355203375303,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 872.849976,
+          "fully_settled_by": 897.1499755859375,
+          "exact_native_release": 897.5999755859375,
+          "original_visible_end": 916.8096313476562,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm5.side0.shoot0__n0__leaf__9": {
+      "data": "arm5.side0.shoot0__n0__leaf__9.001",
+      "stem_arm": 5,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 5 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Aoba • waterline",
+          "SUBSURF"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.003492410136431551,
+      "phase": 7.997265553566922,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 897.35,
+          "fully_settled_by": 922.55,
+          "exact_native_release": 923.0,
+          "original_visible_end": 938.175537109375,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm5.side2__n5__leaf__9": {
+      "data": "arm5.side2__n5__leaf__9.001",
+      "stem_arm": 5,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 5 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Aoba • waterline",
+          "SUBSURF"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.003968072189173678,
+      "phase": 9.433189052956456,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 898.949976,
+          "fully_settled_by": 924.1499755859375,
+          "exact_native_release": 924.5999755859375,
+          "original_visible_end": 943.4072875976562,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        },
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 560.35,
+          "fully_settled_by": 585.55,
+          "exact_native_release": 586.0,
+          "original_visible_end": 604.8072509765625,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm5.side2__n6__leaf__9": {
+      "data": "arm5.side2__n6__leaf__9.001",
+      "stem_arm": 5,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 5 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Aoba • waterline",
+          "SUBSURF"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004617030670800486,
+      "phase": 5.830733002589721,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 898.750024,
+          "fully_settled_by": 923.9500244140625,
+          "exact_native_release": 924.4000244140625,
+          "original_visible_end": 943.7268676757812,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm5.side0__n4__leaf__9": {
+      "data": "arm5.side0__n4__leaf__9.001",
+      "stem_arm": 5,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 5 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Aoba • waterline",
+          "SUBSURF"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.003617956059500099,
+      "phase": 3.9249363411043157,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 913.35,
+          "fully_settled_by": 938.55,
+          "exact_native_release": 939.0,
+          "original_visible_end": 954.4414672851562,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm5__n0__leaf__9": {
+      "data": "arm5__n0__leaf__9.001",
+      "stem_arm": 5,
+      "leaflets": 17,
+      "native_ancestry": "Shoulder 5 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004763601257992816,
+      "phase": 13.685418409687797,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 912.149988,
+          "fully_settled_by": 937.3499877929687,
+          "exact_native_release": 937.7999877929688,
+          "original_visible_end": 956.4703979492188,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        },
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 573.35,
+          "fully_settled_by": 598.55,
+          "exact_native_release": 599.0,
+          "original_visible_end": 617.67041015625,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm5.side1__n1__leaf__9": {
+      "data": "arm5.side1__n1__leaf__9.001",
+      "stem_arm": 5,
+      "leaflets": 17,
+      "native_ancestry": "Shoulder 5 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Aoba • waterline",
+          "SUBSURF"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004482816401399397,
+      "phase": 4.572566845587587,
+      "windows": {
+        "mature": {
+          "phase": "mature",
+          "first_visible_aged_tissue": 904.35,
+          "fully_settled_by": 929.55,
+          "exact_native_release": 930.0,
+          "original_visible_end": 947.7450561523438,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm0.side0__n3__leaf__9": {
+      "data": "arm0.side0__n3__leaf__9.001",
+      "stem_arm": 0,
+      "leaflets": 17,
+      "native_ancestry": "Shoulder 0 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.003349457522493195,
+      "phase": 2.922812716318949,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 535.416626,
+          "fully_settled_by": 548.2166259765625,
+          "exact_native_release": 548.6666259765625,
+          "original_visible_end": 563.3960571289062,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm0.side0.shoot1__n1__leaf__9": {
+      "data": "arm0.side0.shoot1__n1__leaf__9.001",
+      "stem_arm": 0,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 0 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.003500179797457573,
+      "phase": 6.242424361929862,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 535.166626,
+          "fully_settled_by": 548.2166259765625,
+          "exact_native_release": 548.6666259765625,
+          "original_visible_end": 563.9447631835938,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm0.side2.shoot1__n0__leaf__9": {
+      "data": "arm0.side2.shoot1__n0__leaf__9.001",
+      "stem_arm": 0,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 0 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.003326156408718358,
+      "phase": 0.4079486076738566,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 538.5,
+          "fully_settled_by": 557.55,
+          "exact_native_release": 558.0,
+          "original_visible_end": 576.5799560546875,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm0.side0__n0__leaf__9": {
+      "data": "arm0.side0__n0__leaf__9.001",
+      "stem_arm": 0,
+      "leaflets": 17,
+      "native_ancestry": "Shoulder 0 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004128504302173039,
+      "phase": 11.784323958629818,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 539.416626,
+          "fully_settled_by": 562.2166259765625,
+          "exact_native_release": 562.6666259765625,
+          "original_visible_end": 575.9381103515625,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm0.side0.shoot1__n5__leaf__9": {
+      "data": "arm0.side0.shoot1__n5__leaf__9.001",
+      "stem_arm": 0,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 0 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004071889061287951,
+      "phase": 8.827718492324399,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 546.35,
+          "fully_settled_by": 571.55,
+          "exact_native_release": 572.0,
+          "original_visible_end": 585.7330322265625,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm0.side1.shoot1__n2__leaf__9": {
+      "data": "arm0.side1.shoot1__n2__leaf__9.001",
+      "stem_arm": 0,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 0 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0040915221506709985,
+      "phase": 1.2203253063420592,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 567.35,
+          "fully_settled_by": 592.55,
+          "exact_native_release": 593.0,
+          "original_visible_end": 609.2005615234375,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm0.side0.shoot1__n0__leaf__9": {
+      "data": "arm0.side0.shoot1__n0__leaf__9.001",
+      "stem_arm": 0,
+      "leaflets": 17,
+      "native_ancestry": "Shoulder 0 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004886167845871804,
+      "phase": 4.6900182153773535,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 569.683374,
+          "fully_settled_by": 594.8833740234375,
+          "exact_native_release": 595.3333740234375,
+          "original_visible_end": 609.2177734375,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm1.side2.shoot1__n4__leaf__9": {
+      "data": "arm1.side2.shoot1__n4__leaf__9.001",
+      "stem_arm": 1,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 1 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004756274852123175,
+      "phase": 12.284600335705234,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 537.0,
+          "fully_settled_by": 557.55,
+          "exact_native_release": 558.0,
+          "original_visible_end": 574.8518676757812,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm1.side2.shoot1__n5__leaf__9": {
+      "data": "arm1.side2.shoot1__n5__leaf__9.001",
+      "stem_arm": 1,
+      "leaflets": 17,
+      "native_ancestry": "Shoulder 1 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004510424828066123,
+      "phase": 1.4320546717923262,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 538.916626,
+          "fully_settled_by": 562.2166259765625,
+          "exact_native_release": 562.6666259765625,
+          "original_visible_end": 579.4881591796875,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm1.side2.shoot1__n0__leaf__9": {
+      "data": "arm1.side2.shoot1__n0__leaf__9.001",
+      "stem_arm": 1,
+      "leaflets": 17,
+      "native_ancestry": "Shoulder 1 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0034280757215172228,
+      "phase": 13.239046305706502,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 536.25,
+          "fully_settled_by": 550.55,
+          "exact_native_release": 551.0,
+          "original_visible_end": 566.5408935546875,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm1.side2.shoot1__n6__leaf__9": {
+      "data": "arm1.side2.shoot1__n6__leaf__9.001",
+      "stem_arm": 1,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 1 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004660345738697878,
+      "phase": 6.44385954515167,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 555.683374,
+          "fully_settled_by": 580.8833740234375,
+          "exact_native_release": 581.3333740234375,
+          "original_visible_end": 597.2359619140625,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm1.side0__n5__leaf__9": {
+      "data": "arm1.side0__n5__leaf__9.001",
+      "stem_arm": 1,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 1 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004066084664493354,
+      "phase": 8.355949865736987,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 572.016626,
+          "fully_settled_by": 597.2166259765625,
+          "exact_native_release": 597.6666259765625,
+          "original_visible_end": 610.0587158203125,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm1.side1__n5__leaf__9": {
+      "data": "arm1.side1__n5__leaf__9.001",
+      "stem_arm": 1,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 1 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.003795466787483419,
+      "phase": 1.8616897379657462,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 562.683374,
+          "fully_settled_by": 587.8833740234375,
+          "exact_native_release": 588.3333740234375,
+          "original_visible_end": 602.78759765625,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm2.bridge.spur__n2__leaf__9": {
+      "data": "arm2.bridge.spur__n2__leaf__9.001",
+      "stem_arm": 2,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 2 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0035396663960627433,
+      "phase": 8.491104143786036,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 537.666626,
+          "fully_settled_by": 555.2166259765625,
+          "exact_native_release": 555.6666259765625,
+          "original_visible_end": 573.923828125,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm2.side0.shoot1__n6__leaf__9": {
+      "data": "arm2.side0.shoot1__n6__leaf__9.001",
+      "stem_arm": 2,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 2 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Aoba • waterline",
+          "SUBSURF"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004460771531136886,
+      "phase": 5.4428063694953,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 537.75,
+          "fully_settled_by": 557.55,
+          "exact_native_release": 558.0,
+          "original_visible_end": 575.3160400390625,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm2.side1__n5__leaf__9": {
+      "data": "arm2.side1__n5__leaf__9.001",
+      "stem_arm": 2,
+      "leaflets": 17,
+      "native_ancestry": "Shoulder 2 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004438603811976175,
+      "phase": 13.766175144763238,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 539.083374,
+          "fully_settled_by": 559.8833740234375,
+          "exact_native_release": 560.3333740234375,
+          "original_visible_end": 579.0370483398438,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm2.bridge__n3__leaf__9": {
+      "data": "arm2.bridge__n3__leaf__9.001",
+      "stem_arm": 2,
+      "leaflets": 17,
+      "native_ancestry": "Shoulder 2 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.003663589090566055,
+      "phase": 0.4715817129406104,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 548.683374,
+          "fully_settled_by": 573.8833740234375,
+          "exact_native_release": 574.3333740234375,
+          "original_visible_end": 589.85986328125,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm2.side1.shoot0__n4__leaf__9": {
+      "data": "arm2.side1.shoot0__n4__leaf__9.001",
+      "stem_arm": 2,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 2 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Aoba • waterline",
+          "SUBSURF"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0042422051364887055,
+      "phase": 7.461799916685978,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 551.016626,
+          "fully_settled_by": 576.2166259765625,
+          "exact_native_release": 576.6666259765625,
+          "original_visible_end": 593.479736328125,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm2.side0__n5__leaf__9": {
+      "data": "arm2.side0__n5__leaf__9.001",
+      "stem_arm": 2,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 2 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Aoba • waterline",
+          "SUBSURF"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0036358692751116747,
+      "phase": 8.338690172494085,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 553.35,
+          "fully_settled_by": 578.55,
+          "exact_native_release": 579.0,
+          "original_visible_end": 592.9710083007812,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm2.side1__n2__leaf__9": {
+      "data": "arm2.side1__n2__leaf__9.001",
+      "stem_arm": 2,
+      "leaflets": 17,
+      "native_ancestry": "Shoulder 2 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Aoba • waterline",
+          "SUBSURF"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004855637631182475,
+      "phase": 9.805582093495314,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 573.35,
+          "fully_settled_by": 598.55,
+          "exact_native_release": 599.0,
+          "original_visible_end": 617.95263671875,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm2.side0.shoot0__n3__leaf__9": {
+      "data": "arm2.side0.shoot0__n3__leaf__9.001",
+      "stem_arm": 2,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 2 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Aoba • waterline",
+          "SUBSURF"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004151627182786266,
+      "phase": 13.656450047543377,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 562.683374,
+          "fully_settled_by": 587.8833740234375,
+          "exact_native_release": 588.3333740234375,
+          "original_visible_end": 602.0810546875,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm2__n6__leaf__9": {
+      "data": "arm2__n6__leaf__9.001",
+      "stem_arm": 2,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 2 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0036147305742638956,
+      "phase": 0.1297821128111757,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 560.35,
+          "fully_settled_by": 585.55,
+          "exact_native_release": 586.0,
+          "original_visible_end": 599.3926391601562,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm3.side2.shoot0__n4__leaf__9": {
+      "data": "arm3.side2.shoot0__n4__leaf__9.001",
+      "stem_arm": 3,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 3 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004828361824883233,
+      "phase": 12.57137283137333,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 535.166626,
+          "fully_settled_by": 548.2166259765625,
+          "exact_native_release": 548.6666259765625,
+          "original_visible_end": 561.508056640625,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm3.side1.shoot0__n4__leaf__9": {
+      "data": "arm3.side1.shoot0__n4__leaf__9.001",
+      "stem_arm": 3,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 3 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.00361362490214259,
+      "phase": 12.462799921739567,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 539.75,
+          "fully_settled_by": 564.55,
+          "exact_native_release": 565.0,
+          "original_visible_end": 584.0946044921875,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm3.side0.shoot1__n2__leaf__9": {
+      "data": "arm3.side0.shoot1__n2__leaf__9.001",
+      "stem_arm": 3,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 3 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.003864332452920343,
+      "phase": 0.4824533808237066,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 535.916626,
+          "fully_settled_by": 548.2166259765625,
+          "exact_native_release": 548.6666259765625,
+          "original_visible_end": 565.8856201171875,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm3.side1__n3__leaf__9": {
+      "data": "arm3.side1__n3__leaf__9.001",
+      "stem_arm": 3,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 3 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.00475932521816793,
+      "phase": 6.2543511293489376,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 548.683374,
+          "fully_settled_by": 573.8833740234375,
+          "exact_native_release": 574.3333740234375,
+          "original_visible_end": 593.4049072265625,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm3.inflex__n0__leaf__9": {
+      "data": "arm3.inflex__n0__leaf__9.001",
+      "stem_arm": 3,
+      "leaflets": 17,
+      "native_ancestry": "Shoulder 3 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004816965534518698,
+      "phase": 1.2279752546986509,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 555.683374,
+          "fully_settled_by": 580.8833740234375,
+          "exact_native_release": 581.3333740234375,
+          "original_visible_end": 594.7740478515625,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm3.side0.shoot1__n6__leaf__9": {
+      "data": "arm3.side0.shoot1__n6__leaf__9.001",
+      "stem_arm": 3,
+      "leaflets": 17,
+      "native_ancestry": "Shoulder 3 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0034716736160618424,
+      "phase": 13.91554146397755,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 548.683374,
+          "fully_settled_by": 573.8833740234375,
+          "exact_native_release": 574.3333740234375,
+          "original_visible_end": 587.2005615234375,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm3.side2.shoot0__n1__leaf__9": {
+      "data": "arm3.side2.shoot0__n1__leaf__9.001",
+      "stem_arm": 3,
+      "leaflets": 17,
+      "native_ancestry": "Shoulder 3 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0042294215133715,
+      "phase": 8.718204563650815,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 567.35,
+          "fully_settled_by": 592.55,
+          "exact_native_release": 593.0,
+          "original_visible_end": 606.3126831054688,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm3.side0.shoot0__n5__leaf__9": {
+      "data": "arm3.side0.shoot0__n5__leaf__9.001",
+      "stem_arm": 3,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 3 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.003579099701037421,
+      "phase": 5.886179758209312,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 560.35,
+          "fully_settled_by": 585.55,
+          "exact_native_release": 586.0,
+          "original_visible_end": 604.679931640625,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm4.side0.shoot1__n4__leaf__9": {
+      "data": "arm4.side0.shoot1__n4__leaf__9.001",
+      "stem_arm": 4,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 4 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.003970767808489215,
+      "phase": 0.9556923315291507,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 537.666626,
+          "fully_settled_by": 555.2166259765625,
+          "exact_native_release": 555.6666259765625,
+          "original_visible_end": 570.0654296875,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm4.side2__n2__leaf__9": {
+      "data": "arm4.side2__n2__leaf__9.001",
+      "stem_arm": 4,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 4 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004639443205981386,
+      "phase": 4.695165035942375,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 536.333374,
+          "fully_settled_by": 552.8833740234375,
+          "exact_native_release": 553.3333740234375,
+          "original_visible_end": 573.0748291015625,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm4.side1.shoot0__n3__leaf__9": {
+      "data": "arm4.side1.shoot0__n3__leaf__9.001",
+      "stem_arm": 4,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 4 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.003997048256336024,
+      "phase": 11.225896253070305,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 548.683374,
+          "fully_settled_by": 573.8833740234375,
+          "exact_native_release": 574.3333740234375,
+          "original_visible_end": 594.0317993164062,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm4.side1.shoot0__n5__leaf__9": {
+      "data": "arm4.side1.shoot0__n5__leaf__9.001",
+      "stem_arm": 4,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 4 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004889511516315283,
+      "phase": 2.289963706929694,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 560.35,
+          "fully_settled_by": 585.55,
+          "exact_native_release": 586.0,
+          "original_visible_end": 605.3753662109375,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm5.side1__n5__leaf__9": {
+      "data": "arm5.side1__n5__leaf__9.001",
+      "stem_arm": 5,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 5 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004251568550838057,
+      "phase": 13.365843563192954,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 536.583374,
+          "fully_settled_by": 552.8833740234375,
+          "exact_native_release": 553.3333740234375,
+          "original_visible_end": 573.06884765625,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm5.side2__n4__leaf__9": {
+      "data": "arm5.side2__n4__leaf__9.001",
+      "stem_arm": 5,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 5 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Aoba • waterline",
+          "SUBSURF"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004384497228144784,
+      "phase": 13.95413904077237,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 538.25,
+          "fully_settled_by": 557.55,
+          "exact_native_release": 558.0,
+          "original_visible_end": 573.8453369140625,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm5.side0__n5__leaf__9": {
+      "data": "arm5.side0__n5__leaf__9.001",
+      "stem_arm": 5,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 5 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Aoba • waterline",
+          "SUBSURF"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0038651541718666338,
+      "phase": 1.1914326295236668,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 538.583374,
+          "fully_settled_by": 559.8833740234375,
+          "exact_native_release": 560.3333740234375,
+          "original_visible_end": 578.7793579101562,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm5__n2__leaf__9": {
+      "data": "arm5__n2__leaf__9.001",
+      "stem_arm": 5,
+      "leaflets": 19,
+      "native_ancestry": "Shoulder 5 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Clasp · Veins held, lamina rounded",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004322870885073876,
+      "phase": 7.462132473816661,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 538.416626,
+          "fully_settled_by": 562.2166259765625,
+          "exact_native_release": 562.6666259765625,
+          "original_visible_end": 577.3688354492188,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm5.side2__n0__leaf__9": {
+      "data": "arm5.side2__n0__leaf__9.001",
+      "stem_arm": 5,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 5 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Aoba • waterline",
+          "SUBSURF"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0033709160614923844,
+      "phase": 7.71987094537352,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 541.683374,
+          "fully_settled_by": 566.8833740234375,
+          "exact_native_release": 567.3333740234375,
+          "original_visible_end": 582.75732421875,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm5__n4__leaf__9": {
+      "data": "arm5__n4__leaf__9.001",
+      "stem_arm": 5,
+      "leaflets": 17,
+      "native_ancestry": "Shoulder 5 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Aoba • waterline",
+          "SUBSURF"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004613721664555772,
+      "phase": 8.946947429083973,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 567.35,
+          "fully_settled_by": 592.55,
+          "exact_native_release": 593.0,
+          "original_visible_end": 611.6958618164062,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · arm5.side0.shoot0__n2__leaf__9": {
+      "data": "arm5.side0.shoot0__n2__leaf__9.001",
+      "stem_arm": 5,
+      "leaflets": 15,
+      "native_ancestry": "Shoulder 5 · support pivot",
+      "precise_old_modifiers": [
+        [
+          "Awase · pinnae release across the rachis",
+          "NODES"
+        ],
+        [
+          "Aoba • waterline",
+          "SUBSURF"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.004278664753068859,
+      "phase": 2.217920546936319,
+      "windows": {
+        "trained": {
+          "phase": "trained",
+          "first_visible_aged_tissue": 567.35,
+          "fully_settled_by": 592.55,
+          "exact_native_release": 593.0,
+          "original_visible_end": 609.6340942382812,
+          "old_seat_rule": "Existing full-size key coincides with the first local falling rail key",
+          "native_local_preflight_motion_m": 0.0
+        }
+      }
+    },
+    "A · stem__n3__leaf__9": {
+      "data": "stem__n3__leaf__9.001",
+      "stem_arm": -1,
+      "leaflets": 17,
+      "native_ancestry": null,
+      "precise_old_modifiers": [
+        [
+          "Mizue • blade edges",
+          "SUBSURF"
+        ],
+        [
+          "Sprig · Growing down",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0031107841340803507,
+      "phase": 9.489646834668156,
+      "windows": {
+        "young": {
+          "phase": "young",
+          "first_visible_aged_tissue": 95.75,
+          "fully_settled_by": 111.55,
+          "exact_native_release": 112.0,
+          "original_visible_end": 130.0,
+          "old_seat_rule": "Inherits exact first Ibuki supported interval end and keyed release"
+        }
+      }
+    },
+    "Juvenile · 08": {
+      "data": "arm2.bridge.spur__n0__leaf__9.002",
+      "stem_arm": -1,
+      "leaflets": 19,
+      "native_ancestry": null,
+      "precise_old_modifiers": [
+        [
+          "Mizue • blade edges",
+          "SUBSURF"
+        ],
+        [
+          "Sprig · Growing down",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0029425424624193795,
+      "phase": 11.117128176409082,
+      "windows": {
+        "young": {
+          "phase": "young",
+          "first_visible_aged_tissue": 93.75,
+          "fully_settled_by": 109.55,
+          "exact_native_release": 110.0,
+          "original_visible_end": 127.0,
+          "old_seat_rule": "Inherits exact first Ibuki supported interval end and keyed release"
+        }
+      }
+    },
+    "Leaf • young lateral 00.03": {
+      "data": "arm3.side2__n5__leaf__9.004",
+      "stem_arm": -1,
+      "leaflets": 19,
+      "native_ancestry": null,
+      "precise_old_modifiers": [
+        [
+          "Mizue • blade edges",
+          "SUBSURF"
+        ],
+        [
+          "Sprig · Growing down",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0028237434539626688,
+      "phase": 13.276943769603257,
+      "windows": {
+        "young": {
+          "phase": "young",
+          "first_visible_aged_tissue": 96.25,
+          "fully_settled_by": 111.55,
+          "exact_native_release": 112.0,
+          "original_visible_end": 125.0,
+          "old_seat_rule": "Inherits exact first Ibuki supported interval end and keyed release"
+        }
+      }
+    },
+    "Leaf • young lateral 03.01": {
+      "data": "arm1.side1.shoot0__n2__leaf__9.002",
+      "stem_arm": -1,
+      "leaflets": 19,
+      "native_ancestry": null,
+      "precise_old_modifiers": [
+        [
+          "Mizue • blade edges",
+          "SUBSURF"
+        ],
+        [
+          "Sprig · Growing down",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0033604992656597167,
+      "phase": 7.256776576223032,
+      "windows": {
+        "young": {
+          "phase": "young",
+          "first_visible_aged_tissue": 99.25,
+          "fully_settled_by": 112.55,
+          "exact_native_release": 113.0,
+          "original_visible_end": 130.0,
+          "old_seat_rule": "Inherits exact first Ibuki supported interval end and keyed release"
+        }
+      }
+    },
+    "Juvenile · 02": {
+      "data": "arm5.side2__n4__leaf__9.002",
+      "stem_arm": -1,
+      "leaflets": 19,
+      "native_ancestry": null,
+      "precise_old_modifiers": [
+        [
+          "Mizue • blade edges",
+          "SUBSURF"
+        ],
+        [
+          "Sprig · Growing down",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0031834428854061857,
+      "phase": 4.658029145248707,
+      "windows": {
+        "young": {
+          "phase": "young",
+          "first_visible_aged_tissue": 99.25,
+          "fully_settled_by": 114.55,
+          "exact_native_release": 115.0,
+          "original_visible_end": 128.0,
+          "old_seat_rule": "Inherits exact first Ibuki supported interval end and keyed release"
+        }
+      }
+    },
+    "Juvenile · 00": {
+      "data": "arm5__n5__leaf__9.002",
+      "stem_arm": -1,
+      "leaflets": 19,
+      "native_ancestry": null,
+      "precise_old_modifiers": [
+        [
+          "Mizue • blade edges",
+          "SUBSURF"
+        ],
+        [
+          "Sprig · Growing down",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.00342790209192501,
+      "phase": 1.9672578889800372,
+      "windows": {
+        "young": {
+          "phase": "young",
+          "first_visible_aged_tissue": 101.5,
+          "fully_settled_by": 116.55,
+          "exact_native_release": 117.0,
+          "original_visible_end": 129.0,
+          "old_seat_rule": "Inherits exact first Ibuki supported interval end and keyed release"
+        }
+      }
+    },
+    "Juvenile · 11": {
+      "data": "arm2.bridge__n1__leaf__9.002",
+      "stem_arm": -1,
+      "leaflets": 17,
+      "native_ancestry": null,
+      "precise_old_modifiers": [
+        [
+          "Mizue • blade edges",
+          "SUBSURF"
+        ],
+        [
+          "Sprig · Growing down",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.003634469280772486,
+      "phase": 1.775214446656223,
+      "windows": {
+        "young": {
+          "phase": "young",
+          "first_visible_aged_tissue": 100.25,
+          "fully_settled_by": 115.55,
+          "exact_native_release": 116.0,
+          "original_visible_end": 134.0,
+          "old_seat_rule": "Inherits exact first Ibuki supported interval end and keyed release"
+        }
+      }
+    },
+    "Leaf • young lateral 02.00": {
+      "data": "arm2.side0__n2__leaf__9.002",
+      "stem_arm": -1,
+      "leaflets": 15,
+      "native_ancestry": null,
+      "precise_old_modifiers": [
+        [
+          "Mizue • blade edges",
+          "SUBSURF"
+        ],
+        [
+          "Sprig · Growing down",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0027421268543838823,
+      "phase": 12.674064607516412,
+      "windows": {
+        "young": {
+          "phase": "young",
+          "first_visible_aged_tissue": 99.25,
+          "fully_settled_by": 114.55,
+          "exact_native_release": 115.0,
+          "original_visible_end": 130.0,
+          "old_seat_rule": "Inherits exact first Ibuki supported interval end and keyed release"
+        }
+      }
+    },
+    "A · stem__n0__leaf__9": {
+      "data": "stem__n0__leaf__9.001",
+      "stem_arm": -1,
+      "leaflets": 15,
+      "native_ancestry": null,
+      "precise_old_modifiers": [
+        [
+          "Mizue • blade edges",
+          "SUBSURF"
+        ],
+        [
+          "Sprig · Growing down",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0034655478151574613,
+      "phase": 13.478434692481168,
+      "windows": {
+        "young": {
+          "phase": "young",
+          "first_visible_aged_tissue": 100.75,
+          "fully_settled_by": 116.55,
+          "exact_native_release": 117.0,
+          "original_visible_end": 129.0,
+          "old_seat_rule": "Inherits exact first Ibuki supported interval end and keyed release"
+        }
+      }
+    },
+    "Leaf • young lateral 01.01": {
+      "data": "arm5.side0__n0__leaf__9.005",
+      "stem_arm": -1,
+      "leaflets": 19,
+      "native_ancestry": null,
+      "precise_old_modifiers": [
+        [
+          "Mizue • blade edges",
+          "SUBSURF"
+        ],
+        [
+          "Sprig · Growing down",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.003813705692564534,
+      "phase": 4.320602161418787,
+      "windows": {
+        "young": {
+          "phase": "young",
+          "first_visible_aged_tissue": 101.0,
+          "fully_settled_by": 116.55,
+          "exact_native_release": 117.0,
+          "original_visible_end": 133.0,
+          "old_seat_rule": "Inherits exact first Ibuki supported interval end and keyed release"
+        }
+      }
+    },
+    "Juvenile · 01": {
+      "data": "arm2.side2.shoot0__n4__leaf__9.002",
+      "stem_arm": -1,
+      "leaflets": 17,
+      "native_ancestry": null,
+      "precise_old_modifiers": [
+        [
+          "Mizue • blade edges",
+          "SUBSURF"
+        ],
+        [
+          "Sprig · Growing down",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0026840199107034182,
+      "phase": 2.204821238807594,
+      "windows": {
+        "young": {
+          "phase": "young",
+          "first_visible_aged_tissue": 104.5,
+          "fully_settled_by": 120.55,
+          "exact_native_release": 121.0,
+          "original_visible_end": 133.0,
+          "old_seat_rule": "Inherits exact first Ibuki supported interval end and keyed release"
+        }
+      }
+    },
+    "Juvenile · 13": {
+      "data": "arm3.side2.shoot0__n6__leaf__9.002",
+      "stem_arm": -1,
+      "leaflets": 19,
+      "native_ancestry": null,
+      "precise_old_modifiers": [
+        [
+          "Mizue • blade edges",
+          "SUBSURF"
+        ],
+        [
+          "Sprig · Growing down",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0032884309725483025,
+      "phase": 8.100864246511103,
+      "windows": {
+        "young": {
+          "phase": "young",
+          "first_visible_aged_tissue": 106.0,
+          "fully_settled_by": 121.55,
+          "exact_native_release": 122.0,
+          "original_visible_end": 141.0,
+          "old_seat_rule": "Inherits exact first Ibuki supported interval end and keyed release"
+        }
+      }
+    },
+    "Leaf • young lateral 02.02": {
+      "data": "arm2.side0.shoot0__n3__leaf__9.004",
+      "stem_arm": -1,
+      "leaflets": 15,
+      "native_ancestry": null,
+      "precise_old_modifiers": [
+        [
+          "Mizue • blade edges",
+          "SUBSURF"
+        ],
+        [
+          "Sprig · Growing down",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0031074718181387222,
+      "phase": 11.656356207480737,
+      "windows": {
+        "young": {
+          "phase": "young",
+          "first_visible_aged_tissue": 96.05,
+          "fully_settled_by": 117.55,
+          "exact_native_release": 118.0,
+          "original_visible_end": 136.0,
+          "old_seat_rule": "Inherits exact first Ibuki supported interval end and keyed release"
+        }
+      }
+    },
+    "Juvenile · 12": {
+      "data": "arm1.side1__n2__leaf__9.002",
+      "stem_arm": -1,
+      "leaflets": 17,
+      "native_ancestry": null,
+      "precise_old_modifiers": [
+        [
+          "Mizue • blade edges",
+          "SUBSURF"
+        ],
+        [
+          "Sprig · Growing down",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.0032503107981314673,
+      "phase": 1.0552408800123354,
+      "windows": {
+        "young": {
+          "phase": "young",
+          "first_visible_aged_tissue": 104.25,
+          "fully_settled_by": 119.55,
+          "exact_native_release": 120.0,
+          "original_visible_end": 137.0,
+          "old_seat_rule": "Inherits exact first Ibuki supported interval end and keyed release"
+        }
+      }
+    },
+    "Leaf • young lateral 00.05": {
+      "data": "arm2.side0.shoot0__n3__leaf__9.003",
+      "stem_arm": -1,
+      "leaflets": 15,
+      "native_ancestry": null,
+      "precise_old_modifiers": [
+        [
+          "Mizue • blade edges",
+          "SUBSURF"
+        ],
+        [
+          "Sprig · Growing down",
+          "NODES"
+        ]
+      ],
+      "native_mod_count": 2,
+      "amplitude_m": 0.003836769340614968,
+      "phase": 3.3677545537631386,
+      "windows": {
+        "young": {
+          "phase": "young",
+          "first_visible_aged_tissue": 103.5,
+          "fully_settled_by": 118.55,
+          "exact_native_release": 119.0,
+          "original_visible_end": 133.0,
+          "old_seat_rule": "Inherits exact first Ibuki supported interval end and keyed release"
+        }
+      }
+    }
+  },
+  "guard": "Window stops 0.45 authored frames before each observed native detachment; no alteration to the old flight or authored finish.",
+  "scope": "Attached, dry leaflet edge movement only. Native rachis, leaf positions, topology and earlier bends remain. This is authored, not an aerodynamic or collision model.",
+  "node_group": "Utsuroi · small last wind around the native leaflet vein",
+  "modifier": "Utsuroi · dry blade edges in the last attached breeze",
+  "socket_ids": {
+    "Young warming starts": "Socket_1",
+    "Young settles before departure": "Socket_2",
+    "Trained warming starts": "Socket_3",
+    "Trained settles before departure": "Socket_4",
+    "Mature warming starts": "Socket_5",
+    "Mature settles before departure": "Socket_6",
+    "Edge travel metres": "Socket_7",
+    "Independent leaf phase": "Socket_8"
+  }
+}

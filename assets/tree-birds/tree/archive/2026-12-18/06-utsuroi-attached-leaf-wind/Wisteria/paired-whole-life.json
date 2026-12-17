@@ -1,0 +1,543 @@
+{
+  "parent": "b398e3be430971c104c5e55cbea096f66394eeacae4acd81150c0d76491e67ca",
+  "portable": "58b615e05782fac2f8d203bd7f8de9fd8afab84ee19897d564a2bdd4f4988566",
+  "source_calendar": [
+    1,
+    1092
+  ],
+  "linked_review": [
+    1,
+    1815
+  ],
+  "exact_earlier_ages_and_seasons": {
+    "1": {
+      "stage": "rooted cutting",
+      "new_visible_late_fall_or_rest_actors": 0,
+      "live_leaf_rigs": 4,
+      "active_floret_actors": 0,
+      "active_permanent_arms": 0,
+      "living_pod_actors": 0,
+      "visible_seed_actors": 0,
+      "visible_spent_shell_actors": 0,
+      "visible_inherited_first_spring_litter_actors": 0,
+      "original_cane_vertical_span_mm": 382.115692,
+      "world_bounds_for_original_active_permanent_wood_mm": [
+        [
+          -4.20865,
+          -4.45803,
+          -53.46212
+        ],
+        [
+          88.60545,
+          15.26041,
+          328.65357
+        ]
+      ]
+    },
+    "29": {
+      "stage": "first own lateral",
+      "new_visible_late_fall_or_rest_actors": 0,
+      "live_leaf_rigs": 8,
+      "active_floret_actors": 0,
+      "active_permanent_arms": 0,
+      "living_pod_actors": 0,
+      "visible_seed_actors": 0,
+      "visible_spent_shell_actors": 0,
+      "visible_inherited_first_spring_litter_actors": 0,
+      "original_cane_vertical_span_mm": 880.560659,
+      "world_bounds_for_original_active_permanent_wood_mm": [
+        [
+          -4.90655,
+          -5.19726,
+          -53.55372
+        ],
+        [
+          124.68407,
+          93.81565,
+          827.00694
+        ]
+      ]
+    },
+    "94": {
+      "stage": "first climber training",
+      "new_visible_late_fall_or_rest_actors": 0,
+      "live_leaf_rigs": 38,
+      "active_floret_actors": 0,
+      "active_permanent_arms": 0,
+      "living_pod_actors": 0,
+      "visible_seed_actors": 0,
+      "visible_spent_shell_actors": 0,
+      "visible_inherited_first_spring_litter_actors": 0,
+      "original_cane_vertical_span_mm": 2060.881734,
+      "world_bounds_for_original_active_permanent_wood_mm": [
+        [
+          -162.58243,
+          -92.41323,
+          -54.1476
+        ],
+        [
+          146.67419,
+          151.75675,
+          2006.73413
+        ]
+      ]
+    },
+    "129": {
+      "stage": "first old leaf fall",
+      "new_visible_late_fall_or_rest_actors": 0,
+      "live_leaf_rigs": 1,
+      "active_floret_actors": 0,
+      "active_permanent_arms": 0,
+      "living_pod_actors": 0,
+      "visible_seed_actors": 0,
+      "visible_spent_shell_actors": 0,
+      "visible_inherited_first_spring_litter_actors": 0,
+      "original_cane_vertical_span_mm": 2353.275523,
+      "world_bounds_for_original_active_permanent_wood_mm": [
+        [
+          -146.28501,
+          -99.44222,
+          -54.76426
+        ],
+        [
+          148.44689,
+          153.97786,
+          2298.51127
+        ]
+      ]
+    },
+    "155": {
+      "stage": "young dormancy",
+      "new_visible_late_fall_or_rest_actors": 0,
+      "live_leaf_rigs": 0,
+      "active_floret_actors": 0,
+      "active_permanent_arms": 0,
+      "living_pod_actors": 0,
+      "visible_seed_actors": 0,
+      "visible_spent_shell_actors": 0,
+      "visible_inherited_first_spring_litter_actors": 5,
+      "original_cane_vertical_span_mm": 2368.812285,
+      "world_bounds_for_original_active_permanent_wood_mm": [
+        [
+          -146.50412,
+          -99.61244,
+          -54.8658
+        ],
+        [
+          148.72478,
+          154.2038,
+          2313.94649
+        ]
+      ]
+    },
+    "178": {
+      "stage": "next green over its own fallen leaves",
+      "new_visible_late_fall_or_rest_actors": 0,
+      "live_leaf_rigs": 26,
+      "active_floret_actors": 0,
+      "active_permanent_arms": 0,
+      "living_pod_actors": 0,
+      "visible_seed_actors": 0,
+      "visible_spent_shell_actors": 0,
+      "visible_inherited_first_spring_litter_actors": 5,
+      "original_cane_vertical_span_mm": 2381.839603,
+      "world_bounds_for_original_active_permanent_wood_mm": [
+        [
+          -146.79226,
+          -99.83383,
+          -55.00445
+        ],
+        [
+          149.09901,
+          154.50373,
+          2326.83516
+        ]
+      ]
+    },
+    "217": {
+      "stage": "early advancing cane",
+      "new_visible_late_fall_or_rest_actors": 0,
+      "live_leaf_rigs": 41,
+      "active_floret_actors": 0,
+      "active_permanent_arms": 0,
+      "living_pod_actors": 0,
+      "visible_seed_actors": 0,
+      "visible_spent_shell_actors": 0,
+      "visible_inherited_first_spring_litter_actors": 5,
+      "original_cane_vertical_span_mm": 2387.350418,
+      "world_bounds_for_original_active_permanent_wood_mm": [
+        [
+          -148.4452,
+          -100.94404,
+          -56.33054
+        ],
+        [
+          151.74158,
+          156.38684,
+          2331.01988
+        ]
+      ]
+    },
+    "320": {
+      "stage": "first main arms",
+      "new_visible_late_fall_or_rest_actors": 0,
+      "live_leaf_rigs": 73,
+      "active_floret_actors": 0,
+      "active_permanent_arms": 3,
+      "living_pod_actors": 0,
+      "visible_seed_actors": 0,
+      "visible_spent_shell_actors": 0,
+      "visible_inherited_first_spring_litter_actors": 0,
+      "original_cane_vertical_span_mm": 2396.94827,
+      "world_bounds_for_original_active_permanent_wood_mm": [
+        [
+          -369.51546,
+          -219.29199,
+          -65.36048
+        ],
+        [
+          162.36742,
+          163.35879,
+          4457.845
+        ]
+      ]
+    },
+    "420": {
+      "stage": "trained juvenile arch",
+      "new_visible_late_fall_or_rest_actors": 0,
+      "live_leaf_rigs": 152,
+      "active_floret_actors": 0,
+      "active_permanent_arms": 6,
+      "living_pod_actors": 0,
+      "visible_seed_actors": 0,
+      "visible_spent_shell_actors": 0,
+      "visible_inherited_first_spring_litter_actors": 0,
+      "original_cane_vertical_span_mm": 2411.926262,
+      "world_bounds_for_original_active_permanent_wood_mm": [
+        [
+          -2035.89439,
+          -507.90853,
+          -78.98521
+        ],
+        [
+          180.87605,
+          1053.01956,
+          4993.11669
+        ]
+      ]
+    },
+    "527": {
+      "stage": "the main arm scaffold",
+      "new_visible_late_fall_or_rest_actors": 0,
+      "live_leaf_rigs": 670,
+      "active_floret_actors": 0,
+      "active_permanent_arms": 5,
+      "living_pod_actors": 0,
+      "visible_seed_actors": 0,
+      "visible_spent_shell_actors": 0,
+      "visible_inherited_first_spring_litter_actors": 0,
+      "original_cane_vertical_span_mm": 2411.926262,
+      "world_bounds_for_original_active_permanent_wood_mm": [
+        [
+          -2096.26658,
+          -776.09941,
+          -78.98521
+        ],
+        [
+          180.87605,
+          1055.63222,
+          5044.88202
+        ]
+      ]
+    },
+    "622": {
+      "stage": "older rest",
+      "new_visible_late_fall_or_rest_actors": 18,
+      "live_leaf_rigs": 0,
+      "active_floret_actors": 0,
+      "active_permanent_arms": 5,
+      "living_pod_actors": 0,
+      "visible_seed_actors": 0,
+      "visible_spent_shell_actors": 0,
+      "visible_inherited_first_spring_litter_actors": 0,
+      "original_cane_vertical_span_mm": 2411.926262,
+      "world_bounds_for_original_active_permanent_wood_mm": [
+        [
+          -2085.89862,
+          -785.79888,
+          -78.98521
+        ],
+        [
+          180.87605,
+          1060.59809,
+          5035.76809
+        ]
+      ]
+    },
+    "686": {
+      "stage": "adult flower extension",
+      "new_visible_late_fall_or_rest_actors": 0,
+      "live_leaf_rigs": 708,
+      "active_floret_actors": 6306,
+      "active_permanent_arms": 5,
+      "living_pod_actors": 0,
+      "visible_seed_actors": 0,
+      "visible_spent_shell_actors": 0,
+      "visible_inherited_first_spring_litter_actors": 0,
+      "original_cane_vertical_span_mm": 2411.926262,
+      "world_bounds_for_original_active_permanent_wood_mm": [
+        [
+          -2094.28141,
+          -779.39633,
+          -78.98521
+        ],
+        [
+          180.87605,
+          1054.19304,
+          5033.19452
+        ]
+      ]
+    },
+    "726": {
+      "stage": "mature flowering",
+      "new_visible_late_fall_or_rest_actors": 0,
+      "live_leaf_rigs": 712,
+      "active_floret_actors": 6306,
+      "active_permanent_arms": 5,
+      "living_pod_actors": 0,
+      "visible_seed_actors": 0,
+      "visible_spent_shell_actors": 0,
+      "visible_inherited_first_spring_litter_actors": 0,
+      "original_cane_vertical_span_mm": 2411.926262,
+      "world_bounds_for_original_active_permanent_wood_mm": [
+        [
+          -2086.87238,
+          -784.34948,
+          -78.98521
+        ],
+        [
+          180.87605,
+          1063.56279,
+          5040.53445
+        ]
+      ]
+    },
+    "776": {
+      "stage": "first green pods",
+      "new_visible_late_fall_or_rest_actors": 0,
+      "live_leaf_rigs": 716,
+      "active_floret_actors": 2,
+      "active_permanent_arms": 5,
+      "living_pod_actors": 31,
+      "visible_seed_actors": 0,
+      "visible_spent_shell_actors": 0,
+      "visible_inherited_first_spring_litter_actors": 0,
+      "original_cane_vertical_span_mm": 2411.926262,
+      "world_bounds_for_original_active_permanent_wood_mm": [
+        [
+          -2100.47428,
+          -771.63221,
+          -78.98521
+        ],
+        [
+          180.87605,
+          1056.09639,
+          5050.35752
+        ]
+      ]
+    },
+    "810": {
+      "stage": "adult canopy and hanging fruit",
+      "new_visible_late_fall_or_rest_actors": 0,
+      "live_leaf_rigs": 720,
+      "active_floret_actors": 0,
+      "active_permanent_arms": 5,
+      "living_pod_actors": 68,
+      "visible_seed_actors": 0,
+      "visible_spent_shell_actors": 0,
+      "visible_inherited_first_spring_litter_actors": 0,
+      "original_cane_vertical_span_mm": 2411.926262,
+      "world_bounds_for_original_active_permanent_wood_mm": [
+        [
+          -2098.49735,
+          -774.95431,
+          -78.98521
+        ],
+        [
+          180.87605,
+          1054.44263,
+          5040.85553
+        ]
+      ]
+    },
+    "863": {
+      "stage": "ripening starts",
+      "new_visible_late_fall_or_rest_actors": 0,
+      "live_leaf_rigs": 720,
+      "active_floret_actors": 0,
+      "active_permanent_arms": 5,
+      "living_pod_actors": 68,
+      "visible_seed_actors": 192,
+      "visible_spent_shell_actors": 0,
+      "visible_inherited_first_spring_litter_actors": 0,
+      "original_cane_vertical_span_mm": 2411.926262,
+      "world_bounds_for_original_active_permanent_wood_mm": [
+        [
+          -2093.99023,
+          -776.38044,
+          -78.98521
+        ],
+        [
+          180.87605,
+          1061.48777,
+          5053.46814
+        ]
+      ]
+    },
+    "910": {
+      "stage": "gold with mature fruit",
+      "new_visible_late_fall_or_rest_actors": 4,
+      "live_leaf_rigs": 578,
+      "active_floret_actors": 0,
+      "active_permanent_arms": 5,
+      "living_pod_actors": 68,
+      "visible_seed_actors": 204,
+      "visible_spent_shell_actors": 0,
+      "visible_inherited_first_spring_litter_actors": 0,
+      "original_cane_vertical_span_mm": 2411.926262,
+      "world_bounds_for_original_active_permanent_wood_mm": [
+        [
+          -2097.00596,
+          -776.40214,
+          -78.98521
+        ],
+        [
+          180.87605,
+          1053.44775,
+          5039.0464
+        ]
+      ]
+    },
+    "955": {
+      "stage": "winterward leaf fall",
+      "new_visible_late_fall_or_rest_actors": 18,
+      "live_leaf_rigs": 10,
+      "active_floret_actors": 0,
+      "active_permanent_arms": 5,
+      "living_pod_actors": 45,
+      "visible_seed_actors": 204,
+      "visible_spent_shell_actors": 28,
+      "visible_inherited_first_spring_litter_actors": 0,
+      "original_cane_vertical_span_mm": 2411.926262,
+      "world_bounds_for_original_active_permanent_wood_mm": [
+        [
+          -2091.62306,
+          -779.92064,
+          -78.98521
+        ],
+        [
+          180.87605,
+          1062.59099,
+          5044.5026
+        ]
+      ]
+    },
+    "978": {
+      "stage": "bare canopy with persistent fruit",
+      "new_visible_late_fall_or_rest_actors": 18,
+      "live_leaf_rigs": 0,
+      "active_floret_actors": 0,
+      "active_permanent_arms": 5,
+      "living_pod_actors": 18,
+      "visible_seed_actors": 204,
+      "visible_spent_shell_actors": 50,
+      "visible_inherited_first_spring_litter_actors": 0,
+      "original_cane_vertical_span_mm": 2411.926262,
+      "world_bounds_for_original_active_permanent_wood_mm": [
+        [
+          -2090.01633,
+          -780.68275,
+          -78.98521
+        ],
+        [
+          180.87605,
+          1063.26113,
+          5047.52552
+        ]
+      ]
+    },
+    "1016": {
+      "stage": "next adult spring",
+      "new_visible_late_fall_or_rest_actors": 18,
+      "live_leaf_rigs": 166,
+      "active_floret_actors": 6306,
+      "active_permanent_arms": 5,
+      "living_pod_actors": 0,
+      "visible_seed_actors": 204,
+      "visible_spent_shell_actors": 68,
+      "visible_inherited_first_spring_litter_actors": 0,
+      "original_cane_vertical_span_mm": 2411.926262,
+      "world_bounds_for_original_active_permanent_wood_mm": [
+        [
+          -2097.04505,
+          -775.71282,
+          -78.98521
+        ],
+        [
+          180.87605,
+          1054.39202,
+          5043.34644
+        ]
+      ]
+    },
+    "1084": {
+      "stage": "flowering returns",
+      "new_visible_late_fall_or_rest_actors": 0,
+      "live_leaf_rigs": 720,
+      "active_floret_actors": 6306,
+      "active_permanent_arms": 5,
+      "living_pod_actors": 0,
+      "visible_seed_actors": 204,
+      "visible_spent_shell_actors": 68,
+      "visible_inherited_first_spring_litter_actors": 0,
+      "original_cane_vertical_span_mm": 2411.926262,
+      "world_bounds_for_original_active_permanent_wood_mm": [
+        [
+          -2095.69504,
+          -774.14753,
+          -78.98521
+        ],
+        [
+          180.87605,
+          1064.61856,
+          5057.24964
+        ]
+      ]
+    },
+    "1092": {
+      "stage": "original last standing phase",
+      "new_visible_late_fall_or_rest_actors": 0,
+      "live_leaf_rigs": 720,
+      "active_floret_actors": 6290,
+      "active_permanent_arms": 5,
+      "living_pod_actors": 0,
+      "visible_seed_actors": 204,
+      "visible_spent_shell_actors": 68,
+      "visible_inherited_first_spring_litter_actors": 0,
+      "original_cane_vertical_span_mm": 2411.926262,
+      "world_bounds_for_original_active_permanent_wood_mm": [
+        [
+          -2091.63814,
+          -778.60487,
+          -78.98521
+        ],
+        [
+          180.87605,
+          1064.53472,
+          5051.62863
+        ]
+      ]
+    }
+  },
+  "scope": "Actual native saved original seasonal visibility and scale channels plus stock evaluated world-space positions of the unchanged main cane and all six permanent arms. Counts are authored actors, not measured botany. Crown wood envelope is not a physical total-plant height. Linked review repeats excerpts rather than creating new independent years."
+}

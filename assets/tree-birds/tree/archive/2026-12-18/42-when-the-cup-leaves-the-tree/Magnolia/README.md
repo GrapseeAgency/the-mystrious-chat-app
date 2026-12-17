@@ -1,0 +1,13 @@
+# Magnolia · When the Cup Leaves the Tree
+
+A native continuation of the exact [A Red Seed on a Thread source](https://github.com/GrapseeAgency/the-mystrious-chat-app/commit/9651710f2bfd3d97660fbe8a6a27b410e61a8e65), tag `tree-magnolia-41-a-red-seed-on-a-thread`. Its two native plantings, ages, releases, cleared dates, spring colors, first leaf-out, summer, autumn, bare winter and preceding red seed cycle all belong to the same original tree.
+
+The inherited tepals already detached individually, landed, darkened and cleared. The remaining problem was physical: before disappearing, some landed pieces scaled down in exact proportion like small copies of fresh petals. This revision changes how the same flesh loses shape after landing: breadth and depth yield earlier while the long midrib stays recognizable longer. The old ground stations, flight, rotations, masks, donor geometry, colors and last visible dates do not change. The change uses an editable copied flower geometry group shared by the same six original emitters. No petals, materials, stems, or scenery are replaced.
+
+[NC State Extension](https://plants.ces.ncsu.edu/plants/magnolia-x-soulangeana/) documents the broad, cup-forming tepals and bloom before the leaves. [Flower water relations in flower-before-leaf magnolias](https://pubmed.ncbi.nlm.nih.gov/32480636/) and [water supply in Southern magnolia flowers](https://pubmed.ncbi.nlm.nih.gov/19403730/) offer botanical context; neither measures these hand-authored shape ratios or the weather in this artificial meadow. This pass models loss of shape, not microscopic dehydration, real weather, grass or branch collisions, or whole-plant field biology.
+
+In the Orchard, inspect the original planted litter at f9640 after the bloom or f9648 further into its decline. Scenes 01 and 04 retain their native cameras; the source never contains the temporary proof camera. Compare the seedlings and winter in the existing native timeline. Nothing here adds a phone runtime, build, or app file.
+
+For an isolated authoring replay, place `source/` and the following unchanged proof inputs together in a new folder: `pilot-01.json`, `pilot-04.json`, `pilot-author.json` and `visual-gate.json`. On the exact parent run stock Blender 4.3.2 with `--python-exit-code 7 --python <new-folder>/author.py -- <new-folder>`. Reopen from the exact parent using `verify.py -- <new-folder> 01 <new-master-file>` and again with `04`. To revert this aspect in the editable, point the six emitter modifiers back at the retained group **Flower • before leaves**. The exact prior blend is the authoritative rollback.
+
+All image and video review is temporary. The source needs none of those files.
