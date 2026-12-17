@@ -175,11 +175,12 @@ internal fun ProfileScenePackPreview(
         stored = next
         if (request != null && next?.confirms(request) == true) {
             pending = null; layerUndo = null
-            if (request.recipe == null) {
+            val confirmedRecipe = request.recipe
+            if (confirmedRecipe == null) {
                 if (openedSaved) clearRecipe()
                 status = "Saved private pack deleted."
             } else {
-                source = request.recipe
+                source = confirmedRecipe
                 openedSaved = true
                 status = "Saved to your account only."
             }
