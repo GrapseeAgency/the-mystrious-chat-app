@@ -3601,7 +3601,7 @@ internal fun MirrorRoom(
                                     stickerOpen = true
                                 },
                             )
-                            if (!isGroup && !isNotebook) add(
+                            if (!isGroup && !isNotebook && !app.pulse.android.OfflineDemoMode.enabled) add(
                                 MirrorTrayTileSpec("LMessageCircle", "Whisperline", "A note for this private chat", TrayToneViolet) {
                                     prepareTreatment(MirrorMessageEffect.WHISPERLINE) {
                                         trayOpen = false; trayEffectsOpen = false
@@ -3609,7 +3609,10 @@ internal fun MirrorRoom(
                                 },
                             )
                             add(
-                                MirrorTrayTileSpec("LSparkles", "Effects", "SoundWord, Magic Gesture, explosive letters and more", TrayToneViolet) {
+                                MirrorTrayTileSpec("LSparkles",
+                                    if (app.pulse.android.OfflineDemoMode.enabled) "Local effects" else "Effects",
+                                    if (app.pulse.android.OfflineDemoMode.enabled) "Try a local note. Nothing is sent."
+                                    else "SoundWord, Magic Gesture, explosive letters and more", TrayToneViolet) {
                                     trayEffectsOpen = !trayEffectsOpen
                                 },
                             )
@@ -3650,7 +3653,9 @@ internal fun MirrorRoom(
                             }
                         },
                     )
-                    if (trayEffectsOpen) {
+                    if (trayEffectsOpen && app.pulse.android.OfflineDemoMode.enabled) {
+                        app.pulse.android.OfflineDemoMode.LocalEffects { trayEffectsOpen = false }
+                    } else if (trayEffectsOpen) {
                         val effects = MirrorMessageEffect.entries.filterNot {
                             it == MirrorMessageEffect.EMOJI_BURST || it == MirrorMessageEffect.WHISPERLINE
                         }

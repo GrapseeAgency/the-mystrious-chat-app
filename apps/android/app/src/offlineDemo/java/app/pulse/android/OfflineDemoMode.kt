@@ -76,6 +76,8 @@ internal object OfflineDemoMode {
 
     @Composable
     fun LocalStories(close: () -> Unit) = OfflineStoryStudio(close)
+    @Composable
+    fun LocalEffects(close: () -> Unit) = OfflineEffectStudio(close)
 
     @Composable
     fun Entry(session: SessionViewModel) {
