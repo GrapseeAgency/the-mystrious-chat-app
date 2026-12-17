@@ -5685,7 +5685,8 @@ struct MirrorBubble: View {
                                 .id(message.id + ":" + (message.editedAt ?? ""))
                         } else if WireChatMessage.hasWhisperlineMarker(kind: message.kind, payload: message.payload) {
                             if message.mayPresentWhisperline(inPrivateConversation: privateConversationID) {
-                                AnuxeveWhisperlineView(content: message.content, mine: mine, expiresAt: message.expiresAt)
+                                AnuxeveWhisperlineView(content: message.content, mine: mine, expiresAt: message.expiresAt,
+                                                       requiresLiveReader: !mine, readerSession: gifSession)
                                     .id(message.id + ":" + (message.editedAt ?? ""))
                             } else {
                                 Text("Private note unavailable").font(.footnote)

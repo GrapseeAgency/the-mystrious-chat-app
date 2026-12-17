@@ -5964,8 +5964,11 @@ private fun MirrorBubbleRow(
                             }
                             message.hasWhisperlineMarker -> {
                                 if (message.mayPresentWhisperline(privateConversationId)) {
-                                    androidx.compose.runtime.key(message.id, message.editedAt) {
-                                        app.pulse.ui.media.AnuxeveWhisperline(message.id, message.body, if (mine) outgoingInk else incomingInk, mine, message.expiresAtEpochMs)
+                                    androidx.compose.runtime.key(viewerId, message.conversationId, message.id, message.editedAt) {
+                                        app.pulse.ui.media.AnuxeveWhisperline(
+                                            message.id, message.body, if (mine) outgoingInk else incomingInk, mine, message.expiresAtEpochMs,
+                                            recipientReaderAllowed = if (mine) null else soundPlaybackAllowed,
+                                        )
                                     }
                                 } else Text("Private note unavailable", color = if (mine) outgoingInk else incomingInk)
                             }

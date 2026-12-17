@@ -1245,7 +1245,10 @@ private fun MirrorThreadTextBubble(message: Message, mine: Boolean, viewerId: St
             } else if (message.hasWhisperlineMarker) {
                 if (mayOpen && message.mayPresentWhisperline(privateConversationId)) {
                     androidx.compose.runtime.key(viewerId, message.conversationId, message.id, message.editedAt) {
-                        AnuxeveWhisperline(message.id, message.body, ink, mine, message.expiresAtEpochMs)
+                        AnuxeveWhisperline(
+                            message.id, message.body, ink, mine, message.expiresAtEpochMs,
+                            recipientReaderAllowed = if (mine) null else soundPlaybackAllowed,
+                        )
                     }
                 } else Text("Private note unavailable", color = ink)
             } else if (!message.isDeleted && poll != null) {

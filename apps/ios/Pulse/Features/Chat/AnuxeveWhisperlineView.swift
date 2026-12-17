@@ -7,6 +7,72 @@ struct AnuxeveWhisperlineView: View {
     let content: String
     let mine: Bool
     let expiresAt: String?
+    var requiresLiveReader = false
+    var readerSession: PulseSession? = nil
+
+    @Environment(\.pulseThreadMagicReader) private var signedReader
+    @State private var sampledReaderCurrent: Bool?
+    @State private var readerVisit = UUID()
+
+    private var readerCurrent: Bool {
+        signedReader?.shown == true && signedReader?.stillCurrent() == true
+    }
+
+    var body: some View {
+        if requiresLiveReader {
+            if let readerSession {
+                recipientNote
+                    .onReceive(readerSession.messageVisibilityClock) { _ in
+                        // UIKit-only covers may leave SwiftUI scenePhase unchanged.
+                        // Admit callbacks against the live proof even before a tick.
+                        let current = readerCurrent
+                        if sampledReaderCurrent != current {
+                            if !current { readerVisit = UUID() }
+                            sampledReaderCurrent = current
+                        }
+                    }
+                    .onChange(of: signedReader?.identity) { _, _ in
+                        sampledReaderCurrent = nil
+                        readerVisit = UUID()
+                    }
+            } else {
+                coveredNote
+            }
+        } else {
+            WhisperlineNote(content: content, mine: mine, expiresAt: expiresAt)
+        }
+    }
+
+    @ViewBuilder private var recipientNote: some View {
+        if let reader = signedReader, sampledReaderCurrent != false, readerCurrent {
+            WhisperlineNote(content: content, mine: mine, expiresAt: expiresAt, reader: reader)
+                .id(reader.identity)
+                .id(readerVisit)
+                .transition(.identity)
+        } else {
+            coveredNote
+        }
+    }
+
+    private var coveredNote: some View {
+        VStack(alignment: .leading, spacing: 5) {
+            Text("WHISPERLINE").font(.caption2.weight(.semibold)).tracking(1.7)
+            Text(PulseRemediationLogic.isAlive(expiresAt) ? "Private chat note" : "Private note unavailable").font(.caption)
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .background(.primary.opacity(0.045), in: RoundedRectangle(cornerRadius: 12))
+        .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(.primary.opacity(0.24), lineWidth: 1))
+        .transition(.identity)
+    }
+}
+
+@MainActor
+private struct WhisperlineNote: View {
+    let content: String
+    let mine: Bool
+    let expiresAt: String?
+    var reader: ThreadMagicReaderScope? = nil
 
     @Environment(\.scenePhase) private var phase
     @Environment(\.accessibilityReduceMotion) private var systemReduced
@@ -26,6 +92,7 @@ struct AnuxeveWhisperlineView: View {
     @State private var playSource: String?
     @State private var start: TimeInterval?
     @State private var retiredExpiry: String?
+    @State private var mountedVisit: UUID?
 
     private nonisolated static let width = 180
     private nonisolated static let height = 36
@@ -34,10 +101,17 @@ struct AnuxeveWhisperlineView: View {
     private var owns: Bool { playID != nil && seat.current == playID }
     private var duration: TimeInterval { intensity == .gentle ? 0.82 : 1.04 }
     private var inTime: Bool { (expiresAt == nil || retiredExpiry != expiresAt) && PulseRemediationLogic.isAlive(expiresAt) }
-    private var visible: Bool { phase == .active && inTime }
+    private var visible: Bool {
+        phase == .active && inTime && reader?.shown != false && reader?.stillCurrent() != false
+    }
     private var enabled: Bool { visible && !systemReduced && !appReduced && intensity != .still }
 
+    private func mayUseArtwork(_ visit: UUID?) -> Bool {
+        enabled && (reader == nil || (visit != nil && visit == mountedVisit))
+    }
+
     var body: some View {
+        let renderedVisit = mountedVisit
         VStack(alignment: .leading, spacing: 5) {
             Text("WHISPERLINE").font(.caption2.weight(.semibold)).tracking(1.7)
             if visible {
@@ -50,7 +124,8 @@ struct AnuxeveWhisperlineView: View {
                 HStack(spacing: 5) {
                     if enabled {
                         Button {
-                            guard !claimedThisTouch, traceTicket == nil, ProcessInfo.processInfo.systemUptime >= ignoreTapUntil else {return}
+                            guard mayUseArtwork(renderedVisit), !claimedThisTouch, traceTicket == nil,
+                                  ProcessInfo.processInfo.systemUptime >= ignoreTapUntil else { return }
                             if owns { reset() } else { playSource = content; playID = seat.acquire() }
                         } label: {
                             artwork(poster).frame(width: 112, height: 44, alignment: .leading)
@@ -75,7 +150,7 @@ struct AnuxeveWhisperlineView: View {
                         .simultaneousGesture(DragGesture(minimumDistance:10)
                             .updating($traceDown) { _, down, _ in down = true }
                             .onChanged { value in
-                                guard enabled, intensity == .standard,
+                                guard mayUseArtwork(renderedVisit), intensity == .standard,
                                       abs(value.translation.width) > 1.25 * abs(value.translation.height) else {return}
                                 if traceTicket == nil {
                                     // A displaced finger must not reclaim the newer artwork.
@@ -89,7 +164,9 @@ struct AnuxeveWhisperlineView: View {
                                 ignoreTapUntil=ProcessInfo.processInfo.systemUptime+0.22
                                 tracePoint=min(1,max(0,Double(value.location.x/112)))
                             }
-                            .onEnded { _ in endTrace() }, including:intensity == .standard ? .all : .subviews)
+                            .onEnded { _ in
+                                if reader == nil || renderedVisit == mountedVisit { endTrace() }
+                            }, including:intensity == .standard ? .all : .subviews)
                         .accessibilityLabel(owns ? "Stop Whisperline artwork" : "Play Whisperline artwork")
                     } else {
                         Image(decorative: poster, scale: 1).resizable().scaledToFit()
@@ -117,10 +194,11 @@ struct AnuxeveWhisperlineView: View {
             }
         }
         .task(id: playID) {
-            guard let request = playID, owns, playSource == content, enabled else { return }
+            let visit = mountedVisit
+            guard let request = playID, owns, playSource == content, mayUseArtwork(visit) else { return }
             let decoded = await Studio.shared.atlas()
-            guard !Task.isCancelled, enabled, owns, playID == request, playSource == content else { return }
-            guard !decoded.isEmpty else { reset(); return }
+            guard !Task.isCancelled, owns, playID == request, playSource == content else { return }
+            guard mayUseArtwork(visit), !decoded.isEmpty else { reset(); return }
             frames = decoded
             if traceTicket == request { return }
             start = ProcessInfo.processInfo.systemUptime
@@ -132,7 +210,8 @@ struct AnuxeveWhisperlineView: View {
         .onChange(of: enabled) { _, active in if !active { reset() } }
         .onChange(of: intensity) { _, _ in reset() }
         .onChange(of: content) { _, _ in reset() }
-        .onDisappear { claimedThisTouch = false; reset() }
+        .onAppear { if reader != nil { mountedVisit = UUID() } }
+        .onDisappear { mountedVisit = nil; claimedThisTouch = false; reset() }
     }
 
     @ViewBuilder private func artwork(_ poster: CGImage) -> some View {
@@ -167,11 +246,11 @@ struct AnuxeveWhisperlineView: View {
         private var tiles: [CGImage] = []
         func poster() -> CGImage? {
             if let fixed {return fixed}
-            let image = AnuxeveWhisperlineView.load(atlas:false); fixed=image; return image
+            let image = WhisperlineNote.load(atlas:false); fixed=image; return image
         }
         func atlas() -> [CGImage] {
             if !tiles.isEmpty {return tiles}
-            let result = AnuxeveWhisperlineView.loadFrames()
+            let result = WhisperlineNote.loadFrames()
             if !result.isEmpty {tiles=result}
             return result
         }

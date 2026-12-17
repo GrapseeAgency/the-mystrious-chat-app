@@ -363,7 +363,15 @@ private struct RoomMessageRow: View {
             // optional divider/day-chip children).
             .padding(.top, cluster.head ? 0 : -clusterTighten)
             .contextMenu { contextMenu } preview: {
-                bubble
+                Group {
+                    // A UIKit preview is not the recipient's original note surface.
+                    if message.senderId != session.viewer?.id,
+                       WireChatMessage.hasWhisperlineMarker(kind: message.kind, payload: message.payload) {
+                        Text("Private chat note").font(.footnote)
+                    } else {
+                        bubble
+                    }
+                }
                     .padding(8)
                     .background(PulseTheme.emberChrome)
                     .allowsHitTesting(false)
@@ -4289,7 +4297,8 @@ struct BubbleView: View {
                     Text("Message effect paused").font(.footnote)
                 } else if WireChatMessage.hasWhisperlineMarker(kind: message.kind, payload: message.payload) {
                     if !isPending, message.mayPresentWhisperline(inPrivateConversation: privateConversationID) {
-                        AnuxeveWhisperlineView(content: message.content, mine: mine, expiresAt: message.expiresAt)
+                        AnuxeveWhisperlineView(content: message.content, mine: mine, expiresAt: message.expiresAt,
+                                               requiresLiveReader: !mine, readerSession: gifSession)
                             .id(message.id + ":" + (message.editedAt ?? ""))
                     } else {
                         Text("Private note unavailable").font(.footnote)
