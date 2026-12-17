@@ -123,7 +123,28 @@ private fun authoredPose(index: Int, fraction: Float): FlightPose {
 /** The glyphs themselves fly within the open message, then stay in place until collected. */
 @Composable
 fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color,
-                     expiresAtMs: Long? = null, compactThread: Boolean = false, onRoomStage: (Boolean) -> Unit = {}) {
+                     expiresAtMs: Long? = null, compactThread: Boolean = false,
+                     recipientReaderAllowed: (() -> Boolean)? = null, onRoomStage: (Boolean) -> Unit = {}) {
+    if (mine || recipientReaderAllowed == null) {
+        ExplosiveLetterReader(id, content, mine, color, expiresAtMs, compactThread, { true }, onRoomStage)
+    } else {
+        val signedReader by rememberUpdatedState(recipientReaderAllowed)
+        if (signedReader()) {
+            val mounted = remember(id, content, expiresAtMs) { java.util.concurrent.atomic.AtomicBoolean(true) }
+            DisposableEffect(mounted) { onDispose { mounted.set(false) } }
+            ExplosiveLetterReader(id, content, mine, color, expiresAtMs, compactThread,
+                { mounted.get() && signedReader() }, onRoomStage)
+        } else {
+            // No letter field, completed proof or selectable text survives a covered room.
+            Text(if (expiresAtMs?.let { it <= System.currentTimeMillis() } == true)
+                "Explosive letters unavailable" else "Explosive letters covered", color = color, fontSize = 12.sp)
+        }
+    }
+}
+
+@Composable
+private fun ExplosiveLetterReader(id: String, content: String, mine: Boolean, color: Color,
+    expiresAtMs: Long?, compactThread: Boolean, readerCurrent: () -> Boolean, onRoomStage: (Boolean) -> Unit) {
     val motion = !LocalPulseReducedMotion.current && !app.pulse.ui.PulseMotionGate.quiet
     val gentle = LocalPulseGentleMotion.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -132,8 +153,10 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color,
     val focused = display.isWindowFocused
     var expired by remember(id, expiresAtMs) { mutableStateOf(false) }
     fun inTime() = expiresAtMs == null || System.currentTimeMillis() < expiresAtMs
-    val active = resumed && focused && !expired && inTime()
-    fun canAct() = display.isWindowFocused && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) && !expired && inTime()
+    val ownsReader by rememberUpdatedState(readerCurrent)
+    val active = resumed && focused && !expired && inTime() && ownsReader()
+    fun canAct() = display.isWindowFocused && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
+        !expired && inTime() && ownsReader()
     var opened by remember(id, content, expiresAtMs) { mutableStateOf(false) }
     var paused by remember(id, content, expiresAtMs) { mutableStateOf(false) }
     var reading by remember(id, content, expiresAtMs, mine) { mutableStateOf(mine) }
@@ -148,7 +171,7 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color,
         pageIndex = 0; progress = emptyMap(); completedPages = emptySet()
     }
     val reportStage by rememberUpdatedState(onRoomStage)
-    LaunchedEffect(active, opened, reading) { reportStage(active && opened && !reading) }
+    LaunchedEffect(active, opened, reading) { reportStage(active && opened && !reading && ownsReader()) }
     DisposableEffect(id, content) { onDispose { reportStage(false) } }
     // No dependency on incoming traffic, list polling, or the animation clock to withdraw a timed row.
     LaunchedEffect(id, expiresAtMs, resumed, focused, opened, reading, paused) {
@@ -188,7 +211,7 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color,
             .firstOrNull { it !in completedPages }
     } else null
     LaunchedEffect(pageIndex, pass, assembled, active && opened && !reading && pageCount > 0) {
-        if (assembled && active && opened && !reading && pageIndex in 0 until pageCount) {
+        if (assembled && active && opened && !reading && ownsReader() && pageIndex in 0 until pageCount) {
             completedPages = completedPages + pageIndex
         }
     }
@@ -229,8 +252,12 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color,
         val duration = ExplosiveFlight.durationNanos * (if (gentle) 0.64 else 0.78)
         val start = withFrameNanos { it }
         val from = playback
-        while (playback < 1f) playback = withFrameNanos { now ->
-            (from + ((now - start).toDouble() / duration).toFloat()).coerceIn(0f, 1f)
+        while (playback < 1f && ownsReader()) {
+            val next = withFrameNanos { now ->
+                (from + ((now - start).toDouble() / duration).toFloat()).coerceIn(0f, 1f)
+            }
+            if (!ownsReader()) break
+            playback = next
         }
     }
 
@@ -278,7 +305,7 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color,
                     val renderedPass = pass
                     androidx.compose.runtime.key(id, content, renderedPage, renderedPass) {
                         ExplosiveLetterField(page, activeSlots, gathered, if (motion) playback else 1f,
-                            active && ready, motion, gentle, compactThread, color) { index ->
+                            active && ready, motion, gentle, compactThread, color, { ownsReader() }) { index ->
                             if (pageIndex == renderedPage && pass == renderedPass && !reading) gather(index)
                         }
                     }
@@ -335,8 +362,10 @@ private fun ExplosiveProof(text: String, complete: Boolean, ink: Color) {
 @Composable
 private fun ExplosiveLetterField(
     page: List<String>, order: List<Int>, gathered: Set<Int>, playback: Float,
-    ready: Boolean, motion: Boolean, gentle: Boolean, compactThread: Boolean, color: Color, gather: (Int) -> Unit,
+    ready: Boolean, motion: Boolean, gentle: Boolean, compactThread: Boolean, color: Color,
+    readerCurrent: () -> Boolean, gather: (Int) -> Unit,
 ) = BoxWithConstraints(Modifier.fillMaxWidth()) {
+    val ownsReader by rememberUpdatedState(readerCurrent)
     val scale = LocalDensity.current.fontScale.coerceAtLeast(1f)
     val columns = if (compactThread) THREAD_TRAY_PAGE_LENGTH else (maxWidth.value / (48f * scale)).toInt().coerceIn(1, 4)
     val width = maxWidth / (columns + (if (compactThread) 1 else 0))
@@ -434,9 +463,9 @@ private fun ExplosiveLetterField(
                 var latestMotion by remember(widthPx, cellPx) { mutableStateOf<Pair<Offset, Long>?>(null) }
                 var ignoreTiltTapUntil by remember(widthPx, cellPx) { mutableStateOf(0L) }
                 LaunchedEffect(pointerOwner == index) {
-                    while (pointerOwner == index) {
+                    while (pointerOwner == index && ownsReader()) {
                         withFrameNanos {
-                            if (pointerOwner == index) {
+                            if (pointerOwner == index && ownsReader()) {
                                 val sample = latestMotion
                                 val elapsed = android.os.SystemClock.uptimeMillis() - (sample?.second ?: 0)
                                 carrySpeed = if (sample == null || elapsed > 220)
@@ -451,8 +480,9 @@ private fun ExplosiveLetterField(
                     if (!motion) { drag = Offset.Zero; carrySpeed = Offset.Zero; spring = null; return@LaunchedEffect }
                     val start = withFrameNanos { it }
                     var seconds = 0f
-                    while (seconds < .43f && spring === state) {
+                    while (seconds < .43f && spring === state && ownsReader()) {
                         withFrameNanos { frame ->
+                            if (!ownsReader()) return@withFrameNanos
                             seconds = (frame - start) / 1_000_000_000f
                             drag = state.displacement(seconds)
                             carrySpeed = state.velocity * kotlin.math.exp(-state.rate * seconds)
@@ -475,6 +505,7 @@ private fun ExplosiveLetterField(
                     }
                     awaitEachGesture {
                         val down = awaitFirstDown(requireUnconsumed = false)
+                        if (!ownsReader()) return@awaitEachGesture
                         if (compactThread) ignoreTiltTapUntil = 0L
                         val kinetics = TouchKinetics(down.position, down.uptimeMillis)
                         var yieldedToScroll = false
@@ -485,7 +516,7 @@ private fun ExplosiveLetterField(
                         try {
                             while (true) {
                                 val change = awaitPointerEvent().changes.singleOrNull()?.takeIf { it.id == down.id } ?: break
-                                if (change.isConsumed) break
+                                if (!ownsReader() || change.isConsumed) break
                                 if (yieldedToScroll) {
                                     if (!change.pressed) break
                                     continue
@@ -531,7 +562,7 @@ private fun ExplosiveLetterField(
                             if (yieldedToScroll) ignoreTiltTapUntil = android.os.SystemClock.uptimeMillis() + 160L
                             if (claimed && pointerOwner == index) {
                                 pointerOwner = null; dropX = null; latestMotion = null
-                                if (motion && !accepted && drag.getDistance() > 1f) {
+                                if (ownsReader() && motion && !accepted && drag.getDistance() > 1f) {
                                     spring = ContactReturn(drag, release, if (gentle) 24f else 18f)
                                 } else {
                                     drag = Offset.Zero; carrySpeed = Offset.Zero; spring = null
@@ -543,7 +574,7 @@ private fun ExplosiveLetterField(
                 Box(Modifier.zIndex(if (pointerOwner == index) 1f else 0f)
                     .absoluteOffset(x = width * x, y = cell * y).width(width).height(cell)
                     .clickable(enabled = ready, role = Role.Button) {
-                        if (pointerOwner == null && spring == null &&
+                        if (ownsReader() && pointerOwner == null && spring == null &&
                             (!compactThread || android.os.SystemClock.uptimeMillis() >= ignoreTiltTapUntil)) currentGather(index)
                     }
                     .then(dragModifier)

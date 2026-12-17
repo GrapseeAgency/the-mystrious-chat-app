@@ -16,7 +16,11 @@ internal fun AnuxeveInteractiveMessage(id:String,content:String,magic:Boolean,co
         MagicGestureMessage(id, content, color, expiresAtMs, preciseThread = compactThread,
             recipientReaderAllowed = if (mine) null else magicRecipientReaderAllowed)
     } else {
-        ExplosiveLetters(id, content, mine, color, expiresAtMs, compactThread = compactThread, onRoomStage = onRoomStage)
+        // Mirror room and thread already supply the exact signed reader used by Magic.
+        // Direct draft auditions call ExplosiveLetters separately and stay ungated.
+        ExplosiveLetters(id, content, mine, color, expiresAtMs, compactThread = compactThread,
+            recipientReaderAllowed = if (mine) null else magicRecipientReaderAllowed ?: { false },
+            onRoomStage = onRoomStage)
     }
 }
 
