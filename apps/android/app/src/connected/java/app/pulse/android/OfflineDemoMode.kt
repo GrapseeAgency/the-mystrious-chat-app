@@ -8,4 +8,5 @@ internal object OfflineDemoMode {
     const val enabled = false
     suspend fun prepare(context: Context): DemoIdentity = error("Offline demo route is not available")
     @Composable fun Entry(session: SessionViewModel) = Unit
+    @Composable fun LocalStories(close: () -> Unit) = Unit
 }

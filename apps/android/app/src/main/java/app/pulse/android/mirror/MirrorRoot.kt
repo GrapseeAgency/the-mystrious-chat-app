@@ -264,9 +264,10 @@ internal fun MirrorRoot(
     var viewingStory by remember(viewerId) { mutableStateOf<StoryGroup?>(null) }
     fun openStoryComposer() {
         if (composerOpen || viewingStory != null || !readingEnabled || viewerId.isNullOrBlank() ||
-            storyComposeEpoch == null || lifecycleOwner.lifecycle.currentState != Lifecycle.State.RESUMED ||
-            repository.attachmentSessionKey() != storyComposeEpoch ||
-            repository.boundStoryComposer()?.attachmentSessionKey() != storyComposeEpoch) return
+            lifecycleOwner.lifecycle.currentState != Lifecycle.State.RESUMED) return
+        if (!app.pulse.android.OfflineDemoMode.enabled &&
+            (storyComposeEpoch == null || repository.attachmentSessionKey() != storyComposeEpoch ||
+                repository.boundStoryComposer()?.attachmentSessionKey() != storyComposeEpoch)) return
         composerOpen = true
     }
 
@@ -1068,7 +1069,9 @@ internal fun MirrorRoot(
                         },
                     )
                 }
-                if (composerOpen) {
+                if (composerOpen && app.pulse.android.OfflineDemoMode.enabled) {
+                    app.pulse.android.OfflineDemoMode.LocalStories { composerOpen = false }
+                } else if (composerOpen) {
                     MirrorStoryComposer(
                         repository = repository,
                         onDismiss = { composerOpen = false },

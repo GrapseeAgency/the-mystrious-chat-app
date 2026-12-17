@@ -75,6 +75,9 @@ internal object OfflineDemoMode {
     )
 
     @Composable
+    fun LocalStories(close: () -> Unit) = OfflineStoryStudio(close)
+
+    @Composable
     fun Entry(session: SessionViewModel) {
         val working by session.demoOpening.collectAsStateWithLifecycle()
         val error by session.demoOpenError.collectAsStateWithLifecycle()
