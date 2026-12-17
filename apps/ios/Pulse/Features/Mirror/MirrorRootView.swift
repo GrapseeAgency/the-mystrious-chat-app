@@ -5697,7 +5697,8 @@ struct MirrorBubble: View {
                                 .id(message.id + ":" + (message.editedAt ?? ""))
                         } else if message.kind == "text", message.viewOnce != true, (message.payload?.utf8.count ?? 0) <= 2048,
                                   PulseRemediationLogic.effectOfPayload(message.payload) == "explosive" {
-                            AnuxeveInteractiveMessage(content: message.content, magic: false, mine: mine, expiresAt: message.expiresAt)
+                            AnuxeveInteractiveMessage(content: message.content, magic: false, mine: mine,
+                                                       expiresAt: message.expiresAt, explosiveRoomReaderSession: gifSession)
                                 .id(message.id + ":" + (message.editedAt ?? ""))
                         } else if message.audioPath != nil {
                             if let gifSession { SignedChatVoice(session: gifSession, message: message, mine: mine) }

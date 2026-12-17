@@ -25,14 +25,19 @@ struct AnuxeveExplosiveReveal: View {
     let content: String
     let mine: Bool
     let expiresAt: String?
+    private let requiresLiveRoomReader: Bool
+    private let roomReaderSession: PulseSession?
 
     @Environment(\.pulseCompactExplosiveThread) private var compactThread
     @Environment(\.pulseThreadMagicReader) private var threadReader
 
-    init(content: String, mine: Bool, expiresAt: String? = nil) {
+    init(content: String, mine: Bool, expiresAt: String? = nil,
+         requiresLiveRoomReader: Bool = false, roomReaderSession: PulseSession? = nil) {
         self.content = content
         self.mine = mine
         self.expiresAt = expiresAt
+        self.requiresLiveRoomReader = requiresLiveRoomReader
+        self.roomReaderSession = roomReaderSession
     }
 
     var body: some View {
@@ -49,9 +54,68 @@ struct AnuxeveExplosiveReveal: View {
                     .font(.footnote)
                     .transition(.identity)
             }
+        } else if requiresLiveRoomReader && !mine {
+            if let roomReaderSession {
+                RoomExplosiveRecipient(content: content, expiresAt: expiresAt, session: roomReaderSession)
+            } else {
+                RoomExplosiveRecipient.covered(expiresAt)
+            }
         } else {
             ExplosiveLetterReader(content: content, mine: mine, expiresAt: expiresAt)
         }
+    }
+}
+
+/// A covered room can stay mounted while SwiftUI still considers its scene active.
+/// Apply the existing signed reader proof and visibility clock only to live recipients.
+@MainActor
+private struct RoomExplosiveRecipient: View {
+    let content: String
+    let expiresAt: String?
+    let session: PulseSession
+
+    @Environment(\.pulseThreadMagicReader) private var reader
+    @State private var sampledReaderCurrent: Bool?
+    @State private var mountedVisit = UUID()
+
+    private var readerCurrent: Bool {
+        reader?.shown == true && reader?.stillCurrent() == true
+    }
+
+    var body: some View {
+        currentBody
+            .onReceive(session.messageVisibilityClock) { _ in sampleReader() }
+            .onChange(of: reader?.shown) { _, _ in sampleReader() }
+            .onChange(of: reader?.identity) { _, _ in
+                sampledReaderCurrent = nil
+                mountedVisit = UUID()
+            }
+    }
+
+    @ViewBuilder private var currentBody: some View {
+        if let reader, sampledReaderCurrent != false, readerCurrent {
+            // Losing proof unmounts the renderer, clearing selectable text,
+            // letter geometry, and pending gather callbacks instead of pausing.
+            ExplosiveLetterReader(content: content, mine: false, expiresAt: expiresAt, threadReader: reader)
+                .id(reader.identity)
+                .id(mountedVisit)
+                .transition(.identity)
+        } else {
+            Self.covered(expiresAt)
+        }
+    }
+
+    private func sampleReader() {
+        let current = readerCurrent
+        guard sampledReaderCurrent != current else { return }
+        if !current { mountedVisit = UUID() }
+        sampledReaderCurrent = current
+    }
+
+    static func covered(_ expiresAt: String?) -> some View {
+        Text(PulseRemediationLogic.isAlive(expiresAt) ? "Explosive letters covered" : "Explosive letters unavailable")
+            .font(.footnote)
+            .transition(.identity)
     }
 }
 

@@ -4311,7 +4311,8 @@ struct BubbleView: View {
                 } else if effect == PulseEmojiBurstStyle.wire {
                     PulseEmojiBurstBubble(content: message.content).id(message.id + ":" + (message.editedAt ?? ""))
                 } else if let effect, ["explosive","magic"].contains(effect) {
-                    AnuxeveInteractiveMessage(content:message.content,magic:effect=="magic",mine:mine,expiresAt:message.expiresAt)
+                    AnuxeveInteractiveMessage(content: message.content, magic: effect == "magic", mine: mine,
+                                               expiresAt: message.expiresAt, explosiveRoomReaderSession: gifSession)
                         .id(message.id+":"+(message.editedAt ?? ""))
                 } else if PulseRemediationLogic.isJumboEmoji(message.content) {
                     Text(message.content)
@@ -9213,6 +9214,7 @@ struct AnuxeveInteractiveMessage: View {
     let mine: Bool
     var expiresAt: String? = nil
     var touchOnly = false
+    var explosiveRoomReaderSession: PulseSession? = nil
     @AppStorage(MagicGestureDeviceSettings.swipe) private var showSwipe = true
     @Environment(\.scenePhase) private var revealPhase
     @Environment(\.pulsePreciseMagicThread) private var preciseThread
@@ -9396,7 +9398,8 @@ struct AnuxeveInteractiveMessage: View {
             .onChange(of: content) { _, _ in resetReveal() }
             .onDisappear { resetReveal() }
         } else {
-            AnuxeveExplosiveReveal(content: content, mine: mine, expiresAt:expiresAt)
+            AnuxeveExplosiveReveal(content: content, mine: mine, expiresAt: expiresAt,
+                                   requiresLiveRoomReader: !mine, roomReaderSession: explosiveRoomReaderSession)
                 .id(content) // An edit replaces the previous letter order and gesture state.
         }
     }

@@ -1,0 +1,15 @@
+{
+  "images": [
+    {
+      "filename": "profile_ridge_near_light.png",
+      "idiom": "universal"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  },
+  "properties": {
+    "template-rendering-intent": "template"
+  }
+}

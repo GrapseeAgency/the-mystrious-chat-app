@@ -212,6 +212,19 @@ private fun DrawScope.drawSkySwallows(altitude: Float, clock: Double, moving: Bo
     }
 }
 
+/** Original Blender relief for the classic horizon; the sky still owns its live tint. */
+private data class ProfileRidgeArt(
+    val far: ImageBitmap, val farLight: ImageBitmap, val near: ImageBitmap, val nearLight: ImageBitmap,
+)
+
+private fun DrawScope.drawProfileRidge(
+    mask: ImageBitmap, exposed: ImageBitmap, base: Color, light: Color, lightGain: Float,
+) {
+    val viewport = IntSize(size.width.roundToInt(), size.height.roundToInt())
+    drawImage(mask, dstSize = viewport, colorFilter = ColorFilter.tint(base))
+    drawImage(exposed, dstSize = viewport, alpha = lightGain, colorFilter = ColorFilter.tint(light))
+}
+
 private val profileClockActions = listOf(
     Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_DATE_CHANGED,
 )
@@ -227,6 +240,12 @@ fun TimeAwareProfileScene(theme: String = "classic", allowsMotion: Boolean = tru
     val raisedContrast = LocalPulseHighContrast.current
     val cirrus = if (raisedContrast) null else ImageBitmap.imageResource(R.drawable.profile_cirrus)
     val lunarPlate = ImageBitmap.imageResource(R.drawable.profile_moon_lunar)
+    val ridgeArt = if (theme == "classic" && !raisedContrast) ProfileRidgeArt(
+        ImageBitmap.imageResource(R.drawable.profile_ridge_far_silhouette),
+        ImageBitmap.imageResource(R.drawable.profile_ridge_far_light),
+        ImageBitmap.imageResource(R.drawable.profile_ridge_near_silhouette),
+        ImageBitmap.imageResource(R.drawable.profile_ridge_near_light),
+    ) else null
     val context = LocalContext.current
     var skyClock by remember { mutableStateOf(SkyClock.now()) }
     val phaseOfDay = ProfileDayPhase.forHour(skyClock.civil.hour)
@@ -400,22 +419,30 @@ fun TimeAwareProfileScene(theme: String = "classic", allowsMotion: Boolean = tru
             drawSkySwallows(light.swallows, phase, animate, scale, scene[4], raisedContrast)
         }
         translate(left = travel * .62f) {
-            val hills = androidx.compose.ui.graphics.Path().apply {
-                moveTo(0f,h*.795f); quadraticBezierTo(w*.13f,h*.50f,w*.283f,h*.697f)
-                quadraticBezierTo(w*.43f,h*.88f,w*.583f,h*.659f)
-                quadraticBezierTo(w*.78f,h*.49f,w,h*.674f)
-                lineTo(w,h); lineTo(0f,h); close()
-        }
-        drawPath(hills,scene[3])
+            if (ridgeArt != null) {
+                drawProfileRidge(ridgeArt.far, ridgeArt.farLight, scene[3], scene[2], .3132f)
+            } else {
+                    val hills = androidx.compose.ui.graphics.Path().apply {
+                        moveTo(0f,h*.795f); quadraticBezierTo(w*.13f,h*.50f,w*.283f,h*.697f)
+                        quadraticBezierTo(w*.43f,h*.88f,w*.583f,h*.659f)
+                        quadraticBezierTo(w*.78f,h*.49f,w,h*.674f)
+                        lineTo(w,h); lineTo(0f,h); close()
+                }
+                drawPath(hills,scene[3])
+            }
         }
         translate(left = travel) {
-            val land = androidx.compose.ui.graphics.Path().apply {
-                moveTo(0f,h*.879f); quadraticBezierTo(w*.18f,h*.67f,w*.347f,h*.833f)
-                quadraticBezierTo(w*.51f,h*.98f,w*.678f,h*.795f)
-                quadraticBezierTo(w*.84f,h*.65f,w,h*.818f)
-                lineTo(w,h); lineTo(0f,h); close()
+            if (ridgeArt != null) {
+                drawProfileRidge(ridgeArt.near, ridgeArt.nearLight, scene[4], scene[3], .416f)
+            } else {
+                val land = androidx.compose.ui.graphics.Path().apply {
+                    moveTo(0f,h*.879f); quadraticBezierTo(w*.18f,h*.67f,w*.347f,h*.833f)
+                    quadraticBezierTo(w*.51f,h*.98f,w*.678f,h*.795f)
+                    quadraticBezierTo(w*.84f,h*.65f,w,h*.818f)
+                    lineTo(w,h); lineTo(0f,h); close()
+                }
+                drawPath(land,scene[4])
             }
-            drawPath(land,scene[4])
             when(theme){
                 "ocean"->{
                     drawRect(scene[3],topLeft=Offset(0f,h*.63f),size=androidx.compose.ui.geometry.Size(w,h*.37f))

@@ -1253,6 +1253,20 @@ struct AnuxeveProfileScene: View {
                         cloud: 0.29 + 0.29 * dayVeil)
     }
 
+    // Original Blender masks per layer; civil-time colors stay in this renderer.
+    private func skyRidge(_ context: GraphicsContext, size: CGSize, mask: String, exposed: String,
+                          base: Color, light: Color, lightGain: Double) {
+        let box = CGRect(origin: .zero, size: size)
+        var terrain = context.resolve(Image(mask).renderingMode(.template))
+        terrain.shading = .color(base)
+        context.draw(terrain, in: box)
+        var relief = context.resolve(Image(exposed).renderingMode(.template))
+        relief.shading = .color(light)
+        var grade = context
+        grade.opacity = lightGain
+        grade.draw(relief, in: box)
+    }
+
     private func skyGlow(_ context: GraphicsContext, center: CGPoint, radius: CGFloat, ink: Color, gain: Double) {
         guard gain > 0.001, radius > 0 else { return }
         let bounds = CGRect(x: center.x-radius, y: center.y-radius, width: 2*radius, height: 2*radius)
@@ -1448,12 +1462,19 @@ struct AnuxeveProfileScene: View {
                     }
                     skySwallows(birds, size: size, opacity: light.swallows, clock: phase, moving: animated,
                                  scale: scale, ink: palette[4], strong: !softLight)
-                    var hills = Path()
-                    hills.move(to:pt(0,0.795)); hills.addQuadCurve(to:pt(0.283,0.697),control:pt(0.13,0.50)); hills.addQuadCurve(to:pt(0.583,0.659),control:pt(0.43,0.88)); hills.addQuadCurve(to:pt(1,0.674),control:pt(0.78,0.49)); hills.addLine(to:pt(1,1)); hills.addLine(to:pt(0,1)); hills.closeSubpath()
-                    middle.fill(hills, with:.color(palette[3]))
-                    var land = Path()
-                    land.move(to:pt(0,0.879)); land.addQuadCurve(to:pt(0.347,0.833),control:pt(0.18,0.67)); land.addQuadCurve(to:pt(0.678,0.795),control:pt(0.51,0.98)); land.addQuadCurve(to:pt(1,0.818),control:pt(0.84,0.65)); land.addLine(to:pt(1,1)); land.addLine(to:pt(0,1)); land.closeSubpath()
-                    foreground.fill(land, with:.color(palette[4]))
+                    if theme == "classic" && softLight {
+                        skyRidge(middle, size: size, mask: "ProfileRidgeFar", exposed: "ProfileRidgeFarLight",
+                                 base: palette[3], light: palette[2], lightGain: 0.3132)
+                        skyRidge(foreground, size: size, mask: "ProfileRidgeNear", exposed: "ProfileRidgeNearLight",
+                                 base: palette[4], light: palette[3], lightGain: 0.416)
+                    } else {
+                        var hills = Path()
+                        hills.move(to:pt(0,0.795)); hills.addQuadCurve(to:pt(0.283,0.697),control:pt(0.13,0.50)); hills.addQuadCurve(to:pt(0.583,0.659),control:pt(0.43,0.88)); hills.addQuadCurve(to:pt(1,0.674),control:pt(0.78,0.49)); hills.addLine(to:pt(1,1)); hills.addLine(to:pt(0,1)); hills.closeSubpath()
+                        middle.fill(hills, with:.color(palette[3]))
+                        var land = Path()
+                        land.move(to:pt(0,0.879)); land.addQuadCurve(to:pt(0.347,0.833),control:pt(0.18,0.67)); land.addQuadCurve(to:pt(0.678,0.795),control:pt(0.51,0.98)); land.addQuadCurve(to:pt(1,0.818),control:pt(0.84,0.65)); land.addLine(to:pt(1,1)); land.addLine(to:pt(0,1)); land.closeSubpath()
+                        foreground.fill(land, with:.color(palette[4]))
+                    }
                     if theme=="ocean"{
                         foreground.fill(Path(CGRect(x:0,y:h*0.63,width:w,height:h*0.37)),with:.color(palette[3]))
                         for i in 0..<5{let y=h*(0.68+CGFloat(i)*0.07);var wave=Path();wave.move(to:CGPoint(x:0,y:y));for j in 0..<4{wave.addQuadCurve(to:CGPoint(x:w*CGFloat(j+1)/4,y:y),control:CGPoint(x:w*(CGFloat(j)+0.5)/4,y:y-h*0.04))};foreground.stroke(wave,with:.color(palette[i%2==0 ? 5 : 4].opacity(0.65)),lineWidth:2*scale)}
