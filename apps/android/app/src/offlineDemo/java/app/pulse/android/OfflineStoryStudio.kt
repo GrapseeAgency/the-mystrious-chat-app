@@ -8,19 +8,28 @@ import android.util.Base64
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -39,10 +48,16 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -69,6 +84,8 @@ private const val MAX_LOCAL_STORIES = 12
 private const val MAX_CAPTION = 280
 private const val MAX_JPEG = 3 * 1024 * 1024
 private const val FORMAT = 0x4C535431 // Local Story photo format, v1.
+private const val MAX_LOCAL_STARS_IN_LINK = 6
+private const val LINK_FORMAT = 0x4C534B31 // Local Starlink format, v1.
 private const val SUFFIX = ".photo"
 private val storyDisk = Mutex()
 
@@ -124,6 +141,62 @@ private class LocalStoryStore(context: Context) {
     suspend fun list(): List<LocalStory> = onDisk {
         entries().mapNotNull { file -> runCatching { read(file) { entry, _, _ -> entry } }.getOrNull() }
             .sortedWith(compareByDescending<LocalStory> { it.createdAt }.thenBy { it.id })
+    }
+
+    private fun constellationFile() = File(directory, "constellation-v1.links")
+
+    private fun readConstellation(): List<String> {
+        val path = constellationFile()
+        // AtomicFile may still have an old complete .bak after an interrupted write.
+        if (!path.exists() && !File(path.path + ".bak").exists()) return emptyList()
+        return DataInputStream(AtomicFile(path).openRead().buffered()).use { input ->
+            check(input.readInt() == LINK_FORMAT)
+            val count = input.readUnsignedByte()
+            require(count in 2..MAX_LOCAL_STARS_IN_LINK)
+            val ids = List(count) { UUID(input.readLong(), input.readLong()).toString() }
+            check(ids.distinct().size == count && input.read() == -1)
+            ids
+        }
+    }
+
+    suspend fun loadConstellation(): List<String> = onDisk { readConstellation() }
+
+    /** Edit the exact reviewed graph, never another capability or the photo files.
+     * UUID edges are private references only; opening a photo always rechecks the saved entry. */
+    suspend fun replaceConstellation(expected: List<String>, next: List<LocalStory>): List<String> = onDisk {
+        check(readConstellation() == expected)
+        require(next.isEmpty() || next.size in 2..MAX_LOCAL_STARS_IN_LINK)
+        val ids = next.map { it.id }
+        require(ids.distinct().size == ids.size)
+        for (reviewed in next) {
+            check(read(photo(reviewed.id)) { stored, _, _ -> stored == reviewed })
+        }
+
+        val path = constellationFile()
+        val file = AtomicFile(path)
+        if (ids.isEmpty()) {
+            file.delete()
+            check(!path.exists() && !File(path.path + ".bak").exists() && !File(path.path + ".new").exists())
+        } else {
+            val stream = file.startWrite()
+            try {
+                val output = DataOutputStream(stream)
+                output.writeInt(LINK_FORMAT)
+                output.writeByte(ids.size)
+                for (id in ids) {
+                    val uuid = UUID.fromString(id)
+                    output.writeLong(uuid.mostSignificantBits)
+                    output.writeLong(uuid.leastSignificantBits)
+                }
+                output.flush()
+                file.finishWrite(stream)
+            } catch (failure: Exception) {
+                file.failWrite(stream)
+                throw failure
+            }
+        }
+        check(readConstellation() == ids)
+        ids
     }
 
     suspend fun load(expected: LocalStory): ByteArray = onDisk {
@@ -188,6 +261,7 @@ internal fun OfflineStoryStudio(close: () -> Unit) {
     var viewing by remember { mutableStateOf<OpenStory?>(null) }
     var removal by remember { mutableStateOf<LocalStory?>(null) }
     var closingDraft by remember { mutableStateOf(false) }
+    var starlinkOpen by remember { mutableStateOf(false) }
     var working by remember { mutableStateOf(false) }
     var feedback by remember { mutableStateOf<String?>(null) }
     var renderError by remember { mutableStateOf<String?>(null) }
@@ -206,7 +280,7 @@ internal fun OfflineStoryStudio(close: () -> Unit) {
     LaunchedEffect(store) { refresh() }
 
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null && !working && viewing == null && (entries?.size ?: MAX_LOCAL_STORIES) < MAX_LOCAL_STORIES) {
+        if (uri != null && !working && !starlinkOpen && viewing == null && (entries?.size ?: MAX_LOCAL_STORIES) < MAX_LOCAL_STORIES) {
             working = true
             feedback = null
             scope.launch {
@@ -240,6 +314,11 @@ internal fun OfflineStoryStudio(close: () -> Unit) {
         catch (_: Exception) {
             if (draft === exact) renderError = "Couldn’t preview this edit. Choose another filter or photo."
         }
+    }
+
+    if (starlinkOpen) {
+        LocalStarlinkStudio(store, entries.orEmpty(), back = { starlinkOpen = false })
+        return
     }
 
     fun requestClose() {
@@ -327,6 +406,9 @@ internal fun OfflineStoryStudio(close: () -> Unit) {
                                 }
                             }
                         }
+                        TextButton(enabled = !working && exact == null, onClick = {
+                            if (!working && draft == null && viewing == null) starlinkOpen = true
+                        }) { Text("Open Local Starlink") }
                         Text("Saved photos", style = MaterialTheme.typography.titleMedium)
                         if (saved.isEmpty()) Text("No local photos yet.")
                         if (draft != null && saved.isNotEmpty()) Text("Save or discard this draft to open a saved photo.")
@@ -390,3 +472,240 @@ private fun StoryPhoto(image: ImageBitmap, description: String) {
 
 private fun localStoryDate(entry: LocalStory): String =
     DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(entry.createdAt))
+
+private fun localStarLabel(entry: LocalStory) =
+    entry.caption.takeIf(String::isNotBlank)?.take(55) ?: localStoryDate(entry)
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun LocalStarlinkStudio(store: LocalStoryStore, photos: List<LocalStory>, back: () -> Unit) {
+    val photosById = remember(photos) { photos.associateBy { it.id } }
+    val scope = rememberCoroutineScope()
+    var saved by remember { mutableStateOf<List<String>?>(null) }
+    var draft by remember { mutableStateOf<List<String>?>(null) }
+    var selectedId by remember { mutableStateOf<String?>(null) }
+    var openPhoto by remember { mutableStateOf<OpenStory?>(null) }
+    var photoFailed by remember { mutableStateOf<String?>(null) }
+    var busy by remember { mutableStateOf(false) }
+    var notice by remember { mutableStateOf<String?>(null) }
+    var confirmDiscard by remember { mutableStateOf(false) }
+    var confirmRemove by remember { mutableStateOf<List<String>?>(null) }
+    val live = saved.orEmpty().mapNotNull(photosById::get)
+    val current = selectedId?.let { id -> live.firstOrNull { it.id == id } } ?: live.firstOrNull()
+
+    fun readSaved() {
+        if (busy) return
+        busy = true; notice = null
+        scope.launch {
+            try {
+                saved = store.loadConstellation()
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { notice = "Couldn’t read your local constellation. No links were changed." }
+            finally { busy = false }
+        }
+    }
+    LaunchedEffect(store) { readSaved() }
+
+    LaunchedEffect(current, draft == null) {
+        openPhoto = null; photoFailed = null
+        val entry = current ?: return@LaunchedEffect
+        if (draft != null) return@LaunchedEffect
+        try {
+            val jpeg = store.load(entry)
+            val image = withContext(Dispatchers.Default) { renderJpeg(jpeg) }
+            ensureActive()
+            openPhoto = OpenStory(entry, image)
+        } catch (cancelled: CancellationException) { throw cancelled }
+        catch (_: Exception) {
+            photoFailed = entry.id
+        }
+    }
+
+    fun requestBack() {
+        if (busy) return
+        val edit = draft
+        if (edit == null) back()
+        else if (edit != live.map { it.id }) confirmDiscard = true
+        else draft = null
+    }
+
+    fun saveLinks(expected: List<String>, reviewed: List<LocalStory>, removing: Boolean) {
+        if (busy || saved !== expected) return
+        busy = true; notice = null
+        scope.launch {
+            try {
+                saved = store.replaceConstellation(expected, reviewed)
+                selectedId = reviewed.firstOrNull()?.id
+                draft = null
+                notice = if (removing) "Only the constellation was removed. Your photos are still saved."
+                    else "Constellation saved only on this device."
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) {
+                notice = "Couldn’t confirm this change. Reopen Local Starlink to check the saved links."
+            } finally { busy = false }
+        }
+    }
+
+    Dialog(onDismissRequest = ::requestBack, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+            Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()
+                .verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                    Text("Local Starlink", style = MaterialTheme.typography.headlineSmall)
+                    TextButton(onClick = ::requestBack, enabled = !busy) { Text(if (draft == null) "Back" else "Cancel editing") }
+                }
+                Text("Link photos you saved on this device. This constellation isn’t shared.")
+                notice?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+                val committed = saved
+                val edit = draft
+                if (committed == null) {
+                    if (busy) Text("Reading your saved links…")
+                    else TextButton(onClick = ::readSaved) { Text("Read again") }
+                } else if (edit != null) {
+                    val reviewed = edit.mapNotNull(photosById::get)
+                    Text("Choose 2–$MAX_LOCAL_STARS_IN_LINK photos.", style = MaterialTheme.typography.bodyMedium)
+                    if (reviewed.isNotEmpty()) {
+                        ConstellationMap(reviewed, selectedId = null, onSelect = null, enabled = false)
+                    }
+                    reviewed.forEachIndexed { index, entry ->
+                        Text("Star ${index + 1}: ${localStarLabel(entry)}", style = MaterialTheme.typography.titleSmall)
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            fun shift(to: Int) {
+                                if (!busy && draft === edit && to in edit.indices && edit.getOrNull(index) == entry.id) {
+                                    draft = edit.toMutableList().apply { add(to, removeAt(index)) }
+                                }
+                            }
+                            TextButton(onClick = { shift(index - 1) }, enabled = !busy && index > 0,
+                                modifier = Modifier.semantics { contentDescription = "Move star ${index + 1} earlier" }) { Text("Earlier") }
+                            TextButton(onClick = { shift(index + 1) }, enabled = !busy && index < reviewed.lastIndex,
+                                modifier = Modifier.semantics { contentDescription = "Move star ${index + 1} later" }) { Text("Later") }
+                            TextButton(onClick = {
+                                if (!busy && draft === edit) draft = edit.filterNot { it == entry.id }
+                            }, enabled = !busy, modifier = Modifier.semantics { contentDescription = "Unlink star ${index + 1}" }) { Text("Unlink") }
+                        }
+                    }
+                    Text("Available photos", style = MaterialTheme.typography.titleMedium)
+                    photos.filterNot { it.id in edit }.forEach { entry ->
+                        TextButton(onClick = {
+                            if (!busy && draft === edit && edit.size < MAX_LOCAL_STARS_IN_LINK) draft = edit + entry.id
+                        }, enabled = !busy && edit.size < MAX_LOCAL_STARS_IN_LINK) {
+                            Text("Add ${localStarLabel(entry)}")
+                        }
+                    }
+                    Button(onClick = {
+                        if (draft === edit && reviewed.size == edit.size && edit.size in 2..MAX_LOCAL_STARS_IN_LINK) {
+                            saveLinks(committed, reviewed, removing = false)
+                        }
+                    }, enabled = !busy && reviewed.size == edit.size && edit.size in 2..MAX_LOCAL_STARS_IN_LINK && edit != committed) {
+                        Text("Save links on this device")
+                    }
+                } else {
+                    if (committed.size != live.size) Text("Some linked photos are no longer on this device.")
+                    if (current == null) {
+                        Text(if (committed.isEmpty()) "No local constellation yet." else "None of these linked photos are available.")
+                    } else {
+                        val index = live.indexOf(current)
+                        ConstellationMap(live, selectedId = current.id, onSelect = { selectedId = it }, enabled = !busy)
+                        Text("Star ${index + 1} of ${live.size}", style = MaterialTheme.typography.labelLarge)
+                        val image = openPhoto?.takeIf { it.entry == current }
+                        when {
+                            image != null -> StoryPhoto(image.image, "Photo at star ${index + 1}")
+                            photoFailed == current.id -> Text("This linked photo couldn’t be opened.")
+                            else -> Text("Opening this photo…")
+                        }
+                        if (image != null && current.caption.isNotBlank()) Text(current.caption)
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            TextButton(onClick = { live.getOrNull(index - 1)?.let { selectedId = it.id } },
+                                enabled = !busy && index > 0) { Text("Previous star") }
+                            TextButton(onClick = { live.getOrNull(index + 1)?.let { selectedId = it.id } },
+                                enabled = !busy && index < live.lastIndex) { Text("Next star") }
+                        }
+                    }
+                    if (photos.size < 2) Text("Save at least two local photos to make a constellation.")
+                    TextButton(onClick = {
+                        if (!busy && saved === committed) { draft = live.map { it.id }; notice = null }
+                    }, enabled = !busy && photos.size >= 2) {
+                        Text(if (committed.isEmpty()) "Make a constellation" else "Edit links")
+                    }
+                    if (committed.isNotEmpty()) {
+                        TextButton(onClick = { if (!busy && saved === committed) confirmRemove = committed }, enabled = !busy) {
+                            Text("Remove constellation", color = MaterialTheme.colorScheme.error)
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (confirmDiscard) AlertDialog(
+        onDismissRequest = { confirmDiscard = false },
+        title = { Text("Discard these unsaved links?") },
+        text = { Text("Your saved constellation and photos stay as they are.") },
+        confirmButton = { TextButton(onClick = { confirmDiscard = false; draft = null }) { Text("Discard links") } },
+        dismissButton = { TextButton(onClick = { confirmDiscard = false }) { Text("Keep editing") } },
+    )
+    confirmRemove?.let { reviewed ->
+        fun cancel() { if (confirmRemove === reviewed) confirmRemove = null }
+        AlertDialog(onDismissRequest = ::cancel, title = { Text("Remove this local constellation?") },
+            text = { Text("Only the links are removed. Every local photo stays saved.") },
+            confirmButton = { TextButton(onClick = {
+                if (confirmRemove === reviewed && saved === reviewed && !busy) {
+                    cancel()
+                    saveLinks(reviewed, emptyList(), removing = true)
+                }
+            }) { Text("Remove links") } },
+            dismissButton = { TextButton(onClick = ::cancel) { Text("Keep constellation") } },
+        )
+    }
+}
+
+@Composable
+private fun ConstellationMap(
+    stories: List<LocalStory>, selectedId: String?, onSelect: ((String) -> Unit)?, enabled: Boolean,
+) {
+    // Adjacent stars alternate rows so their full 48dp targets remain distinct.
+    val heights = remember { listOf(42, 115, 44, 113, 39, 113) }
+    val line = MaterialTheme.colorScheme.outline
+    val dim = MaterialTheme.colorScheme.secondary
+    val accent = MaterialTheme.colorScheme.primary
+    val dawn = MaterialTheme.colorScheme.tertiaryContainer
+    val night = MaterialTheme.colorScheme.surfaceContainerHigh
+    val shape = RoundedCornerShape(24.dp)
+    BoxWithConstraints(
+        Modifier.fillMaxWidth().height(155.dp).clip(shape).background(Brush.verticalGradient(listOf(night, dawn))),
+    ) {
+        val diameter = 48.dp
+        val span = (maxWidth - diameter).coerceAtLeast(0.dp)
+        fun x(index: Int) = span * (if (stories.size > 1) index.toFloat() / (stories.size - 1) else .5f)
+        Canvas(Modifier.fillMaxSize()) {
+            fun point(index: Int) = Offset((x(index) + diameter / 2).toPx(), heights[index].dp.toPx())
+            for (index in 1..stories.lastIndex) {
+                drawLine(line, point(index - 1), point(index), strokeWidth = 1.dp.toPx())
+            }
+            listOf(.16f to .20f, .33f to .72f, .58f to .24f, .81f to .74f, .89f to .21f).forEachIndexed { i, (hx, hy) ->
+                drawCircle(dim.copy(alpha = if (i % 2 == 0) .58f else .40f), (1 + i % 2).dp.toPx(), Offset(size.width * hx, size.height * hy))
+            }
+        }
+        stories.forEachIndexed { index, story ->
+            val selected = selectedId == story.id
+            val at = Modifier.offset(x(index), heights[index].dp - diameter / 2).size(diameter)
+            val label = "Star ${index + 1}, ${localStarLabel(story)}"
+            val labelColor = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
+            val fill = if (selected) accent else MaterialTheme.colorScheme.surface
+            if (onSelect == null) {
+                Surface(modifier = at, shape = CircleShape, color = fill) {
+                    Box(contentAlignment = Alignment.Center) { Text("${index + 1}", color = labelColor) }
+                }
+            } else {
+                Surface(onClick = { onSelect(story.id) }, enabled = enabled, shape = CircleShape, color = fill,
+                    modifier = at.semantics {
+                        contentDescription = label
+                        this.selected = selected
+                    },
+                ) {
+                    Box(contentAlignment = Alignment.Center) { Text("${index + 1}", color = labelColor) }
+                }
+            }
+        }
+    }
+}
