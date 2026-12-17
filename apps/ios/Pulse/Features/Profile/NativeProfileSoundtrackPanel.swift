@@ -159,7 +159,7 @@ struct NativeProfileSoundtrackPanel: View {
         return pending.map { settings.revision > $0.revision } == true ||
             draftReview.map { $0.revision != settings.revision || $0.visit != draftReviewVisit } == true
     }
-    private func current(_ epoch: UUID, api: PulseAPIClient) -> Bool {
+    private func current(_ epoch: UUID, _ api: PulseAPIClient) -> Bool {
         guard !Task.isCancelled, let scope = PulseProfileSignedScope(epoch, api, viewer: session.viewer?.id, subject: subject) else { return false }
         return audioScope == scope
     }
@@ -711,7 +711,7 @@ struct NativeProfileSoundtrackPanel: View {
                 player = audio; playing = true
                 session.beginProfileActivityAudio(lease.id,generation:epoch)
                 let cap = ContinuousClock().now.advanced(by: .seconds(120))
-                while current(epoch, api: api), scenePhase == .active, playbackLease === lease,
+                while current(epoch, api), scenePhase == .active, playbackLease === lease,
                       lease.active, receipt?.clip == clip, audio.isPlaying, ContinuousClock().now < cap {
                     if !access.allowsPlayback{
                         audio.volume=0;audio.stop()
