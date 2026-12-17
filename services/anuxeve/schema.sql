@@ -219,6 +219,32 @@ CREATE TABLE IF NOT EXISTS story_links(
  high_id text NOT NULL REFERENCES stories(id) ON DELETE CASCADE,
  PRIMARY KEY(low_id,high_id),CHECK(low_id COLLATE "C" < high_id COLLATE "C")
 );
+-- Versioned native mutual Story associations. Legacy story_links stays
+-- same-author. Foreign keys remove the association on actual Story/account
+-- removal; current visibility, expiry and blocks are checked on every read.
+CREATE TABLE IF NOT EXISTS native_story_cross_links (
+ low_id text NOT NULL REFERENCES stories(id) ON DELETE CASCADE,
+ high_id text NOT NULL REFERENCES stories(id) ON DELETE CASCADE,
+ low_author_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ high_author_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ proposer_id text NOT NULL,
+ state text NOT NULL,
+ revision bigint NOT NULL,
+ last_actor text NOT NULL,
+ last_operation text NOT NULL CHECK(last_operation ~ '^[a-f0-9-]{36}$'),
+ last_action text NOT NULL,
+ PRIMARY KEY(low_id,high_id),
+ CHECK(low_id COLLATE "C" < high_id COLLATE "C"),
+ CHECK(low_author_id<>high_author_id),
+ CHECK(proposer_id IN (low_author_id,high_author_id)),
+ CHECK(last_actor IN (low_author_id,high_author_id)),
+ CHECK((state='pending' AND revision=1 AND last_action='offer' AND last_actor=proposer_id)
+    OR (state='active' AND revision=2 AND last_action='accept' AND last_actor<>proposer_id)
+    OR (state='revoked' AND revision IN (2,3) AND last_action='revoke'))
+);
+CREATE INDEX IF NOT EXISTS native_story_cross_links_high_idx ON native_story_cross_links(high_id);
+CREATE INDEX IF NOT EXISTS native_story_cross_links_low_author_idx ON native_story_cross_links(low_author_id);
+CREATE INDEX IF NOT EXISTS native_story_cross_links_high_author_idx ON native_story_cross_links(high_author_id);
 CREATE TABLE IF NOT EXISTS membership_grants(
  id text PRIMARY KEY,account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
  kind text NOT NULL CHECK(kind IN ('pro','elite','legacy','identity','community')),

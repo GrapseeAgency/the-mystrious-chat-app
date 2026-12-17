@@ -543,10 +543,10 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
                     name = current.userName,
                     color = current.userColor,
                     stamp = storyRelativeTime(current.story.createdAtEpochMs),
-                    mine = current.mine,
+                    mine = current.mine && state.starlinkHop?.crossPair == null,
                     viewCount = current.story.viewCount,
-                    confirmDelete = confirmDelete,
-                    onOpenStarlink = {constellationTarget=current.story.id},
+                    confirmDelete = confirmDelete && state.starlinkHop?.crossPair == null,
+                    onOpenStarlink = if (state.starlinkHop?.crossPair == null) ({ constellationTarget = current.story.id }) else null,
                     onOpenViewers = {
                         confirmDelete = false
                         viewersTarget = current.story.id
@@ -665,7 +665,24 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
     if(constellationTarget!=null && playbackSession!=null && current!=null){
         StarlinkSheet(storyId=constellationTarget!!,authorId=current.userId,session=playbackSession,storiesVm=storiesVm,
             available=state.flat.filter{it.userId==current.userId}.map{it.story.id}.toSet(),
-            onClose={constellationTarget=null},onOpen={id, linked->
+            onClose={constellationTarget=null},
+            ownsCross = {
+                val active = machine.state.value
+                access.currentNow() && storiesVm.acceptsComposer(playbackSession) &&
+                    constellationTarget == current.story.id && active.current?.story?.id == current.story.id &&
+                    active.current?.userId == current.userId && !active.inLinkedVisit
+            }, onCrossOpen = { proof ->
+                val active = machine.state.value
+                if (access.currentNow() && storiesVm.acceptsComposer(playbackSession) &&
+                    lifecycle.currentState == Lifecycle.State.RESUMED && constellationTarget == current.story.id &&
+                    active.current?.story?.id == current.story.id && active.current?.userId == current.userId &&
+                    !active.inLinkedVisit && proof.pair.storyId == current.story.id &&
+                    proof.pair.authorId == current.userId && proof.viewerId == playbackSession.account.viewerId) {
+                    audioPrivacy.silence()
+                    machine.on(StoryViewerInput.OpenCrossStarlink(proof, proof.viewerId, System.currentTimeMillis()))
+                    if (machine.state.value.starlinkHop?.crossPair == proof.pair) constellationTarget = null
+                }
+            }, onOpen={id, linked->
                 val anchor=constellationTarget
                 if(anchor!=null&&machine.state.value.current?.story?.id==anchor&&storiesVm.acceptsComposer(playbackSession)&&
                     access.currentNow()&&lifecycle.currentState==Lifecycle.State.RESUMED){
@@ -718,7 +735,7 @@ private fun ViewerHeader(
     viewCount: Int,
     confirmDelete: Boolean,
     onOpenViewers: () -> Unit,
-    onOpenStarlink: () -> Unit,
+    onOpenStarlink: (() -> Unit)?,
     onAskDelete: () -> Unit,
     onCancelDelete: () -> Unit,
     onConfirmDelete: () -> Unit,
@@ -771,7 +788,7 @@ private fun ViewerHeader(
                     Icon(PulseIcons.Trash, contentDescription = "Delete status", tint = Color.White, modifier = Modifier.size(20.dp))
                 }
             }
-            androidx.compose.material3.IconButton(onClick = onOpenStarlink) {
+            if (onOpenStarlink != null) androidx.compose.material3.IconButton(onClick = onOpenStarlink) {
                 StarlinkEntryMark(app.pulse.ui.LocalPulseHighContrast.current, Modifier.size(24.dp))
             }
             HeaderIconButton(onClick = onClose) {

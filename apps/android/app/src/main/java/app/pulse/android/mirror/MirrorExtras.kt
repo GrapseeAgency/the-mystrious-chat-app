@@ -938,8 +938,8 @@ private fun MirrorOwnedStoryViewer(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             MirrorAvatar(
-                name = group.user?.name ?: "?",
-                color = group.user?.color,
+                name = if (state.starlinkHop?.crossPair != null) state.current?.userName.orEmpty() else group.user?.name ?: "?",
+                color = if (state.starlinkHop?.crossPair != null) state.current?.userColor else group.user?.color,
                 isGroup = false,
                 groupId = "",
                 online = false,
@@ -948,7 +948,7 @@ private fun MirrorOwnedStoryViewer(
                 cornerDp = 17,
             )
             Text(
-                group.user?.name ?: "Story",
+                if (state.starlinkHop?.crossPair != null) state.current?.userName.orEmpty() else group.user?.name ?: "Story",
                 color = MirrorArt.Text,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -956,7 +956,7 @@ private fun MirrorOwnedStoryViewer(
                 maxLines = 1,
                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
             )
-            if (story != null && group.user?.id != null && owner != null) {
+            if (story != null && group.user?.id != null && owner != null && state.starlinkHop?.crossPair == null) {
                 Box(Modifier.size(44.dp).clip(CircleShape).clickable(
                     enabled = canPlay, role = Role.Button,
                 ) { constellationFor = story.id }, contentAlignment = Alignment.Center) {
@@ -964,7 +964,7 @@ private fun MirrorOwnedStoryViewer(
                         description = "Starlink constellation")
                 }
             }
-            if (group.mine && group.user?.id == account.viewerId && story != null) {
+            if (group.mine && group.user?.id == account.viewerId && story != null && state.starlinkHop?.crossPair == null) {
                 Text("Viewers", color = MirrorArt.Text, fontSize = 12.sp,
                     modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(enabled = !deleting) { viewersFor = story.id }.padding(8.dp))
                 Text("Delete", color = MirrorArt.Accent, fontSize = 12.sp,
@@ -1042,6 +1042,22 @@ private fun MirrorOwnedStoryViewer(
             anchor, author, videoAccount, owner, stories.map { it.id }.toSet(),
             owns = { ownsVideo() },
             onClose = { constellationFor = null },
+            ownsCross = {
+                val active = machine.state.value
+                ownsVideo() && playbackEnabled && access.currentNow() && constellationFor == anchor &&
+                    active.current?.story?.id == anchor && active.current?.userId == author && !active.inLinkedVisit
+            },
+            onCrossOpen = { proof ->
+                val active = machine.state.value
+                if (ownsVideo() && playbackEnabled && access.currentNow() &&
+                    lifecycle.currentState == Lifecycle.State.RESUMED && constellationFor == anchor &&
+                    active.current?.story?.id == anchor && active.current?.userId == author && !active.inLinkedVisit &&
+                    proof.pair.storyId == anchor && proof.pair.authorId == author && proof.viewerId == videoAccount.viewerId) {
+                    audioPrivacy.silence()
+                    machine.on(StoryViewerInput.OpenCrossStarlink(proof, proof.viewerId, System.currentTimeMillis()))
+                    if (machine.state.value.starlinkHop?.crossPair == proof.pair) constellationFor = null
+                }
+            },
             onOpen = { id, linked ->
                 if (ownsVideo() && playbackEnabled && access.currentNow() &&
                     lifecycle.currentState == Lifecycle.State.RESUMED && constellationFor==anchor &&

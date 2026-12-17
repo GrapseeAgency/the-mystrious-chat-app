@@ -2585,6 +2585,52 @@ public struct PulseAPIClient: Sendable {
         return StoryPresentationLease(validForMs: proof.validForMs, receiptPolicy: proof.receiptPolicy)
     }
 
+    // Cross-author links use a different proof and never widen a legacy graph.
+    func crossStarlinkPage(story:String, author:String, after:String?) async throws -> CrossStarlinkPage {
+        guard CrossStarlinkRef.valid(story), CrossStarlinkRef.valid(author),
+              after.map(CrossStarlinkRef.validCursor) != false else { throw invalidCrossStarlink() }
+        let path = "/api/v2/stories/\(story)/starlink-cross?requesterId=\(q(userId))&authorId=\(q(author))"
+        let page: CrossStarlinkPage = try await get(path + (after.map { "&after=" + q($0) } ?? ""), rejectsRedirects: true)
+        try Task.checkCancellation()
+        guard page.valid(viewer:userId, story:story, author:author) else { throw invalidCrossStarlink() }
+        return page
+    }
+
+    @MainActor
+    func changeCrossStarlink(source:CrossStarlinkRef, peer:CrossStarlinkRow, action:CrossStarlinkAction,
+                             operation:UUID, owns:() -> Bool) async throws {
+        guard owns(), source.author == userId, peer.authorId != userId,
+              CrossStarlinkRef.valid(source.story), CrossStarlinkRef.valid(peer.id),
+              CrossStarlinkRef.valid(peer.authorId), action.accepts(peer) else { throw invalidCrossStarlink() }
+        let operationId = operation.uuidString.lowercased()
+        let body:[String:Any] = ["authorId":source.author,"peerStoryId":peer.id,"peerAuthorId":peer.authorId,
+                                 "action":action.rawValue,"expectedRevision":peer.revision,"operationId":operationId]
+        let raw = try await postRaw("/api/v2/stories/\(source.story)/starlink-cross?requesterId=\(q(userId))",
+                                    body:body,rejectsRedirects:true)
+        try Task.checkCancellation()
+        let receipt = try decoder.decode(CrossStarlinkChangeReceipt.self,from:raw)
+        guard owns(), receipt.version == 1, receipt.viewerId == userId, receipt.storyId == source.story,
+              receipt.authorId == source.author, receipt.peerStoryId == peer.id, receipt.peerAuthorId == peer.authorId,
+              receipt.operationId == operationId, receipt.action == action, receipt.state == action.result,
+              receipt.revision > peer.revision else { throw invalidCrossStarlink() }
+    }
+
+    func openCrossStarlink(_ pair: CrossStarlinkPair) async throws -> CrossStarlinkOpen {
+        guard pair.revision > 0, pair.source.story != pair.target.story, pair.source.author != pair.target.author,
+              [pair.source.story,pair.source.author,pair.target.story,pair.target.author].allSatisfy(CrossStarlinkRef.valid)
+        else { throw invalidCrossStarlink() }
+        let path = "/api/v2/stories/\(pair.source.story)/starlink-cross/\(pair.target.story)?requesterId=\(q(userId))"
+            + "&authorId=\(q(pair.source.author))&targetAuthorId=\(q(pair.target.author))&revision=\(pair.revision)"
+        let receipt:CrossStarlinkOpen = try await get(path,rejectsRedirects:true)
+        try Task.checkCancellation()
+        guard receipt.valid(viewer:userId, pair:pair) else { throw invalidCrossStarlink() }
+        return receipt
+    }
+
+    private func invalidCrossStarlink() -> Failure {
+        Failure(kind:.validation,message:"Shared Story access could not be confirmed.")
+    }
+
     func openLinkedStory(root: String, target: String, author: String) async throws -> WireStoryItem {
         struct Receipt: Decodable {
             let openVersion: Int
@@ -9632,5 +9678,97 @@ extension WireUser {
         ["name": name, "about": about ?? "", "color": color ?? "", "avatar": avatar ?? "",
          "coverImage": coverImage ?? "", "statusEmoji": statusEmoji ?? "", "statusText": statusText ?? "",
          "username": username ?? ""]
+    }
+}
+
+struct CrossStarlinkRef: Hashable, Sendable {
+    let story:String, author:String
+    static func valid(_ id:String) -> Bool {
+        !id.isEmpty && id.utf8.count <= 128 && id.utf8.allSatisfy { byte in
+            (65...90).contains(byte) || (97...122).contains(byte) ||
+                (48...57).contains(byte) || byte == 45 || byte == 95
+        }
+    }
+    static func validCursor(_ cursor:String) -> Bool {
+        !cursor.isEmpty && cursor.utf8.count <= 2048 && !cursor.unicodeScalars.contains(where: { CharacterSet.controlCharacters.contains($0) })
+    }
+}
+
+struct CrossStarlinkPair: Hashable, Sendable {
+    let source:CrossStarlinkRef, target:CrossStarlinkRef
+    let revision:Int64
+}
+
+enum CrossStarlinkAction:String,Decodable,Equatable,Sendable {
+    case offer, accept, revoke
+    var result:String {
+        switch self { case .offer: return "pending"; case .accept: return "active"; case .revoke: return "revoked" }
+    }
+    func accepts(_ row:CrossStarlinkRow)->Bool {
+        switch self {
+        case .offer: return row.state == .candidate && row.revision == 0
+        case .accept: return row.state == .incoming && row.revision > 0
+        case .revoke: return row.state != .candidate && row.revision > 0
+        }
+    }
+}
+
+struct CrossStarlinkRow:Decodable,Equatable,Identifiable,Sendable {
+    enum Status:String,Decodable,Sendable { case linked, incoming, outgoing, candidate }
+    let id:String, authorId:String, authorName:String, authorColor:String?, label:String, expiresAt:String
+    let revision:Int64, state:Status
+    var ref:CrossStarlinkRef { CrossStarlinkRef(story:id,author:authorId) }
+    var live:Bool { PulseFormat.date(expiresAt).map { $0 > Date() } == true }
+    func valid(for source:CrossStarlinkRef)->Bool {
+        CrossStarlinkRef.valid(id) && CrossStarlinkRef.valid(authorId) &&
+        id != source.story && authorId != source.author &&
+        !authorName.isEmpty && authorName.utf8.count <= 512 && label.utf8.count <= 2048 &&
+        (authorColor?.utf8.count ?? 0) <= 128 && PulseFormat.date(expiresAt) != nil &&
+        (state == .candidate ? revision == 0 : revision > 0)
+    }
+}
+
+struct CrossStarlinkPage:Decodable,Sendable {
+    let version:Int, viewerId:String, storyId:String, authorId:String, displayForMs:Int64, canManage:Bool
+    let links:[CrossStarlinkRow], requests:[CrossStarlinkRow], candidates:[CrossStarlinkRow], nextCursor:String?
+    func valid(viewer:String, story:String, author:String)->Bool {
+        let source = CrossStarlinkRef(story:story,author:author)
+        let rows = links + requests + candidates
+        return version == 1 && viewerId == viewer && storyId == story && authorId == author &&
+            (1...30_000).contains(displayForMs) && rows.count <= 128 &&
+            (canManage ? viewer == author : requests.isEmpty && candidates.isEmpty && nextCursor == nil) &&
+            links.allSatisfy { $0.state == .linked } &&
+            requests.allSatisfy { $0.state == .incoming || $0.state == .outgoing } &&
+            candidates.allSatisfy { $0.state == .candidate } &&
+            Set(rows.map(\.ref)).count == rows.count && rows.allSatisfy { $0.valid(for:source) } &&
+            nextCursor.map(CrossStarlinkRef.validCursor) != false
+    }
+}
+
+private struct CrossStarlinkChangeReceipt:Decodable {
+    let version:Int, viewerId:String, storyId:String, authorId:String, peerStoryId:String, peerAuthorId:String
+    let operationId:String, action:CrossStarlinkAction, revision:Int64, state:String
+}
+
+struct CrossStarlinkOpen:Decodable,Sendable {
+    struct Author:Decodable,Sendable {
+        let id:String, name:String, color:String?
+    }
+    let version:Int, viewerId:String, storyId:String, authorId:String, targetStoryId:String, targetAuthorId:String
+    let revision:Int64, validForMs:Int64, targetAuthor:Author, story:WireStoryItem
+    func valid(viewer:String, pair:CrossStarlinkPair)->Bool {
+        let path = "/api/v2/stories/\(pair.target.story)/media"
+        let validMedia:Bool
+        switch story.kind {
+        case "image": validMedia = story.imagePath == path && story.videoPath == nil
+        case "video": validMedia = story.videoPath == path && story.imagePath == nil
+        case "text": validMedia = story.imagePath == nil && story.videoPath == nil
+        default: validMedia = false
+        }
+        return version == 1 && viewerId == viewer && storyId == pair.source.story && authorId == pair.source.author &&
+            targetStoryId == pair.target.story && targetAuthorId == pair.target.author && revision == pair.revision &&
+            (1...8_000).contains(validForMs) && targetAuthor.id == targetAuthorId &&
+            !targetAuthor.name.isEmpty && targetAuthor.name.utf8.count <= 512 && (targetAuthor.color?.utf8.count ?? 0) <= 128 &&
+            story.id == targetStoryId && validMedia && (PulseFormat.date(story.expiresAt).map { $0 > Date() } == true)
     }
 }

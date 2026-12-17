@@ -220,6 +220,7 @@ final class StoryViewerMachine: ObservableObject {
         let source: String, target: String, author: String
         let sourceExpiresAtMs: Int64
         let visit: Int
+        var crossPair: CrossStarlinkPair? = nil
     }
 
     struct State: Equatable {
@@ -249,7 +250,9 @@ final class StoryViewerMachine: ObservableObject {
             return flat.contains { $0.id != loss.id || $0.userId != loss.author }
         }
         var canReturnFromStarlink: Bool {
-            guard !dismissed, let origin = starlinkOrigin, current?.userId == origin.author, current?.id != origin.id else { return false }
+            guard !dismissed, let origin = starlinkOrigin, let current,
+                  current.id != origin.id,
+                  starlinkHop?.crossPair != nil || current.userId == origin.author else { return false }
             return flat.contains { $0.id == origin.id && $0.userId == origin.author }
         }
         /// 0...1 of the CURRENT story's progress bar.
@@ -372,6 +375,29 @@ final class StoryViewerMachine: ObservableObject {
         }
     }
 
+    // A consented foreign Story is only a live, read-only linked visit. It
+    // never enters or borrows identity from the presenting author's feed.
+    func openCrossStarlink(_ pair:CrossStarlinkPair, proof:CrossStarlinkOpen, viewer:String, nowMs:Int64) {
+        var next = bump()
+        guard !next.dismissed, !next.inLinkedVisit, let source = next.current,
+              source.id == pair.source.story, source.userId == pair.source.author,
+              storyEpochMs(source.story.expiresAt) > nowMs, proof.valid(viewer:viewer,pair:pair),
+              storyEpochMs(proof.story.expiresAt) > nowMs else { return }
+        let destination = FlatStory(userId:proof.targetAuthor.id,userName:proof.targetAuthor.name,
+            userColor:proof.targetAuthor.color,mine:proof.targetAuthor.id == viewer,
+            groupIndex:source.groupIndex,storyIndexInGroup:source.storyIndexInGroup,story:proof.story)
+        lastTickAt = nil
+        next.linkedOnly = destination
+        next.starlinkOrigin = StarlinkOrigin(id:source.id,author:source.userId)
+        next.starlinkHop = StarlinkHop(source:source.id,target:destination.id,author:destination.userId,
+            sourceExpiresAtMs:storyEpochMs(source.story.expiresAt),visit:next.revision,crossPair:pair)
+        next.starlinkPlayback = .playingLink
+        next.elapsedMs = 0
+        next.paused = held || playbackBlocked
+        next.pendingMark = pendingMark(for:next)
+        apply(next)
+    }
+
     func returnFromStarlink(visibleID: String, author: String, nowMs: Int64) {
         var next = bump()
         guard next.canReturnFromStarlink, let current = next.current, current.id == visibleID, current.userId == author,
@@ -431,7 +457,11 @@ final class StoryViewerMachine: ObservableObject {
     func leaveOffFeedStory() {
         var next = bump()
         guard next.starlinkLoss == nil else { return }
-        if next.linkedOnly != nil { apply(go(to: next.index, from: next)) }
+        if next.starlinkHop?.crossPair != nil {
+            lastTickAt = nil
+            next.paused = true
+            apply(next)
+        } else if next.linkedOnly != nil { apply(go(to: next.index, from: next)) }
         else if next.inLinkedVisit, next.starlinkHop != nil {
             // An in-feed node still needs its edge checked on foreground return.
             // Do not turn it into an ordinary feed visit behind the reader's back.
@@ -526,6 +556,17 @@ final class StoryViewerMachine: ObservableObject {
             return
         }
         if let linked = next.linkedOnly {
+            if let pair = next.starlinkHop?.crossPair {
+                // Keep the foreign item off-feed even when the same item is
+                // separately present in a later ordinary feed response.
+                let base = flat.firstIndex { $0.id == pair.source.story && $0.userId == pair.source.author }
+                next.flat = flat
+                if let base,storyEpochMs(linked.story.expiresAt) > nowMs {
+                    next.index = base
+                    apply(next)
+                } else { apply(stopLinkedVisit(next,lost:linked,fallback:base ?? next.index)) }
+                return
+            }
             let baseId = next.flat.indices.contains(next.index) ? next.flat[next.index].id : ""
             let baseIndex = flat.firstIndex { $0.id == baseId && $0.userId == linked.userId }
             next.flat = flat

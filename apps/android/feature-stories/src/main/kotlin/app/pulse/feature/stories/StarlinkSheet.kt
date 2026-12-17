@@ -44,16 +44,23 @@ import kotlinx.coroutines.currentCoroutineContext
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun StarlinkSheet(storyId:String,authorId:String,session:StoriesViewModel.ComposerSession,storiesVm:StoriesViewModel,available:Set<String>,onClose:()->Unit,onOpen:(String,app.pulse.domain.model.StoryItem?)->Unit){
+internal fun StarlinkSheet(storyId:String,authorId:String,session:StoriesViewModel.ComposerSession,storiesVm:StoriesViewModel,available:Set<String>,onClose:()->Unit,
+    ownsCross: () -> Boolean,
+    onCrossOpen:(app.pulse.domain.repository.PulseRepository.SignedCrossStarlinkStory)->Unit,
+    onOpen:(String,app.pulse.domain.model.StoryItem?)->Unit){
     StoryConstellationSheet(storyId, authorId, session.account, session.owner, available,
-        owns = { storiesVm.acceptsComposer(session) }, onClose = onClose, onOpen = onOpen)
+        owns = { storiesVm.acceptsComposer(session) }, onClose = onClose, ownsCross = ownsCross,
+        onCrossOpen = onCrossOpen, onOpen = onOpen)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StoryConstellationSheet(
     storyId: String, authorId: String, account: app.pulse.domain.repository.PulseRepository, ownerFence: String,
-    available: Set<String>, owns: () -> Boolean, onClose: () -> Unit, onOpen: (String, app.pulse.domain.model.StoryItem?) -> Unit,
+    available: Set<String>, owns: () -> Boolean, onClose: () -> Unit,
+    ownsCross: () -> Boolean,
+    onCrossOpen: (app.pulse.domain.repository.PulseRepository.SignedCrossStarlinkStory) -> Unit,
+    onOpen: (String, app.pulse.domain.model.StoryItem?) -> Unit,
 ) {
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     val phase by lifecycle.currentStateFlow.collectAsState()
@@ -196,6 +203,10 @@ fun StoryConstellationSheet(
                     Text("Starlink",style=MaterialTheme.typography.headlineMedium)
                 }
                 TextButton(onClick=onClose){Text("Close")}
+            }
+            if (signed != null && current() && ownsCross()) {
+                CrossAuthorStarlinkPanel(storyId, authorId, signed, ownerFence,
+                    enabled = !busy && opening == null, owns = { current() && ownsCross() }, onOpen = onCrossOpen)
             }
             if(candidateCursor!=null&&current())TextButton(enabled=!busy&&opening==null,onClick={
                 graph=null;error=null;actionError=null;candidateCursor=null

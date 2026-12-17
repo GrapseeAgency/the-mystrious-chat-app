@@ -8449,6 +8449,30 @@ class PulseRepositoryImpl constructor(
             override suspend fun openLinkedStory(rootId: String, targetId: String, authorId: String): Result<StoryItem> =
                 openBoundLinkedStory(binding, rootId, targetId, authorId)
 
+            override suspend fun crossStarlinkPage(story: String, author: String, after: String?):
+                Result<app.pulse.protocol.CrossStarlinkPage?> =
+                anuxevePreview(inSignedGateway(binding) { it.crossStarlinkPage(account.owner, story, author, after) })
+
+            override suspend fun crossStarlinkChange(choice: app.pulse.protocol.CrossStarlinkChoice, stillVisible: () -> Boolean):
+                Result<app.pulse.protocol.CrossStarlinkReceipt> =
+                signedGatewayResult(inSignedGateway(binding) {
+                    if (signedGatewayCurrent(binding) && stillVisible()) it.crossStarlinkChange(account.owner, choice)
+                    else PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Story review changed.")
+                })
+
+            override suspend fun openCrossStarlink(pair: app.pulse.protocol.CrossStarlinkPair):
+                Result<PulseRepository.SignedCrossStarlinkStory> =
+                when (val response = inSignedGateway(binding) { it.openCrossStarlink(account.owner, pair) }) {
+                    is PulseResult.Success -> runCatching {
+                        val value = response.value
+                        val item = checkNotNull(value.story.toStoryItem())
+                        check(item.expiresAtEpochMs > System.currentTimeMillis())
+                        PulseRepository.SignedCrossStarlinkStory(pair, value.viewerId, value.targetAuthor.name,
+                            value.targetAuthor.color, item, value.validForMs)
+                    }
+                    is PulseResult.Failure -> Result.failure(apiExceptionOf(response))
+                }
+
             override suspend fun starlinkChange(storyId:String,targetId:String,linked:Boolean,expected:Boolean,reviewed:String?,stillVisible:()->Boolean):
                 Result<app.pulse.protocol.StarlinkGraph> =
                 when (val response = inSignedGateway(binding) { it.starlinkChange(account.owner,storyId,targetId,linked,expected,reviewed){signedGatewayCurrent(binding)&&stillVisible()} }) {

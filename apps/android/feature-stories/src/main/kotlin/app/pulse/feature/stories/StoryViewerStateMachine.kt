@@ -40,6 +40,8 @@ sealed interface StoryViewerInput {
     data object LeaveOffFeedStory : StoryViewerInput
     data class JumpTo(val storyId:String):StoryViewerInput
     data class OpenLinked(val rootId:String,val authorId:String,val item:StoryItem,val nowMs:Long):StoryViewerInput
+    data class OpenCrossStarlink(val proof: app.pulse.domain.repository.PulseRepository.SignedCrossStarlinkStory,
+        val viewer: String, val nowMs: Long): StoryViewerInput
     data class ReturnFromStarlink(val visibleId: String, val authorId: String, val nowMs: Long): StoryViewerInput
     data class LinkedPresentationUnavailable(val storyId: String, val authorId: String) : StoryViewerInput
     data class RecoverInterruptedStarlink(val loss: StoryViewerStateMachine.StarlinkLoss, val returnToStart: Boolean,
@@ -64,6 +66,7 @@ class StoryViewerStateMachine(
     data class StarlinkHop(
         val source: String, val target: String, val author: String,
         val sourceExpiresAtMs: Long, val visit: Long,
+        val crossPair: app.pulse.protocol.CrossStarlinkPair? = null,
     )
     data class StarlinkLoss(val id: String, val author: String, val revision: Long)
     enum class StarlinkPlayback { Feed, PlayingLink, LinkFinished, LinkUnavailable }
@@ -105,8 +108,13 @@ class StoryViewerStateMachine(
             flat.any { it.userId != loss.author || it.story.id != loss.id }
         } == true
         val canReturnFromStarlink: Boolean get() = starlinkOrigin?.let { origin ->
-            !dismissed && current?.userId == origin.author && current?.story?.id != origin.id &&
-                flat.any { it.userId == origin.author && it.story.id == origin.id }
+            val pair = starlinkHop?.crossPair
+            val visible = current
+            !dismissed && visible != null &&
+                (if (pair == null) visible.userId == origin.author else
+                    pair.storyId == origin.id && pair.authorId == origin.author &&
+                        visible.userId == pair.targetAuthorId && visible.story.id == pair.targetStoryId) &&
+                visible.story.id != origin.id && flat.any { it.userId == origin.author && it.story.id == origin.id }
         } == true
         /** 0f..1f of the CURRENT story's progress bar. */
         val progress: Float get() = (elapsedMs.toFloat() / DURATION_MS).coerceIn(0f, 1f)
@@ -157,6 +165,7 @@ class StoryViewerStateMachine(
                 else base.copy(starlinkOrigin = null, starlinkHop = null,
                     starlinkPlayback = StarlinkPlayback.Feed, paused = held || blocked)
             is StoryViewerInput.OpenLinked -> openLinked(base,input)
+            is StoryViewerInput.OpenCrossStarlink -> openCrossStarlink(base,input)
             is StoryViewerInput.ReturnFromStarlink -> returnFromStarlink(base, input)
             is StoryViewerInput.LinkedPresentationUnavailable -> {
                 val shown = base.current
@@ -214,6 +223,27 @@ class StoryViewerStateMachine(
             starlinkHop = hop, starlinkPlayback = StarlinkPlayback.PlayingLink, paused = held || blocked,
         )
         return shown.copy(pendingMark=pendingMarkFor(shown))
+    }
+
+    private fun openCrossStarlink(state: State, input: StoryViewerInput.OpenCrossStarlink): State {
+        val source = state.current ?: return state
+        val proof = input.proof
+        val pair = proof.pair
+        if (state.dismissed || state.inLinkedVisit || state.linkedOnly != null || !pair.validIds() ||
+            pair.revision != 2L || pair.storyId != source.story.id || pair.authorId != source.userId ||
+            proof.viewerId != input.viewer || proof.story.id != pair.targetStoryId ||
+            source.story.expiresAtEpochMs <= input.nowMs || proof.story.expiresAtEpochMs <= input.nowMs) return state
+        // A foreign Story has its own signed author, not the source group's
+        // profile or controls, and is never inserted into either feed.
+        val item = FlatStory(pair.targetAuthorId, proof.name, proof.color, proof.viewerId == pair.targetAuthorId,
+            -1, 0, proof.story)
+        lastTickAt = null
+        val shown = state.copy(linkedOnly = item, elapsedMs = 0L,
+            starlinkOrigin = StarlinkOrigin(source.story.id, source.userId),
+            starlinkHop = StarlinkHop(source.story.id, proof.story.id, pair.targetAuthorId,
+                source.story.expiresAtEpochMs, state.revision, pair),
+            starlinkPlayback = StarlinkPlayback.PlayingLink, paused = held || blocked, pendingMark = null)
+        return shown.copy(pendingMark = pendingMarkFor(shown))
     }
 
     private fun returnFromStarlink(state: State, input: StoryViewerInput.ReturnFromStarlink): State {
@@ -324,6 +354,18 @@ class StoryViewerStateMachine(
                 index = state.index.coerceAtMost(flat.lastIndex).coerceAtLeast(0))
         }
         state.linkedOnly?.let { linked ->
+            val hop = state.starlinkHop
+            val cross = hop?.crossPair
+            if (hop != null && cross != null) {
+                val base = flat.indexOfFirst { it.story.id == cross.storyId && it.userId == cross.authorId }
+                // Keep the one-hop visit isolated even if a feed page happens
+                // to contain the destination; its pair is still required.
+                val refreshed = state.copy(groups = groups, flat = flat, index = if (base >= 0) base else
+                    state.index.coerceAtMost(flat.lastIndex).coerceAtLeast(0))
+                val sourceExpiry = hop.sourceExpiresAtMs
+                return if (linked.story.expiresAtEpochMs > nowMs && sourceExpiry > nowMs) refreshed
+                    else stopLinkedVisit(refreshed, linked, refreshed.index)
+            }
             val baseId = state.flat.getOrNull(state.index)?.story?.id
             val baseIndex = flat.indexOfFirst { it.story.id == baseId && it.userId == linked.userId }
             if (linked.story.expiresAtEpochMs > nowMs) {

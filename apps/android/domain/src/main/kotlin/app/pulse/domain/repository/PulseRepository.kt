@@ -1671,6 +1671,21 @@ interface PulseRepository {
     suspend fun starlinkGraph(storyId:String,candidateCursor:String?=null):Result<app.pulse.protocol.StarlinkGraph?> = Result.success(null)
     suspend fun openLinkedStory(rootId:String,targetId:String,authorId:String):Result<StoryItem> =
         Result.failure(UnsupportedOperationException("Story unavailable."))
+    data class SignedCrossStarlinkStory(
+        val pair: app.pulse.protocol.CrossStarlinkPair,
+        val viewerId: String,
+        val name: String,
+        val color: String?,
+        val story: StoryItem,
+        val validForMs: Int,
+    )
+    suspend fun crossStarlinkPage(story: String, author: String, after: String? = null):
+        Result<app.pulse.protocol.CrossStarlinkPage?> = Result.success(null)
+    suspend fun crossStarlinkChange(choice: app.pulse.protocol.CrossStarlinkChoice, stillVisible: () -> Boolean):
+        Result<app.pulse.protocol.CrossStarlinkReceipt> = Result.failure(UnsupportedOperationException("Shared constellation unavailable."))
+    suspend fun openCrossStarlink(pair: app.pulse.protocol.CrossStarlinkPair): Result<SignedCrossStarlinkStory> =
+        Result.failure(UnsupportedOperationException("Linked Story unavailable."))
+
     suspend fun starlinkChange(storyId:String,targetId:String,linked:Boolean,expected:Boolean,reviewed:String?=null,stillVisible:()->Boolean={true}):Result<app.pulse.protocol.StarlinkGraph> = Result.failure(UnsupportedOperationException("Starlink unavailable"))
     suspend fun anuxeveDiscoverySettings():Result<app.pulse.protocol.AnuxeveDiscoverySettings?> = Result.success(null)
     suspend fun anuxeveDiscoverySave(pref:app.pulse.protocol.AnuxeveDiscoveryPreference,reviewedOperation:Boolean=false,owns:()->Boolean={true}):Result<app.pulse.protocol.AnuxeveDiscoverySettings> = Result.failure(UnsupportedOperationException("Discovery unavailable"))

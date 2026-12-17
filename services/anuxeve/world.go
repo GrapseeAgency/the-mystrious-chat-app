@@ -151,8 +151,9 @@ func (s *server) graphChange(w http.ResponseWriter,r *http.Request,native bool)e
  if modern&&!replay&&(review.Revision!=b.Reviewed||linked!=*b.Expected){return fail(409,"Constellation changed. Refresh and review it.")}
  if !modern&&linked!=*b.Linked&&linked!=*b.Expected{return fail(409,"Constellation changed. Refresh and retry.")}
  if !replay&&*b.Linked&&!linked{
+  crossReady,e:=crossStarlinkReady(ctx,tx);if e!=nil{return e}
   for _,id:=range []string{low,high}{
-   if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM story_links l JOIN stories a ON a.id=l.low_id JOIN stories b ON b.id=l.high_id WHERE (l.low_id=$1 OR l.high_id=$1) AND a.expires_at>now() AND b.expires_at>now()",id).Scan(&count);err!=nil{return err}
+   count,e=combinedActiveStoryLinks(ctx,tx,id,crossReady);if e!=nil{return e}
    if count>=3{return fail(409,"Each story can have three active links.")}
   }
   if _,err=tx.ExecContext(ctx,"INSERT INTO story_links(low_id,high_id) VALUES($1,$2)",low,high);err!=nil{return err}

@@ -47,15 +47,21 @@ suspend fun PulseRepository.confirmLinkedPresentation(
     val denied = Result.success(PulseRepository.SignedStoryPresentation(0, null))
     if (hop.sourceExpiresAtMs <= System.currentTimeMillis()) return denied
 
-    val link = openLinkedStory(hop.source, story, author)
+    val pair = hop.crossPair
+    if (pair != null && (pair.storyId != hop.source || pair.targetStoryId != story || pair.targetAuthorId != author))
+        return Result.failure(IllegalStateException("Linked Story access could not be confirmed."))
+    val pairLease = pair?.let { openCrossStarlink(it) }
+    val linkError = if (pairLease != null) pairLease.exceptionOrNull()
+        else openLinkedStory(hop.source, story, author).exceptionOrNull()
     currentCoroutineContext().ensureActive()
-    link.exceptionOrNull()?.let { error ->
+    linkError?.let { error ->
         if (error is CancellationException) throw error
         return if (error is PulseApiException && error.status == 404) denied else Result.failure(error)
     }
     val remaining = hop.sourceExpiresAtMs - System.currentTimeMillis()
+    val pairLifetime = pairLease?.getOrNull()?.validForMs ?: 8000
     return if (remaining <= 0) denied
-    else Result.success(grant.copy(validForMs = minOf(grant.validForMs.toLong(), remaining).toInt()))
+    else Result.success(grant.copy(validForMs = minOf(grant.validForMs.toLong(), remaining, pairLifetime.toLong()).toInt()))
 }
 
 /** Keep content offscreen until an exact fresh grant. The expiry coroutine

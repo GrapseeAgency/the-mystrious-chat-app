@@ -3969,6 +3969,42 @@ class PulseApi(
         }
     }
 
+    private fun crossStarlinkPath(owner: String, story: String, target: String? = null) =
+        "/api/v2/stories/" + anuxeveQuery(story) + "/starlink-cross" +
+            (target?.let { "/" + anuxeveQuery(it) } ?: "") + "?requesterId=" + anuxeveQuery(owner)
+
+    suspend fun crossStarlinkPage(owner: String, story: String, author: String, after: String?):
+        PulseResult<app.pulse.protocol.CrossStarlinkPage> =
+        get(crossStarlinkPath(owner, story) + "&authorId=" + anuxeveQuery(author) +
+            (after?.let { "&after=" + anuxeveQuery(it) } ?: ""), fresh = true) {
+            PulseJson.decodeFromString(app.pulse.protocol.CrossStarlinkPage.serializer(), it)
+                .confirmed(owner, story, author, after)
+        }
+
+    suspend fun crossStarlinkChange(owner: String, choice: app.pulse.protocol.CrossStarlinkChoice):
+        PulseResult<app.pulse.protocol.CrossStarlinkReceipt> {
+        if (!choice.isValid(owner)) return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Review the exact Story pair.")
+        val pair = choice.pair
+        return post(crossStarlinkPath(owner, pair.storyId), buildJsonObject {
+            put("authorId", pair.authorId); put("peerStoryId", pair.targetStoryId); put("peerAuthorId", pair.targetAuthorId)
+            put("action", choice.action); put("operationId", choice.operationId); put("expectedRevision", pair.revision)
+        }) {
+            PulseJson.decodeFromString(app.pulse.protocol.CrossStarlinkReceipt.serializer(), it).confirmed(owner, choice)
+        }
+    }
+
+    suspend fun openCrossStarlink(owner: String, pair: app.pulse.protocol.CrossStarlinkPair):
+        PulseResult<app.pulse.protocol.CrossStarlinkOpenReceipt> {
+        if (!pair.validIds() || pair.revision != 2L)
+            return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Linked Story unavailable.")
+        return get(crossStarlinkPath(owner, pair.storyId, pair.targetStoryId) +
+            "&authorId=" + anuxeveQuery(pair.authorId) + "&targetAuthorId=" + anuxeveQuery(pair.targetAuthorId) +
+            "&revision=" + pair.revision, fresh = true) {
+            PulseJson.decodeFromString(app.pulse.protocol.CrossStarlinkOpenReceipt.serializer(), it)
+                .confirmed(owner, pair)
+        }
+    }
+
     suspend fun starlinkChange(owner:String,story:String,target:String,linked:Boolean,expected:Boolean,reviewed:String?,
         mayReadReceipt:()->Boolean):PulseResult<app.pulse.protocol.StarlinkGraph> {
         val operation=reviewed?.let{java.util.UUID.randomUUID().toString()}

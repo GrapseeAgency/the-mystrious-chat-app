@@ -12,6 +12,7 @@ import Combine
 /// confirm strip. Vanish auto-advance (D3) is the machine's job.
 struct StoryViewerView: View {
     @ObservedObject var session: PulseSession
+    @ObservedObject private var sharedStoryLock = PulseAppLock.shared
     /// Shared, activity-scoped owner of the feed (publish/delete/seen land everywhere at once).
     @ObservedObject var stories: StoriesSessionModel
     let startUserId: String?
@@ -108,23 +109,29 @@ struct StoryViewerView: View {
         }
         return PresentationTarget(story:current.id,author:current.userId,account:ownerEpoch,linkedHop:hop)
     }
+    private var crossPresentationAllowed:Bool {
+        machine.state.starlinkHop?.crossPair == nil || !sharedStoryLock.needsLock
+    }
     private var presentationCurrent:Bool {
-        guard ownsPresentation,session.isForeground,scenePhase == .active,let grant=presentationGrant else{return false}
+        guard ownsPresentation,session.isForeground,scenePhase == .active,crossPresentationAllowed,
+              let grant=presentationGrant else{return false}
         return grant.target==presentationTarget&&grant.deadline>playbackNow
     }
     private var presentationTaskID:String {
         let target=presentationTarget
-        return "\(target?.story ?? "")|\(target?.author ?? "")|\(target?.linkedHop?.visit ?? -1)|\(ownerEpoch)|\(scenePhase)|\(session.isForeground)|\(ownsPresentation)|\(presentationAttempt)"
+        return "\(target?.story ?? "")|\(target?.author ?? "")|\(target?.linkedHop?.visit ?? -1)|\(ownerEpoch)|\(scenePhase)|\(session.isForeground)|\(ownsPresentation)|\(crossPresentationAllowed)|\(presentationAttempt)"
     }
     private var playbackBlocked: Bool { !presentationCurrent || viewersOpen || constellation != nil || confirmDelete || !operations.pending.isEmpty || deleteError != nil }
 
     private func renewPresentation() async {
         guard !Task.isCancelled else{return}
         presentationGrant=nil;presentationStatus = .checking
-        guard ownsPresentation,session.isForeground,scenePhase == .active,let target=presentationTarget else{return}
+        guard ownsPresentation,session.isForeground,scenePhase == .active,crossPresentationAllowed,
+              let target=presentationTarget else{return}
         if receiptReview?.target != target { receiptReview=nil }
         func current()->Bool {
-            !Task.isCancelled&&ownsPresentation&&session.isForeground&&scenePhase == .active&&presentationTarget==target
+            !Task.isCancelled&&ownsPresentation&&session.isForeground&&scenePhase == .active&&
+                crossPresentationAllowed&&presentationTarget==target
         }
         func unavailable() {
             presentationGrant = nil; presentationStatus = .unavailable
@@ -142,7 +149,16 @@ struct StoryViewerView: View {
                     // The existing linked open checks both stories and the edge
                     // together, with no media request or view receipt.
                     do {
-                        _ = try await ownerAPI.openLinkedStory(root:hop.source,target:target.story,author:target.author)
+                        if let pair = hop.crossPair {
+                            let proof = try await ownerAPI.openCrossStarlink(pair)
+                            guard current() else { return }
+                            let destinationRemaining = storyEpochMs(proof.story.expiresAt)
+                                - Int64(Date().timeIntervalSince1970 * 1000)
+                            if destinationRemaining <= 0 { unavailable(); return }
+                            lifetime = min(lifetime, proof.validForMs, destinationRemaining)
+                        } else {
+                            _ = try await ownerAPI.openLinkedStory(root:hop.source,target:target.story,author:target.author)
+                        }
                     } catch let failure as PulseAPIClient.Failure where failure.kind == .notFound {
                         guard current() else { return }
                         unavailable(); return
@@ -181,7 +197,18 @@ struct StoryViewerView: View {
             if presentationStatus != .checking {
                 Button("Check again") { presentationAttempt=UUID() }.buttonStyle(.bordered)
             }
-            Button("Next story") { machine.tapNext() }.buttonStyle(.bordered)
+            if let pair = machine.state.starlinkHop?.crossPair {
+                if machine.state.canReturnFromStarlink {
+                    Button("Return to starting story") {
+                        guard ownsPresentation,session.isForeground,scenePhase == .active,
+                              machine.state.starlinkHop?.crossPair == pair else { return }
+                        machine.returnFromStarlink(visibleID:pair.target.story,author:pair.target.author,
+                            nowMs:Int64(Date().timeIntervalSince1970 * 1000))
+                    }.buttonStyle(.bordered)
+                }
+            } else {
+                Button("Next story") { machine.tapNext() }.buttonStyle(.bordered)
+            }
             Button("Close",action:onClose).buttonStyle(.bordered)
         }.foregroundStyle(.white).padding(24)
     }
@@ -569,7 +596,23 @@ struct StoryViewerView: View {
         .sheet(item:$constellation){target in
             StarlinkSheet(session:session,target:target,ownerEpoch:ownerEpoch,
                 available:Set(machine.state.flat.filter{$0.userId==target.author}.map(\.id)),
-                gatewayAPI:ownerAPI,onClose:{constellation=nil},onOpen:{id,item in
+                gatewayAPI:ownerAPI,onClose:{constellation=nil},crossSourceCurrent:{
+                    presentationCurrent && constellation?.id == target.id && constellation?.author == target.author &&
+                    machine.state.current?.id == target.id && machine.state.current?.userId == target.author &&
+                    !machine.state.inLinkedVisit
+                },onCrossOpen:{pair,proof in
+                    guard !sharedStoryLock.needsLock,presentationCurrent,
+                          constellation?.id == target.id, constellation?.author == target.author,
+                          pair.source == CrossStarlinkRef(story:target.id,author:target.author),
+                          machine.state.current?.id == target.id, machine.state.current?.userId == target.author,
+                          !machine.state.inLinkedVisit else { return }
+                    // Renew the exact pair plus target before the first frame; no
+                    // old media or original source actions carry over.
+                    audioPrivacy.silence()
+                    machine.openCrossStarlink(pair,proof:proof,viewer:ownerAPI.userId,
+                        nowMs:Int64(Date().timeIntervalSince1970 * 1000))
+                    if machine.state.starlinkHop?.crossPair == pair { constellation = nil }
+                },onOpen:{id,item in
                     guard presentationCurrent, constellation?.id == target.id,
                           machine.state.current?.id == target.id, machine.state.current?.userId == target.author else { return }
                     if let item { machine.openLinked(root:target.id,author:target.author,item:item,nowMs:Int64(Date().timeIntervalSince1970 * 1000)) }
@@ -774,7 +817,7 @@ struct StoryViewerView: View {
                             .foregroundStyle(.white)
                     }
                 } else {
-                    if current.mine {
+                    if current.mine && machine.state.starlinkHop?.crossPair == nil {
                         Button {
                             PulseHaptics.tap()
                             confirmDelete = false
@@ -814,12 +857,14 @@ struct StoryViewerView: View {
                         }
                         .accessibilityLabel("Delete status")
                     }
-                    Button {
-                        constellation=StarlinkTarget(id:current.id,author:current.userId)
-                    } label: {
-                        StarlinkEntryMark().frame(width: 24, height: 24)
-                            .frame(width: 44, height: 44).contentShape(Rectangle())
-                    }.accessibilityLabel("Starlink constellation")
+                    if machine.state.starlinkHop?.crossPair == nil {
+                        Button {
+                            constellation=StarlinkTarget(id:current.id,author:current.userId)
+                        } label: {
+                            StarlinkEntryMark().frame(width: 24, height: 24)
+                                .frame(width: 44, height: 44).contentShape(Rectangle())
+                        }.accessibilityLabel("Starlink constellation")
+                    }
                     Button {
                         onClose()
                     } label: {
@@ -833,7 +878,7 @@ struct StoryViewerView: View {
                 }
             }
             if !playbackBlocked {
-                if machine.state.linkFinished, displayedStoryID == current.id {
+                if machine.state.linkFinished, machine.state.starlinkHop?.crossPair == nil, displayedStoryID == current.id {
                     Button {
                         guard !bodyContact, gestureStory == nil, !playbackBlocked,
                               machine.state.current?.id == current.id,
@@ -1264,6 +1309,8 @@ private struct StarlinkSheet:View {
     let available:Set<String>
     let gatewayAPI:PulseAPIClient
     let onClose:()->Void
+    let crossSourceCurrent:@MainActor ()->Bool
+    let onCrossOpen:@MainActor (CrossStarlinkPair,CrossStarlinkOpen)->Void
     let onOpen:(String,WireStoryItem?)->Void
     @Environment(\.scenePhase) private var phase
     @State private var graph:StarlinkGraph?
@@ -1381,6 +1428,9 @@ private struct StarlinkSheet:View {
                         if let retryOpen,g.linked(target.id,retryOpen){Button("Retry opening"){open(retryOpen)}.disabled(busy)}
                         if let actionError{Text(actionError).font(.caption).foregroundStyle(.red)}
                     }else{ProgressView("Finding stars…").frame(maxWidth:.infinity)}
+                    CrossAuthorStarlinkPanel(session:session,api:gatewayAPI,
+                        source:CrossStarlinkRef(story:target.id,author:target.author),epoch:ownerEpoch,
+                        holdsOrigin:crossSourceCurrent,onOpen:onCrossOpen)
                 }.padding(20)
             }
             .navigationTitle("Starlink").navigationBarTitleDisplayMode(.inline)
