@@ -50,12 +50,46 @@ import kotlin.math.sin
 /** UI-only Magic message; an inactive room never retains a revealed body. */
 @Composable
 fun MagicGestureMessage(id: String, content: String, color: Color, expiresAtMs: Long? = null,
-                        preciseThread: Boolean = false, touchOnly: Boolean = false) {
+                        preciseThread: Boolean = false, touchOnly: Boolean = false,
+                         recipientReaderAllowed: (() -> Boolean)? = null) {
+    if (recipientReaderAllowed == null) {
+        MagicGestureSurface(id, content, color, expiresAtMs, preciseThread, touchOnly, null)
+        return
+    }
+    val reader by rememberUpdatedState(recipientReaderAllowed)
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val phase by lifecycle.currentStateFlow.collectAsState()
+    val window = LocalWindowInfo.current
+    val shown = window.isWindowFocused && phase.isAtLeast(Lifecycle.State.RESUMED) && reader?.invoke() == true
+    val visit = remember(id, content, expiresAtMs, lifecycle, window, shown) {
+        java.util.concurrent.atomic.AtomicBoolean(shown)
+    }
+    DisposableEffect(visit) { onDispose { visit.set(false) } }
+    if (!shown) {
+        // Do not mount either clear text or sensor controls under a cover.
+        Text(if (expiresAtMs?.let { it <= System.currentTimeMillis() } == true)
+            "Magic message expired" else "Magic message covered", color = color)
+        return
+    }
+    key(visit) {
+        MagicGestureSurface(id, content, color, expiresAtMs, preciseThread, touchOnly) {
+            visit.get() && reader?.invoke() == true && window.isWindowFocused &&
+                lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+        }
+    }
+}
+
+@Composable
+private fun MagicGestureSurface(id: String, content: String, color: Color, expiresAtMs: Long?,
+                                preciseThread: Boolean, touchOnly: Boolean, liveReader: (() -> Boolean)?) {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val window = LocalWindowInfo.current
     val focused = window.isWindowFocused
     var expired by remember(id, expiresAtMs) { mutableStateOf(false) }
     fun stillLive() = expiresAtMs?.let { System.currentTimeMillis() < it } ?: true
+    fun readerCurrent() = liveReader?.invoke() != false
+    fun canUse() = readerCurrent() && window.isWindowFocused && stillLive() &&
+        lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
     var active by remember(lifecycle) { mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
     var revealed by remember(id, content, lifecycle) { mutableStateOf(false) }
     var openingRequest by remember(id, content, lifecycle) { mutableStateOf<Any?>(null) }
@@ -73,7 +107,7 @@ fun MagicGestureMessage(id: String, content: String, color: Color, expiresAtMs: 
     fun dropMark() { touch = null; returning = null }
     fun handleTouch(next: MagicVeilContact?) {
         if (next != null) {
-            if (!reduced && active && focused) { touch = next; returning = null }
+            if (!reduced && active && focused && readerCurrent()) { touch = next; returning = null }
         } else if (touch != null && returning == null) returning = Any()
     }
     LaunchedEffect(returning, reduced, active, focused) {
@@ -130,20 +164,19 @@ fun MagicGestureMessage(id: String, content: String, color: Color, expiresAtMs: 
             aperture.snapTo(openingFrom)
             aperture.animateTo(1f, tween(if (gentle) 160 else 235, easing = CubicBezierEasing(.2f, .72f, .22f, 1f)))
         }
-        if (openingRequest === request && window.isWindowFocused && stillLive() &&
-            lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+        if (openingRequest === request && canUse()) {
             revealed = true
             openingRequest = null
         }
     }
     val reveal: () -> Unit = {
-        if (openingRequest == null && !revealed && window.isWindowFocused && stillLive() &&
-            lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+        if (openingRequest == null && !revealed && canUse()) {
             openingFrom = readAperture()
             if (reduced) revealed = true else openingRequest = Any()
         }
     }
     if (expired || !stillLive()) { Text("Magic message expired", color = color); return }
+    if (!readerCurrent()) { Text("Magic message covered", color = color); return }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (!active || !focused || !revealed) {
             val shape = RoundedCornerShape(12.dp)
@@ -156,7 +189,7 @@ fun MagicGestureMessage(id: String, content: String, color: Color, expiresAtMs: 
                 }
                 .semantics { stateDescription = if (opening) "Opening" else if (travel >= 1f) "Release to reveal" else "Covered" }
                 .magicRevealSwipe(id, content, active && focused && !opening && gestures.swipe, gestures.sensitivity, reveal,
-                    progress = { travel = it }, contact = { handleTouch(it) }, preciseThread = preciseThread)) {
+                    progress = { if (readerCurrent()) travel = it }, contact = { handleTouch(it) }, preciseThread = preciseThread)) {
                 MagicVellum(color, touch, touchFade.value, shownAperture, Modifier.matchParentSize())
                 Column(Modifier.padding(horizontal = 14.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                     Text("Magic Gesture", color = color, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
@@ -167,8 +200,11 @@ fun MagicGestureMessage(id: String, content: String, color: Color, expiresAtMs: 
                 }
             }
             if (!opening && !touchOnly) key(id, content, lifecycle) {
-                if (gestures.shake) AnuxeveShakeReveal(id, content, color, gestures.sensitivity, reveal, reportProgress = { shake = it })
-                if (gestures.blow) AnuxeveBlowReveal(id, content, color, reveal, reportProgress = { breath = it })
+                val sensorGate = if (liveReader == null) null else ::canUse
+                if (gestures.shake) AnuxeveShakeReveal(id, content, color, gestures.sensitivity, reveal,
+                    reportProgress = { if (readerCurrent()) shake = it }, readerAllowsInput = sensorGate)
+                if (gestures.blow) AnuxeveBlowReveal(id, content, color, reveal,
+                    reportProgress = { if (readerCurrent()) breath = it }, readerAllowsInput = sensorGate)
             }
         } else {
             androidx.compose.foundation.text.selection.SelectionContainer {

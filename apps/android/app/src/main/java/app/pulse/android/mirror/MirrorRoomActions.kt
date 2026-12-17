@@ -1285,7 +1285,8 @@ private fun MirrorThreadTextBubble(message: Message, mine: Boolean, viewerId: St
                         )
                         "emoji_pop" -> app.pulse.ui.media.ExplosiveEmoji(message.body, ink, message.expiresAtEpochMs)
                         "explosive", "magic" -> AnuxeveInteractiveMessage(message.id, message.body,
-                            effect == "magic", ink, mine, expiresAtMs = message.expiresAtEpochMs, compactThread = true)
+                            effect == "magic", ink, mine, expiresAtMs = message.expiresAtEpochMs, compactThread = true,
+                            magicRecipientReaderAllowed = soundPlaybackAllowed)
                         EmojiBurstStyle.Wire -> AnuxeveEmojiBurst(message.id, message.body, ink)
                         else -> Text(threadMessageLabel(message), color = ink, fontSize = 13.sp)
                     }

@@ -49,7 +49,8 @@ internal object MagicInputLease {
 @Composable
 fun AnuxeveShakeReveal(messageId: String, content: String, color: Color, sensitivity: MagicGestureSensitivity,
                        reveal: () -> Unit, idleLabel: String = "Enable shake reveal",
-                       reportProgress: ((Float?) -> Unit)? = null) {
+                       reportProgress: ((Float?) -> Unit)? = null,
+                        readerAllowsInput: (() -> Boolean)? = null) {
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val window = LocalWindowInfo.current
@@ -59,6 +60,8 @@ fun AnuxeveShakeReveal(messageId: String, content: String, color: Color, sensiti
     val sensor = remember(manager) { manager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER) } ?: return
     val latestReveal by rememberUpdatedState(reveal)
     val report by rememberUpdatedState(reportProgress)
+    val readerAllows by rememberUpdatedState(readerAllowsInput)
+    fun readerCurrent() = readerAllows?.invoke() != false
     var armed by remember(messageId, content,sensitivity) { mutableStateOf(false) }
     var feedback by remember(messageId, content,sensitivity) { mutableStateOf<String?>(null) }
 
@@ -73,13 +76,14 @@ fun AnuxeveShakeReveal(messageId: String, content: String, color: Color, sensiti
         var firstZ = 0f
         lateinit var stop: () -> Unit
         val timeout = Runnable {
-            if (report != null) feedback = "No full shake detected. Try again or tap the cover."
+            if (report != null && readerCurrent()) feedback = "No full shake detected. Try again or tap the cover."
             stop()
         }
         val listener = object : SensorEventListener {
             override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
 
             override fun onSensorChanged(event: SensorEvent) {
+                if (!readerCurrent()) { stop(); return }
                 if (!listening || !armed || !MagicInputLease.owns(stop) || event.timestamp - started < 150_000_000L ||
                     (report != null && !window.isWindowFocused) ||
                     !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return
@@ -125,7 +129,8 @@ fun AnuxeveShakeReveal(messageId: String, content: String, color: Color, sensiti
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_DESTROY) stop()
         }
-        if ((report == null || window.isWindowFocused) && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+        if (readerCurrent() && (report == null || window.isWindowFocused) &&
+            lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
             MagicInputLease.take(stop)
             listening = manager.registerListener(listener, sensor, 25_000, handler)
             if (listening) {
@@ -141,6 +146,8 @@ fun AnuxeveShakeReveal(messageId: String, content: String, color: Color, sensiti
     }
 
     Text(if (armed) "Shake now · Cancel" else idleLabel, color = color, fontSize = 12.sp,
-        modifier = Modifier.clickable(enabled = report == null || focused, role = Role.Button) { feedback = null; armed = !armed }.padding(vertical = 16.dp))
+        modifier = Modifier.clickable(enabled = (report == null || focused) && readerCurrent(), role = Role.Button) {
+            if (readerCurrent()) { feedback = null; armed = !armed }
+        }.padding(vertical = 16.dp))
     feedback?.let { Text(it, color = color, fontSize = 11.sp) }
 }

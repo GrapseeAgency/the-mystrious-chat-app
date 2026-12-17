@@ -5988,7 +5988,8 @@ private fun MirrorBubbleRow(
                             interactiveEffect in setOf("explosive", "magic") -> {
                                 androidx.compose.runtime.key(viewerId, message.conversationId, message.id, message.editedAt) {
                                     AnuxeveInteractiveMessage(message.id, message.body, interactiveEffect == "magic",
-                                        if (mine) outgoingInk else incomingInk, mine, message.expiresAtEpochMs) {
+                                        if (mine) outgoingInk else incomingInk, mine, message.expiresAtEpochMs,
+                                        magicRecipientReaderAllowed = soundPlaybackAllowed) {
                                         stageRequested = it
                                     }
                                 }

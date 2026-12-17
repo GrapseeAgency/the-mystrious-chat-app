@@ -10,9 +10,11 @@ import app.pulse.ui.media.MagicGestureMessage
 /** Visual-only reveal; the message still uses ordinary text transport. */
 @Composable
 internal fun AnuxeveInteractiveMessage(id:String,content:String,magic:Boolean,color:Color,mine:Boolean,
-                                      expiresAtMs:Long?=null,compactThread:Boolean=false,onRoomStage:(Boolean)->Unit={}){
+                                      expiresAtMs:Long?=null,compactThread:Boolean=false,
+                                      magicRecipientReaderAllowed:(()->Boolean)?=null,onRoomStage:(Boolean)->Unit={}){
     if (magic) {
-        MagicGestureMessage(id, content, color, expiresAtMs, preciseThread = compactThread)
+        MagicGestureMessage(id, content, color, expiresAtMs, preciseThread = compactThread,
+            recipientReaderAllowed = if (mine) null else magicRecipientReaderAllowed)
     } else {
         ExplosiveLetters(id, content, mine, color, expiresAtMs, compactThread = compactThread, onRoomStage = onRoomStage)
     }
