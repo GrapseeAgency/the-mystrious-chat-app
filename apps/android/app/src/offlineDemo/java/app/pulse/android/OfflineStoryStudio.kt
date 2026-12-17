@@ -42,6 +42,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -64,7 +65,11 @@ import androidx.compose.ui.window.DialogProperties
 import app.pulse.feature.stories.PhotoFilter
 import app.pulse.feature.stories.PhotoSticker
 import app.pulse.feature.stories.StickerPlacement
+import app.pulse.feature.stories.StoryAudioPrivacy
 import app.pulse.feature.stories.StoryMedia
+import app.pulse.feature.stories.StoryMusicPreview
+import app.pulse.feature.stories.rememberStoryAudioPrivacy
+import app.pulse.feature.stories.storySoundtrackChoices
 import app.pulse.feature.stories.renderStoryFilter
 import java.io.DataInputStream
 import java.io.DataOutputStream
@@ -83,13 +88,16 @@ import kotlinx.coroutines.withContext
 private const val MAX_LOCAL_STORIES = 12
 private const val MAX_CAPTION = 280
 private const val MAX_JPEG = 3 * 1024 * 1024
-private const val FORMAT = 0x4C535431 // Local Story photo format, v1.
+private const val PHOTO_V1 = 0x4C535431 // Original records without a soundtrack.
+private const val PHOTO_V2 = 0x4C535432 // Adds a bounded built-in soundtrack id.
 private const val MAX_LOCAL_STARS_IN_LINK = 6
 private const val LINK_FORMAT = 0x4C534B31 // Local Starlink format, v1.
 private const val SUFFIX = ".photo"
 private val storyDisk = Mutex()
+private val localStoryTracks = storySoundtrackChoices(2)
+private val localTrackSyntax = Regex("[a-z][a-z0-9_]{0,15}")
 
-private data class LocalStory(val id: String, val createdAt: Long, val caption: String)
+private data class LocalStory(val id: String, val createdAt: Long, val caption: String, val soundtrack: String)
 private data class PhotoDraft(
     val original: String,
     val filter: PhotoFilter = PhotoFilter.ORIGINAL,
@@ -130,8 +138,13 @@ private class LocalStoryStore(context: Context) {
     private fun <T> read(file: File, next: (LocalStory, Int, DataInputStream) -> T): T {
         require(file.length() in 18L..(MAX_JPEG + 1_024L))
         return DataInputStream(AtomicFile(file).openRead().buffered()).use { input ->
-            check(input.readInt() == FORMAT)
-            val entry = LocalStory(file.name.removeSuffix(SUFFIX), input.readLong(), input.readUTF())
+            val format = input.readInt()
+            require(format == PHOTO_V1 || format == PHOTO_V2)
+            val created = input.readLong()
+            val caption = input.readUTF()
+            val soundtrack = if (format == PHOTO_V2) input.readUTF() else "none"
+            require(localTrackSyntax.matches(soundtrack))
+            val entry = LocalStory(file.name.removeSuffix(SUFFIX), created, caption, soundtrack)
             val length = input.readInt()
             require(entry.caption.length <= MAX_CAPTION && length in 4..MAX_JPEG && input.available() == length)
             next(entry, length, input)
@@ -206,10 +219,10 @@ private class LocalStoryStore(context: Context) {
         }
     }
 
-    suspend fun save(jpeg: ByteArray, caption: String): LocalStory = onDisk {
-        require(jpeg.size in 4..MAX_JPEG && caption.length <= MAX_CAPTION)
+    suspend fun save(jpeg: ByteArray, caption: String, soundtrack: String): LocalStory = onDisk {
+        require(jpeg.size in 4..MAX_JPEG && caption.length <= MAX_CAPTION && soundtrack in localStoryTracks)
         check(entries().size < MAX_LOCAL_STORIES)
-        val entry = LocalStory(UUID.randomUUID().toString(), System.currentTimeMillis(), caption)
+        val entry = LocalStory(UUID.randomUUID().toString(), System.currentTimeMillis(), caption, soundtrack)
         val path = photo(entry.id)
         check(!path.exists())
         val file = AtomicFile(path)
@@ -217,9 +230,10 @@ private class LocalStoryStore(context: Context) {
         try {
             // AtomicFile owns and closes this stream; do not close the wrapper first.
             val writer = DataOutputStream(stream)
-            writer.writeInt(FORMAT)
+            writer.writeInt(PHOTO_V2)
             writer.writeLong(entry.createdAt)
             writer.writeUTF(entry.caption)
+            writer.writeUTF(entry.soundtrack)
             writer.writeInt(jpeg.size)
             writer.write(jpeg)
             writer.flush()
@@ -253,11 +267,13 @@ private fun renderJpeg(jpeg: ByteArray): ImageBitmap {
 internal fun OfflineStoryStudio(close: () -> Unit) {
     val context = LocalContext.current.applicationContext
     val store = remember(context) { LocalStoryStore(context) }
+    val audio = rememberStoryAudioPrivacy()
     val scope = rememberCoroutineScope()
     var entries by remember { mutableStateOf<List<LocalStory>?>(null) }
     var draft by remember { mutableStateOf<PhotoDraft?>(null) }
     var print by remember { mutableStateOf<DraftPrint?>(null) }
     var caption by remember { mutableStateOf("") }
+    var soundtrack by remember { mutableStateOf("none") }
     var viewing by remember { mutableStateOf<OpenStory?>(null) }
     var removal by remember { mutableStateOf<LocalStory?>(null) }
     var closingDraft by remember { mutableStateOf(false) }
@@ -287,6 +303,7 @@ internal fun OfflineStoryStudio(close: () -> Unit) {
                 try {
                     val source = StoryMedia.imageToDataUrl(context, uri).getOrThrow()
                     ensureActive()
+                    audio.stopPreview()
                     draft = PhotoDraft(source)
                 } catch (cancelled: CancellationException) { throw cancelled }
                 catch (_: Exception) { feedback = "Couldn’t open that photo. Your current draft is unchanged." }
@@ -317,12 +334,13 @@ internal fun OfflineStoryStudio(close: () -> Unit) {
     }
 
     if (starlinkOpen) {
-        LocalStarlinkStudio(store, entries.orEmpty(), back = { starlinkOpen = false })
+        LocalStarlinkStudio(store, entries.orEmpty(), audio, back = { starlinkOpen = false })
         return
     }
 
     fun requestClose() {
         if (working) return
+        audio.stopPreview()
         if (draft == null) close() else closingDraft = true
     }
 
@@ -341,11 +359,16 @@ internal fun OfflineStoryStudio(close: () -> Unit) {
                 feedback?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
                 val open = viewing
                 if (open != null) {
-                    TextButton(onClick = { viewing = null; feedback = null }, enabled = !working) { Text("Back to local photos") }
+                    TextButton(onClick = { audio.stopPreview(); viewing = null; feedback = null }, enabled = !working) { Text("Back to local photos") }
                     StoryPhoto(open.image, "Saved local story photo")
                     if (open.entry.caption.isNotBlank()) Text(open.entry.caption)
                     Text(localStoryDate(open.entry), style = MaterialTheme.typography.bodySmall)
-                    TextButton(onClick = { if (viewing === open) removal = open.entry }, enabled = !working) {
+                    if (!working && removal == null) LocalSavedStoryMusic(open.entry, audio) {
+                        viewing === open && !working && !starlinkOpen && removal == null
+                    }
+                    TextButton(onClick = {
+                        if (viewing === open && !working) { audio.stopPreview(); removal = open.entry }
+                    }, enabled = !working) {
                         Text("Remove local photo", color = MaterialTheme.colorScheme.error)
                     }
                 } else {
@@ -355,6 +378,7 @@ internal fun OfflineStoryStudio(close: () -> Unit) {
                     } else {
                         val exact = draft
                         Button(onClick = {
+                            audio.stopPreview()
                             picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                         }, enabled = !working && saved.size < MAX_LOCAL_STORIES) {
                             Text(if (exact == null) "Choose a photo" else "Choose another photo")
@@ -369,7 +393,9 @@ internal fun OfflineStoryStudio(close: () -> Unit) {
                             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 PhotoFilter.entries.forEach { filter ->
                                     FilterChip(selected = exact.filter == filter, onClick = {
-                                        if (!working && draft === exact) draft = exact.copy(filter = filter)
+                                        if (!working && draft === exact && exact.filter != filter) {
+                                            audio.stopPreview(); draft = exact.copy(filter = filter)
+                                        }
                                     }, enabled = !working, label = { Text(filter.label) })
                                 }
                             }
@@ -377,23 +403,43 @@ internal fun OfflineStoryStudio(close: () -> Unit) {
                             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 PhotoSticker.entries.forEach { sticker ->
                                     FilterChip(selected = exact.sticker == sticker, onClick = {
-                                        if (!working && draft === exact) draft = exact.copy(sticker = sticker)
+                                        if (!working && draft === exact && exact.sticker != sticker) {
+                                            audio.stopPreview(); draft = exact.copy(sticker = sticker)
+                                        }
                                     }, enabled = !working, label = { Text(sticker.label) })
                                 }
+                            }
+                            val track = soundtrack
+                            Text("Local soundtrack", style = MaterialTheme.typography.labelLarge)
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                localStoryTracks.forEach { candidate ->
+                                    FilterChip(selected = track == candidate, onClick = {
+                                        if (!working && draft === exact && soundtrack != candidate) {
+                                            audio.stopPreview(); soundtrack = candidate
+                                        }
+                                    }, enabled = !working, label = { Text(localTrackLabel(candidate)) })
+                                }
+                            }
+                            if (reviewed != null && track != "none" && !working && !closingDraft) {
+                                StoryMusicPreview(track, audioPrivacy = audio, draftPlaybackAllowed = {
+                                    draft === exact && print === reviewed && soundtrack == track && !working && !closingDraft
+                                })
                             }
                             OutlinedTextField(caption, { if (!working && it.length <= MAX_CAPTION) caption = it },
                                 modifier = Modifier.fillMaxWidth(), enabled = !working, label = { Text("Caption (optional)") },
                                 minLines = 2, maxLines = 5, supportingText = { Text("${caption.length} / $MAX_CAPTION") })
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Button(enabled = reviewed != null && !working && saved.size < MAX_LOCAL_STORIES, onClick = {
-                                    if (working || reviewed == null || print !== reviewed || draft !== reviewed.draft) return@Button
+                                    if (working || reviewed == null || print !== reviewed || draft !== reviewed.draft || soundtrack != track) return@Button
                                     val chosenCaption = caption
+                                    val chosenTrack = track
+                                    audio.stopPreview()
                                     working = true; feedback = null
                                     scope.launch {
                                         try {
-                                            val entry = store.save(reviewed.jpeg, chosenCaption)
+                                            val entry = store.save(reviewed.jpeg, chosenCaption, chosenTrack)
                                             entries = (listOf(entry) + saved).distinctBy { it.id }
-                                            if (draft === reviewed.draft) { draft = null; caption = "" }
+                                            if (draft === reviewed.draft) { draft = null; caption = ""; soundtrack = "none" }
                                             viewing = OpenStory(entry, reviewed.image)
                                             feedback = "Saved only on this device."
                                         } catch (cancelled: CancellationException) { throw cancelled }
@@ -401,7 +447,9 @@ internal fun OfflineStoryStudio(close: () -> Unit) {
                                         finally { working = false }
                                     }
                                 }) { Text("Save to this device") }
-                                TextButton(onClick = { if (draft === exact) { draft = null; caption = "" } }, enabled = !working) {
+                                TextButton(onClick = {
+                                    if (draft === exact && !working) { audio.stopPreview(); draft = null; caption = ""; soundtrack = "none" }
+                                }, enabled = !working) {
                                     Text("Discard draft")
                                 }
                             }
@@ -478,7 +526,7 @@ private fun localStarLabel(entry: LocalStory) =
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun LocalStarlinkStudio(store: LocalStoryStore, photos: List<LocalStory>, back: () -> Unit) {
+private fun LocalStarlinkStudio(store: LocalStoryStore, photos: List<LocalStory>, audio: StoryAudioPrivacy, back: () -> Unit) {
     val photosById = remember(photos) { photos.associateBy { it.id } }
     val scope = rememberCoroutineScope()
     var saved by remember { mutableStateOf<List<String>?>(null) }
@@ -523,10 +571,17 @@ private fun LocalStarlinkStudio(store: LocalStoryStore, photos: List<LocalStory>
 
     fun requestBack() {
         if (busy) return
+        audio.stopPreview()
         val edit = draft
         if (edit == null) back()
         else if (edit != live.map { it.id }) confirmDiscard = true
         else draft = null
+    }
+
+    fun selectStar(id: String) {
+        if (busy || draft != null || id == current?.id || live.none { it.id == id }) return
+        audio.stopPreview()
+        selectedId = id
     }
 
     fun saveLinks(expected: List<String>, reviewed: List<LocalStory>, removing: Boolean) {
@@ -606,7 +661,7 @@ private fun LocalStarlinkStudio(store: LocalStoryStore, photos: List<LocalStory>
                         Text(if (committed.isEmpty()) "No local constellation yet." else "None of these linked photos are available.")
                     } else {
                         val index = live.indexOf(current)
-                        ConstellationMap(live, selectedId = current.id, onSelect = { selectedId = it }, enabled = !busy)
+                        ConstellationMap(live, selectedId = current.id, onSelect = ::selectStar, enabled = !busy)
                         Text("Star ${index + 1} of ${live.size}", style = MaterialTheme.typography.labelLarge)
                         val image = openPhoto?.takeIf { it.entry == current }
                         when {
@@ -615,21 +670,27 @@ private fun LocalStarlinkStudio(store: LocalStoryStore, photos: List<LocalStory>
                             else -> Text("Opening this photo…")
                         }
                         if (image != null && current.caption.isNotBlank()) Text(current.caption)
+                        if (image != null && !busy && confirmRemove == null) LocalSavedStoryMusic(current, audio) {
+                            (selectedId ?: live.firstOrNull()?.id) == current.id && openPhoto === image &&
+                                draft == null && !busy && confirmRemove == null
+                        }
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            TextButton(onClick = { live.getOrNull(index - 1)?.let { selectedId = it.id } },
+                            TextButton(onClick = { live.getOrNull(index - 1)?.let { selectStar(it.id) } },
                                 enabled = !busy && index > 0) { Text("Previous star") }
-                            TextButton(onClick = { live.getOrNull(index + 1)?.let { selectedId = it.id } },
+                            TextButton(onClick = { live.getOrNull(index + 1)?.let { selectStar(it.id) } },
                                 enabled = !busy && index < live.lastIndex) { Text("Next star") }
                         }
                     }
                     if (photos.size < 2) Text("Save at least two local photos to make a constellation.")
                     TextButton(onClick = {
-                        if (!busy && saved === committed) { draft = live.map { it.id }; notice = null }
+                        if (!busy && saved === committed) { audio.stopPreview(); draft = live.map { it.id }; notice = null }
                     }, enabled = !busy && photos.size >= 2) {
                         Text(if (committed.isEmpty()) "Make a constellation" else "Edit links")
                     }
                     if (committed.isNotEmpty()) {
-                        TextButton(onClick = { if (!busy && saved === committed) confirmRemove = committed }, enabled = !busy) {
+                        TextButton(onClick = {
+                            if (!busy && saved === committed) { audio.stopPreview(); confirmRemove = committed }
+                        }, enabled = !busy) {
                             Text("Remove constellation", color = MaterialTheme.colorScheme.error)
                         }
                     }
@@ -707,5 +768,20 @@ private fun ConstellationMap(
                 }
             }
         }
+    }
+}
+
+private fun localTrackLabel(track: String): String =
+    if (track == "none") "No music" else track.replaceFirstChar { it.uppercase() }
+
+@Composable
+private fun LocalSavedStoryMusic(story: LocalStory, audio: StoryAudioPrivacy, allowed: () -> Boolean) {
+    when (story.soundtrack) {
+        "none" -> Unit
+        in localStoryTracks -> key(story.id, story.soundtrack) {
+            Text(localTrackLabel(story.soundtrack), style = MaterialTheme.typography.titleSmall)
+            StoryMusicPreview(story.soundtrack, audioPrivacy = audio, playbackAllowed = allowed)
+        }
+        else -> Text("The saved soundtrack is no longer included. This photo is still available.")
     }
 }
