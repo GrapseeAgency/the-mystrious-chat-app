@@ -36,6 +36,17 @@ import java.util.UUID
 import kotlin.math.roundToInt
 import kotlinx.coroutines.*
 
+private data class SavedSoundtrackRemoval(
+    val visit: UUID, val owner: String, val revision: Long, val asset: String?,
+    val path: String?, val audience: String,
+) {
+    fun matches(value: ProfileSoundtrack?): Boolean {
+        val settings = value?.settings ?: return false
+        return settings.hasRecording && settings.revision == revision && settings.assetId == asset &&
+            value?.clip?.path == path && settings.visibility == audience
+    }
+}
+
 private fun soundtrackSeconds(millis: Long): String =
     String.format(java.util.Locale.ROOT, "%.3f s", millis / 1000.0)
 
@@ -93,7 +104,7 @@ internal fun NativeProfileSoundtrackPanel(
     var previewAudible by remember(bound,subject,epoch){mutableStateOf(false)}
     var pickerEpoch by remember(bound, subject, epoch) { mutableStateOf<String?>(null) }
     var error by remember(bound, subject, epoch) { mutableStateOf<String?>(null) }
-    var removalRevision by remember(bound, subject, epoch) { mutableStateOf<Long?>(null) }
+    var removalReview by remember(bound, subject, epoch) { mutableStateOf<SavedSoundtrackRemoval?>(null) }
     var receiptFence by remember(bound, subject, epoch) { mutableStateOf(UUID.randomUUID()) }
     var draftReviewVisit by remember(bound, subject, epoch) { mutableStateOf(UUID.randomUUID()) }
     var draftReview by remember(bound, subject, epoch) { mutableStateOf<Pair<Long, UUID>?>(null) }
@@ -201,7 +212,13 @@ internal fun NativeProfileSoundtrackPanel(
         val fresh = bound.profileSoundtrack(subject).getOrNull()
         currentCoroutineContext().ensureActive()
         if (!foreground() || (action != null && !reconciling) || receiptFence != fence) return
-        if (fresh?.settings?.revision != removalRevision) removalRevision = null
+        removalReview?.let { review ->
+            if (!review.matches(fresh)) {
+                removalReview = null
+                error = if (fresh?.settings != null) "The saved audio changed. Review it again before removing."
+                    else "Couldn’t confirm the saved audio. No removal was sent."
+            }
+        }
         if (receipt?.clip != fresh?.clip) {
             loopClip = false
             if (!previewing) stopPlayback()
@@ -310,9 +327,11 @@ internal fun NativeProfileSoundtrackPanel(
         }
     }
 
-    fun save(remove: Boolean = false, sharingOnly: Boolean = false, onlyMe: Boolean = false,
-        reviewedRevision: Long? = null, approvedDraft: Pair<Long, UUID>? = null, approvedBytes: ByteArray? = null,
-        approvedRevision: Long? = null, approvedAudience: String? = null) {
+    fun save(sharingOnly: Boolean = false, onlyMe: Boolean = false,
+        reviewedRemoval: SavedSoundtrackRemoval? = null, approvedDraft: Pair<Long, UUID>? = null,
+        approvedBytes: ByteArray? = null, approvedRevision: Long? = null, approvedAudience: String? = null) {
+        val remove = reviewedRemoval != null
+        val fence = UUID.randomUUID()
         val shown = receipt ?: return
         val settings = shown.settings ?: return
         val bytes = candidate
@@ -320,7 +339,10 @@ internal fun NativeProfileSoundtrackPanel(
         val existing = shown.clip
         val desiredVisibility=if(remove||onlyMe)"private" else visibility
         if (!foreground() || !own || action != null) return
-        if (remove && reviewedRevision != settings.revision) return
+        fun sameRemovalVisit(review: SavedSoundtrackRemoval) = foreground() && own &&
+            review.owner == viewer && review.visit == draftReviewVisit && candidate == null && pendingSave == null
+        if (reviewedRemoval != null && (!sameRemovalVisit(reviewedRemoval) ||
+                !reviewedRemoval.matches(shown) || settings.revision == Long.MAX_VALUE)) return
         if(sharingOnly&&(!settings.hasRecording||(desiredVisibility=="connections"&&!settings.canUpload)))return
         if(!remove&&!sharingOnly&&(!settings.canUpload||bytes==null||key==null||
                 requestedExcerpt!=appliedExcerpt||
@@ -328,9 +350,10 @@ internal fun NativeProfileSoundtrackPanel(
         val review = draftReview.takeIf { !remove && !sharingOnly }
         if (!remove && !sharingOnly && (requiresDraftReview(shown) || approvedDraft != review ||
             approvedBytes !== bytes || approvedRevision != settings.revision || approvedAudience != desiredVisibility)) return
-        fun ownsSave() = foreground() && (review == null || (draftReview == review &&
-            review.second == draftReviewVisit && receipt?.settings?.revision == settings.revision &&
-            receipt?.settings?.canUpload == true))
+        fun ownsSave() = foreground() && (reviewedRemoval == null ||
+            (receiptFence == fence && sameRemovalVisit(reviewedRemoval) && reviewedRemoval.matches(receipt))) &&
+            (review == null || (draftReview == review && review.second == draftReviewVisit &&
+                receipt?.settings?.revision == settings.revision && receipt?.settings?.canUpload == true))
         val pending = pendingSave?.takeIf { !remove && !sharingOnly && it.key == key }
         if (pending != null && (pending.revision != settings.revision || pending.visibility != desiredVisibility)) {
             error = "The earlier save isn’t confirmed. Retry only the same choice."
@@ -338,10 +361,34 @@ internal fun NativeProfileSoundtrackPanel(
         }
         stopPlayback()
         if (!remove && !sharingOnly) draftEditLocked = true
-        receiptFence = UUID.randomUUID()
+        receiptFence = fence
         action = scope.launch {
+            var removalSent = false
             try {
                 if (!ownsSave()) return@launch
+                if (reviewedRemoval != null) {
+                    val fresh = bound.profileSoundtrack(subject).getOrThrow()
+                    ensureActive()
+                    if (!ownsSave()) return@launch
+                    if (!reviewedRemoval.matches(fresh)) {
+                        val actual = fresh?.settings?.takeIf { it.revision >= reviewedRemoval.revision }
+                        if (actual != null) {
+                            receipt = fresh; visibility = actual.visibility; loopClip = false
+                        }
+                        error = if (actual != null) "The saved audio changed. Review it again before removing."
+                            else "Couldn’t confirm the saved audio. No removal was sent."
+                        return@launch
+                    }
+                    removalSent = true
+                    val saved = bound.saveProfileSoundtrack(null, "private", reviewedRemoval.revision).getOrThrow()
+                    ensureActive()
+                    if (!ownsSave()) return@launch
+                    val result = saved.settings
+                    require(result != null && !result.hasRecording && result.visibility == "private" &&
+                        result.revision == reviewedRemoval.revision + 1 && saved.clip == null)
+                    receipt = saved; visibility = result.visibility; loopClip = false; error = null
+                    return@launch
+                }
                 if (pending != null) {
                     refresh(reconciling = true)
                     if (!ownsSave() || pendingSave?.key != key || receipt?.settings?.revision != settings.revision) return@launch
@@ -351,7 +398,7 @@ internal fun NativeProfileSoundtrackPanel(
                         require(existing==null||it.clip?.path==existing.path||it.settings?.canUpload==false)
                     }
                 }else{
-                    val path=if(remove)null else pending?.path ?: run {
+                    val path: String? = pending?.path ?: run {
                         val encoded=withContext(Dispatchers.Default){
                             "data:audio/wav;base64," + Base64.encodeToString(checkNotNull(bytes),Base64.NO_WRAP)
                         }
@@ -382,6 +429,11 @@ internal fun NativeProfileSoundtrackPanel(
                 error=null
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (e: Exception) {
+                if (reviewedRemoval != null) {
+                    if (ownsSave()) error = if (removalSent) "Removal wasn’t confirmed. Check the saved audio before trying again."
+                        else "Couldn’t confirm the saved audio. No removal was sent."
+                    return@launch
+                }
                 if (current()) {
                     if (e is app.pulse.core.result.UnusedProfileAudioExpired && !remove && !sharingOnly &&
                         foreground() && bytes != null && key != null && uploadKey == key &&
@@ -410,7 +462,7 @@ internal fun NativeProfileSoundtrackPanel(
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_PAUSE) {
                 draftReviewVisit = UUID.randomUUID()
-                removalRevision = null
+                removalReview = null
                 loopClip = false
                 stopPlayback()
             }
@@ -418,7 +470,7 @@ internal fun NativeProfileSoundtrackPanel(
         }
         lifecycle.addObserver(observer)
         onDispose {
-            lifecycle.removeObserver(observer); stopPlayback(); action?.cancel()
+            lifecycle.removeObserver(observer); removalReview = null; stopPlayback(); action?.cancel()
         }
     }
 
@@ -429,10 +481,14 @@ internal fun NativeProfileSoundtrackPanel(
             }
         }
     NativeProfileTrackPanel(repository, viewer, subject)
-    val loaded = receipt ?: return
-    val clip = loaded.clip
-    val settings = loaded.settings
-    if (!current() || (clip == null && settings?.canUpload != true && settings?.hasRecording != true)) return
+    if (!current()) return
+    val loaded = receipt
+    val clip = loaded?.clip
+    val settings = loaded?.settings
+    if (loaded == null || (clip == null && settings?.canUpload != true && settings?.hasRecording != true)) {
+        if (own && foreground()) error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        return
+    }
     Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
         Text("Custom profile audio", style = MaterialTheme.typography.titleMedium, color = BotanicalChrome.text)
 
@@ -598,17 +654,29 @@ internal fun NativeProfileSoundtrackPanel(
                 }
             }
             if (settings.hasRecording && candidate == null) TextButton(enabled = action == null, onClick = {
-                if (foreground() && candidate == null) removalRevision = settings.revision
+                val review = SavedSoundtrackRemoval(draftReviewVisit, viewer, settings.revision,
+                    settings.assetId, loaded.clip?.path, settings.visibility)
+                if (foreground() && own && action == null && candidate == null && pendingSave == null &&
+                    review.matches(receipt)) removalReview = review
             }) { Text("Remove custom audio") }
         }
         if (action != null) Text("Working…", color = BotanicalChrome.muted)
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
     }
-    removalRevision?.let { reviewed -> AlertDialog(
-        onDismissRequest = { removalRevision = null },
-        title = { Text("Remove custom audio?") },
-        text = { Text("This removes the file from your profile.") },
-        confirmButton = { TextButton(onClick = { removalRevision = null; save(remove = true, reviewedRevision = reviewed) }) { Text("Remove") } },
-        dismissButton = { TextButton(onClick = { removalRevision = null }) { Text("Cancel") } },
-    ) }
+    removalReview?.let { review ->
+        fun close() { if (removalReview === review) removalReview = null }
+        AlertDialog(
+            onDismissRequest = ::close,
+            title = { Text("Remove this saved custom audio?") },
+            text = { Text("This takes the reviewed audio off your profile and ends its sharing.") },
+            confirmButton = {
+                TextButton(onClick = confirm@{
+                    if (removalReview !== review) return@confirm
+                    close()
+                    save(reviewedRemoval = review)
+                }) { Text("Remove", color = MaterialTheme.colorScheme.error) }
+            },
+            dismissButton = { TextButton(onClick = ::close) { Text("Keep") } },
+        )
+    }
 }

@@ -125,7 +125,22 @@ struct NativeProfileSoundtrackPanel: View {
     @State private var visibility = "private"
     @State private var pickerOpen = false
     @State private var pickerScope: PulseProfileSignedScope?
-    @State private var removalRevision: Int?
+    @State private var removalReview: SavedSoundtrackRemoval?
+    private struct SavedSoundtrackRemoval: Identifiable {
+        let id = UUID()
+        let scope: PulseProfileSignedScope
+        let visit: UUID
+        let revision: Int
+        let asset: String?
+        let path: String?
+        let audience: String
+
+        func matches(_ value: ProfileSoundtrackReceipt?) -> Bool {
+            guard let settings = value?.settings else { return false }
+            return settings.hasRecording && settings.revision == revision && settings.assetId == asset &&
+                value?.clip?.path == path && settings.visibility == audience
+        }
+    }
     @State private var receiptFence = UUID()
     @State private var draftReviewVisit = UUID()
     @State private var draftReview: DraftReview?
@@ -270,12 +285,19 @@ struct NativeProfileSoundtrackPanel: View {
                         }
                     }
                     if settings.hasRecording, candidate == nil {
-                        Button("Remove custom audio", role: .destructive) { removalRevision = settings.revision }
-                            .disabled(action != nil || scenePhase != .active)
+                        Button("Remove custom audio", role: .destructive) {
+                            guard let scope = audioScope, hasCurrentReview, own, session.isForeground,
+                                  scenePhase == .active, action == nil, candidate == nil, pendingSave == nil else { return }
+                            let review = SavedSoundtrackRemoval(scope: scope, visit: draftReviewVisit, revision: settings.revision,
+                                asset: settings.assetId, path: receipt.clip?.path, audience: settings.visibility)
+                            if review.matches(self.receipt) { removalReview = review }
+                        }.disabled(action != nil || scenePhase != .active)
                     }
                 }
                 if action != nil { ProgressView("Working…") }
                 if let error { Text(error).font(.caption).foregroundStyle(.secondary) }
+            } else if own, hasCurrentReview, scenePhase == .active, session.isForeground, let error {
+                Text(error).font(.caption).foregroundStyle(.secondary)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -288,15 +310,25 @@ struct NativeProfileSoundtrackPanel: View {
             case .failure: error = "The file couldn’t be selected."
             }
         }
-        .confirmationDialog("Remove custom audio?", isPresented: Binding(
-            get: { removalRevision != nil },
-            set: { if !$0 { removalRevision = nil } }
-        ), presenting: removalRevision) { reviewed in
-            Button("Remove", role: .destructive) {
-                if let settings = receipt?.settings { save(settings, remove: true, reviewedRevision: reviewed) }
-            }
-            Button("Cancel", role: .cancel) {}
-        } message: { _ in Text("This removes the file from your profile.") }
+        .sheet(item: $removalReview) { review in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("Remove this saved custom audio?").font(.headline).accessibilityAddTraits(.isHeader)
+                    Text("This takes the reviewed audio off your profile and ends its sharing.")
+                    AdaptiveProfileAudioActions {
+                        Button("Remove", role: .destructive) {
+                            guard removalReview?.id == review.id else { return }
+                            removalReview = nil
+                            guard let settings = receipt?.settings else { return }
+                            save(settings, reviewedRemoval: review)
+                        }.buttonStyle(.bordered)
+                        Button("Keep", role: .cancel) {
+                            if removalReview?.id == review.id { removalReview = nil }
+                        }.buttonStyle(.bordered)
+                    }
+                }.padding(24).frame(maxWidth: .infinity, alignment: .leading)
+            }.presentationDetents([.medium, .large])
+        }
         .task(id: "\(loadGeneration):\(subject):\(scenePhase)") {
             let epoch = session.sessionGeneration, api = session.api
             guard scenePhase == .active else { return }
@@ -309,11 +341,11 @@ struct NativeProfileSoundtrackPanel: View {
         .onChange(of: scenePhase) { _, value in
             if value != .active {
                 draftReviewVisit = UUID()
-                removalRevision = nil; loopClip = false; stopPlayback(); forgetExcerptSource()
+                removalReview = nil; loopClip = false; stopPlayback(); forgetExcerptSource()
             }
         }
         .onChange(of: session.isForeground) { _, active in
-            if !active { draftReviewVisit = UUID() }
+            if !active { draftReviewVisit = UUID(); removalReview = nil }
         }
         .onDisappear { reset() }
         .onChange(of: audioScope) { _, _ in reset(); loadGeneration = UUID() }
@@ -323,7 +355,11 @@ struct NativeProfileSoundtrackPanel: View {
         let fence = receiptFence
         let next = try? await api.profileSoundtrack(subject: subject)
         guard current(epoch, api), scenePhase == .active, (action == nil || reconciling), receiptFence == fence else { return }
-        if next?.settings?.revision != removalRevision { removalRevision = nil }
+        if let review = removalReview, !review.matches(next) {
+            removalReview = nil
+            error = next?.settings != nil ? "The saved audio changed. Review it again before removing."
+                : "Couldn’t confirm the saved audio. No removal was sent."
+        }
         if receipt?.clip != next?.clip {
             loopClip = false
             if !previewing { stopPlayback() }
@@ -508,12 +544,21 @@ struct NativeProfileSoundtrackPanel: View {
         }
     }
 
-    private func save(_ settings: ProfileSoundtrackReceipt.Settings, remove: Bool = false, sharingOnly: Bool = false,
-                      onlyMe: Bool = false, reviewedRevision: Int? = nil, approvedDraft: DraftReview? = nil,
+    private func save(_ settings: ProfileSoundtrackReceipt.Settings, sharingOnly: Bool = false, onlyMe: Bool = false,
+                      reviewedRemoval: SavedSoundtrackRemoval? = nil, approvedDraft: DraftReview? = nil,
                       approvedBytes: Data? = nil, approvedAudience: String? = nil) {
+        let remove = reviewedRemoval != nil
+        let fence = UUID()
         let desired=remove || onlyMe ? "private" : visibility
         guard hasCurrentReview,own,action==nil,scenePhase == .active, let shown = receipt else{return}
-        if remove, reviewedRevision != settings.revision { return }
+        func sameRemovalVisit(_ review: SavedSoundtrackRemoval) -> Bool {
+            hasCurrentReview && own && session.isForeground && scenePhase == .active && review.scope == audioScope &&
+                review.visit == draftReviewVisit && candidate == nil && pendingSave == nil
+        }
+        if let reviewedRemoval {
+            guard sameRemovalVisit(reviewedRemoval), reviewedRemoval.matches(shown),
+                  settings.revision < Int.max else { return }
+        }
         if sharingOnly{guard settings.hasRecording,desired=="private" || settings.canUpload else{return}}
         else if !remove {
             guard settings.canUpload, requestedExcerpt == appliedExcerpt, let candidate,
@@ -528,6 +573,9 @@ struct NativeProfileSoundtrackPanel: View {
         }
         func ownsSave() -> Bool {
             guard current(epoch, api), scenePhase == .active else { return false }
+            if let reviewedRemoval {
+                return receiptFence == fence && sameRemovalVisit(reviewedRemoval) && reviewedRemoval.matches(receipt)
+            }
             guard let review else { return true }
             return hasCurrentReview && session.isForeground && draftReview == review && review.visit == draftReviewVisit &&
                 receipt?.settings?.revision == settings.revision && receipt?.settings?.canUpload == true
@@ -539,11 +587,34 @@ struct NativeProfileSoundtrackPanel: View {
         }
         stopPlayback(); error = nil
         if !remove && !sharingOnly { draftEditLocked = true }
-        receiptFence = UUID()
+        receiptFence = fence
         action = Task {
-            defer { if current(epoch, api) { action = nil } }
+            defer { if current(epoch, api), reviewedRemoval == nil || receiptFence == fence { action = nil } }
+            var removalSent = false
             do {
                 guard ownsSave() else{return}
+                if let reviewedRemoval {
+                    let fresh = try await api.profileSoundtrack(subject: subject)
+                    guard ownsSave() else { return }
+                    guard reviewedRemoval.matches(fresh) else {
+                        if let fresh, let actual = fresh.settings, actual.revision >= reviewedRemoval.revision {
+                            receipt = fresh; visibility = actual.visibility; loopClip = false
+                            error = "The saved audio changed. Review it again before removing."
+                        } else {
+                            error = "Couldn’t confirm the saved audio. No removal was sent."
+                        }
+                        return
+                    }
+                    removalSent = true
+                    let saved = try await api.saveProfileSoundtrack(path: nil, visibility: "private", revision: reviewedRemoval.revision)
+                    guard ownsSave() else { return }
+                    guard let result = saved.settings, !result.hasRecording, result.visibility == "private",
+                          result.revision == reviewedRemoval.revision + 1, saved.clip == nil else {
+                        throw CocoaError(.coderInvalidValue)
+                    }
+                    receipt = saved; visibility = result.visibility; loopClip = false
+                    return
+                }
                 if pending != nil {
                     await refresh(epoch, api: api, reconciling: true)
                     guard ownsSave(), pendingSave?.key == key,
@@ -559,8 +630,7 @@ struct NativeProfileSoundtrackPanel: View {
                     }
                 }else{
                     let path:String?
-                    if remove{path=nil}
-                    else if let pending { path = pending.path }
+                    if let pending { path = pending.path }
                     else if let selected,let key{
                         path=try await api.stageProfileAudio(selected, clientKey: key)
                     }else{return}
@@ -585,6 +655,11 @@ struct NativeProfileSoundtrackPanel: View {
                     forgetExcerptSource()
                 }
             } catch let failure as PulseAPIClient.Failure {
+                if reviewedRemoval != nil {
+                    if ownsSave() { error = removalSent ? "Removal wasn’t confirmed. Check the saved audio before trying again."
+                        : "Couldn’t confirm the saved audio. No removal was sent." }
+                    return
+                }
                 if current(epoch, api) {
                     if !remove, !sharingOnly, scenePhase == .active, let selected, let key, uploadKey == key,
                        failure.provesProfileAudioExpiry(owner: api.userId, key: key, bytes: selected, expectedPath: pendingSave?.path) {
@@ -599,6 +674,11 @@ struct NativeProfileSoundtrackPanel: View {
                     if pendingSave != nil { await refresh(epoch, api: api, reconciling: true) }
                 }
             } catch {
+                if reviewedRemoval != nil {
+                    if ownsSave() { error = removalSent ? "Removal wasn’t confirmed. Check the saved audio before trying again."
+                        : "Couldn’t confirm the saved audio. No removal was sent." }
+                    return
+                }
                 if current(epoch, api) {
                     self.error = "The change wasn’t confirmed. Try again."
                     if pendingSave != nil { await refresh(epoch, api: api, reconciling: true) }
@@ -749,7 +829,7 @@ struct NativeProfileSoundtrackPanel: View {
         uploadKey=nil;pendingSave=nil;pickerScope=nil;recovery=nil
         draftReview=nil;draftReviewVisit=UUID()
         receiptFence = UUID()
-        visibility = "private"; pickerOpen = false; removalRevision = nil; error = nil
+        visibility = "private"; pickerOpen = false; removalReview = nil; error = nil
     }
 }
 
