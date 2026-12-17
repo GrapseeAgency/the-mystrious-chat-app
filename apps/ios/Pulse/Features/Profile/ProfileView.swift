@@ -1310,8 +1310,20 @@ struct AnuxeveProfileScene: View {
     private func color(_ hex: UInt32) -> Color {
         Color(red: Double((hex >> 16) & 255)/255, green: Double((hex >> 8) & 255)/255, blue: Double(hex & 255)/255)
     }
+    // The palette colors are authored sRGB values, not UIKit system/dynamic colors.
+    private func solarGrade(_ pigment: Color, toward target: UInt32, fraction: Double) -> Color {
+        var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+        guard UIColor(pigment).getRed(&r, green: &g, blue: &b, alpha: &a) else { return pigment }
+        func mix(_ value: CGFloat, _ shift: Int) -> Double {
+            let destination = Double((target >> shift) & 255) / 255
+            return Double(value) + (destination - Double(value)) * fraction
+        }
+        return Color(red: mix(r, 16), green: mix(g, 8), blue: mix(b, 0))
+    }
+
     var body: some View {
         let canPan = panning
+        let panoramaOverscan: CGFloat = canPan ? 1.10 : 1
         let settled = pan
         let moving = drag
         let dayPart = DayPhase.at(skyClock.civil)
@@ -1364,11 +1376,16 @@ struct AnuxeveProfileScene: View {
                     let sun = pt(CGFloat(light.sunX), CGFloat(light.sunY))
                     let moon = pt(CGFloat(light.moonX), CGFloat(light.moonY))
                     let moonInk = color(0xE5EDF0)
+                    let horizonWarmth = skyCurve(0.39, 0.83, light.sunY)
                     if softLight {
                         skyGlow(sky, center: pt(CGFloat(light.hazeX), 0.68), radius: max(w * 0.57, h * 1.18),
                                 ink: palette[2], gain: light.haze)
-                        skyGlow(sky, center: sun, radius: 68 * scale * (1 - 0.055 * motionSample.opening),
-                                ink: palette[5], gain: light.sun * 0.33)
+                        if light.sun > 0.001 {
+                            let scatter = solarGrade(palette[5], toward: 0xF8A16B, fraction: horizonWarmth * 0.52)
+                            skyGlow(sky, center: sun,
+                                    radius: CGFloat(49 + 19 * horizonWarmth) * scale * (1 - 0.055 * motionSample.opening),
+                                    ink: scatter, gain: light.sun * (0.21 + 0.14 * horizonWarmth))
+                        }
                         skyGlow(sky, center: moon, radius: 44 * scale, ink: moonInk, gain: light.moon * 0.17)
                     }
                     if light.stars > 0.001 {
@@ -1388,23 +1405,35 @@ struct AnuxeveProfileScene: View {
                         }
                     }
                     if light.sun > 0.001 {
-                        let rx = scale * 14.5
-                        let ry = rx * CGFloat(1 - 0.13 * skyCurve(0.49, 0.83, light.sunY))
+                        let rx = scale * CGFloat(8 + 1.65 * horizonWarmth)
+                        let ry = rx * CGFloat(1 - 0.15 * horizonWarmth)
                         let disc = Path(ellipseIn: CGRect(x: sun.x-rx, y: sun.y-ry, width: 2*rx, height: 2*ry))
-                        sky.fill(disc, with: .color(palette[5].opacity(light.sun)))
+                        if softLight {
+                            let tint = palette[5]
+                            let core = solarGrade(tint, toward: 0xFFF8DB, fraction: 0.29 - 0.15 * horizonWarmth)
+                            let rim = solarGrade(tint, toward: 0xF09B64, fraction: 0.20 + 0.27 * horizonWarmth)
+                            let rolloff = Gradient(stops: [
+                                .init(color: core, location: 0),
+                                .init(color: tint, location: 0.64),
+                                .init(color: rim, location: 0.87),
+                                .init(color: rim.opacity(0.18), location: 1),
+                            ])
+                            var solarLayer = sky
+                            solarLayer.opacity = light.sun
+                            solarLayer.fill(disc, with: .radialGradient(rolloff, center: sun, startRadius: 0, endRadius: rx))
+                        } else {
+                            sky.fill(disc, with: .color(palette[5].opacity(light.sun)))
+                        }
                     }
                     if light.moon > 0.001 {
-                        let r = scale * 0.78
-                        var crescent = Path()
-                        crescent.move(to: CGPoint(x: moon.x+8*r, y: moon.y-17*r))
-                        crescent.addCurve(to: CGPoint(x: moon.x+17*r, y: moon.y+11*r),
-                                          control1: CGPoint(x: moon.x-15*r, y: moon.y-20*r),
-                                          control2: CGPoint(x: moon.x-23*r, y: moon.y+20*r))
-                        crescent.addCurve(to: CGPoint(x: moon.x+8*r, y: moon.y-17*r),
-                                          control1: CGPoint(x: moon.x+r, y: moon.y+10*r),
-                                          control2: CGPoint(x: moon.x-r, y: moon.y-7*r))
-                        crescent.closeSubpath()
-                        sky.fill(crescent, with: .color(moonInk.opacity(light.moon * 0.91)))
+                        // Same authored NASA LRO / LOLA Blender plate as Android; a fixed artistic phase.
+                        // Invert only the panorama's horizontal overscan, keeping the disk's center and arc.
+                        let side = max(1, 31 * scale)
+                        let width = side / panoramaOverscan
+                        var lunarLayer = sky
+                        lunarLayer.opacity = light.moon
+                        let image = lunarLayer.resolve(Image("ProfileMoonLunar").renderingMode(.original))
+                        lunarLayer.draw(image, in: CGRect(x: moon.x-width/2, y: moon.y-side/2, width: width, height: side))
                     }
                     if softLight {
                         let width = max(w * 1.055, h * 2.90), height = width * 0.25
@@ -1436,7 +1465,7 @@ struct AnuxeveProfileScene: View {
                     }
                 }
             }
-            .scaleEffect(x: canPan ? 1.10 : 1.0, y: 1)
+            .scaleEffect(x: panoramaOverscan, y: 1)
             .clipped()
         }
         .onGeometryChange(for: Bool.self) { proxy in
