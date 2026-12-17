@@ -733,6 +733,13 @@ private struct RoomContent: View {
             })
     }
 
+    /// Attach the same exact foreground reader as SoundWord to live Magic rows, not draft auditions.
+    private var roomMagicReader: ThreadMagicReaderScope {
+        let reader = roomSoundWord
+        return ThreadMagicReaderScope(generation: readVisitID, shown: reader.allowsControls,
+                                      stillCurrent: reader.stillCurrent, accountGeneration: session.sessionGeneration)
+    }
+
     private var readSurfaceObscured: Bool {
         otherReadSurfaceObscured || roomThemeReview != nil || pendingRoomTheme != nil
     }
@@ -2163,6 +2170,7 @@ private struct RoomContent: View {
                                 )
                                 .environment(\.roomConfirmationScope,motionScope)
                                 .environment(\.soundWordPlaybackScope, roomSoundWord)
+                                .environment(\.pulseThreadMagicReader, roomMagicReader)
                                 .environment(\.roomOwnDeleteCue,ownDeletion.cue)
                                 .background(GeometryReader { geometry in
                                     Color.clear.preference(key: PulseRoomViewportKey.self,
@@ -9161,12 +9169,19 @@ struct PulseEmojiBurstBubble: View {
     }
 }
 
-/// The current mounted signed thread can revoke this reader independently of
-/// scenePhase. Room and touch-only draft preview retain their own behavior.
+/// The exact mounted signed reader can revoke Magic independently of scenePhase.
+/// Only message rows opt in; touch-only draft previews have no reader binding.
 struct ThreadMagicReaderScope {
+    struct Identity: Hashable {
+        let visit: UUID
+        let account: UUID?
+    }
+
     let generation: UUID
     let shown: Bool
     let stillCurrent: @MainActor () -> Bool
+    var accountGeneration: UUID? = nil
+    var identity: Identity { Identity(visit: generation, account: accountGeneration) }
 }
 
 private struct ThreadMagicReaderKey: EnvironmentKey {
@@ -9201,7 +9216,7 @@ struct AnuxeveInteractiveMessage: View {
     @AppStorage(MagicGestureDeviceSettings.sensitivity) private var sensitivityRaw="standard"
     private var sensitivity:MagicGestureSensitivity{MagicGestureSensitivity(rawValue:sensitivityRaw) ?? .standard}
     @State private var revealSource: String?
-    @State private var revealGeneration: UUID?
+    @State private var revealReader: ThreadMagicReaderScope.Identity?
     @State private var revealed = false
     @State private var openingRequest: UUID?
     private var opening: Bool { openingRequest != nil }
@@ -9265,14 +9280,14 @@ struct AnuxeveInteractiveMessage: View {
     private func reveal() {
         guard readerCurrent, inTime, !opening, !revealed else { return }
         revealSource = content
-        revealGeneration = threadReader?.generation
+        revealReader = threadReader?.identity
         aperture = trackingAperture
         if reduced { revealed = true } else { openingRequest = UUID() }
     }
 
     private func resetReveal() {
         revealSource = nil
-        revealGeneration = nil
+        revealReader = nil
         revealed = false
         openingRequest = nil
         aperture = 0; swipeTravel = 0; shake = nil; breath = nil; ignoreTapUntil = 0
@@ -9285,9 +9300,11 @@ struct AnuxeveInteractiveMessage: View {
             VStack(alignment: .leading, spacing: 8) {
                 if !inTime {
                     Text("Magic message expired").font(.footnote)
-                } else if threadReader != nil && !readerShown {
+                } else if threadReader != nil && !readerCurrent {
+                    // Unmount the armed child controls on a lost exact lease even if the local room
+                    // is still marked shown. Their existing onDisappear cancels motion/microphone input.
                     Text("Magic message covered").font(.footnote)
-                } else if !revealed || revealSource != content || revealGeneration != threadReader?.generation || !readerCurrent {
+                } else if !revealed || revealSource != content || revealReader != threadReader?.identity || !readerCurrent {
                     Button {
                         if !threadDragHeld, swipeTravel == 0, ProcessInfo.processInfo.systemUptime >= ignoreTapUntil { reveal() }
                     } label: {
@@ -9323,7 +9340,7 @@ struct AnuxeveInteractiveMessage: View {
                             }
                         }
                         .id(content)
-                        .id(threadReader?.generation)
+                        .id(threadReader?.identity)
                     }
                 } else {
                     Text(content).textSelection(.enabled)
@@ -9341,12 +9358,12 @@ struct AnuxeveInteractiveMessage: View {
             }
             .task(id: openingRequest) {
                 guard let request = openingRequest, let source = revealSource, source == content,
-                      revealGeneration == threadReader?.generation, readerCurrent else { return }
+                      revealReader == threadReader?.identity, readerCurrent else { return }
                 let duration = intensity == .gentle ? 0.16 : 0.235
                 withAnimation(.timingCurve(0.2, 0.72, 0.22, 1, duration: duration)) { aperture = 1 }
                 do { try await Task.sleep(for: .seconds(duration)) } catch { return }
                 guard !Task.isCancelled, openingRequest == request, revealSource == source, source == content,
-                      revealGeneration == threadReader?.generation, readerCurrent, inTime else { return }
+                      revealReader == threadReader?.identity, readerCurrent, inTime else { return }
                 revealed = true; openingRequest = nil
             }
             .task(id: expiresAt) {
@@ -9360,12 +9377,12 @@ struct AnuxeveInteractiveMessage: View {
             }
             .onChange(of: reduced) { _, value in
                 if value { clearContact() }
-                if value, opening, revealSource == content, revealGeneration == threadReader?.generation,
+                if value, opening, revealSource == content, revealReader == threadReader?.identity,
                    readerCurrent, inTime { revealed = true; openingRequest = nil }
             }
             .onChange(of: readerShown) { _, active in if !active { resetReveal() } }
             .onChange(of: readerCurrent) { _, active in if !active { resetReveal() } }
-            .onChange(of: threadReader?.generation) { _, _ in resetReveal() }
+            .onChange(of: threadReader?.identity) { _, _ in resetReveal() }
             .onChange(of: revealPhase) { _, phase in if phase != .active { resetReveal() } }
             .onChange(of: content) { _, _ in resetReveal() }
             .onDisappear { resetReveal() }

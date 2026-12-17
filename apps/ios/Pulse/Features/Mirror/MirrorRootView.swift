@@ -2599,6 +2599,13 @@ struct MirrorRoomView: View {
                     session.ownsSoundWordPresentation(roomId: row.id, presentationId: readVisitID)
             })
     }
+    /// Attach the same exact foreground reader as SoundWord to live Magic rows, not draft auditions.
+    private var roomMagicReader: ThreadMagicReaderScope {
+        let reader = roomSoundWord
+        return ThreadMagicReaderScope(generation: readVisitID, shown: reader.allowsControls,
+                                      stillCurrent: reader.stillCurrent, accountGeneration: session.sessionGeneration)
+    }
+
     @State private var receiptMembersRefresh = PulseCoalescedRefresh()
     @StateObject private var privacyEvidence = PulseRoomPrivacyEvidence()
     @State private var oneTimeTarget: MediaLightboxTarget?
@@ -2904,6 +2911,7 @@ struct MirrorRoomView: View {
                                     deliveryMotion.cue(for:message.id,scope:motionScope):nil))
                                 .environment(\.roomConfirmationScope,motionScope)
                                 .environment(\.soundWordPlaybackScope, roomSoundWord)
+                                .environment(\.pulseThreadMagicReader, roomMagicReader)
                                 .environment(\.roomOwnDeleteCue,ownDeletion.cue)
                                 .padding(.top, head ? 10 : 2)
                                 .overlay {
