@@ -25,6 +25,42 @@ struct AnuxeveExplosiveReveal: View {
     let content: String
     let mine: Bool
     let expiresAt: String?
+
+    @Environment(\.pulseCompactExplosiveThread) private var compactThread
+    @Environment(\.pulseThreadMagicReader) private var threadReader
+
+    init(content: String, mine: Bool, expiresAt: String? = nil) {
+        self.content = content
+        self.mine = mine
+        self.expiresAt = expiresAt
+    }
+
+    var body: some View {
+        if compactThread && !mine {
+            // Only mounted thread recipients bind to the signed reader. A
+            // covered or replaced visit never keeps the letter field or its
+            // selectable reading proof in the view tree.
+            if let reader = threadReader, reader.shown, reader.stillCurrent() {
+                ExplosiveLetterReader(content: content, mine: mine, expiresAt: expiresAt, threadReader: reader)
+                    .id(reader.identity)
+                    .transition(.identity)
+            } else {
+                Text(PulseRemediationLogic.isAlive(expiresAt) ? "Explosive letters covered" : "Explosive letters unavailable")
+                    .font(.footnote)
+                    .transition(.identity)
+            }
+        } else {
+            ExplosiveLetterReader(content: content, mine: mine, expiresAt: expiresAt)
+        }
+    }
+}
+
+@MainActor
+private struct ExplosiveLetterReader: View {
+    let content: String
+    let mine: Bool
+    let expiresAt: String?
+    private let threadReader: ThreadMagicReaderScope?
     @Environment(\.accessibilityReduceMotion) private var systemReduced
     @Environment(\.pulseAnimationIntensity) private var intensity
     @Environment(\.scenePhase) private var phase
@@ -33,7 +69,12 @@ struct AnuxeveExplosiveReveal: View {
     private var reduced: Bool { systemReduced || appReduced || intensity == .still }
     @State private var retiredExpiry: String?
     private var inTime: Bool { (expiresAt == nil || retiredExpiry != expiresAt) && PulseRemediationLogic.isAlive(expiresAt) }
-    private var active: Bool { phase == .active && inTime }
+    private var readerCurrent: Bool { threadReader?.stillCurrent() != false }
+    private var active: Bool { phase == .active && inTime && readerCurrent }
+    @State private var acceptsThreadCallbacks = false
+    private var ownsThreadCallbacks: Bool {
+        threadReader == nil || (acceptsThreadCallbacks && readerCurrent)
+    }
     private var flightDuration: Double { ExplosiveFlight.duration * (intensity == .gentle ? 0.64 : 0.78) }
     @State private var opened = false
     @State private var paused = false
@@ -48,10 +89,11 @@ struct AnuxeveExplosiveReveal: View {
     @State private var orders: [Int: [Int]] = [:]
     @State private var flightStart: TimeInterval?
 
-    init(content: String, mine: Bool, expiresAt: String? = nil) {
+    init(content: String, mine: Bool, expiresAt: String?, threadReader: ThreadMagicReaderScope? = nil) {
         self.content = content
         self.mine = mine
         self.expiresAt = expiresAt
+        self.threadReader = threadReader
         self._reading = State(initialValue: mine)
     }
 
@@ -98,11 +140,15 @@ struct AnuxeveExplosiveReveal: View {
                         let fraction = reduced || !active ? 1 : flightStart.map {
                             min(1, max(0, (ProcessInfo.processInfo.systemUptime - $0) / flightDuration))
                         } ?? 1
+                        let currentPage: () -> Bool = {
+                            self.ownsThreadCallbacks && self.active && self.opened && !self.reading &&
+                                self.indexedText == self.content && self.pageIndex == renderedPage && self.pass == renderedPass
+                        }
                         ExplosiveLetterField(page: page, order: order, gathered: gathered, fraction: fraction,
                                              active: active, motion: !reduced, gentle: intensity == .gentle,
-                                             compactThread: compactThread) { index in
-                            guard active, opened, indexedText == content, pageIndex == renderedPage, pass == renderedPass, !reading,
-                                  order.contains(index) else { return }
+                                             compactThread: compactThread,
+                                             mayInteract: threadReader == nil ? nil : currentPage) { index in
+                            guard currentPage(), order.contains(index) else { return }
                             if gatheredByPage[renderedPage, default: []].insert(index).inserted {
                                 if (gatheredByPage[renderedPage]?.count ?? 0) == order.count { completedPages.insert(renderedPage) }
                             }
@@ -153,7 +199,9 @@ struct AnuxeveExplosiveReveal: View {
         .task(id: flightStart) {
             guard let start = flightStart else { return }
             do { try await Task.sleep(nanoseconds: UInt64(flightDuration * 1_000_000_000)) } catch { return }
-            if start == flightStart { flightStart = nil }
+            guard !Task.isCancelled, start == flightStart else { return }
+            if ownsThreadCallbacks { flightStart = nil }
+            else { closeInteraction() }
         }
         .onChange(of: reduced) { _, reduced in if reduced { flightStart = nil } }
         .onChange(of: intensity) { _, _ in flightStart = nil }
@@ -161,7 +209,11 @@ struct AnuxeveExplosiveReveal: View {
         .onChange(of: content) { _, _ in closeInteraction() }
         .onChange(of: compactThread) { _, _ in closeInteraction() }
         .onChange(of: expiresAt) { _, _ in closeInteraction() }
-        .onDisappear { closeInteraction() }
+        .onAppear { if threadReader != nil { acceptsThreadCallbacks = true } }
+        .onDisappear {
+            if threadReader != nil { acceptsThreadCallbacks = false }
+            closeInteraction()
+        }
     }
 
     private func closeInteraction() {
@@ -258,7 +310,13 @@ struct AnuxeveExplosiveReveal: View {
     }
 
     private func action(_ title: String, activate: @escaping () -> Void) -> some View {
-        Button(action: activate) {
+        let renderedPass = pass
+        return Button {
+            if threadReader != nil {
+                guard ownsThreadCallbacks, active, pass == renderedPass else { return }
+            }
+            activate()
+        } label: {
             Text(title).font(.caption.weight(.semibold)).frame(minHeight: 44)
                 .contentShape(Rectangle())
         }.buttonStyle(.plain).disabled(!active)
@@ -274,6 +332,7 @@ private struct ExplosiveLetterField: View {
     let motion: Bool
     let gentle: Bool
     let compactThread: Bool
+    let mayInteract: (() -> Bool)?
     let gather: (Int) -> Void
     @Environment(\.pulseRaisedContrast) private var raised
     @Environment(\.dynamicTypeSize) private var textSize
@@ -322,15 +381,17 @@ private struct ExplosiveLetterField: View {
                         ExplosiveLetter(letter: String(page[index]), cell:cell, ready: active && fraction >= 1,
                             tray:tray, flare:flare, motion: motion, gentle: gentle, raised: raised,
                             horizontalRail: compactThread, claim: {
-                                guard pointerOwner == nil || pointerOwner == index else { return false }
+                                guard mayInteract?() != false,
+                                      pointerOwner == nil || pointerOwner == index else { return false }
                                 pointerOwner = index
                                 return true
                             }, hover: { position in
-                                if pointerOwner == index { dropX = position }
+                                if mayInteract?() != false, pointerOwner == index { dropX = position }
                             }, release: {
                                 if pointerOwner == index { pointerOwner = nil; dropX = nil }
                             }, gather: { drop, speed in
-                                guard pointerOwner == nil || pointerOwner == index else { return }
+                                guard mayInteract?() != false,
+                                      pointerOwner == nil || pointerOwner == index else { return }
                                 if let drop, motion && !raised {
                                     impression = LetterImpression(x: drop, energy: speed, time: ProcessInfo.processInfo.systemUptime)
                                 }

@@ -65,6 +65,7 @@ struct ThreadView<RoomOwner: ObservableObject>: View {
     @State private var scrollPosition: String?
     @State private var scopeVisible = false
     @State private var magicReadVisit = UUID()
+    @State private var lastThreadReaderQualified: Bool?
     @State private var readOwner: PulseReadSurfaces.Owner?
     let readAuthority: PulseReadAuthority
     @Environment(\.scenePhase) private var readScenePhase
@@ -241,7 +242,8 @@ struct ThreadView<RoomOwner: ObservableObject>: View {
         let signed = PulseProfileSignedScope(session.sessionGeneration, session.api,
                                              viewer: session.viewer?.id, subject: conversation.id)
         let visit = readOwner?.id
-        return ThreadMagicReaderScope(generation: generation, shown: showsThreadMagic, stillCurrent: {
+        return ThreadMagicReaderScope(generation: generation,
+                                      shown: showsThreadMagic && lastThreadReaderQualified != false, stillCurrent: {
             guard let signed, let visit, generation == magicReadVisit, visit == readOwner?.id,
                   showsThreadMagic, !session.threadAccessDenied(rootId: root.id),
                   signed == PulseProfileSignedScope(session.sessionGeneration, session.api,
@@ -251,7 +253,7 @@ struct ThreadView<RoomOwner: ObservableObject>: View {
             // SoundWord already checks the native foreground reader/cover
             // lease for this exact visit. Neither gesture needs the network.
             return session.ownsSoundWordPresentation(roomId: conversation.id, presentationId: visit)
-        })
+        }, accountGeneration: session.sessionGeneration)
     }
 
     private var allowsThreadWhisperline: Bool { !conversation.isGroup && conversation.isSelf != true }
@@ -477,7 +479,10 @@ struct ThreadView<RoomOwner: ObservableObject>: View {
             updateReadBoundary()
         }
         .onChange(of: readCandidate, initial: true) { _, _ in updateReadBoundary() }
-        .onChange(of: showsThreadMagic) { _, _ in magicReadVisit = UUID() }
+        .onChange(of: showsThreadMagic) { _, _ in
+            magicReadVisit = UUID()
+            lastThreadReaderQualified = threadMagicReader.stillCurrent()
+        }
         .task(id: ThreadLoadKey(connected: session.connected, foreground: session.isForeground, target: initialJumpMessageId)) {
             if session.isForeground { await load() }
         }
@@ -539,6 +544,14 @@ struct ThreadView<RoomOwner: ObservableObject>: View {
             scopeUnread = scopeSnapshot?.unread(at: now)
             pruneExpired(now: now)
             updateReadBoundary()
+            // UIKit-only covers and anchor attachment may not change a SwiftUI
+            // binding. Reuse the visibility tick to retire that exact visit
+            // and make recovery observable. Event admission still probes live.
+            let qualified = threadMagicReader.stillCurrent()
+            if lastThreadReaderQualified != qualified {
+                if !qualified { magicReadVisit = UUID() }
+                lastThreadReaderQualified = qualified
+            }
         }
         .onReceive(session.outboxEvents) { event in
             switch event {
@@ -614,6 +627,7 @@ struct ThreadView<RoomOwner: ObservableObject>: View {
             }
             scopeVisible = false
             magicReadVisit = UUID()
+            lastThreadReaderQualified = nil
             privacyReadTicket = UUID(); privacyRefresh.cancel()
             pollTask?.cancel(); pollTask = nil; pollTicket = nil; closePollCandidate = nil
             scopeRefresh.cancel()
