@@ -215,6 +215,13 @@ final class StoryViewerMachine: ObservableObject {
         let author: String
     }
 
+    /// The edge used to enter the current Story, not the original return point.
+    struct StarlinkHop: Hashable {
+        let source: String, target: String, author: String
+        let sourceExpiresAtMs: Int64
+        let visit: Int
+    }
+
     struct State: Equatable {
         var flat: [FlatStory] = []
         var index = 0
@@ -227,6 +234,7 @@ final class StoryViewerMachine: ObservableObject {
 
         var linkedOnly: FlatStory?
         var starlinkOrigin: StarlinkOrigin?
+        var starlinkHop: StarlinkHop?
         var starlinkPlayback: StarlinkPlayback = .feed
         var linkFinished: Bool { starlinkPlayback == .linkFinished }
         var starlinkLoss: StarlinkLoss?
@@ -342,16 +350,20 @@ final class StoryViewerMachine: ObservableObject {
                 ? StarlinkOrigin(id: entry.id, author: author) : nil
         }
         let entry = origin?.id == id ? nil : origin
+        let hop = StarlinkHop(source: root, target: id, author: author,
+                              sourceExpiresAtMs: storyEpochMs(current.story.expiresAt), visit: next.revision)
         if let index = next.flat.firstIndex(where: { $0.id == id && $0.userId == author }) {
             next.flat[index] = replacingStory(of: next.flat[index], with: item)
             var linked = go(to: index, from: next)
             linked.starlinkOrigin = entry
+            linked.starlinkHop = hop
             linked.starlinkPlayback = .playingLink
             apply(linked)
         } else {
             lastTickAt = nil
             next.linkedOnly = replacingStory(of: current, with: item)
             next.starlinkOrigin = entry
+            next.starlinkHop = hop
             next.starlinkPlayback = .playingLink
             next.elapsedMs = 0
             next.paused = held || playbackBlocked
@@ -410,6 +422,7 @@ final class StoryViewerMachine: ObservableObject {
             out.starlinkOrigin = nil
         }
         out.starlinkPlayback = .linkUnavailable
+        out.starlinkHop = nil
         out.starlinkLoss = StarlinkLoss(id: lost.id, author: lost.userId, revision: next.revision)
         out.pendingMark = nil
         return out
@@ -419,8 +432,15 @@ final class StoryViewerMachine: ObservableObject {
         var next = bump()
         guard next.starlinkLoss == nil else { return }
         if next.linkedOnly != nil { apply(go(to: next.index, from: next)) }
-        else if next.starlinkPlayback != .feed || next.starlinkOrigin != nil {
+        else if next.inLinkedVisit, next.starlinkHop != nil {
+            // An in-feed node still needs its edge checked on foreground return.
+            // Do not turn it into an ordinary feed visit behind the reader's back.
+            lastTickAt = nil
+            next.paused = true
+            apply(next)
+        } else if next.starlinkPlayback != .feed || next.starlinkOrigin != nil {
             next.starlinkOrigin = nil
+            next.starlinkHop = nil
             next.starlinkPlayback = .feed
             next.paused = held || playbackBlocked
             apply(next)
@@ -455,7 +475,7 @@ final class StoryViewerMachine: ObservableObject {
         var next = bump()
         guard next.starlinkLoss == nil else { return }
         next.dismissed = true; next.linkedOnly = nil; next.starlinkOrigin = nil
-        next.starlinkPlayback = .feed; next.pendingMark = nil; state = next
+        next.starlinkHop = nil; next.starlinkPlayback = .feed; next.pendingMark = nil; state = next
     }
 
     /// Feed update - start-position pick, D2 expiry re-filter and D3 vanish
@@ -539,6 +559,7 @@ final class StoryViewerMachine: ObservableObject {
         if found < 0 {
             // D3: nearest survivor (position clamped), or close when empty.
             next.starlinkOrigin = nil
+            next.starlinkHop = nil
             next.starlinkPlayback = .feed
             next.paused = held || playbackBlocked
             if flat.isEmpty {
@@ -606,12 +627,13 @@ final class StoryViewerMachine: ObservableObject {
         if out.dismissed { return out }
         if target >= out.flat.count {
             out.dismissed = true; out.linkedOnly = nil; out.starlinkOrigin = nil
-            out.starlinkPlayback = .feed; out.starlinkLoss = nil; out.pendingMark = nil; return out
+            out.starlinkHop = nil; out.starlinkPlayback = .feed; out.starlinkLoss = nil; out.pendingMark = nil; return out
         }
         guard target >= 0 else { return out }
         lastTickAt = nil
         out.linkedOnly = nil
         out.starlinkOrigin = nil
+        out.starlinkHop = nil
         out.starlinkPlayback = .feed
         out.starlinkLoss = nil
         out.paused = held || playbackBlocked

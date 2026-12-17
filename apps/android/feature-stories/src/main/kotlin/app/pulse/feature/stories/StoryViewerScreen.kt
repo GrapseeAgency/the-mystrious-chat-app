@@ -238,12 +238,18 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
     LaunchedEffect(machine,phase) {
         if(!phase.isAtLeast(Lifecycle.State.RESUMED))machine.on(StoryViewerInput.LeaveOffFeedStory)
     }
-    val access = rememberStoryPresentationAccess(state.current?.story?.id, state.current?.userId, playbackSession?.owner,
-        phase.isAtLeast(Lifecycle.State.RESUMED), owns = {
-            playbackSession != null && storiesVm.acceptsComposer(playbackSession)
-        }, resolve = { id, author ->
-            storiesVm.storyPresentationLease(id, author, requireNotNull(playbackSession))
-        })
+    val hop = state.starlinkHop
+    val access = androidx.compose.runtime.key(hop) {
+        rememberStoryPresentationAccess(state.current?.story?.id, state.current?.userId, playbackSession?.owner,
+            phase.isAtLeast(Lifecycle.State.RESUMED), owns = {
+                val active = machine.state.value
+                playbackSession != null && storiesVm.acceptsComposer(playbackSession) &&
+                    active.starlinkHop == hop && (!active.inLinkedVisit || hop != null)
+            }, resolve = { id, author ->
+                val signed = requireNotNull(playbackSession)
+                signed.account.confirmLinkedPresentation(id, author, hop, storiesVm.storyPresentationLease(id, author, signed))
+            })
+    }
     LaunchedEffect(state.current?.story?.id, access.isCurrent) {
         val id = state.current?.story?.id
         if (access.isCurrent) lastGranted = id
@@ -366,9 +372,10 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
 
     val current = state.current
     val group = current?.let { state.groups.getOrNull(it.groupIndex) }
-    LaunchedEffect(machine, current?.story?.id, current?.userId, access.status, phase) {
+    LaunchedEffect(machine, current?.story?.id, current?.userId, hop, access.status, phase) {
         if (current != null && playbackSession != null && storiesVm.acceptsComposer(playbackSession) &&
-            access.status == StoryAccessStatus.Unavailable && lifecycle.currentState == Lifecycle.State.RESUMED) {
+            access.status == StoryAccessStatus.Unavailable && machine.state.value.starlinkHop == hop &&
+            lifecycle.currentState == Lifecycle.State.RESUMED) {
             machine.on(StoryViewerInput.LinkedPresentationUnavailable(current.story.id, current.userId))
         }
     }

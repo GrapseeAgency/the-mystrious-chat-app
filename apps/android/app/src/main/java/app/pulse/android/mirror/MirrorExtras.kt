@@ -88,6 +88,7 @@ import app.pulse.domain.model.FolderSummary
 import app.pulse.domain.model.StoryGroup
 import app.pulse.domain.model.User
 import app.pulse.domain.repository.PulseRepository
+import app.pulse.feature.stories.confirmLinkedPresentation
 import app.pulse.core.PulseEndpoints
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -572,9 +573,17 @@ private fun MirrorOwnedStoryViewer(
     var listening by remember(owner, story?.id, state.current?.userId) { mutableStateOf(false) }
     var videoReadyId by remember(owner, videoId, videoAuthor, videoPath) { mutableStateOf<String?>(null) }
     val phase by lifecycle.currentStateFlow.collectAsState()
-    val access = app.pulse.feature.stories.rememberStoryPresentationAccess(story?.id, state.current?.userId, owner,
-        mayPresentFeed && playbackEnabled && phase.isAtLeast(Lifecycle.State.RESUMED), owns = { ownsVideo() },
-        resolve = { id, author -> requireNotNull(videoAccount).storyPresentationLease(id, author) })
+    val hop = state.starlinkHop
+    val access = androidx.compose.runtime.key(hop) {
+        app.pulse.feature.stories.rememberStoryPresentationAccess(story?.id, state.current?.userId, owner,
+            mayPresentFeed && playbackEnabled && phase.isAtLeast(Lifecycle.State.RESUMED), owns = {
+                val active = machine.state.value
+                ownsVideo() && active.starlinkHop == hop && (!active.inLinkedVisit || hop != null)
+            }, resolve = { id, author ->
+                val signed = requireNotNull(videoAccount)
+                signed.confirmLinkedPresentation(id, author, hop, signed.storyPresentationLease(id, author))
+            })
+    }
     val canPlay = access.isCurrent && playbackEnabled && confirmDelete == null && viewersFor == null &&
         constellationFor == null && !deleting && actionError == null
     fun ownsVideoAttempt(attempt: java.util.UUID): Boolean {
@@ -687,10 +696,11 @@ private fun MirrorOwnedStoryViewer(
     }
     LaunchedEffect(state.dismissed) { if (state.dismissed) onDismiss() }
     val selectedAuthor = state.current?.userId
-    LaunchedEffect(machine, story?.id, selectedAuthor, access.status, phase) {
+    LaunchedEffect(machine, story?.id, selectedAuthor, hop, access.status, phase) {
         if (story != null && selectedAuthor != null &&
             access.status == app.pulse.feature.stories.StoryAccessStatus.Unavailable &&
-            ownsVideo() && playbackEnabled && lifecycle.currentState == Lifecycle.State.RESUMED) {
+            machine.state.value.starlinkHop == hop && ownsVideo() && playbackEnabled &&
+            lifecycle.currentState == Lifecycle.State.RESUMED) {
             machine.on(StoryViewerInput.LinkedPresentationUnavailable(story.id, selectedAuthor))
         }
     }

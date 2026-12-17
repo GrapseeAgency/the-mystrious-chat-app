@@ -63,6 +63,7 @@ struct StoryViewerView: View {
     private enum PresentationStatus: Equatable { case checking, retry, unavailable }
     private struct PresentationTarget:Hashable {
         let story:String,author:String,account:UUID
+        let linkedHop: StoryViewerMachine.StarlinkHop?
     }
     private struct ReaderClockID: Equatable { let target: PresentationTarget?; let blocked: Bool }
     private struct PresentationGrant:Equatable {
@@ -101,7 +102,11 @@ struct StoryViewerView: View {
 
     private var presentationTarget:PresentationTarget? {
         guard let current=machine.state.current,!current.id.isEmpty,!current.userId.isEmpty else{return nil}
-        return PresentationTarget(story:current.id,author:current.userId,account:ownerEpoch)
+        let hop = machine.state.starlinkHop
+        if machine.state.inLinkedVisit {
+            guard let hop, hop.target == current.id, hop.author == current.userId else { return nil }
+        }
+        return PresentationTarget(story:current.id,author:current.userId,account:ownerEpoch,linkedHop:hop)
     }
     private var presentationCurrent:Bool {
         guard ownsPresentation,session.isForeground,scenePhase == .active,let grant=presentationGrant else{return false}
@@ -109,7 +114,7 @@ struct StoryViewerView: View {
     }
     private var presentationTaskID:String {
         let target=presentationTarget
-        return "\(target?.story ?? "")|\(target?.author ?? "")|\(ownerEpoch)|\(scenePhase)|\(session.isForeground)|\(ownsPresentation)|\(presentationAttempt)"
+        return "\(target?.story ?? "")|\(target?.author ?? "")|\(target?.linkedHop?.visit ?? -1)|\(ownerEpoch)|\(scenePhase)|\(session.isForeground)|\(ownsPresentation)|\(presentationAttempt)"
     }
     private var playbackBlocked: Bool { !presentationCurrent || viewersOpen || constellation != nil || confirmDelete || !operations.pending.isEmpty || deleteError != nil }
 
@@ -121,17 +126,33 @@ struct StoryViewerView: View {
         func current()->Bool {
             !Task.isCancelled&&ownsPresentation&&session.isForeground&&scenePhase == .active&&presentationTarget==target
         }
+        func unavailable() {
+            presentationGrant = nil; presentationStatus = .unavailable
+            machine.linkedPresentationUnavailable(id: target.story, author: target.author)
+        }
         while current(){
             let started=playbackNow
             do {
                 let lease=try await ownerAPI.storyPresentationLease(story:target.story,author:target.author)
                 guard current() else{return}
-                if lease.validForMs == 0 {
-                    presentationGrant = nil; presentationStatus = .unavailable
-                    machine.linkedPresentationUnavailable(id: target.story, author: target.author)
-                    return
+                if lease.validForMs == 0 { unavailable(); return }
+                var lifetime = Int64(lease.validForMs)
+                if let hop = target.linkedHop {
+                    // The ordinary Story lease does not prove the incoming edge.
+                    // The existing linked open checks both stories and the edge
+                    // together, with no media request or view receipt.
+                    do {
+                        _ = try await ownerAPI.openLinkedStory(root:hop.source,target:target.story,author:target.author)
+                    } catch let failure as PulseAPIClient.Failure where failure.kind == .notFound {
+                        guard current() else { return }
+                        unavailable(); return
+                    }
+                    guard current() else { return }
+                    let sourceRemaining = hop.sourceExpiresAtMs - Int64(Date().timeIntervalSince1970 * 1000)
+                    if sourceRemaining <= 0 { unavailable(); return }
+                    lifetime = min(lifetime, sourceRemaining)
                 }
-                let deadline=started+Int64(lease.validForMs)
+                let deadline=started+lifetime
                 let remaining=deadline-playbackNow
                 guard remaining>0 else{presentationGrant=nil;presentationStatus = .retry;return}
                 if receiptReview == nil { receiptReview=PresentationReceiptReview(target:target,proof:lease.receiptPolicy) }

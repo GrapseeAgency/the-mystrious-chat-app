@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import app.pulse.domain.model.PulseApiException
 import app.pulse.domain.repository.PulseRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
@@ -31,6 +32,31 @@ class StoryPresentationAccess internal constructor(
     val receiptPolicyNow: () -> String?,
     val retry: () -> Unit,
 )
+
+/** Renew an existing edge without interpreting a transport failure as revocation. */
+suspend fun PulseRepository.confirmLinkedPresentation(
+    story: String, author: String, hop: StoryViewerStateMachine.StarlinkHop?,
+    targetLease: Result<PulseRepository.SignedStoryPresentation>,
+): Result<PulseRepository.SignedStoryPresentation> {
+    if (hop == null) return targetLease
+    if (hop.target != story || hop.author != author) {
+        return Result.failure(IllegalStateException("Linked Story access could not be confirmed."))
+    }
+    val grant = targetLease.getOrElse { return targetLease }
+    if (grant.validForMs == 0) return targetLease
+    val denied = Result.success(PulseRepository.SignedStoryPresentation(0, null))
+    if (hop.sourceExpiresAtMs <= System.currentTimeMillis()) return denied
+
+    val link = openLinkedStory(hop.source, story, author)
+    currentCoroutineContext().ensureActive()
+    link.exceptionOrNull()?.let { error ->
+        if (error is CancellationException) throw error
+        return if (error is PulseApiException && error.status == 404) denied else Result.failure(error)
+    }
+    val remaining = hop.sourceExpiresAtMs - System.currentTimeMillis()
+    return if (remaining <= 0) denied
+    else Result.success(grant.copy(validForMs = minOf(grant.validForMs.toLong(), remaining).toInt()))
+}
 
 /** Keep content offscreen until an exact fresh grant. The expiry coroutine
  * runs independently of renewal so a stalled connection cannot prolong it. */

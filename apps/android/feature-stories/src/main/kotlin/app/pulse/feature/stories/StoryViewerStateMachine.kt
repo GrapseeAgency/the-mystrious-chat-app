@@ -60,6 +60,11 @@ class StoryViewerStateMachine(
 
     data class PendingViewMark(val storyId: String, val attempt: Int)
     data class StarlinkOrigin(val id: String, val author: String)
+    /** The incoming exact edge is independent of the original feed return point. */
+    data class StarlinkHop(
+        val source: String, val target: String, val author: String,
+        val sourceExpiresAtMs: Long, val visit: Long,
+    )
     data class StarlinkLoss(val id: String, val author: String, val revision: Long)
     enum class StarlinkPlayback { Feed, PlayingLink, LinkFinished, LinkUnavailable }
 
@@ -86,6 +91,7 @@ class StoryViewerStateMachine(
         val revision: Long = 0L,
         val linkedOnly: FlatStory? = null,
         val starlinkOrigin: StarlinkOrigin? = null,
+        val starlinkHop: StarlinkHop? = null,
         val starlinkPlayback: StarlinkPlayback = StarlinkPlayback.Feed,
         val starlinkLoss: StarlinkLoss? = null,
     ) {
@@ -145,7 +151,11 @@ class StoryViewerStateMachine(
             is StoryViewerInput.JumpTo -> base.flat.indexOfFirst{it.story.id==input.storyId && it.userId==base.current?.userId}.let{if(it>=0 && !base.dismissed) goTo(base,it) else base}
             is StoryViewerInput.LeaveOffFeedStory -> if (base.starlinkLoss != null) base
                 else if (base.linkedOnly != null) goTo(base, base.index)
-                else base.copy(starlinkOrigin = null, starlinkPlayback = StarlinkPlayback.Feed, paused = held || blocked)
+                // A canonical feed member reached through a link still needs the
+                // exact edge after returning to the foreground.
+                else if (base.inLinkedVisit && base.starlinkHop != null) base.copy(paused = true).also { lastTickAt = null }
+                else base.copy(starlinkOrigin = null, starlinkHop = null,
+                    starlinkPlayback = StarlinkPlayback.Feed, paused = held || blocked)
             is StoryViewerInput.OpenLinked -> openLinked(base,input)
             is StoryViewerInput.ReturnFromStarlink -> returnFromStarlink(base, input)
             is StoryViewerInput.LinkedPresentationUnavailable -> {
@@ -169,7 +179,7 @@ class StoryViewerStateMachine(
                 base.copy(paused = held || blocked || base.linkFinished || base.starlinkLoss != null).also { lastTickAt = input.nowMs }
             }
             is StoryViewerInput.DragDismiss -> if (base.starlinkLoss != null) base else base.copy(
-                dismissed = true, linkedOnly = null, starlinkOrigin = null,
+                dismissed = true, linkedOnly = null, starlinkOrigin = null, starlinkHop = null,
                 starlinkPlayback = StarlinkPlayback.Feed, pendingMark = null,
             )
             is StoryViewerInput.GroupsUpdated -> onGroupsUpdated(base, input.groups, input.nowMs)
@@ -188,11 +198,12 @@ class StoryViewerStateMachine(
             it.userId == anchor.userId && it.story.expiresAtEpochMs > input.nowMs
         }?.let { StarlinkOrigin(it.story.id, it.userId) }
         val entry = origin?.takeUnless { it.id == input.item.id }
+        val hop = StarlinkHop(input.rootId, input.item.id, input.authorId, anchor.story.expiresAtEpochMs, state.revision)
         val index=state.flat.indexOfFirst{it.story.id==input.item.id && it.userId==input.authorId}
         if(index>=0){
             val fresh=state.flat.mapIndexed{i,entry->if(i==index)entry.copy(story=input.item) else entry}
             return goTo(state.copy(flat=fresh),index).copy(
-                starlinkOrigin = entry, starlinkPlayback = StarlinkPlayback.PlayingLink,
+                starlinkOrigin = entry, starlinkHop = hop, starlinkPlayback = StarlinkPlayback.PlayingLink,
             )
         }
         // Keep an off-page link only while it is the current presentation.
@@ -200,7 +211,7 @@ class StoryViewerStateMachine(
         lastTickAt=null
         val shown = state.copy(
             linkedOnly = anchor.copy(story = input.item), elapsedMs = 0L, starlinkOrigin = entry,
-            starlinkPlayback = StarlinkPlayback.PlayingLink, paused = held || blocked,
+            starlinkHop = hop, starlinkPlayback = StarlinkPlayback.PlayingLink, paused = held || blocked,
         )
         return shown.copy(pendingMark=pendingMarkFor(shown))
     }
@@ -225,7 +236,7 @@ class StoryViewerStateMachine(
         }
         return state.copy(
             index = nextIndex, elapsedMs = 0L, paused = true, linkedOnly = null,
-            starlinkOrigin = origin, starlinkPlayback = StarlinkPlayback.LinkUnavailable,
+            starlinkOrigin = origin, starlinkHop = null, starlinkPlayback = StarlinkPlayback.LinkUnavailable,
             starlinkLoss = StarlinkLoss(lost.story.id, lost.userId, state.revision), pendingMark = null,
         )
     }
@@ -272,13 +283,13 @@ class StoryViewerStateMachine(
     private fun goTo(state: State, target: Int): State {
         if (state.dismissed) return state
         if (target >= state.flat.size) return state.copy(
-            dismissed = true, linkedOnly = null, starlinkOrigin = null,
+            dismissed = true, linkedOnly = null, starlinkOrigin = null, starlinkHop = null,
             starlinkPlayback = StarlinkPlayback.Feed, starlinkLoss = null, pendingMark = null,
         )
         if (target < 0) return state
         lastTickAt = null
         val next = state.copy(
-            index = target, elapsedMs = 0L, linkedOnly = null, starlinkOrigin = null,
+            index = target, elapsedMs = 0L, linkedOnly = null, starlinkOrigin = null, starlinkHop = null,
             starlinkPlayback = StarlinkPlayback.Feed, starlinkLoss = null, paused = held || blocked,
         )
         return next.copy(pendingMark = pendingMarkFor(next))
@@ -337,7 +348,7 @@ class StoryViewerStateMachine(
             found < 0 -> {
                 if (flat.isEmpty()) {
                     state.copy(groups = groups, flat = flat, dismissed = true,
-                        starlinkOrigin = null, starlinkPlayback = StarlinkPlayback.Feed, pendingMark = null)
+                        starlinkOrigin = null, starlinkHop = null, starlinkPlayback = StarlinkPlayback.Feed, pendingMark = null)
                 } else {
                     lastTickAt = null
                     val next = state.copy(
@@ -346,6 +357,7 @@ class StoryViewerStateMachine(
                         index = state.index.coerceAtMost(flat.lastIndex),
                         elapsedMs = 0L,
                         starlinkOrigin = null,
+                        starlinkHop = null,
                         starlinkPlayback = StarlinkPlayback.Feed,
                         paused = held || blocked,
                     )
