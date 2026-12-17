@@ -1,0 +1,909 @@
+{
+  "input_sha": "3b7ae8478bac3db4baa408c77d6a95ab780303d4386c9dede9436ff1bb8d8d56",
+  "edited_sha": "de553fa778980115d570a797da22e46bcb000cb7768f921b6b097a3ebac507f5",
+  "chapter": "scaffold",
+  "unchanged_original_archived_data": {
+    "original_data_digest": "534a5d8d880d7810f4258cbcd7fdb49b6174492527cfebada454913e95e393b4",
+    "unchanged_cameras_digest": "24d98699e54f3d68417b5485dd68ae28e35c6a4dc8ecb62c5673cb4cc38526ba",
+    "original_shapes_digest": "01564cfd6310715468abdbdb035dc413e10b023618519721182f5d9f8b6b717d",
+    "original_annual_actions_digest": "3dee9bb66890a87c3652c8f6724c1d323146c74901f49f37108e25361cd3ac17",
+    "mesh_vertices": 4904185,
+    "key_count": 11274
+  },
+  "temporal_leaf_tracks": {
+    "dates": [
+      839.5,
+      840,
+      840.5
+    ],
+    "banks": {
+      "04 • Leaf fans": {
+        "original_blades_followed": 2680,
+        "original_preselection_donor_binding_counts": [
+          3112,
+          3264,
+          3264
+        ],
+        "maximum_anchor_to_original_point_m": 0.0,
+        "median_width_ratio_at_each_half_frame": [
+          0.8052814302804608,
+          0.8631163852079178,
+          0.9126309315700785
+        ],
+        "p95_width_ratio_change_per_half_frame": 0.06555050121159918,
+        "p95_lift_change_degrees_per_half_frame": 1.5963183519010276,
+        "largest_width_ratio_change_per_half_frame": 0.15842880301482243
+      },
+      "06 • Whip and scaffold foliage": {
+        "original_blades_followed": 1162,
+        "original_preselection_donor_binding_counts": [
+          1342,
+          1348,
+          1353
+        ],
+        "maximum_anchor_to_original_point_m": 0.0,
+        "median_width_ratio_at_each_half_frame": [
+          0.8249901458759248,
+          0.8804030465646453,
+          0.9255354141548731
+        ],
+        "p95_width_ratio_change_per_half_frame": 0.06616114315048077,
+        "p95_lift_change_degrees_per_half_frame": 1.6223111762897604,
+        "largest_width_ratio_change_per_half_frame": 0.06942858621952452
+      },
+      "Nurse wood | alternating serrate blades": {
+        "original_blades_followed": 370,
+        "original_preselection_donor_binding_counts": [
+          477,
+          479,
+          479
+        ],
+        "maximum_anchor_to_original_point_m": 0.0,
+        "median_width_ratio_at_each_half_frame": [
+          0.6964391792616285,
+          0.7587365996551363,
+          0.8213763192381592
+        ],
+        "p95_width_ratio_change_per_half_frame": 0.0659080371334785,
+        "p95_lift_change_degrees_per_half_frame": 1.6306116516508573,
+        "largest_width_ratio_change_per_half_frame": 0.06962279664254267
+      },
+      "Short shoots | alternate foliage": {
+        "original_blades_followed": 378,
+        "original_preselection_donor_binding_counts": [
+          479,
+          479,
+          479
+        ],
+        "maximum_anchor_to_original_point_m": 0.0,
+        "median_width_ratio_at_each_half_frame": [
+          0.7231777929211691,
+          0.7886240635878183,
+          0.8487345294147546
+        ],
+        "p95_width_ratio_change_per_half_frame": 0.06488769572616276,
+        "p95_lift_change_degrees_per_half_frame": 1.5794239059821953,
+        "largest_width_ratio_change_per_half_frame": 0.06928440479108311
+      }
+    }
+  },
+  "native_rows": [
+    {
+      "frame": 801,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {}
+    },
+    {
+      "frame": 802,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {}
+    },
+    {
+      "frame": 827,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "04 • Leaf fans": {
+          "original_visible_instances": 58,
+          "registered_narrower": 30,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 8.864252405010875e-10,
+          "depth_axis_scale_delta": 1.1313492573328254e-09,
+          "minimum_width_beside_original": 0.9927333244465355,
+          "median_true_developing_width_ratio": 0.9998583455168021,
+          "max_native_posture_difference_deg": 0.16028425565917015,
+          "identical_matrices": 7,
+          "original_attached_area_scale_proxy": 0.0015715780718848057,
+          "now_attached_area_scale_proxy": 0.00156520587959536
+        },
+        "Nurse wood | alternating serrate blades": {
+          "original_visible_instances": 37,
+          "registered_narrower": 14,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 5.137424929912981e-10,
+          "depth_axis_scale_delta": 2.6891005221185704e-09,
+          "minimum_width_beside_original": 0.9932589806398079,
+          "median_true_developing_width_ratio": 0.9994923871745427,
+          "max_native_posture_difference_deg": 0.11505570636041033,
+          "identical_matrices": 8,
+          "original_attached_area_scale_proxy": 0.001310722000689306,
+          "now_attached_area_scale_proxy": 0.0013062588677377363
+        },
+        "Short shoots | alternate foliage": {
+          "original_visible_instances": 8,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 1.4945906383172225e-11,
+          "depth_axis_scale_delta": 6.275910531278878e-11,
+          "minimum_width_beside_original": 0.9999995697014236,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 9.2743557084027e-06,
+          "identical_matrices": 6,
+          "original_attached_area_scale_proxy": 7.566066818558578e-07,
+          "now_attached_area_scale_proxy": 7.566065013287134e-07
+        }
+      }
+    },
+    {
+      "frame": 832,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "04 • Leaf fans": {
+          "original_visible_instances": 1836,
+          "registered_narrower": 1696,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 2.4125660469387356e-08,
+          "depth_axis_scale_delta": 6.94246875543314e-08,
+          "minimum_width_beside_original": 0.4551247073999977,
+          "median_true_developing_width_ratio": 0.8348790477156461,
+          "max_native_posture_difference_deg": 14.085886064276703,
+          "identical_matrices": 39,
+          "original_attached_area_scale_proxy": 14.332604641250377,
+          "now_attached_area_scale_proxy": 7.81469093450128
+        },
+        "06 • Whip and scaffold foliage": {
+          "original_visible_instances": 959,
+          "registered_narrower": 888,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 1.574342417542951e-08,
+          "depth_axis_scale_delta": 2.8443957106327744e-08,
+          "minimum_width_beside_original": 0.45598760755622153,
+          "median_true_developing_width_ratio": 0.8080630628566912,
+          "max_native_posture_difference_deg": 14.02500929622009,
+          "identical_matrices": 21,
+          "original_attached_area_scale_proxy": 5.303104583012794,
+          "now_attached_area_scale_proxy": 2.9590545942081623
+        },
+        "Nurse wood | alternating serrate blades": {
+          "original_visible_instances": 302,
+          "registered_narrower": 281,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 3.317429592142318e-08,
+          "depth_axis_scale_delta": 6.388005124868812e-08,
+          "minimum_width_beside_original": 0.4564421140484264,
+          "median_true_developing_width_ratio": 0.600667390057665,
+          "max_native_posture_difference_deg": 13.99775274135386,
+          "identical_matrices": 8,
+          "original_attached_area_scale_proxy": 8.760378738093152,
+          "now_attached_area_scale_proxy": 4.598142589300524
+        },
+        "Short shoots | alternate foliage": {
+          "original_visible_instances": 307,
+          "registered_narrower": 287,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 1.5375330064681947e-08,
+          "depth_axis_scale_delta": 3.898910955202339e-08,
+          "minimum_width_beside_original": 0.45613722774617427,
+          "median_true_developing_width_ratio": 0.663056808203649,
+          "max_native_posture_difference_deg": 14.062550640249363,
+          "identical_matrices": 5,
+          "original_attached_area_scale_proxy": 4.553963220462331,
+          "now_attached_area_scale_proxy": 2.407155093500199
+        }
+      }
+    },
+    {
+      "frame": 836,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "04 • Leaf fans": {
+          "original_visible_instances": 2392,
+          "registered_narrower": 2388,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 7.277632030344705e-08,
+          "depth_axis_scale_delta": 1.4877315723804685e-07,
+          "minimum_width_beside_original": 0.45536278283075843,
+          "median_true_developing_width_ratio": 0.5555184913501678,
+          "max_native_posture_difference_deg": 14.068945100974384,
+          "identical_matrices": 1,
+          "original_attached_area_scale_proxy": 229.898843798504,
+          "now_attached_area_scale_proxy": 153.00105191267835
+        },
+        "06 • Whip and scaffold foliage": {
+          "original_visible_instances": 1331,
+          "registered_narrower": 1331,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 3.787980717984141e-08,
+          "depth_axis_scale_delta": 9.09936047066573e-08,
+          "minimum_width_beside_original": 0.4552449761545789,
+          "median_true_developing_width_ratio": 0.5552032405822948,
+          "max_native_posture_difference_deg": 14.077329830897352,
+          "identical_matrices": 0,
+          "original_attached_area_scale_proxy": 67.69241351014593,
+          "now_attached_area_scale_proxy": 43.08541746347343
+        },
+        "Nurse wood | alternating serrate blades": {
+          "original_visible_instances": 480,
+          "registered_narrower": 480,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 5.7733147484917424e-08,
+          "depth_axis_scale_delta": 1.280282073690131e-07,
+          "minimum_width_beside_original": 0.45528176342168303,
+          "median_true_developing_width_ratio": 0.6401995051754864,
+          "max_native_posture_difference_deg": 14.074879860538273,
+          "identical_matrices": 0,
+          "original_attached_area_scale_proxy": 83.67585359254461,
+          "now_attached_area_scale_proxy": 61.57561715548208
+        },
+        "Short shoots | alternate foliage": {
+          "original_visible_instances": 476,
+          "registered_narrower": 476,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 5.112713413746306e-08,
+          "depth_axis_scale_delta": 1.2115299885540054e-07,
+          "minimum_width_beside_original": 0.4555468698945502,
+          "median_true_developing_width_ratio": 0.6056562810624166,
+          "max_native_posture_difference_deg": 14.055844163804634,
+          "identical_matrices": 0,
+          "original_attached_area_scale_proxy": 51.923630059574336,
+          "now_attached_area_scale_proxy": 36.5694025278031
+        }
+      }
+    },
+    {
+      "frame": 838,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "04 • Leaf fans": {
+          "original_visible_instances": 2838,
+          "registered_narrower": 2829,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 7.222345566049171e-08,
+          "depth_axis_scale_delta": 1.9702132925125682e-07,
+          "minimum_width_beside_original": 0.4554972682208182,
+          "median_true_developing_width_ratio": 0.6774848623325537,
+          "max_native_posture_difference_deg": 14.059675029374288,
+          "identical_matrices": 8,
+          "original_attached_area_scale_proxy": 591.4455766217045,
+          "now_attached_area_scale_proxy": 477.2002774014253
+        },
+        "06 • Whip and scaffold foliage": {
+          "original_visible_instances": 1342,
+          "registered_narrower": 1342,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 5.5061288861679714e-08,
+          "depth_axis_scale_delta": 1.0344756506963648e-07,
+          "minimum_width_beside_original": 0.4570120269620937,
+          "median_true_developing_width_ratio": 0.6894792717165565,
+          "max_native_posture_difference_deg": 14.040766560963219,
+          "identical_matrices": 0,
+          "original_attached_area_scale_proxy": 119.46852825762156,
+          "now_attached_area_scale_proxy": 95.66780366914291
+        },
+        "Nurse wood | alternating serrate blades": {
+          "original_visible_instances": 481,
+          "registered_narrower": 480,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 8.030368525702158e-08,
+          "depth_axis_scale_delta": 2.029752735888124e-07,
+          "minimum_width_beside_original": 0.4559144928625733,
+          "median_true_developing_width_ratio": 0.6491870587359679,
+          "max_native_posture_difference_deg": 14.059914071635157,
+          "identical_matrices": 0,
+          "original_attached_area_scale_proxy": 170.295613587785,
+          "now_attached_area_scale_proxy": 145.6608807412504
+        },
+        "Short shoots | alternate foliage": {
+          "original_visible_instances": 483,
+          "registered_narrower": 483,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 6.106891525803348e-08,
+          "depth_axis_scale_delta": 1.767420804155151e-07,
+          "minimum_width_beside_original": 0.4553283099018535,
+          "median_true_developing_width_ratio": 0.6496903497438538,
+          "max_native_posture_difference_deg": 14.07139895349471,
+          "identical_matrices": 0,
+          "original_attached_area_scale_proxy": 110.67380752970239,
+          "now_attached_area_scale_proxy": 92.95474539241357
+        }
+      }
+    },
+    {
+      "frame": 839.5,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "04 • Leaf fans": {
+          "original_visible_instances": 3112,
+          "registered_narrower": 2979,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 8.509323534688917e-08,
+          "depth_axis_scale_delta": 1.8048930228165005e-07,
+          "minimum_width_beside_original": 0.4568135088579003,
+          "median_true_developing_width_ratio": 0.8357163420882323,
+          "max_native_posture_difference_deg": 13.983620187766292,
+          "identical_matrices": 107,
+          "original_attached_area_scale_proxy": 1017.9262448924699,
+          "now_attached_area_scale_proxy": 910.6158274311682
+        },
+        "06 • Whip and scaffold foliage": {
+          "original_visible_instances": 1342,
+          "registered_narrower": 1342,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 5.6520618629818387e-08,
+          "depth_axis_scale_delta": 1.17810541211405e-07,
+          "minimum_width_beside_original": 0.5063355184747758,
+          "median_true_developing_width_ratio": 0.8692276559991627,
+          "max_native_posture_difference_deg": 12.591280406304676,
+          "identical_matrices": 0,
+          "original_attached_area_scale_proxy": 149.87756780590584,
+          "now_attached_area_scale_proxy": 134.38948112043965
+        },
+        "Nurse wood | alternating serrate blades": {
+          "original_visible_instances": 481,
+          "registered_narrower": 427,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 7.095189480388342e-08,
+          "depth_axis_scale_delta": 1.931090356510623e-07,
+          "minimum_width_beside_original": 0.463354746774059,
+          "median_true_developing_width_ratio": 0.7539358163344329,
+          "max_native_posture_difference_deg": 13.847595589686444,
+          "identical_matrices": 49,
+          "original_attached_area_scale_proxy": 256.42857244879673,
+          "now_attached_area_scale_proxy": 232.06329414247278
+        },
+        "Short shoots | alternate foliage": {
+          "original_visible_instances": 483,
+          "registered_narrower": 444,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 6.666957375056626e-08,
+          "depth_axis_scale_delta": 1.7469474511422334e-07,
+          "minimum_width_beside_original": 0.46863953185288754,
+          "median_true_developing_width_ratio": 0.7934986678894753,
+          "max_native_posture_difference_deg": 13.660866592483407,
+          "identical_matrices": 24,
+          "original_attached_area_scale_proxy": 170.52171830622703,
+          "now_attached_area_scale_proxy": 153.7186884084349
+        }
+      }
+    },
+    {
+      "frame": 840,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "04 • Leaf fans": {
+          "original_visible_instances": 3264,
+          "registered_narrower": 3010,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 1.3234995388522464e-07,
+          "depth_axis_scale_delta": 1.6388811463485808e-07,
+          "minimum_width_beside_original": 0.4593430910159769,
+          "median_true_developing_width_ratio": 0.8775882291710848,
+          "max_native_posture_difference_deg": 13.866024679901132,
+          "identical_matrices": 224,
+          "original_attached_area_scale_proxy": 1183.0936192288118,
+          "now_attached_area_scale_proxy": 1085.4436535115979
+        },
+        "06 • Whip and scaffold foliage": {
+          "original_visible_instances": 1348,
+          "registered_narrower": 1284,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 5.3966255797455176e-08,
+          "depth_axis_scale_delta": 1.3201915427529798e-07,
+          "minimum_width_beside_original": 0.5477928277043095,
+          "median_true_developing_width_ratio": 0.9065482602836235,
+          "max_native_posture_difference_deg": 11.533877219276679,
+          "identical_matrices": 38,
+          "original_attached_area_scale_proxy": 156.31206678415506,
+          "now_attached_area_scale_proxy": 143.8588281485127
+        },
+        "Nurse wood | alternating serrate blades": {
+          "original_visible_instances": 483,
+          "registered_narrower": 396,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 1.0935596339578524e-07,
+          "depth_axis_scale_delta": 1.871885746407287e-07,
+          "minimum_width_beside_original": 0.47478565642333187,
+          "median_true_developing_width_ratio": 0.7830573902972535,
+          "max_native_posture_difference_deg": 13.407608453979886,
+          "identical_matrices": 82,
+          "original_attached_area_scale_proxy": 287.8055651565048,
+          "now_attached_area_scale_proxy": 264.1650205409485
+        },
+        "Short shoots | alternate foliage": {
+          "original_visible_instances": 483,
+          "registered_narrower": 413,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 6.848891020982961e-08,
+          "depth_axis_scale_delta": 1.9790745664494125e-07,
+          "minimum_width_beside_original": 0.48808652862893576,
+          "median_true_developing_width_ratio": 0.8229863388434868,
+          "max_native_posture_difference_deg": 13.08484306297414,
+          "identical_matrices": 60,
+          "original_attached_area_scale_proxy": 192.52328859380435,
+          "now_attached_area_scale_proxy": 176.5520510972228
+        }
+      }
+    },
+    {
+      "frame": 840.5,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "04 • Leaf fans": {
+          "original_visible_instances": 3264,
+          "registered_narrower": 2816,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 8.490689085149938e-08,
+          "depth_axis_scale_delta": 2.1304022945756174e-07,
+          "minimum_width_beside_original": 0.45936005969300725,
+          "median_true_developing_width_ratio": 0.9103871512590563,
+          "max_native_posture_difference_deg": 13.785242675159965,
+          "identical_matrices": 397,
+          "original_attached_area_scale_proxy": 1358.312652877787,
+          "now_attached_area_scale_proxy": 1272.736640193476
+        },
+        "06 • Whip and scaffold foliage": {
+          "original_visible_instances": 1353,
+          "registered_narrower": 1172,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 5.4273239347146784e-08,
+          "depth_axis_scale_delta": 9.06070311001983e-08,
+          "minimum_width_beside_original": 0.6022787308010793,
+          "median_true_developing_width_ratio": 0.9248072101901661,
+          "max_native_posture_difference_deg": 10.144176338527712,
+          "identical_matrices": 158,
+          "original_attached_area_scale_proxy": 158.97869364201853,
+          "now_attached_area_scale_proxy": 149.49266783420984
+        },
+        "Nurse wood | alternating serrate blades": {
+          "original_visible_instances": 483,
+          "registered_narrower": 374,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 8.786991667619759e-08,
+          "depth_axis_scale_delta": 1.9864974465377827e-07,
+          "minimum_width_beside_original": 0.49269968877021286,
+          "median_true_developing_width_ratio": 0.8265651031788868,
+          "max_native_posture_difference_deg": 12.639540580438647,
+          "identical_matrices": 105,
+          "original_attached_area_scale_proxy": 319.822909837839,
+          "now_attached_area_scale_proxy": 297.43762193960254
+        },
+        "Short shoots | alternate foliage": {
+          "original_visible_instances": 483,
+          "registered_narrower": 382,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 7.264092172221126e-08,
+          "depth_axis_scale_delta": 1.5044887735626844e-07,
+          "minimum_width_beside_original": 0.521276569907447,
+          "median_true_developing_width_ratio": 0.8487345294147546,
+          "max_native_posture_difference_deg": 12.236486000506641,
+          "identical_matrices": 90,
+          "original_attached_area_scale_proxy": 215.1384580286997,
+          "now_attached_area_scale_proxy": 200.3699131699754
+        }
+      }
+    },
+    {
+      "frame": 843,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "04 • Leaf fans": {
+          "original_visible_instances": 3264,
+          "registered_narrower": 1517,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 1.0225589530676871e-07,
+          "depth_axis_scale_delta": 2.2760296214396902e-07,
+          "minimum_width_beside_original": 0.5373561222844176,
+          "median_true_developing_width_ratio": 0.9883453648042214,
+          "max_native_posture_difference_deg": 10.934921814014151,
+          "identical_matrices": 1668,
+          "original_attached_area_scale_proxy": 2227.8077077630587,
+          "now_attached_area_scale_proxy": 2205.28419726197
+        },
+        "06 • Whip and scaffold foliage": {
+          "original_visible_instances": 1364,
+          "registered_narrower": 591,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 6.407779373773792e-08,
+          "depth_axis_scale_delta": 7.337475460555964e-08,
+          "minimum_width_beside_original": 0.9155683154065197,
+          "median_true_developing_width_ratio": 0.9891627096692316,
+          "max_native_posture_difference_deg": 2.153494061797021,
+          "identical_matrices": 751,
+          "original_attached_area_scale_proxy": 134.67660842913148,
+          "now_attached_area_scale_proxy": 133.85634263556352
+        },
+        "Nurse wood | alternating serrate blades": {
+          "original_visible_instances": 483,
+          "registered_narrower": 236,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 7.538332935652647e-08,
+          "depth_axis_scale_delta": 2.0965351987811687e-07,
+          "minimum_width_beside_original": 0.7600254804848737,
+          "median_true_developing_width_ratio": 0.9570479076431214,
+          "max_native_posture_difference_deg": 5.979036710382829,
+          "identical_matrices": 240,
+          "original_attached_area_scale_proxy": 471.0919285162692,
+          "now_attached_area_scale_proxy": 462.3535753212136
+        },
+        "Short shoots | alternate foliage": {
+          "original_visible_instances": 488,
+          "registered_narrower": 241,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 6.614686809403025e-08,
+          "depth_axis_scale_delta": 1.0217862456141091e-07,
+          "minimum_width_beside_original": 0.8276599560997617,
+          "median_true_developing_width_ratio": 0.9659211830590485,
+          "max_native_posture_difference_deg": 4.359535002172636,
+          "identical_matrices": 243,
+          "original_attached_area_scale_proxy": 322.42124854503703,
+          "now_attached_area_scale_proxy": 317.6917253652407
+        }
+      }
+    },
+    {
+      "frame": 844,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "04 • Leaf fans": {
+          "original_visible_instances": 3264,
+          "registered_narrower": 908,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 7.188710549055344e-08,
+          "depth_axis_scale_delta": 1.9906120662938065e-07,
+          "minimum_width_beside_original": 0.6298506685545447,
+          "median_true_developing_width_ratio": 0.9938577107359923,
+          "max_native_posture_difference_deg": 8.415989064869322,
+          "identical_matrices": 2274,
+          "original_attached_area_scale_proxy": 2541.116421896142,
+          "now_attached_area_scale_proxy": 2531.6535813155488
+        },
+        "06 • Whip and scaffold foliage": {
+          "original_visible_instances": 1364,
+          "registered_narrower": 353,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 3.738332471359129e-08,
+          "depth_axis_scale_delta": 6.500544813548004e-08,
+          "minimum_width_beside_original": 0.9790455888934227,
+          "median_true_developing_width_ratio": 0.9968677232259433,
+          "max_native_posture_difference_deg": 0.5344595058107219,
+          "identical_matrices": 978,
+          "original_attached_area_scale_proxy": 112.34755084459582,
+          "now_attached_area_scale_proxy": 112.23163971639363
+        },
+        "Nurse wood | alternating serrate blades": {
+          "original_visible_instances": 483,
+          "registered_narrower": 186,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 8.197620182670562e-08,
+          "depth_axis_scale_delta": 1.8540306201408896e-07,
+          "minimum_width_beside_original": 0.8833758050016159,
+          "median_true_developing_width_ratio": 0.9847751585361337,
+          "max_native_posture_difference_deg": 2.9057278500277373,
+          "identical_matrices": 289,
+          "original_attached_area_scale_proxy": 520.7647653070968,
+          "now_attached_area_scale_proxy": 517.2331283140539
+        },
+        "Short shoots | alternate foliage": {
+          "original_visible_instances": 488,
+          "registered_narrower": 181,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 6.397407281699685e-08,
+          "depth_axis_scale_delta": 1.2874461008394178e-07,
+          "minimum_width_beside_original": 0.9312061302317018,
+          "median_true_developing_width_ratio": 0.9911476033490463,
+          "max_native_posture_difference_deg": 1.7128098918334822,
+          "identical_matrices": 298,
+          "original_attached_area_scale_proxy": 356.6425330956258,
+          "now_attached_area_scale_proxy": 355.01721135875766
+        }
+      }
+    },
+    {
+      "frame": 852,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "04 • Leaf fans": {
+          "original_visible_instances": 3841,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 2.0913097891518726e-06,
+          "identical_matrices": 3841,
+          "original_attached_area_scale_proxy": 3753.9269491006003,
+          "now_attached_area_scale_proxy": 3753.9269491006003
+        },
+        "06 • Whip and scaffold foliage": {
+          "original_visible_instances": 617,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.7075472925031877e-06,
+          "identical_matrices": 617,
+          "original_attached_area_scale_proxy": 8.993942088815597,
+          "now_attached_area_scale_proxy": 8.993942088815597
+        },
+        "Nurse wood | alternating serrate blades": {
+          "original_visible_instances": 483,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.7075472925031877e-06,
+          "identical_matrices": 483,
+          "original_attached_area_scale_proxy": 633.6144308119074,
+          "now_attached_area_scale_proxy": 633.6144308119074
+        },
+        "Short shoots | alternate foliage": {
+          "original_visible_instances": 505,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.7075472925031877e-06,
+          "identical_matrices": 505,
+          "original_attached_area_scale_proxy": 435.1496220203411,
+          "now_attached_area_scale_proxy": 435.1496220203411
+        }
+      }
+    },
+    {
+      "frame": 862,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "04 • Leaf fans": {
+          "original_visible_instances": 4701,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.7075472925031877e-06,
+          "identical_matrices": 4701,
+          "original_attached_area_scale_proxy": 4156.869416557101,
+          "now_attached_area_scale_proxy": 4156.869416557101
+        },
+        "06 • Whip and scaffold foliage": {
+          "original_visible_instances": 16,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.2074182697257333e-06,
+          "identical_matrices": 16,
+          "original_attached_area_scale_proxy": 6.674265989222749,
+          "now_attached_area_scale_proxy": 6.674265989222749
+        },
+        "Nurse wood | alternating serrate blades": {
+          "original_visible_instances": 483,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.7075472925031877e-06,
+          "identical_matrices": 483,
+          "original_attached_area_scale_proxy": 633.6144272447739,
+          "now_attached_area_scale_proxy": 633.6144272447739
+        },
+        "Short shoots | alternate foliage": {
+          "original_visible_instances": 511,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.7075472925031877e-06,
+          "identical_matrices": 511,
+          "original_attached_area_scale_proxy": 442.53982686618497,
+          "now_attached_area_scale_proxy": 442.53982686618497
+        }
+      }
+    },
+    {
+      "frame": 907,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {}
+    },
+    {
+      "frame": 936,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "04 • Leaf fans": {
+          "original_visible_instances": 3284,
+          "registered_narrower": 2936,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 2.5768954581284476e-08,
+          "depth_axis_scale_delta": 5.0882203339597254e-08,
+          "minimum_width_beside_original": 0.4556197439831572,
+          "median_true_developing_width_ratio": 0.9431959709653075,
+          "max_native_posture_difference_deg": 14.05215964484656,
+          "identical_matrices": 130,
+          "original_attached_area_scale_proxy": 22.198578331334332,
+          "now_attached_area_scale_proxy": 13.010274895315707
+        }
+      }
+    },
+    {
+      "frame": 940,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "04 • Leaf fans": {
+          "original_visible_instances": 5765,
+          "registered_narrower": 5722,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 6.842758137892702e-08,
+          "depth_axis_scale_delta": 1.0212891132788116e-07,
+          "minimum_width_beside_original": 0.455142129755051,
+          "median_true_developing_width_ratio": 0.5541391624553942,
+          "max_native_posture_difference_deg": 14.084648353619853,
+          "identical_matrices": 15,
+          "original_attached_area_scale_proxy": 445.9441237564522,
+          "now_attached_area_scale_proxy": 273.4355139489193
+        }
+      }
+    },
+    {
+      "frame": 945,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "04 • Leaf fans": {
+          "original_visible_instances": 6343,
+          "registered_narrower": 5812,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 9.785114118976423e-08,
+          "depth_axis_scale_delta": 1.7769999360872646e-07,
+          "minimum_width_beside_original": 0.4593430627581887,
+          "median_true_developing_width_ratio": 0.8813357517364079,
+          "max_native_posture_difference_deg": 13.866025987522299,
+          "identical_matrices": 472,
+          "original_attached_area_scale_proxy": 2865.8079048584423,
+          "now_attached_area_scale_proxy": 2623.643756632596
+        }
+      }
+    },
+    {
+      "frame": 962,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "04 • Leaf fans": {
+          "original_visible_instances": 8429,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 2.0913097891518726e-06,
+          "identical_matrices": 8429,
+          "original_attached_area_scale_proxy": 8215.433907836188,
+          "now_attached_area_scale_proxy": 8215.433907836188
+        }
+      }
+    },
+    {
+      "frame": 1222,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {}
+    },
+    {
+      "frame": 1260,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "04 • Leaf fans": {
+          "original_visible_instances": 29919,
+          "registered_narrower": 27066,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 1.277719450243353e-07,
+          "depth_axis_scale_delta": 2.573954088758157e-07,
+          "minimum_width_beside_original": 0.4555784042706979,
+          "median_true_developing_width_ratio": 0.8792779901939627,
+          "max_native_posture_difference_deg": 14.05986407483058,
+          "identical_matrices": 2593,
+          "original_attached_area_scale_proxy": 14203.124179410257,
+          "now_attached_area_scale_proxy": 13042.940774798679
+        },
+        "Fan | alternate blades": {
+          "original_visible_instances": 8802,
+          "registered_narrower": 7310,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 8.196412881744664e-08,
+          "depth_axis_scale_delta": 2.0050486193579076e-07,
+          "minimum_width_beside_original": 0.45572090412662397,
+          "median_true_developing_width_ratio": 0.9188209971224109,
+          "max_native_posture_difference_deg": 14.053713148877744,
+          "identical_matrices": 1357,
+          "original_attached_area_scale_proxy": 4360.184212351245,
+          "now_attached_area_scale_proxy": 4123.224189367926
+        }
+      }
+    },
+    {
+      "frame": 1269,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "04 • Leaf fans": {
+          "original_visible_instances": 32116,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 2.0642630049749755e-08,
+          "depth_axis_scale_delta": 7.102503796208026e-08,
+          "minimum_width_beside_original": 0.999991299903893,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 0.0001985496459877536,
+          "identical_matrices": 32114,
+          "original_attached_area_scale_proxy": 34474.7293306766,
+          "now_attached_area_scale_proxy": 34474.7293228653
+        },
+        "Fan | alternate blades": {
+          "original_visible_instances": 8972,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 2.291725698100322e-09,
+          "depth_axis_scale_delta": 6.95614481571738e-08,
+          "minimum_width_beside_original": 0.999999564639642,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 9.115808030550376e-06,
+          "identical_matrices": 8971,
+          "original_attached_area_scale_proxy": 8741.769979835497,
+          "now_attached_area_scale_proxy": 8741.769979620625
+        }
+      }
+    },
+    {
+      "frame": 1282,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "04 • Leaf fans": {
+          "original_visible_instances": 32716,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 2.0913097891518726e-06,
+          "identical_matrices": 32716,
+          "original_attached_area_scale_proxy": 35600.269026089176,
+          "now_attached_area_scale_proxy": 35600.269026089176
+        },
+        "Fan | alternate blades": {
+          "original_visible_instances": 8972,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.7075472925031877e-06,
+          "identical_matrices": 8972,
+          "original_attached_area_scale_proxy": 8759.521744578149,
+          "now_attached_area_scale_proxy": 8759.521744578149
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "parent_SHA256": "163c9ae17fc0fee89a84b66b22e8db44f4d61143087aad374106f763f2667b0d",
+  "parent_commit": "3a8b4d0f507aa813e59c6046794786f4f77bb4b6",
+  "master_SHA256": "4cd5ea7799fe8c13be9d73dad83ba3d7aea2a513acca784f4f3ec80b661f06ad",
+  "master_bytes": 103819009,
+  "source_author_SHA256": "d87715a62aaed7c678ab725d8a3c5e9e47d7b7604f2aba6766a9e7459d6ec3ab",
+  "attribute": "Wood record · years from this branch birth",
+  "protected_legacy_before_frame": 1145,
+  "young_material_protected_through_local_year": 1.15,
+  "full_response_at_cohort_year": 6.4,
+  "affected_carriers": [
+    {
+      "scene": "01 • Magnolia | Orchard",
+      "actor": "Field / Feather shoots",
+      "original_group": "Field / Small wood • early shade",
+      "additive_group": "Field / Feather shoots • inherited bark with living years",
+      "source_points": 8193
+    },
+    {
+      "scene": "01 • Magnolia | Orchard",
+      "actor": "Field / Spur wood",
+      "original_group": "Field / Spur wood • living sections",
+      "additive_group": "Field / Spur wood • inherited bark with living years",
+      "source_points": 45976
+    },
+    {
+      "scene": "04 • Anuxeve | Light-trained form",
+      "actor": "Profile / Feather shoots",
+      "original_group": "Profile / Small wood • early shade",
+      "additive_group": "Profile / Feather shoots • inherited bark with living years",
+      "source_points": 7467
+    },
+    {
+      "scene": "04 • Anuxeve | Light-trained form",
+      "actor": "Profile / Spur wood",
+      "original_group": "Profile / Spur wood • living sections",
+      "additive_group": "Profile / Spur wood • inherited bark with living years",
+      "source_points": 13086
+    }
+  ],
+  "Blender": "4.3.2"
+}

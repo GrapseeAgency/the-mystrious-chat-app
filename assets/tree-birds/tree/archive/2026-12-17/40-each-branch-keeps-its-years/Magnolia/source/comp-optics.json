@@ -1,0 +1,5 @@
+{
+ "Sapling-control":{"tag":"04","frame":1058,"stock":"Seedbed •","size":[270,532],"samples":12},
+ "Young-winter":{"tag":"01","frame":2604,"origin":[2.25,-4.45,1.64],"aim":[0,0,1.09],"lens":58,"size":[360,440],"samples":18},
+ "Mature-winter":{"tag":"04","frame":9904,"stock":"Grove • full profile","size":[326,644],"samples":16}
+}

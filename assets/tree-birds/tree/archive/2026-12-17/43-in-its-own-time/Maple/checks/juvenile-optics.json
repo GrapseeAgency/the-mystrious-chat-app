@@ -1,0 +1,253 @@
+{
+  "native_before_after_pairs": [
+    {
+      "mode": "close",
+      "original_optics_equal": true,
+      "color_channel_difference_gt_3_px": 1631,
+      "changed_bounds": [
+        249,
+        127,
+        383,
+        376
+      ],
+      "before": {
+        "source_master_sha256": "92a269d50c96621facfee3eddddbde783f0dd68fd03c5ec48f97768a24c45a57",
+        "role": "before",
+        "png": "6f96712bf098268de95a8786543b1d0f92dd6fff72606ef3582ab3824b9b91da",
+        "settings": {
+          "scene": "Maple | Between the Lobes",
+          "frame": 705.2216186523438,
+          "layer": "Maple portrait · first fork to crown",
+          "camera": "Unstored juvenile branch oblique review lens",
+          "matrix": [
+            [
+              -0.4423145055770874,
+              0.11561878770589828,
+              -0.8893762230873108,
+              -0.3512127995491028
+            ],
+            [
+              -0.8968599438667297,
+              -0.057021159678697586,
+              0.43862369656562805,
+              0.1508268415927887
+            ],
+            [
+              -1.6277718373203243e-07,
+              0.9916555881500244,
+              0.1289152204990387,
+              1.4670230150222778
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "lens": 85.0,
+          "ortho": 6.0,
+          "focus": 0.5406944751739502,
+          "aperture": 2.799999952316284,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            520,
+            390,
+            5
+          ],
+          "exposure": -0.18000000715255737
+        }
+      },
+      "after": {
+        "source_master_sha256": "1f5be5c356d74f451015cd70989f145d77b9161ab8c043fc9020de8841458f78",
+        "role": "after",
+        "png": "a41c04f8c5ace80e47097a1be06fab398e859834991cc8fdd778044a601ff480",
+        "settings": {
+          "scene": "Maple | Between the Lobes",
+          "frame": 705.2216186523438,
+          "layer": "Maple portrait · first fork to crown",
+          "camera": "Unstored juvenile branch oblique review lens",
+          "matrix": [
+            [
+              -0.4423145055770874,
+              0.11561878770589828,
+              -0.8893762230873108,
+              -0.3512127995491028
+            ],
+            [
+              -0.8968599438667297,
+              -0.057021159678697586,
+              0.43862369656562805,
+              0.1508268415927887
+            ],
+            [
+              -1.6277718373203243e-07,
+              0.9916555881500244,
+              0.1289152204990387,
+              1.4670230150222778
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "lens": 85.0,
+          "ortho": 6.0,
+          "focus": 0.5406944751739502,
+          "aperture": 2.799999952316284,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            520,
+            390,
+            5
+          ],
+          "exposure": -0.18000000715255737
+        }
+      },
+      "same_target_frame": 705.2216186523438
+    },
+    {
+      "mode": "phone",
+      "original_optics_equal": true,
+      "color_channel_difference_gt_3_px": 13,
+      "changed_bounds": [
+        158,
+        299,
+        162,
+        304
+      ],
+      "before": {
+        "source_master_sha256": "92a269d50c96621facfee3eddddbde783f0dd68fd03c5ec48f97768a24c45a57",
+        "role": "before",
+        "png": "235e10cb9bb3d22df1b32aefb9338ebd0c2803c54dfc502018b04577283efdac",
+        "settings": {
+          "scene": "Maple | Between the Lobes",
+          "frame": 705.2216186523438,
+          "layer": "Maple portrait · first fork to crown",
+          "camera": "Maple | In the Same Clearing · MC · the same growing crown ·",
+          "matrix": [
+            [
+              0.9986295104026794,
+              -0.012402457185089588,
+              0.05084516853094101,
+              0.7843641042709351
+            ],
+            [
+              0.0523359514772892,
+              0.2366529256105423,
+              -0.9701837301254272,
+              -14.46905517578125
+            ],
+            [
+              -6.77936373705279e-10,
+              0.9715151786804199,
+              0.2369776964187622,
+              4.689764976501465
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "lens": 62.0,
+          "ortho": 2.6916913986206055,
+          "focus": 10.0,
+          "aperture": 2.799999952316284,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            300,
+            650,
+            5
+          ],
+          "exposure": -0.18000000715255737
+        }
+      },
+      "after": {
+        "source_master_sha256": "1f5be5c356d74f451015cd70989f145d77b9161ab8c043fc9020de8841458f78",
+        "role": "after",
+        "png": "5f0b94beb5f65aa6b2d284e05a4cd2c758beca8c1f2806dac607be65048cb226",
+        "settings": {
+          "scene": "Maple | Between the Lobes",
+          "frame": 705.2216186523438,
+          "layer": "Maple portrait · first fork to crown",
+          "camera": "Maple | In the Same Clearing · MC · the same growing crown ·",
+          "matrix": [
+            [
+              0.9986295104026794,
+              -0.012402457185089588,
+              0.05084516853094101,
+              0.7843641042709351
+            ],
+            [
+              0.0523359514772892,
+              0.2366529256105423,
+              -0.9701837301254272,
+              -14.46905517578125
+            ],
+            [
+              -6.77936373705279e-10,
+              0.9715151786804199,
+              0.2369776964187622,
+              4.689764976501465
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "lens": 62.0,
+          "ortho": 2.6916913986206055,
+          "focus": 10.0,
+          "aperture": 2.799999952316284,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            300,
+            650,
+            5
+          ],
+          "exposure": -0.18000000715255737
+        }
+      },
+      "same_target_frame": 705.2216186523438
+    }
+  ],
+  "target_geometry": {
+    "frame": 705.2216186523438,
+    "baseline_tip": [
+      0.14036165084689856,
+      -0.06465157365892082,
+      1.4234430105425417
+    ],
+    "eased_tip": [
+      0.12223557755351067,
+      -0.10113311221357435,
+      1.3796782188583165
+    ],
+    "root": [
+      0.10980829689651728,
+      -0.1266031318809837,
+      1.3488041014643386
+    ],
+    "tip_delta_mm": 59.789749786360275,
+    "actor": "Wood c3a9bde098cd215821ce1a18"
+  },
+  "scope": "Direct small Cycles native stills at exactly one source pose, no reposed camera comparison. Close optical evidence is the visible juvenile change; phone proof is mostly identical because the same short twig is tiny in the inherited whole tree crop. Not rendered animation or app/device playback."
+}

@@ -1,0 +1,1008 @@
+{
+  "title": "Yoshino · The Shape of a New Leaf",
+  "source_commit": "3a8b4d0f507aa813e59c6046794786f4f77bb4b6",
+  "continued_same_individual": true,
+  "paired_physical_readback_between_views": true,
+  "largest_cross_view_floating_report_difference": 1.7763568394002505e-15,
+  "native_readbacks": {
+    "Studio": {
+      "exact_master_sha256": "3ef740ad53ceee0513da9a30d4a7287bcd74a6ae56a6c91112a37e1c489d7af1",
+      "exact_parent_sha256": "e3a815de55a4551ef73c3a5fbaade316f97450c15b6cc3b397e9e01b21c4aba7",
+      "distinct_native_control_and_motion_samples": 94,
+      "new_development_from_first_sapling_to_mature": {
+        "1": {
+          "frame": 1,
+          "existing_leaf_instances": 18,
+          "existing_instances_unfolding": 15,
+          "max_pose_delta_deg": 5.474833458459905,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 3,
+          "original_full_length_max_float_delta": 4.3484504552715464e-08,
+          "normalized_width_by_length_area_proxy_delta_pct": -5.185790941266378
+        },
+        "100": {
+          "frame": 100,
+          "existing_leaf_instances": 53,
+          "existing_instances_unfolding": 53,
+          "max_pose_delta_deg": 13.467652730975127,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 0,
+          "original_full_length_max_float_delta": 2.5327449137968472e-08,
+          "normalized_width_by_length_area_proxy_delta_pct": -38.12037588641826
+        },
+        "836": {
+          "frame": 836,
+          "existing_leaf_instances": 4679,
+          "existing_instances_unfolding": 4675,
+          "max_pose_delta_deg": 14.077329830897352,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 1,
+          "original_full_length_max_float_delta": 7.277632030344705e-08,
+          "normalized_width_by_length_area_proxy_delta_pct": -32.07807525921162
+        },
+        "840": {
+          "frame": 840,
+          "existing_leaf_instances": 5578,
+          "existing_instances_unfolding": 5103,
+          "max_pose_delta_deg": 13.866024679901132,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 404,
+          "original_full_length_max_float_delta": 1.3234995388522464e-07,
+          "normalized_width_by_length_area_proxy_delta_pct": -8.227298168691688
+        },
+        "1408": {
+          "frame": 1408,
+          "existing_leaf_instances": 44493,
+          "existing_instances_unfolding": 44343,
+          "max_pose_delta_deg": 14.094104970049242,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 105,
+          "original_full_length_max_float_delta": 8.772752413399587e-08,
+          "normalized_width_by_length_area_proxy_delta_pct": -23.07375932166632
+        },
+        "1649": {
+          "frame": 1649,
+          "existing_leaf_instances": 44493,
+          "existing_instances_unfolding": 44343,
+          "max_pose_delta_deg": 14.094105224005162,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 105,
+          "original_full_length_max_float_delta": 9.325996153108917e-08,
+          "normalized_width_by_length_area_proxy_delta_pct": -23.07375933646776
+        }
+      },
+      "unchanged_earlier_parent_summer_flight_winter_and_bloom": [
+        {
+          "frame": 67,
+          "existing_leaf_instances": 0,
+          "existing_instances_unfolding": 0,
+          "max_pose_delta_deg": 0.0,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 0,
+          "original_full_length_max_float_delta": 0.0,
+          "normalized_width_by_length_area_proxy_delta_pct": 0.0
+        },
+        {
+          "frame": 127,
+          "existing_leaf_instances": 125,
+          "existing_instances_unfolding": 0,
+          "max_pose_delta_deg": 1.7075472925031877e-06,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 125,
+          "original_full_length_max_float_delta": 0.0,
+          "normalized_width_by_length_area_proxy_delta_pct": 0.0
+        },
+        {
+          "frame": 487,
+          "existing_leaf_instances": 0,
+          "existing_instances_unfolding": 0,
+          "max_pose_delta_deg": 0.0,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 0,
+          "original_full_length_max_float_delta": 0.0,
+          "normalized_width_by_length_area_proxy_delta_pct": 0.0
+        },
+        {
+          "frame": 862,
+          "existing_leaf_instances": 5711,
+          "existing_instances_unfolding": 0,
+          "max_pose_delta_deg": 1.7075472925031877e-06,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 5711,
+          "original_full_length_max_float_delta": 0.0,
+          "normalized_width_by_length_area_proxy_delta_pct": 0.0
+        },
+        {
+          "frame": 1327,
+          "existing_leaf_instances": 0,
+          "existing_instances_unfolding": 0,
+          "max_pose_delta_deg": 0.0,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 0,
+          "original_full_length_max_float_delta": 0.0,
+          "normalized_width_by_length_area_proxy_delta_pct": 0.0
+        },
+        {
+          "frame": 1354,
+          "existing_leaf_instances": 0,
+          "existing_instances_unfolding": 0,
+          "max_pose_delta_deg": 0.0,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 0,
+          "original_full_length_max_float_delta": 0.0,
+          "normalized_width_by_length_area_proxy_delta_pct": 0.0
+        },
+        {
+          "frame": 1456,
+          "existing_leaf_instances": 44493,
+          "existing_instances_unfolding": 0,
+          "max_pose_delta_deg": 2.0913097891518726e-06,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 44493,
+          "original_full_length_max_float_delta": 0.0,
+          "normalized_width_by_length_area_proxy_delta_pct": 0.0
+        },
+        {
+          "frame": 1522,
+          "existing_leaf_instances": 44230,
+          "existing_instances_unfolding": 0,
+          "max_pose_delta_deg": 2.0913097891518726e-06,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 44230,
+          "original_full_length_max_float_delta": 0.0,
+          "normalized_width_by_length_area_proxy_delta_pct": 0.0
+        },
+        {
+          "frame": 1545,
+          "existing_leaf_instances": 27177,
+          "existing_instances_unfolding": 0,
+          "max_pose_delta_deg": 2.0913097891518726e-06,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 27177,
+          "original_full_length_max_float_delta": 0.0,
+          "normalized_width_by_length_area_proxy_delta_pct": 0.0
+        },
+        {
+          "frame": 1567,
+          "existing_leaf_instances": 0,
+          "existing_instances_unfolding": 0,
+          "max_pose_delta_deg": 0.0,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 0,
+          "original_full_length_max_float_delta": 0.0,
+          "normalized_width_by_length_area_proxy_delta_pct": 0.0
+        },
+        {
+          "frame": 1578,
+          "existing_leaf_instances": 0,
+          "existing_instances_unfolding": 0,
+          "max_pose_delta_deg": 0.0,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 0,
+          "original_full_length_max_float_delta": 0.0,
+          "normalized_width_by_length_area_proxy_delta_pct": 0.0
+        },
+        {
+          "frame": 1591,
+          "existing_leaf_instances": 0,
+          "existing_instances_unfolding": 0,
+          "max_pose_delta_deg": 0.0,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 0,
+          "original_full_length_max_float_delta": 0.0,
+          "normalized_width_by_length_area_proxy_delta_pct": 0.0
+        },
+        {
+          "frame": 1688,
+          "existing_leaf_instances": 44493,
+          "existing_instances_unfolding": 0,
+          "max_pose_delta_deg": 2.0913097891518726e-06,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 44493,
+          "original_full_length_max_float_delta": 0.0,
+          "normalized_width_by_length_area_proxy_delta_pct": 0.0
+        },
+        {
+          "frame": 1702,
+          "existing_leaf_instances": 44493,
+          "existing_instances_unfolding": 0,
+          "max_pose_delta_deg": 2.0913097891518726e-06,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 44493,
+          "original_full_length_max_float_delta": 0.0,
+          "normalized_width_by_length_area_proxy_delta_pct": 0.0
+        }
+      ],
+      "unchanged_native_data_signatures": {
+        "original_data_digest": "5993e523d4d4f310ee39d5ee6052316be6ba9a0ccd7c05749badc3d9d9fc8131",
+        "unchanged_cameras_digest": "fddeebed02a23fae0d1dd34b7fa55165e4705ba81385ce0d1159367d95c3714d",
+        "original_shapes_digest": "3a25c697c527d9b0e0a64c18df8a7a63bc53a0ee4e5526c210c805fa4a3dda7e",
+        "original_annual_actions_digest": "84b92a09156a48086652b7bd2db98895187518c191da1fbb051dd0c3ff26c97f",
+        "mesh_vertices": 3717186,
+        "key_count": 11880
+      },
+      "same_leaf_temporal_tracks": {
+        "seed": {
+          "dates": [
+            99.5,
+            100,
+            100.5
+          ],
+          "banks": {
+            "06 • Whip and scaffold foliage": {
+              "original_blades_followed": 13,
+              "original_preselection_donor_binding_counts": [
+                13,
+                13,
+                13
+              ],
+              "original_coincident_donors_excluded_at_each_half_frame": [
+                4,
+                4,
+                4
+              ],
+              "maximum_anchor_to_original_point_m": 0.0,
+              "median_width_ratio_at_each_half_frame": [
+                0.6266633982940283,
+                0.5703394031117323,
+                0.610658856336159
+              ],
+              "p95_width_ratio_change_per_half_frame": 0.1518935324959522,
+              "p95_lift_change_degrees_per_half_frame": 2.7742633154245793,
+              "largest_width_ratio_change_per_half_frame": 0.16533615132927693
+            },
+            "07 • Copper terminal flush": {
+              "original_blades_followed": 5,
+              "original_preselection_donor_binding_counts": [
+                5,
+                5,
+                5
+              ],
+              "original_coincident_donors_excluded_at_each_half_frame": [
+                0,
+                0,
+                0
+              ],
+              "maximum_anchor_to_original_point_m": 0.0,
+              "median_width_ratio_at_each_half_frame": [
+                0.550265162915826,
+                0.5167117579185506,
+                0.5221892512455802
+              ],
+              "p95_width_ratio_change_per_half_frame": 0.1257697647942763,
+              "p95_lift_change_degrees_per_half_frame": 2.4742395508187736,
+              "largest_width_ratio_change_per_half_frame": 0.13913454315379592
+            },
+            "Nurse wood | alternating serrate blades": {
+              "original_blades_followed": 26,
+              "original_preselection_donor_binding_counts": [
+                26,
+                27,
+                27
+              ],
+              "original_coincident_donors_excluded_at_each_half_frame": [
+                4,
+                4,
+                5
+              ],
+              "maximum_anchor_to_original_point_m": 0.0,
+              "median_width_ratio_at_each_half_frame": [
+                0.5865397631321942,
+                0.5633757420128434,
+                0.5760999499750123
+              ],
+              "p95_width_ratio_change_per_half_frame": 0.09721805067873385,
+              "p95_lift_change_degrees_per_half_frame": 2.1322936511523247,
+              "largest_width_ratio_change_per_half_frame": 0.1575822012753304
+            }
+          }
+        },
+        "scaffold": {
+          "dates": [
+            839.5,
+            840,
+            840.5
+          ],
+          "banks": {
+            "04 • Leaf fans": {
+              "original_blades_followed": 2680,
+              "original_preselection_donor_binding_counts": [
+                3112,
+                3264,
+                3264
+              ],
+              "maximum_anchor_to_original_point_m": 0.0,
+              "median_width_ratio_at_each_half_frame": [
+                0.8052814302804608,
+                0.8631163852079178,
+                0.9126309315700785
+              ],
+              "p95_width_ratio_change_per_half_frame": 0.06555050121159918,
+              "p95_lift_change_degrees_per_half_frame": 1.5963183519010276,
+              "largest_width_ratio_change_per_half_frame": 0.15842880301482243,
+              "original_coincident_donors_excluded_at_each_half_frame": [
+                0,
+                0,
+                0
+              ]
+            },
+            "06 • Whip and scaffold foliage": {
+              "original_blades_followed": 1162,
+              "original_preselection_donor_binding_counts": [
+                1342,
+                1348,
+                1353
+              ],
+              "maximum_anchor_to_original_point_m": 0.0,
+              "median_width_ratio_at_each_half_frame": [
+                0.8249901458759248,
+                0.8804030465646453,
+                0.9255354141548731
+              ],
+              "p95_width_ratio_change_per_half_frame": 0.06616114315048077,
+              "p95_lift_change_degrees_per_half_frame": 1.6223111762897604,
+              "largest_width_ratio_change_per_half_frame": 0.06942858621952452,
+              "original_coincident_donors_excluded_at_each_half_frame": [
+                0,
+                0,
+                0
+              ]
+            },
+            "Nurse wood | alternating serrate blades": {
+              "original_blades_followed": 370,
+              "original_preselection_donor_binding_counts": [
+                477,
+                479,
+                479
+              ],
+              "maximum_anchor_to_original_point_m": 0.0,
+              "median_width_ratio_at_each_half_frame": [
+                0.6964391792616285,
+                0.7587365996551363,
+                0.8213763192381592
+              ],
+              "p95_width_ratio_change_per_half_frame": 0.0659080371334785,
+              "p95_lift_change_degrees_per_half_frame": 1.6306116516508573,
+              "largest_width_ratio_change_per_half_frame": 0.06962279664254267,
+              "original_coincident_donors_excluded_at_each_half_frame": [
+                0,
+                0,
+                0
+              ]
+            },
+            "Short shoots | alternate foliage": {
+              "original_blades_followed": 378,
+              "original_preselection_donor_binding_counts": [
+                479,
+                479,
+                479
+              ],
+              "maximum_anchor_to_original_point_m": 0.0,
+              "median_width_ratio_at_each_half_frame": [
+                0.7231777929211691,
+                0.7886240635878183,
+                0.8487345294147546
+              ],
+              "p95_width_ratio_change_per_half_frame": 0.06488769572616276,
+              "p95_lift_change_degrees_per_half_frame": 1.5794239059821953,
+              "largest_width_ratio_change_per_half_frame": 0.06928440479108311,
+              "original_coincident_donors_excluded_at_each_half_frame": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "orchard": {
+          "dates": [
+            1407.5,
+            1408,
+            1408.5
+          ],
+          "banks": {
+            "04 • Leaf fans": {
+              "original_blades_followed": 35411,
+              "original_preselection_donor_binding_counts": [
+                35521,
+                35521,
+                35521
+              ],
+              "maximum_anchor_to_original_point_m": 0.0,
+              "median_width_ratio_at_each_half_frame": [
+                0.5876802600378779,
+                0.599489699212134,
+                0.6139651077484164
+              ],
+              "p95_width_ratio_change_per_half_frame": 0.03470050285951795,
+              "p95_lift_change_degrees_per_half_frame": 0.7708905075352274,
+              "largest_width_ratio_change_per_half_frame": 0.0784247904822547,
+              "original_coincident_donors_excluded_at_each_half_frame": [
+                0,
+                0,
+                0
+              ]
+            },
+            "Fan | alternate blades": {
+              "original_blades_followed": 8437,
+              "original_preselection_donor_binding_counts": [
+                8542,
+                8542,
+                8542
+              ],
+              "maximum_anchor_to_original_point_m": 0.0,
+              "median_width_ratio_at_each_half_frame": [
+                0.6347307859499444,
+                0.6528060781721432,
+                0.674910999376291
+              ],
+              "p95_width_ratio_change_per_half_frame": 0.029517198299746448,
+              "p95_lift_change_degrees_per_half_frame": 0.739008214878483,
+              "largest_width_ratio_change_per_half_frame": 0.07815591604109462,
+              "original_coincident_donors_excluded_at_each_half_frame": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "return": {
+          "dates": [
+            1638.5,
+            1639,
+            1639.5
+          ],
+          "banks": {
+            "04 • Leaf fans": {
+              "original_blades_followed": 27724,
+              "original_preselection_donor_binding_counts": [
+                29452,
+                30427,
+                31286
+              ],
+              "original_coincident_donors_excluded_at_each_half_frame": [
+                0,
+                0,
+                0
+              ],
+              "maximum_anchor_to_original_point_m": 0.0,
+              "median_width_ratio_at_each_half_frame": [
+                0.7438378904105801,
+                0.6780426226959313,
+                0.6241740472080606
+              ],
+              "p95_width_ratio_change_per_half_frame": 0.07104657563567275,
+              "p95_lift_change_degrees_per_half_frame": 1.656057650474176,
+              "largest_width_ratio_change_per_half_frame": 0.07858572833995692
+            },
+            "Fan | alternate blades": {
+              "original_blades_followed": 7180,
+              "original_preselection_donor_binding_counts": [
+                7498,
+                7652,
+                7794
+              ],
+              "original_coincident_donors_excluded_at_each_half_frame": [
+                382,
+                388,
+                393
+              ],
+              "maximum_anchor_to_original_point_m": 0.0,
+              "median_width_ratio_at_each_half_frame": [
+                0.6315452946562068,
+                0.5975214249026916,
+                0.5754835876727262
+              ],
+              "p95_width_ratio_change_per_half_frame": 0.07070154625992872,
+              "p95_lift_change_degrees_per_half_frame": 1.6288607150698804,
+              "largest_width_ratio_change_per_half_frame": 0.07853363579690742
+            }
+          }
+        }
+      }
+    },
+    "Profile": {
+      "exact_master_sha256": "de553fa778980115d570a797da22e46bcb000cb7768f921b6b097a3ebac507f5",
+      "exact_parent_sha256": "3b7ae8478bac3db4baa408c77d6a95ab780303d4386c9dede9436ff1bb8d8d56",
+      "distinct_native_control_and_motion_samples": 94,
+      "new_development_from_first_sapling_to_mature": {
+        "1": {
+          "frame": 1,
+          "existing_leaf_instances": 18,
+          "existing_instances_unfolding": 15,
+          "max_pose_delta_deg": 5.474833458459905,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 3,
+          "original_full_length_max_float_delta": 4.3484504552715464e-08,
+          "normalized_width_by_length_area_proxy_delta_pct": -5.185790941266378
+        },
+        "100": {
+          "frame": 100,
+          "existing_leaf_instances": 53,
+          "existing_instances_unfolding": 53,
+          "max_pose_delta_deg": 13.467652730975127,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 0,
+          "original_full_length_max_float_delta": 2.5327449137968472e-08,
+          "normalized_width_by_length_area_proxy_delta_pct": -38.12037588641826
+        },
+        "836": {
+          "frame": 836,
+          "existing_leaf_instances": 4679,
+          "existing_instances_unfolding": 4675,
+          "max_pose_delta_deg": 14.077329830897352,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 1,
+          "original_full_length_max_float_delta": 7.277632030344705e-08,
+          "normalized_width_by_length_area_proxy_delta_pct": -32.07807525921162
+        },
+        "840": {
+          "frame": 840,
+          "existing_leaf_instances": 5578,
+          "existing_instances_unfolding": 5103,
+          "max_pose_delta_deg": 13.866024679901132,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 404,
+          "original_full_length_max_float_delta": 1.3234995388522464e-07,
+          "normalized_width_by_length_area_proxy_delta_pct": -8.227298168691688
+        },
+        "1408": {
+          "frame": 1408,
+          "existing_leaf_instances": 44493,
+          "existing_instances_unfolding": 44343,
+          "max_pose_delta_deg": 14.094104970049242,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 105,
+          "original_full_length_max_float_delta": 8.772752413399587e-08,
+          "normalized_width_by_length_area_proxy_delta_pct": -23.07375932166632
+        },
+        "1649": {
+          "frame": 1649,
+          "existing_leaf_instances": 44493,
+          "existing_instances_unfolding": 44343,
+          "max_pose_delta_deg": 14.094105224005162,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 105,
+          "original_full_length_max_float_delta": 9.325996153108917e-08,
+          "normalized_width_by_length_area_proxy_delta_pct": -23.07375933646776
+        }
+      },
+      "unchanged_earlier_parent_summer_flight_winter_and_bloom": [
+        {
+          "frame": 67,
+          "existing_leaf_instances": 0,
+          "existing_instances_unfolding": 0,
+          "max_pose_delta_deg": 0.0,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 0,
+          "original_full_length_max_float_delta": 0.0,
+          "normalized_width_by_length_area_proxy_delta_pct": 0.0
+        },
+        {
+          "frame": 127,
+          "existing_leaf_instances": 125,
+          "existing_instances_unfolding": 0,
+          "max_pose_delta_deg": 1.7075472925031877e-06,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 125,
+          "original_full_length_max_float_delta": 0.0,
+          "normalized_width_by_length_area_proxy_delta_pct": 0.0
+        },
+        {
+          "frame": 487,
+          "existing_leaf_instances": 0,
+          "existing_instances_unfolding": 0,
+          "max_pose_delta_deg": 0.0,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 0,
+          "original_full_length_max_float_delta": 0.0,
+          "normalized_width_by_length_area_proxy_delta_pct": 0.0
+        },
+        {
+          "frame": 862,
+          "existing_leaf_instances": 5711,
+          "existing_instances_unfolding": 0,
+          "max_pose_delta_deg": 1.7075472925031877e-06,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 5711,
+          "original_full_length_max_float_delta": 0.0,
+          "normalized_width_by_length_area_proxy_delta_pct": 0.0
+        },
+        {
+          "frame": 1327,
+          "existing_leaf_instances": 0,
+          "existing_instances_unfolding": 0,
+          "max_pose_delta_deg": 0.0,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 0,
+          "original_full_length_max_float_delta": 0.0,
+          "normalized_width_by_length_area_proxy_delta_pct": 0.0
+        },
+        {
+          "frame": 1354,
+          "existing_leaf_instances": 0,
+          "existing_instances_unfolding": 0,
+          "max_pose_delta_deg": 0.0,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 0,
+          "original_full_length_max_float_delta": 0.0,
+          "normalized_width_by_length_area_proxy_delta_pct": 0.0
+        },
+        {
+          "frame": 1456,
+          "existing_leaf_instances": 44493,
+          "existing_instances_unfolding": 0,
+          "max_pose_delta_deg": 2.0913097891518726e-06,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 44493,
+          "original_full_length_max_float_delta": 0.0,
+          "normalized_width_by_length_area_proxy_delta_pct": 0.0
+        },
+        {
+          "frame": 1522,
+          "existing_leaf_instances": 44230,
+          "existing_instances_unfolding": 0,
+          "max_pose_delta_deg": 2.0913097891518726e-06,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 44230,
+          "original_full_length_max_float_delta": 0.0,
+          "normalized_width_by_length_area_proxy_delta_pct": 0.0
+        },
+        {
+          "frame": 1545,
+          "existing_leaf_instances": 27177,
+          "existing_instances_unfolding": 0,
+          "max_pose_delta_deg": 2.0913097891518726e-06,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 27177,
+          "original_full_length_max_float_delta": 0.0,
+          "normalized_width_by_length_area_proxy_delta_pct": 0.0
+        },
+        {
+          "frame": 1567,
+          "existing_leaf_instances": 0,
+          "existing_instances_unfolding": 0,
+          "max_pose_delta_deg": 0.0,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 0,
+          "original_full_length_max_float_delta": 0.0,
+          "normalized_width_by_length_area_proxy_delta_pct": 0.0
+        },
+        {
+          "frame": 1578,
+          "existing_leaf_instances": 0,
+          "existing_instances_unfolding": 0,
+          "max_pose_delta_deg": 0.0,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 0,
+          "original_full_length_max_float_delta": 0.0,
+          "normalized_width_by_length_area_proxy_delta_pct": 0.0
+        },
+        {
+          "frame": 1591,
+          "existing_leaf_instances": 0,
+          "existing_instances_unfolding": 0,
+          "max_pose_delta_deg": 0.0,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 0,
+          "original_full_length_max_float_delta": 0.0,
+          "normalized_width_by_length_area_proxy_delta_pct": 0.0
+        },
+        {
+          "frame": 1688,
+          "existing_leaf_instances": 44493,
+          "existing_instances_unfolding": 0,
+          "max_pose_delta_deg": 2.0913097891518726e-06,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 44493,
+          "original_full_length_max_float_delta": 0.0,
+          "normalized_width_by_length_area_proxy_delta_pct": 0.0
+        },
+        {
+          "frame": 1702,
+          "existing_leaf_instances": 44493,
+          "existing_instances_unfolding": 0,
+          "max_pose_delta_deg": 2.0913097891518726e-06,
+          "max_anchor_delta_m": 0.0,
+          "exact_already_mature_or_flight_matrices": 44493,
+          "original_full_length_max_float_delta": 0.0,
+          "normalized_width_by_length_area_proxy_delta_pct": 0.0
+        }
+      ],
+      "unchanged_native_data_signatures": {
+        "original_data_digest": "534a5d8d880d7810f4258cbcd7fdb49b6174492527cfebada454913e95e393b4",
+        "unchanged_cameras_digest": "24d98699e54f3d68417b5485dd68ae28e35c6a4dc8ecb62c5673cb4cc38526ba",
+        "original_shapes_digest": "01564cfd6310715468abdbdb035dc413e10b023618519721182f5d9f8b6b717d",
+        "original_annual_actions_digest": "3dee9bb66890a87c3652c8f6724c1d323146c74901f49f37108e25361cd3ac17",
+        "mesh_vertices": 4904185,
+        "key_count": 11274
+      },
+      "same_leaf_temporal_tracks": {
+        "seed": {
+          "dates": [
+            99.5,
+            100,
+            100.5
+          ],
+          "banks": {
+            "06 • Whip and scaffold foliage": {
+              "original_blades_followed": 13,
+              "original_preselection_donor_binding_counts": [
+                13,
+                13,
+                13
+              ],
+              "original_coincident_donors_excluded_at_each_half_frame": [
+                4,
+                4,
+                4
+              ],
+              "maximum_anchor_to_original_point_m": 0.0,
+              "median_width_ratio_at_each_half_frame": [
+                0.6266633982940283,
+                0.5703394031117323,
+                0.610658856336159
+              ],
+              "p95_width_ratio_change_per_half_frame": 0.1518935324959522,
+              "p95_lift_change_degrees_per_half_frame": 2.7742633154245793,
+              "largest_width_ratio_change_per_half_frame": 0.16533615132927693
+            },
+            "07 • Copper terminal flush": {
+              "original_blades_followed": 5,
+              "original_preselection_donor_binding_counts": [
+                5,
+                5,
+                5
+              ],
+              "original_coincident_donors_excluded_at_each_half_frame": [
+                0,
+                0,
+                0
+              ],
+              "maximum_anchor_to_original_point_m": 0.0,
+              "median_width_ratio_at_each_half_frame": [
+                0.550265162915826,
+                0.5167117579185506,
+                0.5221892512455802
+              ],
+              "p95_width_ratio_change_per_half_frame": 0.1257697647942763,
+              "p95_lift_change_degrees_per_half_frame": 2.4742395508187736,
+              "largest_width_ratio_change_per_half_frame": 0.13913454315379592
+            },
+            "Nurse wood | alternating serrate blades": {
+              "original_blades_followed": 26,
+              "original_preselection_donor_binding_counts": [
+                26,
+                27,
+                27
+              ],
+              "original_coincident_donors_excluded_at_each_half_frame": [
+                4,
+                4,
+                5
+              ],
+              "maximum_anchor_to_original_point_m": 0.0,
+              "median_width_ratio_at_each_half_frame": [
+                0.5865397631321942,
+                0.5633757420128434,
+                0.5760999499750123
+              ],
+              "p95_width_ratio_change_per_half_frame": 0.09721805067873385,
+              "p95_lift_change_degrees_per_half_frame": 2.1322936511523247,
+              "largest_width_ratio_change_per_half_frame": 0.1575822012753304
+            }
+          }
+        },
+        "scaffold": {
+          "dates": [
+            839.5,
+            840,
+            840.5
+          ],
+          "banks": {
+            "04 • Leaf fans": {
+              "original_blades_followed": 2680,
+              "original_preselection_donor_binding_counts": [
+                3112,
+                3264,
+                3264
+              ],
+              "maximum_anchor_to_original_point_m": 0.0,
+              "median_width_ratio_at_each_half_frame": [
+                0.8052814302804608,
+                0.8631163852079178,
+                0.9126309315700785
+              ],
+              "p95_width_ratio_change_per_half_frame": 0.06555050121159918,
+              "p95_lift_change_degrees_per_half_frame": 1.5963183519010276,
+              "largest_width_ratio_change_per_half_frame": 0.15842880301482243,
+              "original_coincident_donors_excluded_at_each_half_frame": [
+                0,
+                0,
+                0
+              ]
+            },
+            "06 • Whip and scaffold foliage": {
+              "original_blades_followed": 1162,
+              "original_preselection_donor_binding_counts": [
+                1342,
+                1348,
+                1353
+              ],
+              "maximum_anchor_to_original_point_m": 0.0,
+              "median_width_ratio_at_each_half_frame": [
+                0.8249901458759248,
+                0.8804030465646453,
+                0.9255354141548731
+              ],
+              "p95_width_ratio_change_per_half_frame": 0.06616114315048077,
+              "p95_lift_change_degrees_per_half_frame": 1.6223111762897604,
+              "largest_width_ratio_change_per_half_frame": 0.06942858621952452,
+              "original_coincident_donors_excluded_at_each_half_frame": [
+                0,
+                0,
+                0
+              ]
+            },
+            "Nurse wood | alternating serrate blades": {
+              "original_blades_followed": 370,
+              "original_preselection_donor_binding_counts": [
+                477,
+                479,
+                479
+              ],
+              "maximum_anchor_to_original_point_m": 0.0,
+              "median_width_ratio_at_each_half_frame": [
+                0.6964391792616285,
+                0.7587365996551363,
+                0.8213763192381592
+              ],
+              "p95_width_ratio_change_per_half_frame": 0.0659080371334785,
+              "p95_lift_change_degrees_per_half_frame": 1.6306116516508573,
+              "largest_width_ratio_change_per_half_frame": 0.06962279664254267,
+              "original_coincident_donors_excluded_at_each_half_frame": [
+                0,
+                0,
+                0
+              ]
+            },
+            "Short shoots | alternate foliage": {
+              "original_blades_followed": 378,
+              "original_preselection_donor_binding_counts": [
+                479,
+                479,
+                479
+              ],
+              "maximum_anchor_to_original_point_m": 0.0,
+              "median_width_ratio_at_each_half_frame": [
+                0.7231777929211691,
+                0.7886240635878183,
+                0.8487345294147546
+              ],
+              "p95_width_ratio_change_per_half_frame": 0.06488769572616276,
+              "p95_lift_change_degrees_per_half_frame": 1.5794239059821953,
+              "largest_width_ratio_change_per_half_frame": 0.06928440479108311,
+              "original_coincident_donors_excluded_at_each_half_frame": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "orchard": {
+          "dates": [
+            1407.5,
+            1408,
+            1408.5
+          ],
+          "banks": {
+            "04 • Leaf fans": {
+              "original_blades_followed": 35411,
+              "original_preselection_donor_binding_counts": [
+                35521,
+                35521,
+                35521
+              ],
+              "maximum_anchor_to_original_point_m": 0.0,
+              "median_width_ratio_at_each_half_frame": [
+                0.5876802600378779,
+                0.599489699212134,
+                0.6139651077484164
+              ],
+              "p95_width_ratio_change_per_half_frame": 0.03470050285951795,
+              "p95_lift_change_degrees_per_half_frame": 0.7708905075352274,
+              "largest_width_ratio_change_per_half_frame": 0.0784247904822547,
+              "original_coincident_donors_excluded_at_each_half_frame": [
+                0,
+                0,
+                0
+              ]
+            },
+            "Fan | alternate blades": {
+              "original_blades_followed": 8437,
+              "original_preselection_donor_binding_counts": [
+                8542,
+                8542,
+                8542
+              ],
+              "maximum_anchor_to_original_point_m": 0.0,
+              "median_width_ratio_at_each_half_frame": [
+                0.6347307859499444,
+                0.6528060781721432,
+                0.674910999376291
+              ],
+              "p95_width_ratio_change_per_half_frame": 0.029517198299746448,
+              "p95_lift_change_degrees_per_half_frame": 0.739008214878483,
+              "largest_width_ratio_change_per_half_frame": 0.07815591604109462,
+              "original_coincident_donors_excluded_at_each_half_frame": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "return": {
+          "dates": [
+            1638.5,
+            1639,
+            1639.5
+          ],
+          "banks": {
+            "04 • Leaf fans": {
+              "original_blades_followed": 27724,
+              "original_preselection_donor_binding_counts": [
+                29452,
+                30427,
+                31286
+              ],
+              "original_coincident_donors_excluded_at_each_half_frame": [
+                0,
+                0,
+                0
+              ],
+              "maximum_anchor_to_original_point_m": 0.0,
+              "median_width_ratio_at_each_half_frame": [
+                0.7438378904105801,
+                0.6780426226959313,
+                0.6241740472080606
+              ],
+              "p95_width_ratio_change_per_half_frame": 0.07104657563567275,
+              "p95_lift_change_degrees_per_half_frame": 1.656057650474176,
+              "largest_width_ratio_change_per_half_frame": 0.07858572833995692
+            },
+            "Fan | alternate blades": {
+              "original_blades_followed": 7180,
+              "original_preselection_donor_binding_counts": [
+                7498,
+                7652,
+                7794
+              ],
+              "original_coincident_donors_excluded_at_each_half_frame": [
+                382,
+                388,
+                393
+              ],
+              "maximum_anchor_to_original_point_m": 0.0,
+              "median_width_ratio_at_each_half_frame": [
+                0.6315452946562068,
+                0.5975214249026916,
+                0.5754835876727262
+              ],
+              "p95_width_ratio_change_per_half_frame": 0.07070154625992872,
+              "p95_lift_change_degrees_per_half_frame": 1.6288607150698804,
+              "largest_width_ratio_change_per_half_frame": 0.07853363579690742
+            }
+          }
+        }
+      }
+    }
+  },
+  "matched_native_view_count": 5,
+  "source_stations": 47488,
+  "edited_original_banks": 6,
+  "original_rolled_templates": 22,
+  "scope": "The same graft-to-orchard wood and attachment sites preserved. Leaf-width and petiole posture change during the original scalar growth envelope. Sampled native analysis and render, not clinical biology, real climate, device proof or collision simulation."
+}

@@ -1,0 +1,9 @@
+{
+  "only": "native editable, native receipts, authoring and readback source; review images excluded",
+  "master_SHA256": "4cd5ea7799fe8c13be9d73dad83ba3d7aea2a513acca784f4f3ec80b661f06ad",
+  "temporary_native_images": [
+    "Mature-winter",
+    "Sapling-control",
+    "Young-winter"
+  ]
+}

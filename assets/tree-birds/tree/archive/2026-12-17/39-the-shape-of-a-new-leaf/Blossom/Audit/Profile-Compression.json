@@ -1,0 +1,13 @@
+{
+  "initial_native_save": {
+    "bytes": 109071808,
+    "sha256": "700cdcf377b8d440d4343557e1ffb7ebb4d89c677657325a9e209fc5ff468f30"
+  },
+  "portable": {
+    "bytes": 92070092,
+    "sha256": "de553fa778980115d570a797da22e46bcb000cb7768f921b6b097a3ebac507f5"
+  },
+  "decoded_sha256_both": "8e895c4873465ced6d27b96e0092d5f8b2b71f9d814eb988b60c1a9aa7f698fb",
+  "exact_decoded_stream_match": true,
+  "encoding": "zstd 1.5.7 -T2 -10 --long=26"
+}

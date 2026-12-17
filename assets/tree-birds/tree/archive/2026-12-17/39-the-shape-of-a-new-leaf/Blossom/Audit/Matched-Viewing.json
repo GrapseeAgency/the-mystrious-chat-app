@@ -1,0 +1,308 @@
+{
+  "exact_views": [
+    {
+      "view": "Studio",
+      "frame": 100.0,
+      "shot": "graft",
+      "original_native_camera": "Yoshino | growing leader",
+      "native_optics": [
+        50.0,
+        36.0,
+        24.0,
+        0.0,
+        0.0,
+        0.10000000149011612,
+        1000.0,
+        true,
+        18.0,
+        2.8009462356567383
+      ],
+      "exact_world_camera": [
+        [
+          0.7547094821929932,
+          -0.03165530413389206,
+          0.6552949547767639,
+          11.809124946594238
+        ],
+        [
+          0.6560591459274292,
+          0.03641514480113983,
+          -0.7538304924964905,
+          -13.58471965789795
+        ],
+        [
+          7.211107089233337e-08,
+          0.9988352656364441,
+          0.048250604420900345,
+          1.778084635734558
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "size": [
+        460,
+        600
+      ],
+      "strong_rgb_delta_pixels": 79,
+      "near_rgb_delta_pixels": 173,
+      "original_canonical_input": "e3a815de55a4551ef73c3a5fbaade316f97450c15b6cc3b397e9e01b21c4aba7",
+      "comparison_input": "3ef740ad53ceee0513da9a30d4a7287bcd74a6ae56a6c91112a37e1c489d7af1",
+      "image_hashes": [
+        "928bb9c311a85003ac3fd6a39c012bd92a384abe9ec5d17e987fd97d19239dac",
+        "6ac15385b7d9faab58a26347349fc71b9931d2d9e6778fc74bb0f77ab8cf04ce"
+      ]
+    },
+    {
+      "view": "Studio",
+      "frame": 840.0,
+      "shot": "scaffold",
+      "original_native_camera": "Yoshino | whole specimen",
+      "native_optics": [
+        50.0,
+        36.0,
+        24.0,
+        0.0,
+        0.0,
+        0.10000000149011612,
+        1000.0,
+        false,
+        10.0,
+        2.799999952316284
+      ],
+      "exact_world_camera": [
+        [
+          0.7547094821929932,
+          -0.06815101951360703,
+          0.6525097489356995,
+          11.655856132507324
+        ],
+        [
+          0.6560591459274292,
+          0.07839865237474442,
+          -0.7506264448165894,
+          -13.717951774597168
+        ],
+        [
+          7.211107089233337e-08,
+          0.9945899248123169,
+          0.10387930274009705,
+          5.900000095367432
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "size": [
+        470,
+        600
+      ],
+      "strong_rgb_delta_pixels": 43,
+      "near_rgb_delta_pixels": 719,
+      "original_canonical_input": "e3a815de55a4551ef73c3a5fbaade316f97450c15b6cc3b397e9e01b21c4aba7",
+      "comparison_input": "3ef740ad53ceee0513da9a30d4a7287bcd74a6ae56a6c91112a37e1c489d7af1",
+      "image_hashes": [
+        "4f65334424cb360afbfee19c7348d3cb6af82c2dde2f7db2b2792b43da3ce465",
+        "83d3c180d36e3b0710aa681ffabb71ee56748e23bc8e038a4e1d72fd73bcfb53"
+      ]
+    },
+    {
+      "view": "Studio",
+      "frame": 103.0,
+      "shot": "detail",
+      "original_native_camera": "TEMP original leaf midrib comparison",
+      "native_optics": [
+        81.0,
+        36.0,
+        24.0,
+        0.0,
+        0.0,
+        0.004999999888241291,
+        1000.0,
+        false,
+        10.0,
+        2.799999952316284
+      ],
+      "exact_world_camera": [
+        [
+          0.7436478137969971,
+          0.5969076156616211,
+          -0.301146537065506,
+          0.04942196607589722
+        ],
+        [
+          -0.6685715913772583,
+          0.6639364957809448,
+          -0.33496326208114624,
+          -0.013702556490898132
+        ],
+        [
+          5.022838323043288e-08,
+          0.450432687997818,
+          0.8928104043006897,
+          1.534247875213623
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "size": [
+        540,
+        430
+      ],
+      "strong_rgb_delta_pixels": 5235,
+      "near_rgb_delta_pixels": 6548,
+      "original_canonical_input": "e3a815de55a4551ef73c3a5fbaade316f97450c15b6cc3b397e9e01b21c4aba7",
+      "comparison_input": "3ef740ad53ceee0513da9a30d4a7287bcd74a6ae56a6c91112a37e1c489d7af1",
+      "image_hashes": [
+        "d689ac9aef2fd30398864d272308e78bd4c482b973f96b01cb0857748dec5676",
+        "5ad5eb4eb66c7cb53040d25f9ed6f9992f91c6d87f0a9b54bfb7cdc7a979d235"
+      ]
+    },
+    {
+      "view": "Studio",
+      "frame": 1408.0,
+      "shot": "orchard",
+      "original_native_camera": "Yoshino | at the garden wall",
+      "native_optics": [
+        50.0,
+        36.0,
+        24.0,
+        0.0,
+        0.0,
+        0.10000000149011612,
+        1000.0,
+        false,
+        10.0,
+        2.799999952316284
+      ],
+      "exact_world_camera": [
+        [
+          0.7547094821929932,
+          -0.06815101951360703,
+          0.6525097489356995,
+          11.655860900878906
+        ],
+        [
+          0.6560591459274292,
+          0.07839865237474442,
+          -0.7506264448165894,
+          -13.7179536819458
+        ],
+        [
+          7.211107089233337e-08,
+          0.9945899248123169,
+          0.10387930274009705,
+          5.899953842163086
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "size": [
+        510,
+        630
+      ],
+      "strong_rgb_delta_pixels": 2214,
+      "near_rgb_delta_pixels": 10599,
+      "original_canonical_input": "e3a815de55a4551ef73c3a5fbaade316f97450c15b6cc3b397e9e01b21c4aba7",
+      "comparison_input": "3ef740ad53ceee0513da9a30d4a7287bcd74a6ae56a6c91112a37e1c489d7af1",
+      "image_hashes": [
+        "eb65ddcebd0ed2a6113cae3ef7774aa8d4e7aadb0f7cc2b7d4f8feb92e4cabec",
+        "08238a15f1e2ef0251d48dbffb91ee383dd6f96f422d2f5af2178708f273ca63"
+      ]
+    },
+    {
+      "view": "Profile",
+      "frame": 1649.0,
+      "shot": "portrait",
+      "original_native_camera": "Profile | 390 × 844",
+      "native_optics": [
+        50.0,
+        36.0,
+        24.0,
+        0.0,
+        0.0,
+        0.10000000149011612,
+        1000.0,
+        false,
+        10.0,
+        2.799999952316284
+      ],
+      "exact_world_camera": [
+        [
+          0.406736820936203,
+          -0.25180724263191223,
+          0.8781561851501465,
+          14.635178565979004
+        ],
+        [
+          0.9135453701019287,
+          0.11211192607879639,
+          -0.3909805119037628,
+          -7.745254039764404
+        ],
+        [
+          -4.923992946714861e-08,
+          0.9612616896629333,
+          0.2756373882293701,
+          7.690479278564453
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "size": [
+        390,
+        844
+      ],
+      "strong_rgb_delta_pixels": 2284,
+      "near_rgb_delta_pixels": 9130,
+      "original_canonical_input": "3b7ae8478bac3db4baa408c77d6a95ab780303d4386c9dede9436ff1bb8d8d56",
+      "comparison_input": "de553fa778980115d570a797da22e46bcb000cb7768f921b6b097a3ebac507f5",
+      "image_hashes": [
+        "cee9a3c3643b7ab019f08daa52a0f09c5322bf61a14d41cf948fecceb11a24b2",
+        "fe616cc30d2a3050adfe9db9e572133aec10785114f19b02b81702e9ca0d1380"
+      ]
+    }
+  ],
+  "temporary_original_leaf_anchor": {
+    "target": [
+      0.17590343952178955,
+      0.12698200345039368,
+      1.159267544746399
+    ],
+    "view": [
+      -0.30114638805389404,
+      -0.33496326208114624,
+      0.8928104043006897
+    ],
+    "distance": 0.42,
+    "lens": 81.0,
+    "old_real_pivot": [
+      0.1883488893508911,
+      0.10940718650817871,
+      1.160544514656067
+    ],
+    "old_template": "Blade 04 | source leaf",
+    "old_bank": "Nurse wood | alternating serrate blades",
+    "nearby_original_leaves": 8,
+    "frame": 103.0
+  },
+  "scope": "Both exact shipped Blender bodies reopened. Original cameras unchanged; temporary macro registered actual original leaf pivot and not saved. Image deltas are descriptive, not canopy area or physical-device claims."
+}

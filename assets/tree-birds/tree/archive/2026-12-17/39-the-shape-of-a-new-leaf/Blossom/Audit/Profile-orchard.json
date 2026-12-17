@@ -1,0 +1,526 @@
+{
+  "input_sha": "3b7ae8478bac3db4baa408c77d6a95ab780303d4386c9dede9436ff1bb8d8d56",
+  "edited_sha": "de553fa778980115d570a797da22e46bcb000cb7768f921b6b097a3ebac507f5",
+  "chapter": "orchard",
+  "unchanged_original_archived_data": {
+    "original_data_digest": "534a5d8d880d7810f4258cbcd7fdb49b6174492527cfebada454913e95e393b4",
+    "unchanged_cameras_digest": "24d98699e54f3d68417b5485dd68ae28e35c6a4dc8ecb62c5673cb4cc38526ba",
+    "original_shapes_digest": "01564cfd6310715468abdbdb035dc413e10b023618519721182f5d9f8b6b717d",
+    "original_annual_actions_digest": "3dee9bb66890a87c3652c8f6724c1d323146c74901f49f37108e25361cd3ac17",
+    "mesh_vertices": 4904185,
+    "key_count": 11274
+  },
+  "temporal_leaf_tracks": {
+    "dates": [
+      1407.5,
+      1408,
+      1408.5
+    ],
+    "banks": {
+      "04 • Leaf fans": {
+        "original_blades_followed": 35411,
+        "original_preselection_donor_binding_counts": [
+          35521,
+          35521,
+          35521
+        ],
+        "maximum_anchor_to_original_point_m": 0.0,
+        "median_width_ratio_at_each_half_frame": [
+          0.5876802600378779,
+          0.599489699212134,
+          0.6139651077484164
+        ],
+        "p95_width_ratio_change_per_half_frame": 0.03470050285951795,
+        "p95_lift_change_degrees_per_half_frame": 0.7708905075352274,
+        "largest_width_ratio_change_per_half_frame": 0.0784247904822547
+      },
+      "Fan | alternate blades": {
+        "original_blades_followed": 8437,
+        "original_preselection_donor_binding_counts": [
+          8542,
+          8542,
+          8542
+        ],
+        "maximum_anchor_to_original_point_m": 0.0,
+        "median_width_ratio_at_each_half_frame": [
+          0.6347307859499444,
+          0.6528060781721432,
+          0.674910999376291
+        ],
+        "p95_width_ratio_change_per_half_frame": 0.029517198299746448,
+        "p95_lift_change_degrees_per_half_frame": 0.739008214878483,
+        "largest_width_ratio_change_per_half_frame": 0.07815591604109462
+      }
+    }
+  },
+  "native_rows": [
+    {
+      "frame": 1326,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {}
+    },
+    {
+      "frame": 1327,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {}
+    },
+    {
+      "frame": 1354,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {}
+    },
+    {
+      "frame": 1382,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "04 • Leaf fans": {
+          "original_visible_instances": 360,
+          "registered_narrower": 211,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 4.973577459599365e-09,
+          "depth_axis_scale_delta": 5.4145927116944215e-09,
+          "minimum_width_beside_original": 0.9012304789939514,
+          "median_true_developing_width_ratio": 0.9996120588179861,
+          "max_native_posture_difference_deg": 2.4465266823793597,
+          "identical_matrices": 53,
+          "original_attached_area_scale_proxy": 0.04359487080182761,
+          "now_attached_area_scale_proxy": 0.04237898354775822
+        },
+        "Fan | alternate blades": {
+          "original_visible_instances": 239,
+          "registered_narrower": 159,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 2.9383770347446436e-09,
+          "depth_axis_scale_delta": 7.263344738162036e-09,
+          "minimum_width_beside_original": 0.8991082626790415,
+          "median_true_developing_width_ratio": 0.9985159505553559,
+          "max_native_posture_difference_deg": 2.5975677250914626,
+          "identical_matrices": 39,
+          "original_attached_area_scale_proxy": 0.049837797825614344,
+          "now_attached_area_scale_proxy": 0.04783268650977409
+        }
+      }
+    },
+    {
+      "frame": 1398,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "04 • Leaf fans": {
+          "original_visible_instances": 30427,
+          "registered_narrower": 28865,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 7.106179822358172e-08,
+          "depth_axis_scale_delta": 1.3447062807703247e-07,
+          "minimum_width_beside_original": 0.45503457495196664,
+          "median_true_developing_width_ratio": 0.7032645840448868,
+          "max_native_posture_difference_deg": 14.093279168114398,
+          "identical_matrices": 508,
+          "original_attached_area_scale_proxy": 793.35921670701,
+          "now_attached_area_scale_proxy": 443.9151818915411
+        },
+        "Fan | alternate blades": {
+          "original_visible_instances": 8040,
+          "registered_narrower": 7758,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 4.718586288365856e-08,
+          "depth_axis_scale_delta": 1.2266323912157873e-07,
+          "minimum_width_beside_original": 0.45510467814213007,
+          "median_true_developing_width_ratio": 0.6098920323542719,
+          "max_native_posture_difference_deg": 14.087312500480307,
+          "identical_matrices": 78,
+          "original_attached_area_scale_proxy": 275.19792896201454,
+          "now_attached_area_scale_proxy": 157.71483552983477
+        }
+      }
+    },
+    {
+      "frame": 1404,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "04 • Leaf fans": {
+          "original_visible_instances": 35383,
+          "registered_narrower": 35256,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 8.51945693991496e-08,
+          "depth_axis_scale_delta": 1.7947390806849484e-07,
+          "minimum_width_beside_original": 0.455031454581357,
+          "median_true_developing_width_ratio": 0.5556851507992846,
+          "max_native_posture_difference_deg": 14.092523025058139,
+          "identical_matrices": 39,
+          "original_attached_area_scale_proxy": 3715.716590391322,
+          "now_attached_area_scale_proxy": 2427.842724004105
+        },
+        "Fan | alternate blades": {
+          "original_visible_instances": 8893,
+          "registered_narrower": 8853,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 7.400797052969921e-08,
+          "depth_axis_scale_delta": 1.7170653721088058e-07,
+          "minimum_width_beside_original": 0.4551492827061255,
+          "median_true_developing_width_ratio": 0.5684699937957638,
+          "max_native_posture_difference_deg": 14.085060320518709,
+          "identical_matrices": 11,
+          "original_attached_area_scale_proxy": 1114.3278740692454,
+          "now_attached_area_scale_proxy": 771.2829423011957
+        }
+      }
+    },
+    {
+      "frame": 1407.5,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "04 • Leaf fans": {
+          "original_visible_instances": 35521,
+          "registered_narrower": 35483,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 9.96609741399368e-08,
+          "depth_axis_scale_delta": 2.53165984842596e-07,
+          "minimum_width_beside_original": 0.4550090805204222,
+          "median_true_developing_width_ratio": 0.588103122824441,
+          "max_native_posture_difference_deg": 14.094116595777734,
+          "identical_matrices": 23,
+          "original_attached_area_scale_proxy": 7185.220773056328,
+          "now_attached_area_scale_proxy": 5359.646733413432
+        },
+        "Fan | alternate blades": {
+          "original_visible_instances": 8972,
+          "registered_narrower": 8918,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 8.518208416408157e-08,
+          "depth_axis_scale_delta": 2.1602912025908694e-07,
+          "minimum_width_beside_original": 0.45521907450146004,
+          "median_true_developing_width_ratio": 0.6372405714475886,
+          "max_native_posture_difference_deg": 14.079171988490442,
+          "identical_matrices": 41,
+          "original_attached_area_scale_proxy": 2021.9100946200103,
+          "now_attached_area_scale_proxy": 1595.685044085998
+        }
+      }
+    },
+    {
+      "frame": 1408,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "04 • Leaf fans": {
+          "original_visible_instances": 35521,
+          "registered_narrower": 35451,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 8.772752413399587e-08,
+          "depth_axis_scale_delta": 2.288679309403463e-07,
+          "minimum_width_beside_original": 0.45500949368416777,
+          "median_true_developing_width_ratio": 0.5998496901207353,
+          "max_native_posture_difference_deg": 14.094104970049242,
+          "identical_matrices": 46,
+          "original_attached_area_scale_proxy": 7802.42180036775,
+          "now_attached_area_scale_proxy": 5928.89031049828
+        },
+        "Fan | alternate blades": {
+          "original_visible_instances": 8972,
+          "registered_narrower": 8892,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 7.706578109001327e-08,
+          "depth_axis_scale_delta": 1.625508565528122e-07,
+          "minimum_width_beside_original": 0.45521907895970104,
+          "median_true_developing_width_ratio": 0.6551095957483823,
+          "max_native_posture_difference_deg": 14.079171306434963,
+          "identical_matrices": 59,
+          "original_attached_area_scale_proxy": 2177.798699455473,
+          "now_attached_area_scale_proxy": 1748.518131424129
+        }
+      }
+    },
+    {
+      "frame": 1408.5,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "04 • Leaf fans": {
+          "original_visible_instances": 35521,
+          "registered_narrower": 35414,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 1.0885075685251877e-07,
+          "depth_axis_scale_delta": 2.0347440310430898e-07,
+          "minimum_width_beside_original": 0.455070107699348,
+          "median_true_developing_width_ratio": 0.6139980030823121,
+          "max_native_posture_difference_deg": 14.090984068409748,
+          "identical_matrices": 82,
+          "original_attached_area_scale_proxy": 8449.664261537044,
+          "now_attached_area_scale_proxy": 6538.306285155906
+        },
+        "Fan | alternate blades": {
+          "original_visible_instances": 8972,
+          "registered_narrower": 8869,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 7.89482892393778e-08,
+          "depth_axis_scale_delta": 2.1867178645607055e-07,
+          "minimum_width_beside_original": 0.45523034369217574,
+          "median_true_developing_width_ratio": 0.6755148670995402,
+          "max_native_posture_difference_deg": 14.078880656631743,
+          "identical_matrices": 87,
+          "original_attached_area_scale_proxy": 2339.8387549117874,
+          "now_attached_area_scale_proxy": 1910.0247974418244
+        }
+      }
+    },
+    {
+      "frame": 1411,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "04 • Leaf fans": {
+          "original_visible_instances": 35521,
+          "registered_narrower": 34892,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 1.1589110582299611e-07,
+          "depth_axis_scale_delta": 2.4588801150748907e-07,
+          "minimum_width_beside_original": 0.45518189121537295,
+          "median_true_developing_width_ratio": 0.7188070294915201,
+          "max_native_posture_difference_deg": 14.082778759311108,
+          "identical_matrices": 535,
+          "original_attached_area_scale_proxy": 12111.661371634566,
+          "now_attached_area_scale_proxy": 10179.543817316831
+        },
+        "Fan | alternate blades": {
+          "original_visible_instances": 8972,
+          "registered_narrower": 8602,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 8.094406989123115e-08,
+          "depth_axis_scale_delta": 1.824816837636689e-07,
+          "minimum_width_beside_original": 0.4551084639151348,
+          "median_true_developing_width_ratio": 0.7872700239364849,
+          "max_native_posture_difference_deg": 14.087111163674633,
+          "identical_matrices": 323,
+          "original_attached_area_scale_proxy": 3232.769544040683,
+          "now_attached_area_scale_proxy": 2836.720325877515
+        }
+      }
+    },
+    {
+      "frame": 1414,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "04 • Leaf fans": {
+          "original_visible_instances": 35521,
+          "registered_narrower": 32839,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 1.2919307712522254e-07,
+          "depth_axis_scale_delta": 2.369922096345789e-07,
+          "minimum_width_beside_original": 0.45544023917082677,
+          "median_true_developing_width_ratio": 0.8568603299330676,
+          "max_native_posture_difference_deg": 14.063429625526426,
+          "identical_matrices": 2380,
+          "original_attached_area_scale_proxy": 17271.72207800724,
+          "now_attached_area_scale_proxy": 15667.442394184505
+        },
+        "Fan | alternate blades": {
+          "original_visible_instances": 8972,
+          "registered_narrower": 7771,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 1.3198650261614375e-07,
+          "depth_axis_scale_delta": 2.4567344181214423e-07,
+          "minimum_width_beside_original": 0.4553286527254387,
+          "median_true_developing_width_ratio": 0.90116431516441,
+          "max_native_posture_difference_deg": 14.075675915638477,
+          "identical_matrices": 1084,
+          "original_attached_area_scale_proxy": 4433.465790812548,
+          "now_attached_area_scale_proxy": 4138.237910171466
+        }
+      }
+    },
+    {
+      "frame": 1420,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "04 • Leaf fans": {
+          "original_visible_instances": 35521,
+          "registered_narrower": 20275,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 1.3025831702151436e-07,
+          "depth_axis_scale_delta": 2.5654095381355546e-07,
+          "minimum_width_beside_original": 0.48441847279041006,
+          "median_true_developing_width_ratio": 0.9766108784059611,
+          "max_native_posture_difference_deg": 12.827848687562891,
+          "identical_matrices": 14491,
+          "original_attached_area_scale_proxy": 28218.6620013759,
+          "now_attached_area_scale_proxy": 27697.81330551397
+        },
+        "Fan | alternate blades": {
+          "original_visible_instances": 8972,
+          "registered_narrower": 4167,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 8.272088991567728e-08,
+          "depth_axis_scale_delta": 2.3789379310912295e-07,
+          "minimum_width_beside_original": 0.4773494184015283,
+          "median_true_developing_width_ratio": 0.9818703268418598,
+          "max_native_posture_difference_deg": 13.302580000492442,
+          "identical_matrices": 4603,
+          "original_attached_area_scale_proxy": 6778.742898515769,
+          "now_attached_area_scale_proxy": 6698.835084487249
+        }
+      }
+    },
+    {
+      "frame": 1430,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "04 • Leaf fans": {
+          "original_visible_instances": 35521,
+          "registered_narrower": 665,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 9.731533601176068e-08,
+          "depth_axis_scale_delta": 1.8962350423201713e-07,
+          "minimum_width_beside_original": 0.9344926931957396,
+          "median_true_developing_width_ratio": 0.9992465568706652,
+          "max_native_posture_difference_deg": 1.4894222522423735,
+          "identical_matrices": 34713,
+          "original_attached_area_scale_proxy": 38371.57954994394,
+          "now_attached_area_scale_proxy": 38370.27640132785
+        },
+        "Fan | alternate blades": {
+          "original_visible_instances": 8972,
+          "registered_narrower": 206,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 8.069494683571321e-08,
+          "depth_axis_scale_delta": 1.6020678006434252e-07,
+          "minimum_width_beside_original": 0.9382448768952475,
+          "median_true_developing_width_ratio": 0.9974545294024226,
+          "max_native_posture_difference_deg": 1.571798978712714,
+          "identical_matrices": 8749,
+          "original_attached_area_scale_proxy": 8625.049256956987,
+          "now_attached_area_scale_proxy": 8624.39682518763
+        }
+      }
+    },
+    {
+      "frame": 1456,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "04 • Leaf fans": {
+          "original_visible_instances": 35521,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 2.0913097891518726e-06,
+          "identical_matrices": 35521,
+          "original_attached_area_scale_proxy": 39212.436919448155,
+          "now_attached_area_scale_proxy": 39212.436919448155
+        },
+        "Fan | alternate blades": {
+          "original_visible_instances": 8972,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.7075472925031877e-06,
+          "identical_matrices": 8972,
+          "original_attached_area_scale_proxy": 8759.521742592298,
+          "now_attached_area_scale_proxy": 8759.521742592298
+        }
+      }
+    },
+    {
+      "frame": 1490,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "04 • Leaf fans": {
+          "original_visible_instances": 35521,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 2.0913097891518726e-06,
+          "identical_matrices": 35521,
+          "original_attached_area_scale_proxy": 39173.877626088564,
+          "now_attached_area_scale_proxy": 39173.877626088564
+        },
+        "Fan | alternate blades": {
+          "original_visible_instances": 8972,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 2.0913097891518726e-06,
+          "identical_matrices": 8972,
+          "original_attached_area_scale_proxy": 8744.01165317294,
+          "now_attached_area_scale_proxy": 8744.01165317294
+        }
+      }
+    },
+    {
+      "frame": 1522,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "04 • Leaf fans": {
+          "original_visible_instances": 35339,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 2.0913097891518726e-06,
+          "identical_matrices": 35339,
+          "original_attached_area_scale_proxy": 21754.035592079337,
+          "now_attached_area_scale_proxy": 21754.035592079337
+        },
+        "Fan | alternate blades": {
+          "original_visible_instances": 8891,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.7075472925031877e-06,
+          "identical_matrices": 8891,
+          "original_attached_area_scale_proxy": 4695.990969282887,
+          "now_attached_area_scale_proxy": 4695.990969282887
+        }
+      }
+    },
+    {
+      "frame": 1545,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "04 • Leaf fans": {
+          "original_visible_instances": 21874,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 2.0913097891518726e-06,
+          "identical_matrices": 21874,
+          "original_attached_area_scale_proxy": 4240.438025432284,
+          "now_attached_area_scale_proxy": 4240.438025432284
+        },
+        "Fan | alternate blades": {
+          "original_visible_instances": 5303,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.7075472925031877e-06,
+          "identical_matrices": 5303,
+          "original_attached_area_scale_proxy": 757.4495572210668,
+          "now_attached_area_scale_proxy": 757.4495572210668
+        }
+      }
+    },
+    {
+      "frame": 1567,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {}
+    }
+  ]
+}

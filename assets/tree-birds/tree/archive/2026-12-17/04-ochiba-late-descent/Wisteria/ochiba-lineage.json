@@ -1,0 +1,23 @@
+{
+  "master_sha256": "347b310abd6d7d0f2b60cbe5a4a9cf01f28cdaf2932e1274abd0d63c3a476e8d",
+  "parent_sha256": "417eb9d91ac685db21db916d9657a903ae3e36c7ddfb7a6a29ddbff026604e88",
+  "identical_inherited_counters": {
+    "objects": 12595,
+    "meshes": 11529,
+    "shape keys": 7536,
+    "actions": 16972,
+    "materials": 87
+  },
+  "identical_inherited_fingerprint_domains": {
+    "plant objects": "648f0e1b1ce7484c65b53d0532c670be2e172c419297ba4a60b8c6967e588e1f",
+    "optics": "52946c2b930a161aa72eeaaa29df9b5624da1406f6ca07c2114f2a9657851048",
+    "original object driver links": "fe747c7426e12af99305e1ca8a4034c1b915becafd7381bed1240e7caaee0cb6",
+    "native editable surfaces": "9189c1751796ba1e354093131ac64b178ecf623bfe0b6fb463494dfd618fc38c",
+    "Awase native pair-opening byte colours": "5e6646a86e2daedc5ed81674baf742fa2d27fddcbf2c57b549a0d7bb6b77ac99",
+    "shape coordinates": "440878445e3161b16c52d3b7069c4f722e4acf75bbc4a42754ebba06100db1fa",
+    "stored action curves": "5286353369b394ed0429aca53e088fca79e9ec558cb0284945a089392fd8745e",
+    "original scene and calendar": "fb5fd7da0307ef6635738c28b7442f011c2c5bbb82f740e350a6b8d18976fa4b",
+    "assigned materials and existing optics": "7fcb1179d467c7601d770a848e539f67e692da4ac4a7f2263cd13119e953ec7d"
+  },
+  "scope": "Normalized exact SHA comparison of stored object and camera settings, polygon and edge topology, original shape positions, actions, scene ranges and timeline strips, stored material-node links/values. Includes the actual saved Awase per-vertex colour fields and its original modifier inputs. Includes both earlier Tare pod controls and Awase opening colours. Excludes only new Ochiba actor/material cages and substituted visibility-only action copies; old original donor actions read verbatim. Source donor fake-user storage metadata is normalized. No app or global collision claim."
+}

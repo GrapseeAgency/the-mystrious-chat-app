@@ -1,0 +1,568 @@
+{
+  "editable_sha256": "1f5be5c356d74f451015cd70989f145d77b9161ab8c043fc9020de8841458f78",
+  "same_root_id": "1c73bbb2b483902c68e1709e",
+  "source_native_scenes": [
+    [
+      "Maple | Where the Wing Fell · origin",
+      1,
+      168
+    ],
+    [
+      "Maple | Between the Lobes",
+      1,
+      3120
+    ],
+    [
+      "Maple | One continuous life",
+      1,
+      3287
+    ]
+  ],
+  "inherited_native_handoff_strips": [
+    [
+      "01 · From the samara to the living tip",
+      "Maple | Where the Wing Fell · origin",
+      "Where the Wing Fell | OA · Lift from the seedbed",
+      1,
+      168,
+      "CAMERA"
+    ],
+    [
+      "02 · Same seedling across the years",
+      "Maple | Between the Lobes",
+      "F · From the first fork",
+      168,
+      3288,
+      "CAMERA"
+    ]
+  ],
+  "ages_and_four_adult_seasons": {
+    "seedling": {
+      "scene": "Maple | Where the Wing Fell · origin",
+      "frame": 124,
+      "root_id": "1c73bbb2b483902c68e1709e",
+      "root_ring_diameter_mm": 4.576816848795716,
+      "root_ring_center_m": [
+        5.67422744097712e-05,
+        6.667216075584292e-05,
+        1.1572154619443609e-05
+      ],
+      "wood_vertex_count": 144,
+      "original_look_positions": [
+        {
+          "view": "portrait",
+          "stored_name": "Maple | In the Same Clearing · MO · from wing to the first fo",
+          "matrix": [
+            [
+              0.9986295104026794,
+              -0.016345413401722908,
+              0.04971799626946449,
+              0.0696558877825737
+            ],
+            [
+              0.0523359477519989,
+              0.31188908219337463,
+              -0.9486759901046753,
+              -1.5345685482025146
+            ],
+            [
+              2.9603983708881287e-09,
+              0.9499778747558594,
+              0.3123171031475067,
+              0.6512532830238342
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "focal_mm": 62.0,
+          "ortho_scale": 0.34312883019447327,
+          "shift": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "view": "orchard",
+          "stored_name": "Where the Wing Fell | OA · Lift from the seedbed",
+          "matrix": [
+            [
+              0.9730783104896545,
+              -0.06348203122615814,
+              0.22155967354774475,
+              0.24975331127643585
+            ],
+            [
+              0.2304748147726059,
+              0.26802483201026917,
+              -0.9354379773139954,
+              -1.003502368927002
+            ],
+            [
+              2.4862130132419225e-08,
+              0.96131831407547,
+              0.27544015645980835,
+              0.5035130381584167
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "focal_mm": 82.0,
+          "ortho_scale": 6.0,
+          "shift": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "juvenile": {
+      "scene": "Maple | Between the Lobes",
+      "frame": 760,
+      "root_id": "1c73bbb2b483902c68e1709e",
+      "root_ring_diameter_mm": 35.66928831711053,
+      "root_ring_center_m": [
+        0.00033133994838863146,
+        0.0002223021283498383,
+        0.00012942871308041504
+      ],
+      "wood_vertex_count": 144,
+      "original_look_positions": [
+        {
+          "view": "portrait",
+          "stored_name": "Maple | In the Same Clearing · MC · the same growing crown ·",
+          "matrix": [
+            [
+              0.9986295104026794,
+              -0.012351532466709614,
+              0.05085756629705429,
+              1.2547272443771362
+            ],
+            [
+              0.0523359552025795,
+              0.23568123579025269,
+              -0.970420241355896,
+              -21.379714965820312
+            ],
+            [
+              -1.0895147006806383e-09,
+              0.9717519879341125,
+              0.23600468039512634,
+              6.922322750091553
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "focal_mm": 62.0,
+          "ortho_scale": 3.972181797027588,
+          "shift": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "view": "orchard",
+          "stored_name": "F · From the first fork",
+          "matrix": [
+            [
+              0.9783263206481934,
+              -0.03062465600669384,
+              0.20479196310043335,
+              2.016777276992798
+            ],
+            [
+              0.20706911385059357,
+              0.14469017088413239,
+              -0.9675678014755249,
+              -9.172597885131836
+            ],
+            [
+              1.3106691731934461e-08,
+              0.9890031218528748,
+              0.14789561927318573,
+              2.5193588733673096
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "focal_mm": 86.0,
+          "ortho_scale": 6.0,
+          "shift": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "spring": {
+      "scene": "Maple | Between the Lobes",
+      "frame": 2846,
+      "root_id": "1c73bbb2b483902c68e1709e",
+      "root_ring_diameter_mm": 286.49222821201704,
+      "root_ring_center_m": [
+        0.00019001342752744677,
+        0.00024147234671545448,
+        0.00026233605512970826
+      ],
+      "wood_vertex_count": 144,
+      "original_look_positions": [
+        {
+          "view": "portrait",
+          "stored_name": "Maple | In the Same Clearing · MC · the same growing crown ·",
+          "matrix": [
+            [
+              0.9986295104026794,
+              -0.010702499188482761,
+              0.05122995749115944,
+              2.480809211730957
+            ],
+            [
+              0.0523359514772892,
+              0.2042158544063568,
+              -0.9775258898735046,
+              -46.7552490234375
+            ],
+            [
+              2.7319413398174675e-10,
+              0.9788673520088196,
+              0.2044961154460907,
+              13.060033798217773
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "focal_mm": 62.0,
+          "ortho_scale": 7.3933210372924805,
+          "shift": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "view": "orchard",
+          "stored_name": "F · From the first fork",
+          "matrix": [
+            [
+              0.9783263206481934,
+              -0.040427304804325104,
+              0.2030842900276184,
+              3.762381076812744
+            ],
+            [
+              0.2070690542459488,
+              0.19100421667099,
+              -0.9594997763633728,
+              -17.959402084350586
+            ],
+            [
+              3.450899654922068e-08,
+              0.9807563424110413,
+              0.1952356994152069,
+              5.833348274230957
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "focal_mm": 86.0,
+          "ortho_scale": 6.0,
+          "shift": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "summer": {
+      "scene": "Maple | Between the Lobes",
+      "frame": 2897,
+      "root_id": "1c73bbb2b483902c68e1709e",
+      "root_ring_diameter_mm": 287.39294016975816,
+      "root_ring_center_m": [
+        0.00018999098665517522,
+        0.00024146155465132324,
+        0.0002621089779495378
+      ],
+      "wood_vertex_count": 144,
+      "original_look_positions": [
+        {
+          "view": "portrait",
+          "stored_name": "Maple | In the Same Clearing · MC · the same growing crown ·",
+          "matrix": [
+            [
+              0.9986295104026794,
+              -0.010702499188482761,
+              0.05122995749115944,
+              2.480809211730957
+            ],
+            [
+              0.0523359514772892,
+              0.2042158544063568,
+              -0.9775258898735046,
+              -46.7552490234375
+            ],
+            [
+              2.7319413398174675e-10,
+              0.9788673520088196,
+              0.2044961154460907,
+              13.060033798217773
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "focal_mm": 62.0,
+          "ortho_scale": 7.3933210372924805,
+          "shift": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "view": "orchard",
+          "stored_name": "F · From the first fork",
+          "matrix": [
+            [
+              0.9783263206481934,
+              -0.040427304804325104,
+              0.2030842900276184,
+              3.762381076812744
+            ],
+            [
+              0.2070690542459488,
+              0.19100421667099,
+              -0.9594997763633728,
+              -17.959402084350586
+            ],
+            [
+              3.450899654922068e-08,
+              0.9807563424110413,
+              0.1952356994152069,
+              5.833348274230957
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "focal_mm": 86.0,
+          "ortho_scale": 6.0,
+          "shift": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "autumn": {
+      "scene": "Maple | Between the Lobes",
+      "frame": 2972,
+      "root_id": "1c73bbb2b483902c68e1709e",
+      "root_ring_diameter_mm": 287.7390362920443,
+      "root_ring_center_m": [
+        0.00018997565075551393,
+        0.00024146272335201502,
+        0.0002621885923872469
+      ],
+      "wood_vertex_count": 144,
+      "original_look_positions": [
+        {
+          "view": "portrait",
+          "stored_name": "Maple | In the Same Clearing · MC · the same growing crown ·",
+          "matrix": [
+            [
+              0.9986295104026794,
+              -0.010702499188482761,
+              0.05122995749115944,
+              2.480809211730957
+            ],
+            [
+              0.0523359514772892,
+              0.2042158544063568,
+              -0.9775258898735046,
+              -46.7552490234375
+            ],
+            [
+              2.7319413398174675e-10,
+              0.9788673520088196,
+              0.2044961154460907,
+              13.060033798217773
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "focal_mm": 62.0,
+          "ortho_scale": 7.3933210372924805,
+          "shift": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "view": "orchard",
+          "stored_name": "F · From the first fork",
+          "matrix": [
+            [
+              0.9783263206481934,
+              -0.040427304804325104,
+              0.2030842900276184,
+              3.762381076812744
+            ],
+            [
+              0.2070690542459488,
+              0.19100421667099,
+              -0.9594997763633728,
+              -17.959402084350586
+            ],
+            [
+              3.450899654922068e-08,
+              0.9807563424110413,
+              0.1952356994152069,
+              5.833348274230957
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "focal_mm": 86.0,
+          "ortho_scale": 6.0,
+          "shift": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "winter": {
+      "scene": "Maple | Between the Lobes",
+      "frame": 3004,
+      "root_id": "1c73bbb2b483902c68e1709e",
+      "root_ring_diameter_mm": 287.7389961201955,
+      "root_ring_center_m": [
+        0.00018997802362719085,
+        0.0002414617929389351,
+        0.0002623199197842041
+      ],
+      "wood_vertex_count": 144,
+      "original_look_positions": [
+        {
+          "view": "portrait",
+          "stored_name": "Maple | In the Same Clearing · MC · the same growing crown ·",
+          "matrix": [
+            [
+              0.9986295104026794,
+              -0.010702499188482761,
+              0.05122995749115944,
+              2.480809211730957
+            ],
+            [
+              0.0523359514772892,
+              0.2042158544063568,
+              -0.9775258898735046,
+              -46.7552490234375
+            ],
+            [
+              2.7319413398174675e-10,
+              0.9788673520088196,
+              0.2044961154460907,
+              13.060033798217773
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "focal_mm": 62.0,
+          "ortho_scale": 7.3933210372924805,
+          "shift": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "view": "orchard",
+          "stored_name": "F · From the first fork",
+          "matrix": [
+            [
+              0.9783263206481934,
+              -0.040427304804325104,
+              0.2030842900276184,
+              3.762381076812744
+            ],
+            [
+              0.2070690542459488,
+              0.19100421667099,
+              -0.9594997763633728,
+              -17.959402084350586
+            ],
+            [
+              3.450899654922068e-08,
+              0.9807563424110413,
+              0.1952356994152069,
+              5.833348274230957
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "focal_mm": 86.0,
+          "ortho_scale": 6.0,
+          "shift": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  },
+  "unchanged_historic_ring_diameters_mm": {
+    "seedling": 4.576816848795716,
+    "juvenile": 35.66928831711053,
+    "spring": 286.49222821201704,
+    "summer": 287.39294016975816,
+    "autumn": 287.7390362920443,
+    "winter": 287.7389961201955
+  },
+  "mature_phone_camera_matrix_max_delta": 0.0,
+  "new_render_count": 0,
+  "scope": "Fresh exact geometry and stored optics checks at six age/season samples. The original Moss parent had 12 native stills at these sampled stages; those are inherited optical evidence, not new candidate renders or continuous playback. Only the four bounded juvenile extensions are new in this pass; earlier sapling and adult seasonal poses are an exact ancestry check."
+}

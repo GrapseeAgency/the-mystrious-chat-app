@@ -1,0 +1,62 @@
+{
+  "actual_native_pixels": {
+    "Sapling-control": {
+      "dimensions": [
+        270,
+        532
+      ],
+      "changed_RGB_pixels": 0,
+      "RGB_differences_over_8": 0,
+      "peak_RGB_difference": 0,
+      "native_alpha_margins_LRTB_px": [
+        [
+          107,
+          57,
+          328,
+          22
+        ],
+        [
+          107,
+          57,
+          328,
+          22
+        ]
+      ],
+      "changed_alpha_pixels": 0
+    },
+    "Young-winter": {
+      "dimensions": [
+        360,
+        440
+      ],
+      "changed_RGB_pixels": 1307,
+      "RGB_differences_over_8": 8,
+      "peak_RGB_difference": 10
+    },
+    "Mature-winter": {
+      "dimensions": [
+        326,
+        644
+      ],
+      "changed_RGB_pixels": 22297,
+      "RGB_differences_over_8": 6897,
+      "peak_RGB_difference": 42,
+      "native_alpha_margins_LRTB_px": [
+        [
+          11,
+          7,
+          134,
+          31
+        ],
+        [
+          11,
+          7,
+          134,
+          31
+        ]
+      ],
+      "changed_alpha_pixels": 0
+    }
+  },
+  "scope": "Same optical setup and tree geometry. Native cameras are not device screenshots. Some inexact denoising/shadows can affect pixels away from the editable material."
+}

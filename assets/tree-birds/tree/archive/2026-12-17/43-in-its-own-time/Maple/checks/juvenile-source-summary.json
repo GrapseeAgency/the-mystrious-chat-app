@@ -1,0 +1,270 @@
+{
+  "parent_sha256": "92a269d50c96621facfee3eddddbde783f0dd68fd03c5ec48f97768a24c45a57",
+  "exact_full_survey_sha256": "020d78f63fe3511931864be88451858639d0138fef3e5e3cb816c6037b3e719f",
+  "total_existing_wood_axes": 2889,
+  "surveyed_candidate_axes": 911,
+  "original_leaf_correspondence_rows": 5508,
+  "selected_axes": [
+    {
+      "name": "Wood c3a9bde098cd215821ce1a18",
+      "organ_id": "c3a9bde098cd215821ce1a18",
+      "source_parent": "c5b791ddfb8b947b9a0f5c35",
+      "typ": "framework",
+      "birth": 702.2491228070176,
+      "end": 705.2216231774604,
+      "duration": 2.9725003704428445,
+      "old_visibility": true,
+      "old_first_extension_per_frame": 0.33642029762268066,
+      "old_last_extension_per_frame": 0.33642029762268066,
+      "length_m": 0.09750002893391248,
+      "root_radius_mm": 0.718367093504581,
+      "outer_z_m": 1.3965097665786743,
+      "old_advance_values": [
+        0.0,
+        0.12498718500137329,
+        0.24999487400054932,
+        0.49998974800109863,
+        0.7500051259994507,
+        0.874992311000824,
+        1.0
+      ],
+      "old_internode_track": [
+        [
+          702.2491455078125,
+          1.0,
+          "LINEAR"
+        ],
+        [
+          705.2216186523438,
+          0.0,
+          "LINEAR"
+        ]
+      ],
+      "static_leaf_pair_stations": [],
+      "known_child_axes": [
+        {
+          "axis": "b524c65591c107991fdd1641",
+          "born": 709.4532630886174,
+          "ty": "proximal-axillary"
+        },
+        {
+          "axis": "ecd5b1a03671dc3cb0d2357f",
+          "born": 709.8076078044254,
+          "ty": "proximal-axillary"
+        }
+      ],
+      "other_direct_owner_objects": [
+        "source-scar d3d8e96391b9d20f528ce611",
+        "source-scar 67d1cba1412107cd136688c9",
+        "source-scar 57380bebed98afa422c6085e",
+        "source-scar 45299f0b1792db41a96b59e8",
+        "source-scar fed52e73611fd82f55e4560f",
+        "source-scar 3c7719ecc304965e81cad395"
+      ],
+      "old_radial_brace": true,
+      "original_modifier_names": [
+        [
+          "Breeze | shared branch space",
+          "LATTICE"
+        ]
+      ],
+      "most_tip_shape_delta_mm": 97.49270042439322
+    },
+    {
+      "name": "Wood 98d12ff50aff5751e80ef0ab",
+      "organ_id": "98d12ff50aff5751e80ef0ab",
+      "source_parent": "b71803737e7deaa49ec0eb4b",
+      "typ": "framework",
+      "birth": 857.7017543859649,
+      "end": 860.6742528714109,
+      "duration": 2.9724984854459535,
+      "old_visibility": true,
+      "old_first_extension_per_frame": 0.33642029762268066,
+      "old_last_extension_per_frame": 0.33642029762268066,
+      "length_m": 0.09749986194951317,
+      "root_radius_mm": 0.718369199396627,
+      "outer_z_m": 1.674075961112976,
+      "old_advance_values": [
+        0.0,
+        0.12498718500137329,
+        0.24999487400054932,
+        0.49998974800109863,
+        0.7500051259994507,
+        0.874992311000824,
+        1.0
+      ],
+      "old_internode_track": [
+        [
+          857.7017822265625,
+          1.0,
+          "LINEAR"
+        ],
+        [
+          860.6742553710938,
+          0.0,
+          "LINEAR"
+        ]
+      ],
+      "static_leaf_pair_stations": [],
+      "known_child_axes": [
+        {
+          "axis": "61f7a8348619563c999219a7",
+          "born": 863.5782292343295,
+          "ty": "proximal-axillary"
+        },
+        {
+          "axis": "bc66ffa05266dd44debcd71f",
+          "born": 866.5279590144652,
+          "ty": "proximal-axillary"
+        }
+      ],
+      "other_direct_owner_objects": [
+        "source-scar e4fd76ea647dd96f7f8e6875",
+        "source-scar 5e182e5fb90d226fb2063b88",
+        "source-scar 5486049b5eefb8b272e52f9c",
+        "source-scar 683f8d8b63667ae5bf582096",
+        "source-scar 3bcf65aae9a4777072dedd7e",
+        "source-scar 20ca7d14ed3c897a0867ab36"
+      ],
+      "old_radial_brace": true,
+      "original_modifier_names": [
+        [
+          "Breeze | shared branch space",
+          "LATTICE"
+        ]
+      ],
+      "most_tip_shape_delta_mm": 97.49254887942004
+    },
+    {
+      "name": "Wood 6b262d6c5a5a8622c11df9a8",
+      "organ_id": "6b262d6c5a5a8622c11df9a8",
+      "source_parent": "ebdd4ae9b6ad2acd24a4e5cc",
+      "typ": "framework",
+      "birth": 895.4280701754386,
+      "end": 898.1530702082212,
+      "duration": 2.725000032782532,
+      "old_visibility": true,
+      "old_first_extension_per_frame": 0.3669757843017578,
+      "old_last_extension_per_frame": 0.3669757843017578,
+      "length_m": 0.07500000715459207,
+      "root_radius_mm": 0.5981119767920315,
+      "outer_z_m": 1.695022702217102,
+      "old_advance_values": [
+        0.0,
+        0.12498319149017334,
+        0.24998879432678223,
+        0.5,
+        0.7499887943267822,
+        0.8749943971633911,
+        1.0
+      ],
+      "old_internode_track": [
+        [
+          895.4281005859375,
+          1.0,
+          "LINEAR"
+        ],
+        [
+          898.153076171875,
+          0.0,
+          "LINEAR"
+        ]
+      ],
+      "static_leaf_pair_stations": [],
+      "known_child_axes": [
+        {
+          "axis": "10194b15e26d7164a1c288d7",
+          "born": 901.9050568405922,
+          "ty": "proximal-axillary"
+        },
+        {
+          "axis": "38c693d755426c5cc8481d0d",
+          "born": 902.3331557013132,
+          "ty": "proximal-axillary"
+        }
+      ],
+      "other_direct_owner_objects": [
+        "source-scar 3885fbb16c999219e03f5b9b",
+        "source-scar fb284caf4c16baf0d619a237",
+        "source-scar c126e0ea063c59c26c3f4e6e",
+        "source-scar eb3ac0a111a572d266524b01",
+        "source-scar 4d630a466ae6a673a54c33e3",
+        "source-scar 98b21130f4d8d8569c7660f5"
+      ],
+      "old_radial_brace": true,
+      "original_modifier_names": [
+        [
+          "Breeze | shared branch space",
+          "LATTICE"
+        ]
+      ],
+      "most_tip_shape_delta_mm": 74.99439846547173
+    },
+    {
+      "name": "Wood 9c11137ebaad6aa9ca8058f7",
+      "organ_id": "9c11137ebaad6aa9ca8058f7",
+      "source_parent": "93af881e9a22c25e699c0c3f",
+      "typ": "framework",
+      "birth": 1397.940350877193,
+      "end": 1400.9128510837231,
+      "duration": 2.972500206530185,
+      "old_visibility": true,
+      "old_first_extension_per_frame": 0.3364133834838867,
+      "old_last_extension_per_frame": 0.3364133834838867,
+      "length_m": 0.09750000080536514,
+      "root_radius_mm": 0.7183597039328681,
+      "outer_z_m": 0.9892807006835938,
+      "old_advance_values": [
+        0.0,
+        0.12500512599945068,
+        0.25001025199890137,
+        0.5000205039978027,
+        0.7499897480010986,
+        0.8749948740005493,
+        1.0
+      ],
+      "old_internode_track": [
+        [
+          1397.9403076171875,
+          1.0,
+          "LINEAR"
+        ],
+        [
+          1400.912841796875,
+          0.0,
+          "LINEAR"
+        ]
+      ],
+      "static_leaf_pair_stations": [],
+      "known_child_axes": [
+        {
+          "axis": "25256fbbc84894248ed0c592",
+          "born": 1403.8205990915035,
+          "ty": "proximal-axillary"
+        },
+        {
+          "axis": "51955b569279196434e72519",
+          "born": 1404.749192343837,
+          "ty": "proximal-axillary"
+        }
+      ],
+      "other_direct_owner_objects": [
+        "source-scar 3a3df7c57d538f66292cfcf8",
+        "source-scar 00c3a813c7782b75cfceb0d7",
+        "source-scar 0317a19adc78e276885b4f68",
+        "source-scar 71373cdea63d2b1fc06aae3c",
+        "source-scar 9e3116ae7442db4cb0538198",
+        "source-scar f35fe21e24e27d2262632837"
+      ],
+      "old_radial_brace": true,
+      "original_modifier_names": [
+        [
+          "Breeze | shared branch space",
+          "LATTICE"
+        ]
+      ],
+      "most_tip_shape_delta_mm": 97.49269018637824
+    }
+  ],
+  "scope": "This small summary contains the four selected observed axes. Run survey_juvenile.py on the exact published parent to reproduce the independently stored original survey."
+}

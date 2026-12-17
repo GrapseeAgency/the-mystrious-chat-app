@@ -1,0 +1,5232 @@
+{
+  "master_sha256": "347b310abd6d7d0f2b60cbe5a4a9cf01f28cdaf2932e1274abd0d63c3a476e8d",
+  "parent_sha256": "417eb9d91ac685db21db916d9657a903ae3e36c7ddfb7a6a29ddbff026604e88",
+  "airborne_to_rest_actors": 36,
+  "original_half_terminal_and_full_calendar_gate_checks": 79128,
+  "actual_stock_comparisons": 360,
+  "max_exact_donor_seam_mm": 0.00018681929074005133,
+  "stock_min_body_floor_mm": 1.867899384034661,
+  "native_posed_donors": [
+    {
+      "donor": "A · arm0.side1.shoot0__n4__leaf__9",
+      "season": "mature autumn",
+      "arm": 0,
+      "stock_before_after_native_air_seam_mm": 3.682187018247181e-05,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.896985008071537,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 323.85722691365316,
+      "original_gate": 912.96972656,
+      "after_real_ground_contact": 915.0870531793637,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 909.55391357,
+          "new_dry_material_alpha": 0.9999972581863403,
+          "old_visual_extent_mm": 319.53152970428476,
+          "new_extent_mm": 324.610772202365,
+          "minimum_floor_clearance_mm": 1342.4361321260817,
+          "camera_insets": {
+            "20": 0.30203717559481547,
+            "21": 0.29701218568644516,
+            "22": 0.30203717559481547,
+            "25": 0.30203717559481547
+          }
+        },
+        {
+          "frame": 911.1468200649999,
+          "new_dry_material_alpha": 0.9998214244842529,
+          "old_visual_extent_mm": 145.60731501774075,
+          "new_extent_mm": 332.23520570326014,
+          "minimum_floor_clearance_mm": 469.3541594561599,
+          "camera_insets": {
+            "20": 0.16420493554925675,
+            "21": 0.17785463392272727,
+            "22": 0.16420493554925675,
+            "25": 0.16420493554925675
+          }
+        },
+        {
+          "frame": 912.59472656,
+          "new_dry_material_alpha": 0.9994102716445923,
+          "old_visual_extent_mm": 2.205039771080502,
+          "new_extent_mm": 333.38238309340124,
+          "minimum_floor_clearance_mm": 1.896985008071537,
+          "camera_insets": {
+            "20": 0.09089957500595092,
+            "21": 0.10393110595767818,
+            "22": 0.09089957500595092,
+            "25": 0.09089957500595092
+          }
+        },
+        {
+          "frame": 912.96972656,
+          "new_dry_material_alpha": 0.9992624521255493,
+          "old_visual_extent_mm": 0.3408863012191571,
+          "new_extent_mm": 334.0067352349061,
+          "minimum_floor_clearance_mm": 1.8999972275110835,
+          "camera_insets": {
+            "20": 0.09104847927889503,
+            "21": 0.1040812659064666,
+            "22": 0.09104847927889503,
+            "25": 0.09104847927889503
+          }
+        },
+        {
+          "frame": 913.46972656,
+          "new_dry_material_alpha": 0.9990381002426147,
+          "old_visual_extent_mm": 0.3614240883074584,
+          "new_extent_mm": 334.0067352349061,
+          "minimum_floor_clearance_mm": 1.8999972275110835,
+          "camera_insets": {
+            "20": 0.09104847927889503,
+            "21": 0.1040812659064666,
+            "22": 0.09104847927889503,
+            "25": 0.09104847927889503
+          }
+        },
+        {
+          "frame": 915.0870531793637,
+          "new_dry_material_alpha": 0.9980897307395935,
+          "old_visual_extent_mm": 0.3564964357789467,
+          "new_extent_mm": 334.0067352349061,
+          "minimum_floor_clearance_mm": 1.8999972275110835,
+          "camera_insets": {
+            "20": 0.09104847927889503,
+            "21": 0.1040812659064666,
+            "22": 0.09104847927889503,
+            "25": 0.09104847927889503
+          }
+        },
+        {
+          "frame": 923.0870531793637,
+          "new_dry_material_alpha": 0.9876519441604614,
+          "old_visual_extent_mm": 0.35021548723032564,
+          "new_extent_mm": 334.0067352349061,
+          "minimum_floor_clearance_mm": 1.8999972275110835,
+          "camera_insets": {
+            "20": 0.09104847927889503,
+            "21": 0.1040812659064666,
+            "22": 0.09104847927889503,
+            "25": 0.09104847927889503
+          }
+        },
+        {
+          "frame": 1022.0,
+          "new_dry_material_alpha": 0.03500235080718994,
+          "old_visual_extent_mm": 18.09425550001092,
+          "new_extent_mm": 334.0067352349061,
+          "minimum_floor_clearance_mm": 1.8999972275110835,
+          "camera_insets": {
+            "20": 0.09104847927889503,
+            "21": 0.1040812659064666,
+            "22": 0.09104847927889503,
+            "25": 0.09104847927889503
+          }
+        },
+        {
+          "frame": 1033.0643549248493,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 93.00992210773887,
+          "new_extent_mm": 334.0067352349061,
+          "minimum_floor_clearance_mm": 1.8999972275110835,
+          "camera_insets": {
+            "20": 0.09104847927889503,
+            "21": 0.1040812659064666,
+            "22": 0.09104847927889503,
+            "25": 0.09104847927889503
+          }
+        },
+        {
+          "frame": 1034.5643549248493,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 102.68483364378308,
+          "new_extent_mm": 334.0067352349061,
+          "minimum_floor_clearance_mm": 1.8999972275110835,
+          "camera_insets": {
+            "20": 0.09104847927889503,
+            "21": 0.1040812659064666,
+            "22": 0.09104847927889503,
+            "25": 0.09104847927889503
+          }
+        }
+      ]
+    },
+    {
+      "donor": "A · arm0.side1__n1__leaf__9",
+      "season": "mature autumn",
+      "arm": 0,
+      "stock_before_after_native_air_seam_mm": 1.610666793165091e-05,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.8893345810660107,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 346.727129398737,
+      "original_gate": 919.34576416,
+      "after_real_ground_contact": 921.3825689208148,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 915.93495605,
+          "new_dry_material_alpha": 0.9999973773956299,
+          "old_visual_extent_mm": 343.22142171724164,
+          "new_extent_mm": 348.7057692680004,
+          "minimum_floor_clearance_mm": 1350.1250174119684,
+          "camera_insets": {
+            "20": 0.2562582230579057,
+            "21": 0.24078945277281794,
+            "22": 0.2563771795132215,
+            "25": 0.2562582230579057
+          }
+        },
+        {
+          "frame": 917.525360105,
+          "new_dry_material_alpha": 0.9998283386230469,
+          "old_visual_extent_mm": 159.3680091170654,
+          "new_extent_mm": 354.9312199976211,
+          "minimum_floor_clearance_mm": 416.3931231301359,
+          "camera_insets": {
+            "20": 0.14917404038015514,
+            "21": 0.16269698663557697,
+            "22": 0.14917404038015514,
+            "25": 0.14917404038015514
+          }
+        },
+        {
+          "frame": 918.97076416,
+          "new_dry_material_alpha": 0.9994271397590637,
+          "old_visual_extent_mm": 2.4859065807088903,
+          "new_extent_mm": 345.64843529669236,
+          "minimum_floor_clearance_mm": 1.8893345810660107,
+          "camera_insets": {
+            "20": 0.08455871318107833,
+            "21": 0.09753677308816622,
+            "22": 0.08455871318107833,
+            "25": 0.08455871318107833
+          }
+        },
+        {
+          "frame": 919.34576416,
+          "new_dry_material_alpha": 0.9992814064025879,
+          "old_visual_extent_mm": 0.37994272468626294,
+          "new_extent_mm": 344.7948827076268,
+          "minimum_floor_clearance_mm": 1.8999678516911263,
+          "camera_insets": {
+            "20": 0.08418738114462121,
+            "21": 0.09716230969315798,
+            "22": 0.08418738114462121,
+            "25": 0.08418738114462121
+          }
+        },
+        {
+          "frame": 919.84576416,
+          "new_dry_material_alpha": 0.9990591406822205,
+          "old_visual_extent_mm": 0.3839908725708804,
+          "new_extent_mm": 344.7948827076268,
+          "minimum_floor_clearance_mm": 1.8999678516911263,
+          "camera_insets": {
+            "20": 0.08418738114462121,
+            "21": 0.09716230969315798,
+            "22": 0.08418738114462121,
+            "25": 0.08418738114462121
+          }
+        },
+        {
+          "frame": 921.3825689208148,
+          "new_dry_material_alpha": 0.9981654286384583,
+          "old_visual_extent_mm": 0.3688066814773708,
+          "new_extent_mm": 344.7948827076268,
+          "minimum_floor_clearance_mm": 1.8999678516911263,
+          "camera_insets": {
+            "20": 0.08418738114462121,
+            "21": 0.09716230969315798,
+            "22": 0.08418738114462121,
+            "25": 0.08418738114462121
+          }
+        },
+        {
+          "frame": 929.3825689208148,
+          "new_dry_material_alpha": 0.9873688220977783,
+          "old_visual_extent_mm": 0.361615588780622,
+          "new_extent_mm": 344.7948827076268,
+          "minimum_floor_clearance_mm": 1.8999678516911263,
+          "camera_insets": {
+            "20": 0.08418738114462121,
+            "21": 0.09716230969315798,
+            "22": 0.08418738114462121,
+            "25": 0.08418738114462121
+          }
+        },
+        {
+          "frame": 1022.0,
+          "new_dry_material_alpha": 0.03255279362201691,
+          "old_visual_extent_mm": 58.48389806550738,
+          "new_extent_mm": 344.7948827076268,
+          "minimum_floor_clearance_mm": 1.8999678516911263,
+          "camera_insets": {
+            "20": 0.08418738114462121,
+            "21": 0.09716230969315798,
+            "22": 0.08418738114462121,
+            "25": 0.08418738114462121
+          }
+        },
+        {
+          "frame": 1031.9907301441979,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 126.18257714787678,
+          "new_extent_mm": 344.7948827076268,
+          "minimum_floor_clearance_mm": 1.8999678516911263,
+          "camera_insets": {
+            "20": 0.08418738114462121,
+            "21": 0.09716230969315798,
+            "22": 0.08418738114462121,
+            "25": 0.08418738114462121
+          }
+        },
+        {
+          "frame": 1033.4907301441979,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 135.68115554739,
+          "new_extent_mm": 344.7948827076268,
+          "minimum_floor_clearance_mm": 1.8999678516911263,
+          "camera_insets": {
+            "20": 0.08418738114462121,
+            "21": 0.09716230969315798,
+            "22": 0.08418738114462121,
+            "25": 0.08418738114462121
+          }
+        }
+      ]
+    },
+    {
+      "donor": "A · arm0.side2.shoot1__n6__leaf__9",
+      "season": "mature autumn",
+      "arm": 0,
+      "stock_before_after_native_air_seam_mm": 5.34933110787624e-05,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.9000007633615812,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 295.85695391477816,
+      "original_gate": 945.68096924,
+      "after_real_ground_contact": 947.7419442914992,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 942.28358887,
+          "new_dry_material_alpha": 0.9999999403953552,
+          "old_visual_extent_mm": 290.02882944062986,
+          "new_extent_mm": 294.7104720637807,
+          "minimum_floor_clearance_mm": 1384.418172039601,
+          "camera_insets": {
+            "20": 0.27064634615030936,
+            "21": 0.2568768181935427,
+            "22": 0.2707582805836181,
+            "25": 0.27064634615030936
+          }
+        },
+        {
+          "frame": 943.8672790549999,
+          "new_dry_material_alpha": 0.9999778270721436,
+          "old_visual_extent_mm": 130.95384230207162,
+          "new_extent_mm": 303.0829228317789,
+          "minimum_floor_clearance_mm": 498.46180661833495,
+          "camera_insets": {
+            "20": 0.16076234429766623,
+            "21": 0.17438301208261853,
+            "22": 0.16076234429766623,
+            "25": 0.16076234429766623
+          }
+        },
+        {
+          "frame": 945.30596924,
+          "new_dry_material_alpha": 0.9998720288276672,
+          "old_visual_extent_mm": 2.059057713592778,
+          "new_extent_mm": 306.8505935613141,
+          "minimum_floor_clearance_mm": 4.979695837590749,
+          "camera_insets": {
+            "20": 0.0837995191400649,
+            "21": 0.09677117693659154,
+            "22": 0.0837995191400649,
+            "25": 0.0837995191400649
+          }
+        },
+        {
+          "frame": 945.68096924,
+          "new_dry_material_alpha": 0.9998224377632141,
+          "old_visual_extent_mm": 0.31126504491202645,
+          "new_extent_mm": 306.3548584662586,
+          "minimum_floor_clearance_mm": 1.9000007633615812,
+          "camera_insets": {
+            "20": 0.0833057519126934,
+            "21": 0.09627324588256903,
+            "22": 0.0833057519126934,
+            "25": 0.0833057519126934
+          }
+        },
+        {
+          "frame": 946.18096924,
+          "new_dry_material_alpha": 0.9997384548187256,
+          "old_visual_extent_mm": 0.31711630790162987,
+          "new_extent_mm": 306.3548584662586,
+          "minimum_floor_clearance_mm": 1.9000007633615812,
+          "camera_insets": {
+            "20": 0.0833057519126934,
+            "21": 0.09627324588256903,
+            "22": 0.0833057519126934,
+            "25": 0.0833057519126934
+          }
+        },
+        {
+          "frame": 947.7419442914992,
+          "new_dry_material_alpha": 0.9993153810501099,
+          "old_visual_extent_mm": 0.3282483587265752,
+          "new_extent_mm": 306.3548584662586,
+          "minimum_floor_clearance_mm": 1.9000007633615812,
+          "camera_insets": {
+            "20": 0.0833057519126934,
+            "21": 0.09627324588256903,
+            "22": 0.0833057519126934,
+            "25": 0.0833057519126934
+          }
+        },
+        {
+          "frame": 955.7419442914992,
+          "new_dry_material_alpha": 0.9904597401618958,
+          "old_visual_extent_mm": 0.3232216585209283,
+          "new_extent_mm": 306.3548584662586,
+          "minimum_floor_clearance_mm": 1.9000007633615812,
+          "camera_insets": {
+            "20": 0.0833057519126934,
+            "21": 0.09627324588256903,
+            "22": 0.0833057519126934,
+            "25": 0.0833057519126934
+          }
+        },
+        {
+          "frame": 1022.0,
+          "new_dry_material_alpha": 0.06317955255508423,
+          "old_visual_extent_mm": 0.29017993806587994,
+          "new_extent_mm": 306.3548584662586,
+          "minimum_floor_clearance_mm": 1.9000007633615812,
+          "camera_insets": {
+            "20": 0.0833057519126934,
+            "21": 0.09627324588256903,
+            "22": 0.0833057519126934,
+            "25": 0.0833057519126934
+          }
+        },
+        {
+          "frame": 1032.313000686656,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 0.40073742420209224,
+          "new_extent_mm": 306.3548584662586,
+          "minimum_floor_clearance_mm": 1.9000007633615812,
+          "camera_insets": {
+            "20": 0.0833057519126934,
+            "21": 0.09627324588256903,
+            "22": 0.0833057519126934,
+            "25": 0.0833057519126934
+          }
+        },
+        {
+          "frame": 1033.813000686656,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 2.5032968682650814,
+          "new_extent_mm": 306.3548584662586,
+          "minimum_floor_clearance_mm": 1.9000007633615812,
+          "camera_insets": {
+            "20": 0.0833057519126934,
+            "21": 0.09627324588256903,
+            "22": 0.0833057519126934,
+            "25": 0.0833057519126934
+          }
+        }
+      ]
+    },
+    {
+      "donor": "A · arm1__n2__leaf__9",
+      "season": "mature autumn",
+      "arm": 1,
+      "stock_before_after_native_air_seam_mm": 2.651121765608437e-05,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.867899384034661,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 380.55991682667036,
+      "original_gate": 907.5645752,
+      "after_real_ground_contact": 910.2239480542,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 904.89503906,
+          "new_dry_material_alpha": 0.9999982118606567,
+          "old_visual_extent_mm": 371.9705385991602,
+          "new_extent_mm": 380.89149003198156,
+          "minimum_floor_clearance_mm": 1199.6673173639686,
+          "camera_insets": {
+            "20": 0.2672638646941754,
+            "21": 0.28178263556173033,
+            "22": 0.2672638646941754,
+            "25": 0.2672638646941754
+          }
+        },
+        {
+          "frame": 906.11480713,
+          "new_dry_material_alpha": 0.9999263286590576,
+          "old_visual_extent_mm": 167.24523630279845,
+          "new_extent_mm": 384.59263899088427,
+          "minimum_floor_clearance_mm": 384.8757288398732,
+          "camera_insets": {
+            "20": 0.14049510081357086,
+            "21": 0.15394485954688553,
+            "22": 0.14049510081357086,
+            "25": 0.14049510081357086
+          }
+        },
+        {
+          "frame": 907.1895752,
+          "new_dry_material_alpha": 0.9997705817222595,
+          "old_visual_extent_mm": 4.055742381937229,
+          "new_extent_mm": 384.04784147723404,
+          "minimum_floor_clearance_mm": 1.867899384034661,
+          "camera_insets": {
+            "20": 0.08112734674984434,
+            "21": 0.09407647072476943,
+            "22": 0.08112734674984434,
+            "25": 0.08112734674984434
+          }
+        },
+        {
+          "frame": 907.5645752,
+          "new_dry_material_alpha": 0.9996945858001709,
+          "old_visual_extent_mm": 0.40992529829447366,
+          "new_extent_mm": 383.3590815448595,
+          "minimum_floor_clearance_mm": 1.8999462401101848,
+          "camera_insets": {
+            "20": 0.08034079483192524,
+            "21": 0.09328328599353952,
+            "22": 0.08034079483192524,
+            "25": 0.08034079483192524
+          }
+        },
+        {
+          "frame": 908.0645752,
+          "new_dry_material_alpha": 0.9995751976966858,
+          "old_visual_extent_mm": 0.4047205466046199,
+          "new_extent_mm": 383.3590815448595,
+          "minimum_floor_clearance_mm": 1.8999462401101848,
+          "camera_insets": {
+            "20": 0.08034079483192524,
+            "21": 0.09328328599353952,
+            "22": 0.08034079483192524,
+            "25": 0.08034079483192524
+          }
+        },
+        {
+          "frame": 910.2239480542,
+          "new_dry_material_alpha": 0.9988060593605042,
+          "old_visual_extent_mm": 0.3886404955704844,
+          "new_extent_mm": 383.3590815448595,
+          "minimum_floor_clearance_mm": 1.8999462401101848,
+          "camera_insets": {
+            "20": 0.08034079483192524,
+            "21": 0.09328328599353952,
+            "22": 0.08034079483192524,
+            "25": 0.08034079483192524
+          }
+        },
+        {
+          "frame": 918.2239480542,
+          "new_dry_material_alpha": 0.9916178584098816,
+          "old_visual_extent_mm": 0.36773395924806807,
+          "new_extent_mm": 383.3590815448595,
+          "minimum_floor_clearance_mm": 1.8999462401101848,
+          "camera_insets": {
+            "20": 0.08034079483192524,
+            "21": 0.09328328599353952,
+            "22": 0.08034079483192524,
+            "25": 0.08034079483192524
+          }
+        },
+        {
+          "frame": 1022.0,
+          "new_dry_material_alpha": 0.07982094585895538,
+          "old_visual_extent_mm": 92.16306292158504,
+          "new_extent_mm": 383.3590815448595,
+          "minimum_floor_clearance_mm": 1.8999462401101848,
+          "camera_insets": {
+            "20": 0.08034079483192524,
+            "21": 0.09328328599353952,
+            "22": 0.08034079483192524,
+            "25": 0.08034079483192524
+          }
+        },
+        {
+          "frame": 1040.2916380560007,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 215.0322210548191,
+          "new_extent_mm": 383.3590815448595,
+          "minimum_floor_clearance_mm": 1.8999462401101848,
+          "camera_insets": {
+            "20": 0.08034079483192524,
+            "21": 0.09328328599353952,
+            "22": 0.08034079483192524,
+            "25": 0.08034079483192524
+          }
+        },
+        {
+          "frame": 1041.7916380560007,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 226.05942087747366,
+          "new_extent_mm": 383.3590815448595,
+          "minimum_floor_clearance_mm": 1.8999462401101848,
+          "camera_insets": {
+            "20": 0.08034079483192524,
+            "21": 0.09328328599353952,
+            "22": 0.08034079483192524,
+            "25": 0.08034079483192524
+          }
+        }
+      ]
+    },
+    {
+      "donor": "Renewal · arm1.side1.shoot1 · 00",
+      "season": "mature autumn",
+      "arm": 1,
+      "stock_before_after_native_air_seam_mm": 4.70311222879403e-05,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.898504143499808,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 275.0890829893266,
+      "original_gate": 918.2901001,
+      "after_real_ground_contact": 920.3890243389563,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 915.26338623,
+          "new_dry_material_alpha": 0.9999973177909851,
+          "old_visual_extent_mm": 270.0907865050929,
+          "new_extent_mm": 275.509859843542,
+          "minimum_floor_clearance_mm": 1300.8758720571316,
+          "camera_insets": {
+            "20": 0.28715260804712517,
+            "21": 0.24869803909911248,
+            "22": 0.287256486715721,
+            "25": 0.28715260804712517
+          }
+        },
+        {
+          "frame": 916.661743165,
+          "new_dry_material_alpha": 0.9998598098754883,
+          "old_visual_extent_mm": 120.83892640351509,
+          "new_extent_mm": 275.3667491008461,
+          "minimum_floor_clearance_mm": 400.52255632167675,
+          "camera_insets": {
+            "20": 0.16519056048840441,
+            "21": 0.17884857041266633,
+            "22": 0.16519056048840441,
+            "25": 0.16519056048840441
+          }
+        },
+        {
+          "frame": 917.9151001,
+          "new_dry_material_alpha": 0.9995481967926025,
+          "old_visual_extent_mm": 2.366617232552102,
+          "new_extent_mm": 274.22997868511925,
+          "minimum_floor_clearance_mm": 1.898504143499808,
+          "camera_insets": {
+            "20": 0.1033111340367262,
+            "21": 0.11644732884098763,
+            "22": 0.1033111340367262,
+            "25": 0.1033111340367262
+          }
+        },
+        {
+          "frame": 918.2901001,
+          "new_dry_material_alpha": 0.9994180798530579,
+          "old_visual_extent_mm": 0.35000035344562686,
+          "new_extent_mm": 273.9298782258485,
+          "minimum_floor_clearance_mm": 1.8999672033799992,
+          "camera_insets": {
+            "20": 0.10334022379091412,
+            "21": 0.11647666390245193,
+            "22": 0.10334022379091412,
+            "25": 0.10334022379091412
+          }
+        },
+        {
+          "frame": 918.7901001,
+          "new_dry_material_alpha": 0.9992169737815857,
+          "old_visual_extent_mm": 0.3498057788082906,
+          "new_extent_mm": 273.9298782258485,
+          "minimum_floor_clearance_mm": 1.8999672033799992,
+          "camera_insets": {
+            "20": 0.10334022379091412,
+            "21": 0.11647666390245193,
+            "22": 0.10334022379091412,
+            "25": 0.10334022379091412
+          }
+        },
+        {
+          "frame": 920.3890243389563,
+          "new_dry_material_alpha": 0.9983522295951843,
+          "old_visual_extent_mm": 0.329395594852606,
+          "new_extent_mm": 273.9298782258485,
+          "minimum_floor_clearance_mm": 1.8999672033799992,
+          "camera_insets": {
+            "20": 0.10334022379091412,
+            "21": 0.11647666390245193,
+            "22": 0.10334022379091412,
+            "25": 0.10334022379091412
+          }
+        },
+        {
+          "frame": 928.3890243389563,
+          "new_dry_material_alpha": 0.9879990816116333,
+          "old_visual_extent_mm": 0.33010000502806214,
+          "new_extent_mm": 273.9298782258485,
+          "minimum_floor_clearance_mm": 1.8999672033799992,
+          "camera_insets": {
+            "20": 0.10334022379091412,
+            "21": 0.11647666390245193,
+            "22": 0.10334022379091412,
+            "25": 0.10334022379091412
+          }
+        },
+        {
+          "frame": 1022.0,
+          "new_dry_material_alpha": 0.03711181879043579,
+          "old_visual_extent_mm": 22.221953536054833,
+          "new_extent_mm": 273.9298782258485,
+          "minimum_floor_clearance_mm": 1.8999672033799992,
+          "camera_insets": {
+            "20": 0.10334022379091412,
+            "21": 0.11647666390245193,
+            "22": 0.10334022379091412,
+            "25": 0.10334022379091412
+          }
+        },
+        {
+          "frame": 1032.8189898527505,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 79.71757736802716,
+          "new_extent_mm": 273.9298782258485,
+          "minimum_floor_clearance_mm": 1.8999672033799992,
+          "camera_insets": {
+            "20": 0.10334022379091412,
+            "21": 0.11647666390245193,
+            "22": 0.10334022379091412,
+            "25": 0.10334022379091412
+          }
+        },
+        {
+          "frame": 1034.3189898527505,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 86.99155458647841,
+          "new_extent_mm": 273.9298782258485,
+          "minimum_floor_clearance_mm": 1.8999672033799992,
+          "camera_insets": {
+            "20": 0.10334022379091412,
+            "21": 0.11647666390245193,
+            "22": 0.10334022379091412,
+            "25": 0.10334022379091412
+          }
+        }
+      ]
+    },
+    {
+      "donor": "A · arm1.side2__n4__leaf__9",
+      "season": "mature autumn",
+      "arm": 1,
+      "stock_before_after_native_air_seam_mm": 3.152540100054262e-05,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.897564655366741,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 399.6140671144088,
+      "original_gate": 946.85919189,
+      "after_real_ground_contact": 948.9063422676609,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 943.0937085,
+          "new_dry_material_alpha": 0.9999999403953552,
+          "old_visual_extent_mm": 394.29411736132715,
+          "new_extent_mm": 399.5873525635478,
+          "minimum_floor_clearance_mm": 1145.6053266233566,
+          "camera_insets": {
+            "20": 0.2710276706962852,
+            "21": 0.2855781808832434,
+            "22": 0.2710276706962852,
+            "25": 0.2710276706962852
+          }
+        },
+        {
+          "frame": 944.8614501950001,
+          "new_dry_material_alpha": 0.9999715089797974,
+          "old_visual_extent_mm": 183.64841651790786,
+          "new_extent_mm": 416.11232615933915,
+          "minimum_floor_clearance_mm": 289.11156270395765,
+          "camera_insets": {
+            "20": 0.13392947506101116,
+            "21": 0.14732386736663883,
+            "22": 0.13392947506101116,
+            "25": 0.13392947506101116
+          }
+        },
+        {
+          "frame": 946.48419189,
+          "new_dry_material_alpha": 0.999830424785614,
+          "old_visual_extent_mm": 2.3918702285681324,
+          "new_extent_mm": 415.2379810857256,
+          "minimum_floor_clearance_mm": 1.897564655366741,
+          "camera_insets": {
+            "20": 0.08777339699407183,
+            "21": 0.10077856559811826,
+            "22": 0.08777339699407183,
+            "25": 0.08777339699407183
+          }
+        },
+        {
+          "frame": 946.85919189,
+          "new_dry_material_alpha": 0.9997721314430237,
+          "old_visual_extent_mm": 0.42996655769668035,
+          "new_extent_mm": 414.33262541908095,
+          "minimum_floor_clearance_mm": 1.8999966460320379,
+          "camera_insets": {
+            "20": 0.08770667198763682,
+            "21": 0.10071127791488999,
+            "22": 0.08770667198763682,
+            "25": 0.08770667198763682
+          }
+        },
+        {
+          "frame": 947.35919189,
+          "new_dry_material_alpha": 0.9996753931045532,
+          "old_visual_extent_mm": 0.4358148652065942,
+          "new_extent_mm": 414.33262541908095,
+          "minimum_floor_clearance_mm": 1.8999966460320379,
+          "camera_insets": {
+            "20": 0.08770667198763682,
+            "21": 0.10071127791488999,
+            "22": 0.08770667198763682,
+            "25": 0.08770667198763682
+          }
+        },
+        {
+          "frame": 948.9063422676609,
+          "new_dry_material_alpha": 0.9992117285728455,
+          "old_visual_extent_mm": 0.433835033012323,
+          "new_extent_mm": 414.33262541908095,
+          "minimum_floor_clearance_mm": 1.8999966460320379,
+          "camera_insets": {
+            "20": 0.08770667198763682,
+            "21": 0.10071127791488999,
+            "22": 0.08770667198763682,
+            "25": 0.08770667198763682
+          }
+        },
+        {
+          "frame": 956.9063422676609,
+          "new_dry_material_alpha": 0.9901067018508911,
+          "old_visual_extent_mm": 0.43364384605218104,
+          "new_extent_mm": 414.33262541908095,
+          "minimum_floor_clearance_mm": 1.8999966460320379,
+          "camera_insets": {
+            "20": 0.08770667198763682,
+            "21": 0.10071127791488999,
+            "22": 0.08770667198763682,
+            "25": 0.08770667198763682
+          }
+        },
+        {
+          "frame": 1022.0,
+          "new_dry_material_alpha": 0.06303498893976212,
+          "old_visual_extent_mm": 0.4161110693475724,
+          "new_extent_mm": 414.33262541908095,
+          "minimum_floor_clearance_mm": 1.8999966460320379,
+          "camera_insets": {
+            "20": 0.08770667198763682,
+            "21": 0.10071127791488999,
+            "22": 0.08770667198763682,
+            "25": 0.08770667198763682
+          }
+        },
+        {
+          "frame": 1032.128671702144,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 9.730006192966616,
+          "new_extent_mm": 414.33262541908095,
+          "minimum_floor_clearance_mm": 1.8999966460320379,
+          "camera_insets": {
+            "20": 0.08770667198763682,
+            "21": 0.10071127791488999,
+            "22": 0.08770667198763682,
+            "25": 0.08770667198763682
+          }
+        },
+        {
+          "frame": 1033.628671702144,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 18.63069950766244,
+          "new_extent_mm": 414.33262541908095,
+          "minimum_floor_clearance_mm": 1.8999966460320379,
+          "camera_insets": {
+            "20": 0.08770667198763682,
+            "21": 0.10071127791488999,
+            "22": 0.08770667198763682,
+            "25": 0.08770667198763682
+          }
+        }
+      ]
+    },
+    {
+      "donor": "Renewal · arm2.side0.shoot1 · 05",
+      "season": "mature autumn",
+      "arm": 2,
+      "stock_before_after_native_air_seam_mm": 2.550362636236313e-05,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.8995245551103497,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 271.63931154516115,
+      "original_gate": 914.43017578,
+      "after_real_ground_contact": 916.5365159035981,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 910.91908691,
+          "new_dry_material_alpha": 0.9999973773956299,
+          "old_visual_extent_mm": 267.35209843215745,
+          "new_extent_mm": 271.4124713305076,
+          "minimum_floor_clearance_mm": 1327.7854236804983,
+          "camera_insets": {
+            "20": 0.2713137130555665,
+            "21": 0.28586663537263957,
+            "22": 0.2713137130555665,
+            "25": 0.2713137130555665
+          }
+        },
+        {
+          "frame": 912.5596313450001,
+          "new_dry_material_alpha": 0.9998185038566589,
+          "old_visual_extent_mm": 119.1309263097687,
+          "new_extent_mm": 264.1412530024903,
+          "minimum_floor_clearance_mm": 452.21839829514755,
+          "camera_insets": {
+            "20": 0.13608183003208718,
+            "21": 0.149494372657327,
+            "22": 0.13608183003208718,
+            "25": 0.13608183003208718
+          }
+        },
+        {
+          "frame": 914.05517578,
+          "new_dry_material_alpha": 0.9993944764137268,
+          "old_visual_extent_mm": 1.7971468516251947,
+          "new_extent_mm": 260.5459757209116,
+          "minimum_floor_clearance_mm": 1.8995245551103497,
+          "camera_insets": {
+            "20": 0.06584701628896283,
+            "21": 0.07866728471479334,
+            "22": 0.06584701628896283,
+            "25": 0.06584701628896283
+          }
+        },
+        {
+          "frame": 914.43017578,
+          "new_dry_material_alpha": 0.9992464780807495,
+          "old_visual_extent_mm": 0.3597579497754466,
+          "new_extent_mm": 260.5319760496866,
+          "minimum_floor_clearance_mm": 1.9000007908700662,
+          "camera_insets": {
+            "20": 0.06579145336358005,
+            "21": 0.07861125323990659,
+            "22": 0.06579145336358005,
+            "25": 0.06579145336358005
+          }
+        },
+        {
+          "frame": 914.93017578,
+          "new_dry_material_alpha": 0.9990221261978149,
+          "old_visual_extent_mm": 0.36617668448768886,
+          "new_extent_mm": 260.5319760496866,
+          "minimum_floor_clearance_mm": 1.9000007908700662,
+          "camera_insets": {
+            "20": 0.06579145336358005,
+            "21": 0.07861125323990659,
+            "22": 0.06579145336358005,
+            "25": 0.06579145336358005
+          }
+        },
+        {
+          "frame": 916.5365159035981,
+          "new_dry_material_alpha": 0.998083233833313,
+          "old_visual_extent_mm": 0.37014388651655383,
+          "new_extent_mm": 260.5319760496866,
+          "minimum_floor_clearance_mm": 1.9000007908700662,
+          "camera_insets": {
+            "20": 0.06579145336358005,
+            "21": 0.07861125323990659,
+            "22": 0.06579145336358005,
+            "25": 0.06579145336358005
+          }
+        },
+        {
+          "frame": 924.5365159035981,
+          "new_dry_material_alpha": 0.9876338839530945,
+          "old_visual_extent_mm": 0.3654189323329925,
+          "new_extent_mm": 260.5319760496866,
+          "minimum_floor_clearance_mm": 1.9000007908700662,
+          "camera_insets": {
+            "20": 0.06579145336358005,
+            "21": 0.07861125323990659,
+            "22": 0.06579145336358005,
+            "25": 0.06579145336358005
+          }
+        },
+        {
+          "frame": 1022.0,
+          "new_dry_material_alpha": 0.035066261887550354,
+          "old_visual_extent_mm": 31.190665109993255,
+          "new_extent_mm": 260.5319760496866,
+          "minimum_floor_clearance_mm": 1.9000007908700662,
+          "camera_insets": {
+            "20": 0.06579145336358005,
+            "21": 0.07861125323990659,
+            "22": 0.06579145336358005,
+            "25": 0.06579145336358005
+          }
+        },
+        {
+          "frame": 1032.917868314641,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 92.24387883265251,
+          "new_extent_mm": 260.5319760496866,
+          "minimum_floor_clearance_mm": 1.9000007908700662,
+          "camera_insets": {
+            "20": 0.06579145336358005,
+            "21": 0.07861125323990659,
+            "22": 0.06579145336358005,
+            "25": 0.06579145336358005
+          }
+        },
+        {
+          "frame": 1034.417868314641,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 99.79426425690961,
+          "new_extent_mm": 260.5319760496866,
+          "minimum_floor_clearance_mm": 1.9000007908700662,
+          "camera_insets": {
+            "20": 0.06579145336358005,
+            "21": 0.07861125323990659,
+            "22": 0.06579145336358005,
+            "25": 0.06579145336358005
+          }
+        }
+      ]
+    },
+    {
+      "donor": "A · arm2.side0.shoot0__n1__leaf__9",
+      "season": "mature autumn",
+      "arm": 2,
+      "stock_before_after_native_air_seam_mm": 4.4222633120244055e-05,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.8999991586161196,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 252.3410227845196,
+      "original_gate": 926.56420898,
+      "after_real_ground_contact": 928.6697251164156,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 923.9775585900001,
+          "new_dry_material_alpha": 0.9999977350234985,
+          "old_visual_extent_mm": 245.1969337502827,
+          "new_extent_mm": 251.55372841463785,
+          "minimum_floor_clearance_mm": 1248.7082119583463,
+          "camera_insets": {
+            "20": 0.24716311416966952,
+            "21": 0.2615123799828226,
+            "22": 0.24716311416966952,
+            "25": 0.24716311416966952
+          }
+        },
+        {
+          "frame": 925.155883785,
+          "new_dry_material_alpha": 0.9999105930328369,
+          "old_visual_extent_mm": 105.14337720356694,
+          "new_extent_mm": 241.99217479073067,
+          "minimum_floor_clearance_mm": 362.9170405965886,
+          "camera_insets": {
+            "20": 0.11197915986346851,
+            "21": 0.12518845015675306,
+            "22": 0.11197915986346851,
+            "25": 0.11197915986346851
+          }
+        },
+        {
+          "frame": 926.18920898,
+          "new_dry_material_alpha": 0.9997199177742004,
+          "old_visual_extent_mm": 2.6931494379021284,
+          "new_extent_mm": 250.49614796508314,
+          "minimum_floor_clearance_mm": 10.163315900017247,
+          "camera_insets": {
+            "20": 0.0536805380093921,
+            "21": 0.06639820929288498,
+            "22": 0.0536805380093921,
+            "25": 0.0536805380093921
+          }
+        },
+        {
+          "frame": 926.56420898,
+          "new_dry_material_alpha": 0.9996218085289001,
+          "old_visual_extent_mm": 0.2562396623134654,
+          "new_extent_mm": 251.45041399622548,
+          "minimum_floor_clearance_mm": 1.8999991586161196,
+          "camera_insets": {
+            "20": 0.052435121722080424,
+            "21": 0.06514229069346922,
+            "22": 0.052435121722080424,
+            "25": 0.052435121722080424
+          }
+        },
+        {
+          "frame": 927.06420898,
+          "new_dry_material_alpha": 0.9994654655456543,
+          "old_visual_extent_mm": 0.26439979255618457,
+          "new_extent_mm": 251.45041399622548,
+          "minimum_floor_clearance_mm": 1.8999991586161196,
+          "camera_insets": {
+            "20": 0.052435121722080424,
+            "21": 0.06514229069346922,
+            "22": 0.052435121722080424,
+            "25": 0.052435121722080424
+          }
+        },
+        {
+          "frame": 928.6697251164156,
+          "new_dry_material_alpha": 0.9987512230873108,
+          "old_visual_extent_mm": 0.2749326422332114,
+          "new_extent_mm": 251.45041399622548,
+          "minimum_floor_clearance_mm": 1.8999991586161196,
+          "camera_insets": {
+            "20": 0.052435121722080424,
+            "21": 0.06514229069346922,
+            "22": 0.052435121722080424,
+            "25": 0.052435121722080424
+          }
+        },
+        {
+          "frame": 936.6697251164156,
+          "new_dry_material_alpha": 0.9889368414878845,
+          "old_visual_extent_mm": 0.27859373017506683,
+          "new_extent_mm": 251.45041399622548,
+          "minimum_floor_clearance_mm": 1.8999991586161196,
+          "camera_insets": {
+            "20": 0.052435121722080424,
+            "21": 0.06514229069346922,
+            "22": 0.052435121722080424,
+            "25": 0.052435121722080424
+          }
+        },
+        {
+          "frame": 1022.0,
+          "new_dry_material_alpha": 0.04458010196685791,
+          "old_visual_extent_mm": 41.32441080571112,
+          "new_extent_mm": 251.45041399622548,
+          "minimum_floor_clearance_mm": 1.8999991586161196,
+          "camera_insets": {
+            "20": 0.052435121722080424,
+            "21": 0.06514229069346922,
+            "22": 0.052435121722080424,
+            "25": 0.052435121722080424
+          }
+        },
+        {
+          "frame": 1032.9068818188755,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 96.59443909187887,
+          "new_extent_mm": 251.45041399622548,
+          "minimum_floor_clearance_mm": 1.8999991586161196,
+          "camera_insets": {
+            "20": 0.052435121722080424,
+            "21": 0.06514229069346922,
+            "22": 0.052435121722080424,
+            "25": 0.052435121722080424
+          }
+        },
+        {
+          "frame": 1034.4068818188755,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 103.83255342605148,
+          "new_extent_mm": 251.45041399622548,
+          "minimum_floor_clearance_mm": 1.8999991586161196,
+          "camera_insets": {
+            "20": 0.052435121722080424,
+            "21": 0.06514229069346922,
+            "22": 0.052435121722080424,
+            "25": 0.052435121722080424
+          }
+        }
+      ]
+    },
+    {
+      "donor": "A · arm2.side1__n2__leaf__9",
+      "season": "mature autumn",
+      "arm": 2,
+      "stock_before_after_native_air_seam_mm": 6.0923907427315064e-05,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.8999559004688922,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 354.22334807171427,
+      "original_gate": 957.15264893,
+      "after_real_ground_contact": 959.242463532884,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 953.2849926800001,
+          "new_dry_material_alpha": 0.9999999403953552,
+          "old_visual_extent_mm": 349.07458612261433,
+          "new_extent_mm": 353.7676704333165,
+          "minimum_floor_clearance_mm": 1359.0476579873553,
+          "camera_insets": {
+            "20": 0.2629866990713636,
+            "21": 0.24831256413751202,
+            "22": 0.26310237174141177,
+            "25": 0.2629866990713636
+          }
+        },
+        {
+          "frame": 955.103820805,
+          "new_dry_material_alpha": 0.9999710321426392,
+          "old_visual_extent_mm": 154.29398253933323,
+          "new_extent_mm": 347.48848464522325,
+          "minimum_floor_clearance_mm": 482.482241795798,
+          "camera_insets": {
+            "20": 0.1490416479415828,
+            "21": 0.16256347776170177,
+            "22": 0.1490416479415828,
+            "25": 0.1490416479415828
+          }
+        },
+        {
+          "frame": 956.77764893,
+          "new_dry_material_alpha": 0.999826192855835,
+          "old_visual_extent_mm": 1.8859827936156306,
+          "new_extent_mm": 342.8304203589959,
+          "minimum_floor_clearance_mm": 1.91198551268636,
+          "camera_insets": {
+            "20": 0.07460692280401993,
+            "21": 0.08750106152780668,
+            "22": 0.07460692280401993,
+            "25": 0.07460692280401993
+          }
+        },
+        {
+          "frame": 957.15264893,
+          "new_dry_material_alpha": 0.9997681975364685,
+          "old_visual_extent_mm": 0.35526762746753726,
+          "new_extent_mm": 343.64003057843064,
+          "minimum_floor_clearance_mm": 1.8999559004688922,
+          "camera_insets": {
+            "20": 0.07472395670239407,
+            "21": 0.0876190823464098,
+            "22": 0.07472395670239407,
+            "25": 0.07472395670239407
+          }
+        },
+        {
+          "frame": 957.65264893,
+          "new_dry_material_alpha": 0.999672532081604,
+          "old_visual_extent_mm": 0.3604182844215564,
+          "new_extent_mm": 343.64003057843064,
+          "minimum_floor_clearance_mm": 1.8999559004688922,
+          "camera_insets": {
+            "20": 0.07472395670239407,
+            "21": 0.0876190823464098,
+            "22": 0.07472395670239407,
+            "25": 0.07472395670239407
+          }
+        },
+        {
+          "frame": 959.242463532884,
+          "new_dry_material_alpha": 0.9992018342018127,
+          "old_visual_extent_mm": 0.34507478620126536,
+          "new_extent_mm": 343.64003057843064,
+          "minimum_floor_clearance_mm": 1.8999559004688922,
+          "camera_insets": {
+            "20": 0.07472395670239407,
+            "21": 0.0876190823464098,
+            "22": 0.07472395670239407,
+            "25": 0.07472395670239407
+          }
+        },
+        {
+          "frame": 967.242463532884,
+          "new_dry_material_alpha": 0.9903779029846191,
+          "old_visual_extent_mm": 0.3492422796274771,
+          "new_extent_mm": 343.64003057843064,
+          "minimum_floor_clearance_mm": 1.8999559004688922,
+          "camera_insets": {
+            "20": 0.07472395670239407,
+            "21": 0.0876190823464098,
+            "22": 0.07472395670239407,
+            "25": 0.07472395670239407
+          }
+        },
+        {
+          "frame": 1022.0,
+          "new_dry_material_alpha": 0.09349889308214188,
+          "old_visual_extent_mm": 61.16064454067383,
+          "new_extent_mm": 343.64003057843064,
+          "minimum_floor_clearance_mm": 1.8999559004688922,
+          "camera_insets": {
+            "20": 0.07472395670239407,
+            "21": 0.0876190823464098,
+            "22": 0.07472395670239407,
+            "25": 0.07472395670239407
+          }
+        },
+        {
+          "frame": 1032.6975280384527,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 130.15935473218582,
+          "new_extent_mm": 343.64003057843064,
+          "minimum_floor_clearance_mm": 1.8999559004688922,
+          "camera_insets": {
+            "20": 0.07472395670239407,
+            "21": 0.0876190823464098,
+            "22": 0.07472395670239407,
+            "25": 0.07472395670239407
+          }
+        },
+        {
+          "frame": 1034.1975280384527,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 139.29648423168712,
+          "new_extent_mm": 343.64003057843064,
+          "minimum_floor_clearance_mm": 1.8999559004688922,
+          "camera_insets": {
+            "20": 0.07472395670239407,
+            "21": 0.0876190823464098,
+            "22": 0.07472395670239407,
+            "25": 0.07472395670239407
+          }
+        }
+      ]
+    },
+    {
+      "donor": "A · arm3.side0.shoot1__n2__leaf__9",
+      "season": "mature autumn",
+      "arm": 3,
+      "stock_before_after_native_air_seam_mm": 2.9786281687109472e-05,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.8977516520439948,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 374.7220633398699,
+      "original_gate": 907.0189209,
+      "after_real_ground_contact": 909.0439609549325,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 903.51015137,
+          "new_dry_material_alpha": 0.9999966025352478,
+          "old_visual_extent_mm": 370.4176553646673,
+          "new_extent_mm": 376.3529342123267,
+          "minimum_floor_clearance_mm": 1049.6958577809796,
+          "camera_insets": {
+            "20": 0.22740415790817048,
+            "21": 0.19790072725118246,
+            "22": 0.22740415790817048,
+            "25": 0.22740415790817048
+          }
+        },
+        {
+          "frame": 905.1495361350001,
+          "new_dry_material_alpha": 0.999770998954773,
+          "old_visual_extent_mm": 170.08140712256443,
+          "new_extent_mm": 380.1432484751555,
+          "minimum_floor_clearance_mm": 312.3491573442669,
+          "camera_insets": {
+            "20": 0.11426835112043676,
+            "21": 0.1274969456425894,
+            "22": 0.11426835112043676,
+            "25": 0.11426835112043676
+          }
+        },
+        {
+          "frame": 906.6439209,
+          "new_dry_material_alpha": 0.9992489218711853,
+          "old_visual_extent_mm": 2.494665696910248,
+          "new_extent_mm": 382.5531708456356,
+          "minimum_floor_clearance_mm": 1.8977516520439948,
+          "camera_insets": {
+            "20": 0.06529450618662214,
+            "21": 0.07811011542050661,
+            "22": 0.06529450618662214,
+            "25": 0.06529450618662214
+          }
+        },
+        {
+          "frame": 907.0189209,
+          "new_dry_material_alpha": 0.9990692138671875,
+          "old_visual_extent_mm": 0.4008102804073461,
+          "new_extent_mm": 382.85789859802725,
+          "minimum_floor_clearance_mm": 1.8999894825715464,
+          "camera_insets": {
+            "20": 0.06528113597574203,
+            "21": 0.07809663246168097,
+            "22": 0.06528113597574203,
+            "25": 0.06528113597574203
+          }
+        },
+        {
+          "frame": 907.5189209,
+          "new_dry_material_alpha": 0.9987985491752625,
+          "old_visual_extent_mm": 0.4020065345915723,
+          "new_extent_mm": 382.85789859802725,
+          "minimum_floor_clearance_mm": 1.8999894825715464,
+          "camera_insets": {
+            "20": 0.06528113597574203,
+            "21": 0.07809663246168097,
+            "22": 0.06528113597574203,
+            "25": 0.06528113597574203
+          }
+        },
+        {
+          "frame": 909.0439609549325,
+          "new_dry_material_alpha": 0.9977501630783081,
+          "old_visual_extent_mm": 0.39338042978728055,
+          "new_extent_mm": 382.85789859802725,
+          "minimum_floor_clearance_mm": 1.8999894825715464,
+          "camera_insets": {
+            "20": 0.06528113597574203,
+            "21": 0.07809663246168097,
+            "22": 0.06528113597574203,
+            "25": 0.06528113597574203
+          }
+        },
+        {
+          "frame": 917.0439609549325,
+          "new_dry_material_alpha": 0.9863216280937195,
+          "old_visual_extent_mm": 0.38813229437719726,
+          "new_extent_mm": 382.85789859802725,
+          "minimum_floor_clearance_mm": 1.8999894825715464,
+          "camera_insets": {
+            "20": 0.06528113597574203,
+            "21": 0.07809663246168097,
+            "22": 0.06528113597574203,
+            "25": 0.06528113597574203
+          }
+        },
+        {
+          "frame": 1022.0,
+          "new_dry_material_alpha": 0.025070101022720337,
+          "old_visual_extent_mm": 107.26333068817844,
+          "new_extent_mm": 382.85789859802725,
+          "minimum_floor_clearance_mm": 1.8999894825715464,
+          "camera_insets": {
+            "20": 0.06528113597574203,
+            "21": 0.07809663246168097,
+            "22": 0.06528113597574203,
+            "25": 0.06528113597574203
+          }
+        },
+        {
+          "frame": 1031.8338673990997,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 172.52720501339263,
+          "new_extent_mm": 382.85789859802725,
+          "minimum_floor_clearance_mm": 1.8999894825715464,
+          "camera_insets": {
+            "20": 0.06528113597574203,
+            "21": 0.07809663246168097,
+            "22": 0.06528113597574203,
+            "25": 0.06528113597574203
+          }
+        },
+        {
+          "frame": 1033.3338673990997,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 183.53167687771366,
+          "new_extent_mm": 382.85789859802725,
+          "minimum_floor_clearance_mm": 1.8999894825715464,
+          "camera_insets": {
+            "20": 0.06528113597574203,
+            "21": 0.07809663246168097,
+            "22": 0.06528113597574203,
+            "25": 0.06528113597574203
+          }
+        }
+      ]
+    },
+    {
+      "donor": "A · arm3.side1.shoot0__n6__leaf__9",
+      "season": "mature autumn",
+      "arm": 3,
+      "stock_before_after_native_air_seam_mm": 0.00018681929074005133,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.8935357109637514,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 389.3284551802196,
+      "original_gate": 927.68145752,
+      "after_real_ground_contact": 929.7586834298191,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 924.61513184,
+          "new_dry_material_alpha": 0.9999980926513672,
+          "old_visual_extent_mm": 381.70929356594087,
+          "new_extent_mm": 389.0444373757574,
+          "minimum_floor_clearance_mm": 1193.4148219390804,
+          "camera_insets": {
+            "20": 0.23894402844170703,
+            "21": 0.25322398457551487,
+            "22": 0.23894402844170703,
+            "25": 0.23894402844170703
+          }
+        },
+        {
+          "frame": 926.0332946799999,
+          "new_dry_material_alpha": 0.9998915791511536,
+          "old_visual_extent_mm": 173.1974283865913,
+          "new_extent_mm": 386.4209282385328,
+          "minimum_floor_clearance_mm": 417.1480271361554,
+          "camera_insets": {
+            "20": 0.11796922730188608,
+            "21": 0.13122903047058676,
+            "22": 0.11796922730188608,
+            "25": 0.11796922730188608
+          }
+        },
+        {
+          "frame": 927.30645752,
+          "new_dry_material_alpha": 0.9996377229690552,
+          "old_visual_extent_mm": 3.194038926376091,
+          "new_extent_mm": 374.30395129442087,
+          "minimum_floor_clearance_mm": 1.8935357109637514,
+          "camera_insets": {
+            "20": 0.05328837155230026,
+            "21": 0.06600273578531446,
+            "22": 0.05328837155230026,
+            "25": 0.05328837155230026
+          }
+        },
+        {
+          "frame": 927.68145752,
+          "new_dry_material_alpha": 0.9995306730270386,
+          "old_visual_extent_mm": 0.40974366328872963,
+          "new_extent_mm": 374.1766381923862,
+          "minimum_floor_clearance_mm": 1.8999470903585842,
+          "camera_insets": {
+            "20": 0.05326474807253323,
+            "21": 0.06597891309411907,
+            "22": 0.05326474807253323,
+            "25": 0.05326474807253323
+          }
+        },
+        {
+          "frame": 928.18145752,
+          "new_dry_material_alpha": 0.9993630051612854,
+          "old_visual_extent_mm": 0.4141076747666778,
+          "new_extent_mm": 374.1766381923862,
+          "minimum_floor_clearance_mm": 1.8999470903585842,
+          "camera_insets": {
+            "20": 0.05326474807253323,
+            "21": 0.06597891309411907,
+            "22": 0.05326474807253323,
+            "25": 0.05326474807253323
+          }
+        },
+        {
+          "frame": 929.7586834298191,
+          "new_dry_material_alpha": 0.9986329078674316,
+          "old_visual_extent_mm": 0.4051716975601315,
+          "new_extent_mm": 374.1766381923862,
+          "minimum_floor_clearance_mm": 1.8999470903585842,
+          "camera_insets": {
+            "20": 0.05326474807253323,
+            "21": 0.06597891309411907,
+            "22": 0.05326474807253323,
+            "25": 0.05326474807253323
+          }
+        },
+        {
+          "frame": 937.7586834298191,
+          "new_dry_material_alpha": 0.9886739253997803,
+          "old_visual_extent_mm": 0.4209065788345196,
+          "new_extent_mm": 374.1766381923862,
+          "minimum_floor_clearance_mm": 1.8999470903585842,
+          "camera_insets": {
+            "20": 0.05326474807253323,
+            "21": 0.06597891309411907,
+            "22": 0.05326474807253323,
+            "25": 0.05326474807253323
+          }
+        },
+        {
+          "frame": 1022.0,
+          "new_dry_material_alpha": 0.042731985449790955,
+          "old_visual_extent_mm": 1.7764018405842568,
+          "new_extent_mm": 374.1766381923862,
+          "minimum_floor_clearance_mm": 1.8999470903585842,
+          "camera_insets": {
+            "20": 0.05326474807253323,
+            "21": 0.06597891309411907,
+            "22": 0.05326474807253323,
+            "25": 0.05326474807253323
+          }
+        },
+        {
+          "frame": 1032.529678797589,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 74.31935500123805,
+          "new_extent_mm": 374.1766381923862,
+          "minimum_floor_clearance_mm": 1.8999470903585842,
+          "camera_insets": {
+            "20": 0.05326474807253323,
+            "21": 0.06597891309411907,
+            "22": 0.05326474807253323,
+            "25": 0.05326474807253323
+          }
+        },
+        {
+          "frame": 1034.029678797589,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 86.59442205160524,
+          "new_extent_mm": 374.1766381923862,
+          "minimum_floor_clearance_mm": 1.8999470903585842,
+          "camera_insets": {
+            "20": 0.05326474807253323,
+            "21": 0.06597891309411907,
+            "22": 0.05326474807253323,
+            "25": 0.05326474807253323
+          }
+        }
+      ]
+    },
+    {
+      "donor": "A · arm3__n6__leaf__9",
+      "season": "mature autumn",
+      "arm": 3,
+      "stock_before_after_native_air_seam_mm": 9.499298166493574e-05,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.887667740939198,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 329.7499274595125,
+      "original_gate": 939.82214355,
+      "after_real_ground_contact": 941.8589025337491,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 937.05794189,
+          "new_dry_material_alpha": 0.9999991655349731,
+          "old_visual_extent_mm": 323.8746485826222,
+          "new_extent_mm": 331.2677375286205,
+          "minimum_floor_clearance_mm": 1191.2550777805207,
+          "camera_insets": {
+            "20": 0.2479663117037636,
+            "21": 0.2623223506989202,
+            "22": 0.2479663117037636,
+            "25": 0.2479663117037636
+          }
+        },
+        {
+          "frame": 938.32504272,
+          "new_dry_material_alpha": 0.9999551177024841,
+          "old_visual_extent_mm": 146.37954387945223,
+          "new_extent_mm": 338.3656569380169,
+          "minimum_floor_clearance_mm": 361.41896994427026,
+          "camera_insets": {
+            "20": 0.11909523059796856,
+            "21": 0.13236452909619578,
+            "22": 0.11909523059796856,
+            "25": 0.11909523059796856
+          }
+        },
+        {
+          "frame": 939.44714355,
+          "new_dry_material_alpha": 0.9998362064361572,
+          "old_visual_extent_mm": 3.3564118086299626,
+          "new_extent_mm": 342.64737541604364,
+          "minimum_floor_clearance_mm": 1.887667740939198,
+          "camera_insets": {
+            "20": 0.06368874366227062,
+            "21": 0.07649081186624596,
+            "22": 0.06368874366227062,
+            "25": 0.06368874366227062
+          }
+        },
+        {
+          "frame": 939.82214355,
+          "new_dry_material_alpha": 0.9997744560241699,
+          "old_visual_extent_mm": 0.35777192218373316,
+          "new_extent_mm": 342.51542529200236,
+          "minimum_floor_clearance_mm": 1.8999998606725916,
+          "camera_insets": {
+            "20": 0.0639242622998506,
+            "21": 0.07672831657889445,
+            "22": 0.0639242622998506,
+            "25": 0.0639242622998506
+          }
+        },
+        {
+          "frame": 940.32214355,
+          "new_dry_material_alpha": 0.9996719360351562,
+          "old_visual_extent_mm": 0.36444408014576113,
+          "new_extent_mm": 342.51542529200236,
+          "minimum_floor_clearance_mm": 1.8999998606725916,
+          "camera_insets": {
+            "20": 0.0639242622998506,
+            "21": 0.07672831657889445,
+            "22": 0.0639242622998506,
+            "25": 0.0639242622998506
+          }
+        },
+        {
+          "frame": 941.8589025337491,
+          "new_dry_material_alpha": 0.9991864562034607,
+          "old_visual_extent_mm": 0.35115623559237147,
+          "new_extent_mm": 342.51542529200236,
+          "minimum_floor_clearance_mm": 1.8999998606725916,
+          "camera_insets": {
+            "20": 0.0639242622998506,
+            "21": 0.07672831657889445,
+            "22": 0.0639242622998506,
+            "25": 0.0639242622998506
+          }
+        },
+        {
+          "frame": 949.8589025337491,
+          "new_dry_material_alpha": 0.9898799657821655,
+          "old_visual_extent_mm": 0.3425303671026656,
+          "new_extent_mm": 342.51542529200236,
+          "minimum_floor_clearance_mm": 1.8999998606725916,
+          "camera_insets": {
+            "20": 0.0639242622998506,
+            "21": 0.07672831657889445,
+            "22": 0.0639242622998506,
+            "25": 0.0639242622998506
+          }
+        },
+        {
+          "frame": 1022.0,
+          "new_dry_material_alpha": 0.05129779130220413,
+          "old_visual_extent_mm": 1.7655197594953562,
+          "new_extent_mm": 342.51542529200236,
+          "minimum_floor_clearance_mm": 1.8999998606725916,
+          "camera_insets": {
+            "20": 0.0639242622998506,
+            "21": 0.07672831657889445,
+            "22": 0.0639242622998506,
+            "25": 0.0639242622998506
+          }
+        },
+        {
+          "frame": 1031.990119783322,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 58.60563343023116,
+          "new_extent_mm": 342.51542529200236,
+          "minimum_floor_clearance_mm": 1.8999998606725916,
+          "camera_insets": {
+            "20": 0.0639242622998506,
+            "21": 0.07672831657889445,
+            "22": 0.0639242622998506,
+            "25": 0.0639242622998506
+          }
+        },
+        {
+          "frame": 1033.490119783322,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 68.90157169911559,
+          "new_extent_mm": 342.51542529200236,
+          "minimum_floor_clearance_mm": 1.8999998606725916,
+          "camera_insets": {
+            "20": 0.0639242622998506,
+            "21": 0.07672831657889445,
+            "22": 0.0639242622998506,
+            "25": 0.0639242622998506
+          }
+        }
+      ]
+    },
+    {
+      "donor": "A · arm4.side1.shoot0__n6__leaf__9",
+      "season": "mature autumn",
+      "arm": 4,
+      "stock_before_after_native_air_seam_mm": 7.969953235187117e-06,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.9000051359458099,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 337.41635232201423,
+      "original_gate": 913.71130371,
+      "after_real_ground_contact": 915.9416539045526,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 910.34901855,
+          "new_dry_material_alpha": 0.9999976754188538,
+          "old_visual_extent_mm": 329.24794209078124,
+          "new_extent_mm": 334.64472759496806,
+          "minimum_floor_clearance_mm": 1262.4619658568388,
+          "camera_insets": {
+            "20": 0.27782261227703886,
+            "21": 0.29243042265987274,
+            "22": 0.27782261227703886,
+            "25": 0.27782261227703886
+          }
+        },
+        {
+          "frame": 911.91516113,
+          "new_dry_material_alpha": 0.9998513460159302,
+          "old_visual_extent_mm": 145.66075678948198,
+          "new_extent_mm": 323.56051662782085,
+          "minimum_floor_clearance_mm": 470.43038834096984,
+          "camera_insets": {
+            "20": 0.15614205580011753,
+            "21": 0.16972376174371084,
+            "22": 0.15614205580011753,
+            "25": 0.15614205580011753
+          }
+        },
+        {
+          "frame": 913.33630371,
+          "new_dry_material_alpha": 0.9995073676109314,
+          "old_visual_extent_mm": 2.363913565508392,
+          "new_extent_mm": 325.84455814434415,
+          "minimum_floor_clearance_mm": 2.0923385274484625,
+          "camera_insets": {
+            "20": 0.08189282246911533,
+            "21": 0.09484840152656493,
+            "22": 0.08189282246911533,
+            "25": 0.08189282246911533
+          }
+        },
+        {
+          "frame": 913.71130371,
+          "new_dry_material_alpha": 0.9993807077407837,
+          "old_visual_extent_mm": 0.35194089984934984,
+          "new_extent_mm": 326.45561681420685,
+          "minimum_floor_clearance_mm": 1.9000051359458099,
+          "camera_insets": {
+            "20": 0.08207072222667766,
+            "21": 0.09502780147229417,
+            "22": 0.08207072222667766,
+            "25": 0.08207072222667766
+          }
+        },
+        {
+          "frame": 914.21130371,
+          "new_dry_material_alpha": 0.9991874098777771,
+          "old_visual_extent_mm": 0.3410465148201355,
+          "new_extent_mm": 326.45561681420685,
+          "minimum_floor_clearance_mm": 1.9000051359458099,
+          "camera_insets": {
+            "20": 0.08207072222667766,
+            "21": 0.09502780147229417,
+            "22": 0.08207072222667766,
+            "25": 0.08207072222667766
+          }
+        },
+        {
+          "frame": 915.9416539045526,
+          "new_dry_material_alpha": 0.9982925653457642,
+          "old_visual_extent_mm": 0.3652066130318295,
+          "new_extent_mm": 326.45561681420685,
+          "minimum_floor_clearance_mm": 1.9000051359458099,
+          "camera_insets": {
+            "20": 0.08207072222667766,
+            "21": 0.09502780147229417,
+            "22": 0.08207072222667766,
+            "25": 0.08207072222667766
+          }
+        },
+        {
+          "frame": 923.9416539045526,
+          "new_dry_material_alpha": 0.9887520670890808,
+          "old_visual_extent_mm": 0.35109234276440293,
+          "new_extent_mm": 326.45561681420685,
+          "minimum_floor_clearance_mm": 1.9000051359458099,
+          "camera_insets": {
+            "20": 0.08207072222667766,
+            "21": 0.09502780147229417,
+            "22": 0.08207072222667766,
+            "25": 0.08207072222667766
+          }
+        },
+        {
+          "frame": 1022.0,
+          "new_dry_material_alpha": 0.045100316405296326,
+          "old_visual_extent_mm": 2.0985432085999998,
+          "new_extent_mm": 326.45561681420685,
+          "minimum_floor_clearance_mm": 1.9000051359458099,
+          "camera_insets": {
+            "20": 0.08207072222667766,
+            "21": 0.09502780147229417,
+            "22": 0.08207072222667766,
+            "25": 0.08207072222667766
+          }
+        },
+        {
+          "frame": 1034.571335927367,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 77.2464757978527,
+          "new_extent_mm": 326.45561681420685,
+          "minimum_floor_clearance_mm": 1.9000051359458099,
+          "camera_insets": {
+            "20": 0.08207072222667766,
+            "21": 0.09502780147229417,
+            "22": 0.08207072222667766,
+            "25": 0.08207072222667766
+          }
+        },
+        {
+          "frame": 1036.071335927367,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 87.01786953942785,
+          "new_extent_mm": 326.45561681420685,
+          "minimum_floor_clearance_mm": 1.9000051359458099,
+          "camera_insets": {
+            "20": 0.08207072222667766,
+            "21": 0.09502780147229417,
+            "22": 0.08207072222667766,
+            "25": 0.08207072222667766
+          }
+        }
+      ]
+    },
+    {
+      "donor": "A · arm4.side2__n6__leaf__9",
+      "season": "mature autumn",
+      "arm": 4,
+      "stock_before_after_native_air_seam_mm": 2.939514857385593e-05,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.8972984395685017,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 268.94734841049615,
+      "original_gate": 918.76739502,
+      "after_real_ground_contact": 920.77005008981,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 915.80751465,
+          "new_dry_material_alpha": 0.9999969005584717,
+          "old_visual_extent_mm": 262.35032656440325,
+          "new_extent_mm": 267.77765265689516,
+          "minimum_floor_clearance_mm": 1103.7354601804104,
+          "camera_insets": {
+            "20": 0.23693865396226155,
+            "21": 0.2512016992294914,
+            "22": 0.23693865396226155,
+            "25": 0.23693865396226155
+          }
+        },
+        {
+          "frame": 917.172454835,
+          "new_dry_material_alpha": 0.9998458623886108,
+          "old_visual_extent_mm": 111.34566000506871,
+          "new_extent_mm": 257.42819673136836,
+          "minimum_floor_clearance_mm": 332.9468389741725,
+          "camera_insets": {
+            "20": 0.11698718900510285,
+            "21": 0.13023871086835093,
+            "22": 0.11698718900510285,
+            "25": 0.11698718900510285
+          }
+        },
+        {
+          "frame": 918.39239502,
+          "new_dry_material_alpha": 0.9995084404945374,
+          "old_visual_extent_mm": 2.2646310582615143,
+          "new_extent_mm": 255.3251941045308,
+          "minimum_floor_clearance_mm": 1.8972984395685017,
+          "camera_insets": {
+            "20": 0.06545495323008699,
+            "21": 0.07827191547737233,
+            "22": 0.06545495323008699,
+            "25": 0.06545495323008699
+          }
+        },
+        {
+          "frame": 918.76739502,
+          "new_dry_material_alpha": 0.9993643164634705,
+          "old_visual_extent_mm": 0.27149047868924214,
+          "new_extent_mm": 254.45459044392993,
+          "minimum_floor_clearance_mm": 1.899995919230197,
+          "camera_insets": {
+            "20": 0.0654575371775965,
+            "21": 0.07827452121472322,
+            "22": 0.0654575371775965,
+            "25": 0.0654575371775965
+          }
+        },
+        {
+          "frame": 919.26739502,
+          "new_dry_material_alpha": 0.9991413354873657,
+          "old_visual_extent_mm": 0.2632637257047148,
+          "new_extent_mm": 254.45459044392993,
+          "minimum_floor_clearance_mm": 1.899995919230197,
+          "camera_insets": {
+            "20": 0.0654575371775965,
+            "21": 0.07827452121472322,
+            "22": 0.0654575371775965,
+            "25": 0.0654575371775965
+          }
+        },
+        {
+          "frame": 920.77005008981,
+          "new_dry_material_alpha": 0.9982519745826721,
+          "old_visual_extent_mm": 0.28682262533137914,
+          "new_extent_mm": 254.45459044392993,
+          "minimum_floor_clearance_mm": 1.899995919230197,
+          "camera_insets": {
+            "20": 0.0654575371775965,
+            "21": 0.07827452121472322,
+            "22": 0.0654575371775965,
+            "25": 0.0654575371775965
+          }
+        },
+        {
+          "frame": 928.77005008981,
+          "new_dry_material_alpha": 0.9870797395706177,
+          "old_visual_extent_mm": 0.2864478384918832,
+          "new_extent_mm": 254.45459044392993,
+          "minimum_floor_clearance_mm": 1.899995919230197,
+          "camera_insets": {
+            "20": 0.0654575371775965,
+            "21": 0.07827452121472322,
+            "22": 0.0654575371775965,
+            "25": 0.0654575371775965
+          }
+        },
+        {
+          "frame": 1022.0,
+          "new_dry_material_alpha": 0.029427960515022278,
+          "old_visual_extent_mm": 18.601809888776582,
+          "new_extent_mm": 254.45459044392993,
+          "minimum_floor_clearance_mm": 1.899995919230197,
+          "camera_insets": {
+            "20": 0.0654575371775965,
+            "21": 0.07827452121472322,
+            "22": 0.0654575371775965,
+            "25": 0.0654575371775965
+          }
+        },
+        {
+          "frame": 1031.5354009308003,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 69.48734575522015,
+          "new_extent_mm": 254.45459044392993,
+          "minimum_floor_clearance_mm": 1.899995919230197,
+          "camera_insets": {
+            "20": 0.0654575371775965,
+            "21": 0.07827452121472322,
+            "22": 0.0654575371775965,
+            "25": 0.0654575371775965
+          }
+        },
+        {
+          "frame": 1033.0354009308003,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 77.13796080210113,
+          "new_extent_mm": 254.45459044392993,
+          "minimum_floor_clearance_mm": 1.899995919230197,
+          "camera_insets": {
+            "20": 0.0654575371775965,
+            "21": 0.07827452121472322,
+            "22": 0.0654575371775965,
+            "25": 0.0654575371775965
+          }
+        }
+      ]
+    },
+    {
+      "donor": "A · arm4.side0.shoot0__n0__leaf__9",
+      "season": "mature autumn",
+      "arm": 4,
+      "stock_before_after_native_air_seam_mm": 9.610086595462983e-05,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.9000002167967254,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 284.18735562582617,
+      "original_gate": 952.10717773,
+      "after_real_ground_contact": 954.3007689408033,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 948.58015869,
+          "new_dry_material_alpha": 0.9999999403953552,
+          "old_visual_extent_mm": 279.66083868855367,
+          "new_extent_mm": 283.9611427195761,
+          "minimum_floor_clearance_mm": 1141.1429520690565,
+          "camera_insets": {
+            "20": 0.24934267394026166,
+            "21": 0.26371031948490953,
+            "22": 0.24934267394026166,
+            "25": 0.24934267394026166
+          }
+        },
+        {
+          "frame": 950.22866821,
+          "new_dry_material_alpha": 0.9999788403511047,
+          "old_visual_extent_mm": 126.22647290876452,
+          "new_extent_mm": 289.1053443552875,
+          "minimum_floor_clearance_mm": 355.90186342759677,
+          "camera_insets": {
+            "20": 0.12514949279198162,
+            "21": 0.13846984550538877,
+            "22": 0.12514949279198162,
+            "25": 0.12514949279198162
+          }
+        },
+        {
+          "frame": 951.73217773,
+          "new_dry_material_alpha": 0.9998766779899597,
+          "old_visual_extent_mm": 1.8412098344141161,
+          "new_extent_mm": 294.8752425313423,
+          "minimum_floor_clearance_mm": 6.892324483903703,
+          "camera_insets": {
+            "20": 0.07017602817765478,
+            "21": 0.08303280217549391,
+            "22": 0.07017602817765478,
+            "25": 0.07017602817765478
+          }
+        },
+        {
+          "frame": 952.10717773,
+          "new_dry_material_alpha": 0.999830961227417,
+          "old_visual_extent_mm": 0.2972357506512363,
+          "new_extent_mm": 295.2676968580221,
+          "minimum_floor_clearance_mm": 1.9000002167967254,
+          "camera_insets": {
+            "20": 0.06933129142722916,
+            "21": 0.0821809419523073,
+            "22": 0.06933129142722916,
+            "25": 0.06933129142722916
+          }
+        },
+        {
+          "frame": 952.60717773,
+          "new_dry_material_alpha": 0.9997540712356567,
+          "old_visual_extent_mm": 0.301758529201021,
+          "new_extent_mm": 295.2676968580221,
+          "minimum_floor_clearance_mm": 1.9000002167967254,
+          "camera_insets": {
+            "20": 0.06933129142722916,
+            "21": 0.0821809419523073,
+            "22": 0.06933129142722916,
+            "25": 0.06933129142722916
+          }
+        },
+        {
+          "frame": 954.3007689408033,
+          "new_dry_material_alpha": 0.9993282556533813,
+          "old_visual_extent_mm": 0.3079931131545971,
+          "new_extent_mm": 295.2676968580221,
+          "minimum_floor_clearance_mm": 1.9000002167967254,
+          "camera_insets": {
+            "20": 0.06933129142722916,
+            "21": 0.0821809419523073,
+            "22": 0.06933129142722916,
+            "25": 0.06933129142722916
+          }
+        },
+        {
+          "frame": 962.3007689408033,
+          "new_dry_material_alpha": 0.9913442730903625,
+          "old_visual_extent_mm": 0.3109772995534918,
+          "new_extent_mm": 295.2676968580221,
+          "minimum_floor_clearance_mm": 1.9000002167967254,
+          "camera_insets": {
+            "20": 0.06933129142722916,
+            "21": 0.0821809419523073,
+            "22": 0.06933129142722916,
+            "25": 0.06933129142722916
+          }
+        },
+        {
+          "frame": 1022.0,
+          "new_dry_material_alpha": 0.09972608089447021,
+          "old_visual_extent_mm": 0.3016259272480303,
+          "new_extent_mm": 295.2676968580221,
+          "minimum_floor_clearance_mm": 1.9000002167967254,
+          "camera_insets": {
+            "20": 0.06933129142722916,
+            "21": 0.0821809419523073,
+            "22": 0.06933129142722916,
+            "25": 0.06933129142722916
+          }
+        },
+        {
+          "frame": 1034.0812161440451,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 43.81875391897679,
+          "new_extent_mm": 295.2676968580221,
+          "minimum_floor_clearance_mm": 1.9000002167967254,
+          "camera_insets": {
+            "20": 0.06933129142722916,
+            "21": 0.0821809419523073,
+            "22": 0.06933129142722916,
+            "25": 0.06933129142722916
+          }
+        },
+        {
+          "frame": 1035.5812161440451,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 53.12813425631422,
+          "new_extent_mm": 295.2676968580221,
+          "minimum_floor_clearance_mm": 1.9000002167967254,
+          "camera_insets": {
+            "20": 0.06933129142722916,
+            "21": 0.0821809419523073,
+            "22": 0.06933129142722916,
+            "25": 0.06933129142722916
+          }
+        }
+      ]
+    },
+    {
+      "donor": "A · arm5.side1__n5__leaf__9",
+      "season": "mature autumn",
+      "arm": 5,
+      "stock_before_after_native_air_seam_mm": 0.0001262673166543555,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.8989628690228195,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 350.2233071751247,
+      "original_gate": 913.13555908,
+      "after_real_ground_contact": 916.0020273793821,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 909.10579346,
+          "new_dry_material_alpha": 0.9999993443489075,
+          "old_visual_extent_mm": 345.6645696472681,
+          "new_extent_mm": 349.8417217128111,
+          "minimum_floor_clearance_mm": 1271.0235770984152,
+          "camera_insets": {
+            "20": 0.15734344607947326,
+            "21": 0.13019280632060165,
+            "22": 0.1575106771941246,
+            "25": 0.15734344607947326
+          }
+        },
+        {
+          "frame": 911.00567627,
+          "new_dry_material_alpha": 0.999932050704956,
+          "old_visual_extent_mm": 156.81832667054283,
+          "new_extent_mm": 340.10838702524774,
+          "minimum_floor_clearance_mm": 332.75863333319467,
+          "camera_insets": {
+            "20": 0.1185681909102747,
+            "21": 0.12870069719720878,
+            "22": 0.1185681909102747,
+            "25": 0.1185681909102747
+          }
+        },
+        {
+          "frame": 912.76055908,
+          "new_dry_material_alpha": 0.9997429847717285,
+          "old_visual_extent_mm": 1.8422299070257167,
+          "new_extent_mm": 337.18283693144036,
+          "minimum_floor_clearance_mm": 1.8989628690228195,
+          "camera_insets": {
+            "20": 0.067447844435641,
+            "21": 0.08028161228089659,
+            "22": 0.067447844435641,
+            "25": 0.067447844435641
+          }
+        },
+        {
+          "frame": 913.13555908,
+          "new_dry_material_alpha": 0.9996830224990845,
+          "old_visual_extent_mm": 0.368556157743214,
+          "new_extent_mm": 336.50333606295095,
+          "minimum_floor_clearance_mm": 1.8999988124721763,
+          "camera_insets": {
+            "20": 0.06727179833331798,
+            "21": 0.08010408162185945,
+            "22": 0.06727179833331798,
+            "25": 0.06727179833331798
+          }
+        },
+        {
+          "frame": 913.63555908,
+          "new_dry_material_alpha": 0.9995909929275513,
+          "old_visual_extent_mm": 0.3607733256666494,
+          "new_extent_mm": 336.50333606295095,
+          "minimum_floor_clearance_mm": 1.8999988124721763,
+          "camera_insets": {
+            "20": 0.06727179833331798,
+            "21": 0.08010408162185945,
+            "22": 0.06727179833331798,
+            "25": 0.06727179833331798
+          }
+        },
+        {
+          "frame": 916.0020273793821,
+          "new_dry_material_alpha": 0.9989425539970398,
+          "old_visual_extent_mm": 0.36046511773481027,
+          "new_extent_mm": 336.50333606295095,
+          "minimum_floor_clearance_mm": 1.8999988124721763,
+          "camera_insets": {
+            "20": 0.06727179833331798,
+            "21": 0.08010408162185945,
+            "22": 0.06727179833331798,
+            "25": 0.06727179833331798
+          }
+        },
+        {
+          "frame": 924.0020273793821,
+          "new_dry_material_alpha": 0.993093729019165,
+          "old_visual_extent_mm": 0.36539884355475266,
+          "new_extent_mm": 336.50333606295095,
+          "minimum_floor_clearance_mm": 1.8999988124721763,
+          "camera_insets": {
+            "20": 0.06727179833331798,
+            "21": 0.08010408162185945,
+            "22": 0.06727179833331798,
+            "25": 0.06727179833331798
+          }
+        },
+        {
+          "frame": 1022.0,
+          "new_dry_material_alpha": 0.11154164373874664,
+          "old_visual_extent_mm": 30.334781991045833,
+          "new_extent_mm": 336.50333606295095,
+          "minimum_floor_clearance_mm": 1.8999988124721763,
+          "camera_insets": {
+            "20": 0.06727179833331798,
+            "21": 0.08010408162185945,
+            "22": 0.06727179833331798,
+            "25": 0.06727179833331798
+          }
+        },
+        {
+          "frame": 1043.0529106584268,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 178.639311872221,
+          "new_extent_mm": 336.50333606295095,
+          "minimum_floor_clearance_mm": 1.8999988124721763,
+          "camera_insets": {
+            "20": 0.06727179833331798,
+            "21": 0.08010408162185945,
+            "22": 0.06727179833331798,
+            "25": 0.06727179833331798
+          }
+        },
+        {
+          "frame": 1044.5529106584268,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 189.3736285953478,
+          "new_extent_mm": 336.50333606295095,
+          "minimum_floor_clearance_mm": 1.8999988124721763,
+          "camera_insets": {
+            "20": 0.06727179833331798,
+            "21": 0.08010408162185945,
+            "22": 0.06727179833331798,
+            "25": 0.06727179833331798
+          }
+        }
+      ]
+    },
+    {
+      "donor": "A · arm5.side2__n3__leaf__9",
+      "season": "mature autumn",
+      "arm": 5,
+      "stock_before_after_native_air_seam_mm": 6.669133154512163e-05,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.8984875885432912,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 315.0292646213702,
+      "original_gate": 936.48364258,
+      "after_real_ground_contact": 938.8364006482078,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 933.33406494,
+          "new_dry_material_alpha": 0.9999998807907104,
+          "old_visual_extent_mm": 311.69957705205644,
+          "new_extent_mm": 317.53115115314,
+          "minimum_floor_clearance_mm": 1389.4689445285026,
+          "camera_insets": {
+            "20": 0.12795416385358493,
+            "21": 0.09733263966896288,
+            "22": 0.12813573820016688,
+            "25": 0.12795416385358493
+          }
+        },
+        {
+          "frame": 934.79385376,
+          "new_dry_material_alpha": 0.9999828934669495,
+          "old_visual_extent_mm": 142.9814288824112,
+          "new_extent_mm": 328.7442257352569,
+          "minimum_floor_clearance_mm": 482.8164427154518,
+          "camera_insets": {
+            "20": 0.12635854175418926,
+            "21": 0.10494134299945485,
+            "22": 0.12635854175418926,
+            "25": 0.12635854175418926
+          }
+        },
+        {
+          "frame": 936.10864258,
+          "new_dry_material_alpha": 0.999912440776825,
+          "old_visual_extent_mm": 2.560723559507025,
+          "new_extent_mm": 329.5153116462135,
+          "minimum_floor_clearance_mm": 1.8984875885432912,
+          "camera_insets": {
+            "20": 0.05212677567435975,
+            "21": 0.0648313444337053,
+            "22": 0.05212677567435975,
+            "25": 0.05212677567435975
+          }
+        },
+        {
+          "frame": 936.48364258,
+          "new_dry_material_alpha": 0.9998771548271179,
+          "old_visual_extent_mm": 0.34263892090568765,
+          "new_extent_mm": 330.2528332588921,
+          "minimum_floor_clearance_mm": 1.8999596323474761,
+          "camera_insets": {
+            "20": 0.05215268122618477,
+            "21": 0.06485746844115292,
+            "22": 0.05215268122618477,
+            "25": 0.05215268122618477
+          }
+        },
+        {
+          "frame": 936.98364258,
+          "new_dry_material_alpha": 0.99981689453125,
+          "old_visual_extent_mm": 0.34889407044037996,
+          "new_extent_mm": 330.2528332588921,
+          "minimum_floor_clearance_mm": 1.8999596323474761,
+          "camera_insets": {
+            "20": 0.05215268122618477,
+            "21": 0.06485746844115292,
+            "22": 0.05215268122618477,
+            "25": 0.05215268122618477
+          }
+        },
+        {
+          "frame": 938.8364006482078,
+          "new_dry_material_alpha": 0.9994285106658936,
+          "old_visual_extent_mm": 0.3413114872483883,
+          "new_extent_mm": 330.2528332588921,
+          "minimum_floor_clearance_mm": 1.8999596323474761,
+          "camera_insets": {
+            "20": 0.05215268122618477,
+            "21": 0.06485746844115292,
+            "22": 0.05215268122618477,
+            "25": 0.05215268122618477
+          }
+        },
+        {
+          "frame": 946.8364006482078,
+          "new_dry_material_alpha": 0.9924656748771667,
+          "old_visual_extent_mm": 0.33810571752992,
+          "new_extent_mm": 330.2528332588921,
+          "minimum_floor_clearance_mm": 1.8999596323474761,
+          "camera_insets": {
+            "20": 0.05215268122618477,
+            "21": 0.06485746844115292,
+            "22": 0.05215268122618477,
+            "25": 0.05215268122618477
+          }
+        },
+        {
+          "frame": 1022.0,
+          "new_dry_material_alpha": 0.0894986093044281,
+          "old_visual_extent_mm": 0.31769968021708006,
+          "new_extent_mm": 330.2528332588921,
+          "minimum_floor_clearance_mm": 1.8999596323474761,
+          "camera_insets": {
+            "20": 0.05215268122618477,
+            "21": 0.06485746844115292,
+            "22": 0.05215268122618477,
+            "25": 0.05215268122618477
+          }
+        },
+        {
+          "frame": 1036.2034409094376,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 32.38761813597908,
+          "new_extent_mm": 330.2528332588921,
+          "minimum_floor_clearance_mm": 1.8999596323474761,
+          "camera_insets": {
+            "20": 0.05215268122618477,
+            "21": 0.06485746844115292,
+            "22": 0.05215268122618477,
+            "25": 0.05215268122618477
+          }
+        },
+        {
+          "frame": 1037.7034409094376,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 42.6173064213483,
+          "new_extent_mm": 330.2528332588921,
+          "minimum_floor_clearance_mm": 1.8999596323474761,
+          "camera_insets": {
+            "20": 0.05215268122618477,
+            "21": 0.06485746844115292,
+            "22": 0.05215268122618477,
+            "25": 0.05215268122618477
+          }
+        }
+      ]
+    },
+    {
+      "donor": "A · arm5.side2__n2__leaf__9",
+      "season": "mature autumn",
+      "arm": 5,
+      "stock_before_after_native_air_seam_mm": 4.681865552491197e-05,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.8980004962109893,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 328.79781814563495,
+      "original_gate": 954.83526611,
+      "after_real_ground_contact": 956.8966989321561,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 950.90907715,
+          "new_dry_material_alpha": 0.9999999403953552,
+          "old_visual_extent_mm": 324.82283248094126,
+          "new_extent_mm": 328.91788354691255,
+          "minimum_floor_clearance_mm": 1321.4646497262856,
+          "camera_insets": {
+            "20": 0.21626358330022727,
+            "21": 0.1960714321859831,
+            "22": 0.21640205885742575,
+            "25": 0.21626358330022727
+          }
+        },
+        {
+          "frame": 952.75717163,
+          "new_dry_material_alpha": 0.9999691247940063,
+          "old_visual_extent_mm": 151.20343534750478,
+          "new_extent_mm": 340.51593710800825,
+          "minimum_floor_clearance_mm": 374.2758593456201,
+          "camera_insets": {
+            "20": 0.10838817843044668,
+            "21": 0.12156718679458534,
+            "22": 0.10838817843044668,
+            "25": 0.10838817843044668
+          }
+        },
+        {
+          "frame": 954.46026611,
+          "new_dry_material_alpha": 0.9998140931129456,
+          "old_visual_extent_mm": 1.837476382967626,
+          "new_extent_mm": 339.39043422159546,
+          "minimum_floor_clearance_mm": 1.8980004962109893,
+          "camera_insets": {
+            "20": 0.049522724884310865,
+            "21": 0.062205334276005164,
+            "22": 0.049522724884310865,
+            "25": 0.049522724884310865
+          }
+        },
+        {
+          "frame": 954.83526611,
+          "new_dry_material_alpha": 0.9997531175613403,
+          "old_visual_extent_mm": 0.3535748705368486,
+          "new_extent_mm": 339.2522639768564,
+          "minimum_floor_clearance_mm": 1.8999490560506378,
+          "camera_insets": {
+            "20": 0.04947755515769181,
+            "21": 0.06215978364336183,
+            "22": 0.04947755515769181,
+            "25": 0.04947755515769181
+          }
+        },
+        {
+          "frame": 955.33526611,
+          "new_dry_material_alpha": 0.9996528625488281,
+          "old_visual_extent_mm": 0.35758791507004684,
+          "new_extent_mm": 339.2522639768564,
+          "minimum_floor_clearance_mm": 1.8999490560506378,
+          "camera_insets": {
+            "20": 0.04947755515769181,
+            "21": 0.06215978364336183,
+            "22": 0.04947755515769181,
+            "25": 0.04947755515769181
+          }
+        },
+        {
+          "frame": 956.8966989321561,
+          "new_dry_material_alpha": 0.9991734623908997,
+          "old_visual_extent_mm": 0.3401248060016767,
+          "new_extent_mm": 339.2522639768564,
+          "minimum_floor_clearance_mm": 1.8999490560506378,
+          "camera_insets": {
+            "20": 0.04947755515769181,
+            "21": 0.06215978364336183,
+            "22": 0.04947755515769181,
+            "25": 0.04947755515769181
+          }
+        },
+        {
+          "frame": 964.8966989321561,
+          "new_dry_material_alpha": 0.9901173710823059,
+          "old_visual_extent_mm": 0.33486753078943393,
+          "new_extent_mm": 339.2522639768564,
+          "minimum_floor_clearance_mm": 1.8999490560506378,
+          "camera_insets": {
+            "20": 0.04947755515769181,
+            "21": 0.06215978364336183,
+            "22": 0.04947755515769181,
+            "25": 0.04947755515769181
+          }
+        },
+        {
+          "frame": 1022.0,
+          "new_dry_material_alpha": 0.08172512799501419,
+          "old_visual_extent_mm": 20.078462340140124,
+          "new_extent_mm": 339.2522639768564,
+          "minimum_floor_clearance_mm": 1.8999490560506378,
+          "camera_insets": {
+            "20": 0.04947755515769181,
+            "21": 0.06215978364336183,
+            "22": 0.04947755515769181,
+            "25": 0.04947755515769181
+          }
+        },
+        {
+          "frame": 1032.3191042954147,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 89.28755354250606,
+          "new_extent_mm": 339.2522639768564,
+          "minimum_floor_clearance_mm": 1.8999490560506378,
+          "camera_insets": {
+            "20": 0.04947755515769181,
+            "21": 0.06215978364336183,
+            "22": 0.04947755515769181,
+            "25": 0.04947755515769181
+          }
+        },
+        {
+          "frame": 1033.8191042954147,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 98.58695169279497,
+          "new_extent_mm": 339.2522639768564,
+          "minimum_floor_clearance_mm": 1.8999490560506378,
+          "camera_insets": {
+            "20": 0.04947755515769181,
+            "21": 0.06215978364336183,
+            "22": 0.04947755515769181,
+            "25": 0.04947755515769181
+          }
+        }
+      ]
+    },
+    {
+      "donor": "A · arm0__n6__leaf__9",
+      "season": "trained first autumn",
+      "arm": 0,
+      "stock_before_after_native_air_seam_mm": 0.00012850106508085547,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.889707883164577,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 353.9237014790376,
+      "original_gate": 569.19720459,
+      "after_real_ground_contact": 571.2133181171229,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 565.9688916,
+          "new_dry_material_alpha": 0.9999980926513672,
+          "old_visual_extent_mm": 346.17527411023457,
+          "new_extent_mm": 352.15154352203376,
+          "minimum_floor_clearance_mm": 1367.3501830756963,
+          "camera_insets": {
+            "20": 0.2552920477056941,
+            "21": 0.23970917177635276,
+            "22": 0.25541147569607686,
+            "25": 0.2552920477056941
+          }
+        },
+        {
+          "frame": 567.468048095,
+          "new_dry_material_alpha": 0.9998812079429626,
+          "old_visual_extent_mm": 162.1675232567868,
+          "new_extent_mm": 354.17319094275723,
+          "minimum_floor_clearance_mm": 483.4044182638576,
+          "camera_insets": {
+            "20": 0.15731048371651757,
+            "21": 0.17090204274680498,
+            "22": 0.15731048371651757,
+            "25": 0.15731048371651757
+          }
+        },
+        {
+          "frame": 568.82220459,
+          "new_dry_material_alpha": 0.999594509601593,
+          "old_visual_extent_mm": 2.7663471208152397,
+          "new_extent_mm": 352.69365894126685,
+          "minimum_floor_clearance_mm": 1.889707883164577,
+          "camera_insets": {
+            "20": 0.08556818842622116,
+            "21": 0.09855476100830296,
+            "22": 0.08556818842622116,
+            "25": 0.08556818842622116
+          }
+        },
+        {
+          "frame": 569.19720459,
+          "new_dry_material_alpha": 0.9994801878929138,
+          "old_visual_extent_mm": 0.3885079081135377,
+          "new_extent_mm": 353.70887424270757,
+          "minimum_floor_clearance_mm": 1.8999459647193357,
+          "camera_insets": {
+            "20": 0.08598535657351292,
+            "21": 0.09897544703963668,
+            "22": 0.08598535657351292,
+            "25": 0.08598535657351292
+          }
+        },
+        {
+          "frame": 569.69720459,
+          "new_dry_material_alpha": 0.9993020296096802,
+          "old_visual_extent_mm": 0.38757170895894827,
+          "new_extent_mm": 353.70887424270757,
+          "minimum_floor_clearance_mm": 1.8999459647193357,
+          "camera_insets": {
+            "20": 0.08598535657351292,
+            "21": 0.09897544703963668,
+            "22": 0.08598535657351292,
+            "25": 0.08598535657351292
+          }
+        },
+        {
+          "frame": 571.2133181171229,
+          "new_dry_material_alpha": 0.9985666275024414,
+          "old_visual_extent_mm": 0.39533487513827203,
+          "new_extent_mm": 353.70887424270757,
+          "minimum_floor_clearance_mm": 1.8999459647193357,
+          "camera_insets": {
+            "20": 0.08598535657351292,
+            "21": 0.09897544703963668,
+            "22": 0.08598535657351292,
+            "25": 0.08598535657351292
+          }
+        },
+        {
+          "frame": 579.2133181171229,
+          "new_dry_material_alpha": 0.9881742596626282,
+          "old_visual_extent_mm": 0.4050797497445459,
+          "new_extent_mm": 353.70887424270757,
+          "minimum_floor_clearance_mm": 1.8999459647193357,
+          "camera_insets": {
+            "20": 0.08598535657351292,
+            "21": 0.09897544703963668,
+            "22": 0.08598535657351292,
+            "25": 0.08598535657351292
+          }
+        },
+        {
+          "frame": 666.0,
+          "new_dry_material_alpha": 0.012256771326065063,
+          "old_visual_extent_mm": 0.37051896027369036,
+          "new_extent_mm": 353.70887424270757,
+          "minimum_floor_clearance_mm": 1.8999459647193357,
+          "camera_insets": {
+            "20": 0.08598535657351292,
+            "21": 0.09897544703963668,
+            "22": 0.08598535657351292,
+            "25": 0.08598535657351292
+          }
+        },
+        {
+          "frame": 671.6235370412757,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 2.318616096253762,
+          "new_extent_mm": 353.70887424270757,
+          "minimum_floor_clearance_mm": 1.8999459647193357,
+          "camera_insets": {
+            "20": 0.08598535657351292,
+            "21": 0.09897544703963668,
+            "22": 0.08598535657351292,
+            "25": 0.08598535657351292
+          }
+        },
+        {
+          "frame": 673.1235370412757,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 7.364851544339614,
+          "new_extent_mm": 353.70887424270757,
+          "minimum_floor_clearance_mm": 1.8999459647193357,
+          "camera_insets": {
+            "20": 0.08598535657351292,
+            "21": 0.09897544703963668,
+            "22": 0.08598535657351292,
+            "25": 0.08598535657351292
+          }
+        }
+      ]
+    },
+    {
+      "donor": "A · arm0__n2__leaf__9",
+      "season": "trained first autumn",
+      "arm": 0,
+      "stock_before_after_native_air_seam_mm": 4.66850190803631e-05,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.8976958454107913,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 278.1907815965732,
+      "original_gate": 584.63781738,
+      "after_real_ground_contact": 586.658050843035,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 581.59431885,
+          "new_dry_material_alpha": 0.9999999403953552,
+          "old_visual_extent_mm": 271.79900467663714,
+          "new_extent_mm": 277.3505861155222,
+          "minimum_floor_clearance_mm": 1312.221866365104,
+          "camera_insets": {
+            "20": 0.2820839561968793,
+            "21": 0.2967277015231411,
+            "22": 0.2820839561968793,
+            "25": 0.2820839561968793
+          }
+        },
+        {
+          "frame": 583.001068115,
+          "new_dry_material_alpha": 0.9999819993972778,
+          "old_visual_extent_mm": 115.95091092367976,
+          "new_extent_mm": 266.67630532822915,
+          "minimum_floor_clearance_mm": 459.6807424256988,
+          "camera_insets": {
+            "20": 0.15037987388946583,
+            "21": 0.1639129886644336,
+            "22": 0.15037987388946583,
+            "25": 0.15037987388946583
+          }
+        },
+        {
+          "frame": 584.26281738,
+          "new_dry_material_alpha": 0.9999001622200012,
+          "old_visual_extent_mm": 2.1936091532645174,
+          "new_extent_mm": 267.11886640238293,
+          "minimum_floor_clearance_mm": 1.8976958454107913,
+          "camera_insets": {
+            "20": 0.0783231838457441,
+            "21": 0.09124866095310424,
+            "22": 0.0783231838457441,
+            "25": 0.0783231838457441
+          }
+        },
+        {
+          "frame": 584.63781738,
+          "new_dry_material_alpha": 0.9998562335968018,
+          "old_visual_extent_mm": 0.2757497169669044,
+          "new_extent_mm": 267.41137009289815,
+          "minimum_floor_clearance_mm": 1.8999587988664697,
+          "camera_insets": {
+            "20": 0.07834888166839249,
+            "21": 0.09127457547964235,
+            "22": 0.07834888166839249,
+            "25": 0.07834888166839249
+          }
+        },
+        {
+          "frame": 585.13781738,
+          "new_dry_material_alpha": 0.9997797608375549,
+          "old_visual_extent_mm": 0.28342483458161993,
+          "new_extent_mm": 267.41137009289815,
+          "minimum_floor_clearance_mm": 1.8999587988664697,
+          "camera_insets": {
+            "20": 0.07834888166839249,
+            "21": 0.09127457547964235,
+            "22": 0.07834888166839249,
+            "25": 0.07834888166839249
+          }
+        },
+        {
+          "frame": 586.658050843035,
+          "new_dry_material_alpha": 0.9993918538093567,
+          "old_visual_extent_mm": 0.2895823756693767,
+          "new_extent_mm": 267.41137009289815,
+          "minimum_floor_clearance_mm": 1.8999587988664697,
+          "camera_insets": {
+            "20": 0.07834888166839249,
+            "21": 0.09127457547964235,
+            "22": 0.07834888166839249,
+            "25": 0.07834888166839249
+          }
+        },
+        {
+          "frame": 594.658050843035,
+          "new_dry_material_alpha": 0.9903696775436401,
+          "old_visual_extent_mm": 0.29640710327032405,
+          "new_extent_mm": 267.41137009289815,
+          "minimum_floor_clearance_mm": 1.8999587988664697,
+          "camera_insets": {
+            "20": 0.07834888166839249,
+            "21": 0.09127457547964235,
+            "22": 0.07834888166839249,
+            "25": 0.07834888166839249
+          }
+        },
+        {
+          "frame": 666.0,
+          "new_dry_material_alpha": 0.01821357011795044,
+          "old_visual_extent_mm": 62.48389776715817,
+          "new_extent_mm": 267.41137009289815,
+          "minimum_floor_clearance_mm": 1.8999587988664697,
+          "camera_insets": {
+            "20": 0.07834888166839249,
+            "21": 0.09127457547964235,
+            "22": 0.07834888166839249,
+            "25": 0.07834888166839249
+          }
+        },
+        {
+          "frame": 671.6551232166019,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 93.1959270535641,
+          "new_extent_mm": 267.41137009289815,
+          "minimum_floor_clearance_mm": 1.8999587988664697,
+          "camera_insets": {
+            "20": 0.07834888166839249,
+            "21": 0.09127457547964235,
+            "22": 0.07834888166839249,
+            "25": 0.07834888166839249
+          }
+        },
+        {
+          "frame": 673.1551232166019,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 101.17428529723297,
+          "new_extent_mm": 267.41137009289815,
+          "minimum_floor_clearance_mm": 1.8999587988664697,
+          "camera_insets": {
+            "20": 0.07834888166839249,
+            "21": 0.09127457547964235,
+            "22": 0.07834888166839249,
+            "25": 0.07834888166839249
+          }
+        }
+      ]
+    },
+    {
+      "donor": "Renewal · arm0.side2.shoot1 · 03",
+      "season": "trained first autumn",
+      "arm": 0,
+      "stock_before_after_native_air_seam_mm": 3.596035630331955e-05,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.8999797517447354,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 368.07103175311306,
+      "original_gate": 591.21173096,
+      "after_real_ground_contact": 593.3237932168093,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 588.25642822,
+          "new_dry_material_alpha": 0.9999999403953552,
+          "old_visual_extent_mm": 359.098801410277,
+          "new_extent_mm": 366.5060475359302,
+          "minimum_floor_clearance_mm": 1295.8732603699132,
+          "camera_insets": {
+            "20": 0.2014705479978922,
+            "21": 0.17953133428287377,
+            "22": 0.20161624319164628,
+            "25": 0.2014705479978922
+          }
+        },
+        {
+          "frame": 589.61907959,
+          "new_dry_material_alpha": 0.9999848008155823,
+          "old_visual_extent_mm": 152.4003877602956,
+          "new_extent_mm": 341.51760907031127,
+          "minimum_floor_clearance_mm": 372.97336461768094,
+          "camera_insets": {
+            "20": 0.13759388818382923,
+            "21": 0.15101918165133033,
+            "22": 0.13759388818382923,
+            "25": 0.13759388818382923
+          }
+        },
+        {
+          "frame": 590.83673096,
+          "new_dry_material_alpha": 0.9999163746833801,
+          "old_visual_extent_mm": 3.051818298556018,
+          "new_extent_mm": 342.2142064296284,
+          "minimum_floor_clearance_mm": 2.0091938785713643,
+          "camera_insets": {
+            "20": 0.07953210079792217,
+            "21": 0.09246777242680015,
+            "22": 0.07953210079792217,
+            "25": 0.07953210079792217
+          }
+        },
+        {
+          "frame": 591.21173096,
+          "new_dry_material_alpha": 0.9998782277107239,
+          "old_visual_extent_mm": 0.3911707955692215,
+          "new_extent_mm": 341.80111623596173,
+          "minimum_floor_clearance_mm": 1.8999797517447354,
+          "camera_insets": {
+            "20": 0.07952674731700993,
+            "21": 0.0924623738012017,
+            "22": 0.07952674731700993,
+            "25": 0.07952674731700993
+          }
+        },
+        {
+          "frame": 591.71173096,
+          "new_dry_material_alpha": 0.9998114705085754,
+          "old_visual_extent_mm": 0.39529746412857414,
+          "new_extent_mm": 341.80111623596173,
+          "minimum_floor_clearance_mm": 1.8999797517447354,
+          "camera_insets": {
+            "20": 0.07952674731700993,
+            "21": 0.0924623738012017,
+            "22": 0.07952674731700993,
+            "25": 0.07952674731700993
+          }
+        },
+        {
+          "frame": 593.3237932168093,
+          "new_dry_material_alpha": 0.9994400143623352,
+          "old_visual_extent_mm": 0.4206445759799085,
+          "new_extent_mm": 341.80111623596173,
+          "minimum_floor_clearance_mm": 1.8999797517447354,
+          "camera_insets": {
+            "20": 0.07952674731700993,
+            "21": 0.0924623738012017,
+            "22": 0.07952674731700993,
+            "25": 0.07952674731700993
+          }
+        },
+        {
+          "frame": 601.3237932168093,
+          "new_dry_material_alpha": 0.9911426901817322,
+          "old_visual_extent_mm": 0.4178120163958651,
+          "new_extent_mm": 341.80111623596173,
+          "minimum_floor_clearance_mm": 1.8999797517447354,
+          "camera_insets": {
+            "20": 0.07952674731700993,
+            "21": 0.0924623738012017,
+            "22": 0.07952674731700993,
+            "25": 0.07952674731700993
+          }
+        },
+        {
+          "frame": 666.0,
+          "new_dry_material_alpha": 0.027974367141723633,
+          "old_visual_extent_mm": 20.372603411530395,
+          "new_extent_mm": 341.80111623596173,
+          "minimum_floor_clearance_mm": 1.8999797517447354,
+          "camera_insets": {
+            "20": 0.07952674731700993,
+            "21": 0.0924623738012017,
+            "22": 0.07952674731700993,
+            "25": 0.07952674731700993
+          }
+        },
+        {
+          "frame": 672.3591439688716,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 67.46926189796461,
+          "new_extent_mm": 341.80111623596173,
+          "minimum_floor_clearance_mm": 1.8999797517447354,
+          "camera_insets": {
+            "20": 0.07952674731700993,
+            "21": 0.0924623738012017,
+            "22": 0.07952674731700993,
+            "25": 0.07952674731700993
+          }
+        },
+        {
+          "frame": 673.8591439688716,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 78.6281088973692,
+          "new_extent_mm": 341.80111623596173,
+          "minimum_floor_clearance_mm": 1.8999797517447354,
+          "camera_insets": {
+            "20": 0.07952674731700993,
+            "21": 0.0924623738012017,
+            "22": 0.07952674731700993,
+            "25": 0.07952674731700993
+          }
+        }
+      ]
+    },
+    {
+      "donor": "Renewal · arm1.side0.shoot1 · 04",
+      "season": "trained first autumn",
+      "arm": 1,
+      "stock_before_after_native_air_seam_mm": 3.219670623067251e-05,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.9000018276054444,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 250.2585198014307,
+      "original_gate": 557.28930664,
+      "after_real_ground_contact": 559.3236852163332,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 554.5938916,
+          "new_dry_material_alpha": 0.9999967217445374,
+          "old_visual_extent_mm": 242.83392475042146,
+          "new_extent_mm": 248.74249824320106,
+          "minimum_floor_clearance_mm": 1273.889927277128,
+          "camera_insets": {
+            "20": 0.2903233541297554,
+            "21": 0.3050365804235635,
+            "22": 0.2903233541297554,
+            "25": 0.2903233541297554
+          }
+        },
+        {
+          "frame": 555.82659912,
+          "new_dry_material_alpha": 0.9998652935028076,
+          "old_visual_extent_mm": 104.43653967240124,
+          "new_extent_mm": 244.9447942599181,
+          "minimum_floor_clearance_mm": 463.13604863415145,
+          "camera_insets": {
+            "20": 0.1641153729991266,
+            "21": 0.1777643161119955,
+            "22": 0.1641153729991266,
+            "25": 0.1641153729991266
+          }
+        },
+        {
+          "frame": 556.91430664,
+          "new_dry_material_alpha": 0.999582827091217,
+          "old_visual_extent_mm": 2.6755389688649425,
+          "new_extent_mm": 249.83205580861875,
+          "minimum_floor_clearance_mm": 1.946784840437154,
+          "camera_insets": {
+            "20": 0.09329867305096029,
+            "21": 0.10635043505048547,
+            "22": 0.09329867305096029,
+            "25": 0.09329867305096029
+          }
+        },
+        {
+          "frame": 557.28930664,
+          "new_dry_material_alpha": 0.999447762966156,
+          "old_visual_extent_mm": 0.352825647145945,
+          "new_extent_mm": 250.33094043413084,
+          "minimum_floor_clearance_mm": 1.9000018276054444,
+          "camera_insets": {
+            "20": 0.09342631200674112,
+            "21": 0.10647915035653066,
+            "22": 0.09342631200674112,
+            "25": 0.09342631200674112
+          }
+        },
+        {
+          "frame": 557.78930664,
+          "new_dry_material_alpha": 0.9992366433143616,
+          "old_visual_extent_mm": 0.3552762375821051,
+          "new_extent_mm": 250.33094043413084,
+          "minimum_floor_clearance_mm": 1.9000018276054444,
+          "camera_insets": {
+            "20": 0.09342631200674112,
+            "21": 0.10647915035653066,
+            "22": 0.09342631200674112,
+            "25": 0.09342631200674112
+          }
+        },
+        {
+          "frame": 559.3236852163332,
+          "new_dry_material_alpha": 0.9983598589897156,
+          "old_visual_extent_mm": 0.35698036591664806,
+          "new_extent_mm": 250.33094043413084,
+          "minimum_floor_clearance_mm": 1.9000018276054444,
+          "camera_insets": {
+            "20": 0.09342631200674112,
+            "21": 0.10647915035653066,
+            "22": 0.09342631200674112,
+            "25": 0.09342631200674112
+          }
+        },
+        {
+          "frame": 567.3236852163332,
+          "new_dry_material_alpha": 0.9873834848403931,
+          "old_visual_extent_mm": 0.3514738814424235,
+          "new_extent_mm": 250.33094043413084,
+          "minimum_floor_clearance_mm": 1.9000018276054444,
+          "camera_insets": {
+            "20": 0.09342631200674112,
+            "21": 0.10647915035653066,
+            "22": 0.09342631200674112,
+            "25": 0.09342631200674112
+          }
+        },
+        {
+          "frame": 666.0,
+          "new_dry_material_alpha": 0.010036081075668335,
+          "old_visual_extent_mm": 5.808718495285363,
+          "new_extent_mm": 250.33094043413084,
+          "minimum_floor_clearance_mm": 1.9000018276054444,
+          "camera_insets": {
+            "20": 0.09342631200674112,
+            "21": 0.10647915035653066,
+            "22": 0.09342631200674112,
+            "25": 0.09342631200674112
+          }
+        },
+        {
+          "frame": 671.7635690852217,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 31.716534212082216,
+          "new_extent_mm": 250.33094043413084,
+          "minimum_floor_clearance_mm": 1.9000018276054444,
+          "camera_insets": {
+            "20": 0.09342631200674112,
+            "21": 0.10647915035653066,
+            "22": 0.09342631200674112,
+            "25": 0.09342631200674112
+          }
+        },
+        {
+          "frame": 673.2635690852217,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 39.756042977019064,
+          "new_extent_mm": 250.33094043413084,
+          "minimum_floor_clearance_mm": 1.9000018276054444,
+          "camera_insets": {
+            "20": 0.09342631200674112,
+            "21": 0.10647915035653066,
+            "22": 0.09342631200674112,
+            "25": 0.09342631200674112
+          }
+        }
+      ]
+    },
+    {
+      "donor": "A · arm1.side0.shoot0__n3__leaf__9",
+      "season": "trained first autumn",
+      "arm": 1,
+      "stock_before_after_native_air_seam_mm": 1.7047962999817755e-05,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.8934641524843316,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 288.7688779386317,
+      "original_gate": 584.10479736,
+      "after_real_ground_contact": 586.3242068358526,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 581.17165039,
+          "new_dry_material_alpha": 0.9999999403953552,
+          "old_visual_extent_mm": 281.9972582253797,
+          "new_extent_mm": 287.9678795108669,
+          "minimum_floor_clearance_mm": 1161.9380598649436,
+          "camera_insets": {
+            "20": 0.26020878787744117,
+            "21": 0.27466806488788,
+            "22": 0.26020878787744117,
+            "25": 0.26020878787744117
+          }
+        },
+        {
+          "frame": 582.523223875,
+          "new_dry_material_alpha": 0.9999865889549255,
+          "old_visual_extent_mm": 126.3912452515013,
+          "new_extent_mm": 279.953925924175,
+          "minimum_floor_clearance_mm": 327.3121020630432,
+          "camera_insets": {
+            "20": 0.12994947926036526,
+            "21": 0.14331030916722154,
+            "22": 0.12994947926036526,
+            "25": 0.12994947926036526
+          }
+        },
+        {
+          "frame": 583.72979736,
+          "new_dry_material_alpha": 0.9999266862869263,
+          "old_visual_extent_mm": 2.5576143389567356,
+          "new_extent_mm": 280.87465057120016,
+          "minimum_floor_clearance_mm": 1.8934641524843316,
+          "camera_insets": {
+            "20": 0.0791433009866982,
+            "21": 0.09207569395525572,
+            "22": 0.0791433009866982,
+            "25": 0.0791433009866982
+          }
+        },
+        {
+          "frame": 584.10479736,
+          "new_dry_material_alpha": 0.9998929500579834,
+          "old_visual_extent_mm": 0.30335618880125553,
+          "new_extent_mm": 280.6895273808606,
+          "minimum_floor_clearance_mm": 1.8999947947127733,
+          "camera_insets": {
+            "20": 0.07902379514757163,
+            "21": 0.09195518035058647,
+            "22": 0.07902379514757163,
+            "25": 0.07902379514757163
+          }
+        },
+        {
+          "frame": 584.60479736,
+          "new_dry_material_alpha": 0.9998337030410767,
+          "old_visual_extent_mm": 0.30278431449306975,
+          "new_extent_mm": 280.6895273808606,
+          "minimum_floor_clearance_mm": 1.8999947947127733,
+          "camera_insets": {
+            "20": 0.07902379514757163,
+            "21": 0.09195518035058647,
+            "22": 0.07902379514757163,
+            "25": 0.07902379514757163
+          }
+        },
+        {
+          "frame": 586.3242068358526,
+          "new_dry_material_alpha": 0.9994724988937378,
+          "old_visual_extent_mm": 0.31495390332892503,
+          "new_extent_mm": 280.6895273808606,
+          "minimum_floor_clearance_mm": 1.8999947947127733,
+          "camera_insets": {
+            "20": 0.07902379514757163,
+            "21": 0.09195518035058647,
+            "22": 0.07902379514757163,
+            "25": 0.07902379514757163
+          }
+        },
+        {
+          "frame": 594.3242068358526,
+          "new_dry_material_alpha": 0.9918924570083618,
+          "old_visual_extent_mm": 0.31357278565549607,
+          "new_extent_mm": 280.6895273808606,
+          "minimum_floor_clearance_mm": 1.8999947947127733,
+          "camera_insets": {
+            "20": 0.07902379514757163,
+            "21": 0.09195518035058647,
+            "22": 0.07902379514757163,
+            "25": 0.07902379514757163
+          }
+        },
+        {
+          "frame": 666.0,
+          "new_dry_material_alpha": 0.029418572783470154,
+          "old_visual_extent_mm": 1.3190107823135864,
+          "new_extent_mm": 280.6895273808606,
+          "minimum_floor_clearance_mm": 1.8999947947127733,
+          "camera_insets": {
+            "20": 0.07902379514757163,
+            "21": 0.09195518035058647,
+            "22": 0.07902379514757163,
+            "25": 0.07902379514757163
+          }
+        },
+        {
+          "frame": 673.1821393148699,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 33.71689870670539,
+          "new_extent_mm": 280.6895273808606,
+          "minimum_floor_clearance_mm": 1.8999947947127733,
+          "camera_insets": {
+            "20": 0.07902379514757163,
+            "21": 0.09195518035058647,
+            "22": 0.07902379514757163,
+            "25": 0.07902379514757163
+          }
+        },
+        {
+          "frame": 674.6821393148699,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 43.30356427817884,
+          "new_extent_mm": 280.6895273808606,
+          "minimum_floor_clearance_mm": 1.8999947947127733,
+          "camera_insets": {
+            "20": 0.07902379514757163,
+            "21": 0.09195518035058647,
+            "22": 0.07902379514757163,
+            "25": 0.07902379514757163
+          }
+        }
+      ]
+    },
+    {
+      "donor": "A · arm1.side0.shoot0__n0__leaf__9",
+      "season": "trained first autumn",
+      "arm": 1,
+      "stock_before_after_native_air_seam_mm": 0.00017607224592780705,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.8999975804607945,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 392.57082504386017,
+      "original_gate": 602.50683594,
+      "after_real_ground_contact": 604.7276645048889,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 599.6284375,
+          "new_dry_material_alpha": 0.9999999403953552,
+          "old_visual_extent_mm": 385.5196986744698,
+          "new_extent_mm": 393.67226877930733,
+          "minimum_floor_clearance_mm": 1057.3414101661597,
+          "camera_insets": {
+            "20": 0.24763997187595455,
+            "21": 0.26199325892161573,
+            "22": 0.24763997187595455,
+            "25": 0.24763997187595455
+          }
+        },
+        {
+          "frame": 600.95263672,
+          "new_dry_material_alpha": 0.9999872446060181,
+          "old_visual_extent_mm": 169.18105946071998,
+          "new_extent_mm": 379.8630659053775,
+          "minimum_floor_clearance_mm": 256.797892069603,
+          "camera_insets": {
+            "20": 0.1227502100305582,
+            "21": 0.1360503301384961,
+            "22": 0.1227502100305582,
+            "25": 0.1227502100305582
+          }
+        },
+        {
+          "frame": 602.13183594,
+          "new_dry_material_alpha": 0.9999304413795471,
+          "old_visual_extent_mm": 3.5332998646974842,
+          "new_extent_mm": 379.6322900591499,
+          "minimum_floor_clearance_mm": 1.9119804541370584,
+          "camera_insets": {
+            "20": 0.08236736402424549,
+            "21": 0.09532694478262749,
+            "22": 0.08236736402424549,
+            "25": 0.08236736402424549
+          }
+        },
+        {
+          "frame": 602.50683594,
+          "new_dry_material_alpha": 0.9998977184295654,
+          "old_visual_extent_mm": 0.4048131302513603,
+          "new_extent_mm": 378.00757294377337,
+          "minimum_floor_clearance_mm": 1.8999975804607945,
+          "camera_insets": {
+            "20": 0.08223295858146606,
+            "21": 0.09519140592933883,
+            "22": 0.08223295858146606,
+            "25": 0.08223295858146606
+          }
+        },
+        {
+          "frame": 603.00683594,
+          "new_dry_material_alpha": 0.9998400211334229,
+          "old_visual_extent_mm": 0.41221254855783357,
+          "new_extent_mm": 378.00757294377337,
+          "minimum_floor_clearance_mm": 1.8999975804607945,
+          "camera_insets": {
+            "20": 0.08223295858146606,
+            "21": 0.09519140592933883,
+            "22": 0.08223295858146606,
+            "25": 0.08223295858146606
+          }
+        },
+        {
+          "frame": 604.7276645048889,
+          "new_dry_material_alpha": 0.999484658241272,
+          "old_visual_extent_mm": 0.4258903183754644,
+          "new_extent_mm": 378.00757294377337,
+          "minimum_floor_clearance_mm": 1.8999975804607945,
+          "camera_insets": {
+            "20": 0.08223295858146606,
+            "21": 0.09519140592933883,
+            "22": 0.08223295858146606,
+            "25": 0.08223295858146606
+          }
+        },
+        {
+          "frame": 612.7276645048889,
+          "new_dry_material_alpha": 0.9919367432594299,
+          "old_visual_extent_mm": 0.4313562100230328,
+          "new_extent_mm": 378.00757294377337,
+          "minimum_floor_clearance_mm": 1.8999975804607945,
+          "camera_insets": {
+            "20": 0.08223295858146606,
+            "21": 0.09519140592933883,
+            "22": 0.08223295858146606,
+            "25": 0.08223295858146606
+          }
+        },
+        {
+          "frame": 666.0,
+          "new_dry_material_alpha": 0.051687948405742645,
+          "old_visual_extent_mm": 118.7549124809024,
+          "new_extent_mm": 378.00757294377337,
+          "minimum_floor_clearance_mm": 1.8999975804607945,
+          "camera_insets": {
+            "20": 0.08223295858146606,
+            "21": 0.09519140592933883,
+            "22": 0.08223295858146606,
+            "25": 0.08223295858146606
+          }
+        },
+        {
+          "frame": 673.1930189974822,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 174.35936023295042,
+          "new_extent_mm": 378.00757294377337,
+          "minimum_floor_clearance_mm": 1.8999975804607945,
+          "camera_insets": {
+            "20": 0.08223295858146606,
+            "21": 0.09519140592933883,
+            "22": 0.08223295858146606,
+            "25": 0.08223295858146606
+          }
+        },
+        {
+          "frame": 674.6930189974822,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 186.18592967827226,
+          "new_extent_mm": 378.00757294377337,
+          "minimum_floor_clearance_mm": 1.8999975804607945,
+          "camera_insets": {
+            "20": 0.08223295858146606,
+            "21": 0.09519140592933883,
+            "22": 0.08223295858146606,
+            "25": 0.08223295858146606
+          }
+        }
+      ]
+    },
+    {
+      "donor": "A · arm2.bridge__n5__leaf__9",
+      "season": "trained first autumn",
+      "arm": 2,
+      "stock_before_after_native_air_seam_mm": 2.0170416382103803e-05,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.897228260655113,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 224.21410110950833,
+      "original_gate": 564.35266113,
+      "after_real_ground_contact": 566.3627778615175,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 561.64418457,
+          "new_dry_material_alpha": 0.9999971985816956,
+          "old_visual_extent_mm": 217.3726422661587,
+          "new_extent_mm": 222.59918104967045,
+          "minimum_floor_clearance_mm": 1298.2330422591806,
+          "camera_insets": {
+            "20": 0.23396916417131242,
+            "21": 0.2158680482998474,
+            "22": 0.23409899864463046,
+            "25": 0.23396916417131242
+          }
+        },
+        {
+          "frame": 562.88342285,
+          "new_dry_material_alpha": 0.9998816251754761,
+          "old_visual_extent_mm": 97.83390547568541,
+          "new_extent_mm": 224.11213925226875,
+          "minimum_floor_clearance_mm": 443.53689806984306,
+          "camera_insets": {
+            "20": 0.14026565131319835,
+            "21": 0.15371347515109735,
+            "22": 0.14026565131319835,
+            "25": 0.14026565131319835
+          }
+        },
+        {
+          "frame": 563.97766113,
+          "new_dry_material_alpha": 0.9996280670166016,
+          "old_visual_extent_mm": 2.3593875928021917,
+          "new_extent_mm": 229.75622581446092,
+          "minimum_floor_clearance_mm": 1.897228260655113,
+          "camera_insets": {
+            "20": 0.07186364566071113,
+            "21": 0.0847346509526965,
+            "22": 0.07186364566071113,
+            "25": 0.07186364566071113
+          }
+        },
+        {
+          "frame": 564.35266113,
+          "new_dry_material_alpha": 0.9995061159133911,
+          "old_visual_extent_mm": 0.24367816224583091,
+          "new_extent_mm": 230.12359799713914,
+          "minimum_floor_clearance_mm": 1.8999979082791503,
+          "camera_insets": {
+            "20": 0.0720590393097289,
+            "21": 0.08493169231188635,
+            "22": 0.0720590393097289,
+            "25": 0.0720590393097289
+          }
+        },
+        {
+          "frame": 564.85266113,
+          "new_dry_material_alpha": 0.9993141889572144,
+          "old_visual_extent_mm": 0.24531912714233753,
+          "new_extent_mm": 230.12359799713914,
+          "minimum_floor_clearance_mm": 1.8999979082791503,
+          "camera_insets": {
+            "20": 0.0720590393097289,
+            "21": 0.08493169231188635,
+            "22": 0.0720590393097289,
+            "25": 0.0720590393097289
+          }
+        },
+        {
+          "frame": 566.3627778615175,
+          "new_dry_material_alpha": 0.9985201358795166,
+          "old_visual_extent_mm": 0.24839158979035306,
+          "new_extent_mm": 230.12359799713914,
+          "minimum_floor_clearance_mm": 1.8999979082791503,
+          "camera_insets": {
+            "20": 0.0720590393097289,
+            "21": 0.08493169231188635,
+            "22": 0.0720590393097289,
+            "25": 0.0720590393097289
+          }
+        },
+        {
+          "frame": 574.3627778615175,
+          "new_dry_material_alpha": 0.9877128005027771,
+          "old_visual_extent_mm": 0.24845046481618158,
+          "new_extent_mm": 230.12359799713914,
+          "minimum_floor_clearance_mm": 1.8999979082791503,
+          "camera_insets": {
+            "20": 0.0720590393097289,
+            "21": 0.08493169231188635,
+            "22": 0.0720590393097289,
+            "25": 0.0720590393097289
+          }
+        },
+        {
+          "frame": 666.0,
+          "new_dry_material_alpha": 0.010827720165252686,
+          "old_visual_extent_mm": 24.302681684773038,
+          "new_extent_mm": 230.12359799713914,
+          "minimum_floor_clearance_mm": 1.8999979082791503,
+          "camera_insets": {
+            "20": 0.0720590393097289,
+            "21": 0.08493169231188635,
+            "22": 0.0720590393097289,
+            "25": 0.0720590393097289
+          }
+        },
+        {
+          "frame": 671.5775616083009,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 51.167885804821,
+          "new_extent_mm": 230.12359799713914,
+          "minimum_floor_clearance_mm": 1.8999979082791503,
+          "camera_insets": {
+            "20": 0.0720590393097289,
+            "21": 0.08493169231188635,
+            "22": 0.0720590393097289,
+            "25": 0.0720590393097289
+          }
+        },
+        {
+          "frame": 673.0775616083009,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 57.93125458586913,
+          "new_extent_mm": 230.12359799713914,
+          "minimum_floor_clearance_mm": 1.8999979082791503,
+          "camera_insets": {
+            "20": 0.0720590393097289,
+            "21": 0.08493169231188635,
+            "22": 0.0720590393097289,
+            "25": 0.0720590393097289
+          }
+        }
+      ]
+    },
+    {
+      "donor": "A · arm2.side1.shoot1__n0__leaf__9",
+      "season": "trained first autumn",
+      "arm": 2,
+      "stock_before_after_native_air_seam_mm": 0.00010068805402897207,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.8999706300693204,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 335.6933370417578,
+      "original_gate": 594.29760742,
+      "after_real_ground_contact": 596.3101961130648,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 590.7035107400001,
+          "new_dry_material_alpha": 0.9999999403953552,
+          "old_visual_extent_mm": 329.302900723039,
+          "new_extent_mm": 333.9758800464788,
+          "minimum_floor_clearance_mm": 1145.632476920541,
+          "camera_insets": {
+            "20": 0.21097093277162193,
+            "21": 0.1901537177939775,
+            "22": 0.21111199136958603,
+            "25": 0.21097093277162193
+          }
+        },
+        {
+          "frame": 592.38555908,
+          "new_dry_material_alpha": 0.9999734163284302,
+          "old_visual_extent_mm": 150.38348866911667,
+          "new_extent_mm": 334.19823407391334,
+          "minimum_floor_clearance_mm": 340.8851572854743,
+          "camera_insets": {
+            "20": 0.13234194981228242,
+            "21": 0.14572295487879572,
+            "22": 0.13234194981228242,
+            "25": 0.13234194981228242
+          }
+        },
+        {
+          "frame": 593.92260742,
+          "new_dry_material_alpha": 0.9998440742492676,
+          "old_visual_extent_mm": 2.153370240671683,
+          "new_extent_mm": 329.01653300905554,
+          "minimum_floor_clearance_mm": 3.655101078308371,
+          "camera_insets": {
+            "20": 0.0771033125613052,
+            "21": 0.0900185027717566,
+            "22": 0.0771033125613052,
+            "25": 0.0771033125613052
+          }
+        },
+        {
+          "frame": 594.29760742,
+          "new_dry_material_alpha": 0.9997875094413757,
+          "old_visual_extent_mm": 0.35817193363340616,
+          "new_extent_mm": 327.8760337750545,
+          "minimum_floor_clearance_mm": 1.8999706300693204,
+          "camera_insets": {
+            "20": 0.07551091292554934,
+            "21": 0.08841267479229009,
+            "22": 0.07551091292554934,
+            "25": 0.07551091292554934
+          }
+        },
+        {
+          "frame": 594.79760742,
+          "new_dry_material_alpha": 0.9996927976608276,
+          "old_visual_extent_mm": 0.35510809006010413,
+          "new_extent_mm": 327.8760337750545,
+          "minimum_floor_clearance_mm": 1.8999706300693204,
+          "camera_insets": {
+            "20": 0.07551091292554934,
+            "21": 0.08841267479229009,
+            "22": 0.07551091292554934,
+            "25": 0.07551091292554934
+          }
+        },
+        {
+          "frame": 596.3101961130648,
+          "new_dry_material_alpha": 0.9992444515228271,
+          "old_visual_extent_mm": 0.37085736081268006,
+          "new_extent_mm": 327.8760337750545,
+          "minimum_floor_clearance_mm": 1.8999706300693204,
+          "camera_insets": {
+            "20": 0.07551091292554934,
+            "21": 0.08841267479229009,
+            "22": 0.07551091292554934,
+            "25": 0.07551091292554934
+          }
+        },
+        {
+          "frame": 604.3101961130648,
+          "new_dry_material_alpha": 0.9899340271949768,
+          "old_visual_extent_mm": 0.3740455414859088,
+          "new_extent_mm": 327.8760337750545,
+          "minimum_floor_clearance_mm": 1.8999706300693204,
+          "camera_insets": {
+            "20": 0.07551091292554934,
+            "21": 0.08841267479229009,
+            "22": 0.07551091292554934,
+            "25": 0.07551091292554934
+          }
+        },
+        {
+          "frame": 666.0,
+          "new_dry_material_alpha": 0.02354353666305542,
+          "old_visual_extent_mm": 118.23765380893008,
+          "new_extent_mm": 327.8760337750545,
+          "minimum_floor_clearance_mm": 1.8999706300693204,
+          "camera_insets": {
+            "20": 0.07551091292554934,
+            "21": 0.08841267479229009,
+            "22": 0.07551091292554934,
+            "25": 0.07551091292554934
+          }
+        },
+        {
+          "frame": 671.5965133134966,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 155.81381622079076,
+          "new_extent_mm": 327.8760337750545,
+          "minimum_floor_clearance_mm": 1.8999706300693204,
+          "camera_insets": {
+            "20": 0.07551091292554934,
+            "21": 0.08841267479229009,
+            "22": 0.07551091292554934,
+            "25": 0.07551091292554934
+          }
+        },
+        {
+          "frame": 673.0965133134966,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 166.15527956965107,
+          "new_extent_mm": 327.8760337750545,
+          "minimum_floor_clearance_mm": 1.8999706300693204,
+          "camera_insets": {
+            "20": 0.07551091292554934,
+            "21": 0.08841267479229009,
+            "22": 0.07551091292554934,
+            "25": 0.07551091292554934
+          }
+        }
+      ]
+    },
+    {
+      "donor": "A · arm2.side0.shoot0__n6__leaf__9",
+      "season": "trained first autumn",
+      "arm": 2,
+      "stock_before_after_native_air_seam_mm": 0.00010843741710251235,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.8987671571568838,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 392.5359152611943,
+      "original_gate": 613.02453613,
+      "after_real_ground_contact": 615.0324555623644,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 609.90095947,
+          "new_dry_material_alpha": 0.9999999403953552,
+          "old_visual_extent_mm": 383.77706031709886,
+          "new_extent_mm": 391.14250086687065,
+          "minimum_floor_clearance_mm": 1294.1617414070668,
+          "camera_insets": {
+            "20": 0.2518854567180372,
+            "21": 0.2645601908905998,
+            "22": 0.2518854567180372,
+            "25": 0.2518854567180372
+          }
+        },
+        {
+          "frame": 611.3477478,
+          "new_dry_material_alpha": 0.999980628490448,
+          "old_visual_extent_mm": 172.7071375875959,
+          "new_extent_mm": 396.78592801697084,
+          "minimum_floor_clearance_mm": 377.01920503917876,
+          "camera_insets": {
+            "20": 0.10723466187037123,
+            "21": 0.12040394289188994,
+            "22": 0.10723466187037123,
+            "25": 0.10723466187037123
+          }
+        },
+        {
+          "frame": 612.64953613,
+          "new_dry_material_alpha": 0.9998915791511536,
+          "old_visual_extent_mm": 3.1089242156378267,
+          "new_extent_mm": 394.2825605488546,
+          "minimum_floor_clearance_mm": 1.8987671571568838,
+          "camera_insets": {
+            "20": 0.04801685600657046,
+            "21": 0.06068676674874263,
+            "22": 0.04801685600657046,
+            "25": 0.04801685600657046
+          }
+        },
+        {
+          "frame": 613.02453613,
+          "new_dry_material_alpha": 0.9998452663421631,
+          "old_visual_extent_mm": 0.4099732477659732,
+          "new_extent_mm": 393.69438384020856,
+          "minimum_floor_clearance_mm": 1.9000037038947766,
+          "camera_insets": {
+            "20": 0.047983297241965595,
+            "21": 0.06065292499071351,
+            "22": 0.047983297241965595,
+            "25": 0.047983297241965595
+          }
+        },
+        {
+          "frame": 613.52453613,
+          "new_dry_material_alpha": 0.9997652173042297,
+          "old_visual_extent_mm": 0.4146272214379055,
+          "new_extent_mm": 393.69438384020856,
+          "minimum_floor_clearance_mm": 1.9000037038947766,
+          "camera_insets": {
+            "20": 0.047983297241965595,
+            "21": 0.06065292499071351,
+            "22": 0.047983297241965595,
+            "25": 0.047983297241965595
+          }
+        },
+        {
+          "frame": 615.0324555623644,
+          "new_dry_material_alpha": 0.9993676543235779,
+          "old_visual_extent_mm": 0.3918272213448887,
+          "new_extent_mm": 393.69438384020856,
+          "minimum_floor_clearance_mm": 1.9000037038947766,
+          "camera_insets": {
+            "20": 0.047983297241965595,
+            "21": 0.06065292499071351,
+            "22": 0.047983297241965595,
+            "25": 0.047983297241965595
+          }
+        },
+        {
+          "frame": 623.0324555623644,
+          "new_dry_material_alpha": 0.9902123808860779,
+          "old_visual_extent_mm": 0.3872434264653651,
+          "new_extent_mm": 393.69438384020856,
+          "minimum_floor_clearance_mm": 1.9000037038947766,
+          "camera_insets": {
+            "20": 0.047983297241965595,
+            "21": 0.06065292499071351,
+            "22": 0.047983297241965595,
+            "25": 0.047983297241965595
+          }
+        },
+        {
+          "frame": 666.0,
+          "new_dry_material_alpha": 0.0465492382645607,
+          "old_visual_extent_mm": 105.79603762062118,
+          "new_extent_mm": 393.69438384020856,
+          "minimum_floor_clearance_mm": 1.9000037038947766,
+          "camera_insets": {
+            "20": 0.047983297241965595,
+            "21": 0.06065292499071351,
+            "22": 0.047983297241965595,
+            "25": 0.047983297241965595
+          }
+        },
+        {
+          "frame": 671.5607156481269,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 144.20566094038168,
+          "new_extent_mm": 393.69438384020856,
+          "minimum_floor_clearance_mm": 1.9000037038947766,
+          "camera_insets": {
+            "20": 0.047983297241965595,
+            "21": 0.06065292499071351,
+            "22": 0.047983297241965595,
+            "25": 0.047983297241965595
+          }
+        },
+        {
+          "frame": 673.0607156481269,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 154.50357031572634,
+          "new_extent_mm": 393.69438384020856,
+          "minimum_floor_clearance_mm": 1.9000037038947766,
+          "camera_insets": {
+            "20": 0.047983297241965595,
+            "21": 0.06065292499071351,
+            "22": 0.047983297241965595,
+            "25": 0.047983297241965595
+          }
+        }
+      ]
+    },
+    {
+      "donor": "A · arm3.side2.shoot1__n0__leaf__9",
+      "season": "trained first autumn",
+      "arm": 3,
+      "stock_before_after_native_air_seam_mm": 2.051270526086689e-05,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.9000019846981304,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 386.6859676324675,
+      "original_gate": 569.24194336,
+      "after_real_ground_contact": 571.2894599541863,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 566.48738525,
+          "new_dry_material_alpha": 0.9999979138374329,
+          "old_visual_extent_mm": 377.70895728940474,
+          "new_extent_mm": 386.55854874583713,
+          "minimum_floor_clearance_mm": 1095.9260075244417,
+          "camera_insets": {
+            "20": 0.216816571850589,
+            "21": 0.23090993217899747,
+            "22": 0.216816571850589,
+            "25": 0.216816571850589
+          }
+        },
+        {
+          "frame": 567.749664305,
+          "new_dry_material_alpha": 0.9999056458473206,
+          "old_visual_extent_mm": 166.07508685423613,
+          "new_extent_mm": 379.3456710740322,
+          "minimum_floor_clearance_mm": 362.0856397231218,
+          "camera_insets": {
+            "20": 0.10334241905046193,
+            "21": 0.1164788776741239,
+            "22": 0.10334241905046193,
+            "25": 0.10334241905046193
+          }
+        },
+        {
+          "frame": 568.86694336,
+          "new_dry_material_alpha": 0.9996952414512634,
+          "old_visual_extent_mm": 3.8515864412073775,
+          "new_extent_mm": 381.2187832608047,
+          "minimum_floor_clearance_mm": 1.9055771110397974,
+          "camera_insets": {
+            "20": 0.04741289166326923,
+            "21": 0.06007770931159184,
+            "22": 0.04741289166326923,
+            "25": 0.04741289166326923
+          }
+        },
+        {
+          "frame": 569.24194336,
+          "new_dry_material_alpha": 0.9995942115783691,
+          "old_visual_extent_mm": 0.4092837722470544,
+          "new_extent_mm": 381.85863271685065,
+          "minimum_floor_clearance_mm": 1.9000019846981304,
+          "camera_insets": {
+            "20": 0.047894914861098425,
+            "21": 0.06056379730134365,
+            "22": 0.047894914861098425,
+            "25": 0.047894914861098425
+          }
+        },
+        {
+          "frame": 569.74194336,
+          "new_dry_material_alpha": 0.9994339942932129,
+          "old_visual_extent_mm": 0.4118321533604643,
+          "new_extent_mm": 381.85863271685065,
+          "minimum_floor_clearance_mm": 1.9000019846981304,
+          "camera_insets": {
+            "20": 0.047894914861098425,
+            "21": 0.06056379730134365,
+            "22": 0.047894914861098425,
+            "25": 0.047894914861098425
+          }
+        },
+        {
+          "frame": 571.2894599541863,
+          "new_dry_material_alpha": 0.9987359642982483,
+          "old_visual_extent_mm": 0.41976884936370373,
+          "new_extent_mm": 381.85863271685065,
+          "minimum_floor_clearance_mm": 1.9000019846981304,
+          "camera_insets": {
+            "20": 0.047894914861098425,
+            "21": 0.06056379730134365,
+            "22": 0.047894914861098425,
+            "25": 0.047894914861098425
+          }
+        },
+        {
+          "frame": 579.2894599541863,
+          "new_dry_material_alpha": 0.9886232614517212,
+          "old_visual_extent_mm": 0.4259876895122141,
+          "new_extent_mm": 381.85863271685065,
+          "minimum_floor_clearance_mm": 1.9000019846981304,
+          "camera_insets": {
+            "20": 0.047894914861098425,
+            "21": 0.06056379730134365,
+            "22": 0.047894914861098425,
+            "25": 0.047894914861098425
+          }
+        },
+        {
+          "frame": 666.0,
+          "new_dry_material_alpha": 0.013411194086074829,
+          "old_visual_extent_mm": 0.6354927805911438,
+          "new_extent_mm": 381.85863271685065,
+          "minimum_floor_clearance_mm": 1.9000019846981304,
+          "camera_insets": {
+            "20": 0.047894914861098425,
+            "21": 0.06056379730134365,
+            "22": 0.047894914861098425,
+            "25": 0.047894914861098425
+          }
+        },
+        {
+          "frame": 671.8642938887617,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 28.91751656786054,
+          "new_extent_mm": 381.85863271685065,
+          "minimum_floor_clearance_mm": 1.9000019846981304,
+          "camera_insets": {
+            "20": 0.047894914861098425,
+            "21": 0.06056379730134365,
+            "22": 0.047894914861098425,
+            "25": 0.047894914861098425
+          }
+        },
+        {
+          "frame": 673.3642938887617,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 41.07111492723687,
+          "new_extent_mm": 381.85863271685065,
+          "minimum_floor_clearance_mm": 1.9000019846981304,
+          "camera_insets": {
+            "20": 0.047894914861098425,
+            "21": 0.06056379730134365,
+            "22": 0.047894914861098425,
+            "25": 0.047894914861098425
+          }
+        }
+      ]
+    },
+    {
+      "donor": "Renewal · arm3.side1.shoot0 · 00",
+      "season": "trained first autumn",
+      "arm": 3,
+      "stock_before_after_native_air_seam_mm": 5.661166511102552e-05,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.8999709185084819,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 280.27064200519635,
+      "original_gate": 598.11877441,
+      "after_real_ground_contact": 600.1956798803594,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 595.18269775,
+          "new_dry_material_alpha": 0.9999999403953552,
+          "old_visual_extent_mm": 276.81806658278833,
+          "new_extent_mm": 282.5096744969202,
+          "minimum_floor_clearance_mm": 1096.7891092907844,
+          "camera_insets": {
+            "20": 0.22849412786373158,
+            "21": 0.24268596236427986,
+            "22": 0.22849412786373158,
+            "25": 0.22849412786373158
+          }
+        },
+        {
+          "frame": 596.53573608,
+          "new_dry_material_alpha": 0.9999844431877136,
+          "old_visual_extent_mm": 127.80069544865533,
+          "new_extent_mm": 280.41850260682315,
+          "minimum_floor_clearance_mm": 286.1465508084382,
+          "camera_insets": {
+            "20": 0.10091758765572134,
+            "21": 0.114033598228104,
+            "22": 0.10091758765572134,
+            "25": 0.10091758765572134
+          }
+        },
+        {
+          "frame": 597.74377441,
+          "new_dry_material_alpha": 0.9999147653579712,
+          "old_visual_extent_mm": 2.708904063382853,
+          "new_extent_mm": 286.86690123475597,
+          "minimum_floor_clearance_mm": 1.9000588925380015,
+          "camera_insets": {
+            "20": 0.055825304019375466,
+            "21": 0.06856106162649878,
+            "22": 0.055825304019375466,
+            "25": 0.055825304019375466
+          }
+        },
+        {
+          "frame": 598.11877441,
+          "new_dry_material_alpha": 0.999875545501709,
+          "old_visual_extent_mm": 0.40956757590778076,
+          "new_extent_mm": 285.7520473057946,
+          "minimum_floor_clearance_mm": 1.8999709185084819,
+          "camera_insets": {
+            "20": 0.05561463923007415,
+            "21": 0.06834862034897493,
+            "22": 0.05561463923007415,
+            "25": 0.05561463923007415
+          }
+        },
+        {
+          "frame": 598.61877441,
+          "new_dry_material_alpha": 0.9998067617416382,
+          "old_visual_extent_mm": 0.40788984267046574,
+          "new_extent_mm": 285.7520473057946,
+          "minimum_floor_clearance_mm": 1.8999709185084819,
+          "camera_insets": {
+            "20": 0.05561463923007415,
+            "21": 0.06834862034897493,
+            "22": 0.05561463923007415,
+            "25": 0.05561463923007415
+          }
+        },
+        {
+          "frame": 600.1956798803594,
+          "new_dry_material_alpha": 0.9994348287582397,
+          "old_visual_extent_mm": 0.4126798612336719,
+          "new_extent_mm": 285.7520473057946,
+          "minimum_floor_clearance_mm": 1.8999709185084819,
+          "camera_insets": {
+            "20": 0.05561463923007415,
+            "21": 0.06834862034897493,
+            "22": 0.05561463923007415,
+            "25": 0.05561463923007415
+          }
+        },
+        {
+          "frame": 608.1956798803594,
+          "new_dry_material_alpha": 0.990892767906189,
+          "old_visual_extent_mm": 0.40753527810517437,
+          "new_extent_mm": 285.7520473057946,
+          "minimum_floor_clearance_mm": 1.8999709185084819,
+          "camera_insets": {
+            "20": 0.05561463923007415,
+            "21": 0.06834862034897493,
+            "22": 0.05561463923007415,
+            "25": 0.05561463923007415
+          }
+        },
+        {
+          "frame": 666.0,
+          "new_dry_material_alpha": 0.03174494206905365,
+          "old_visual_extent_mm": 85.37771522764871,
+          "new_extent_mm": 285.7520473057946,
+          "minimum_floor_clearance_mm": 1.8999709185084819,
+          "camera_insets": {
+            "20": 0.05561463923007415,
+            "21": 0.06834862034897493,
+            "22": 0.05561463923007415,
+            "25": 0.05561463923007415
+          }
+        },
+        {
+          "frame": 672.0896086060884,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 118.3009967479165,
+          "new_extent_mm": 285.7520473057946,
+          "minimum_floor_clearance_mm": 1.8999709185084819,
+          "camera_insets": {
+            "20": 0.05561463923007415,
+            "21": 0.06834862034897493,
+            "22": 0.05561463923007415,
+            "25": 0.05561463923007415
+          }
+        },
+        {
+          "frame": 673.5896086060884,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 126.45762464792465,
+          "new_extent_mm": 285.7520473057946,
+          "minimum_floor_clearance_mm": 1.8999709185084819,
+          "camera_insets": {
+            "20": 0.05561463923007415,
+            "21": 0.06834862034897493,
+            "22": 0.05561463923007415,
+            "25": 0.05561463923007415
+          }
+        }
+      ]
+    },
+    {
+      "donor": "Renewal · arm3.side1.shoot1 · 02",
+      "season": "trained first autumn",
+      "arm": 3,
+      "stock_before_after_native_air_seam_mm": 6.184175626600986e-05,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.8999507963505837,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 277.6358017736515,
+      "original_gate": 606.25048828,
+      "after_real_ground_contact": 608.2866063848295,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 602.5971875,
+          "new_dry_material_alpha": 0.9999999403953552,
+          "old_visual_extent_mm": 275.25408506138615,
+          "new_extent_mm": 279.1620611563165,
+          "minimum_floor_clearance_mm": 1216.1058170325737,
+          "camera_insets": {
+            "20": 0.2610924493836123,
+            "21": 0.2755591781104183,
+            "22": 0.2610924493836123,
+            "25": 0.2610924493836123
+          }
+        },
+        {
+          "frame": 604.30883789,
+          "new_dry_material_alpha": 0.9999731183052063,
+          "old_visual_extent_mm": 125.374867403032,
+          "new_extent_mm": 275.50605778977246,
+          "minimum_floor_clearance_mm": 359.7884626919792,
+          "camera_insets": {
+            "20": 0.1257163158654886,
+            "21": 0.13904144846887045,
+            "22": 0.1257163158654886,
+            "25": 0.1257163158654886
+          }
+        },
+        {
+          "frame": 605.87548828,
+          "new_dry_material_alpha": 0.9998413324356079,
+          "old_visual_extent_mm": 1.7894898069931109,
+          "new_extent_mm": 270.3294127726916,
+          "minimum_floor_clearance_mm": 1.8999507963505837,
+          "camera_insets": {
+            "20": 0.07008846902150156,
+            "21": 0.0829445046529047,
+            "22": 0.07008846902150156,
+            "25": 0.07008846902150156
+          }
+        },
+        {
+          "frame": 606.25048828,
+          "new_dry_material_alpha": 0.9997848272323608,
+          "old_visual_extent_mm": 0.3867441546448997,
+          "new_extent_mm": 270.10896502084313,
+          "minimum_floor_clearance_mm": 1.8999992465511157,
+          "camera_insets": {
+            "20": 0.07006589327511348,
+            "21": 0.08292173853038531,
+            "22": 0.07006589327511348,
+            "25": 0.07006589327511348
+          }
+        },
+        {
+          "frame": 606.75048828,
+          "new_dry_material_alpha": 0.9996905326843262,
+          "old_visual_extent_mm": 0.38906216336413424,
+          "new_extent_mm": 270.10896502084313,
+          "minimum_floor_clearance_mm": 1.8999992465511157,
+          "camera_insets": {
+            "20": 0.07006589327511348,
+            "21": 0.08292173853038531,
+            "22": 0.07006589327511348,
+            "25": 0.07006589327511348
+          }
+        },
+        {
+          "frame": 608.2866063848295,
+          "new_dry_material_alpha": 0.9992378354072571,
+          "old_visual_extent_mm": 0.37854073626405305,
+          "new_extent_mm": 270.10896502084313,
+          "minimum_floor_clearance_mm": 1.8999992465511157,
+          "camera_insets": {
+            "20": 0.07006589327511348,
+            "21": 0.08292173853038531,
+            "22": 0.07006589327511348,
+            "25": 0.07006589327511348
+          }
+        },
+        {
+          "frame": 616.2866063848295,
+          "new_dry_material_alpha": 0.9900903105735779,
+          "old_visual_extent_mm": 0.3749297120544676,
+          "new_extent_mm": 270.10896502084313,
+          "minimum_floor_clearance_mm": 1.8999992465511157,
+          "camera_insets": {
+            "20": 0.07006589327511348,
+            "21": 0.08292173853038531,
+            "22": 0.07006589327511348,
+            "25": 0.07006589327511348
+          }
+        },
+        {
+          "frame": 666.0,
+          "new_dry_material_alpha": 0.03801526129245758,
+          "old_visual_extent_mm": 64.16105549781375,
+          "new_extent_mm": 270.10896502084313,
+          "minimum_floor_clearance_mm": 1.8999992465511157,
+          "camera_insets": {
+            "20": 0.07006589327511348,
+            "21": 0.08292173853038531,
+            "22": 0.07006589327511348,
+            "25": 0.07006589327511348
+          }
+        },
+        {
+          "frame": 671.7769054703593,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 93.92567210218131,
+          "new_extent_mm": 270.10896502084313,
+          "minimum_floor_clearance_mm": 1.8999992465511157,
+          "camera_insets": {
+            "20": 0.07006589327511348,
+            "21": 0.08292173853038531,
+            "22": 0.07006589327511348,
+            "25": 0.07006589327511348
+          }
+        },
+        {
+          "frame": 673.2769054703593,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 101.34642578911942,
+          "new_extent_mm": 270.10896502084313,
+          "minimum_floor_clearance_mm": 1.8999992465511157,
+          "camera_insets": {
+            "20": 0.07006589327511348,
+            "21": 0.08292173853038531,
+            "22": 0.07006589327511348,
+            "25": 0.07006589327511348
+          }
+        }
+      ]
+    },
+    {
+      "donor": "Renewal · arm4 · 04",
+      "season": "trained first autumn",
+      "arm": 4,
+      "stock_before_after_native_air_seam_mm": 2.2071326436256674e-05,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.8999996059091,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 238.36945909444162,
+      "original_gate": 565.43084717,
+      "after_real_ground_contact": 567.5417192231014,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 562.01619385,
+          "new_dry_material_alpha": 0.9999982714653015,
+          "old_visual_extent_mm": 235.85985444135417,
+          "new_extent_mm": 239.61362055066937,
+          "minimum_floor_clearance_mm": 1005.5108250618907,
+          "camera_insets": {
+            "20": 0.24148994044374184,
+            "21": 0.2557913656740334,
+            "22": 0.24148994044374184,
+            "25": 0.24148994044374184
+          }
+        },
+        {
+          "frame": 563.6085205100001,
+          "new_dry_material_alpha": 0.9998781681060791,
+          "old_visual_extent_mm": 106.97584494153531,
+          "new_extent_mm": 227.503436901843,
+          "minimum_floor_clearance_mm": 307.81064563926617,
+          "camera_insets": {
+            "20": 0.13137059079884672,
+            "21": 0.14474340461587332,
+            "22": 0.13137059079884672,
+            "25": 0.13137059079884672
+          }
+        },
+        {
+          "frame": 565.05584717,
+          "new_dry_material_alpha": 0.9995784163475037,
+          "old_visual_extent_mm": 1.7246350874504914,
+          "new_extent_mm": 228.13123101130432,
+          "minimum_floor_clearance_mm": 5.349123065181368,
+          "camera_insets": {
+            "20": 0.08625521997805763,
+            "21": 0.09924758614085305,
+            "22": 0.08625521997805763,
+            "25": 0.08625521997805763
+          }
+        },
+        {
+          "frame": 565.43084717,
+          "new_dry_material_alpha": 0.9994667172431946,
+          "old_visual_extent_mm": 0.34834759844991886,
+          "new_extent_mm": 228.21449479130263,
+          "minimum_floor_clearance_mm": 1.8999996059091,
+          "camera_insets": {
+            "20": 0.08600660986404296,
+            "21": 0.09899687955432857,
+            "22": 0.08600660986404296,
+            "25": 0.08600660986404296
+          }
+        },
+        {
+          "frame": 565.93084717,
+          "new_dry_material_alpha": 0.999294102191925,
+          "old_visual_extent_mm": 0.3602398255864289,
+          "new_extent_mm": 228.21449479130263,
+          "minimum_floor_clearance_mm": 1.8999996059091,
+          "camera_insets": {
+            "20": 0.08600660986404296,
+            "21": 0.09899687955432857,
+            "22": 0.08600660986404296,
+            "25": 0.08600660986404296
+          }
+        },
+        {
+          "frame": 567.5417192231014,
+          "new_dry_material_alpha": 0.9985376000404358,
+          "old_visual_extent_mm": 0.3457910594251162,
+          "new_extent_mm": 228.21449479130263,
+          "minimum_floor_clearance_mm": 1.8999996059091,
+          "camera_insets": {
+            "20": 0.08600660986404296,
+            "21": 0.09899687955432857,
+            "22": 0.08600660986404296,
+            "25": 0.08600660986404296
+          }
+        },
+        {
+          "frame": 575.5417192231014,
+          "new_dry_material_alpha": 0.9887780547142029,
+          "old_visual_extent_mm": 0.3608760608634154,
+          "new_extent_mm": 228.21449479130263,
+          "minimum_floor_clearance_mm": 1.8999996059091,
+          "camera_insets": {
+            "20": 0.08600660986404296,
+            "21": 0.09899687955432857,
+            "22": 0.08600660986404296,
+            "25": 0.08600660986404296
+          }
+        },
+        {
+          "frame": 666.0,
+          "new_dry_material_alpha": 0.014572352170944214,
+          "old_visual_extent_mm": 0.32675011897023487,
+          "new_extent_mm": 228.21449479130263,
+          "minimum_floor_clearance_mm": 1.8999996059091,
+          "camera_insets": {
+            "20": 0.08600660986404296,
+            "21": 0.09899687955432857,
+            "22": 0.08600660986404296,
+            "25": 0.08600660986404296
+          }
+        },
+        {
+          "frame": 672.3500190737774,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 0.3279080534751514,
+          "new_extent_mm": 228.21449479130263,
+          "minimum_floor_clearance_mm": 1.8999996059091,
+          "camera_insets": {
+            "20": 0.08600660986404296,
+            "21": 0.09899687955432857,
+            "22": 0.08600660986404296,
+            "25": 0.08600660986404296
+          }
+        },
+        {
+          "frame": 673.8500190737774,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 0.6269276287271568,
+          "new_extent_mm": 228.21449479130263,
+          "minimum_floor_clearance_mm": 1.8999996059091,
+          "camera_insets": {
+            "20": 0.08600660986404296,
+            "21": 0.09899687955432857,
+            "22": 0.08600660986404296,
+            "25": 0.08600660986404296
+          }
+        }
+      ]
+    },
+    {
+      "donor": "A · arm4.side0.shoot1__n3__leaf__9",
+      "season": "trained first autumn",
+      "arm": 4,
+      "stock_before_after_native_air_seam_mm": 4.694788987595349e-05,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.8999974656273184,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 327.6496441378908,
+      "original_gate": 587.60058594,
+      "after_real_ground_contact": 589.6857312821835,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 584.90980957,
+          "new_dry_material_alpha": 0.9999999403953552,
+          "old_visual_extent_mm": 318.14428377644333,
+          "new_extent_mm": 326.0995452760677,
+          "minimum_floor_clearance_mm": 1196.3047959533546,
+          "camera_insets": {
+            "20": 0.26299385541778575,
+            "21": 0.277476618268933,
+            "22": 0.26299385541778575,
+            "25": 0.26299385541778575
+          }
+        },
+        {
+          "frame": 586.1401977549999,
+          "new_dry_material_alpha": 0.9999874234199524,
+          "old_visual_extent_mm": 136.7010407235507,
+          "new_extent_mm": 319.88065568599114,
+          "minimum_floor_clearance_mm": 426.1829235232686,
+          "camera_insets": {
+            "20": 0.14264262705189767,
+            "21": 0.15611049538522026,
+            "22": 0.14264262705189767,
+            "25": 0.14264262705189767
+          }
+        },
+        {
+          "frame": 587.22558594,
+          "new_dry_material_alpha": 0.9999334216117859,
+          "old_visual_extent_mm": 3.2671527298921963,
+          "new_extent_mm": 314.9386817379079,
+          "minimum_floor_clearance_mm": 2.0793592150687608,
+          "camera_insets": {
+            "20": 0.07653006343359314,
+            "21": 0.08944041956461757,
+            "22": 0.07653006343359314,
+            "25": 0.07653006343359314
+          }
+        },
+        {
+          "frame": 587.60058594,
+          "new_dry_material_alpha": 0.9998994469642639,
+          "old_visual_extent_mm": 0.32978682108328466,
+          "new_extent_mm": 316.1819594973179,
+          "minimum_floor_clearance_mm": 1.8999974656273184,
+          "camera_insets": {
+            "20": 0.0769193842037188,
+            "21": 0.08983302338819144,
+            "22": 0.0769193842037188,
+            "25": 0.0769193842037188
+          }
+        },
+        {
+          "frame": 588.10058594,
+          "new_dry_material_alpha": 0.9998384714126587,
+          "old_visual_extent_mm": 0.3338522512266687,
+          "new_extent_mm": 316.1819594973179,
+          "minimum_floor_clearance_mm": 1.8999974656273184,
+          "camera_insets": {
+            "20": 0.0769193842037188,
+            "21": 0.08983302338819144,
+            "22": 0.0769193842037188,
+            "25": 0.0769193842037188
+          }
+        },
+        {
+          "frame": 589.6857312821835,
+          "new_dry_material_alpha": 0.9994937777519226,
+          "old_visual_extent_mm": 0.3304060861684594,
+          "new_extent_mm": 316.1819594973179,
+          "minimum_floor_clearance_mm": 1.8999974656273184,
+          "camera_insets": {
+            "20": 0.0769193842037188,
+            "21": 0.08983302338819144,
+            "22": 0.0769193842037188,
+            "25": 0.0769193842037188
+          }
+        },
+        {
+          "frame": 597.6857312821835,
+          "new_dry_material_alpha": 0.9911218881607056,
+          "old_visual_extent_mm": 0.32516219690168163,
+          "new_extent_mm": 316.1819594973179,
+          "minimum_floor_clearance_mm": 1.8999974656273184,
+          "camera_insets": {
+            "20": 0.0769193842037188,
+            "21": 0.08983302338819144,
+            "22": 0.0769193842037188,
+            "25": 0.0769193842037188
+          }
+        },
+        {
+          "frame": 666.0,
+          "new_dry_material_alpha": 0.02357083559036255,
+          "old_visual_extent_mm": 82.27732448076553,
+          "new_extent_mm": 316.1819594973179,
+          "minimum_floor_clearance_mm": 1.8999974656273184,
+          "camera_insets": {
+            "20": 0.0769193842037188,
+            "21": 0.08983302338819144,
+            "22": 0.0769193842037188,
+            "25": 0.0769193842037188
+          }
+        },
+        {
+          "frame": 672.1527809567407,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 119.50629739658991,
+          "new_extent_mm": 316.1819594973179,
+          "minimum_floor_clearance_mm": 1.8999974656273184,
+          "camera_insets": {
+            "20": 0.0769193842037188,
+            "21": 0.08983302338819144,
+            "22": 0.0769193842037188,
+            "25": 0.0769193842037188
+          }
+        },
+        {
+          "frame": 673.6527809567407,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 128.50262292748346,
+          "new_extent_mm": 316.1819594973179,
+          "minimum_floor_clearance_mm": 1.8999974656273184,
+          "camera_insets": {
+            "20": 0.0769193842037188,
+            "21": 0.08983302338819144,
+            "22": 0.0769193842037188,
+            "25": 0.0769193842037188
+          }
+        }
+      ]
+    },
+    {
+      "donor": "Renewal · arm4.side0.shoot1 · 01",
+      "season": "trained first autumn",
+      "arm": 4,
+      "stock_before_after_native_air_seam_mm": 2.520004488316629e-05,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.8935459663390088,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 255.79028940518245,
+      "original_gate": 607.40722656,
+      "after_real_ground_contact": 609.4828044954544,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 604.48048828,
+          "new_dry_material_alpha": 0.9999999403953552,
+          "old_visual_extent_mm": 250.70209812116317,
+          "new_extent_mm": 255.95166544437447,
+          "minimum_floor_clearance_mm": 1139.080620569038,
+          "camera_insets": {
+            "20": 0.2523324057957661,
+            "21": 0.2347138345831128,
+            "22": 0.2523324057957661,
+            "25": 0.2523324057957661
+          }
+        },
+        {
+          "frame": 605.8288574200001,
+          "new_dry_material_alpha": 0.9999845623970032,
+          "old_visual_extent_mm": 108.29015678040747,
+          "new_extent_mm": 254.46818128647115,
+          "minimum_floor_clearance_mm": 320.9170067580992,
+          "camera_insets": {
+            "20": 0.12348219058760801,
+            "21": 0.13678848332099058,
+            "22": 0.12348219058760801,
+            "25": 0.12348219058760801
+          }
+        },
+        {
+          "frame": 607.03222656,
+          "new_dry_material_alpha": 0.999915361404419,
+          "old_visual_extent_mm": 2.1650723508486545,
+          "new_extent_mm": 249.40427250715166,
+          "minimum_floor_clearance_mm": 1.8935459663390088,
+          "camera_insets": {
+            "20": 0.07271325494415071,
+            "21": 0.08559142479785897,
+            "22": 0.07271325494415071,
+            "25": 0.07271325494415071
+          }
+        },
+        {
+          "frame": 607.40722656,
+          "new_dry_material_alpha": 0.9998763203620911,
+          "old_visual_extent_mm": 0.2615597424311166,
+          "new_extent_mm": 248.08044078638392,
+          "minimum_floor_clearance_mm": 1.9000017438397416,
+          "camera_insets": {
+            "20": 0.07240218464969916,
+            "21": 0.08527773131841143,
+            "22": 0.07240218464969916,
+            "25": 0.07240218464969916
+          }
+        },
+        {
+          "frame": 607.90722656,
+          "new_dry_material_alpha": 0.9998077154159546,
+          "old_visual_extent_mm": 0.2695734304314612,
+          "new_extent_mm": 248.08044078638392,
+          "minimum_floor_clearance_mm": 1.9000017438397416,
+          "camera_insets": {
+            "20": 0.07240218464969916,
+            "21": 0.08527773131841143,
+            "22": 0.07240218464969916,
+            "25": 0.07240218464969916
+          }
+        },
+        {
+          "frame": 609.4828044954544,
+          "new_dry_material_alpha": 0.9994366765022278,
+          "old_visual_extent_mm": 0.268463255482474,
+          "new_extent_mm": 248.08044078638392,
+          "minimum_floor_clearance_mm": 1.9000017438397416,
+          "camera_insets": {
+            "20": 0.07240218464969916,
+            "21": 0.08527773131841143,
+            "22": 0.07240218464969916,
+            "25": 0.07240218464969916
+          }
+        },
+        {
+          "frame": 617.4828044954544,
+          "new_dry_material_alpha": 0.9908889532089233,
+          "old_visual_extent_mm": 0.2674462296491783,
+          "new_extent_mm": 248.08044078638392,
+          "minimum_floor_clearance_mm": 1.9000017438397416,
+          "camera_insets": {
+            "20": 0.07240218464969916,
+            "21": 0.08527773131841143,
+            "22": 0.07240218464969916,
+            "25": 0.07240218464969916
+          }
+        },
+        {
+          "frame": 666.0,
+          "new_dry_material_alpha": 0.04418642818927765,
+          "old_visual_extent_mm": 4.297051611889524,
+          "new_extent_mm": 248.08044078638392,
+          "minimum_floor_clearance_mm": 1.9000017438397416,
+          "camera_insets": {
+            "20": 0.07240218464969916,
+            "21": 0.08527773131841143,
+            "22": 0.07240218464969916,
+            "25": 0.07240218464969916
+          }
+        },
+        {
+          "frame": 672.0794308384833,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 31.558500650337542,
+          "new_extent_mm": 248.08044078638392,
+          "minimum_floor_clearance_mm": 1.9000017438397416,
+          "camera_insets": {
+            "20": 0.07240218464969916,
+            "21": 0.08527773131841143,
+            "22": 0.07240218464969916,
+            "25": 0.07240218464969916
+          }
+        },
+        {
+          "frame": 673.5794308384833,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 39.93019883406838,
+          "new_extent_mm": 248.08044078638392,
+          "minimum_floor_clearance_mm": 1.9000017438397416,
+          "camera_insets": {
+            "20": 0.07240218464969916,
+            "21": 0.08527773131841143,
+            "22": 0.07240218464969916,
+            "25": 0.07240218464969916
+          }
+        }
+      ]
+    },
+    {
+      "donor": "Renewal · arm5 · 00",
+      "season": "trained first autumn",
+      "arm": 5,
+      "stock_before_after_native_air_seam_mm": 4.358718061778708e-05,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.9000004647915063,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 345.33600230124796,
+      "original_gate": 572.68725586,
+      "after_real_ground_contact": 574.7808699593363,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 569.70253418,
+          "new_dry_material_alpha": 0.9999986290931702,
+          "old_visual_extent_mm": 339.86155932451294,
+          "new_extent_mm": 346.68989663104395,
+          "minimum_floor_clearance_mm": 1318.766821284842,
+          "camera_insets": {
+            "20": 0.25788485990098975,
+            "21": 0.2426081959913356,
+            "22": 0.25800302248766566,
+            "25": 0.25788485990098975
+          }
+        },
+        {
+          "frame": 571.0798950200001,
+          "new_dry_material_alpha": 0.9999247193336487,
+          "old_visual_extent_mm": 154.90038437384933,
+          "new_extent_mm": 347.17515085465016,
+          "minimum_floor_clearance_mm": 481.10293899328906,
+          "camera_insets": {
+            "20": 0.13489529345026885,
+            "21": 0.1482978302825606,
+            "22": 0.13489529345026885,
+            "25": 0.13489529345026885
+          }
+        },
+        {
+          "frame": 572.31225586,
+          "new_dry_material_alpha": 0.9997395277023315,
+          "old_visual_extent_mm": 3.055926748188275,
+          "new_extent_mm": 350.37103801127654,
+          "minimum_floor_clearance_mm": 5.833106190640005,
+          "camera_insets": {
+            "20": 0.05864841883251315,
+            "21": 0.07140798312433705,
+            "22": 0.05864841883251315,
+            "25": 0.05864841883251315
+          }
+        },
+        {
+          "frame": 572.68725586,
+          "new_dry_material_alpha": 0.9996563196182251,
+          "old_visual_extent_mm": 0.35957281362393906,
+          "new_extent_mm": 350.1698431739931,
+          "minimum_floor_clearance_mm": 1.9000004647915063,
+          "camera_insets": {
+            "20": 0.058013394473679814,
+            "21": 0.07076760374961233,
+            "22": 0.058013394473679814,
+            "25": 0.058013394473679814
+          }
+        },
+        {
+          "frame": 573.18725586,
+          "new_dry_material_alpha": 0.999523401260376,
+          "old_visual_extent_mm": 0.35654923693914126,
+          "new_extent_mm": 350.1698431739931,
+          "minimum_floor_clearance_mm": 1.9000004647915063,
+          "camera_insets": {
+            "20": 0.058013394473679814,
+            "21": 0.07076760374961233,
+            "22": 0.058013394473679814,
+            "25": 0.058013394473679814
+          }
+        },
+        {
+          "frame": 574.7808699593363,
+          "new_dry_material_alpha": 0.9989114999771118,
+          "old_visual_extent_mm": 0.34191984561285266,
+          "new_extent_mm": 350.1698431739931,
+          "minimum_floor_clearance_mm": 1.9000004647915063,
+          "camera_insets": {
+            "20": 0.058013394473679814,
+            "21": 0.07076760374961233,
+            "22": 0.058013394473679814,
+            "25": 0.058013394473679814
+          }
+        },
+        {
+          "frame": 582.7808699593363,
+          "new_dry_material_alpha": 0.9895235300064087,
+          "old_visual_extent_mm": 0.3288599445992442,
+          "new_extent_mm": 350.1698431739931,
+          "minimum_floor_clearance_mm": 1.9000004647915063,
+          "camera_insets": {
+            "20": 0.058013394473679814,
+            "21": 0.07076760374961233,
+            "22": 0.058013394473679814,
+            "25": 0.058013394473679814
+          }
+        },
+        {
+          "frame": 666.0,
+          "new_dry_material_alpha": 0.016421154141426086,
+          "old_visual_extent_mm": 55.77370369853995,
+          "new_extent_mm": 350.1698431739931,
+          "minimum_floor_clearance_mm": 1.9000004647915063,
+          "camera_insets": {
+            "20": 0.058013394473679814,
+            "21": 0.07076760374961233,
+            "22": 0.058013394473679814,
+            "25": 0.058013394473679814
+          }
+        },
+        {
+          "frame": 672.2177080949111,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 98.00964578994497,
+          "new_extent_mm": 350.1698431739931,
+          "minimum_floor_clearance_mm": 1.9000004647915063,
+          "camera_insets": {
+            "20": 0.058013394473679814,
+            "21": 0.07076760374961233,
+            "22": 0.058013394473679814,
+            "25": 0.058013394473679814
+          }
+        },
+        {
+          "frame": 673.7177080949111,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 107.49905649567823,
+          "new_extent_mm": 350.1698431739931,
+          "minimum_floor_clearance_mm": 1.9000004647915063,
+          "camera_insets": {
+            "20": 0.058013394473679814,
+            "21": 0.07076760374961233,
+            "22": 0.058013394473679814,
+            "25": 0.058013394473679814
+          }
+        }
+      ]
+    },
+    {
+      "donor": "A · arm5.side0__n6__leaf__9",
+      "season": "trained first autumn",
+      "arm": 5,
+      "stock_before_after_native_air_seam_mm": 4.4559683136120634e-05,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.899427581128394,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 309.4989996675622,
+      "original_gate": 589.76623535,
+      "after_real_ground_contact": 591.85545485103,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 586.62715576,
+          "new_dry_material_alpha": 0.9999999403953552,
+          "old_visual_extent_mm": 302.0012518866364,
+          "new_extent_mm": 307.6078652795279,
+          "minimum_floor_clearance_mm": 1416.092179518575,
+          "camera_insets": {
+            "20": 0.2417790620592395,
+            "21": 0.22460029783752083,
+            "22": 0.2419050849669705,
+            "25": 0.2417790620592395
+          }
+        },
+        {
+          "frame": 588.081695555,
+          "new_dry_material_alpha": 0.9999820590019226,
+          "old_visual_extent_mm": 130.85246798916853,
+          "new_extent_mm": 294.9607399641991,
+          "minimum_floor_clearance_mm": 491.7004019562864,
+          "camera_insets": {
+            "20": 0.12915223581670898,
+            "21": 0.14250634275105112,
+            "22": 0.12915223581670898,
+            "25": 0.12915223581670898
+          }
+        },
+        {
+          "frame": 589.39123535,
+          "new_dry_material_alpha": 0.9998992681503296,
+          "old_visual_extent_mm": 2.351230686559087,
+          "new_extent_mm": 290.08121732041275,
+          "minimum_floor_clearance_mm": 1.899427581128394,
+          "camera_insets": {
+            "20": 0.05340828904860517,
+            "21": 0.06612366451857343,
+            "22": 0.05340828904860517,
+            "25": 0.05340828904860517
+          }
+        },
+        {
+          "frame": 589.76623535,
+          "new_dry_material_alpha": 0.9998564720153809,
+          "old_visual_extent_mm": 0.31238248188768164,
+          "new_extent_mm": 290.56951232177585,
+          "minimum_floor_clearance_mm": 1.899995008649364,
+          "camera_insets": {
+            "20": 0.0533869434164056,
+            "21": 0.06610213888351568,
+            "22": 0.0533869434164056,
+            "25": 0.0533869434164056
+          }
+        },
+        {
+          "frame": 590.26623535,
+          "new_dry_material_alpha": 0.9997826218605042,
+          "old_visual_extent_mm": 0.30978997247911255,
+          "new_extent_mm": 290.56951232177585,
+          "minimum_floor_clearance_mm": 1.899995008649364,
+          "camera_insets": {
+            "20": 0.0533869434164056,
+            "21": 0.06610213888351568,
+            "22": 0.0533869434164056,
+            "25": 0.0533869434164056
+          }
+        },
+        {
+          "frame": 591.85545485103,
+          "new_dry_material_alpha": 0.9993895888328552,
+          "old_visual_extent_mm": 0.3178800564501968,
+          "new_extent_mm": 290.56951232177585,
+          "minimum_floor_clearance_mm": 1.899995008649364,
+          "camera_insets": {
+            "20": 0.0533869434164056,
+            "21": 0.06610213888351568,
+            "22": 0.0533869434164056,
+            "25": 0.0533869434164056
+          }
+        },
+        {
+          "frame": 599.85545485103,
+          "new_dry_material_alpha": 0.990850031375885,
+          "old_visual_extent_mm": 0.3166702735312628,
+          "new_extent_mm": 290.56951232177585,
+          "minimum_floor_clearance_mm": 1.899995008649364,
+          "camera_insets": {
+            "20": 0.0533869434164056,
+            "21": 0.06610213888351568,
+            "22": 0.0533869434164056,
+            "25": 0.0533869434164056
+          }
+        },
+        {
+          "frame": 666.0,
+          "new_dry_material_alpha": 0.025310277938842773,
+          "old_visual_extent_mm": 0.30947230516568347,
+          "new_extent_mm": 290.56951232177585,
+          "minimum_floor_clearance_mm": 1.899995008649364,
+          "camera_insets": {
+            "20": 0.0533869434164056,
+            "21": 0.06610213888351568,
+            "22": 0.0533869434164056,
+            "25": 0.0533869434164056
+          }
+        },
+        {
+          "frame": 672.1840161745632,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 13.4727102633607,
+          "new_extent_mm": 290.56951232177585,
+          "minimum_floor_clearance_mm": 1.899995008649364,
+          "camera_insets": {
+            "20": 0.0533869434164056,
+            "21": 0.06610213888351568,
+            "22": 0.0533869434164056,
+            "25": 0.0533869434164056
+          }
+        },
+        {
+          "frame": 673.6840161745632,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 21.561950438368587,
+          "new_extent_mm": 290.56951232177585,
+          "minimum_floor_clearance_mm": 1.899995008649364,
+          "camera_insets": {
+            "20": 0.0533869434164056,
+            "21": 0.06610213888351568,
+            "22": 0.0533869434164056,
+            "25": 0.0533869434164056
+          }
+        }
+      ]
+    },
+    {
+      "donor": "Renewal · arm5 · 03",
+      "season": "trained first autumn",
+      "arm": 5,
+      "stock_before_after_native_air_seam_mm": 8.571794474625183e-05,
+      "native_evaluation_count": 10,
+      "min_ground_mm": 1.9000006993729994,
+      "same_settled_vertices_mm": 0.0,
+      "maximum_native_full_size_mm": 254.34426234689528,
+      "original_gate": 613.16455078,
+      "after_real_ground_contact": 615.6448895302862,
+      "preserved_source_crown_growth": true,
+      "real_poses": [
+        {
+          "frame": 610.28804443,
+          "new_dry_material_alpha": 0.9999999403953552,
+          "old_visual_extent_mm": 248.90232884818113,
+          "new_extent_mm": 254.343193636692,
+          "minimum_floor_clearance_mm": 1172.4706535804648,
+          "camera_insets": {
+            "20": 0.16545532249863193,
+            "21": 0.13926269815879866,
+            "22": 0.1656185946692036,
+            "25": 0.16545532249863193
+          }
+        },
+        {
+          "frame": 611.611297605,
+          "new_dry_material_alpha": 0.9999901056289673,
+          "old_visual_extent_mm": 116.5516220650664,
+          "new_extent_mm": 259.38525549547023,
+          "minimum_floor_clearance_mm": 304.504741209785,
+          "camera_insets": {
+            "20": 0.10864542963700541,
+            "21": 0.10632614558166997,
+            "22": 0.10864542963700541,
+            "25": 0.10864542963700541
+          }
+        },
+        {
+          "frame": 612.78955078,
+          "new_dry_material_alpha": 0.999946117401123,
+          "old_visual_extent_mm": 2.554002116091445,
+          "new_extent_mm": 248.79992483719843,
+          "minimum_floor_clearance_mm": 5.8300644789439815,
+          "camera_insets": {
+            "20": 0.06096091285468486,
+            "21": 0.07373997788229247,
+            "22": 0.06096091285468486,
+            "25": 0.06096091285468486
+          }
+        },
+        {
+          "frame": 613.16455078,
+          "new_dry_material_alpha": 0.9999207258224487,
+          "old_visual_extent_mm": 0.393962711229164,
+          "new_extent_mm": 247.94285258196555,
+          "minimum_floor_clearance_mm": 1.9000006993729994,
+          "camera_insets": {
+            "20": 0.05899742941788366,
+            "21": 0.07175993683654203,
+            "22": 0.05899742941788366,
+            "25": 0.05899742941788366
+          }
+        },
+        {
+          "frame": 613.66455078,
+          "new_dry_material_alpha": 0.9998759627342224,
+          "old_visual_extent_mm": 0.3868508331285085,
+          "new_extent_mm": 247.94285258196555,
+          "minimum_floor_clearance_mm": 1.9000006993729994,
+          "camera_insets": {
+            "20": 0.05899742941788366,
+            "21": 0.07175993683654203,
+            "22": 0.05899742941788366,
+            "25": 0.05899742941788366
+          }
+        },
+        {
+          "frame": 615.6448895302862,
+          "new_dry_material_alpha": 0.9995388388633728,
+          "old_visual_extent_mm": 0.3940277217879725,
+          "new_extent_mm": 247.94285258196555,
+          "minimum_floor_clearance_mm": 1.9000006993729994,
+          "camera_insets": {
+            "20": 0.05899742941788366,
+            "21": 0.07175993683654203,
+            "22": 0.05899742941788366,
+            "25": 0.05899742941788366
+          }
+        },
+        {
+          "frame": 623.6448895302862,
+          "new_dry_material_alpha": 0.9933666586875916,
+          "old_visual_extent_mm": 0.3837014204663893,
+          "new_extent_mm": 247.94285258196555,
+          "minimum_floor_clearance_mm": 1.9000006993729994,
+          "camera_insets": {
+            "20": 0.05899742941788366,
+            "21": 0.07175993683654203,
+            "22": 0.05899742941788366,
+            "25": 0.05899742941788366
+          }
+        },
+        {
+          "frame": 666.0,
+          "new_dry_material_alpha": 0.12521947920322418,
+          "old_visual_extent_mm": 14.402141319405166,
+          "new_extent_mm": 247.94285258196555,
+          "minimum_floor_clearance_mm": 1.9000006993729994,
+          "camera_insets": {
+            "20": 0.05899742941788366,
+            "21": 0.07175993683654203,
+            "22": 0.05899742941788366,
+            "25": 0.05899742941788366
+          }
+        },
+        {
+          "frame": 675.1825970855268,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 63.11973089123363,
+          "new_extent_mm": 247.94285258196555,
+          "minimum_floor_clearance_mm": 1.9000006993729994,
+          "camera_insets": {
+            "20": 0.05899742941788366,
+            "21": 0.07175993683654203,
+            "22": 0.05899742941788366,
+            "25": 0.05899742941788366
+          }
+        },
+        {
+          "frame": 676.6825970855268,
+          "new_dry_material_alpha": 0.0,
+          "old_visual_extent_mm": 70.64363483587469,
+          "new_extent_mm": 247.94285258196555,
+          "minimum_floor_clearance_mm": 1.9000006993729994,
+          "camera_insets": {
+            "20": 0.05899742941788366,
+            "21": 0.07175993683654203,
+            "22": 0.05899742941788366,
+            "25": 0.05899742941788366
+          }
+        }
+      ]
+    }
+  ],
+  "white_box_scope": "Independent stock Blender: original local actions and visibility outside a late-landing window, actual same cage at its airborne seam, same original fill level and world trajectory toward the floor, geometry remains stationary during the ground phase, and truly zero material before hiding. Not species physiology or a live app."
+}

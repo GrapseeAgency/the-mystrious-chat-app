@@ -1,0 +1,416 @@
+{
+  "input_sha": "e3a815de55a4551ef73c3a5fbaade316f97450c15b6cc3b397e9e01b21c4aba7",
+  "native_animation_windows": [
+    [
+      -38,
+      104
+    ],
+    [
+      67,
+      104
+    ],
+    [
+      172,
+      104
+    ],
+    [
+      277,
+      104
+    ],
+    [
+      382,
+      104
+    ],
+    [
+      487,
+      104
+    ],
+    [
+      592,
+      104
+    ],
+    [
+      697,
+      104
+    ],
+    [
+      802,
+      104
+    ],
+    [
+      907,
+      104
+    ],
+    [
+      1012,
+      104
+    ],
+    [
+      1117,
+      104
+    ],
+    [
+      1222,
+      104
+    ],
+    [
+      1327,
+      240
+    ],
+    [
+      1568,
+      240
+    ]
+  ],
+  "existing_bank_scale_routes": {
+    "04 • Leaf fans": {
+      "original_group": "Under the Young Wood | original flight to the lawn | orchard",
+      "old_leaf_scale_socket": [
+        [
+          "Math.024",
+          "Value",
+          "Value"
+        ]
+      ],
+      "old_stations": 35521
+    },
+    "06 • Whip and scaffold foliage": {
+      "original_group": "Under the Young Wood | original flight to the lawn | young tips",
+      "old_leaf_scale_socket": [
+        [
+          "Math.024",
+          "Value",
+          "Value"
+        ]
+      ],
+      "old_stations": 1398
+    },
+    "07 • Copper terminal flush": {
+      "original_group": "Yoshino • 07 • Copper terminal flush",
+      "old_leaf_scale_socket": [
+        [
+          "Math.024",
+          "Value",
+          "Value"
+        ]
+      ],
+      "old_stations": 5
+    },
+    "Fan | alternate blades": {
+      "original_group": "Under the Young Wood | original flight to the lawn | orchard",
+      "old_leaf_scale_socket": [
+        [
+          "Math.024",
+          "Value",
+          "Value"
+        ]
+      ],
+      "old_stations": 8972
+    },
+    "Nurse wood | alternating serrate blades": {
+      "original_group": "Under the Young Wood | original flight to the lawn | young tips",
+      "old_leaf_scale_socket": [
+        [
+          "Math.024",
+          "Value",
+          "Value"
+        ]
+      ],
+      "old_stations": 841
+    },
+    "Renewal | petioles and blades": {
+      "original_group": "Renewal | blades unfolding with the growing shoot",
+      "old_leaf_scale_socket": [
+        [
+          "Vector Math.009",
+          "Vector",
+          "Vector"
+        ]
+      ],
+      "old_stations": 6347
+    },
+    "Short shoots | alternate foliage": {
+      "original_group": "Under the Young Wood | original flight to the lawn | young tips",
+      "old_leaf_scale_socket": [
+        [
+          "Math.024",
+          "Value",
+          "Value"
+        ]
+      ],
+      "old_stations": 751
+    }
+  },
+  "original_blade_phases": {
+    "young": [
+      {
+        "frame": 1,
+        "existing_attached_instances": {
+          "06 • Whip and scaffold foliage": 9,
+          "07 • Copper terminal flush": 5,
+          "Nurse wood | alternating serrate blades": 4
+        },
+        "old_above_ground_scale2_proxy": {
+          "06 • Whip and scaffold foliage": 14.72692831180757,
+          "07 • Copper terminal flush": 4.835153877735138,
+          "Nurse wood | alternating serrate blades": 3.74200395506341
+        }
+      },
+      {
+        "frame": 60,
+        "existing_attached_instances": {
+          "06 • Whip and scaffold foliage": 1,
+          "07 • Copper terminal flush": 0,
+          "Nurse wood | alternating serrate blades": 2
+        },
+        "old_above_ground_scale2_proxy": {
+          "06 • Whip and scaffold foliage": 4.036567687988281,
+          "07 • Copper terminal flush": 0.0,
+          "Nurse wood | alternating serrate blades": 7.788261890411377
+        }
+      },
+      {
+        "frame": 67,
+        "existing_attached_instances": {},
+        "old_above_ground_scale2_proxy": {}
+      },
+      {
+        "frame": 100,
+        "existing_attached_instances": {
+          "06 • Whip and scaffold foliage": 17,
+          "07 • Copper terminal flush": 5,
+          "Nurse wood | alternating serrate blades": 31
+        },
+        "old_above_ground_scale2_proxy": {
+          "06 • Whip and scaffold foliage": 3.053716269118013,
+          "07 • Copper terminal flush": 0.45466318540275097,
+          "Nurse wood | alternating serrate blades": 12.384456340093493
+        }
+      },
+      {
+        "frame": 127,
+        "existing_attached_instances": {
+          "06 • Whip and scaffold foliage": 17,
+          "07 • Copper terminal flush": 5,
+          "Nurse wood | alternating serrate blades": 61,
+          "Short shoots | alternate foliage": 42
+        },
+        "old_above_ground_scale2_proxy": {
+          "06 • Whip and scaffold foliage": 53.46689548541326,
+          "07 • Copper terminal flush": 8.514000207185745,
+          "Nurse wood | alternating serrate blades": 178.61704099085182,
+          "Short shoots | alternate foliage": 77.05146399606019
+        }
+      }
+    ],
+    "middle": [
+      {
+        "frame": 233,
+        "existing_attached_instances": {
+          "06 • Whip and scaffold foliage": 18,
+          "07 • Copper terminal flush": 5,
+          "Nurse wood | alternating serrate blades": 183,
+          "Short shoots | alternate foliage": 96
+        },
+        "old_above_ground_scale2_proxy": {
+          "06 • Whip and scaffold foliage": 55.68252715980634,
+          "07 • Copper terminal flush": 8.514000952243805,
+          "Nurse wood | alternating serrate blades": 601.6168213419733,
+          "Short shoots | alternate foliage": 203.19369878992438
+        }
+      },
+      {
+        "frame": 547,
+        "existing_attached_instances": {
+          "06 • Whip and scaffold foliage": 83,
+          "07 • Copper terminal flush": 5,
+          "Nurse wood | alternating serrate blades": 273,
+          "Short shoots | alternate foliage": 208
+        },
+        "old_above_ground_scale2_proxy": {
+          "06 • Whip and scaffold foliage": 161.35030451555792,
+          "07 • Copper terminal flush": 0.007590672990772873,
+          "Nurse wood | alternating serrate blades": 913.3451511982494,
+          "Short shoots | alternate foliage": 469.42635212955065
+        }
+      },
+      {
+        "frame": 836,
+        "existing_attached_instances": {
+          "04 • Leaf fans": 2392,
+          "06 • Whip and scaffold foliage": 1331,
+          "Nurse wood | alternating serrate blades": 480,
+          "Short shoots | alternate foliage": 476
+        },
+        "old_above_ground_scale2_proxy": {
+          "04 • Leaf fans": 689.6965320891793,
+          "06 • Whip and scaffold foliage": 203.07724030752067,
+          "Nurse wood | alternating serrate blades": 251.02756171484202,
+          "Short shoots | alternate foliage": 155.77089049130154
+        }
+      },
+      {
+        "frame": 840,
+        "existing_attached_instances": {
+          "04 • Leaf fans": 3264,
+          "06 • Whip and scaffold foliage": 1343,
+          "Nurse wood | alternating serrate blades": 483,
+          "Short shoots | alternate foliage": 483
+        },
+        "old_above_ground_scale2_proxy": {
+          "04 • Leaf fans": 3549.2808553911664,
+          "06 • Whip and scaffold foliage": 468.9361984868626,
+          "Nurse wood | alternating serrate blades": 863.4166950219815,
+          "Short shoots | alternate foliage": 577.569867632119
+        }
+      },
+      {
+        "frame": 843,
+        "existing_attached_instances": {
+          "04 • Leaf fans": 3264,
+          "06 • Whip and scaffold foliage": 1364,
+          "Nurse wood | alternating serrate blades": 483,
+          "Short shoots | alternate foliage": 488
+        },
+        "old_above_ground_scale2_proxy": {
+          "04 • Leaf fans": 6683.4231202425435,
+          "06 • Whip and scaffold foliage": 404.0298256923186,
+          "Nurse wood | alternating serrate blades": 1413.2757901921868,
+          "Short shoots | alternate foliage": 967.263750429498
+        }
+      },
+      {
+        "frame": 1282,
+        "existing_attached_instances": {
+          "04 • Leaf fans": 32713,
+          "Fan | alternate blades": 8972
+        },
+        "old_above_ground_scale2_proxy": {
+          "04 • Leaf fans": 106800.80698186778,
+          "Fan | alternate blades": 26278.5652461648
+        }
+      }
+    ],
+    "mature": [
+      {
+        "frame": 1382,
+        "existing_attached_instances": {
+          "04 • Leaf fans": 352,
+          "Fan | alternate blades": 226
+        },
+        "old_above_ground_scale2_proxy": {
+          "04 • Leaf fans": 0.13078447186420572,
+          "Fan | alternate blades": 0.1495131784158108
+        }
+      },
+      {
+        "frame": 1398,
+        "existing_attached_instances": {
+          "04 • Leaf fans": 30331,
+          "Fan | alternate blades": 8020,
+          "Renewal | petioles and blades": 228
+        },
+        "old_above_ground_scale2_proxy": {
+          "04 • Leaf fans": 2380.077648529753,
+          "Fan | alternate blades": 825.5937857754413,
+          "Renewal | petioles and blades": 4.608838596554154
+        }
+      },
+      {
+        "frame": 1408,
+        "existing_attached_instances": {
+          "04 • Leaf fans": 35521,
+          "Fan | alternate blades": 8972,
+          "Renewal | petioles and blades": 872
+        },
+        "old_above_ground_scale2_proxy": {
+          "04 • Leaf fans": 23407.26541918462,
+          "Fan | alternate blades": 6533.396101869234,
+          "Renewal | petioles and blades": 295.3174238329465
+        }
+      },
+      {
+        "frame": 1456,
+        "existing_attached_instances": {
+          "04 • Leaf fans": 35521,
+          "Fan | alternate blades": 8972,
+          "Renewal | petioles and blades": 1957
+        },
+        "old_above_ground_scale2_proxy": {
+          "04 • Leaf fans": 117637.31069859862,
+          "Fan | alternate blades": 26278.565216511488,
+          "Renewal | petioles and blades": 5804.673894256353
+        }
+      },
+      {
+        "frame": 1545,
+        "existing_attached_instances": {
+          "04 • Leaf fans": 3833,
+          "Fan | alternate blades": 794,
+          "Renewal | petioles and blades": 263
+        },
+        "old_above_ground_scale2_proxy": {
+          "04 • Leaf fans": 12721.314061403275,
+          "Fan | alternate blades": 2272.348666727543,
+          "Renewal | petioles and blades": 768.623810172081
+        }
+      },
+      {
+        "frame": 1567,
+        "existing_attached_instances": {},
+        "old_above_ground_scale2_proxy": {}
+      },
+      {
+        "frame": 1623,
+        "existing_attached_instances": {
+          "04 • Leaf fans": 352,
+          "Fan | alternate blades": 226
+        },
+        "old_above_ground_scale2_proxy": {
+          "04 • Leaf fans": 0.13078446560225565,
+          "Fan | alternate blades": 0.1495131813424404
+        }
+      },
+      {
+        "frame": 1639,
+        "existing_attached_instances": {
+          "04 • Leaf fans": 30331,
+          "Fan | alternate blades": 8020,
+          "Renewal | petioles and blades": 1577
+        },
+        "old_above_ground_scale2_proxy": {
+          "04 • Leaf fans": 2380.0776542030917,
+          "Fan | alternate blades": 825.593789029785,
+          "Renewal | petioles and blades": 26.61230141227837
+        }
+      },
+      {
+        "frame": 1649,
+        "existing_attached_instances": {
+          "04 • Leaf fans": 35521,
+          "Fan | alternate blades": 8972,
+          "Renewal | petioles and blades": 3307
+        },
+        "old_above_ground_scale2_proxy": {
+          "04 • Leaf fans": 23407.2653573216,
+          "Fan | alternate blades": 6533.396113118023,
+          "Renewal | petioles and blades": 986.3784912816983
+        }
+      },
+      {
+        "frame": 1702,
+        "existing_attached_instances": {
+          "04 • Leaf fans": 35521,
+          "Fan | alternate blades": 8972,
+          "Renewal | petioles and blades": 4390
+        },
+        "old_above_ground_scale2_proxy": {
+          "04 • Leaf fans": 117637.31068697572,
+          "Fan | alternate blades": 26278.5653141737,
+          "Renewal | petioles and blades": 9686.08537298441
+        }
+      }
+    ]
+  },
+  "scope": "Read-only native predecessor census. Existing motion reserved; the original renewal alone already branches to a nonuniform opening vector. Counts describe native instances above the stage turf, not real leaf counts or optical projected area."
+}

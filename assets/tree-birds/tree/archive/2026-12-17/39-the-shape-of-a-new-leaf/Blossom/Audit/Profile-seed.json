@@ -1,0 +1,876 @@
+{
+  "input_sha": "3b7ae8478bac3db4baa408c77d6a95ab780303d4386c9dede9436ff1bb8d8d56",
+  "edited_sha": "de553fa778980115d570a797da22e46bcb000cb7768f921b6b097a3ebac507f5",
+  "chapter": "seed",
+  "unchanged_original_archived_data": {
+    "original_data_digest": "534a5d8d880d7810f4258cbcd7fdb49b6174492527cfebada454913e95e393b4",
+    "unchanged_cameras_digest": "24d98699e54f3d68417b5485dd68ae28e35c6a4dc8ecb62c5673cb4cc38526ba",
+    "original_shapes_digest": "01564cfd6310715468abdbdb035dc413e10b023618519721182f5d9f8b6b717d",
+    "original_annual_actions_digest": "3dee9bb66890a87c3652c8f6724c1d323146c74901f49f37108e25361cd3ac17",
+    "mesh_vertices": 4904185,
+    "key_count": 11274
+  },
+  "temporal_leaf_tracks": {
+    "dates": [
+      99.5,
+      100,
+      100.5
+    ],
+    "banks": {
+      "06 • Whip and scaffold foliage": {
+        "original_blades_followed": 17,
+        "median_width_ratio_at_each_half_frame": [
+          0.6266633982940283,
+          0.5703394031117323,
+          0.6087371125069645
+        ],
+        "p95_width_ratio_change_per_half_frame": 0.1512155241218679,
+        "p95_lift_change_degrees_per_half_frame": 2.8361245520866145,
+        "largest_width_ratio_change_per_half_frame": 0.16533615132927693
+      },
+      "07 • Copper terminal flush": {
+        "original_blades_followed": 5,
+        "median_width_ratio_at_each_half_frame": [
+          0.550265162915826,
+          0.5167117579185506,
+          0.5221892512455802
+        ],
+        "p95_width_ratio_change_per_half_frame": 0.1257697647942763,
+        "p95_lift_change_degrees_per_half_frame": 2.4742395508187736,
+        "largest_width_ratio_change_per_half_frame": 0.13913454315379592
+      },
+      "Nurse wood | alternating serrate blades": {
+        "original_blades_followed": 4,
+        "median_width_ratio_at_each_half_frame": [
+          0.49523267496856027,
+          0.5098187758089088,
+          0.5372198382901956
+        ],
+        "p95_width_ratio_change_per_half_frame": 0.055924014352169635,
+        "p95_lift_change_degrees_per_half_frame": 1.0908902524413822,
+        "largest_width_ratio_change_per_half_frame": 0.058475062884238316
+      }
+    }
+  },
+  "native_rows": [
+    {
+      "frame": 1,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "06 • Whip and scaffold foliage": {
+          "original_visible_instances": 9,
+          "registered_narrower": 7,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 3.2187785437010064e-08,
+          "depth_axis_scale_delta": 5.899869615078046e-08,
+          "minimum_width_beside_original": 0.762927249429986,
+          "median_true_developing_width_ratio": 0.9640813627837126,
+          "max_native_posture_difference_deg": 5.474833458459905,
+          "identical_matrices": 2,
+          "original_attached_area_scale_proxy": 4.908976057913612,
+          "now_attached_area_scale_proxy": 4.680307642366215
+        },
+        "07 • Copper terminal flush": {
+          "original_visible_instances": 5,
+          "registered_narrower": 4,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 2.9560619174695546e-08,
+          "depth_axis_scale_delta": 5.993795104686228e-08,
+          "minimum_width_beside_original": 0.8932119488525156,
+          "median_true_developing_width_ratio": 0.9464336463557343,
+          "max_native_posture_difference_deg": 2.0788214600728003,
+          "identical_matrices": 1,
+          "original_attached_area_scale_proxy": 1.611718020547981,
+          "now_attached_area_scale_proxy": 1.5380286232290925
+        },
+        "Nurse wood | alternating serrate blades": {
+          "original_visible_instances": 4,
+          "registered_narrower": 4,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 4.3484504552715464e-08,
+          "depth_axis_scale_delta": 6.52518217236775e-08,
+          "minimum_width_beside_original": 0.6973243421363596,
+          "median_true_developing_width_ratio": 0.9876371944122817,
+          "max_native_posture_difference_deg": 5.0746809740887375,
+          "identical_matrices": 0,
+          "original_attached_area_scale_proxy": 1.2473346404650156,
+          "now_attached_area_scale_proxy": 1.146858723710233
+        }
+      }
+    },
+    {
+      "frame": 8,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "06 • Whip and scaffold foliage": {
+          "original_visible_instances": 11,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.7075472925031877e-06,
+          "identical_matrices": 11,
+          "original_attached_area_scale_proxy": 10.839399497910822,
+          "now_attached_area_scale_proxy": 10.839399497910822
+        },
+        "07 • Copper terminal flush": {
+          "original_visible_instances": 5,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 0.0,
+          "identical_matrices": 5,
+          "original_attached_area_scale_proxy": 2.8380001878653127,
+          "now_attached_area_scale_proxy": 2.8380001878653127
+        },
+        "Nurse wood | alternating serrate blades": {
+          "original_visible_instances": 8,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.2074182697257333e-06,
+          "identical_matrices": 8,
+          "original_attached_area_scale_proxy": 6.052873042596458,
+          "now_attached_area_scale_proxy": 6.052873042596458
+        }
+      }
+    },
+    {
+      "frame": 22,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "06 • Whip and scaffold foliage": {
+          "original_visible_instances": 16,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.2074182697257333e-06,
+          "identical_matrices": 16,
+          "original_attached_area_scale_proxy": 16.61202540337453,
+          "now_attached_area_scale_proxy": 16.61202540337453
+        },
+        "07 • Copper terminal flush": {
+          "original_visible_instances": 5,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.2074182697257333e-06,
+          "identical_matrices": 5,
+          "original_attached_area_scale_proxy": 2.838000241269185,
+          "now_attached_area_scale_proxy": 2.838000241269185
+        },
+        "Nurse wood | alternating serrate blades": {
+          "original_visible_instances": 19,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.2074182697257333e-06,
+          "identical_matrices": 19,
+          "original_attached_area_scale_proxy": 18.348147882778505,
+          "now_attached_area_scale_proxy": 18.348147882778505
+        }
+      }
+    },
+    {
+      "frame": 47,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "06 • Whip and scaffold foliage": {
+          "original_visible_instances": 24,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.7075472925031877e-06,
+          "identical_matrices": 24,
+          "original_attached_area_scale_proxy": 12.936155725256919,
+          "now_attached_area_scale_proxy": 12.936155725256919
+        },
+        "07 • Copper terminal flush": {
+          "original_visible_instances": 5,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.2074182697257333e-06,
+          "identical_matrices": 5,
+          "original_attached_area_scale_proxy": 1.584800020970119,
+          "now_attached_area_scale_proxy": 1.584800020970119
+        },
+        "Nurse wood | alternating serrate blades": {
+          "original_visible_instances": 45,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.7075472925031877e-06,
+          "identical_matrices": 45,
+          "original_attached_area_scale_proxy": 34.89654170273204,
+          "now_attached_area_scale_proxy": 34.89654170273204
+        }
+      }
+    },
+    {
+      "frame": 60,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "06 • Whip and scaffold foliage": {
+          "original_visible_instances": 8,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.2074182697257333e-06,
+          "identical_matrices": 8,
+          "original_attached_area_scale_proxy": 1.345522720908335,
+          "now_attached_area_scale_proxy": 1.345522720908335
+        },
+        "07 • Copper terminal flush": {
+          "original_visible_instances": 2,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.2074182697257333e-06,
+          "identical_matrices": 2,
+          "original_attached_area_scale_proxy": 0.0,
+          "now_attached_area_scale_proxy": 0.0
+        },
+        "Nurse wood | alternating serrate blades": {
+          "original_visible_instances": 12,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.2074182697257333e-06,
+          "identical_matrices": 12,
+          "original_attached_area_scale_proxy": 2.596087178633878,
+          "now_attached_area_scale_proxy": 2.596087178633878
+        }
+      }
+    },
+    {
+      "frame": 63,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "06 • Whip and scaffold foliage": {
+          "original_visible_instances": 8,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.7075472925031877e-06,
+          "identical_matrices": 8,
+          "original_attached_area_scale_proxy": 0.0,
+          "now_attached_area_scale_proxy": 0.0
+        },
+        "07 • Copper terminal flush": {
+          "original_visible_instances": 1,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 0.0,
+          "identical_matrices": 1,
+          "original_attached_area_scale_proxy": 0.0,
+          "now_attached_area_scale_proxy": 0.0
+        },
+        "Nurse wood | alternating serrate blades": {
+          "original_visible_instances": 8,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.2074182697257333e-06,
+          "identical_matrices": 8,
+          "original_attached_area_scale_proxy": 0.0,
+          "now_attached_area_scale_proxy": 0.0
+        }
+      }
+    },
+    {
+      "frame": 66,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {}
+    },
+    {
+      "frame": 67,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {}
+    },
+    {
+      "frame": 79,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {}
+    },
+    {
+      "frame": 92,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "Nurse wood | alternating serrate blades": {
+          "original_visible_instances": 1,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 0.0,
+          "identical_matrices": 1,
+          "original_attached_area_scale_proxy": 2.73968670998236e-07,
+          "now_attached_area_scale_proxy": 2.73968670998236e-07
+        }
+      }
+    },
+    {
+      "frame": 96,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "06 • Whip and scaffold foliage": {
+          "original_visible_instances": 7,
+          "registered_narrower": 7,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 9.524777619396296e-09,
+          "depth_axis_scale_delta": 1.7540095383072885e-09,
+          "minimum_width_beside_original": 0.5960580298002581,
+          "median_true_developing_width_ratio": 0.9267931207973361,
+          "max_native_posture_difference_deg": 6.907355426417549,
+          "identical_matrices": 0,
+          "original_attached_area_scale_proxy": 0.031965288708120196,
+          "now_attached_area_scale_proxy": 0.02317387389887624
+        },
+        "07 • Copper terminal flush": {
+          "original_visible_instances": 3,
+          "registered_narrower": 3,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 1.8252836880838785e-09,
+          "depth_axis_scale_delta": 4.681720372490261e-09,
+          "minimum_width_beside_original": 0.7797113375674996,
+          "median_true_developing_width_ratio": 0.9800721733152137,
+          "max_native_posture_difference_deg": 4.491329933830052,
+          "identical_matrices": 0,
+          "original_attached_area_scale_proxy": 0.002794284579787286,
+          "now_attached_area_scale_proxy": 0.0022650690025758577
+        },
+        "Nurse wood | alternating serrate blades": {
+          "original_visible_instances": 22,
+          "registered_narrower": 21,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 1.758454473699267e-08,
+          "depth_axis_scale_delta": 1.8478619939754637e-08,
+          "minimum_width_beside_original": 0.48510421552573085,
+          "median_true_developing_width_ratio": 0.9507543446262752,
+          "max_native_posture_difference_deg": 11.952433274613876,
+          "identical_matrices": 1,
+          "original_attached_area_scale_proxy": 0.22756411065485166,
+          "now_attached_area_scale_proxy": 0.12601151878667322
+        }
+      }
+    },
+    {
+      "frame": 99.5,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "06 • Whip and scaffold foliage": {
+          "original_visible_instances": 17,
+          "registered_narrower": 17,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 2.1370834324407895e-08,
+          "depth_axis_scale_delta": 1.8724539918579808e-08,
+          "minimum_width_beside_original": 0.4794614863841932,
+          "median_true_developing_width_ratio": 0.6266633982940283,
+          "max_native_posture_difference_deg": 12.371948245159501,
+          "identical_matrices": 0,
+          "original_attached_area_scale_proxy": 0.7585322425094579,
+          "now_attached_area_scale_proxy": 0.42527363194737117
+        },
+        "07 • Copper terminal flush": {
+          "original_visible_instances": 5,
+          "registered_narrower": 5,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 1.3254244063398701e-08,
+          "depth_axis_scale_delta": 1.0765916852450985e-08,
+          "minimum_width_beside_original": 0.48514301185219455,
+          "median_true_developing_width_ratio": 0.550265162915826,
+          "max_native_posture_difference_deg": 12.080892715916063,
+          "identical_matrices": 0,
+          "original_attached_area_scale_proxy": 0.10807451869486188,
+          "now_attached_area_scale_proxy": 0.05856307247823026
+        },
+        "Nurse wood | alternating serrate blades": {
+          "original_visible_instances": 30,
+          "registered_narrower": 30,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 4.283811527727721e-08,
+          "depth_axis_scale_delta": 4.5266873915927874e-08,
+          "minimum_width_beside_original": 0.4619398452672783,
+          "median_true_developing_width_ratio": 0.5579944613353722,
+          "max_native_posture_difference_deg": 13.676759618972214,
+          "identical_matrices": 0,
+          "original_attached_area_scale_proxy": 3.1897561624284148,
+          "now_attached_area_scale_proxy": 1.9023060976680937
+        }
+      }
+    },
+    {
+      "frame": 100,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "06 • Whip and scaffold foliage": {
+          "original_visible_instances": 17,
+          "registered_narrower": 17,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 2.5327449137968472e-08,
+          "depth_axis_scale_delta": 3.5596088632239287e-08,
+          "minimum_width_beside_original": 0.48385052775502846,
+          "median_true_developing_width_ratio": 0.5703394031117323,
+          "max_native_posture_difference_deg": 12.267631404781119,
+          "identical_matrices": 0,
+          "original_attached_area_scale_proxy": 1.0179054297638932,
+          "now_attached_area_scale_proxy": 0.5949916421740942
+        },
+        "07 • Copper terminal flush": {
+          "original_visible_instances": 5,
+          "registered_narrower": 5,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 3.5271197768027562e-09,
+          "depth_axis_scale_delta": 1.340857708198584e-08,
+          "minimum_width_beside_original": 0.49528410705539344,
+          "median_true_developing_width_ratio": 0.5167117579185506,
+          "max_native_posture_difference_deg": 11.84293552738576,
+          "identical_matrices": 0,
+          "original_attached_area_scale_proxy": 0.15155439090161474,
+          "now_attached_area_scale_proxy": 0.08239905606219769
+        },
+        "Nurse wood | alternating serrate blades": {
+          "original_visible_instances": 31,
+          "registered_narrower": 31,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 1.9136081608195354e-08,
+          "depth_axis_scale_delta": 6.018009002239921e-08,
+          "minimum_width_beside_original": 0.46767935435161057,
+          "median_true_developing_width_ratio": 0.5535049148768701,
+          "max_native_posture_difference_deg": 13.467652730975127,
+          "identical_matrices": 0,
+          "original_attached_area_scale_proxy": 4.128152067850248,
+          "now_attached_area_scale_proxy": 2.600751625373677
+        }
+      }
+    },
+    {
+      "frame": 100.5,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "06 • Whip and scaffold foliage": {
+          "original_visible_instances": 17,
+          "registered_narrower": 17,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 2.511305130514785e-08,
+          "depth_axis_scale_delta": 3.965396938587773e-08,
+          "minimum_width_beside_original": 0.4970740558647501,
+          "median_true_developing_width_ratio": 0.6087371125069645,
+          "max_native_posture_difference_deg": 11.953337840599426,
+          "identical_matrices": 0,
+          "original_attached_area_scale_proxy": 1.3364112777296777,
+          "now_attached_area_scale_proxy": 0.8211740272919935
+        },
+        "07 • Copper terminal flush": {
+          "original_visible_instances": 5,
+          "registered_narrower": 5,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 9.732634087544767e-09,
+          "depth_axis_scale_delta": 1.382339659405929e-08,
+          "minimum_width_beside_original": 0.48884589327487415,
+          "median_true_developing_width_ratio": 0.5221892512455802,
+          "max_native_posture_difference_deg": 11.686036004664519,
+          "identical_matrices": 0,
+          "original_attached_area_scale_proxy": 0.20629189715892834,
+          "now_attached_area_scale_proxy": 0.11583094780573608
+        },
+        "Nurse wood | alternating serrate blades": {
+          "original_visible_instances": 32,
+          "registered_narrower": 32,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 4.893642491232697e-08,
+          "depth_axis_scale_delta": 8.482983460122995e-08,
+          "minimum_width_beside_original": 0.4674569828593827,
+          "median_true_developing_width_ratio": 0.5760999499750123,
+          "max_native_posture_difference_deg": 13.208237237233694,
+          "identical_matrices": 0,
+          "original_attached_area_scale_proxy": 5.233386839582973,
+          "now_attached_area_scale_proxy": 3.4932420819629537
+        }
+      }
+    },
+    {
+      "frame": 103,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "06 • Whip and scaffold foliage": {
+          "original_visible_instances": 17,
+          "registered_narrower": 17,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 4.2206156236623826e-08,
+          "depth_axis_scale_delta": 6.021299348013542e-08,
+          "minimum_width_beside_original": 0.47462382904477235,
+          "median_true_developing_width_ratio": 0.6122907655859516,
+          "max_native_posture_difference_deg": 13.066662238061161,
+          "identical_matrices": 0,
+          "original_attached_area_scale_proxy": 3.9869571536262827,
+          "now_attached_area_scale_proxy": 3.1462597260732887
+        },
+        "07 • Copper terminal flush": {
+          "original_visible_instances": 5,
+          "registered_narrower": 5,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 1.3575839175050675e-08,
+          "depth_axis_scale_delta": 5.561485699745461e-08,
+          "minimum_width_beside_original": 0.5613755947592479,
+          "median_true_developing_width_ratio": 0.7108536496920254,
+          "max_native_posture_difference_deg": 10.027856761895777,
+          "identical_matrices": 0,
+          "original_attached_area_scale_proxy": 0.6754103092357487,
+          "now_attached_area_scale_proxy": 0.5027357861864458
+        },
+        "Nurse wood | alternating serrate blades": {
+          "original_visible_instances": 32,
+          "registered_narrower": 32,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 6.438092536864559e-08,
+          "depth_axis_scale_delta": 9.693570901525561e-08,
+          "minimum_width_beside_original": 0.46630854588517556,
+          "median_true_developing_width_ratio": 0.742968524508444,
+          "max_native_posture_difference_deg": 13.296589244720863,
+          "identical_matrices": 0,
+          "original_attached_area_scale_proxy": 13.328056509103655,
+          "now_attached_area_scale_proxy": 11.359692747181896
+        }
+      }
+    },
+    {
+      "frame": 108,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "06 • Whip and scaffold foliage": {
+          "original_visible_instances": 17,
+          "registered_narrower": 9,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 4.015156962466904e-08,
+          "depth_axis_scale_delta": 1.0614248091567191e-07,
+          "minimum_width_beside_original": 0.9410923328147365,
+          "median_true_developing_width_ratio": 0.9775971666911766,
+          "max_native_posture_difference_deg": 1.108747875525225,
+          "identical_matrices": 8,
+          "original_attached_area_scale_proxy": 13.449848962571187,
+          "now_attached_area_scale_proxy": 13.288991241164409
+        },
+        "07 • Copper terminal flush": {
+          "original_visible_instances": 5,
+          "registered_narrower": 2,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 3.512191637522477e-08,
+          "depth_axis_scale_delta": 4.287210331188618e-08,
+          "minimum_width_beside_original": 0.9953397817662599,
+          "median_true_developing_width_ratio": 0.9966591330987169,
+          "max_native_posture_difference_deg": 0.08173908793999812,
+          "identical_matrices": 3,
+          "original_attached_area_scale_proxy": 2.2616120054708198,
+          "now_attached_area_scale_proxy": 2.257791166872021
+        },
+        "Nurse wood | alternating serrate blades": {
+          "original_visible_instances": 35,
+          "registered_narrower": 11,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 4.196174874238068e-08,
+          "depth_axis_scale_delta": 1.3214140159867327e-07,
+          "minimum_width_beside_original": 0.7803283127383531,
+          "median_true_developing_width_ratio": 0.950560583596174,
+          "max_native_posture_difference_deg": 5.159594558383954,
+          "identical_matrices": 24,
+          "original_attached_area_scale_proxy": 34.95858033694063,
+          "now_attached_area_scale_proxy": 34.54680326278758
+        },
+        "Short shoots | alternate foliage": {
+          "original_visible_instances": 19,
+          "registered_narrower": 9,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 9.576001130939815e-09,
+          "depth_axis_scale_delta": 2.2767617680052865e-08,
+          "minimum_width_beside_original": 0.8512469349853881,
+          "median_true_developing_width_ratio": 0.9147947612516445,
+          "max_native_posture_difference_deg": 3.6764537155332,
+          "identical_matrices": 9,
+          "original_attached_area_scale_proxy": 0.37886412949885556,
+          "now_attached_area_scale_proxy": 0.37418937351427695
+        }
+      }
+    },
+    {
+      "frame": 116,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "06 • Whip and scaffold foliage": {
+          "original_visible_instances": 17,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.7075472925031877e-06,
+          "identical_matrices": 17,
+          "original_attached_area_scale_proxy": 18.069997425966516,
+          "now_attached_area_scale_proxy": 18.069997425966516
+        },
+        "07 • Copper terminal flush": {
+          "original_visible_instances": 5,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.2074182697257333e-06,
+          "identical_matrices": 5,
+          "original_attached_area_scale_proxy": 2.838000142358942,
+          "now_attached_area_scale_proxy": 2.838000142358942
+        },
+        "Nurse wood | alternating serrate blades": {
+          "original_visible_instances": 48,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.2074182697257333e-06,
+          "identical_matrices": 48,
+          "original_attached_area_scale_proxy": 48.43674406516906,
+          "now_attached_area_scale_proxy": 48.43674406516906
+        },
+        "Short shoots | alternate foliage": {
+          "original_visible_instances": 36,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.2074182697257333e-06,
+          "identical_matrices": 36,
+          "original_attached_area_scale_proxy": 12.644618466277205,
+          "now_attached_area_scale_proxy": 12.644618466277205
+        }
+      }
+    },
+    {
+      "frame": 127,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "06 • Whip and scaffold foliage": {
+          "original_visible_instances": 17,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.2074182697257333e-06,
+          "identical_matrices": 17,
+          "original_attached_area_scale_proxy": 17.82229868477377,
+          "now_attached_area_scale_proxy": 17.82229868477377
+        },
+        "07 • Copper terminal flush": {
+          "original_visible_instances": 5,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.2074182697257333e-06,
+          "identical_matrices": 5,
+          "original_attached_area_scale_proxy": 2.8380000367679976,
+          "now_attached_area_scale_proxy": 2.8380000367679976
+        },
+        "Nurse wood | alternating serrate blades": {
+          "original_visible_instances": 61,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.7075472925031877e-06,
+          "identical_matrices": 61,
+          "original_attached_area_scale_proxy": 59.539013002607085,
+          "now_attached_area_scale_proxy": 59.539013002607085
+        },
+        "Short shoots | alternate foliage": {
+          "original_visible_instances": 42,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.2074182697257333e-06,
+          "identical_matrices": 42,
+          "original_attached_area_scale_proxy": 25.683821168227382,
+          "now_attached_area_scale_proxy": 25.683821168227382
+        }
+      }
+    },
+    {
+      "frame": 144,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "06 • Whip and scaffold foliage": {
+          "original_visible_instances": 16,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.2074182697257333e-06,
+          "identical_matrices": 16,
+          "original_attached_area_scale_proxy": 17.866991134673825,
+          "now_attached_area_scale_proxy": 17.866991134673825
+        },
+        "07 • Copper terminal flush": {
+          "original_visible_instances": 5,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 0.0,
+          "identical_matrices": 5,
+          "original_attached_area_scale_proxy": 2.838000081200661,
+          "now_attached_area_scale_proxy": 2.838000081200661
+        },
+        "Nurse wood | alternating serrate blades": {
+          "original_visible_instances": 81,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.7075472925031877e-06,
+          "identical_matrices": 81,
+          "original_attached_area_scale_proxy": 70.05693245680021,
+          "now_attached_area_scale_proxy": 70.05693245680021
+        },
+        "Short shoots | alternate foliage": {
+          "original_visible_instances": 56,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.2074182697257333e-06,
+          "identical_matrices": 56,
+          "original_attached_area_scale_proxy": 33.733740259598655,
+          "now_attached_area_scale_proxy": 33.733740259598655
+        }
+      }
+    },
+    {
+      "frame": 165,
+      "exact_original_wood_nonselected_and_buds": true,
+      "banks": {
+        "06 • Whip and scaffold foliage": {
+          "original_visible_instances": 8,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.2074182697257333e-06,
+          "identical_matrices": 8,
+          "original_attached_area_scale_proxy": 1.3455217983647139,
+          "now_attached_area_scale_proxy": 1.3455217983647139
+        },
+        "07 • Copper terminal flush": {
+          "original_visible_instances": 2,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.2074182697257333e-06,
+          "identical_matrices": 2,
+          "original_attached_area_scale_proxy": 0.0,
+          "now_attached_area_scale_proxy": 0.0
+        },
+        "Nurse wood | alternating serrate blades": {
+          "original_visible_instances": 24,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.2074182697257333e-06,
+          "identical_matrices": 24,
+          "original_attached_area_scale_proxy": 3.1689970900301283,
+          "now_attached_area_scale_proxy": 3.1689970900301283
+        },
+        "Short shoots | alternate foliage": {
+          "original_visible_instances": 13,
+          "registered_narrower": 0,
+          "common_anchor_delta_m": 0.0,
+          "long_axis_scale_delta": 0.0,
+          "depth_axis_scale_delta": 0.0,
+          "minimum_width_beside_original": 1.0,
+          "median_true_developing_width_ratio": 1.0,
+          "max_native_posture_difference_deg": 1.2074182697257333e-06,
+          "identical_matrices": 13,
+          "original_attached_area_scale_proxy": 1.7008720723521638,
+          "now_attached_area_scale_proxy": 1.7008720723521638
+        }
+      }
+    }
+  ]
+}

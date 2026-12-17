@@ -1,0 +1,9 @@
+# Magnolia · Each Branch Keeps Its Years
+
+A continuation of the same [published saucer magnolia](https://github.com/GrapseeAgency/the-mystrious-chat-app/commit/3a8b4d0f507aa813e59c6046794786f4f77bb4b6), after *Where the Hull Comes to Rest*. The four existing feeder and spur-wood carriers in the orchard and trained plantings used the same static cinnamon shader: older small branches thickened but kept the same new-shoot surface as the youngest twigs. Larger scaffold bark already had editable age shading and is left alone.
+
+Each original branch now passes its own inherited growth age into the existing bark surface. The youngest wood still has exactly the old warm appearance; established fine branches gradually desaturate toward smooth gray-brown while keeping the old lenticel, relief and mottling. No tree parts are rebuilt. The original native positions, topology, movement, leaf/bud/cup/fruit clocks, young stem, first-winter Afterlight litter, and cameras are preserved. The original shader and modifier groups remain editable.
+
+[NC State Extension’s saucer magnolia account](https://plants.ces.ncsu.edu/plants/magnolia-x-soulangeana/) describes smooth gray bark and brown stems with gray lenticels. This informs the visual direction, not a measured age-to-colour timetable. The smooth transition from ages 1.15 to 6.4 refers to the authored local branch age, not a field or horticultural clock.
+
+The native A/B reopens both exact masters. Source receipts cover sapling, first winter and spring, intermediate growth, and mature spring, summer, autumn, and winter. This is a broad surface-coherence change across the same growing tree, not altered biology, motion, phone software or physical simulation. Native render images and any temporary composition are not part of this source package.

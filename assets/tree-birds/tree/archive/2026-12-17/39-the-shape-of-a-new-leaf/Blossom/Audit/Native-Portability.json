@@ -1,0 +1,21 @@
+{
+  "scope": "Streamed decoded Blender contents with overlap for exact pattern scanning. No published byte changed.",
+  "files": [
+    {
+      "filename": "Yoshino-The-Shape-of-a-New-Leaf-Studio.blend",
+      "bytes": 79153016,
+      "sha256": "3ef740ad53ceee0513da9a30d4a7287bcd74a6ae56a6c91112a37e1c489d7af1",
+      "decoded_bytes": 509753199,
+      "decoded_sha256": "9690e67f20a19f83cfef4bcd32dec17dc6da6351b140b09349477a0c9c4409d2",
+      "host_or_private_patterns_found": []
+    },
+    {
+      "filename": "Yoshino-The-Shape-of-a-New-Leaf-Profile.blend",
+      "bytes": 92070092,
+      "sha256": "de553fa778980115d570a797da22e46bcb000cb7768f921b6b097a3ebac507f5",
+      "decoded_bytes": 572599187,
+      "decoded_sha256": "8e895c4873465ced6d27b96e0092d5f8b2b71f9d814eb988b60c1a9aa7f698fb",
+      "host_or_private_patterns_found": []
+    }
+  ]
+}

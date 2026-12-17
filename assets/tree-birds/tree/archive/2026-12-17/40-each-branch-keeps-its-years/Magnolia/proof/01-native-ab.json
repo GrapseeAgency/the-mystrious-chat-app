@@ -1,0 +1,1614 @@
+{
+  "scene": "01 • Magnolia | Orchard",
+  "Blender": "4.3.2",
+  "parent_SHA256": "163c9ae17fc0fee89a84b66b22e8db44f4d61143087aad374106f763f2667b0d",
+  "master_SHA256": "4cd5ea7799fe8c13be9d73dad83ba3d7aea2a513acca784f4f3ec80b661f06ad",
+  "protected_banks": {
+    "meshes": 2956,
+    "graphs": 106,
+    "materials": 216,
+    "actions": 1712,
+    "maps": 7,
+    "texts": 28,
+    "scene_rosters": 4
+  },
+  "dated_native_compare": [
+    {
+      "old": {
+        "frame": 414,
+        "instances": "f71594567ab43e6ca3199d6e889b62d45cf04a276a098774a49b34522d472950",
+        "instance_types": {
+          "Bud": 7313
+        },
+        "original_tree_and_camera_coordinates": "006f03707ff46449b312fd2b99ea77ccb6381abbd733d4ac88dff78227f20ad1",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          },
+          "Field / Spur wood": {
+            "visible": true,
+            "xyz_topology_sha256": "a34559a9104ad86efa1a2f018dc1a757bc980bb933dcd36b36acfa24b67210b0",
+            "verts": 275856,
+            "faces": 242300
+          }
+        },
+        "age_layer": {}
+      },
+      "new": {
+        "frame": 414,
+        "instances": "f71594567ab43e6ca3199d6e889b62d45cf04a276a098774a49b34522d472950",
+        "instance_types": {
+          "Bud": 7313
+        },
+        "original_tree_and_camera_coordinates": "006f03707ff46449b312fd2b99ea77ccb6381abbd733d4ac88dff78227f20ad1",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          },
+          "Field / Spur wood": {
+            "visible": true,
+            "xyz_topology_sha256": "a34559a9104ad86efa1a2f018dc1a757bc980bb933dcd36b36acfa24b67210b0",
+            "verts": 275856,
+            "faces": 242300
+          }
+        },
+        "age_layer": {
+          "Field / Spur wood": {
+            "age_min": 0.0,
+            "age_max": 0.0,
+            "vertices_read": 275856,
+            "warm_vertices": 275856,
+            "maturing_vertices": 0,
+            "mature_vertices": 0,
+            "read_against_original_birth_error_years": 0.0
+          }
+        }
+      }
+    },
+    {
+      "old": {
+        "frame": 930,
+        "instances": "db32090b39ef9caf1292472236aaa5c558da9259556708ccf557d517a930034b",
+        "instance_types": {
+          "Blade": 45624,
+          "Bud": 7313,
+          "Fruit": 28
+        },
+        "original_tree_and_camera_coordinates": "fca125a3c48c83d2285eef690ccd8cb348a279b3d18602c4c3a309906e18096a",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          },
+          "Field / Spur wood": {
+            "visible": true,
+            "xyz_topology_sha256": "76f8094a965001e7194e881bd3da70dcb8c8a9a6ff1e221e96697d05623ef46e",
+            "verts": 275856,
+            "faces": 242300
+          }
+        },
+        "age_layer": {}
+      },
+      "new": {
+        "frame": 930,
+        "instances": "db32090b39ef9caf1292472236aaa5c558da9259556708ccf557d517a930034b",
+        "instance_types": {
+          "Blade": 45624,
+          "Bud": 7313,
+          "Fruit": 28
+        },
+        "original_tree_and_camera_coordinates": "fca125a3c48c83d2285eef690ccd8cb348a279b3d18602c4c3a309906e18096a",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          },
+          "Field / Spur wood": {
+            "visible": true,
+            "xyz_topology_sha256": "76f8094a965001e7194e881bd3da70dcb8c8a9a6ff1e221e96697d05623ef46e",
+            "verts": 275856,
+            "faces": 242300
+          }
+        },
+        "age_layer": {
+          "Field / Spur wood": {
+            "age_min": 0.0,
+            "age_max": 0.0,
+            "vertices_read": 275856,
+            "warm_vertices": 275856,
+            "maturing_vertices": 0,
+            "mature_vertices": 0,
+            "read_against_original_birth_error_years": 0.0
+          }
+        }
+      }
+    },
+    {
+      "old": {
+        "frame": 962,
+        "instances": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "instance_types": {},
+        "original_tree_and_camera_coordinates": "363d9bce3e1878a41fcf50284e827a2e8487ef73732c575cde2ed6828244798d",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          },
+          "Field / Spur wood": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          }
+        },
+        "age_layer": {}
+      },
+      "new": {
+        "frame": 962,
+        "instances": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "instance_types": {},
+        "original_tree_and_camera_coordinates": "363d9bce3e1878a41fcf50284e827a2e8487ef73732c575cde2ed6828244798d",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          },
+          "Field / Spur wood": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          }
+        },
+        "age_layer": {}
+      }
+    },
+    {
+      "old": {
+        "frame": 1058,
+        "instances": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "instance_types": {},
+        "original_tree_and_camera_coordinates": "3841220703a3310cdca35c0a9b6bf19232e2dd07a2016b1e81d467a8489c6057",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          },
+          "Field / Spur wood": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          }
+        },
+        "age_layer": {}
+      },
+      "new": {
+        "frame": 1058,
+        "instances": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "instance_types": {},
+        "original_tree_and_camera_coordinates": "3841220703a3310cdca35c0a9b6bf19232e2dd07a2016b1e81d467a8489c6057",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          },
+          "Field / Spur wood": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          }
+        },
+        "age_layer": {}
+      }
+    },
+    {
+      "old": {
+        "frame": 1144,
+        "instances": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "instance_types": {},
+        "original_tree_and_camera_coordinates": "5957ba4d808668bdaed480aa2b8467873fd102b15e4443be0fd5e1a811d588df",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          },
+          "Field / Spur wood": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          }
+        },
+        "age_layer": {}
+      },
+      "new": {
+        "frame": 1144,
+        "instances": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "instance_types": {},
+        "original_tree_and_camera_coordinates": "5957ba4d808668bdaed480aa2b8467873fd102b15e4443be0fd5e1a811d588df",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          },
+          "Field / Spur wood": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          }
+        },
+        "age_layer": {}
+      }
+    },
+    {
+      "old": {
+        "frame": 1191,
+        "instances": "06367f4d245eb6434a0c40f22853e45c0a69e75e01f3a05f87b0126ea150f067",
+        "instance_types": {
+          "Field": 6,
+          "Bud": 2
+        },
+        "original_tree_and_camera_coordinates": "4f4934e66b38008f3dae275c7992d19d5ad012f6351dc94a1b94cc44b41cd0a0",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": true,
+            "xyz_topology_sha256": "e0961469f2847b2a256c65cd360142476b154b9b7c542309acc3f651f02412f5",
+            "verts": 280,
+            "faces": 272
+          },
+          "Field / Spur wood": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          }
+        },
+        "age_layer": {}
+      },
+      "new": {
+        "frame": 1191,
+        "instances": "06367f4d245eb6434a0c40f22853e45c0a69e75e01f3a05f87b0126ea150f067",
+        "instance_types": {
+          "Field": 6,
+          "Bud": 2
+        },
+        "original_tree_and_camera_coordinates": "4f4934e66b38008f3dae275c7992d19d5ad012f6351dc94a1b94cc44b41cd0a0",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": true,
+            "xyz_topology_sha256": "e0961469f2847b2a256c65cd360142476b154b9b7c542309acc3f651f02412f5",
+            "verts": 280,
+            "faces": 272
+          },
+          "Field / Spur wood": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          }
+        },
+        "age_layer": {
+          "Field / Feather shoots": {
+            "age_min": 0.9999999403953552,
+            "age_max": 1.0000001192092896,
+            "vertices_read": 280,
+            "warm_vertices": 280,
+            "maturing_vertices": 0,
+            "mature_vertices": 0,
+            "read_against_original_birth_error_years": 0.0
+          }
+        }
+      }
+    },
+    {
+      "old": {
+        "frame": 1222,
+        "instances": "7ec2e2b94867b183913377b9f3f47a4767e29ce12da78e5f5ce1f918f41adfba",
+        "instance_types": {
+          "Field": 6,
+          "Bud": 2
+        },
+        "original_tree_and_camera_coordinates": "ebebcf59d57682c79813a9c5ac29de8e437b85c5d5b673ab339e8ec72231c847",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": true,
+            "xyz_topology_sha256": "f4ac14f04a59b6944cbefb48fbb13d886cda46f2b9f303cf7433b301e93d89f3",
+            "verts": 280,
+            "faces": 272
+          },
+          "Field / Spur wood": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          }
+        },
+        "age_layer": {}
+      },
+      "new": {
+        "frame": 1222,
+        "instances": "7ec2e2b94867b183913377b9f3f47a4767e29ce12da78e5f5ce1f918f41adfba",
+        "instance_types": {
+          "Field": 6,
+          "Bud": 2
+        },
+        "original_tree_and_camera_coordinates": "ebebcf59d57682c79813a9c5ac29de8e437b85c5d5b673ab339e8ec72231c847",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": true,
+            "xyz_topology_sha256": "f4ac14f04a59b6944cbefb48fbb13d886cda46f2b9f303cf7433b301e93d89f3",
+            "verts": 280,
+            "faces": 272
+          },
+          "Field / Spur wood": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          }
+        },
+        "age_layer": {
+          "Field / Feather shoots": {
+            "age_min": 0.9999999403953552,
+            "age_max": 1.0000001192092896,
+            "vertices_read": 280,
+            "warm_vertices": 280,
+            "maturing_vertices": 0,
+            "mature_vertices": 0,
+            "read_against_original_birth_error_years": 0.0
+          }
+        }
+      }
+    },
+    {
+      "old": {
+        "frame": 1272,
+        "instances": "684e513e2c9c7bd6fbfbc2df4d367716c7a5143cc122348cffc04cc561036ccb",
+        "instance_types": {
+          "Blade": 9,
+          "Field": 14,
+          "Bud": 2
+        },
+        "original_tree_and_camera_coordinates": "9f18ed9035cae1a23df887768c9dc44dad0a104f25d6c735202dc865d5d87cca",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": true,
+            "xyz_topology_sha256": "f905df5750edbecd8c25e35756ac67ecf9368f3150a134001a8ddefa3da8b523",
+            "verts": 560,
+            "faces": 544
+          },
+          "Field / Spur wood": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          }
+        },
+        "age_layer": {}
+      },
+      "new": {
+        "frame": 1272,
+        "instances": "684e513e2c9c7bd6fbfbc2df4d367716c7a5143cc122348cffc04cc561036ccb",
+        "instance_types": {
+          "Blade": 9,
+          "Field": 14,
+          "Bud": 2
+        },
+        "original_tree_and_camera_coordinates": "9f18ed9035cae1a23df887768c9dc44dad0a104f25d6c735202dc865d5d87cca",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": true,
+            "xyz_topology_sha256": "f905df5750edbecd8c25e35756ac67ecf9368f3150a134001a8ddefa3da8b523",
+            "verts": 560,
+            "faces": 544
+          },
+          "Field / Spur wood": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          }
+        },
+        "age_layer": {
+          "Field / Feather shoots": {
+            "age_min": 0.9999999403953552,
+            "age_max": 1.0000001192092896,
+            "vertices_read": 560,
+            "warm_vertices": 560,
+            "maturing_vertices": 0,
+            "mature_vertices": 0,
+            "read_against_original_birth_error_years": 0.0
+          }
+        }
+      }
+    },
+    {
+      "old": {
+        "frame": 1326,
+        "instances": "117f877a9c81bf3e4b710247f5bd3e602401e49644d5480b2e00d4d474de2a8e",
+        "instance_types": {
+          "Blade": 18,
+          "Bud": 3
+        },
+        "original_tree_and_camera_coordinates": "ce9bc32587e6f6e4608461db3f9cc07f9cfad6bd7a7caf9329be925de4b2ca34",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": true,
+            "xyz_topology_sha256": "b9ef055246f4199377cdfff46c93cc9f99a94e5fd1484a1fdc6ec363d689ba68",
+            "verts": 560,
+            "faces": 544
+          },
+          "Field / Spur wood": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          }
+        },
+        "age_layer": {}
+      },
+      "new": {
+        "frame": 1326,
+        "instances": "117f877a9c81bf3e4b710247f5bd3e602401e49644d5480b2e00d4d474de2a8e",
+        "instance_types": {
+          "Blade": 18,
+          "Bud": 3
+        },
+        "original_tree_and_camera_coordinates": "ce9bc32587e6f6e4608461db3f9cc07f9cfad6bd7a7caf9329be925de4b2ca34",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": true,
+            "xyz_topology_sha256": "b9ef055246f4199377cdfff46c93cc9f99a94e5fd1484a1fdc6ec363d689ba68",
+            "verts": 560,
+            "faces": 544
+          },
+          "Field / Spur wood": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          }
+        },
+        "age_layer": {
+          "Field / Feather shoots": {
+            "age_min": 0.9999999403953552,
+            "age_max": 1.0000001192092896,
+            "vertices_read": 560,
+            "warm_vertices": 560,
+            "maturing_vertices": 0,
+            "mature_vertices": 0,
+            "read_against_original_birth_error_years": 0.0
+          }
+        }
+      }
+    },
+    {
+      "old": {
+        "frame": 1471,
+        "instances": "cd81253f0987cc6bbe05b64df6da2032ac672fb5c432e458744dcf222018867e",
+        "instance_types": {
+          "Field": 32,
+          "Blade": 8,
+          "Bud": 3,
+          "Afterlight": 7
+        },
+        "original_tree_and_camera_coordinates": "232a2e3615d6a98f4ba50fca3863073c8d599f4312b45daf8ccc1528797917c3",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": true,
+            "xyz_topology_sha256": "7091cdcf4fbadad562bba90ef11bc796f15ccd5605f09b7e3aad952b9b3f152f",
+            "verts": 560,
+            "faces": 544
+          },
+          "Field / Spur wood": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          }
+        },
+        "age_layer": {}
+      },
+      "new": {
+        "frame": 1471,
+        "instances": "cd81253f0987cc6bbe05b64df6da2032ac672fb5c432e458744dcf222018867e",
+        "instance_types": {
+          "Field": 32,
+          "Blade": 8,
+          "Bud": 3,
+          "Afterlight": 7
+        },
+        "original_tree_and_camera_coordinates": "232a2e3615d6a98f4ba50fca3863073c8d599f4312b45daf8ccc1528797917c3",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": true,
+            "xyz_topology_sha256": "7091cdcf4fbadad562bba90ef11bc796f15ccd5605f09b7e3aad952b9b3f152f",
+            "verts": 560,
+            "faces": 544
+          },
+          "Field / Spur wood": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          }
+        },
+        "age_layer": {
+          "Field / Feather shoots": {
+            "age_min": 0.9999999403953552,
+            "age_max": 1.0000001192092896,
+            "vertices_read": 560,
+            "warm_vertices": 560,
+            "maturing_vertices": 0,
+            "mature_vertices": 0,
+            "read_against_original_birth_error_years": 0.0
+          }
+        }
+      }
+    },
+    {
+      "old": {
+        "frame": 1691,
+        "instances": "957ff5502b0beaa828f5f9eb2bdd8d5c8296bfa7fb54708a57e449658ce8f1f3",
+        "instance_types": {
+          "Blade": 59,
+          "Bud": 5,
+          "Afterlight": 2
+        },
+        "original_tree_and_camera_coordinates": "230ab4732e2a1801e9c7105649e92501f42a186b046064c105385e171113e7cf",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": true,
+            "xyz_topology_sha256": "e5a67a1ecf3c0f5786c8a36e6cfbe1b7b3518437e1e5d8a2e3b11474a23352a1",
+            "verts": 1120,
+            "faces": 1088
+          },
+          "Field / Spur wood": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          }
+        },
+        "age_layer": {}
+      },
+      "new": {
+        "frame": 1691,
+        "instances": "957ff5502b0beaa828f5f9eb2bdd8d5c8296bfa7fb54708a57e449658ce8f1f3",
+        "instance_types": {
+          "Blade": 59,
+          "Bud": 5,
+          "Afterlight": 2
+        },
+        "original_tree_and_camera_coordinates": "230ab4732e2a1801e9c7105649e92501f42a186b046064c105385e171113e7cf",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": true,
+            "xyz_topology_sha256": "e5a67a1ecf3c0f5786c8a36e6cfbe1b7b3518437e1e5d8a2e3b11474a23352a1",
+            "verts": 1120,
+            "faces": 1088
+          },
+          "Field / Spur wood": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          }
+        },
+        "age_layer": {
+          "Field / Feather shoots": {
+            "age_min": 0.9999999403953552,
+            "age_max": 2.000000238418579,
+            "vertices_read": 1120,
+            "warm_vertices": 560,
+            "maturing_vertices": 560,
+            "mature_vertices": 0,
+            "read_against_original_birth_error_years": 2.384185791015625e-07
+          }
+        }
+      }
+    },
+    {
+      "old": {
+        "frame": 2056,
+        "instances": "b312880d09f244e29440aa940ef8a91452f46550bca3ab24687e5c34cd785122",
+        "instance_types": {
+          "Blade": 130,
+          "Bud": 12,
+          "Afterlight": 5
+        },
+        "original_tree_and_camera_coordinates": "e075573fa25f0d6a853a1434e29a6df97cf7a95101b64f92e32f346089fa026e",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": true,
+            "xyz_topology_sha256": "e6de1ad443ec678b62ca908adc4e8237674705c5e9984f95c271ce36d5892b01",
+            "verts": 2720,
+            "faces": 2632
+          },
+          "Field / Spur wood": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          }
+        },
+        "age_layer": {}
+      },
+      "new": {
+        "frame": 2056,
+        "instances": "b312880d09f244e29440aa940ef8a91452f46550bca3ab24687e5c34cd785122",
+        "instance_types": {
+          "Blade": 130,
+          "Bud": 12,
+          "Afterlight": 5
+        },
+        "original_tree_and_camera_coordinates": "e075573fa25f0d6a853a1434e29a6df97cf7a95101b64f92e32f346089fa026e",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": true,
+            "xyz_topology_sha256": "e6de1ad443ec678b62ca908adc4e8237674705c5e9984f95c271ce36d5892b01",
+            "verts": 2720,
+            "faces": 2632
+          },
+          "Field / Spur wood": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          }
+        },
+        "age_layer": {
+          "Field / Feather shoots": {
+            "age_min": 0.9999999403953552,
+            "age_max": 3.000000238418579,
+            "vertices_read": 2720,
+            "warm_vertices": 1600,
+            "maturing_vertices": 1120,
+            "mature_vertices": 0,
+            "read_against_original_birth_error_years": 2.384185791015625e-07
+          }
+        }
+      }
+    },
+    {
+      "old": {
+        "frame": 2421,
+        "instances": "7296a1ac8f3ecd42e963e470684e976ffa12130b7ed76b10b47ff69bd3c4f8ae",
+        "instance_types": {
+          "Blade": 259,
+          "Bud": 22,
+          "Afterlight": 6
+        },
+        "original_tree_and_camera_coordinates": "15bcb6512118260e1743571063d8ef5f6c51bb9001d76dba6803f360180bc1cc",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": true,
+            "xyz_topology_sha256": "6e2e92a50c8e3ac03ad5ebf2131726ce3ca73b5533c5dbfa0d607646cb860a48",
+            "verts": 5080,
+            "faces": 4904
+          },
+          "Field / Spur wood": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          }
+        },
+        "age_layer": {}
+      },
+      "new": {
+        "frame": 2421,
+        "instances": "7296a1ac8f3ecd42e963e470684e976ffa12130b7ed76b10b47ff69bd3c4f8ae",
+        "instance_types": {
+          "Blade": 259,
+          "Bud": 22,
+          "Afterlight": 6
+        },
+        "original_tree_and_camera_coordinates": "15bcb6512118260e1743571063d8ef5f6c51bb9001d76dba6803f360180bc1cc",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": true,
+            "xyz_topology_sha256": "6e2e92a50c8e3ac03ad5ebf2131726ce3ca73b5533c5dbfa0d607646cb860a48",
+            "verts": 5080,
+            "faces": 4904
+          },
+          "Field / Spur wood": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          }
+        },
+        "age_layer": {
+          "Field / Feather shoots": {
+            "age_min": 0.9999999403953552,
+            "age_max": 4.000000476837158,
+            "vertices_read": 5080,
+            "warm_vertices": 2640,
+            "maturing_vertices": 2440,
+            "mature_vertices": 0,
+            "read_against_original_birth_error_years": 4.76837158203125e-07
+          }
+        }
+      }
+    },
+    {
+      "old": {
+        "frame": 2604,
+        "instances": "c9b67c8b64fe5a84b3af012f95a804718ed5b79d2e09fa12219a5a4db0d03bf5",
+        "instance_types": {
+          "Field": 468,
+          "Bud": 22,
+          "Afterlight": 40
+        },
+        "original_tree_and_camera_coordinates": "341284bc732c462852aa11fba8c61fde2c56002bfb438c021ddafb413c56929b",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": true,
+            "xyz_topology_sha256": "d00fa87bc7fd9c1aed3475f9afa3be4126df4c0c37d05768f0d40197d53d2ea3",
+            "verts": 5080,
+            "faces": 4904
+          },
+          "Field / Spur wood": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          }
+        },
+        "age_layer": {}
+      },
+      "new": {
+        "frame": 2604,
+        "instances": "c9b67c8b64fe5a84b3af012f95a804718ed5b79d2e09fa12219a5a4db0d03bf5",
+        "instance_types": {
+          "Field": 468,
+          "Bud": 22,
+          "Afterlight": 40
+        },
+        "original_tree_and_camera_coordinates": "341284bc732c462852aa11fba8c61fde2c56002bfb438c021ddafb413c56929b",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": true,
+            "xyz_topology_sha256": "d00fa87bc7fd9c1aed3475f9afa3be4126df4c0c37d05768f0d40197d53d2ea3",
+            "verts": 5080,
+            "faces": 4904
+          },
+          "Field / Spur wood": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          }
+        },
+        "age_layer": {
+          "Field / Feather shoots": {
+            "age_min": 0.9999999403953552,
+            "age_max": 4.000000476837158,
+            "vertices_read": 5080,
+            "warm_vertices": 2640,
+            "maturing_vertices": 2440,
+            "mature_vertices": 0,
+            "read_against_original_birth_error_years": 4.76837158203125e-07
+          }
+        }
+      }
+    },
+    {
+      "old": {
+        "frame": 3151,
+        "instances": "41f1107e464158b5338509e2c4634cbd9f2b3aaa591efe4adc84a1dcc664ce59",
+        "instance_types": {
+          "Blade": 729,
+          "Bud": 62,
+          "Afterlight": 11
+        },
+        "original_tree_and_camera_coordinates": "52830ccc1e285fcf5818bfb0ffaa3b93f9568fe22bf15d11092e6c9cfedfb35a",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": true,
+            "xyz_topology_sha256": "a25801185e33e62ef99add1c72e2cdad178f9c045ad59bef06582df8d0daa87c",
+            "verts": 12870,
+            "faces": 12366
+          },
+          "Field / Spur wood": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          }
+        },
+        "age_layer": {}
+      },
+      "new": {
+        "frame": 3151,
+        "instances": "41f1107e464158b5338509e2c4634cbd9f2b3aaa591efe4adc84a1dcc664ce59",
+        "instance_types": {
+          "Blade": 729,
+          "Bud": 62,
+          "Afterlight": 11
+        },
+        "original_tree_and_camera_coordinates": "52830ccc1e285fcf5818bfb0ffaa3b93f9568fe22bf15d11092e6c9cfedfb35a",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": true,
+            "xyz_topology_sha256": "a25801185e33e62ef99add1c72e2cdad178f9c045ad59bef06582df8d0daa87c",
+            "verts": 12870,
+            "faces": 12366
+          },
+          "Field / Spur wood": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          }
+        },
+        "age_layer": {
+          "Field / Feather shoots": {
+            "age_min": 0.9999999403953552,
+            "age_max": 5.0,
+            "vertices_read": 12870,
+            "warm_vertices": 4630,
+            "maturing_vertices": 8240,
+            "mature_vertices": 0,
+            "read_against_original_birth_error_years": 5.960464477539062e-07
+          }
+        }
+      }
+    },
+    {
+      "old": {
+        "frame": 4246,
+        "instances": "7b183a1863b466909d145ea272c46a6ee7a7dff32727e816b5d0ed6740ea73d1",
+        "instance_types": {
+          "Blade": 2400,
+          "Bud": 133,
+          "Afterlight": 29
+        },
+        "original_tree_and_camera_coordinates": "e768a130dfc334c69c40030a6163795d128be6ac07867588301c3ff888683ef7",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": true,
+            "xyz_topology_sha256": "b5f72d0d61fa3dc2f7950fce54713c03b3158c4ae9a964364c78d6f5eac0ab19",
+            "verts": 26760,
+            "faces": 25584
+          },
+          "Field / Spur wood": {
+            "visible": true,
+            "xyz_topology_sha256": "1dc3c25247ea9dc8946a32469fe9369adc62081bd95b6108ffecb1a5cdeed453",
+            "verts": 66,
+            "faces": 62
+          }
+        },
+        "age_layer": {}
+      },
+      "new": {
+        "frame": 4246,
+        "instances": "7b183a1863b466909d145ea272c46a6ee7a7dff32727e816b5d0ed6740ea73d1",
+        "instance_types": {
+          "Blade": 2400,
+          "Bud": 133,
+          "Afterlight": 29
+        },
+        "original_tree_and_camera_coordinates": "e768a130dfc334c69c40030a6163795d128be6ac07867588301c3ff888683ef7",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": true,
+            "xyz_topology_sha256": "b5f72d0d61fa3dc2f7950fce54713c03b3158c4ae9a964364c78d6f5eac0ab19",
+            "verts": 26760,
+            "faces": 25584
+          },
+          "Field / Spur wood": {
+            "visible": true,
+            "xyz_topology_sha256": "1dc3c25247ea9dc8946a32469fe9369adc62081bd95b6108ffecb1a5cdeed453",
+            "verts": 66,
+            "faces": 62
+          }
+        },
+        "age_layer": {
+          "Field / Feather shoots": {
+            "age_min": 0.9999999403953552,
+            "age_max": 8.000000953674316,
+            "vertices_read": 26760,
+            "warm_vertices": 9230,
+            "maturing_vertices": 16780,
+            "mature_vertices": 750,
+            "read_against_original_birth_error_years": 1.3113021850585938e-06
+          },
+          "Field / Spur wood": {
+            "age_min": 1.0,
+            "age_max": 1.0,
+            "vertices_read": 66,
+            "warm_vertices": 66,
+            "maturing_vertices": 0,
+            "mature_vertices": 0,
+            "read_against_original_birth_error_years": 0.0
+          }
+        }
+      }
+    },
+    {
+      "old": {
+        "frame": 4429,
+        "instances": "32746de5d1c6eee670d95eb59a5f59b4137436dcf18beda12dd35e50cdb5ee39",
+        "instance_types": {
+          "Field": 3256,
+          "Bud": 133,
+          "Afterlight": 130
+        },
+        "original_tree_and_camera_coordinates": "544c95e278fa078534ed4e3f4559fcc55e586ec5dc8eca65f8bc2b7172c49076",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": true,
+            "xyz_topology_sha256": "333039fe95f02d442b651d153de1ab185b9ac24a3323b671e588a88f55f7eb9d",
+            "verts": 26760,
+            "faces": 25584
+          },
+          "Field / Spur wood": {
+            "visible": true,
+            "xyz_topology_sha256": "057eb0e59882348ca33e4c8a140e466c2d3b8667549b25d2a987f9ba196e8899",
+            "verts": 66,
+            "faces": 62
+          }
+        },
+        "age_layer": {}
+      },
+      "new": {
+        "frame": 4429,
+        "instances": "32746de5d1c6eee670d95eb59a5f59b4137436dcf18beda12dd35e50cdb5ee39",
+        "instance_types": {
+          "Field": 3256,
+          "Bud": 133,
+          "Afterlight": 130
+        },
+        "original_tree_and_camera_coordinates": "544c95e278fa078534ed4e3f4559fcc55e586ec5dc8eca65f8bc2b7172c49076",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": true,
+            "xyz_topology_sha256": "333039fe95f02d442b651d153de1ab185b9ac24a3323b671e588a88f55f7eb9d",
+            "verts": 26760,
+            "faces": 25584
+          },
+          "Field / Spur wood": {
+            "visible": true,
+            "xyz_topology_sha256": "057eb0e59882348ca33e4c8a140e466c2d3b8667549b25d2a987f9ba196e8899",
+            "verts": 66,
+            "faces": 62
+          }
+        },
+        "age_layer": {
+          "Field / Feather shoots": {
+            "age_min": 0.9999999403953552,
+            "age_max": 8.000000953674316,
+            "vertices_read": 26760,
+            "warm_vertices": 9230,
+            "maturing_vertices": 16780,
+            "mature_vertices": 750,
+            "read_against_original_birth_error_years": 1.3113021850585938e-06
+          },
+          "Field / Spur wood": {
+            "age_min": 1.0,
+            "age_max": 1.0,
+            "vertices_read": 66,
+            "warm_vertices": 66,
+            "maturing_vertices": 0,
+            "mature_vertices": 0,
+            "read_against_original_birth_error_years": 0.0
+          }
+        }
+      }
+    },
+    {
+      "old": {
+        "frame": 6436,
+        "instances": "6fc5d0a4d4065dbe42df306194acae16036d0b32f1d5925afa3152404ffbd8cc",
+        "instance_types": {
+          "Blade": 19570,
+          "Bud": 1708,
+          "Afterlight": 30
+        },
+        "original_tree_and_camera_coordinates": "cb5f57df06449d13fb404d5957795668b5c8d8ef9bfe2988b60a3332fdfad44e",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": true,
+            "xyz_topology_sha256": "2e183fe002212ca728ead02f5f5624dce947a71818906d3c5fe04b4c9c4870fd",
+            "verts": 83260,
+            "faces": 78908
+          },
+          "Field / Spur wood": {
+            "visible": true,
+            "xyz_topology_sha256": "534c58719415e62a4cad09970e3c29dd9387cc9524dbbaa5fd5a86fd984f57c4",
+            "verts": 23124,
+            "faces": 20576
+          }
+        },
+        "age_layer": {}
+      },
+      "new": {
+        "frame": 6436,
+        "instances": "6fc5d0a4d4065dbe42df306194acae16036d0b32f1d5925afa3152404ffbd8cc",
+        "instance_types": {
+          "Blade": 19570,
+          "Bud": 1708,
+          "Afterlight": 30
+        },
+        "original_tree_and_camera_coordinates": "cb5f57df06449d13fb404d5957795668b5c8d8ef9bfe2988b60a3332fdfad44e",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": true,
+            "xyz_topology_sha256": "2e183fe002212ca728ead02f5f5624dce947a71818906d3c5fe04b4c9c4870fd",
+            "verts": 83260,
+            "faces": 78908
+          },
+          "Field / Spur wood": {
+            "visible": true,
+            "xyz_topology_sha256": "534c58719415e62a4cad09970e3c29dd9387cc9524dbbaa5fd5a86fd984f57c4",
+            "verts": 23124,
+            "faces": 20576
+          }
+        },
+        "age_layer": {
+          "Field / Feather shoots": {
+            "age_min": 0.9999999403953552,
+            "age_max": 7.000000953674316,
+            "vertices_read": 83260,
+            "warm_vertices": 22930,
+            "maturing_vertices": 58730,
+            "mature_vertices": 1600,
+            "read_against_original_birth_error_years": 1.9073486328125e-06
+          },
+          "Field / Spur wood": {
+            "age_min": 1.0,
+            "age_max": 7.0,
+            "vertices_read": 23124,
+            "warm_vertices": 11478,
+            "maturing_vertices": 11580,
+            "mature_vertices": 66,
+            "read_against_original_birth_error_years": 0.0
+          }
+        }
+      }
+    },
+    {
+      "old": {
+        "frame": 8261,
+        "instances": "24e1f8c31da0e525a624494e1d53c416a7026644382800e1d79768073da57478",
+        "instance_types": {
+          "Blade": 37371,
+          "Bud": 5045,
+          "Fruit": 3,
+          "Afterlight": 43
+        },
+        "original_tree_and_camera_coordinates": "d6b3775b684deac50f7ee4911c8beae5f3ad5f9201262542c5af8475c730d959",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": true,
+            "xyz_topology_sha256": "ca4f932f820d5cefa9a70d9c01570e6c882e70cce6f0fa0b9c9e497b0f0ecc4a",
+            "verts": 51230,
+            "faces": 48406
+          },
+          "Field / Spur wood": {
+            "visible": true,
+            "xyz_topology_sha256": "10bdd01c17df91b767e418d81ca5c1b24832b8bb0ff118ee97db8dec9af3c663",
+            "verts": 168348,
+            "faces": 148368
+          }
+        },
+        "age_layer": {}
+      },
+      "new": {
+        "frame": 8261,
+        "instances": "24e1f8c31da0e525a624494e1d53c416a7026644382800e1d79768073da57478",
+        "instance_types": {
+          "Blade": 37371,
+          "Bud": 5045,
+          "Fruit": 3,
+          "Afterlight": 43
+        },
+        "original_tree_and_camera_coordinates": "d6b3775b684deac50f7ee4911c8beae5f3ad5f9201262542c5af8475c730d959",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": true,
+            "xyz_topology_sha256": "ca4f932f820d5cefa9a70d9c01570e6c882e70cce6f0fa0b9c9e497b0f0ecc4a",
+            "verts": 51230,
+            "faces": 48406
+          },
+          "Field / Spur wood": {
+            "visible": true,
+            "xyz_topology_sha256": "10bdd01c17df91b767e418d81ca5c1b24832b8bb0ff118ee97db8dec9af3c663",
+            "verts": 168348,
+            "faces": 148368
+          }
+        },
+        "age_layer": {
+          "Field / Feather shoots": {
+            "age_min": 0.9999999403953552,
+            "age_max": 7.000000953674316,
+            "vertices_read": 51230,
+            "warm_vertices": 3640,
+            "maturing_vertices": 46260,
+            "mature_vertices": 1330,
+            "read_against_original_birth_error_years": 3.337860107421875e-06
+          },
+          "Field / Spur wood": {
+            "age_min": 1.0,
+            "age_max": 12.0,
+            "vertices_read": 168348,
+            "warm_vertices": 33840,
+            "maturing_vertices": 122862,
+            "mature_vertices": 11646,
+            "read_against_original_birth_error_years": 0.0
+          }
+        }
+      }
+    },
+    {
+      "old": {
+        "frame": 9539,
+        "instances": "11fe20b4d7320d7ab12f90ef174364e69e42ed65015e6d9d73bcd6bc6a286a10",
+        "instance_types": {
+          "Bud": 6523,
+          "Afterlight": 156
+        },
+        "original_tree_and_camera_coordinates": "f464b25d1f889b515b81e76485c4f05aed1b93b06375c990315979097cc51a77",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": true,
+            "xyz_topology_sha256": "2a5f553e527cba421235010a717ba390f05f0cb98419b89ae6708832f9238efe",
+            "verts": 2090,
+            "faces": 2002
+          },
+          "Field / Spur wood": {
+            "visible": true,
+            "xyz_topology_sha256": "3da5d55db31eee9762128e01242b4cf8bea976bfd92de8d18c692dd5afd8b295",
+            "verts": 248016,
+            "faces": 218172
+          }
+        },
+        "age_layer": {}
+      },
+      "new": {
+        "frame": 9539,
+        "instances": "11fe20b4d7320d7ab12f90ef174364e69e42ed65015e6d9d73bcd6bc6a286a10",
+        "instance_types": {
+          "Bud": 6523,
+          "Afterlight": 156
+        },
+        "original_tree_and_camera_coordinates": "f464b25d1f889b515b81e76485c4f05aed1b93b06375c990315979097cc51a77",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": true,
+            "xyz_topology_sha256": "2a5f553e527cba421235010a717ba390f05f0cb98419b89ae6708832f9238efe",
+            "verts": 2090,
+            "faces": 2002
+          },
+          "Field / Spur wood": {
+            "visible": true,
+            "xyz_topology_sha256": "3da5d55db31eee9762128e01242b4cf8bea976bfd92de8d18c692dd5afd8b295",
+            "verts": 248016,
+            "faces": 218172
+          }
+        },
+        "age_layer": {
+          "Field / Feather shoots": {
+            "age_min": 4.999999523162842,
+            "age_max": 7.000000953674316,
+            "vertices_read": 2090,
+            "warm_vertices": 0,
+            "maturing_vertices": 1330,
+            "mature_vertices": 760,
+            "read_against_original_birth_error_years": 3.814697265625e-06
+          },
+          "Field / Spur wood": {
+            "age_min": 1.0,
+            "age_max": 15.0,
+            "vertices_read": 248016,
+            "warm_vertices": 22584,
+            "maturing_vertices": 157356,
+            "mature_vertices": 68076,
+            "read_against_original_birth_error_years": 0.0
+          }
+        }
+      }
+    },
+    {
+      "old": {
+        "frame": 9617,
+        "instances": "931c6eb5e74dbc7e6010e3f1a7845c20264305d1c845a621ec8921d899369db7",
+        "instance_types": {
+          "Tepal": 56025,
+          "Stamen": 6217,
+          "Cup": 6225,
+          "Bud": 108,
+          "Afterlight": 156
+        },
+        "original_tree_and_camera_coordinates": "5ca387dd2ce1e1c5f6de61588facdcc7210307fe8145cc981a20976657cd5151",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": true,
+            "xyz_topology_sha256": "9e9dc73a7b3ab4eb0480ad9484f8df9afeb29abb32d0fe2a2c2bef72fbd6aaed",
+            "verts": 2090,
+            "faces": 2002
+          },
+          "Field / Spur wood": {
+            "visible": true,
+            "xyz_topology_sha256": "b01e7b9ece9ad17b7287bb5155dbdac1796a1b58de8d1c84df0668fd4fdc5a17",
+            "verts": 248016,
+            "faces": 218172
+          }
+        },
+        "age_layer": {}
+      },
+      "new": {
+        "frame": 9617,
+        "instances": "931c6eb5e74dbc7e6010e3f1a7845c20264305d1c845a621ec8921d899369db7",
+        "instance_types": {
+          "Tepal": 56025,
+          "Stamen": 6217,
+          "Cup": 6225,
+          "Bud": 108,
+          "Afterlight": 156
+        },
+        "original_tree_and_camera_coordinates": "5ca387dd2ce1e1c5f6de61588facdcc7210307fe8145cc981a20976657cd5151",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": true,
+            "xyz_topology_sha256": "9e9dc73a7b3ab4eb0480ad9484f8df9afeb29abb32d0fe2a2c2bef72fbd6aaed",
+            "verts": 2090,
+            "faces": 2002
+          },
+          "Field / Spur wood": {
+            "visible": true,
+            "xyz_topology_sha256": "b01e7b9ece9ad17b7287bb5155dbdac1796a1b58de8d1c84df0668fd4fdc5a17",
+            "verts": 248016,
+            "faces": 218172
+          }
+        },
+        "age_layer": {
+          "Field / Feather shoots": {
+            "age_min": 4.999999523162842,
+            "age_max": 7.000000953674316,
+            "vertices_read": 2090,
+            "warm_vertices": 0,
+            "maturing_vertices": 1330,
+            "mature_vertices": 760,
+            "read_against_original_birth_error_years": 3.814697265625e-06
+          },
+          "Field / Spur wood": {
+            "age_min": 1.0,
+            "age_max": 15.0,
+            "vertices_read": 248016,
+            "warm_vertices": 22584,
+            "maturing_vertices": 157356,
+            "mature_vertices": 68076,
+            "read_against_original_birth_error_years": 0.0
+          }
+        }
+      }
+    },
+    {
+      "old": {
+        "frame": 9721,
+        "instances": "5734100ea870e6fb8209787d514823f53895ee0c8d67998cb4169f70e5cad53e",
+        "instance_types": {
+          "Blade": 45624,
+          "Bud": 7313,
+          "Fruit": 10,
+          "Afterlight": 40
+        },
+        "original_tree_and_camera_coordinates": "dcee54f1300502f0ff5c9e6967fe513ae40b2e59ecd8a6179cdd09c4678e6b73",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          },
+          "Field / Spur wood": {
+            "visible": true,
+            "xyz_topology_sha256": "abf81c10d47e17f273b18fd2e504a8545e21fdd0a87469967890d6f732223f77",
+            "verts": 275856,
+            "faces": 242300
+          }
+        },
+        "age_layer": {}
+      },
+      "new": {
+        "frame": 9721,
+        "instances": "5734100ea870e6fb8209787d514823f53895ee0c8d67998cb4169f70e5cad53e",
+        "instance_types": {
+          "Blade": 45624,
+          "Bud": 7313,
+          "Fruit": 10,
+          "Afterlight": 40
+        },
+        "original_tree_and_camera_coordinates": "dcee54f1300502f0ff5c9e6967fe513ae40b2e59ecd8a6179cdd09c4678e6b73",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          },
+          "Field / Spur wood": {
+            "visible": true,
+            "xyz_topology_sha256": "abf81c10d47e17f273b18fd2e504a8545e21fdd0a87469967890d6f732223f77",
+            "verts": 275856,
+            "faces": 242300
+          }
+        },
+        "age_layer": {
+          "Field / Spur wood": {
+            "age_min": 1.0,
+            "age_max": 16.0,
+            "vertices_read": 275856,
+            "warm_vertices": 27840,
+            "maturing_vertices": 147966,
+            "mature_vertices": 100050,
+            "read_against_original_birth_error_years": 0.0
+          }
+        }
+      }
+    },
+    {
+      "old": {
+        "frame": 9826,
+        "instances": "9b3b568bbb13278d4e44f5c91311aee12e350d8edc12b5ad7b28044be617d4d8",
+        "instance_types": {
+          "Blade": 45365,
+          "Bud": 7313,
+          "Fruit": 10
+        },
+        "original_tree_and_camera_coordinates": "10055e5d315b17a923b7f124bdc878126ff533e26bc7a77a2481c854260a047b",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          },
+          "Field / Spur wood": {
+            "visible": true,
+            "xyz_topology_sha256": "db4fc7c7da431f8287078dd0b0d831947f8a957b67c63d00bfca3df48bf2f317",
+            "verts": 275856,
+            "faces": 242300
+          }
+        },
+        "age_layer": {}
+      },
+      "new": {
+        "frame": 9826,
+        "instances": "9b3b568bbb13278d4e44f5c91311aee12e350d8edc12b5ad7b28044be617d4d8",
+        "instance_types": {
+          "Blade": 45365,
+          "Bud": 7313,
+          "Fruit": 10
+        },
+        "original_tree_and_camera_coordinates": "10055e5d315b17a923b7f124bdc878126ff533e26bc7a77a2481c854260a047b",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          },
+          "Field / Spur wood": {
+            "visible": true,
+            "xyz_topology_sha256": "db4fc7c7da431f8287078dd0b0d831947f8a957b67c63d00bfca3df48bf2f317",
+            "verts": 275856,
+            "faces": 242300
+          }
+        },
+        "age_layer": {
+          "Field / Spur wood": {
+            "age_min": 1.0,
+            "age_max": 16.0,
+            "vertices_read": 275856,
+            "warm_vertices": 27840,
+            "maturing_vertices": 147966,
+            "mature_vertices": 100050,
+            "read_against_original_birth_error_years": 0.0
+          }
+        }
+      }
+    },
+    {
+      "old": {
+        "frame": 9849,
+        "instances": "5729ab26e850f937e93b6722962a4946c7917da5c143032a8e91ece1b4c77173",
+        "instance_types": {
+          "Blade": 26338,
+          "Bud": 7313,
+          "Fruit": 10
+        },
+        "original_tree_and_camera_coordinates": "80f2e226ddaad153950f0c774218ac58df6a64cf12fbfd2277ab953318b550c8",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          },
+          "Field / Spur wood": {
+            "visible": true,
+            "xyz_topology_sha256": "bbdd819f5de47be0b5bbf3f3a25cadc0a485b28fde7a7720658cde32e782fafe",
+            "verts": 275856,
+            "faces": 242300
+          }
+        },
+        "age_layer": {}
+      },
+      "new": {
+        "frame": 9849,
+        "instances": "5729ab26e850f937e93b6722962a4946c7917da5c143032a8e91ece1b4c77173",
+        "instance_types": {
+          "Blade": 26338,
+          "Bud": 7313,
+          "Fruit": 10
+        },
+        "original_tree_and_camera_coordinates": "80f2e226ddaad153950f0c774218ac58df6a64cf12fbfd2277ab953318b550c8",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          },
+          "Field / Spur wood": {
+            "visible": true,
+            "xyz_topology_sha256": "bbdd819f5de47be0b5bbf3f3a25cadc0a485b28fde7a7720658cde32e782fafe",
+            "verts": 275856,
+            "faces": 242300
+          }
+        },
+        "age_layer": {
+          "Field / Spur wood": {
+            "age_min": 1.0,
+            "age_max": 16.0,
+            "vertices_read": 275856,
+            "warm_vertices": 27840,
+            "maturing_vertices": 147966,
+            "mature_vertices": 100050,
+            "read_against_original_birth_error_years": 0.0
+          }
+        }
+      }
+    },
+    {
+      "old": {
+        "frame": 9904,
+        "instances": "495743cd8ef7de043eb3d841c1532712ef979941690cd88d389bbbf6dfb17940",
+        "instance_types": {
+          "Bud": 7313,
+          "Afterlight": 156
+        },
+        "original_tree_and_camera_coordinates": "d7c609201c3ba0943f399b3d2d84f842d4e583197526cca71eff3f94ca71f90f",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          },
+          "Field / Spur wood": {
+            "visible": true,
+            "xyz_topology_sha256": "fd612b698e7cc48e7d717a9c9d381a3aa6bdf9330b0b91527ee7559e1bf4845d",
+            "verts": 275856,
+            "faces": 242300
+          }
+        },
+        "age_layer": {}
+      },
+      "new": {
+        "frame": 9904,
+        "instances": "495743cd8ef7de043eb3d841c1532712ef979941690cd88d389bbbf6dfb17940",
+        "instance_types": {
+          "Bud": 7313,
+          "Afterlight": 156
+        },
+        "original_tree_and_camera_coordinates": "d7c609201c3ba0943f399b3d2d84f842d4e583197526cca71eff3f94ca71f90f",
+        "n_cameras": 79,
+        "targets_shape": {
+          "Field / Feather shoots": {
+            "visible": false,
+            "xyz_topology_sha256": null,
+            "verts": 0,
+            "faces": 0
+          },
+          "Field / Spur wood": {
+            "visible": true,
+            "xyz_topology_sha256": "fd612b698e7cc48e7d717a9c9d381a3aa6bdf9330b0b91527ee7559e1bf4845d",
+            "verts": 275856,
+            "faces": 242300
+          }
+        },
+        "age_layer": {
+          "Field / Spur wood": {
+            "age_min": 1.0,
+            "age_max": 16.0,
+            "vertices_read": 275856,
+            "warm_vertices": 27840,
+            "maturing_vertices": 147966,
+            "mature_vertices": 100050,
+            "read_against_original_birth_error_years": 0.0
+          }
+        }
+      }
+    }
+  ],
+  "scope": "Actual evaluated Blender coordinates and attributes for inherited cameras, woody life, mother ground, flowers, leaves, buds and fruits. A measurable material change only on original emerged fine wood. Finite modeled stages and seasons, not field biophysics or phone hardware."
+}

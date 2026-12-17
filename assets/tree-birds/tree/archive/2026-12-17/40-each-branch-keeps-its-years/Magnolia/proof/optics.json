@@ -1,0 +1,265 @@
+{
+  "actual_controls": [
+    "Mature-winter",
+    "Sapling-control",
+    "Young-winter"
+  ],
+  "readback": {
+    "old": {
+      "Mature-winter": {
+        "parent_or_candidate_SHA256": "163c9ae17fc0fee89a84b66b22e8db44f4d61143087aad374106f763f2667b0d",
+        "image_SHA256": "300a286bb185de1aa6f3af8900db22fa3e299112bf80d72501c4f346bfc74162",
+        "optics": {
+          "scene": "04 • Anuxeve | Light-trained form",
+          "frame": 9904,
+          "lens": 50.0,
+          "camera_matrix": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              -1.7511959075927734
+            ],
+            [
+              0.0,
+              0.2756374478340149,
+              -0.9612616896629333,
+              -21.979331970214844
+            ],
+            [
+              0.0,
+              0.9612616896629333,
+              0.2756374478340149,
+              12.552659034729004
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "extra_only_for_review": false,
+          "camera_source": "Grove • full profile",
+          "dimensions": [
+            326,
+            644
+          ],
+          "samples": 16
+        }
+      },
+      "Sapling-control": {
+        "parent_or_candidate_SHA256": "163c9ae17fc0fee89a84b66b22e8db44f4d61143087aad374106f763f2667b0d",
+        "image_SHA256": "c1ea2a6c40ac00c8a3b2a317dc7e48a91561a4b3226390b98b1dafba90e6460a",
+        "optics": {
+          "scene": "04 • Anuxeve | Light-trained form",
+          "frame": 1058,
+          "lens": 50.0,
+          "camera_matrix": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              -0.06495187431573868
+            ],
+            [
+              0.0,
+              0.2756373882293701,
+              -0.9612616896629333,
+              -23.548294067382812
+            ],
+            [
+              0.0,
+              0.9612616896629333,
+              0.2756373882293701,
+              7.081046104431152
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "extra_only_for_review": false,
+          "camera_source": "Seedbed •",
+          "dimensions": [
+            270,
+            532
+          ],
+          "samples": 12
+        }
+      },
+      "Young-winter": {
+        "parent_or_candidate_SHA256": "163c9ae17fc0fee89a84b66b22e8db44f4d61143087aad374106f763f2667b0d",
+        "image_SHA256": "89623340d6b88f18dfef5a12608cd55e43a82e52dd39ca9ada6038bfd9c62111",
+        "optics": {
+          "scene": "01 • Magnolia | Orchard",
+          "frame": 2604,
+          "lens": 58.0,
+          "camera_matrix": [
+            [
+              0.8924127817153931,
+              -0.04946867749094963,
+              0.4485000967979431,
+              2.25
+            ],
+            [
+              0.45121997594833374,
+              0.09783811867237091,
+              -0.8870334029197693,
+              -4.449999809265137
+            ],
+            [
+              -3.3912947117187286e-08,
+              0.99397212266922,
+              0.10963323712348938,
+              1.6399999856948853
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "extra_only_for_review": true,
+          "camera_source": null,
+          "dimensions": [
+            360,
+            440
+          ],
+          "samples": 18
+        }
+      }
+    },
+    "new": {
+      "Mature-winter": {
+        "parent_or_candidate_SHA256": "4cd5ea7799fe8c13be9d73dad83ba3d7aea2a513acca784f4f3ec80b661f06ad",
+        "image_SHA256": "c7696274b6553c935820fe81915223604c9b6a3163424b5bdc035c320c0489f0",
+        "optics": {
+          "scene": "04 • Anuxeve | Light-trained form",
+          "frame": 9904,
+          "lens": 50.0,
+          "camera_matrix": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              -1.7511959075927734
+            ],
+            [
+              0.0,
+              0.2756374478340149,
+              -0.9612616896629333,
+              -21.979331970214844
+            ],
+            [
+              0.0,
+              0.9612616896629333,
+              0.2756374478340149,
+              12.552659034729004
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "extra_only_for_review": false,
+          "camera_source": "Grove • full profile",
+          "dimensions": [
+            326,
+            644
+          ],
+          "samples": 16
+        }
+      },
+      "Sapling-control": {
+        "parent_or_candidate_SHA256": "4cd5ea7799fe8c13be9d73dad83ba3d7aea2a513acca784f4f3ec80b661f06ad",
+        "image_SHA256": "39a90565966f888821dec0cf5416c6260657e1bdde4f36aeeef62347d4f7fdbc",
+        "optics": {
+          "scene": "04 • Anuxeve | Light-trained form",
+          "frame": 1058,
+          "lens": 50.0,
+          "camera_matrix": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              -0.06495187431573868
+            ],
+            [
+              0.0,
+              0.2756373882293701,
+              -0.9612616896629333,
+              -23.548294067382812
+            ],
+            [
+              0.0,
+              0.9612616896629333,
+              0.2756373882293701,
+              7.081046104431152
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "extra_only_for_review": false,
+          "camera_source": "Seedbed •",
+          "dimensions": [
+            270,
+            532
+          ],
+          "samples": 12
+        }
+      },
+      "Young-winter": {
+        "parent_or_candidate_SHA256": "4cd5ea7799fe8c13be9d73dad83ba3d7aea2a513acca784f4f3ec80b661f06ad",
+        "image_SHA256": "caf16e76cc12ac47568cb3d1c2ac5bf9a8b1d1a07de53ca359eabea9caf56304",
+        "optics": {
+          "scene": "01 • Magnolia | Orchard",
+          "frame": 2604,
+          "lens": 58.0,
+          "camera_matrix": [
+            [
+              0.8924127817153931,
+              -0.04946867749094963,
+              0.4485000967979431,
+              2.25
+            ],
+            [
+              0.45121997594833374,
+              0.09783811867237091,
+              -0.8870334029197693,
+              -4.449999809265137
+            ],
+            [
+              -3.3912947117187286e-08,
+              0.99397212266922,
+              0.10963323712348938,
+              1.6399999856948853
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "extra_only_for_review": true,
+          "camera_source": null,
+          "dimensions": [
+            360,
+            440
+          ],
+          "samples": 18
+        }
+      }
+    }
+  }
+}
