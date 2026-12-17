@@ -33,7 +33,8 @@ struct StoryViewerView: View {
     @State private var railStoryID: String?
     @State private var viewersStoryId: String?
     @State private var viewersCursor: String?
-    @State private var deleteStoryId: String?
+    @State private var deleteReview: RemovalReview?
+    @State private var deleteFocus: UUID?
     @State private var holdTask: Task<Void, Never>?
     @State private var readerPaused = false
     @State private var listeningStory: PresentationTarget?
@@ -65,6 +66,12 @@ struct StoryViewerView: View {
     private struct PresentationTarget:Hashable {
         let story:String,author:String,account:UUID
         let linkedHop: StoryViewerMachine.StarlinkHop?
+    }
+    private struct RemovalReview: Equatable {
+        let id: UUID
+        let focus: UUID
+        let target: PresentationTarget
+        let expiresAt: Date
     }
     private struct ReaderClockID: Equatable { let target: PresentationTarget?; let blocked: Bool }
     private struct PresentationGrant:Equatable {
@@ -121,7 +128,27 @@ struct StoryViewerView: View {
         let target=presentationTarget
         return "\(target?.story ?? "")|\(target?.author ?? "")|\(target?.linkedHop?.visit ?? -1)|\(ownerEpoch)|\(scenePhase)|\(session.isForeground)|\(ownsPresentation)|\(crossPresentationAllowed)|\(presentationAttempt)"
     }
-    private var playbackBlocked: Bool { !presentationCurrent || viewersOpen || constellation != nil || confirmDelete || !operations.pending.isEmpty || deleteError != nil }
+    private var playbackBlocked: Bool { !presentationCurrent || viewersOpen || constellation != nil || deleteReview != nil || !operations.pending.isEmpty || deleteError != nil }
+
+    private func canRemove(_ review: RemovalReview) -> Bool {
+        guard deleteFocus == review.focus, presentationCurrent, !sharedStoryLock.needsLock,
+              UIApplication.shared.applicationState == .active, !machine.state.dismissed,
+              !viewersOpen, constellation == nil, !readingCaption, deleteError == nil,
+              presentationTarget == review.target, review.target.linkedHop?.crossPair == nil,
+              let current = machine.state.current, current.mine, current.userId == ownerAPI.userId,
+              current.story.expiresAt.flatMap(PulseFormat.date) == review.expiresAt else { return false }
+        return review.expiresAt > Date()
+    }
+
+    private func retireRemoval(closing: Bool = false) {
+        deleteReview = nil
+        deleteFocus = closing ? nil : deleteFocus.map { _ in UUID() }
+    }
+
+    private func closeStoryReader() {
+        retireRemoval(closing: true)
+        onClose()
+    }
 
     private func renewPresentation() async {
         guard !Task.isCancelled else{return}
@@ -209,7 +236,7 @@ struct StoryViewerView: View {
             } else {
                 Button("Next story") { machine.tapNext() }.buttonStyle(.bordered)
             }
-            Button("Close",action:onClose).buttonStyle(.bordered)
+            Button("Close", action: closeStoryReader).buttonStyle(.bordered)
         }.foregroundStyle(.white).padding(24)
     }
     private func interruptedStarlink(_ loss: StoryViewerMachine.StarlinkLoss) -> some View {
@@ -229,7 +256,7 @@ struct StoryViewerView: View {
             if machine.state.canContinueAfterStarlink {
                 Button("Continue in feed") { recover(false) }.buttonStyle(.bordered)
             }
-            Button("Close") { if currentInterruption() { onClose() } }.buttonStyle(.bordered)
+            Button("Close") { if currentInterruption() { closeStoryReader() } }.buttonStyle(.bordered)
         }.foregroundStyle(.white).multilineTextAlignment(.center).padding(24)
     }
 
@@ -358,7 +385,6 @@ struct StoryViewerView: View {
     private var playbackNow: Int64 { Int64(ProcessInfo.processInfo.systemUptime * 1000) }
     @State private var viewersOpen = false
     @State private var constellation:StarlinkTarget?
-    @State private var confirmDelete = false
     /// Vertical drag offset (visual only; the machine owns dismissal truth).
     @State private var dragY: CGFloat = 0
     @State private var dragBegan: Int64?
@@ -489,7 +515,7 @@ struct StoryViewerView: View {
                 lastGrantedTarget = nil; expandedCaption = nil; captionVideoFrame = nil
                 abandonBodyGesture()
                 retireVideoRun();resetPhoto();viewersOpen=false;viewersStoryId=nil;viewersCursor=nil
-                constellation=nil;confirmDelete=false;deleteStoryId=nil
+                constellation = nil; retireRemoval()
             }
         }
         .overlay(alignment: .bottom) {
@@ -532,11 +558,13 @@ struct StoryViewerView: View {
             abandonBodyGesture()
             listeningStory = nil
             expandedCaption = nil; textReadyID = nil; resetPhoto()
-            if deleteStoryId != id { confirmDelete = false; deleteStoryId = nil }
             if constellation?.id != id{constellation=nil}
         }
+        .onChange(of: presentationTarget) { _, _ in retireRemoval() }
+        .onChange(of: sharedStoryLock.needsLock) { _, locked in if locked { retireRemoval() } }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active {
+                retireRemoval()
                 presentationGrant=nil;receiptReview=nil
                 if machine.state.current != nil { interruptReading() }
                 abandonBodyGesture()
@@ -546,7 +574,13 @@ struct StoryViewerView: View {
         }
         .onChange(of:playbackBlocked){_,blocked in if blocked{abandonBodyGesture();resetPhoto();textReadyID=nil}}
         .onChange(of: session.isForeground) { _, foreground in
-            if !foreground && machine.state.current != nil { interruptReading(); abandonBodyGesture() }
+            if !foreground {
+                retireRemoval()
+                if machine.state.current != nil { interruptReading(); abandonBodyGesture() }
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification)) { _ in
+            retireRemoval()
         }
         .task(id: awaitedVideoRun) {
             guard !Task.isCancelled else { return }
@@ -567,10 +601,10 @@ struct StoryViewerView: View {
             await markViewed(mark)
         }
         .onChange(of: ownsPresentation) { _, owns in
-            if !owns { operations.stop(); holdTask?.cancel(); resetPhoto(); onClose() }
+            if !owns { operations.stop(); holdTask?.cancel(); resetPhoto(); closeStoryReader() }
         }
         .onChange(of: machine.state.dismissed) { _, dismissed in
-            if dismissed { onClose() }
+            if dismissed { closeStoryReader() }
         }
         .onChange(of: stories.groups) { _, groups in
             machine.groupsUpdated(groups, nowMs: Int64(Date().timeIntervalSince1970 * 1000))
@@ -583,7 +617,9 @@ struct StoryViewerView: View {
             machine.groupsUpdated(stories.groups, nowMs: Int64(Date().timeIntervalSince1970 * 1000))
             stories.startPolling()
         }
+        .onAppear { deleteFocus = UUID() }
         .onDisappear {
+            retireRemoval(closing: true)
             railStarted = nil; railStoryID = nil
             operations.stop()
             abandonBodyGesture()
@@ -785,20 +821,21 @@ struct StoryViewerView: View {
                     }
                 }
                 Spacer()
-                if confirmDelete {
+                if let reviewed = deleteReview, canRemove(reviewed) {
                     Text("Delete this status?")
                         .font(.system(size: 13, weight: .medium))
                         .foregroundStyle(.white)
                     Button {
-                        guard operations.pending.isEmpty, let id = deleteStoryId else { return }
-                        confirmDelete = false; deleteStoryId = nil; deleteError = nil
+                        guard deleteReview == reviewed, operations.pending.isEmpty, canRemove(reviewed) else { return }
+                        deleteReview = nil
                         operations.run(key: "delete", operation: {
-                            guard !Task.isCancelled, session.sessionGeneration == ownerEpoch else { return false }
-                            guard presentationCurrent, machine.state.current?.id == id else { return false }
-                            let accepted = await stories.deleteStory(id: id, expectedAPI: ownerAPI)
-                            guard !Task.isCancelled, session.sessionGeneration == ownerEpoch else { return false }
-                            if accepted, machine.state.linkedOnly?.id == id { machine.leaveOffFeedStory() }
-                            if !accepted { deleteError = "Deletion wasn't confirmed. Reconnect and try again. Tap to resume." }
+                            guard !Task.isCancelled, canRemove(reviewed) else { return false }
+                            let accepted = await stories.deleteStory(id: reviewed.target.story, expectedAPI: ownerAPI)
+                            guard !Task.isCancelled, ownsPresentation else { return false }
+                            if accepted, machine.state.linkedOnly?.id == reviewed.target.story { machine.leaveOffFeedStory() }
+                            if !accepted, canRemove(reviewed) {
+                                deleteError = "Deletion wasn’t confirmed. Check this status before trying again. Tap to resume."
+                            }
                             return accepted
                         })
                     } label: {
@@ -810,7 +847,7 @@ struct StoryViewerView: View {
                     }
                     .accessibilityLabel("Confirm delete")
                     Button {
-                        confirmDelete = false
+                        if deleteReview == reviewed { deleteReview = nil }
                     } label: {
                         Text("Keep")
                             .font(.system(size: 13, weight: .semibold))
@@ -820,7 +857,7 @@ struct StoryViewerView: View {
                     if current.mine && machine.state.starlinkHop?.crossPair == nil {
                         Button {
                             PulseHaptics.tap()
-                            confirmDelete = false
+                            retireRemoval()
                             viewersCursor = nil
                             viewersStoryId = current.id
                             stories.resetViewers()
@@ -845,9 +882,13 @@ struct StoryViewerView: View {
                         }
                         .accessibilityLabel("Viewers, \(current.story.viewCount ?? 0)")
                         Button {
+                            guard deleteReview == nil, operations.pending.isEmpty, let focus = deleteFocus,
+                                  let target = presentationTarget, target.story == current.id, target.author == current.userId,
+                                  let expires = current.story.expiresAt.flatMap(PulseFormat.date) else { return }
+                            let reviewed = RemovalReview(id: UUID(), focus: focus, target: target, expiresAt: expires)
+                            guard canRemove(reviewed) else { return }
                             PulseHaptics.tap()
-                            deleteStoryId = current.id
-                            confirmDelete = true
+                            deleteReview = reviewed
                         } label: {
                             Image(systemName: "trash")
                                 .font(.system(size: 15, weight: .semibold))
@@ -856,9 +897,11 @@ struct StoryViewerView: View {
                                 .background(Circle().fill(Color.white.opacity(0.10)))
                         }
                         .accessibilityLabel("Delete status")
+                        .disabled(!operations.pending.isEmpty)
                     }
                     if machine.state.starlinkHop?.crossPair == nil {
                         Button {
+                            retireRemoval()
                             constellation=StarlinkTarget(id:current.id,author:current.userId)
                         } label: {
                             StarlinkEntryMark().frame(width: 24, height: 24)
@@ -866,7 +909,7 @@ struct StoryViewerView: View {
                         }.accessibilityLabel("Starlink constellation")
                     }
                     Button {
-                        onClose()
+                        closeStoryReader()
                     } label: {
                         Image(systemName: "xmark")
                             .font(.system(size: 15, weight: .semibold))

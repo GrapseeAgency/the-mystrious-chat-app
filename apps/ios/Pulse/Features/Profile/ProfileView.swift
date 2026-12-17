@@ -1267,6 +1267,37 @@ struct AnuxeveProfileScene: View {
         grade.draw(relief, in: box)
     }
 
+    // As on Android, SrcAtop keeps cloud coverage untouched, including clear
+    // space and the existing feathered edge. The civil lights grade only cirrus.
+    private struct CirrusLight {
+        let warmX: Double, warmRadius: Double, warm: Double, ember: Double, moon: Double
+    }
+
+    private func cirrusLight(_ light: SkyLight) -> CirrusLight {
+        let lowSun = skyCurve(0.35, 0.77, light.sunY)
+        let warmSun = light.sun * (0.055 + 0.225 * lowSun)
+        let warmHaze = light.haze * 0.30
+        let total = warmSun + warmHaze
+        let center = total > 0 ? (light.sunX * warmSun + light.hazeX * warmHaze) / total : 0.5
+        let cool = light.moon * 0.13 * (1 - skyCurve(0.03, 0.22, warmSun))
+        return CirrusLight(warmX: center, warmRadius: 0.34 + 0.10 * lowSun, warm: min(0.34, total),
+                           ember: 0.12 + 0.62 * lowSun, moon: cool)
+    }
+
+    private func cirrusReflection(_ context: GraphicsContext, bounds: CGRect, center: CGFloat, span: CGFloat,
+                                  color: Color, gain: Double) {
+        guard gain > 0.001 else { return }
+        let edge = color.opacity(0)
+        let stops = Gradient(stops: [
+            .init(color: edge, location: 0), .init(color: color.opacity(gain * 0.36), location: 0.25),
+            .init(color: color.opacity(gain), location: 0.5),
+            .init(color: color.opacity(gain * 0.36), location: 0.75), .init(color: edge, location: 1),
+        ])
+        context.fill(Path(bounds), with: .linearGradient(stops,
+            startPoint: CGPoint(x: center - span, y: bounds.minY),
+            endPoint: CGPoint(x: center + span, y: bounds.minY)))
+    }
+
     private func skyGlow(_ context: GraphicsContext, center: CGPoint, radius: CGFloat, ink: Color, gain: Double) {
         guard gain > 0.001, radius > 0 else { return }
         let bounds = CGRect(x: center.x-radius, y: center.y-radius, width: 2*radius, height: 2*radius)
@@ -1463,10 +1494,36 @@ struct AnuxeveProfileScene: View {
                             let phase = motion.carriedPhase(at: frameTime)
                             let fraction = phase.truncatingRemainder(dividingBy: 420) / 420
                             let origin = (w - width) * 0.5 + width * CGFloat(fraction)
-                            for index in -1...1 {
-                                let x = origin + CGFloat(index) * width
-                                if x < w && x + width > 0 {
-                                    cloud.draw(image, in: CGRect(x: x, y: y, width: width, height: height))
+                            func paintCloud(_ destination: GraphicsContext) {
+                                for index in -1...1 {
+                                    let x = origin + CGFloat(index) * width
+                                    if x < w && x + width > 0 {
+                                        destination.draw(image, in: CGRect(x: x, y: y, width: width, height: height))
+                                    }
+                                }
+                            }
+                            let reflection = cirrusLight(light)
+                            let top = max(0, y), bottom = min(h, y + height)
+                            if bottom <= top || (reflection.warm <= 0.001 && reflection.moon <= 0.001) {
+                                paintCloud(cloud)
+                            } else {
+                                let bounds = CGRect(x: 0, y: top, width: w, height: bottom - top)
+                                let opacity = cloud.opacity
+                                var isolated = cloud
+                                isolated.opacity = 1
+                                isolated.clip(to: Path(bounds))
+                                isolated.drawLayer { air in
+                                    air.opacity = opacity
+                                    paintCloud(air)
+                                    air.opacity = 1
+                                    air.blendMode = .sourceAtop
+                                    let warmth = solarGrade(palette[5], toward: 0xFFAC69, fraction: reflection.ember)
+                                    cirrusReflection(air, bounds: bounds, center: w * CGFloat(reflection.warmX),
+                                                      span: w * CGFloat(reflection.warmRadius), color: warmth,
+                                                      gain: reflection.warm)
+                                    cirrusReflection(air, bounds: bounds, center: w * CGFloat(light.moonX),
+                                                      span: w * 0.27, color: Color(red: 198.0/255, green: 217.0/255, blue: 242.0/255),
+                                                      gain: reflection.moon)
                                 }
                             }
                         } else {

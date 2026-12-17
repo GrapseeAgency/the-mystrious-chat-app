@@ -19,6 +19,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.res.imageResource
@@ -172,6 +175,33 @@ private fun DrawScope.skyGlow(center: Offset, radius: Float, ink: Color, gain: F
         .64f to ink.copy(alpha = gain * .14f), 1f to ink.copy(alpha = 0f),
         center = center, radius = radius,
     ), radius = radius, center = center)
+}
+
+// Grade only the authored cloud alpha, not the sky or the already-painted
+// discs behind it. Brightness follows both the sun and the lingering twilight.
+private data class CirrusLight(
+    val warmX: Float, val warmRadius: Float, val warm: Float, val ember: Float, val moon: Float,
+)
+
+private fun cirrusLight(light: SkyLight): CirrusLight {
+    val lowSun = skyCurve(.35, .77, light.sunY.toDouble()).toFloat()
+    val warmSun = light.sun * (.055f + .225f * lowSun)
+    val warmHaze = light.haze * .30f
+    val total = warmSun + warmHaze
+    val center = if (total > 0f) (light.sunX * warmSun + light.hazeX * warmHaze) / total else .5f
+    val cool = light.moon * .13f * (1f - skyCurve(.03, .22, warmSun.toDouble()).toFloat())
+    return CirrusLight(center, .34f + .10f * lowSun, total.coerceAtMost(.34f), .12f + .62f * lowSun, cool)
+}
+
+private fun DrawScope.cirrusReflection(bounds: Rect, center: Float, span: Float, color: Color, gain: Float) {
+    if (gain <= .001f) return
+    val edge = color.copy(alpha = 0f)
+    drawRect(Brush.horizontalGradient(
+        0f to edge, .25f to color.copy(alpha = gain * .36f), .5f to color.copy(alpha = gain),
+        .75f to color.copy(alpha = gain * .36f), 1f to edge,
+        startX = center - span, endX = center + span,
+    ), topLeft = Offset(bounds.left, bounds.top), size = Size(bounds.width, bounds.height),
+        blendMode = BlendMode.SrcAtop)
 }
 
 private fun DrawScope.drawSkySwallows(altitude: Float, clock: Double, moving: Boolean, scale: Float, ink: Color, strong: Boolean) {
@@ -417,11 +447,36 @@ fun TimeAwareProfileScene(theme: String = "classic", allowsMotion: Boolean = tru
                 val origin = (w - step) * .50f + shift
                 val raster = IntSize(tile, height.roundToInt())
                 val pigment = ColorFilter.tint(scene[6])
-                for (index in -1..1) {
-                    val x = origin + index * step
-                    if (x < w && x + step > 0f) translate(x, y) {
-                        drawImage(cirrus, dstSize = raster, alpha = light.cloud * (1f - .21f * opening),
-                            colorFilter = pigment)
+                fun paintCloud() {
+                    for (index in -1..1) {
+                        val x = origin + index * step
+                        if (x < w && x + step > 0f) translate(x, y) {
+                            drawImage(cirrus, dstSize = raster, alpha = light.cloud * (1f - .21f * opening),
+                                colorFilter = pigment)
+                        }
+                    }
+                }
+                val reflection = cirrusLight(light)
+                val cloudBounds = Rect(0f, y.coerceAtLeast(0f), w, (y + raster.height).coerceAtMost(h))
+                if (cloudBounds.height <= 0f || (reflection.warm <= .001f && reflection.moon <= .001f)) {
+                    paintCloud()
+                } else {
+                    val canvas = drawContext.canvas
+                    canvas.saveLayer(cloudBounds, Paint())
+                    try {
+                        paintCloud()
+                        val direct = scene[5]
+                        val amber = Color(0xFFFFAC69)
+                        val ember = reflection.ember
+                        val warmth = Color(direct.red + (amber.red - direct.red) * ember,
+                            direct.green + (amber.green - direct.green) * ember,
+                            direct.blue + (amber.blue - direct.blue) * ember)
+                        cirrusReflection(cloudBounds, w * reflection.warmX, w * reflection.warmRadius,
+                            warmth, reflection.warm)
+                        cirrusReflection(cloudBounds, w * light.moonX, w * .27f,
+                            Color(0xFFC6D9F2), reflection.moon)
+                    } finally {
+                        canvas.restore()
                     }
                 }
             } else {

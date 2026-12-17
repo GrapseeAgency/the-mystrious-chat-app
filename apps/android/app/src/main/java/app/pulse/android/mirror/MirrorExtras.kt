@@ -501,6 +501,15 @@ private fun MirrorKebabItem(
     }
 }
 
+// Each warning is one use, even if the same Story is immediately reviewed again.
+private class MirrorStoryRemovalReview(
+    val story: String,
+    val author: String,
+    val expiresAt: Long,
+    val hop: StoryViewerStateMachine.StarlinkHop?,
+    val focus: Any,
+)
+
 /** Full-screen story viewer: real progress bars, tap zones, view marking. */
 @Composable
 internal fun MirrorStoryViewer(
@@ -538,7 +547,20 @@ private fun MirrorOwnedStoryViewer(
     fun ownsViewer() = owner != null && repository.attachmentSessionKey() == owner && visitCurrent()
     fun ownsVideo() = ownsViewer() && feedCurrent() && videoAccount?.attachmentSessionKey() == owner
     val actionScope = androidx.compose.runtime.rememberCoroutineScope()
-    var confirmDelete by remember { mutableStateOf<String?>(null) }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    var confirmDelete by remember(lifecycle) { mutableStateOf<MirrorStoryRemovalReview?>(null) }
+    var deleteFocus by remember(lifecycle) { mutableStateOf(Any()) }
+    val deleteViewOpen = remember(lifecycle) { java.util.concurrent.atomic.AtomicBoolean(true) }
+    val playbackEnabledNow by androidx.compose.runtime.rememberUpdatedState(playbackEnabled)
+    fun retireRemoval() {
+        confirmDelete = null
+        deleteFocus = Any()
+    }
+    fun closeViewer() {
+        deleteViewOpen.set(false)
+        retireRemoval()
+        onDismiss()
+    }
     var viewersFor by remember { mutableStateOf<String?>(null) }
     var constellationFor by remember { mutableStateOf<String?>(null) }
     var deleting by remember { mutableStateOf(false) }
@@ -548,7 +570,16 @@ private fun MirrorOwnedStoryViewer(
         feed.copy(stories = feed.stories.filterNot { it.id in deletedIds })
     })
     val mayPresentFeed = group != null && feedCurrent() && ownsViewer()
-    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(lifecycle, deleteViewOpen) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_PAUSE) retireRemoval()
+        }
+        lifecycle.addObserver(observer)
+        onDispose {
+            deleteViewOpen.set(false)
+            lifecycle.removeObserver(observer)
+        }
+    }
     val machine = remember(author) { StoryViewerStateMachine(author) }
     val audioPrivacy=app.pulse.feature.stories.rememberStoryAudioPrivacy()
     val state by machine.state.collectAsStateWithLifecycle()
@@ -584,6 +615,17 @@ private fun MirrorOwnedStoryViewer(
                 signed.confirmLinkedPresentation(id, author, hop, signed.storyPresentationLease(id, author))
             })
     }
+    fun canRemove(review: MirrorStoryRemovalReview): Boolean {
+        val latest = machine.state.value
+        val current = latest.current ?: return false
+        return deleteViewOpen.get() && deleteFocus === review.focus &&
+            lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) && playbackEnabledNow &&
+            ownsVideo() && access.currentNow() && !latest.dismissed && latest.starlinkHop == review.hop &&
+            review.hop?.crossPair == null && current.mine && current.userId == account.viewerId &&
+            current.userId == review.author && current.story.id == review.story &&
+            current.story.expiresAtEpochMs == review.expiresAt && review.expiresAt > System.currentTimeMillis() &&
+            viewersFor == null && constellationFor == null && actionError == null
+    }
     val canPlay = access.isCurrent && playbackEnabled && confirmDelete == null && viewersFor == null &&
         constellationFor == null && !deleting && actionError == null
     fun ownsVideoAttempt(attempt: java.util.UUID): Boolean {
@@ -616,7 +658,7 @@ private fun MirrorOwnedStoryViewer(
             videoAttempt = java.util.UUID.randomUUID()
             failedVideoAttempt = null
             resetVideoReadiness()
-            confirmDelete = null; viewersFor = null; constellationFor = null
+            retireRemoval(); viewersFor = null; constellationFor = null
         }
     }
     LaunchedEffect(machine,phase,playbackEnabled) {
@@ -689,12 +731,12 @@ private fun MirrorOwnedStoryViewer(
             )
         }
     }
+    LaunchedEffect(story?.id, state.current?.userId, hop) { retireRemoval() }
     LaunchedEffect(story?.id) {
-        if (confirmDelete != story?.id) confirmDelete = null
         if (constellationFor != story?.id) constellationFor = null
         if (viewersFor != null && viewersFor != story?.id) viewersFor = null
     }
-    LaunchedEffect(state.dismissed) { if (state.dismissed) onDismiss() }
+    LaunchedEffect(state.dismissed) { if (state.dismissed) closeViewer() }
     val selectedAuthor = state.current?.userId
     LaunchedEffect(machine, story?.id, selectedAuthor, hop, access.status, phase) {
         if (story != null && selectedAuthor != null &&
@@ -713,7 +755,7 @@ private fun MirrorOwnedStoryViewer(
                 if (ownsInterruption() && ownsVideo())
                     machine.on(StoryViewerInput.RecoverInterruptedStarlink(loss, toStart, System.currentTimeMillis()))
             },
-            onClose = { if (ownsInterruption()) onDismiss() },
+            onClose = { if (ownsInterruption()) closeViewer() },
         )
         return
     }
@@ -725,7 +767,7 @@ private fun MirrorOwnedStoryViewer(
     }
     if (story != null && !access.isCurrent) {
         app.pulse.feature.stories.StoryAccessGate(access,
-            onSkip = { machine.on(StoryViewerInput.TapNext) }, onClose = onDismiss)
+            onSkip = { machine.on(StoryViewerInput.TapNext) }, onClose = ::closeViewer)
         return
     }
     val tapZones:@Composable ()->Unit={
@@ -959,22 +1001,28 @@ private fun MirrorOwnedStoryViewer(
             if (story != null && group.user?.id != null && owner != null && state.starlinkHop?.crossPair == null) {
                 Box(Modifier.size(44.dp).clip(CircleShape).clickable(
                     enabled = canPlay, role = Role.Button,
-                ) { constellationFor = story.id }, contentAlignment = Alignment.Center) {
+                ) { retireRemoval(); constellationFor = story.id }, contentAlignment = Alignment.Center) {
                     MirrorLucideIcon("LSparkles", tint = MirrorArt.Text, modifier = Modifier.size(20.dp),
                         description = "Starlink constellation")
                 }
             }
             if (group.mine && group.user?.id == account.viewerId && story != null && state.starlinkHop?.crossPair == null) {
                 Text("Viewers", color = MirrorArt.Text, fontSize = 12.sp,
-                    modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(enabled = !deleting) { viewersFor = story.id }.padding(8.dp))
-                Text("Delete", color = MirrorArt.Accent, fontSize = 12.sp,
-                    modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(enabled = !deleting) { confirmDelete = story.id }.padding(8.dp))
+                    modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(enabled = !deleting) {
+                        retireRemoval(); viewersFor = story.id
+                    }.padding(8.dp))
+                Text(if (deleting) "Deleting…" else "Delete", color = MirrorArt.Accent, fontSize = 12.sp,
+                    modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(enabled = canPlay && !deleting) {
+                        val reviewedAuthor = state.current?.userId ?: return@clickable
+                        val reviewed = MirrorStoryRemovalReview(story.id, reviewedAuthor, story.expiresAtEpochMs, hop, deleteFocus)
+                        if (confirmDelete == null && !deleting && canRemove(reviewed)) confirmDelete = reviewed
+                    }.padding(8.dp))
             }
             Box(
                 Modifier
                     .size(36.dp)
                     .clip(CircleShape)
-                    .clickable(onClick = onDismiss),
+                    .clickable(onClick = ::closeViewer),
                 contentAlignment = Alignment.Center,
             ) {
                 MirrorLucideIcon("LX", tint = MirrorArt.Text, modifier = Modifier.size(20.dp))
@@ -998,29 +1046,30 @@ private fun MirrorOwnedStoryViewer(
             )
         }
     }
-    if (confirmDelete != null) {
-        val target = confirmDelete!!
-        MirrorSheet(title = "Delete this status?", onDismiss = { if (!deleting) confirmDelete = null }) {
+    confirmDelete?.let { reviewed ->
+        if (canRemove(reviewed)) MirrorSheet(title = "Delete this status?", onDismiss = {
+            if (confirmDelete === reviewed) confirmDelete = null
+        }) {
             Text("This removes the status for everyone. It stays here unless deletion is confirmed.", color = MirrorArt.Dim, fontSize = 13.sp)
-            Text(if (deleting) "Deleting…" else "Delete status", color = MirrorArt.Accent,
-                modifier = Modifier.fillMaxWidth().clickable(enabled = !deleting) {
-                    deleting = true; actionError = null
+            Text("Delete status", color = MirrorArt.Accent,
+                modifier = Modifier.fillMaxWidth().clickable(enabled = !deleting, role = Role.Button) {
+                    if (confirmDelete !== reviewed || deleting || !canRemove(reviewed)) return@clickable
+                    confirmDelete = null
+                    deleting = true
                     actionScope.launch {
                         try {
-                            if (owner == null || repository.attachmentSessionKey() != owner) return@launch
-                            check(access.currentNow() && ownsVideo()) { "Story access could not be confirmed." }
-                            requireNotNull(videoAccount).deleteStory(target).getOrThrow()
+                            if (!canRemove(reviewed)) return@launch
+                            requireNotNull(videoAccount).deleteStory(reviewed.story).getOrThrow()
                             kotlinx.coroutines.currentCoroutineContext().ensureActive()
                             if (repository.attachmentSessionKey() != owner) return@launch
-                            if(machine.state.value.linkedOnly?.story?.id==target)machine.on(StoryViewerInput.LeaveOffFeedStory)
-                            deletedIds = deletedIds + target
-                            confirmDelete = null
-                            onDeleted(target)
+                            if (machine.state.value.linkedOnly?.story?.id == reviewed.story)
+                                machine.on(StoryViewerInput.LeaveOffFeedStory)
+                            deletedIds = deletedIds + reviewed.story
+                            onDeleted(reviewed.story)
                         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled
-                        } catch (failure: Exception) {
-                            if (repository.attachmentSessionKey() == owner) {
-                                confirmDelete = null
-                                actionError = failure.message ?: "Deletion wasn't confirmed. Your status has not been removed from this viewer."
+                        } catch (_: Exception) {
+                            if (canRemove(reviewed)) {
+                                actionError = "Deletion wasn’t confirmed. Check this status before trying again."
                             }
                         } finally { if (repository.attachmentSessionKey() == owner) deleting = false }
                     }
