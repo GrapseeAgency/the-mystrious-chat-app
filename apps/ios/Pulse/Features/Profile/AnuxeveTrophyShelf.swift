@@ -9,6 +9,7 @@ struct AnuxeveTrophyShelf: View {
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     @Environment(\.pulseAnimationIntensity) private var intensity
     @State private var shelf: TrophyShelfState?
+    @State private var confirmedScope: PulseProfileSignedScope?
     @State private var visitorUntil: ContinuousClock.Instant?
     @State private var editRevision: Int?
     @State private var visibility = "private"
@@ -21,9 +22,22 @@ struct AnuxeveTrophyShelf: View {
     @State private var retry = 0
     @State private var saveTask: Task<Void, Never>?
 
+    private struct ReadVisit: Equatable {
+        let scope: PulseProfileSignedScope?
+        let foreground: UUID
+        let retry: Int
+        let saving: Bool
+    }
+
+    private var authority: PulseProfileSignedScope? {
+        guard phase == .active, session.isForeground, session.ready,
+              !session.hasRejectedCurrentSignIn else { return nil }
+        return PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id, subject: subject)
+    }
+
     private var visibleShelf: TrophyShelfState? {
-        guard phase == .active, session.isForeground, session.ready, let shelf,
-              shelf.subjectId == subject, shelf.viewerId == session.viewer?.id else { return nil }
+        guard let authority, confirmedScope == authority, let shelf,
+              shelf.subjectId == authority.subject, shelf.viewerId == authority.owner else { return nil }
         if shelf.viewerId == subject { return shelf }
         guard shelf.dormant != true, shelf.visibility == "connections",
               let visitorUntil, visitorUntil > ContinuousClock().now else { return nil }
@@ -72,34 +86,29 @@ struct AnuxeveTrophyShelf: View {
                 }
                 if shelf.canEdit { ownerEditor(shelf) }
                 if let failure { Text(failure).font(.footnote).foregroundStyle(.secondary) }
-            } else if phase == .active, session.isForeground, session.viewer?.id == subject, loadFailed || failure != nil {
+            } else if let authority, authority.owner == subject, loadFailed || failure != nil {
                 Text(failure ?? "Trophy shelf unavailable.").font(.footnote).foregroundStyle(.secondary)
                 Button("Refresh trophy shelf") { retry += 1 }.disabled(saveTask != nil)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .modifier(PulseBotanicalPanelChrome(showsContent: visibleShelf != nil || loadFailed || failure != nil))
-        .onChange(of: phase) { _, next in if next != .active { clearForeground() } }
-        .onChange(of: session.isForeground) { _, active in if !active { clearForeground() } }
-        .onChange(of: session.ready) { _, ready in if !ready { clearForeground() } }
-        .onChange(of: session.sessionGeneration) { _, _ in clearForeground() }
-        .onChange(of: subject) { _, _ in clearForeground() }
+        .modifier(PulseBotanicalPanelChrome(showsContent: authority != nil && (visibleShelf != nil || loadFailed || failure != nil)))
+        .onChange(of: authority) { _, _ in clearForeground() }
         .task(id: visitorUntil) {
             guard let expiry = visitorUntil else { return }
             do { try await ContinuousClock().sleep(until: expiry, tolerance: .zero) } catch { return }
             if !Task.isCancelled, visitorUntil == expiry { clearDisplay() }
         }
-        .task(id: "\(session.sessionGeneration):\(subject):\(phase):\(session.isForeground):\(session.ready):\(retry):\(saveTask != nil):\(foreground)") {
-            guard phase == .active, session.isForeground, session.ready, saveTask == nil else { return }
-            let generation = session.sessionGeneration
+        .task(id: ReadVisit(scope: authority, foreground: foreground, retry: retry, saving: saveTask != nil)) {
+            guard let scope = authority, saveTask == nil else { return }
             let api = session.api
             let stamp = foreground, clock = ContinuousClock()
-            let own = api.userId == subject
-            while current(generation, api, stamp) {
+            let own = scope.owner == subject
+            while current(scope, stamp) {
                 let started = clock.now
                 do {
                     let reply = try await api.trophyShelf(subject: subject)
-                    guard current(generation, api, stamp), saveTask == nil else { return }
+                    guard current(scope, stamp), saveTask == nil else { return }
                     // A delayed response cannot restart a 30-second display window on arrival.
                     let expiry = started.advanced(by: .seconds(30))
                     if !own, visitorUntil.map({ $0 <= clock.now }) ?? true { closeInspection() }
@@ -108,6 +117,7 @@ struct AnuxeveTrophyShelf: View {
                        own || (reply.dormant != true && reply.visibility == "connections" && expiry > clock.now) {
                         loaded = reply
                         visitorUntil = own ? nil : expiry
+                        confirmedScope = scope
                         shelf = reply
                         if let inspected, reply.dormant == true || !reply.earned.contains(inspected) { closeInspection() }
                     } else {
@@ -121,7 +131,7 @@ struct AnuxeveTrophyShelf: View {
                         failure = "The saved arrangement matches your review."
                     } else if loaded?.canEdit != true { editRevision = nil }
                 } catch {
-                    guard current(generation, api, stamp), saveTask == nil else { return }
+                    guard current(scope, stamp), saveTask == nil else { return }
                     loadFailed = own
                     clearDisplay()
                 }
@@ -142,6 +152,7 @@ struct AnuxeveTrophyShelf: View {
 
     private func clearDisplay() {
         visitorUntil = nil
+        confirmedScope = nil
         shelf = nil
         closeInspection()
     }
@@ -242,6 +253,7 @@ struct AnuxeveTrophyShelf: View {
         Text(model.visibility == "connections" ? "Visible to your accepted connections." : "Only you can see this shelf.")
             .font(.footnote).foregroundStyle(.secondary)
         Button(editRevision == nil ? "Arrange shelf" : "Cancel arrangement") {
+            guard saveTask == nil, stillShows(model) else { return }
             failure = nil
             if editRevision == nil {
                 editRevision = model.revision
@@ -274,13 +286,12 @@ struct AnuxeveTrophyShelf: View {
         id == "connections-100" ? "100 Connections" : "Six-month loyalty"
     }
 
-    private func current(_ generation: UUID, _ api: PulseAPIClient, _ stamp: UUID) -> Bool {
-        !Task.isCancelled && phase == .active && session.isForeground && session.ready && foreground == stamp &&
-        session.sessionGeneration == generation && session.viewer?.id == api.userId && session.api.baseURL == api.baseURL
+    private func current(_ scope: PulseProfileSignedScope, _ stamp: UUID) -> Bool {
+        !Task.isCancelled && foreground == stamp && authority == scope
     }
 
     private func stillShows(_ reviewed: TrophyShelfState) -> Bool {
-        guard let shelf else { return false }
+        guard let shelf = visibleShelf else { return false }
         return shelf.subjectId == reviewed.subjectId && shelf.viewerId == reviewed.viewerId &&
             shelf.revision == reviewed.revision && shelf.visibility == reviewed.visibility &&
             shelf.featured == reviewed.featured && shelf.earned == reviewed.earned &&
@@ -288,21 +299,21 @@ struct AnuxeveTrophyShelf: View {
     }
 
     private func makePrivate(_ reviewed: TrophyShelfState) {
-        let generation = session.sessionGeneration, api = session.api, stamp = foreground
-        guard saveTask == nil, current(generation, api, stamp), api.userId == subject,
+        guard let scope = authority else { return }
+        let api = session.api, stamp = foreground
+        guard saveTask == nil, current(scope, stamp), api.userId == subject,
               reviewed.dormant == true, reviewed.visibility == "connections", stillShows(reviewed) else { return }
         failure = nil
         saveTask = Task {
-            defer { if session.sessionGeneration == generation && foreground == stamp { saveTask = nil } }
-            guard current(generation, api, stamp), stillShows(reviewed) else { return }
+            defer { if foreground == stamp { saveTask = nil } }
+            guard current(scope, stamp), stillShows(reviewed) else { return }
             do {
                 let next = try await api.makeTrophyShelfPrivate(subject: subject, revision: reviewed.revision)
-                guard current(generation, api, stamp) else { return }
-                shelf = next; editRevision = nil
+                guard current(scope, stamp) else { return }
+                confirmedScope = scope; shelf = next; editRevision = nil
             } catch {
-                if current(generation, api, stamp) {
-                    shelf = nil
-                    closeInspection()
+                if current(scope, stamp) {
+                    clearDisplay()
                     failure = "Privacy change wasn’t confirmed. Review the latest shelf before retrying."
                 }
             }
@@ -310,25 +321,25 @@ struct AnuxeveTrophyShelf: View {
     }
 
     private func save(_ reviewed: TrophyShelfState, revision: Int) {
-        let generation = session.sessionGeneration, api = session.api, stamp = foreground
+        guard let scope = authority else { return }
+        let api = session.api, stamp = foreground
         let audience = visibility, item = featured
-        guard saveTask == nil, current(generation, api, stamp), api.userId == subject, stillShows(reviewed),
+        guard saveTask == nil, current(scope, stamp), api.userId == subject, stillShows(reviewed),
               reviewed.canEdit, reviewed.revision == revision, editRevision == revision,
               item.isEmpty || reviewed.earned.contains(item),
               item != reviewed.featured || audience != reviewed.visibility else { return }
         failure = nil
         saveTask = Task {
-            defer { if session.sessionGeneration == generation && foreground == stamp { saveTask = nil } }
-            guard current(generation, api, stamp), stillShows(reviewed), editRevision == revision,
+            defer { if foreground == stamp { saveTask = nil } }
+            guard current(scope, stamp), stillShows(reviewed), editRevision == revision,
                   audience == visibility, item == featured else { return }
             do {
                 let confirmed = try await api.saveTrophyShelf(subject: subject, revision: revision, visibility: audience, featured: item)
-                guard current(generation, api, stamp) else { return }
-                shelf = confirmed; editRevision = nil; failure = nil
+                guard current(scope, stamp) else { return }
+                confirmedScope = scope; shelf = confirmed; editRevision = nil; failure = nil
             } catch {
-                guard current(generation, api, stamp) else { return }
-                shelf = nil
-                closeInspection()
+                guard current(scope, stamp) else { return }
+                clearDisplay()
                 failure = "Shelf save wasn’t confirmed. Review the latest arrangement before retrying."
             }
         }
