@@ -57,10 +57,12 @@ struct ProfileSceneWorkshop: View {
                             .clipShape(RoundedRectangle(cornerRadius: 16))
                         Text("Drag to look around in the workshop. The sky follows your local time; profile panning requires Immersive layout.")
                             .font(.caption).foregroundStyle(.secondary)
-                        Picker("View scene", selection: $viewingSaved) {
+                        Picker("View scene", selection: Binding(get: { viewingSaved }, set: { savedSide in
+                             if command == nil { viewingSaved = savedSide }
+                         })) {
                             Text("Draft").tag(false)
                             Text("Saved").tag(true)
-                        }.pickerStyle(.segmented)
+                        }.pickerStyle(.segmented).disabled(command != nil)
                         Picker("Setting", selection: Binding(get: { draft.theme }, set: editTheme)) {
                             ForEach(themes.indices, id: \.self) { index in
                                 Text(themes[index].1).tag(themes[index].0)
@@ -74,8 +76,11 @@ struct ProfileSceneWorkshop: View {
                         let audience = saved.visibility == "connections" ? "Connections" : "Only me"
                         Text("Current audience: \(audience). An uploaded cover can take precedence.")
                             .font(.caption).foregroundStyle(.secondary)
-                        Button("Save scene · \(audience)", action: save)
-                            .disabled(command != nil || draft == saved || !enabled)
+                        if viewingSaved && draft != saved {
+                            Text("View your draft before saving it.").font(.caption).foregroundStyle(.secondary)
+                        }
+                        Button("Save scene · \(audience)") { save(renderedDraft: draft, renderedSaved: saved) }
+                            .disabled(command != nil || viewingSaved || draft == saved || !enabled)
                     } else if command != nil {
                         ProgressView("Checking scene access…")
                     } else if receipt == nil {
@@ -153,10 +158,11 @@ struct ProfileSceneWorkshop: View {
         }
     }
 
-    private func save() {
-        guard opened, !packOpen, enabled, phase == .active, command == nil, let authority,
+    private func save(renderedDraft: AnuxeveSceneSettings, renderedSaved: AnuxeveSceneSettings) {
+        guard opened, !packOpen, !viewingSaved, enabled, phase == .active, command == nil, let authority,
               let expected = editable(receipt), let saved = expected.scene,
-              let choice = draft, choice != saved, choice.visibility == saved.visibility else { return }
+              let choice = draft, choice != saved, choice == renderedDraft, saved == renderedSaved,
+              choice.visibility == saved.visibility else { return }
         let api = session.api, id = UUID()
         command = id
         status = nil

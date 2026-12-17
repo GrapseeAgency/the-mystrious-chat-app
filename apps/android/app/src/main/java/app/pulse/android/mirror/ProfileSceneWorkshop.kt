@@ -85,12 +85,13 @@ internal fun ProfileSceneWorkshop(repository: PulseRepository, subject: String, 
         } finally { if (command === id) command = null }
     }
 
-    fun save() {
+    fun save(renderedDraft: AnuxeveSceneSettings, renderedSaved: AnuxeveSceneSettings) {
         val bound = account ?: return
         val expected = receipt.editableScene(subject) ?: return
         val original = expected.scene ?: return
         val choice = draft ?: return
-        if (!current() || !opened || packOpen || command != null || choice == original || choice.visibility != original.visibility) return
+        if (!current() || !opened || packOpen || viewingSaved || command != null || choice == original ||
+            choice != renderedDraft || original != renderedSaved || choice.visibility != original.visibility) return
         val id = Any()
         command = id
         status = null
@@ -153,8 +154,10 @@ internal fun ProfileSceneWorkshop(repository: PulseRepository, subject: String, 
             Text("Drag to look around in the workshop. The sky follows your local time; profile panning requires Immersive layout.",
                 style = MaterialTheme.typography.bodySmall)
             Row {
-                TextButton(onClick = { viewingSaved = false }, enabled = viewingSaved) { Text("View draft") }
-                TextButton(onClick = { viewingSaved = true }, enabled = !viewingSaved) { Text("View saved") }
+                TextButton(onClick = { if (command == null) viewingSaved = false },
+                    enabled = command == null && viewingSaved) { Text("View draft") }
+                TextButton(onClick = { if (command == null) viewingSaved = true },
+                    enabled = command == null && !viewingSaved) { Text("View saved") }
             }
             WorkshopChoices("Setting", workshopThemes, preview.theme, command == null) {
                 draft = preview.copy(theme = it); viewingSaved = false; status = null
@@ -164,7 +167,12 @@ internal fun ProfileSceneWorkshop(repository: PulseRepository, subject: String, 
             }
             val audience = if (saved.visibility == "connections") "Connections" else "Only me"
             Text("Current audience: $audience. An uploaded cover can take precedence.", style = MaterialTheme.typography.bodySmall)
-            Button(onClick = ::save, enabled = command == null && draft != saved) { Text("Save scene · $audience") }
+            if (viewingSaved && preview != saved) {
+                Text("View your draft before saving it.", style = MaterialTheme.typography.bodySmall)
+            }
+            Button(onClick = { save(preview, saved) }, enabled = command == null && !viewingSaved && preview != saved) {
+                Text("Save scene · $audience")
+            }
         } else if (command != null) {
             Text("Checking scene access…")
         } else if (receipt == null) {
