@@ -11419,8 +11419,14 @@ class PulseRepositoryImpl constructor(
 
     private suspend fun <T> inGlobalChatScope(
         scope: PulseRepository.GlobalChatScope,
+        mayDispatch: () -> Boolean,
         request: suspend (PulseApi) -> PulseResult<T>,
-    ): PulseResult<T> = inBoundGateway(scope.gateway, { globalChatScope() == scope }, request)
+    ): PulseResult<T> = inBoundGateway(scope.gateway, { globalChatScope() == scope }) { signed ->
+        // The gateway wrapper may suspend loading credentials. Check the
+        // exact Contacts visit after that, immediately before the existing call.
+        if (mayDispatch()) request(signed)
+        else PulseResult.Failure(PulseResult.Failure.Kind.NETWORK, "Reopen Global Chat to review this action.")
+    }
 
     private suspend fun <T> inBoundGateway(
         gateway: String,
@@ -11439,14 +11445,15 @@ class PulseRepositoryImpl constructor(
     }
 
     override suspend fun anuxeveGlobalPage(scope: PulseRepository.GlobalChatScope, before: String,
-        known: app.pulse.protocol.AnuxeveGlobalPage?): Result<app.pulse.protocol.AnuxeveGlobalPage?> =
-        anuxevePreview(inGlobalChatScope(scope) { it.anuxeveGlobalPage(scope.owner, before, known) })
+        known: app.pulse.protocol.AnuxeveGlobalPage?, mayDispatch: () -> Boolean): Result<app.pulse.protocol.AnuxeveGlobalPage?> =
+        anuxevePreview(inGlobalChatScope(scope, mayDispatch) { it.anuxeveGlobalPage(scope.owner, before, known) })
 
-    override suspend fun globalMembership(scope:PulseRepository.GlobalChatScope) =
-        signedGatewayResult(inGlobalChatScope(scope) { it.globalMembership(scope.owner) })
+    override suspend fun globalMembership(scope:PulseRepository.GlobalChatScope,mayDispatch:()->Boolean) =
+        signedGatewayResult(inGlobalChatScope(scope, mayDispatch) { it.globalMembership(scope.owner) })
 
-    override suspend fun changeGlobalMembership(scope:PulseRepository.GlobalChatScope,intent:app.pulse.protocol.GlobalMembershipIntent,cancel:Boolean) =
-        signedGatewayResult(inGlobalChatScope(scope) { it.changeGlobalMembership(scope.owner,intent,cancel) })
+    override suspend fun changeGlobalMembership(scope:PulseRepository.GlobalChatScope,intent:app.pulse.protocol.GlobalMembershipIntent,cancel:Boolean,
+        mayDispatch:()->Boolean) =
+        signedGatewayResult(inGlobalChatScope(scope, mayDispatch) { it.changeGlobalMembership(scope.owner,intent,cancel) })
 
     private suspend fun <T> withGlobalMembershipJournal(scope:PulseRepository.GlobalChatScope, action:(GlobalMembershipJournal)->T):T =
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
@@ -11468,26 +11475,29 @@ class PulseRepositoryImpl constructor(
     override suspend fun forgetGlobalMembership(scope:PulseRepository.GlobalChatScope,intent:app.pulse.protocol.GlobalMembershipIntent) =
         withGlobalMembershipJournal(scope) { it.remove(intent) }
 
-    override suspend fun anuxeveGlobalAction(scope: PulseRepository.GlobalChatScope, action: app.pulse.protocol.AnuxeveGlobalAction):
+    override suspend fun anuxeveGlobalAction(scope: PulseRepository.GlobalChatScope, action: app.pulse.protocol.AnuxeveGlobalAction,
+        mayDispatch: () -> Boolean):
         Result<app.pulse.protocol.AnuxeveGlobalReceipt> =
-        when (val result = inGlobalChatScope(scope) { it.anuxeveGlobalAction(scope.owner, action) }) {
+        when (val result = inGlobalChatScope(scope, mayDispatch) { it.anuxeveGlobalAction(scope.owner, action) }) {
             is PulseResult.Success -> Result.success(result.value)
             is PulseResult.Failure -> Result.failure(IllegalStateException(result.message ?: "Action not confirmed"))
         }
     override suspend fun anuxeveGlobalModerationReceipt(scope: PulseRepository.GlobalChatScope,
-        action: app.pulse.protocol.AnuxeveGlobalAction): Result<Boolean> =
-        signedGatewayResult(inGlobalChatScope(scope) { it.anuxeveGlobalModerationReceipt(scope.owner, action) })
+        action: app.pulse.protocol.AnuxeveGlobalAction, mayDispatch: () -> Boolean): Result<Boolean> =
+        signedGatewayResult(inGlobalChatScope(scope, mayDispatch) { it.anuxeveGlobalModerationReceipt(scope.owner, action) })
 
-    override suspend fun anuxeveGlobalSendReceipt(scope: PulseRepository.GlobalChatScope, clientId: String):
+    override suspend fun anuxeveGlobalSendReceipt(scope: PulseRepository.GlobalChatScope, clientId: String,
+        mayDispatch: () -> Boolean):
         Result<app.pulse.protocol.AnuxeveGlobalSendReceipt> =
-        when (val result = inGlobalChatScope(scope) { it.anuxeveGlobalSendReceipt(scope.owner, clientId) }) {
+        when (val result = inGlobalChatScope(scope, mayDispatch) { it.anuxeveGlobalSendReceipt(scope.owner, clientId) }) {
             is PulseResult.Success -> Result.success(result.value)
             is PulseResult.Failure -> Result.failure(IllegalStateException(result.message ?: "Global Chat receipt not confirmed"))
         }
 
-    override suspend fun cancelAnuxeveGlobalSend(scope: PulseRepository.GlobalChatScope, clientId: String):
+    override suspend fun cancelAnuxeveGlobalSend(scope: PulseRepository.GlobalChatScope, clientId: String,
+        mayDispatch: () -> Boolean):
         Result<app.pulse.protocol.AnuxeveGlobalSendReceipt> =
-        signedGatewayResult(inGlobalChatScope(scope) { it.cancelAnuxeveGlobalSend(scope.owner, clientId) })
+        signedGatewayResult(inGlobalChatScope(scope, mayDispatch) { it.cancelAnuxeveGlobalSend(scope.owner, clientId) })
 
     private suspend fun <T> withGlobalSendJournal(scope: PulseRepository.GlobalChatScope, action: (GlobalSendJournal) -> T): T =
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {

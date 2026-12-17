@@ -557,10 +557,12 @@ private struct RoomContent: View {
     @ObservedObject var session: PulseSession
     @ObservedObject var prefs: PulsePrefs
     @ObservedObject var viewModel: RoomViewModel
+    @ObservedObject private var maskStatusAppLock = PulseAppLock.shared
     let readVisitID: UUID
     var openMaskControls = false
     var onLeft: () -> Void
     @State private var maskStudioOpen = false
+    @State private var maskStatusRetry = UUID()
     @State private var maskAvatarPreview: String?
     @State private var maskStudioVisit: UUID?
 
@@ -1243,13 +1245,13 @@ private struct RoomContent: View {
             guard scenePhase == .active else { return }
             await viewModel.watchThreadCounts(session: session)
         }
-        .task(id: "\(session.sessionGeneration):\(session.activeRoomId ?? ""):\(scenePhase)") {
-            guard scenePhase == .active, conversation.isGroup else { return }
+        .task(id: "\(session.sessionGeneration):\(session.activeRoomId ?? ""):\(readVisitID):\(scenePhase):\(session.isForeground):\(maskStatusAppLock.needsLock):\(maskStatusRetry)") {
+            guard !Task.isCancelled, maskStatusReadCurrent else { return }
             let proofScope = viewModel.openMaskProofScope(session: session)
             defer { viewModel.closeMaskProofScope(proofScope) }
             await viewModel.refreshOwnedMasks(session: session)
             var proofIntervals = 0
-            while !Task.isCancelled && (viewModel.maskControlReady || viewModel.maskNeedsRefresh) {
+            while !Task.isCancelled && maskStatusReadCurrent && (viewModel.maskControlReady || viewModel.maskNeedsRefresh) {
                 if proofIntervals == 3 {
                     await viewModel.refreshOwnedMasks(session: session, background: true)
                     proofIntervals = 0
@@ -1686,7 +1688,13 @@ private struct RoomContent: View {
             guard openMaskControls,maskStudioVisit != readVisitID,maskStudioCurrent else{return}
             maskStudioVisit=readVisitID
             maskStudioOpen=true;composerFocused=false
-            await viewModel.refreshOwnedMasks(session:session)
+            // Use the same room-owned proof task; don't run a competing snapshot.
+            requestMaskStatusCheck()
+        }
+        .onChange(of: session.connected) { _, connected in
+            if connected, !viewModel.maskControlReady, viewModel.maskAvailabilityCheck == .unconfirmed {
+                requestMaskStatusCheck()
+            }
         }
         .onChange(of: scenePhase) { _, phase in if phase != .active { maskStudioOpen = false; maskAvatarPreview = nil } }
         .onChange(of: maskStudioOpen) { _, open in if !open { maskAvatarPreview = nil } }
@@ -2565,9 +2573,8 @@ private struct RoomContent: View {
             }
             if broadcastLocked {
                 if viewModel.maskNeedsRefresh {
-                    Button("Refresh mask state") {
-                        Task { await viewModel.refreshOwnedMasks(session: session) }
-                    }.buttonStyle(.borderless).disabled(viewModel.maskBusy)
+                    Button("Refresh mask state", action: requestMaskStatusCheck)
+                        .buttonStyle(.borderless).disabled(viewModel.maskBusy || viewModel.maskAvailabilityCheck == .checking)
                 } else if let active = viewModel.activeOwnedMask {
                     Button("End mask without revealing") {
                         reviewMaskChoice(active, reveal: false)
@@ -2797,7 +2804,7 @@ private struct RoomContent: View {
                 Text(status).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                     .accessibilityAddTraits(.updatesFrequently)
                 if viewModel.maskNeedsRefresh && !viewModel.maskBusy {
-                    Button("Refresh") { Task { await viewModel.refreshOwnedMasks(session: session) } }
+                    Button("Refresh", action: requestMaskStatusCheck)
                         .font(.caption).frame(minHeight: 44)
                 } else if let mask, !viewModel.maskBusy {
                     Button("End mask…") { reviewMaskChoice(mask, reveal: false) }
@@ -3201,6 +3208,14 @@ private struct RoomContent: View {
         viewModel.acceptsAttachmentSession(session,conversationId:conversation.id)
     }
 
+    private var maskStatusReadCurrent: Bool { maskStudioCurrent && !maskStatusAppLock.needsLock }
+
+    private func requestMaskStatusCheck() {
+        guard maskStatusReadCurrent, !viewModel.maskBusy,
+              viewModel.maskAvailabilityCheck != .checking else { return }
+        maskStatusRetry = UUID()
+    }
+
     private func maskChoiceCurrent(_ review: MaskConsentReview) -> Bool {
         let mask = review.mask
         guard maskStudioCurrent, review.scope.room == conversation.id, review.scope.visit == readVisitID,
@@ -3302,9 +3317,9 @@ private struct RoomContent: View {
                     run:{viewModel.showRecentMasks()}))
             }
         }
-        if !viewModel.maskBusy {
+        if !viewModel.maskBusy && viewModel.maskAvailabilityCheck != .checking {
             choices.append(MaskChoice(id:"refresh",title:"Refresh masks",symbol:"arrow.clockwise",
-                run:{Task{await viewModel.refreshOwnedMasks(session:session)}}))
+                run:requestMaskStatusCheck))
         }
         return choices
     }
@@ -3321,7 +3336,13 @@ private struct RoomContent: View {
                 .font(.caption).foregroundStyle(.secondary)
             if viewModel.maskBusy {Text("Confirming your choice…").font(.caption).accessibilityAddTraits(.updatesFrequently)}
             else if viewModel.maskNeedsRefresh { Text("Your last mask change needs confirmation.").font(.caption) }
-            else if !viewModel.maskControlReady { Text("Mask availability hasn’t been confirmed.").font(.caption) }
+            else if !viewModel.maskControlReady {
+                switch viewModel.maskAvailabilityCheck {
+                case .checking: Text("Checking Mask Mode…").font(.caption).accessibilityAddTraits(.updatesFrequently)
+                case .verified: Text("Mask Mode isn’t available in this group right now.").font(.caption)
+                case .notChecked, .unconfirmed: Text("Mask availability hasn’t been confirmed.").font(.caption)
+                }
+            }
             ScrollView {
                 LazyVStack(alignment:.leading,spacing:2) {
                     if let avatar = maskAvatarPreview, maskCanPreview {
@@ -3429,6 +3450,15 @@ private struct RoomContent: View {
                 return UIAction(title:choice.title,image:UIImage(systemName:choice.symbol),attributes:[.disabled]){_ in}
             }
             express.insert(UIMenu(title:"Mask Mode",image:UIImage(systemName:"theatermasks"),children:choices),at:0)
+        } else if conversation.broadcastMode != true, maskStatusReadCurrent,
+                  viewModel.maskAvailabilityCheck == .unconfirmed {
+            let visit = readVisitID
+            express.insert(item("Check Mask availability", "theatermasks") {
+                guard readVisitID == visit, maskStatusReadCurrent, !viewModel.maskBusy,
+                      viewModel.maskAvailabilityCheck == .unconfirmed else { return }
+                composerFocused = false; maskStudioOpen = true
+                requestMaskStatusCheck()
+            }, at: 0)
         }
         if conversation.isGroup && !conversation.id.hasPrefix("g_") {
             express.append(item(viewModel.anonOn ? "Incognito on - tap to send under your name" : "Incognito",
@@ -5080,7 +5110,10 @@ final class RoomViewModel: ObservableObject {
         if replaceTreatment(nil, session: session) { armedInteraction = nil }
     }
 
+    enum MaskAvailabilityCheck: Equatable { case notChecked, checking, unconfirmed, verified }
+
     @Published private(set) var ownedMasks: [WireNativeMaskSession] = []
+    @Published private(set) var maskAvailabilityCheck: MaskAvailabilityCheck = .notChecked
     @Published private(set) var maskControlReady = false
     @Published private(set) var maskTransportAvailable = false
     @Published private(set) var maskAudienceEligible = false
@@ -5107,6 +5140,7 @@ final class RoomViewModel: ObservableObject {
     func retireMaskPresentation() {
         maskForegroundEpoch = UUID()
         maskReadTicket = UUID()
+        maskAvailabilityCheck = .notChecked
         maskSealExpiry?.cancel(); maskSealCue = nil
         maskNoticeExpiry?.cancel(); maskActionNotice = nil
         showRecentMasks()
@@ -6737,6 +6771,13 @@ final class RoomViewModel: ObservableObject {
         let api = session.api
         let epoch = session.sessionGeneration
         let snapshot = store.beginOwnMaskSnapshot()
+        if !maskControlReady { maskAvailabilityCheck = .checking }
+        defer {
+            if !Task.isCancelled, maskReadTicket == ticket, maskAvailabilityCheck == .checking,
+               maskContextCurrent(session, owner: owner), session.ownsSignedRoomRead(api, generation: epoch, store: store) {
+                maskAvailabilityCheck = .unconfirmed
+            }
+        }
         do {
             pendingMaskStart = try store.pendingMaskStart(owner: owner, room: conversationId)
             let lastKnownActive = try store.hasKnownOwnMaskHold(owner: owner, room: conversationId)
@@ -6781,11 +6822,13 @@ final class RoomViewModel: ObservableObject {
             let unresolvedCachedHold = !result.authoritativeActiveSnapshot && activeOwnedMask == nil &&
                 (try? store.hasKnownOwnMaskHold(owner: owner, room: conversationId)) != false
             maskUnconfirmed = pendingMaskStart != nil || unresolvedCachedHold
+            maskAvailabilityCheck = .verified
         } catch {
             // A failed read cannot turn a known active Mask into a named draft.
             guard !Task.isCancelled, maskReadTicket == ticket, maskContextCurrent(session, owner: owner),
                   session.ownsSignedRoomRead(api, generation: epoch, store: store) else { return }
             maskAudienceEligible = false
+            maskAvailabilityCheck = .unconfirmed
             if maskControlReady || pendingMaskStart != nil ||
                 (try? store.hasKnownOwnMaskHold(owner: owner, room: conversationId)) != false { maskUnconfirmed = true }
         }

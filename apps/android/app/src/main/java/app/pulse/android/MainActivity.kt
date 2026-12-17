@@ -875,6 +875,14 @@ fun PulseRoot(
                         }
                     },
                     session = session,
+                    // Use the live covers for Global Chat's final dispatch check, before recomposition.
+                    canReadGlobalChatNow = {
+                        !appLock.locked.value && roomsVm.surface.value == null &&
+                            callVm.snapshot.value.state == app.pulse.domain.model.CallState.IDLE &&
+                            groupCallVm.snapshot.value.phase == app.pulse.feature.calls.GroupCallEngine.UiPhase.IDLE &&
+                            groupCallVm.snapshot.value.ring == null && pendingCallPermission == null &&
+                            shareInFlow.value == null && pendingInvite == null
+                    },
                     readingEnabled = !appLocked && liveSurface == null &&
                         readCallState.state == app.pulse.domain.model.CallState.IDLE &&
                         readGroupCallState.phase == app.pulse.feature.calls.GroupCallEngine.UiPhase.IDLE &&

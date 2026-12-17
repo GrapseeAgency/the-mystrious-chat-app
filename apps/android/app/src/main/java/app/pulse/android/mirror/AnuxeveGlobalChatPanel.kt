@@ -9,13 +9,18 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import app.pulse.domain.repository.PulseRepository
 import app.pulse.protocol.*
 import kotlinx.coroutines.*
 import java.util.UUID
 
+private class GlobalChatTargetReview(val id: String)
+
 @Composable
-internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
+internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String,canPresent:()->Boolean){
  val boundary=repository.globalChatScope()?.takeIf{it.owner==owner} ?: return
  val bound=remember(repository,boundary){repository.boundToCurrentAccount()}
  var open by remember(bound,boundary){mutableStateOf(false)}
@@ -25,7 +30,8 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
  var newerCursors by remember(bound,boundary){mutableStateOf(emptyList<String>())}
  var pageError by remember(bound,boundary){mutableStateOf<String?>(null)}
  var actionError by remember(bound,boundary){mutableStateOf<String?>(null)}
- var busy by remember(bound,boundary){mutableStateOf(false)}
+ var working by remember(bound,boundary){mutableStateOf<Any?>(null)}
+ val busy=working!=null
  var draft by remember(bound,boundary){mutableStateOf("")}
  var sendKey by remember(bound,boundary){mutableStateOf<String?>(null)}
  var pendingSend by remember(bound,boundary){mutableStateOf<String?>(null)}
@@ -39,66 +45,91 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
  var trackingError by remember(bound,boundary){mutableStateOf<String?>(null)}
  var trackingRevision by remember(bound,boundary){mutableIntStateOf(0)}
  var leaveReview by remember(bound,boundary){mutableStateOf<GlobalMembershipIntent?>(null)}
- var cancelReview by remember(bound,boundary){mutableStateOf<String?>(null)}
- var report by remember(bound,boundary){mutableStateOf<String?>(null)}
- var remove by remember(bound,boundary){mutableStateOf<String?>(null)}
+ var cancelReview by remember(bound,boundary){mutableStateOf<GlobalChatTargetReview?>(null)}
+ var report by remember(bound,boundary){mutableStateOf<GlobalChatTargetReview?>(null)}
+ var remove by remember(bound,boundary){mutableStateOf<GlobalChatTargetReview?>(null)}
  var revision by remember(bound,boundary){mutableStateOf(0)}
  var notice by remember(bound,boundary){mutableStateOf<String?>(null)}
  var confirmedPost by remember(bound,boundary){mutableStateOf<String?>(null)}
  val scope=rememberCoroutineScope()
- val lifecycle by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
+ val lifecycle=LocalLifecycleOwner.current.lifecycle
+ val phase by lifecycle.currentStateFlow.collectAsState()
+ val presentNow by rememberUpdatedState(canPresent)
+ val mounted=remember(bound,boundary,lifecycle){java.util.concurrent.atomic.AtomicBoolean(true)}
+ var visit by remember(mounted){mutableStateOf(Any())}
+ val shownVisit=visit
  fun current()=repository.globalChatScope()==boundary&&bound.globalChatScope()==boundary
- fun foreground()=lifecycle==androidx.lifecycle.Lifecycle.State.RESUMED
- fun freshPage():AnuxeveGlobalPage?=page.takeIf{open&&current()&&foreground()&&
-    pageDeadline>android.os.SystemClock.elapsedRealtime()}
- LaunchedEffect(bound,boundary,pageDeadline){
+ fun visible()=mounted.get()&&lifecycle.currentState==Lifecycle.State.RESUMED&&presentNow()&&current()
+ fun owns()=shownVisit===visit&&open&&visible()
+ fun freshPage():AnuxeveGlobalPage?=page.takeIf{owns()&&pageDeadline>android.os.SystemClock.elapsedRealtime()}
+ fun retireVisit(){
+  visit=Any()
+  page=null;pageDeadline=0L;pageError=null;actionError=null;notice=null;confirmedPost=null
+  report=null;remove=null;cancelReview=null;leaveReview=null
+  membershipReady=false;restoredMembershipCheck=null;membershipError=null
+  trackingReady=false;autoCheckedPublicSend=null;trackingError=null
+ }
+ fun endWork(ticket:Any){
+  if(working!==ticket)return
+  working=null
+  // An operation from a covered visit may have completed or recorded its
+  // intent. The new visit rereads its journals, never resends it.
+  if(shownVisit!==visit&&open&&visible()){membershipRetry++;trackingRevision++}
+ }
+ val presented=phase==Lifecycle.State.RESUMED&&visible()
+ DisposableEffect(mounted,presented){
+  if(!presented)retireVisit()
+  onDispose{}
+ }
+ DisposableEffect(lifecycle,mounted){
+  val observer=LifecycleEventObserver{_,event->if(event==Lifecycle.Event.ON_PAUSE)retireVisit()}
+  lifecycle.addObserver(observer)
+  onDispose{mounted.set(false);lifecycle.removeObserver(observer)}
+ }
+ LaunchedEffect(bound,boundary,shownVisit,pageDeadline){
   val deadline=pageDeadline
   if(deadline==0L)return@LaunchedEffect
   delay((deadline-android.os.SystemClock.elapsedRealtime()).coerceAtLeast(0L))
-  if(pageDeadline==deadline){
+  if(owns()&&pageDeadline==deadline){
    page=null;pageDeadline=0L;report=null;remove=null
-   if(open&&foreground()&&current())pageError="Feed access needs a fresh confirmation."
+   pageError="Feed access needs a fresh confirmation."
   }
  }
- LaunchedEffect(bound,boundary,open,membershipRetry,lifecycle){
+ LaunchedEffect(bound,boundary,open,membershipRetry,presented,shownVisit){
+  if(!owns()||working!=null)return@LaunchedEffect
   membershipReady=false;pendingMembership=null;restoredMembershipCheck=null
-  if(!open||!foreground()||!current())return@LaunchedEffect
   membershipError=null
   try {
    val saved=bound.pendingGlobalMembership(boundary)
    currentCoroutineContext().ensureActive()
-   if(open&&foreground()&&current()){
+   if(owns()&&working==null){
     pendingMembership=saved;membershipReady=true
     restoredMembershipCheck=saved
    }
   }catch(cancelled:CancellationException){throw cancelled}
-  catch(_:Exception){if(open&&foreground()&&current()) membershipError="Couldn’t load membership recovery."}
+  catch(_:Exception){if(owns()) membershipError="Couldn’t load membership recovery."}
  }
- LaunchedEffect(bound,boundary,open,trackingRevision,lifecycle){
+ LaunchedEffect(bound,boundary,open,trackingRevision,presented,shownVisit){
+  if(!owns()||working!=null)return@LaunchedEffect
   trackingReady=false;autoCheckedPublicSend=null
-  if(!open||!foreground()||!current())return@LaunchedEffect
   trackingError=null
   try{
    val previous=bound.pendingGlobalSend(boundary)
    currentCoroutineContext().ensureActive()
-   if(!current()||!foreground())return@LaunchedEffect
+   if(!owns()||working!=null)return@LaunchedEffect
    pendingSend=previous;trackingReady=true
   }catch(cancelled:CancellationException){throw cancelled}
-  catch(_:Exception){if(current())trackingError="Couldn’t read public-send recovery. No new message was sent."}
+  catch(_:Exception){if(owns())trackingError="Couldn’t read public-send recovery. No new message was sent."}
  }
- LaunchedEffect(bound,boundary,open,before,revision,busy,lifecycle){
-  if(!open||lifecycle!=androidx.lifecycle.Lifecycle.State.RESUMED){
-   page=null;pageDeadline=0L;pageError=null;report=null;remove=null;cancelReview=null;leaveReview=null
-   return@LaunchedEffect
-  }
-  if(busy)return@LaunchedEffect
+ LaunchedEffect(bound,boundary,open,before,revision,busy,presented,shownVisit){
   val cursor=before
+  fun ownsRead()=owns()&&working==null&&before==cursor
   var failures=0
-  while(current()){
+  while(ownsRead()){
    val started=android.os.SystemClock.elapsedRealtime()
-   val r=bound.anuxeveGlobalPage(boundary,cursor,freshPage())
+   val r=bound.anuxeveGlobalPage(boundary,cursor,freshPage(),::ownsRead)
    currentCoroutineContext().ensureActive()
-   if(!current()||!open||!foreground()||busy||before!=cursor)return@LaunchedEffect
+   if(!ownsRead())return@LaunchedEffect
    val result=r.getOrNull()
    val deadline=started+(if(result?.joined==true&&!result.suspended)12_000L else 25_000L)
    val refreshed=result?.takeIf{deadline>android.os.SystemClock.elapsedRealtime()}
@@ -106,8 +137,8 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
    page=refreshed
    pageError=if(refreshed!=null)null else r.exceptionOrNull()?.message?:"Feed access needs a fresh confirmation."
    if(refreshed==null||!refreshed.joined||refreshed.suspended){report=null;remove=null}
-   if(report!=null&&refreshed?.messages?.any{it.id==report}!=true)report=null
-   if(remove!=null&&refreshed?.messages?.any{it.id==remove}!=true)remove=null
+   if(report!=null&&refreshed?.messages?.any{it.id==report?.id}!=true)report=null
+   if(remove!=null&&refreshed?.messages?.any{it.id==remove?.id}!=true)remove=null
    failures=if(refreshed==null)(failures+1).coerceAtMost(3) else 0
    delay(if(failures>0)5_000L*(1 shl (failures-1)) else if(refreshed!=null&&refreshed.joined&&!refreshed.suspended)5_000L else 15_000L)
   }
@@ -125,29 +156,40 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
   navigate(previous)
  }
  fun membershipAction(reviewed:GlobalMembershipIntent,send:Boolean,cancel:Boolean=false){
-  if(!open||!foreground()||!current()||busy||!membershipReady||
+  if(!owns()||working!=null||!membershipReady||
      (pendingMembership!=null&&pendingMembership!=reviewed)||((!send||cancel)&&pendingMembership!=reviewed))return
   val intent=reviewed.copy(cancelRequested=reviewed.cancelRequested||cancel)
-  busy=true;actionError=null;membershipError=null;notice=null
+  val newChoice=pendingMembership==null
+  val ticket=Any()
+  working=ticket;actionError=null;membershipError=null;notice=null
+  fun ownsWork()=owns()&&working===ticket
+  fun ownsIntent()=ownsWork()&&pendingMembership==intent
+  fun maySubmit():Boolean {
+   if(!ownsIntent())return false
+   if(!newChoice)return true
+   val state=freshPage()?.membership?:return false
+   return state.revision==reviewed.reviewedRevision&&state.rulesVersion==reviewed.rulesVersion&&
+       state.joined!=reviewed.join&&(!reviewed.join||!state.suspended)
+  }
   scope.launch {
    try {
-    if(!open||!foreground()||!current())return@launch
+    if(!ownsWork())return@launch
     if(send){
      bound.recordGlobalMembership(boundary,intent)
-     if(!open||!foreground()||!current())return@launch
+     if(!ownsWork())return@launch
      pendingMembership=intent
     }
-    val submitted=if(send)bound.changeGlobalMembership(boundary,intent,intent.cancelRequested).getOrNull() else null
-    if(!open||!foreground()||!current())return@launch
-    val observed=submitted?:bound.globalMembership(boundary).getOrNull()
+    val submitted=if(send)bound.changeGlobalMembership(boundary,intent,intent.cancelRequested,::maySubmit).getOrNull() else null
+    if(!ownsIntent())return@launch
+    val observed=submitted?:bound.globalMembership(boundary,::ownsIntent).getOrNull()
     currentCoroutineContext().ensureActive()
-    if(!open||!foreground()||!current()||pendingMembership!=intent)return@launch
+    if(!ownsIntent())return@launch
     when {
      observed!=null&&observed.confirms(owner,intent) -> {
       bound.forgetGlobalMembership(boundary,intent)
-      if(!open||!foreground()||!current())return@launch
+      if(current()&&working===ticket&&!observed.cancelled&&!intent.join){draft="";sendKey=null}
+      if(!ownsIntent())return@launch
       pendingMembership=null
-      if(!observed.cancelled&&!intent.join){draft="";sendKey=null}
       latest();revision++
       notice=when{
        observed.cancelled->"Pending membership change cancelled."
@@ -158,7 +200,7 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
      }
      observed!=null&&observed.revision!=intent.reviewedRevision -> {
       bound.forgetGlobalMembership(boundary,intent)
-      if(!open||!foreground()||!current())return@launch
+      if(!ownsIntent())return@launch
       pendingMembership=null;latest();revision++
       membershipError="Membership changed. Review the current choice before trying again."
      }
@@ -167,8 +209,8 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
        else "Membership change isn’t confirmed. Check again or retry the same choice."
     }
    }catch(cancelled:CancellationException){throw cancelled}
-    catch(_:Exception){if(open&&foreground()&&current())membershipError="Couldn’t confirm the membership choice. Check again."}
-   finally{busy=false}
+    catch(_:Exception){if(ownsWork())membershipError="Couldn’t confirm the membership choice. Check again."}
+    finally{endWork(ticket)}
   }
  }
  fun beginMembership(join:Boolean){
@@ -176,50 +218,62 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
   if(pendingMembership!=null||!membershipReady||state.joined==join||(join&&state.suspended))return
   membershipAction(GlobalMembershipIntent(join,state.rulesVersion,state.revision,UUID.randomUUID().toString()),send=true)
  }
- fun act(action:AnuxeveGlobalAction){
-  if(busy||!open||!foreground()||!current())return
-  val reviewed=freshPage()
-  val eligible=when(action.action){
-   "send" -> reviewed?.joined==true&&!reviewed.suspended&&membershipReady&&pendingMembership==null
-   "report" -> reviewed?.joined==true&&!reviewed.suspended&&reviewed.messages.any{it.id==action.messageId&&it.authorId!=owner}
-   "remove" -> reviewed?.joined==true&&!reviewed.suspended&&reviewed.canRemoveOwnMessages&&
-       reviewed.messages.any{it.id==action.messageId&&it.authorId==owner}
-   else -> false
-  }
-  if(!eligible){actionError="Refresh the feed before trying again.";return}
+ fun act(action:AnuxeveGlobalAction,moderation:GlobalChatTargetReview?=null){
+  if(working!=null||!owns())return
   val messageKey=action.clientId
-  if(action.action=="send"&&(!trackingReady||messageKey==null||
-     (pendingSend!=null&&pendingSend!=messageKey)))return
-  busy=true;notice=null;actionError=null
+  fun eligible():Boolean {
+   val reviewed=freshPage()?:return false
+   if(!reviewed.joined||reviewed.suspended)return false
+   return when(action.action){
+    "send" -> membershipReady&&pendingMembership==null&&trackingReady&&messageKey!=null&&
+        sendKey==messageKey&&AnuxeveGlobalText.trimmed(draft)==action.content&&
+        (pendingSend==null||pendingSend==messageKey)
+    "report" -> moderation!=null&&report===moderation&&
+        reviewed.messages.any{it.id==action.messageId&&it.authorId!=owner}
+    "remove" -> moderation!=null&&remove===moderation&&reviewed.canRemoveOwnMessages&&
+        reviewed.messages.any{it.id==action.messageId&&it.authorId==owner}
+    else -> false
+   }
+  }
+  if(!eligible()){actionError="Refresh the feed before trying again.";return}
+  val ticket=Any()
+  working=ticket;notice=null;actionError=null
+  fun ownsWork()=owns()&&working===ticket
   scope.launch{
    try{
-    if(!open||!foreground()||!current())return@launch
+    if(!ownsWork())return@launch
     if(action.action=="send"&&messageKey!=null){
      try{bound.recordGlobalSend(boundary,messageKey)}
      catch(cancelled:CancellationException){throw cancelled}
      catch(_:Exception){
-      if(current()){trackingReady=false;trackingError="Couldn’t save public-send recovery. Nothing was sent."}
+      if(ownsWork()){trackingReady=false;trackingError="Couldn’t save public-send recovery. Nothing was sent."}
       return@launch
      }
-     if(!current())return@launch
+     if(!ownsWork())return@launch
      pendingSend=messageKey
-     if(!foreground())return@launch
     }
-    val r=bound.anuxeveGlobalAction(boundary,action)
+    if(!ownsWork())return@launch
+    val r=bound.anuxeveGlobalAction(boundary,action){ownsWork()&&eligible()}
     currentCoroutineContext().ensureActive()
-    if(!current()||!foreground())return@launch
+    if(!ownsWork())return@launch
     val recovered = r.isFailure && action.action in setOf("remove", "report") &&
-        bound.anuxeveGlobalModerationReceipt(boundary, action).getOrNull() == true
+        bound.anuxeveGlobalModerationReceipt(boundary, action,::ownsWork).getOrNull() == true
     currentCoroutineContext().ensureActive()
-    if (!current() || !foreground()) return@launch
+    if(!ownsWork())return@launch
     if (r.isSuccess || recovered) {
      when(action.action){
       "send"->{
        if(messageKey!=null){
-        try{bound.forgetGlobalSend(boundary,messageKey);pendingSend=null}
-        catch(cancelled:CancellationException){throw cancelled}
-        catch(_:Exception){trackingError="Message sent. Check the saved receipt to clear recovery."}
+        try{
+         bound.forgetGlobalSend(boundary,messageKey)
+         // Already confirmed. Retire only its exact draft even if covered
+         // while the cache write finishes; never present a stale receipt.
+         if(current()&&working===ticket&&sendKey==messageKey){draft="";sendKey=null}
+         if(ownsWork())pendingSend=null
+        }catch(cancelled:CancellationException){throw cancelled}
+        catch(_:Exception){if(ownsWork())trackingError="Message sent. Check the saved receipt to clear recovery."}
        }
+       if(!ownsWork())return@launch
        confirmedPost = r.getOrNull()?.message?.id
        draft="";sendKey=null;latest();notice="Published to Global Chat."
       }
@@ -238,36 +292,40 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
     } else {
       actionError = r.exceptionOrNull()?.message ?: "Action not confirmed."
     }
-   }finally{busy=false}
+   }finally{endWork(ticket)}
   }
  }
  fun hasExactDraft(key: String) = key == sendKey && AnuxeveGlobalText.trimmed(draft).isNotEmpty()
 
- fun resolvePending(key:String,cancel:Boolean=false){
-  if(busy||!open||pendingSend!=key||!foreground()||!current())return
-  cancelReview=null;busy=true;trackingError=null;notice=null
+ fun resolvePending(key:String,cancellation:GlobalChatTargetReview?=null){
+  if(working!=null||pendingSend!=key||!owns()||
+     (cancellation!=null&&(cancelReview!==cancellation||cancellation.id!=key)))return
+  val cancel=cancellation!=null
+  val ticket=Any()
+  cancelReview=null;working=ticket;trackingError=null;notice=null
+  fun ownsRecovery()=owns()&&working===ticket&&pendingSend==key
   scope.launch{
    try{
-    if(!current()||!foreground()||pendingSend!=key)return@launch
+    if(!ownsRecovery())return@launch
     val proof=if(cancel){
-     val attempted=bound.cancelAnuxeveGlobalSend(boundary,key)
+     val attempted=bound.cancelAnuxeveGlobalSend(boundary,key,::ownsRecovery)
      currentCoroutineContext().ensureActive()
-     if(!current()||!foreground()||pendingSend!=key)return@launch
+     if(!ownsRecovery())return@launch
      // If the connection dropped after commit, observe the same operation
      // without sending another cancellation (or the original message).
-     attempted.getOrNull() ?: bound.anuxeveGlobalSendReceipt(boundary,key).getOrThrow()
-    }else bound.anuxeveGlobalSendReceipt(boundary,key).getOrThrow()
+     attempted.getOrNull() ?: bound.anuxeveGlobalSendReceipt(boundary,key,::ownsRecovery).getOrThrow()
+    }else bound.anuxeveGlobalSendReceipt(boundary,key,::ownsRecovery).getOrThrow()
     currentCoroutineContext().ensureActive()
-    if(!current()||!foreground()||pendingSend!=key)return@launch
+    if(!ownsRecovery())return@launch
     if(proof.state=="notObserved"){
      if(cancel)trackingError="Cancellation not confirmed. The earlier send is still tracked."
      else notice=if(hasExactDraft(key)) "No receipt yet. You can retry the exact text or cancel if not sent."
       else "No receipt yet. Cancel if not sent before writing a replacement."
     }else{
      bound.forgetGlobalSend(boundary,key)
-     if(!current()||!foreground()||pendingSend!=key)return@launch
+     if(current()&&working===ticket&&sendKey==key){if(proof.state!="cancelled")draft="";sendKey=null}
+     if(!ownsRecovery())return@launch
      pendingSend=null
-     if(sendKey==key){if(proof.state!="cancelled")draft="";sendKey=null}
      confirmedPost=proof.messageId.takeIf { proof.state=="published" }
      if(confirmedPost!=null)latest()
      notice=when(proof.state){
@@ -278,16 +336,16 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
      revision++
     }
    }catch(cancelled:CancellationException){throw cancelled}
-   catch(_:Exception){if(current()&&foreground()){
+   catch(_:Exception){if(ownsRecovery()){
     trackingError=if(cancel)"Couldn’t confirm cancellation. The earlier send is still tracked."
         else "Couldn’t confirm the previous send. It’s still tracked."
    }}
-   finally{busy=false}
+   finally{endWork(ticket)}
   }
  }
  val restored = pendingSend?.takeUnless { hasExactDraft(it) }
- LaunchedEffect(open, restored, trackingReady, lifecycle, busy) {
-    if (open && trackingReady && foreground() && current() && !busy &&
+ LaunchedEffect(open, restored, trackingReady, presented, shownVisit, busy) {
+    if (owns() && trackingReady && working==null &&
         restored != null && restored != autoCheckedPublicSend) {
      autoCheckedPublicSend = restored
      resolvePending(restored)
@@ -295,15 +353,21 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
  }
  // Check the other recovered request only after the public-send receipt had
  // its one chance. This is read-only even if the membership change is still unclear.
- LaunchedEffect(bound,boundary,open,lifecycle,restoredMembershipCheck,membershipReady,trackingReady,busy,restored,autoCheckedPublicSend) {
+ LaunchedEffect(bound,boundary,open,presented,shownVisit,restoredMembershipCheck,membershipReady,trackingReady,busy,restored,autoCheckedPublicSend) {
   val saved=restoredMembershipCheck ?: return@LaunchedEffect
-  if(!open||!foreground()||!current()||!membershipReady||!trackingReady||busy||pendingMembership!=saved||
+  if(!owns()||!membershipReady||!trackingReady||working!=null||pendingMembership!=saved||
       (restored!=null&&restored!=autoCheckedPublicSend))return@LaunchedEffect
   restoredMembershipCheck=null
   membershipAction(saved,send=false)
  }
+ if(!presented)return
  Column(Modifier.fillMaxWidth().padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
-  OutlinedButton(onClick={open=!open;if(!open){latest();actionError=null;notice=null;confirmedPost=null}},enabled=!busy,modifier=Modifier.fillMaxWidth()){Text(if(open)"Close Global Chat" else "Global Chat")}
+  OutlinedButton(onClick={
+   if(shownVisit===visit&&visible()&&working==null){
+    open=!open
+    if(!open){retireVisit();latest()}
+   }
+  },enabled=!busy,modifier=Modifier.fillMaxWidth()){Text(if(open)"Close Global Chat" else "Global Chat")}
   if(open){
    pageError?.let{Text(it,color=MaterialTheme.colorScheme.error)}
    actionError?.let{Text(it,color=MaterialTheme.colorScheme.error)}
@@ -327,11 +391,12 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
         else "The previous send is tracked, but its text wasn’t saved. Check the receipt or cancel if not sent before posting a replacement.",
         style=MaterialTheme.typography.bodySmall)
     TextButton(onClick={resolvePending(key)},enabled=!busy){Text("Check previous send")}
-    TextButton(onClick={cancelReview=key},enabled=!busy){Text("Cancel if not sent")}
+    TextButton(onClick={if(owns()&&working==null&&pendingSend==key)cancelReview=GlobalChatTargetReview(key)},
+        enabled=!busy){Text("Cancel if not sent")}
    }
    if(before.isNotEmpty())Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
-    TextButton(onClick={latest()},enabled=!busy){Text("Latest")}
-    if(newerCursors.isNotEmpty())TextButton(onClick={newer()},enabled=!busy){Text("Newer messages")}
+    TextButton(onClick={if(owns()&&working==null)latest()},enabled=!busy){Text("Latest")}
+    if(newerCursors.isNotEmpty())TextButton(onClick={if(owns()&&working==null)newer()},enabled=!busy){Text("Newer messages")}
    }
    val p=freshPage()
    if(p==null){if(pageError==null)CircularProgressIndicator() else TextButton(onClick={revision++}){Text("Retry feed")}}
@@ -394,12 +459,13 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
         Text(m.content,style=MaterialTheme.typography.bodyMedium)
         if(m.authorId!=owner)TextButton(onClick={
          val live=freshPage()
-         if(!busy&&live!=null&&live.joined&&!live.suspended&&live.messages.any { it.id==m.id&&it.authorId!=owner })report=m.id
+         if(working==null&&live!=null&&live.joined&&!live.suspended&&live.messages.any { it.id==m.id&&it.authorId!=owner })
+          report=GlobalChatTargetReview(m.id)
         },enabled=!busy){Text("Report")}
         else if(p.canRemoveOwnMessages)TextButton(onClick={
          val live=freshPage()
-         if(!busy&&live!=null&&live.joined&&!live.suspended&&live.canRemoveOwnMessages&&
-             live.messages.any { it.id==m.id&&it.authorId==owner }){remove=m.id;actionError=null}
+         if(working==null&&live!=null&&live.joined&&!live.suspended&&live.canRemoveOwnMessages&&
+             live.messages.any { it.id==m.id&&it.authorId==owner }){remove=GlobalChatTargetReview(m.id);actionError=null}
         },enabled=!busy){Text("Remove")}
         HorizontalDivider()
        }
@@ -416,12 +482,18 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
     if(!p.suspended&&restored == null){
      val content=AnuxeveGlobalText.trimmed(draft)
      OutlinedTextField(value=draft,onValueChange={
+      if(!owns()||working!=null||!trackingReady||pendingSend!=null||!membershipReady||pendingMembership!=null)return@OutlinedTextField
       val clipped=AnuxeveGlobalText.clip(it)
       if(AnuxeveGlobalText.trimmed(clipped)!=content){sendKey=null;actionError=null}
       draft=clipped
      },enabled=!busy&&trackingReady&&pendingSend==null&&membershipReady&&pendingMembership==null,label={Text("Public message")},modifier=Modifier.fillMaxWidth(),
        supportingText={Text("${AnuxeveGlobalText.count(draft)} / ${AnuxeveGlobalText.MAX_LENGTH}")})
-     Button(onClick={val key=sendKey?:UUID.randomUUID().toString().also{sendKey=it};act(AnuxeveGlobalAction("send",content=content,clientId=key))},
+     Button(onClick={
+      if(owns()&&working==null&&content==AnuxeveGlobalText.trimmed(draft)){
+       val key=sendKey?:UUID.randomUUID().toString().also{sendKey=it}
+       act(AnuxeveGlobalAction("send",content=content,clientId=key))
+      }
+     },
       enabled=!busy&&trackingReady&&membershipReady&&pendingMembership==null&&content.isNotEmpty()&&(pendingSend==null||pendingSend==sendKey),modifier=Modifier.fillMaxWidth()){
       Text(if(busy)"Confirming…" else if(pendingSend!=null)"Retry same message" else "Send")
      }
@@ -430,35 +502,47 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
   }
  }
  leaveReview?.let { reviewed ->
-  AlertDialog(onDismissRequest={leaveReview=null},title={Text("Leave Global Chat?")},
+  fun dismiss(){if(leaveReview==reviewed)leaveReview=null}
+  AlertDialog(onDismissRequest=::dismiss,title={Text("Leave Global Chat?")},
    text={Text("You’ll stop seeing the feed. Your published messages stay visible to members. You can join again later.")},
    confirmButton={TextButton(enabled=!busy,onClick={
-    leaveReview=null
+    if(!owns()||working!=null||leaveReview!=reviewed)return@TextButton
+    dismiss()
     val latest=freshPage()?.membership
     if(latest?.joined==true&&latest.revision==reviewed.reviewedRevision&&latest.rulesVersion==reviewed.rulesVersion&&
        membershipReady&&pendingMembership==null&&trackingReady&&pendingSend==null){
      membershipAction(reviewed,send=true)
     }else membershipError="Your access changed. Review the current feed before leaving."
    }){Text("Leave Global Chat")}},
-   dismissButton={TextButton(onClick={leaveReview=null}){Text("Stay")}})
+   dismissButton={TextButton(onClick=::dismiss){Text("Stay")}})
  }
- cancelReview?.let{key->
-  AlertDialog(onDismissRequest={cancelReview=null},title={Text("Cancel this public send?")},
+ cancelReview?.let{reviewed->
+  fun dismiss(){if(cancelReview===reviewed)cancelReview=null}
+  AlertDialog(onDismissRequest=::dismiss,title={Text("Cancel this public send?")},
    text={Text("If it hasn’t published, this prevents it from being sent. If it already published, the message stays visible.")},
-   confirmButton={TextButton(onClick={resolvePending(key,cancel=true)},enabled=!busy){Text("Cancel if not sent")}},
-   dismissButton={TextButton(onClick={cancelReview=null}){Text("Keep tracking")}})
+   confirmButton={TextButton(onClick={resolvePending(reviewed.id,cancellation=reviewed)},enabled=!busy){Text("Cancel if not sent")}},
+   dismissButton={TextButton(onClick=::dismiss){Text("Keep tracking")}})
  }
- remove?.let{id->
-  AlertDialog(onDismissRequest={if(!busy)remove=null},title={Text("Remove your public message?")},
+ remove?.let{reviewed->
+  fun dismiss(){if(working==null&&remove===reviewed)remove=null}
+  AlertDialog(onDismissRequest=::dismiss,title={Text("Remove your public message?")},
    text={Column{Text("It will no longer be visible in Global Chat. Existing reports are retained.")
     actionError?.let{Text(it,color=MaterialTheme.colorScheme.error)}
    }},
-   confirmButton={TextButton(onClick={act(AnuxeveGlobalAction("remove",messageId=id))},enabled=!busy){Text("Remove")}},
-   dismissButton={TextButton(onClick={remove=null},enabled=!busy){Text("Cancel")}})
+   confirmButton={TextButton(onClick={act(AnuxeveGlobalAction("remove",messageId=reviewed.id),reviewed)},enabled=!busy){Text("Remove")}},
+   dismissButton={TextButton(onClick=::dismiss,enabled=!busy){Text("Cancel")}})
  }
- report?.let{id->
-  AlertDialog(onDismissRequest={if(!busy)report=null},title={Text("Report public message")},text={
-   Column{actionError?.let{Text(it,color=MaterialTheme.colorScheme.error)};listOf("spam","harassment","unsafe","other").forEach{reason->TextButton(onClick={act(AnuxeveGlobalAction("report",messageId=id,reason=reason))},enabled=!busy){Text(reason.replaceFirstChar{it.uppercase()})}}}
-  },confirmButton={},dismissButton={TextButton(onClick={report=null},enabled=!busy){Text("Cancel")}})
+ report?.let{reviewed->
+  fun dismiss(){if(working==null&&report===reviewed)report=null}
+  AlertDialog(onDismissRequest=::dismiss,title={Text("Report public message")},text={
+   Column{
+    actionError?.let{Text(it,color=MaterialTheme.colorScheme.error)}
+    listOf("spam","harassment","unsafe","other").forEach{reason->
+     TextButton(onClick={act(AnuxeveGlobalAction("report",messageId=reviewed.id,reason=reason),reviewed)},enabled=!busy){
+      Text(reason.replaceFirstChar{it.uppercase()})
+     }
+    }
+   }
+  },confirmButton={},dismissButton={TextButton(onClick=::dismiss,enabled=!busy){Text("Cancel")}})
  }
 }

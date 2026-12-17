@@ -115,6 +115,7 @@ internal fun MirrorRoot(
     session: SessionViewModel,
     repository: PulseRepository,
     readingEnabled: Boolean = true,
+    canReadGlobalChatNow: () -> Boolean = { false },
     onStartCall: ((Conversation, video: Boolean) -> Unit)? = null,
     onActiveCallRoomChanged: (Conversation?) -> Unit = {},
     onOpenLiveRoom: (String, app.pulse.feature.voice.VoiceRoomsEngine.RoomKind) -> Unit,
@@ -747,15 +748,20 @@ internal fun MirrorRoot(
         if (roomShown?.id == id) roomShown = null
     }
 
-    val exploreMayRead by androidx.compose.runtime.rememberUpdatedState(readingEnabled)
-    fun canPresentExploreProfile(): Boolean =
-        exploreMayRead && tab == MirrorTab.Contacts && viewerId != null && repository.viewerId == viewerId &&
+    val contactsMayRead by androidx.compose.runtime.rememberUpdatedState(readingEnabled)
+    val exactGlobalLockCheck by androidx.compose.runtime.rememberUpdatedState(canReadGlobalChatNow)
+    fun canPresentContacts(): Boolean =
+        contactsMayRead && tab == MirrorTab.Contacts && viewerId != null && repository.viewerId == viewerId &&
             lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
-            comparisonWindow.isWindowFocused && openRoom == null && roomShown == null && roomOpenRequest == null &&
+            openRoom == null && roomShown == null && roomOpenRequest == null &&
             viewingStory == null && !updatesOpen && !callsOpen && !channelsOpen && !composerOpen &&
             !kebabOpen && !newChatOpen && !groupOpen && !joinOpen && !archivedOpen && !mentionsOpen && !foldersOpen &&
             rowOptions == null && roomInfoFor == null && managerFor == null && userPageFor == null &&
             !settingsOpen && !profileEditOpen && !profileSavedOpen && !spotlightOpen && themeComparison == null
+    fun canPresentExploreProfile(): Boolean = canPresentContacts() && comparisonWindow.isWindowFocused
+    // Global Chat owns its own native dialogs. They do not turn an otherwise
+    // current Contacts visit into a different app surface.
+    fun canPresentGlobalChat(): Boolean = exactGlobalLockCheck() && canPresentContacts()
 
     fun canCompareRoomTheme(room: String, owner: String, epoch: String): Boolean =
         repository.viewerId == owner && viewerId == owner && repository.attachmentSessionKey() == epoch &&
@@ -987,6 +993,7 @@ internal fun MirrorRoot(
                             onOpenConversation = { openById(it) },
                             onOpenProfile = { userPageFor = it },
                             canPresentExploreProfile = ::canPresentExploreProfile,
+                            canPresentGlobalChat = ::canPresentGlobalChat,
                             onOpenExploreProfile = { peer ->
                                 // A signed result verifies this peer, not permission to navigate
                                 // after the Contacts visit has been covered or left.
