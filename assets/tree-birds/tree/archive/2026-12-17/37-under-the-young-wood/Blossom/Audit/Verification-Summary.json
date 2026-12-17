@@ -1,0 +1,247 @@
+{
+  "views": {
+    "Studio": {
+      "body": "898dcde87ed0479f99faea49fd6fbff6a412f72ca75ac358e78e8c4d98bcc815",
+      "exact_parent": "706970c7579ca1623a9a7dd6a29a906f561bc44a4e2914465d7d55747ebcd67e",
+      "native_checks": 66,
+      "distinct_native_dates": 65,
+      "true_donor_instances": 4341,
+      "recorded_ages": 13,
+      "largest_transfer_element_delta": 6.552218678734789e-07,
+      "adjusted_suspended_blades": 4302,
+      "max_vertical_settling_mm": 26.0,
+      "unchanged_original_cage": {
+        "cage": "71cc8366bb048e877c019b34e2ac720d089cf8ebb16ea22142e4cd8bf9529248",
+        "keys": "8f4e3b9e644911c046cb80f0eefd798dd74b36f55a72365f1df8c637f283a5ae",
+        "cameras": "3bf2276084e1b73a78978855ce78a74dc9e743a3fe6749e3e3baf20e8bcb9bb0",
+        "existing_motion": "1405f7e6d6f1118de45c8f4ef96c2ab16796efd002f5b426eb0d5d980bf99fff",
+        "cage_vertices": 3176339,
+        "key_blocks": 11880
+      },
+      "handoff_frames_and_counts": {
+        "58": 28,
+        "163": 54,
+        "268": 111,
+        "373": 184,
+        "478": 297,
+        "583": 342,
+        "688": 475,
+        "793": 475,
+        "898": 475,
+        "1003": 475,
+        "1108": 475,
+        "1213": 475,
+        "1318": 475
+      },
+      "later_original_young_gaps": {
+        "72": 28,
+        "92": 28,
+        "177": 54,
+        "197": 54,
+        "1332": 475,
+        "1352": 475
+      }
+    },
+    "Profile": {
+      "body": "50e6851b873eeb35fc4ac9b5f21e7ce72f26771b61b3d1b8ae3e98113c2a25a5",
+      "exact_parent": "0350b8f1f25ed981b0c0d5f1cfdbe9f9a98f2b3947afd4cc95cb947c54b589ce",
+      "native_checks": 66,
+      "distinct_native_dates": 65,
+      "true_donor_instances": 4341,
+      "recorded_ages": 13,
+      "largest_transfer_element_delta": 6.552218678734789e-07,
+      "adjusted_suspended_blades": 4302,
+      "max_vertical_settling_mm": 26.0,
+      "unchanged_original_cage": {
+        "cage": "d1b34a4dbcc33b57a94929e5ea7fba31a9b34c000066f41fb5c1430aa99e2a18",
+        "keys": "9b2ea24a5e263dcded12d412ed36e8a98a311f14044ac6701093cfbe75ac10e5",
+        "cameras": "d49ccab2edce758d0491e78145ecc8ec171fb1f96ef5851b63e2855028866896",
+        "existing_motion": "1405f7e6d6f1118de45c8f4ef96c2ab16796efd002f5b426eb0d5d980bf99fff",
+        "cage_vertices": 4363338,
+        "key_blocks": 11274
+      },
+      "handoff_frames_and_counts": {
+        "58": 28,
+        "163": 54,
+        "268": 111,
+        "373": 184,
+        "478": 297,
+        "583": 342,
+        "688": 475,
+        "793": 475,
+        "898": 475,
+        "1003": 475,
+        "1108": 475,
+        "1213": 475,
+        "1318": 475
+      },
+      "later_original_young_gaps": {
+        "72": 28,
+        "92": 28,
+        "177": 54,
+        "197": 54,
+        "1332": 475,
+        "1352": 475
+      }
+    }
+  },
+  "unchanged_canonical_optics": true,
+  "matched_photo_readback": [
+    {
+      "frame": 58,
+      "shot": "pocket0",
+      "RGB_peak_delta_ge_16": 1256,
+      "RGB_mean_peak_delta": 0.3115478723404255,
+      "max_RGB_delta": 48,
+      "source_image_sha256": [
+        "503d657543b0738b7aa27e5be36ef116b644c84fa3d5248b0cd4d980dce2daab",
+        "0b731d4f35ad3c0f7aab6eec4794c556dbf04ede6703c4476d299909ad4bfe6c"
+      ],
+      "matched_projection": [
+        [
+          0.9144286513328552,
+          -0.3092442750930786,
+          0.2611287236213684,
+          0.2058117389678955
+        ],
+        [
+          0.4047471284866333,
+          0.6986629962921143,
+          -0.5899574756622314,
+          -0.1201728880405426
+        ],
+        [
+          -2.0483806650872793e-08,
+          0.6451650857925415,
+          0.7640432119369507,
+          0.38334304094314575
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "matched_optics": [
+        62.0,
+        36.0,
+        24.0,
+        0.0,
+        0.0,
+        false,
+        10.0,
+        2.799999952316284
+      ],
+      "size": [
+        500,
+        376
+      ]
+    },
+    {
+      "frame": 78,
+      "shot": "pocket0",
+      "RGB_peak_delta_ge_16": 72875,
+      "RGB_mean_peak_delta": 26.28223936170213,
+      "max_RGB_delta": 148,
+      "source_image_sha256": [
+        "e80dc2e1f845183e3893401243a58c01c490eb778591b78654c8febe156678e9",
+        "cfb87bdf3291f24c2dd65f375221afaabe009f6fc74b9de3ebd49abfff8f6412"
+      ],
+      "matched_projection": [
+        [
+          0.9144286513328552,
+          -0.3092442750930786,
+          0.2611287236213684,
+          0.2058117389678955
+        ],
+        [
+          0.4047471284866333,
+          0.6986629962921143,
+          -0.5899574756622314,
+          -0.1201728880405426
+        ],
+        [
+          -2.0483806650872793e-08,
+          0.6451650857925415,
+          0.7640432119369507,
+          0.38334304094314575
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "matched_optics": [
+        62.0,
+        36.0,
+        24.0,
+        0.0,
+        0.0,
+        false,
+        10.0,
+        2.799999952316284
+      ],
+      "size": [
+        500,
+        376
+      ]
+    },
+    {
+      "frame": 181,
+      "shot": "pocket1",
+      "RGB_peak_delta_ge_16": 55093,
+      "RGB_mean_peak_delta": 21.68502659574468,
+      "max_RGB_delta": 176,
+      "source_image_sha256": [
+        "d6afece9e1efb9b150d2c66f780f322f195ce64af9e4cce58f4db4c905a29f7f",
+        "90ecc4a7defe9f020258b84f770684e026c733b85ad3ca9d68f366cd03a54971"
+      ],
+      "matched_projection": [
+        [
+          0.9144286513328552,
+          -0.3092442750930786,
+          0.2611287236213684,
+          0.12254242599010468
+        ],
+        [
+          0.4047471284866333,
+          0.6986629962921143,
+          -0.5899574756622314,
+          -0.36217913031578064
+        ],
+        [
+          -2.0483806650872793e-08,
+          0.6451650857925415,
+          0.7640432119369507,
+          0.3915298879146576
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "matched_optics": [
+        62.0,
+        36.0,
+        24.0,
+        0.0,
+        0.0,
+        false,
+        10.0,
+        2.799999952316284
+      ],
+      "size": [
+        500,
+        376
+      ]
+    }
+  ],
+  "same_donor_ids_studio_and_profile": true,
+  "result": "A real originally landed subset across all thirteen earlier winters; original same tree and adult seasonal controls.",
+  "scope": "Measured native sampled data only. No mobile runtime, field-decay or general collision claim."
+}

@@ -1,0 +1,19 @@
+{
+  "scope": "Exact decompressed native path patterns checked without changing the release bytes",
+  "files": [
+    {
+      "filename": "Yoshino-Under-the-Young-Wood-Profile.blend",
+      "bytes": 92007308,
+      "decompressed_bytes": 570038007,
+      "sha256": "50e6851b873eeb35fc4ac9b5f21e7ce72f26771b61b3d1b8ae3e98113c2a25a5",
+      "host_or_private_patterns_found": []
+    },
+    {
+      "filename": "Yoshino-Under-the-Young-Wood-Studio.blend",
+      "bytes": 79158203,
+      "decompressed_bytes": 507192019,
+      "sha256": "898dcde87ed0479f99faea49fd6fbff6a412f72ca75ac358e78e8c4d98bcc815",
+      "host_or_private_patterns_found": []
+    }
+  ]
+}

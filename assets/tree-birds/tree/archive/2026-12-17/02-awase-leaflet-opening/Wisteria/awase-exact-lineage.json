@@ -1,0 +1,21 @@
+{
+  "parent_sha256": "2a9f0d26be36554b730f44b9b0866e9eed573cf38da9250880cf1e16697d1d48",
+  "master_sha256": "828dd4e017e80349c2296a08449b7b04be01a9896b72fa158d7b7a1a97e693b7",
+  "unchanged_datablock_counts": {
+    "objects": 12530,
+    "meshes": 11529,
+    "shape keys": 7536,
+    "actions": 16907,
+    "materials": 87
+  },
+  "identical_inherited_fingerprints": {
+    "plant objects": "abc3927a8b89f383a875b5ca808129e28feb6306b0dcf3f302fac7ac2eb3dba9",
+    "optics": "52946c2b930a161aa72eeaaa29df9b5624da1406f6ca07c2114f2a9657851048",
+    "native editable surfaces": "c34772edb3b79b475a921cd372ccf60bfc3780416e1ee413de18a74d434787c7",
+    "shape coordinates": "440878445e3161b16c52d3b7069c4f722e4acf75bbc4a42754ebba06100db1fa",
+    "stored action curves": "4b9f49f5d39c61597705e88534bf16162a5848db2af748219a0881ca1fa82c98",
+    "original scene and calendar": "fb5fd7da0307ef6635738c28b7442f011c2c5bbb82f740e350a6b8d18976fa4b",
+    "assigned materials and existing optics": "7fcb1179d467c7601d770a848e539f67e692da4ac4a7f2263cd13119e953ec7d"
+  },
+  "scope": "Normalized exact SHA comparison of stored object and camera settings, polygon and edge topology, original shape positions, actions, scene ranges and timeline strips, stored material-node links/values. Excludes only added Awase colour encoding and its new modifier. Cover film remount without app or global collision claim."
+}

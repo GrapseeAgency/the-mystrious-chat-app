@@ -1,0 +1,374 @@
+{
+  "parent_sha256": "341d4004c814c45454a9a1a998afaef71274399b3852304341b6b9cabf16a32e",
+  "actors": 12,
+  "station_dates": 3027613,
+  "source_fixtures": "The committed native seasonal/flight node output fields using each original base station record. Not a full Crown particle simulation.",
+  "rows": {
+    "2698": {
+      "attached_or_not_detached": 33645,
+      "airborne_or_finishing": 0,
+      "visible_wings": 90,
+      "attached_visible_wings": 90
+    },
+    "2775": {
+      "attached_or_not_detached": 33675,
+      "airborne_or_finishing": 0,
+      "visible_wings": 90,
+      "attached_visible_wings": 26
+    },
+    "2816": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 131,
+      "visible_wings": 90,
+      "attached_visible_wings": 0
+    },
+    "2820": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 90,
+      "attached_visible_wings": 0
+    },
+    "2820.5": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 90,
+      "attached_visible_wings": 0
+    },
+    "2821": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 90,
+      "attached_visible_wings": 0
+    },
+    "2821.5": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 90,
+      "attached_visible_wings": 0
+    },
+    "2822": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 90,
+      "attached_visible_wings": 0
+    },
+    "2822.5": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 90,
+      "attached_visible_wings": 0
+    },
+    "2823": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 90,
+      "attached_visible_wings": 0
+    },
+    "2823.5": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 90,
+      "attached_visible_wings": 0
+    },
+    "2824": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 90,
+      "attached_visible_wings": 0
+    },
+    "2824.5": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 90,
+      "attached_visible_wings": 0
+    },
+    "2825": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 90,
+      "attached_visible_wings": 0
+    },
+    "2825.5": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 90,
+      "attached_visible_wings": 0
+    },
+    "2826": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 0,
+      "attached_visible_wings": 0
+    },
+    "2826.5": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 0,
+      "attached_visible_wings": 0
+    },
+    "2827": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 0,
+      "attached_visible_wings": 0
+    },
+    "2827.5": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 0,
+      "attached_visible_wings": 0
+    },
+    "2828": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 0,
+      "attached_visible_wings": 0
+    },
+    "2828.5": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 0,
+      "attached_visible_wings": 0
+    },
+    "2829": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 0,
+      "attached_visible_wings": 0
+    },
+    "2829.5": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 0,
+      "attached_visible_wings": 0
+    },
+    "2830": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 0,
+      "attached_visible_wings": 0
+    },
+    "2830.5": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 0,
+      "attached_visible_wings": 0
+    },
+    "2831": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 0,
+      "attached_visible_wings": 0
+    },
+    "2831.5": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 0,
+      "attached_visible_wings": 0
+    },
+    "2832": {
+      "attached_or_not_detached": 330,
+      "airborne_or_finishing": 0,
+      "visible_wings": 0,
+      "attached_visible_wings": 0
+    },
+    "2846": {
+      "attached_or_not_detached": 26775,
+      "airborne_or_finishing": 0,
+      "visible_wings": 0,
+      "attached_visible_wings": 0
+    },
+    "2897": {
+      "attached_or_not_detached": 30499,
+      "airborne_or_finishing": 0,
+      "visible_wings": 90,
+      "attached_visible_wings": 90
+    },
+    "2972": {
+      "attached_or_not_detached": 24824,
+      "airborne_or_finishing": 4189,
+      "visible_wings": 90,
+      "attached_visible_wings": 0
+    },
+    "2996": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 128,
+      "visible_wings": 90,
+      "attached_visible_wings": 0
+    },
+    "2999": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 90,
+      "attached_visible_wings": 0
+    },
+    "2999.5": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 90,
+      "attached_visible_wings": 0
+    },
+    "3000": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 90,
+      "attached_visible_wings": 0
+    },
+    "3000.5": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 90,
+      "attached_visible_wings": 0
+    },
+    "3001": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 90,
+      "attached_visible_wings": 0
+    },
+    "3001.5": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 90,
+      "attached_visible_wings": 0
+    },
+    "3002": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 90,
+      "attached_visible_wings": 0
+    },
+    "3002.5": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 90,
+      "attached_visible_wings": 0
+    },
+    "3003": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 90,
+      "attached_visible_wings": 0
+    },
+    "3003.5": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 90,
+      "attached_visible_wings": 0
+    },
+    "3004": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 90,
+      "attached_visible_wings": 0
+    },
+    "3004.5": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 90,
+      "attached_visible_wings": 0
+    },
+    "3005": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 90,
+      "attached_visible_wings": 0
+    },
+    "3005.5": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 90,
+      "attached_visible_wings": 0
+    },
+    "3006": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 0,
+      "attached_visible_wings": 0
+    },
+    "3006.5": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 0,
+      "attached_visible_wings": 0
+    },
+    "3007": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 0,
+      "attached_visible_wings": 0
+    },
+    "3007.5": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 0,
+      "attached_visible_wings": 0
+    },
+    "3008": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 0,
+      "attached_visible_wings": 0
+    },
+    "3008.5": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 0,
+      "attached_visible_wings": 0
+    },
+    "3009": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 0,
+      "attached_visible_wings": 0
+    },
+    "3009.5": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 0,
+      "attached_visible_wings": 0
+    },
+    "3010": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 0,
+      "attached_visible_wings": 0
+    },
+    "3010.5": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 0,
+      "attached_visible_wings": 0
+    },
+    "3011": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 0,
+      "attached_visible_wings": 0
+    },
+    "3011.5": {
+      "attached_or_not_detached": 0,
+      "airborne_or_finishing": 0,
+      "visible_wings": 0,
+      "attached_visible_wings": 0
+    },
+    "3012": {
+      "attached_or_not_detached": 309,
+      "airborne_or_finishing": 0,
+      "visible_wings": 0,
+      "attached_visible_wings": 0
+    },
+    "3026": {
+      "attached_or_not_detached": 24094,
+      "airborne_or_finishing": 0,
+      "visible_wings": 0,
+      "attached_visible_wings": 0
+    },
+    "3098": {
+      "attached_or_not_detached": 26638,
+      "airborne_or_finishing": 0,
+      "visible_wings": 90,
+      "attached_visible_wings": 90
+    }
+  }
+}

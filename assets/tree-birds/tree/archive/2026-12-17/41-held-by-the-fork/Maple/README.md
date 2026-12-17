@@ -1,0 +1,13 @@
+# Maple | Held by the Fork
+
+The bare branch tips of the same Japanese maple yield a little and then come back to their old forks. The planted base does not move. After the older transient sway curves stop, this pass brings a restrained, locally varied breeze into the two existing dormant intervals. It only adds three temporary fields based on the native tree’s prior wind patterns. The first shoot, fuller green crown, autumn flights, exact weathered leaves on the moss and original camera work remain.
+
+Scene frames **2820–2831** and **2999–3011** already have no attached or airborne leaves and no attached wing seeds in the sampled native calendar. Earlier wings already on the ground remain. The signed **2824** and **3004** winter poses remain exact. The next flush begins on the original clocks. Nothing moves during those two new intervals by shifting the registered soil, switching the tree, or adding a new camera.
+
+- **Native readback:** **16,133,922** sampled woody/site vertex-date observations, and **654,906** additional checks of the largest mature moss-litter emitter. The sampled root and litter remain exact. Peak outer-wood displacement is **13.61 mm**. All **72** old camera registrations and **606,289** original animation keys compare exactly.
+- **Review optics:** At source frame **3008** the before/after comparisons use the same native *MC* portrait and a fixed proof-only close lens. The moved twig is present in the original tree, not cut in or rebuilt. The [optics ledger](checks/matched-optics.json) records each exact photograph hash; previews are separate.
+- **How to read it:** Open the native *Between the Lobes* scene, play frames 2999–3011, and use the original mature portrait layer or the original landscape view. The little motion should read at the ends, not as the whole trunk swinging.
+
+Research on broadleaf [dormant and foliated crown movement](https://doi.org/10.3390/f15020247) and [separate leaf flutter and branch motion](https://doi.org/10.1098/rsif.2018.0010) informs the visual distinction. This is not measured wind mechanics for *Acer palmatum*, a full new four-season clip, or app output. It is a verified narrow movement pass on the same complete editable sequence.
+
+Parent: [Staying with the Moss on main](https://github.com/GrapseeAgency/the-mystrious-chat-app/commit/2e15fa0829b5780c6c5b1332a5451a6c7e909bb5), exact SHA-256 `341d4004c814c45454a9a1a998afaef71274399b3852304341b6b9cabf16a32e`. New editable SHA-256 `45bc4934776d60f28b9d35c9a517501a6db7dd6ee047fd58795db29a8d46fdb4`. [Original lineage](checks/unchanged-lineage.json) · [Native readback](checks/native-winter.json) · [Original leaf calendar](checks/bare-calendar.json) · [Reproduce](Source/REPRODUCE.md) · [Checksums](SHA256SUMS).

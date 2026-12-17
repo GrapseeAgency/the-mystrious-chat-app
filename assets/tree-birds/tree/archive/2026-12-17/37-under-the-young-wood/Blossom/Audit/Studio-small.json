@@ -1,0 +1,120 @@
+{
+  "source_sha256": "706970c7579ca1623a9a7dd6a29a906f561bc44a4e2914465d7d55747ebcd67e",
+  "target_sha256": "898dcde87ed0479f99faea49fd6fbff6a412f72ca75ac358e78e8c4d98bcc815",
+  "batch": "small",
+  "exact_original_data": {
+    "cage": "71cc8366bb048e877c019b34e2ac720d089cf8ebb16ea22142e4cd8bf9529248",
+    "keys": "8f4e3b9e644911c046cb80f0eefd798dd74b36f55a72365f1df8c637f283a5ae",
+    "cameras": "3bf2276084e1b73a78978855ce78a74dc9e743a3fe6749e3e3baf20e8bcb9bb0",
+    "existing_motion": "1405f7e6d6f1118de45c8f4ef96c2ab16796efd002f5b426eb0d5d980bf99fff",
+    "cage_vertices": 3176339,
+    "key_blocks": 11880
+  },
+  "samples": [
+    {
+      "frame": 57.5,
+      "inherited_instances_matched": 59,
+      "carried": 0,
+      "removed_ground": 0
+    },
+    {
+      "frame": 58,
+      "inherited_instances_matched": 29,
+      "carried": 28,
+      "removed_ground": 28,
+      "largest_handoff_matrix_element_delta": 5.412624091150064e-07,
+      "matched_exact_original_ids": 28
+    },
+    {
+      "frame": 72,
+      "inherited_instances_matched": 0,
+      "carried": 28,
+      "removed_ground": 0
+    },
+    {
+      "frame": 92,
+      "inherited_instances_matched": 1,
+      "carried": 28,
+      "removed_ground": 0
+    },
+    {
+      "frame": 162.5,
+      "inherited_instances_matched": 138,
+      "carried": 0,
+      "removed_ground": 0
+    },
+    {
+      "frame": 163,
+      "inherited_instances_matched": 80,
+      "carried": 54,
+      "removed_ground": 54,
+      "largest_handoff_matrix_element_delta": 5.066394805908203e-07,
+      "matched_exact_original_ids": 54
+    },
+    {
+      "frame": 177,
+      "inherited_instances_matched": 0,
+      "carried": 54,
+      "removed_ground": 0
+    },
+    {
+      "frame": 197,
+      "inherited_instances_matched": 8,
+      "carried": 54,
+      "removed_ground": 0
+    },
+    {
+      "frame": 267.5,
+      "inherited_instances_matched": 286,
+      "carried": 0,
+      "removed_ground": 0
+    },
+    {
+      "frame": 268,
+      "inherited_instances_matched": 163,
+      "carried": 111,
+      "removed_ground": 111,
+      "largest_handoff_matrix_element_delta": 5.960464477539062e-07,
+      "matched_exact_original_ids": 111
+    },
+    {
+      "frame": 282,
+      "inherited_instances_matched": 0,
+      "carried": 111,
+      "removed_ground": 0
+    },
+    {
+      "frame": 302,
+      "inherited_instances_matched": 22,
+      "carried": 111,
+      "removed_ground": 0
+    },
+    {
+      "frame": 372.5,
+      "inherited_instances_matched": 452,
+      "carried": 0,
+      "removed_ground": 0
+    },
+    {
+      "frame": 373,
+      "inherited_instances_matched": 250,
+      "carried": 184,
+      "removed_ground": 184,
+      "largest_handoff_matrix_element_delta": 5.960464477539062e-07,
+      "matched_exact_original_ids": 184
+    },
+    {
+      "frame": 387,
+      "inherited_instances_matched": 0,
+      "carried": 184,
+      "removed_ground": 0
+    },
+    {
+      "frame": 407,
+      "inherited_instances_matched": 30,
+      "carried": 184,
+      "removed_ground": 0
+    }
+  ],
+  "scope": "Registered exact hand-over matrices, original XY retained, and bounded vertical easing toward the original turf, not a grass collision simulation or field measurement."
+}

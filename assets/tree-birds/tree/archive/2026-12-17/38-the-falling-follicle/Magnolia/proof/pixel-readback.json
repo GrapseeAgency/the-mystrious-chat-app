@@ -1,0 +1,49 @@
+{
+  "comparisons": {
+    "Before": {
+      "dimensions": [
+        360,
+        360
+      ],
+      "pixels": 129600,
+      "changed_pixels": 0,
+      "pixels_greater_than_12_levels": 0,
+      "largest_encoded_channel_difference": 0
+    },
+    "Late": {
+      "dimensions": [
+        360,
+        360
+      ],
+      "pixels": 129600,
+      "changed_pixels": 21762,
+      "pixels_greater_than_12_levels": 3722,
+      "largest_encoded_channel_difference": 169
+    },
+    "Turning": {
+      "dimensions": [
+        286,
+        564
+      ],
+      "pixels": 161304,
+      "changed_pixels": 3439,
+      "pixels_greater_than_12_levels": 35,
+      "largest_encoded_channel_difference": 177,
+      "inherited_phone_alpha_margins": [
+        {
+          "left": 9,
+          "right": 3,
+          "top": 120,
+          "bottom": 14
+        },
+        {
+          "left": 9,
+          "right": 3,
+          "top": 120,
+          "bottom": 14
+        }
+      ]
+    }
+  },
+  "scope": "Native Blender images at deliberately matched optics; only temporary image checksums and summary evidence publish. No device or system-level crop guarantee."
+}

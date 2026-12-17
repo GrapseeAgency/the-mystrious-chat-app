@@ -1,0 +1,12 @@
+{
+  "original_native_save": {
+    "bytes": 108945842,
+    "sha256": "db4e0a19cfd7f6195e1f2c45487affd2dc6ce27cdd163bd33d68ce6901741da4"
+  },
+  "portable_blender": {
+    "bytes": 92007308,
+    "sha256": "50e6851b873eeb35fc4ac9b5f21e7ce72f26771b61b3d1b8ae3e98113c2a25a5"
+  },
+  "decompressed_SHA256_both": "8658e18dbb56d7b8fc0587b72bec28bbb165ac518825d43402b1dcd476a9e8b5",
+  "same_native_decoded_scene": true
+}

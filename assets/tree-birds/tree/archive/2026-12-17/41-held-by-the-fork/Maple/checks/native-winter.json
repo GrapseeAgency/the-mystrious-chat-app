@@ -1,0 +1,1812 @@
+{
+  "new_master_sha256": "45bc4934776d60f28b9d35c9a517501a6db7dd6ee047fd58795db29a8d46fdb4",
+  "parent_sha256": "341d4004c814c45454a9a1a998afaef71274399b3852304341b6b9cabf16a32e",
+  "checks": "Native readback of old and new common-lattice support; exact original active curves preserved. Ground positions and occupancy checked in the original moss point/instance graph after each candidate cage. Checked inactive source frames and exact signed winter holds.",
+  "baselines_literal_same_on_checked_inactive_poses": true,
+  "original_action_curves_bit_exact": true,
+  "ground_positions_and_mask_bit_exact": true,
+  "original_winter_anchors_exact": [
+    2824,
+    3004
+  ],
+  "active_regions": [
+    [
+      2820,
+      2824,
+      2831,
+      0.9
+    ],
+    [
+      2999,
+      3004,
+      3011,
+      1.0
+    ]
+  ],
+  "checked_vertex_date_observations": 16133922,
+  "checked_ground_point_dates": 654906,
+  "worst_root_position_delta_mm": 0.0,
+  "peak_outer_wood_motion_mm": 13.612607074526139,
+  "close_optic_actual_wood_aim": {
+    "station_row": 112301,
+    "quiet_xyz_m": [
+      -0.659302830696106,
+      -2.83945369720459,
+      4.052968978881836
+    ],
+    "moving_xyz_m": [
+      -0.6692396402359009,
+      -2.8343772888183594,
+      4.052104949951172
+    ],
+    "moved_mm": 11.19181182503418,
+    "frame": 3008,
+    "actor": "Acer | annual wood 4"
+  },
+  "frames": {
+    "1": {
+      "after_minus_before_outer_peak_mm": 0.0,
+      "outer_p90_mm": 0.0,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "124": {
+      "after_minus_before_outer_peak_mm": 0.0,
+      "outer_p90_mm": 0.0,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "760": {
+      "after_minus_before_outer_peak_mm": 0.0,
+      "outer_p90_mm": 0.0,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "2698": {
+      "after_minus_before_outer_peak_mm": 0.0,
+      "outer_p90_mm": 0.0,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "2775": {
+      "after_minus_before_outer_peak_mm": 0.0,
+      "outer_p90_mm": 0.0,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "2819.5": {
+      "after_minus_before_outer_peak_mm": 0.0,
+      "outer_p90_mm": 0.0,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "2820": {
+      "after_minus_before_outer_peak_mm": 0.0,
+      "outer_p90_mm": 0.0,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "2821": {
+      "after_minus_before_outer_peak_mm": 2.1809960875374386,
+      "outer_p90_mm": 1.2602774789158016,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 0.3108600477239781,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 2.1758985793137633,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 2.1809960875374386,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 2.1761036308715513,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 1.6159693347105606,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "2822": {
+      "after_minus_before_outer_peak_mm": 4.287206491120898,
+      "outer_p90_mm": 2.221261552789729,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 0.9129594438818293,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 4.166987557860852,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 4.2563359987623155,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 4.287206491120898,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 3.689558972411761,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "2823": {
+      "after_minus_before_outer_peak_mm": 3.2718145695498593,
+      "outer_p90_mm": 2.3249600732817237,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 0.8707358329231812,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 3.2589002270024032,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 3.2718145695498593,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 3.2687549130178795,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 2.8356375146748687,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "2824": {
+      "after_minus_before_outer_peak_mm": 0.0,
+      "outer_p90_mm": 0.0,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "2825": {
+      "after_minus_before_outer_peak_mm": 2.3643425104017863,
+      "outer_p90_mm": 1.1779294116842622,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 0.2083270210459524,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 2.3643425104017863,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 2.356179095858761,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 2.360287979334556,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 1.8101709037595268,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "2826": {
+      "after_minus_before_outer_peak_mm": 8.664047784074736,
+      "outer_p90_mm": 4.094073037921512,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 1.056684897568267,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 8.664047784074736,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 8.635609729395643,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 8.63951821773281,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 7.354177507795274,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "2827": {
+      "after_minus_before_outer_peak_mm": 12.251551192962337,
+      "outer_p90_mm": 6.061314275148083,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 2.3881814481592234,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 11.710651040959592,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 12.103646924035152,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 12.251551192962337,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 10.674454628557196,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "2827.5": {
+      "after_minus_before_outer_peak_mm": 11.249021781559193,
+      "outer_p90_mm": 6.204316598487416,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 2.6181211868833474,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 11.120754325406084,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 11.215667017025929,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 11.249021781559193,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 9.382634908522698,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "2828": {
+      "after_minus_before_outer_peak_mm": 10.54350128876215,
+      "outer_p90_mm": 6.983256456742428,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 2.8851173246166835,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 10.54350128876215,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 10.531739336466286,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 10.437135157066292,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 8.143780541735563,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "2829": {
+      "after_minus_before_outer_peak_mm": 7.183928433124343,
+      "outer_p90_mm": 5.28883629669521,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 2.0610463347381573,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 6.683484081008319,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 7.058765205965338,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 7.183928433124343,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 5.709812878997504,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "2830": {
+      "after_minus_before_outer_peak_mm": 3.0896615394204576,
+      "outer_p90_mm": 1.5771945956198419,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 0.34973373913429534,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 3.08534749155066,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 3.0896615394204576,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 3.078021022312218,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 2.5617705241950977,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "2831": {
+      "after_minus_before_outer_peak_mm": 0.0,
+      "outer_p90_mm": 0.0,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "2831.5": {
+      "after_minus_before_outer_peak_mm": 0.0,
+      "outer_p90_mm": 0.0,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "2846": {
+      "after_minus_before_outer_peak_mm": 0.0,
+      "outer_p90_mm": 0.0,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "2897": {
+      "after_minus_before_outer_peak_mm": 0.0,
+      "outer_p90_mm": 0.0,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "2972": {
+      "after_minus_before_outer_peak_mm": 0.0,
+      "outer_p90_mm": 0.0,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "2998.5": {
+      "after_minus_before_outer_peak_mm": 0.0,
+      "outer_p90_mm": 0.0,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "2999": {
+      "after_minus_before_outer_peak_mm": 0.0,
+      "outer_p90_mm": 0.0,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "3000": {
+      "after_minus_before_outer_peak_mm": 1.7565822412075691,
+      "outer_p90_mm": 1.0362408579686948,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 0.26526156521309907,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 1.754555126510252,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 1.7565822412075691,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 1.7510755893317356,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 1.303832246091731,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "3001": {
+      "after_minus_before_outer_peak_mm": 3.576272980367559,
+      "outer_p90_mm": 1.7498286050663552,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 0.43378661910787997,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 3.576272980367559,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 3.5709188191775363,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 3.5706503925333584,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 3.0311846923988126,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "3002": {
+      "after_minus_before_outer_peak_mm": 5.485527448271092,
+      "outer_p90_mm": 3.374015750373076,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 1.350133498056669,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 5.437924615965827,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 5.476689017916223,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 5.485527448271092,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 4.658060699070787,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "3003": {
+      "after_minus_before_outer_peak_mm": 2.524723865608326,
+      "outer_p90_mm": 1.8713888517201305,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 0.6874929644000569,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 2.516533076385114,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 2.524723865608326,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 2.5211054042740333,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 2.2039036019461613,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "3004": {
+      "after_minus_before_outer_peak_mm": 0.0,
+      "outer_p90_mm": 0.0,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "3005": {
+      "after_minus_before_outer_peak_mm": 2.6273968890416657,
+      "outer_p90_mm": 1.3089173472937488,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 0.23136657166654875,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 2.6273968890416657,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 2.6179330931351714,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 2.622273749405657,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 2.0113690700384326,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "3006": {
+      "after_minus_before_outer_peak_mm": 9.627023040975969,
+      "outer_p90_mm": 4.548960617526185,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 1.1742301098473475,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 9.627023040975969,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 9.595135221223654,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 9.599812012670379,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 8.171211328825887,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "3007": {
+      "after_minus_before_outer_peak_mm": 13.612607074526139,
+      "outer_p90_mm": 6.734921901690556,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 2.653749619557007,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 13.011283756645566,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 13.4483400912167,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 13.612607074526139,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 11.861095094532724,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "3007.5": {
+      "after_minus_before_outer_peak_mm": 12.499368985311666,
+      "outer_p90_mm": 6.893858788479646,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 2.909217025075446,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 12.35612822136053,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 12.461573753159767,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 12.499368985311666,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 10.424724390669935,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "3008": {
+      "after_minus_before_outer_peak_mm": 11.71518081510954,
+      "outer_p90_mm": 7.75927719421428,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 3.2056060796635166,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 11.71518081510954,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 11.701776923046856,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 11.596724400432716,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 9.048750829898747,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "3009": {
+      "after_minus_before_outer_peak_mm": 7.981844408567078,
+      "outer_p90_mm": 5.876488891382655,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 2.2899798775850004,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 7.42539373360721,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 7.843320397068759,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 7.981844408567078,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 6.343482401510027,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "3010": {
+      "after_minus_before_outer_peak_mm": 3.4320420898321524,
+      "outer_p90_mm": 1.752444884860967,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 0.38880787335032746,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 3.428028005631835,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 3.4320420898321524,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 3.4194832958429027,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 2.8462682587696784,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "3011": {
+      "after_minus_before_outer_peak_mm": 0.0,
+      "outer_p90_mm": 0.0,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "3011.5": {
+      "after_minus_before_outer_peak_mm": 0.0,
+      "outer_p90_mm": 0.0,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "3026": {
+      "after_minus_before_outer_peak_mm": 0.0,
+      "outer_p90_mm": 0.0,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "3098": {
+      "after_minus_before_outer_peak_mm": 0.0,
+      "outer_p90_mm": 0.0,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        }
+      }
+    },
+    "3120": {
+      "after_minus_before_outer_peak_mm": 0.0,
+      "outer_p90_mm": 0.0,
+      "moss_placement_population_exact": true,
+      "actor": {
+        "Wood 1c73bbb2b483902c68e1709e": {
+          "vertices": 144,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | buttress roots · 8 buried tips": {
+          "vertices": 1248,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | Pendant bough and low sprays": {
+          "vertices": 3359,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 2": {
+          "vertices": 50192,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 3": {
+          "vertices": 104840,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | annual wood 4": {
+          "vertices": 222520,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        },
+        "Acer | renewal on source sockets": {
+          "vertices": 1838,
+          "peak_delta_mm": 0.0,
+          "ground_region_exact": true
+        }
+      }
+    }
+  }
+}

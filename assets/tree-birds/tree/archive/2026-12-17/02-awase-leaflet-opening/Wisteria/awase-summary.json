@@ -1,0 +1,18 @@
+{
+  "parent_sha256": "2a9f0d26be36554b730f44b9b0866e9eed573cf38da9250880cf1e16697d1d48",
+  "parent_commit": "2e15fa0829b5780c6c5b1332a5451a6c7e909bb5",
+  "master_sha256": "828dd4e017e80349c2296a08449b7b04be01a9896b72fa158d7b7a1a97e693b7",
+  "added_phase_instances": 2046,
+  "branches": 6,
+  "edited_leaf_rigs": 716,
+  "phases": {
+    "Training": 635,
+    "First adult spring": 701,
+    "Next adult spring": 710
+  },
+  "unchanged_original_seat_vertices_per_checked_stored_mask": 46840,
+  "independent_native_samples": 126,
+  "final_modifier_stack_controls": 18,
+  "maximum_sampled_active_leaflet_offset_mm": 4.507673,
+  "scope": "New reversible unfolding field only, within the established editorial botanical calendar."
+}

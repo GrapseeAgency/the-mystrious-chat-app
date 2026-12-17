@@ -1,0 +1,232 @@
+[
+  {
+    "key": "close",
+    "same_native_optics": true,
+    "pixels_over_3": 185155,
+    "mean_abs_rgb_change": 20.551865548980935,
+    "max_abs": 188,
+    "changed_bbox": [
+      0,
+      0,
+      519,
+      389
+    ],
+    "before": {
+      "source_master_sha256": "341d4004c814c45454a9a1a998afaef71274399b3852304341b6b9cabf16a32e",
+      "role": "before",
+      "png": "6c7997133465c0488da4703c285bea78637efd7784411a199e1ee4d4adc8a739",
+      "settings": {
+        "scene": "Maple | Between the Lobes",
+        "frame": 3008,
+        "layer": "Maple portrait · first fork to crown",
+        "camera": "Unstored dormant wood review lens",
+        "matrix": [
+          [
+            0.9812007546424866,
+            -0.03283858299255371,
+            0.19017542898654938,
+            -0.5068455338478088
+          ],
+          [
+            0.19298981130123138,
+            0.16695812344551086,
+            -0.9668920040130615,
+            -3.6145787239074707
+          ],
+          [
+            6.0077383068346535e-09,
+            0.9854170680046082,
+            0.17015694081783295,
+            4.189378261566162
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "lens": 78.0,
+        "ortho": 6.0,
+        "focus": 0.8016667366027832,
+        "aperture": 2.799999952316284,
+        "shift": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          520,
+          390,
+          5
+        ],
+        "exposure": -0.18000000715255737
+      }
+    },
+    "after": {
+      "source_master_sha256": "45bc4934776d60f28b9d35c9a517501a6db7dd6ee047fd58795db29a8d46fdb4",
+      "role": "after",
+      "png": "a87a77a81ebb37aa88488d1c93cb932c34f2dccae01a6cc0ed74d3fcb456e703",
+      "settings": {
+        "scene": "Maple | Between the Lobes",
+        "frame": 3008,
+        "layer": "Maple portrait · first fork to crown",
+        "camera": "Unstored dormant wood review lens",
+        "matrix": [
+          [
+            0.9812007546424866,
+            -0.03283858299255371,
+            0.19017542898654938,
+            -0.5068455338478088
+          ],
+          [
+            0.19298981130123138,
+            0.16695812344551086,
+            -0.9668920040130615,
+            -3.6145787239074707
+          ],
+          [
+            6.0077383068346535e-09,
+            0.9854170680046082,
+            0.17015694081783295,
+            4.189378261566162
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "lens": 78.0,
+        "ortho": 6.0,
+        "focus": 0.8016667366027832,
+        "aperture": 2.799999952316284,
+        "shift": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          520,
+          390,
+          5
+        ],
+        "exposure": -0.18000000715255737
+      }
+    }
+  },
+  {
+    "key": "phone",
+    "same_native_optics": true,
+    "pixels_over_3": 17332,
+    "mean_abs_rgb_change": 0.7583196581196581,
+    "max_abs": 47,
+    "changed_bbox": [
+      9,
+      259,
+      299,
+      513
+    ],
+    "before": {
+      "source_master_sha256": "341d4004c814c45454a9a1a998afaef71274399b3852304341b6b9cabf16a32e",
+      "role": "before",
+      "png": "1ca7892487c3678e61877a24e2fdac93439dcb53bf56ccdd2bf6b4a34ef2d96a",
+      "settings": {
+        "scene": "Maple | Between the Lobes",
+        "frame": 3008,
+        "layer": "Maple portrait · first fork to crown",
+        "camera": "Maple | In the Same Clearing · MC · the same growing crown ·",
+        "matrix": [
+          [
+            0.9986295104026794,
+            -0.010702499188482761,
+            0.05122995749115944,
+            2.480809211730957
+          ],
+          [
+            0.0523359514772892,
+            0.2042158544063568,
+            -0.9775258898735046,
+            -46.7552490234375
+          ],
+          [
+            2.7319413398174675e-10,
+            0.9788673520088196,
+            0.2044961154460907,
+            13.060033798217773
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "lens": 62.0,
+        "ortho": 7.3933210372924805,
+        "focus": 10.0,
+        "aperture": 2.799999952316284,
+        "shift": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          300,
+          650,
+          5
+        ],
+        "exposure": -0.18000000715255737
+      }
+    },
+    "after": {
+      "source_master_sha256": "45bc4934776d60f28b9d35c9a517501a6db7dd6ee047fd58795db29a8d46fdb4",
+      "role": "after",
+      "png": "886defa59c15af6f5ef3e030ce8220ff0e61f614c6991d5abf284f0d94da6278",
+      "settings": {
+        "scene": "Maple | Between the Lobes",
+        "frame": 3008,
+        "layer": "Maple portrait · first fork to crown",
+        "camera": "Maple | In the Same Clearing · MC · the same growing crown ·",
+        "matrix": [
+          [
+            0.9986295104026794,
+            -0.010702499188482761,
+            0.05122995749115944,
+            2.480809211730957
+          ],
+          [
+            0.0523359514772892,
+            0.2042158544063568,
+            -0.9775258898735046,
+            -46.7552490234375
+          ],
+          [
+            2.7319413398174675e-10,
+            0.9788673520088196,
+            0.2044961154460907,
+            13.060033798217773
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "lens": 62.0,
+        "ortho": 7.3933210372924805,
+        "focus": 10.0,
+        "aperture": 2.799999952316284,
+        "shift": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          300,
+          650,
+          5
+        ],
+        "exposure": -0.18000000715255737
+      }
+    }
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "parent_commit": "2e15fa0829b5780c6c5b1332a5451a6c7e909bb5",
+  "parent_tag": "tree-magnolia-37r-from-the-ground",
+  "parent_SHA256": "8c9df85f8475c5a14632b56fb4ff289c8df50d77f07b2952a73ea132e0ba9eb1",
+  "master_SHA256": "002fa23474244fcae5739b3ac081c2a03ab86849b94708885104d7693c6ceb52",
+  "master_bytes": 103746380,
+  "Blender_version": "4.3.2",
+  "actors": [
+    {
+      "scene": "01 • Magnolia | Orchard",
+      "actor": "Field / Fruit set",
+      "previous_group": "After the cup • sparse fruits",
+      "active_group": "01 • The Falling Follicle · old fruit sites",
+      "ground_datum_local_m": 0.0,
+      "ground_datum_world_m": 0.0,
+      "station_count": 28,
+      "release_day_range": [
+        288,
+        304
+      ],
+      "release_duration_model_days": [
+        0.66,
+        0.91
+      ],
+      "allowed_hull_dry_contraction": 0.06,
+      "retire_at_old_winter_cutoff": 314
+    },
+    {
+      "scene": "04 • Anuxeve | Light-trained form",
+      "actor": "Profile / Fruit set",
+      "previous_group": "After the cup • sparse fruits",
+      "active_group": "04 • The Falling Follicle · old fruit sites",
+      "ground_datum_local_m": 0.0,
+      "ground_datum_world_m": -0.044,
+      "station_count": 12,
+      "release_day_range": [
+        288,
+        304
+      ],
+      "release_duration_model_days": [
+        0.66,
+        0.91
+      ],
+      "allowed_hull_dry_contraction": 0.06,
+      "retire_at_old_winter_cutoff": 314
+    }
+  ]
+}

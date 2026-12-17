@@ -1,0 +1,24 @@
+{
+  "publication_scope": "Exact editable, authoring and native verification only. No images or films in this folder.",
+  "review_images_separate": {
+    "old": [
+      "Before",
+      "Late",
+      "Turning"
+    ],
+    "new": [
+      "After-release",
+      "Before",
+      "In-air",
+      "Late",
+      "Seedbed",
+      "Turning"
+    ]
+  },
+  "paired_native_controls": [
+    "Before",
+    "Late",
+    "Turning"
+  ],
+  "master_SHA256": "002fa23474244fcae5739b3ac081c2a03ab86849b94708885104d7693c6ceb52"
+}
