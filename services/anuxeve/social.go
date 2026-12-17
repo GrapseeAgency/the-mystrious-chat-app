@@ -168,7 +168,14 @@ func (s *server) discover(w http.ResponseWriter,r *http.Request)error{
  rows,err:=tx.QueryContext(ctx,`WITH matches AS (
   SELECT a.*,CASE WHEN NOT $8 THEN 3 WHEN username=$5 OR lower(name)=$5 THEN 0
    WHEN `+legacy+` THEN 1 WHEN `+elite+` THEN 2 ELSE 3 END AS relevance
-  FROM accounts a WHERE id<>$1 AND NOT private_account AND discovery=$2 AND ($2='global' OR region=$3)
+  FROM accounts a WHERE id<>$1 AND NOT private_account AND discovery=$2
+   AND ($2='global' OR a.region=$3 OR CASE
+    -- Keep the exact comparison fast; only Nearby's different UTF-8
+    -- spellings need a canonical comparison. This is not a place alias.
+    WHEN $2='region' AND a.region<>$3 AND current_setting('server_encoding')='UTF8'
+    THEN normalize(a.region, NFC) COLLATE "C" =
+         normalize(CASE WHEN current_setting('server_encoding')='UTF8' THEN $3::text END, NFC) COLLATE "C"
+    ELSE false END)
    AND ($6='' OR ($2='global' AND worldwide_region=$6))
    AND (($10 AND username=$5)
     OR (NOT $10 AND (($7 AND $5<>'' AND strpos(username,$5)=1)
