@@ -82,8 +82,9 @@ private val skyKeys = listOf(
     SkyKey(960, intArrayOf(0x4D7DA4, 0x9CB2C2, 0xE9D1AD, 0x7F9A83, 0x486D60, 0xFFF1BB, 0xF6E9CD)),
     SkyKey(1020, intArrayOf(0x5D749A, 0xA6A9B5, 0xF1AD75, 0x83917E, 0x456057, 0xFFE0A2, 0xF9D6B8)),
     SkyKey(1110, intArrayOf(0x505B83, 0xAEA0AB, 0xE99670, 0x776C70, 0x404A52, 0xFFCB91, 0xF7BFAC)),
-    SkyKey(1200, intArrayOf(0x2C355B, 0x5E5474, 0xAF686E, 0x624953, 0x303748, 0xFDB482, 0xDC9FA7)),
-    SkyKey(1260, intArrayOf(0x182542, 0x3C4365, 0x694E6D, 0x494356, 0x243247, 0xF3DEC4, 0xAFAECB)),
+    SkyKey(1170, intArrayOf(0x2C355B, 0x5E5474, 0xAF686E, 0x624953, 0x303748, 0xFDB482, 0xDC9FA7)),
+    SkyKey(1200, intArrayOf(0x192747, 0x394161, 0x604B6A, 0x474853, 0x252E43, 0xF1D5AF, 0xA4A8C4)),
+    SkyKey(1260, intArrayOf(0x15213E, 0x303A58, 0x4E4B6D, 0x404456, 0x212D43, 0xEFE3CE, 0x9CA9C6)),
     SkyKey(1330, intArrayOf(0x111D38, 0x293A5B, 0x404A70, 0x3A4660, 0x203149, 0xEDEADB, 0x91A2C4)),
     SkyKey(1440, intArrayOf(0x0C1730, 0x182A48, 0x2B3D60, 0x2C4156, 0x182A3F, 0xE9ECDB, 0x839BBC)),
 )
@@ -131,16 +132,21 @@ private data class SkyLight(
 private fun skyLight(minute: Double): SkyLight {
     fun age(start: Double) = (minute - start + 1440.0) % 1440.0
     val solarAge = age(300.0)
-    val lunarAge = age(1260.0)
-    val solar = (solarAge / 960.0).coerceIn(0.0, 1.0)
-    val lunar = (lunarAge / 480.0).coerceIn(0.0, 1.0)
-    // Illustrated left-to-right arcs, not predictions. Each disc is transparent
-    // before its arc resets: 05:00 for the sun, 21:00 for the moon.
+    val lunarAge = age(1135.0)
+    // Advance the illustrated sunset only after 16:00; dawn follows the original arc.
+    val solarTrack = solarAge + 90.0 * skyCurve(660.0, 870.0, solarAge)
+    val solar = (solarTrack / 960.0).coerceIn(0.0, 1.0)
+    // An early crescent clears the scenery by 20:00 and rejoins the original
+    // overnight arc before dawn. Neither disc is visible when its arc resets.
+    val moonHandoff = skyCurve(100.0, 440.0, lunarAge)
+    val lunar = ((lunarAge - 125.0 * moonHandoff) / 480.0).coerceIn(0.0, 1.0)
+    val moonRise = lunar + .17 * sin(PI * lunar) * (1.0 - moonHandoff)
+    val moonAcross = .10 + .72 * lunar + .08 * moonHandoff * (1.0 - lunar)
     val sunHeight = sin(PI * solar)
-    val moonHeight = sin(PI * lunar)
-    val sun = skyWindow(solarAge, 0.0, 56.0, 908.0, 960.0)
-    val moon = skyWindow(lunarAge, 0.0, 65.0, 418.0, 480.0)
-    val stars = skyWindow(age(1200.0), 25.0, 138.0, 463.0, 540.0)
+    val moonHeight = sin(PI * moonRise)
+    val sun = skyWindow(solarTrack, 0.0, 56.0, 908.0, 960.0)
+    val moon = skyWindow(lunarAge, 0.0, 67.0, 543.0, 605.0)
+    val stars = skyWindow(age(1150.0), 0.0, 95.0, 513.0, 590.0)
     val swallows = skyWindow(solarAge, 4.0, 49.0, 258.0, 336.0)
     val dawn = skyWindow(age(255.0), 0.0, 102.0, 166.0, 271.0)
     val dusk = skyWindow(age(990.0), 0.0, 123.0, 208.0, 338.0)
@@ -151,7 +157,7 @@ private fun skyLight(minute: Double): SkyLight {
     val dayVeil = skyWindow(age(270.0), 0.0, 176.0, 885.0, 1087.0)
     return SkyLight(
         (.12 + .76 * solar).toFloat(), (.815 - .65 * sunHeight).toFloat(), sun.toFloat(),
-        (.18 + .64 * lunar).toFloat(), (.695 - .49 * moonHeight).toFloat(), moon.toFloat(),
+        moonAcross.toFloat(), (.695 - .49 * moonHeight).toFloat(), moon.toFloat(),
         stars.toFloat(), swallows.toFloat(), hazeX.toFloat(), (.27 * maxOf(dawn, dusk)).toFloat(),
         (.29 + .29 * dayVeil).toFloat(),
     )

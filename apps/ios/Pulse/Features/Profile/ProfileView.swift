@@ -1178,8 +1178,9 @@ struct AnuxeveProfileScene: View {
         SkyKey(minute: 960, pigments: [0x4D7DA4, 0x9CB2C2, 0xE9D1AD, 0x7F9A83, 0x486D60, 0xFFF1BB, 0xF6E9CD]),
         SkyKey(minute: 1020, pigments: [0x5D749A, 0xA6A9B5, 0xF1AD75, 0x83917E, 0x456057, 0xFFE0A2, 0xF9D6B8]),
         SkyKey(minute: 1110, pigments: [0x505B83, 0xAEA0AB, 0xE99670, 0x776C70, 0x404A52, 0xFFCB91, 0xF7BFAC]),
-        SkyKey(minute: 1200, pigments: [0x2C355B, 0x5E5474, 0xAF686E, 0x624953, 0x303748, 0xFDB482, 0xDC9FA7]),
-        SkyKey(minute: 1260, pigments: [0x182542, 0x3C4365, 0x694E6D, 0x494356, 0x243247, 0xF3DEC4, 0xAFAECB]),
+        SkyKey(minute: 1170, pigments: [0x2C355B, 0x5E5474, 0xAF686E, 0x624953, 0x303748, 0xFDB482, 0xDC9FA7]),
+        SkyKey(minute: 1200, pigments: [0x192747, 0x394161, 0x604B6A, 0x474853, 0x252E43, 0xF1D5AF, 0xA4A8C4]),
+        SkyKey(minute: 1260, pigments: [0x15213E, 0x303A58, 0x4E4B6D, 0x404456, 0x212D43, 0xEFE3CE, 0x9CA9C6]),
         SkyKey(minute: 1330, pigments: [0x111D38, 0x293A5B, 0x404A70, 0x3A4660, 0x203149, 0xEDEADB, 0x91A2C4]),
         SkyKey(minute: 1440, pigments: [0x0C1730, 0x182A48, 0x2B3D60, 0x2C4156, 0x182A3F, 0xE9ECDB, 0x839BBC]),
     ]
@@ -1224,14 +1225,20 @@ struct AnuxeveProfileScene: View {
 
     private func skyLight(_ minute: Double) -> SkyLight {
         func age(_ start: Double) -> Double { (minute - start + 1440).truncatingRemainder(dividingBy: 1440) }
-        let solarAge = age(300), lunarAge = age(1260)
-        let solar = min(1, max(0, solarAge / 960)), lunar = min(1, max(0, lunarAge / 480))
-        // Illustrated left-to-right arcs, not predictions. Each disc is transparent
-        // before its arc resets: 05:00 for the sun, 21:00 for the moon.
-        let sunHeight = sin(Double.pi * solar), moonHeight = sin(Double.pi * lunar)
-        let sun = skyWindow(solarAge, 0, 56, 908, 960)
-        let moon = skyWindow(lunarAge, 0, 65, 418, 480)
-        let stars = skyWindow(age(1200), 25, 138, 463, 540)
+        let solarAge = age(300), lunarAge = age(1135)
+        // Advance the illustrated sunset only after 16:00; dawn follows the original arc.
+        let solarTrack = solarAge + 90 * skyCurve(660, 870, solarAge)
+        let solar = min(1, max(0, solarTrack / 960))
+        // An early crescent clears the scenery by 20:00 and rejoins the original
+        // overnight arc before dawn. Neither disc is visible when its arc resets.
+        let moonHandoff = skyCurve(100, 440, lunarAge)
+        let lunar = min(1, max(0, (lunarAge - 125 * moonHandoff) / 480))
+        let moonRise = lunar + 0.17 * sin(Double.pi * lunar) * (1 - moonHandoff)
+        let moonAcross = 0.10 + 0.72 * lunar + 0.08 * moonHandoff * (1 - lunar)
+        let sunHeight = sin(Double.pi * solar), moonHeight = sin(Double.pi * moonRise)
+        let sun = skyWindow(solarTrack, 0, 56, 908, 960)
+        let moon = skyWindow(lunarAge, 0, 67, 543, 605)
+        let stars = skyWindow(age(1150), 0, 95, 513, 590)
         let swallows = skyWindow(solarAge, 4, 49, 258, 336)
         let dawn = skyWindow(age(255), 0, 102, 166, 271)
         let dusk = skyWindow(age(990), 0, 123, 208, 338)
@@ -1241,7 +1248,7 @@ struct AnuxeveProfileScene: View {
         let hazeX = dawn + dusk > 0 ? (dawn * east + dusk * west) / (dawn + dusk) : 0.5
         let dayVeil = skyWindow(age(270), 0, 176, 885, 1087)
         return SkyLight(sunX: 0.12 + 0.76 * solar, sunY: 0.815 - 0.65 * sunHeight, sun: sun,
-                        moonX: 0.18 + 0.64 * lunar, moonY: 0.695 - 0.49 * moonHeight, moon: moon,
+                        moonX: moonAcross, moonY: 0.695 - 0.49 * moonHeight, moon: moon,
                         stars: stars, swallows: swallows, hazeX: hazeX, haze: 0.27 * max(dawn, dusk),
                         cloud: 0.29 + 0.29 * dayVeil)
     }
