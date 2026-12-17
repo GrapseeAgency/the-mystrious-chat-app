@@ -3750,6 +3750,69 @@ public struct PulseAPIClient: Sendable {
             throw error
         }
     }
+    // Nearby Live is separately negotiated; never drop revision/lease binding or
+    // silently substitute the ordinary directory. Only a coarse cell is sent.
+    func nearbyLiveCapability(revision:Int64) async throws -> NearbyLiveCapability {
+        try requireNearbyLiveTransport(owner:userId)
+        guard revision >= 0 else { throw nearbyLiveUnconfirmed() }
+        let value:NearbyLiveCapability = try await signedFreshRead("/api/anuxeve/discovery/nearby-live?revision=\(revision)")
+        try Task.checkCancellation()
+        guard value.version == 1,value.ownerId == userId,value.revision == revision,
+              (0..<Int64.max).contains(value.generation),value.leaseSeconds == 90 else { throw nearbyLiveUnconfirmed() }
+        return value
+    }
+
+    func startNearbyLive(_ attempt:NearbyLiveAttempt,cell:NearbyLiveCell) async throws -> NearbyLiveStart {
+        try requireNearbyLiveTransport(owner:attempt.ownerId)
+        let raw = try await postRaw("/api/anuxeve/discovery/nearby-live",body:[
+            "action":"start","revision":attempt.revision,"generation":attempt.generation,
+            "leaseId":attempt.id,"cell":cell.value],rejectsRedirects:true)
+        try Task.checkCancellation()
+        let value = try decoder.decode(NearbyLiveStart.self,from:raw)
+        guard value.version == 1,value.ownerId == userId,value.revision == attempt.revision,
+              value.generation == attempt.generation + 1,value.leaseId == attempt.id,
+              (1...90_000).contains(value.validForMs) else { throw nearbyLiveUnconfirmed() }
+        return value
+    }
+
+    func stopNearbyLive(_ attempt:NearbyLiveAttempt) async throws {
+        try requireNearbyLiveTransport(owner:attempt.ownerId)
+        let raw = try await postRaw("/api/anuxeve/discovery/nearby-live",body:[
+            "action":"stop","revision":attempt.revision,"generation":attempt.generation,
+            "leaseId":attempt.id],rejectsRedirects:true)
+        let value = try decoder.decode(NearbyLiveStop.self,from:raw)
+        guard value.version == 1,value.ownerId == userId,value.revision == attempt.revision,
+              value.generation == attempt.generation,value.leaseId == attempt.id,value.stopped
+              else { throw nearbyLiveUnconfirmed() }
+    }
+
+    func nearbyLivePage(_ attempt:NearbyLiveAttempt,generation:Int64) async throws -> NearbyLivePage {
+        try requireNearbyLiveTransport(owner:attempt.ownerId)
+        guard generation == attempt.generation + 1 else { throw nearbyLiveUnconfirmed() }
+        let path = "/api/anuxeve/discovery/nearby-live?revision=\(attempt.revision)&generation=\(generation)&leaseId=\(q(attempt.id))"
+        let value:NearbyLivePage = try await signedFreshRead(path)
+        try Task.checkCancellation()
+        let ids = value.people.map(\.id)
+        guard value.version == 1,value.ownerId == userId,value.revision == attempt.revision,
+              value.generation == generation,value.leaseId == attempt.id,
+              (1...12_000).contains(value.displayForMs),(ids.isEmpty || (3...12).contains(ids.count)),Set(ids).count == ids.count,
+              ids.allSatisfy({ !$0.isEmpty && $0.utf8.count <= 128 && $0 != userId })
+              else { throw nearbyLiveUnconfirmed() }
+        return value
+    }
+
+    private func requireNearbyLiveTransport(owner:String) throws {
+        guard baseURL.scheme == "https",baseURL.host?.isEmpty == false,
+              baseURL.user == nil,baseURL.password == nil,!owner.isEmpty,owner == userId,
+              let authToken,!authToken.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty else {
+            throw Failure(kind:.notFound,message:"Approximate Nearby is not available.",status:404)
+        }
+    }
+
+    private func nearbyLiveUnconfirmed()->Failure {
+        Failure(kind:.validation,message:"Approximate Nearby could not be confirmed.")
+    }
+
     public func anuxeveDiscoverySettings() async throws -> AnuxeveDiscoverySettings? {
         do{
             let result:AnuxeveDiscoverySettings=try await signedFreshRead("/api/anuxeve/discovery")
@@ -9771,4 +9834,37 @@ struct CrossStarlinkOpen:Decodable,Sendable {
             !targetAuthor.name.isEmpty && targetAuthor.name.utf8.count <= 512 && (targetAuthor.color?.utf8.count ?? 0) <= 128 &&
             story.id == targetStoryId && validMedia && (PulseFormat.date(story.expiresAt).map { $0 > Date() } == true)
     }
+}
+
+struct NearbyLiveCell:Sendable {
+    let value:String
+    init?(latitude:Double,longitude:Double) {
+        guard latitude.isFinite,longitude.isFinite,latitude >= -72,latitude < 72,
+              longitude >= -180,longitude <= 180 else { return nil }
+        let lon = longitude == 180 ? -180 : longitude
+        // The validated coordinate interval bounds the real grid. Floating
+        // addition at the upper edge can round to the next representable band.
+        let y = min(575,max(0,Int(floor((latitude + 72) * 4))))
+        let x = min(719,max(0,Int(floor((lon + 180) * 2))))
+        value = "r1.\(y).\(x)"
+    }
+}
+struct NearbyLiveAttempt:Hashable,Sendable {
+    let ownerId:String
+    let revision:Int64, generation:Int64
+    private let random = UUID()
+    var id:String { random.uuidString.lowercased() }
+}
+struct NearbyLiveCapability:Decodable,Sendable {
+    let version:Int,ownerId:String,revision:Int64,generation:Int64,leaseSeconds:Int
+}
+struct NearbyLiveStart:Decodable,Sendable {
+    let version:Int,ownerId:String,revision:Int64,generation:Int64,leaseId:String,validForMs:Int64
+}
+private struct NearbyLiveStop:Decodable,Sendable {
+    let version:Int,ownerId:String,revision:Int64,generation:Int64,leaseId:String,stopped:Bool
+}
+struct NearbyLivePage:Decodable,Sendable {
+    let version:Int,ownerId:String,revision:Int64,generation:Int64,leaseId:String,displayForMs:Int64
+    let people:[AnuxeveDiscoveryPerson]
 }

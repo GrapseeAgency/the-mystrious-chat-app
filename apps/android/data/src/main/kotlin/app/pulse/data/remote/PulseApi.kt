@@ -4758,6 +4758,81 @@ class PulseApi(
         return if(observed is PulseResult.Success&&observed.value.confirmsSave(style,operation))observed else written
     }
 
+    private val nearbyLivePath = "/api/anuxeve/discovery/nearby-live"
+    private val nearbyLiveKeys = setOf("version", "ownerId", "revision", "generation")
+
+    /** Allow only the advertised v1 fields, including the existing location-free discovery card. */
+    private fun nearbyLiveObject(raw: String, fields: Set<String>): JsonObject {
+        val value = PulseJson.parseToJsonElement(raw) as? JsonObject
+        if (value == null || value.keys != nearbyLiveKeys + fields)
+            throw kotlinx.serialization.SerializationException("Invalid approximate Nearby receipt.")
+        return value
+    }
+
+    private fun nearbyLiveBadRequest() =
+        PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Invalid approximate Nearby request.")
+
+    suspend fun nearbyLiveCapability(owner: String, revision: Long): PulseResult<app.pulse.protocol.NearbyLiveCapability> {
+        if (revision < 0) return nearbyLiveBadRequest()
+        return get("$nearbyLivePath?revision=$revision", fresh = true) { raw ->
+            nearbyLiveObject(raw, setOf("leaseSeconds"))
+            PulseJson.decodeFromString(app.pulse.protocol.NearbyLiveCapability.serializer(), raw).also {
+                if (!it.confirms(owner, revision))
+                    throw kotlinx.serialization.SerializationException("Approximate Nearby capability could not be verified.")
+            }
+        }
+    }
+
+    suspend fun nearbyLiveStart(owner: String, visit: app.pulse.protocol.NearbyLiveVisit, cell: String,
+        owns: () -> Boolean): PulseResult<app.pulse.protocol.NearbyLiveStart> {
+        if (!owns() || !visit.isValid() || !app.pulse.protocol.isApproximateNearbyCell(cell)) return nearbyLiveBadRequest()
+        return post(nearbyLivePath, buildJsonObject {
+            put("action", "start")
+            put("revision", visit.revision)
+            put("generation", visit.generation)
+            put("leaseId", visit.leaseId)
+            put("cell", cell)
+        }, timeoutMillis = 7_000L, noStore = true) { raw ->
+            nearbyLiveObject(raw, setOf("leaseId", "validForMs"))
+            PulseJson.decodeFromString(app.pulse.protocol.NearbyLiveStart.serializer(), raw).also {
+                if (!it.confirms(owner, visit))
+                    throw kotlinx.serialization.SerializationException("Approximate Nearby start could not be verified.")
+            }
+        }
+    }
+
+    suspend fun nearbyLivePeople(owner: String, visit: app.pulse.protocol.NearbyLiveVisit): PulseResult<app.pulse.protocol.NearbyLivePeople> {
+        if (!visit.isValid()) return nearbyLiveBadRequest()
+        return get("$nearbyLivePath?revision=${visit.revision}&generation=${visit.generation + 1L}&leaseId=${visit.leaseId}", fresh = true) { raw ->
+            val body = nearbyLiveObject(raw, setOf("leaseId", "displayForMs", "people"))
+            val people = body["people"] as? kotlinx.serialization.json.JsonArray
+            val cardKeys = setOf("id", "name", "username", "color", "avatar", "about")
+            if (people == null || (people.isNotEmpty() && people.size !in 3..12) ||
+                people.any { (it as? JsonObject)?.keys != cardKeys })
+                throw kotlinx.serialization.SerializationException("Invalid approximate Nearby card.")
+            PulseJson.decodeFromString(app.pulse.protocol.NearbyLivePeople.serializer(), raw).also {
+                if (!it.confirms(owner, visit))
+                    throw kotlinx.serialization.SerializationException("Approximate Nearby people could not be verified.")
+            }
+        }
+    }
+
+    suspend fun nearbyLiveStop(owner: String, visit: app.pulse.protocol.NearbyLiveVisit): PulseResult<Unit> {
+        if (!visit.isValid()) return nearbyLiveBadRequest()
+        return post(nearbyLivePath, buildJsonObject {
+            put("action", "stop")
+            put("revision", visit.revision)
+            put("generation", visit.generation)
+            put("leaseId", visit.leaseId)
+        }, timeoutMillis = 5_000L, notifyAuthFailure = false, noStore = true) { raw ->
+            nearbyLiveObject(raw, setOf("leaseId", "stopped"))
+            val receipt = PulseJson.decodeFromString(app.pulse.protocol.NearbyLiveStop.serializer(), raw)
+            if (!receipt.confirms(owner, visit))
+                throw kotlinx.serialization.SerializationException("Approximate Nearby stop could not be verified.")
+            Unit
+        }
+    }
+
     suspend fun anuxeveDiscoverySettings(owner:String):PulseResult<app.pulse.protocol.AnuxeveDiscoverySettings> =
         get("/api/anuxeve/discovery",fresh=true){
             PulseJson.decodeFromString(app.pulse.protocol.AnuxeveDiscoverySettings.serializer(),it).confirmed(owner)

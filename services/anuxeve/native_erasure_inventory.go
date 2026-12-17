@@ -220,6 +220,11 @@ func inspectNativeErasureInventory(ctx context.Context, db *sql.DB, scope native
 		out.Problem = "snapshot_unavailable"
 		return out
 	}
+	nearbySchema, nearbyPresent, err := nativeNearbyPresent(ctx, tx, scope.Owner)
+	if err != nil {
+		out.Problem = "snapshot_unavailable"
+		return out
+	}
 	if err = tx.Commit(); err != nil {
 		out.Problem = "snapshot_unavailable"
 		return out
@@ -240,6 +245,13 @@ func inspectNativeErasureInventory(ctx context.Context, db *sql.DB, scope native
 		const category = "private_scene_pack_or_write_receipt"
 		out.Observed = append(out.Observed, category)
 		if packPresent {
+			out.Remaining = append(out.Remaining, category)
+		}
+	}
+	if nearbySchema {
+		const category = "approximate_nearby_lease_or_fence"
+		out.Observed = append(out.Observed, category)
+		if nearbyPresent {
 			out.Remaining = append(out.Remaining, category)
 		}
 	}

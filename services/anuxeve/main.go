@@ -384,6 +384,8 @@ func (s *server) routes() http.Handler{
  route(m,"PATCH /api/v2/profile",s.updateProfile)
  route(m,"GET /api/anuxeve/discovery",s.discoveryRead)
  route(m,"POST /api/anuxeve/discovery",s.discoverySave)
+ route(m,"GET /api/anuxeve/discovery/nearby-live",s.nativeNearbyRead)
+ route(m,"POST /api/anuxeve/discovery/nearby-live",s.nativeNearbyChange)
  route(m,"GET /api/anuxeve/discovery/boost",s.nativeDiscoveryBoost)
  route(m,"PATCH /api/anuxeve/discovery/boost",s.nativeDiscoveryBoost)
  route(m,"GET /api/anuxeve/global-chat",s.globalRead)
@@ -826,6 +828,7 @@ func main(){
  go s.roomRelay.sweep(stop)
  go s.roomRelay.runLease(stop,db)
  go s.runNativeScheduleWorker(stop)
+ go s.runNativeNearbyExpiry(stop)
  for i:=0;i<4;i++{go s.runResetDeliveryWorker(stop)}
  for i:=0;i<4;i++{go s.runSignupDeliveryWorker(stop)}
  go s.runNativeDirectCallExpiry(stop)

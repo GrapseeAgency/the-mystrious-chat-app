@@ -1689,6 +1689,15 @@ interface PulseRepository {
     suspend fun starlinkChange(storyId:String,targetId:String,linked:Boolean,expected:Boolean,reviewed:String?=null,stillVisible:()->Boolean={true}):Result<app.pulse.protocol.StarlinkGraph> = Result.failure(UnsupportedOperationException("Starlink unavailable"))
     suspend fun anuxeveDiscoverySettings():Result<app.pulse.protocol.AnuxeveDiscoverySettings?> = Result.success(null)
     suspend fun anuxeveDiscoverySave(pref:app.pulse.protocol.AnuxeveDiscoveryPreference,reviewedOperation:Boolean=false,owns:()->Boolean={true}):Result<app.pulse.protocol.AnuxeveDiscoverySettings> = Result.failure(UnsupportedOperationException("Discovery unavailable"))
+    suspend fun nearbyLiveCapability(revision: Long): Result<app.pulse.protocol.NearbyLiveCapability?> =
+        Result.success(null)
+    suspend fun nearbyLiveStart(visit: app.pulse.protocol.NearbyLiveVisit, coarseCell: String, owns: () -> Boolean):
+        Result<app.pulse.protocol.NearbyLiveStart> = Result.failure(UnsupportedOperationException("Approximate Nearby unavailable."))
+    suspend fun nearbyLivePeople(visit: app.pulse.protocol.NearbyLiveVisit): Result<app.pulse.protocol.NearbyLivePeople> =
+        Result.failure(UnsupportedOperationException("Approximate Nearby unavailable."))
+    suspend fun nearbyLiveStop(visit: app.pulse.protocol.NearbyLiveVisit): Result<Unit> =
+        Result.failure(UnsupportedOperationException("Approximate Nearby unavailable."))
+
     suspend fun nativeActivity(subject:String):Result<app.pulse.protocol.AnuxeveActivityPresence> =
         Result.failure(IllegalStateException("Activity unavailable"))
     suspend fun setNativeActivitySharing(sharing:Boolean,revision:Long,id:String):Result<app.pulse.protocol.AnuxeveActivityPresence> =

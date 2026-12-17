@@ -61,6 +61,27 @@ CREATE TABLE IF NOT EXISTS sessions (
  revoked_at timestamptz
 );
 CREATE INDEX IF NOT EXISTS sessions_account_idx ON sessions(account_id,expires_at);
+
+-- Optional Nearby v1. Only a monotonic race fence and a coarse-use cooldown
+-- survive stopping. Cell digests and signed session bindings are ephemeral.
+CREATE TABLE IF NOT EXISTS native_nearby_fences (
+ account_id text PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+ generation bigint NOT NULL CHECK(generation>=0),
+ cooldown_until timestamptz NOT NULL
+);
+CREATE UNLOGGED TABLE IF NOT EXISTS native_nearby_leases (
+ account_id text PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+ generation bigint NOT NULL CHECK(generation>0),
+ lease_id text NOT NULL CHECK(lease_id ~ '^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$'),
+ session_hash text NOT NULL CHECK(session_hash ~ '^[a-f0-9]{64}$'),
+ discovery_revision bigint NOT NULL CHECK(discovery_revision>=0),
+ cell_key text NOT NULL CHECK(cell_key ~ '^[a-f0-9]{64}$'),
+ created_at timestamptz NOT NULL,
+ expires_at timestamptz NOT NULL,
+ CHECK(expires_at>created_at AND expires_at<=created_at+interval '90 seconds')
+);
+CREATE INDEX IF NOT EXISTS native_nearby_leases_cell_idx ON native_nearby_leases(cell_key,account_id);
+CREATE INDEX IF NOT EXISTS native_nearby_leases_expiry_idx ON native_nearby_leases(expires_at);
 CREATE TABLE IF NOT EXISTS auth_challenges(
  id text PRIMARY KEY,
  purpose text NOT NULL CHECK(purpose IN ('signup','reset')),

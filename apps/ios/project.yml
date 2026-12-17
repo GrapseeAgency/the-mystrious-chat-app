@@ -84,7 +84,7 @@ targets:
         # description covers every camera surface (photos, video notes, calls).
         NSCameraUsageDescription: Pulse uses the camera for photos, video notes and video calls.
         # R1-W2B F-MD-07 — one-shot when-in-use fix for the location pin share.
-        NSLocationWhenInUseUsageDescription: Pulse uses an approximate position only when you request a map pin. Nothing is shared until you send.
+        NSLocationWhenInUseUsageDescription: Pulse uses location when you request a map pin or start Approximate Nearby. Nearby sends only a broad area for a short search, never your exact position. A map pin is shared only if you send it.
         # Wave 0 — outbox background refresh (matches PulseApp.outboxTaskID).
         BGTaskSchedulerPermittedIdentifiers: ["app.pulse.chat.outbox"]
         # Wave 6 — pulse:// deep links (invite / user / room / R10-b new), F-DL.

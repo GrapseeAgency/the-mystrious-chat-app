@@ -774,7 +774,7 @@ struct AnuxeveExplorePanel: View {
                     if !currentSettings || (confirmed==nil&&error==nil && !unsupported){ProgressView("Loading discovery settings…")}
                     if currentSettings,let pref=draft ?? confirmed{
                         if let saved = confirmed { Text(confirmedPrivacyLabel(saved)).font(.subheadline.weight(.semibold)) }
-                        Text("Choose who can discover you. No GPS or precise location is collected.").font(.caption).foregroundStyle(.secondary)
+                        Text("Choose who can discover you in the saved directory. These settings don’t use your device location.").font(.caption).foregroundStyle(.secondary)
                         let visibility=Binding(get:{pref.visibility},set:{v in
                             var next=pref;next.visibility=v;next.region=v=="region" ? pref.region ?? "":nil
                             if v != "global" { next.worldwideRegion=nil }
@@ -791,7 +791,7 @@ struct AnuxeveExplorePanel: View {
                             TextField("Province or state",text:Binding(get:{pref.region ?? ""},set:{v in var next=pref;next.region=String(v.prefix(64));retireDirectory();draft=next})).textFieldStyle(.roundedBorder).disabled(saveIntent != nil)
                         }
                         if pref.visibility == "region" {
-                            Text("Nearby matches people who chose the same province or state. It does not show distance or use GPS.")
+                            Text("Chosen-region Nearby matches people who chose the same province or state, without using device location or showing distance.")
                                 .font(.caption).foregroundStyle(.secondary)
                         }
                         if pref.visibility=="global" && supportsRegionFilter {
@@ -827,6 +827,16 @@ struct AnuxeveExplorePanel: View {
                         if privacyPending { Text("Save or discard the privacy change before browsing.").font(.caption) }
                         if let saved = confirmed, saved.visibility != "off" {
                             if confirmed?.visibility == "region" {
+                                ApproximateNearbyPanel(session:session,api:session.api,epoch:session.sessionGeneration,
+                                    revision:Int64(saved.revision),holdsRegion:{
+                                        showingProfileReview && !privacyPending && saveIntent == nil &&
+                                        confirmed?.visibility == "region" && confirmed?.revision == saved.revision
+                                    },onProfile:{ person in
+                                        guard showingProfileReview,!privacyPending,saveIntent == nil,
+                                              confirmed?.visibility == "region",confirmed?.revision == saved.revision else { return }
+                                        onProfile(person)
+                                    })
+                                    .id("\(scopeGeneration):nearby-live:\(saved.revision)")
                                 Text("People in your chosen region").font(.subheadline.weight(.semibold))
                                     .accessibilityAddTraits(.isHeader)
                             }

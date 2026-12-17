@@ -12202,6 +12202,14 @@ class PulseRepositoryImpl constructor(
     override fun boundExplore(): PulseRepository? {
         val binding = captureSignedGateway() ?: return null
         val owner = binding.account.owner
+        // Nearby never uses a development/plaintext origin even if other Explore routes do.
+        // Binding retains the same original credential and PulseApi disables redirects.
+        val nearbyHttps = runCatching {
+            java.net.URI(binding.account.gateway).let { origin ->
+                origin.scheme.equals("https", ignoreCase = true) && !origin.host.isNullOrBlank() &&
+                    origin.rawUserInfo == null && origin.rawQuery == null && origin.rawFragment == null
+            }
+        }.getOrDefault(false)
         return object : PulseRepository by this@PulseRepositoryImpl {
             override fun attachmentSessionKey(): String? =
                 binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
@@ -12221,6 +12229,28 @@ class PulseRepositoryImpl constructor(
 
             override suspend fun setDiscoveryBoost(active: Boolean, revision: Long, discoveryRevision: Long?, clientId: String) =
                 signedGatewayResult(inSignedGateway(binding) { it.setDiscoveryBoost(owner, active, revision, discoveryRevision, clientId) })
+
+            override suspend fun nearbyLiveCapability(revision: Long): Result<app.pulse.protocol.NearbyLiveCapability?> =
+                if (!nearbyHttps) Result.success(null)
+                else anuxevePreview(inSignedGateway(binding) { it.nearbyLiveCapability(owner, revision) })
+
+            override suspend fun nearbyLiveStart(
+                visit: app.pulse.protocol.NearbyLiveVisit, coarseCell: String, owns: () -> Boolean,
+            ): Result<app.pulse.protocol.NearbyLiveStart> =
+                if (!nearbyHttps) exploreScopeUnavailable()
+                else signedGatewayResult(inSignedGateway(binding) {
+                    it.nearbyLiveStart(owner, visit, coarseCell) { owns() && signedGatewayCurrent(binding) }
+                })
+
+            override suspend fun nearbyLivePeople(visit: app.pulse.protocol.NearbyLiveVisit): Result<app.pulse.protocol.NearbyLivePeople> =
+                if (!nearbyHttps) exploreScopeUnavailable()
+                else signedGatewayResult(inSignedGateway(binding) { it.nearbyLivePeople(owner, visit) })
+
+            // This is intentionally available to a still-signed original scope after its screen closes,
+            // not to a rebound/new account. The server expiry remains the fallback on scope loss.
+            override suspend fun nearbyLiveStop(visit: app.pulse.protocol.NearbyLiveVisit): Result<Unit> =
+                if (!nearbyHttps) exploreScopeUnavailable()
+                else signedGatewayResult(inSignedGateway(binding) { it.nearbyLiveStop(owner, visit) })
 
             override suspend fun anuxeveDiscover(scope: String, query: String, after: String, inRegion: String?, proofRevision: Long?) =
                 signedGatewayResult(inSignedGateway(binding) { it.anuxeveDiscover(owner, scope, query, after, inRegion, proofRevision) })

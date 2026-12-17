@@ -88,6 +88,9 @@ func (s *server) beginNativeErasureIsolation(ctx context.Context, owner, operati
 			return nativeErasureIsolation{}, err
 		}
 	}
+	if err = eraseNativeNearby(ctx, tx, owner); err != nil {
+		return nativeErasureIsolation{}, err
+	}
 	if err = tx.Commit(); err != nil {
 		return nativeErasureIsolation{}, err
 	}
