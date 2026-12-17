@@ -447,6 +447,12 @@ struct MirrorRootView: View {
     @State private var searchRequested = false
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.exploreProfileShellAllowsNavigation) private var parentAllowsExploreProfile
+
+    @MainActor private func canPresentExploreProfile() -> Bool {
+        parentAllowsExploreProfile() && (tab == 1 || tab == 3) && openRow == nil &&
+            nativeRoute == nil && homeSheet == nil && dockSheet == nil
+    }
 
     private var activeTab: PulseTab? {
         switch tab {
@@ -500,6 +506,7 @@ struct MirrorRootView: View {
             MirrorProfileView(model: model, session: session, prefs: prefs,
                 onSettings: { dockSheet = .settings }, onSaved: { dockSheet = .saved },
                 onExploreProfile: { user in
+                    guard tab == 3, canPresentExploreProfile() else { return }
                     activate(.contacts)
                     session.requestOpenUser(user)
                 })
@@ -527,6 +534,7 @@ struct MirrorRootView: View {
             MirrorDock(active: activeTab, unread: model.totalUnread, onTab: activate, onUpdates: { tab = 5 })
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .environment(\.exploreProfileShellAllowsNavigation, canPresentExploreProfile)
     }
 
     var body: some View {
@@ -1553,6 +1561,11 @@ struct MirrorProfileView: View {
     @State private var coverKebabOpen = false
     @State private var sharePresented = false
     @State private var shareBody = ""
+    @Environment(\.exploreProfileShellAllowsNavigation) private var shellAllowsExploreProfile
+
+    @MainActor private func canPresentExploreProfile() -> Bool {
+        shellAllowsExploreProfile() && !coverKebabOpen && !sharePresented
+    }
 
     var body: some View {
         ZStack(alignment: .topTrailing) {
@@ -1565,6 +1578,7 @@ struct MirrorProfileView: View {
                         updateStyle: { profileStyle = $0 }, updateScene: { profileScene = $0 },
                         updateAtmosphere: { profileAtmosphere = $0 },
                         onSettings: onSettings, onSaved: onSaved, onExploreProfile: onExploreProfile)
+                        .environment(\.exploreProfileShellAllowsNavigation, canPresentExploreProfile)
                         .fullProfileNativeAccess(session: session, subject: session.viewer?.id, entry: .owner) {
                             model.profile?.id == session.viewer?.id && !coverKebabOpen && !sharePresented
                         }
@@ -1687,6 +1701,9 @@ private struct MirrorProfileIdentity: View {
     @State private var signOutArmed = false
     @State private var verifiedProfile: WireVerificationBadge?
     @StateObject private var headerAudio = ProfileHeaderAudio()
+    @Environment(\.exploreProfileShellAllowsNavigation) private var shellAllowsExploreProfile
+
+    @MainActor private func canPresentExploreProfile() -> Bool { !editOpen && !signOutArmed }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -1734,8 +1751,9 @@ private struct MirrorProfileIdentity: View {
                 NativeProfileSoundtrackPanel(session: session, subject: owner, headerAudio:headerAudio).id(session.sessionGeneration)
             }
             AnuxeveSocialPanel(session: session).id(session.sessionGeneration)
-            AnuxeveExplorePanel(session:session,onProfile:{p in
-                onExploreProfile(p.id)
+            AnuxeveExplorePanel(session: session, canPresentProfile: canPresentExploreProfile, onProfile: { person in
+                guard canPresentExploreProfile(), shellAllowsExploreProfile() else { return }
+                onExploreProfile(person.id)
             }).id(session.sessionGeneration)
 
             MirrorSectionLabel(text: "SAVED")

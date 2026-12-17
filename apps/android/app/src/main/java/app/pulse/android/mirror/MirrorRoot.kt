@@ -721,6 +721,16 @@ internal fun MirrorRoot(
         if (roomShown?.id == id) roomShown = null
     }
 
+    val exploreMayRead by androidx.compose.runtime.rememberUpdatedState(readingEnabled)
+    fun canPresentExploreProfile(): Boolean =
+        exploreMayRead && tab == MirrorTab.Contacts && viewerId != null && repository.viewerId == viewerId &&
+            lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
+            comparisonWindow.isWindowFocused && openRoom == null && roomShown == null && roomOpenRequest == null &&
+            viewingStory == null && !updatesOpen && !callsOpen && !channelsOpen && !composerOpen &&
+            !kebabOpen && !newChatOpen && !groupOpen && !joinOpen && !archivedOpen && !mentionsOpen && !foldersOpen &&
+            rowOptions == null && roomInfoFor == null && managerFor == null && userPageFor == null &&
+            !settingsOpen && !profileEditOpen && !profileSavedOpen && !spotlightOpen && themeComparison == null
+
     fun canCompareRoomTheme(room: String, owner: String, epoch: String): Boolean =
         repository.viewerId == owner && viewerId == owner && repository.attachmentSessionKey() == epoch &&
             dockLifecycle.isAtLeast(Lifecycle.State.RESUMED) &&
@@ -940,6 +950,12 @@ internal fun MirrorRoot(
                             viewerId = viewerId.orEmpty(),
                             onOpenConversation = { openById(it) },
                             onOpenProfile = { userPageFor = it },
+                            canPresentExploreProfile = ::canPresentExploreProfile,
+                            onOpenExploreProfile = { peer ->
+                                // A signed result verifies this peer, not permission to navigate
+                                // after the Contacts visit has been covered or left.
+                                if (canPresentExploreProfile()) userPageFor = peer
+                            },
                             onGoProfile = { tab = MirrorTab.Profile },
                             onNewGroup = { groupOpen = true },
                             onAdd = { newChatOpen = true },

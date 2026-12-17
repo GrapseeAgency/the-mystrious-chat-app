@@ -68,6 +68,8 @@ internal fun MirrorContacts(
     viewerId: String,
     onOpenConversation: (String) -> Unit,
     onOpenProfile: (String) -> Unit,
+    canPresentExploreProfile: () -> Boolean,
+    onOpenExploreProfile: (String) -> Unit,
     onGoProfile: () -> Unit,
     onNewGroup: () -> Unit,
     onAdd: () -> Unit,
@@ -215,7 +217,9 @@ internal fun MirrorContacts(
             contentPadding = PaddingValues(bottom = 24.dp),
         ) {
             item(key="anuxeve-global"){AnuxeveGlobalChatPanel(repository,viewerId)}
-            item(key="anuxeve-explore"){AnuxeveExplorePanel(repository,viewerId,onOpenProfile)}
+            item(key = "anuxeve-explore") {
+                AnuxeveExplorePanel(repository, viewerId, canPresentExploreProfile, onOpenExploreProfile)
+            }
             if (others.isEmpty()) {
                 item(key = "empty") {
                     Column(

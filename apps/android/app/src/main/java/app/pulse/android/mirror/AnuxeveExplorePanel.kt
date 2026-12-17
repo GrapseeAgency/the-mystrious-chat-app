@@ -55,23 +55,36 @@ private fun AnuxeveDiscoveryPage.peopleOnSurface(spotlight: Boolean, now: Long):
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun AnuxeveExplorePanel(repository:PulseRepository,owner:String,onProfile:(String)->Unit){
+internal fun AnuxeveExplorePanel(
+    repository: PulseRepository,
+    owner: String,
+    canPresentProfile: () -> Boolean,
+    onProfile: (String) -> Unit,
+) {
     val epoch = repository.attachmentSessionKey()
     var signed by remember(repository, owner, epoch) { mutableStateOf<PulseRepository?>(null) }
     val bound = signed
     if (bound == null) {
-        TextButton(enabled = epoch != null, onClick = { signed = repository.boundExplore() }) {
+        TextButton(enabled = epoch != null && canPresentProfile(), onClick = {
+            if (epoch != null && repository.attachmentSessionKey() == epoch && canPresentProfile()) {
+                signed = repository.boundExplore()
+            }
+        }) {
             Text("Explore · discover people")
         }
         return
     }
-    key(bound) { ScopedExplorePanel(repository, bound, owner, epoch, onProfile) { signed = null } }
+    key(bound) {
+        ScopedExplorePanel(repository, bound, owner, epoch, canPresentProfile, onProfile) {
+            if (signed === bound) signed = null
+        }
+    }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseRepository, owner: String, epoch: String?,
-    onProfile: (String) -> Unit, onClose: () -> Unit) {
+    canPresentProfile: () -> Boolean, onProfile: (String) -> Unit, onClose: () -> Unit) {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val lifecycleState by lifecycle.currentStateFlow.collectAsState()
     var confirmed by remember(bound,epoch){mutableStateOf<AnuxeveDiscoveryPreference?>(null)}
@@ -99,17 +112,35 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
     var profileTap by remember(bound,epoch){mutableStateOf<ExploreTap?>(null)}
     var profileError by remember(bound,epoch){mutableStateOf<ExploreNotice?>(null)}
     val profileAction by rememberUpdatedState(onProfile)
+    val presentation by rememberUpdatedState(canPresentProfile)
     val scope=rememberCoroutineScope()
-    fun current() = epoch != null && repository.attachmentSessionKey() == epoch &&
+    var closed by remember(bound, epoch) { mutableStateOf(false) }
+    fun current() = !closed && epoch != null && repository.attachmentSessionKey() == epoch &&
         bound.attachmentSessionKey() == epoch && bound.viewerId == owner
+    fun canReviewProfile() = current() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) && presentation()
+    val showingProfileReview = canReviewProfile()
     val close by rememberUpdatedState(onClose)
-    LaunchedEffect(bound, epoch) {
-        while (current()) delay(250)
-        close()
-    }
     fun retireDirectory(){
         directoryFence++
         browseRetry++;trail=null;page=null;pageIdentity=null;pageError=null;profileTap=null;profileError=null;after=""
+    }
+    fun closeExplore() {
+        if (closed) return
+        closed = true
+        retireDirectory()
+        close()
+    }
+    LaunchedEffect(bound, epoch) {
+        while (current()) delay(250)
+        closeExplore()
+    }
+    LaunchedEffect(bound, epoch, showingProfileReview) {
+        if (!showingProfileReview && profileTap != null) {
+            // Retire only the navigation intent on cover: keep the current signed
+            // directory and typed search. The old tap must not reopen on return.
+            directoryFence++
+            profileTap = null
+        }
     }
     DisposableEffect(lifecycle,bound,epoch){
         val observer=LifecycleEventObserver{_,event->
@@ -233,18 +264,18 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
             delay(maxOf(15_000L, (refusal?.retryAfter ?: 0).toLong() * 1_000L))
         }
     }
-    LaunchedEffect(bound, epoch, profileTap, browse) {
+    LaunchedEffect(bound, epoch, profileTap, browse, showingProfileReview) {
         val tap = profileTap ?: return@LaunchedEffect
-        if (directoryFence != tap.readFence || liveBrowse != tap.query || !stillRequested(tap.query)) {
-            profileTap = null
+        if (!canReviewProfile() || directoryFence != tap.readFence || liveBrowse != tap.query || !stillRequested(tap.query)) {
+            if (profileTap == tap) profileTap = null
             return@LaunchedEffect
         }
         try {
             val q = tap.query
             val result = bound.anuxeveDiscover(q.scope, q.text, q.after, q.region, q.proofRevision)
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
-            if (directoryFence != tap.readFence || profileTap != tap || liveBrowse != q || !stillRequested(q))
-                return@LaunchedEffect
+            if (!canReviewProfile() || directoryFence != tap.readFence || profileTap != tap ||
+                liveBrowse != q || !stillRequested(q)) return@LaunchedEffect
             val latest = result.getOrNull()
             if (latest != null) {
                 page = latest
@@ -253,8 +284,9 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
                 val now = android.os.SystemClock.elapsedRealtime()
                 val candidates = latest.peopleOnSurface(tap.spotlight, now)
                 if (!latest.isDisplayable(now)) profileError = ExploreNotice(tap, ExploreNoticeKind.Unconfirmed)
-                else if (candidates.any { it.id == tap.peer }) profileAction(tap.peer)
-                else profileError = ExploreNotice(tap, ExploreNoticeKind.Removed)
+                else if (candidates.any { it.id == tap.peer }) {
+                    if (canReviewProfile()) profileAction(tap.peer)
+                } else profileError = ExploreNotice(tap, ExploreNoticeKind.Removed)
             } else {
                 val refusal = result.exceptionOrNull() as? app.pulse.domain.model.PulseApiException
                 if (refusal?.status in listOf(401, 403, 409, 410)) {
@@ -276,7 +308,8 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
         val query = liveBrowse ?: return
         val now = android.os.SystemClock.elapsedRealtime()
         val shown = page ?: return
-        if (profileTap != null || !stillRequested(query) || pageIdentity != query || !shown.isDisplayable(now)) return
+        if (!canReviewProfile() || profileTap != null || !stillRequested(query) ||
+            pageIdentity != query || !shown.isDisplayable(now)) return
         val candidates = shown.peopleOnSurface(spotlight, now)
         if (candidates.none { it.id == peer }) return
         profileError = null
@@ -314,7 +347,7 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
     val visibleError=pageError.takeIf{browse!=null&&pageIdentity==browse}
     if(!current())return
     Column(Modifier.fillMaxWidth().padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
-        TextButton(onClick=onClose){Text("Close Explore")}
+        TextButton(onClick = ::closeExplore) { Text("Close Explore") }
         saveError?.let{Text(it,color=MaterialTheme.colorScheme.error)}
         if(error!=null){
             Text(error.orEmpty());TextButton(onClick={retry++}){Text("Retry settings")};return@Column

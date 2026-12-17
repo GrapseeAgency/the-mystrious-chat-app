@@ -91,6 +91,14 @@ struct RootView: View {
             shareInEntry != nil || appLock.needsLock
     }
 
+    private func canPresentExploreProfile() -> Bool {
+        session.ready && session.isForeground && scenePhase == .active && !shellObscuresReading &&
+            !session.roomVisible && linkedRoomTicket == nil &&
+            (session.callEngine?.state ?? .idle) == .idle &&
+            (session.groupCallEngine?.uiState ?? .idle) == .idle && session.groupCallEngine?.ring == nil &&
+            session.voiceRooms?.surface == nil && (mirrorAudit || (tab == .contacts && !updatesOpen))
+    }
+
     private var colorScheme: ColorScheme? {
         switch prefs.appearance {
         case "light": return .light
@@ -141,6 +149,7 @@ struct RootView: View {
         .task(id: "\(session.sessionGeneration):\(session.ready):\(scenePhase)") {
             if scenePhase == .active, session.ready { await session.observeIncomingSparkCount() }
         }
+        .environment(\.exploreProfileShellAllowsNavigation, canPresentExploreProfile)
         .environment(\.pulseBotanicalTheme, prefs.uiTheme)
         .environment(\.pulseAnimationIntensity,prefs.animationIntensity)
         .environment(\.dynamicTypeSize,prefs.textSizeFloor.applying(systemDynamicType))

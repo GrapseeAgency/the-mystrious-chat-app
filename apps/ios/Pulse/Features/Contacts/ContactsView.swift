@@ -1,5 +1,16 @@
 import SwiftUI
 
+private struct ExploreProfileShellKey: EnvironmentKey {
+    static let defaultValue: @MainActor () -> Bool = { false }
+}
+
+extension EnvironmentValues {
+    var exploreProfileShellAllowsNavigation: @MainActor () -> Bool {
+        get { self[ExploreProfileShellKey.self] }
+        set { self[ExploreProfileShellKey.self] = newValue }
+    }
+}
+
 /// Contacts - the native directory: every identity on this Pulse with live
 /// presence rings, one-tap DM creation (server-side dedupe), and native
 /// safety actions (block / report) via confirmationDialog.
@@ -22,6 +33,11 @@ struct ContactsView: View {
     @State private var activeLetter: String?
     @State private var railDragging = false
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+    @Environment(\.exploreProfileShellAllowsNavigation) private var shellAllowsExplore
+
+    @MainActor private func canPresentExploreProfile() -> Bool {
+        path.isEmpty && !callsHistoryOpen && !addContactOpen && reportTarget == nil
+    }
 
     private var contactAccent: Color {
         botanicalTheme.seasonalAppearance == nil ? .white : PulseTheme.emberGlowTop
@@ -159,10 +175,11 @@ struct ContactsView: View {
             List {
                 Section{
                     AnuxeveGlobalChatPanel(session:session).id(session.sessionGeneration)
-                    AnuxeveExplorePanel(session:session,onProfile:{p in
+                    AnuxeveExplorePanel(session: session, canPresentProfile: canPresentExploreProfile, onProfile: { person in
+                        guard canPresentExploreProfile(), shellAllowsExplore() else { return }
                         session.noteRoomNavigationIntent()
                         viewModel.cancelOpening()
-                        path.append(UserRoute(userId:p.id,name:p.name))
+                        path.append(UserRoute(userId: person.id, name: person.name))
                     }).id(session.sessionGeneration)
                 }
                 if viewModel.loading && viewModel.users.isEmpty {
@@ -609,7 +626,9 @@ final class ContactsViewModel: ObservableObject {
 @MainActor
 struct AnuxeveExplorePanel: View {
     @ObservedObject var session:PulseSession
+    let canPresentProfile: @MainActor () -> Bool
     let onProfile:(AnuxeveDiscoveryPerson)->Void
+    @Environment(\.exploreProfileShellAllowsNavigation) private var shellAllowsProfile
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dynamicTypeSize) private var textSize
     private struct ExploreQuery:Hashable{
@@ -629,6 +648,7 @@ struct AnuxeveExplorePanel: View {
         let query: ExploreQuery
         let peer: String
         let spotlight: Bool
+        let navigation: UUID
         let token = UUID()
     }
     private enum ExploreNoticeKind: String {
@@ -695,6 +715,15 @@ struct AnuxeveExplorePanel: View {
         }
     }
     private var privacyPending: Bool { draft != nil && draft != confirmed }
+    private var showingProfileReview: Bool {
+        opened && currentSettings && scenePhase == .active && session.isForeground &&
+            shellAllowsProfile() && canPresentProfile()
+    }
+    private func retireProfileReview() {
+        guard profileTap != nil else { return }
+        directoryFence = UUID()
+        profileTap = nil
+    }
     private var canEditSearch: Bool {
         !privacyPending && opened && currentSettings && scenePhase == .active && saveIntent == nil &&
             (confirmed?.visibility == "global" || confirmed?.visibility == "region")
@@ -906,7 +935,14 @@ struct AnuxeveExplorePanel: View {
             }
         }
         .task(id:request){await browse(request)}
-        .task(id:profileTap){await confirmProfileTap(profileTap)}
+        .task(id: profileTap) { await confirmProfileTap(profileTap) }
+        .onChange(of: showingProfileReview) { _, showing in
+            if !showing { retireProfileReview() }
+        }
+        .onChange(of: session.roomNavigationGeneration) { _, navigation in
+            if let profileTap, profileTap.navigation != navigation { retireProfileReview() }
+        }
+        .onDisappear { retireProfileReview() }
         .task(id: deadlines) {
             let clock = ContinuousClock()
             for deadline in deadlines.sorted() {
@@ -1089,12 +1125,13 @@ struct AnuxeveExplorePanel: View {
     }
     private func reviewProfile(_ peer: String, in query: ExploreQuery, spotlight: Bool) {
         let now = ContinuousClock().now
-        guard profileTap == nil, browseKey == query, pageIdentity == query, let shown = page,
-              shown.isDisplayable(at: now) else { return }
+        guard showingProfileReview, profileTap == nil, browseKey == query, pageIdentity == query,
+              let shown = page, shown.isDisplayable(at: now) else { return }
         let candidates = people(onSpotlight: spotlight, in: shown, at: now)
         guard candidates.contains(where: { $0.id == peer }) else { return }
         profileError = nil
-        let tap = ExploreTap(query: query, peer: peer, spotlight: spotlight)
+        let tap = ExploreTap(query: query, peer: peer, spotlight: spotlight,
+                             navigation: session.roomNavigationGeneration)
         directoryFence = tap.token
         profileTap = tap
     }
@@ -1104,7 +1141,8 @@ struct AnuxeveExplorePanel: View {
         let query = tap.query, client = session.api
         defer { if profileTap == tap { profileTap = nil } }
         func eligible() -> Bool {
-            current(query.epoch, client) && browseKey == query && profileTap == tap && directoryFence == tap.token
+            showingProfileReview && session.roomNavigationGeneration == tap.navigation &&
+                current(query.epoch, client) && browseKey == query && profileTap == tap && directoryFence == tap.token
         }
         guard eligible() else { return }
         do {
@@ -1117,7 +1155,7 @@ struct AnuxeveExplorePanel: View {
             if !result.isDisplayable(at: now) {
                 profileError = ExploreNotice(tap: tap, kind: .unconfirmed)
             } else if let latest = candidates.first(where: { $0.id == tap.peer }) {
-                onProfile(latest)
+                if eligible() { onProfile(latest) }
             } else {
                 profileError = ExploreNotice(tap: tap, kind: .removed)
             }
