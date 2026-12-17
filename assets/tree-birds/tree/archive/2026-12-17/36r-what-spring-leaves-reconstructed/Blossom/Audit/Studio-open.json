@@ -1,0 +1,309 @@
+{
+  "mode": "exact",
+  "chapter": "open",
+  "prior_sha": "452358bdfe6dd1d469bed03f324bb0035ef3bac4ca731abcce646386f30e30f4",
+  "current_sha": "706970c7579ca1623a9a7dd6a29a906f561bc44a4e2914465d7d55747ebcd67e",
+  "exact_original": {
+    "cage_vertices": 3176339,
+    "key_blocks": 11880,
+    "cage": "3dbaf8698384d47c97fd00af9961468852ba15210c12a325ffea29b72ae68905",
+    "keys": "f2773638be64d6c9c2ecb673fdebb3ec8efcd311b617930a4f7fed1b88693295",
+    "inherited_wind_leaf_litter": "8839a0080402e427e18f9b873ccc13ce85188f1ad205b7b119262776559fdbf6",
+    "cameras": "22ee3f7592beefc3d410515cb12d67634fecb9b0242bd38e74d06fbbc53d23e8"
+  },
+  "rows": [
+    {
+      "frame": 1,
+      "unchanged_airborne": 0,
+      "prior_near_ground": {},
+      "current_near_ground": {},
+      "common_ground_origins": 0,
+      "current_ground_vals": 0,
+      "prior_ground_vals": 0,
+      "near_ground_bands_prior": [],
+      "near_ground_bands_current": [],
+      "older_winter_leaf_count": 0,
+      "wood_sha": "745a9caa492c714297499460dbd235be245be978acd0d3994583c48d202a4e5a",
+      "surrounding_matrices_sha": "acb3806571d538f6660c9c444a23006fa8255ab57bd234ac22b0d40577aaef33",
+      "retained_prior_benchmark_matched": false
+    },
+    {
+      "frame": 22,
+      "unchanged_airborne": 0,
+      "prior_near_ground": {},
+      "current_near_ground": {},
+      "common_ground_origins": 0,
+      "current_ground_vals": 0,
+      "prior_ground_vals": 0,
+      "near_ground_bands_prior": [],
+      "near_ground_bands_current": [],
+      "older_winter_leaf_count": 0,
+      "wood_sha": "00c15aee62c3fae1e034ad6da35b1b6730d030c04389e0cd8544631b7c3b37cd",
+      "surrounding_matrices_sha": "eb87ede29d75396c958274b3997b58f217b620a553ac923e05ca68e9bfd31098",
+      "retained_prior_benchmark_matched": false
+    },
+    {
+      "frame": 233,
+      "unchanged_airborne": 0,
+      "prior_near_ground": {},
+      "current_near_ground": {},
+      "common_ground_origins": 0,
+      "current_ground_vals": 0,
+      "prior_ground_vals": 0,
+      "near_ground_bands_prior": [],
+      "near_ground_bands_current": [],
+      "older_winter_leaf_count": 0,
+      "wood_sha": "4fb005607ec21f6eff23b1bb88eac8045eaaa3b3d572db93b3456ed26ecca2b9",
+      "surrounding_matrices_sha": "c8bde8c0d31096e8184a9b0c85dcbbdfc6e6a4408def526fd3690e9c8ac31021",
+      "retained_prior_benchmark_matched": false
+    },
+    {
+      "frame": 843,
+      "unchanged_airborne": 636,
+      "prior_near_ground": {
+        "05 • Scattered petals": 447
+      },
+      "current_near_ground": {
+        "05 • Scattered petals": 447
+      },
+      "common_ground_origins": 447,
+      "current_ground_vals": 447,
+      "prior_ground_vals": 447,
+      "near_ground_bands_prior": [
+        [
+          "05 • Scattered petals",
+          "middle",
+          1
+        ],
+        [
+          "05 • Scattered petals",
+          "sheltered",
+          446
+        ]
+      ],
+      "near_ground_bands_current": [
+        [
+          "05 • Scattered petals",
+          "middle",
+          1
+        ],
+        [
+          "05 • Scattered petals",
+          "sheltered",
+          446
+        ]
+      ],
+      "older_winter_leaf_count": 0,
+      "wood_sha": "50498eccd4a7c56e1b6277c17906e3b6ca493cede351cf1d6a1ff5653bb2cee2",
+      "surrounding_matrices_sha": "e0b9ff7056f450d2f452194bea5398d900dc0f13de7a0008403eef8dad73f1b4",
+      "retained_prior_benchmark_matched": false
+    },
+    {
+      "frame": 1327,
+      "unchanged_airborne": 0,
+      "prior_near_ground": {},
+      "current_near_ground": {},
+      "common_ground_origins": 0,
+      "current_ground_vals": 0,
+      "prior_ground_vals": 0,
+      "near_ground_bands_prior": [],
+      "near_ground_bands_current": [],
+      "older_winter_leaf_count": 0,
+      "wood_sha": "5207aac5751a166c7139a7ac68ee8685f18440c18cc85b5a1d7d5c24514701af",
+      "surrounding_matrices_sha": "20e85989800d07dc7c95792120f87880823f5599fe521a95d4c61eb3a73951a8",
+      "retained_prior_benchmark_matched": false
+    },
+    {
+      "frame": 1382,
+      "unchanged_airborne": 464,
+      "prior_near_ground": {},
+      "current_near_ground": {},
+      "common_ground_origins": 0,
+      "current_ground_vals": 0,
+      "prior_ground_vals": 0,
+      "near_ground_bands_prior": [],
+      "near_ground_bands_current": [],
+      "older_winter_leaf_count": 0,
+      "wood_sha": "da735955ab7efad61c4569d1ff1c7453f1a09108847864cca39b3e7e7bbb8229",
+      "surrounding_matrices_sha": "fcdbd612d253891b525a65250885fa3b0bc29f425e2e6058793f6035dada8479",
+      "retained_prior_benchmark_matched": false
+    },
+    {
+      "frame": 1391,
+      "unchanged_airborne": 5932,
+      "prior_near_ground": {},
+      "current_near_ground": {},
+      "common_ground_origins": 0,
+      "current_ground_vals": 0,
+      "prior_ground_vals": 0,
+      "near_ground_bands_prior": [],
+      "near_ground_bands_current": [],
+      "older_winter_leaf_count": 0,
+      "wood_sha": "bd6fd64074cecaa527273091b7bdf53454c913ec0eb3c3adff8c2b28e34f1ca2",
+      "surrounding_matrices_sha": "76ee063c95cecd74577a11accbcd5933bb7fcedb1c0278cbf001a4730dfb19da",
+      "retained_prior_benchmark_matched": false
+    },
+    {
+      "frame": 1403,
+      "unchanged_airborne": 13584,
+      "prior_near_ground": {},
+      "current_near_ground": {},
+      "common_ground_origins": 0,
+      "current_ground_vals": 0,
+      "prior_ground_vals": 0,
+      "near_ground_bands_prior": [],
+      "near_ground_bands_current": [],
+      "older_winter_leaf_count": 0,
+      "wood_sha": "5d7820559d28dd8712d000d914ffc64257c6e9fd04b5248edb7a900822e529f9",
+      "surrounding_matrices_sha": "ef30030824ac8d2611dd03d9e9d6fccad7ead742c4940318120b4c5c13f0b850",
+      "retained_prior_benchmark_matched": false
+    },
+    {
+      "frame": 1415,
+      "unchanged_airborne": 12453,
+      "prior_near_ground": {
+        "05 • Scattered petals": 1125,
+        "Fan | falling petals": 279
+      },
+      "current_near_ground": {
+        "05 • Scattered petals": 1125,
+        "Fan | falling petals": 279
+      },
+      "common_ground_origins": 1404,
+      "current_ground_vals": 1404,
+      "prior_ground_vals": 1404,
+      "near_ground_bands_prior": [
+        [
+          "05 • Scattered petals",
+          "middle",
+          52
+        ],
+        [
+          "05 • Scattered petals",
+          "sheltered",
+          1073
+        ],
+        [
+          "Fan | falling petals",
+          "middle",
+          174
+        ],
+        [
+          "Fan | falling petals",
+          "open",
+          4
+        ],
+        [
+          "Fan | falling petals",
+          "sheltered",
+          101
+        ]
+      ],
+      "near_ground_bands_current": [
+        [
+          "05 • Scattered petals",
+          "middle",
+          52
+        ],
+        [
+          "05 • Scattered petals",
+          "sheltered",
+          1073
+        ],
+        [
+          "Fan | falling petals",
+          "middle",
+          174
+        ],
+        [
+          "Fan | falling petals",
+          "open",
+          4
+        ],
+        [
+          "Fan | falling petals",
+          "sheltered",
+          101
+        ]
+      ],
+      "older_winter_leaf_count": 0,
+      "wood_sha": "9956be59d9de713fca486ba9ddc84ab62c2c27661150359772f207d721ffca80",
+      "surrounding_matrices_sha": "97f670589ce1c898cc406fa189e762bde7a1f15fc48c078a291c287876927a9c",
+      "retained_prior_benchmark_matched": false
+    },
+    {
+      "frame": 1427,
+      "unchanged_airborne": 3098,
+      "prior_near_ground": {
+        "05 • Scattered petals": 8567,
+        "Fan | falling petals": 2192
+      },
+      "current_near_ground": {
+        "05 • Scattered petals": 8567,
+        "Fan | falling petals": 2192
+      },
+      "common_ground_origins": 10759,
+      "current_ground_vals": 10759,
+      "prior_ground_vals": 10759,
+      "near_ground_bands_prior": [
+        [
+          "05 • Scattered petals",
+          "middle",
+          282
+        ],
+        [
+          "05 • Scattered petals",
+          "sheltered",
+          8285
+        ],
+        [
+          "Fan | falling petals",
+          "middle",
+          981
+        ],
+        [
+          "Fan | falling petals",
+          "open",
+          75
+        ],
+        [
+          "Fan | falling petals",
+          "sheltered",
+          1136
+        ]
+      ],
+      "near_ground_bands_current": [
+        [
+          "05 • Scattered petals",
+          "middle",
+          282
+        ],
+        [
+          "05 • Scattered petals",
+          "sheltered",
+          8285
+        ],
+        [
+          "Fan | falling petals",
+          "middle",
+          981
+        ],
+        [
+          "Fan | falling petals",
+          "open",
+          75
+        ],
+        [
+          "Fan | falling petals",
+          "sheltered",
+          1136
+        ]
+      ],
+      "older_winter_leaf_count": 0,
+      "wood_sha": "902f687b2970da815879c4e79abceb95a3b0071bfac2fa139a2b4d0d30a8eee5",
+      "surrounding_matrices_sha": "3127b9e149809e43d9b0e1f57e55c0f267b18165a0d223da1b5519d6d6fc7cf3",
+      "retained_prior_benchmark_matched": false
+    }
+  ],
+  "scope": "Native point scale/matrix readback; origin height is not measured contact physics. Benchmarks are recorded previous observations, not missing source files."
+}

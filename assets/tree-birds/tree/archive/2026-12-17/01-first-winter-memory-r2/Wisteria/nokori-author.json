@@ -1,0 +1,150 @@
+{
+  "parent_sha256": "578235df88b494491572cf2d0fa0edc4444bde72325bd228df2895b60da8abbf",
+  "nosave": false,
+  "selected_leaf_count": 5,
+  "material_clone_count": 2,
+  "render_settings_verified": {
+    "Leaf • young lateral 02.05": {
+      "holder": "Nokori · rested leaf 01",
+      "handoff": 139,
+      "launch": 120,
+      "impact": 137,
+      "old_clear": 157,
+      "source_living_return": 172,
+      "inherited_action": "Leaf • young lateral 02.05Action",
+      "inherited_action_sha256": "dd3d6e45a3264611dfa66e6e153b976f6598233de68fad53611c2fa4541a5dbc",
+      "frozen_leaf_cage_points": 1229,
+      "exact_donor_render_vertices": 16415,
+      "old_render_faces": 15520,
+      "render_handoff_error_mm": 1.422526995043094e-05,
+      "held_floor_clearance_mm": 0.4670417142844836,
+      "first_dimming": 196,
+      "weathering_middle": [
+        209,
+        228
+      ],
+      "exact_all_material_zero": 250,
+      "render_gate_off": 253,
+      "original_colour": [
+        0.6380886435508728,
+        0.3184199631214142,
+        0.03141819313168526,
+        1.0
+      ]
+    },
+    "Leaf • young lateral 01.04": {
+      "holder": "Nokori · rested leaf 02",
+      "handoff": 135,
+      "launch": 117,
+      "impact": 133,
+      "old_clear": 158,
+      "source_living_return": 180,
+      "inherited_action": "Leaf • young lateral 01.04Action",
+      "inherited_action_sha256": "05ba02887f4e5ac84ca756bb80174a3b48db0ec307359639a92ba989be01e5bb",
+      "frozen_leaf_cage_points": 1229,
+      "exact_donor_render_vertices": 16415,
+      "old_render_faces": 15520,
+      "render_handoff_error_mm": 6.705743372746475e-06,
+      "held_floor_clearance_mm": 1.289172327362937,
+      "first_dimming": 191,
+      "weathering_middle": [
+        205,
+        221
+      ],
+      "exact_all_material_zero": 242,
+      "render_gate_off": 245,
+      "original_colour": [
+        0.5609996318817139,
+        0.40456321835517883,
+        0.03842480108141899,
+        1.0
+      ]
+    },
+    "Leaf • young lateral 00.00": {
+      "holder": "Nokori · rested leaf 03",
+      "handoff": 130,
+      "launch": 116,
+      "impact": 128,
+      "old_clear": 148,
+      "source_living_return": null,
+      "inherited_action": "Leaf • young lateral 00.00Action",
+      "inherited_action_sha256": "3587c6efa1d3648069ba8599e59089d222d8307cd81ddb784d6092e158838c79",
+      "frozen_leaf_cage_points": 1229,
+      "exact_donor_render_vertices": 16415,
+      "old_render_faces": 15520,
+      "render_handoff_error_mm": 2.5677896890895026e-05,
+      "held_floor_clearance_mm": 0.6293843286913243,
+      "first_dimming": 183,
+      "weathering_middle": [
+        197,
+        213
+      ],
+      "exact_all_material_zero": 230,
+      "render_gate_off": 233,
+      "original_colour": [
+        0.615746796131134,
+        0.2780282199382782,
+        0.03091726265847683,
+        1.0
+      ]
+    },
+    "Leaf • young lateral 01.03": {
+      "holder": "Nokori · rested leaf 04",
+      "handoff": 137,
+      "launch": 119,
+      "impact": 135,
+      "old_clear": 161,
+      "source_living_return": 179,
+      "inherited_action": "Leaf • young lateral 01.03Action",
+      "inherited_action_sha256": "b625f69a3268b4e114458a275e5b112c00999458141d56c74a846b3722ed05f1",
+      "frozen_leaf_cage_points": 1229,
+      "exact_donor_render_vertices": 16415,
+      "old_render_faces": 15520,
+      "render_handoff_error_mm": 1.3645319424395206e-05,
+      "held_floor_clearance_mm": 1.3808725859547795,
+      "first_dimming": 199,
+      "weathering_middle": [
+        214,
+        235
+      ],
+      "exact_all_material_zero": 259,
+      "render_gate_off": 262,
+      "original_colour": [
+        0.6099720597267151,
+        0.285076767206192,
+        0.019787393510341644,
+        1.0
+      ]
+    },
+    "Leaf • young lateral 02.03": {
+      "holder": "Nokori · rested leaf 05",
+      "handoff": 141,
+      "launch": 122,
+      "impact": 139,
+      "old_clear": 154,
+      "source_living_return": 176,
+      "inherited_action": "Leaf • young lateral 02.03Action",
+      "inherited_action_sha256": "71c45644e3b105d6e97dccddb099c5a205d5329a48746883186724685f25011e",
+      "frozen_leaf_cage_points": 1102,
+      "exact_donor_render_vertices": 14721,
+      "old_render_faces": 13920,
+      "render_handoff_error_mm": 2.4137567276736842e-05,
+      "held_floor_clearance_mm": 1.4656457707163013,
+      "first_dimming": 194,
+      "weathering_middle": [
+        211,
+        229
+      ],
+      "exact_all_material_zero": 248,
+      "render_gate_off": 251,
+      "original_colour": [
+        0.5147119760513306,
+        0.27772465348243713,
+        0.024070020765066147,
+        1.0
+      ]
+    }
+  },
+  "stock_blender": "4.3.2",
+  "revision": "Nokori R2, not recovered prior master"
+}

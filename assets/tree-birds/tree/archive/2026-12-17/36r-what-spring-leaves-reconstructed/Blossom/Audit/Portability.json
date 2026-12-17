@@ -1,0 +1,19 @@
+{
+  "scope": "Exact decompressed native path patterns checked without changing the release bytes",
+  "files": [
+    {
+      "filename": "Yoshino-What-Spring-Leaves-Reconstructed-Profile.blend",
+      "bytes": 96359961,
+      "decompressed_bytes": 409298156,
+      "sha256": "0350b8f1f25ed981b0c0d5f1cfdbe9f9a98f2b3947afd4cc95cb947c54b589ce",
+      "host_or_private_patterns_found": []
+    },
+    {
+      "filename": "Yoshino-What-Spring-Leaves-Reconstructed-Studio.blend",
+      "bytes": 66404812,
+      "decompressed_bytes": 346452168,
+      "sha256": "706970c7579ca1623a9a7dd6a29a906f561bc44a4e2914465d7d55747ebcd67e",
+      "host_or_private_patterns_found": []
+    }
+  ]
+}

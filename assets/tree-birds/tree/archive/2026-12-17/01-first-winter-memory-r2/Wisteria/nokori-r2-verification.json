@@ -1,0 +1,45 @@
+{
+  "master_sha256": "2a9f0d26be36554b730f44b9b0866e9eed573cf38da9250880cf1e16697d1d48",
+  "published_yuragi_sha256": "578235df88b494491572cf2d0fa0edc4444bde72325bd228df2895b60da8abbf",
+  "not_recovery_of_prior_nokori_sha256": "4afce39f7092af29f7d3f162f72fba69aa9dfe9ddc434e28407afc37a90199c9",
+  "retained_exact_growth_measurements": 527,
+  "original_growth_csv_sha256": "14f140c040425b71f1b365705b04a1acee23b8f9ace1a104647e6d937a3e7f13",
+  "retained_original_fingerprints": {
+    "identities": "d3a1363230ce92fb387c432d78ca8ff57fee01b896858c60496f998df6ce34cb",
+    "structure": "a86d0ec2a7511211f782e4b4d9c9fb233e76e55623944ecd2ff61eee8757a96e",
+    "leaves": "07b0df642be35d49a67b778b948308a140ffd23f80c359f26d98b913ef5e4160",
+    "flowers": "70f3725d1d1d46f43b1088369ba3c447856676714b13676ebaf450fbebbd8f08",
+    "nodes": "390be9ecd5c2b6017e7d7a7eda7fab58cb41919558640ba658ff2ca96d57b608",
+    "archive": "a88f33038302991e58d027767e4e54b5952ce4d5a9f5a2b28218a0c6bc640a95"
+  },
+  "original_release_tracks": {
+    "whole blossom": 296,
+    "banner": 156
+  },
+  "original_hirari_controls": 206,
+  "original_yuragi_controls": {
+    "master_sha256": "2a9f0d26be36554b730f44b9b0866e9eed573cf38da9250880cf1e16697d1d48",
+    "yuragi_parent_sha256": "578235df88b494491572cf2d0fa0edc4444bde72325bd228df2895b60da8abbf",
+    "exact_yuragi_raceme_shape_fields": 30,
+    "exact_control_key_and_handles": 4740,
+    "exact_native_rooted_bloom_deflection_bindings": 1118
+  },
+  "genuine_rest_handoffs": 5,
+  "ground_pose_checks": 75,
+  "original_visibility_checks": 21830,
+  "final_native_litter_gate": 262,
+  "native_framing_dates": 155,
+  "active_litter_framing_dates": 129,
+  "smallest_normalized_view_clearance": 0.01221,
+  "calendar": {
+    "native": [
+      1,
+      1092
+    ],
+    "linked_review": [
+      1,
+      1815
+    ]
+  },
+  "no_app_claim": true
+}

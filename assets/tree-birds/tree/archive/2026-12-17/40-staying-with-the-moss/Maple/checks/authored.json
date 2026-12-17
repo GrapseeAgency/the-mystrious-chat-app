@@ -1,0 +1,111 @@
+{
+  "parent_commit": "8bbffe302c7ed3e1d7f0f7081fcaff34c57da3ef",
+  "parent_sha256": "7614a7b6cac96930cc5ae8da4d8cfc0585414b7bbdb150678ec4d920a7ee4524",
+  "actors": [
+    {
+      "actor": "Acer | renewal on source sockets",
+      "modifier": "Growth · stations and cohorts",
+      "stored_outer": "Acer | keep dormant buds only on live axes",
+      "active_outer": "Maple | Staying with the Moss · 01 · existing leaf event stac",
+      "call": "The previous leaf is still here",
+      "stations": 1838
+    },
+    {
+      "actor": "Acer | cohort stations 1",
+      "modifier": "Growth · stations and cohorts",
+      "stored_outer": "Maple | A Quieter Fall · Retimed leaf flight 01",
+      "active_outer": "Maple | Staying with the Moss · 02 · existing leaf event stac",
+      "call": "The previous leaf is still here",
+      "stations": 2369
+    },
+    {
+      "actor": "Acer | cohort stations 2",
+      "modifier": "Growth · stations and cohorts",
+      "stored_outer": "Maple | A Quieter Fall · Retimed leaf flight 01",
+      "active_outer": "Maple | Staying with the Moss · 02 · existing leaf event stac",
+      "call": "The previous leaf is still here",
+      "stations": 4912
+    },
+    {
+      "actor": "Acer | cohort stations 3",
+      "modifier": "Growth · stations and cohorts",
+      "stored_outer": "Maple | A Quieter Fall · Retimed leaf flight 01",
+      "active_outer": "Maple | Staying with the Moss · 02 · existing leaf event stac",
+      "call": "The previous leaf is still here",
+      "stations": 9221
+    },
+    {
+      "actor": "Acer | cohort stations 4",
+      "modifier": "Growth · stations and cohorts",
+      "stored_outer": "Maple | Wind at the Fork · crown attached wind",
+      "active_outer": "Maple | Staying with the Moss · 03 · existing leaf event stac",
+      "call": "The previous leaf is still here",
+      "stations": 15593
+    },
+    {
+      "actor": "Acer | Opposite pairs · pendant bough",
+      "modifier": "Seasonal opening and abscission",
+      "stored_outer": "Maple | A Quieter Fall · Retimed leaf flight 01",
+      "active_outer": "Maple | Staying with the Moss · 02 · existing leaf event stac",
+      "call": "The previous leaf is still here",
+      "stations": 64
+    },
+    {
+      "actor": "Kaede | fine paired mounts",
+      "modifier": "Kaede | seasonal cohort",
+      "stored_outer": "Maple | A Quieter Fall · Retimed leaf flight 01",
+      "active_outer": "Maple | Staying with the Moss · 02 · existing leaf event stac",
+      "call": "The previous leaf is still here",
+      "stations": 332
+    },
+    {
+      "actor": "Acer | young leaf pairs · original node stations",
+      "modifier": "Leaf emergence",
+      "stored_outer": "Maple | Wind at the Fork · first attached wind",
+      "active_outer": "Maple | Staying with the Moss · 04 · existing leaf event stac",
+      "call": "The previous leaf is still here",
+      "stations": 5508
+    },
+    {
+      "actor": "Acer | sheltered lateral fans",
+      "modifier": "Leaf emergence",
+      "stored_outer": "Maple | Wind at the Fork · sheltered attached wind",
+      "active_outer": "Maple | Staying with the Moss · 05 · existing leaf event stac",
+      "call": "The previous leaf is still here",
+      "stations": 3214
+    },
+    {
+      "actor": "First green | four pairs to a shoot",
+      "modifier": "Growth · stations and cohorts",
+      "stored_outer": "Maple | A Quieter Fall · Retimed leaf flight 01",
+      "active_outer": "Maple | Staying with the Moss · 02 · existing leaf event stac",
+      "call": "The previous leaf is still here",
+      "stations": 1728
+    },
+    {
+      "actor": "After the Rain | Three pairs on new wood",
+      "modifier": "Leaf pairs",
+      "stored_outer": "Maple | A Quieter Fall · Retimed leaf flight 01",
+      "active_outer": "Maple | Staying with the Moss · 02 · existing leaf event stac",
+      "call": "The previous leaf is still here",
+      "stations": 3030
+    },
+    {
+      "actor": "Under Silver Wood | Paired leaves after the second winter",
+      "modifier": "Leaf pairs after emergence",
+      "stored_outer": "Maple | A Quieter Fall · Retimed leaf flight 01",
+      "active_outer": "Maple | Staying with the Moss · 02 · existing leaf event stac",
+      "call": "The previous leaf is still here",
+      "stations": 1824
+    }
+  ],
+  "edited_only": "The existing ground-state leaf branch. Same lifetime, contact, XY slide, bounce, rest angle, landing depth, original wing seeds, leaves in the air and crown; old ground group also kept.",
+  "old_group": "Windrows | memory of the last leaf",
+  "active_group": "Maple | Staying with the Moss · Same autumn, weathered in plac",
+  "weathering_displacement_m": 0.0048,
+  "axes_multipliers_from_same_original_weathering": [
+    0.6,
+    0.82,
+    1.48
+  ]
+}

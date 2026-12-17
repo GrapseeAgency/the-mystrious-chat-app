@@ -1,0 +1,7 @@
+{
+  "master_sha256": "2a9f0d26be36554b730f44b9b0866e9eed573cf38da9250880cf1e16697d1d48",
+  "yuragi_parent_sha256": "578235df88b494491572cf2d0fa0edc4444bde72325bd228df2895b60da8abbf",
+  "exact_yuragi_raceme_shape_fields": 30,
+  "exact_control_key_and_handles": 4740,
+  "exact_native_rooted_bloom_deflection_bindings": 1118
+}

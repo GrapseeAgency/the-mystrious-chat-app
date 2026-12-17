@@ -1,0 +1,707 @@
+{
+  "planting": "01",
+  "master_SHA256": "8c9df85f8475c5a14632b56fb4ff289c8df50d77f07b2952a73ea132e0ba9eb1",
+  "parent_SHA256": "d388fdc892ac5a4b4788e15e1e4d30160eaa7dce89cb6b3ff984edfc2593deb1",
+  "original_data_bank_sizes": {
+    "mesh": 2956,
+    "actions": 1712,
+    "packed": 7,
+    "scene_rosters": 4,
+    "materials": 216
+  },
+  "preflare_actual_geometry": [
+    {
+      "frame": 962,
+      "actual_trunk_geometry_unchanged": true,
+      "vertex_count": 20610
+    },
+    {
+      "frame": 978,
+      "actual_trunk_geometry_unchanged": true,
+      "vertex_count": 20610
+    },
+    {
+      "frame": 1000,
+      "actual_trunk_geometry_unchanged": true,
+      "vertex_count": 20610
+    },
+    {
+      "frame": 1058,
+      "actual_trunk_geometry_unchanged": true,
+      "vertex_count": 20610
+    },
+    {
+      "frame": 1095,
+      "actual_trunk_geometry_unchanged": true,
+      "vertex_count": 20610
+    },
+    {
+      "frame": 1144,
+      "actual_trunk_geometry_unchanged": true,
+      "vertex_count": 20610
+    },
+    {
+      "frame": 1145,
+      "actual_trunk_geometry_unchanged": true,
+      "vertex_count": 5154
+    },
+    {
+      "frame": 1326,
+      "actual_trunk_geometry_unchanged": true,
+      "vertex_count": 5154
+    },
+    {
+      "frame": 2388,
+      "actual_trunk_geometry_unchanged": true,
+      "vertex_count": 5154
+    },
+    {
+      "frame": 2390,
+      "actual_trunk_geometry_unchanged": true,
+      "vertex_count": 5154
+    }
+  ],
+  "poses": [
+    {
+      "frame": 962,
+      "old_actually_visible": false,
+      "local_shift_mm": null,
+      "hidden_trunk_caches_observed_delta_mm": 0.0,
+      "root_contact_pairs": {},
+      "tracked_instance_count": 0,
+      "canopy_stem_and_camera_unchanged": true,
+      "original_roots_unchanged": true,
+      "actual_edge_face_connectivity_exact": true,
+      "original_height_exact": true,
+      "renderer_diagonals_equal": true
+    },
+    {
+      "frame": 1058,
+      "old_actually_visible": false,
+      "local_shift_mm": null,
+      "hidden_trunk_caches_observed_delta_mm": 0.0,
+      "root_contact_pairs": {},
+      "tracked_instance_count": 0,
+      "canopy_stem_and_camera_unchanged": true,
+      "original_roots_unchanged": true,
+      "actual_edge_face_connectivity_exact": true,
+      "original_height_exact": true,
+      "renderer_diagonals_equal": true
+    },
+    {
+      "frame": 1144,
+      "old_actually_visible": false,
+      "local_shift_mm": null,
+      "hidden_trunk_caches_observed_delta_mm": 0.0,
+      "root_contact_pairs": {},
+      "tracked_instance_count": 0,
+      "canopy_stem_and_camera_unchanged": true,
+      "original_roots_unchanged": true,
+      "actual_edge_face_connectivity_exact": true,
+      "original_height_exact": true,
+      "renderer_diagonals_equal": true
+    },
+    {
+      "frame": 1145,
+      "old_actually_visible": true,
+      "local_shift_mm": 0.0,
+      "hidden_trunk_caches_observed_delta_mm": null,
+      "root_contact_pairs": {
+        "Root flare 00": [
+          0,
+          0
+        ],
+        "Root flare 01": [
+          0,
+          0
+        ],
+        "Root flare 02": [
+          0,
+          0
+        ],
+        "Root flare 03": [
+          0,
+          0
+        ],
+        "Root flare 04": [
+          0,
+          0
+        ],
+        "Root flare 05": [
+          0,
+          0
+        ],
+        "Root flare 06": [
+          0,
+          0
+        ],
+        "Root flare 07": [
+          0,
+          0
+        ],
+        "Root flare 08": [
+          0,
+          0
+        ]
+      },
+      "tracked_instance_count": 8,
+      "canopy_stem_and_camera_unchanged": true,
+      "original_roots_unchanged": true,
+      "actual_edge_face_connectivity_exact": true,
+      "original_height_exact": true,
+      "renderer_diagonals_equal": true
+    },
+    {
+      "frame": 1326,
+      "old_actually_visible": true,
+      "local_shift_mm": 0.0,
+      "hidden_trunk_caches_observed_delta_mm": null,
+      "root_contact_pairs": {
+        "Root flare 00": [
+          0,
+          0
+        ],
+        "Root flare 01": [
+          0,
+          0
+        ],
+        "Root flare 02": [
+          0,
+          0
+        ],
+        "Root flare 03": [
+          0,
+          0
+        ],
+        "Root flare 04": [
+          0,
+          0
+        ],
+        "Root flare 05": [
+          0,
+          0
+        ],
+        "Root flare 06": [
+          0,
+          0
+        ],
+        "Root flare 07": [
+          0,
+          0
+        ],
+        "Root flare 08": [
+          0,
+          0
+        ]
+      },
+      "tracked_instance_count": 21,
+      "canopy_stem_and_camera_unchanged": true,
+      "original_roots_unchanged": true,
+      "actual_edge_face_connectivity_exact": true,
+      "original_height_exact": true,
+      "renderer_diagonals_equal": true
+    },
+    {
+      "frame": 2388,
+      "old_actually_visible": true,
+      "local_shift_mm": 0.0,
+      "hidden_trunk_caches_observed_delta_mm": null,
+      "root_contact_pairs": {
+        "Root flare 00": [
+          0,
+          0
+        ],
+        "Root flare 01": [
+          0,
+          0
+        ],
+        "Root flare 02": [
+          0,
+          0
+        ],
+        "Root flare 03": [
+          0,
+          0
+        ],
+        "Root flare 04": [
+          0,
+          0
+        ],
+        "Root flare 05": [
+          0,
+          0
+        ],
+        "Root flare 06": [
+          0,
+          0
+        ],
+        "Root flare 07": [
+          0,
+          0
+        ],
+        "Root flare 08": [
+          0,
+          0
+        ]
+      },
+      "tracked_instance_count": 270,
+      "canopy_stem_and_camera_unchanged": true,
+      "original_roots_unchanged": true,
+      "actual_edge_face_connectivity_exact": true,
+      "original_height_exact": true,
+      "renderer_diagonals_equal": true
+    },
+    {
+      "frame": 2390,
+      "old_actually_visible": true,
+      "local_shift_mm": 0.0,
+      "hidden_trunk_caches_observed_delta_mm": null,
+      "root_contact_pairs": {
+        "Root flare 00": [
+          0,
+          0
+        ],
+        "Root flare 01": [
+          0,
+          0
+        ],
+        "Root flare 02": [
+          0,
+          0
+        ],
+        "Root flare 03": [
+          0,
+          0
+        ],
+        "Root flare 04": [
+          0,
+          0
+        ],
+        "Root flare 05": [
+          0,
+          0
+        ],
+        "Root flare 06": [
+          0,
+          0
+        ],
+        "Root flare 07": [
+          0,
+          0
+        ],
+        "Root flare 08": [
+          0,
+          0
+        ]
+      },
+      "tracked_instance_count": 274,
+      "canopy_stem_and_camera_unchanged": true,
+      "original_roots_unchanged": true,
+      "actual_edge_face_connectivity_exact": true,
+      "original_height_exact": true,
+      "renderer_diagonals_equal": true
+    },
+    {
+      "frame": 2786,
+      "old_actually_visible": true,
+      "local_shift_mm": 0.011543280445039272,
+      "hidden_trunk_caches_observed_delta_mm": null,
+      "root_contact_pairs": {
+        "Root flare 00": [
+          0,
+          0
+        ],
+        "Root flare 01": [
+          0,
+          0
+        ],
+        "Root flare 02": [
+          0,
+          0
+        ],
+        "Root flare 03": [
+          0,
+          0
+        ],
+        "Root flare 04": [
+          0,
+          0
+        ],
+        "Root flare 05": [
+          0,
+          0
+        ],
+        "Root flare 06": [
+          0,
+          0
+        ],
+        "Root flare 07": [
+          0,
+          0
+        ],
+        "Root flare 08": [
+          0,
+          0
+        ]
+      },
+      "tracked_instance_count": 519,
+      "canopy_stem_and_camera_unchanged": true,
+      "original_roots_unchanged": true,
+      "actual_edge_face_connectivity_exact": true,
+      "original_height_exact": true,
+      "renderer_diagonals_equal": true
+    },
+    {
+      "frame": 3151,
+      "old_actually_visible": true,
+      "local_shift_mm": 0.10343687236309052,
+      "hidden_trunk_caches_observed_delta_mm": null,
+      "root_contact_pairs": {
+        "Root flare 00": [
+          0,
+          0
+        ],
+        "Root flare 01": [
+          0,
+          0
+        ],
+        "Root flare 02": [
+          0,
+          0
+        ],
+        "Root flare 03": [
+          0,
+          0
+        ],
+        "Root flare 04": [
+          0,
+          0
+        ],
+        "Root flare 05": [
+          0,
+          0
+        ],
+        "Root flare 06": [
+          0,
+          0
+        ],
+        "Root flare 07": [
+          0,
+          0
+        ],
+        "Root flare 08": [
+          0,
+          0
+        ]
+      },
+      "tracked_instance_count": 802,
+      "canopy_stem_and_camera_unchanged": true,
+      "original_roots_unchanged": true,
+      "actual_edge_face_connectivity_exact": true,
+      "original_height_exact": true,
+      "renderer_diagonals_equal": true
+    },
+    {
+      "frame": 6436,
+      "old_actually_visible": true,
+      "local_shift_mm": 45.0352897644043,
+      "hidden_trunk_caches_observed_delta_mm": null,
+      "root_contact_pairs": {
+        "Root flare 00": [
+          176,
+          176
+        ],
+        "Root flare 01": [
+          170,
+          170
+        ],
+        "Root flare 02": [
+          180,
+          166
+        ],
+        "Root flare 03": [
+          156,
+          91
+        ],
+        "Root flare 04": [
+          180,
+          168
+        ],
+        "Root flare 05": [
+          209,
+          209
+        ],
+        "Root flare 06": [
+          114,
+          114
+        ],
+        "Root flare 07": [
+          174,
+          174
+        ],
+        "Root flare 08": [
+          133,
+          133
+        ]
+      },
+      "tracked_instance_count": 21308,
+      "canopy_stem_and_camera_unchanged": true,
+      "original_roots_unchanged": true,
+      "actual_edge_face_connectivity_exact": true,
+      "original_height_exact": true,
+      "renderer_diagonals_equal": true
+    },
+    {
+      "frame": 9539,
+      "old_actually_visible": true,
+      "local_shift_mm": 76.260009765625,
+      "hidden_trunk_caches_observed_delta_mm": null,
+      "root_contact_pairs": {
+        "Root flare 00": [
+          204,
+          204
+        ],
+        "Root flare 01": [
+          202,
+          202
+        ],
+        "Root flare 02": [
+          216,
+          205
+        ],
+        "Root flare 03": [
+          209,
+          131
+        ],
+        "Root flare 04": [
+          206,
+          177
+        ],
+        "Root flare 05": [
+          238,
+          238
+        ],
+        "Root flare 06": [
+          121,
+          121
+        ],
+        "Root flare 07": [
+          174,
+          174
+        ],
+        "Root flare 08": [
+          147,
+          147
+        ]
+      },
+      "tracked_instance_count": 6679,
+      "canopy_stem_and_camera_unchanged": true,
+      "original_roots_unchanged": true,
+      "actual_edge_face_connectivity_exact": true,
+      "original_height_exact": true,
+      "renderer_diagonals_equal": false
+    },
+    {
+      "frame": 9617,
+      "old_actually_visible": true,
+      "local_shift_mm": 76.260009765625,
+      "hidden_trunk_caches_observed_delta_mm": null,
+      "root_contact_pairs": {
+        "Root flare 00": [
+          204,
+          204
+        ],
+        "Root flare 01": [
+          202,
+          202
+        ],
+        "Root flare 02": [
+          216,
+          205
+        ],
+        "Root flare 03": [
+          209,
+          131
+        ],
+        "Root flare 04": [
+          206,
+          177
+        ],
+        "Root flare 05": [
+          238,
+          238
+        ],
+        "Root flare 06": [
+          121,
+          121
+        ],
+        "Root flare 07": [
+          174,
+          174
+        ],
+        "Root flare 08": [
+          147,
+          147
+        ]
+      },
+      "tracked_instance_count": 68731,
+      "canopy_stem_and_camera_unchanged": true,
+      "original_roots_unchanged": true,
+      "actual_edge_face_connectivity_exact": true,
+      "original_height_exact": true,
+      "renderer_diagonals_equal": false
+    },
+    {
+      "frame": 9721,
+      "old_actually_visible": true,
+      "local_shift_mm": 76.26002502441406,
+      "hidden_trunk_caches_observed_delta_mm": null,
+      "root_contact_pairs": {
+        "Root flare 00": [
+          204,
+          204
+        ],
+        "Root flare 01": [
+          203,
+          203
+        ],
+        "Root flare 02": [
+          212,
+          197
+        ],
+        "Root flare 03": [
+          203,
+          129
+        ],
+        "Root flare 04": [
+          204,
+          179
+        ],
+        "Root flare 05": [
+          238,
+          238
+        ],
+        "Root flare 06": [
+          121,
+          121
+        ],
+        "Root flare 07": [
+          178,
+          178
+        ],
+        "Root flare 08": [
+          149,
+          149
+        ]
+      },
+      "tracked_instance_count": 52987,
+      "canopy_stem_and_camera_unchanged": true,
+      "original_roots_unchanged": true,
+      "actual_edge_face_connectivity_exact": true,
+      "original_height_exact": true,
+      "renderer_diagonals_equal": false
+    },
+    {
+      "frame": 9826,
+      "old_actually_visible": true,
+      "local_shift_mm": 76.26002502441406,
+      "hidden_trunk_caches_observed_delta_mm": null,
+      "root_contact_pairs": {
+        "Root flare 00": [
+          204,
+          204
+        ],
+        "Root flare 01": [
+          203,
+          203
+        ],
+        "Root flare 02": [
+          212,
+          197
+        ],
+        "Root flare 03": [
+          203,
+          129
+        ],
+        "Root flare 04": [
+          204,
+          179
+        ],
+        "Root flare 05": [
+          238,
+          238
+        ],
+        "Root flare 06": [
+          121,
+          121
+        ],
+        "Root flare 07": [
+          178,
+          178
+        ],
+        "Root flare 08": [
+          149,
+          149
+        ]
+      },
+      "tracked_instance_count": 52688,
+      "canopy_stem_and_camera_unchanged": true,
+      "original_roots_unchanged": true,
+      "actual_edge_face_connectivity_exact": true,
+      "original_height_exact": true,
+      "renderer_diagonals_equal": false
+    },
+    {
+      "frame": 9904,
+      "old_actually_visible": true,
+      "local_shift_mm": 76.26002502441406,
+      "hidden_trunk_caches_observed_delta_mm": null,
+      "root_contact_pairs": {
+        "Root flare 00": [
+          204,
+          204
+        ],
+        "Root flare 01": [
+          203,
+          203
+        ],
+        "Root flare 02": [
+          212,
+          197
+        ],
+        "Root flare 03": [
+          203,
+          129
+        ],
+        "Root flare 04": [
+          211,
+          186
+        ],
+        "Root flare 05": [
+          238,
+          238
+        ],
+        "Root flare 06": [
+          121,
+          121
+        ],
+        "Root flare 07": [
+          178,
+          178
+        ],
+        "Root flare 08": [
+          149,
+          149
+        ]
+      },
+      "tracked_instance_count": 7469,
+      "canopy_stem_and_camera_unchanged": true,
+      "original_roots_unchanged": true,
+      "actual_edge_face_connectivity_exact": true,
+      "original_height_exact": true,
+      "renderer_diagonals_equal": false
+    }
+  ],
+  "exact_saved_artwork_from_reconstructed_recipe": true,
+  "scope": "Genuine early geometry, later rooted-only change, same stock edge/face topology, materials, native age controls, canopy/organ/ground instance census and old cameras through sampled frames. Hidden cache outputs and renderer diagonals explicitly reported. Native geometry proof only."
+}

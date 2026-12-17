@@ -1,0 +1,31 @@
+{
+  "revision": "reconstruction (not earlier Blender bytes)",
+  "basis": "78c490aef4092113a7af781df1d9928ccc8189c5",
+  "input_sha256": "d5b181f8d16f6068b1941f09080ac6179c9d9f09ee843431653c3ae780f2053a",
+  "groups": [
+    [
+      "05 • Scattered petals",
+      "Yoshino • 05 • Scattered petals",
+      "Spring litter | weather after the landing | orchard"
+    ],
+    [
+      "Fan | falling petals",
+      "Flight | Fan | falling petals",
+      "Spring litter | weather after the landing | fan"
+    ],
+    [
+      "Renewal | their petal fall",
+      "Yoshino • 05 • Scattered petals",
+      "Spring litter | weather after the landing | orchard"
+    ]
+  ],
+  "aging_attribute": "spring_petal_weathering",
+  "materials": [
+    "Five petals | ivory 0",
+    "Five petals | ivory 1"
+  ],
+  "limits": "Authored near-ground instance visibility/tint, no field-calibrated timing or collision.",
+  "output_sha256": "0350b8f1f25ed981b0c0d5f1cfdbe9f9a98f2b3947afd4cc95cb947c54b589ce",
+  "output_bytes": 96359961,
+  "output": "Yoshino-What-Spring-Leaves-Reconstructed-Profile.blend"
+}

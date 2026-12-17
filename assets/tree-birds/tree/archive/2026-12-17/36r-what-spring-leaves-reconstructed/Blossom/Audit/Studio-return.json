@@ -1,0 +1,718 @@
+{
+  "mode": "exact",
+  "chapter": "return",
+  "prior_sha": "452358bdfe6dd1d469bed03f324bb0035ef3bac4ca731abcce646386f30e30f4",
+  "current_sha": "706970c7579ca1623a9a7dd6a29a906f561bc44a4e2914465d7d55747ebcd67e",
+  "exact_original": {
+    "cage_vertices": 3176339,
+    "key_blocks": 11880,
+    "cage": "3dbaf8698384d47c97fd00af9961468852ba15210c12a325ffea29b72ae68905",
+    "keys": "f2773638be64d6c9c2ecb673fdebb3ec8efcd311b617930a4f7fed1b88693295",
+    "inherited_wind_leaf_litter": "8839a0080402e427e18f9b873ccc13ce85188f1ad205b7b119262776559fdbf6",
+    "cameras": "22ee3f7592beefc3d410515cb12d67634fecb9b0242bd38e74d06fbbc53d23e8"
+  },
+  "rows": [
+    {
+      "frame": 1623,
+      "unchanged_airborne": 464,
+      "prior_near_ground": {},
+      "current_near_ground": {},
+      "common_ground_origins": 0,
+      "current_ground_vals": 0,
+      "prior_ground_vals": 0,
+      "near_ground_bands_prior": [],
+      "near_ground_bands_current": [],
+      "older_winter_leaf_count": 5846,
+      "wood_sha": "40f04b01302ceacc90e2e736193968968830d50786d901857bb41b8df2857c9f",
+      "surrounding_matrices_sha": "96cf281a542707317e017004195049606e622cba19e5c4b782571431e6bc3bce",
+      "retained_prior_benchmark_matched": false
+    },
+    {
+      "frame": 1632,
+      "unchanged_airborne": 5958,
+      "prior_near_ground": {},
+      "current_near_ground": {},
+      "common_ground_origins": 0,
+      "current_ground_vals": 0,
+      "prior_ground_vals": 0,
+      "near_ground_bands_prior": [],
+      "near_ground_bands_current": [],
+      "older_winter_leaf_count": 5777,
+      "wood_sha": "401e76e3c90f874a1923b68ea00b2ff89beef84d5fd07076c09d7043cbb4f8de",
+      "surrounding_matrices_sha": "0366d819b10341ba9fa5bf885dd937c50bea10f84a3ab464bf3afeb2526f3226",
+      "retained_prior_benchmark_matched": false
+    },
+    {
+      "frame": 1644,
+      "unchanged_airborne": 13678,
+      "prior_near_ground": {},
+      "current_near_ground": {},
+      "common_ground_origins": 0,
+      "current_ground_vals": 0,
+      "prior_ground_vals": 0,
+      "near_ground_bands_prior": [],
+      "near_ground_bands_current": [],
+      "older_winter_leaf_count": 5284,
+      "wood_sha": "cd27bdabbfa681fd2ed525540eb413f32cc8c16f86608f53a089c27b98a9f0b6",
+      "surrounding_matrices_sha": "c5d1422aca304bad952a071e0bd2079a279585b64a87ef13ae473df42846bf33",
+      "retained_prior_benchmark_matched": false
+    },
+    {
+      "frame": 1656,
+      "unchanged_airborne": 12549,
+      "prior_near_ground": {
+        "05 • Scattered petals": 1124,
+        "Fan | falling petals": 278
+      },
+      "current_near_ground": {
+        "05 • Scattered petals": 1124,
+        "Fan | falling petals": 278
+      },
+      "common_ground_origins": 1402,
+      "current_ground_vals": 1402,
+      "prior_ground_vals": 1402,
+      "near_ground_bands_prior": [
+        [
+          "05 • Scattered petals",
+          "middle",
+          56
+        ],
+        [
+          "05 • Scattered petals",
+          "sheltered",
+          1068
+        ],
+        [
+          "Fan | falling petals",
+          "middle",
+          176
+        ],
+        [
+          "Fan | falling petals",
+          "open",
+          4
+        ],
+        [
+          "Fan | falling petals",
+          "sheltered",
+          98
+        ]
+      ],
+      "near_ground_bands_current": [
+        [
+          "05 • Scattered petals",
+          "middle",
+          56
+        ],
+        [
+          "05 • Scattered petals",
+          "sheltered",
+          1068
+        ],
+        [
+          "Fan | falling petals",
+          "middle",
+          176
+        ],
+        [
+          "Fan | falling petals",
+          "open",
+          4
+        ],
+        [
+          "Fan | falling petals",
+          "sheltered",
+          98
+        ]
+      ],
+      "older_winter_leaf_count": 4370,
+      "wood_sha": "4ad96c0da1bcab0c7fb92a732f291a261af8b4efe31ae064d4ae6a6fcd13b900",
+      "surrounding_matrices_sha": "ac1db63fe01fe93ef2d24bdb164f180be29c5908330a6198467a2559befeaab5",
+      "retained_prior_benchmark_matched": false
+    },
+    {
+      "frame": 1668,
+      "unchanged_airborne": 3133,
+      "prior_near_ground": {
+        "05 • Scattered petals": 8564,
+        "Fan | falling petals": 2190,
+        "Renewal | their petal fall": 64
+      },
+      "current_near_ground": {
+        "05 • Scattered petals": 8564,
+        "Fan | falling petals": 2190,
+        "Renewal | their petal fall": 64
+      },
+      "common_ground_origins": 10818,
+      "current_ground_vals": 10818,
+      "prior_ground_vals": 10818,
+      "near_ground_bands_prior": [
+        [
+          "05 • Scattered petals",
+          "middle",
+          247
+        ],
+        [
+          "05 • Scattered petals",
+          "sheltered",
+          8317
+        ],
+        [
+          "Fan | falling petals",
+          "middle",
+          982
+        ],
+        [
+          "Fan | falling petals",
+          "open",
+          97
+        ],
+        [
+          "Fan | falling petals",
+          "sheltered",
+          1111
+        ],
+        [
+          "Renewal | their petal fall",
+          "middle",
+          25
+        ],
+        [
+          "Renewal | their petal fall",
+          "open",
+          5
+        ],
+        [
+          "Renewal | their petal fall",
+          "sheltered",
+          34
+        ]
+      ],
+      "near_ground_bands_current": [
+        [
+          "05 • Scattered petals",
+          "middle",
+          247
+        ],
+        [
+          "05 • Scattered petals",
+          "sheltered",
+          8317
+        ],
+        [
+          "Fan | falling petals",
+          "middle",
+          982
+        ],
+        [
+          "Fan | falling petals",
+          "open",
+          97
+        ],
+        [
+          "Fan | falling petals",
+          "sheltered",
+          1111
+        ],
+        [
+          "Renewal | their petal fall",
+          "middle",
+          25
+        ],
+        [
+          "Renewal | their petal fall",
+          "open",
+          5
+        ],
+        [
+          "Renewal | their petal fall",
+          "sheltered",
+          34
+        ]
+      ],
+      "older_winter_leaf_count": 3470,
+      "wood_sha": "96728a03c7a9a945eefc1a13b6ec2d8a50d01919129d70a6a06fafac4b030e12",
+      "surrounding_matrices_sha": "90a71eda27958a6e747a11485ee20a04b2a58c374c2f661ad986f1b7f05f4b3d",
+      "retained_prior_benchmark_matched": false
+    },
+    {
+      "frame": 1676,
+      "unchanged_airborne": 104,
+      "prior_near_ground": {
+        "05 • Scattered petals": 11222,
+        "Fan | falling petals": 2531,
+        "Renewal | their petal fall": 94
+      },
+      "current_near_ground": {
+        "05 • Scattered petals": 11222,
+        "Fan | falling petals": 2526,
+        "Renewal | their petal fall": 94
+      },
+      "common_ground_origins": 13842,
+      "current_ground_vals": 13842,
+      "prior_ground_vals": 13847,
+      "near_ground_bands_prior": [
+        [
+          "05 • Scattered petals",
+          "middle",
+          347
+        ],
+        [
+          "05 • Scattered petals",
+          "sheltered",
+          10875
+        ],
+        [
+          "Fan | falling petals",
+          "middle",
+          1102
+        ],
+        [
+          "Fan | falling petals",
+          "open",
+          111
+        ],
+        [
+          "Fan | falling petals",
+          "sheltered",
+          1318
+        ],
+        [
+          "Renewal | their petal fall",
+          "middle",
+          42
+        ],
+        [
+          "Renewal | their petal fall",
+          "open",
+          5
+        ],
+        [
+          "Renewal | their petal fall",
+          "sheltered",
+          47
+        ]
+      ],
+      "near_ground_bands_current": [
+        [
+          "05 • Scattered petals",
+          "middle",
+          347
+        ],
+        [
+          "05 • Scattered petals",
+          "sheltered",
+          10875
+        ],
+        [
+          "Fan | falling petals",
+          "middle",
+          1097
+        ],
+        [
+          "Fan | falling petals",
+          "open",
+          111
+        ],
+        [
+          "Fan | falling petals",
+          "sheltered",
+          1318
+        ],
+        [
+          "Renewal | their petal fall",
+          "middle",
+          42
+        ],
+        [
+          "Renewal | their petal fall",
+          "open",
+          5
+        ],
+        [
+          "Renewal | their petal fall",
+          "sheltered",
+          47
+        ]
+      ],
+      "older_winter_leaf_count": 2872,
+      "wood_sha": "a77cbdd13298ee9393ee3057d7f07763ddd6db40583424e2a0cb42a5068bcc4c",
+      "surrounding_matrices_sha": "8ce683aae9e0c7f5f4dc7645dbbbb7658f7f07c051b696524ec81716faa3131d",
+      "retained_prior_benchmark_matched": false
+    },
+    {
+      "frame": 1682,
+      "unchanged_airborne": 0,
+      "prior_near_ground": {
+        "05 • Scattered petals": 10767,
+        "Fan | falling petals": 2419,
+        "Renewal | their petal fall": 94
+      },
+      "current_near_ground": {
+        "05 • Scattered petals": 11036,
+        "Fan | falling petals": 2366,
+        "Renewal | their petal fall": 94
+      },
+      "common_ground_origins": 13213,
+      "current_ground_vals": 13496,
+      "prior_ground_vals": 13280,
+      "near_ground_bands_prior": [
+        [
+          "05 • Scattered petals",
+          "middle",
+          370
+        ],
+        [
+          "05 • Scattered petals",
+          "sheltered",
+          10397
+        ],
+        [
+          "Fan | falling petals",
+          "middle",
+          1039
+        ],
+        [
+          "Fan | falling petals",
+          "open",
+          108
+        ],
+        [
+          "Fan | falling petals",
+          "sheltered",
+          1272
+        ],
+        [
+          "Renewal | their petal fall",
+          "middle",
+          42
+        ],
+        [
+          "Renewal | their petal fall",
+          "open",
+          6
+        ],
+        [
+          "Renewal | their petal fall",
+          "sheltered",
+          46
+        ]
+      ],
+      "near_ground_bands_current": [
+        [
+          "05 • Scattered petals",
+          "middle",
+          368
+        ],
+        [
+          "05 • Scattered petals",
+          "sheltered",
+          10668
+        ],
+        [
+          "Fan | falling petals",
+          "middle",
+          988
+        ],
+        [
+          "Fan | falling petals",
+          "open",
+          97
+        ],
+        [
+          "Fan | falling petals",
+          "sheltered",
+          1281
+        ],
+        [
+          "Renewal | their petal fall",
+          "middle",
+          42
+        ],
+        [
+          "Renewal | their petal fall",
+          "open",
+          6
+        ],
+        [
+          "Renewal | their petal fall",
+          "sheltered",
+          46
+        ]
+      ],
+      "older_winter_leaf_count": 2432,
+      "wood_sha": "c7a027e5c32274aa36bd4f9fc2e823f80a46763f0a558a9872d7e5ba36c1dce8",
+      "surrounding_matrices_sha": "5419bc332a55333014bacf2d4f24a4a3839436a2cf63ce33680c60a853af60fa",
+      "retained_prior_benchmark_matched": false
+    },
+    {
+      "frame": 1688,
+      "unchanged_airborne": 0,
+      "prior_near_ground": {
+        "05 • Scattered petals": 8110,
+        "Fan | falling petals": 1699,
+        "Renewal | their petal fall": 89
+      },
+      "current_near_ground": {
+        "05 • Scattered petals": 9202,
+        "Fan | falling petals": 1667,
+        "Renewal | their petal fall": 84
+      },
+      "common_ground_origins": 9762,
+      "current_ground_vals": 10953,
+      "prior_ground_vals": 9898,
+      "near_ground_bands_prior": [
+        [
+          "05 • Scattered petals",
+          "middle",
+          264
+        ],
+        [
+          "05 • Scattered petals",
+          "sheltered",
+          7846
+        ],
+        [
+          "Fan | falling petals",
+          "middle",
+          688
+        ],
+        [
+          "Fan | falling petals",
+          "open",
+          77
+        ],
+        [
+          "Fan | falling petals",
+          "sheltered",
+          934
+        ],
+        [
+          "Renewal | their petal fall",
+          "middle",
+          40
+        ],
+        [
+          "Renewal | their petal fall",
+          "open",
+          5
+        ],
+        [
+          "Renewal | their petal fall",
+          "sheltered",
+          44
+        ]
+      ],
+      "near_ground_bands_current": [
+        [
+          "05 • Scattered petals",
+          "middle",
+          261
+        ],
+        [
+          "05 • Scattered petals",
+          "sheltered",
+          8941
+        ],
+        [
+          "Fan | falling petals",
+          "middle",
+          595
+        ],
+        [
+          "Fan | falling petals",
+          "open",
+          51
+        ],
+        [
+          "Fan | falling petals",
+          "sheltered",
+          1021
+        ],
+        [
+          "Renewal | their petal fall",
+          "middle",
+          36
+        ],
+        [
+          "Renewal | their petal fall",
+          "open",
+          3
+        ],
+        [
+          "Renewal | their petal fall",
+          "sheltered",
+          45
+        ]
+      ],
+      "older_winter_leaf_count": 1966,
+      "wood_sha": "a5d6bf2377eb8ae41cdba502097064a2c7c1553f7939ec75ddfe532c8b9c1d38",
+      "surrounding_matrices_sha": "da78ba6afe0dbe65d65ffb15f0e7cea95c76e22eb663faf380706f370d92a513",
+      "retained_prior_benchmark_matched": true
+    },
+    {
+      "frame": 1694,
+      "unchanged_airborne": 0,
+      "prior_near_ground": {
+        "05 • Scattered petals": 4017,
+        "Fan | falling petals": 578,
+        "Renewal | their petal fall": 44
+      },
+      "current_near_ground": {
+        "05 • Scattered petals": 5352,
+        "Fan | falling petals": 626,
+        "Renewal | their petal fall": 45
+      },
+      "common_ground_origins": 4554,
+      "current_ground_vals": 6023,
+      "prior_ground_vals": 4639,
+      "near_ground_bands_prior": [
+        [
+          "05 • Scattered petals",
+          "middle",
+          113
+        ],
+        [
+          "05 • Scattered petals",
+          "sheltered",
+          3904
+        ],
+        [
+          "Fan | falling petals",
+          "middle",
+          202
+        ],
+        [
+          "Fan | falling petals",
+          "open",
+          22
+        ],
+        [
+          "Fan | falling petals",
+          "sheltered",
+          354
+        ],
+        [
+          "Renewal | their petal fall",
+          "middle",
+          22
+        ],
+        [
+          "Renewal | their petal fall",
+          "open",
+          1
+        ],
+        [
+          "Renewal | their petal fall",
+          "sheltered",
+          21
+        ]
+      ],
+      "near_ground_bands_current": [
+        [
+          "05 • Scattered petals",
+          "middle",
+          107
+        ],
+        [
+          "05 • Scattered petals",
+          "sheltered",
+          5245
+        ],
+        [
+          "Fan | falling petals",
+          "middle",
+          150
+        ],
+        [
+          "Fan | falling petals",
+          "open",
+          6
+        ],
+        [
+          "Fan | falling petals",
+          "sheltered",
+          470
+        ],
+        [
+          "Renewal | their petal fall",
+          "middle",
+          19
+        ],
+        [
+          "Renewal | their petal fall",
+          "sheltered",
+          26
+        ]
+      ],
+      "older_winter_leaf_count": 1486,
+      "wood_sha": "b71365a675786e17bba0798fbbc05d837d9f13b96063c3aac5688f7283788abc",
+      "surrounding_matrices_sha": "037690f9131e57497b7f7032582298356f262c4200299cfd21369c9377595b51",
+      "retained_prior_benchmark_matched": true
+    },
+    {
+      "frame": 1702,
+      "unchanged_airborne": 0,
+      "prior_near_ground": {
+        "05 • Scattered petals": 280,
+        "Fan | falling petals": 29
+      },
+      "current_near_ground": {
+        "05 • Scattered petals": 280,
+        "Fan | falling petals": 29
+      },
+      "common_ground_origins": 309,
+      "current_ground_vals": 309,
+      "prior_ground_vals": 309,
+      "near_ground_bands_prior": [
+        [
+          "05 • Scattered petals",
+          "middle",
+          6
+        ],
+        [
+          "05 • Scattered petals",
+          "sheltered",
+          274
+        ],
+        [
+          "Fan | falling petals",
+          "middle",
+          16
+        ],
+        [
+          "Fan | falling petals",
+          "sheltered",
+          13
+        ]
+      ],
+      "near_ground_bands_current": [
+        [
+          "05 • Scattered petals",
+          "middle",
+          6
+        ],
+        [
+          "05 • Scattered petals",
+          "sheltered",
+          274
+        ],
+        [
+          "Fan | falling petals",
+          "middle",
+          16
+        ],
+        [
+          "Fan | falling petals",
+          "sheltered",
+          13
+        ]
+      ],
+      "older_winter_leaf_count": 883,
+      "wood_sha": "631d625af54eaab9c4d4adadad450e3dd336c488a5b058da6f5d6ce6d926f1c8",
+      "surrounding_matrices_sha": "213f19ae1a581088a007632c2b811cf633ebe1cefbf5929519ae0358eec6d332",
+      "retained_prior_benchmark_matched": true
+    }
+  ],
+  "scope": "Native point scale/matrix readback; origin height is not measured contact physics. Benchmarks are recorded previous observations, not missing source files."
+}

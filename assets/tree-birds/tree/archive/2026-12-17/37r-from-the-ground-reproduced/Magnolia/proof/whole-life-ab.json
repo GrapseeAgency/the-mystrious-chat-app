@@ -1,0 +1,3802 @@
+{
+  "parent_SHA256": "d388fdc892ac5a4b4788e15e1e4d30160eaa7dce89cb6b3ff984edfc2593deb1",
+  "new_master_SHA256": "8c9df85f8475c5a14632b56fb4ff289c8df50d77f07b2952a73ea132e0ba9eb1",
+  "actual_phase_or_summer_census_observations_identical": 208,
+  "actual_chronological_dormant_return_trunk_tip_rows_identical": 46,
+  "exact_fields": "Native plant clocks and stage counts, direct first-stage leaf census and evaluated woody height. Year-join current trunk canopy height and mesh size are exact. Low-collar local point motion is not claimed exact.",
+  "plantings": {
+    "01": {
+      "observations_identical": 104,
+      "paired_year_joins_identical_trunk_tip": 23,
+      "full_age_sample_rows": [
+        {
+          "frame": 962,
+          "age": 1,
+          "civil_model_day": null,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 0,
+          "inherited_ground_inventory": 0,
+          "first_blade_objects": 0,
+          "visible_wood_m": 0.029922965914011
+        },
+        {
+          "frame": 978,
+          "age": 1,
+          "civil_model_day": null,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 0,
+          "inherited_ground_inventory": 0,
+          "first_blade_objects": 2,
+          "visible_wood_m": 0.07831957936286926
+        },
+        {
+          "frame": 1014,
+          "age": 1,
+          "civil_model_day": null,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 0,
+          "inherited_ground_inventory": 0,
+          "first_blade_objects": 5,
+          "visible_wood_m": 0.21583066880702972
+        },
+        {
+          "frame": 1058,
+          "age": 1,
+          "civil_model_day": null,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 0,
+          "inherited_ground_inventory": 0,
+          "first_blade_objects": 8,
+          "visible_wood_m": 0.2650313675403595
+        },
+        {
+          "frame": 1087,
+          "age": 1,
+          "civil_model_day": null,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 0,
+          "inherited_ground_inventory": 0,
+          "first_blade_objects": 8,
+          "visible_wood_m": 0.2674974203109741
+        },
+        {
+          "frame": 1107,
+          "age": 1,
+          "civil_model_day": null,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 0,
+          "inherited_ground_inventory": 0,
+          "first_blade_objects": 7,
+          "visible_wood_m": 0.2674977779388428
+        },
+        {
+          "frame": 1128,
+          "age": 1,
+          "civil_model_day": null,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 0,
+          "inherited_ground_inventory": 0,
+          "first_blade_objects": 1,
+          "visible_wood_m": 0.2674977779388428
+        },
+        {
+          "frame": 1144,
+          "age": 1,
+          "civil_model_day": null,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 0,
+          "inherited_ground_inventory": 0,
+          "first_blade_objects": 0,
+          "visible_wood_m": 0.2674977779388428
+        },
+        {
+          "frame": 1222,
+          "age": 2,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 2,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 1326,
+          "age": 2,
+          "civil_model_day": 182,
+          "blade": 18,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 3,
+          "inherited_ground_inventory": 0,
+          "visible_wood_m": 0.4709412157535553,
+          "wood_actors_sampled": 2
+        },
+        {
+          "frame": 1439,
+          "age": 2,
+          "civil_model_day": 295,
+          "blade": 18,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 3,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 1509,
+          "age": 2,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 3,
+          "inherited_ground_inventory": 10
+        },
+        {
+          "frame": 1587,
+          "age": 3,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 3,
+          "inherited_ground_inventory": 10
+        },
+        {
+          "frame": 1691,
+          "age": 3,
+          "civil_model_day": 182,
+          "blade": 59,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 5,
+          "inherited_ground_inventory": 2,
+          "visible_wood_m": 0.9907882213592529,
+          "wood_actors_sampled": 2
+        },
+        {
+          "frame": 1804,
+          "age": 3,
+          "civil_model_day": 295,
+          "blade": 59,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 5,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 1874,
+          "age": 3,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 5,
+          "inherited_ground_inventory": 18
+        },
+        {
+          "frame": 1952,
+          "age": 4,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 5,
+          "inherited_ground_inventory": 18
+        },
+        {
+          "frame": 2056,
+          "age": 4,
+          "civil_model_day": 182,
+          "blade": 130,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 12,
+          "inherited_ground_inventory": 5,
+          "visible_wood_m": 1.6053705215454102,
+          "wood_actors_sampled": 2
+        },
+        {
+          "frame": 2169,
+          "age": 4,
+          "civil_model_day": 295,
+          "blade": 130,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 12,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 2239,
+          "age": 4,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 12,
+          "inherited_ground_inventory": 26
+        },
+        {
+          "frame": 2317,
+          "age": 5,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 12,
+          "inherited_ground_inventory": 26
+        },
+        {
+          "frame": 2421,
+          "age": 5,
+          "civil_model_day": 182,
+          "blade": 259,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 22,
+          "inherited_ground_inventory": 6,
+          "visible_wood_m": 2.2254862785339355,
+          "wood_actors_sampled": 2
+        },
+        {
+          "frame": 2534,
+          "age": 5,
+          "civil_model_day": 295,
+          "blade": 259,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 22,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 2604,
+          "age": 5,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 22,
+          "inherited_ground_inventory": 40
+        },
+        {
+          "frame": 2682,
+          "age": 6,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 171,
+          "cup": 19,
+          "winter_buds": 7,
+          "inherited_ground_inventory": 40
+        },
+        {
+          "frame": 2786,
+          "age": 6,
+          "civil_model_day": 182,
+          "blade": 471,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 41,
+          "inherited_ground_inventory": 7,
+          "visible_wood_m": 2.84869122505188,
+          "wood_actors_sampled": 3
+        },
+        {
+          "frame": 2899,
+          "age": 6,
+          "civil_model_day": 295,
+          "blade": 470,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 41,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 2969,
+          "age": 6,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 41,
+          "inherited_ground_inventory": 55
+        },
+        {
+          "frame": 3047,
+          "age": 7,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 261,
+          "cup": 29,
+          "winter_buds": 26,
+          "inherited_ground_inventory": 55
+        },
+        {
+          "frame": 3151,
+          "age": 7,
+          "civil_model_day": 182,
+          "blade": 729,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 62,
+          "inherited_ground_inventory": 11,
+          "visible_wood_m": 3.4568099975585938,
+          "wood_actors_sampled": 4
+        },
+        {
+          "frame": 3264,
+          "age": 7,
+          "civil_model_day": 295,
+          "blade": 729,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 62,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 3334,
+          "age": 7,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 62,
+          "inherited_ground_inventory": 71
+        },
+        {
+          "frame": 3412,
+          "age": 8,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 450,
+          "cup": 50,
+          "winter_buds": 29,
+          "inherited_ground_inventory": 71
+        },
+        {
+          "frame": 3516,
+          "age": 8,
+          "civil_model_day": 182,
+          "blade": 1081,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 93,
+          "inherited_ground_inventory": 22,
+          "visible_wood_m": 4.074965000152588,
+          "wood_actors_sampled": 6
+        },
+        {
+          "frame": 3629,
+          "age": 8,
+          "civil_model_day": 295,
+          "blade": 1080,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 93,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 3699,
+          "age": 8,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 93,
+          "inherited_ground_inventory": 87
+        },
+        {
+          "frame": 3777,
+          "age": 9,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 558,
+          "cup": 62,
+          "winter_buds": 38,
+          "inherited_ground_inventory": 87
+        },
+        {
+          "frame": 3881,
+          "age": 9,
+          "civil_model_day": 182,
+          "blade": 1601,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 112,
+          "inherited_ground_inventory": 16,
+          "visible_wood_m": 4.66481876373291,
+          "wood_actors_sampled": 15
+        },
+        {
+          "frame": 3994,
+          "age": 9,
+          "civil_model_day": 295,
+          "blade": 1570,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 113,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 4064,
+          "age": 9,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 113,
+          "inherited_ground_inventory": 100
+        },
+        {
+          "frame": 4142,
+          "age": 10,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 495,
+          "cup": 55,
+          "winter_buds": 83,
+          "inherited_ground_inventory": 100
+        },
+        {
+          "frame": 4246,
+          "age": 10,
+          "civil_model_day": 182,
+          "blade": 2400,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 133,
+          "inherited_ground_inventory": 29,
+          "visible_wood_m": 5.187056541442871,
+          "wood_actors_sampled": 31
+        },
+        {
+          "frame": 4359,
+          "age": 10,
+          "civil_model_day": 295,
+          "blade": 2397,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 133,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 4429,
+          "age": 10,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 133,
+          "inherited_ground_inventory": 130
+        },
+        {
+          "frame": 4507,
+          "age": 11,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 837,
+          "cup": 93,
+          "winter_buds": 84,
+          "inherited_ground_inventory": 130
+        },
+        {
+          "frame": 4611,
+          "age": 11,
+          "civil_model_day": 182,
+          "blade": 3609,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 203,
+          "inherited_ground_inventory": 32,
+          "visible_wood_m": 5.689496040344238,
+          "wood_actors_sampled": 53
+        },
+        {
+          "frame": 4724,
+          "age": 11,
+          "civil_model_day": 295,
+          "blade": 3558,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 203,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 4794,
+          "age": 11,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 203,
+          "inherited_ground_inventory": 154
+        },
+        {
+          "frame": 4872,
+          "age": 12,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 1341,
+          "cup": 149,
+          "winter_buds": 99,
+          "inherited_ground_inventory": 154
+        },
+        {
+          "frame": 4976,
+          "age": 12,
+          "civil_model_day": 182,
+          "blade": 5492,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 399,
+          "inherited_ground_inventory": 31,
+          "visible_wood_m": 6.113272190093994,
+          "wood_actors_sampled": 93
+        },
+        {
+          "frame": 5089,
+          "age": 12,
+          "civil_model_day": 295,
+          "blade": 5194,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 399,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 5159,
+          "age": 12,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 399,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 5237,
+          "age": 13,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 2565,
+          "cup": 285,
+          "winter_buds": 148,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 5341,
+          "age": 13,
+          "civil_model_day": 182,
+          "blade": 7528,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 538,
+          "inherited_ground_inventory": 47,
+          "visible_wood_m": 6.546804428100586,
+          "wood_actors_sampled": 153
+        },
+        {
+          "frame": 5454,
+          "age": 13,
+          "civil_model_day": 295,
+          "blade": 7472,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 538,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 5524,
+          "age": 13,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 538,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 5602,
+          "age": 14,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 3564,
+          "cup": 396,
+          "winter_buds": 170,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 5706,
+          "age": 14,
+          "civil_model_day": 182,
+          "blade": 10472,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 806,
+          "inherited_ground_inventory": 31,
+          "visible_wood_m": 7.105231285095215,
+          "wood_actors_sampled": 224
+        },
+        {
+          "frame": 5819,
+          "age": 14,
+          "civil_model_day": 295,
+          "blade": 9190,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 806,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 5889,
+          "age": 14,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 806,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 5967,
+          "age": 15,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 5193,
+          "cup": 577,
+          "winter_buds": 340,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 6071,
+          "age": 15,
+          "civil_model_day": 182,
+          "blade": 14755,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 1200,
+          "inherited_ground_inventory": 51,
+          "visible_wood_m": 7.3413591384887695,
+          "wood_actors_sampled": 341
+        },
+        {
+          "frame": 6184,
+          "age": 15,
+          "civil_model_day": 295,
+          "blade": 14307,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 1200,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 6254,
+          "age": 15,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 1200,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 6332,
+          "age": 16,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 8611,
+          "cup": 958,
+          "winter_buds": 181,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 6436,
+          "age": 16,
+          "civil_model_day": 182,
+          "blade": 19570,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 1708,
+          "inherited_ground_inventory": 30,
+          "visible_wood_m": 7.952127456665039,
+          "wood_actors_sampled": 505
+        },
+        {
+          "frame": 6549,
+          "age": 16,
+          "civil_model_day": 295,
+          "blade": 19045,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 1708,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 6619,
+          "age": 16,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 1708,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 6697,
+          "age": 17,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 12132,
+          "cup": 1348,
+          "winter_buds": 405,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 6801,
+          "age": 17,
+          "civil_model_day": 182,
+          "blade": 23791,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 2298,
+          "inherited_ground_inventory": 37,
+          "visible_wood_m": 8.068758010864258,
+          "wood_actors_sampled": 645
+        },
+        {
+          "frame": 6914,
+          "age": 17,
+          "civil_model_day": 295,
+          "blade": 20951,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 2298,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 6984,
+          "age": 17,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 2298,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 7062,
+          "age": 18,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 16578,
+          "cup": 1842,
+          "winter_buds": 829,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 7166,
+          "age": 18,
+          "civil_model_day": 182,
+          "blade": 28524,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 3025,
+          "inherited_ground_inventory": 40,
+          "visible_wood_m": 8.310543060302734,
+          "wood_actors_sampled": 787
+        },
+        {
+          "frame": 7279,
+          "age": 18,
+          "civil_model_day": 295,
+          "blade": 28413,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 3025,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 7349,
+          "age": 18,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 3025,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 7427,
+          "age": 19,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 23102,
+          "cup": 2567,
+          "winter_buds": 220,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 7531,
+          "age": 19,
+          "civil_model_day": 182,
+          "blade": 32124,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 3705,
+          "inherited_ground_inventory": 56,
+          "visible_wood_m": 8.762516021728516,
+          "wood_actors_sampled": 874
+        },
+        {
+          "frame": 7644,
+          "age": 19,
+          "civil_model_day": 295,
+          "blade": 28974,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 3706,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 7714,
+          "age": 19,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 3706,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 7792,
+          "age": 20,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 28329,
+          "cup": 3148,
+          "winter_buds": 338,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 7896,
+          "age": 20,
+          "civil_model_day": 182,
+          "blade": 34740,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 4421,
+          "inherited_ground_inventory": 40,
+          "visible_wood_m": 9.082096099853516,
+          "wood_actors_sampled": 942
+        },
+        {
+          "frame": 8009,
+          "age": 20,
+          "civil_model_day": 295,
+          "blade": 32757,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 4422,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 8079,
+          "age": 20,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 4422,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 8157,
+          "age": 21,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 34173,
+          "cup": 3797,
+          "winter_buds": 430,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 8261,
+          "age": 21,
+          "civil_model_day": 182,
+          "blade": 37371,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 5045,
+          "inherited_ground_inventory": 43,
+          "visible_wood_m": 9.145051002502441,
+          "wood_actors_sampled": 985
+        },
+        {
+          "frame": 8374,
+          "age": 21,
+          "civil_model_day": 295,
+          "blade": 36577,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 5045,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 8444,
+          "age": 21,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 5045,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 8522,
+          "age": 22,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 41427,
+          "cup": 4603,
+          "winter_buds": 914,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 8626,
+          "age": 22,
+          "civil_model_day": 182,
+          "blade": 39308,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 5607,
+          "inherited_ground_inventory": 52,
+          "visible_wood_m": 9.145813941955566,
+          "wood_actors_sampled": 1005
+        },
+        {
+          "frame": 8739,
+          "age": 22,
+          "civil_model_day": 295,
+          "blade": 30560,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 5607,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 8809,
+          "age": 22,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 5607,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 8887,
+          "age": 23,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 47119,
+          "cup": 5237,
+          "winter_buds": 60,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 8991,
+          "age": 23,
+          "civil_model_day": 182,
+          "blade": 40792,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 6063,
+          "inherited_ground_inventory": 33,
+          "visible_wood_m": 9.145870208740234,
+          "wood_actors_sampled": 1013
+        },
+        {
+          "frame": 9104,
+          "age": 23,
+          "civil_model_day": 295,
+          "blade": 39868,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 6064,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 9174,
+          "age": 23,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 6064,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 9252,
+          "age": 24,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 52157,
+          "cup": 5797,
+          "winter_buds": 27,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 9356,
+          "age": 24,
+          "civil_model_day": 182,
+          "blade": 42338,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 6523,
+          "inherited_ground_inventory": 46,
+          "visible_wood_m": 9.328813552856445,
+          "wood_actors_sampled": 1017
+        },
+        {
+          "frame": 9469,
+          "age": 24,
+          "civil_model_day": 295,
+          "blade": 37376,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 6523,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 9539,
+          "age": 24,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 6523,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 9617,
+          "age": 25,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 56025,
+          "cup": 6225,
+          "winter_buds": 108,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 9721,
+          "age": 25,
+          "civil_model_day": 182,
+          "blade": 45624,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 7313,
+          "inherited_ground_inventory": 40,
+          "visible_wood_m": 9.485982894897461,
+          "wood_actors_sampled": 1017
+        },
+        {
+          "frame": 9834,
+          "age": 25,
+          "civil_model_day": 295,
+          "blade": 42607,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 7313,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 9904,
+          "age": 25,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 7313,
+          "inherited_ground_inventory": 156
+        }
+      ],
+      "old_window_tip_and_point_movement": [
+        {
+          "outgoing_year": 2,
+          "frames": [
+            1509,
+            1510
+          ],
+          "tracked_trunk_vertex_count": [
+            5154,
+            5154
+          ],
+          "trunk_top_m": [
+            0.43967047333717346,
+            0.43972623348236084
+          ],
+          "trunk_top_jump_mm": 0.05576014518737793,
+          "max_matching_trunk_world_vertex_jump_mm": 1.7834057277773425
+        },
+        {
+          "outgoing_year": 3,
+          "frames": [
+            1874,
+            1875
+          ],
+          "tracked_trunk_vertex_count": [
+            5154,
+            5154
+          ],
+          "trunk_top_m": [
+            0.9910009503364563,
+            0.9908693432807922
+          ],
+          "trunk_top_jump_mm": -0.1316070556640625,
+          "max_matching_trunk_world_vertex_jump_mm": 1.114707565855061
+        },
+        {
+          "outgoing_year": 4,
+          "frames": [
+            2239,
+            2240
+          ],
+          "tracked_trunk_vertex_count": [
+            5154,
+            5154
+          ],
+          "trunk_top_m": [
+            1.6053580045700073,
+            1.6052225828170776
+          ],
+          "trunk_top_jump_mm": -0.1354217529296875,
+          "max_matching_trunk_world_vertex_jump_mm": 0.9161247953000792
+        },
+        {
+          "outgoing_year": 5,
+          "frames": [
+            2604,
+            2605
+          ],
+          "tracked_trunk_vertex_count": [
+            5154,
+            5154
+          ],
+          "trunk_top_m": [
+            2.225173234939575,
+            2.2252626419067383
+          ],
+          "trunk_top_jump_mm": 0.08940696716308594,
+          "max_matching_trunk_world_vertex_jump_mm": 1.2826874787186784
+        },
+        {
+          "outgoing_year": 6,
+          "frames": [
+            2969,
+            2970
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            2.8503305912017822,
+            2.8503730297088623
+          ],
+          "trunk_top_jump_mm": 0.042438507080078125,
+          "max_matching_trunk_world_vertex_jump_mm": 2.2386570232446052
+        },
+        {
+          "outgoing_year": 7,
+          "frames": [
+            3334,
+            3335
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            3.459413766860962,
+            3.4593026638031006
+          ],
+          "trunk_top_jump_mm": -0.11110305786132812,
+          "max_matching_trunk_world_vertex_jump_mm": 1.347182644419047
+        },
+        {
+          "outgoing_year": 8,
+          "frames": [
+            3699,
+            3700
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            4.077513217926025,
+            4.077631950378418
+          ],
+          "trunk_top_jump_mm": 0.11873245239257812,
+          "max_matching_trunk_world_vertex_jump_mm": 2.119263095184162
+        },
+        {
+          "outgoing_year": 9,
+          "frames": [
+            4064,
+            4065
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            4.667166233062744,
+            4.667294979095459
+          ],
+          "trunk_top_jump_mm": 0.12874603271484375,
+          "max_matching_trunk_world_vertex_jump_mm": 1.6053963067722277
+        },
+        {
+          "outgoing_year": 10,
+          "frames": [
+            4429,
+            4430
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            5.190769195556641,
+            5.1906514167785645
+          ],
+          "trunk_top_jump_mm": -0.11777877807617188,
+          "max_matching_trunk_world_vertex_jump_mm": 1.8908965505183537
+        },
+        {
+          "outgoing_year": 11,
+          "frames": [
+            4794,
+            4795
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            5.694999694824219,
+            5.69507360458374
+          ],
+          "trunk_top_jump_mm": 0.07390975952148438,
+          "max_matching_trunk_world_vertex_jump_mm": 1.8157984636234394
+        },
+        {
+          "outgoing_year": 12,
+          "frames": [
+            5159,
+            5160
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            6.1207170486450195,
+            6.1207404136657715
+          ],
+          "trunk_top_jump_mm": 0.023365020751953125,
+          "max_matching_trunk_world_vertex_jump_mm": 2.3309937725076275
+        },
+        {
+          "outgoing_year": 13,
+          "frames": [
+            5524,
+            5525
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            6.121552467346191,
+            6.121339321136475
+          ],
+          "trunk_top_jump_mm": -0.21314620971679688,
+          "max_matching_trunk_world_vertex_jump_mm": 1.8245034691322657
+        },
+        {
+          "outgoing_year": 14,
+          "frames": [
+            5889,
+            5890
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            6.12130880355835,
+            6.1214375495910645
+          ],
+          "trunk_top_jump_mm": 0.12874603271484375,
+          "max_matching_trunk_world_vertex_jump_mm": 4.151218082649644
+        },
+        {
+          "outgoing_year": 15,
+          "frames": [
+            6254,
+            6255
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            6.120741844177246,
+            6.120709419250488
+          ],
+          "trunk_top_jump_mm": -0.0324249267578125,
+          "max_matching_trunk_world_vertex_jump_mm": 1.2872833733567637
+        },
+        {
+          "outgoing_year": 16,
+          "frames": [
+            6619,
+            6620
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            6.121166229248047,
+            6.121154308319092
+          ],
+          "trunk_top_jump_mm": -0.011920928955078125,
+          "max_matching_trunk_world_vertex_jump_mm": 0.9197265374196578
+        },
+        {
+          "outgoing_year": 17,
+          "frames": [
+            6984,
+            6985
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            6.120323657989502,
+            6.120490074157715
+          ],
+          "trunk_top_jump_mm": 0.16641616821289062,
+          "max_matching_trunk_world_vertex_jump_mm": 3.295570773523037
+        },
+        {
+          "outgoing_year": 18,
+          "frames": [
+            7349,
+            7350
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            6.120742321014404,
+            6.120617389678955
+          ],
+          "trunk_top_jump_mm": -0.12493133544921875,
+          "max_matching_trunk_world_vertex_jump_mm": 0.8257580511189736
+        },
+        {
+          "outgoing_year": 19,
+          "frames": [
+            7714,
+            7715
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            6.12113094329834,
+            6.121147632598877
+          ],
+          "trunk_top_jump_mm": 0.016689300537109375,
+          "max_matching_trunk_world_vertex_jump_mm": 1.2317088146639674
+        },
+        {
+          "outgoing_year": 20,
+          "frames": [
+            8079,
+            8080
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            6.120838165283203,
+            6.120817184448242
+          ],
+          "trunk_top_jump_mm": -0.0209808349609375,
+          "max_matching_trunk_world_vertex_jump_mm": 2.350148301739539
+        },
+        {
+          "outgoing_year": 21,
+          "frames": [
+            8444,
+            8445
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            6.121440410614014,
+            6.121325492858887
+          ],
+          "trunk_top_jump_mm": -0.11491775512695312,
+          "max_matching_trunk_world_vertex_jump_mm": 2.1189855687578003
+        },
+        {
+          "outgoing_year": 22,
+          "frames": [
+            8809,
+            8810
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            6.1210174560546875,
+            6.121121406555176
+          ],
+          "trunk_top_jump_mm": 0.10395050048828125,
+          "max_matching_trunk_world_vertex_jump_mm": 1.7475775752260188
+        },
+        {
+          "outgoing_year": 23,
+          "frames": [
+            9174,
+            9175
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            6.120607376098633,
+            6.120604038238525
+          ],
+          "trunk_top_jump_mm": -0.003337860107421875,
+          "max_matching_trunk_world_vertex_jump_mm": 0.6934716869120425
+        },
+        {
+          "outgoing_year": 24,
+          "frames": [
+            9539,
+            9540
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            6.120733261108398,
+            6.120729446411133
+          ],
+          "trunk_top_jump_mm": -0.003814697265625,
+          "max_matching_trunk_world_vertex_jump_mm": 9.322474334077818
+        }
+      ],
+      "new_window_tip_and_point_movement": [
+        {
+          "outgoing_year": 2,
+          "frames": [
+            1509,
+            1510
+          ],
+          "tracked_trunk_vertex_count": [
+            5154,
+            5154
+          ],
+          "trunk_top_m": [
+            0.43967047333717346,
+            0.43972623348236084
+          ],
+          "trunk_top_jump_mm": 0.05576014518737793,
+          "max_matching_trunk_world_vertex_jump_mm": 1.7834057277773425
+        },
+        {
+          "outgoing_year": 3,
+          "frames": [
+            1874,
+            1875
+          ],
+          "tracked_trunk_vertex_count": [
+            5154,
+            5154
+          ],
+          "trunk_top_m": [
+            0.9910009503364563,
+            0.9908693432807922
+          ],
+          "trunk_top_jump_mm": -0.1316070556640625,
+          "max_matching_trunk_world_vertex_jump_mm": 1.114707565855061
+        },
+        {
+          "outgoing_year": 4,
+          "frames": [
+            2239,
+            2240
+          ],
+          "tracked_trunk_vertex_count": [
+            5154,
+            5154
+          ],
+          "trunk_top_m": [
+            1.6053580045700073,
+            1.6052225828170776
+          ],
+          "trunk_top_jump_mm": -0.1354217529296875,
+          "max_matching_trunk_world_vertex_jump_mm": 0.9161247953000792
+        },
+        {
+          "outgoing_year": 5,
+          "frames": [
+            2604,
+            2605
+          ],
+          "tracked_trunk_vertex_count": [
+            5154,
+            5154
+          ],
+          "trunk_top_m": [
+            2.225173234939575,
+            2.2252626419067383
+          ],
+          "trunk_top_jump_mm": 0.08940696716308594,
+          "max_matching_trunk_world_vertex_jump_mm": 1.2826874787186784
+        },
+        {
+          "outgoing_year": 6,
+          "frames": [
+            2969,
+            2970
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            2.8503305912017822,
+            2.8503730297088623
+          ],
+          "trunk_top_jump_mm": 0.042438507080078125,
+          "max_matching_trunk_world_vertex_jump_mm": 2.2386570232446052
+        },
+        {
+          "outgoing_year": 7,
+          "frames": [
+            3334,
+            3335
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            3.459413766860962,
+            3.4593026638031006
+          ],
+          "trunk_top_jump_mm": -0.11110305786132812,
+          "max_matching_trunk_world_vertex_jump_mm": 1.347182644419047
+        },
+        {
+          "outgoing_year": 8,
+          "frames": [
+            3699,
+            3700
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            4.077513217926025,
+            4.077631950378418
+          ],
+          "trunk_top_jump_mm": 0.11873245239257812,
+          "max_matching_trunk_world_vertex_jump_mm": 2.119263095184162
+        },
+        {
+          "outgoing_year": 9,
+          "frames": [
+            4064,
+            4065
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            4.667166233062744,
+            4.667294979095459
+          ],
+          "trunk_top_jump_mm": 0.12874603271484375,
+          "max_matching_trunk_world_vertex_jump_mm": 1.6053963067722277
+        },
+        {
+          "outgoing_year": 10,
+          "frames": [
+            4429,
+            4430
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            5.190769195556641,
+            5.1906514167785645
+          ],
+          "trunk_top_jump_mm": -0.11777877807617188,
+          "max_matching_trunk_world_vertex_jump_mm": 1.8908965505183537
+        },
+        {
+          "outgoing_year": 11,
+          "frames": [
+            4794,
+            4795
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            5.694999694824219,
+            5.69507360458374
+          ],
+          "trunk_top_jump_mm": 0.07390975952148438,
+          "max_matching_trunk_world_vertex_jump_mm": 1.8157984636234394
+        },
+        {
+          "outgoing_year": 12,
+          "frames": [
+            5159,
+            5160
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            6.1207170486450195,
+            6.1207404136657715
+          ],
+          "trunk_top_jump_mm": 0.023365020751953125,
+          "max_matching_trunk_world_vertex_jump_mm": 2.3309937725076275
+        },
+        {
+          "outgoing_year": 13,
+          "frames": [
+            5524,
+            5525
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            6.121552467346191,
+            6.121339321136475
+          ],
+          "trunk_top_jump_mm": -0.21314620971679688,
+          "max_matching_trunk_world_vertex_jump_mm": 1.8245034691322657
+        },
+        {
+          "outgoing_year": 14,
+          "frames": [
+            5889,
+            5890
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            6.12130880355835,
+            6.1214375495910645
+          ],
+          "trunk_top_jump_mm": 0.12874603271484375,
+          "max_matching_trunk_world_vertex_jump_mm": 4.151218082649644
+        },
+        {
+          "outgoing_year": 15,
+          "frames": [
+            6254,
+            6255
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            6.120741844177246,
+            6.120709419250488
+          ],
+          "trunk_top_jump_mm": -0.0324249267578125,
+          "max_matching_trunk_world_vertex_jump_mm": 1.2872833733567637
+        },
+        {
+          "outgoing_year": 16,
+          "frames": [
+            6619,
+            6620
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            6.121166229248047,
+            6.121154308319092
+          ],
+          "trunk_top_jump_mm": -0.011920928955078125,
+          "max_matching_trunk_world_vertex_jump_mm": 0.9197265374196578
+        },
+        {
+          "outgoing_year": 17,
+          "frames": [
+            6984,
+            6985
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            6.120323657989502,
+            6.120490074157715
+          ],
+          "trunk_top_jump_mm": 0.16641616821289062,
+          "max_matching_trunk_world_vertex_jump_mm": 3.295570773523037
+        },
+        {
+          "outgoing_year": 18,
+          "frames": [
+            7349,
+            7350
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            6.120742321014404,
+            6.120617389678955
+          ],
+          "trunk_top_jump_mm": -0.12493133544921875,
+          "max_matching_trunk_world_vertex_jump_mm": 0.8257580511189736
+        },
+        {
+          "outgoing_year": 19,
+          "frames": [
+            7714,
+            7715
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            6.12113094329834,
+            6.121147632598877
+          ],
+          "trunk_top_jump_mm": 0.016689300537109375,
+          "max_matching_trunk_world_vertex_jump_mm": 1.2317088146639674
+        },
+        {
+          "outgoing_year": 20,
+          "frames": [
+            8079,
+            8080
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            6.120838165283203,
+            6.120817184448242
+          ],
+          "trunk_top_jump_mm": -0.0209808349609375,
+          "max_matching_trunk_world_vertex_jump_mm": 2.350148301739539
+        },
+        {
+          "outgoing_year": 21,
+          "frames": [
+            8444,
+            8445
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            6.121440410614014,
+            6.121325492858887
+          ],
+          "trunk_top_jump_mm": -0.11491775512695312,
+          "max_matching_trunk_world_vertex_jump_mm": 2.1189855687578003
+        },
+        {
+          "outgoing_year": 22,
+          "frames": [
+            8809,
+            8810
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            6.1210174560546875,
+            6.121121406555176
+          ],
+          "trunk_top_jump_mm": 0.10395050048828125,
+          "max_matching_trunk_world_vertex_jump_mm": 1.7475775752260188
+        },
+        {
+          "outgoing_year": 23,
+          "frames": [
+            9174,
+            9175
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            6.120607376098633,
+            6.120604038238525
+          ],
+          "trunk_top_jump_mm": -0.003337860107421875,
+          "max_matching_trunk_world_vertex_jump_mm": 0.6934716869120425
+        },
+        {
+          "outgoing_year": 24,
+          "frames": [
+            9539,
+            9540
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            6.120733261108398,
+            6.120729446411133
+          ],
+          "trunk_top_jump_mm": -0.003814697265625,
+          "max_matching_trunk_world_vertex_jump_mm": 9.322474334077818
+        }
+      ]
+    },
+    "04": {
+      "observations_identical": 104,
+      "paired_year_joins_identical_trunk_tip": 23,
+      "full_age_sample_rows": [
+        {
+          "frame": 962,
+          "age": 1,
+          "civil_model_day": null,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 0,
+          "inherited_ground_inventory": 0,
+          "first_blade_objects": 0,
+          "visible_wood_m": 0.030941382288932798
+        },
+        {
+          "frame": 978,
+          "age": 1,
+          "civil_model_day": null,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 0,
+          "inherited_ground_inventory": 0,
+          "first_blade_objects": 2,
+          "visible_wood_m": 0.08098518127202987
+        },
+        {
+          "frame": 1014,
+          "age": 1,
+          "civil_model_day": null,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 0,
+          "inherited_ground_inventory": 0,
+          "first_blade_objects": 5,
+          "visible_wood_m": 0.22322131717205046
+        },
+        {
+          "frame": 1058,
+          "age": 1,
+          "civil_model_day": null,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 0,
+          "inherited_ground_inventory": 0,
+          "first_blade_objects": 8,
+          "visible_wood_m": 0.274051577091217
+        },
+        {
+          "frame": 1087,
+          "age": 1,
+          "civil_model_day": null,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 0,
+          "inherited_ground_inventory": 0,
+          "first_blade_objects": 8,
+          "visible_wood_m": 0.274051577091217
+        },
+        {
+          "frame": 1107,
+          "age": 1,
+          "civil_model_day": null,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 0,
+          "inherited_ground_inventory": 0,
+          "first_blade_objects": 7,
+          "visible_wood_m": 0.274051577091217
+        },
+        {
+          "frame": 1128,
+          "age": 1,
+          "civil_model_day": null,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 0,
+          "inherited_ground_inventory": 0,
+          "first_blade_objects": 1,
+          "visible_wood_m": 0.274051577091217
+        },
+        {
+          "frame": 1144,
+          "age": 1,
+          "civil_model_day": null,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 0,
+          "inherited_ground_inventory": 0,
+          "first_blade_objects": 0,
+          "visible_wood_m": 0.274051577091217
+        },
+        {
+          "frame": 1222,
+          "age": 2,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 2,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 1326,
+          "age": 2,
+          "civil_model_day": 182,
+          "blade": 18,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 3,
+          "inherited_ground_inventory": 0,
+          "visible_wood_m": 0.49982613348960875,
+          "wood_actors_sampled": 2
+        },
+        {
+          "frame": 1439,
+          "age": 2,
+          "civil_model_day": 295,
+          "blade": 18,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 3,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 1509,
+          "age": 2,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 3,
+          "inherited_ground_inventory": 10
+        },
+        {
+          "frame": 1587,
+          "age": 3,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 3,
+          "inherited_ground_inventory": 10
+        },
+        {
+          "frame": 1691,
+          "age": 3,
+          "civil_model_day": 182,
+          "blade": 55,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 5,
+          "inherited_ground_inventory": 3,
+          "visible_wood_m": 1.1314634087085724,
+          "wood_actors_sampled": 2
+        },
+        {
+          "frame": 1804,
+          "age": 3,
+          "civil_model_day": 295,
+          "blade": 54,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 5,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 1874,
+          "age": 3,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 5,
+          "inherited_ground_inventory": 18
+        },
+        {
+          "frame": 1952,
+          "age": 4,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 5,
+          "inherited_ground_inventory": 18
+        },
+        {
+          "frame": 2056,
+          "age": 4,
+          "civil_model_day": 182,
+          "blade": 138,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 12,
+          "inherited_ground_inventory": 3,
+          "visible_wood_m": 1.8981820347309113,
+          "wood_actors_sampled": 2
+        },
+        {
+          "frame": 2169,
+          "age": 4,
+          "civil_model_day": 295,
+          "blade": 136,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 12,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 2239,
+          "age": 4,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 12,
+          "inherited_ground_inventory": 25
+        },
+        {
+          "frame": 2317,
+          "age": 5,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 12,
+          "inherited_ground_inventory": 25
+        },
+        {
+          "frame": 2421,
+          "age": 5,
+          "civil_model_day": 182,
+          "blade": 285,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 25,
+          "inherited_ground_inventory": 2,
+          "visible_wood_m": 2.785326481103897,
+          "wood_actors_sampled": 2
+        },
+        {
+          "frame": 2534,
+          "age": 5,
+          "civil_model_day": 295,
+          "blade": 284,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 25,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 2604,
+          "age": 5,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 25,
+          "inherited_ground_inventory": 43
+        },
+        {
+          "frame": 2682,
+          "age": 6,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 162,
+          "cup": 18,
+          "winter_buds": 12,
+          "inherited_ground_inventory": 43
+        },
+        {
+          "frame": 2786,
+          "age": 6,
+          "civil_model_day": 182,
+          "blade": 576,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 54,
+          "inherited_ground_inventory": 10,
+          "visible_wood_m": 3.750763416528702,
+          "wood_actors_sampled": 2
+        },
+        {
+          "frame": 2899,
+          "age": 6,
+          "civil_model_day": 295,
+          "blade": 575,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 54,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 2969,
+          "age": 6,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 54,
+          "inherited_ground_inventory": 61
+        },
+        {
+          "frame": 3047,
+          "age": 7,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 288,
+          "cup": 32,
+          "winter_buds": 36,
+          "inherited_ground_inventory": 61
+        },
+        {
+          "frame": 3151,
+          "age": 7,
+          "civil_model_day": 182,
+          "blade": 945,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 84,
+          "inherited_ground_inventory": 15,
+          "visible_wood_m": 4.767494201898574,
+          "wood_actors_sampled": 2
+        },
+        {
+          "frame": 3264,
+          "age": 7,
+          "civil_model_day": 295,
+          "blade": 945,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 84,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 3334,
+          "age": 7,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 84,
+          "inherited_ground_inventory": 82
+        },
+        {
+          "frame": 3412,
+          "age": 8,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 495,
+          "cup": 55,
+          "winter_buds": 44,
+          "inherited_ground_inventory": 82
+        },
+        {
+          "frame": 3516,
+          "age": 8,
+          "civil_model_day": 182,
+          "blade": 1393,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 128,
+          "inherited_ground_inventory": 21,
+          "visible_wood_m": 5.732324600458145,
+          "wood_actors_sampled": 2
+        },
+        {
+          "frame": 3629,
+          "age": 8,
+          "civil_model_day": 295,
+          "blade": 1393,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 128,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 3699,
+          "age": 8,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 128,
+          "inherited_ground_inventory": 103
+        },
+        {
+          "frame": 3777,
+          "age": 9,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 835,
+          "cup": 94,
+          "winter_buds": 47,
+          "inherited_ground_inventory": 103
+        },
+        {
+          "frame": 3881,
+          "age": 9,
+          "civil_model_day": 182,
+          "blade": 1791,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 163,
+          "inherited_ground_inventory": 27,
+          "visible_wood_m": 6.661697864770889,
+          "wood_actors_sampled": 2
+        },
+        {
+          "frame": 3994,
+          "age": 9,
+          "civil_model_day": 295,
+          "blade": 1785,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 163,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 4064,
+          "age": 9,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 163,
+          "inherited_ground_inventory": 113
+        },
+        {
+          "frame": 4142,
+          "age": 10,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 819,
+          "cup": 91,
+          "winter_buds": 110,
+          "inherited_ground_inventory": 113
+        },
+        {
+          "frame": 4246,
+          "age": 10,
+          "civil_model_day": 182,
+          "blade": 1822,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 192,
+          "inherited_ground_inventory": 28,
+          "visible_wood_m": 7.544526577234268,
+          "wood_actors_sampled": 3
+        },
+        {
+          "frame": 4359,
+          "age": 10,
+          "civil_model_day": 295,
+          "blade": 1818,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 192,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 4429,
+          "age": 10,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 192,
+          "inherited_ground_inventory": 118
+        },
+        {
+          "frame": 4507,
+          "age": 11,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 1323,
+          "cup": 147,
+          "winter_buds": 109,
+          "inherited_ground_inventory": 118
+        },
+        {
+          "frame": 4611,
+          "age": 11,
+          "civil_model_day": 182,
+          "blade": 1861,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 191,
+          "inherited_ground_inventory": 39,
+          "visible_wood_m": 8.270633697748185,
+          "wood_actors_sampled": 4
+        },
+        {
+          "frame": 4724,
+          "age": 11,
+          "civil_model_day": 295,
+          "blade": 1851,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 194,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 4794,
+          "age": 11,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 194,
+          "inherited_ground_inventory": 117
+        },
+        {
+          "frame": 4872,
+          "age": 12,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 1206,
+          "cup": 134,
+          "winter_buds": 93,
+          "inherited_ground_inventory": 117
+        },
+        {
+          "frame": 4976,
+          "age": 12,
+          "civil_model_day": 182,
+          "blade": 1712,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 164,
+          "inherited_ground_inventory": 23,
+          "visible_wood_m": 8.935760498285294,
+          "wood_actors_sampled": 8
+        },
+        {
+          "frame": 5089,
+          "age": 12,
+          "civil_model_day": 295,
+          "blade": 1668,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 165,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 5159,
+          "age": 12,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 165,
+          "inherited_ground_inventory": 106
+        },
+        {
+          "frame": 5237,
+          "age": 13,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 1134,
+          "cup": 126,
+          "winter_buds": 82,
+          "inherited_ground_inventory": 106
+        },
+        {
+          "frame": 5341,
+          "age": 13,
+          "civil_model_day": 182,
+          "blade": 2110,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 159,
+          "inherited_ground_inventory": 24,
+          "visible_wood_m": 9.523627281427384,
+          "wood_actors_sampled": 18
+        },
+        {
+          "frame": 5454,
+          "age": 13,
+          "civil_model_day": 295,
+          "blade": 2011,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 159,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 5524,
+          "age": 13,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 159,
+          "inherited_ground_inventory": 108
+        },
+        {
+          "frame": 5602,
+          "age": 14,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 1071,
+          "cup": 119,
+          "winter_buds": 66,
+          "inherited_ground_inventory": 108
+        },
+        {
+          "frame": 5706,
+          "age": 14,
+          "civil_model_day": 182,
+          "blade": 3418,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 215,
+          "inherited_ground_inventory": 30,
+          "visible_wood_m": 9.948542595148087,
+          "wood_actors_sampled": 55
+        },
+        {
+          "frame": 5819,
+          "age": 14,
+          "civil_model_day": 295,
+          "blade": 2561,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 215,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 5889,
+          "age": 14,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 215,
+          "inherited_ground_inventory": 112
+        },
+        {
+          "frame": 5967,
+          "age": 15,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 1305,
+          "cup": 145,
+          "winter_buds": 102,
+          "inherited_ground_inventory": 112
+        },
+        {
+          "frame": 6071,
+          "age": 15,
+          "civil_model_day": 182,
+          "blade": 5795,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 347,
+          "inherited_ground_inventory": 40,
+          "visible_wood_m": 10.096525192499161,
+          "wood_actors_sampled": 116
+        },
+        {
+          "frame": 6184,
+          "age": 15,
+          "civil_model_day": 295,
+          "blade": 4656,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 347,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 6254,
+          "age": 15,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 347,
+          "inherited_ground_inventory": 143
+        },
+        {
+          "frame": 6332,
+          "age": 16,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 2100,
+          "cup": 262,
+          "winter_buds": 74,
+          "inherited_ground_inventory": 143
+        },
+        {
+          "frame": 6436,
+          "age": 16,
+          "civil_model_day": 182,
+          "blade": 10085,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 659,
+          "inherited_ground_inventory": 47,
+          "visible_wood_m": 10.524048805475235,
+          "wood_actors_sampled": 232
+        },
+        {
+          "frame": 6549,
+          "age": 16,
+          "civil_model_day": 295,
+          "blade": 7895,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 659,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 6619,
+          "age": 16,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 659,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 6697,
+          "age": 17,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 4380,
+          "cup": 489,
+          "winter_buds": 177,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 6801,
+          "age": 17,
+          "civil_model_day": 182,
+          "blade": 14924,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 1103,
+          "inherited_ground_inventory": 33,
+          "visible_wood_m": 10.699597358942032,
+          "wood_actors_sampled": 397
+        },
+        {
+          "frame": 6914,
+          "age": 17,
+          "civil_model_day": 295,
+          "blade": 9328,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 1103,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 6984,
+          "age": 17,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 1103,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 7062,
+          "age": 18,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 7275,
+          "cup": 809,
+          "winter_buds": 449,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 7166,
+          "age": 18,
+          "civil_model_day": 182,
+          "blade": 20687,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 1666,
+          "inherited_ground_inventory": 43,
+          "visible_wood_m": 10.892891884088517,
+          "wood_actors_sampled": 573
+        },
+        {
+          "frame": 7279,
+          "age": 18,
+          "civil_model_day": 295,
+          "blade": 17987,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 1667,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 7349,
+          "age": 18,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 1667,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 7427,
+          "age": 19,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 11410,
+          "cup": 1357,
+          "winter_buds": 205,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 7531,
+          "age": 19,
+          "civil_model_day": 182,
+          "blade": 25617,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 2247,
+          "inherited_ground_inventory": 42,
+          "visible_wood_m": 11.02057933831215,
+          "wood_actors_sampled": 737
+        },
+        {
+          "frame": 7644,
+          "age": 19,
+          "civil_model_day": 295,
+          "blade": 16170,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 2247,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 7714,
+          "age": 19,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 2247,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 7792,
+          "age": 20,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 16257,
+          "cup": 1858,
+          "winter_buds": 283,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 7896,
+          "age": 20,
+          "civil_model_day": 182,
+          "blade": 29106,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 2774,
+          "inherited_ground_inventory": 38,
+          "visible_wood_m": 11.054459572076798,
+          "wood_actors_sampled": 887
+        },
+        {
+          "frame": 8009,
+          "age": 20,
+          "civil_model_day": 295,
+          "blade": 19608,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 2774,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 8079,
+          "age": 20,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 2774,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 8157,
+          "age": 21,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 21049,
+          "cup": 2370,
+          "winter_buds": 413,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 8261,
+          "age": 21,
+          "civil_model_day": 182,
+          "blade": 30492,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 3099,
+          "inherited_ground_inventory": 43,
+          "visible_wood_m": 11.246295929193497,
+          "wood_actors_sampled": 976
+        },
+        {
+          "frame": 8374,
+          "age": 21,
+          "civil_model_day": 295,
+          "blade": 22671,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 3099,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 8444,
+          "age": 21,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 3099,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 8522,
+          "age": 22,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 24821,
+          "cup": 2768,
+          "winter_buds": 732,
+          "inherited_ground_inventory": 156
+        },
+        {
+          "frame": 8626,
+          "age": 22,
+          "civil_model_day": 182,
+          "blade": 30453,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 3252,
+          "inherited_ground_inventory": 36,
+          "visible_wood_m": 11.438976288080216,
+          "wood_actors_sampled": 1008
+        },
+        {
+          "frame": 8739,
+          "age": 22,
+          "civil_model_day": 295,
+          "blade": 12852,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 3253,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 8809,
+          "age": 22,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 3253,
+          "inherited_ground_inventory": 128
+        },
+        {
+          "frame": 8887,
+          "age": 23,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 25223,
+          "cup": 3032,
+          "winter_buds": 128,
+          "inherited_ground_inventory": 128
+        },
+        {
+          "frame": 8991,
+          "age": 23,
+          "civil_model_day": 182,
+          "blade": 29749,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 3263,
+          "inherited_ground_inventory": 36,
+          "visible_wood_m": 11.489142418146134,
+          "wood_actors_sampled": 1016
+        },
+        {
+          "frame": 9104,
+          "age": 23,
+          "civil_model_day": 295,
+          "blade": 21188,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 3263,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 9174,
+          "age": 23,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 3263,
+          "inherited_ground_inventory": 143
+        },
+        {
+          "frame": 9252,
+          "age": 24,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 25624,
+          "cup": 3098,
+          "winter_buds": 97,
+          "inherited_ground_inventory": 143
+        },
+        {
+          "frame": 9356,
+          "age": 24,
+          "civil_model_day": 182,
+          "blade": 29216,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 3299,
+          "inherited_ground_inventory": 37,
+          "visible_wood_m": 11.48946476006508,
+          "wood_actors_sampled": 1018
+        },
+        {
+          "frame": 9469,
+          "age": 24,
+          "civil_model_day": 295,
+          "blade": 14836,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 3299,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 9539,
+          "age": 24,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 3299,
+          "inherited_ground_inventory": 66
+        },
+        {
+          "frame": 9617,
+          "age": 25,
+          "civil_model_day": 78,
+          "blade": 0,
+          "attached_tepals": 28249,
+          "cup": 3209,
+          "winter_buds": 36,
+          "inherited_ground_inventory": 66
+        },
+        {
+          "frame": 9721,
+          "age": 25,
+          "civil_model_day": 182,
+          "blade": 29570,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 3425,
+          "inherited_ground_inventory": 16,
+          "visible_wood_m": 11.534008026361466,
+          "wood_actors_sampled": 1017
+        },
+        {
+          "frame": 9834,
+          "age": 25,
+          "civil_model_day": 295,
+          "blade": 17513,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 3425,
+          "inherited_ground_inventory": 0
+        },
+        {
+          "frame": 9904,
+          "age": 25,
+          "civil_model_day": 365,
+          "blade": 0,
+          "attached_tepals": 0,
+          "cup": 0,
+          "winter_buds": 3425,
+          "inherited_ground_inventory": 73
+        }
+      ],
+      "old_window_tip_and_point_movement": [
+        {
+          "outgoing_year": 2,
+          "frames": [
+            1509,
+            1510
+          ],
+          "tracked_trunk_vertex_count": [
+            5154,
+            5154
+          ],
+          "trunk_top_m": [
+            0.49901986145973204,
+            0.4990845623016357
+          ],
+          "trunk_top_jump_mm": 0.06470084190368652,
+          "max_matching_trunk_world_vertex_jump_mm": 1.9816273231226083
+        },
+        {
+          "outgoing_year": 3,
+          "frames": [
+            1874,
+            1875
+          ],
+          "tracked_trunk_vertex_count": [
+            5154,
+            5154
+          ],
+          "trunk_top_m": [
+            1.1316448452472687,
+            1.1315238478183747
+          ],
+          "trunk_top_jump_mm": -0.12099742889404297,
+          "max_matching_trunk_world_vertex_jump_mm": 1.1369921497232245
+        },
+        {
+          "outgoing_year": 4,
+          "frames": [
+            2239,
+            2240
+          ],
+          "tracked_trunk_vertex_count": [
+            5154,
+            5154
+          ],
+          "trunk_top_m": [
+            1.8984441759586335,
+            1.8982883694171906
+          ],
+          "trunk_top_jump_mm": -0.1558065414428711,
+          "max_matching_trunk_world_vertex_jump_mm": 1.0501062749051289
+        },
+        {
+          "outgoing_year": 5,
+          "frames": [
+            2604,
+            2605
+          ],
+          "tracked_trunk_vertex_count": [
+            5154,
+            5154
+          ],
+          "trunk_top_m": [
+            2.7849986555576325,
+            2.785061121225357
+          ],
+          "trunk_top_jump_mm": 0.062465667724609375,
+          "max_matching_trunk_world_vertex_jump_mm": 1.3551539029448876
+        },
+        {
+          "outgoing_year": 6,
+          "frames": [
+            2969,
+            2970
+          ],
+          "tracked_trunk_vertex_count": [
+            5154,
+            5154
+          ],
+          "trunk_top_m": [
+            3.7513453962802887,
+            3.75139808678627
+          ],
+          "trunk_top_jump_mm": 0.05269050598144531,
+          "max_matching_trunk_world_vertex_jump_mm": 2.272662083418567
+        },
+        {
+          "outgoing_year": 7,
+          "frames": [
+            3334,
+            3335
+          ],
+          "tracked_trunk_vertex_count": [
+            5154,
+            5154
+          ],
+          "trunk_top_m": [
+            4.767905712366104,
+            4.767781734704971
+          ],
+          "trunk_top_jump_mm": -0.1239776611328125,
+          "max_matching_trunk_world_vertex_jump_mm": 2.625129583268523
+        },
+        {
+          "outgoing_year": 8,
+          "frames": [
+            3699,
+            3700
+          ],
+          "tracked_trunk_vertex_count": [
+            5154,
+            5154
+          ],
+          "trunk_top_m": [
+            5.732001304864883,
+            5.732069492578506
+          ],
+          "trunk_top_jump_mm": 0.06818771362304688,
+          "max_matching_trunk_world_vertex_jump_mm": 2.3420885913111285
+        },
+        {
+          "outgoing_year": 9,
+          "frames": [
+            4064,
+            4065
+          ],
+          "tracked_trunk_vertex_count": [
+            5154,
+            5154
+          ],
+          "trunk_top_m": [
+            6.661595344781875,
+            6.661819935083389
+          ],
+          "trunk_top_jump_mm": 0.22459030151367188,
+          "max_matching_trunk_world_vertex_jump_mm": 1.4079406445011178
+        },
+        {
+          "outgoing_year": 10,
+          "frames": [
+            4429,
+            4430
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            7.545395851373672,
+            7.545374870538711
+          ],
+          "trunk_top_jump_mm": -0.0209808349609375,
+          "max_matching_trunk_world_vertex_jump_mm": 4.000918230411867
+        },
+        {
+          "outgoing_year": 11,
+          "frames": [
+            4794,
+            4795
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            8.272421837091446,
+            8.272387504816056
+          ],
+          "trunk_top_jump_mm": -0.034332275390625,
+          "max_matching_trunk_world_vertex_jump_mm": 2.0776668584448665
+        },
+        {
+          "outgoing_year": 12,
+          "frames": [
+            5159,
+            5160
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            8.938088417291642,
+            8.938198089838028
+          ],
+          "trunk_top_jump_mm": 0.10967254638671875,
+          "max_matching_trunk_world_vertex_jump_mm": 3.257836511260559
+        },
+        {
+          "outgoing_year": 13,
+          "frames": [
+            5524,
+            5525
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            9.528580665826798,
+            9.5283889772892
+          ],
+          "trunk_top_jump_mm": -0.19168853759765625,
+          "max_matching_trunk_world_vertex_jump_mm": 2.3645133231280138
+        },
+        {
+          "outgoing_year": 14,
+          "frames": [
+            5889,
+            5890
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            9.958315849542618,
+            9.958189010858536
+          ],
+          "trunk_top_jump_mm": -0.12683868408203125,
+          "max_matching_trunk_world_vertex_jump_mm": 6.166854294880947
+        },
+        {
+          "outgoing_year": 15,
+          "frames": [
+            6254,
+            6255
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            9.958420753717423,
+            9.95853042626381
+          ],
+          "trunk_top_jump_mm": 0.10967254638671875,
+          "max_matching_trunk_world_vertex_jump_mm": 1.8124650285038972
+        },
+        {
+          "outgoing_year": 16,
+          "frames": [
+            6619,
+            6620
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            9.959087372064591,
+            9.958996773004532
+          ],
+          "trunk_top_jump_mm": -0.09059906005859375,
+          "max_matching_trunk_world_vertex_jump_mm": 1.4576939884198967
+        },
+        {
+          "outgoing_year": 17,
+          "frames": [
+            6984,
+            6985
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            9.959819793939591,
+            9.959966659784317
+          ],
+          "trunk_top_jump_mm": 0.1468658447265625,
+          "max_matching_trunk_world_vertex_jump_mm": 4.370861873061609
+        },
+        {
+          "outgoing_year": 18,
+          "frames": [
+            7349,
+            7350
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            9.95969009423256,
+            9.959765434503556
+          ],
+          "trunk_top_jump_mm": 0.07534027099609375,
+          "max_matching_trunk_world_vertex_jump_mm": 0.8438409658045504
+        },
+        {
+          "outgoing_year": 19,
+          "frames": [
+            7714,
+            7715
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            9.960375786066056,
+            9.960261345148087
+          ],
+          "trunk_top_jump_mm": -0.11444091796875,
+          "max_matching_trunk_world_vertex_jump_mm": 1.6370495089696617
+        },
+        {
+          "outgoing_year": 20,
+          "frames": [
+            8079,
+            8080
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            9.960482597589493,
+            9.960506439447403
+          ],
+          "trunk_top_jump_mm": 0.02384185791015625,
+          "max_matching_trunk_world_vertex_jump_mm": 2.222877115842443
+        },
+        {
+          "outgoing_year": 21,
+          "frames": [
+            8444,
+            8445
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            9.960442543268204,
+            9.96032142663002
+          ],
+          "trunk_top_jump_mm": -0.12111663818359375,
+          "max_matching_trunk_world_vertex_jump_mm": 3.8107424778324064
+        },
+        {
+          "outgoing_year": 22,
+          "frames": [
+            8809,
+            8810
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            9.960787773370743,
+            9.960707664728165
+          ],
+          "trunk_top_jump_mm": -0.080108642578125,
+          "max_matching_trunk_world_vertex_jump_mm": 1.8955534404764718
+        },
+        {
+          "outgoing_year": 23,
+          "frames": [
+            9174,
+            9175
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            9.96048069024086,
+            9.960600853204728
+          ],
+          "trunk_top_jump_mm": 0.1201629638671875,
+          "max_matching_trunk_world_vertex_jump_mm": 1.431325601646777
+        },
+        {
+          "outgoing_year": 24,
+          "frames": [
+            9539,
+            9540
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            9.960333824396134,
+            9.960371017694474
+          ],
+          "trunk_top_jump_mm": 0.03719329833984375,
+          "max_matching_trunk_world_vertex_jump_mm": 9.371796261048278
+        }
+      ],
+      "new_window_tip_and_point_movement": [
+        {
+          "outgoing_year": 2,
+          "frames": [
+            1509,
+            1510
+          ],
+          "tracked_trunk_vertex_count": [
+            5154,
+            5154
+          ],
+          "trunk_top_m": [
+            0.49901986145973204,
+            0.4990845623016357
+          ],
+          "trunk_top_jump_mm": 0.06470084190368652,
+          "max_matching_trunk_world_vertex_jump_mm": 1.9816273231226083
+        },
+        {
+          "outgoing_year": 3,
+          "frames": [
+            1874,
+            1875
+          ],
+          "tracked_trunk_vertex_count": [
+            5154,
+            5154
+          ],
+          "trunk_top_m": [
+            1.1316448452472687,
+            1.1315238478183747
+          ],
+          "trunk_top_jump_mm": -0.12099742889404297,
+          "max_matching_trunk_world_vertex_jump_mm": 1.1369921497232245
+        },
+        {
+          "outgoing_year": 4,
+          "frames": [
+            2239,
+            2240
+          ],
+          "tracked_trunk_vertex_count": [
+            5154,
+            5154
+          ],
+          "trunk_top_m": [
+            1.8984441759586335,
+            1.8982883694171906
+          ],
+          "trunk_top_jump_mm": -0.1558065414428711,
+          "max_matching_trunk_world_vertex_jump_mm": 1.0501062749051289
+        },
+        {
+          "outgoing_year": 5,
+          "frames": [
+            2604,
+            2605
+          ],
+          "tracked_trunk_vertex_count": [
+            5154,
+            5154
+          ],
+          "trunk_top_m": [
+            2.7849986555576325,
+            2.785061121225357
+          ],
+          "trunk_top_jump_mm": 0.062465667724609375,
+          "max_matching_trunk_world_vertex_jump_mm": 1.3551539029448876
+        },
+        {
+          "outgoing_year": 6,
+          "frames": [
+            2969,
+            2970
+          ],
+          "tracked_trunk_vertex_count": [
+            5154,
+            5154
+          ],
+          "trunk_top_m": [
+            3.7513453962802887,
+            3.75139808678627
+          ],
+          "trunk_top_jump_mm": 0.05269050598144531,
+          "max_matching_trunk_world_vertex_jump_mm": 2.272662083418567
+        },
+        {
+          "outgoing_year": 7,
+          "frames": [
+            3334,
+            3335
+          ],
+          "tracked_trunk_vertex_count": [
+            5154,
+            5154
+          ],
+          "trunk_top_m": [
+            4.767905712366104,
+            4.767781734704971
+          ],
+          "trunk_top_jump_mm": -0.1239776611328125,
+          "max_matching_trunk_world_vertex_jump_mm": 2.625129583268523
+        },
+        {
+          "outgoing_year": 8,
+          "frames": [
+            3699,
+            3700
+          ],
+          "tracked_trunk_vertex_count": [
+            5154,
+            5154
+          ],
+          "trunk_top_m": [
+            5.732001304864883,
+            5.732069492578506
+          ],
+          "trunk_top_jump_mm": 0.06818771362304688,
+          "max_matching_trunk_world_vertex_jump_mm": 2.3420885913111285
+        },
+        {
+          "outgoing_year": 9,
+          "frames": [
+            4064,
+            4065
+          ],
+          "tracked_trunk_vertex_count": [
+            5154,
+            5154
+          ],
+          "trunk_top_m": [
+            6.661595344781875,
+            6.661819935083389
+          ],
+          "trunk_top_jump_mm": 0.22459030151367188,
+          "max_matching_trunk_world_vertex_jump_mm": 1.4079406445011178
+        },
+        {
+          "outgoing_year": 10,
+          "frames": [
+            4429,
+            4430
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            7.545395851373672,
+            7.545374870538711
+          ],
+          "trunk_top_jump_mm": -0.0209808349609375,
+          "max_matching_trunk_world_vertex_jump_mm": 4.000918230411867
+        },
+        {
+          "outgoing_year": 11,
+          "frames": [
+            4794,
+            4795
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            8.272421837091446,
+            8.272387504816056
+          ],
+          "trunk_top_jump_mm": -0.034332275390625,
+          "max_matching_trunk_world_vertex_jump_mm": 2.0776668584448665
+        },
+        {
+          "outgoing_year": 12,
+          "frames": [
+            5159,
+            5160
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            8.938088417291642,
+            8.938198089838028
+          ],
+          "trunk_top_jump_mm": 0.10967254638671875,
+          "max_matching_trunk_world_vertex_jump_mm": 3.257836511260559
+        },
+        {
+          "outgoing_year": 13,
+          "frames": [
+            5524,
+            5525
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            9.528580665826798,
+            9.5283889772892
+          ],
+          "trunk_top_jump_mm": -0.19168853759765625,
+          "max_matching_trunk_world_vertex_jump_mm": 2.3645133231280138
+        },
+        {
+          "outgoing_year": 14,
+          "frames": [
+            5889,
+            5890
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            9.958315849542618,
+            9.958189010858536
+          ],
+          "trunk_top_jump_mm": -0.12683868408203125,
+          "max_matching_trunk_world_vertex_jump_mm": 6.166854294880947
+        },
+        {
+          "outgoing_year": 15,
+          "frames": [
+            6254,
+            6255
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            9.958420753717423,
+            9.95853042626381
+          ],
+          "trunk_top_jump_mm": 0.10967254638671875,
+          "max_matching_trunk_world_vertex_jump_mm": 1.8124650285038972
+        },
+        {
+          "outgoing_year": 16,
+          "frames": [
+            6619,
+            6620
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            9.959087372064591,
+            9.958996773004532
+          ],
+          "trunk_top_jump_mm": -0.09059906005859375,
+          "max_matching_trunk_world_vertex_jump_mm": 1.4576939884198967
+        },
+        {
+          "outgoing_year": 17,
+          "frames": [
+            6984,
+            6985
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            9.959819793939591,
+            9.959966659784317
+          ],
+          "trunk_top_jump_mm": 0.1468658447265625,
+          "max_matching_trunk_world_vertex_jump_mm": 4.370861873061609
+        },
+        {
+          "outgoing_year": 18,
+          "frames": [
+            7349,
+            7350
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            9.95969009423256,
+            9.959765434503556
+          ],
+          "trunk_top_jump_mm": 0.07534027099609375,
+          "max_matching_trunk_world_vertex_jump_mm": 0.8438409658045504
+        },
+        {
+          "outgoing_year": 19,
+          "frames": [
+            7714,
+            7715
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            9.960375786066056,
+            9.960261345148087
+          ],
+          "trunk_top_jump_mm": -0.11444091796875,
+          "max_matching_trunk_world_vertex_jump_mm": 1.6370495089696617
+        },
+        {
+          "outgoing_year": 20,
+          "frames": [
+            8079,
+            8080
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            9.960482597589493,
+            9.960506439447403
+          ],
+          "trunk_top_jump_mm": 0.02384185791015625,
+          "max_matching_trunk_world_vertex_jump_mm": 2.222877115842443
+        },
+        {
+          "outgoing_year": 21,
+          "frames": [
+            8444,
+            8445
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            9.960442543268204,
+            9.96032142663002
+          ],
+          "trunk_top_jump_mm": -0.12111663818359375,
+          "max_matching_trunk_world_vertex_jump_mm": 3.8107424778324064
+        },
+        {
+          "outgoing_year": 22,
+          "frames": [
+            8809,
+            8810
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            9.960787773370743,
+            9.960707664728165
+          ],
+          "trunk_top_jump_mm": -0.080108642578125,
+          "max_matching_trunk_world_vertex_jump_mm": 1.8955534404764718
+        },
+        {
+          "outgoing_year": 23,
+          "frames": [
+            9174,
+            9175
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            9.96048069024086,
+            9.960600853204728
+          ],
+          "trunk_top_jump_mm": 0.1201629638671875,
+          "max_matching_trunk_world_vertex_jump_mm": 1.431325601646777
+        },
+        {
+          "outgoing_year": 24,
+          "frames": [
+            9539,
+            9540
+          ],
+          "tracked_trunk_vertex_count": [
+            20610,
+            20610
+          ],
+          "trunk_top_m": [
+            9.960333824396134,
+            9.960371017694474
+          ],
+          "trunk_top_jump_mm": 0.03719329833984375,
+          "max_matching_trunk_world_vertex_jump_mm": 9.371796261048278
+        }
+      ]
+    }
+  },
+  "limitations": "All 25 authored years in two native planting forms, sample dates only; not field phenology, every animation frame, physical exposure or live-app validation. Draw of Air baseline is not the unavailable earlier From the Ground file."
+}

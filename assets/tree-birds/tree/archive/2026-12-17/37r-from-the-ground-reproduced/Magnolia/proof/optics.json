@@ -1,0 +1,326 @@
+{
+  "new_master_SHA256": "8c9df85f8475c5a14632b56fb4ff289c8df50d77f07b2952a73ea132e0ba9eb1",
+  "honest_origin": "New native reproduction, not the missing earlier binary.",
+  "same_native_optics_pairs": {
+    "Winter": {
+      "old": {
+        "master_SHA256": "d388fdc892ac5a4b4788e15e1e4d30160eaa7dce89cb6b3ff984edfc2593deb1",
+        "image_SHA256": "ee93e6fb462ada05f6580bfd35d37b3c8fb818fa439632c4a4c0e91ac70a2fee",
+        "optics": {
+          "scene": "01 • Magnolia | Orchard",
+          "frame": 9904,
+          "lens": 54.0,
+          "orthographic": 6.0,
+          "translation_matrix": [
+            [
+              0.9656156897544861,
+              -0.14913310110569,
+              0.21294492483139038,
+              0.25
+            ],
+            [
+              0.2599734663963318,
+              0.5539228916168213,
+              -0.790938138961792,
+              -1.3910000324249268
+            ],
+            [
+              -1.731572751850763e-08,
+              0.81910240650177,
+              0.5736473202705383,
+              0.7410000562667847
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "projection": "PERSP",
+          "focus": 1.1505324840545654,
+          "aperture": 17.0,
+          "dof": true,
+          "dimensions": [
+            376,
+            376
+          ],
+          "alpha": false,
+          "samples": 22
+        }
+      },
+      "new": {
+        "master_SHA256": "8c9df85f8475c5a14632b56fb4ff289c8df50d77f07b2952a73ea132e0ba9eb1",
+        "image_SHA256": "95414993a90d011017b067a25d0edf6c9bbf3b8e4e762a48a6f7a783365425d6",
+        "optics": {
+          "scene": "01 • Magnolia | Orchard",
+          "frame": 9904,
+          "lens": 54.0,
+          "orthographic": 6.0,
+          "translation_matrix": [
+            [
+              0.9656156897544861,
+              -0.14913310110569,
+              0.21294492483139038,
+              0.25
+            ],
+            [
+              0.2599734663963318,
+              0.5539228916168213,
+              -0.790938138961792,
+              -1.3910000324249268
+            ],
+            [
+              -1.731572751850763e-08,
+              0.81910240650177,
+              0.5736473202705383,
+              0.7410000562667847
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "projection": "PERSP",
+          "focus": 1.1505324840545654,
+          "aperture": 17.0,
+          "dof": true,
+          "dimensions": [
+            376,
+            376
+          ],
+          "alpha": false,
+          "samples": 22
+        }
+      },
+      "pixels_over_4_native_channel_levels": 42634
+    },
+    "Spring": {
+      "old": {
+        "master_SHA256": "d388fdc892ac5a4b4788e15e1e4d30160eaa7dce89cb6b3ff984edfc2593deb1",
+        "image_SHA256": "e64306f0e64b04c4090969e32f1b7238e7c24bcbcb9fd345936cc5f9aede0061",
+        "optics": {
+          "scene": "01 • Magnolia | Orchard",
+          "frame": 9617,
+          "lens": 54.0,
+          "orthographic": 6.0,
+          "translation_matrix": [
+            [
+              0.9599999785423279,
+              -0.15585246682167053,
+              0.23261559009552002,
+              0.3440000116825104
+            ],
+            [
+              0.2800000309944153,
+              0.5343512296676636,
+              -0.7975391149520874,
+              -1.4079999923706055
+            ],
+            [
+              2.4304364742988582e-08,
+              0.8307700157165527,
+              0.5566157698631287,
+              0.7510000467300415
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "projection": "PERSP",
+          "focus": 1.2037025690078735,
+          "aperture": 17.0,
+          "dof": true,
+          "dimensions": [
+            376,
+            376
+          ],
+          "alpha": false,
+          "samples": 22
+        }
+      },
+      "new": {
+        "master_SHA256": "8c9df85f8475c5a14632b56fb4ff289c8df50d77f07b2952a73ea132e0ba9eb1",
+        "image_SHA256": "1a8b2433923ecec8948be601fe8d702d91933b3bec0f42e327d96d5cca580e5e",
+        "optics": {
+          "scene": "01 • Magnolia | Orchard",
+          "frame": 9617,
+          "lens": 54.0,
+          "orthographic": 6.0,
+          "translation_matrix": [
+            [
+              0.9599999785423279,
+              -0.15585246682167053,
+              0.23261559009552002,
+              0.3440000116825104
+            ],
+            [
+              0.2800000309944153,
+              0.5343512296676636,
+              -0.7975391149520874,
+              -1.4079999923706055
+            ],
+            [
+              2.4304364742988582e-08,
+              0.8307700157165527,
+              0.5566157698631287,
+              0.7510000467300415
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "projection": "PERSP",
+          "focus": 1.2037025690078735,
+          "aperture": 17.0,
+          "dof": true,
+          "dimensions": [
+            376,
+            376
+          ],
+          "alpha": false,
+          "samples": 22
+        }
+      },
+      "pixels_over_4_native_channel_levels": 41818
+    },
+    "Phone": {
+      "old": {
+        "master_SHA256": "d388fdc892ac5a4b4788e15e1e4d30160eaa7dce89cb6b3ff984edfc2593deb1",
+        "image_SHA256": "abd4b3bd031be58ec3b16fdc7609085c6a45a1a0488c5997d8ad9832f9971914",
+        "optics": {
+          "scene": "04 • Anuxeve | Light-trained form",
+          "frame": 9721,
+          "lens": 50.0,
+          "orthographic": 15.15999984741211,
+          "translation_matrix": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              -1.7511959075927734
+            ],
+            [
+              0.0,
+              0.2756374478340149,
+              -0.9612616896629333,
+              -21.979331970214844
+            ],
+            [
+              0.0,
+              0.9612616896629333,
+              0.2756374478340149,
+              12.552659034729004
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "shift": [
+            0.003000000026077032,
+            0.016499999910593033
+          ],
+          "projection": "ORTHO",
+          "focus": 10.0,
+          "aperture": 2.799999952316284,
+          "dof": false,
+          "dimensions": [
+            376,
+            741
+          ],
+          "alpha": true,
+          "samples": 22
+        },
+        "raw_alpha_left_right_top_px": [
+          12,
+          6,
+          156
+        ]
+      },
+      "new": {
+        "master_SHA256": "8c9df85f8475c5a14632b56fb4ff289c8df50d77f07b2952a73ea132e0ba9eb1",
+        "image_SHA256": "2a92bf1df8b257bf5c3ab082ec4b4089ebc8956cf6e6344072489be292e618f4",
+        "optics": {
+          "scene": "04 • Anuxeve | Light-trained form",
+          "frame": 9721,
+          "lens": 50.0,
+          "orthographic": 15.15999984741211,
+          "translation_matrix": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              -1.7511959075927734
+            ],
+            [
+              0.0,
+              0.2756374478340149,
+              -0.9612616896629333,
+              -21.979331970214844
+            ],
+            [
+              0.0,
+              0.9612616896629333,
+              0.2756374478340149,
+              12.552659034729004
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "shift": [
+            0.003000000026077032,
+            0.016499999910593033
+          ],
+          "projection": "ORTHO",
+          "focus": 10.0,
+          "aperture": 2.799999952316284,
+          "dof": false,
+          "dimensions": [
+            376,
+            741
+          ],
+          "alpha": true,
+          "samples": 22
+        },
+        "raw_alpha_left_right_top_px": [
+          12,
+          6,
+          156
+        ]
+      }
+    }
+  },
+  "review_contact_sheet_sha": "fabaff46fe55c6c1e080ff58872ca8fa446ae0e80e5dc69fd2a3ab059450b86d",
+  "scope": "Raw native Blender optics and alpha verification only. Temporary PNGs/media stay separate from the source files."
+}

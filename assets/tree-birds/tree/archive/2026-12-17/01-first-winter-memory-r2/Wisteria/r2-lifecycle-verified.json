@@ -1,0 +1,125 @@
+{
+  "master_sha256": "2a9f0d26be36554b730f44b9b0866e9eed573cf38da9250880cf1e16697d1d48",
+  "source_calendar": [
+    1,
+    1092
+  ],
+  "mode": "Native sampled phases, not independent new autumns or a runtime.",
+  "frames": {
+    "1": {
+      "existing_live_compound_leaves": 4,
+      "whole_published_floret_actors_visible": 0,
+      "extended_permanent_arms": 0,
+      "newly_retained_ground_actors": 0,
+      "same_primary_wood_z_extent_mm": 382.115692
+    },
+    "93": {
+      "existing_live_compound_leaves": 38,
+      "whole_published_floret_actors_visible": 0,
+      "extended_permanent_arms": 0,
+      "newly_retained_ground_actors": 0,
+      "same_primary_wood_z_extent_mm": 2048.104219
+    },
+    "142": {
+      "existing_live_compound_leaves": 0,
+      "whole_published_floret_actors_visible": 0,
+      "extended_permanent_arms": 0,
+      "newly_retained_ground_actors": 5,
+      "same_primary_wood_z_extent_mm": 2361.043908
+    },
+    "178": {
+      "existing_live_compound_leaves": 26,
+      "whole_published_floret_actors_visible": 0,
+      "extended_permanent_arms": 0,
+      "newly_retained_ground_actors": 5,
+      "same_primary_wood_z_extent_mm": 2381.839603
+    },
+    "217": {
+      "existing_live_compound_leaves": 41,
+      "whole_published_floret_actors_visible": 0,
+      "extended_permanent_arms": 0,
+      "newly_retained_ground_actors": 5,
+      "same_primary_wood_z_extent_mm": 2387.350418
+    },
+    "259": {
+      "existing_live_compound_leaves": 48,
+      "whole_published_floret_actors_visible": 0,
+      "extended_permanent_arms": 0,
+      "newly_retained_ground_actors": 0,
+      "same_primary_wood_z_extent_mm": 2389.759108
+    },
+    "420": {
+      "existing_live_compound_leaves": 152,
+      "whole_published_floret_actors_visible": 0,
+      "extended_permanent_arms": 6,
+      "newly_retained_ground_actors": 0,
+      "same_primary_wood_z_extent_mm": 2411.926262
+    },
+    "527": {
+      "existing_live_compound_leaves": 670,
+      "whole_published_floret_actors_visible": 0,
+      "extended_permanent_arms": 5,
+      "newly_retained_ground_actors": 0,
+      "same_primary_wood_z_extent_mm": 2411.926262
+    },
+    "645": {
+      "existing_live_compound_leaves": 0,
+      "whole_published_floret_actors_visible": 4090,
+      "extended_permanent_arms": 5,
+      "newly_retained_ground_actors": 0,
+      "same_primary_wood_z_extent_mm": 2411.926262
+    },
+    "726": {
+      "existing_live_compound_leaves": 712,
+      "whole_published_floret_actors_visible": 6306,
+      "extended_permanent_arms": 5,
+      "newly_retained_ground_actors": 0,
+      "same_primary_wood_z_extent_mm": 2411.926262
+    },
+    "829": {
+      "existing_live_compound_leaves": 720,
+      "whole_published_floret_actors_visible": 0,
+      "extended_permanent_arms": 5,
+      "newly_retained_ground_actors": 0,
+      "same_primary_wood_z_extent_mm": 2411.926262
+    },
+    "910": {
+      "existing_live_compound_leaves": 578,
+      "whole_published_floret_actors_visible": 0,
+      "extended_permanent_arms": 5,
+      "newly_retained_ground_actors": 0,
+      "same_primary_wood_z_extent_mm": 2411.926262
+    },
+    "925": {
+      "existing_live_compound_leaves": 378,
+      "whole_published_floret_actors_visible": 0,
+      "extended_permanent_arms": 5,
+      "newly_retained_ground_actors": 0,
+      "same_primary_wood_z_extent_mm": 2411.926262
+    },
+    "965": {
+      "existing_live_compound_leaves": 0,
+      "whole_published_floret_actors_visible": 0,
+      "extended_permanent_arms": 5,
+      "newly_retained_ground_actors": 0,
+      "same_primary_wood_z_extent_mm": 2411.926262
+    },
+    "1008": {
+      "existing_live_compound_leaves": 15,
+      "whole_published_floret_actors_visible": 5802,
+      "extended_permanent_arms": 5,
+      "newly_retained_ground_actors": 0,
+      "same_primary_wood_z_extent_mm": 2411.926262
+    },
+    "1084": {
+      "existing_live_compound_leaves": 720,
+      "whole_published_floret_actors_visible": 6306,
+      "extended_permanent_arms": 5,
+      "newly_retained_ground_actors": 0,
+      "same_primary_wood_z_extent_mm": 2411.926262
+    }
+  },
+  "published_parent_sha256": "578235df88b494491572cf2d0fa0edc4444bde72325bd228df2895b60da8abbf",
+  "all_inherited_census_values_exact": true,
+  "profiles_are_native_blender_only": true
+}

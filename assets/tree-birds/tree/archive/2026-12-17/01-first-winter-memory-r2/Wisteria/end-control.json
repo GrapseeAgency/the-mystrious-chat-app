@@ -1,0 +1,11 @@
+{
+  "same_native_frame": 259,
+  "pixels_with_rgb_delta_over_8": 0,
+  "largest_rgb_delta": 2,
+  "mean_rgb_channel_delta": 0.0033504563901360406,
+  "pixel_preview_hashes": {
+    "End-enabled-0259.png": "980e4cb9056486d03d86628ca3ffbca84c0056596c76b3b117ab0aba5e86ca95",
+    "End-hidden-0259.png": "3aba1fb26b8f088cce4c5909bb428bdfd736426c9446954de60070e03d88344c"
+  },
+  "scope": "Same camera and native pose with material already fully transparent, and with the last object explicitly hidden. Actual stock portable R2 renders. Preview images stay outside the source directory."
+}

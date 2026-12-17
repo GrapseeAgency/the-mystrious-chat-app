@@ -1,0 +1,71 @@
+{
+  "master_sha256": "8c9df85f8475c5a14632b56fb4ff289c8df50d77f07b2952a73ea132e0ba9eb1",
+  "media": [
+    {
+      "path": "Magnolia-Reproduced-Same-Roots.png",
+      "bytes": 1162166,
+      "SHA256": "fabaff46fe55c6c1e080ff58872ca8fa446ae0e80e5dc69fd2a3ab059450b86d"
+    },
+    {
+      "path": "new/Phone.json",
+      "bytes": 998,
+      "SHA256": "0bc1b3eb96f4c7b95af204173713901425f251e067db4964e13a527a9ea4d5de"
+    },
+    {
+      "path": "new/Phone.png",
+      "bytes": 309114,
+      "SHA256": "2a92bf1df8b257bf5c3ab082ec4b4089ebc8956cf6e6344072489be292e618f4"
+    },
+    {
+      "path": "new/Spring.json",
+      "bytes": 1022,
+      "SHA256": "122da732b2998df623c6349a7188e2413e95bb01772a99bdb78740112f69a3e5"
+    },
+    {
+      "path": "new/Spring.png",
+      "bytes": 324508,
+      "SHA256": "1a8b2433923ecec8948be601fe8d702d91933b3bec0f42e327d96d5cca580e5e"
+    },
+    {
+      "path": "new/Winter.json",
+      "bytes": 1002,
+      "SHA256": "a2b4e60ecca7918b8be7a310b389d736807011831b2c541a225bff24d10f6c1c"
+    },
+    {
+      "path": "new/Winter.png",
+      "bytes": 296888,
+      "SHA256": "95414993a90d011017b067a25d0edf6c9bbf3b8e4e762a48a6f7a783365425d6"
+    },
+    {
+      "path": "old/Phone.json",
+      "bytes": 998,
+      "SHA256": "f1129a8e90987d668df7cc1338a0b25b04921149e04697ff3302bf2da1f86f83"
+    },
+    {
+      "path": "old/Phone.png",
+      "bytes": 308957,
+      "SHA256": "abd4b3bd031be58ec3b16fdc7609085c6a45a1a0488c5997d8ad9832f9971914"
+    },
+    {
+      "path": "old/Spring.json",
+      "bytes": 1022,
+      "SHA256": "2081c741e8afacd14fca35e6c1db508e8cee6ea095fa009a9c5757d17e4d4746"
+    },
+    {
+      "path": "old/Spring.png",
+      "bytes": 326837,
+      "SHA256": "e64306f0e64b04c4090969e32f1b7238e7c24bcbcb9fd345936cc5f9aede0061"
+    },
+    {
+      "path": "old/Winter.json",
+      "bytes": 1002,
+      "SHA256": "5885ce9017cd2292d3aa6d1891a5c5bbdf2a24e8e70714aa91f50ec650b0b39a"
+    },
+    {
+      "path": "old/Winter.png",
+      "bytes": 298855,
+      "SHA256": "ee93e6fb462ada05f6580bfd35d37b3c8fb818fa439632c4a4c0e91ac70a2fee"
+    }
+  ],
+  "scope": "Files indexed here are private review only and deliberately excluded. The original inherited source maps are already packed inside the native editable."
+}

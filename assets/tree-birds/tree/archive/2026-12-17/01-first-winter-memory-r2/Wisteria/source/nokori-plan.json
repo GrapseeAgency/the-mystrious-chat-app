@@ -1,0 +1,16 @@
+{
+  "parent_sha256": "578235df88b494491572cf2d0fa0edc4444bde72325bd228df2895b60da8abbf",
+  "parent_main": "ab69fe1397a34570ab68a6002a2e4f6e5d3c1f51",
+  "name": "Nokori R2",
+  "prior_unrecovered_master_sha256": "4afce39f7092af29f7d3f162f72fba69aa9dfe9ddc434e28407afc37a90199c9",
+  "subjects": {
+    "Leaf • young lateral 02.05": [137,139,157,172,196,209,228,250],
+    "Leaf • young lateral 01.04": [133,135,158,180,191,205,221,242],
+    "Leaf • young lateral 00.00": [128,130,148,null,183,197,213,230],
+    "Leaf • young lateral 01.03": [135,137,161,179,199,214,235,259],
+    "Leaf • young lateral 02.03": [139,141,154,176,194,211,229,248]
+  },
+  "verified_return_dates": [169,174,178,184,192,200],
+  "proof_optical_seed": 178,
+  "scope": "Faithful re-authoring of the documented Nokori editor pass from exact published Yuragi, not recovery of the former binary. Each donor tuple contains original impact, exact settled handoff, original ground-clear, original living renewal if any, and four staggered native weathering dates. The actor is retired three frames after its material has reached zero visible coverage. Frames are editorial time, not field decay rates."
+}

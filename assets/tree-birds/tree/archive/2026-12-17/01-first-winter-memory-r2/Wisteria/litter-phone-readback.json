@@ -1,0 +1,3051 @@
+{
+  "master_sha256": "2a9f0d26be36554b730f44b9b0866e9eed573cf38da9250880cf1e16697d1d48",
+  "parent_sha256": "578235df88b494491572cf2d0fa0edc4444bde72325bd228df2895b60da8abbf",
+  "exact_render_shape_joins": 5,
+  "original_visibility_observations": 21830,
+  "grounded_pose_checks": 75,
+  "no_original_impact_or_release_keys_changed": true,
+  "terminal_transparency_before_hiding": true,
+  "last_litter_gate_frame": 262,
+  "inherited_phone_and_specimen_dates": 155,
+  "new_active_framing_dates": 129,
+  "minimum_combined_native_inset": 0.01221,
+  "phone_or_edge_incurrsions": [],
+  "selected_native_leaves": {
+    "Leaf • young lateral 02.05": {
+      "handoff": 139,
+      "source_living_renewal": 172,
+      "original_flight": 120,
+      "original_impact": 137,
+      "checked_original_visibility": 4366,
+      "unchanged_non_visibility_curves": 13,
+      "original_action_sha256": "dd3d6e45a3264611dfa66e6e153b976f6598233de68fad53611c2fa4541a5dbc",
+      "seam_mm": 1.422526995043094e-05,
+      "ground_clearance_mm": 0.4670417142844836,
+      "native_render_vertex_count": 16415,
+      "material_masks": [
+        {
+          "native_material": "06B · Veined juvenile leaf • bronze to gold",
+          "tough": true,
+          "minimum_first_mask": 0.29999999701976776,
+          "maximum_at_zero_alpha": -0.22999997437000275,
+          "soft_limits": [
+            -0.03200000151991844,
+            0.03200000151991844
+          ]
+        },
+        {
+          "native_material": "07 · Leaf midrib",
+          "tough": true,
+          "minimum_first_mask": 0.29999999701976776,
+          "maximum_at_zero_alpha": -0.22999997437000275,
+          "soft_limits": [
+            -0.03200000151991844,
+            0.03200000151991844
+          ]
+        }
+      ],
+      "record": [
+        {
+          "frame": 139,
+          "alpha": 1.0,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 169,
+          "alpha": 0.9956262111663818,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 174,
+          "alpha": 0.9930545687675476,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 178,
+          "alpha": 0.9903907179832458,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 184,
+          "alpha": 0.9852383732795715,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 192,
+          "alpha": 0.9758829474449158,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 196,
+          "alpha": 0.9700000286102295,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 200,
+          "alpha": 0.9266318082809448,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 209,
+          "alpha": 0.6800000071525574,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 228,
+          "alpha": 0.25,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 249.5,
+          "alpha": 0.00017938017845153809,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 250,
+          "alpha": 0.0,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 251,
+          "alpha": 0.0,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 252.5,
+          "alpha": 0.0,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 253,
+          "alpha": 0.0,
+          "enabled": false,
+          "max_rest_shift_mm": null
+        }
+      ]
+    },
+    "Leaf • young lateral 01.04": {
+      "handoff": 135,
+      "source_living_renewal": 180,
+      "original_flight": 117,
+      "original_impact": 133,
+      "checked_original_visibility": 4366,
+      "unchanged_non_visibility_curves": 13,
+      "original_action_sha256": "05ba02887f4e5ac84ca756bb80174a3b48db0ec307359639a92ba989be01e5bb",
+      "seam_mm": 6.705743372746475e-06,
+      "ground_clearance_mm": 1.289172327362937,
+      "native_render_vertex_count": 16415,
+      "material_masks": [
+        {
+          "native_material": "06B · Veined juvenile leaf • bronze to gold",
+          "tough": true,
+          "minimum_first_mask": 0.29999999701976776,
+          "maximum_at_zero_alpha": -0.22999997437000275,
+          "soft_limits": [
+            -0.03200000151991844,
+            0.03200000151991844
+          ]
+        },
+        {
+          "native_material": "07 · Leaf midrib",
+          "tough": true,
+          "minimum_first_mask": 0.29999999701976776,
+          "maximum_at_zero_alpha": -0.22999997437000275,
+          "soft_limits": [
+            -0.03200000151991844,
+            0.03200000151991844
+          ]
+        }
+      ],
+      "record": [
+        {
+          "frame": 135,
+          "alpha": 1.0,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 169,
+          "alpha": 0.9932858347892761,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 174,
+          "alpha": 0.9898667335510254,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 178,
+          "alpha": 0.9864180684089661,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 184,
+          "alpha": 0.9799023866653442,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 191,
+          "alpha": 0.9700000286102295,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 192,
+          "alpha": 0.9663625955581665,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 200,
+          "alpha": 0.8242534399032593,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 205,
+          "alpha": 0.6800000071525574,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 221,
+          "alpha": 0.25,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 241.5,
+          "alpha": 0.00016102567315101624,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 242,
+          "alpha": 0.0,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 243,
+          "alpha": 0.0,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 244.5,
+          "alpha": 0.0,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 245,
+          "alpha": 0.0,
+          "enabled": false,
+          "max_rest_shift_mm": null
+        }
+      ]
+    },
+    "Leaf • young lateral 00.00": {
+      "handoff": 130,
+      "source_living_renewal": null,
+      "original_flight": 116,
+      "original_impact": 128,
+      "checked_original_visibility": 4366,
+      "unchanged_non_visibility_curves": 13,
+      "original_action_sha256": "3587c6efa1d3648069ba8599e59089d222d8307cd81ddb784d6092e158838c79",
+      "seam_mm": 2.5677896890895026e-05,
+      "ground_clearance_mm": 0.6293843286913243,
+      "native_render_vertex_count": 16415,
+      "material_masks": [
+        {
+          "native_material": "06B · Veined juvenile leaf • bronze to gold",
+          "tough": true,
+          "minimum_first_mask": 0.29999999701976776,
+          "maximum_at_zero_alpha": -0.22999997437000275,
+          "soft_limits": [
+            -0.03200000151991844,
+            0.03200000151991844
+          ]
+        },
+        {
+          "native_material": "07 · Leaf midrib",
+          "tough": true,
+          "minimum_first_mask": 0.29999999701976776,
+          "maximum_at_zero_alpha": -0.22999997437000275,
+          "soft_limits": [
+            -0.03200000151991844,
+            0.03200000151991844
+          ]
+        }
+      ],
+      "record": [
+        {
+          "frame": 130,
+          "alpha": 1.0,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 169,
+          "alpha": 0.9880467057228088,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 174,
+          "alpha": 0.9828346967697144,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 178,
+          "alpha": 0.9777147769927979,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 183,
+          "alpha": 0.9700000286102295,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 184,
+          "alpha": 0.9662554264068604,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 192,
+          "alpha": 0.823253870010376,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 197,
+          "alpha": 0.6800000071525574,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 200,
+          "alpha": 0.5931060910224915,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 213,
+          "alpha": 0.25,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 229.5,
+          "alpha": 0.00029487162828445435,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 230,
+          "alpha": 0.0,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 231,
+          "alpha": 0.0,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 232.5,
+          "alpha": 0.0,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 233,
+          "alpha": 0.0,
+          "enabled": false,
+          "max_rest_shift_mm": null
+        }
+      ]
+    },
+    "Leaf • young lateral 01.03": {
+      "handoff": 137,
+      "source_living_renewal": 179,
+      "original_flight": 119,
+      "original_impact": 135,
+      "checked_original_visibility": 4366,
+      "unchanged_non_visibility_curves": 13,
+      "original_action_sha256": "b625f69a3268b4e114458a275e5b112c00999458141d56c74a846b3722ed05f1",
+      "seam_mm": 1.3645319424395206e-05,
+      "ground_clearance_mm": 1.3808725859547795,
+      "native_render_vertex_count": 16415,
+      "material_masks": [
+        {
+          "native_material": "06B · Veined juvenile leaf • bronze to gold",
+          "tough": true,
+          "minimum_first_mask": 0.29999999701976776,
+          "maximum_at_zero_alpha": -0.22999997437000275,
+          "soft_limits": [
+            -0.03200000151991844,
+            0.03200000151991844
+          ]
+        },
+        {
+          "native_material": "07 · Leaf midrib",
+          "tough": true,
+          "minimum_first_mask": 0.29999999701976776,
+          "maximum_at_zero_alpha": -0.22999997437000275,
+          "soft_limits": [
+            -0.03200000151991844,
+            0.03200000151991844
+          ]
+        }
+      ],
+      "record": [
+        {
+          "frame": 137,
+          "alpha": 1.0,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 169,
+          "alpha": 0.9958752393722534,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 174,
+          "alpha": 0.9936239719390869,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 178,
+          "alpha": 0.9913244247436523,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 184,
+          "alpha": 0.9869310855865479,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 192,
+          "alpha": 0.979057252407074,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 199,
+          "alpha": 0.9700000286102295,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 200,
+          "alpha": 0.9666455388069153,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 214,
+          "alpha": 0.6800000071525574,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 235,
+          "alpha": 0.25,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 258.5,
+          "alpha": 0.00014967471361160278,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 259,
+          "alpha": 0.0,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 260,
+          "alpha": 0.0,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 261.5,
+          "alpha": 0.0,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 262,
+          "alpha": 0.0,
+          "enabled": false,
+          "max_rest_shift_mm": null
+        }
+      ]
+    },
+    "Leaf • young lateral 02.03": {
+      "handoff": 141,
+      "source_living_renewal": 176,
+      "original_flight": 122,
+      "original_impact": 139,
+      "checked_original_visibility": 4366,
+      "unchanged_non_visibility_curves": 13,
+      "original_action_sha256": "71c45644e3b105d6e97dccddb099c5a205d5329a48746883186724685f25011e",
+      "seam_mm": 2.4137567276736842e-05,
+      "ground_clearance_mm": 1.4656457707163013,
+      "native_render_vertex_count": 14721,
+      "material_masks": [
+        {
+          "native_material": "06B · Veined juvenile leaf • bronze to gold",
+          "tough": true,
+          "minimum_first_mask": 0.29999999701976776,
+          "maximum_at_zero_alpha": -0.22999997437000275,
+          "soft_limits": [
+            -0.03200000151991844,
+            0.03200000151991844
+          ]
+        },
+        {
+          "native_material": "07 · Leaf midrib",
+          "tough": true,
+          "minimum_first_mask": 0.29999999701976776,
+          "maximum_at_zero_alpha": -0.22999997437000275,
+          "soft_limits": [
+            -0.03200000151991844,
+            0.03200000151991844
+          ]
+        }
+      ],
+      "record": [
+        {
+          "frame": 141,
+          "alpha": 1.0,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 169,
+          "alpha": 0.9955765008926392,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 174,
+          "alpha": 0.9927583932876587,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 178,
+          "alpha": 0.9897930026054382,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 184,
+          "alpha": 0.9839786887168884,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 192,
+          "alpha": 0.9732697010040283,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 194,
+          "alpha": 0.9700000286102295,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 200,
+          "alpha": 0.9169496297836304,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 211,
+          "alpha": 0.6800000071525574,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 229,
+          "alpha": 0.25,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 247.5,
+          "alpha": 0.00023335963487625122,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 248,
+          "alpha": 0.0,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 249,
+          "alpha": 0.0,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 250.5,
+          "alpha": 0.0,
+          "enabled": true,
+          "max_rest_shift_mm": 0.0
+        },
+        {
+          "frame": 251,
+          "alpha": 0.0,
+          "enabled": false,
+          "max_rest_shift_mm": null
+        }
+      ]
+    }
+  },
+  "full_framing_samples": [
+    {
+      "frame": 1.0,
+      "inherited_whole_vine_bound": 0.06411,
+      "minimum_inset": 0.06411,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 2.0,
+      "inherited_whole_vine_bound": 0.06171,
+      "minimum_inset": 0.06171,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 4.0,
+      "inherited_whole_vine_bound": 0.06083,
+      "minimum_inset": 0.06083,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 5.0,
+      "inherited_whole_vine_bound": 0.06095,
+      "minimum_inset": 0.06095,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 6.0,
+      "inherited_whole_vine_bound": 0.06109,
+      "minimum_inset": 0.06109,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 7.0,
+      "inherited_whole_vine_bound": 0.06125,
+      "minimum_inset": 0.06125,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 8.0,
+      "inherited_whole_vine_bound": 0.0614,
+      "minimum_inset": 0.0614,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 9.0,
+      "inherited_whole_vine_bound": 0.06156,
+      "minimum_inset": 0.06156,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 12.0,
+      "inherited_whole_vine_bound": 0.06198,
+      "minimum_inset": 0.06198,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 15.0,
+      "inherited_whole_vine_bound": 0.06225,
+      "minimum_inset": 0.06225,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 16.0,
+      "inherited_whole_vine_bound": 0.06225,
+      "minimum_inset": 0.06225,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 17.0,
+      "inherited_whole_vine_bound": 0.06222,
+      "minimum_inset": 0.06222,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 19.0,
+      "inherited_whole_vine_bound": 0.06216,
+      "minimum_inset": 0.06216,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 21.0,
+      "inherited_whole_vine_bound": 0.06199,
+      "minimum_inset": 0.06199,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 26.0,
+      "inherited_whole_vine_bound": 0.06195,
+      "minimum_inset": 0.06195,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 27.0,
+      "inherited_whole_vine_bound": 0.06197,
+      "minimum_inset": 0.06197,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 31.0,
+      "inherited_whole_vine_bound": 0.06196,
+      "minimum_inset": 0.06196,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 34.0,
+      "inherited_whole_vine_bound": 0.06184,
+      "minimum_inset": 0.06184,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 38.0,
+      "inherited_whole_vine_bound": 0.06106,
+      "minimum_inset": 0.06106,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 42.0,
+      "inherited_whole_vine_bound": 0.0557,
+      "minimum_inset": 0.0557,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 44.0,
+      "inherited_whole_vine_bound": 0.05433,
+      "minimum_inset": 0.05433,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 50.0,
+      "inherited_whole_vine_bound": 0.05355,
+      "minimum_inset": 0.05355,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 53.0,
+      "inherited_whole_vine_bound": 0.05162,
+      "minimum_inset": 0.05162,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 63.0,
+      "inherited_whole_vine_bound": 0.04611,
+      "minimum_inset": 0.04611,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 65.0,
+      "inherited_whole_vine_bound": 0.04333,
+      "minimum_inset": 0.04333,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 69.0,
+      "inherited_whole_vine_bound": 0.0392,
+      "minimum_inset": 0.0392,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 72.0,
+      "inherited_whole_vine_bound": 0.03812,
+      "minimum_inset": 0.03812,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 77.0,
+      "inherited_whole_vine_bound": 0.03799,
+      "minimum_inset": 0.03799,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 88.0,
+      "inherited_whole_vine_bound": 0.04087,
+      "minimum_inset": 0.04087,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 93.0,
+      "inherited_whole_vine_bound": 0.04127,
+      "minimum_inset": 0.04127,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 99.0,
+      "inherited_whole_vine_bound": 0.04086,
+      "minimum_inset": 0.04086,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 104.0,
+      "inherited_whole_vine_bound": 0.03549,
+      "minimum_inset": 0.03549,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 107.0,
+      "inherited_whole_vine_bound": 0.03386,
+      "minimum_inset": 0.03386,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 110.0,
+      "inherited_whole_vine_bound": 0.03513,
+      "minimum_inset": 0.03513,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 116.0,
+      "inherited_whole_vine_bound": 0.02947,
+      "minimum_inset": 0.02947,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 117.0,
+      "inherited_whole_vine_bound": 0.02745,
+      "minimum_inset": 0.02745,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 119.0,
+      "inherited_whole_vine_bound": 0.03713,
+      "minimum_inset": 0.03713,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 121.0,
+      "inherited_whole_vine_bound": 0.04208,
+      "minimum_inset": 0.04208,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 123.0,
+      "inherited_whole_vine_bound": 0.029,
+      "minimum_inset": 0.029,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 125.0,
+      "inherited_whole_vine_bound": 0.0375,
+      "minimum_inset": 0.0375,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 127.0,
+      "inherited_whole_vine_bound": 0.05467,
+      "minimum_inset": 0.05467,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 130.0,
+      "inherited_whole_vine_bound": 0.05826,
+      "minimum_inset": 0.05826,
+      "new_camera_insets": {
+        "20": 0.07255242472871681,
+        "21": 0.08542923833782212,
+        "22": 0.07255242472871681,
+        "25": 0.1119572053356932
+      },
+      "held_leaves": 1
+    },
+    {
+      "frame": 131.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.07255242472871681,
+      "new_camera_insets": {
+        "20": 0.07255242472871681,
+        "21": 0.08542923833782212,
+        "22": 0.07255242472871681,
+        "25": 0.1121308665376286
+      },
+      "held_leaves": 1
+    },
+    {
+      "frame": 132.0,
+      "inherited_whole_vine_bound": 0.05841,
+      "minimum_inset": 0.05841,
+      "new_camera_insets": {
+        "20": 0.07255242472871681,
+        "21": 0.08542923833782212,
+        "22": 0.07255242472871681,
+        "25": 0.11219051451996198
+      },
+      "held_leaves": 1
+    },
+    {
+      "frame": 133.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.07255242472871681,
+      "new_camera_insets": {
+        "20": 0.07255242472871681,
+        "21": 0.08542923833782212,
+        "22": 0.07255242472871681,
+        "25": 0.11219051451996198
+      },
+      "held_leaves": 1
+    },
+    {
+      "frame": 134.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.07255242472871681,
+      "new_camera_insets": {
+        "20": 0.07255242472871681,
+        "21": 0.08542923833782212,
+        "22": 0.07255242472871681,
+        "25": 0.11219051451996198
+      },
+      "held_leaves": 1
+    },
+    {
+      "frame": 135.0,
+      "inherited_whole_vine_bound": 0.05529,
+      "minimum_inset": 0.05529,
+      "new_camera_insets": {
+        "20": 0.0687211535563571,
+        "21": 0.055290146426288045,
+        "22": 0.0687211535563571,
+        "25": 0.10406652812410777
+      },
+      "held_leaves": 2
+    },
+    {
+      "frame": 136.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.0687211535563571,
+        "21": 0.055290146426288045,
+        "22": 0.0687211535563571,
+        "25": 0.10406652812410777
+      },
+      "held_leaves": 2
+    },
+    {
+      "frame": 137.0,
+      "inherited_whole_vine_bound": 0.0553,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09720843493402875
+      },
+      "held_leaves": 3
+    },
+    {
+      "frame": 138.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09720843493402875
+      },
+      "held_leaves": 3
+    },
+    {
+      "frame": 139.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09720843493402875
+      },
+      "held_leaves": 4
+    },
+    {
+      "frame": 140.0,
+      "inherited_whole_vine_bound": 0.05533,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09720843493402875
+      },
+      "held_leaves": 4
+    },
+    {
+      "frame": 141.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09720843493402875
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 142.0,
+      "inherited_whole_vine_bound": 0.05537,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09720843493402875
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 143.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09720843493402875
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 144.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09720843493402875
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 145.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09720843493402875
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 146.0,
+      "inherited_whole_vine_bound": 0.05262,
+      "minimum_inset": 0.05262,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09720843493402875
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 147.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09720843493402875
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 148.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09720843493402875
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 149.0,
+      "inherited_whole_vine_bound": 0.05078,
+      "minimum_inset": 0.05078,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09720843493402875
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 150.0,
+      "inherited_whole_vine_bound": 0.05024,
+      "minimum_inset": 0.05024,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09720843493402875
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 151.0,
+      "inherited_whole_vine_bound": 0.04976,
+      "minimum_inset": 0.04976,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09720843493402875
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 152.0,
+      "inherited_whole_vine_bound": 0.04928,
+      "minimum_inset": 0.04928,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09720843493402875
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 153.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09720843493402875
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 154.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09720843493402875
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 155.0,
+      "inherited_whole_vine_bound": 0.04779,
+      "minimum_inset": 0.04779,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09720843493402875
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 156.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09720843493402875
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 157.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09720843493402875
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 158.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09720843493402875
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 159.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09720843493402875
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 160.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09720843493402875
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 161.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09720843493402875
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 162.0,
+      "inherited_whole_vine_bound": 0.04528,
+      "minimum_inset": 0.04528,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09720843493402875
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 163.0,
+      "inherited_whole_vine_bound": 0.04537,
+      "minimum_inset": 0.04537,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09720843493402875
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 164.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09718894454755012
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 165.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09712961350095384
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 166.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09702999332312101
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 167.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09688898814132174
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 168.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09670610373408084
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 169.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09648039930193453
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 170.0,
+      "inherited_whole_vine_bound": 0.04848,
+      "minimum_inset": 0.04848,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09621127109190475
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 171.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09589810806156152
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 172.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09554002364595204
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 173.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.0951365621270911
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 174.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09468685892686568
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 175.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09419061619826485
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 176.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09364724855591433
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 177.0,
+      "inherited_whole_vine_bound": 0.05456,
+      "minimum_inset": 0.05456,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09305636308731802
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 178.0,
+      "inherited_whole_vine_bound": 0.04272,
+      "minimum_inset": 0.04272,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.0924171778020405
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 179.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09172982949288078
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 180.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.09099381932376249
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 181.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.0902090668020068
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 182.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.08937502526306629
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 183.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.08849211283565372
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 184.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.08755997421246442
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 185.0,
+      "inherited_whole_vine_bound": 0.03348,
+      "minimum_inset": 0.03348,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.086578969496375
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 186.0,
+      "inherited_whole_vine_bound": 0.03358,
+      "minimum_inset": 0.03358,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.08554907458658656
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 187.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.08447084638973013
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 188.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.08334430381555424
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 189.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.08217012858184114
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 190.0,
+      "inherited_whole_vine_bound": 0.03293,
+      "minimum_inset": 0.03293,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.08094894341282888
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 191.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07968131565592862
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 192.0,
+      "inherited_whole_vine_bound": 0.03199,
+      "minimum_inset": 0.03199,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07845615783106907
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 193.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07735888962348769
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 194.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07638440662040191
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 195.0,
+      "inherited_whole_vine_bound": 0.03083,
+      "minimum_inset": 0.03083,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.0755278192464911
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 196.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07478336283900222
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 197.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07414475312118163
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 198.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07360594035188672
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 199.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07316029389282663
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 200.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07280150527904028
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 201.0,
+      "inherited_whole_vine_bound": 0.03131,
+      "minimum_inset": 0.03131,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07252275361519522
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 202.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07231758784025266
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 203.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07217915997893964
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 204.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07210079787219792
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 205.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07207633641507782
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 206.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07209920417444193
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 207.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07216356300471505
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 208.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07226312184859951
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 209.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07239204806757904
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 210.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07254491750212144
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 211.0,
+      "inherited_whole_vine_bound": 0.03451,
+      "minimum_inset": 0.03451,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.0727161057142578
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 212.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07290070880898258
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 213.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07309340768882999
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 214.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.0732895035808403
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 215.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.0734845044322272
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 216.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07367398115598212
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 217.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.0738537809789267
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 218.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07401960626216375
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 219.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07416770884618051
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 220.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.0742945849710932
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 221.0,
+      "inherited_whole_vine_bound": 0.03325,
+      "minimum_inset": 0.03325,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07439638061067011
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 222.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07447060220864465
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 223.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.0745179743527229
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 224.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07454011469383637
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 225.0,
+      "inherited_whole_vine_bound": 0.03115,
+      "minimum_inset": 0.03115,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07453867268151448
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 226.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07451476849591343
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 227.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07446983882644864
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 228.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07440557127426195
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 229.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07432273740809348
+      },
+      "held_leaves": 5
+    },
+    {
+      "frame": 230.0,
+      "inherited_whole_vine_bound": 0.02826,
+      "minimum_inset": 0.02826,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07422297624609664
+      },
+      "held_leaves": 4
+    },
+    {
+      "frame": 231.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07410714751285874
+      },
+      "held_leaves": 4
+    },
+    {
+      "frame": 232.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07397644540961279
+      },
+      "held_leaves": 4
+    },
+    {
+      "frame": 233.0,
+      "inherited_whole_vine_bound": 0.03169,
+      "minimum_inset": 0.03169,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07383215486174144
+      },
+      "held_leaves": 4
+    },
+    {
+      "frame": 234.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07367516730179746
+      },
+      "held_leaves": 4
+    },
+    {
+      "frame": 235.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.0735065120461702
+      },
+      "held_leaves": 4
+    },
+    {
+      "frame": 236.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07332719970665447
+      },
+      "held_leaves": 4
+    },
+    {
+      "frame": 237.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07313808609526373
+      },
+      "held_leaves": 4
+    },
+    {
+      "frame": 238.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07294026342393378
+      },
+      "held_leaves": 4
+    },
+    {
+      "frame": 239.0,
+      "inherited_whole_vine_bound": 0.03165,
+      "minimum_inset": 0.03165,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07273447627117124
+      },
+      "held_leaves": 4
+    },
+    {
+      "frame": 240.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.0725216027233564
+      },
+      "held_leaves": 4
+    },
+    {
+      "frame": 241.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.055290146426288045,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.055290146426288045,
+        "22": 0.06548687749332527,
+        "25": 0.07230261413047279
+      },
+      "held_leaves": 4
+    },
+    {
+      "frame": 242.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.06548687749332527,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.07830410895065698,
+        "22": 0.06548687749332527,
+        "25": 0.07207811599196368
+      },
+      "held_leaves": 3
+    },
+    {
+      "frame": 243.0,
+      "inherited_whole_vine_bound": 0.02509,
+      "minimum_inset": 0.02509,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.07830410895065698,
+        "22": 0.06548687749332527,
+        "25": 0.07184904836519801
+      },
+      "held_leaves": 3
+    },
+    {
+      "frame": 244.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.06548687749332527,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.07830410895065698,
+        "22": 0.06548687749332527,
+        "25": 0.07161632656412542
+      },
+      "held_leaves": 3
+    },
+    {
+      "frame": 245.0,
+      "inherited_whole_vine_bound": 0.02355,
+      "minimum_inset": 0.02355,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.07830410895065698,
+        "22": 0.06548687749332527,
+        "25": 0.07138013776463781
+      },
+      "held_leaves": 3
+    },
+    {
+      "frame": 246.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.06548687749332527,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.07830410895065698,
+        "22": 0.06548687749332527,
+        "25": 0.0711418111203459
+      },
+      "held_leaves": 3
+    },
+    {
+      "frame": 247.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.06548687749332527,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.07830410895065698,
+        "22": 0.06548687749332527,
+        "25": 0.07090182587519367
+      },
+      "held_leaves": 3
+    },
+    {
+      "frame": 248.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.06548687749332527,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.07830410895065698,
+        "22": 0.06548687749332527,
+        "25": 0.07066091002078212
+      },
+      "held_leaves": 2
+    },
+    {
+      "frame": 249.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.06548687749332527,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.07830410895065698,
+        "22": 0.06548687749332527,
+        "25": 0.07041971203735109
+      },
+      "held_leaves": 2
+    },
+    {
+      "frame": 250.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.06548687749332527,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.07830410895065698,
+        "22": 0.06548687749332527,
+        "25": 0.07017906433344778
+      },
+      "held_leaves": 1
+    },
+    {
+      "frame": 251.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.06548687749332527,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.07830410895065698,
+        "22": 0.06548687749332527,
+        "25": 0.06993950193008847
+      },
+      "held_leaves": 1
+    },
+    {
+      "frame": 252.0,
+      "inherited_whole_vine_bound": 0.01965,
+      "minimum_inset": 0.01965,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.07830410895065698,
+        "22": 0.06548687749332527,
+        "25": 0.06970151559493587
+      },
+      "held_leaves": 1
+    },
+    {
+      "frame": 253.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.06548687749332527,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.07830410895065698,
+        "22": 0.06548687749332527,
+        "25": 0.06946507289377812
+      },
+      "held_leaves": 1
+    },
+    {
+      "frame": 254.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.06548687749332527,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.07830410895065698,
+        "22": 0.06548687749332527,
+        "25": 0.06923023438366527
+      },
+      "held_leaves": 1
+    },
+    {
+      "frame": 255.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.06548687749332527,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.07830410895065698,
+        "22": 0.06548687749332527,
+        "25": 0.06899696296089841
+      },
+      "held_leaves": 1
+    },
+    {
+      "frame": 256.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.06548687749332527,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.07830410895065698,
+        "22": 0.06548687749332527,
+        "25": 0.06876503286383051
+      },
+      "held_leaves": 1
+    },
+    {
+      "frame": 257.0,
+      "inherited_whole_vine_bound": 0.01642,
+      "minimum_inset": 0.01642,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.07830410895065698,
+        "22": 0.06548687749332527,
+        "25": 0.0685346105452882
+      },
+      "held_leaves": 1
+    },
+    {
+      "frame": 258.0,
+      "inherited_whole_vine_bound": null,
+      "minimum_inset": 0.06548687749332527,
+      "new_camera_insets": {
+        "20": 0.06548687749332527,
+        "21": 0.07830410895065698,
+        "22": 0.06548687749332527,
+        "25": 0.06830539304621586
+      },
+      "held_leaves": 1
+    },
+    {
+      "frame": 262.0,
+      "inherited_whole_vine_bound": 0.01749,
+      "minimum_inset": 0.01749,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 265.0,
+      "inherited_whole_vine_bound": 0.01709,
+      "minimum_inset": 0.01709,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 269.0,
+      "inherited_whole_vine_bound": 0.01596,
+      "minimum_inset": 0.01596,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 273.0,
+      "inherited_whole_vine_bound": 0.01483,
+      "minimum_inset": 0.01483,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 275.0,
+      "inherited_whole_vine_bound": 0.01475,
+      "minimum_inset": 0.01475,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 280.0,
+      "inherited_whole_vine_bound": 0.01367,
+      "minimum_inset": 0.01367,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 284.0,
+      "inherited_whole_vine_bound": 0.01353,
+      "minimum_inset": 0.01353,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 286.0,
+      "inherited_whole_vine_bound": 0.01399,
+      "minimum_inset": 0.01399,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 291.0,
+      "inherited_whole_vine_bound": 0.01221,
+      "minimum_inset": 0.01221,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 295.0,
+      "inherited_whole_vine_bound": 0.01511,
+      "minimum_inset": 0.01511,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 301.0,
+      "inherited_whole_vine_bound": 0.02131,
+      "minimum_inset": 0.02131,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 309.0,
+      "inherited_whole_vine_bound": 0.01846,
+      "minimum_inset": 0.01846,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 316.0,
+      "inherited_whole_vine_bound": 0.01347,
+      "minimum_inset": 0.01347,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 318.0,
+      "inherited_whole_vine_bound": 0.01265,
+      "minimum_inset": 0.01265,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 327.0,
+      "inherited_whole_vine_bound": 0.01458,
+      "minimum_inset": 0.01458,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 334.0,
+      "inherited_whole_vine_bound": 0.02026,
+      "minimum_inset": 0.02026,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 341.0,
+      "inherited_whole_vine_bound": 0.02259,
+      "minimum_inset": 0.02259,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 350.0,
+      "inherited_whole_vine_bound": 0.0176,
+      "minimum_inset": 0.0176,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 352.0,
+      "inherited_whole_vine_bound": 0.01614,
+      "minimum_inset": 0.01614,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 356.0,
+      "inherited_whole_vine_bound": 0.01429,
+      "minimum_inset": 0.01429,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 360.0,
+      "inherited_whole_vine_bound": 0.01405,
+      "minimum_inset": 0.01405,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 370.0,
+      "inherited_whole_vine_bound": 0.02022,
+      "minimum_inset": 0.02022,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 372.0,
+      "inherited_whole_vine_bound": 0.02182,
+      "minimum_inset": 0.02182,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 379.0,
+      "inherited_whole_vine_bound": 0.02724,
+      "minimum_inset": 0.02724,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 384.0,
+      "inherited_whole_vine_bound": 0.03117,
+      "minimum_inset": 0.03117,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 392.0,
+      "inherited_whole_vine_bound": 0.03833,
+      "minimum_inset": 0.03833,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 397.0,
+      "inherited_whole_vine_bound": 0.04168,
+      "minimum_inset": 0.04168,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 399.0,
+      "inherited_whole_vine_bound": 0.043,
+      "minimum_inset": 0.043,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 410.0,
+      "inherited_whole_vine_bound": 0.04728,
+      "minimum_inset": 0.04728,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 425.0,
+      "inherited_whole_vine_bound": 0.04813,
+      "minimum_inset": 0.04813,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 433.0,
+      "inherited_whole_vine_bound": 0.04831,
+      "minimum_inset": 0.04831,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 440.0,
+      "inherited_whole_vine_bound": 0.04863,
+      "minimum_inset": 0.04863,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 456.0,
+      "inherited_whole_vine_bound": 0.04819,
+      "minimum_inset": 0.04819,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 471.0,
+      "inherited_whole_vine_bound": 0.04485,
+      "minimum_inset": 0.04485,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 489.0,
+      "inherited_whole_vine_bound": 0.04233,
+      "minimum_inset": 0.04233,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 504.0,
+      "inherited_whole_vine_bound": 0.04057,
+      "minimum_inset": 0.04057,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 518.0,
+      "inherited_whole_vine_bound": 0.03926,
+      "minimum_inset": 0.03926,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 524.0,
+      "inherited_whole_vine_bound": 0.03895,
+      "minimum_inset": 0.03895,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 525.0,
+      "inherited_whole_vine_bound": 0.0389,
+      "minimum_inset": 0.0389,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 526.0,
+      "inherited_whole_vine_bound": 0.03885,
+      "minimum_inset": 0.03885,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 527.0,
+      "inherited_whole_vine_bound": 0.0388,
+      "minimum_inset": 0.0388,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 528.0,
+      "inherited_whole_vine_bound": 0.03875,
+      "minimum_inset": 0.03875,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 539.0,
+      "inherited_whole_vine_bound": 0.03527,
+      "minimum_inset": 0.03527,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 560.0,
+      "inherited_whole_vine_bound": 0.03024,
+      "minimum_inset": 0.03024,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 575.0,
+      "inherited_whole_vine_bound": 0.03104,
+      "minimum_inset": 0.03104,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 590.0,
+      "inherited_whole_vine_bound": 0.03814,
+      "minimum_inset": 0.03814,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 599.0,
+      "inherited_whole_vine_bound": 0.01895,
+      "minimum_inset": 0.01895,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 624.0,
+      "inherited_whole_vine_bound": 0.03814,
+      "minimum_inset": 0.03814,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 644.0,
+      "inherited_whole_vine_bound": 0.03814,
+      "minimum_inset": 0.03814,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 661.0,
+      "inherited_whole_vine_bound": 0.03814,
+      "minimum_inset": 0.03814,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 676.0,
+      "inherited_whole_vine_bound": 0.036835112454330174,
+      "minimum_inset": 0.036835112454330174,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 685.0,
+      "inherited_whole_vine_bound": 0.03602699259174321,
+      "minimum_inset": 0.03602699259174321,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 691.0,
+      "inherited_whole_vine_bound": 0.03481394858884517,
+      "minimum_inset": 0.03481394858884517,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 704.0,
+      "inherited_whole_vine_bound": 0.028465166442445972,
+      "minimum_inset": 0.028465166442445972,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 715.0,
+      "inherited_whole_vine_bound": 0.027030404378609273,
+      "minimum_inset": 0.027030404378609273,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 726.0,
+      "inherited_whole_vine_bound": 0.023825165069783882,
+      "minimum_inset": 0.023825165069783882,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 735.0,
+      "inherited_whole_vine_bound": 0.0230672245523593,
+      "minimum_inset": 0.0230672245523593,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 744.0,
+      "inherited_whole_vine_bound": 0.02921,
+      "minimum_inset": 0.02921,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 747.0,
+      "inherited_whole_vine_bound": 0.02948,
+      "minimum_inset": 0.02948,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 752.0,
+      "inherited_whole_vine_bound": 0.0314,
+      "minimum_inset": 0.0314,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 758.0,
+      "inherited_whole_vine_bound": 0.03315,
+      "minimum_inset": 0.03315,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 765.0,
+      "inherited_whole_vine_bound": 0.0322,
+      "minimum_inset": 0.0322,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 774.0,
+      "inherited_whole_vine_bound": 0.03207,
+      "minimum_inset": 0.03207,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 786.0,
+      "inherited_whole_vine_bound": 0.02737,
+      "minimum_inset": 0.02737,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 801.0,
+      "inherited_whole_vine_bound": 0.02968,
+      "minimum_inset": 0.02968,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 832.0,
+      "inherited_whole_vine_bound": 0.02731,
+      "minimum_inset": 0.02731,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 886.0,
+      "inherited_whole_vine_bound": 0.0303,
+      "minimum_inset": 0.0303,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 904.0,
+      "inherited_whole_vine_bound": 0.03302,
+      "minimum_inset": 0.03302,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 911.0,
+      "inherited_whole_vine_bound": 0.03449,
+      "minimum_inset": 0.03449,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 920.0,
+      "inherited_whole_vine_bound": 0.03433,
+      "minimum_inset": 0.03433,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 927.0,
+      "inherited_whole_vine_bound": 0.03056,
+      "minimum_inset": 0.03056,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 934.0,
+      "inherited_whole_vine_bound": 0.03045,
+      "minimum_inset": 0.03045,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 942.0,
+      "inherited_whole_vine_bound": 0.02985,
+      "minimum_inset": 0.02985,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 950.0,
+      "inherited_whole_vine_bound": 0.03814,
+      "minimum_inset": 0.03814,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 961.0,
+      "inherited_whole_vine_bound": 0.03814,
+      "minimum_inset": 0.03814,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 978.0,
+      "inherited_whole_vine_bound": 0.03814,
+      "minimum_inset": 0.03814,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 1003.0,
+      "inherited_whole_vine_bound": 0.03814,
+      "minimum_inset": 0.03814,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 1018.0,
+      "inherited_whole_vine_bound": 0.037636216202532415,
+      "minimum_inset": 0.037636216202532415,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 1045.0,
+      "inherited_whole_vine_bound": 0.03129355680017574,
+      "minimum_inset": 0.03129355680017574,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 1084.0,
+      "inherited_whole_vine_bound": 0.02828242892173789,
+      "minimum_inset": 0.02828242892173789,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    },
+    {
+      "frame": 1092.0,
+      "inherited_whole_vine_bound": 0.03141,
+      "minimum_inset": 0.03141,
+      "new_camera_insets": {},
+      "held_leaves": 0
+    }
+  ],
+  "scope": "Stock portable reopen. Solid, unshrunk render-resolution poses conservatively projected into all four inherited camera bounds. Texture weathering, not a measured biological decay rate; not a live app."
+}

@@ -1,0 +1,48 @@
+{
+  "exact": true,
+  "parent_sha256": "7614a7b6cac96930cc5ae8da4d8cfc0585414b7bbdb150678ec4d920a7ee4524",
+  "master_sha256": "341d4004c814c45454a9a1a998afaef71274399b3852304341b6b9cabf16a32e",
+  "original_object_count": 20909,
+  "original_mesh_data_for_objects": 20619,
+  "original_vertex_observations": 11995152,
+  "original_basis_transforms_mesh_and_shape_key_sha256": "4f352406035a1490bd36fb5a6e58b2881818e6b742d20e10cf2fa692af5f7f9c",
+  "original_animation_fcurves": 72821,
+  "original_animation_keys": 606289,
+  "original_actions_and_keyframes_sha256": "055cdfc6a6d944e1931ba368cbfc6f8d8ec47c086f6fd9d53836d504fb5b1e18",
+  "original_camera_count": 72,
+  "original_camera_timeline_sha256": "a798de4daa79bc79b9c907c87df7d177acb634ba0599e86897a43325ea15ff1b",
+  "scenes": {
+    "Maple | Between the Lobes": [
+      1,
+      3120,
+      []
+    ],
+    "Maple | One continuous life": [
+      1,
+      3287,
+      [
+        [
+          "01 · From the samara to the living tip",
+          "Maple | Where the Wing Fell · origin",
+          "Where the Wing Fell | OA · Lift from the seedbed",
+          1,
+          168,
+          "CAMERA"
+        ],
+        [
+          "02 · Same seedling across the years",
+          "Maple | Between the Lobes",
+          "F · From the first fork",
+          168,
+          3288,
+          "CAMERA"
+        ]
+      ]
+    ],
+    "Maple | Where the Wing Fell · origin": [
+      1,
+      168,
+      []
+    ]
+  }
+}

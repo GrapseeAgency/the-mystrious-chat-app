@@ -1,0 +1,137 @@
+{
+  "title": "Magnolia • From the Ground (faithful reproduction)",
+  "new_master_SHA256": "8c9df85f8475c5a14632b56fb4ff289c8df50d77f07b2952a73ea132e0ba9eb1",
+  "new_master_bytes": 102632539,
+  "exact_published_parent_sha256": "d388fdc892ac5a4b4788e15e1e4d30160eaa7dce89cb6b3ff984edfc2593deb1",
+  "exact_published_parent_commit": "f878a232865593a67aa744dbf82f6266a18b05f6",
+  "unavailable_unpublished_old_master_sha256": "37c3d36846eb938bc030f1283e6044c56673aa1ccdb80629a8f5d73b246d2aee",
+  "old_master_recovered": false,
+  "recipe_strength": 0.82,
+  "scopes": [
+    {
+      "planting": "01",
+      "scene": "01 • Magnolia | Orchard",
+      "target": "trunk",
+      "original_trunk_radius_m": 0.3253748959872538,
+      "world_ctr": [
+        0.020417077764229106,
+        -0.03145485015683939,
+        0.0
+      ],
+      "full_station_radius": 0.3123599001477636,
+      "mature_base_xy": [
+        -0.020417075604200363,
+        0.03145484998822212
+      ],
+      "true_native_roots": {
+        "02": {
+          "name": "Root flare 02",
+          "actual_world_tip": [
+            0.2227256313512196,
+            -0.5290175481632935,
+            -0.0588766373693943
+          ],
+          "source_heading": -1.1846140328129406
+        },
+        "03": {
+          "name": "Root flare 03",
+          "actual_world_tip": [
+            0.13445875981400232,
+            -0.44759445207047116,
+            -0.05148713290691376
+          ],
+          "source_heading": -1.3033166129368068
+        },
+        "04": {
+          "name": "Root flare 04",
+          "actual_world_tip": [
+            0.6076657382435107,
+            -0.23611386768401418,
+            -0.06600392609834671
+          ],
+          "source_heading": -0.3353422337390776
+        }
+      },
+      "z_end": 0.49,
+      "protected_height_m": 0.49,
+      "zero_before_native_frame": 2390,
+      "shoulders": [
+        {
+          "label": "Shared shoulder over original front roots 02 and 03",
+          "angle_RAD": 1.832627253623861,
+          "angular_cutoff": 0.63,
+          "max_gain_m": 0.07626
+        },
+        {
+          "label": "Smaller shoulder at original root 04",
+          "angle_RAD": 2.6212503387179984,
+          "angular_cutoff": 0.75,
+          "max_gain_m": 0.050019999999999995
+        }
+      ]
+    },
+    {
+      "planting": "04",
+      "scene": "04 • Anuxeve | Light-trained form",
+      "target": "P / trunk",
+      "original_trunk_radius_m": 0.4063533628018536,
+      "world_ctr": [
+        0.07977400839590434,
+        0.01996928760105826,
+        -0.044
+      ],
+      "full_station_radius": 0.39009922828977944,
+      "mature_base_xy": [
+        -0.07977400720119476,
+        -0.019969280809164047
+      ],
+      "true_native_roots": {
+        "02": {
+          "name": "P / Root flare 02",
+          "actual_world_tip": [
+            0.24592623750808837,
+            -0.5841236495552901,
+            -0.10287663713097572
+          ],
+          "source_heading": -1.3023890693853373
+        },
+        "03": {
+          "name": "P / Root flare 03",
+          "actual_world_tip": [
+            0.14846488683678316,
+            -0.494218932524026,
+            -0.09548713266849518
+          ],
+          "source_heading": -1.4379917136798583
+        },
+        "04": {
+          "name": "P / Root flare 04",
+          "actual_world_tip": [
+            0.670964204215109,
+            -0.2607091376715651,
+            -0.11000392585992813
+          ],
+          "source_heading": -0.44325935727896537
+        }
+      },
+      "z_end": 0.52,
+      "protected_height_m": 0.52,
+      "zero_before_native_frame": 2390,
+      "shoulders": [
+        {
+          "label": "Shared shoulder over original front roots 02 and 03",
+          "angle_RAD": 1.706402178613898,
+          "angular_cutoff": 0.63,
+          "max_gain_m": 0.07626
+        },
+        {
+          "label": "Smaller shoulder at original root 04",
+          "angle_RAD": 2.5133331849140697,
+          "angular_cutoff": 0.75,
+          "max_gain_m": 0.050019999999999995
+        }
+      ]
+    }
+  ],
+  "method": "Reconstructed documented Geometry Nodes authoring and re-measured original exact authored root stations. New native save; not a recovered original."
+}
