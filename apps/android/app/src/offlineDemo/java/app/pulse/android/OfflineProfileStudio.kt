@@ -4,6 +4,8 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.util.AtomicFile
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -32,6 +34,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -198,6 +201,12 @@ internal fun OfflineProfileStudio(
         draft = next
     }
 
+    fun canEnterCover() = currentVisit && saved != null && draft == null && !working &&
+        discardReview == null && !exitReview && !treeGallery
+    val cover = rememberOfflineProfileCover(eligible = active && canEnterCover(), onEnterCover = {
+        canEnterCover().also { if (it) audio.stopPreview() }
+    })
+
     if (treeGallery && active) {
         OfflineTreeGallery(onClose = { treeGallery = false })
         return
@@ -206,12 +215,14 @@ internal fun OfflineProfileStudio(
     val original = saved
     val editing = draft
     val profile = if (editing == null) original else editing.copy(name = editing.name.trim())
-    val safeToListen = active && !working && discardReview == null && !exitReview
-    val readyToInteract = active && !working && discardReview == null && !exitReview
+
+    val safeToListen = active && !working && discardReview == null && !exitReview && !cover.blocksOtherActions
+    val readyToInteract = active && !working && discardReview == null && !exitReview && !cover.blocksOtherActions
     val visualActive = active && discardReview == null && !exitReview
     fun beginEdit() {
         val reviewed = saved ?: return
-        if (!currentVisit || working || draft != null || discardReview != null || exitReview || treeGallery) return
+        if (!currentVisit || working || draft != null || discardReview != null || exitReview ||
+            treeGallery || !cover.otherActionsAllowed()) return
         audio.stopPreview()
         notice = null
         draft = reviewed.copy()
@@ -232,13 +243,27 @@ internal fun OfflineProfileStudio(
     MirrorProfileSurface(content = { scroll ->
         // The same production cover, avatar ring, identity order, bio ink and edit pill.
         // Device-owned fields are never promoted into a UserProfile or signed viewer.
+        val coverBitmap = cover.bitmap
         MirrorCoverHeader(
+            hasCover = coverBitmap != null,
+            coverPhoto = if (coverBitmap == null) null else ({
+                Image(
+                    bitmap = coverBitmap,
+                    contentDescription = if (cover.preview) "Unsaved cover preview" else "Profile cover picture",
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Crop,
+                )
+            }),
+            onAddCover = cover.pick,
+            onRemoveCover = cover.remove,
+            removeCoverLabel = "Remove cover",
             sceneTheme = profile?.scene ?: "classic",
             layoutStyle = profile?.layout,
             scrollOffset = { scroll.value },
             allowsSceneMotion = visualActive,
             onKebab = if (readyToInteract && editing == null) ({
-                if (currentVisit && !working && draft == null && !exitReview && discardReview == null) {
+                if (currentVisit && !working && draft == null && !exitReview && discardReview == null &&
+                    cover.otherActionsAllowed()) {
                     audio.stopPreview()
                     openSettings()
                 }
@@ -274,7 +299,8 @@ internal fun OfflineProfileStudio(
                                 })
                             } else {
                                 StoryMusicPreview(profile.track, audioPrivacy = audio, playbackAllowed = {
-                                    currentVisit && draft == null && saved === original && !working && discardReview == null && !exitReview
+                                    currentVisit && draft == null && saved === original && !working && discardReview == null &&
+                                        !exitReview && cover.otherActionsAllowed()
                                 })
                             }
                         }
@@ -282,7 +308,10 @@ internal fun OfflineProfileStudio(
                     Spacer(Modifier.height(10.dp))
                 },
                 actions = {
-                    if (editing == null) MirrorProfileActions(onEditProfile = if (readyToInteract) ::beginEdit else null)
+                    if (editing == null) {
+                        cover.feedback()
+                        MirrorProfileActions(onEditProfile = if (readyToInteract) ::beginEdit else null)
+                    }
                     notice?.let {
                         Spacer(Modifier.height(8.dp))
                         Text(it, color = MirrorArt.TextSoft, style = MaterialTheme.typography.bodyMedium)
@@ -347,7 +376,8 @@ internal fun OfflineProfileStudio(
                             title = "Explore the tree gallery", subtitle = "Four trees, from early growth through the seasons",
                             titleTint = MirrorArt.Text,
                             onClick = if (readyToInteract) ({
-                                if (currentVisit && !working && draft == null && !exitReview && discardReview == null) {
+                                if (currentVisit && !working && draft == null && !exitReview && discardReview == null &&
+                                    cover.otherActionsAllowed()) {
                                     audio.stopPreview()
                                     treeGallery = true
                                 }
@@ -358,7 +388,8 @@ internal fun OfflineProfileStudio(
                             title = "Exit offline demo", subtitle = "Your saved profile and stories stay on this device",
                             titleTint = MirrorArt.Red,
                             onClick = if (readyToInteract) ({
-                                if (currentVisit && !working && draft == null && !exitReview && discardReview == null) {
+                                if (currentVisit && !working && draft == null && !exitReview && discardReview == null &&
+                                    cover.otherActionsAllowed()) {
                                     audio.stopPreview()
                                     exitReview = true
                                 }

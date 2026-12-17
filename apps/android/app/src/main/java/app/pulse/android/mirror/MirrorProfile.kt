@@ -304,8 +304,9 @@ internal fun MirrorProfile(
                 MirrorCoverHeader(
                     hasCover = profile?.coverImage != null,
                     coverBusy = coverBusy,
-                    coverPath = profile?.coverImage,
-                    coverPhoto = { ProtectedProfileCover(repository, viewerId, profile?.coverImage.orEmpty(), "Profile cover picture") },
+                    coverPhoto = if (profile?.coverImage.isNullOrBlank()) null else ({
+                        ProtectedProfileCover(repository, viewerId, profile?.coverImage.orEmpty(), "Profile cover picture")
+                    }),
                     sceneTheme=worldScene, atmosphere=worldAtmosphere, layoutStyle=coverStyle?.layout, profileMood=coverStyle?.mood, scrollOffset={scroll.value},
                     onKebab = { kebabOpen = true },
                     onAddCover = {
@@ -684,7 +685,6 @@ internal fun MirrorProfileActions(
 internal fun MirrorCoverHeader(
     hasCover: Boolean = false,
     coverBusy: Boolean = false,
-    coverPath: String? = null,
     coverPhoto: (@Composable () -> Unit)? = null,
     sceneTheme:String="classic",
     atmosphere:String = "natural",
@@ -696,6 +696,7 @@ internal fun MirrorCoverHeader(
     kebabDescription: String? = null,
     onAddCover: (() -> Unit)? = null,
     onRemoveCover: (() -> Unit)? = null,
+    removeCoverLabel: String? = null,
 ) {
     Box(
         Modifier
@@ -720,7 +721,7 @@ internal fun MirrorCoverHeader(
                 translationY = (scrollOffset() * .14f).coerceIn(0f, 8.dp.toPx())
             }
         }) {
-            if (!hasCover || coverPath.isNullOrBlank() || coverPhoto == null) AnuxeveProfileScene(sceneTheme,
+            if (!hasCover || coverPhoto == null) AnuxeveProfileScene(sceneTheme,
                 allowsMotion = allowsSceneMotion,
                 interactive = layoutStyle == "immersive" && sceneTheme != "classic",
                 atmosphere = atmosphere)
@@ -800,6 +801,9 @@ internal fun MirrorCoverHeader(
                         .background(Color(0x59000000))
                         .border(1.dp, Color(0x40FFFFFF), CircleShape)
                         .clickable(enabled = !coverBusy, onClick = onRemoveCover)
+                        .then(if (removeCoverLabel == null) Modifier else Modifier.semantics {
+                            contentDescription = removeCoverLabel
+                        })
                         .padding(5.dp),
                 ) {
                     MirrorLucideIcon("LTrash2", tint = Color.White, modifier = Modifier.size(13.dp))
