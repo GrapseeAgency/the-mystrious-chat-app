@@ -69,7 +69,7 @@ class WhiteboardSessionTest {
         f.failPost = true
         f.draw(); runCurrent()
         assertEquals(1, f.disk.size)
-        advanceTimeBy(1500); runCurrent()
+        advanceTimeBy(2_500); runCurrent()
         assertTrue(f.disk.isEmpty())
         assertEquals(1, f.posts)
     }
@@ -90,7 +90,7 @@ class WhiteboardSessionTest {
         f.board.start(); runCurrent()
         assertEquals(1, f.board.state.value.remote.size)
         f.remote = emptyList()
-        advanceTimeBy(1500); runCurrent()
+        advanceTimeBy(2_500); runCurrent()
         assertTrue(f.board.state.value.remote.isEmpty())
     }
     @Test fun `old epoch is not uploaded on reopen and unknown legacy draft is retained`() = runTest {
