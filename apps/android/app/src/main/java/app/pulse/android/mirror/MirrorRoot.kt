@@ -945,6 +945,15 @@ internal fun MirrorRoot(
                         )
                     }
                     MirrorTab.Profile -> {
+                        if (app.pulse.android.OfflineDemoMode.enabled) {
+                            app.pulse.android.OfflineDemoMode.LocalProfile(
+                                active = readingEnabled && !settingsOpen && !profileEditOpen && !profileSavedOpen &&
+                                    !callsOpen && !channelsOpen && !composerOpen && viewingStory == null && userPageFor == null &&
+                                    !kebabOpen && !newChatOpen && !groupOpen,
+                                openSettings = { settingsOpen = true },
+                                leaveDemo = session::signOutCurrent,
+                            )
+                        } else
                         androidx.compose.runtime.key(viewerId, repository.attachmentSessionKey(), profileRefresh) {
                             val profileRepository = remember(repository, viewerId, repository.attachmentSessionKey()) { repository.boundToCurrentAccount() }
                             MirrorProfile(

@@ -76,6 +76,10 @@ internal object OfflineDemoMode {
 
     @Composable
     fun LocalStories(close: () -> Unit) = OfflineStoryStudio(close)
+
+    @Composable
+    fun LocalProfile(active: Boolean, openSettings: () -> Unit, leaveDemo: () -> Unit) =
+        OfflineProfileStudio(active, openSettings, leaveDemo)
     @Composable
     fun LocalEffects(close: () -> Unit) = OfflineEffectStudio(close)
 
