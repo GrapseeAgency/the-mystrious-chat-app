@@ -278,6 +278,7 @@ internal fun OfflineStoryStudio(close: () -> Unit) {
     var removal by remember { mutableStateOf<LocalStory?>(null) }
     var closingDraft by remember { mutableStateOf(false) }
     var starlinkOpen by remember { mutableStateOf(false) }
+    var videosOpen by remember { mutableStateOf(false) }
     var working by remember { mutableStateOf(false) }
     var feedback by remember { mutableStateOf<String?>(null) }
     var renderError by remember { mutableStateOf<String?>(null) }
@@ -296,7 +297,7 @@ internal fun OfflineStoryStudio(close: () -> Unit) {
     LaunchedEffect(store) { refresh() }
 
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null && !working && !starlinkOpen && viewing == null && (entries?.size ?: MAX_LOCAL_STORIES) < MAX_LOCAL_STORIES) {
+        if (uri != null && !working && !starlinkOpen && !videosOpen && viewing == null && (entries?.size ?: MAX_LOCAL_STORIES) < MAX_LOCAL_STORIES) {
             working = true
             feedback = null
             scope.launch {
@@ -333,6 +334,10 @@ internal fun OfflineStoryStudio(close: () -> Unit) {
         }
     }
 
+    if (videosOpen) {
+        OfflineVideoStoryStudio(back = { videosOpen = false })
+        return
+    }
     if (starlinkOpen) {
         LocalStarlinkStudio(store, entries.orEmpty(), audio, back = { starlinkOpen = false })
         return
@@ -457,6 +462,9 @@ internal fun OfflineStoryStudio(close: () -> Unit) {
                         TextButton(enabled = !working && exact == null, onClick = {
                             if (!working && draft == null && viewing == null) starlinkOpen = true
                         }) { Text("Open Local Starlink") }
+                        TextButton(enabled = !working && exact == null, onClick = {
+                            if (!working && draft == null && viewing == null) { audio.stopPreview(); videosOpen = true }
+                        }) { Text("Open Local Story videos") }
                         Text("Saved photos", style = MaterialTheme.typography.titleMedium)
                         if (saved.isEmpty()) Text("No local photos yet.")
                         if (draft != null && saved.isNotEmpty()) Text("Save or discard this draft to open a saved photo.")
