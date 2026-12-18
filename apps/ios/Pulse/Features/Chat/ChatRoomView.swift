@@ -5808,9 +5808,10 @@ final class RoomViewModel: ObservableObject {
         if conversation.isGroup && conversation.id.hasPrefix("g_"), let owner = viewerId {
             do {
                 guard let store = session.store else { throw CocoaError(.fileReadNoSuchFile) }
-                pendingMaskStart = try store.pendingMaskStart(owner: owner, room: conversation.id)
+                let pending = try store.pendingMaskStart(owner: owner, room: conversation.id)
+                pendingMaskStart = pending
                 let lastKnownActive = try store.hasKnownOwnMaskHold(owner: owner, room: conversation.id)
-                maskUnconfirmed = pendingMaskStart != nil || lastKnownActive
+                maskUnconfirmed = pending != nil || lastKnownActive
             } catch {
                 // A missing/corrupt journal isn't permission to send named text.
                 maskUnconfirmed = true
