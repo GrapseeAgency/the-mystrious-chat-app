@@ -37,8 +37,12 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/iphone-evidence"
           cp "$RUNNER_TEMP/native-source-restore.json" "$GITHUB_WORKSPACE/iphone-evidence/source-provenance.json"
           uname -m > "$GITHUB_WORKSPACE/iphone-evidence/runner-architecture.txt"
-          command -v xcodegen || brew install xcodegen
-          xcodegen generate
+          # Official universal XcodeGen 2.49.1, pinned by full release artifact digest.
+          # macOS Intel otherwise builds the identical tool from source for seven minutes.
+          curl --fail --location --silent --show-error --retry 3 'https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.artifactbundle.zip' -o "$RUNNER_TEMP/xcodegen-2.49.1.zip"
+          echo 'ff0f326038509375ba0406181d6c3c395250c0a451e0a4cf4e7f918a6ee27529  '"$RUNNER_TEMP/xcodegen-2.49.1.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/xcodegen-2.49.1.zip" -d "$RUNNER_TEMP/xcodegen-pinned"
+          "$RUNNER_TEMP/xcodegen-pinned/xcodegen.artifactbundle/xcodegen-2.49.1-macosx/bin/xcodegen" generate
           xcodebuild -version | tee "$GITHUB_WORKSPACE/iphone-evidence/xcode.txt"
       - name: Choose regular iPhone nearest reference point-width
         id: sim
