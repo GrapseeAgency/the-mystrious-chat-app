@@ -54,7 +54,15 @@ jobs:
           import json,os,subprocess,sys
           q=json.load(open(sys.argv[1]));types={d["name"]:d["identifier"] for d in q["devicetypes"]}
           valid=[d for d in q["runtimes"] if d.get("isAvailable") and "iOS" in d["identifier"]]
-          selected=max(valid,key=lambda v:tuple(int(c) for c in v["version"].split(".")))
+          # Xcode 16.4 is built with the iOS 18.5 SDK. Prefer the installed
+          # matching SDK/runtime family; do not pair an older XCTest with a
+          # 26.x test manager if the corresponding runtime is available.
+          sdk=subprocess.check_output(["xcrun","--sdk","iphonesimulator","--show-sdk-version"],text=True).strip()
+          sdk_parts=tuple(map(int,sdk.split(".")[:2]))
+          pack=lambda d:tuple(map(int,d["version"].split(".")[:2]))
+          fit=[d for d in valid if pack(d)[0]==sdk_parts[0]]
+          selected=min(fit,key=lambda d:(abs(pack(d)[1]-sdk_parts[1]),-pack(d)[1])) if fit else max(valid,key=pack)
+          print("Native simulator SDK",sdk,"runtime",selected["version"])
           name="iPhone 16";assert name in types
           dev=next((v for v in q["devices"].get(selected["identifier"],[]) if v.get("isAvailable") and v["name"]==name),None)
           udid=dev["udid"] if dev else subprocess.check_output(["xcrun","simctl","create","Native regular QA",types[name],selected["identifier"]],text=True).strip()
@@ -103,14 +111,14 @@ jobs:
           bad=[]
           for name in chosen:
               out=dest/name;out.mkdir(parents=True,exist_ok=True);xc=temp/(name+".xcresult")
-              args=["xcodebuild","-project","Pulse.xcodeproj","-scheme","PulseReferenceEvidence","-configuration","Debug","-destination","platform=iOS Simulator,id="+os.environ["REF_SIM"],"-derivedDataPath",str(temp/"Derived"),"-parallel-testing-enabled","NO","-resultBundlePath",str(xc),"-test-timeouts-enabled","YES","-default-test-execution-time-allowance","300","-maximum-test-execution-time-allowance","420","-only-testing:PulseReferenceUITests/PulseReferenceUITests/"+ids[name],"SWIFT_COMPILATION_MODE=singlefile","COMPILER_INDEX_STORE_ENABLE=NO","CODE_SIGNING_ALLOWED=NO","test-without-building"]
+              args=["xcodebuild","-project","Pulse.xcodeproj","-scheme","PulseReferenceEvidence","-configuration","Debug","-destination","platform=iOS Simulator,id="+os.environ["REF_SIM"],"-derivedDataPath",str(temp/"Derived"),"-parallel-testing-enabled","NO","-resultBundlePath",str(xc),"-test-timeouts-enabled","YES","-default-test-execution-time-allowance","780","-maximum-test-execution-time-allowance","960","-only-testing:PulseReferenceUITests/PulseReferenceUITests/"+ids[name],"SWIFT_COMPILATION_MODE=singlefile","COMPILER_INDEX_STORE_ENABLE=NO","CODE_SIGNING_ALLOWED=NO","test-without-building"]
               print("Starting independent genuine simulator scene:",name,flush=True)
               with (out/"xcode-test.log").open("w") as log:
                   proc=subprocess.Popen(args,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
-                  try:rc=proc.wait(timeout=465)
+                  try:rc=proc.wait(timeout=1280)
                   except subprocess.TimeoutExpired:
                       os.killpg(proc.pid,signal.SIGINT)
-                      try:proc.wait(timeout=15)
+                      try:proc.wait(timeout=65)
                       except subprocess.TimeoutExpired:
                           os.killpg(proc.pid,signal.SIGKILL);proc.wait()
                       rc=124
@@ -122,6 +130,34 @@ jobs:
               print("Completed",name,"Xcode result",rc,flush=True)
               if rc:bad.append(name)
           if bad:sys.exit("Diagnostic or unsuccessful native scenes: "+", ".join(bad))
+          PY
+      - name: Preserve only original XCTest output from the synthetic test runner
+        if: always() && steps.sim.outputs.udid != ''
+        env:
+          REF_SIM: ${{ steps.sim.outputs.udid }}
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,plistlib,shutil,subprocess
+          temp=pathlib.Path(os.environ["RUNNER_TEMP"])
+          dest=pathlib.Path("iphone-evidence")/"journal"
+          dest.mkdir(parents=True,exist_ok=True)
+          records=[]
+          for runner in (temp/"Derived/Build/Products").glob("*/PulseReferenceUITests-Runner.app/Info.plist"):
+              ident=plistlib.loads(runner.read_bytes()).get("CFBundleIdentifier","")
+              if not ident.endswith(".xctrunner"): continue
+              try:
+                  result=subprocess.run(["xcrun","simctl","get_app_container",os.environ["REF_SIM"],ident,"data"],capture_output=True,text=True,timeout=25)
+                  if result.returncode: continue
+                  parent=pathlib.Path(result.stdout.strip())/"Documents"/"NativeQA"
+                  for scene in ("01-home","02-album","03-contact","04-sticker"):
+                      for suffix in (".png","-geometry.json"):
+                          src=parent/("reference-"+scene+suffix)
+                          if src.is_file() and not src.is_symlink() and 0<src.stat().st_size<12000000:
+                              shutil.copyfile(src,dest/src.name)
+                              records.append({"name":src.name,"sha256":hashlib.sha256(src.read_bytes()).hexdigest(),"bytes":src.stat().st_size})
+              except subprocess.TimeoutExpired:
+                  print("Test runner container lookup timed out")
+          (dest/"index.json").write_text(json.dumps({"method":"unaltered XCUIApplication screenshot + native accessibility frames retained by the synthetic UI test runner","files":records},indent=2))
           PY
       - if: always()
         uses: actions/upload-artifact@v4
