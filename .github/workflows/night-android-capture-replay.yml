@@ -1,0 +1,71 @@
+name: Native Android capture from verified build
+on:
+  push:
+    branches: ['qa/native-reference-night-20261219']
+    paths: ['qa/native-evidence-input.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: android-reference-capture-replay
+  cancel-in-progress: true
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            apps/android/ci
+            qa
+          persist-credentials: false
+      - name: Verify requested source manifest
+        id: spec
+        run: |
+          python3 - <<'PY'
+          import json,os,re
+          d=json.load(open("qa/native-evidence-input.json"))
+          assert isinstance(d["build_run"], int) and d["build_run"]>0
+          assert re.fullmatch("[a-f0-9]{40}",d["source"])
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              print("run="+str(d["build_run"]),file=f)
+              print("sha="+d["source"],file=f)
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: native-android-reference-debug
+          run-id: ${{ steps.spec.outputs.run }}
+          github-token: ${{ github.token }}
+          path: previous-build
+      - name: Verify APK checksum and source identity
+        run: |
+          cd previous-build
+          sha256sum -c SHA256SUMS
+          grep -Fx 'commit=${{ steps.spec.outputs.sha }}' BUILD.txt
+          grep -Fx 'run=${{ steps.spec.outputs.run }}' BUILD.txt
+          cd ..
+          mkdir -p verification
+          cp previous-build/{BUILD.txt,SHA256SUMS} verification/
+          printf 'driver=%s\n' "$GITHUB_SHA" >> verification/BUILD.txt
+          sudo chmod 666 /dev/kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save
+          script: |
+            adb shell wm size 1080x2340
+            adb shell wm density 440
+            adb install -r previous-build/app-debug.apk
+            python3 apps/android/ci/reference_review.py --output verification/standard
+            python3 apps/android/ci/reference_large_type.py --output verification/narrow
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-native-replay-${{ github.run_id }}
+          path: verification
+          retention-days: 5
