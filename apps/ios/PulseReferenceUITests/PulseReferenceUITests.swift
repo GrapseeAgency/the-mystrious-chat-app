@@ -8,8 +8,19 @@ final class PulseReferenceUITests: XCTestCase {
     private func launch() throws -> XCUIApplication {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments += ["--pulse-reference-evidence", "-AppleLanguages", "(en)",
-                                "-AppleLocale", "en_US", "-ui.mirrorAudit", "NO"]
+        if app.state != .notRunning { app.terminate() }
+
+        // Each process gets a new in-memory fixture store. Prevent only the
+        // synthetic owner's cached navigation from reopening a prior test's
+        // room. NSArgumentDomain shadows that Data value with a String for
+        // this launch; no persistent preferences or other accounts are cleared.
+        let fixtureOwnerKey = try JSONEncoder().encode(["https://pulse-reference.invalid", "reference-owner"])
+            .base64EncodedString()
+        app.launchArguments += [
+            "--pulse-reference-evidence", "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
+            "-ui.mirrorAudit", "NO", "-chats.listFilter", "all", "-chat.photoDownload", "any",
+            "-pulse.roompath.v1.<\(fixtureOwnerKey)>", "fresh-ui-test-launch"
+        ]
         app.launchEnvironment["PULSE_REFERENCE_EVIDENCE"] = "1"
         var transportBytes = 0
         for index in 1...10 {
@@ -37,7 +48,8 @@ final class PulseReferenceUITests: XCTestCase {
     }
 
     @MainActor
-    private func capture(_ app: XCUIApplication, name: String, ids: [String]) throws {
+    private func capture(_ app: XCUIApplication, name: String, ids: [String],
+                         readiness: [String: Bool] = [:]) throws {
         let attachment = XCTAttachment(screenshot: app.screenshot())
         attachment.name = name
         attachment.lifetime = .keepAlways
@@ -61,7 +73,8 @@ final class PulseReferenceUITests: XCTestCase {
             "orientationRawValue": XCUIDevice.shared.orientation.rawValue,
             "preferredContentSizeCategory": UIApplication.shared.preferredContentSizeCategory.rawValue,
             "reduceMotion": UIAccessibility.isReduceMotionEnabled,
-            "elements": elements
+            "elements": elements,
+            "readiness": readiness
         ]
         let bytes = try JSONSerialization.data(withJSONObject: report, options: [.prettyPrinted, .sortedKeys])
         let geometry = XCTAttachment(data: bytes, uniformTypeIdentifier: "public.json")
@@ -71,101 +84,131 @@ final class PulseReferenceUITests: XCTestCase {
     }
 
     @MainActor
-    func testReferenceRoutesAndCapture() throws {
-        let app = try launch()
-        let albumRow = control(app, "native-chat-row-reference-album")
-        let mayaRow = control(app, "native-chat-row-reference-maya-room")
-        let stickerRow = control(app, "native-chat-row-reference-sticker")
-        let contact = control(app, "native-chat-room-identity")
-        let composerOptions = control(app, "native-chat-composer-features")
+    private func openRoom(_ app: XCUIApplication, row: String, name: String) -> XCUIElement {
+        let item = control(app, "native-chat-row-" + row)
+        require(item, "The fixture row must be in the real inbox.")
+        item.tap()
+        let header = control(app, "native-chat-room-identity")
+        require(header)
+        XCTAssertTrue(header.label.contains(name), "Expected \(name); saw \(header.label).")
+        return header
+    }
 
-        require(albumRow, "The seeded group album must be in the real inbox.")
-        require(mayaRow)
-        require(stickerRow)
+    @MainActor
+    func testReference01Inbox() throws {
+        let app = try launch()
+        require(control(app, "native-chat-row-reference-album"), "The seeded group must be in the real inbox.")
+        let stories = app.buttons.matching(NSPredicate(format: "label == %@", "Maya Chen - new status")).firstMatch
+        let storyReady = stories.waitForExistence(timeout: 10)
+        try capture(app, name: "reference-01-home", ids: [
+            "native-chat-dock-message", "native-chat-dock-call", "native-chat-dock-updates",
+            "native-chat-dock-explore", "native-chat-dock-profile",
+            "native-chat-row-reference-album", "native-chat-row-reference-maya-room", "native-chat-row-reference-sticker"
+        ], readiness: ["signedStoryRail": storyReady])
+        XCTAssertTrue(storyReady, "Story rail must be backed by the normal signed feed.")
+        require(control(app, "native-chat-row-reference-maya-room"))
+        require(control(app, "native-chat-row-reference-sticker"))
         for (mark, label) in [("message", "Instant Chat"), ("call", "Call"), ("updates", "Updates"),
                               ("explore", "Explore"), ("profile", "Profile")] {
             let item = control(app, "native-chat-dock-" + mark)
             require(item, label)
             XCTAssertEqual(item.label, label)
         }
-        require(app.buttons.matching(NSPredicate(format: "label == %@", "Maya Chen - new status")).firstMatch,
-            "Story rail must be backed by the normal signed feed.")
         let explore = control(app, "native-chat-dock-explore").frame
         let detachedProfile = control(app, "native-chat-dock-profile").frame
-        XCTAssertGreaterThanOrEqual(detachedProfile.minX, explore.maxX - 2, "Profile must be detached right of the other destinations.")
-        try capture(app, name: "reference-01-home", ids: [
-            "native-chat-dock-message", "native-chat-dock-call", "native-chat-dock-updates",
-            "native-chat-dock-explore", "native-chat-dock-profile",
-            "native-chat-row-reference-album", "native-chat-row-reference-maya-room", "native-chat-row-reference-sticker"
-        ])
-        albumRow.tap()
+        XCTAssertGreaterThanOrEqual(detachedProfile.minX, explore.maxX - 2,
+                                    "Profile must be detached right of the other destinations.")
+    }
 
-        require(contact)
-        XCTAssertTrue(contact.label.contains("Weekend Crew"), contact.label)
-        XCTAssertTrue(contact.label.contains("Maya Chen"), "The group header should expose real participant names.")
-        require(app.buttons["Start group video call"])
-        require(app.buttons["Start group voice call"])
-        require(control(app, "native-chat-composer-camera"))
-        require(composerOptions)
+    @MainActor
+    func testReference02GroupAlbum() throws {
+        let app = try launch()
+        let contact = openRoom(app, row: "reference-album", name: "Weekend Crew")
         let stack = control(app, "native-chat-album")
-        require(stack, "Consecutive real photo messages must form a single stack.")
-        XCTAssertTrue(stack.label.contains("4"), stack.label)
-        XCTAssertFalse(control(app, "native-chat-dock-profile").exists, "The floating dock is not shown inside a chat.")
-        expectValue("3 thumbnails loaded", on: stack)
-        let camera = control(app, "native-chat-composer-camera").frame
-        let mic = control(app, "native-chat-composer-voice-send").frame
-        XCTAssertGreaterThanOrEqual(mic.minX, camera.maxX - 2, "Camera stays in the field, left of the detached record/send slot.")
-        XCTAssertGreaterThan(stack.frame.width, app.frame.width * 0.38)
-        XCTAssertLessThan(stack.frame.width, app.frame.width * 0.80)
-        XCTAssertLessThan(stack.frame.midX, app.frame.midX + 6, "A member's group album stays on the incoming side.")
+        let stackReady = stack.waitForExistence(timeout: 12)
+        let imagesReady = stackReady && waitForValue("3 thumbnails loaded", on: stack)
         try capture(app, name: "reference-02-album", ids: [
             "native-chat-room-header", "native-chat-room-identity", "native-chat-album",
             "native-chat-composer-features", "native-chat-composer-camera", "native-chat-composer-voice-send"
-        ])
+        ], readiness: ["albumPresent": stackReady, "decodedAlbumThumbnails": imagesReady])
+
+        XCTAssertTrue(contact.label.contains("Maya Chen"), "The group header should expose real participant names.")
+        require(app.buttons["Start group video call"])
+        require(app.buttons["Start group voice call"])
+        let camera = control(app, "native-chat-composer-camera")
+        let mic = control(app, "native-chat-composer-voice-send")
+        require(camera)
+        require(mic)
+        require(control(app, "native-chat-composer-features"))
+        XCTAssertFalse(control(app, "native-chat-dock-profile").exists, "The floating dock is not shown inside a chat.")
+        XCTAssertTrue(stackReady, "Consecutive real photo messages must form a single stack.")
+        XCTAssertTrue(stack.label.hasPrefix("3 shared photos"), stack.label)
+        XCTAssertTrue(imagesReady, "Expected three signed, decoded thumbnails; saw \(String(describing: stack.value)).")
+        XCTAssertGreaterThanOrEqual(mic.frame.minX, camera.frame.maxX - 2,
+                                    "Camera stays in the field, left of the detached record/send slot.")
+        XCTAssertGreaterThan(stack.frame.width, app.frame.width * 0.38)
+        XCTAssertLessThan(stack.frame.width, app.frame.width * 0.80)
+        XCTAssertLessThan(stack.frame.midX, app.frame.midX + 6, "A member’s group album stays on the incoming side.")
 
         stack.tap()
-        let expanded = control(app, "native-chat-photo-reference-album-message-7")
-        require(expanded, "Expanding reveals a decoded individual photo message.")
+        require(control(app, "native-chat-photo-reference-album-message-7"),
+                "Expanding reveals a decoded individual photo message.")
         XCTAssertFalse(stack.exists, "The fan should give way to the regular photo timeline.")
+    }
 
-        let back = control(app, "native-chat-back")
-        require(back)
-        back.tap()
-        require(mayaRow)
-        mayaRow.tap()
-        require(contact)
-        XCTAssertTrue(contact.label.contains("Maya Chen"), contact.label)
-        require(app.buttons["Start video call"])
-        require(app.buttons["Start voice call"])
-        require(control(app, "native-chat-album"), "Maya's direct thread has its own four photo messages.")
+    @MainActor
+    func testReference03DirectContact() throws {
+        let app = try launch()
+        let contact = openRoom(app, row: "reference-maya-room", name: "Maya Chen")
+        let hasPhone = app.buttons["Start voice call"].exists
+        let hasVideo = app.buttons["Start video call"].exists
+        let ownPhotos = control(app, "native-chat-album").waitForExistence(timeout: 8)
         contact.tap()
-        require(control(app, "native-chat-contact-back"))
+
+        let back = control(app, "native-chat-contact-back")
         let profileIdentity = control(app, "native-chat-contact-identity")
+        require(back)
         require(profileIdentity)
-        XCTAssertTrue(profileIdentity.label.contains("@maya"), profileIdentity.label)
-        require(app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH[c] %@", "Media and photos")).firstMatch)
-        require(app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH[c] %@", "Notifications")).firstMatch)
-        for index in 5...8 {
-            let thumbnail = control(app, "native-chat-preview-reference-maya-room-message-\(index)")
-            require(thumbnail)
-            expectValue("Photo loaded", on: thumbnail)
+        let hasHandle = profileIdentity.label.contains("@maya")
+        let thumbnailIDs = (5...8).map { "native-chat-preview-reference-maya-room-message-\($0)" }
+        let thumbnails = thumbnailIDs.map { control(app, $0) }
+        let decodedGallery = thumbnails.map {
+            XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == YES AND value == %@", "Photo loaded"),
+                                      object: $0)
         }
-        XCTAssertEqual(profileIdentity.frame.midX, app.frame.midX, accuracy: 8, "DM identity should be centered.")
+        let galleryReady = XCTWaiter.wait(for: decodedGallery, timeout: 12) == .completed
         try capture(app, name: "reference-03-contact", ids: [
             "native-chat-contact-info", "native-chat-contact-identity"
-        ] + (5...8).map { "native-chat-preview-reference-maya-room-message-\($0)" })
-        control(app, "native-chat-contact-back").tap()
+        ] + thumbnailIDs, readiness: ["decodedContactGallery": galleryReady, "contactHandle": hasHandle])
 
-        require(back)
+        XCTAssertTrue(hasHandle, profileIdentity.label)
+        XCTAssertTrue(hasPhone && hasVideo, "The originating DM has its own voice and video actions.")
+        XCTAssertTrue(ownPhotos, "Maya’s direct thread has its own separate four-photo group.")
+        require(app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH[c] %@", "Media and photos")).firstMatch)
+        require(app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH[c] %@", "Notifications")).firstMatch)
+        XCTAssertTrue(galleryReady, "The DM gallery must show four decoded signed photos.")
+        XCTAssertEqual(profileIdentity.frame.midX, app.frame.midX, accuracy: 8, "DM identity should be centered.")
+        XCTAssertFalse(control(app, "native-chat-back").isHittable, "The underlying chat is not interactive.")
+        XCTAssertFalse(control(app, "native-chat-composer-features").isHittable, "The underlying composer is not interactive.")
         back.tap()
-        require(stickerRow)
-        stickerRow.tap()
-        require(control(app, "native-chat-sticker"), "The seeded stamp must use the real native sticker renderer.")
-        require(app.staticTexts["See you there!"])
+        require(contact)
+    }
+
+    @MainActor
+    func testReference04StickerAndComposer() throws {
+        let app = try launch()
+        _ = openRoom(app, row: "reference-sticker", name: "Nora Reed")
+        let sticker = control(app, "native-chat-sticker")
+        let hasSticker = sticker.waitForExistence(timeout: 12)
+        let hasText = app.staticTexts["See you there!"].waitForExistence(timeout: 6)
         try capture(app, name: "reference-04-sticker", ids: [
             "native-chat-room-header", "native-chat-sticker", "native-chat-composer-features",
-            "native-chat-composer-camera", "native-chat-composer-voice-send"
-        ])
+            "native-chat-photo-reference-sticker-message-0", "native-chat-composer-camera",
+            "native-chat-composer-voice-send"
+        ], readiness: ["stickerPresent": hasSticker, "adjacentTextPresent": hasText])
+        XCTAssertTrue(hasSticker, "The seeded stamp must use the real native sticker renderer.")
+        XCTAssertTrue(hasText, "Regular text stays in the same live conversation.")
+        XCTAssertFalse(control(app, "native-chat-dock-profile").exists, "The floating dock is not shown inside a chat.")
 
         let voiceSend = control(app, "native-chat-composer-voice-send")
         require(voiceSend)
@@ -179,10 +222,11 @@ final class PulseReferenceUITests: XCTestCase {
         editor.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: draft.count))
         expectLabel("Record voice note", on: voiceSend)
 
+        let composerOptions = control(app, "native-chat-composer-features")
         require(composerOptions)
         composerOptions.tap()
         require(app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Photo Library")).firstMatch,
-            "The left composer glyph must open the real attachment menu.")
+                "The left composer glyph must open the real attachment menu.")
     }
 
     @MainActor
@@ -194,11 +238,9 @@ final class PulseReferenceUITests: XCTestCase {
     }
 
     @MainActor
-    private func expectValue(_ value: String, on element: XCUIElement,
-                             file: StaticString = #filePath, line: UInt = #line) {
+    private func waitForValue(_ value: String, on element: XCUIElement) -> Bool {
         let condition = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", value), object: element)
-        XCTAssertEqual(XCTWaiter.wait(for: [condition], timeout: 12), .completed,
-                       "Expected \(value); saw \(String(describing: element.value)).", file: file, line: line)
+        return XCTWaiter.wait(for: [condition], timeout: 12) == .completed
     }
 
     @MainActor

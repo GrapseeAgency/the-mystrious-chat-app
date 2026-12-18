@@ -96,7 +96,6 @@ enum PulseReferenceFixture {
                 message(room, 5, 1, "", minute: 6, seconds: 2, kind: "image", photo: 1),
                 message(room, 6, 1, "", minute: 6, seconds: 3, kind: "image", photo: 2),
                 message(room, 7, 1, "", minute: 6, seconds: 4, kind: "image", photo: 3),
-                message(room, 8, 1, "", minute: 6, seconds: 5, kind: "image", photo: 4),
                 message(room, 9, 3, "The first one is my favorite.", minute: 7),
                 message(room, 10, 0, "Mine too!", minute: 8)
             ]

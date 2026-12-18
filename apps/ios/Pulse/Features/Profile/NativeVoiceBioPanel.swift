@@ -235,15 +235,24 @@ struct NativeVoiceBioPanel: View {
         }
     }
 
+    private func dismissPublicationNotice(_ choice: PendingProfileAudioSave) {
+        let api = session.api
+        guard owns(session.sessionGeneration, api), hasCurrentReview else { return }
+        do {
+            let journal = PulseProfileAudioPublicationJournal(owner: api.userId, gateway: api.baseURL, lane: "voice-bio")
+            try journal.remove(choice)
+            recovery = nil
+        } catch {
+            self.error = "Couldn’t clear the audio notice."
+        }
+    }
+
     @ViewBuilder private var controls: some View {
-                if own,hasCurrentReview,let recovery{
-                    ProfileAudioPublicationNotice(status:recovery,dismissable:recovery.pending?.key!=pendingSave?.key&&action==nil){choice in
-                        let api=session.api
-                        guard owns(session.sessionGeneration,api),hasCurrentReview else{return}
-                        do{try PulseProfileAudioPublicationJournal(owner:api.userId,gateway:api.baseURL,lane:"voice-bio").remove(choice)
-                           self.recovery=nil}
-                        catch{self.error="Couldn’t clear the audio notice."}
-                    }
+                if own, hasCurrentReview, let recovery {
+                    let recoveryKey: String? = recovery.pending?.key
+                    let pendingKey: String? = pendingSave?.key
+                    let canDismiss = recoveryKey != pendingKey && action == nil
+                    ProfileAudioPublicationNotice(status: recovery, dismissable: canDismiss, onDismiss: dismissPublicationNotice)
                 }
         if hasCurrentReview, let receipt, receipt.clip != nil || receipt.settings?.canRecord == true || receipt.settings?.hasRecording == true {
             VStack(alignment: .leading, spacing: 8) {
