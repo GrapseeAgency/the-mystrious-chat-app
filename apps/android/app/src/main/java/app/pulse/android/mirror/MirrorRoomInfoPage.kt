@@ -1541,6 +1541,9 @@ internal fun MirrorRoomInfoPage(
                             showPhotoPolicy = !showPhotoPolicy
                         }
                         if (showPhotoPolicy) {
+                            Text("Applies to chat photos on this device, not just this conversation.",
+                                color = BotanicalChrome.muted, fontSize = 12.sp, lineHeight = 16.sp,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
                             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp),
                                 horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                                 listOf("any" to "Any network", "unmetered" to "Unmetered", "manual" to "Manual").forEach { (value, label) ->

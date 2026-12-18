@@ -30,13 +30,15 @@ internal object ReferenceReview {
     private fun peer(i: Int) = "qa_contact_$i"
     private fun member(i: Int) = User(peer(i), names[i], names[i].lowercase().replace(" ","."), color = inks[i])
     private const val CREW="g_reference_qa_crew"
-    private val media = (0..3).associate { "qa_photo_$it" to art[it] } + (0..2).associate { "qa_group_photo_$it" to art[it] }
+    private const val STICKER_CONTEXT_PHOTO = "qa_sticker_context_photo"
+    private val media = mapOf(STICKER_CONTEXT_PHOTO to "street") + (0..3).associate { "qa_photo_$it" to art[it] } + (0..2).associate { "qa_group_photo_$it" to art[it] }
     private val storyIds = (0..3).associate { "qa_story_$it" to art[it] }
-    private val avatars = mapOf(peer(0) to "portrait", peer(1) to "street")
+    private val avatars = ReviewPhotoStudio.identityKeys.mapIndexed { index, key -> peer(index) to key }.toMap()
+    private val assets = art + ReviewPhotoStudio.identityKeys
     // Normal avatar rendering accepts only content-address-shaped upload filenames.
     // Keep the production validator intact and hand it an exact allowlisted synthetic name.
     private fun leaf(name: String):String {
-        val i=art.indexOf(name);require(i>=0)
+        val i=assets.indexOf(name);require(i>=0)
         return (i+1).toString(16).padStart(32,'0')+".jpg"
     }
     suspend fun seed(db: PulseDatabase, owner: DemoIdentity) {
@@ -69,6 +71,7 @@ internal object ReferenceReview {
                     msg("I thought you would pick that one.")
                 }
                 1 -> {
+                    msg(kind="IMAGE", id=STICKER_CONTEXT_PHOTO, asset=leaf("street"))
                     msg("Want to grab dinner tonight?",me=true);msg("Depends.");msg("Are you buying?")
                     msg(me=true,kind="STICKER",payload="""{"emoji":"paw","pack":"Nature"}""")
                     msg("Only if you pick the place.",me=true);msg("Dangerous deal 😏")
@@ -144,6 +147,7 @@ internal object ReferenceReview {
         private fun roomOwned(id:String)=owned() && (id==CREW || names.indices.any { room(it)==id })
         override fun observeAccountRepository() = real.observeAccountRepository().map { ReviewRepo(ctx,it) as PulseRepository }
         override fun boundToCurrentAccount():PulseRepository=ReviewRepo(ctx,real.boundToCurrentAccount())
+        override fun completeLocalRoomHistory(conversationId:String) = roomOwned(conversationId)
         override fun composerTreatmentScope(room:String):app.pulse.domain.push.PushRegistrationScope? {
             val epoch=real.attachmentSessionKey() ?: return null
             if(!roomOwned(room)) return null
@@ -172,10 +176,10 @@ internal object ReferenceReview {
         override fun boundChatPhoto():PulseRepository?=takeIf { owned() }
         override fun boundStoryComposer():PulseRepository?=takeIf { owned() }
         override fun boundProfileAvatar():PulseRepository?=takeIf { owned() }
-        private suspend fun bytes(key:String)=withContext(Dispatchers.IO) { check(owned() && key in art);ReviewPhotoStudio.photo(key) }
+        private suspend fun bytes(key:String)=withContext(Dispatchers.IO) { check(owned() && key in assets);ReviewPhotoStudio.photo(key) }
         private fun allowed(m:Message):String {
             val k=media.getValue(m.id)
-            val expected=if(m.id.startsWith("qa_group_photo_")) CREW else room(0)
+            val expected=when { m.id==STICKER_CONTEXT_PHOTO -> room(1); m.id.startsWith("qa_group_photo_") -> CREW; else -> room(0) }
             check(roomOwned(m.conversationId) && m.conversationId==expected && m.imagePath==leaf(k) && !m.isDeleted && !m.viewOnce &&
                 !m.hasUnrevealedMask && m.threadRootId==null && m.expiresAtEpochMs==null && m.kind==Message.Kind.IMAGE)
             return k

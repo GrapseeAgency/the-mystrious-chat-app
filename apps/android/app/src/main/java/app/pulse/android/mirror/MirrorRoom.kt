@@ -1139,7 +1139,9 @@ internal fun MirrorRoom(
         }
     }
     var loadingHistory by remember(repository, groupId, viewerId, mediaSession, activeTopicId) { mutableStateOf(false) }
-    var historyHasMore by remember(repository, groupId, viewerId, mediaSession, activeTopicId) { mutableStateOf(true) }
+    var historyHasMore by remember(repository, groupId, viewerId, mediaSession, activeTopicId) {
+        mutableStateOf(!repository.completeLocalRoomHistory(groupId))
+    }
     var historyCursor by remember(repository, groupId, viewerId, mediaSession, activeTopicId) {
         mutableStateOf<MessageHistoryCursor?>(null)
     }

@@ -198,6 +198,14 @@ class SessionViewModel @Inject constructor(
             try {
                 if (prefs.viewerId.first() != null) return@launch
                 val person = OfflineDemoMode.prepare(appContext)
+                if (BuildConfig.PULSE_REFERENCE_QA) {
+                    // In the opt-in, INTERNET-less demo package only. Install a
+                    // synthetic local identity before the mirror keys; otherwise
+                    // first draft-worker endpoint lookup migrates away those keys.
+                    // Refuse any occupied vault, including an unreadable one.
+                    check(secureSessionStore.saveIfUnclaimed(PulseJson.encodeToString(SessionVault.serializer(),
+                        SessionVault(viewerId = person.id, viewerName = person.name, viewerColor = person.color))))
+                }
                 sessionTokenStore.clear()
                 PulseEndpoints.applyBase(null)
                 prefs.setServerBase(null)

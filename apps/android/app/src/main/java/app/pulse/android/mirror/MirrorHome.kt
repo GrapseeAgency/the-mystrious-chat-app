@@ -38,6 +38,7 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -289,9 +290,16 @@ internal fun MirrorHome(
     val maxW = 560.dp
     // The reference head needs a little more air on portrait phones, not
     // iPhone-specific system insets or extra chrome on a constrained viewport.
-    val spaciousHeader = referenceMaterialActive() &&
-        androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp >= 620 &&
+    val configuration = androidx.compose.ui.platform.LocalConfiguration.current
+    val spaciousHeader = referenceMaterialActive() && configuration.screenHeightDp >= 620 &&
         androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.15f
+    // An inset is not a design margin. The same 390dp artwork on API 34 gave
+    // either 24dp or 45.5dp of status chrome; make up only the missing room.
+    // Larger cutouts still win. No simulated notch or compact/large-type inset.
+    val topBreathingRoom = if (spaciousHeader && configuration.screenWidthDp in 360..600 &&
+        configuration.screenHeightDp > configuration.screenWidthDp) {
+        (44.dp - WindowInsets.statusBars.asPaddingValues().calculateTopPadding()).coerceAtLeast(0.dp)
+    } else 0.dp
     val unreadTotal = conversations.sumOf { maxOf(it.unread, if (it.manualUnread) 1 else 0) }
 
     // Real filtering, exactly the web rails: All / Unread / Groups + folder.
@@ -317,7 +325,7 @@ internal fun MirrorHome(
         modifier = Modifier
             .fillMaxSize()
             .then(homeSurface)
-            .statusBarsPadding(),
+            .statusBarsPadding().padding(top = topBreathingRoom),
         contentPadding = PaddingValues(
             bottom = 84.dp +
                 WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding(),

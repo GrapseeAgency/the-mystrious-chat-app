@@ -78,13 +78,17 @@ def main():
         dock=['Instant Chat','Call','Updates','Explore','Profile']
         r=rr.require('Open group Field Notes Crew',*dock);capture('narrow-home',r)
         report['states']['home']=hit_rects(r,dock)
-        rr.tap('Profile');rr.require('Anuxeve Demo','Edit profile')
-        rr.tap('Instant Chat');rr.tap('Open chat with Nico Vale')
+        rr.tap('Open chat with Nico Vale')
         actions=['Open message tools','Camera','Record voice message']
         r=rr.require('Message',*actions);capture('narrow-composer',r)
         report['states']['composer']=hit_rects(r,actions)
         rr.tap('Open message tools');rr.require('Close attachments');rr.tap('Close attachments')
         rr.require('Open message tools','Camera','Record voice message')
+        report['states']['composer-tray']='opened and closed'
+        # Profile is independent of sizing the dock and composer. Preserve the
+        # latter evidence even if an emulator disappears in the former.
+        rr.tap('Back to chats');rr.tap('Profile');rr.require('Anuxeve Demo','Edit profile')
+        report['states']['profile']='opened via detached dock button'
         report['status']='passed'
     except Exception:
         try:capture('failure',rr.screen())

@@ -1014,6 +1014,10 @@ interface PulseRepository {
 
 
     /** Cursor comes from the raw response, independently of rows retained after live-event reconciliation. */
+    /** True only when this room's entire history is known to be locally present.
+     * Unknown/connected sources keep their real paging cursor and load action. */
+    fun completeLocalRoomHistory(conversationId: String): Boolean = false
+
     suspend fun historyPage(conversationId: String, before: app.pulse.domain.sync.MessageHistoryCursor?, limit: Int = 40): app.pulse.domain.sync.MessageHistoryPage {
         val (rows, more) = if (before == null) messagesPage(conversationId, null, limit)
             else messagesBefore(conversationId, before.id, before.createdAt, limit)
