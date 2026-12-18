@@ -1,4 +1,5 @@
 name: Native Android debug review APK
+run-name: Android debug APK after Kotlin compile fix
 on:
   push:
     branches: ['build/native-debug-apk-119aae9']
