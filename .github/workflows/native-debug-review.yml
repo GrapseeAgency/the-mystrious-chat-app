@@ -1,0 +1,43 @@
+name: Native Android debug review APK
+on:
+  push:
+    branches: ['build/native-debug-apk-119aae9']
+    paths: ['.github/workflows/native-debug-review.yml']
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            apps/android
+            apps/shared
+            services/anuxeve/emoji
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Assemble offline debug preview
+        working-directory: apps/android
+        run: ./gradlew :app:assembleDebug -PpulseOfflineDemo=true --console=plain -Dorg.gradle.jvmargs="-Xmx5g -XX:+UseParallelGC" -Dorg.gradle.workers.max=2
+      - name: Verify and stage APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk=apps/android/app/build/outputs/apk/debug/app-debug.apk
+          test -s "$apk"
+          signer="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)"
+          "$signer" verify "$apk"
+          mkdir apk-out
+          cp "$apk" apk-out/Pulse-native-review-119aae9-debug.apk
+          (cd apk-out && sha256sum *.apk > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pulse-native-review-119aae9-debug
+          path: apk-out/
+          if-no-files-found: error
+          retention-days: 3
