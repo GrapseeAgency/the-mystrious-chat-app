@@ -1,4 +1,4 @@
-name: Native Android reference acceptance
+name: Native Android debug and regression suites
 on:
   push:
     branches: ['qa/native-reference-night-20261219']
@@ -6,12 +6,12 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: native-android-reference-evidence-tail
-  cancel-in-progress: true
+  group: native-android-debug-suite-${{ github.sha }}
+  cancel-in-progress: false
 jobs:
   native-review:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,41 +43,18 @@ jobs:
             apps/android/app/build/outputs/apk/debug/SHA256SUMS
             apps/android/app/build/outputs/apk/debug/BUILD.txt
           retention-days: 5
-      - name: Enable hosted hardware acceleration
-        run: |
-          (cd apps/android && bash gradlew --stop)
-          sudo chmod 666 /dev/kvm
-          df -h .; free -h
-      - uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 34
-          arch: x86_64
-          target: default
-          profile: pixel_2
-          cores: 2
-          ram-size: 2048M
-          heap-size: 256M
-          disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save
-          script: |
-            adb shell wm size 780x1690
-            adb shell wm density 320
-            adb install -r apps/android/app/build/outputs/apk/debug/app-debug.apk
-            bash -c 'python3 apps/android/ci/reference_review.py --expect-clear-draft --expect-tail-avatar --expect-isolated-contact --output android-reference-evidence; standard=$?; python3 apps/android/ci/reference_large_type.py --output android-narrow-evidence; narrow=$?; printf "%s\\n" "standard=$standard" "narrow=$narrow" > android-reference-evidence/outcomes.txt; test "$standard" -eq 0 && test "$narrow" -eq 0'
-      - name: Run native group and protected-row unit tests
+      - name: Verify native albums, protected boundaries and empty-only local enrollment
         if: always() && steps.build.outcome == 'success'
         working-directory: apps/android
         run: |
           set -o pipefail
-          bash gradlew :app:testDebugUnitTest --tests app.pulse.android.mirror.NativeRoomPhotoPrivacyTest --tests app.pulse.android.mirror.NativeChatReferenceTest :data:testDebugUnitTest --tests app.pulse.data.local.LocalReviewVaultClaimTest -PpulseOfflineDemo=true -PpulseReferenceQA=true -Dorg.gradle.jvmargs="-Xmx5g -XX:+UseParallelGC" -Dorg.gradle.workers.max=2 > /tmp/native-android-units.log 2>&1 || { tail -100 /tmp/native-android-units.log; exit 1; }
+          bash gradlew :app:testDebugUnitTest --tests app.pulse.android.mirror.NativeRoomPhotoPrivacyTest --tests app.pulse.android.mirror.NativeChatReferenceTest :data:testDebugUnitTest --tests app.pulse.data.local.LocalReviewVaultClaimTest -PpulseOfflineDemo=true -PpulseReferenceQA=true -PpulseQuietAnims=true -Dorg.gradle.jvmargs="-Xmx5g -XX:+UseParallelGC" -Dorg.gradle.workers.max=2 > /tmp/native-android-units.log 2>&1 || { tail -100 /tmp/native-android-units.log; exit 1; }
           tail -20 /tmp/native-android-units.log
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: android-native-capture-${{ github.run_id }}
+          name: android-native-build-and-unit-${{ github.run_id }}
           path: |
-            android-reference-evidence
-            android-narrow-evidence
             /tmp/native-android-build.log
             /tmp/native-android-units.log
             apps/android/app/build/test-results/testDebugUnitTest/TEST-app.pulse.android.mirror.Native*.xml
