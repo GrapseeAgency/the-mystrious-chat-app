@@ -1,8 +1,8 @@
 {
   "nativeSource": "15e025116feb82950b0a1040847f846199fde360",
   "scenes": [
-    "contact",
-    "album"
+    "home",
+    "sticker"
   ],
-  "reason": "Preserve separate genuine signed contact, then three-photo album / accessible first-topic flow, each with XCResult."
+  "reason": "Separate regular-width proof of the actual signed inbox, native editor and sticker after the all-scenes job exceeded its time budget. Compact 375pt/XL run remains independent."
 }
