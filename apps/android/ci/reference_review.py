@@ -120,6 +120,40 @@ def snap(name, *assertions):
     snapshots[name].update(width=device_w,height=device_h,density=density_info,anchors=anchors)
 def back():
     adb('shell','input','keyevent','4');time.sleep(.6)
+def launch_native():
+    result=adb('shell','am','start','-W','-n',PKG+'/app.pulse.android.MainActivity')
+    if 'Error' in result or 'Exception' in result: raise RuntimeError('Native activity launch failed: '+result[:700])
+
+def startup(preferred,timeout=105):
+    """Only recover from the identified OS launcher ANR, never an app ANR."""
+    end=time.monotonic()+timeout;dismissals=0;relaunches=0;r=ET.Element('hierarchy')
+    while time.monotonic()<end:
+        try:r=screen(timeout=min(12,max(1,end-time.monotonic())))
+        except RuntimeError:continue
+        if find(r,preferred) is not None:return
+        rows=[(n,txt) for n in r.iter('node') for txt in labels(n)]
+        crash=[txt for _,txt in rows if "isn't responding" in txt.lower() or "isn’t responding" in txt.lower() or 'keeps stopping' in txt.lower()]
+        if crash:
+            launcher_only=all(t.startswith('Pixel Launcher ') for t in crash)
+            button=find(r,'Close app')
+            if not launcher_only or button is None or button.get('package')!='android' or dismissals>=2:
+                raise RuntimeError('Unexpected crash or ANR on screen: '+repr(crash))
+            x,y,xx,yy=map(int,re.findall(r'-?\d+',button.get('bounds')))
+            adb('shell','input','tap',str((x+xx)//2),str((y+yy)//2));dismissals+=1
+            time.sleep(1.5);launch_native();continue
+        perm=next((n for n,t in rows if t in ("Don’t allow","Don't allow","Deny") and
+            'permissioncontroller' in n.get('package','')),None)
+        if perm is not None:
+            x,y,xx,yy=map(int,re.findall(r'-?\d+',perm.get('bounds')))
+            adb('shell','input','tap',str((x+xx)//2),str((y+yy)//2));time.sleep(.65);continue
+        if rows and all(n.get('package','') in ('com.google.android.apps.nexuslauncher','com.android.launcher3','com.android.systemui') for n,_ in rows):
+            crashes=adb('logcat','-b','crash','-d','-t','50')
+            if 'Process: '+PKG in crashes:raise RuntimeError('The review app crashed: '+crashes[-2400:])
+            if relaunches<2:
+                relaunches+=1;time.sleep(1);launch_native()
+        time.sleep(.5)
+    raise AssertionError('Startup did not reach '+preferred+'; visible: '+str([labels(n) for n in r.iter('node') if labels(n)]))
+
 def main():
     # Refuse to clear an installed app on a physical/user device.
     if adb('shell','getprop','ro.kernel.qemu').strip()!='1' or not adb('get-serialno').strip().startswith('emulator-'):
@@ -128,22 +162,10 @@ def main():
         raise RuntimeError('Outside CI, confirm --disposable-emulator before clearing the QA package')
     wait_boot()
     assert adb('shell','pm','clear',PKG).strip()=='Success'
-    adb('shell','am','start','-W','-n',PKG+'/app.pulse.android.MainActivity')
-    # Android 13+ posts a local notification permission prompt on some system images.
-    for _ in range(18):
-        r=screen()
-        entry='Enter demo as Anuxeve Demo'
-        if find(r,entry) is not None: break
-        for permission in ("Don’t allow", "Don't allow", "Deny", "Allow"):
-            if find(r,permission) is not None: tap(permission);break
-        time.sleep(.5)
-    tap(entry)
-    for _ in range(15):
-        r=screen()
-        if find(r,'Mira Sen') is not None: break
-        for permission in ("Don’t allow", "Don't allow", "Deny", "Allow"):
-            if find(r,permission) is not None: tap(permission);break
-        time.sleep(.5)
+    launch_native()
+    entry='Enter demo as Anuxeve Demo'
+    startup(entry);tap(entry)
+    startup('Open group Field Notes Crew')
     # Runtime notification permission may be presented before or after entry.
     home=('Chats','Instant Chat','Call','Updates','Explore','Profile','Open group Field Notes Crew','Open chat with Mira Sen','Open chat with Nico Vale','View stories by Mira Sen','View stories by Nico Vale')
     snap('01-home',*home)
@@ -183,7 +205,8 @@ def command():
         # secure screenshot must not erase the other evidence.
         for filename,read in [('failure.png',lambda:adb('exec-out','screencap','-p',binary=True)),
                               ('failure.xml',lambda:ET.tostring(screen(timeout=10))),
-                              ('failure-activity.txt',lambda:adb('shell','dumpsys','activity','activities').encode())]:
+                              ('failure-activity.txt',lambda:adb('shell','dumpsys','activity','activities').encode()),
+                              ('failure-crash-log.txt',lambda:adb('logcat','-b','crash','-d','-t','200').encode())]:
             try: (a.output/filename).write_bytes(read())
             except Exception:pass
         status='failed';raise
