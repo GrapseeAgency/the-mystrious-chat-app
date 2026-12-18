@@ -259,9 +259,46 @@ def contact_scene():
     tap('Media visibility');require('Any network','Unmetered','Manual')
     tap('Media visibility')
 
+def inspect_sticker_context():
+    # Only the genuine initial device frame is evidence of initial visibility.
+    # A temporary, bounded scroll can distinguish offscreen media from an
+    # absent/unverified image. It never adds the scrolled result to that frame.
+    first=ET.parse(a.output/'04-sticker.xml').getroot()
+    def rect(n):return tuple(map(int,re.findall(r'-?\d+',n.get('bounds',''))))
+    def present(r):
+        if find(r,'Load earlier messages') is not None:
+            raise AssertionError('Finite fixture falsely offers more native history')
+        return [list(rect(n)) for n in r.iter('node') if 'Shared photo' in labels(n)
+                and n.get('package')==PKG and rect(n)[3]>rect(n)[1]]
+    seen=present(first)
+    observation={'initial':'visible' if seen else 'not-visible','initialBoundsPx':seen}
+    snapshots['04-sticker']['receivedContextPhoto']=observation
+    if seen:return
+    # The inbox is still composed behind a room. Use the actual sticker's
+    # scrollable ancestor only; do not drive an unidentified background list.
+    parents={child:node for node in first.iter() for child in node}
+    pane=find(first,'Sticker: paw')
+    while pane is not None and not (pane.get('scrollable')=='true' and pane.get('package')==PKG):
+        pane=parents.get(pane)
+    if pane is None:
+        observation['earlierScroll']='not verified; no identified message list';return
+    x,y,xx,yy=rect(pane);cx=str((x+xx)//2);hi=str(round(y+(yy-y)*.24));lo=str(round(y+(yy-y)*.72))
+    count=0
+    try:
+        for _ in range(2):
+            adb('shell','input','swipe',cx,hi,cx,lo,'350');time.sleep(.3);count+=1
+            r=screen();later=present(r)
+            if later:
+                observation.update(earlierScroll='revealed earlier in same room; cropped from initial viewport',earlierBoundsPx=later)
+                return
+        observation['earlierScroll']='not verified in bounded scroll'
+    finally:
+        for _ in range(count):adb('shell','input','swipe',cx,lo,cx,hi,'350');time.sleep(.25)
+
 def sticker_scene():
     tap('Open chat with Nico Vale')
     snap('04-sticker','Nico Vale','Sticker: paw','Only if you pick the place.','Perfect, let\'s risk it.','Open message tools','Camera','Record voice message')
+    if a.expect_sticker_context:inspect_sticker_context()
     # Exercise both actual composer modes; don't send, record or take a photo.
     tap('Message');adb('shell','input','text','draft');require('Send message')
     for _ in range(5): adb('shell','input','keyevent','KEYCODE_DEL')
@@ -278,6 +315,7 @@ def command():
     p.add_argument('--expect-clear-draft',action='store_true',help='Require no saved-choice error in the enrolled local draft fixture')
     p.add_argument('--expect-isolated-contact',action='store_true',help='Assert no covered room or inbox targets are exposed to contact traversal')
     p.add_argument('--expect-tail-avatar',action='store_true',help='Check exact sender avatar position against an actual same-author album')
+    p.add_argument('--expect-sticker-context',action='store_true',help='Reject false history paging; report actual prior photo visibility without fabricating a viewport match')
     p.add_argument('--only-scene',choices=('home','album','contact','sticker'),help='Run and label just one independently reachable scene; never full acceptance')
     a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
     try:
