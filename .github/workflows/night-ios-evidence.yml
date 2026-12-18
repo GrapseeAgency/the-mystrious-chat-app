@@ -1,0 +1,68 @@
+name: Native iPhone reference acceptance
+on:
+  push:
+    branches: ['qa/native-reference-night-20261219']
+    paths: ['apps/ios/**']
+permissions:
+  contents: read
+concurrency:
+  group: native-ios-reference-evidence
+  cancel-in-progress: true
+jobs:
+  iphone:
+    runs-on: macos-15-intel
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            apps/ios
+            apps/shared
+            services/anuxeve/emoji
+          persist-credentials: false
+      - name: Generate actual iOS project
+        working-directory: apps/ios
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/iphone-evidence"
+          command -v xcodegen || brew install xcodegen
+          xcodegen generate
+          xcodebuild -version | tee "$GITHUB_WORKSPACE/iphone-evidence/xcode.txt"
+      - name: Choose regular iPhone nearest reference point-width
+        id: sim
+        run: |
+          xcrun simctl list devices available -j > "$RUNNER_TEMP/devices.json"
+          python3 - "$RUNNER_TEMP/devices.json" <<'PY'
+          import json,os,sys
+          devs=[d for ds in json.load(open(sys.argv[1]))["devices"].values() for d in ds if d.get("isAvailable",True) and d["name"].startswith("iPhone")]
+          prefs=["iPhone 15","iPhone 16","iPhone 17","iPhone 14","iPhone 13","iPhone 16e","iPhone 16 Pro","iPhone 17 Pro"]
+          devs.sort(key=lambda d:prefs.index(d["name"]) if d["name"] in prefs else 200+20*("Max" in d["name"] or "Plus" in d["name"]))
+          d=devs[0]
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f: print("udid="+d["udid"],file=f)
+          print("Chosen simulator:",d["name"],d["udid"])
+          with open("iphone-evidence/device.json","w") as f: json.dump({"name":d["name"],"id":d["udid"],"commit":os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"]},f)
+          PY
+      - name: Boot simulator
+        run: |
+          xcrun simctl boot "${{ steps.sim.outputs.udid }}" 2>/dev/null || true
+          xcrun simctl bootstatus "${{ steps.sim.outputs.udid }}" -b
+          xcrun simctl status_bar "${{ steps.sim.outputs.udid }}" override --time 09:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
+      - name: Test all four native surfaces, export XCTest screenshots
+        working-directory: apps/ios
+        run: |
+          set -o pipefail
+          LOG="$GITHUB_WORKSPACE/iphone-evidence/xcode-test.log"
+          xcodebuild -project Pulse.xcodeproj -scheme PulseReferenceEvidence -configuration Debug -destination 'platform=iOS Simulator,id=${{ steps.sim.outputs.udid }}' -derivedDataPath "$RUNNER_TEMP/Derived" -parallel-testing-enabled NO -resultBundlePath "$RUNNER_TEMP/reference.xcresult" SWIFT_COMPILATION_MODE=singlefile COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO test > "$LOG" 2>&1 || { grep -E 'error:|failed|unexpected signal' "$LOG" | tail -125; exit 1; }
+          tail -30 "$LOG"
+      - name: Collect attachments and XCT result
+        if: always()
+        run: |
+          if test -d "$RUNNER_TEMP/reference.xcresult"; then
+            xcrun xcresulttool export attachments --path "$RUNNER_TEMP/reference.xcresult" --output-path "$GITHUB_WORKSPACE/iphone-evidence/attachments" || true
+            xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/reference.xcresult" > "$GITHUB_WORKSPACE/iphone-evidence/summary.json" || true
+          fi
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iphone-native-capture-${{ github.run_id }}
+          path: iphone-evidence
+          retention-days: 5
