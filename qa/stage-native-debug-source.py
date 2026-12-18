@@ -19,11 +19,19 @@ def get(path):
             if attempt==2: raise
             time.sleep(1+attempt)
 def git_hash(b):return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
-req=get("/contents/qa/android-snapshot-build.json?ref="+workflow)
-doc=base64.b64decode(req["content"]); assert req["size"]==len(doc) and req["sha"]==git_hash(doc)
-record=json.loads(doc); source=record["canonical_source"]; expected=record["expected_trees"]
-assert re.fullmatch(r"[0-9a-f]{40}",source) and set(expected)=={"apps/android","apps/shared","services/anuxeve/emoji"}
-assert all(re.fullmatch(r"[0-9a-f]{40}",v) for v in expected.values())
+platform=os.environ.get("NATIVE_STAGE_PLATFORM","android")
+if platform=="android":
+    req=get("/contents/qa/android-snapshot-build.json?ref="+workflow)
+    doc=base64.b64decode(req["content"]);assert req["size"]==len(doc) and req["sha"]==git_hash(doc)
+    record=json.loads(doc);source=record["canonical_source"];expected=record["expected_trees"]
+    assert set(expected)=={"apps/android","apps/shared","services/anuxeve/emoji"}
+    assert all(re.fullmatch(r"[0-9a-f]{40}",v) for v in expected.values())
+elif platform=="ios":
+    # Always compile the exact native app in the triggering commit. No cached arm64 app is substituted on the Intel simulator.
+    source=workflow;expected={"apps/ios":None,"apps/shared":None,"services/anuxeve/emoji":None}
+else: raise ValueError("unknown native platform")
+assert re.fullmatch(r"[0-9a-f]{40}",source)
+verified_trees={}
 root=get("/git/commits/"+source)["tree"]["sha"]; cache={}; plan={}; skipped=[]
 def ls(sha):
     if sha not in cache: cache[sha]={r["path"]:r for r in get("/git/trees/"+sha)["tree"]}
@@ -32,7 +40,8 @@ for scope,wanted in expected.items():
     node=root
     for part in scope.split("/"):
         entry=ls(node)[part]; assert entry["type"]=="tree"; node=entry["sha"]
-    assert node==wanted, "native tree no longer matches the requested exact commit"
+    if wanted is not None: assert node==wanted, "native tree no longer matches the requested exact commit"
+    verified_trees[scope]=node
     tree=get("/git/trees/"+node+"?recursive=1"); assert not tree["truncated"]
     for r in tree["tree"]:
         if r["type"]=="tree":continue
@@ -68,7 +77,7 @@ def stage(item):
         output.write_bytes(data);output.chmod(0o755 if mode=="100755" else 0o644)
     return len(entries)
 with ThreadPoolExecutor(max_workers=8) as pool: files=sum(pool.map(stage,plan.items()))
-proof={"source":source,"trees":expected,"files":files,"distinctBlobs":len(plan),"verifiedBytes":sum(x[0][2] for x in plan.values()),"releaseSigningMaterialExcluded":len(skipped),"method":"Exact Git tree and individual blob hash; only three required native scopes."}
+proof={"source":source,"platform":platform,"trees":verified_trees,"files":files,"distinctBlobs":len(plan),"verifiedBytes":sum(x[0][2] for x in plan.values()),"releaseSigningMaterialExcluded":len(skipped),"method":"Exact Git tree and individual blob hash; only three required native scopes."}
 pathlib.Path(os.environ["RUNNER_TEMP"],"native-source-restore.json").write_text(json.dumps(proof,indent=2)+"\n")
 with open(os.environ["GITHUB_ENV"],"a") as f:print("NATIVE_SOURCE_SHA="+source,file=f)
 print(json.dumps(proof))
