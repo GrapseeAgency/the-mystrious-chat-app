@@ -69,7 +69,7 @@ jobs:
         working-directory: apps/android
         run: |
           set -o pipefail
-          bash gradlew :app:testDebugUnitTest --tests app.pulse.android.mirror.NativeRoomPhotoPrivacyTest -PpulseOfflineDemo=true -PpulseReferenceQA=true -Dorg.gradle.jvmargs="-Xmx5g -XX:+UseParallelGC" -Dorg.gradle.workers.max=2 > /tmp/native-android-units.log 2>&1 || { tail -100 /tmp/native-android-units.log; exit 1; }
+          bash gradlew :app:testDebugUnitTest --tests app.pulse.android.mirror.NativeRoomPhotoPrivacyTest --tests app.pulse.android.mirror.NativeChatReferenceTest -PpulseOfflineDemo=true -PpulseReferenceQA=true -Dorg.gradle.jvmargs="-Xmx5g -XX:+UseParallelGC" -Dorg.gradle.workers.max=2 > /tmp/native-android-units.log 2>&1 || { tail -100 /tmp/native-android-units.log; exit 1; }
           tail -20 /tmp/native-android-units.log
       - if: always()
         uses: actions/upload-artifact@v4
@@ -80,5 +80,5 @@ jobs:
             android-narrow-evidence
             /tmp/native-android-build.log
             /tmp/native-android-units.log
-            apps/android/app/build/test-results/testDebugUnitTest/TEST-app.pulse.android.mirror.NativeRoomPhotoPrivacyTest.xml
+            apps/android/app/build/test-results/testDebugUnitTest/TEST-app.pulse.android.mirror.Native*.xml
           retention-days: 5
