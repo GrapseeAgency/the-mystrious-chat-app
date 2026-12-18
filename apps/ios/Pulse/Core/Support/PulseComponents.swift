@@ -40,7 +40,10 @@ struct SignedProfileAvatar: View {
 
     var body: some View {
         let owned = visit
-        Group {
+        ZStack {
+            // Keep a real, noninteractive lifecycle host before decoding.
+            // The caller's initials remain visible through this layer.
+            Color.clear.accessibilityHidden(true).allowsHitTesting(false)
             if owned.foreground, owned.scope != nil, let rendered, rendered.key == owned {
                 Image(uiImage: rendered.image).resizable().scaledToFill()
                 #if DEBUG && targetEnvironment(simulator)
