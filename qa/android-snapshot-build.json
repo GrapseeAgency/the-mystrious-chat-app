@@ -1,0 +1,9 @@
+{
+  "canonical_source": "94059841a399c5c4521ad166d110962db04dbff0",
+  "expected_trees": {
+    "apps/android": "0c1ec4ffe02bfa6d5bac70e98df4fa93c2150af1",
+    "apps/shared": "ee52f87859a2358f2245f4de32f4ee42d266f4fb",
+    "services/anuxeve/emoji": "aa733629d027cad23a579cbb4370fd9265d676f6"
+  },
+  "attempt": 1
+}
