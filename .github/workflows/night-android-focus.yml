@@ -96,6 +96,7 @@ jobs:
             if python3 -c 'import json,sys;sys.exit(0 if json.load(open("qa/android-focus.json")).get("expectClearDraft") is True else 1)'; then flags+=(--expect-clear-draft); fi
             if [[ "$NATIVE_SCENE" == album ]] && python3 -c 'import json,sys;sys.exit(0 if json.load(open("qa/android-focus.json")).get("expectTailAvatar") is True else 1)'; then flags+=(--expect-tail-avatar); fi
             if [[ "$NATIVE_SCENE" == contact ]] && python3 -c 'import json,sys;sys.exit(0 if json.load(open("qa/android-focus.json")).get("expectIsolatedContact") is True else 1)'; then flags+=(--expect-isolated-contact); fi
+            if [[ "$NATIVE_SCENE" == sticker ]] && python3 -c 'import json,sys;sys.exit(0 if json.load(open("qa/android-focus.json")).get("expectStickerContext") is True else 1)'; then flags+=(--expect-sticker-context); fi
             python3 apps/android/ci/reference_review.py --only-scene "$NATIVE_SCENE" "${flags[@]}" --output "proof/$NATIVE_SCENE"
           fi
           SH
