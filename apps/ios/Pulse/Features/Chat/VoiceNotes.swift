@@ -715,21 +715,47 @@ struct SignedChatVoice: View {
         phase == .active ? PrivateChatVoicePlayback.source(message, session) : nil
     }
 
+    private var playAction: (() -> Void)? {
+        guard let current = source, current == reviewed else { return nil }
+        return { togglePlayback() }
+    }
+
+    private var renderedBubble: VoiceBubble {
+        VoiceBubble(
+            message: message,
+            mine: mine,
+            playback: playback.state,
+            rate: rate,
+            onPlayToggle: playAction,
+            onRateCycle: { cycleRate() },
+            onTranscribe: nil,
+            onSeek: { seekPlayback(to: $0) },
+            loading: playback.loadingId == message.id
+        )
+    }
+
     var body: some View {
-        let toggle: (() -> Void)? = source != nil && source == reviewed ? togglePlayback : nil
-        VoiceBubble(message: message, mine: mine, playback: playback.state, rate: rate, onPlayToggle: toggle,
-                    onRateCycle: {
-                        let next = VoicePlaybackManager.nextRate(after: rate)
-                        storedRate = Double(next)
-                        playback.setRate(next)
-                    }, onTranscribe: nil, onSeek: { fraction in
-                        guard let reviewed, reviewed == source else { return }
-                        playback.seek(fraction, message: message, session: session)
-                    }, loading: playback.loadingId == message.id)
-            .modifier(PulseProfileOutputProtection(stop: playback.stop))
+        renderedBubble
+            .modifier(PulseProfileOutputProtection(stop: { playback.stop() }))
             .onAppear { reviewed = source }
-            .onChange(of: source) { _, next in playback.stop(); reviewed = next }
-            .onDisappear { playback.stop(); reviewed = nil }
+            .onChange(of: source) { _, next in replaceReviewedSource(with: next) }
+            .onDisappear { replaceReviewedSource(with: nil) }
+    }
+
+    private func cycleRate() {
+        let next = VoicePlaybackManager.nextRate(after: rate)
+        storedRate = Double(next)
+        playback.setRate(next)
+    }
+
+    private func seekPlayback(to fraction: Double) {
+        guard let reviewed, reviewed == source else { return }
+        playback.seek(fraction, message: message, session: session)
+    }
+
+    private func replaceReviewedSource(with next: PrivateChatVoicePlayback.Source?) {
+        playback.stop()
+        reviewed = next
     }
 
     private func togglePlayback() {

@@ -15,40 +15,118 @@ struct UpdatesSavedCopyReviewView:View {
     @State private var problem:String?
     @State private var clearing:Task<Void,Never>?
     private var current:Bool{phase == .active && session.ownsForegroundSignIn(session.api,epoch:visit.epoch)}
-    var body:some View{NavigationStack{List{
-        if busy{ProgressView().accessibilityLabel("Checking the saved copy")}
-        if let p=proof,let d=p.draft{
-            Section("Saved on your account"){
-                Text(d.audience=="public" ? "Audience: Public" : "Audience: Connections").font(.caption)
-                Text(d.body.isEmpty ? "No draft text" : d.body)
-                if let language=d.language,!language.isEmpty{Text("Language: "+language)}
-                if let topics=d.topics,!topics.isEmpty{Text("Topics: "+topics.joined(separator:", "))}
-                ForEach(Array((d.media ?? []).enumerated()),id:\.element.id){i,m in
-                    let status=p.unavailableMediaIds.contains(m.id) ? " · Unavailable" : ""
-                    Text("Attachment "+String(i+1)+status+(m.description.isEmpty ? "" : ": "+m.description)).font(.footnote)
+    private var readTaskID: String { loading.uuidString + (current ? "-active" : "-idle") }
+
+    private var expiryTaskID: String {
+        let revision = proof.map { String($0.revision) } ?? ""
+        return revision + (busy ? "busy" : "idle")
+    }
+
+    var body: some View {
+        NavigationStack {
+            reviewList
+                .navigationTitle("Review saved copy")
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Close") { dismiss() }.disabled(busy)
+                    }
                 }
+        }
+        .privacySensitive()
+        .opacity(current ? 1 : 0)
+        .interactiveDismissDisabled(busy)
+        .task(id: readTaskID) { await readSavedCopy() }
+        .task(id: expiryTaskID) { await expireReview() }
+        .onDisappear { clearing?.cancel() }
+    }
+
+    private var reviewList: some View {
+        List {
+            if busy {
+                ProgressView().accessibilityLabel("Checking the saved copy")
             }
-            Section{
-                Button("Delete saved copy",role:.destructive){clear(p.revision)}.disabled(!current || busy)
-                Text("Deleting this saved copy will not change the open editor or a published update.").font(.footnote).foregroundStyle(.secondary)
+            if let proof, let draft = proof.draft {
+                savedCopySection(draft, unavailableIDs: proof.unavailableMediaIds)
+                deleteSection(revision: proof.revision)
+            }
+            if let problem {
+                retrySection(problem)
             }
         }
-        if let problem{Section{Text(problem);Button("Check saved copy"){loading=UUID()}.disabled(busy || !current)}}
-    }.navigationTitle("Review saved copy").toolbar{
-        ToolbarItem(placement:.cancellationAction){Button("Close"){dismiss()}.disabled(busy)}
-    }}.privacySensitive().opacity(current ? 1:0).interactiveDismissDisabled(busy)
-    .task(id:loading.uuidString+(current ? "-active":"-idle")){
-        let api=session.api;proof=nil;problem=nil;busy=true
-        guard current else{return}
-        do{
-            let r=try await api.readUpdateDraft()
-            guard !Task.isCancelled,current,session.ownsForegroundSignIn(api,epoch:visit.epoch) else{return}
-            busy=false;if r.draft==nil{onAbsent(false)}else{proof=r}
-        }catch{if !Task.isCancelled,current{busy=false;problem="The saved copy could not be checked. Your editor is unchanged."}}
-    }.task(id:(proof.map{String($0.revision)} ?? "")+(busy ? "busy":"idle")){
-        guard !busy,let p=proof else{return};do{try await Task.sleep(nanoseconds:60_000_000_000)}catch{return}
-        if current,!busy,proof?.revision==p.revision{proof=nil;problem="This review expired. Check the saved copy again."}
-    }.onDisappear{clearing?.cancel()}}
+    }
+
+    private struct AttachmentRow: Identifiable {
+        let id: String
+        let label: String
+    }
+
+    private func savedCopySection(_ draft: UpdateDraftData, unavailableIDs: [String]) -> some View {
+        let attachments: [AttachmentRow] = (draft.media ?? []).enumerated().map { index, media in
+            let status = unavailableIDs.contains(media.id) ? " · Unavailable" : ""
+            let detail = media.description.isEmpty ? "" : ": " + media.description
+            return AttachmentRow(id: media.id, label: "Attachment " + String(index + 1) + status + detail)
+        }
+        return Section("Saved on your account") {
+            Text(draft.audience == "public" ? "Audience: Public" : "Audience: Connections").font(.caption)
+            Text(draft.body.isEmpty ? "No draft text" : draft.body)
+            if let language = draft.language, !language.isEmpty {
+                Text("Language: " + language)
+            }
+            if let topics = draft.topics, !topics.isEmpty {
+                Text("Topics: " + topics.joined(separator: ", "))
+            }
+            ForEach(attachments) { attachment in
+                Text(attachment.label).font(.footnote)
+            }
+        }
+    }
+
+    private func deleteSection(revision: Int64) -> some View {
+        Section {
+            Button("Delete saved copy", role: .destructive) { clear(revision) }.disabled(!current || busy)
+            Text("Deleting this saved copy will not change the open editor or a published update.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    private func retrySection(_ problem: String) -> some View {
+        Section {
+            Text(problem)
+            Button("Check saved copy") { loading = UUID() }.disabled(busy || !current)
+        }
+    }
+
+    @MainActor
+    private func readSavedCopy() async {
+        let api = session.api
+        proof = nil
+        problem = nil
+        busy = true
+        guard current else { return }
+        do {
+            let receipt = try await api.readUpdateDraft()
+            guard !Task.isCancelled, current, session.ownsForegroundSignIn(api, epoch: visit.epoch) else { return }
+            busy = false
+            if receipt.draft == nil { onAbsent(false) } else { proof = receipt }
+        } catch {
+            if !Task.isCancelled, current {
+                busy = false
+                problem = "The saved copy could not be checked. Your editor is unchanged."
+            }
+        }
+    }
+
+    @MainActor
+    private func expireReview() async {
+        guard !busy, let reviewed = proof else { return }
+        do { try await Task.sleep(nanoseconds: 60_000_000_000) } catch { return }
+        if current, !busy, proof?.revision == reviewed.revision {
+            proof = nil
+            problem = "This review expired. Check the saved copy again."
+        }
+    }
+
     private func clear(_ revision:Int64){
         let api=session.api;guard current,!busy,proof?.revision==revision else{return}
         busy=true;clearing=Task{@MainActor in
