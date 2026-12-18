@@ -2,7 +2,7 @@ name: Night native iOS compiler
 on:
   push:
     branches: ['qa/native-reference-night-20261219']
-    paths: ['apps/ios/**']
+    paths: ['qa/trigger-isolated-swift-baseline']
 permissions:
   contents: read
 concurrency:
