@@ -1,0 +1,93 @@
+name: Previous Android APK before redesign
+on:
+  push:
+    branches: ['qa/native-reference-night-20261219']
+    paths: ['.github/workflows/night-android-before.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  before:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Pulse-native-review-119aae9-debug
+          run-id: 50336932205
+          github-token: ${{ github.token }}
+          path: before-apk
+      - name: Prepare native screen evidence harness
+        run: |
+          mkdir -p evidence
+          cat > before.py <<'PY'
+          import pathlib, re, subprocess, time, xml.etree.ElementTree as ET
+          out = pathlib.Path("evidence")
+          out.mkdir(exist_ok=True)
+          def adb(*args):
+              return subprocess.check_output(["adb", *args], timeout=30)
+          def state():
+              adb("shell","uiautomator","dump","/sdcard/window.xml")
+              raw = adb("exec-out","cat","/sdcard/window.xml")
+              return ET.fromstring(raw), raw
+          def capture(name):
+              tree, raw = state()
+              (out/(name+".xml")).write_bytes(raw)
+              (out/(name+".png")).write_bytes(adb("exec-out","screencap","-p"))
+              return tree
+          def seek(needle, action=False, tries=12):
+              latest = None
+              for _ in range(tries):
+                  try:
+                      tree, latest = state()
+                      for node in tree.iter("node"):
+                          labels=[node.get("text","").casefold(),node.get("content-desc","").casefold()]
+                          if not any(needle.casefold() in v for v in labels): continue
+                          if action:
+                              x1,y1,x2,y2=map(int,re.findall(r"\d+",node.attrib["bounds"]))
+                              adb("shell","input","tap",str((x1+x2)//2),str((y1+y2)//2))
+                              time.sleep(1)
+                          return
+                  except (ET.ParseError, subprocess.SubprocessError):
+                      pass
+                  time.sleep(1)
+              if latest: (out/"last.xml").write_bytes(latest)
+              raise AssertionError("Missing native element: "+needle)
+          pkg="app.pulse.chat.demo.debug"
+          try:
+              adb("shell","wm","size","1080x2340")
+              adb("shell","wm","density","440")
+              adb("shell","monkey","-p",pkg,"-c","android.intent.category.LAUNCHER","1")
+              seek("Enter demo as Anuxeve Demo", True)
+              seek("Demo contact")
+              capture("before-1-home")
+              seek("Demo contact",True)
+              seek("No messages go to a server")
+              capture("before-2-room")
+              seek("Demo contact",True)
+              seek("Media")
+              capture("before-3-info")
+              (out/"provenance.txt").write_text("Source: GitHub Actions run 50336932205, artifact 17244817438. No seeded album or sticker exists in this build. These are baseline captures, not redesigned output.\n")
+          except Exception:
+              capture("failure-last-screen")
+              raise
+          PY
+          sudo chmod 666 /dev/kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save
+          script: |
+            adb install "$(find before-apk -name '*.apk' -type f -print -quit)"
+            python3 before.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: previous-android-actual-screens
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 5
