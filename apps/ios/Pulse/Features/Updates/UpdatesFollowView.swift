@@ -4,7 +4,8 @@ struct UpdatesFollowView:View{
     @ObservedObject var session:PulseSession
     let target:UpdateFollowTarget,onClose:(Bool)->Void
     @State private var card:UpdateFollowCard?
-    @State private var busy=false,refresh=false
+    @State private var busy=false
+    @State private var refresh=false
     @State private var note:String?
     @State private var job:Task<Void,Never>?
     var body:some View{NavigationStack{List{

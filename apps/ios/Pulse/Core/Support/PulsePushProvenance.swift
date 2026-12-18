@@ -93,7 +93,7 @@ struct PulseNativeCallAlert: Equatable, Sendable {
         guard let kind,
               (kind=="call" && source=="go-direct-v1") || (kind=="gcall" && source=="go-group-v1"),
               let call=data["callId"] as? String,call.range(of:"^[a-zA-Z0-9_-]{16,128}$",options:.regularExpression) != nil,
-              kind!="call" || call.utf8.count<=64,
+              kind != "call" || call.utf8.count<=64,
               let room=data["conversationId"] as? String,room.range(of:"^[a-zA-Z0-9_-]{1,128}$",options:.regularExpression) != nil,
               let owner=data["recipientUserId"] as? String,owner.range(of:"^[a-zA-Z0-9_-]{1,128}$",options:.regularExpression) != nil,
               let origin=gatewayOrigin(data["origin"] as? String),

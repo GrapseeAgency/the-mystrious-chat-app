@@ -3656,7 +3656,9 @@ private struct HelpGuideSeal: Shape {
 private struct AnuxeveSupportPanel:View{
  @ObservedObject var session:PulseSession
  @State private var data:AnuxeveSupportReceipt?
- @State private var subject="",requestMessage="",category="help"
+ @State private var subject=""
+ @State private var requestMessage=""
+ @State private var category="help"
  @State private var followedUp=false
  @State private var destination: Destination = .general
  @State private var replyDrafts:[String:String]=[:]

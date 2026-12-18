@@ -597,7 +597,9 @@ private struct UpdateTextComposer: View {
     @State private var draftLanguage:String?
     @State private var draftTopics:[String]=[]
     @State private var missing:Set<String>=[]
-    @State private var confirmRestore=false,editingLabels=false,confirmClose=false
+    @State private var confirmRestore=false
+    @State private var editingLabels=false
+    @State private var confirmClose=false
     @State private var savedCopyVisit:UpdateSavedCopyVisit?
     @State private var savedEditor:UpdateDraftData?
     private var editor:UpdateDraftData{UpdateDraftData(body:bodyText,audience:audience,language:draftLanguage,media:attachments,topics:draftTopics)}
@@ -832,7 +834,8 @@ private struct UpdateDiscussionSheet:View{
     let root:String,onEdited:()->Void
     @Environment(\.scenePhase) private var phase
     @State private var tool:UpdateReplyTool?
-    @State private var headAfterSend=false,reportReceived=false
+    @State private var headAfterSend=false
+    @State private var reportReceived=false
     @State private var saveNotice:String?
     @State private var clipped=false
     @Environment(\.dismiss) var dismiss
@@ -1013,7 +1016,8 @@ private struct UpdateReportSheet:View{
     let onSent:()->Void
     @Environment(\.scenePhase) private var phase
     @Environment(\.dismiss) var dismiss
-    @State private var reason="",details=""
+    @State private var reason=""
+    @State private var details=""
     @State private var busy=false
     @State private var message:String?
     @State private var work:Task<Void,Never>?
@@ -1051,7 +1055,8 @@ private struct UpdateInterestsSheet: View {
     @State private var value:UpdateInterests?
     @State private var selected=Set<String>()
     @State private var error:String?
-    @State private var busy=false, stale=false
+    @State private var busy=false
+    @State private var stale=false
     @State private var confirm:InterestReviewAction?
     @State private var job:Task<Void,Never>?
     private enum InterestReviewAction {case reload,discard}

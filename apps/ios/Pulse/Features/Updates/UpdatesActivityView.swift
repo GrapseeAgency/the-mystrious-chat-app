@@ -23,8 +23,11 @@ private struct ActivityWindowView:View {
     let setFilter:(Bool)->Void,older:(String)->Void,newer:()->Void,open:(UpdateActivityEvent)->Void,close:()->Void
     @State private var rows:[UpdateActivityEvent]=[]
     @State private var selected=Set<String>()
-    @State private var next:String?,note:String?
-    @State private var busy=false,loaded=false,loadFailed=false
+    @State private var next:String?
+    @State private var note:String?
+    @State private var busy=false
+    @State private var loaded=false
+    @State private var loadFailed=false
     @State private var job:Task<Void,Never>?
     var body:some View{List{
         Section{
@@ -99,7 +102,8 @@ private struct ActivityEvidenceView:View{
     @ObservedObject var session:PulseSession
     let item:UpdateActivityEvent,back:()->Void
     @State private var value:UpdateActivityDetail?
-    @State private var failed=false,busy=false
+    @State private var failed=false
+    @State private var busy=false
     @State private var job:Task<Void,Never>?
     var body:some View{List{
         if busy{ProgressView()}

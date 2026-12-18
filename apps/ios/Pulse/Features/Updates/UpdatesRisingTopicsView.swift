@@ -10,9 +10,14 @@ struct UpdatesRisingTopicsView:View{
     let epoch:UUID,back:()->Void
     @Environment(\.scenePhase) private var phase
     @FocusState private var editing:Bool
-    @State private var draft="",topic="",opened=""
-    @State private var seed:UpdateTrendRequest?,page:UpdateTrendPage?
-    @State private var trail=[""],refresh=UUID(),busy=false
+    @State private var draft=""
+    @State private var topic=""
+    @State private var opened=""
+    @State private var seed:UpdateTrendRequest?
+    @State private var page:UpdateTrendPage?
+    @State private var trail=[""]
+    @State private var refresh=UUID()
+    @State private var busy=false
     @State private var problem:String?
     private var current:Bool{phase == .active && session.ownsForegroundSignIn(session.api,epoch:epoch)}
     private var language:String{draft.trimmingCharacters(in:.whitespacesAndNewlines).lowercased()}

@@ -12,8 +12,11 @@ struct UpdatesReportHistoryView:View{
     let epoch:UUID
     @Environment(\.scenePhase) private var phase
     @Environment(\.dismiss) private var dismiss
-    @State private var trail=[UpdateReportReviewPage()],refresh=UUID()
-    @State private var page:UpdateReportHistory?,note:String?,expanded:String?
+    @State private var trail=[UpdateReportReviewPage()]
+    @State private var refresh=UUID()
+    @State private var page:UpdateReportHistory?
+    @State private var note:String?
+    @State private var expanded:String?
     @State private var busy=true
     private var current:Bool{phase == .active && session.ownsForegroundSignIn(session.api,epoch:epoch)}
     private var request:UpdateReportReviewPage{trail.last ?? UpdateReportReviewPage()}

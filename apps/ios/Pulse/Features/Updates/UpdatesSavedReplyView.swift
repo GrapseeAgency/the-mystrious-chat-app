@@ -4,7 +4,8 @@ struct ReplyLibraryControl:View{
     @ObservedObject var session:PulseSession
     let target:UpdateSavedReplyTarget,epoch:UUID,saved:Bool,onSettled:(String)->Void
     @Environment(\.scenePhase) private var phase
-    @State private var ask=false,busy=false
+    @State private var ask=false
+    @State private var busy=false
     @State private var job:Task<Void,Never>?
     private var current:Bool{phase == .active && session.ownsForegroundSignIn(session.api,epoch:epoch)}
     var body:some View{
@@ -41,8 +42,10 @@ struct UpdatesFocusedReplyView:View{
     private var isSaved:Bool{followed==nil}
     private var back:String{isSaved || followed?.surface=="saved" ? "Back to Saved":"Back to feed"}
     @Environment(\.scenePhase) private var phase
-    @State private var proof:ViewedReply?,message:String?
-    @State private var revision=UUID(),busy=true
+    @State private var proof:ViewedReply?
+    @State private var message:String?
+    @State private var revision=UUID()
+    @State private var busy=true
     private var current:Bool{phase == .active && session.ownsForegroundSignIn(session.api,epoch:epoch)}
     private var key:String{[target.root,target.reply,followed?.carrier ?? "",followed?.author ?? "",followed?.surface ?? "saved-reply",followed?.snapshot ?? "",epoch.uuidString,revision.uuidString,current ? "yes":"no"].joined(separator:":")}
     var body:some View{

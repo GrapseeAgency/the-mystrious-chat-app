@@ -8,9 +8,11 @@ struct UpdatesPostLabelsView:View{
     @Environment(\.locale) private var locale
     @Environment(\.scenePhase) private var phase
     @State private var language:String?
-    @State private var selected:[String],query=""
+    @State private var selected:[String]
+    @State private var query=""
     @State private var catalog:[UpdateTopic]?
-    @State private var unavailable=false,retry=UUID()
+    @State private var unavailable=false
+    @State private var retry=UUID()
     init(session:PulseSession,language:String?,topics:[String],apply:@escaping (String?,[String])->Void){
         self.session=session;self.initialTopics=topics;self.apply=apply
         _language=State(initialValue:language?.isEmpty == false ? language : nil)

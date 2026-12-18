@@ -1831,7 +1831,7 @@ public final class PulseSession: ObservableObject {
         guard ownsSignedRoomRead(client, generation: epoch, store: accountStore) else { return }
         profileReplayTask = Task { [weak self] in
             guard let self else { return }
-            func current() -> Bool {
+            @MainActor func current() -> Bool {
                 !Task.isCancelled && self.ownsSignedRoomRead(client, generation: epoch, store: accountStore)
             }
             for intent in PulseSection8Journal.shared.pending(owner: owner) where intent.kind == "profile-patch" {
@@ -2318,7 +2318,7 @@ public final class PulseSession: ObservableObject {
             guard let self, let accountStore else { return false }
             return self.goLiveMode && self.ownsSignedRoomRead(client, generation: epoch, store: accountStore)
         }, foreground: { [weak self] in self?.isForeground == true },
-           connection: { [weak self] ready in self?.voiceRooms?.handle(.connectionState(ready)) },
+           connection: { [weak self] ready in self?.voiceRooms?.handle(.connectionState(connected: ready)) },
            emit: { [weak self] event in self?.handle(event) },
            transmitDenied: { [weak self] room in self?.voiceRooms?.rejectNativeTransmit(room: room) },
            roomUnavailable: { [weak self] room in self?.voiceRooms?.nativeRoomUnavailable(room) },
@@ -2454,7 +2454,7 @@ public final class PulseSession: ObservableObject {
                     repairedRoom = room
                     repair = Task { @MainActor in
                         defer { repair = nil }
-                        func allowed() -> Bool {
+                        @MainActor func allowed() -> Bool {
                             current() && isForeground && goLiveMode
                         }
                         guard allowed() else { return }
@@ -3126,7 +3126,7 @@ public final class PulseSession: ObservableObject {
         callAlertRefreshTicket=ticket
         callAlertRefreshTask=Task{ [weak self] in
             guard let self else{return}
-            func current()->Bool{
+            @MainActor func current()->Bool{
                 !Task.isCancelled && self.ready && self.isForeground &&
                     self.ownsSignedRoomRead(client, generation: epoch, store: accountStore) &&
                     self.callAlertRefreshTicket==ticket

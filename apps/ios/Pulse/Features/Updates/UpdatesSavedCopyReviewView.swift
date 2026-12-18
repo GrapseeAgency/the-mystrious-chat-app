@@ -10,7 +10,8 @@ struct UpdatesSavedCopyReviewView:View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var phase
     @State private var proof:UpdateDraftWindow?
-    @State private var busy=true,loading=UUID()
+    @State private var busy=true
+    @State private var loading=UUID()
     @State private var problem:String?
     @State private var clearing:Task<Void,Never>?
     private var current:Bool{phase == .active && session.ownsForegroundSignIn(session.api,epoch:visit.epoch)}

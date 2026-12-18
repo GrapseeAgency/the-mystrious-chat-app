@@ -6,8 +6,10 @@ struct UpdatesManagedView:View{
     let onClose:(Bool)->Void
     @State private var kind=UpdateRelationKind.following
     @State private var history:[ManagedCursor]=[]
-    @State private var epoch=UUID(),notice:String?
-    @State private var touched=false,writing=false
+    @State private var epoch=UUID()
+    @State private var notice:String?
+    @State private var touched=false
+    @State private var writing=false
     var body:some View{NavigationStack{
         ManagedWindowView(session:session,kind:kind,anchor:history.last,notice:notice,
             setKind:{kind=$0;first(nil)},older:{history.append($0)},newer:{if !history.isEmpty{history.removeLast()}},
@@ -22,7 +24,8 @@ private struct ManagedWindowView:View{
     let setKind:(UpdateRelationKind)->Void,older:(ManagedCursor)->Void,newer:()->Void,restart:(String?)->Void,markWrite:(Bool)->Void,close:()->Void
     @State private var page:UpdateManagedPage?
     @State private var selected:UpdateManagedAccount?
-    @State private var busy=false,failure:String?
+    @State private var busy=false
+    @State private var failure:String?
     @State private var job:Task<Void,Never>?
     var body:some View{List{
         Picker("Relationship",selection:Binding(get:{kind},set:setKind)){

@@ -12,10 +12,12 @@ struct UpdatesCaseCenterView:View {
     @Environment(\.scenePhase) private var phase
     @Environment(\.dismiss) private var dismiss
     @State private var scope=UpdateCaseScope.active
-    @State private var trail=[""],refresh=UUID()
+    @State private var trail=[""]
+    @State private var refresh=UUID()
     @State private var selected:UpdateCaseTarget?
     @State private var page:UpdateAuthorCases?
-    @State private var busy=true,note:String?
+    @State private var busy=true
+    @State private var note:String?
     private var current:Bool{phase == .active && session.ownsForegroundSignIn(session.api,epoch:epoch)}
     private var cursor:String{trail.last ?? ""}
     private var readKey:String{scope.rawValue+":"+cursor+":"+refresh.uuidString+":"+(selected?.id ?? "")+(current ? ":active":":inactive")}
@@ -77,9 +79,12 @@ private struct UpdateCaseDetailView:View {
     @ObservedObject var session:PulseSession
     let epoch:UUID,target:UpdateCaseTarget,back:()->Void
     @Environment(\.scenePhase) private var phase
-    @State private var proof:UpdateAuthorCase?,note:String?
-    @State private var statement="",refresh=UUID()
-    @State private var busy=true,discard=false
+    @State private var proof:UpdateAuthorCase?
+    @State private var note:String?
+    @State private var statement=""
+    @State private var refresh=UUID()
+    @State private var busy=true
+    @State private var discard=false
     @State private var sending:Task<Void,Never>?
     private var current:Bool{phase == .active && session.ownsForegroundSignIn(session.api,epoch:epoch)}
     private var text:String{statement.trimmingCharacters(in:.whitespacesAndNewlines)}

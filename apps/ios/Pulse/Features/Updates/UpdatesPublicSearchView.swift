@@ -3,13 +3,16 @@ import SwiftUI
 struct UpdatesPublicSearchView:View {
     @ObservedObject var session:PulseSession
     let onClose:()->Void
-    @State private var draft="",opened=""
+    @State private var draft=""
+    @State private var opened=""
     @State private var risingEpoch:UUID?
     @State private var submitted:UpdateSearchRequest?
     @State private var trail:[String]=[]
     @State private var page:UpdateSearchPage?
     @State private var error:String?
-    @State private var generation=UUID(),display=UUID(),busy=false
+    @State private var generation=UUID()
+    @State private var display=UUID()
+    @State private var busy=false
     @State private var job:Task<Void,Never>?
     @FocusState private var editing:Bool
     private var phrase:String{draft.trimmingCharacters(in:.whitespacesAndNewlines)}

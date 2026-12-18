@@ -7,7 +7,8 @@ struct UpdatesQuotedOriginalView:View{
     @Environment(\.scenePhase) private var scene
     @Environment(\.dismiss) private var dismiss
     @State private var source:UpdateQuotedSource?
-    @State private var failed=false,retry=UUID()
+    @State private var failed=false
+    @State private var retry=UUID()
     private var current:Bool{scene == .active && session.ownsForegroundSignIn(session.api,epoch:entryEpoch)}
     var body:some View{NavigationStack{ScrollView{
         VStack(alignment:.leading,spacing:10){
