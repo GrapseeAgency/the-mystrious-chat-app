@@ -23,8 +23,8 @@ jobs:
           python3 - <<'PY'
           import json,re,os
           s=json.load(open("qa/android-focus.json")); cases=s["scenes"]
-          assert isinstance(cases,list) and 1<=len(cases)<=5 and len(set(cases))==len(cases)
-          assert all(c in ("home","album","contact","sticker","narrow") for c in cases)
+          assert isinstance(cases,list) and 1<=len(cases)<=6 and len(set(cases))==len(cases)
+          assert all(c in ("home","album","contact","sticker","narrow","offline-media") for c in cases)
           assert isinstance(s["build_run"],int) and s["build_run"]>0 and re.fullmatch("[0-9a-f]{40}",s["source"])
           with open(os.environ["GITHUB_OUTPUT"],"a") as f:
               print("cases="+json.dumps(cases,separators=(",",":")),file=f)
@@ -89,7 +89,9 @@ jobs:
           ) > "proof/process-and-memory-$NATIVE_SCENE.txt" 2>&1 &
           sampler_pid=$!
           trap 'kill "$sampler_pid" 2>/dev/null || true; timeout 5s adb logcat -b crash -d -t 160 > "proof/last-guest-crash-$NATIVE_SCENE.txt" 2>/dev/null || true' EXIT
-          if [[ "$NATIVE_SCENE" == narrow ]]; then
+          if [[ "$NATIVE_SCENE" == offline-media ]]; then
+            python3 apps/android/ci/reference_offline_media.py --output proof/offline-media
+          elif [[ "$NATIVE_SCENE" == narrow ]]; then
             python3 apps/android/ci/reference_large_type.py --fresh-fixture --output proof/narrow
           else
             flags=()
