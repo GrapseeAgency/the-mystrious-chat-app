@@ -287,13 +287,19 @@ class PulseApi(
      * PATCH verb - the conversation flag routes (pin/mute/archive/mark-unread) are
      * PATCH on the wire; POST was the N3-era wrong verb (spec §14 transport fixes).
      */
-    private suspend fun <T> patch(path: String, body: JsonObject?, parse: ((String) -> T)? = null): PulseResult<T> {
+    private suspend fun <T> patch(path: String, body: JsonObject?, parse: ((String) -> T)? = null): PulseResult<T> =
+        patchWhenAllowed(path, body, null, parse)
+
+    private suspend fun <T> patchWhenAllowed(path: String, body: JsonObject?, mayDispatch: (() -> Boolean)?,
+        parse: ((String) -> T)?): PulseResult<T> {
         if (gateway().isBlank()) return offlineFailure
         return try {
             val res = http.patch(url(path)) {
                 contentType(ContentType.Application.Json)
                 if (body != null) setBody(body.toString())
                 authHeader()
+                if (mayDispatch?.invoke() == false)
+                    throw kotlinx.coroutines.CancellationException("The Worldwide boost visit ended before dispatch")
             }
             val text = res.bodyAsText()
             if (res.status.isSuccess()) {
@@ -4876,14 +4882,15 @@ class PulseApi(
         }
 
     suspend fun discoveryBoost(owner:String):PulseResult<app.pulse.protocol.DiscoveryBoostReceipt> =
-        get("/api/anuxeve/discovery/boost"){
+        get("/api/anuxeve/discovery/boost",fresh=true){
             PulseJson.decodeFromString(app.pulse.protocol.DiscoveryBoostReceipt.serializer(),it).confirmed(owner)
         }
-    suspend fun setDiscoveryBoost(owner:String,active:Boolean,revision:Long,discoveryRevision:Long?,clientId:String):PulseResult<app.pulse.protocol.DiscoveryBoostReceipt> =
-        patch("/api/anuxeve/discovery/boost",buildJsonObject {
+    suspend fun setDiscoveryBoost(owner: String, active: Boolean, revision: Long, discoveryRevision: Long?, clientId: String,
+        owns: () -> Boolean): PulseResult<app.pulse.protocol.DiscoveryBoostReceipt> =
+        patchWhenAllowed("/api/anuxeve/discovery/boost",buildJsonObject {
             put("userId",owner);put("active",active);put("expectedRevision",revision);put("clientId",clientId)
             discoveryRevision?.let { put("expectedDiscoveryRevision",it) }
-        }){
+        }, mayDispatch = owns){
             PulseJson.decodeFromString(app.pulse.protocol.DiscoveryBoostReceipt.serializer(),it).confirmed(owner,clientId)
                 .also{r->require(r.revision > revision && (active || !r.active) &&
                     (discoveryRevision == null || r.discoveryRevision == discoveryRevision))}

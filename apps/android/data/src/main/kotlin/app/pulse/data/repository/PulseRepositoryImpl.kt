@@ -12237,8 +12237,13 @@ class PulseRepositoryImpl constructor(
             override suspend fun discoveryBoost(): Result<app.pulse.protocol.DiscoveryBoostReceipt?> =
                 anuxevePreview(inSignedGateway(binding) { it.discoveryBoost(owner) })
 
-            override suspend fun setDiscoveryBoost(active: Boolean, revision: Long, discoveryRevision: Long?, clientId: String) =
-                signedGatewayResult(inSignedGateway(binding) { it.setDiscoveryBoost(owner, active, revision, discoveryRevision, clientId) })
+            override suspend fun setDiscoveryBoost(active: Boolean, revision: Long, discoveryRevision: Long?, clientId: String,
+                owns: () -> Boolean) =
+                signedGatewayResult(inSignedGateway(binding) {
+                    it.setDiscoveryBoost(owner, active, revision, discoveryRevision, clientId) {
+                        owns() && signedGatewayCurrent(binding)
+                    }
+                })
 
             override suspend fun nearbyLiveCapability(revision: Long): Result<app.pulse.protocol.NearbyLiveCapability?> =
                 if (!nearbyHttps) Result.success(null)
@@ -12283,8 +12288,9 @@ class PulseRepositoryImpl constructor(
     override suspend fun discoveryBoost(): Result<app.pulse.protocol.DiscoveryBoostReceipt?> =
         boundExplore()?.discoveryBoost() ?: exploreScopeUnavailable()
 
-    override suspend fun setDiscoveryBoost(active: Boolean, revision: Long, discoveryRevision: Long?, clientId: String) =
-        boundExplore()?.setDiscoveryBoost(active, revision, discoveryRevision, clientId) ?: exploreScopeUnavailable()
+    override suspend fun setDiscoveryBoost(active: Boolean, revision: Long, discoveryRevision: Long?, clientId: String,
+        owns: () -> Boolean) =
+        boundExplore()?.setDiscoveryBoost(active, revision, discoveryRevision, clientId, owns) ?: exploreScopeUnavailable()
 
     override suspend fun anuxeveDiscover(scope: String, query: String, after: String, inRegion: String?, proofRevision: Long?) =
         boundExplore()?.anuxeveDiscover(scope, query, after, inRegion, proofRevision) ?: exploreScopeUnavailable()

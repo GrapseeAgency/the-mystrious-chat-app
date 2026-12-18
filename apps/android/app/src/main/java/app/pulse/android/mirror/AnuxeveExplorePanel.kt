@@ -59,6 +59,7 @@ internal fun AnuxeveExplorePanel(
     repository: PulseRepository,
     owner: String,
     canPresentProfile: () -> Boolean,
+    canPresentBoost: () -> Boolean,
     onProfile: (String) -> Unit,
 ) {
     val epoch = repository.attachmentSessionKey()
@@ -75,7 +76,7 @@ internal fun AnuxeveExplorePanel(
         return
     }
     key(bound) {
-        ScopedExplorePanel(repository, bound, owner, epoch, canPresentProfile, onProfile) {
+        ScopedExplorePanel(repository, bound, owner, epoch, canPresentProfile, canPresentBoost, onProfile) {
             if (signed === bound) signed = null
         }
     }
@@ -84,7 +85,7 @@ internal fun AnuxeveExplorePanel(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseRepository, owner: String, epoch: String?,
-    canPresentProfile: () -> Boolean, onProfile: (String) -> Unit, onClose: () -> Unit) {
+    canPresentProfile: () -> Boolean, canPresentBoost: () -> Boolean, onProfile: (String) -> Unit, onClose: () -> Unit) {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val lifecycleState by lifecycle.currentStateFlow.collectAsState()
     var confirmed by remember(bound,epoch){mutableStateOf<AnuxeveDiscoveryPreference?>(null)}
@@ -429,7 +430,13 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
         }
         if(saved.visibility!="off"){
             if (saved.visibility == "region") Text("People in your chosen region", style=MaterialTheme.typography.titleSmall)
-            if(saved.visibility=="global") DiscoveryBoostControl(bound, owner, epoch) { after="";browseRetry++ }
+            if (saved.visibility == "global") {
+                key(saved.revision) {
+                    DiscoveryBoostControl(bound, owner, epoch, saved.revision, canPresent = {
+                        current() && canPresentBoost() && !busy && !privacyPending() && confirmed == saved
+                    }) { after = ""; browseRetry++ }
+                }
+            }
             val searchKeys = KeyboardOptions(imeAction = ImeAction.Search)
             val searchActions = KeyboardActions(onSearch = { submitSearch() })
             OutlinedTextField(input, { text ->
@@ -521,90 +528,148 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
     }
 }
 
-private data class BoostReview(val boost:Long,val discovery:Long?)
-private data class BoostAttempt(val active:Boolean,val review:BoostReview,val id:String)
+private data class BoostReview(val boost: Long, val discovery: Long?) {
+    constructor(receipt: DiscoveryBoostReceipt) : this(receipt.revision, receipt.discoveryRevision)
+}
+private class BoostConfirmation(val review: BoostReview)
+private data class BoostAttempt(val active: Boolean, val review: BoostReview, val id: String)
+private class BoostSnapshot(val receipt: DiscoveryBoostReceipt, requestedAt: Long) {
+    // Server durations, bounded by the existing signed decoder. Anchoring at
+    // request start is deliberately conservative when the network is slow.
+    val deadline = receipt.activeUntil?.let {
+        requestedAt + java.time.Duration.between(
+            java.time.Instant.parse(receipt.serverTime), java.time.Instant.parse(it),
+        ).toMillis()
+    }
+    fun isFresh() = deadline?.let { android.os.SystemClock.elapsedRealtime() < it } != false
+}
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun DiscoveryBoostControl(account: PulseRepository, owner: String, epoch: String?, onChanged: () -> Unit) {
-    val lifecycle=LocalLifecycleOwner.current.lifecycle
-    val scope=rememberCoroutineScope()
-    var state by remember(account,epoch){mutableStateOf<DiscoveryBoostReceipt?>(null)}
-    var pending by remember(account,epoch){mutableStateOf<BoostAttempt?>(null)}
-    var foreground by remember(account,epoch,lifecycle){mutableStateOf(Any())}
-    var busy by remember(account,epoch){mutableStateOf(false)}
-    var review by remember(account,epoch){mutableStateOf<BoostReview?>(null)}
-    var error by remember(account,epoch){mutableStateOf<String?>(null)}
+private fun DiscoveryBoostControl(
+    account: PulseRepository, owner: String, epoch: String?, savedRevision: Long,
+    canPresent: () -> Boolean, onChanged: () -> Unit,
+) {
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val phase by lifecycle.currentStateFlow.collectAsState()
+    val presentNow by rememberUpdatedState(canPresent)
     val changed by rememberUpdatedState(onChanged)
-    fun current() = epoch!=null && account.attachmentSessionKey()==epoch && account.viewerId==owner
-    suspend fun refresh() {
-        val stamp=foreground
-        val result=account.discoveryBoost()
-        kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        if(current()&&!busy&&foreground===stamp&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)){
-            result.fold(onSuccess={state=it},onFailure={state=null})
-        }
+    val mounted = remember(account, epoch, lifecycle) { java.util.concurrent.atomic.AtomicBoolean(true) }
+    val scope = rememberCoroutineScope()
+    var visit by remember(mounted) { mutableStateOf(Any()) }
+    var snapshot by remember(mounted) { mutableStateOf<BoostSnapshot?>(null) }
+    var pending by remember(mounted) { mutableStateOf<BoostAttempt?>(null) }
+    var work by remember(mounted) { mutableStateOf<BoostAttempt?>(null) }
+    var review by remember(mounted) { mutableStateOf<BoostConfirmation?>(null) }
+    var error by remember(mounted) { mutableStateOf<String?>(null) }
+    var refresh by remember(mounted) { mutableIntStateOf(0) }
+
+    fun visible() = mounted.get() && epoch != null && account.attachmentSessionKey() == epoch &&
+        account.viewerId == owner && lifecycle.currentState == Lifecycle.State.RESUMED && presentNow()
+    fun owns(stamp: Any) = visit === stamp && visible()
+    fun retireVisit() {
+        visit = Any(); snapshot = null; review = null; error = null
+        // A PATCH already dispatched is not undone. A fresh GET, not a new
+        // PATCH, is what becomes visible when the owner returns.
     }
-    LaunchedEffect(account,epoch,lifecycle,busy){
-        if(busy)return@LaunchedEffect
-        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED){
-            while(current()){refresh();delay(15_000)}
-        }
+    fun accept(receipt: DiscoveryBoostReceipt?, started: Long) {
+        val next = receipt?.let { BoostSnapshot(it, started) }?.takeIf { it.isFresh() }
+        snapshot = next
+        if (next == null || !next.receipt.canStart() || review?.review != BoostReview(next.receipt)) review = null
     }
-    DisposableEffect(account,epoch,lifecycle){
-        val observer=LifecycleEventObserver{_,event->
-            if(event==Lifecycle.Event.ON_PAUSE){foreground=Any();review=null;state=null;error=null}
+    val presented = phase == Lifecycle.State.RESUMED && visible()
+    DisposableEffect(mounted, presented) {
+        if (!presented) retireVisit()
+        onDispose {}
+    }
+    DisposableEffect(mounted, lifecycle) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_PAUSE) retireVisit()
         }
         lifecycle.addObserver(observer)
-        onDispose { lifecycle.removeObserver(observer) }
+        onDispose { mounted.set(false); lifecycle.removeObserver(observer) }
     }
-    fun update(enabled:Boolean,reviewed:BoostReview) {
-        val old=state
-        if(!current()||busy||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return
-        if(old==null||old.revision!=reviewed.boost||old.discoveryRevision!=reviewed.discovery||(enabled&&!old.canStart())||(!enabled&&!old.active)){
-            error="Boost changed. Review the latest state before trying again."
-            return
+    val shownVisit = visit
+    val displayed = snapshot
+    LaunchedEffect(mounted, shownVisit, displayed) {
+        val deadline = displayed?.deadline ?: return@LaunchedEffect
+        delay((deadline - android.os.SystemClock.elapsedRealtime()).coerceAtLeast(0L))
+        if (owns(shownVisit) && snapshot === displayed) {
+            snapshot = null; review = null; refresh++
         }
-        val stamp=foreground
-        val attempt=pending?.takeIf{it.active==enabled && it.review==reviewed}
-            ?: BoostAttempt(enabled,reviewed,UUID.randomUUID().toString())
-        pending=attempt;busy=true;error=null
+    }
+    LaunchedEffect(mounted, shownVisit, presented, work, refresh) {
+        if (!presented || work != null) return@LaunchedEffect
+        val readFence = refresh
+        while (owns(shownVisit) && work == null && refresh == readFence) {
+            val started = android.os.SystemClock.elapsedRealtime()
+            val result = account.discoveryBoost()
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            if (owns(shownVisit) && work == null && refresh == readFence) accept(result.getOrNull(), started)
+            delay(15_000)
+        }
+    }
+    fun permits(enabled: Boolean, expected: BoostReview): Boolean {
+        val current = snapshot?.takeIf { it.isFresh() }?.receipt ?: return false
+        return current.eligible && BoostReview(current) == expected &&
+            (if (enabled) current.discoveryRevision == savedRevision && current.canStart() else current.active)
+    }
+    fun update(enabled: Boolean, expected: BoostReview, stamp: Any) {
+        if (!owns(stamp) || work != null || !permits(enabled, expected)) return
+        val attempt = pending?.takeIf { it.active == enabled && it.review == expected }
+            ?: BoostAttempt(enabled, expected, UUID.randomUUID().toString())
+        pending = attempt; work = attempt; refresh++; error = null
         scope.launch {
             try {
-                if(!current()||foreground!==stamp||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@launch
-                val result=account.setDiscoveryBoost(attempt.active,attempt.review.boost,attempt.review.discovery,attempt.id)
+                fun mayDispatch() = owns(stamp) && work === attempt && permits(enabled, expected)
+                if (!mayDispatch()) return@launch
+                val started = android.os.SystemClock.elapsedRealtime()
+                val result = account.setDiscoveryBoost(enabled, expected.boost, expected.discovery, attempt.id, ::mayDispatch)
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                if(!current()||foreground!==stamp)return@launch
-                result.fold(onSuccess={
-                    pending=null
-                    if(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)){state=it;changed()}
-                },onFailure={error=it.message?:"Boost not confirmed. Try again."})
-            } finally { busy=false }
+                if (!owns(stamp) || work !== attempt) return@launch
+                result.fold(onSuccess = {
+                    pending = null
+                    accept(it, started)
+                    changed()
+                }, onFailure = {
+                    snapshot = null
+                    error = "Boost wasn’t confirmed. Check its latest state before trying again."
+                })
+            } finally { if (work === attempt) work = null }
         }
     }
-    val info=state ?: run{
-        if(error!=null)Text(error.orEmpty(),color=MaterialTheme.colorScheme.error)
-        return
-    }
-    if(!info.eligible)return
-    Text("Worldwide boost",style=MaterialTheme.typography.titleSmall)
+    if (!presented) return
+    val info = displayed?.takeIf { it.isFresh() }?.receipt
+    error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+    if (work != null) LinearProgressIndicator(Modifier.fillMaxWidth())
+    if (info == null || !info.eligible) return
+    Text("Worldwide boost", style = MaterialTheme.typography.titleSmall)
+    val reviewed = BoostReview(info)
+    val prompt = review
     when {
         info.active -> {
             Text("Your free spotlight is active.")
-            TextButton(onClick={update(false,BoostReview(info.revision,info.discoveryRevision))},enabled=!busy){Text("End boost")}
+            TextButton(enabled = work == null, onClick = { update(false, reviewed, shownVisit) }) { Text("End boost") }
         }
-        info.canStart() -> TextButton(onClick={review=BoostReview(info.revision,info.discoveryRevision)},enabled=!busy){Text("Boost for 30 minutes")}
-        info.discoveryRevision == null -> Text("Starting a boost isn’t available on this server.",style=MaterialTheme.typography.bodySmall)
-        else -> Text("Your next free boost is available 24 hours after your last start.",style=MaterialTheme.typography.bodySmall)
-    }
-    if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
-    error?.let{Text(it,color=MaterialTheme.colorScheme.error)}
-    review?.let{reviewed->
-        AlertDialog(
-            onDismissRequest={review=null},
-            title={Text("Start a free Worldwide boost?")},
-            text={Text("Your profile can appear in Worldwide spotlights for 30 minutes. This costs nothing. You can end it any time.")},
-            confirmButton={TextButton(onClick={review=null;update(true,reviewed)}){Text("Start boost")}},
-            dismissButton={TextButton(onClick={review=null}){Text("Cancel")}},
-        )
+        prompt != null && prompt.review == reviewed && permits(true, reviewed) -> {
+            Text("Your profile can appear in Worldwide spotlights for 30 minutes, at no cost. You can end it any time.",
+                style = MaterialTheme.typography.bodySmall)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(enabled = work == null, onClick = {
+                    if (owns(shownVisit) && review === prompt) {
+                        review = null
+                        update(true, prompt.review, shownVisit)
+                    }
+                }) { Text("Start boost") }
+                TextButton(onClick = { if (review === prompt) review = null }) { Text("Cancel") }
+            }
+        }
+        permits(true, reviewed) -> TextButton(enabled = work == null, onClick = {
+            if (owns(shownVisit) && work == null && permits(true, reviewed)) review = BoostConfirmation(reviewed)
+        }) { Text("Boost for 30 minutes") }
+        info.discoveryRevision == null ->
+            Text("Starting a boost isn’t available on this server.", style = MaterialTheme.typography.bodySmall)
+        info.discoveryRevision == savedRevision ->
+            Text("Your next free boost is available 24 hours after your last start.", style = MaterialTheme.typography.bodySmall)
     }
 }

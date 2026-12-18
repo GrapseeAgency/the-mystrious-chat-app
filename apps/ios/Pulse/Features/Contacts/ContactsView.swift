@@ -844,10 +844,14 @@ struct AnuxeveExplorePanel: View {
                                     .accessibilityAddTraits(.isHeader)
                             }
                             if confirmed?.visibility=="global" {
-                                DiscoveryBoostControl(session:session, gatewayAPI:session.api, ownerEpoch:session.sessionGeneration) {
-                                    if currentSettings { after="";browseRetry+=1 }
-                                }
-                                .id(scopeGeneration)
+                                DiscoveryBoostControl(session:session, gatewayAPI:session.api,
+                                    ownerEpoch:session.sessionGeneration, savedRevision:saved.revision, canPresent:{
+                                        showingProfileReview && !privacyPending && saveIntent == nil &&
+                                        confirmed?.visibility == "global" && confirmed?.revision == saved.revision
+                                    }, onChanged:{
+                                        if currentSettings { after="";browseRetry+=1 }
+                                    })
+                                    .id("\(scopeGeneration):boost:\(saved.revision)")
                             }
                             let fieldIssue = exploreSearchIssue(needle)
                             TextField("Name or @username", text: Binding(get: { input }, set: { value in
@@ -1758,102 +1762,174 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
 }
 
 @MainActor
-private struct DiscoveryBoostControl:View {
-    @ObservedObject var session:PulseSession
+private struct DiscoveryBoostControl: View {
+    @ObservedObject var session: PulseSession
     let gatewayAPI: PulseAPIClient
     let ownerEpoch: UUID
-    var onChanged:()->Void
+    let savedRevision: Int
+    let canPresent: @MainActor () -> Bool
+    let onChanged: () -> Void
+    @ObservedObject private var appLock = PulseAppLock.shared
     @Environment(\.scenePhase) private var scenePhase
-    @State private var state:DiscoveryBoostReceipt?
-    @State private var pending:Attempt?
-    @State private var work:Attempt?
-    @State private var confirm=false
-    @State private var reviewedRevision:Review?
-    @State private var foreground=UUID()
-    @State private var error:String?
-    private struct Review:Equatable {
-        let boost:Int
-        let discovery:Int?
-        init(_ state:DiscoveryBoostReceipt) { boost=state.revision;discovery=state.discoveryRevision }
+    @Environment(\.dynamicTypeSize) private var textSize
+    @State private var mounted = false
+    @State private var snapshot: Snapshot?
+    @State private var pending: Attempt?
+    @State private var work: Attempt?
+    @State private var review: Confirmation?
+    @State private var visit = UUID()
+    @State private var refresh = UUID()
+    @State private var error: String?
+
+    private struct Review: Hashable, Sendable {
+        let boost: Int, discovery: Int?
+        init(boost: Int, discovery: Int?) { self.boost = boost; self.discovery = discovery }
+        init(_ state: DiscoveryBoostReceipt) { self.init(boost: state.revision, discovery: state.discoveryRevision) }
     }
-    private struct Attempt:Equatable {
-        let active:Bool,review:Review,id:String,owner:String,epoch:UUID,gateway:URL,foreground:UUID
+    private struct Confirmation {
+        let review: Review
+        let id = UUID()
+    }
+    private struct Attempt: Hashable, Sendable {
+        let active: Bool, review: Review, id: String, visit: UUID
+    }
+    private struct Snapshot {
+        let id = UUID()
+        let receipt: DiscoveryBoostReceipt
+        let deadline: ContinuousClock.Instant?
+        init(_ receipt: DiscoveryBoostReceipt, requestedAt: ContinuousClock.Instant) {
+            self.receipt = receipt
+            // Anchor the signed duration to request start, not the phone wall
+            // clock or response arrival, so a slow read cannot extend the boost.
+            if let now = PulseFormat.date(receipt.serverTime), let end = receipt.activeUntil.flatMap(PulseFormat.date) {
+                deadline = requestedAt.advanced(by: .milliseconds(Int(end.timeIntervalSince(now) * 1000)))
+            } else { deadline = nil }
+        }
+        var isFresh: Bool { deadline.map { ContinuousClock().now < $0 } ?? true }
+    }
+    private struct Poll: Hashable {
+        let visit: UUID, refresh: UUID, visible: Bool, working: Bool
     }
 
-    var body:some View {
-        VStack(alignment:.leading,spacing:5){
-            if current(ownerEpoch, gatewayAPI), let state,state.eligible {
-                Text("Worldwide boost").font(.subheadline.weight(.semibold))
-                if state.active {
-                    Text("Your free spotlight is active.").font(.caption)
-                    Button("End boost"){update(false,reviewed:Review(state))}.disabled(work != nil)
-                } else if state.canStart {
-                    Button("Boost for 30 minutes"){reviewedRevision=Review(state);confirm=true}.disabled(work != nil)
-                } else if state.discoveryRevision == nil {
-                    Text("Starting a boost isn’t available on this server.").font(.caption)
-                } else {
-                    Text("Your next free boost is available 24 hours after your last start.").font(.caption)
+    private var visible: Bool {
+        mounted && !appLock.needsLock && scenePhase == .active && session.isForeground &&
+            UIApplication.shared.applicationState == .active && canPresent() && session.sessionGeneration == ownerEpoch && session.viewer?.id == gatewayAPI.userId &&
+            session.api.baseURL == gatewayAPI.baseURL && session.api.authToken == gatewayAPI.authToken &&
+            gatewayAPI.authToken?.isEmpty == false
+    }
+    private func owns(_ stamp: UUID) -> Bool { !Task.isCancelled && visit == stamp && visible }
+    private func retireVisit() {
+        visit = UUID(); snapshot = nil; review = nil; error = nil
+        // Leave a possibly dispatched PATCH alone. Only GET on return.
+    }
+    private func accept(_ receipt: DiscoveryBoostReceipt?, started: ContinuousClock.Instant) {
+        let next = receipt.map { Snapshot($0, requestedAt: started) }
+        snapshot = next?.isFresh == true ? next : nil
+        if let receipt = snapshot?.receipt, receipt.canStart, review?.review == Review(receipt) { return }
+        review = nil
+    }
+    private func permits(_ active: Bool, _ expected: Review) -> Bool {
+        guard let snapshot, snapshot.isFresh, snapshot.receipt.eligible, Review(snapshot.receipt) == expected else { return false }
+        return active ? snapshot.receipt.discoveryRevision == savedRevision && snapshot.receipt.canStart : snapshot.receipt.active
+    }
+
+    var body: some View {
+        let shownVisit = visit
+        let shown = snapshot
+        let poll = Poll(visit: shownVisit, refresh: refresh, visible: visible, working: work != nil)
+        return VStack(alignment: .leading, spacing: 5) {
+            if visible {
+                if let shown, shown.isFresh, shown.receipt.eligible {
+                    let info = shown.receipt, expected = Review(shown.receipt)
+                    Text("Worldwide boost").font(.subheadline.weight(.semibold))
+                    if info.active {
+                        Text("Your free spotlight is active.").font(.caption)
+                        Button("End boost") { update(false, reviewed: expected, stamp: shownVisit) }.disabled(work != nil)
+                    } else if let prompt = review, prompt.review == expected, permits(true, expected) {
+                        Text("Your profile can appear in Worldwide spotlights for 30 minutes, at no cost. You can end it any time.")
+                            .font(.caption)
+                        let actions = textSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+                            : AnyLayout(HStackLayout(spacing: 12))
+                        actions {
+                            Button("Start boost") {
+                                guard owns(shownVisit), review?.id == prompt.id else { return }
+                                review = nil
+                                update(true, reviewed: prompt.review, stamp: shownVisit)
+                            }.disabled(work != nil)
+                            Button("Cancel", role: .cancel) {
+                                if review?.id == prompt.id { review = nil }
+                            }
+                        }
+                    } else if permits(true, expected) {
+                        Button("Boost for 30 minutes") {
+                            if owns(shownVisit), work == nil, permits(true, expected) { review = Confirmation(review: expected) }
+                        }.disabled(work != nil)
+                    } else if info.discoveryRevision == nil {
+                        Text("Starting a boost isn’t available on this server.").font(.caption)
+                    } else if info.discoveryRevision == savedRevision {
+                        Text("Your next free boost is available 24 hours after your last start.").font(.caption)
+                    }
                 }
                 if work != nil { ProgressView() }
-            }
-            if let error { Text(error).font(.caption).foregroundStyle(.secondary) }
-        }
-        .onChange(of:scenePhase){_,phase in
-            if phase != .active{foreground=UUID();confirm=false;reviewedRevision=nil;state=nil;error=nil}
-        }
-        .onChange(of:session.sessionGeneration){_,_ in
-            foreground=UUID();confirm=false;reviewedRevision=nil;state=nil;pending=nil;work=nil;error=nil
-        }
-        .confirmationDialog("Start a free Worldwide boost?",isPresented:$confirm,titleVisibility:.visible,presenting:reviewedRevision){reviewed in
-            Button("Start boost"){reviewedRevision=nil;update(true,reviewed:reviewed)}
-            Button("Cancel",role:.cancel){reviewedRevision=nil}
-        } message: {_ in
-            Text("Your profile can appear in Worldwide spotlights for 30 minutes. This costs nothing. You can end it any time.")
-        }
-        .task(id:"\(session.sessionGeneration):\(scenePhase):\(work != nil)"){
-            guard scenePhase == .active,work==nil else{return}
-            let epoch=ownerEpoch,api=gatewayAPI,stamp=foreground
-            while current(epoch,api),foreground==stamp {
-                do {
-                    let fresh=try await api.discoveryBoost()
-                    if current(epoch,api),foreground==stamp,work==nil,scenePhase == .active{state=fresh}
-                }catch{
-                    if current(epoch,api),foreground==stamp,work==nil,scenePhase == .active{state=nil}
-                }
-                do{try await Task.sleep(nanoseconds:15_000_000_000)}catch{return}
+                if let error { Text(error).font(.caption).foregroundStyle(.secondary) }
             }
         }
-        .task(id:work){
-            guard let attempt=work else{return}
-            let epoch=attempt.epoch,api=gatewayAPI
-            defer{if work==attempt{work=nil}}
-            guard scenePhase == .active,foreground==attempt.foreground,api.userId==attempt.owner,api.baseURL==attempt.gateway,current(epoch,api) else{return}
+        .onAppear { mounted = true }
+        .onDisappear { mounted = false; retireVisit() }
+        .onChange(of: visible) { _, active in if !active { retireVisit() } }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification)) { _ in retireVisit() }
+        .task(id: shown?.id) {
+            guard let shown, let deadline = shown.deadline else { return }
+            do { try await ContinuousClock().sleep(until: deadline, tolerance: .zero) } catch { return }
+            if owns(shownVisit), snapshot?.id == shown.id {
+                snapshot = nil; review = nil; refresh = UUID()
+            }
+        }
+        .task(id: poll) {
+            guard poll.visible, !poll.working else { return }
+            while owns(poll.visit), work == nil, refresh == poll.refresh {
+                let started = ContinuousClock().now
+                let fresh = try? await gatewayAPI.discoveryBoost()
+                if owns(poll.visit), work == nil, refresh == poll.refresh { accept(fresh, started: started) }
+                do { try await Task.sleep(nanoseconds: 15_000_000_000) } catch { return }
+            }
+        }
+        .task(id: work) {
+            guard let attempt = work else { return }
+            defer { if work == attempt { work = nil } }
+            guard mayDispatch(attempt) else { return }
+            let started = ContinuousClock().now
             do {
-                let receipt=try await api.setDiscoveryBoost(active:attempt.active,revision:attempt.review.boost,discoveryRevision:attempt.review.discovery,clientId:attempt.id)
-                guard current(epoch,api),foreground==attempt.foreground else{return}
-                pending=nil
-                if scenePhase == .active{state=receipt;onChanged()}
-            } catch let failure as PulseAPIClient.Failure {
-                if current(epoch,api),foreground==attempt.foreground{self.error=failure.message ?? "Boost not confirmed. Try again."}
+                let receipt = try await gatewayAPI.setDiscoveryBoost(active: attempt.active, revision: attempt.review.boost,
+                    discoveryRevision: attempt.review.discovery, clientId: attempt.id, mayDispatch: {
+                        mayDispatch(attempt)
+                    })
+                guard owns(attempt.visit), work == attempt else { return }
+                pending = nil
+                accept(receipt, started: started)
+                onChanged()
+            } catch is CancellationError {
+                return
             } catch {
-                if current(epoch,api),foreground==attempt.foreground{self.error="Boost not confirmed. Try again."}
+                if owns(attempt.visit), work == attempt {
+                    snapshot = nil
+                    self.error = "Boost wasn’t confirmed. Check its latest state before trying again."
+                }
             }
         }
     }
-    private func update(_ active:Bool,reviewed:Review){
-        guard work==nil,scenePhase == .active,current(ownerEpoch,gatewayAPI),let owner=session.viewer?.id else{return}
-        guard let state,Review(state)==reviewed,(active ? state.canStart:state.active) else{
-            error="Boost changed. Review the latest state before trying again.";return
-        }
-        let epoch=ownerEpoch,gateway=gatewayAPI.baseURL
-        let attempt=pending.flatMap{
-            $0.active==active && $0.review==reviewed && $0.owner==owner && $0.epoch==epoch && $0.gateway==gateway && $0.foreground==foreground ? $0:nil
-        } ?? Attempt(active:active,review:reviewed,id:UUID().uuidString.lowercased(),owner:owner,epoch:epoch,gateway:gateway,foreground:foreground)
-        pending=attempt;work=attempt;error=nil
+
+    private func mayDispatch(_ attempt: Attempt) -> Bool {
+        owns(attempt.visit) && work == attempt && permits(attempt.active, attempt.review)
     }
-    private func current(_ epoch:UUID,_ api:PulseAPIClient)->Bool{
-        !Task.isCancelled && epoch == ownerEpoch && session.sessionGeneration == epoch && session.viewer?.id == api.userId &&
-            session.api.baseURL == api.baseURL && session.api.authToken == api.authToken && api.authToken?.isEmpty == false
+    private func update(_ active: Bool, reviewed: Review, stamp: UUID) {
+        guard owns(stamp), work == nil, permits(active, reviewed) else { return }
+        let reuse = pending.flatMap {
+            $0.active == active && $0.review == reviewed ? $0.id : nil
+        }
+        let attempt = Attempt(active: active, review: reviewed,
+                              id: reuse ?? UUID().uuidString.lowercased(), visit: stamp)
+        pending = attempt; work = attempt; refresh = UUID(); error = nil
     }
 }
 

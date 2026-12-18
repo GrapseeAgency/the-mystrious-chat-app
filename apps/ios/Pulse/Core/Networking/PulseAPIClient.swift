@@ -3874,15 +3874,16 @@ public struct PulseAPIClient: Sendable {
     }
     func discoveryBoost() async throws -> DiscoveryBoostReceipt? {
         do {
-            let status:DiscoveryBoostReceipt=try await get("/api/anuxeve/discovery/boost", rejectsRedirects: true)
+            let status:DiscoveryBoostReceipt=try await signedFreshRead("/api/anuxeve/discovery/boost")
             guard status.confirmed(owner:userId) else{throw CocoaError(.coderInvalidValue)}
             return status
         } catch let error as Failure where error.status == 404 { return nil }
     }
-    func setDiscoveryBoost(active:Bool,revision:Int,discoveryRevision:Int?,clientId:String) async throws -> DiscoveryBoostReceipt {
+    func setDiscoveryBoost(active:Bool,revision:Int,discoveryRevision:Int?,clientId:String,
+                           mayDispatch: @escaping @MainActor @Sendable () -> Bool) async throws -> DiscoveryBoostReceipt {
         var body:[String:Any]=["userId":userId,"active":active,"expectedRevision":revision,"clientId":clientId]
         if let discoveryRevision { body["expectedDiscoveryRevision"]=discoveryRevision }
-        let raw=try await patchRaw("/api/anuxeve/discovery/boost",body:body,rejectsRedirects:true)
+        let raw=try await patchRaw("/api/anuxeve/discovery/boost",body:body,rejectsRedirects:true,mayDispatch:mayDispatch)
         let receipt=try decoder.decode(DiscoveryBoostReceipt.self,from:raw)
         guard receipt.confirmed(owner:userId,operation:clientId),receipt.revision>revision,
               discoveryRevision == nil || receipt.discoveryRevision == discoveryRevision,
@@ -8202,12 +8203,13 @@ public struct PulseAPIClient: Sendable {
         return try await send(request, timeoutCap: timeoutCap, rejectsRedirects: rejectsRedirects, mayDispatch: mayDispatch)
     }
 
-    private func patchRaw(_ path: String, body: [String: Any], rejectsRedirects: Bool = false) async throws -> Data {
+    private func patchRaw(_ path: String, body: [String: Any], rejectsRedirects: Bool = false,
+                          mayDispatch: (@MainActor @Sendable () -> Bool)? = nil) async throws -> Data {
         var request = URLRequest(url: url(path))
         request.httpMethod = "PATCH"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.httpBody = try JSONSerialization.data(withJSONObject: body)
-        return try await send(request, rejectsRedirects: rejectsRedirects)
+        return try await send(request, rejectsRedirects: rejectsRedirects, mayDispatch: mayDispatch)
     }
 
     /// Wave 6 - PUT with a JSON body (folder membership full-replace).

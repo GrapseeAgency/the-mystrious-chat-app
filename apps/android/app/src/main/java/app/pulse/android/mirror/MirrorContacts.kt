@@ -219,7 +219,8 @@ internal fun MirrorContacts(
         ) {
             item(key="anuxeve-global"){AnuxeveGlobalChatPanel(repository,viewerId,canPresentGlobalChat)}
             item(key = "anuxeve-explore") {
-                AnuxeveExplorePanel(repository, viewerId, canPresentExploreProfile, onOpenExploreProfile)
+                AnuxeveExplorePanel(repository, viewerId, canPresentExploreProfile,
+                    canPresentGlobalChat, onOpenExploreProfile)
             }
             if (others.isEmpty()) {
                 item(key = "empty") {
