@@ -602,7 +602,7 @@ struct AnuxeveDmDeletionSection: View {
                 }
                 guard intent == nil, let store = session.store else { return }
                 let epoch = session.sessionGeneration, api = session.api, attempt = retry
-                func current() -> Bool {
+                @MainActor func current() -> Bool {
                     !Task.isCancelled && retry == attempt && scenePhase == .active && session.isForeground && session.ready && intent==nil &&
                         session.ownsSignedRoomRead(api, generation: epoch, store: store)
                 }

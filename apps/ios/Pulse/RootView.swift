@@ -120,11 +120,11 @@ struct RootView: View {
         prefs.appearance == "dark" || (prefs.appearance == "system" && systemScheme == .dark)
     }
 
-    // R12 - the monolithic body exceeded Swift's type-check budget in
-    // release batches; the view tree is unchanged, but each layer now
-    // type-checks as its own small expression (body → shell → panels).
+    // Keep the live shell and each modifier in its original order while keeping
+    // individual SwiftUI constraint systems small enough for Xcode to resolve.
+    var body: some View { shellWithNavigationObservers }
 
-    var body: some View {
+    private var rootLayers: some View {
         ZStack {
             if prefs.uiTheme.seasonalAppearance != nil {
                 PulseSeasonalBackdrop().ignoresSafeArea()
@@ -141,6 +141,10 @@ struct RootView: View {
 
             ParticleOverlayView(bus: session.particles)
         }
+    }
+
+    private var shellWithInteractionTracking: some View {
+        rootLayers
         .background {
             AnuxeveInteractionProbe { [weak session] in session?.noteForegroundInteraction() }
                 .frame(width: 0, height: 0)
@@ -158,6 +162,10 @@ struct RootView: View {
         .task(id: "\(session.sessionGeneration):\(session.ready):\(scenePhase)") {
             if scenePhase == .active, session.ready { await session.observeIncomingSparkCount() }
         }
+    }
+
+    private var shellWithEnvironment: some View {
+        shellWithInteractionTracking
         .environment(\.exploreProfileShellAllowsNavigation, canPresentExploreProfile)
         .environment(\.pulseBotanicalTheme, prefs.uiTheme)
         .environment(\.pulseAnimationIntensity,prefs.animationIntensity)
@@ -173,6 +181,10 @@ struct RootView: View {
         // explicit font (SF Rounded floor; iOS 17 target covers the 16.1 API).
         .fontDesign(.rounded)
         .preferredColorScheme(colorScheme)
+    }
+
+    private var shellWithPlatformPresentation: some View {
+        shellWithEnvironment
         // R14 5-b - deep links now mount at the ROOT (the login route must
         // reach the app pre-identity; every other route re-checks the viewer
         // inside handleDeepLink exactly like before).
@@ -186,107 +198,11 @@ struct RootView: View {
         .fullScreenCover(isPresented: $appLock.needsLock) {
             PulseAppLockView()
         }
-        .onAppear {
-            // Wave 8 - prefs handoff: incoming attention gate, settings PATCH
-            // funnel, quiet-gate refresh (idempotent, closures attach once).
-            session.attach(prefs: prefs)
-            session.setShellReadObscured(shellObscuresReading)
-            PulseReminderNotificationDelegate.shared.handlesForegroundMessage = { [weak session] owner in
-                session?.viewer?.id == owner && session?.ready == true && session?.isForeground == true && session?.connected == true
-            }
-            PulseReminderNotificationDelegate.shared.foregroundNativeRing = { [weak session, weak prefs] alert in
-                guard let session, let prefs else { return [] }
-                let api = session.api, generation = session.sessionGeneration, store = session.store
-                func canPresent() -> Bool {
-                    guard session.ready, session.isForeground,
-                          session.ownsSignedRoomRead(api, generation: generation, store: store),
-                          alert.validFor(owner: session.viewer?.id, gateway: session.api.baseURL.absoluteString),
-                          !PulseAppLock.shared.needsLock,
-                          PulsePushRegistrationCenter.shared.permitsNativeAttention(owner: alert.recipient, origin: alert.origin),
-                          !prefs.isQuietHoursNow, prefs.presenceMode != "dnd",
-                          !Self.mutedForForegroundAlert(alert.roomId, in: session) else { return false }
-                    if alert.kind == "gcall", let ring = session.groupCallEngine?.ring,
-                       ring.conversationId == alert.roomId, ring.callId == alert.callId { return false }
-                    if alert.kind == "call", let call = session.callEngine,
-                       call.state == .incomingRinging, call.activeCallId == alert.callId,
-                       call.activeCallConversationId == alert.roomId { return false }
-                    return true
-                }
-                guard canPresent() else { return [] }
-                do {
-                    guard let until = try await api.nativeCallAlertState(alert, timeoutCap: 0.9),
-                          until > Date() else { return [] }
-                } catch is CancellationError { return [] }
-                catch { /* Unreachable or unsupported gateway: keep the safe generic fallback. */ }
-                guard !Task.isCancelled, canPresent() else { return [] }
-                return prefs.soundOn && prefs.notifSound ? [.banner, .list, .sound] : [.banner, .list]
-            }
-            // Go snapshots do not produce socket arrival banners, so APNs
-            // owns this foreground alert unless the conversation is visible.
-            PulseReminderNotificationDelegate.shared.foregroundCanonicalMessage = { [weak session, weak prefs] owner, origin, room, priority in
-                guard let session, let prefs, session.ready, session.viewer?.id == owner,
-                      PulsePushRegistrationCenter.shared.permitsNativeAttention(owner: owner, origin: origin) else { return [] }
-                if session.isReadingPushConversation(room) || prefs.presenceMode == "dnd" ||
-                    (!priority && prefs.isQuietHoursNow) || Self.mutedForForegroundAlert(room, in: session) { return [] }
-                if prefs.soundOn, prefs.notifSound { return [.banner, .list, .sound] }
-                return [.banner, .list]
-            }
-            session.setForeground(scenePhase == .active)
-            if scenePhase != .active { PulseMessageAlertFeedback.ceaseVibration() }
-            // 3-d - push handoff: the registration center reads the live API
-            // client through this closure (rebuilt per gateway override +
-            // identity). attach re-arms any pending token → server POST.
-            PulsePushRegistrationCenter.shared.attach { [weak session] in session?.api }
-            // R10-b - quick-reply handoff: the coordinator reads the live
-            // session through the SAME seam the push registration center
-            // uses, and opens rooms through the standard linked-room bridge
-            // (pendingLinkedRoomId → openLinkedRoom below).
-            PulseQuickReplyCoordinator.shared.attach { [weak session] in session }
-            PulseQuickReplyCoordinator.shared.onOpenRoom = { [weak session] conversationId in
-                session?.pendingLinkedRoomId = conversationId
-            }
-            // Section 13 item 13(d) - the app-lock escape hatch flips the
-            // PERSISTED toggle through prefs so the Settings mirror follows.
-            appLock.onEmergencyDisable = { prefs.setAppLockEnabled(false) }
-            // R4-A item 3 - mirror the nav style on attach (onChange below
-            // keeps the mirror live after Appearance picks).
-            // System Reduce Motion AND the in-app reducedMotion pref both calm
-            // the ambient particles (the prefs toggle PATCHes to the server).
-            session.particles.reduceMotionDisabled = quietDecorations
-            // R2-D - mirror the design language into the token set (the
-            // settings picker flips prefs.uiTheme; every PulseTheme-fed view
-            // swaps with it).
-            PulseTheme.activeUiTheme = prefs.uiTheme
-            // Bootstrap the live layer when identity already exists.
-            if !didBootstrap, let viewer = prefs.viewer {
-                didBootstrap = true
-                session.start(as: viewer)
+        .onAppear { prepareRootSession() }
+    }
 
-            }
-            // R42 - a pending external share from the share extension (or a
-            // previous process death) presents on launch.
-            rescanShareInInbox()
-            // R2-D - reminder-notification taps route like pulse://room: the
-            // delegate (registered in PulseApp.init) parses the userInfo into
-            // PulseDeepLink.room and hands it over through the session bridge.
-            // Cold-start taps that landed before this closure existed are
-            // replayed from the delegate's handoff slot.
-            PulseReminderNotificationDelegate.shared.onDeepLink = { link in
-                if case .room(let conversationId, let messageId) = link {
-                    openLinkedRoom(conversationId, jumpMessageId: messageId)
-                }
-            }
-            PulseReminderNotificationDelegate.shared.onMessageNotificationTap = { messageNotificationTap = $0 }
-            if let tap = PulseReminderNotificationDelegate.shared.consumeMessageNotificationTap() {
-                messageNotificationTap = tap
-            }
-            PulseReminderNotificationDelegate.shared.onNativeCallAlert = receiveNativeCallAlert
-            if let alert=PulseReminderNotificationDelegate.shared.consumeNativeCallAlert(){receiveNativeCallAlert(alert)}
-            if let tapped = PulseReminderNotificationDelegate.shared.consumeLastTappedLink(),
-               case .room(let conversationId, let messageId) = tapped {
-                openLinkedRoom(conversationId, jumpMessageId: messageId)
-            }
-        }
+    private var shellWithNotificationRoutes: some View {
+        shellWithPlatformPresentation
         .task(id:nativeCallAlertTaskKey){tryOpenNativeCallAlert()}
         .task(id: "\(messageNotificationTap?.id.uuidString ?? "")|\(session.sessionGeneration)|\(session.ready)|\(scenePhase)|\(appLock.needsLock)") {
             guard let tap = messageNotificationTap else { return }
@@ -297,6 +213,10 @@ struct RootView: View {
                   !PulsePushProvenance.isForeign(stamped: tap.origin, configured: session.api.baseURL.absoluteString) else { return }
             openLinkedRoom(tap.room, jumpMessageId: tap.message, messageTap: tap)
         }
+    }
+
+    private var shellWithLifecycleObservers: some View {
+        shellWithNotificationRoutes
         .onChange(of: session.ready) { _, ready in
             guard ready else { return }
             rescanShareInInbox()
@@ -341,6 +261,10 @@ struct RootView: View {
                 break
             }
         }
+    }
+
+    private var shellWithNavigationObservers: some View {
+        shellWithLifecycleObservers
         // R2-D - the shared linked-room bridge: reminder-notification taps
         // (delegate) AND calls-history row taps land here and follow the
         // exact pulse://room path (fetch detail → Chats tab → open room).
@@ -397,6 +321,108 @@ struct RootView: View {
                 PulseHaptics.tap()
                 newChatOpen = true
             }
+        }
+    }
+
+    private func prepareRootSession() {
+        // Wave 8 - prefs handoff: incoming attention gate, settings PATCH
+        // funnel, quiet-gate refresh (idempotent, closures attach once).
+        session.attach(prefs: prefs)
+        session.setShellReadObscured(shellObscuresReading)
+        PulseReminderNotificationDelegate.shared.handlesForegroundMessage = { [weak session] owner in
+            session?.viewer?.id == owner && session?.ready == true && session?.isForeground == true && session?.connected == true
+        }
+        PulseReminderNotificationDelegate.shared.foregroundNativeRing = { [weak session, weak prefs] alert in
+            guard let session, let prefs else { return [] }
+            let api = session.api, generation = session.sessionGeneration, store = session.store
+            @MainActor func canPresent() -> Bool {
+                guard session.ready, session.isForeground,
+                      session.ownsSignedRoomRead(api, generation: generation, store: store),
+                      alert.validFor(owner: session.viewer?.id, gateway: session.api.baseURL.absoluteString),
+                      !PulseAppLock.shared.needsLock,
+                      PulsePushRegistrationCenter.shared.permitsNativeAttention(owner: alert.recipient, origin: alert.origin),
+                      !prefs.isQuietHoursNow, prefs.presenceMode != "dnd",
+                      !Self.mutedForForegroundAlert(alert.roomId, in: session) else { return false }
+                if alert.kind == "gcall", let ring = session.groupCallEngine?.ring,
+                   ring.conversationId == alert.roomId, ring.callId == alert.callId { return false }
+                if alert.kind == "call", let call = session.callEngine,
+                   call.state == .incomingRinging, call.activeCallId == alert.callId,
+                   call.activeCallConversationId == alert.roomId { return false }
+                return true
+            }
+            guard canPresent() else { return [] }
+            do {
+                guard let until = try await api.nativeCallAlertState(alert, timeoutCap: 0.9),
+                      until > Date() else { return [] }
+            } catch is CancellationError { return [] }
+            catch { /* Unreachable or unsupported gateway: keep the safe generic fallback. */ }
+            guard !Task.isCancelled, canPresent() else { return [] }
+            return prefs.soundOn && prefs.notifSound ? [.banner, .list, .sound] : [.banner, .list]
+        }
+        // Go snapshots do not produce socket arrival banners, so APNs
+        // owns this foreground alert unless the conversation is visible.
+        PulseReminderNotificationDelegate.shared.foregroundCanonicalMessage = { [weak session, weak prefs] owner, origin, room, priority in
+            guard let session, let prefs, session.ready, session.viewer?.id == owner,
+                  PulsePushRegistrationCenter.shared.permitsNativeAttention(owner: owner, origin: origin) else { return [] }
+            if session.isReadingPushConversation(room) || prefs.presenceMode == "dnd" ||
+                (!priority && prefs.isQuietHoursNow) || Self.mutedForForegroundAlert(room, in: session) { return [] }
+            if prefs.soundOn, prefs.notifSound { return [.banner, .list, .sound] }
+            return [.banner, .list]
+        }
+        session.setForeground(scenePhase == .active)
+        if scenePhase != .active { PulseMessageAlertFeedback.ceaseVibration() }
+        // 3-d - push handoff: the registration center reads the live API
+        // client through this closure (rebuilt per gateway override +
+        // identity). attach re-arms any pending token → server POST.
+        PulsePushRegistrationCenter.shared.attach { [weak session] in session?.api }
+        // R10-b - quick-reply handoff: the coordinator reads the live
+        // session through the SAME seam the push registration center
+        // uses, and opens rooms through the standard linked-room bridge
+        // (pendingLinkedRoomId → openLinkedRoom below).
+        PulseQuickReplyCoordinator.shared.attach { [weak session] in session }
+        PulseQuickReplyCoordinator.shared.onOpenRoom = { [weak session] conversationId in
+            session?.pendingLinkedRoomId = conversationId
+        }
+        // Section 13 item 13(d) - the app-lock escape hatch flips the
+        // PERSISTED toggle through prefs so the Settings mirror follows.
+        appLock.onEmergencyDisable = { prefs.setAppLockEnabled(false) }
+        // R4-A item 3 - mirror the nav style on attach (onChange below
+        // keeps the mirror live after Appearance picks).
+        // System Reduce Motion AND the in-app reducedMotion pref both calm
+        // the ambient particles (the prefs toggle PATCHes to the server).
+        session.particles.reduceMotionDisabled = quietDecorations
+        // R2-D - mirror the design language into the token set (the
+        // settings picker flips prefs.uiTheme; every PulseTheme-fed view
+        // swaps with it).
+        PulseTheme.activeUiTheme = prefs.uiTheme
+        // Bootstrap the live layer when identity already exists.
+        if !didBootstrap, let viewer = prefs.viewer {
+            didBootstrap = true
+            session.start(as: viewer)
+
+        }
+        // R42 - a pending external share from the share extension (or a
+        // previous process death) presents on launch.
+        rescanShareInInbox()
+        // R2-D - reminder-notification taps route like pulse://room: the
+        // delegate (registered in PulseApp.init) parses the userInfo into
+        // PulseDeepLink.room and hands it over through the session bridge.
+        // Cold-start taps that landed before this closure existed are
+        // replayed from the delegate's handoff slot.
+        PulseReminderNotificationDelegate.shared.onDeepLink = { link in
+            if case .room(let conversationId, let messageId) = link {
+                openLinkedRoom(conversationId, jumpMessageId: messageId)
+            }
+        }
+        PulseReminderNotificationDelegate.shared.onMessageNotificationTap = { messageNotificationTap = $0 }
+        if let tap = PulseReminderNotificationDelegate.shared.consumeMessageNotificationTap() {
+            messageNotificationTap = tap
+        }
+        PulseReminderNotificationDelegate.shared.onNativeCallAlert = receiveNativeCallAlert
+        if let alert=PulseReminderNotificationDelegate.shared.consumeNativeCallAlert(){receiveNativeCallAlert(alert)}
+        if let tapped = PulseReminderNotificationDelegate.shared.consumeLastTappedLink(),
+           case .room(let conversationId, let messageId) = tapped {
+            openLinkedRoom(conversationId, jumpMessageId: messageId)
         }
     }
 
@@ -878,7 +904,7 @@ struct RootView: View {
             defer {
                 if linkedRoomTicket == ticket { linkedRoomTicket = nil; linkedRoomTask = nil }
             }
-            func messageCurrent() -> Bool {
+            @MainActor func messageCurrent() -> Bool {
                 guard let messageTap else { return true }
                 return !Task.isCancelled && linkedRoomTicket == ticket &&
                     session.ownsSignedRoomRead(api, generation: epoch, store: accountStore) &&
@@ -887,7 +913,7 @@ struct RootView: View {
                     messageTap.origin.map { PulsePushRegistrationCenter.shared.permitsNativeAttention(owner: messageTap.owner, origin: $0) } == true &&
                     scenePhase == .active && !appLock.needsLock && messageTap.expires > Date()
             }
-            func callCurrent(_ alert: PulseNativeCallAlert) -> Bool {
+            @MainActor func callCurrent(_ alert: PulseNativeCallAlert) -> Bool {
                 !Task.isCancelled && linkedRoomTicket == ticket && !appLock.needsLock &&
                     session.isForeground && scenePhase == .active &&
                     session.ownsSignedRoomRead(api, generation: epoch, store: accountStore) &&
@@ -896,7 +922,8 @@ struct RootView: View {
                     PulsePushRegistrationCenter.shared.permitsNativeAttention(owner: alert.recipient, origin: alert.origin)
             }
             let callReadDeadline = ProcessInfo.processInfo.systemUptime + 6
-            func readForCall<T>(_ alert:PulseNativeCallAlert, _ read:(TimeInterval) async throws -> T) async throws -> T {
+            @MainActor func readForCall<T: Sendable>(_ alert: PulseNativeCallAlert,
+                _ read: (TimeInterval) async throws -> T) async throws -> T {
                 let pauses:[Double] = [0.3, 0.8]
                 var retry=0
                 while true {
@@ -1597,7 +1624,7 @@ struct AnuxeveNotificationsView:View{
         .task(id:"\(scope):\(after):\(retry):\(intent != nil):\(scenePhase):\(outgoing)"){
             guard let scope,owns(scope),intent==nil else{return}
             let api=session.api,cursor=after,sent=outgoing,store=session.store
-            func current() -> Bool { owns(scope) && session.ownsSignedRoomRead(api, generation: scope.epoch, store: store) }
+            @MainActor func current() -> Bool { owns(scope) && session.ownsSignedRoomRead(api, generation: scope.epoch, store: store) }
             if sparksScope != scope{sparks=nil;sparkError=nil;loading=true}
             while current(),cursor==after,sent==outgoing,intent==nil{
                 let tick=session.realtimeRefreshTick
@@ -1638,7 +1665,7 @@ struct AnuxeveNotificationsView:View{
             defer { if inspectAcceptedID == id {inspectAcceptedID=nil} }
             guard let expected=scope,let notice=confirmed,notice.id==id,let accepted=notice.accepted else{return}
             let stamp=requestForegroundStamp,api=session.api,store=session.store
-            func current() -> Bool {
+            @MainActor func current() -> Bool {
                 owns(expected) && stamp==requestForegroundStamp && inspectAcceptedID==id &&
                     confirmed?.id==id && intent==nil && session.ownsSignedRoomRead(api,generation:expected.epoch,store:store)
             }
@@ -1659,7 +1686,7 @@ struct AnuxeveNotificationsView:View{
         .task(id:intent){
             guard let pending=intent else{return}
             let api=session.api,store=session.store,stamp=requestForegroundStamp
-            func current() -> Bool {
+            @MainActor func current() -> Bool {
                 owns(pending.scope) && stamp == requestForegroundStamp &&
                     session.ownsSignedRoomRead(api, generation: pending.scope.epoch, store: store)
             }
@@ -1669,7 +1696,7 @@ struct AnuxeveNotificationsView:View{
             actionError=nil;errorPeer=nil;confirmed=nil
             do{
                 let receipt=try await api.anuxeveReviewedChange(pending.peer,action:pending.action,revision:pending.revision,
-                    modern:pending.modern,owns:current)
+                    modern:pending.modern,owns:{ current() })
                 guard current() else{return}
                 if let page = sparks {
                     sparks = AnuxeveConnections(ownerId: page.ownerId,

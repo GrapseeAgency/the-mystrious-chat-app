@@ -2186,7 +2186,7 @@ private struct AnuxeveReviewedSignIns: View {
         }catch {
             guard !Task.isCancelled,request==requested else{return}
             retirePage()
-            error="Sign-ins couldn't be confirmed. Refresh to retry."
+            self.error = "Sign-ins couldn't be confirmed. Refresh to retry."
         }
     }
 
@@ -2441,7 +2441,7 @@ private struct NativePasswordChangePanel: View {
         clearFields(); operation = id; notice = nil; pendingTicket = ticket
         pendingTask = Task { @MainActor in
             defer { if pendingTicket == ticket { pendingTask = nil; pendingTicket = nil } }
-            func active() -> Bool {
+            @MainActor func active() -> Bool {
                 !Task.isCancelled && pendingTicket == ticket &&
                     session.ownsSignedRoomRead(client, generation: epoch, store: store)
             }

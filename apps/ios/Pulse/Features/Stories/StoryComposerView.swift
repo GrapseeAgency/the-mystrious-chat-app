@@ -1230,7 +1230,7 @@ private enum StoryPhotoFilter:String,CaseIterable,Sendable {
         }
         guard let output=matrix.outputImage,let colorSpace=CGColorSpace(name:CGColorSpace.sRGB) else{throw CocoaError(.fileWriteUnknown)}
         let context=CIContext(options:[.workingColorSpace:colorSpace,.outputColorSpace:colorSpace])
-        if sticker == .none{return try context.jpegRepresentation(of:output,colorSpace:colorSpace,options:[CIImageRepresentationOption(rawValue:kCGImageDestinationLossyCompressionQuality as String):0.82])}
+        if sticker == .none { return try encodeJPEG(output, using: context, colorSpace: colorSpace) }
         guard let cg=context.createCGImage(output,from:output.extent),let bitmap=CGContext(data:nil,width:cg.width,height:cg.height,bitsPerComponent:8,bytesPerRow:0,space:colorSpace,bitmapInfo:CGImageAlphaInfo.noneSkipLast.rawValue) else{throw CocoaError(.fileWriteUnknown)}
         let w = CGFloat(cg.width), h = CGFloat(cg.height)
         let stamp = placement.project(in: CGSize(width: w, height: h))
@@ -1254,6 +1254,13 @@ private enum StoryPhotoFilter:String,CaseIterable,Sendable {
         }
         shape.closeSubpath();bitmap.addPath(shape);bitmap.fillPath()
         guard let finished=bitmap.makeImage() else{throw CocoaError(.fileWriteUnknown)}
-        return try context.jpegRepresentation(of:CIImage(cgImage:finished),colorSpace:colorSpace,options:[CIImageRepresentationOption(rawValue:kCGImageDestinationLossyCompressionQuality as String):0.82])
+        return try encodeJPEG(CIImage(cgImage: finished), using: context, colorSpace: colorSpace)
+    }
+
+    private nonisolated static func encodeJPEG(_ image: CIImage, using context: CIContext, colorSpace: CGColorSpace) throws -> Data {
+        let quality = CIImageRepresentationOption(rawValue: kCGImageDestinationLossyCompressionQuality as String)
+        guard let encoded = context.jpegRepresentation(of: image, colorSpace: colorSpace, options: [quality: 0.82]),
+              !encoded.isEmpty else { throw CocoaError(.fileWriteUnknown) }
+        return encoded
     }
 }

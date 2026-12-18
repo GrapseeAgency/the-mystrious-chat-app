@@ -555,69 +555,7 @@ struct ExplosiveEmojiBubble: View {
         }
     }
     private var burst: some View {
-        Button {
-            let now = ProcessInfo.processInfo.systemUptime
-            guard now >= ignoreTapUntil && !pulled else { return }
-            let press = liftedAt.map { now - $0 <= 0.18 } ?? true
-            startBurst(location: nil, speed: .zero, hold: press ? pressedAt.map { (liftedAt ?? now) - $0 } ?? 0 : 0)
-        } label: {
-            ZStack {
-                TimelineView(.animation(minimumInterval: intensity == .gentle ? 1.0 / 30 : 1.0 / 60,
-                                        paused: still || (launch == nil && !held && returnDrift == nil))) { _ in
-                    let now = ProcessInfo.processInfo.systemUptime
-                    let t = min(1, max(0, launch.map { (now - $0) / duration } ?? 1))
-                    let charge = held ? min(1, max(0, (now - (pullStart ?? pressedAt ?? now)) / 0.52)) : 0
-                    let printed = still && !orbit.isMultiple(of: 2)
-                    let position = pulled ? drift : returnDrift?.displacement(at: now) ?? .zero
-                    ZStack {
-                        if t < 1 || charge > 0 || printed {
-                            nativeSparks(progress: printed ? 0.65 : t, charge: charge, printed: printed, offset: position)
-                        }
-                        Text(emoji).font(.system(size: 40))
-                            .scaleEffect(1 + 0.15 * sin(3 * .pi * t) * (1 - t) + 0.12 * charge)
-                            .rotationEffect(.degrees(Double(min(9,max(-9,position.width / 3.6)))))
-                            .offset(position)
-                    }
-                }
-                VStack {
-                    Spacer()
-                    Text(still ? (orbit.isMultiple(of: 2) ? "Show burst" : "Burst shown") : "Pull sideways or tap")
-                        .font(.caption2)
-                }
-            }
-            .frame(width: 148, height: 122)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(EmojiChargeButton { down in
-            guard !still, !pulled else { return }
-            let now = ProcessInfo.processInfo.systemUptime
-            if down { pressedAt = now; liftedAt = nil }
-            else if pressedAt != nil { liftedAt = now }
-        })
-        .simultaneousGesture(DragGesture(minimumDistance: 10)
-            .updating($dragDown) { _, active, _ in active = true }
-            .onChanged { value in
-                guard !still, inTime else { return }
-                let translation = value.translation
-                guard pulled || abs(translation.width) > 1.2 * abs(translation.height) else { return }
-                let now = ProcessInfo.processInfo.systemUptime
-                if !pulled {
-                    pulled = true; pullVisit = UUID(); pullStart = pressedAt ?? now; returnDrift = nil
-                    touch = TouchKinetics(point: value.startLocation, at: now - 0.016)
-                }
-                _ = touch?.move(value.location, at: now, limit: 148 * 14)
-                drift = CGSize(width:min(32,max(-32,translation.width * 0.30)),
-                               height:min(18,max(-18,translation.height * 0.24)))
-            }
-            .onEnded { value in
-                guard pulled else { return }
-                let now = ProcessInfo.processInfo.systemUptime
-                let speed = touch?.released(at: now) ?? .zero
-                if CGRect(x:0,y:0,width:148,height:122).contains(value.location) {
-                    startBurst(location: value.location, speed: speed, hold: now - (pullStart ?? now))
-                }
-                endPull(at: now, speed: speed)
-            }, including: still ? .subviews : .all)
+        burstControl
         .accessibilityLabel("Burst emoji \(emoji)")
         .accessibilityHint(still ? "Shows a still version" : "Activate for a burst")
         .task(id: orbit) {
@@ -644,6 +582,99 @@ struct ExplosiveEmojiBubble: View {
         .onChange(of: intensity) { _, _ in clear() }
         .onChange(of: emoji) { _, _ in clear() }
         .onDisappear { clear() }
+    }
+
+    private var burstControl: some View {
+        Button(action: tapBurst) { burstLabel }
+            .buttonStyle(EmojiChargeButton { updatePress($0) })
+            .simultaneousGesture(pullGesture, including: still ? .subviews : .all)
+    }
+
+    private var burstLabel: some View {
+        ZStack {
+            burstTimeline
+            VStack {
+                Spacer()
+                Text(still ? (orbit.isMultiple(of: 2) ? "Show burst" : "Burst shown") : "Pull sideways or tap")
+                    .font(.caption2)
+            }
+        }
+        .frame(width: 148, height: 122)
+        .contentShape(Rectangle())
+    }
+
+    private var burstTimeline: some View {
+        let interval: TimeInterval = intensity == .gentle ? 1.0 / 30 : 1.0 / 60
+        let paused = still || (launch == nil && !held && returnDrift == nil)
+        return TimelineView(.animation(minimumInterval: interval, paused: paused)) { _ in
+            burstFrame(at: ProcessInfo.processInfo.systemUptime)
+        }
+    }
+
+    private func burstFrame(at now: TimeInterval) -> some View {
+        let t: Double = min(1, max(0, launch.map { (now - $0) / duration } ?? 1))
+        let charge: Double = held ? min(1, max(0, (now - (pullStart ?? pressedAt ?? now)) / 0.52)) : 0
+        let printed = still && !orbit.isMultiple(of: 2)
+        let position: CGSize = pulled ? drift : returnDrift?.displacement(at: now) ?? .zero
+        let ripple: Double = 0.15 * sin(3 * Double.pi * t) * (1 - t)
+        let scale = CGFloat(1 + ripple + 0.12 * charge)
+        let rotation = Double(min(9, max(-9, position.width / 3.6)))
+        return ZStack {
+            if t < 1 || charge > 0 || printed {
+                nativeSparks(progress: printed ? 0.65 : t, charge: charge, printed: printed, offset: position)
+            }
+            Text(emoji).font(.system(size: 40))
+                .scaleEffect(scale)
+                .rotationEffect(.degrees(rotation))
+                .offset(position)
+        }
+    }
+
+    private func tapBurst() {
+        let now = ProcessInfo.processInfo.systemUptime
+        guard now >= ignoreTapUntil && !pulled else { return }
+        let press = liftedAt.map { now - $0 <= 0.18 } ?? true
+        let hold: TimeInterval = press ? pressedAt.map { (liftedAt ?? now) - $0 } ?? 0 : 0
+        startBurst(location: nil, speed: .zero, hold: hold)
+    }
+
+    private func updatePress(_ down: Bool) {
+        guard !still, !pulled else { return }
+        let now = ProcessInfo.processInfo.systemUptime
+        if down { pressedAt = now; liftedAt = nil }
+        else if pressedAt != nil { liftedAt = now }
+    }
+
+    private var pullGesture: some Gesture {
+        DragGesture(minimumDistance: 10)
+            .updating($dragDown) { _, active, _ in active = true }
+            .onChanged { movePull($0) }
+            .onEnded { finishPull($0) }
+    }
+
+    private func movePull(_ value: DragGesture.Value) {
+        guard !still, inTime else { return }
+        let translation = value.translation
+        guard pulled || abs(translation.width) > 1.2 * abs(translation.height) else { return }
+        let now = ProcessInfo.processInfo.systemUptime
+        if !pulled {
+            pulled = true; pullVisit = UUID(); pullStart = pressedAt ?? now; returnDrift = nil
+            touch = TouchKinetics(point: value.startLocation, at: now - 0.016)
+        }
+        _ = touch?.move(value.location, at: now, limit: 148 * 14)
+        let x: CGFloat = min(32, max(-32, translation.width * 0.30))
+        let y: CGFloat = min(18, max(-18, translation.height * 0.24))
+        drift = CGSize(width: x, height: y)
+    }
+
+    private func finishPull(_ value: DragGesture.Value) {
+        guard pulled else { return }
+        let now = ProcessInfo.processInfo.systemUptime
+        let speed = touch?.released(at: now) ?? .zero
+        if CGRect(x: 0, y: 0, width: 148, height: 122).contains(value.location) {
+            startBurst(location: value.location, speed: speed, hold: now - (pullStart ?? now))
+        }
+        endPull(at: now, speed: speed)
     }
 
     private func startBurst(location: CGPoint?, speed: CGSize, hold: TimeInterval) {

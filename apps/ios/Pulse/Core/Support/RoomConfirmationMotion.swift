@@ -11,8 +11,20 @@ extension EnvironmentValues {
     }
 }
 
+/// Explicit scalar types avoid SwiftUI's phase-builder numeric overload explosion.
+private struct RoomConfirmationTransform: ViewModifier {
+    let alpha: Double
+    let x: CGFloat
+    let y: CGFloat
+    let offsetY: CGFloat
+    func body(content: Content) -> some View {
+        content.opacity(alpha).scaleEffect(x: x, y: y).offset(y: offsetY)
+    }
+}
+
 /// A quiet, one-shot response to a new committed state, not a loading
 /// flourish. The existing placeholder/checkmark remains the source of truth.
+@MainActor
 struct RoomConfirmationInk: ViewModifier {
     let confirmed: Bool
     var tombstone = false
@@ -32,18 +44,22 @@ struct RoomConfirmationInk: ViewModifier {
         return Observation(scope: active ? roomScope : nil, confirmed: confirmed)
     }
 
+    private func transform(at phase: Double) -> RoomConfirmationTransform {
+        let amplitude: Double = (observation.scope == nil || !confirmed) ? 0 : (intensity == .gentle ? 0.35 : 1)
+        let settle: Double = (1 - phase) * (1 - phase) * amplitude
+        let stroke: Double = sin(Double.pi * phase) * amplitude
+        let x: Double = tombstone ? 1 - 0.035 * settle : 1 - 0.13 * settle + 0.07 * stroke
+        let y: Double = tombstone ? 1 - 0.075 * settle : x
+        let alpha: Double = 1 - (tombstone ? 0.26 : 0.20) * settle
+        let offset: Double = tombstone ? 4 * settle : -2 * stroke
+        return RoomConfirmationTransform(alpha: alpha, x: CGFloat(x), y: CGFloat(y), offsetY: CGFloat(offset))
+    }
+
     func body(content: Content) -> some View {
-        content.phaseAnimator([1.0, 0.0, 0.68, 1.0], trigger: pulse) { layer, phase in
-            let amplitude = (observation.scope == nil || !confirmed) ? 0.0 : (intensity == .gentle ? 0.35 : 1.0)
-            let settle = (1-phase)*(1-phase)*amplitude
-            let returnStroke = sin(.pi*phase)*amplitude
-            let scaleX = tombstone ? 1-0.035*settle : 1-0.13*settle+0.07*returnStroke
-            let scaleY = tombstone ? 1-0.075*settle : scaleX
-            layer.opacity(1-(tombstone ? 0.26 : 0.20)*settle)
-                .scaleEffect(x: CGFloat(scaleX), y: CGFloat(scaleY))
-                .offset(y: CGFloat(tombstone ? 4*settle : -2*returnStroke))
+        content.phaseAnimator([1.0, 0.0, 0.68, 1.0] as [Double], trigger: pulse) { layer, phase in
+            layer.modifier(transform(at: phase))
         } animation: { phase in
-            phase == 0 ? .linear(duration: 0.04) : .easeOut(duration: phase < 1 ? 0.13 : 0.25)
+            phase == 0 ? Animation.linear(duration: 0.04) : Animation.easeOut(duration: phase < 1 ? 0.13 : 0.25)
         }
         .onChange(of:observation){before,after in
             if let scope = after.scope, before.scope == scope, !before.confirmed, after.confirmed {
@@ -89,6 +105,7 @@ extension EnvironmentValues {
     }
 }
 
+@MainActor
 struct RoomOwnDeleteInk:ViewModifier {
     let id:String
     let tombstone:Bool
@@ -106,16 +123,20 @@ struct RoomOwnDeleteInk:ViewModifier {
         return cue
     }
 
+    private func transform(at phase: Double) -> RoomConfirmationTransform {
+        let amplitude: Double = activeCue == nil ? 0 : (intensity == .gentle ? 0.35 : 1)
+        let settle: Double = (1 - phase) * (1 - phase) * amplitude
+        let fold: Double = sin(Double.pi * phase) * amplitude
+        let x: Double = 1 + 0.05 * settle - 0.025 * fold
+        let y: Double = 1 - 0.14 * settle + 0.015 * fold
+        return RoomConfirmationTransform(alpha: 1 - 0.27 * settle, x: CGFloat(x), y: CGFloat(y), offsetY: CGFloat(5 * settle))
+    }
+
     func body(content:Content)->some View{
-        content.phaseAnimator([1.0, 0.0, 0.67, 1.0], trigger: pulse) { layer, phase in
-            let amplitude = activeCue == nil ? 0.0 : (intensity == .gentle ? 0.35 : 1.0)
-            let settle = (1-phase)*(1-phase)*amplitude
-            let fold = sin(.pi*phase)*amplitude
-            layer.opacity(1-0.27*settle)
-                .scaleEffect(x: CGFloat(1+0.05*settle-0.025*fold), y: CGFloat(1-0.14*settle+0.015*fold))
-                .offset(y: CGFloat(5*settle))
+        content.phaseAnimator([1.0, 0.0, 0.67, 1.0] as [Double], trigger: pulse) { layer, phase in
+            layer.modifier(transform(at: phase))
         } animation: { phase in
-            phase == 0 ? .linear(duration: 0.04) : .easeOut(duration: phase < 1 ? 0.15 : 0.29)
+            phase == 0 ? Animation.linear(duration: 0.04) : Animation.easeOut(duration: phase < 1 ? 0.15 : 0.29)
         }
         .onChange(of:activeCue,initial:true){_,fresh in
             if fresh?.claim()==true{pulse &+= 1}
