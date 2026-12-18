@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: native-android-reference-evidence-final
+  group: native-android-reference-evidence-tail
   cancel-in-progress: true
 jobs:
   native-review:
@@ -26,6 +26,7 @@ jobs:
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
       - name: Build signed offline debug review APK (no production changes)
+        id: build
         working-directory: apps/android
         run: |
           set -o pipefail
@@ -43,20 +44,33 @@ jobs:
             apps/android/app/build/outputs/apk/debug/BUILD.txt
           retention-days: 5
       - name: Enable hosted hardware acceleration
-        run: sudo chmod 666 /dev/kvm
+        run: |
+          (cd apps/android && bash gradlew --stop)
+          sudo chmod 666 /dev/kvm
+          df -h .; free -h
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
           arch: x86_64
-          target: google_apis
-          profile: pixel_6
+          target: default
+          profile: pixel_2
+          cores: 2
+          ram-size: 2048M
+          heap-size: 256M
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save
           script: |
-            adb shell wm size 1080x2340
-            adb shell wm density 440
+            adb shell wm size 780x1690
+            adb shell wm density 320
             adb install -r apps/android/app/build/outputs/apk/debug/app-debug.apk
-            bash -c 'python3 apps/android/ci/reference_review.py --expect-clear-draft --output android-reference-evidence; standard=$?; python3 apps/android/ci/reference_large_type.py --output android-narrow-evidence; narrow=$?; printf "%s\\n" "standard=$standard" "narrow=$narrow" > android-reference-evidence/outcomes.txt; test "$standard" -eq 0 && test "$narrow" -eq 0'
+            bash -c 'python3 apps/android/ci/reference_review.py --expect-clear-draft --expect-tail-avatar --expect-isolated-contact --output android-reference-evidence; standard=$?; python3 apps/android/ci/reference_large_type.py --output android-narrow-evidence; narrow=$?; printf "%s\\n" "standard=$standard" "narrow=$narrow" > android-reference-evidence/outcomes.txt; test "$standard" -eq 0 && test "$narrow" -eq 0'
+      - name: Run native group and protected-row unit tests
+        if: always() && steps.build.outcome == 'success'
+        working-directory: apps/android
+        run: |
+          set -o pipefail
+          bash gradlew :app:testDebugUnitTest --tests app.pulse.android.mirror.NativeRoomPhotoPrivacyTest -PpulseOfflineDemo=true -PpulseReferenceQA=true -Dorg.gradle.jvmargs="-Xmx5g -XX:+UseParallelGC" -Dorg.gradle.workers.max=2 > /tmp/native-android-units.log 2>&1 || { tail -100 /tmp/native-android-units.log; exit 1; }
+          tail -20 /tmp/native-android-units.log
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -65,4 +79,6 @@ jobs:
             android-reference-evidence
             android-narrow-evidence
             /tmp/native-android-build.log
+            /tmp/native-android-units.log
+            apps/android/app/build/test-results/testDebugUnitTest/TEST-app.pulse.android.mirror.NativeRoomPhotoPrivacyTest.xml
           retention-days: 5
