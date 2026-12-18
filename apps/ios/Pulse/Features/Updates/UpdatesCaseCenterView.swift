@@ -88,42 +88,97 @@ private struct UpdateCaseDetailView:View {
     @State private var sending:Task<Void,Never>?
     private var current:Bool{phase == .active && session.ownsForegroundSignIn(session.api,epoch:epoch)}
     private var text:String{statement.trimmingCharacters(in:.whitespacesAndNewlines)}
-    var body:some View{List{
-        if busy{ProgressView().accessibilityLabel("Checking case")}
-        if let p=proof,current{
-            Section{
-                Text(caseState(p.status));Text("Update ending "+String(p.postId.suffix(8)))
-                Text("Held: "+caseStamp(p.heldAt))
-                if let date=p.submittedAt{Text("Submitted: "+caseStamp(date))}
-                if let date=p.resolvedAt{Text("Resolved: "+caseStamp(date))}
-            }
-            if p.status=="eligible"{
-                TextField("Why should this hold be reviewed?",text:$statement,axis:.vertical).lineLimit(3...6).disabled(busy)
-                Text("\(text.unicodeScalars.count) / 1,000").font(.caption)
-                Text("Only send text you intend the review team to read. Leaving the app clears unsent text.").font(.footnote)
-                Button("Submit appeal",action:submit).disabled(busy || !(1...1000).contains(text.unicodeScalars.count) || text.utf8.contains(0))
-            }else if p.status=="accepted"{Text("Removing this hold does not change your audience or other access rules.").font(.footnote)}
-        }
-        if let note{Text(note)}
-        Button("Check case"){proof=nil;refresh=UUID()}.disabled(busy || !current)
-    }.navigationTitle("My update case").toolbar{
-        ToolbarItem(placement:.cancellationAction){Button("Back to cases"){if statement.isEmpty{back()}else{discard=true}}.disabled(busy)}
-    }.privacySensitive().opacity(current ? 1:0).interactiveDismissDisabled(busy || !statement.isEmpty)
-    .confirmationDialog("Discard unsent appeal?",isPresented:$discard,titleVisibility:.visible){
-        Button("Discard and return",role:.destructive,action:back);Button("Keep editing",role:.cancel){}
+    private var reviewTaskID: String {
+        refresh.uuidString + (current ? "-active" : "-inactive")
     }
-    .task(id:refresh.uuidString+(current ? "-active":"-inactive")){
-        let api=session.api;proof=nil;note=nil;busy=true
-        guard current else{statement="";return}
-        do{let r=try await api.readUpdateCase(target)
-            guard !Task.isCancelled,current,session.ownsForegroundSignIn(api,epoch:epoch) else{return}
-            proof=r;if r.status != "eligible"{statement=""};busy=false
-        }catch{guard !Task.isCancelled,current else{return};busy=false;note=(error as? PulseAPIClient.Failure)?.status==404 ?
-                "This case is no longer available." : "Could not confirm the current case."}
-    }.task(id:(proof?.status ?? "")+refresh.uuidString+(busy ? "busy":"idle")){
-        guard proof != nil,!busy else{return};do{try await Task.sleep(nanoseconds:60_000_000_000)}catch{return}
-        if current,!busy{proof=nil;note="The case review expired. Check its current status before sending."}
-    }.onDisappear{sending?.cancel()}}
+    private var expiryTaskID: String {
+        let status = proof?.status ?? ""
+        return status + refresh.uuidString + (busy ? "busy" : "idle")
+    }
+    private var invalidStatement: Bool {
+        !(1...1000).contains(text.unicodeScalars.count) || text.utf8.contains(0)
+    }
+
+    var body: some View {
+        detailList
+            .navigationTitle("My update case")
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Back to cases") {
+                        if statement.isEmpty { back() } else { discard = true }
+                    }.disabled(busy)
+                }
+            }
+            .privacySensitive()
+            .opacity(current ? 1 : 0)
+            .interactiveDismissDisabled(busy || !statement.isEmpty)
+            .confirmationDialog("Discard unsent appeal?", isPresented: $discard, titleVisibility: .visible) {
+                Button("Discard and return", role: .destructive, action: back)
+                Button("Keep editing", role: .cancel) {}
+            }
+            .task(id: reviewTaskID) { await readCurrentCase() }
+            .task(id: expiryTaskID) { await expireCurrentProof() }
+            .onDisappear { sending?.cancel() }
+    }
+
+    private var detailList: some View {
+        List {
+            if busy { ProgressView().accessibilityLabel("Checking case") }
+            if let p = proof, current { currentDetails(p) }
+            if let note { Text(note) }
+            Button("Check case") { proof = nil; refresh = UUID() }.disabled(busy || !current)
+        }
+    }
+
+    @ViewBuilder
+    private func currentDetails(_ p: UpdateAuthorCase) -> some View {
+        Section {
+            Text(caseState(p.status))
+            Text("Update ending " + String(p.postId.suffix(8)))
+            Text("Held: " + caseStamp(p.heldAt))
+            if let date = p.submittedAt { Text("Submitted: " + caseStamp(date)) }
+            if let date = p.resolvedAt { Text("Resolved: " + caseStamp(date)) }
+        }
+        if p.status == "eligible" { appealEditor }
+        else if p.status == "accepted" { Text("Removing this hold does not change your audience or other access rules.").font(.footnote) }
+    }
+
+    @ViewBuilder
+    private var appealEditor: some View {
+        TextField("Why should this hold be reviewed?", text: $statement, axis: .vertical)
+            .lineLimit(3...6).disabled(busy)
+        Text("\(text.unicodeScalars.count) / 1,000").font(.caption)
+        Text("Only send text you intend the review team to read. Leaving the app clears unsent text.").font(.footnote)
+        Button("Submit appeal", action: submit).disabled(busy || invalidStatement)
+    }
+
+    @MainActor
+    private func readCurrentCase() async {
+        let api = session.api
+        proof = nil; note = nil; busy = true
+        guard current else { statement = ""; return }
+        do {
+            let response = try await api.readUpdateCase(target)
+            guard !Task.isCancelled, current, session.ownsForegroundSignIn(api, epoch: epoch) else { return }
+            proof = response
+            if response.status != "eligible" { statement = "" }
+            busy = false
+        } catch {
+            guard !Task.isCancelled, current else { return }
+            busy = false
+            note = (error as? PulseAPIClient.Failure)?.status == 404
+                ? "This case is no longer available." : "Could not confirm the current case."
+        }
+    }
+
+    @MainActor
+    private func expireCurrentProof() async {
+        guard proof != nil, !busy else { return }
+        do { try await Task.sleep(nanoseconds: 60_000_000_000) } catch { return }
+        if current, !busy {
+            proof = nil; note = "The case review expired. Check its current status before sending."
+        }
+    }
     private func submit(){
         guard current,!busy,proof?.status=="eligible" else{return}
         let api=session.api,value=text;busy=true

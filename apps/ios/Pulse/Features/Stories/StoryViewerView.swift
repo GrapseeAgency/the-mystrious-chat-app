@@ -405,68 +405,81 @@ struct StoryViewerView: View {
         dragging = false; dragY = 0; dragBegan = nil; gestureCancelled = false
     }
 
-    var body: some View {
+    // Preserve the stage hierarchy and modifier order while bounding the
+    // type checker work for the independently authorized reading surfaces.
+    var body: some View { presentedViewer }
+
+    private var stageLayers: some View {
         ZStack {
             Color.black.ignoresSafeArea()
 
             if let loss = machine.state.starlinkLoss, ownsPresentation, session.isForeground, scenePhase == .active {
                 interruptedStarlink(loss)
             } else if presentationCurrent, let current = machine.state.current {
-                GeometryReader { geo in
-                    stage(for: current)
-                        .frame(width: geo.size.width, height: geo.size.height)
-                        .contentShape(Rectangle())
-                        .gesture(viewerGesture(for: current.id, width: geo.size.width),
-                                 including: (readerPaused || videoUnavailable) ? .subviews : .all)
-                }
-                .offset(y: dragY)
-                .opacity(1 - Double(min(0.5, max(0, dragY / 600))))
-                .accessibilityHidden(readingCaption)
-                .allowsHitTesting(!readingCaption)
-
-                if !readingCaption {
-                  VStack(spacing: 0) {
-                    header(for: current)
-                        .padding(.horizontal, 10)
-                        .padding(.top, 8)
-                    Spacer()
-                }
-                  .offset(y: dragY)
-                }
-
-                if !playbackBlocked, let target = currentVideo,
-                   videoUnavailable || (awaitedVideoRun != nil && awaitedVideoRun == slowVideoRun) {
-                    let run = StoryVideoRun(target: target, attempt: videoAttempt)
-                    videoRecovery(for: run, stillOpening: !videoUnavailable && awaitedVideoRun == run)
-                } else if machine.state.paused && !machine.state.linkFinished && !readerPaused && !dragging && !waitingForPhoto {
-                    Text(soundtrackHolding ? "Listening" : "Paused")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 8)
-                        .background(Capsule().fill(Color.black.opacity(0.55)))
-                }
-                if let target = shownCaption, let text = current.story.caption {
-                    if readingCaption {
-                        StoryFullCaption(caption: text, onClose: { expandedCaption = nil }).id(target)
-                    } else {
-                        VStack(spacing: 0) {
-                            Spacer()
-                            StoryCaptionBadge(caption: text) {
-                                guard !bodyContact, gestureStory == nil, shownCaption == target else { return }
-                                interruptReading()
-                                expandedCaption = target
-                            }
-                            .padding(.horizontal, 20).padding(.vertical, 10)
-                        }
-                    }
-                }
+                currentStoryLayers(current)
             } else if scenePhase == .active, presentationTarget != nil {
                 accessGate
             } else {
                 ProgressView().tint(.white.opacity(0.6))
             }
         }
+    }
+
+    @ViewBuilder
+    private func currentStoryLayers(_ current: StoryViewerMachine.FlatStory) -> some View {
+        GeometryReader { geo in
+            stage(for: current)
+                .frame(width: geo.size.width, height: geo.size.height)
+                .contentShape(Rectangle())
+                .gesture(viewerGesture(for: current.id, width: geo.size.width),
+                         including: (readerPaused || videoUnavailable) ? .subviews : .all)
+        }
+        .offset(y: dragY)
+        .opacity(1 - Double(min(0.5, max(0, dragY / 600))))
+        .accessibilityHidden(readingCaption)
+        .allowsHitTesting(!readingCaption)
+
+        if !readingCaption {
+          VStack(spacing: 0) {
+            header(for: current)
+                .padding(.horizontal, 10)
+                .padding(.top, 8)
+            Spacer()
+        }
+          .offset(y: dragY)
+        }
+
+        if !playbackBlocked, let target = currentVideo,
+           videoUnavailable || (awaitedVideoRun != nil && awaitedVideoRun == slowVideoRun) {
+            let run = StoryVideoRun(target: target, attempt: videoAttempt)
+            videoRecovery(for: run, stillOpening: !videoUnavailable && awaitedVideoRun == run)
+        } else if machine.state.paused && !machine.state.linkFinished && !readerPaused && !dragging && !waitingForPhoto {
+            Text(soundtrackHolding ? "Listening" : "Paused")
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(.white)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 8)
+                .background(Capsule().fill(Color.black.opacity(0.55)))
+        }
+        if let target = shownCaption, let text = current.story.caption {
+            if readingCaption {
+                StoryFullCaption(caption: text, onClose: { expandedCaption = nil }).id(target)
+            } else {
+                VStack(spacing: 0) {
+                    Spacer()
+                    StoryCaptionBadge(caption: text) {
+                        guard !bodyContact, gestureStory == nil, shownCaption == target else { return }
+                        interruptReading()
+                        expandedCaption = target
+                    }
+                    .padding(.horizontal, 20).padding(.vertical, 10)
+                }
+            }
+        }
+    }
+
+    private var viewerWithPresentationLease: some View {
+        stageLayers
         .task(id: RailExposure(story: displayedStoryID, mode: railMotion)) {
             guard !Task.isCancelled else { return }
             railStarted = nil
@@ -526,6 +539,10 @@ struct StoryViewerView: View {
                 }.buttonStyle(.plain).padding(20)
             }
         }
+    }
+
+    private var viewerWithPlaybackLifecycle: some View {
+        viewerWithPresentationLease
         .onChange(of: bodyContact) { _, down in if !down && gestureStory != nil { abandonBodyGesture() } }
         .task(id: scenePhase) {
             guard scenePhase == .active else { return }
@@ -582,6 +599,10 @@ struct StoryViewerView: View {
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification)) { _ in
             retireRemoval()
         }
+    }
+
+    private var viewerWithFeedLifecycle: some View {
+        viewerWithPlaybackLifecycle
         .task(id: awaitedVideoRun) {
             guard !Task.isCancelled else { return }
             let run = awaitedVideoRun
@@ -626,38 +647,44 @@ struct StoryViewerView: View {
             machine.setPlaybackBlocked(true, nowMs: playbackNow)
             stories.stopPolling()
         }
+    }
+
+    private var presentedViewer: some View {
+        viewerWithFeedLifecycle
         .sheet(isPresented: $viewersOpen, onDismiss: { stories.resetViewers() }) {
             viewersSheet
         }
-        .sheet(item:$constellation){target in
-            StarlinkSheet(session:session,target:target,ownerEpoch:ownerEpoch,
-                available:Set(machine.state.flat.filter{$0.userId==target.author}.map(\.id)),
-                gatewayAPI:ownerAPI,onClose:{constellation=nil},crossSourceCurrent:{
-                    presentationCurrent && constellation?.id == target.id && constellation?.author == target.author &&
-                    machine.state.current?.id == target.id && machine.state.current?.userId == target.author &&
-                    !machine.state.inLinkedVisit
-                },onCrossOpen:{pair,proof in
-                    guard !sharedStoryLock.needsLock,presentationCurrent,
-                          constellation?.id == target.id, constellation?.author == target.author,
-                          pair.source == CrossStarlinkRef(story:target.id,author:target.author),
-                          machine.state.current?.id == target.id, machine.state.current?.userId == target.author,
-                          !machine.state.inLinkedVisit else { return }
-                    // Renew the exact pair plus target before the first frame; no
-                    // old media or original source actions carry over.
-                    audioPrivacy.silence()
-                    machine.openCrossStarlink(pair,proof:proof,viewer:ownerAPI.userId,
-                        nowMs:Int64(Date().timeIntervalSince1970 * 1000))
-                    if machine.state.starlinkHop?.crossPair == pair { constellation = nil }
-                },onOpen:{id,item in
-                    guard presentationCurrent, constellation?.id == target.id,
-                          machine.state.current?.id == target.id, machine.state.current?.userId == target.author else { return }
-                    if let item { machine.openLinked(root:target.id,author:target.author,item:item,nowMs:Int64(Date().timeIntervalSince1970 * 1000)) }
-                    else { machine.jump(to:id) }
-                    constellation=nil
-                })
-                .presentationDetents([.large])
-        }
+        .sheet(item: $constellation) { target in constellationSheet(for: target) }
         .modifier(StoryAudioProtection(privacy:audioPrivacy))
+    }
+
+    private func constellationSheet(for target: StarlinkTarget) -> some View {
+        StarlinkSheet(session:session,target:target,ownerEpoch:ownerEpoch,
+            available:Set(machine.state.flat.filter{$0.userId==target.author}.map(\.id)),
+            gatewayAPI:ownerAPI,onClose:{constellation=nil},crossSourceCurrent:{
+                presentationCurrent && constellation?.id == target.id && constellation?.author == target.author &&
+                machine.state.current?.id == target.id && machine.state.current?.userId == target.author &&
+                !machine.state.inLinkedVisit
+            },onCrossOpen:{pair,proof in
+                guard !sharedStoryLock.needsLock,presentationCurrent,
+                      constellation?.id == target.id, constellation?.author == target.author,
+                      pair.source == CrossStarlinkRef(story:target.id,author:target.author),
+                      machine.state.current?.id == target.id, machine.state.current?.userId == target.author,
+                      !machine.state.inLinkedVisit else { return }
+                // Renew the exact pair plus target before the first frame; no
+                // old media or original source actions carry over.
+                audioPrivacy.silence()
+                machine.openCrossStarlink(pair,proof:proof,viewer:ownerAPI.userId,
+                    nowMs:Int64(Date().timeIntervalSince1970 * 1000))
+                if machine.state.starlinkHop?.crossPair == pair { constellation = nil }
+            },onOpen:{id,item in
+                guard presentationCurrent, constellation?.id == target.id,
+                      machine.state.current?.id == target.id, machine.state.current?.userId == target.author else { return }
+                if let item { machine.openLinked(root:target.id,author:target.author,item:item,nowMs:Int64(Date().timeIntervalSince1970 * 1000)) }
+                else { machine.jump(to:id) }
+                constellation=nil
+            })
+            .presentationDetents([.large])
     }
 
     private func videoRecovery(for run: StoryVideoRun, stillOpening: Bool) -> some View {

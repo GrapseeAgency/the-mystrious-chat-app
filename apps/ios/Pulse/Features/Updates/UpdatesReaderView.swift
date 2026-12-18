@@ -131,138 +131,204 @@ private struct UpdatesLaneView: View {
     @State private var undo:UpdateFeedback?
     @State private var authorAction:UpdateAuthorAction?
     var body: some View {
-        GeometryReader { frame in
-        let textInset:CGFloat=frame.size.width<390 ? 18 : 20
-        let mediaInset:CGFloat=frame.size.width<390 ? 12 : 16
-        VStack(alignment: .leading, spacing: 0) {
-            ZStack(alignment:.trailing){
-                HStack(alignment:.top,spacing:0){Text("A").font(.system(size:27,weight:.regular,design:.serif))
-                    Image(systemName:"sparkle").font(.system(size:6)).padding(.top,5)}
-                    .frame(maxWidth:.infinity).accessibilityElement(children:.ignore).accessibilityLabel("Anuxeve Updates")
-                if lane != .saved{Button {
-                    let shown=rows.contains{$0.id==topVisible}
-                    openPreferences(shown && (lane != .forYou || snapshot != nil) ? UpdateWindow(lane:lane,snapshot:snapshot,anchor:topVisible) : UpdateWindow(lane:lane))
-                } label:{Image(systemName:"slider.horizontal.3").font(.callout).frame(width:44,height:44)}
-                    .accessibilityLabel("Feed preferences")}
-            }.buttonStyle(.plain).padding(.horizontal,mediaInset)
-            HStack(spacing:18) {
-                if lane == .saved{Button("Back to feed",action:leaveSaved);Text("Saved updates").font(.subheadline)}
-                else{ForEach([UpdateLane.forYou,.following]) { l in
-                    Button {if lane != l {select(l)}} label:{
-                        VStack(spacing:3){Text(l.label).font(.subheadline);Circle().fill(l==lane ? PostmarkInk.copper(scheme) : Color.clear).frame(width:3,height:3)}
-                    }.foregroundStyle(l == lane ? Color.primary : Color.secondary)
-                        .frame(minHeight:44).accessibilityAddTraits(l == lane ? [.isSelected] : [])
-                }
-                }
-                Spacer()
-                Button("Refresh",systemImage:"arrow.clockwise"){load(UpdateWindow(lane:lane),append:false)}.labelStyle(.iconOnly)
-            }.buttonStyle(.plain).padding(.horizontal,textInset).frame(minHeight:44)
-            if let waiting,waiting.count>0 {
-                Button(waiting.hasMore ? "99+ new posts" : waiting.count==1 ? "1 new post" : "\(waiting.count) new posts"){
-                    load(UpdateWindow(lane:lane),append:false)
-                }.font(.subheadline).disabled(busy || acting).frame(maxWidth:.infinity,minHeight:44)
-            }
-            if let place {
-                HStack { Button("Return to my place") { load(place,append:false) }; Spacer(); Button("Clear"){setPlace(nil)} }
-                    .font(.subheadline).padding(.horizontal,22)
-            }
-            if let error {
-                HStack { Text(error);Spacer();if let undo {Button("Undo"){undoFeedback(undo)}.disabled(busy || acting)};if let failed {Button("Retry"){load(failed,append: !rows.isEmpty && failed == next)}} }
-                    .font(.footnote).padding(.horizontal,22)
-            }
-            if busy && rows.isEmpty { ProgressView().frame(maxWidth:.infinity) }
-            if loaded && rows.isEmpty && error == nil {
-                Text(lane == .saved ? "No saved updates you can read yet." : lane == .following ? "No posts from people you follow yet." : "No eligible updates yet.")
-                    .foregroundStyle(.secondary).padding(.horizontal,22).padding(.vertical,18)
-            }
-            ScrollViewReader { proxy in
-                ScrollView {
-                    LazyVStack(spacing:0) {
-                        ForEach(rows) { note in
-                            UpdateArticle(note: note, session:session,textInset:textInset,mediaInset:mediaInset,lane:lane,snapshot:snapshot,kept:place?.anchor == note.id, enabled:!busy && !acting,
-                                keep:{ setPlace(UpdateWindow(lane:lane,snapshot:snapshot,anchor:note.id)) },
-                                act:{ signal, enabled in action(note,signal,enabled) },open:{sheet=$0},onAuthor:{authorAction=$0})
-                                .id(note.id)
-                        }
-                        if let next, failed == nil {
-                            Button("Read more updates"){load(next,append:true)}.disabled(busy || acting)
-                                .onAppear { if sheet==nil && !busy && !acting {load(next,append:true)} }
-                        }
-                        if busy && !rows.isEmpty { ProgressView().padding() }
-                    }.scrollTargetLayout().padding(.bottom,64)
-                }.scrollPosition(id:$topVisible,anchor:.top).onChange(of: scrollTo) { _, id in
-                    guard let id else { return }
-                    Task { @MainActor in await Task.yield();proxy.scrollTo(id,anchor:.top);scrollTo=nil }
-                }
-            }
-        }.background(scheme == .dark ? Color(red:0.086,green:0.082,blue:0.09) : Color(uiColor:.systemBackground))
-        }.overlay(alignment:.bottomTrailing){
-            if lane != .saved{Button { sheet = .compose(UpdateTarget(kind:.post)) } label:{Image(systemName:"pencil").font(.title3).frame(width:48,height:48).background(.regularMaterial,in:Circle())}
-                .accessibilityLabel("Write an update").padding(.trailing,16).padding(.bottom,8)}
-        }.onChange(of:change){_,fresh in
-            guard let fresh else{return}
-            let rankChoices = fresh.kind=="controls" || fresh.kind=="interests"
-            if (fresh.kind=="quoteReturn" || fresh.kind=="followedReplyReturn" || (fresh.kind=="savedReplyReturn" && lane == .saved)),let id=fresh.anchor {
-                let anchor: [UpdateWindow] = (lane != .forYou || snapshot != nil) ? [UpdateWindow(lane:lane,snapshot:snapshot,anchor:id)] : []
-                let hops=anchor+nearby(excluding:id)+[UpdateWindow(lane:lane)]
-                ticket=UUID();job?.cancel();busy=false;acting=false;waiting=nil
-                load(hops[0],append:false,recovery:Array(hops.dropFirst()))
-            }else if fresh.kind=="follow" {
-                ticket=UUID();job?.cancel();busy=false;acting=false;undo=nil;waiting=nil
-                let retry=lane == .saved ? place : nil
-                load(retry ?? UpdateWindow(lane:lane),append:false)
-            } else if fresh.kind=="owner" || (rankChoices && lane == .forYou) {
-                ticket=UUID();job?.cancel();busy=false;acting=false;undo=nil;waiting=nil;setPlace(nil);load(UpdateWindow(lane:lane),append:false)
-            } else if rankChoices {error="Your For You settings were saved."}
-            else if fresh.kind=="published"{error="Published."}
-            else if fresh.kind=="report"{error="Report received. Its status is in Feed preferences → Reports I filed."}
-        }.alert(item:$authorAction) { change in
-            Alert(title:Text((change.block ? "Block " : "Mute ")+change.author.name+"?"),
-                  message:Text(change.block ? "This applies across Anuxeve, not just Updates." : "Their posts and related feed items won’t appear in Updates."),
-                  primaryButton:.destructive(Text(change.block ? "Block account" : "Mute author")){applyAuthor(change)},
-                  secondaryButton:.cancel())
-        }.task {
-            let first=initial.flatMap{$0.lane==lane ? $0 : nil}
-            var hops=[UpdateWindow]()
-            if let first{hops.append(first)}
-            if first==nil || first?.anchor != nil{
-                for candidate in entry where candidate.lane==lane && candidate.anchor != nil && !hops.contains(candidate) && hops.count<2{hops.append(candidate)}
-                hops.append(UpdateWindow(lane:lane))
-            }
-            load(hops[0],append:false,recovery:Array(hops.dropFirst()));didRestore()
-        }.task(id:(loaded && !busy && !acting ? "visible:" : "waiting:")+(snapshot ?? "")+":"+(topVisible ?? "")){
-            guard loaded,!busy,!acting,topVisible != nil else{return}
-            do{try await Task.sleep(nanoseconds:160_000_000)}catch{return}
-            let ids=nearby()
-            if !Task.isCancelled,!ids.isEmpty{keepEntry(ids)}
-        }
-        .task(id:(loaded ? "yes:" : "no:")+(rows.first?.id ?? "")) {
-            guard lane == .following,loaded else{return}
-            let head=rows.first?.id ?? "",client=session.api,epoch=session.sessionGeneration
-            while !Task.isCancelled {
-                do { try await Task.sleep(nanoseconds:45_000_000_000) } catch {return}
-                guard !Task.isCancelled,session.ownsForegroundSignIn(client,epoch:epoch),(rows.first?.id ?? "")==head else{return}
-                if busy || acting || failed != nil || sheet != nil || authorAction != nil {continue}
-                let checkedTicket=ticket
-                do {let proof=try await client.updatesWaiting(head:head)
-                    if !Task.isCancelled,session.ownsForegroundSignIn(client,epoch:epoch),checkedTicket==ticket,!busy,!acting,sheet==nil,(rows.first?.id ?? "")==head {waiting=proof}
-                } catch {
-                    guard !Task.isCancelled,session.ownsForegroundSignIn(client,epoch:epoch) else{return}
-                    if checkedTicket != ticket || busy || acting || sheet != nil || (rows.first?.id ?? "") != head{continue}
-                    let status=(error as? PulseAPIClient.Failure)?.status ?? 0
-                    if [404,410].contains(status),!head.isEmpty{
-                        let hops=nearby(excluding:head)+[UpdateWindow(lane:lane)]
-                        if place?.anchor==head{setPlace(nil)}
-                        keepEntry([]);waiting=nil
-                        load(hops[0],append:false,recovery:Array(hops.dropFirst()));return
-                    }else if [401,403,404,410].contains(status){
-                        rows=[];next=nil;snapshot=nil;loaded=false;waiting=nil;keepEntry([]);failed=UpdateWindow(lane:lane);self.error="This reading window has changed.";return
-                    }
-                }
-            }
-        }
-        .onDisappear { ticket=UUID();job?.cancel() }
+        lanePresentation
+            .onChange(of: change) { _, fresh in applyReaderChange(fresh) }
+            .alert(item: $authorAction) { authorAlert($0) }
+            .task { restoreInitialPosition() }
+            .task(id: readingPositionTaskID) { await retainReadingPosition() }
+            .task(id: freshnessTaskID) { await pollFreshness() }
+            .onDisappear { ticket = UUID(); job?.cancel() }
     }
+
+    private var lanePresentation: some View {
+        GeometryReader { frame in
+            let textInset: CGFloat = frame.size.width < 390 ? 18 : 20
+            let mediaInset: CGFloat = frame.size.width < 390 ? 12 : 16
+            laneContent(textInset: textInset, mediaInset: mediaInset)
+        }
+        .overlay(alignment: .bottomTrailing) { composeOverlay }
+    }
+
+    private func laneContent(textInset: CGFloat, mediaInset: CGFloat) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            laneLogo(mediaInset: mediaInset)
+            laneTabs(textInset: textInset)
+            laneStatus
+            laneScroll(textInset: textInset, mediaInset: mediaInset)
+        }.background(scheme == .dark ? Color(red:0.086,green:0.082,blue:0.09) : Color(uiColor:.systemBackground))
+    }
+
+    private func laneLogo(mediaInset: CGFloat) -> some View {
+        ZStack(alignment:.trailing){
+            HStack(alignment:.top,spacing:0){Text("A").font(.system(size:27,weight:.regular,design:.serif))
+                Image(systemName:"sparkle").font(.system(size:6)).padding(.top,5)}
+                .frame(maxWidth:.infinity).accessibilityElement(children:.ignore).accessibilityLabel("Anuxeve Updates")
+            if lane != .saved{Button {
+                let shown=rows.contains{$0.id==topVisible}
+                openPreferences(shown && (lane != .forYou || snapshot != nil) ? UpdateWindow(lane:lane,snapshot:snapshot,anchor:topVisible) : UpdateWindow(lane:lane))
+            } label:{Image(systemName:"slider.horizontal.3").font(.callout).frame(width:44,height:44)}
+                .accessibilityLabel("Feed preferences")}
+        }.buttonStyle(.plain).padding(.horizontal,mediaInset)
+    }
+
+    private func laneTabs(textInset: CGFloat) -> some View {
+        HStack(spacing:18) {
+            if lane == .saved{Button("Back to feed",action:leaveSaved);Text("Saved updates").font(.subheadline)}
+            else{ForEach([UpdateLane.forYou,.following]) { l in
+                Button {if lane != l {select(l)}} label:{
+                    VStack(spacing:3){Text(l.label).font(.subheadline);Circle().fill(l==lane ? PostmarkInk.copper(scheme) : Color.clear).frame(width:3,height:3)}
+                }.foregroundStyle(l == lane ? Color.primary : Color.secondary)
+                    .frame(minHeight:44).accessibilityAddTraits(l == lane ? [.isSelected] : [])
+            }
+            }
+            Spacer()
+            Button("Refresh",systemImage:"arrow.clockwise"){load(UpdateWindow(lane:lane),append:false)}.labelStyle(.iconOnly)
+        }.buttonStyle(.plain).padding(.horizontal,textInset).frame(minHeight:44)
+    }
+
+    @ViewBuilder
+    private var laneStatus: some View {
+        if let waiting,waiting.count>0 {
+            Button(waiting.hasMore ? "99+ new posts" : waiting.count==1 ? "1 new post" : "\(waiting.count) new posts"){
+                load(UpdateWindow(lane:lane),append:false)
+            }.font(.subheadline).disabled(busy || acting).frame(maxWidth:.infinity,minHeight:44)
+        }
+        if let place {
+            HStack { Button("Return to my place") { load(place,append:false) }; Spacer(); Button("Clear"){setPlace(nil)} }
+                .font(.subheadline).padding(.horizontal,22)
+        }
+        if let error {
+            HStack { Text(error);Spacer();if let undo {Button("Undo"){undoFeedback(undo)}.disabled(busy || acting)};if let failed {Button("Retry"){load(failed,append: !rows.isEmpty && failed == next)}} }
+                .font(.footnote).padding(.horizontal,22)
+        }
+        if busy && rows.isEmpty { ProgressView().frame(maxWidth:.infinity) }
+        if loaded && rows.isEmpty && error == nil {
+            Text(lane == .saved ? "No saved updates you can read yet." : lane == .following ? "No posts from people you follow yet." : "No eligible updates yet.")
+                .foregroundStyle(.secondary).padding(.horizontal,22).padding(.vertical,18)
+        }
+    }
+
+    private func laneScroll(textInset: CGFloat, mediaInset: CGFloat) -> some View {
+        ScrollViewReader { proxy in
+            ScrollView {
+                LazyVStack(spacing:0) {
+                    ForEach(rows) { note in
+                        laneArticle(note, textInset: textInset, mediaInset: mediaInset)
+                    }
+                    if let next, failed == nil {
+                        Button("Read more updates"){load(next,append:true)}.disabled(busy || acting)
+                            .onAppear { if sheet==nil && !busy && !acting {load(next,append:true)} }
+                    }
+                    if busy && !rows.isEmpty { ProgressView().padding() }
+                }.scrollTargetLayout().padding(.bottom,64)
+            }.scrollPosition(id:$topVisible,anchor:.top).onChange(of: scrollTo) { _, id in
+                guard let id else { return }
+                Task { @MainActor in await Task.yield();proxy.scrollTo(id,anchor:.top);scrollTo=nil }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var composeOverlay: some View {
+        if lane != .saved{Button { sheet = .compose(UpdateTarget(kind:.post)) } label:{Image(systemName:"pencil").font(.title3).frame(width:48,height:48).background(.regularMaterial,in:Circle())}
+            .accessibilityLabel("Write an update").padding(.trailing,16).padding(.bottom,8)}
+    }
+
+    private func applyReaderChange(_ fresh: UpdateReaderChange?) {
+        guard let fresh else{return}
+        let rankChoices = fresh.kind=="controls" || fresh.kind=="interests"
+        if (fresh.kind=="quoteReturn" || fresh.kind=="followedReplyReturn" || (fresh.kind=="savedReplyReturn" && lane == .saved)),let id=fresh.anchor {
+            let anchor: [UpdateWindow] = (lane != .forYou || snapshot != nil) ? [UpdateWindow(lane:lane,snapshot:snapshot,anchor:id)] : []
+            let hops=anchor+nearby(excluding:id)+[UpdateWindow(lane:lane)]
+            ticket=UUID();job?.cancel();busy=false;acting=false;waiting=nil
+            load(hops[0],append:false,recovery:Array(hops.dropFirst()))
+        }else if fresh.kind=="follow" {
+            ticket=UUID();job?.cancel();busy=false;acting=false;undo=nil;waiting=nil
+            let retry=lane == .saved ? place : nil
+            load(retry ?? UpdateWindow(lane:lane),append:false)
+        } else if fresh.kind=="owner" || (rankChoices && lane == .forYou) {
+            ticket=UUID();job?.cancel();busy=false;acting=false;undo=nil;waiting=nil;setPlace(nil);load(UpdateWindow(lane:lane),append:false)
+        } else if rankChoices {error="Your For You settings were saved."}
+        else if fresh.kind=="published"{error="Published."}
+        else if fresh.kind=="report"{error="Report received. Its status is in Feed preferences → Reports I filed."}
+    }
+
+    private func authorAlert(_ change: UpdateAuthorAction) -> Alert {
+        let title = (change.block ? "Block " : "Mute ") + change.author.name + "?"
+        let message = change.block ? "This applies across Anuxeve, not just Updates."
+            : "Their posts and related feed items won’t appear in Updates."
+        return Alert(title: Text(title), message: Text(message),
+                     primaryButton: .destructive(Text(change.block ? "Block account" : "Mute author")) {
+                         applyAuthor(change)
+                     },
+                     secondaryButton: .cancel())
+    }
+
+    private func restoreInitialPosition() {
+        let first=initial.flatMap{$0.lane==lane ? $0 : nil}
+        var hops=[UpdateWindow]()
+        if let first{hops.append(first)}
+        if first==nil || first?.anchor != nil{
+            for candidate in entry where candidate.lane==lane && candidate.anchor != nil && !hops.contains(candidate) && hops.count<2{hops.append(candidate)}
+            hops.append(UpdateWindow(lane:lane))
+        }
+        load(hops[0],append:false,recovery:Array(hops.dropFirst()));didRestore()
+    }
+
+    private var readingPositionTaskID: String {
+        let visibility = loaded && !busy && !acting ? "visible:" : "waiting:"
+        return visibility + (snapshot ?? "") + ":" + (topVisible ?? "")
+    }
+
+    @MainActor
+    private func retainReadingPosition() async {
+        guard loaded,!busy,!acting,topVisible != nil else{return}
+        do{try await Task.sleep(nanoseconds:160_000_000)}catch{return}
+        let ids=nearby()
+        if !Task.isCancelled,!ids.isEmpty{keepEntry(ids)}
+    }
+
+    private var freshnessTaskID: String {
+        let state = loaded ? "yes:" : "no:"
+        return state + (rows.first?.id ?? "")
+    }
+
+    @MainActor
+    private func pollFreshness() async {
+        guard lane == .following,loaded else{return}
+        let head=rows.first?.id ?? "",client=session.api,epoch=session.sessionGeneration
+        while !Task.isCancelled {
+            do { try await Task.sleep(nanoseconds:45_000_000_000) } catch {return}
+            guard !Task.isCancelled,session.ownsForegroundSignIn(client,epoch:epoch),(rows.first?.id ?? "")==head else{return}
+            if busy || acting || failed != nil || sheet != nil || authorAction != nil {continue}
+            let checkedTicket=ticket
+            do {let proof=try await client.updatesWaiting(head:head)
+                if !Task.isCancelled,session.ownsForegroundSignIn(client,epoch:epoch),checkedTicket==ticket,!busy,!acting,sheet==nil,(rows.first?.id ?? "")==head {waiting=proof}
+            } catch {
+                guard !Task.isCancelled,session.ownsForegroundSignIn(client,epoch:epoch) else{return}
+                if checkedTicket != ticket || busy || acting || sheet != nil || (rows.first?.id ?? "") != head{continue}
+                let status=(error as? PulseAPIClient.Failure)?.status ?? 0
+                if [404,410].contains(status),!head.isEmpty{
+                    let hops=nearby(excluding:head)+[UpdateWindow(lane:lane)]
+                    if place?.anchor==head{setPlace(nil)}
+                    keepEntry([]);waiting=nil
+                    load(hops[0],append:false,recovery:Array(hops.dropFirst()));return
+                }else if [401,403,404,410].contains(status){
+                    rows=[];next=nil;snapshot=nil;loaded=false;waiting=nil;keepEntry([]);failed=UpdateWindow(lane:lane);self.error="This reading window has changed.";return
+                }
+            }
+        }
+    }
+
+    private func laneArticle(_ note: UpdateNote, textInset: CGFloat, mediaInset: CGFloat) -> some View {
+        UpdateArticle(note: note, session: session, textInset: textInset, mediaInset: mediaInset,
+                      lane: lane, snapshot: snapshot, kept: place?.anchor == note.id, enabled: !busy && !acting,
+                      keep: { setPlace(UpdateWindow(lane: lane, snapshot: snapshot, anchor: note.id)) },
+                      act: { signal, enabled in action(note, signal, enabled) },
+                      open: { sheet = $0 }, onAuthor: { authorAction = $0 })
+            .id(note.id)
+    }
+
     // Account- and lane-scoped in-memory hints only, never stored as viewing history.
     private func nearby(excluding withheld:String?=nil)->[UpdateWindow]{
         guard !rows.isEmpty,lane != .forYou || snapshot != nil else{return []}

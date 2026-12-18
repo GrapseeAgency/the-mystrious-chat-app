@@ -373,75 +373,87 @@ struct ThreadView<RoomOwner: ObservableObject>: View {
         }
     }
 
-    private var threadPresentation: some View {
-        NavigationStack {
-            VStack(spacing: 0) {
-                ScrollViewReader { proxy in
-                    GeometryReader { viewport in
-                        ScrollView {
-                            LazyVStack(spacing: 6) {
-                                threadBody
-                                    .environment(\.pulseCompactExplosiveThread, true)
-                                    .environment(\.pulsePreciseMagicThread, true)
-                                    .environment(\.pulseThreadMagicReader, threadMagicReader)
-                                failedReplyRecovery
-                                Color.clear.frame(height: 4).id("thread-tail")
-                                    .background(GeometryReader { tail in
-                                        Color.clear.preference(key: ThreadTailPositionKey.self,
-                                            value: tail.frame(in: .named("thread-viewport")).maxY)
-                                    })
-                            }
-                            .scrollTargetLayout()
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 10)
-                        }
-                        .scrollPosition(id: $scrollPosition)
-                        .coordinateSpace(name: "thread-viewport")
-                        .onPreferenceChange(PulseRoomViewportKey.self) { layout in
-                            visibleReadIDs = PulseReadViewport.visibleIDs(layout.messages, height: viewport.size.height)
-                            updateReadBoundary()
-                        }
-                        .defaultScrollAnchor(.bottom)
-                        .onPreferenceChange(ThreadTailPositionKey.self) { tailY in
-                            nearTail = tailY >= 0 && tailY <= viewport.size.height + 80
-                        }
-                        .task(id: anchorCandidate?.id) {
-                            guard let id = anchorCandidate?.id else { return }
-                            await Task.yield() // Let the lazy reply row's stable ID enter the layout.
-                            guard !Task.isCancelled, anchorCandidate?.id == id else { return }
-                            proxy.scrollTo(id, anchor: .center)
-                            highlightedReplyId = id
-                            initialJumpResolved = true
-                        }
-                        .onChange(of: replies.last?.id) { _, _ in
-                            guard threadWindow?.hasNewer != true, PulseThreadNavigation.shouldFollowTail(nearTail: nearTail,
-                                pendingTarget: initialJumpMessageId != nil && !initialJumpResolved) else { return }
-                            withAnimation(.pulse(.pulseSoft, reduceMotion: reduceMotion)) {
-                                proxy.scrollTo("thread-tail", anchor: .bottom)
-                            }
-                        }
-                        .task(id: cachedPrependRevision) {
-                            guard let id = cachedPrependAnchor, !rootUnavailable else { return }
-                            await Task.yield()
-                            guard !Task.isCancelled, !rootUnavailable, replies.contains(where: { $0.id == id }) else { return }
-                            proxy.scrollTo(id, anchor: .top)
-                        }
-                        .onChange(of: tailScrollRevision) { _, _ in proxy.scrollTo("thread-tail", anchor: .bottom) }
-                    }
-                }
-                if let error = errorText {
-                    errorStrip(error)
-                }
-                if rootUnavailable {
-                    Text("This thread is no longer available. Your draft is kept.").font(.footnote).padding()
-                } else if let threadMaskHoldMessage {
-                    Label(threadMaskHoldMessage, systemImage: "lock").font(.footnote).padding(12)
-                } else if !mayPost {
-                    Label("This thread is read-only for you.", systemImage: "lock").font(.footnote).padding(12)
-                } else if threadRecorder != nil {
-                    threadVoiceControls
-                } else { composer }
+    private func threadScroll(proxy: ScrollViewProxy, viewportHeight: CGFloat) -> some View {
+        ScrollView {
+            LazyVStack(spacing: 6) {
+                threadBody
+                    .environment(\.pulseCompactExplosiveThread, true)
+                    .environment(\.pulsePreciseMagicThread, true)
+                    .environment(\.pulseThreadMagicReader, threadMagicReader)
+                failedReplyRecovery
+                Color.clear.frame(height: 4).id("thread-tail")
+                    .background(GeometryReader { tail in
+                        Color.clear.preference(key: ThreadTailPositionKey.self,
+                            value: tail.frame(in: .named("thread-viewport")).maxY)
+                    })
             }
+            .scrollTargetLayout()
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
+        }
+        .scrollPosition(id: $scrollPosition)
+        .coordinateSpace(name: "thread-viewport")
+        .onPreferenceChange(PulseRoomViewportKey.self) { layout in
+            visibleReadIDs = PulseReadViewport.visibleIDs(layout.messages, height: viewportHeight)
+            updateReadBoundary()
+        }
+        .defaultScrollAnchor(.bottom)
+        .onPreferenceChange(ThreadTailPositionKey.self) { tailY in
+            nearTail = tailY >= 0 && tailY <= viewportHeight + 80
+        }
+        .task(id: anchorCandidate?.id) {
+            guard let id = anchorCandidate?.id else { return }
+            await Task.yield() // Let the lazy reply row's stable ID enter the layout.
+            guard !Task.isCancelled, anchorCandidate?.id == id else { return }
+            proxy.scrollTo(id, anchor: .center)
+            highlightedReplyId = id
+            initialJumpResolved = true
+        }
+        .onChange(of: replies.last?.id) { _, _ in
+            guard threadWindow?.hasNewer != true, PulseThreadNavigation.shouldFollowTail(nearTail: nearTail,
+                pendingTarget: initialJumpMessageId != nil && !initialJumpResolved) else { return }
+            withAnimation(.pulse(.pulseSoft, reduceMotion: reduceMotion)) {
+                proxy.scrollTo("thread-tail", anchor: .bottom)
+            }
+        }
+        .task(id: cachedPrependRevision) {
+            guard let id = cachedPrependAnchor, !rootUnavailable else { return }
+            await Task.yield()
+            guard !Task.isCancelled, !rootUnavailable, replies.contains(where: { $0.id == id }) else { return }
+            proxy.scrollTo(id, anchor: .top)
+        }
+        .onChange(of: tailScrollRevision) { _, _ in proxy.scrollTo("thread-tail", anchor: .bottom) }
+    }
+
+    private var threadTimeline: some View {
+        ScrollViewReader { proxy in
+            GeometryReader { viewport in
+                threadScroll(proxy: proxy, viewportHeight: viewport.size.height)
+            }
+        }
+    }
+
+    private var threadStack: some View {
+        VStack(spacing: 0) {
+            threadTimeline
+            if let error = errorText {
+                errorStrip(error)
+            }
+            if rootUnavailable {
+                Text("This thread is no longer available. Your draft is kept.").font(.footnote).padding()
+            } else if let threadMaskHoldMessage {
+                Label(threadMaskHoldMessage, systemImage: "lock").font(.footnote).padding(12)
+            } else if !mayPost {
+                Label("This thread is read-only for you.", systemImage: "lock").font(.footnote).padding(12)
+            } else if threadRecorder != nil {
+                threadVoiceControls
+            } else { composer }
+        }
+    }
+
+    private var threadNavigation: some View {
+        NavigationStack {
+            threadStack
             .seasonalSubpage()
             .navigationTitle(scopeUnread.map { $0 > 0 ? "Thread · \($0) unread" : "Thread" } ?? "Thread")
             .navigationBarTitleDisplayMode(.inline)
@@ -452,6 +464,10 @@ struct ThreadView<RoomOwner: ObservableObject>: View {
                 }
             }
         }
+    }
+
+    private var threadPrivacyPresentation: some View {
+        threadNavigation
         .background {
             if let readOwner { PulseReadPresentationAnchor(session: session, owner: readOwner.id) }
         }
@@ -471,6 +487,10 @@ struct ThreadView<RoomOwner: ObservableObject>: View {
             MediaLightboxView(url: target.url, caption: target.caption, expiresAt: target.expiresAt, singleUse: target.singleUse,
                 reviewedPhoto: target.reviewedPhoto, oncePhoto: target.oncePhoto, session: session)
         }
+    }
+
+    private var threadScopeObservation: some View {
+        threadPrivacyPresentation
         .onAppear {
             scopeVisible = true
             if !cameraPicker && capturedPhoto != nil { finishCameraPicker() }
@@ -524,6 +544,10 @@ struct ThreadView<RoomOwner: ObservableObject>: View {
                 pollTask?.cancel(); pollTask = nil; pollTicket = nil; closePollCandidate = nil
             }
         }
+    }
+
+    private var threadCaptureObservation: some View {
+        threadScopeObservation
         .onChange(of: readScenePhase) { _, phase in
             if phase == .background, threadRecorder != nil || voicePermissionPending { cancelVoiceCapture() }
         }
@@ -540,6 +564,10 @@ struct ThreadView<RoomOwner: ObservableObject>: View {
                 do { try await Task.sleep(nanoseconds: 150_000_000) } catch { return }
             }
         }
+    }
+
+    private var threadRecoveryObservation: some View {
+        threadCaptureObservation
         .onReceive(session.messageVisibilityClock) { now in
             scopeUnread = scopeSnapshot?.unread(at: now)
             pruneExpired(now: now)
@@ -598,6 +626,10 @@ struct ThreadView<RoomOwner: ObservableObject>: View {
             _ = prepareDraft()
             dismiss()
         }
+    }
+
+    private var threadPresentation: some View {
+        threadRecoveryObservation
         .alert("Discard this failed reply?", isPresented: Binding(get: { discardReply != nil }, set: { if !$0 { discardReply = nil } })) {
             Button("Cancel", role: .cancel) { discardReply = nil }
             Button("Discard", role: .destructive) {
