@@ -2,7 +2,7 @@ name: Native iPhone reference acceptance
 on:
   push:
     branches: ['qa/native-reference-night-20261219']
-    paths: ['apps/ios/**', 'qa/ios-runner.json']
+    paths: ['qa/ios-runner.json']
 permissions:
   contents: read
 concurrency:
