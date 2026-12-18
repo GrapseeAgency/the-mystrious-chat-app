@@ -54,6 +54,7 @@ import app.pulse.feature.stories.StoryViewerStateMachine
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.ensureActive
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -1106,7 +1107,7 @@ private fun MirrorOwnedStoryViewer(
                     lifecycle.currentState == Lifecycle.State.RESUMED && constellationFor == anchor &&
                     active.current?.story?.id == anchor && active.current?.userId == author && !active.inLinkedVisit &&
                     proof.pair.storyId == anchor && proof.pair.authorId == author && proof.viewerId == videoAccount.viewerId) {
-                    audioPrivacy.silence()
+                    audioPrivacy.stopPreview()
                     machine.on(StoryViewerInput.OpenCrossStarlink(proof, proof.viewerId, System.currentTimeMillis()))
                     if (machine.state.value.starlinkHop?.crossPair == proof.pair) constellationFor = null
                 }
