@@ -221,13 +221,27 @@ final class PulseReferenceUITests: XCTestCase {
         let sticker = control(app, "native-chat-sticker")
         let hasSticker = sticker.waitForExistence(timeout: 12)
         let hasText = app.staticTexts["See you there!"].waitForExistence(timeout: 6)
+        let river = app.scrollViews["native-chat-room-river"]
+        let latest = app.staticTexts["On my way now"]
+        let latestVisible = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            guard river.exists, latest.exists else { return false }
+            let viewport = river.frame, row = latest.frame
+            return !row.isEmpty && viewport.insetBy(dx: -1, dy: -1).contains(row)
+        }, object: app)
+        let showsNewestOnEntry = XCTWaiter.wait(for: [latestVisible], timeout: 10) == .completed
+        let olderPhoto = control(app, "native-chat-photo-reference-sticker-message-0")
+        let olderPhotoNotWhole = river.exists &&
+            (!olderPhoto.exists || olderPhoto.frame.minY < river.frame.minY - 1)
         try capture(app, name: "reference-04-sticker", ids: [
-            "native-chat-room-header", "native-chat-sticker", "native-chat-composer-features",
+            "native-chat-room-header", "native-chat-room-river", "native-chat-sticker", "native-chat-composer-features",
             "native-chat-photo-reference-sticker-message-0", "native-chat-composer-camera", "native-chat-composer-editor",
             "native-chat-composer-voice-send"
-        ], readiness: ["stickerPresent": hasSticker, "adjacentTextPresent": hasText])
+        ], readiness: ["stickerPresent": hasSticker, "adjacentTextPresent": hasText,
+                       "latestVisibleOnEntry": showsNewestOnEntry, "olderPhotoNotFullyVisible": olderPhotoNotWhole])
         XCTAssertTrue(hasSticker, "The seeded stamp must use the real native sticker renderer.")
         XCTAssertTrue(hasText, "Regular text stays in the same live conversation.")
+        XCTAssertTrue(showsNewestOnEntry, "The newest message must be within the live river on first open, without a swipe.")
+        XCTAssertTrue(olderPhotoNotWhole, "The older received photo should be partly clipped or above this overflowing river.")
         XCTAssertFalse(control(app, "native-chat-dock-profile").exists, "The floating dock is not shown inside a chat.")
 
         let voiceSend = control(app, "native-chat-composer-voice-send")

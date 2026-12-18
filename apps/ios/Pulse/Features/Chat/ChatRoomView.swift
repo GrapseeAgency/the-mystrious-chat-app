@@ -607,6 +607,8 @@ private struct RoomContent: View {
     // scrollTargetLayout give the LazyVStack stable-identity anchoring, and
     // the captured pre-load anchor is restored when a history page lands.
     @State private var riverScrollPosition: String? = nil
+    @State private var entryRiverHasRenderedRows = false
+    @State private var entryRiverPositioned = false
     @State private var expandedPhotoIds: Set<String> = []
     @State private var riverPrependAnchor: String? = nil
     @State private var riverPrependRevision = 0
@@ -2192,6 +2194,55 @@ private struct RoomContent: View {
         .disabled(viewModel.loadingOlder)
     }
 
+    // Only the first laid-out, hydrated river can choose an entry position.
+    // Empty/loading geometry does not consume it. User or exact-link intent wins.
+    private var mayPositionEntryRiver: Bool {
+        !entryRiverPositioned && entryRiverHasRenderedRows && viewModel.phase == .loaded &&
+            !viewModel.entryHasExactNavigationIntent && !viewModel.messages.isEmpty &&
+            viewModel.activeTopicId == nil && departureEpoch == nil && !readSurfaceObscured &&
+            scenePhase == .active && session.ready && session.isForeground &&
+            session.sessionGeneration == viewModel.readSessionGeneration &&
+            session.ownsRoomReadVisit(conversationId: conversation.id, entryID: readVisitID)
+    }
+
+    @MainActor private func positionEntryRiver(using proxy: ScrollViewProxy) async {
+        guard mayPositionEntryRiver, let store = session.store else { return }
+        let epoch = session.sessionGeneration, client = session.api
+        let navigation = session.roomNavigationGeneration
+        await Task.yield() // Let the first real row preference finish its layout transaction.
+        guard !Task.isCancelled, mayPositionEntryRiver, session.roomNavigationGeneration == navigation,
+              session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
+        let unreadID = unreadDividerIndex.flatMap {
+            viewModel.messages.indices.contains($0) ? viewModel.messages[$0].id : nil
+        }
+        entryRiverPositioned = true
+        var transaction = Transaction(animation: nil)
+        transaction.disablesAnimations = true
+        withTransaction(transaction) {
+            if let unreadID { proxy.scrollTo(unreadID, anchor: .top) }
+            else { proxy.scrollTo("tail", anchor: .bottom) }
+        }
+    }
+
+    private func trackEntryLayout<Content: View>(of river: Content, height: CGFloat,
+                                                   proxy: ScrollViewProxy) -> some View {
+        river
+        .onPreferenceChange(PulseRoomViewportKey.self) { layout in
+            let visibleIDs = PulseReadViewport.visibleIDs(layout.messages, height: height)
+            viewModel.updateReadViewport(visibleIDs: visibleIDs,
+                tailVisible: PulseReadViewport.tailVisible(layout.tail, height: height))
+            if !entryRiverHasRenderedRows && !visibleIDs.isEmpty { entryRiverHasRenderedRows = true }
+        }
+        .task(id: mayPositionEntryRiver) { await positionEntryRiver(using: proxy) }
+        .simultaneousGesture(
+            DragGesture(minimumDistance: 8).onChanged { drag in
+                if !entryRiverPositioned && abs(drag.translation.height) > abs(drag.translation.width) {
+                    entryRiverPositioned = true
+                }
+            }, including: entryRiverPositioned ? .none : .all)
+        .onChange(of: viewModel.activeTopicId) { _, _ in entryRiverPositioned = true }
+    }
+
     private var messagesList: some View {
         // R7 - cluster verdicts computed ONCE per river build (web buildItems
         // parity, chat-room.tsx:1367-1424): sender name renders on head rows
@@ -2210,7 +2261,7 @@ private struct RoomContent: View {
         }
         return ScrollViewReader { proxy in
             GeometryReader { viewport in
-                ScrollView {
+                let river = ScrollView {
                     // Wave 8 - prefs density: cozy keeps the Wave-0 rhythm,
                     // compact tightens the river (web chat-room density parity).
                     LazyVStack(spacing: prefs.density.rowSpacing) {
@@ -2329,11 +2380,8 @@ private struct RoomContent: View {
                 }
                 .scrollPosition(id: $riverScrollPosition)
                 .coordinateSpace(name: "room-viewport")
-                .onPreferenceChange(PulseRoomViewportKey.self) { layout in
-                    viewModel.updateReadViewport(
-                        visibleIDs: PulseReadViewport.visibleIDs(layout.messages, height: viewport.size.height),
-                        tailVisible: PulseReadViewport.tailVisible(layout.tail, height: viewport.size.height))
-                }
+                .accessibilityIdentifier("native-chat-room-river")
+                trackEntryLayout(of: river, height: viewport.size.height, proxy: proxy)
                 .onDisappear { viewModel.updateReadViewport(visibleIDs: [], tailVisible: false) }
                 .defaultScrollAnchor(.bottom)
                 .onChange(of: viewModel.messages.last?.id) { _, _ in
@@ -2345,7 +2393,7 @@ private struct RoomContent: View {
                     // the viewer sits at the bottom (web nearBottomRef parity -
                     // reading history is never yanked to the tail).
                     viewModel.noteRiverChanged()
-                    if viewModel.isTailVisible {
+                    if (entryRiverPositioned || viewModel.entryHasExactNavigationIntent) && viewModel.isTailVisible {
                         withAnimation(.pulse(.pulseSoft, reduceMotion: reduceMotion)) {
                             proxy.scrollTo("tail", anchor: .bottom)
                         }
@@ -2353,18 +2401,19 @@ private struct RoomContent: View {
                 }
                 .onChange(of: viewModel.jumpRequestRevision) { _, _ in
                     guard let target = viewModel.jumpTargetId else { return }
+                    entryRiverPositioned = true
                     expandedPhotoIds.insert(target)
                     proxy.scrollTo(target, anchor: .center)
-                }
-                .onAppear {
-                    proxy.scrollTo("tail", anchor: .bottom)
                 }
                 // Section 15 item 7: capture the pre-load top row when a history
                 // fetch starts (any trigger), then re-anchor to it once the
                 // merged page lands - the reader keeps reading the same row.
                 .onChange(of: viewModel.loadingOlder) { _, loading in
                     if loading {
-                        riverPrependAnchor = viewModel.messages.first?.id
+                        // Initial hydration can also instantiate the oldest row.
+                        // Never restore that provisional top over entry positioning.
+                        riverPrependAnchor = entryRiverPositioned || viewModel.entryHasExactNavigationIntent
+                            ? viewModel.messages.first?.id : nil
                     } else if let anchor = riverPrependAnchor, anchor != viewModel.messages.first?.id {
                         riverPrependRevision += 1
                     }
@@ -2442,6 +2491,7 @@ private struct RoomContent: View {
         if viewModel.showJumpPill {
             Button {
                 PulseHaptics.tap()
+                entryRiverPositioned = true
                 withAnimation(.pulse(.pulseSoft, reduceMotion: reduceMotion)) {
                     proxy.scrollTo("tail", anchor: .bottom)
                 }
@@ -5729,6 +5779,7 @@ final class RoomViewModel: ObservableObject {
     private var draftJournalStore: ObjectIdentifier?
     private var flashClearTask: Task<Void, Never>?
     private var initialJumpMessageId: String?
+    @Published private(set) var entryHasExactNavigationIntent = false
     /// Member read watermarks (id → lastReadAt) - group-aware "Seen".
     private var memberWatermarks: [String: Date] = [:]
     // Wave 2 voice plumbing - recorder + single active player + timers.
@@ -5845,6 +5896,7 @@ final class RoomViewModel: ObservableObject {
         self.isGroupRoom = conversation.isGroup
         self.isNotebookRoom = conversation.isSelf == true
         self.initialJumpMessageId = initialJumpMessageId
+        self.entryHasExactNavigationIntent = initialJumpMessageId?.isEmpty == false
         self.voiceRate = VoicePlaybackManager.storedRate()
         self.readReceiptMembers = conversation.members
         // R2-B R30-c - freeze the unread anchor from the list summary the
@@ -6362,6 +6414,7 @@ final class RoomViewModel: ObservableObject {
             session.toasts.show("Review the current pin before opening it.")
             return
         }
+        entryHasExactNavigationIntent = true
         cancelHistory()
         jumpThreadRoot = nil; jumpThreadReplyId = nil
         let client = session.api, ticket = historyGeneration
@@ -6431,6 +6484,7 @@ final class RoomViewModel: ObservableObject {
 
     func jumpTo(_ messageId: String) {
         guard let session, !messageId.isEmpty else { return }
+        entryHasExactNavigationIntent = true
         cancelHistory() // Even an in-window jump supersedes an older history request.
         jumpThreadRoot = nil
         let ticket = historyGeneration, epoch = session.sessionGeneration
