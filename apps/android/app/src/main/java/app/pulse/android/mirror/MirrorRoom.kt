@@ -5145,7 +5145,7 @@ private fun MirrorRoomPhotoStack(
     val policy = app.pulse.ui.media.LocalChatPhotoDownload.current
     val network = app.pulse.ui.media.LocalChatUnmetered.current
     Column(
-        Modifier.fillMaxWidth().padding(start = if (!mine && showSender) 25.dp else 0.dp, top = 7.dp, bottom = 5.dp),
+        Modifier.fillMaxWidth().padding(top = 7.dp, bottom = 5.dp),
         horizontalAlignment = if (mine) Alignment.End else Alignment.Start,
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
@@ -5157,7 +5157,8 @@ private fun MirrorRoomPhotoStack(
             }
         }
         BoxWithConstraints(
-            Modifier.widthIn(max = ReferenceMeasure.albumWidth).fillMaxWidth().height(ReferenceMeasure.albumHeight)
+            Modifier.padding(start = if (!mine && showSender) 30.dp else 0.dp)
+                .widthIn(max = ReferenceMeasure.albumWidth).fillMaxWidth().height(ReferenceMeasure.albumHeight)
                 .clickable(role = Role.Button, onClickLabel = "Expand ${photos.size} photos", onClick = onExpand)
                 .semantics { contentDescription = "Album of ${photos.size} photos" },
         ) {
@@ -5193,28 +5194,29 @@ private fun MirrorRoomPhotoStack(
                     }
                 }
             }
-        }
-        if (reactions.isNotEmpty()) {
-            Row(
-                Modifier.widthIn(max = 216.dp).fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(3.dp, Alignment.End),
-            ) {
-                reactions.entries.take(3).forEach { (reaction, count) ->
-                    Row(
-                        Modifier.background(BotanicalChrome.panel, CircleShape).padding(horizontal = 6.dp, vertical = 3.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(3.dp),
-                    ) {
-                        val glyph = MirrorReactions.glyphOf(reaction)
-                        if (glyph.startsWith("P")) MirrorPhosphorIcon(glyph, BotanicalChrome.accent, Modifier.size(12.dp))
-                        else MirrorLucideIcon(glyph, BotanicalChrome.accent, Modifier.size(12.dp))
-                        Text(count.toString(), color = BotanicalChrome.text, fontSize = 10.sp)
+            if (reactions.isNotEmpty()) {
+                Row(
+                    Modifier.align(Alignment.BottomEnd).padding(end=4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(3.dp, Alignment.End),
+                ) {
+                    reactions.entries.take(3).forEach { (reaction, count) ->
+                        Row(
+                            Modifier.background(BotanicalChrome.panel, CircleShape).padding(horizontal = 6.dp, vertical = 3.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(3.dp),
+                        ) {
+                            val glyph = MirrorReactions.glyphOf(reaction)
+                            val ink = if (reaction=="heart") Color(0xFFF27679) else BotanicalChrome.accent
+                            if (glyph.startsWith("P")) MirrorPhosphorIcon(glyph, ink, Modifier.size(12.dp))
+                            else MirrorLucideIcon(glyph, ink, Modifier.size(12.dp))
+                            Text(count.toString(), color = BotanicalChrome.text, fontSize = 10.sp)
+                        }
                     }
-                }
-                val remaining = reactions.entries.drop(3).sumOf { it.value }
-                if (remaining > 0) {
-                    Text("+$remaining", color = BotanicalChrome.text, fontSize = 10.sp,
-                        modifier = Modifier.background(BotanicalChrome.panel, CircleShape).padding(horizontal = 6.dp, vertical = 3.dp))
+                    val remaining = reactions.entries.drop(3).sumOf { it.value }
+                    if (remaining > 0) {
+                        Text("+$remaining", color = BotanicalChrome.text, fontSize = 10.sp,
+                            modifier = Modifier.background(BotanicalChrome.panel, CircleShape).padding(horizontal = 6.dp, vertical = 3.dp))
+                    }
                 }
             }
         }

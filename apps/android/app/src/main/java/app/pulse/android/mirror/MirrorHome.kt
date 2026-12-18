@@ -60,6 +60,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
@@ -695,7 +696,7 @@ internal fun MirrorStoryCardCell(story: MirrorStoryCard, repository: PulseReposi
     Column(
         Modifier.width(ReferenceMeasure.storyWidth).clip(RoundedCornerShape(12.dp))
             .clickable(onClickLabel = actionLabel, role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
-            .semantics { contentDescription = actionLabel },
+            .semantics { contentDescription = actionLabel; if (story.badge > 0) stateDescription = if (story.badge == 1) "1 new update" else "${story.badge} new updates" },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(
@@ -761,7 +762,7 @@ internal fun MirrorStoryCardCell(story: MirrorStoryCard, repository: PulseReposi
                     }
                 }
             }
-            if (!story.isYou && story.badge > 0) {
+            if (!story.isYou && story.badge > 1) {
                 // web: absolute right-1 top-1 h-[15px] min-w-[15px] px-1 text-[9px] bold art-badge
                 Box(
                     Modifier
@@ -821,7 +822,7 @@ private fun MirrorAddStoryCell(onAdd: () -> Unit) {
 @Composable
 private fun MirrorChip(label: String, active: Boolean, onClick: () -> Unit, count: Int = 0) {
     val theme = app.pulse.ui.LocalPulseUiTheme.current
-    val seasonal = botanicalAppearance(theme) != null
+    val seasonal = !referenceMaterialActive() && botanicalAppearance(theme) != null
     val fill = if (seasonal) {
         if (active) theme.accentDark else BotanicalChrome.panel
     } else if (active) MirrorArt.ChipActive else MirrorArt.Chip
@@ -872,7 +873,7 @@ private fun MirrorChip(label: String, active: Boolean, onClick: () -> Unit, coun
 @Composable
 private fun MirrorFolderChipCell(folder: MirrorFolderChip, active: Boolean, onClick: () -> Unit) {
     val theme = app.pulse.ui.LocalPulseUiTheme.current
-    val seasonal = botanicalAppearance(theme) != null
+    val seasonal = !referenceMaterialActive() && botanicalAppearance(theme) != null
     val fill = if (seasonal) {
         if (active) theme.accentDark else BotanicalChrome.panel
     } else if (active) MirrorArt.ChipActive else MirrorArt.Chip

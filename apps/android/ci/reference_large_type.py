@@ -18,6 +18,7 @@ def main():
     package=rr.adb('shell','dumpsys','package',rr.PKG)
     if rr.PKG not in package or 'android.permission.INTERNET: granted=true' in package:
         raise RuntimeError('Expected the INTERNET-less offline review package')
+    rr.wait_boot()
     size_info=rr.adb('shell','wm','size').strip()
     saved_override=re.search(r'Override size:\s*(\d+x\d+)',size_info)
     previous_size=saved_override.group(1) if saved_override else 'reset'
@@ -38,7 +39,12 @@ def main():
             for n in r.iter('node'):
                 if name not in rr.labels(n):continue
                 cur=n
-                while cur is not None and cur.get('clickable')!='true':cur=parents.get(cur)
+                # Android intentionally exposes an already-selected tab as a
+                # focusable selected region but not as a redundant click action.
+                while cur is not None and not (cur.get('clickable')=='true' or
+                        (name in ('Instant Chat','Call','Updates','Explore','Profile') and
+                        cur.get('selected')=='true' and cur.get('focusable')=='true')):
+                    cur=parents.get(cur)
                 if cur is None:continue
                 bounds=rect(cur);x,y,xx,yy=bounds
                 if xx>x and yy>y:candidates.append(bounds)

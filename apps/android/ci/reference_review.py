@@ -1,16 +1,45 @@
 #!/usr/bin/env python3
 """Walk the actual native Android app using a disposable offline QA install (no server)."""
-import argparse, hashlib, json, pathlib, re, subprocess, time, xml.etree.ElementTree as ET
+import argparse, hashlib, json, os, pathlib, re, subprocess, time, xml.etree.ElementTree as ET
 a=None
 PKG='app.pulse.chat.demo.debug'
 checks=[]; snapshots={}
 def adb(*args,binary=False):
     out=subprocess.check_output(['adb',*args],timeout=35)
     return out if binary else out.decode(errors='replace')
-def screen():
-    target='/sdcard/window.xml'
-    adb('shell','uiautomator','dump',target)
-    return ET.fromstring(adb('exec-out','cat',target))
+def wait_boot():
+    # The Actions emulator runner can return before the user storage/launcher and
+    # AccessibilityManager are fully ready. Do not treat their startup as an app result.
+    adb('wait-for-device');deadline=time.monotonic()+85
+    while time.monotonic()<deadline:
+        if adb('shell','getprop','sys.boot_completed').strip()=='1' and adb('shell','pm','path',PKG).strip().startswith('package:'):
+            adb('shell','input','keyevent','KEYCODE_WAKEUP')
+            adb('shell','wm','dismiss-keyguard');return
+        time.sleep(1)
+    raise RuntimeError('Disposable device/installed QA package not ready')
+
+def screen(timeout=38):
+    end=time.monotonic()+timeout;last='no window'
+    while time.monotonic()<end:
+        try:
+            # Shell-owned temp dir works before /sdcard is mounted. Unique name +
+            # successful dump sentinel prevent accidentally validating stale prior XML.
+            target='/data/local/tmp/reference-qa-'+str(time.monotonic_ns())+'.xml'
+            summary=adb('shell','uiautomator','dump',target).strip()
+            if 'dumped to' not in summary.lower():
+                last=summary[:240] or 'empty dump';time.sleep(.5);continue
+            raw=adb('exec-out','cat',target)
+            adb('shell','rm','-f',target)  # Only the file this read just created.
+            start=raw.find('<hierarchy');stop=raw.rfind('</hierarchy>')
+            if start<0 or stop<start:
+                last=raw[:180] or 'empty hierarchy';time.sleep(.45);continue
+            h=ET.fromstring(raw[start:stop+len('</hierarchy>')])
+            if h.tag=='hierarchy' and h.find('.//node') is not None:return h
+            last='accessibility root not mounted'
+        except (subprocess.SubprocessError,ET.ParseError) as problem:
+            last=repr(problem)[:240]
+        time.sleep(.45)
+    raise RuntimeError('No fresh accessibility window: '+last)
 def labels(n):
     # Android's accessibility bridge joins descendant descriptions with commas.
     whole=[v.strip() for key in ('text','content-desc') for v in n.attrib.get(key,'').split('\n') if v.strip()]
@@ -20,10 +49,10 @@ def find(root,label):
     # Prefer an independently exposed target before a merged container.
     return next((n for n in hits if n.get('clickable')=='true'),hits[0] if hits else None)
 def require(*labels_,timeout=56):
-    end=time.monotonic()+timeout
+    end=time.monotonic()+timeout;r=ET.Element("hierarchy")
     while time.monotonic()<end:
-        try:r=screen()
-        except (subprocess.SubprocessError,ET.ParseError): time.sleep(1);continue
+        try:r=screen(timeout=min(10,max(1,end-time.monotonic())))
+        except (RuntimeError,subprocess.SubprocessError,ET.ParseError): time.sleep(1);continue
         if all(find(r,s) is not None for s in labels_):
             checks.extend(labels_);return r
         time.sleep(.4)
@@ -92,9 +121,14 @@ def snap(name, *assertions):
 def back():
     adb('shell','input','keyevent','4');time.sleep(.6)
 def main():
-    # Clean only the dedicated synthetic package on the disposable CI emulator.
+    # Refuse to clear an installed app on a physical/user device.
+    if adb('shell','getprop','ro.kernel.qemu').strip()!='1' or not adb('get-serialno').strip().startswith('emulator-'):
+        raise RuntimeError('A disposable emulator is required')
+    if os.environ.get('GITHUB_ACTIONS')!='true' and not a.disposable_emulator:
+        raise RuntimeError('Outside CI, confirm --disposable-emulator before clearing the QA package')
+    wait_boot()
     assert adb('shell','pm','clear',PKG).strip()=='Success'
-    adb('shell','am','start','-n',PKG+'/app.pulse.android.MainActivity')
+    adb('shell','am','start','-W','-n',PKG+'/app.pulse.android.MainActivity')
     # Android 13+ posts a local notification permission prompt on some system images.
     for _ in range(18):
         r=screen()
@@ -140,14 +174,18 @@ def command():
     global a
     p=argparse.ArgumentParser()
     p.add_argument('--output',type=pathlib.Path,required=True)
+    p.add_argument('--disposable-emulator',action='store_true',help='Confirm the selected emulator is disposable outside Actions')
     a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
     try:
         main();status='passed'
     except Exception:
-        try:
-            (a.output/'failure.xml').write_bytes(ET.tostring(screen()))
-            (a.output/'failure.png').write_bytes(adb('exec-out','screencap','-p',binary=True))
-        except Exception:pass
+        # Capture each diagnostic independently. A broken accessibility service or
+        # secure screenshot must not erase the other evidence.
+        for filename,read in [('failure.png',lambda:adb('exec-out','screencap','-p',binary=True)),
+                              ('failure.xml',lambda:ET.tostring(screen(timeout=10))),
+                              ('failure-activity.txt',lambda:adb('shell','dumpsys','activity','activities').encode())]:
+            try: (a.output/filename).write_bytes(read())
+            except Exception:pass
         status='failed';raise
     finally:
         (a.output/'review.json').write_text(json.dumps({'status':locals().get('status','failed'),'snapshots':snapshots,'assertions':checks},indent=2))

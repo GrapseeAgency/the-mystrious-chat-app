@@ -1494,6 +1494,8 @@ internal fun MirrorRoomInfoPage(
                         InfoStatTile("Spaces", sharedRooms?.count { it.kind == Conversation.Kind.SPACE }, Modifier.weight(1f))
                     }
                 }
+                if (!isGroup) Text("Loaded messages · shared groups and spaces",
+                    color=BotanicalChrome.muted, fontSize=10.sp, lineHeight=13.sp, modifier=Modifier.padding(top=3.dp))
                 if (pinReadFailed && isGroup) {
                     app.pulse.ui.PulseRecoveryNotice(message = "The pinned count is unavailable.",
                         actionLabel = "Retry pinned count", onAction = { scope.launch { refreshPinned() } }, pinnedDark = true)
