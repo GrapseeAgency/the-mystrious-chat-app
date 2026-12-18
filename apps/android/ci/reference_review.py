@@ -3,7 +3,7 @@
 import argparse, hashlib, json, os, pathlib, re, subprocess, time, xml.etree.ElementTree as ET
 a=None
 PKG='app.pulse.chat.demo.debug'
-checks=[]; snapshots={}
+checks=[]; snapshots={}; draft_warnings=[]
 def adb(*args,binary=False):
     out=subprocess.check_output(['adb',*args],timeout=35)
     return out if binary else out.decode(errors='replace')
@@ -86,6 +86,9 @@ def expose_scroll_target(label, guard):
 def snap(name, *assertions):
     r=require(*assertions)
     (a.output/(name+'.xml')).write_bytes(ET.tostring(r))
+    if name in ('02-album','04-sticker'):
+        warning=any(t=='Check saved choice' or 'interactive draft can’t be reviewed' in t for n in r.iter('node') for t in labels(n))
+        if warning:draft_warnings.append(name)
     time.sleep(.7)
     import struct,zlib
     deadline=time.monotonic()+13;data=b'';reason='screenshot unavailable'
@@ -217,10 +220,12 @@ def command():
     p=argparse.ArgumentParser()
     p.add_argument('--output',type=pathlib.Path,required=True)
     p.add_argument('--disposable-emulator',action='store_true',help='Confirm the selected emulator is disposable outside Actions')
+    p.add_argument('--expect-clear-draft',action='store_true',help='Require no saved-choice error in the enrolled local draft fixture')
     a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
     try:
         main()
         missing=[k for k,v in snapshots.items() if v.get('captureStatus')!='captured']
+        if a.expect_clear_draft and draft_warnings:raise AssertionError('Unresolved interactive draft in seeded clean room: '+str(draft_warnings))
         if missing:
             status='interactions-passed-incomplete-captures'
             raise RuntimeError('Completed interactions. Missing genuine device captures: '+str(missing))
@@ -237,6 +242,6 @@ def command():
         if locals().get('status')!='interactions-passed-incomplete-captures':status='failed'
         raise
     finally:
-        (a.output/'review.json').write_text(json.dumps({'status':locals().get('status','failed'),'snapshots':snapshots,'assertions':checks},indent=2))
+        (a.output/'review.json').write_text(json.dumps({'status':locals().get('status','failed'),'snapshots':snapshots,'draftWarningScenes':draft_warnings,'assertions':checks},indent=2))
 
 if __name__=="__main__": command()

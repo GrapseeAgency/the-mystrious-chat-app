@@ -855,6 +855,12 @@ interface PulseRepository {
     /** Reserve no work: snapshot the current composer revision before launching Send. */
     fun captureDraftToken(conversationId: String): app.pulse.domain.model.ComposerDraftToken? = null
 
+    /** Scope for this room's locally persisted interactive draft. Connected
+     * implementations keep the existing signed owner/epoch/gateway requirement.
+     * A network-disabled test account may bind only its own draft store here;
+     * this capability never grants push enrollment or messaging authority. */
+    fun composerTreatmentScope(room: String): app.pulse.domain.push.PushRegistrationScope? = pushRegistrationScope()
+
     suspend fun savedComposerTreatment(scope: app.pulse.domain.push.PushRegistrationScope,
         room: String): Result<app.pulse.domain.model.ComposerTreatment?> =
         Result.failure(UnsupportedOperationException("Composer treatment recovery unavailable"))

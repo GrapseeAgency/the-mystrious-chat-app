@@ -42,12 +42,12 @@ private object ReferencePlates {
         val swatches = when(s) {
             ReferenceScene.Inbox -> intArrayOf(0x785C53,0x694F45,0x34261E,0x1A100B,0x080505,0x000000)
             ReferenceScene.Contact -> intArrayOf(0x84675D,0x6A534E,0x453333,0x211817,0x070505,0x000000)
-            ReferenceScene.Room -> intArrayOf(0x4D403B,0x7E6D69,0x897873,0x865F4D,0x49312C,0x2C2023)
+            ReferenceScene.Room -> intArrayOf(0x4D403B,0x7E6D69,0x897873,0x875A44,0x37282A,0x3D2C2E)
         }
         val stops=when(s) {
             ReferenceScene.Inbox -> doubleArrayOf(0.0,.16,.41,.61,.82,1.0)
             ReferenceScene.Contact -> doubleArrayOf(0.0,.14,.27,.40,.49,1.0)
-            ReferenceScene.Room -> doubleArrayOf(0.0,.17,.37,.57,.73,1.0)
+            ReferenceScene.Room -> doubleArrayOf(0.0,.17,.355,.505,.685,1.0)
         }
         val pixels=IntArray(w*h)
         for (j in 0 until h) for (i in 0 until w) {
@@ -58,15 +58,15 @@ private object ReferencePlates {
             val u=((t-stops[k])/(stops[k+1]-stops[k])).coerceIn(0.0,1.0)
             val v=u*u*(3-2*u)
             val dusk=s==ReferenceScene.Room
-            val glow=if(dusk) exp(-((x-.57)*(x-.57)*4+(y-.54)*(y-.54)*110)) else 0.0
+            val glow=if(dusk) exp(-((x-.57)*(x-.57)*4+(y-.47)*(y-.47)*110)) else 0.0
             val cloud=if(dusk) exp(-((x-.86)*(x-.86)*11+(y-.30)*(y-.30)*130)) else 0.0
             val canopy=if(dusk) exp(-((x-.14)*(x-.14)*8+(y-.57-bend)*(y-.57-bend)*190)) else 0.0
             val edge=-abs(x-.44)*if(dusk) 7.0 else 4.0
             fun channel(shift:Int,warm:Double):Int {
                 val a=swatches[k] shr shift and 255;val b=swatches[k+1] shr shift and 255
-                return (a+(b-a)*v+glow*warm+cloud*11-canopy*14+edge).roundToInt().coerceIn(0,255)
+                return (a+(b-a)*v+glow*warm+cloud*11-canopy*(if (shift==16) 32 else if (shift==8) 23 else 16)+edge).roundToInt().coerceIn(0,255)
             }
-            pixels[j*w+i]=android.graphics.Color.rgb(channel(16,27.0),channel(8,11.0),channel(0,2.0))
+            pixels[j*w+i]=android.graphics.Color.rgb(channel(16,22.0),channel(8,11.0),channel(0,2.0))
         }
         return Bitmap.createBitmap(pixels,w,h,Bitmap.Config.ARGB_8888).asImageBitmap()
     }

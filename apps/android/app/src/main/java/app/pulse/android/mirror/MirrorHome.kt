@@ -287,6 +287,11 @@ internal fun MirrorHome(
         }
     }
     val maxW = 560.dp
+    // The reference head needs a little more air on portrait phones, not
+    // iPhone-specific system insets or extra chrome on a constrained viewport.
+    val spaciousHeader = referenceMaterialActive() &&
+        androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp >= 620 &&
+        androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.15f
     val unreadTotal = conversations.sumOf { maxOf(it.unread, if (it.manualUnread) 1 else 0) }
 
     // Real filtering, exactly the web rails: All / Unread / Groups + folder.
@@ -383,7 +388,8 @@ internal fun MirrorHome(
                     Row(
                         Modifier
                             .fillMaxWidth()
-                            .padding(start = 12.dp, end = 12.dp, top = 15.dp, bottom = 8.dp),
+                            .padding(start = 12.dp, end = 12.dp, top = if (spaciousHeader) 21.dp else 15.dp,
+                                bottom = if (spaciousHeader) 16.dp else 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(5.dp),
                     ) {

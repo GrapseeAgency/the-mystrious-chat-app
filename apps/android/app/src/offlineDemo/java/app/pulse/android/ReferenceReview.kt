@@ -131,6 +131,7 @@ internal object ReferenceReview {
         return ReviewRepo(ctx,base)
     }
 
+    private val treatmentLock = Any()
     private val localPrivacy = mutableMapOf<String, MutableStateFlow<PersonalScreenPrivacy>>()
     @Synchronized private fun privacy(context:Context,room:String):MutableStateFlow<PersonalScreenPrivacy> =
         localPrivacy.getOrPut(room) {
@@ -143,6 +144,31 @@ internal object ReferenceReview {
         private fun roomOwned(id:String)=owned() && (id==CREW || names.indices.any { room(it)==id })
         override fun observeAccountRepository() = real.observeAccountRepository().map { ReviewRepo(ctx,it) as PulseRepository }
         override fun boundToCurrentAccount():PulseRepository=ReviewRepo(ctx,real.boundToCurrentAccount())
+        override fun composerTreatmentScope(room:String):app.pulse.domain.push.PushRegistrationScope? {
+            val epoch=real.attachmentSessionKey() ?: return null
+            if(!roomOwned(room)) return null
+            return app.pulse.domain.push.PushRegistrationScope(OWNER,epoch,"local:reference-draft")
+        }
+        private fun readLocalTreatment(room:String):ComposerTreatment? {
+            val raw=ctx.getSharedPreferences("reference-qa-interactive-drafts",Context.MODE_PRIVATE).getString(room,null) ?: return null
+            val tokens=raw.split('|')
+            check(tokens.size==2) { "Saved choice is unreadable" }
+            return ComposerTreatment(tokens[0],tokens[1]).also { check(it.valid()) { "Saved choice is invalid" } }
+        }
+        override suspend fun savedComposerTreatment(scope:app.pulse.domain.push.PushRegistrationScope,room:String):Result<ComposerTreatment?> =
+            withContext(Dispatchers.IO) { runCatching { synchronized(treatmentLock) {
+                check(composerTreatmentScope(room)==scope);val value=readLocalTreatment(room)
+                check(composerTreatmentScope(room)==scope);value
+            } } }
+        override suspend fun changeComposerTreatment(scope:app.pulse.domain.push.PushRegistrationScope,room:String,
+            expected:ComposerTreatment?,replacement:ComposerTreatment?):Result<Unit> =
+            withContext(Dispatchers.IO) { runCatching { synchronized(treatmentLock) {
+                check(composerTreatmentScope(room)==scope && readLocalTreatment(room)==expected)
+                require(replacement?.valid()!=false)
+                val editor=ctx.getSharedPreferences("reference-qa-interactive-drafts",Context.MODE_PRIVATE).edit()
+                if(replacement==null) editor.remove(room) else editor.putString(room,replacement.effect+"|"+replacement.id)
+                check(editor.commit());check(composerTreatmentScope(room)==scope)
+            } } }
         override fun boundChatPhoto():PulseRepository?=takeIf { owned() }
         override fun boundStoryComposer():PulseRepository?=takeIf { owned() }
         override fun boundProfileAvatar():PulseRepository?=takeIf { owned() }

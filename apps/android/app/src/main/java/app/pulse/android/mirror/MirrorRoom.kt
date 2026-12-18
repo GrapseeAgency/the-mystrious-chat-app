@@ -665,7 +665,7 @@ internal fun MirrorRoom(
     var redPacketOpen by remember { mutableStateOf(false) }
     var trayEffectsOpen by remember { mutableStateOf(false) }
     var pendingEffect by remember(groupId, viewerId, mediaSession) { mutableStateOf<MirrorMessageEffect?>(null) }
-    val treatmentScope = repository.pushRegistrationScope()?.takeIf { it.owner == viewerId && it.epoch == mediaSession }
+    val treatmentScope = repository.composerTreatmentScope(groupId)?.takeIf { it.owner == viewerId && it.epoch == mediaSession }
     var savedTreatment by remember(repository, groupId, treatmentScope) { mutableStateOf<app.pulse.domain.model.ComposerTreatment?>(null) }
     var treatmentLoaded by remember(repository, groupId, treatmentScope) { mutableStateOf(false) }
     var needsTreatmentReview by remember(repository, groupId, treatmentScope) { mutableStateOf(false) }
@@ -1505,7 +1505,7 @@ internal fun MirrorRoom(
     // incognito arms anon + the deterministic alias preview (web L1672).
     var sending by remember(groupId) { mutableStateOf(false) }
     fun ownsTreatment(scope: app.pulse.domain.push.PushRegistrationScope): Boolean =
-        roomActionsLive.get() && repository.pushRegistrationScope() == scope
+        roomActionsLive.get() && repository.composerTreatmentScope(groupId) == scope
 
     LaunchedEffect(foreground) {
         if (!foreground.isAtLeast(Lifecycle.State.STARTED)) {
@@ -6817,7 +6817,7 @@ private fun MirrorOwnedScheduleComposerSheet(
                 val item = owned.scheduleMessage(conversationId, text, instant.toString()).getOrThrow()
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
                 if (repository.attachmentSessionKey() != epoch) return@launch
-                val context = repository.pushRegistrationScope()
+                val context = repository.composerTreatmentScope(conversationId)
                 if (context != null && context.epoch == epoch &&
                     repository.savedComposerTreatment(context, conversationId).map { it == null }.getOrDefault(false)) {
                     onConsumedDraft(text)
