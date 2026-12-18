@@ -8,9 +8,12 @@ permissions:
 concurrency:
   group: native-ios-reference-evidence
   cancel-in-progress: true
+env:
+  HOMEBREW_NO_AUTO_UPDATE: '1'
+  HOMEBREW_NO_INSTALL_CLEANUP: '1'
 jobs:
   iphone:
-    runs-on: macos-15-intel
+    runs-on: macos-15
     timeout-minutes: 65
     steps:
       - uses: actions/checkout@v4
@@ -41,6 +44,13 @@ jobs:
           print("Chosen simulator:",d["name"],d["udid"])
           with open("iphone-evidence/device.json","w") as f: json.dump({"name":d["name"],"id":d["udid"],"commit":os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"]},f)
           PY
+      - name: Compile application and UI test bundle before booting iPhone
+        working-directory: apps/ios
+        run: |
+          set -o pipefail
+          LOG="$GITHUB_WORKSPACE/iphone-evidence/xcode-build.log"
+          xcodebuild -project Pulse.xcodeproj -scheme PulseReferenceEvidence -configuration Debug -destination 'platform=iOS Simulator,id=${{ steps.sim.outputs.udid }}' -derivedDataPath "$RUNNER_TEMP/Derived" -parallel-testing-enabled NO SWIFT_COMPILATION_MODE=singlefile COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO build-for-testing > "$LOG" 2>&1 || { grep -E ':[0-9]+:[0-9]+: error:|fatal error:|BUILD FAILED' "$LOG" | tail -180; exit 1; }
+          tail -8 "$LOG"
       - name: Boot simulator
         run: |
           xcrun simctl boot "${{ steps.sim.outputs.udid }}" 2>/dev/null || true
@@ -51,7 +61,7 @@ jobs:
         run: |
           set -o pipefail
           LOG="$GITHUB_WORKSPACE/iphone-evidence/xcode-test.log"
-          xcodebuild -project Pulse.xcodeproj -scheme PulseReferenceEvidence -configuration Debug -destination 'platform=iOS Simulator,id=${{ steps.sim.outputs.udid }}' -derivedDataPath "$RUNNER_TEMP/Derived" -parallel-testing-enabled NO -resultBundlePath "$RUNNER_TEMP/reference.xcresult" SWIFT_COMPILATION_MODE=singlefile COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO test > "$LOG" 2>&1 || { grep -E 'error:|failed|unexpected signal' "$LOG" | tail -125; exit 1; }
+          xcodebuild -project Pulse.xcodeproj -scheme PulseReferenceEvidence -configuration Debug -destination 'platform=iOS Simulator,id=${{ steps.sim.outputs.udid }}' -derivedDataPath "$RUNNER_TEMP/Derived" -parallel-testing-enabled NO -resultBundlePath "$RUNNER_TEMP/reference.xcresult" SWIFT_COMPILATION_MODE=singlefile COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO test-without-building > "$LOG" 2>&1 || { grep -E 'error:|failed|unexpected signal' "$LOG" | tail -125; exit 1; }
           tail -30 "$LOG"
       - name: Collect attachments and XCT result
         if: always()
