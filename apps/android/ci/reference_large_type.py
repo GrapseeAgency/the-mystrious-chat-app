@@ -9,6 +9,7 @@ import reference_review as rr
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--output',type=pathlib.Path,required=True)
     parser.add_argument('--disposable-emulator',action='store_true',help='Confirm the selected emulator is disposable outside Actions')
+    parser.add_argument('--fresh-fixture',action='store_true',help='Reset only the disposable offline QA package, sign in normally, and navigate from real Chats')
     args=parser.parse_args()
     if os.environ.get('GITHUB_ACTIONS')!='true' and not args.disposable_emulator:
         raise RuntimeError('Outside CI, confirm --disposable-emulator before display changes')
@@ -61,18 +62,21 @@ def main():
     try:
         rr.adb('shell','wm','size',f'{round(340*dp)}x{round(780*dp)}')
         rr.adb('shell','settings','put','system','font_scale','1.2')
-        rr.adb('shell','am','force-stop',rr.PKG)
-        rr.adb('shell','am','start','-n',rr.PKG+'/app.pulse.android.MainActivity')
-        for _ in range(10):
-            r=rr.screen()
-            if rr.find(r,'Open group Field Notes Crew') is not None:break
-            for permission in ('Don’t allow',"Don't allow",'Deny'):
-                if rr.find(r,permission) is not None:rr.tap(permission);break
-            else:
-                if rr.find(r,'Enter demo as Anuxeve Demo') is not None:rr.tap('Enter demo as Anuxeve Demo')
-                elif rr.find(r,'Instant Chat') is not None:rr.tap('Instant Chat')
-                elif rr.find(r,'Back to chats') is not None:rr.tap('Back to chats')
-                else:time.sleep(.6)
+        if args.fresh_fixture:
+            rr.prepare_fresh_home()
+        else:
+            rr.adb('shell','am','force-stop',rr.PKG)
+            rr.adb('shell','am','start','-n',rr.PKG+'/app.pulse.android.MainActivity')
+            for _ in range(10):
+                r=rr.screen()
+                if rr.find(r,'Open group Field Notes Crew') is not None:break
+                for permission in ('Don’t allow',"Don't allow",'Deny'):
+                    if rr.find(r,permission) is not None:rr.tap(permission);break
+                else:
+                    if rr.find(r,'Enter demo as Anuxeve Demo') is not None:rr.tap('Enter demo as Anuxeve Demo')
+                    elif rr.find(r,'Instant Chat') is not None:rr.tap('Instant Chat')
+                    elif rr.find(r,'Back to chats') is not None:rr.tap('Back to chats')
+                    else:time.sleep(.6)
         dock=['Instant Chat','Call','Updates','Explore','Profile']
         r=rr.require('Open group Field Notes Crew',*dock);capture('narrow-home',r)
         report['states']['home']=hit_rects(r,dock)

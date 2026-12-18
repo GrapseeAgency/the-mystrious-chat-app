@@ -56,6 +56,9 @@ def require(*labels_,timeout=56):
         if all(find(r,s) is not None for s in labels_):
             checks.extend(labels_);return r
         time.sleep(.4)
+    try: connected=adb('get-state').strip()=='device'
+    except subprocess.SubprocessError: connected=False
+    if not connected:raise RuntimeError('Emulator ADB transport lost while awaiting '+repr(labels_)+'; UI result unknown')
     raise AssertionError('Missing '+repr(labels_)+'; visible: '+str([labels(n) for n in r.iter('node') if labels(n)]))
 def tap(s):
     n=find(require(s),s)
@@ -183,12 +186,28 @@ def main():
         raise RuntimeError('A disposable emulator is required')
     if os.environ.get('GITHUB_ACTIONS')!='true' and not a.disposable_emulator:
         raise RuntimeError('Outside CI, confirm --disposable-emulator before clearing the QA package')
+    prepare_fresh_home()
+    if a.only_scene:
+        {'home':home_scene,'album':album_scene,'contact':contact_scene,'sticker':sticker_scene}[a.only_scene]()
+        return
+    home_scene()
+    album_scene();tap('Back to chats')
+    contact_scene();tap('Back to conversation');tap('Back to chats')
+    sticker_scene()
+
+def prepare_fresh_home():
+    # This helper owns a destructive QA reset. Guard here as well as at every
+    # entry point, so future callers can't reset a real phone/app accidentally.
+    if adb('shell','getprop','ro.kernel.qemu').strip()!='1' or not adb('get-serialno').strip().startswith('emulator-'):
+        raise RuntimeError('A disposable Android emulator is required to reset the offline QA fixture')
     wait_boot()
     assert adb('shell','pm','clear',PKG).strip()=='Success'
     launch_native()
     entry='Enter demo as Anuxeve Demo'
     startup(entry);tap(entry)
     startup('Open group Field Notes Crew')
+
+def home_scene():
     # Runtime notification permission may be presented before or after entry.
     home=('Chats','Instant Chat','Call','Updates','Explore','Profile','Open group Field Notes Crew','Open chat with Mira Sen','Open chat with Nico Vale','View stories by Mira Sen','View stories by Nico Vale')
     snap('01-home',*home)
@@ -197,16 +216,38 @@ def main():
     tap('Explore'); require('Find by name or @username')
     tap('Profile'); require('Anuxeve Demo','Edit profile')
     tap('Instant Chat'); require('Chats','Mira Sen')
+
+def album_scene():
     tap('Open group Field Notes Crew')
     snap('02-album','Field Notes Crew','+2 photos','Album of 3 photos','Shared photo 1 of 3','Open message tools','Camera','Record voice message')
+    if a.expect_tail_avatar:
+        root=require('Album of 3 photos','Mira Sen profile photo','We can use my dad’s van.')
+        def rect(n):return tuple(map(int,re.findall(r'-?\d+',n.get('bounds',''))))
+        x,y,xx,yy=rect(find(root,'Album of 3 photos'))
+        anchored=False
+        for n in root.iter('node'):
+            if 'Mira Sen profile photo' not in labels(n):continue
+            ax,ay,axx,ayy=rect(n)
+            if axx<=x and 0<=yy-ayy<=(yy-y)*.13 and ayy-ay>0:anchored=True
+        if not anchored:raise AssertionError('Expected the actual incoming author avatar at the lower left of the album')
+        checks.append('One same-author text→album rail; verified sender avatar bounds at end of fan.')
     tap('+2 photos')
     r=require('Shared photo')
     if find(r,'+2 photos') is not None:raise AssertionError('Group album did not expand')
-    tap('Back to chats');tap('Open chat with Mira Sen');require('Open message tools');tap('Open contact profile for Mira Sen')
+
+def contact_scene():
+    tap('Open chat with Mira Sen');require('Open message tools');tap('Open contact profile for Mira Sen')
     snap('03-contact','Mira Sen','@mira.sen','Messages: 9','Groups: 1','Spaces: 1','Media and photos','Open shared photo','Media visibility','Bookmarked')
+    if a.expect_isolated_contact:
+        contact=require('Media and photos','@mira.sen','Back to conversation')
+        covered=[s for s in ('Open chat with Mira Sen','Open contact profile for Mira Sen','Back to chats','Open message tools','Chats') if find(contact,s) is not None]
+        if covered:raise AssertionError('Covered routes visible to accessibility: '+str(covered))
+        checks.append('DM contact owns accessibility; retained room and chats have no exposed actions.')
     tap('Media visibility');require('Any network','Unmetered','Manual')
     tap('Media visibility')
-    tap('Back to conversation');tap('Back to chats');tap('Open chat with Nico Vale')
+
+def sticker_scene():
+    tap('Open chat with Nico Vale')
     snap('04-sticker','Nico Vale','Sticker: paw','Only if you pick the place.','Perfect, let\'s risk it.','Open message tools','Camera','Record voice message')
     # Exercise both actual composer modes; don't send, record or take a photo.
     tap('Message');adb('shell','input','text','draft');require('Send message')
@@ -215,12 +256,16 @@ def main():
     if 'mInputShown=true' in adb('shell','dumpsys','input_method'): back()
     tap('Open message tools');expose_scroll_target('Sticker','Close attachments');tap('Sticker');require('Stamps','Nature')
     tap('Nature');require('Send paw stamp from Nature')
+
 def command():
     global a
     p=argparse.ArgumentParser()
     p.add_argument('--output',type=pathlib.Path,required=True)
     p.add_argument('--disposable-emulator',action='store_true',help='Confirm the selected emulator is disposable outside Actions')
     p.add_argument('--expect-clear-draft',action='store_true',help='Require no saved-choice error in the enrolled local draft fixture')
+    p.add_argument('--expect-isolated-contact',action='store_true',help='Assert no covered room or inbox targets are exposed to contact traversal')
+    p.add_argument('--expect-tail-avatar',action='store_true',help='Check exact sender avatar position against an actual same-author album')
+    p.add_argument('--only-scene',choices=('home','album','contact','sticker'),help='Run and label just one independently reachable scene; never full acceptance')
     a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
     try:
         main()
@@ -229,7 +274,7 @@ def command():
         if missing:
             status='interactions-passed-incomplete-captures'
             raise RuntimeError('Completed interactions. Missing genuine device captures: '+str(missing))
-        status='passed'
+        status='passed-selected-scene' if a.only_scene else 'passed'
     except Exception:
         # Capture each diagnostic independently. A broken accessibility service or
         # secure screenshot must not erase the other evidence.
@@ -242,6 +287,6 @@ def command():
         if locals().get('status')!='interactions-passed-incomplete-captures':status='failed'
         raise
     finally:
-        (a.output/'review.json').write_text(json.dumps({'status':locals().get('status','failed'),'snapshots':snapshots,'draftWarningScenes':draft_warnings,'assertions':checks},indent=2))
+        (a.output/'review.json').write_text(json.dumps({'scope':a.only_scene or 'all-four-scenes','status':locals().get('status','failed'),'snapshots':snapshots,'draftWarningScenes':draft_warnings,'assertions':checks},indent=2))
 
 if __name__=="__main__": command()
