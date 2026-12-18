@@ -97,7 +97,9 @@ enum MirrorArt {
 
 /// The /api/users/{id} profile row the mirror renders (tolerant subset).
 public struct MirrorProfileRow: Codable, Sendable {
+    public let id: String
     public let name: String?
+    public let avatar: String?
     public let username: String?
     public let about: String?
     public let color: String?
@@ -112,8 +114,9 @@ extension MirrorProfileRow {
         guard user.id == client.userId else {
             throw PulseAPIClient.Failure(kind: .server, message: "Profile response did not match this account.")
         }
-        return MirrorProfileRow(name: user.name, username: user.username, about: user.about,
-            color: user.color, coverImage: user.coverImage, statusText: user.statusText, createdAt: user.createdAt)
+        return MirrorProfileRow(id: user.id, name: user.name, avatar: user.avatar, username: user.username,
+            about: user.about, color: user.color, coverImage: user.coverImage,
+            statusText: user.statusText, createdAt: user.createdAt)
     }
 }
 
@@ -508,7 +511,7 @@ struct MirrorRootView: View {
                 onExploreProfile: { user in
                     guard tab == 3, canPresentExploreProfile() else { return }
                     activate(.contacts)
-                    session.requestOpenUser(user)
+                    session.requestOpenUser(user, name: nil)
                 })
         case 1:
             ContactsView(session: session, onOpenRoom: { room in
@@ -2828,7 +2831,7 @@ struct MirrorRoomView: View {
             }
     }
 
-    private var roomContent: some View {
+    private var roomStack: some View {
         VStack(spacing: 0) {
             if let staged=localAttachment, localAttachmentScope?.currentStore(session) != nil {
                 localAttachmentReview(staged)
@@ -2846,147 +2849,7 @@ struct MirrorRoomView: View {
             if roomOperations.pending.contains("game-create") {
                 ProgressView("Confirming challenge…").font(.caption)
             }
-            GeometryReader { viewport in
-            let proofWindow = visibleMaskWindow
-            ScrollViewReader { proxy in
-                ScrollView {
-                    LazyVStack(alignment: .leading, spacing: 0) {
-                        olderHistoryControl
-                        if historySeeded && selectedTopicId != nil && topicMessages.isEmpty && loadError == nil {
-                            Text("No messages in this topic yet.").font(.caption).foregroundStyle(MirrorArt.textSoft)
-                                .frame(maxWidth: .infinity).padding(.vertical, 22)
-                        }
-                        ForEach(MirrorCluster.entries(topicMessages), id: \.id) { entry in
-                            switch entry {
-                            case .day(_, let label):
-                                Text(label)
-                                    .font(.system(size: 11, weight: .medium)).foregroundColor(MirrorArt.faint)
-                                    .frame(maxWidth: .infinity).padding(.vertical, 12)
-                            case .stamp(_, let iso):
-                                Text(MirrorISO.hhmm.string(from: MirrorISO.parse(iso) ?? Date()))
-                                    .font(.system(size: 11, weight: .medium)).foregroundColor(MirrorArt.faint)
-                                    .frame(maxWidth: .infinity).padding(.vertical, 4)
-                            case .message(_, let message, let head):
-                                MirrorBubble(
-                                    privateConversationID: row.isDirectChat ? row.id : nil,
-                                    message: message,
-                                    mine: message.senderId == session.viewer?.id,
-                                    isGroup: row.isGroup,
-                                    head: head,
-                                    memberNames: memberNames,
-                                    maskAuthorName: maskReference(message).flatMap { visibleMaskProofs.name($0, in: proofWindow) },
-                                    maskQuoteName: quoteMaskReference(message).flatMap { visibleMaskProofs.name($0, in: proofWindow) },
-                                    receiptMembers: receiptVisibility && session.mayShareOutgoingReadReceipt ? memberRows : [],
-                                    viewerId: session.viewer?.id ?? "",
-                                    bubbleMax: bubbleMax,
-                                    mediaBaseURL: session.api.baseURL,
-                                    api: session.api,
-                                    onToast: { session.toasts.show($0) },
-                                    onToggleReaction: { emoji in react(message.id, emoji) },
-                                    openViewOnce: { openOneTimePhoto(message) },
-                                    openOrdinaryPhoto: {
-                                        guard scenePhase == .active, session.isForeground, oneTimeTarget == nil,
-                                              message.conversationId == row.id, message.deletedAt == nil,
-                                              PulseRemediationLogic.isAlive(message.expiresAt) else { return }
-                                        oneTimeMessageID = message.id
-                                        oneTimeTarget = MediaLightboxTarget(url: nil, caption: message.content,
-                                            expiresAt: message.expiresAt, reviewedPhoto: message)
-                                    },
-                                    viewOnceBusy: oneTimeRequest != nil || oneTimeTarget != nil,
-                                    onReply: canQuoteInMirror(message) ? { chooseMirrorReply(message) } : nil,
-                                    onOpenThread: canOpenMirrorThread(message) ? { openMirrorThread(message) } : nil,
-                                    onOpenQuote: { openMirrorQuote($0, in: message) },
-                                    hasThreadReplies: (signedThreadCounts[message.id] ?? threadReplyCounts[message.id] ?? 0) > 0,
-                                    onRequestDelete: message.senderId==session.viewer?.id && message.deletedAt==nil &&
-                                        !message.id.hasPrefix("local_") && !roomOperations.pending.contains("delete-own")
-                                        ? {deleteOwnTarget=message.id} : nil,
-                                    gifSession: session,
-                                    onPollUpdate: { revised in
-                                        if session.ownsRoomReadVisit(conversationId: row.id, entryID: readVisitID) {
-                                            acceptCarrier(revised)
-                                        }
-                                    }
-                                )
-                                .modifier(RoomDeliveryInk(cue:message.allowsOrdinaryRoomMotion ?
-                                    deliveryMotion.cue(for:message.id,scope:motionScope):nil))
-                                .environment(\.roomConfirmationScope,motionScope)
-                                .environment(\.soundWordPlaybackScope, roomSoundWord)
-                                .environment(\.pulseThreadMagicReader, roomMagicReader)
-                                .environment(\.roomOwnDeleteCue,ownDeletion.cue)
-                                .padding(.top, head ? 10 : 2)
-                                .overlay {
-                                    if quoteJump?.messageId == message.id {
-                                        RoundedRectangle(cornerRadius: 16).strokeBorder(MirrorArt.accent2, lineWidth: 1)
-                                            .allowsHitTesting(false)
-                                    }
-                                }
-                                .id(message.id)
-                                .background(GeometryReader { geometry in
-                                    Color.clear.preference(key: PulseRoomViewportKey.self,
-                                        value: PulseRoomViewport(messages: [message.id: geometry.frame(in: .named("mirror-read-viewport"))]))
-                                })
-                            }
-                        }
-                        Color.clear.frame(height: 1).id("read-tail")
-                            .background(GeometryReader { geometry in
-                                Color.clear.preference(key: PulseRoomViewportKey.self,
-                                    value: PulseRoomViewport(tail: geometry.frame(in: .named("mirror-read-viewport"))))
-                            })
-                    }
-                    .padding(.horizontal, 12).padding(.top, 12).padding(.bottom, 8)
-                }
-                .background {
-                    if let settings=session.prefs {
-                        PersonalRoomWallpaper(room:row.id,visit:readVisitID,session:session,prefs:settings,
-                            dark:true,underChatChrome:true,
-                            look:roomThemeVisible ? roomThemeReview?.lookInRoom(row.id,readVisitID,session:session) : nil)
-                    }
-                }
-                .coordinateSpace(name: "mirror-read-viewport")
-                .onPreferenceChange(PulseRoomViewportKey.self) { layout in
-                    visibleReadIDs = PulseReadViewport.visibleIDs(layout.messages, height: viewport.size.height)
-                    isReadingTail = PulseReadViewport.tailVisible(layout.tail, height: viewport.size.height)
-                    updateReadBoundary()
-                }
-                .onDisappear { visibleReadIDs = []; updateReadBoundary() }
-                .onChange(of: topicMessages.last?.id) { _ in
-                    if quoteDestination == nil, threadPresentation == nil,
-                       (!didInitialScroll || isReadingTail || topicMessages.last?.senderId == session.viewer?.id) {
-                        if !topicMessages.isEmpty { proxy.scrollTo("read-tail", anchor: .bottom); didInitialScroll = true }
-                    }
-                    updateReadBoundary()
-                }
-                .onChange(of: historyScrollAnchor) { _, anchor in
-                    guard let anchor, topicMessages.contains(where: { $0.id == anchor.messageId }) else { return }
-                    proxy.scrollTo(anchor.messageId, anchor: .top)
-                }
-                .onChange(of: quoteJump) { _, jump in
-                    guard let jump, topicMessages.contains(where: { $0.id == jump.messageId }) else { return }
-                    withAnimation(.pulse(.pulseSoft, reduceMotion: reduceMotion)) { proxy.scrollTo(jump.messageId, anchor: .center) }
-                }
-                .task(id: quoteJump?.id) {
-                    guard let jump = quoteJump else { return }
-                    do { try await Task.sleep(nanoseconds: 1_650_000_000) } catch { return }
-                    if quoteJump == jump { quoteJump = nil }
-                }
-                .onChange(of: trayOpen) { _ in updateReadBoundary() }
-                .onChange(of: activeSheet != nil || menuOpen || trayEffectsOpen || docPickerOpen || photoPickerOpen ||
-                          quoteDestination != nil || threadPresentation != nil ||
-                          roomThemeReview != nil || pendingRoomTheme != nil) { _ in updateReadBoundary() }
-                // R102 tap-away scrim (web 5113-5131): a transparent catcher
-                // over the message list closes the tray; the tray + composer
-                // themselves stay interactive.
-                .overlay {
-                    if trayOpen {
-                        Color.clear
-                            .contentShape(Rectangle())
-                            .onTapGesture { withAnimation(.pulse(.pulseSnappy, reduceMotion: reduceMotion)) { trayOpen = false } }
-                    }
-                }
-            }
-
-            }
-
+            roomTimeline
             if let treatmentIssue, !recording {
                 PulseRecoveryNotice(message: treatmentIssue, actionLabel: "Check saved choice", pinnedDark: true,
                     onAction: { checkMirrorTreatment(reclaim: true) })
@@ -3050,84 +2913,247 @@ struct MirrorRoomView: View {
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
 
-            // composer: art-input-pill + 44dp dark-glass FAB. Web 5658: the
-            // plus rotates 45deg into an x while the tray is open and swaps
-            // to the send plane the moment the draft or an armed effect exists.
-            if recording {
-                MirrorRecordingBar(
-                    seconds: recordSeconds,
-                    onCancel: { cancelVoiceRecording() },
-                    onSend: { finishAndSendVoice() }
-                )
-                .padding(.horizontal, 12).padding(.vertical, 12)
-            } else {
-                HStack(alignment: .bottom, spacing: 8) {
-                    let shape = RoundedRectangle(cornerRadius: 23, style: .continuous)
-                    let foreground = roomHighContrast ? Color.white : MirrorArt.text
-                    let secondary = roomHighContrast ? Color.white.opacity(0.88) : MirrorArt.dim
-                    MirrorComposerLayout(largeText: roomTextSize >= .xxxLarge) {
-                        // paperclip: toggles the tray - the active state wears
-                        // white/10 + the text tint (web paperclip language)
-                        Button {
-                            withAnimation(.pulse(.pulseSnappy, reduceMotion: reduceMotion)) { trayOpen.toggle() }
-                        } label: {
-                            Image(systemName: "paperclip").font(.system(size: 17))
-                                .foregroundColor(trayOpen ? foreground : secondary)
-                                .frame(width: 44, height: 44)
-                                .background(trayOpen ? Color.white.opacity(0.1) : Color.clear)
-                                .clipShape(Circle())
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(trayOpen ? "Close attachments" : "Open attachments")
-                        PulseComposerInput(text: Binding(get: { draft }, set: { draft = $0 }),
-                            focused: Binding(get: { composerFocused }, set: { composerFocused = $0 }),
-                            placeholder: "Type here", session: session,
-                            textColor: UIColor(foreground), placeholderColor: UIColor(secondary), font: .systemFont(ofSize: 15),
-                            darkSurface: true)
-                            .padding(.horizontal, 4).padding(.vertical, 6)
-                        Button { requestMirrorCamera() } label: {
-                            Image(systemName: "camera").font(.system(size: 17)).foregroundColor(secondary)
-                                .frame(width: 44, height: 44)
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel("Camera")
-                    }
-                    .padding(.horizontal, 4).padding(.vertical, 6)
-                    .frame(minHeight: 48)
-                    .background(roomHighContrast ? Color(red: 0.16, green: 0.12, blue: 0.10) : MirrorArt.glass7)
-                    // web focus hairline: ring-2 inset ring-accent/45 over the WHOLE pill
-                    .overlay(
-                        shape.strokeBorder(MirrorArt.accent.opacity(roomHighContrast ? 0.9 : 0.45), lineWidth: 2)
-                            .opacity(composerFocused ? 1 : 0).allowsHitTesting(false)
-                    )
-                    .overlay(shape.strokeBorder(roomHighContrast ? Color.white.opacity(0.58) : MirrorArt.hairline,
-                                                lineWidth: 1).allowsHitTesting(false))
-                    .clipShape(shape)
-                    .disabled(maskReview != nil || maskDecision != nil)
+            mirrorComposer
+        }
+    }
 
-                    Button {
-                        if hasSendPayload {
-                            send()
-                        } else {
-                            withAnimation(.pulse(.pulseSnappy, reduceMotion: reduceMotion)) { trayOpen.toggle() }
-                        }
-                    } label: {
-                        Image(systemName: hasSendPayload ? "paperplane.fill" : "plus")
-                            .font(.system(size: 18)).foregroundColor(MirrorArt.text)
-                            .frame(width: 44, height: 44)
-                            .background(MirrorArt.glass7)
-                            .overlay(Circle().strokeBorder(MirrorArt.hairline, lineWidth: 1))
-                            .clipShape(Circle())
-                            .rotationEffect(.degrees(hasSendPayload ? 0 : (trayOpen ? 45 : 0)))
+    private var roomTimeline: some View {
+        GeometryReader { viewport in
+            mirrorTimelineScroll(height: viewport.size.height)
+        }
+    }
+
+    private func mirrorTimelineScroll(height: CGFloat) -> some View {
+        let proofWindow = visibleMaskWindow
+        return ScrollViewReader { proxy in
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 0) {
+                    olderHistoryControl
+                    if historySeeded && selectedTopicId != nil && topicMessages.isEmpty && loadError == nil {
+                        Text("No messages in this topic yet.").font(.caption).foregroundStyle(MirrorArt.textSoft)
+                            .frame(maxWidth: .infinity).padding(.vertical, 22)
                     }
-                    .buttonStyle(.plain)
-                    .disabled(maskReview != nil || maskDecision != nil || (hasSendPayload && maskHeldHere))
-                    .accessibilityLabel(hasSendPayload ? (treatmentNeedsReview ? "Review message treatment before sending" : "Send message")
-                        : (trayOpen ? "Close more actions" : "More message actions"))
+                    ForEach(MirrorCluster.entries(topicMessages), id: \.id) { entry in
+                        switch entry {
+                        case .day(_, let label):
+                            Text(label)
+                                .font(.system(size: 11, weight: .medium)).foregroundColor(MirrorArt.faint)
+                                .frame(maxWidth: .infinity).padding(.vertical, 12)
+                        case .stamp(_, let iso):
+                            Text(MirrorISO.hhmm.string(from: MirrorISO.parse(iso) ?? Date()))
+                                .font(.system(size: 11, weight: .medium)).foregroundColor(MirrorArt.faint)
+                                .frame(maxWidth: .infinity).padding(.vertical, 4)
+                        case .message(_, let message, let head):
+                            mirrorTimelineBubble(message, head: head, proofWindow: proofWindow)
+                        }
+                    }
+                    Color.clear.frame(height: 1).id("read-tail")
+                        .background(GeometryReader { geometry in
+                            Color.clear.preference(key: PulseRoomViewportKey.self,
+                                value: PulseRoomViewport(tail: geometry.frame(in: .named("mirror-read-viewport"))))
+                        })
                 }
-                .padding(.horizontal, 12).padding(.vertical, 12)
+                .padding(.horizontal, 12).padding(.top, 12).padding(.bottom, 8)
+            }
+            .background {
+                if let settings=session.prefs {
+                    PersonalRoomWallpaper(room:row.id,visit:readVisitID,session:session,prefs:settings,
+                        dark:true,underChatChrome:true,
+                        look:roomThemeVisible ? roomThemeReview?.lookInRoom(row.id,readVisitID,session:session) : nil)
+                }
+            }
+            .coordinateSpace(name: "mirror-read-viewport")
+            .onPreferenceChange(PulseRoomViewportKey.self) { layout in
+                visibleReadIDs = PulseReadViewport.visibleIDs(layout.messages, height: height)
+                isReadingTail = PulseReadViewport.tailVisible(layout.tail, height: height)
+                updateReadBoundary()
+            }
+            .onDisappear { visibleReadIDs = []; updateReadBoundary() }
+            .onChange(of: topicMessages.last?.id) { _ in
+                if quoteDestination == nil, threadPresentation == nil,
+                   (!didInitialScroll || isReadingTail || topicMessages.last?.senderId == session.viewer?.id) {
+                    if !topicMessages.isEmpty { proxy.scrollTo("read-tail", anchor: .bottom); didInitialScroll = true }
+                }
+                updateReadBoundary()
+            }
+            .onChange(of: historyScrollAnchor) { _, anchor in
+                guard let anchor, topicMessages.contains(where: { $0.id == anchor.messageId }) else { return }
+                proxy.scrollTo(anchor.messageId, anchor: .top)
+            }
+            .onChange(of: quoteJump) { _, jump in
+                guard let jump, topicMessages.contains(where: { $0.id == jump.messageId }) else { return }
+                withAnimation(.pulse(.pulseSoft, reduceMotion: reduceMotion)) { proxy.scrollTo(jump.messageId, anchor: .center) }
+            }
+            .task(id: quoteJump?.id) {
+                guard let jump = quoteJump else { return }
+                do { try await Task.sleep(nanoseconds: 1_650_000_000) } catch { return }
+                if quoteJump == jump { quoteJump = nil }
+            }
+            .onChange(of: trayOpen) { _ in updateReadBoundary() }
+            .onChange(of: activeSheet != nil || menuOpen || trayEffectsOpen || docPickerOpen || photoPickerOpen ||
+                      quoteDestination != nil || threadPresentation != nil ||
+                      roomThemeReview != nil || pendingRoomTheme != nil) { _ in updateReadBoundary() }
+            // R102 tap-away scrim (web 5113-5131): a transparent catcher
+            // over the message list closes the tray; the tray + composer
+            // themselves stay interactive.
+            .overlay {
+                if trayOpen {
+                    Color.clear
+                        .contentShape(Rectangle())
+                        .onTapGesture { withAnimation(.pulse(.pulseSnappy, reduceMotion: reduceMotion)) { trayOpen = false } }
+                }
             }
         }
+
+    }
+
+    private func mirrorTimelineBubble(_ message: WireChatMessage, head: Bool, proofWindow: MirrorMaskWindow?) -> some View {
+        let reply: (() -> Void)? = canQuoteInMirror(message) ? { chooseMirrorReply(message) } : nil
+        let thread: (() -> Void)? = canOpenMirrorThread(message) ? { openMirrorThread(message) } : nil
+        let mayDelete = message.senderId == session.viewer?.id && message.deletedAt == nil &&
+            !message.id.hasPrefix("local_") && !roomOperations.pending.contains("delete-own")
+        let delete: (() -> Void)? = mayDelete ? { deleteOwnTarget = message.id } : nil
+        let delivered = message.allowsOrdinaryRoomMotion ? deliveryMotion.cue(for: message.id, scope: motionScope) : nil
+        return MirrorBubble(
+            privateConversationID: row.isDirectChat ? row.id : nil,
+            message: message,
+            mine: message.senderId == session.viewer?.id,
+            isGroup: row.isGroup,
+            head: head,
+            memberNames: memberNames,
+            maskAuthorName: maskReference(message).flatMap { visibleMaskProofs.name($0, in: proofWindow) },
+            maskQuoteName: quoteMaskReference(message).flatMap { visibleMaskProofs.name($0, in: proofWindow) },
+            receiptMembers: receiptVisibility && session.mayShareOutgoingReadReceipt ? memberRows : [],
+            viewerId: session.viewer?.id ?? "",
+            bubbleMax: bubbleMax,
+            mediaBaseURL: session.api.baseURL,
+            api: session.api,
+            onToast: { session.toasts.show($0) },
+            onToggleReaction: { emoji in react(message.id, emoji) },
+            openViewOnce: { openOneTimePhoto(message) },
+            openOrdinaryPhoto: {
+                guard scenePhase == .active, session.isForeground, oneTimeTarget == nil,
+                      message.conversationId == row.id, message.deletedAt == nil,
+                      PulseRemediationLogic.isAlive(message.expiresAt) else { return }
+                oneTimeMessageID = message.id
+                oneTimeTarget = MediaLightboxTarget(url: nil, caption: message.content,
+                    expiresAt: message.expiresAt, reviewedPhoto: message)
+            },
+            viewOnceBusy: oneTimeRequest != nil || oneTimeTarget != nil,
+            onReply: reply,
+            onOpenThread: thread,
+            onOpenQuote: { openMirrorQuote($0, in: message) },
+            hasThreadReplies: (signedThreadCounts[message.id] ?? threadReplyCounts[message.id] ?? 0) > 0,
+            onRequestDelete: delete,
+            gifSession: session,
+            onPollUpdate: { revised in
+                if session.ownsRoomReadVisit(conversationId: row.id, entryID: readVisitID) {
+                    acceptCarrier(revised)
+                }
+            }
+        )
+        .modifier(RoomDeliveryInk(cue: delivered))
+        .environment(\.roomConfirmationScope,motionScope)
+        .environment(\.soundWordPlaybackScope, roomSoundWord)
+        .environment(\.pulseThreadMagicReader, roomMagicReader)
+        .environment(\.roomOwnDeleteCue,ownDeletion.cue)
+        .padding(.top, head ? 10 : 2)
+        .overlay {
+            if quoteJump?.messageId == message.id {
+                RoundedRectangle(cornerRadius: 16).strokeBorder(MirrorArt.accent2, lineWidth: 1)
+                    .allowsHitTesting(false)
+            }
+        }
+        .id(message.id)
+        .background(GeometryReader { geometry in
+            Color.clear.preference(key: PulseRoomViewportKey.self,
+                value: PulseRoomViewport(messages: [message.id: geometry.frame(in: .named("mirror-read-viewport"))]))
+        })
+    }
+
+    @ViewBuilder
+    private var mirrorComposer: some View {
+        // composer: art-input-pill + 44dp dark-glass FAB. Web 5658: the
+        // plus rotates 45deg into an x while the tray is open and swaps
+        // to the send plane the moment the draft or an armed effect exists.
+        if recording {
+            MirrorRecordingBar(
+                seconds: recordSeconds,
+                onCancel: { cancelVoiceRecording() },
+                onSend: { finishAndSendVoice() }
+            )
+            .padding(.horizontal, 12).padding(.vertical, 12)
+        } else {
+            HStack(alignment: .bottom, spacing: 8) {
+                let shape = RoundedRectangle(cornerRadius: 23, style: .continuous)
+                let foreground = roomHighContrast ? Color.white : MirrorArt.text
+                let secondary = roomHighContrast ? Color.white.opacity(0.88) : MirrorArt.dim
+                MirrorComposerLayout(largeText: roomTextSize >= .xxxLarge) {
+                    // paperclip: toggles the tray - the active state wears
+                    // white/10 + the text tint (web paperclip language)
+                    Button {
+                        withAnimation(.pulse(.pulseSnappy, reduceMotion: reduceMotion)) { trayOpen.toggle() }
+                    } label: {
+                        Image(systemName: "paperclip").font(.system(size: 17))
+                            .foregroundColor(trayOpen ? foreground : secondary)
+                            .frame(width: 44, height: 44)
+                            .background(trayOpen ? Color.white.opacity(0.1) : Color.clear)
+                            .clipShape(Circle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(trayOpen ? "Close attachments" : "Open attachments")
+                    PulseComposerInput(text: Binding(get: { draft }, set: { draft = $0 }),
+                        focused: Binding(get: { composerFocused }, set: { composerFocused = $0 }),
+                        placeholder: "Type here", session: session,
+                        textColor: UIColor(foreground), placeholderColor: UIColor(secondary), font: .systemFont(ofSize: 15),
+                        darkSurface: true)
+                        .padding(.horizontal, 4).padding(.vertical, 6)
+                    Button { requestMirrorCamera() } label: {
+                        Image(systemName: "camera").font(.system(size: 17)).foregroundColor(secondary)
+                            .frame(width: 44, height: 44)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Camera")
+                }
+                .padding(.horizontal, 4).padding(.vertical, 6)
+                .frame(minHeight: 48)
+                .background(roomHighContrast ? Color(red: 0.16, green: 0.12, blue: 0.10) : MirrorArt.glass7)
+                // web focus hairline: ring-2 inset ring-accent/45 over the WHOLE pill
+                .overlay(
+                    shape.strokeBorder(MirrorArt.accent.opacity(roomHighContrast ? 0.9 : 0.45), lineWidth: 2)
+                        .opacity(composerFocused ? 1 : 0).allowsHitTesting(false)
+                )
+                .overlay(shape.strokeBorder(roomHighContrast ? Color.white.opacity(0.58) : MirrorArt.hairline,
+                                            lineWidth: 1).allowsHitTesting(false))
+                .clipShape(shape)
+                .disabled(maskReview != nil || maskDecision != nil)
+
+                Button {
+                    if hasSendPayload {
+                        send()
+                    } else {
+                        withAnimation(.pulse(.pulseSnappy, reduceMotion: reduceMotion)) { trayOpen.toggle() }
+                    }
+                } label: {
+                    Image(systemName: hasSendPayload ? "paperplane.fill" : "plus")
+                        .font(.system(size: 18)).foregroundColor(MirrorArt.text)
+                        .frame(width: 44, height: 44)
+                        .background(MirrorArt.glass7)
+                        .overlay(Circle().strokeBorder(MirrorArt.hairline, lineWidth: 1))
+                        .clipShape(Circle())
+                        .rotationEffect(.degrees(hasSendPayload ? 0 : (trayOpen ? 45 : 0)))
+                }
+                .buttonStyle(.plain)
+                .disabled(maskReview != nil || maskDecision != nil || (hasSendPayload && maskHeldHere))
+                .accessibilityLabel(hasSendPayload ? (treatmentNeedsReview ? "Review message treatment before sending" : "Send message")
+                    : (trayOpen ? "Close more actions" : "More message actions"))
+            }
+            .padding(.horizontal, 12).padding(.vertical, 12)
+        }
+    }
+
+    private var roomChrome: some View {
+        roomStack
         .background {
             GeometryReader { canvas in
                 Color.clear.preference(key: MirrorRoomCanvasSize.self, value: canvas.size)
@@ -3181,6 +3207,10 @@ struct MirrorRoomView: View {
         }
         .modifier(RoomThemeLookHost(review:$roomThemeReview,session:session,room:row.id,
             visit:readVisitID,dark:true,underChatChrome:true,visible:roomThemeVisible))
+    }
+
+    private var roomSheets: some View {
+        roomChrome
         .fullScreenCover(item: $oneTimeTarget, onDismiss: { oneTimeMessageID = nil }) { target in
             MediaLightboxView(url: target.url, caption: target.caption, expiresAt: target.expiresAt, singleUse: target.singleUse,
                 reviewedPhoto: target.reviewedPhoto, oncePhoto: target.oncePhoto, session: session)
@@ -3247,6 +3277,10 @@ struct MirrorRoomView: View {
             )
             .id(generation)
         }
+    }
+
+    private var roomAttachments: some View {
+        roomSheets
         // R102 - real tray surfaces: documents via the system picker, photos
         // via PhotosPicker, and the 1s recording ticker.
         .photosPicker(isPresented: $photoPickerOpen, selection: $photoItem, matching: .images)
@@ -3293,6 +3327,10 @@ struct MirrorRoomView: View {
                 return PreparedRoomMedia.photo(jpeg)
             }
         }
+    }
+
+    private var roomEvents: some View {
+        roomAttachments
         .onReceive(session.messageVisibilityClock) { now in
             if let nextThreadCountExpiry, nextThreadCountExpiry <= now,
                let store = threadCountScope?.currentStore(session),
@@ -3370,6 +3408,10 @@ struct MirrorRoomView: View {
         .onDisappear{ownDeletion.invalidate()}
         .onChange(of:motionScope,initial:true){_,scope in deliveryMotion.observe(motionRows,scope:scope)}
         .onChange(of:motionRows){_,rows in deliveryMotion.observe(rows,scope:motionScope)}
+    }
+
+    private var roomSignals: some View {
+        roomEvents
         .onReceive(session.outboxEvents) { event in
             switch event {
             case .delivered(let message, let conversationId, let clientId):
@@ -3421,6 +3463,10 @@ struct MirrorRoomView: View {
             default: break
             }
         }
+    }
+
+    private var roomContent: some View {
+        roomSignals
         .onChange(of: session.connected) { connected in if connected { refreshRevision &+= 1 } }
         .onAppear {
             session.showRoomReadVisit(conversationId: row.id, entryID: readVisitID)

@@ -179,127 +179,34 @@ struct NativeProfileSoundtrackPanel: View {
         return audioScope == scope
     }
 
+    // Bound SwiftUI's type inference to each control group. Presentation and
+    // review handlers retain their original order and account/visit scopes.
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            NativeProfileTrackPanel(session: session, subject: subject)
-                if own,hasCurrentReview,let recovery{
-                    ProfileAudioPublicationNotice(status:recovery,dismissable:recovery.pending?.key!=pendingSave?.key&&action==nil){choice in
-                        let api=session.api
-                        guard current(session.sessionGeneration,api),hasCurrentReview else{return}
-                        do{try PulseProfileAudioPublicationJournal(owner:api.userId,gateway:api.baseURL,lane:"profile-soundtrack").remove(choice)
-                           self.recovery=nil}
-                        catch{self.error="Couldn’t clear the audio notice."}
-                    }
-                }
-            if hasCurrentReview, let receipt, receipt.clip != nil || receipt.settings?.canUpload == true || receipt.settings?.hasRecording == true {
-                Text("Custom profile audio").font(.headline)
-                if let clip = receipt.clip {
-                    Toggle("Loop when I press Play", isOn: Binding(get: { loopClip }, set: { next in
-                        guard hasCurrentReview, scenePhase == .active, self.receipt?.clip == clip,
-                              playback == nil, action == nil, !previewing else { return }
-                        loopClip = next
-                    })).font(.caption).disabled(playback != nil || action != nil || previewing)
-                    if loopClip {
-                        Text("Repeats up to two minutes in this visit.")
-                            .font(.caption).foregroundStyle(.secondary)
-                    }
-                    Button(playing ? "Stop audio" : playback != nil ? "Cancel loading" : "Play custom audio") {
-                        if playback != nil { stopPlayback() } else { play(clip) }
-                    }.disabled(action != nil || previewing)
-                }
-                if own,let settings=receipt.settings {
-                    if settings.hasRecording {
-                        Text(settings.visibility=="connections" ? "Saved audio: connections can listen." : "Saved audio: only you can listen.")
-                            .font(.caption).foregroundStyle(.secondary)
-                    }
-                    if settings.canUpload {
-                        Text("Choose a mono or stereo 16-bit PCM WAV, 0.5–45 seconds and up to 8 MiB. Pick a 15-second excerpt from a longer file. Only the draft clip can be uploaded.")
-                            .font(.caption).foregroundStyle(.secondary)
-                        Text("Upload only audio you have permission to share.").font(.caption).foregroundStyle(.secondary)
-                        Button(candidate == nil ? "Choose WAV" : "Replace selected file") {
-                            guard pendingSave == nil else { return }
-                            pickerScope = audioScope
-                            pickerOpen = true
-                        }.disabled(action != nil || pendingSave != nil)
-                        Picker(candidate == nil ? "Profile audio audience" : "Audience for this draft",
-                               selection: Binding(get: { visibility }, set: {
-                                   if scenePhase == .active, session.isForeground, pendingSave == nil, action == nil { visibility = $0 }
-                               })) {
-                            Text("Only me").tag("private")
-                            Text("Connections").tag("connections")
-                        }.disabled(action != nil || pendingSave != nil)
-                        if let candidate {
-                            let excerptReady = requestedExcerpt == appliedExcerpt
-                            Text("Draft length: \(soundtrackSeconds(ProfileSoundtrackWav.durationMillis(candidate)))").font(.caption)
-                            if let source = excerptSource { excerptControls(source) }
-                            if ProfileSoundtrackWav.loopBlendFrames((dryDraft ?? candidate).count) >= 320 {
-                                Toggle("Soften loop join", isOn: Binding(get: { dryDraft != nil }, set: changeLoopJoin))
-                                    .disabled(!excerptReady || draftEditLocked || pendingSave != nil || action != nil || playback != nil)
-                                Text(draftEditLocked ? "This draft stays unchanged when you retry saving."
-                                     : "Crossfades the clip’s end into its start and shortens it by up to 75 ms. The original stays here until Save.")
-                                    .font(.caption).foregroundStyle(.secondary)
-                            }
-                            Button(previewing ? (previewAudible ? "Stop private preview":"Cancel preview") : "Preview on this device") {
-                                if previewing { stopPlayback() }
-                                else { audition(candidate) }
-                            }.disabled(!excerptReady || action != nil || (playback != nil && !previewing))
-                            Button("Preview loop join · two plays") { audition(candidate, repeatJoin: true) }
-                                .disabled(!excerptReady || action != nil || playback != nil)
-                            let reviewNeeded = requiresDraftReview(receipt)
-                            let approvedReview = draftReview, approvedAudience = visibility
-                            if reviewNeeded {
-                                if !settings.hasRecording {
-                                    Text("No custom audio is currently saved.").font(.caption).foregroundStyle(.secondary)
-                                }
-                                Text("This keeps your selected audio and audience without publishing it.")
-                                    .font(.caption).foregroundStyle(.secondary)
-                            } else if draftReview != nil && pendingSave == nil {
-                                Text("Draft ready for a new save. Nothing was published by reviewing.")
-                                    .font(.caption).foregroundStyle(.secondary)
-                            }
-                            AdaptiveProfileAudioActions {
-                                if reviewNeeded {
-                                    Button("Keep draft for a new save") { reviewDraft(receipt) }
-                                        .buttonStyle(.borderedProminent)
-                                } else {
-                                    Button(visibility == "connections" ? "Publish to connections" : "Save private audio") {
-                                        save(settings, approvedDraft: approvedReview, approvedBytes: candidate, approvedAudience: approvedAudience)
-                                    }.buttonStyle(.borderedProminent).disabled(!excerptReady)
-                                }
-                                Button("Discard") {
-                                    stopPlayback()
-                                    self.candidate = nil; dryDraft = nil; draftEditLocked = false
-                                    forgetExcerptSource()
-                                    uploadKey = nil; pendingSave = nil; draftReview = nil
-                                    visibility = receipt.settings?.visibility ?? "private"
-                                }
-                            }.disabled(action != nil)
-                        } else if receipt.clip != nil && visibility != settings.visibility {
-                            Button("Update sharing") { save(settings, sharingOnly: true) }.disabled(action != nil)
-                        }
-                    }
-                    if settings.hasRecording && !settings.canUpload {
-                        Text("Your custom audio is saved but inactive.").font(.caption).foregroundStyle(.secondary)
-                        if settings.visibility=="connections"{
-                            Button("Keep audio, make private"){save(settings,sharingOnly:true,onlyMe:true)}.disabled(action != nil)
-                        }
-                    }
-                    if settings.hasRecording, candidate == nil {
-                        Button("Remove custom audio", role: .destructive) {
-                            guard let scope = audioScope, hasCurrentReview, own, session.isForeground,
-                                  scenePhase == .active, action == nil, candidate == nil, pendingSave == nil else { return }
-                            let review = SavedSoundtrackRemoval(scope: scope, visit: draftReviewVisit, revision: settings.revision,
-                                asset: settings.assetId, path: receipt.clip?.path, audience: settings.visibility)
-                            if review.matches(self.receipt) { removalReview = review }
-                        }.disabled(action != nil || scenePhase != .active)
-                    }
-                }
-                if action != nil { ProgressView("Working…") }
-                if let error { Text(error).font(.caption).foregroundStyle(.secondary) }
-            } else if own, hasCurrentReview, scenePhase == .active, session.isForeground, let error {
-                Text(error).font(.caption).foregroundStyle(.secondary)
+        configuredPanel
+        .task(id: "\(loadGeneration):\(subject):\(scenePhase)") {
+            let epoch = session.sessionGeneration, api = session.api
+            guard scenePhase == .active else { return }
+            while current(epoch, api) {
+                if action==nil && !previewing{await refresh(epoch,api:api)}
+                do { try await Task.sleep(nanoseconds: 15_000_000_000) } catch { return }
             }
         }
+        .modifier(PulseProfileOutputProtection(stop:stopPlayback))
+        .onChange(of: scenePhase) { _, value in
+            if value != .active {
+                draftReviewVisit = UUID()
+                removalReview = nil; loopClip = false; stopPlayback(); forgetExcerptSource()
+            }
+        }
+        .onChange(of: session.isForeground) { _, active in
+            if !active { draftReviewVisit = UUID(); removalReview = nil }
+        }
+        .onDisappear { reset() }
+        .onChange(of: audioScope) { _, _ in reset(); loadGeneration = UUID() }
+    }
+
+    private var configuredPanel: some View {
+        soundtrackPanel
         .frame(maxWidth: .infinity, alignment: .leading)
         .fileImporter(isPresented: $pickerOpen, allowedContentTypes: [.wav]) { result in
             guard let picked = pickerScope, picked == audioScope, hasCurrentReview, own,
@@ -329,26 +236,163 @@ struct NativeProfileSoundtrackPanel: View {
                 }.padding(24).frame(maxWidth: .infinity, alignment: .leading)
             }.presentationDetents([.medium, .large])
         }
-        .task(id: "\(loadGeneration):\(subject):\(scenePhase)") {
-            let epoch = session.sessionGeneration, api = session.api
-            guard scenePhase == .active else { return }
-            while current(epoch, api) {
-                if action==nil && !previewing{await refresh(epoch,api:api)}
-                do { try await Task.sleep(nanoseconds: 15_000_000_000) } catch { return }
+    }
+
+    private var soundtrackPanel: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            NativeProfileTrackPanel(session: session, subject: subject)
+            publicationNotice
+            reviewedAudio
+        }
+    }
+
+    @ViewBuilder
+    private var publicationNotice: some View {
+        if own,hasCurrentReview,let recovery{
+            ProfileAudioPublicationNotice(status:recovery,dismissable:recovery.pending?.key!=pendingSave?.key&&action==nil){choice in
+                let api=session.api
+                guard current(session.sessionGeneration,api),hasCurrentReview else{return}
+                do{try PulseProfileAudioPublicationJournal(owner:api.userId,gateway:api.baseURL,lane:"profile-soundtrack").remove(choice)
+                   self.recovery=nil}
+                catch{self.error="Couldn’t clear the audio notice."}
             }
         }
-        .modifier(PulseProfileOutputProtection(stop:stopPlayback))
-        .onChange(of: scenePhase) { _, value in
-            if value != .active {
-                draftReviewVisit = UUID()
-                removalReview = nil; loopClip = false; stopPlayback(); forgetExcerptSource()
+    }
+
+    @ViewBuilder
+    private var reviewedAudio: some View {
+        if hasCurrentReview, let receipt,
+           receipt.clip != nil || receipt.settings?.canUpload == true || receipt.settings?.hasRecording == true {
+            Text("Custom profile audio").font(.headline)
+            if let clip = receipt.clip { playbackControls(clip) }
+            if own, let settings = receipt.settings { ownerControls(receipt, settings: settings) }
+            if action != nil { ProgressView("Working…") }
+            if let error { Text(error).font(.caption).foregroundStyle(.secondary) }
+        } else if own, hasCurrentReview, scenePhase == .active, session.isForeground, let error {
+            Text(error).font(.caption).foregroundStyle(.secondary)
+        }
+    }
+
+    @ViewBuilder
+    private func playbackControls(_ clip: ProfileSoundtrackReceipt.Clip) -> some View {
+        Toggle("Loop when I press Play", isOn: Binding(get: { loopClip }, set: { next in
+            guard hasCurrentReview, scenePhase == .active, self.receipt?.clip == clip,
+                  playback == nil, action == nil, !previewing else { return }
+            loopClip = next
+        })).font(.caption).disabled(playback != nil || action != nil || previewing)
+        if loopClip {
+            Text("Repeats up to two minutes in this visit.")
+                .font(.caption).foregroundStyle(.secondary)
+        }
+        Button(playing ? "Stop audio" : playback != nil ? "Cancel loading" : "Play custom audio") {
+            if playback != nil { stopPlayback() } else { play(clip) }
+        }.disabled(action != nil || previewing)
+    }
+
+    @ViewBuilder
+    private func ownerControls(_ receipt: ProfileSoundtrackReceipt,
+                               settings: ProfileSoundtrackReceipt.Settings) -> some View {
+        if settings.hasRecording {
+            Text(settings.visibility=="connections" ? "Saved audio: connections can listen." : "Saved audio: only you can listen.")
+                .font(.caption).foregroundStyle(.secondary)
+        }
+        if settings.canUpload { uploadControls(receipt, settings: settings) }
+        if settings.hasRecording && !settings.canUpload {
+            Text("Your custom audio is saved but inactive.").font(.caption).foregroundStyle(.secondary)
+            if settings.visibility=="connections"{
+                Button("Keep audio, make private"){save(settings,sharingOnly:true,onlyMe:true)}.disabled(action != nil)
             }
         }
-        .onChange(of: session.isForeground) { _, active in
-            if !active { draftReviewVisit = UUID(); removalReview = nil }
+        if settings.hasRecording, candidate == nil {
+            Button("Remove custom audio", role: .destructive) {
+                guard let scope = audioScope, hasCurrentReview, own, session.isForeground,
+                      scenePhase == .active, action == nil, candidate == nil, pendingSave == nil else { return }
+                let review = SavedSoundtrackRemoval(scope: scope, visit: draftReviewVisit, revision: settings.revision,
+                    asset: settings.assetId, path: receipt.clip?.path, audience: settings.visibility)
+                if review.matches(self.receipt) { removalReview = review }
+            }.disabled(action != nil || scenePhase != .active)
         }
-        .onDisappear { reset() }
-        .onChange(of: audioScope) { _, _ in reset(); loadGeneration = UUID() }
+    }
+
+    @ViewBuilder
+    private func uploadControls(_ receipt: ProfileSoundtrackReceipt,
+                                settings: ProfileSoundtrackReceipt.Settings) -> some View {
+        Text("Choose a mono or stereo 16-bit PCM WAV, 0.5–45 seconds and up to 8 MiB. Pick a 15-second excerpt from a longer file. Only the draft clip can be uploaded.")
+            .font(.caption).foregroundStyle(.secondary)
+        Text("Upload only audio you have permission to share.").font(.caption).foregroundStyle(.secondary)
+        Button(candidate == nil ? "Choose WAV" : "Replace selected file") {
+            guard pendingSave == nil else { return }
+            pickerScope = audioScope
+            pickerOpen = true
+        }.disabled(action != nil || pendingSave != nil)
+        Picker(candidate == nil ? "Profile audio audience" : "Audience for this draft",
+               selection: Binding(get: { visibility }, set: {
+                   if scenePhase == .active, session.isForeground, pendingSave == nil, action == nil { visibility = $0 }
+               })) {
+            Text("Only me").tag("private")
+            Text("Connections").tag("connections")
+        }.disabled(action != nil || pendingSave != nil)
+        if let candidate {
+            draftControls(candidate, receipt: receipt, settings: settings)
+        } else if receipt.clip != nil && visibility != settings.visibility {
+            Button("Update sharing") { save(settings, sharingOnly: true) }.disabled(action != nil)
+        }
+    }
+
+    @ViewBuilder
+    private func draftControls(_ candidate: Data, receipt: ProfileSoundtrackReceipt,
+                               settings: ProfileSoundtrackReceipt.Settings) -> some View {
+        let excerptReady = requestedExcerpt == appliedExcerpt
+        Text("Draft length: \(soundtrackSeconds(ProfileSoundtrackWav.durationMillis(candidate)))").font(.caption)
+        if let source = excerptSource { excerptControls(source) }
+        if ProfileSoundtrackWav.loopBlendFrames((dryDraft ?? candidate).count) >= 320 {
+            Toggle("Soften loop join", isOn: Binding(get: { dryDraft != nil }, set: changeLoopJoin))
+                .disabled(!excerptReady || draftEditLocked || pendingSave != nil || action != nil || playback != nil)
+            Text(draftEditLocked ? "This draft stays unchanged when you retry saving."
+                 : "Crossfades the clip’s end into its start and shortens it by up to 75 ms. The original stays here until Save.")
+                .font(.caption).foregroundStyle(.secondary)
+        }
+        Button(previewing ? (previewAudible ? "Stop private preview":"Cancel preview") : "Preview on this device") {
+            if previewing { stopPlayback() }
+            else { audition(candidate) }
+        }.disabled(!excerptReady || action != nil || (playback != nil && !previewing))
+        Button("Preview loop join · two plays") { audition(candidate, repeatJoin: true) }
+            .disabled(!excerptReady || action != nil || playback != nil)
+        draftReviewControls(candidate, receipt: receipt, settings: settings, excerptReady: excerptReady)
+    }
+
+    @ViewBuilder
+    private func draftReviewControls(_ candidate: Data, receipt: ProfileSoundtrackReceipt,
+                                     settings: ProfileSoundtrackReceipt.Settings, excerptReady: Bool) -> some View {
+        let reviewNeeded = requiresDraftReview(receipt)
+        let approvedReview = draftReview, approvedAudience = visibility
+        if reviewNeeded {
+            if !settings.hasRecording {
+                Text("No custom audio is currently saved.").font(.caption).foregroundStyle(.secondary)
+            }
+            Text("This keeps your selected audio and audience without publishing it.")
+                .font(.caption).foregroundStyle(.secondary)
+        } else if draftReview != nil && pendingSave == nil {
+            Text("Draft ready for a new save. Nothing was published by reviewing.")
+                .font(.caption).foregroundStyle(.secondary)
+        }
+        AdaptiveProfileAudioActions {
+            if reviewNeeded {
+                Button("Keep draft for a new save") { reviewDraft(receipt) }
+                    .buttonStyle(.borderedProminent)
+            } else {
+                Button(visibility == "connections" ? "Publish to connections" : "Save private audio") {
+                    save(settings, approvedDraft: approvedReview, approvedBytes: candidate, approvedAudience: approvedAudience)
+                }.buttonStyle(.borderedProminent).disabled(!excerptReady)
+            }
+            Button("Discard") {
+                stopPlayback()
+                self.candidate = nil; dryDraft = nil; draftEditLocked = false
+                forgetExcerptSource()
+                uploadKey = nil; pendingSave = nil; draftReview = nil
+                visibility = receipt.settings?.visibility ?? "private"
+            }
+        }.disabled(action != nil)
     }
 
     private func refresh(_ epoch: UUID, api: PulseAPIClient, reconciling: Bool = false) async {

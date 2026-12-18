@@ -485,7 +485,7 @@ struct NativePriorityContactsPanel:View{
             }
         }catch{
             if current(api,epoch,ticket){
-                error=confirmed ? "Couldn’t reload the list. Refresh contacts." : "The change wasn’t confirmed. Refresh before trying again."
+                self.error=confirmed ? "Couldn’t reload the list. Refresh contacts." : "The change wasn’t confirmed. Refresh before trying again."
             }
         }
     }
