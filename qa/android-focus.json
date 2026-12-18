@@ -1,15 +1,14 @@
 {
-  "build_run": 50372718522,
-  "source": "6481a4c60a3a2f21539b7c84323470793b49a476",
+  "build_run": 50375660681,
+  "source": "a9948b7e6e77a0888e863001649b34344ad65404",
   "scenes": [
+    "offline-media",
     "sticker",
-    "home",
-    "album",
-    "contact",
     "narrow"
   ],
   "expectClearDraft": true,
   "expectTailAvatar": true,
   "expectIsolatedContact": true,
-  "expectStickerContext": true
+  "expectStickerContext": true,
+  "expectIsolatedRoom": false
 }
