@@ -1,8 +1,8 @@
 {
   "nativeSource": "d057449eae56336bbf1b1422184f1b20dbc6b544",
   "scenes": [
-    "contact"
+    "album"
   ],
   "runtime": "current-installed",
-  "reason": "Independently preserve full contact native behavior and optical proof on regular iPhone after real initial-scroll correction."
+  "reason": "Independently preserve full album native behavior and optical proof on regular iPhone after real initial-scroll correction."
 }
