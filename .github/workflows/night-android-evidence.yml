@@ -1,0 +1,67 @@
+name: Native Android reference acceptance
+on:
+  push:
+    branches: ['qa/native-reference-night-20261219']
+    paths: ['apps/android/**']
+permissions:
+  contents: read
+concurrency:
+  group: native-android-reference-evidence
+  cancel-in-progress: true
+jobs:
+  native-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            apps/android
+            apps/shared
+            services/anuxeve/emoji
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build signed offline debug review APK (no production changes)
+        working-directory: apps/android
+        run: |
+          set -o pipefail
+          bash gradlew :app:assembleDebug -PpulseOfflineDemo=true -PpulseReferenceQA=true -PpulseQuietAnims=true -Dorg.gradle.jvmargs="-Xmx5g -XX:+UseParallelGC" -Dorg.gradle.workers.max=2 > /tmp/native-android-build.log 2>&1 || { tail -200 /tmp/native-android-build.log; exit 1; }
+          tail -25 /tmp/native-android-build.log
+          cd app/build/outputs/apk/debug
+          sha256sum app-debug.apk | tee SHA256SUMS
+          printf 'commit=%s\nrun=%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > BUILD.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-android-reference-debug
+          path: |
+            apps/android/app/build/outputs/apk/debug/app-debug.apk
+            apps/android/app/build/outputs/apk/debug/SHA256SUMS
+            apps/android/app/build/outputs/apk/debug/BUILD.txt
+          retention-days: 5
+      - name: Enable hosted hardware acceleration
+        run: sudo chmod 666 /dev/kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save
+          script: |
+            adb shell wm size 1080x2340
+            adb shell wm density 440
+            adb install -r apps/android/app/build/outputs/apk/debug/app-debug.apk
+            python3 apps/android/ci/reference_review.py --output android-reference-evidence
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-native-capture-${{ github.run_id }}
+          path: |
+            android-reference-evidence
+            /tmp/native-android-build.log
+          retention-days: 5
