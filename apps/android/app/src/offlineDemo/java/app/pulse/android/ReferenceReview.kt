@@ -31,7 +31,12 @@ internal object ReferenceReview {
     private val media = (0..3).associate { "qa_photo_$it" to art[it] }
     private val storyIds = (0..3).associate { "qa_story_$it" to art[it] }
     private val avatars = mapOf(peer(0) to "portrait", peer(1) to "street")
-    private fun leaf(name: String) = "reference_qa/$name.jpg"
+    // Normal avatar rendering accepts only content-address-shaped upload filenames.
+    // Keep the production validator intact and hand it an exact allowlisted synthetic name.
+    private fun leaf(name: String):String {
+        val i=art.indexOf(name);require(i>=0)
+        return (i+1).toString(16).padStart(32,'0')+".jpg"
+    }
     suspend fun seed(db: PulseDatabase, owner: DemoIdentity) {
         require(owner.id == OWNER)
         if (db.conversationDao().byId(room(0)) != null) return
@@ -84,6 +89,14 @@ internal object ReferenceReview {
                 membersJson=app.pulse.protocol.PulseJson.encodeToString(ListSerializer(ConversationMember.serializer()),members))))
             db.messageDao().upsertAll(records)
         }
+        // Real membership rows for the mutual stats; never invent a count in the UI.
+        val shared=requireNotNull(db.conversationDao().byId(room(0)))
+        db.conversationDao().upsertAll(listOf(
+            shared.copy(id="g_reference_qa_crew",kind="GROUP",title="Field Notes Crew",otherUserId=null,
+                lastMessagePreview=null,lastMessageAuthorName=null,lastMessageKind=null,lastActivityAt=now.minusSeconds(36000).toString()),
+            shared.copy(id="s_reference_qa_studio",kind="SPACE",title="Evening Studio",otherUserId=null,
+                lastMessagePreview=null,lastMessageAuthorName=null,lastMessageKind=null,lastActivityAt=now.minusSeconds(42000).toString()),
+        ))
     }
 
     fun repository(ctx: Context, base: PulseRepository): PulseRepository {
@@ -124,6 +137,14 @@ internal object ReferenceReview {
                     createdAtEpochMs=now-3600000L,expiresAtEpochMs=now+7200000L))) }
         }
         override suspend fun users(query:String):Result<List<User>> = runCatching { check(owned());names.indices.map(::member).filter { it.name.contains(query,true) } }
+        override suspend fun userProfile(userId:String):Result<UserProfile> = runCatching {
+            check(owned())
+            if (userId==OWNER) UserProfile(OWNER,"Anuxeve Demo",handle="anuxeve.demo",about="Local reference review",color="emerald")
+            else {
+                val user=names.indices.map(::member).first { it.id==userId }
+                UserProfile(user.id,user.name,user.handle,color=user.color,avatar=avatars[user.id]?.let(::leaf))
+            }
+        }
         override suspend fun groupMeta(conversationId:String):Result<GroupMeta> = if (roomOwned(conversationId))
             Result.success(GroupMeta(null,false,0,false,0,false,myScreenPrivacy=false,inviteCode=null)) else real.groupMeta(conversationId)
         override fun observePersonalScreenPrivacy(conversationId:String) = if(roomOwned(conversationId)) flowOf(PersonalScreenPrivacy(on=false,origin="offline-fixture"))

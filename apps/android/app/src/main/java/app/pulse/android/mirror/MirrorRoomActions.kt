@@ -1459,7 +1459,8 @@ internal fun MirrorStickerSheet(
                                     .semantics { contentDescription = "Send $item stamp from $pack" },
                                 contentAlignment = Alignment.Center,
                             ) {
-                                MirrorLucideIcon(glyphs[item] ?: "LStar", tint = accent, modifier = Modifier.size(26.dp))
+                                if (item == "paw") ReferencePawStamp(Modifier.size(46.dp))
+                                else MirrorLucideIcon(glyphs[item] ?: "LStar", tint = accent, modifier = Modifier.size(26.dp))
                             }
                         }
                     }

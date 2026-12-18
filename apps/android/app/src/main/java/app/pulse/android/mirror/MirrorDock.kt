@@ -52,14 +52,13 @@ internal fun MirrorDock(
 ) {
     val inCapsule = !callsSelected && !updatesSelected
     val onProfile = inCapsule && activeTab == MirrorTab.Profile
-    val reference = botanicalAppearance(app.pulse.ui.LocalPulseUiTheme.current) == null &&
-        !app.pulse.ui.LocalPulseHighContrast.current
-    val surface = if (reference) Color(0xF0262322) else BotanicalChrome.panel
+    val reference = referenceMaterialActive()
+    val surface = if (reference) Color(0xF524211F) else BotanicalChrome.panel
     Row(
         modifier.navigationBarsPadding().padding(horizontal = 12.dp, vertical = 6.dp)
-            .widthIn(max = 342.dp).fillMaxWidth(),
+            .widthIn(max = 348.dp).fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(ReferenceMeasure.dockGap),
     ) {
         Row(
             Modifier.weight(1f).clip(CircleShape).background(surface)
@@ -76,7 +75,7 @@ internal fun MirrorDock(
                 onTab, Modifier.weight(1f), DockIconStyle.CLASSIC, glyph = "LCompass")
         }
         Box(
-            Modifier.size(54.dp).clip(CircleShape)
+            Modifier.size(ReferenceMeasure.dockHeight).clip(CircleShape)
                 .background(if (onProfile) BotanicalChrome.selectionLow else surface)
                 .border(1.dp, if (onProfile) BotanicalChrome.text else BotanicalChrome.border, CircleShape)
                 .semantics { role = Role.Tab; contentDescription = "Profile"; selected = onProfile }
@@ -140,7 +139,7 @@ private fun MirrorDockItem(
     )
     Box(
         modifier
-            .heightIn(min = 50.dp)
+            .heightIn(min = ReferenceMeasure.dockHeight - 4.dp)
             .clip(CircleShape)
             .background(if (active) BotanicalChrome.selectionLow else Color.Transparent)
             .semantics {

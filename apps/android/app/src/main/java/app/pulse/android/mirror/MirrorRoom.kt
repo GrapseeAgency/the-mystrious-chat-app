@@ -2773,15 +2773,8 @@ internal fun MirrorRoom(
         illustratedRoomWash(comparedWallpaper, it.choice?.tint, BotanicalChrome.accent)
     }
     val appearance = app.pulse.ui.LocalPulseUiTheme.current
-    val warmCanvas = botanicalAppearance(appearance) == null && !app.pulse.ui.LocalPulseHighContrast.current
-    val backdrop = if (warmCanvas) Modifier.drawBehind {
-        drawRect(Brush.verticalGradient(0f to Color(0xFF594945), .25f to Color(0xFF8D7973),
-            .53f to Color(0xFF745148), .77f to Color(0xFF3C2526), 1f to Color(0xFF251A1B)))
-        sceneGlow(Color(0x986F4D38), size.width * .77f, size.height * .37f,
-            size.width * 1.02f, size.height * .46f, .85f)
-        sceneGlow(Color(0xA6BB774D), size.width * .35f, size.height * .53f,
-            size.width * .95f, size.height * .40f, .90f)
-    } else Modifier.background(MirrorArt.Bg)
+    val warmCanvas = referenceMaterialActive()
+    val backdrop = if (warmCanvas) Modifier.referenceScene(ReferenceScene.Room) else Modifier.background(MirrorArt.Bg)
 
     MirrorRoomContentBoundary {
         Column(
@@ -2790,7 +2783,7 @@ internal fun MirrorRoom(
                 // R87 - the room canvas is OPAQUE (web art-scene absolute inset-0):
                 // without this base the shell tab content and the dock bleed
                 // through every surface of the room.
-                .then(botanicalSurface(appearance, backdrop))
+                .then(if (warmCanvas) backdrop else botanicalSurface(appearance, backdrop))
                 .statusBarsPadding()
                 .navigationBarsPadding()
                 .imePadding()
@@ -2798,11 +2791,11 @@ internal fun MirrorRoom(
         ) {
             // Header: min-h-14, bg #0d0906/70, hairline bottom, px-1.5, gap-0.5
             val strongHeader = app.pulse.ui.LocalPulseHighContrast.current
-            Column(Modifier.background(if (strongHeader) BotanicalChrome.panel else if (warmCanvas) Color(0xA8251C19) else BotanicalChrome.roomHeader)) {
+            Column(Modifier.background(if (strongHeader) BotanicalChrome.panel else if (warmCanvas) Color(0xC63A302C) else BotanicalChrome.roomHeader)) {
                 MirrorChatHeaderLayout(
                     Modifier
                         .fillMaxWidth()
-                        .heightIn(min = 50.dp)
+                        .heightIn(min = 54.dp)
                         .padding(horizontal = 6.dp),
                 ) {
                     // Back: size-11 ghost, ChevronLeft size-6, text-soft
@@ -3853,9 +3846,9 @@ internal fun MirrorRoom(
                     MirrorComposerLayout(
                         Modifier
                             .weight(1f)
-                            .heightIn(min = 44.dp)
+                            .heightIn(min = ReferenceMeasure.composerHeight)
                             .clip(inputShape)
-                            .background(if (warmCanvas) Color(0xB0473936) else BotanicalChrome.composerField)
+                            .background(if (warmCanvas) Color(0xB3493C39) else BotanicalChrome.composerField)
                             .border(1.dp, BotanicalChrome.composerRim, inputShape)
                             // web focus hairline: ring-2 ring-inset ring-accent/45 over
                             // the WHOLE pill (R64 fix - the old drawCircle painted a
@@ -3880,7 +3873,7 @@ internal fun MirrorRoom(
                                 .clickable(enabled = !maskHoldsComposer(), role = androidx.compose.ui.semantics.Role.Button) { trayOpen = !trayOpen },
                             contentAlignment = Alignment.Center,
                         ) {
-                            MirrorLucideIcon("LSticker", tint = if (trayOpen) MirrorArt.Text else MirrorArt.Dim, modifier = Modifier.size(19.dp), description = if (trayOpen) "Close message tools" else "Open message tools")
+                            MirrorLucideIcon("LMessageTools", tint = if (trayOpen) MirrorArt.Text else MirrorArt.Dim, modifier = Modifier.size(19.dp), description = if (trayOpen) "Close message tools" else "Open message tools")
                         }
                         Box(Modifier.fillMaxWidth().padding(horizontal = 3.dp, vertical = 8.dp)) {
                             if (draftValue.text.isBlank()) {
@@ -3956,7 +3949,7 @@ internal fun MirrorRoom(
                         Modifier
                             .size(44.dp)
                             .clip(CircleShape)
-                            .background(if (warmCanvas) Color(0xB0473936) else BotanicalChrome.composerField)
+                            .background(if (warmCanvas) Color(0xB3493C39) else BotanicalChrome.composerField)
                             .border(1.dp, BotanicalChrome.composerRim, CircleShape)
                             .mirrorPressClick(onClick = {
                                 if (hasText) {
@@ -5163,10 +5156,10 @@ private fun MirrorRoomPhotoStack(
             }
         }
         BoxWithConstraints(
-            Modifier.widthIn(max = 236.dp).fillMaxWidth().height(158.dp)
+            Modifier.widthIn(max = ReferenceMeasure.albumWidth).fillMaxWidth().height(ReferenceMeasure.albumHeight)
                 .clickable(role = Role.Button, onClickLabel = "Expand ${photos.size} photos", onClick = onExpand),
         ) {
-            val photoWidth = maxWidth * .52f
+            val photoWidth = maxWidth * .445f
             val corner = RoundedCornerShape(9.dp)
             for (index in (0 until minOf(3, photos.size)).reversed()) {
                 val message = photos[index]
@@ -5176,8 +5169,8 @@ private fun MirrorRoomPhotoStack(
                     else -> Alignment.CenterEnd
                 }
                 Box(
-                    Modifier.align(alignment).width(photoWidth).height(if (index == 0) 145.dp else 125.dp)
-                        .graphicsLayer { rotationZ = if (index == 1) -8f else if (index == 2) 9f else 0f }
+                    Modifier.align(alignment).width(photoWidth).height(if (index == 0) 151.dp else 129.dp)
+                        .graphicsLayer { rotationZ = if (index == 1) -7f else if (index == 2) 8f else 0f }
                         .clip(corner).background(BotanicalChrome.panel).border(1.dp, BotanicalChrome.border, corner),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -5441,7 +5434,7 @@ private fun MirrorBubbleRow(
             message.mask == null && !message.anon && !message.viewOnce && interactiveMessageEffect(message) == null
     }
     val bareSticker = message.kind == Message.Kind.STICKER && !message.isDeleted && !message.viewOnce && message.replyToId == null
-    val darkTextBubble = !raisedContrast && botanicalAppearance(app.pulse.ui.LocalPulseUiTheme.current) == null &&
+    val darkTextBubble = referenceMaterialActive() &&
         message.poll == null && message.replyToId == null &&
         (message.kind == Message.Kind.TEXT || message.kind == Message.Kind.IMAGE)
     val outgoingFill = if (darkTextBubble) Color(0xFF0B0909) else BotanicalChrome.outgoing
@@ -5758,10 +5751,11 @@ private fun MirrorBubbleRow(
                                 }
                                 val glyph = stamp?.let { MirrorStickerGlyphs[it.emoji] }
                                 val label = stamp?.emoji?.takeIf { it.isNotBlank() } ?: "Sticker"
-                                Box(Modifier.size(78.dp).semantics { contentDescription = "Sticker: $label" },
+                                Box(Modifier.size(width = 84.dp, height = 98.dp).semantics { contentDescription = "Sticker: $label" },
                                     contentAlignment = Alignment.Center) {
                                     when {
-                                        glyph != null -> MirrorLucideIcon(glyph, tint = MirrorArt.Accent2, modifier = Modifier.size(65.dp))
+                                        label == "paw" -> ReferencePawStamp(Modifier.fillMaxSize())
+                                        glyph != null -> MirrorLucideIcon(glyph, tint = MirrorArt.Accent2, modifier = Modifier.size(72.dp))
                                         MirrorEmojiCatalog.isOnlyEmoji(label) -> MirrorEmojiText(label, fontSize = 48.sp, lineHeight = 56.sp)
                                         else -> MirrorLucideIcon("LSticker", tint = MirrorArt.Text, modifier = Modifier.size(60.dp))
                                     }
@@ -6208,9 +6202,9 @@ internal fun mirrorBubbleShapeOf(mine: Boolean, deleted: Boolean) =
     if (deleted) {
         RoundedCornerShape(16.dp)
     } else if (mine) {
-        RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomStart = 18.dp, bottomEnd = 6.dp)
+        RoundedCornerShape(topStart = 21.dp, topEnd = 21.dp, bottomStart = 21.dp, bottomEnd = 12.dp)
     } else {
-        RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomStart = 6.dp, bottomEnd = 18.dp)
+        RoundedCornerShape(topStart = 21.dp, topEnd = 21.dp, bottomStart = 12.dp, bottomEnd = 21.dp)
     }
 
 internal fun Modifier.mirrorBubbleShape(mine: Boolean, deleted: Boolean): Modifier =
@@ -6230,7 +6224,7 @@ internal fun Modifier.mirrorBubbleBackground(mine: Boolean, deleted: Boolean, ou
             )
         }
         mine -> this.background(outgoingFill ?: BotanicalChrome.outgoing)
-        outgoingFill != null -> this.background(BotanicalChrome.control(Color(0xFF362824), 0xFF322438, 0xFF243535))
+        outgoingFill != null -> this.background(BotanicalChrome.control(Color(0xD93C302A), 0xFF322438, 0xFF243535))
         else -> this.background(BotanicalChrome.incoming)
     }
 

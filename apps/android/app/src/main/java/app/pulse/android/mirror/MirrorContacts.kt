@@ -163,7 +163,7 @@ internal fun MirrorContacts(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Column(Modifier.weight(1f)) {
-                    Text("Contacts", color = SubPageInk.Zinc50, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    Text("Explore", color = SubPageInk.Zinc50, fontSize = 26.sp, fontWeight = FontWeight.Medium)
                     if (loadError && !loading && others.isNotEmpty()) Text("Couldn't refresh people. Tap to retry.", color = accent,
                         fontSize = 12.sp, modifier = Modifier.clickable { loadRevision++ }.padding(vertical = 8.dp))
                     Text(
@@ -215,13 +215,13 @@ internal fun MirrorContacts(
 
         LazyColumn(
             Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(bottom = 24.dp),
+            contentPadding = PaddingValues(bottom = 92.dp),
         ) {
-            item(key="anuxeve-global"){AnuxeveGlobalChatPanel(repository,viewerId,canPresentGlobalChat)}
             item(key = "anuxeve-explore") {
                 AnuxeveExplorePanel(repository, viewerId, canPresentExploreProfile,
                     canPresentGlobalChat, onOpenExploreProfile)
             }
+            item(key="anuxeve-global"){AnuxeveGlobalChatPanel(repository,viewerId,canPresentGlobalChat)}
             if (others.isEmpty()) {
                 item(key = "empty") {
                     Column(

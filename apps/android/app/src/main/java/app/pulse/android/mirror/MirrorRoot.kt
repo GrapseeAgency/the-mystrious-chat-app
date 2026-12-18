@@ -293,7 +293,7 @@ internal fun MirrorRoot(
     fun openStoryComposer(photo: Boolean = false) {
         if (composerOpen || viewingStory != null || !readingEnabled || viewerId.isNullOrBlank() ||
             lifecycleOwner.lifecycle.currentState != Lifecycle.State.RESUMED) return
-        if (!app.pulse.android.OfflineDemoMode.enabled &&
+        if (!(app.pulse.android.OfflineDemoMode.enabled && !app.pulse.android.BuildConfig.PULSE_REFERENCE_QA) &&
             (storyComposeEpoch == null || repository.attachmentSessionKey() != storyComposeEpoch ||
                 repository.boundStoryComposer()?.attachmentSessionKey() != storyComposeEpoch)) return
         startPhotoStory = photo
@@ -1008,7 +1008,7 @@ internal fun MirrorRoot(
                         )
                     }
                     MirrorTab.Profile -> {
-                        if (app.pulse.android.OfflineDemoMode.enabled) {
+                        if ((app.pulse.android.OfflineDemoMode.enabled && !app.pulse.android.BuildConfig.PULSE_REFERENCE_QA)) {
                             app.pulse.android.OfflineDemoMode.LocalProfile(
                                 active = readingEnabled && !settingsOpen && !profileEditOpen && !profileSavedOpen &&
                                     !callsOpen && !channelsOpen && !composerOpen && viewingStory == null && userPageFor == null &&
@@ -1145,7 +1145,7 @@ internal fun MirrorRoot(
                         },
                     )
                 }
-                if (composerOpen && app.pulse.android.OfflineDemoMode.enabled) {
+                if (composerOpen && (app.pulse.android.OfflineDemoMode.enabled && !app.pulse.android.BuildConfig.PULSE_REFERENCE_QA)) {
                     app.pulse.android.OfflineDemoMode.LocalStories { composerOpen = false }
                 } else if (composerOpen) {
                     MirrorStoryComposer(
@@ -1422,7 +1422,7 @@ internal fun MirrorRoot(
                 viewerId = viewerId.orEmpty(),
                 onEditProfile = {
                     settingsOpen = false
-                    if (app.pulse.android.OfflineDemoMode.enabled) {
+                    if ((app.pulse.android.OfflineDemoMode.enabled && !app.pulse.android.BuildConfig.PULSE_REFERENCE_QA)) {
                         tab = MirrorTab.Profile
                         offlineProfileEditRequested = true
                     } else {

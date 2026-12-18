@@ -302,10 +302,8 @@ internal fun MirrorHome(
     // panel, exactly like the web's absolute-positioned dock. A layout padding
     // here was a hard clip line that amputated rows mid-glyph above the dock.
     // The final row clears the floating dock and the system navigation inset.
-    val homeSurface = if (botanicalAppearance(app.pulse.ui.LocalPulseUiTheme.current) == null &&
-        !app.pulse.ui.LocalPulseHighContrast.current) {
-        Modifier.background(Brush.verticalGradient(0f to Color(0xFF8B675D), .24f to Color(0xFF4A3735),
-            .46f to Color(0xFF231916), .75f to Color(0xFF110D0C), 1f to Color.Black))
+    val homeSurface = if (referenceMaterialActive()) {
+        Modifier.referenceScene(ReferenceScene.Inbox)
     } else Modifier
     LazyColumn(
         state = rememberLazyListState(),
@@ -383,7 +381,7 @@ internal fun MirrorHome(
                     Row(
                         Modifier
                             .fillMaxWidth()
-                            .padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 4.dp),
+                            .padding(start = 12.dp, end = 12.dp, top = 15.dp, bottom = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(5.dp),
                     ) {
@@ -695,20 +693,20 @@ internal fun MirrorStoryCardCell(story: MirrorStoryCard, repository: PulseReposi
         else -> "View stories by " + story.label
     }
     Column(
-        Modifier.width(57.dp).clip(RoundedCornerShape(16.dp))
+        Modifier.width(ReferenceMeasure.storyWidth).clip(RoundedCornerShape(12.dp))
             .clickable(onClickLabel = actionLabel, role = androidx.compose.ui.semantics.Role.Button, onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(
             Modifier
-                .size(width = 53.dp, height = 67.dp)
+                .size(width = ReferenceMeasure.storyWidth, height = ReferenceMeasure.storyHeight)
                 .clip(RoundedCornerShape(9.dp))
                 .border(
-                    width = if (creationOnly) 0.dp else if (story.unseen) 2.dp else 1.dp,
+                    width = if (creationOnly) 0.dp else 1.dp,
                     brush = SolidColor(
                         when {
                             creationOnly -> Color.Transparent
-                            story.unseen -> MirrorArt.Accent.copy(alpha = 0.85f)
+                            story.unseen -> Color.White.copy(alpha = 0.42f)
                             else -> MirrorArt.Hairline
                         },
                     ),
@@ -802,12 +800,12 @@ internal fun MirrorStoryCardCell(story: MirrorStoryCard, repository: PulseReposi
 @Composable
 private fun MirrorAddStoryCell(onAdd: () -> Unit) {
     Column(
-        Modifier.width(57.dp).clip(RoundedCornerShape(16.dp))
+        Modifier.width(ReferenceMeasure.storyWidth).clip(RoundedCornerShape(12.dp))
             .clickable(onClickLabel = "Add story", role = androidx.compose.ui.semantics.Role.Button, onClick = onAdd),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(
-            Modifier.size(width = 53.dp, height = 67.dp).clip(RoundedCornerShape(9.dp)).background(MirrorArt.Chip),
+            Modifier.size(width = ReferenceMeasure.storyWidth, height = ReferenceMeasure.storyHeight).clip(RoundedCornerShape(9.dp)).background(MirrorArt.Chip),
             contentAlignment = Alignment.Center,
         ) {
             MirrorLucideIcon("LPlus", tint = MirrorArt.Text, modifier = Modifier.size(20.dp), strokeWidth = 2.2f)
@@ -1071,7 +1069,7 @@ private fun MirrorConversationRow(
                     },
                     onLongClick = onOptions,
                 )
-                .padding(horizontal = 2.dp, vertical = 10.dp),
+                .padding(horizontal = 2.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {

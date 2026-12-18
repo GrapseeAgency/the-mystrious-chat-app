@@ -11,6 +11,7 @@ lake, a portrait, a rainy street and a dune field. They are drawn at runtime in
 the no-network debug package. No external photographs, reference screenshots,
 personal images or downloaded binaries are included. All participants are fictional.
 Where no avatar exists, the native initials fallback is intentionally exercised.
-The account Profile/settings/stories creation are offline-demo variants, and
-remote message delivery, server moderation, real calls and production builds
-are not verified by the local review flow.
+The reference QA build navigates the production Compose account Profile and story
+composer, not the alternative offline studio. The profile reads the seeded account;
+unavailable remote operations are not simulated. Real network delivery, calls,
+server moderation and production builds require separate verification.

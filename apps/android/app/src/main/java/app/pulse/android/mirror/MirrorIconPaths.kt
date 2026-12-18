@@ -446,6 +446,9 @@ internal object MirrorIconPaths {
             "M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7",
             "M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5",
         ),
+        // Folded, rounded transfer label: distinct from the sticker pack itself.
+        "LMessageTools" to listOf("M8 3h8a5 5 0 0 1 5 5v5c0 1.4-.6 2.7-1.6 3.7l-3 3A4.6 4.6 0 0 1 13 21H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5Z",
+            "M20.5 14H17a3 3 0 0 0-3 3v3.5"),
         "LSticker" to listOf(
             "M15.5 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z",
             "M14 3v4a2 2 0 0 0 2 2h5",
