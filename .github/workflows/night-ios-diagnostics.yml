@@ -1,0 +1,41 @@
+name: Night native iOS compiler
+on:
+  push:
+    branches: ['qa/native-reference-night-20261219']
+    paths: ['apps/ios/**']
+permissions:
+  contents: read
+concurrency:
+  group: night-ios-diagnostics
+  cancel-in-progress: true
+jobs:
+  swift:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            apps/ios
+            apps/shared
+            services/anuxeve/emoji
+          persist-credentials: false
+      - name: Generate project
+        working-directory: apps/ios
+        run: |
+          command -v xcodegen || brew install xcodegen
+          xcodegen generate
+          xcodebuild -version
+      - name: Compile actual app on stock simulator SDK
+        working-directory: apps/ios
+        run: |
+          set -o pipefail
+          xcodebuild -project Pulse.xcodeproj -scheme Pulse -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/PulseNativeQA SWIFT_COMPILATION_MODE=singlefile COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO build > /tmp/native-swift.log 2>&1 || { grep -E 'error:|killed|unexpected signal|BUILD FAILED' /tmp/native-swift.log | head -200; exit 1; }
+          tail -6 /tmp/native-swift.log
+      - name: Preserve full compiler output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: 'native-swift-build-${{ github.run_id }}'
+          path: /tmp/native-swift.log
+          retention-days: 5
