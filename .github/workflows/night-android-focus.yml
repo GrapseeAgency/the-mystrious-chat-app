@@ -35,8 +35,8 @@ jobs:
           python3 - <<'PY'
           import json,re,os
           s=json.load(open("qa/android-focus.json")); cases=s["scenes"]
-          assert isinstance(cases,list) and 1<=len(cases)<=6 and len(set(cases))==len(cases)
-          assert all(c in ("home","album","contact","sticker","narrow","offline-media") for c in cases)
+          assert isinstance(cases,list) and 1<=len(cases)<=7 and len(set(cases))==len(cases)
+          assert all(c in ("home","album","contact","sticker","narrow","offline-media","narrow-profile") for c in cases)
           assert isinstance(s["build_run"],int) and s["build_run"]>0 and re.fullmatch("[0-9a-f]{40}",s["source"])
           with open(os.environ["GITHUB_OUTPUT"],"a") as f:
               print("cases="+json.dumps(cases,separators=(",",":")),file=f)
@@ -111,7 +111,7 @@ jobs:
           ) > "proof/process-and-memory-$NATIVE_SCENE.txt" 2>&1 &
           sampler_pid=$!
           guest_pid=""
-          if [[ "$NATIVE_SCENE" == narrow ]]; then
+          if [[ "$NATIVE_SCENE" == narrow || "$NATIVE_SCENE" == narrow-profile ]]; then
             # Emulator only. Capture bounded lifecycle/crash events live, not personal messages or complete logcat.
             (timeout 280s adb logcat -v threadtime -b crash -b events -b system AndroidRuntime:E ActivityManager:I ActivityTaskManager:I lmkd:I lowmemorykiller:I am_crash:I am_proc_died:I am_kill:I am_low_memory:I "*:S" | head -c 196608) > proof/narrow-guest-lifecycle.txt 2>/dev/null &
             guest_pid=$!
@@ -119,6 +119,8 @@ jobs:
           trap 'kill "$sampler_pid" 2>/dev/null || true; if [[ -n "$guest_pid" ]]; then kill "$guest_pid" 2>/dev/null || true; fi; timeout 5s adb logcat -b crash -d -t 160 > "proof/last-guest-crash-$NATIVE_SCENE.txt" 2>/dev/null || true' EXIT
           if [[ "$NATIVE_SCENE" == offline-media ]]; then
             python3 apps/android/ci/reference_offline_media.py --output proof/offline-media
+          elif [[ "$NATIVE_SCENE" == narrow-profile ]]; then
+            python3 apps/android/ci/reference_large_type.py --profile-only --fresh-fixture --output proof/direct-narrow-profile
           elif [[ "$NATIVE_SCENE" == narrow ]]; then
             python3 apps/android/ci/reference_large_type.py --fresh-fixture --output proof/narrow
           else
