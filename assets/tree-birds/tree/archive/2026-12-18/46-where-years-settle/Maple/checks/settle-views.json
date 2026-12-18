@@ -1,0 +1,10 @@
+{
+  "parent_sha256": "d206151efa2dda24c0ddd7b582854d541d3d1a5ede8923d30545058c9d2fb77f",
+  "poses": {
+    "winter-orchard": {"frame":3004,"optic":"orchard","size":[492,370],"samples":6},
+    "winter-detail": {"frame":3004,"optic":"litter-detail","size":[555,414],"samples":7},
+    "winter-phone": {"frame":3004,"optic":"phone","size":[320,690],"samples":6},
+    "young-winter": {"frame":844,"optic":"orchard","size":[492,370],"samples":6},
+    "summer-control": {"frame":2897,"optic":"orchard","size":[492,370],"samples":6}
+  }
+}

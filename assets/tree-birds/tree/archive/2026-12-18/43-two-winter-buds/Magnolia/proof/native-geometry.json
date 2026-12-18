@@ -1,0 +1,151 @@
+{
+  "source": "650f209fdd3ebd73130647545c008f5fb8559c7f6b7895856ce880e32d6cee3f",
+  "donors": {
+    "Bud 00 • casing and spur": {
+      "new": "Vegetative 00 • close winter hairs",
+      "parting_keys": [
+        "Closed perule",
+        "Perule parting"
+      ],
+      "preserved_ring_vertices": 18,
+      "modified_capsule_vertices": [
+        48,
+        48
+      ],
+      "original_individual_real_hairs": 981,
+      "hair_length_ratio_range": [
+        0.18342269646741036,
+        0.41897575064720916
+      ],
+      "unchanged_parting_action": "Key.2111Action"
+    },
+    "Bud 01 • casing and spur": {
+      "new": "Vegetative 01 • close winter hairs",
+      "parting_keys": [
+        "Closed perule",
+        "Perule parting"
+      ],
+      "preserved_ring_vertices": 18,
+      "modified_capsule_vertices": [
+        48,
+        48
+      ],
+      "original_individual_real_hairs": 981,
+      "hair_length_ratio_range": [
+        0.18660471634858608,
+        0.41795178358333773
+      ],
+      "unchanged_parting_action": "Key.2112Action"
+    },
+    "Bud 02 • casing and spur": {
+      "new": "Vegetative 02 • close winter hairs",
+      "parting_keys": [
+        "Closed perule",
+        "Perule parting"
+      ],
+      "preserved_ring_vertices": 18,
+      "modified_capsule_vertices": [
+        48,
+        48
+      ],
+      "original_individual_real_hairs": 981,
+      "hair_length_ratio_range": [
+        0.18301810350191483,
+        0.42000011448166047
+      ],
+      "unchanged_parting_action": "Key.2113Action"
+    },
+    "Bud 03 • casing and spur": {
+      "new": "Vegetative 03 • close winter hairs",
+      "parting_keys": [
+        "Closed perule",
+        "Perule parting"
+      ],
+      "preserved_ring_vertices": 18,
+      "modified_capsule_vertices": [
+        48,
+        48
+      ],
+      "original_individual_real_hairs": 981,
+      "hair_length_ratio_range": [
+        0.17952242627338877,
+        0.4193172425080454
+      ],
+      "unchanged_parting_action": "Key.2114Action"
+    },
+    "Bud 04 • casing and spur": {
+      "new": "Vegetative 04 • close winter hairs",
+      "parting_keys": [
+        "Closed perule",
+        "Perule parting"
+      ],
+      "preserved_ring_vertices": 18,
+      "modified_capsule_vertices": [
+        48,
+        48
+      ],
+      "original_individual_real_hairs": 981,
+      "hair_length_ratio_range": [
+        0.18139073871609995,
+        0.41933319738034236
+      ],
+      "unchanged_parting_action": "Key.2115Action"
+    },
+    "Bud 05 • casing and spur": {
+      "new": "Vegetative 05 • close winter hairs",
+      "parting_keys": [
+        "Closed perule",
+        "Perule parting"
+      ],
+      "preserved_ring_vertices": 18,
+      "modified_capsule_vertices": [
+        48,
+        48
+      ],
+      "original_individual_real_hairs": 981,
+      "hair_length_ratio_range": [
+        0.18269290933346657,
+        0.4196591310936271
+      ],
+      "unchanged_parting_action": "Key.2116Action"
+    }
+  },
+  "rigs": {
+    "Bud • winter casing": {
+      "old": "Bud • winter casing • maturation",
+      "new": "Bud • winter casing • maturation • Two Winter Buds",
+      "instancer": "unchanged",
+      "short_coat_role": "Existing vegetative station"
+    },
+    "Field / Spur casings": {
+      "old": "Field / Spur casings • maturation",
+      "new": "Field / Spur casings • maturation • Two Winter Buds",
+      "instancer": "unchanged",
+      "short_coat_role": "Existing vegetative station"
+    },
+    "Field / Young tips": {
+      "old": "Field / Silvery terminal scales",
+      "new": "Field / Silvery terminal scales • Two Winter Buds",
+      "instancer": "unchanged",
+      "short_coat_role": "Existing vegetative station or unambiguously leaf-only"
+    },
+    "P / Bud • winter casing": {
+      "old": "P / Bud • winter casing • maturation",
+      "new": "P / Bud • winter casing • maturation • Two Winter Buds",
+      "instancer": "unchanged",
+      "short_coat_role": "Existing vegetative station"
+    },
+    "Profile / Spur casings": {
+      "old": "Profile / Spur casings • maturation",
+      "new": "Profile / Spur casings • maturation • Two Winter Buds",
+      "instancer": "unchanged",
+      "short_coat_role": "Existing vegetative station"
+    },
+    "Profile / Young tips": {
+      "old": "Profile / Silvery terminal scales",
+      "new": "Profile / Silvery terminal scales • Two Winter Buds",
+      "instancer": "unchanged",
+      "short_coat_role": "Existing vegetative station or unambiguously leaf-only"
+    }
+  }
+}

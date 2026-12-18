@@ -1,0 +1,4467 @@
+{
+  "title": "Yoshino · Before the Cups Open",
+  "previous_main": "f2f81faea8b959cba54d63a1c2e81107a5a75a88",
+  "previous_body": "Yoshino-Before-the-Leaves-Let-Go-Studio.blend",
+  "previous_sha256": "99896830b3a27dbf3573dcea3a11c15a0dc370dbe195d64f41c3b7226f036e25",
+  "template_scope": "C | Pedicel and flower templates",
+  "ring_order_method": "Original mesh adjacency identifies the middle and the two actual endpoints; anatomical cup selects the distal endpoint.",
+  "original_calendar_shape_and_other_organ_movement_changed": false,
+  "early_release_clock": [
+    0.089,
+    0.174
+  ],
+  "maximum_individual_phase_lag": 0.0085,
+  "measured_existing_attached_floret_stalks": 62,
+  "templates": [
+    {
+      "exact_previous_template_id": "Cluster 00 | 4 flowers",
+      "florets": [
+        {
+          "original_floret_storage_id": 1,
+          "actual_native_anatomical_tag_base": 100,
+          "visibly_anchored_proximal_ring": [
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "actual_middle_ring": [
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "distal_ring_joins_same_cup": [
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              -0.00023698272125329822,
+              -0.00021620543557219208,
+              0.022672270238399506
+            ],
+            [
+              0.009833326749503612,
+              0.008971713297069073,
+              0.03609716668725014
+            ],
+            [
+              0.020486025139689445,
+              0.018691004440188407,
+              0.04206736534833908
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 30.215744672051596,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.964536452915576,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 8.742289565714591,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 34.10418382565922,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": 0.0,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 2,
+          "actual_native_anatomical_tag_base": 200,
+          "visibly_anchored_proximal_ring": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "actual_middle_ring": [
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "distal_ring_joins_same_cup": [
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              0.00021096194977872075,
+              -0.00029646999973920174,
+              0.022753730043768884
+            ],
+            [
+              -0.006497223395854235,
+              0.00913087408989668,
+              0.0312159676104784
+            ],
+            [
+              -0.013535908982157707,
+              0.019022570922970772,
+              0.03189810067415237
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 21.6046796531538,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.8780175818729687,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 4.9178683138180865,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 25.413014713301553,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": -0.004173115162182115,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 3,
+          "actual_native_anatomical_tag_base": 300,
+          "visibly_anchored_proximal_ring": [
+            45,
+            46,
+            47,
+            48,
+            49
+          ],
+          "actual_middle_ring": [
+            50,
+            51,
+            52,
+            53,
+            54
+          ],
+          "distal_ring_joins_same_cup": [
+            55,
+            56,
+            57,
+            58,
+            59
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              0.00024703450035303833,
+              0.00018710270669544115,
+              0.022657277435064314
+            ],
+            [
+              -0.008417895995080471,
+              -0.006375246867537499,
+              0.03496259599924088
+            ],
+            [
+              -0.017537269741296768,
+              -0.013281805999577045,
+              0.03970354944467545
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 24.273515184666756,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9686642034618362,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 5.734024208537388,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 28.076117404711038,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": -0.00727111140191474,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 4,
+          "actual_native_anatomical_tag_base": 400,
+          "visibly_anchored_proximal_ring": [
+            60,
+            61,
+            62,
+            63,
+            64
+          ],
+          "actual_middle_ring": [
+            65,
+            66,
+            67,
+            68,
+            69
+          ],
+          "distal_ring_joins_same_cup": [
+            70,
+            71,
+            72,
+            73,
+            74
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              -0.00018479857590136817,
+              0.00025003403425216675,
+              0.022658610343933107
+            ],
+            [
+              0.006934415735304356,
+              -0.009382098168134689,
+              0.035729380697011946
+            ],
+            [
+              0.01444666963070631,
+              -0.019546177238225937,
+              0.04130106121301651
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 27.01071508967196,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9664172593199023,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 7.089574613701067,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 30.87897046586477,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": -0.008495852494921647,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        }
+      ],
+      "original_petal_keys_max_displacement_on_existing_pedicel_m": {
+        "Basis": 0.0,
+        "Basal opening • folded to cupped": 0.0,
+        "Reflex | petals before fall": 0.0,
+        "Basal opening • folded to cupped / 02": 0.0,
+        "Reflex | petals before fall / 02": 0.0,
+        "Basal opening • folded to cupped / 03": 0.0,
+        "Reflex | petals before fall / 03": 0.0,
+        "Basal opening • folded to cupped / 04": 0.0,
+        "Reflex | petals before fall / 04": 0.0
+      }
+    },
+    {
+      "exact_previous_template_id": "Cluster 01 | 4 flowers",
+      "florets": [
+        {
+          "original_floret_storage_id": 1,
+          "actual_native_anatomical_tag_base": 100,
+          "visibly_anchored_proximal_ring": [
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "actual_middle_ring": [
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "distal_ring_joins_same_cup": [
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              -0.00010272361396346241,
+              -0.0003190673014614731,
+              0.01704298034310341
+            ],
+            [
+              0.004554485622793436,
+              0.014149631187319756,
+              0.030084053054451942
+            ],
+            [
+              0.009488525055348872,
+              0.029478589072823524,
+              0.035662831366062166
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 32.54701482345564,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9696138714055045,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 10.025924241249962,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 36.42240009326309,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": 0.006281544863505502,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 2,
+          "actual_native_anatomical_tag_base": 200,
+          "visibly_anchored_proximal_ring": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "actual_middle_ring": [
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "distal_ring_joins_same_cup": [
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              0.00028518286999315026,
+              -0.0001530667876068037,
+              0.017024804651737214
+            ],
+            [
+              -0.013532749563455581,
+              0.007262715790420771,
+              0.03156496435403824
+            ],
+            [
+              -0.028193309903144836,
+              0.015130704082548619,
+              0.03874782174825668
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 35.02948884192737,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.933450390546005,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 11.164759078126194,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 38.94236349294635,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": 0.008283814380487697,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 3,
+          "actual_native_anatomical_tag_base": 300,
+          "visibly_anchored_proximal_ring": [
+            45,
+            46,
+            47,
+            48,
+            49
+          ],
+          "actual_middle_ring": [
+            50,
+            51,
+            52,
+            53,
+            54
+          ],
+          "distal_ring_joins_same_cup": [
+            55,
+            56,
+            57,
+            58,
+            59
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              0.00011272112024016679,
+              0.0003233519964851439,
+              0.017055727913975714
+            ],
+            [
+              -0.004629704263061285,
+              -0.01327797695994377,
+              0.028905995562672614
+            ],
+            [
+              -0.009645141847431659,
+              -0.027662511542439462,
+              0.033208126574754714
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 29.85682709825223,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.953094542957567,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 8.778578355693154,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 33.75388022452983,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": 0.008151926261171992,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 4,
+          "actual_native_anatomical_tag_base": 400,
+          "visibly_anchored_proximal_ring": [
+            60,
+            61,
+            62,
+            63,
+            64
+          ],
+          "actual_middle_ring": [
+            65,
+            66,
+            67,
+            68,
+            69
+          ],
+          "distal_ring_joins_same_cup": [
+            70,
+            71,
+            72,
+            73,
+            74
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              -0.0003226957391234464,
+              0.00011711363731592428,
+              0.01705724447965622
+            ],
+            [
+              0.014598706550896168,
+              -0.0052987379021942616,
+              0.02961743772029877
+            ],
+            [
+              0.030414007231593133,
+              -0.011039024777710437,
+              0.0346903957426548
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 33.239474410313086,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.957587727078515,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 10.47838910604773,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 37.150132668795045,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": 0.0059198588184521984,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        }
+      ],
+      "original_petal_keys_max_displacement_on_existing_pedicel_m": {
+        "Basis": 0.0,
+        "Basal opening • folded to cupped": 0.0,
+        "Reflex | petals before fall": 0.0,
+        "Basal opening • folded to cupped / 02": 0.0,
+        "Reflex | petals before fall / 02": 0.0,
+        "Basal opening • folded to cupped / 03": 0.0,
+        "Reflex | petals before fall / 03": 0.0,
+        "Basal opening • folded to cupped / 04": 0.0,
+        "Reflex | petals before fall / 04": 0.0
+      }
+    },
+    {
+      "exact_previous_template_id": "Cluster 02 | 3 flowers",
+      "florets": [
+        {
+          "original_floret_storage_id": 1,
+          "actual_native_anatomical_tag_base": 100,
+          "visibly_anchored_proximal_ring": [
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "actual_middle_ring": [
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "distal_ring_joins_same_cup": [
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              -0.00035912392668251413,
+              -3.3041124697774646e-05,
+              0.02237137742340565
+            ],
+            [
+              0.012565191835165024,
+              0.0011560751940123738,
+              0.03171399533748627
+            ],
+            [
+              0.02617751695215702,
+              0.00240847528912127,
+              0.03334105834364891
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 24.97274944915345,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.896198792466082,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 6.55226917828905,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 28.818192362176266,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": -0.008463748971029085,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 2,
+          "actual_native_anatomical_tag_base": 200,
+          "visibly_anchored_proximal_ring": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "actual_middle_ring": [
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "distal_ring_joins_same_cup": [
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              0.00021723927347920834,
+              -0.000274326137287062,
+              0.02234763391315937
+            ],
+            [
+              -0.007396391127258539,
+              0.009340143203735352,
+              0.03238274753093719
+            ],
+            [
+              -0.015409130603075027,
+              0.019458387419581412,
+              0.034734071046113965
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 24.198409782900328,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.929826839768795,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 6.05129239992794,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 28.05329293835109,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": -0.006988490296752982,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 3,
+          "actual_native_anatomical_tag_base": 300,
+          "visibly_anchored_proximal_ring": [
+            45,
+            46,
+            47,
+            48,
+            49
+          ],
+          "actual_middle_ring": [
+            50,
+            51,
+            52,
+            53,
+            54
+          ],
+          "distal_ring_joins_same_cup": [
+            55,
+            56,
+            57,
+            58,
+            59
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              0.0001745690649840981,
+              0.0002747587772319093,
+              0.022305044904351236
+            ],
+            [
+              -0.007276337966322899,
+              -0.011452306620776653,
+              0.03547263368964195
+            ],
+            [
+              -0.015159122459590436,
+              -0.0238592479377985,
+              0.04117127135396004
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 30.352357836910286,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.953685732632674,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 8.859046135814047,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 34.25648663158352,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": -0.003712788101175872,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        }
+      ],
+      "original_petal_keys_max_displacement_on_existing_pedicel_m": {
+        "Basis": 0.0,
+        "Basal opening • folded to cupped": 0.0,
+        "Reflex | petals before fall": 0.0,
+        "Basal opening • folded to cupped / 02": 0.0,
+        "Reflex | petals before fall / 02": 0.0,
+        "Basal opening • folded to cupped / 03": 0.0,
+        "Reflex | petals before fall / 03": 0.0
+      }
+    },
+    {
+      "exact_previous_template_id": "Cluster 03 | 4 flowers",
+      "florets": [
+        {
+          "original_floret_storage_id": 1,
+          "actual_native_anatomical_tag_base": 100,
+          "visibly_anchored_proximal_ring": [
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "actual_middle_ring": [
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "distal_ring_joins_same_cup": [
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              0.00029218261479400096,
+              -0.0001910320528622833,
+              0.016486198455095292
+            ],
+            [
+              -0.011630974896252155,
+              0.007603687327355146,
+              0.027581610903143882
+            ],
+            [
+              -0.024231181666254997,
+              0.01584076788276434,
+              0.031079625710844994
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 28.908722352597113,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9614613600296567,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 8.347123432247113,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 32.73197403008022,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": 0.005122504331586765,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 2,
+          "actual_native_anatomical_tag_base": 200,
+          "visibly_anchored_proximal_ring": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "actual_middle_ring": [
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "distal_ring_joins_same_cup": [
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              3.735156496986747e-05,
+              0.0003474590252153575,
+              0.016486969962716102
+            ],
+            [
+              -0.001375823561102152,
+              -0.01279452871531248,
+              0.027034368738532065
+            ],
+            [
+              -0.0028662618715316057,
+              -0.026655400916934014,
+              0.029939598962664606
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 26.505075801890232,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.96692287029046,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 7.1531690258764336,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 30.30773239709996,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": 0.001132472352069509,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 3,
+          "actual_native_anatomical_tag_base": 300,
+          "visibly_anchored_proximal_ring": [
+            45,
+            46,
+            47,
+            48,
+            49
+          ],
+          "actual_middle_ring": [
+            50,
+            51,
+            52,
+            53,
+            54
+          ],
+          "distal_ring_joins_same_cup": [
+            55,
+            56,
+            57,
+            58,
+            59
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              -0.00031324545561801643,
+              0.00016890905681066215,
+              0.016500548273324967
+            ],
+            [
+              0.012212664075195789,
+              -0.0065860778093338014,
+              0.026880259811878204
+            ],
+            [
+              0.02544315867125988,
+              -0.013721165433526038,
+              0.02961830236017704
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 28.22867877039821,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.946331036519784,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 8.101407196767614,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 32.06870741357187,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": -0.003149318279567992,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 4,
+          "actual_native_anatomical_tag_base": 400,
+          "visibly_anchored_proximal_ring": [
+            60,
+            61,
+            62,
+            63,
+            64
+          ],
+          "actual_middle_ring": [
+            65,
+            66,
+            67,
+            68,
+            69
+          ],
+          "distal_ring_joins_same_cup": [
+            70,
+            71,
+            72,
+            73,
+            74
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              -0.00010282596340402961,
+              -0.00032572851050645114,
+              0.016471825540065765
+            ],
+            [
+              0.0036756670568138363,
+              0.011644581519067287,
+              0.027390262484550475
+            ],
+            [
+              0.007657665014266968,
+              0.024259513616561888,
+              0.030681338161230087
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 25.56546423029184,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9418533211684705,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 6.643667868959178,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 29.43755423930658,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": -0.006619750598867631,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        }
+      ],
+      "original_petal_keys_max_displacement_on_existing_pedicel_m": {
+        "Basis": 0.0,
+        "Basal opening • folded to cupped": 0.0,
+        "Reflex | petals before fall": 0.0,
+        "Basal opening • folded to cupped / 02": 0.0,
+        "Reflex | petals before fall / 02": 0.0,
+        "Basal opening • folded to cupped / 03": 0.0,
+        "Reflex | petals before fall / 03": 0.0,
+        "Basal opening • folded to cupped / 04": 0.0,
+        "Reflex | petals before fall / 04": 0.0
+      }
+    },
+    {
+      "exact_previous_template_id": "Cluster 04 | 4 flowers",
+      "florets": [
+        {
+          "original_floret_storage_id": 1,
+          "actual_native_anatomical_tag_base": 100,
+          "visibly_anchored_proximal_ring": [
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "actual_middle_ring": [
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "distal_ring_joins_same_cup": [
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              -5.4432226897915824e-05,
+              0.00033813755580922587,
+              0.02133289724588394
+            ],
+            [
+              0.0024630676954984663,
+              -0.01530116368085146,
+              0.03395614326000214
+            ],
+            [
+              0.005131322890520096,
+              -0.03187819048762321,
+              0.03909590095281601
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 33.24017655017648,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9486523035593186,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 10.471206386778912,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 37.152498562443434,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": 0.0015616903679859556,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 2,
+          "actual_native_anatomical_tag_base": 200,
+          "visibly_anchored_proximal_ring": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "actual_middle_ring": [
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "distal_ring_joins_same_cup": [
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              -0.00033665099617792295,
+              4.401524493005127e-05,
+              0.02132746987044811
+            ],
+            [
+              0.01403711512684822,
+              -0.001836834102869034,
+              0.03352036476135254
+            ],
+            [
+              0.029243926331400872,
+              -0.0038274422287940977,
+              0.03818817064166069
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 30.392333556275105,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9180139211795257,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 9.001846475871869,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 34.26779783557869,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": 0.005462597874932686,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 3,
+          "actual_native_anatomical_tag_base": 300,
+          "visibly_anchored_proximal_ring": [
+            45,
+            46,
+            47,
+            48,
+            49
+          ],
+          "actual_middle_ring": [
+            50,
+            51,
+            52,
+            53,
+            54
+          ],
+          "distal_ring_joins_same_cup": [
+            55,
+            56,
+            57,
+            58,
+            59
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              1.765242195688188e-05,
+              -0.0003015937440068228,
+              0.02127266637980938
+            ],
+            [
+              -0.0006467458792030811,
+              0.010488485544919967,
+              0.03460656553506851
+            ],
+            [
+              -0.0013634029775857926,
+              0.02329571023583412,
+              0.04057736247777939
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 26.658614975285676,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9655789063881564,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 7.160243731922039,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 30.519032759388065,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": 0.007956177255808347,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 4,
+          "actual_native_anatomical_tag_base": 400,
+          "visibly_anchored_proximal_ring": [
+            60,
+            61,
+            62,
+            63,
+            64
+          ],
+          "actual_middle_ring": [
+            65,
+            66,
+            67,
+            68,
+            69
+          ],
+          "distal_ring_joins_same_cup": [
+            70,
+            71,
+            72,
+            73,
+            74
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              0.00035761939507210626,
+              8.94145865458995e-05,
+              0.021392049640417098
+            ],
+            [
+              -0.014055628888309002,
+              -0.0035158207174390554,
+              0.030523201450705528
+            ],
+            [
+              -0.02928265891969204,
+              -0.007325324695557356,
+              0.03194394260644913
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 28.462981107556345,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9010216226066943,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 8.41678745868889,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 32.324401036443646,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": 0.008400008094971345,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        }
+      ],
+      "original_petal_keys_max_displacement_on_existing_pedicel_m": {
+        "Basis": 0.0,
+        "Basal opening • folded to cupped": 0.0,
+        "Reflex | petals before fall": 0.0,
+        "Basal opening • folded to cupped / 02": 0.0,
+        "Reflex | petals before fall / 02": 0.0,
+        "Basal opening • folded to cupped / 03": 0.0,
+        "Reflex | petals before fall / 03": 0.0,
+        "Basal opening • folded to cupped / 04": 0.0,
+        "Reflex | petals before fall / 04": 0.0
+      }
+    },
+    {
+      "exact_previous_template_id": "Cluster 05 | 3 flowers",
+      "florets": [
+        {
+          "original_floret_storage_id": 1,
+          "actual_native_anatomical_tag_base": 100,
+          "visibly_anchored_proximal_ring": [
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "actual_middle_ring": [
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "distal_ring_joins_same_cup": [
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              0.0003016723261680454,
+              0.00021763140393886714,
+              0.014112682454288006
+            ],
+            [
+              -0.013084335811436176,
+              -0.009438756108283996,
+              0.02331095449626446
+            ],
+            [
+              -0.02725905515253544,
+              -0.01966424360871315,
+              0.024815282225608824
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 31.74591037577399,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9037481986925266,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 10.14192524455744,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 35.629037245470926,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": -0.007226724795234114,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 2,
+          "actual_native_anatomical_tag_base": 200,
+          "visibly_anchored_proximal_ring": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "actual_middle_ring": [
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "distal_ring_joins_same_cup": [
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              -0.0003658104549685959,
+              7.249144255183637e-05,
+              0.014115659520030022
+            ],
+            [
+              0.014776796475052834,
+              -0.0029283638577908278,
+              0.02284199297428131
+            ],
+            [
+              0.030785097926855087,
+              -0.006100596766918898,
+              0.02383861280977726
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 29.333982638878645,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9457642925439544,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 8.940492066690018,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 33.21177399250582,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": -0.008492772747553059,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 3,
+          "actual_native_anatomical_tag_base": 300,
+          "visibly_anchored_proximal_ring": [
+            45,
+            46,
+            47,
+            48,
+            49
+          ],
+          "actual_middle_ring": [
+            50,
+            51,
+            52,
+            53,
+            54
+          ],
+          "distal_ring_joins_same_cup": [
+            55,
+            56,
+            57,
+            58,
+            59
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              2.5127307162620126e-05,
+              -0.00032366461382480336,
+              0.014013714157044888
+            ],
+            [
+              -0.0010933493496850133,
+              0.014077316783368588,
+              0.027629704773426057
+            ],
+            [
+              -0.0022778148762881757,
+              0.029327992349863052,
+              0.03381288200616837
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 31.823692612783358,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.94525296873189,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 9.577962021212835,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 35.72857890975095,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": -0.007570829156359654,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        }
+      ],
+      "original_petal_keys_max_displacement_on_existing_pedicel_m": {
+        "Basis": 0.0,
+        "Basal opening • folded to cupped": 0.0,
+        "Reflex | petals before fall": 0.0,
+        "Basal opening • folded to cupped / 02": 0.0,
+        "Reflex | petals before fall / 02": 0.0,
+        "Basal opening • folded to cupped / 03": 0.0,
+        "Reflex | petals before fall / 03": 0.0
+      }
+    },
+    {
+      "exact_previous_template_id": "Cluster 06 | 4 flowers",
+      "florets": [
+        {
+          "original_floret_storage_id": 1,
+          "actual_native_anatomical_tag_base": 100,
+          "visibly_anchored_proximal_ring": [
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "actual_middle_ring": [
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "distal_ring_joins_same_cup": [
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              8.954346121754497e-05,
+              0.000311622583967619,
+              0.010271423496305943
+            ],
+            [
+              -0.004126517847180366,
+              -0.014360649883747101,
+              0.024476059526205064
+            ],
+            [
+              -0.008596875704824924,
+              -0.029918377846479417,
+              0.03129628077149391
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 33.91496610738068,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.949307962482904,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 10.618007396483032,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 37.83320535449042,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": 0.008175593354196846,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 2,
+          "actual_native_anatomical_tag_base": 200,
+          "visibly_anchored_proximal_ring": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "actual_middle_ring": [
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "distal_ring_joins_same_cup": [
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              -0.00030241279273468535,
+              0.00014049007149878888,
+              0.010285897180438042
+            ],
+            [
+              0.013057631999254226,
+              -0.0060658764094114305,
+              0.023221326991915703
+            ],
+            [
+              0.02720339149236679,
+              -0.012637746892869473,
+              0.028682242333889007
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 31.578724282964856,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9654015037316905,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 9.536078601508297,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 35.47221623035066,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": 0.005980557935495136,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 3,
+          "actual_native_anatomical_tag_base": 300,
+          "visibly_anchored_proximal_ring": [
+            45,
+            46,
+            47,
+            48,
+            49
+          ],
+          "actual_middle_ring": [
+            50,
+            51,
+            52,
+            53,
+            54
+          ],
+          "distal_ring_joins_same_cup": [
+            55,
+            56,
+            57,
+            58,
+            59
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              -6.392959912773221e-05,
+              -0.00032376968665630556,
+              0.010280342772603035
+            ],
+            [
+              0.003107638191431761,
+              0.015738768503069878,
+              0.024590060859918595
+            ],
+            [
+              0.006474291067570448,
+              0.03278864249587059,
+              0.03153378516435623
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 35.98955985300794,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.969984701325201,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 11.699202889621382,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 39.88594970076012,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": 0.0022447524317679903,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 4,
+          "actual_native_anatomical_tag_base": 400,
+          "visibly_anchored_proximal_ring": [
+            60,
+            61,
+            62,
+            63,
+            64
+          ],
+          "actual_middle_ring": [
+            65,
+            66,
+            67,
+            68,
+            69
+          ],
+          "distal_ring_joins_same_cup": [
+            70,
+            71,
+            72,
+            73,
+            74
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              0.00031993029988370837,
+              -0.00016204690909944476,
+              0.010334905795753002
+            ],
+            [
+              -0.01433528121560812,
+              0.007051612343639135,
+              0.021347425505518915
+            ],
+            [
+              -0.029855789989233016,
+              0.01512213721871376,
+              0.024789481610059737
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 32.87806699037091,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9415193811172626,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 10.549349087933885,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 36.78471341999892,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": -0.00206936824463374,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        }
+      ],
+      "original_petal_keys_max_displacement_on_existing_pedicel_m": {
+        "Basis": 0.0,
+        "Basal opening • folded to cupped": 0.0,
+        "Reflex | petals before fall": 0.0,
+        "Basal opening • folded to cupped / 02": 0.0,
+        "Reflex | petals before fall / 02": 0.0,
+        "Basal opening • folded to cupped / 03": 0.0,
+        "Reflex | petals before fall / 03": 0.0,
+        "Basal opening • folded to cupped / 04": 0.0,
+        "Reflex | petals before fall / 04": 0.0
+      }
+    },
+    {
+      "exact_previous_template_id": "Cluster 07 | 3 flowers",
+      "florets": [
+        {
+          "original_floret_storage_id": 1,
+          "actual_native_anatomical_tag_base": 100,
+          "visibly_anchored_proximal_ring": [
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "actual_middle_ring": [
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "distal_ring_joins_same_cup": [
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              0.00020441895467229187,
+              0.00026214375393465163,
+              0.013882071897387504
+            ],
+            [
+              -0.008710922114551068,
+              -0.011167484521865844,
+              0.026776007562875747
+            ],
+            [
+              -0.01814771257340908,
+              -0.023265566676855087,
+              0.03219019174575806
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 31.18341970884895,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.8334918461749696,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 9.295439091732023,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 35.00772974817691,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": -0.0037890637317493548,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 2,
+          "actual_native_anatomical_tag_base": 200,
+          "visibly_anchored_proximal_ring": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "actual_middle_ring": [
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "distal_ring_joins_same_cup": [
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              -0.00033580470771994443,
+              0.0001818524266127497,
+              0.014006664790213109
+            ],
+            [
+              0.012992599233984947,
+              -0.007512168772518635,
+              0.021015498042106628
+            ],
+            [
+              0.026402192935347558,
+              -0.014296379871666431,
+              0.020326720923185347
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 27.18023067741605,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9468083301726535,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 7.741227685911452,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 31.056124001032998,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": 0.0004345733439625745,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 3,
+          "actual_native_anatomical_tag_base": 300,
+          "visibly_anchored_proximal_ring": [
+            45,
+            46,
+            47,
+            48,
+            49
+          ],
+          "actual_middle_ring": [
+            50,
+            51,
+            52,
+            53,
+            54
+          ],
+          "distal_ring_joins_same_cup": [
+            55,
+            56,
+            57,
+            58,
+            59
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              0.00010451572452438996,
+              -0.00029752747650491074,
+              0.013856628723442555
+            ],
+            [
+              -0.004752285499125719,
+              0.013526442833244801,
+              0.028513913229107856
+            ],
+            [
+              -0.009900781325995922,
+              0.028179775178432464,
+              0.035810840874910356
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 33.434517237956975,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.969883520422243,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 10.284750203698897,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 37.32358727080919,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": 0.004546251365795433,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        }
+      ],
+      "original_petal_keys_max_displacement_on_existing_pedicel_m": {
+        "Basis": 0.0,
+        "Basal opening • folded to cupped": 0.0,
+        "Reflex | petals before fall": 0.0,
+        "Basal opening • folded to cupped / 02": 0.0,
+        "Reflex | petals before fall / 02": 0.0,
+        "Basal opening • folded to cupped / 03": 0.0,
+        "Reflex | petals before fall / 03": 0.0
+      }
+    },
+    {
+      "exact_previous_template_id": "Cluster 08 | 2 flowers",
+      "florets": [
+        {
+          "original_floret_storage_id": 1,
+          "actual_native_anatomical_tag_base": 100,
+          "visibly_anchored_proximal_ring": [
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "actual_middle_ring": [
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "distal_ring_joins_same_cup": [
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              2.5220314273610712e-05,
+              0.0003486956091364846,
+              0.01436312049627304
+            ],
+            [
+              -0.0008871586062014103,
+              -0.012264415808022022,
+              0.024611621722579004
+            ],
+            [
+              -0.001848104177042842,
+              -0.025551147013902663,
+              0.027193831279873848
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 25.109140074907426,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9581097207916516,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 6.494748342944075,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 28.964432184325165,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": -0.003070211643548646,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 2,
+          "actual_native_anatomical_tag_base": 200,
+          "visibly_anchored_proximal_ring": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "actual_middle_ring": [
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "distal_ring_joins_same_cup": [
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              4.6407530317083004e-05,
+              -0.0003337758025736548,
+              0.01433949898928404
+            ],
+            [
+              -0.0016567359678447246,
+              0.01191367655992508,
+              0.02554614432156086
+            ],
+            [
+              -0.003451585816219449,
+              0.02481994740664959,
+              0.02914097160100937
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 25.612961004610234,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.787570425915431,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 6.5791332104317615,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 29.394375996341292,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": -0.006566101742428549,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        }
+      ],
+      "original_petal_keys_max_displacement_on_existing_pedicel_m": {
+        "Basis": 0.0,
+        "Basal opening • folded to cupped": 0.0,
+        "Reflex | petals before fall": 0.0,
+        "Basal opening • folded to cupped / 02": 0.0,
+        "Reflex | petals before fall / 02": 0.0
+      }
+    },
+    {
+      "exact_previous_template_id": "Cluster 09 | 4 flowers",
+      "florets": [
+        {
+          "original_floret_storage_id": 1,
+          "actual_native_anatomical_tag_base": 100,
+          "visibly_anchored_proximal_ring": [
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "actual_middle_ring": [
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "distal_ring_joins_same_cup": [
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              -0.0003055568868148839,
+              -0.0001675663166679442,
+              0.013075838424265384
+            ],
+            [
+              0.00858198869973421,
+              0.004707476682960987,
+              0.02216758541762829
+            ],
+            [
+              0.01787903867661953,
+              0.009806892648339272,
+              0.02349398732185364
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 19.42982539890366,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.872646890164349,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 3.9181023843558402,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 23.2100662192638,
+          "initial_retraction_mm": 13.992703691725795,
+          "local_clock_lag": 0.007925864662663151,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 2,
+          "actual_native_anatomical_tag_base": 200,
+          "visibly_anchored_proximal_ring": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "actual_middle_ring": [
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "distal_ring_joins_same_cup": [
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              0.00012886342883575708,
+              -0.00026869723101299316,
+              0.012999346666038036
+            ],
+            [
+              -0.005167358182370662,
+              0.010776231437921524,
+              0.02733793929219246
+            ],
+            [
+              -0.010765383951365948,
+              0.022450101003050803,
+              0.034265415370464326
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 29.12416027074097,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9679321100823666,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 8.01424018939934,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 32.97080674358016,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": 0.008412587358339264,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 3,
+          "actual_native_anatomical_tag_base": 300,
+          "visibly_anchored_proximal_ring": [
+            45,
+            46,
+            47,
+            48,
+            49
+          ],
+          "actual_middle_ring": [
+            50,
+            51,
+            52,
+            53,
+            54
+          ],
+          "distal_ring_joins_same_cup": [
+            55,
+            56,
+            57,
+            58,
+            59
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              0.0003061505049117841,
+              0.0001680418528849259,
+              0.013077271170914173
+            ],
+            [
+              -0.012501068040728569,
+              -0.006860021967440844,
+              0.02434062324464321
+            ],
+            [
+              -0.02604392133653164,
+              -0.014292104914784432,
+              0.028020871430635454
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 29.682067421451986,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9632567108049117,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 8.763229476182355,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 33.56684851626841,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": 0.00673197665816906,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 4,
+          "actual_native_anatomical_tag_base": 400,
+          "visibly_anchored_proximal_ring": [
+            60,
+            61,
+            62,
+            63,
+            64
+          ],
+          "actual_middle_ring": [
+            65,
+            66,
+            67,
+            68,
+            69
+          ],
+          "distal_ring_joins_same_cup": [
+            70,
+            71,
+            72,
+            73,
+            74
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              -0.00012430447968654336,
+              0.0002523687755456194,
+              0.012980753928422928
+            ],
+            [
+              0.004839369002729655,
+              -0.009823640808463097,
+              0.027768056094646453
+            ],
+            [
+              0.010082019679248332,
+              -0.02046620436012745,
+              0.035161445289850234
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 28.233743257605237,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9517865134305086,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 7.450521238125795,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 32.02204545131974,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": 0.003317008000117487,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        }
+      ],
+      "original_petal_keys_max_displacement_on_existing_pedicel_m": {
+        "Basis": 0.0,
+        "Basal opening • folded to cupped": 0.0,
+        "Reflex | petals before fall": 0.0,
+        "Basal opening • folded to cupped / 02": 0.0,
+        "Reflex | petals before fall / 02": 0.0,
+        "Basal opening • folded to cupped / 03": 0.0,
+        "Reflex | petals before fall / 03": 0.0,
+        "Basal opening • folded to cupped / 04": 0.0,
+        "Reflex | petals before fall / 04": 0.0
+      }
+    },
+    {
+      "exact_previous_template_id": "Cluster 10 | 4 flowers",
+      "florets": [
+        {
+          "original_floret_storage_id": 1,
+          "actual_native_anatomical_tag_base": 100,
+          "visibly_anchored_proximal_ring": [
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "actual_middle_ring": [
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "distal_ring_joins_same_cup": [
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              0.00031958692416083067,
+              8.930037874961272e-05,
+              0.012923085875809193
+            ],
+            [
+              -0.013663993030786515,
+              -0.0038179764058440925,
+              0.02588924504816532
+            ],
+            [
+              -0.02846664972603321,
+              -0.007954399846494199,
+              0.03138039298355579
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 31.251332222846923,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9625488812187295,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 9.34949653791767,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 35.12863105024497,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": -0.007609092626467296,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 2,
+          "actual_native_anatomical_tag_base": 200,
+          "visibly_anchored_proximal_ring": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "actual_middle_ring": [
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "distal_ring_joins_same_cup": [
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              -0.00010753004244179465,
+              0.0003492446149721218,
+              0.012991747073829173
+            ],
+            [
+              0.004605010990053416,
+              -0.014956272765994072,
+              0.022963209077715874
+            ],
+            [
+              0.009593779593706131,
+              -0.031159379333257676,
+              0.02528434880077839
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 31.425333125222206,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.760898321655608,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 9.79965943087909,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 35.1854636033799,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": -0.004769012333012601,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 3,
+          "actual_native_anatomical_tag_base": 300,
+          "visibly_anchored_proximal_ring": [
+            45,
+            46,
+            47,
+            48,
+            49
+          ],
+          "actual_middle_ring": [
+            50,
+            51,
+            52,
+            53,
+            54
+          ],
+          "distal_ring_joins_same_cup": [
+            55,
+            56,
+            57,
+            58,
+            59
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              -0.0002749598046648316,
+              -0.00019339084974490106,
+              0.012930268980562687
+            ],
+            [
+              0.011197920516133308,
+              0.007876148819923401,
+              0.02518085651099682
+            ],
+            [
+              0.023328980430960655,
+              0.016408158466219902,
+              0.02990443855524063
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 29.580910421247523,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.938788115394349,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 8.57685998540962,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 33.479544009548775,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": -0.0007002922341958615,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 4,
+          "actual_native_anatomical_tag_base": 400,
+          "visibly_anchored_proximal_ring": [
+            60,
+            61,
+            62,
+            63,
+            64
+          ],
+          "actual_middle_ring": [
+            65,
+            66,
+            67,
+            68,
+            69
+          ],
+          "distal_ring_joins_same_cup": [
+            70,
+            71,
+            72,
+            73,
+            74
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              4.040911380798207e-05,
+              -0.00031687464361311867,
+              0.01290426254272461
+            ],
+            [
+              -0.0018016998190432787,
+              0.01412893645465374,
+              0.027104190737009048
+            ],
+            [
+              -0.0037536317948251964,
+              0.029435017704963685,
+              0.03391140848398209
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 32.70828582372887,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9606824010301347,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 9.97074640821804,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 36.61789214762335,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": 0.0035488440292768346,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        }
+      ],
+      "original_petal_keys_max_displacement_on_existing_pedicel_m": {
+        "Basis": 0.0,
+        "Basal opening • folded to cupped": 0.0,
+        "Reflex | petals before fall": 0.0,
+        "Basal opening • folded to cupped / 02": 0.0,
+        "Reflex | petals before fall / 02": 0.0,
+        "Basal opening • folded to cupped / 03": 0.0,
+        "Reflex | petals before fall / 03": 0.0,
+        "Basal opening • folded to cupped / 04": 0.0,
+        "Reflex | petals before fall / 04": 0.0
+      }
+    },
+    {
+      "exact_previous_template_id": "Cluster 11 | 3 flowers",
+      "florets": [
+        {
+          "original_floret_storage_id": 1,
+          "actual_native_anatomical_tag_base": 100,
+          "visibly_anchored_proximal_ring": [
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "actual_middle_ring": [
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "distal_ring_joins_same_cup": [
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              0.00032027285924414174,
+              4.7429870755877344e-05,
+              0.012810338102281094
+            ],
+            [
+              -0.011093075387179852,
+              -0.001644002553075552,
+              0.02455756440758705
+            ],
+            [
+              -0.023110515251755715,
+              -0.003424974624067545,
+              0.028714850172400476
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 24.672090505153186,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9521067924288684,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 6.050361841649263,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 28.53091180924324,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": 0.002326621196649401,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 2,
+          "actual_native_anatomical_tag_base": 200,
+          "visibly_anchored_proximal_ring": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "actual_middle_ring": [
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "distal_ring_joins_same_cup": [
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              -0.00018359979112574364,
+              0.0002224855765234679,
+              0.012765293754637242
+            ],
+            [
+              0.007233769167214632,
+              -0.008767753094434737,
+              0.02736893780529499
+            ],
+            [
+              0.01507038827985525,
+              -0.01826638765633106,
+              0.034571702033281325
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 28.571190028636792,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.964950799732981,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 7.677889468116337,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 32.404351984033134,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": -0.0019868236165461635,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 3,
+          "actual_native_anatomical_tag_base": 300,
+          "visibly_anchored_proximal_ring": [
+            45,
+            46,
+            47,
+            48,
+            49
+          ],
+          "actual_middle_ring": [
+            50,
+            51,
+            52,
+            53,
+            54
+          ],
+          "distal_ring_joins_same_cup": [
+            55,
+            56,
+            57,
+            58,
+            59
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              -0.00016807550564408303,
+              -0.00032072120739030653,
+              0.012882774695754051
+            ],
+            [
+              0.005422405805438757,
+              0.010346700064837932,
+              0.02170507311820984
+            ],
+            [
+              0.011296761594712735,
+              0.021555500477552413,
+              0.02277209982275963
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 22.771185333666754,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9485437559221466,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 5.479741623435929,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 26.604704779683235,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": -0.005788403412194152,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        }
+      ],
+      "original_petal_keys_max_displacement_on_existing_pedicel_m": {
+        "Basis": 0.0,
+        "Basal opening • folded to cupped": 0.0,
+        "Reflex | petals before fall": 0.0,
+        "Basal opening • folded to cupped / 02": 0.0,
+        "Reflex | petals before fall / 02": 0.0,
+        "Basal opening • folded to cupped / 03": 0.0,
+        "Reflex | petals before fall / 03": 0.0
+      }
+    },
+    {
+      "exact_previous_template_id": "Cluster 12 | 2 flowers",
+      "florets": [
+        {
+          "original_floret_storage_id": 1,
+          "actual_native_anatomical_tag_base": 100,
+          "visibly_anchored_proximal_ring": [
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "actual_middle_ring": [
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "distal_ring_joins_same_cup": [
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              1.7177563859149813e-05,
+              0.00033170758397318425,
+              0.015679115988314153
+            ],
+            [
+              -0.000559274380793795,
+              -0.010800189152359963,
+              0.025338179990649225
+            ],
+            [
+              -0.001055277802515775,
+              -0.020377760380506517,
+              0.028439505398273467
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 20.506474722242224,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9197093654983726,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 3.906902021179555,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 24.34871170675112,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": 0.004474204921768736,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 2,
+          "actual_native_anatomical_tag_base": 200,
+          "visibly_anchored_proximal_ring": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "actual_middle_ring": [
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "distal_ring_joins_same_cup": [
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              -0.0002038881240878254,
+              -0.00020609523344319313,
+              0.01562262922525406
+            ],
+            [
+              0.006330384872853756,
+              0.006398694217205047,
+              0.02678310051560402
+            ],
+            [
+              0.011944002844393254,
+              0.01207319013774395,
+              0.0311657689511776
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 19.35433693561089,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9188187320123156,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 3.4037703072885908,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 23.236636950056635,
+          "initial_retraction_mm": 14.170334502587831,
+          "local_clock_lag": 0.007446057025928248,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        }
+      ],
+      "original_petal_keys_max_displacement_on_existing_pedicel_m": {
+        "Basis": 0.0,
+        "Basal opening • folded to cupped": 0.0,
+        "Reflex | petals before fall": 0.0,
+        "Basal opening • folded to cupped / 02": 0.0,
+        "Reflex | petals before fall / 02": 0.0
+      }
+    },
+    {
+      "exact_previous_template_id": "Cluster 13 | 3 flowers",
+      "florets": [
+        {
+          "original_floret_storage_id": 1,
+          "actual_native_anatomical_tag_base": 100,
+          "visibly_anchored_proximal_ring": [
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "actual_middle_ring": [
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "distal_ring_joins_same_cup": [
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              -0.0002768546954030171,
+              -0.0001429519717930816,
+              0.022139806300401688
+            ],
+            [
+              0.010552622564136981,
+              0.0054486006498336795,
+              0.03411293029785156
+            ],
+            [
+              0.019910668209195136,
+              0.010280143097043037,
+              0.03923954293131828
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 24.592714281921207,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9642618667305687,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 5.599936926447046,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 28.435505704741413,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": -0.008355161647391363,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 2,
+          "actual_native_anatomical_tag_base": 200,
+          "visibly_anchored_proximal_ring": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "actual_middle_ring": [
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "distal_ring_joins_same_cup": [
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              0.0003007142397109419,
+              -0.00013569245929829777,
+              0.02216631583869457
+            ],
+            [
+              -0.009953757375478744,
+              0.004492082726210355,
+              0.03206033781170845
+            ],
+            [
+              -0.01878058649599552,
+              0.00847527701407671,
+              0.03536667376756668
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 20.90194463642202,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9202168824851187,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 4.070495631493249,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 24.74862183007783,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": -0.008045988193422164,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 3,
+          "actual_native_anatomical_tag_base": 300,
+          "visibly_anchored_proximal_ring": [
+            45,
+            46,
+            47,
+            48,
+            49
+          ],
+          "actual_middle_ring": [
+            50,
+            51,
+            52,
+            53,
+            54
+          ],
+          "distal_ring_joins_same_cup": [
+            55,
+            56,
+            57,
+            58,
+            59
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              -0.0001261811106815003,
+              0.00026992094644811003,
+              0.022122704610228538
+            ],
+            [
+              0.003950493037700653,
+              -0.008449091576039791,
+              0.03305125683546066
+            ],
+            [
+              0.007453957758843899,
+              -0.015942130237817764,
+              0.037236280739307404
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 19.553145391874043,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.916653850316671,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 3.5759939391313176,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 23.4245446549556,
+          "initial_retraction_mm": 13.995735390171644,
+          "local_clock_lag": -0.00566392822173942,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        }
+      ],
+      "original_petal_keys_max_displacement_on_existing_pedicel_m": {
+        "Basis": 0.0,
+        "Basal opening • folded to cupped": 0.0,
+        "Reflex | petals before fall": 0.0,
+        "Basal opening • folded to cupped / 02": 0.0,
+        "Reflex | petals before fall / 02": 0.0,
+        "Basal opening • folded to cupped / 03": 0.0,
+        "Reflex | petals before fall / 03": 0.0
+      }
+    },
+    {
+      "exact_previous_template_id": "Cluster 14 | 2 flowers",
+      "florets": [
+        {
+          "original_floret_storage_id": 1,
+          "actual_native_anatomical_tag_base": 100,
+          "visibly_anchored_proximal_ring": [
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "actual_middle_ring": [
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "distal_ring_joins_same_cup": [
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              -0.00024236095196101816,
+              -0.00019939607882406561,
+              0.015087306126952171
+            ],
+            [
+              0.00924771223217249,
+              0.0076083984225988385,
+              0.02695321775972843
+            ],
+            [
+              0.017448562756180765,
+              0.01435538474470377,
+              0.03198741748929024
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 24.60478461734185,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.94342313399099,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 5.624598143306469,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 28.467950234037833,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": 0.006783533792593716,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 2,
+          "actual_native_anatomical_tag_base": 200,
+          "visibly_anchored_proximal_ring": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "actual_middle_ring": [
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "distal_ring_joins_same_cup": [
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              0.0002953003568109125,
+              -1.127773866755888e-05,
+              0.015064333379268647
+            ],
+            [
+              -0.009369391947984695,
+              0.0003576967865228653,
+              0.026193587854504586
+            ],
+            [
+              -0.017678044736385345,
+              0.0006750648841261864,
+              0.03055413141846657
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 19.887803661589704,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9318735409754897,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 3.514390406945657,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 23.737018417023762,
+          "initial_retraction_mm": 14.475480758522364,
+          "local_clock_lag": 0.003395101601885081,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        }
+      ],
+      "original_petal_keys_max_displacement_on_existing_pedicel_m": {
+        "Basis": 0.0,
+        "Basal opening • folded to cupped": 0.0,
+        "Reflex | petals before fall": 0.0,
+        "Basal opening • folded to cupped / 02": 0.0,
+        "Reflex | petals before fall / 02": 0.0
+      }
+    },
+    {
+      "exact_previous_template_id": "Cluster 15 | 3 flowers",
+      "florets": [
+        {
+          "original_floret_storage_id": 1,
+          "actual_native_anatomical_tag_base": 100,
+          "visibly_anchored_proximal_ring": [
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "actual_middle_ring": [
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "distal_ring_joins_same_cup": [
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              -1.7347891116514802e-06,
+              0.00033294356471742504,
+              0.016782168298959732
+            ],
+            [
+              5.650529637932777e-05,
+              -0.010875716060400008,
+              0.026419175043702125
+            ],
+            [
+              0.00010657270904630422,
+              -0.02052026242017746,
+              0.029502204433083535
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 20.600629853625502,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.968786386168224,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 3.9446901568524573,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 24.426773213341715,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": -0.0007849668408361523,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 2,
+          "actual_native_anatomical_tag_base": 200,
+          "visibly_anchored_proximal_ring": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "actual_middle_ring": [
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "distal_ring_joins_same_cup": [
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              -0.00023040168998704756,
+              -0.00023789076367393137,
+              0.016779281944036484
+            ],
+            [
+              0.008139176666736603,
+              0.008403948321938515,
+              0.02706172876060009
+            ],
+            [
+              0.015356941521167755,
+              0.01585646215826273,
+              0.0307144608348608
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 22.51568822684554,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.887803693476848,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 4.793539466159402,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 26.385273829874507,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": 0.003471430769429175,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 3,
+          "actual_native_anatomical_tag_base": 300,
+          "visibly_anchored_proximal_ring": [
+            45,
+            46,
+            47,
+            48,
+            49
+          ],
+          "actual_middle_ring": [
+            50,
+            51,
+            52,
+            53,
+            54
+          ],
+          "distal_ring_joins_same_cup": [
+            55,
+            56,
+            57,
+            58,
+            59
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              0.00032834317098604513,
+              2.507924509700388e-05,
+              0.01677631214261055
+            ],
+            [
+              -0.012039411813020706,
+              -0.0009195642545819282,
+              0.027446473017334938
+            ],
+            [
+              -0.022715823352336885,
+              -0.0017350824549794198,
+              0.0314404807984829
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 23.505933076754136,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9223097754390364,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 5.21804399263724,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 27.370963123955324,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": 0.006833484283464256,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        }
+      ],
+      "original_petal_keys_max_displacement_on_existing_pedicel_m": {
+        "Basis": 0.0,
+        "Basal opening • folded to cupped": 0.0,
+        "Reflex | petals before fall": 0.0,
+        "Basal opening • folded to cupped / 02": 0.0,
+        "Reflex | petals before fall / 02": 0.0,
+        "Basal opening • folded to cupped / 03": 0.0,
+        "Reflex | petals before fall / 03": 0.0
+      }
+    },
+    {
+      "exact_previous_template_id": "Cluster 16 | 2 flowers",
+      "florets": [
+        {
+          "original_floret_storage_id": 1,
+          "actual_native_anatomical_tag_base": 100,
+          "visibly_anchored_proximal_ring": [
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "actual_middle_ring": [
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "distal_ring_joins_same_cup": [
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              0.00010309898934792727,
+              0.0002939423473435454,
+              0.019667892903089523
+            ],
+            [
+              -0.0040196923073381186,
+              -0.011460231617093086,
+              0.03185164257884025
+            ],
+            [
+              -0.00758404079824686,
+              -0.021622973680496215,
+              0.03716477155685425
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 25.222109230505456,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9533950268812363,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 5.882758955019055,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 29.078928606638343,
+          "initial_retraction_mm": 14.5,
+          "local_clock_lag": -0.005725870043343418,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 2,
+          "actual_native_anatomical_tag_base": 200,
+          "visibly_anchored_proximal_ring": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "actual_middle_ring": [
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "distal_ring_joins_same_cup": [
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              -0.00021072949457447975,
+              -0.00013048655237071216,
+              0.019601448625326156
+            ],
+            [
+              0.006626037415117025,
+              0.004102917388081551,
+              0.03217051178216934
+            ],
+            [
+              0.012502062879502774,
+              0.007741309702396393,
+              0.037766612321138385
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 19.625484973852096,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.944959161600218,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 3.355073517040917,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 23.52771638554445,
+          "initial_retraction_mm": 14.347842675416462,
+          "local_clock_lag": -0.008072504890597455,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        }
+      ],
+      "original_petal_keys_max_displacement_on_existing_pedicel_m": {
+        "Basis": 0.0,
+        "Basal opening • folded to cupped": 0.0,
+        "Reflex | petals before fall": 0.0,
+        "Basal opening • folded to cupped / 02": 0.0,
+        "Reflex | petals before fall / 02": 0.0
+      }
+    },
+    {
+      "exact_previous_template_id": "Cluster 17 | 2 flowers",
+      "florets": [
+        {
+          "original_floret_storage_id": 1,
+          "actual_native_anatomical_tag_base": 100,
+          "visibly_anchored_proximal_ring": [
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "actual_middle_ring": [
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "distal_ring_joins_same_cup": [
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              -5.228335503488779e-05,
+              4.985373197996523e-05,
+              0.022053302451968192
+            ],
+            [
+              0.001344564650207758,
+              -0.0012812738306820393,
+              0.03229116126894951
+            ],
+            [
+              0.002489902451634407,
+              -0.0023728559724986555,
+              0.04068594351410866
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 15.033689168883509,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9436921046558537,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 3.39249707115388,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 18.96068416324603,
+          "initial_retraction_mm": 11.430869381514196,
+          "local_clock_lag": 0.008499999964160718,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 2,
+          "actual_native_anatomical_tag_base": 200,
+          "visibly_anchored_proximal_ring": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "actual_middle_ring": [
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "distal_ring_joins_same_cup": [
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              2.5513695436529816e-05,
+              -0.00029652625526068734,
+              0.022184546664357187
+            ],
+            [
+              -0.0007280569523572921,
+              0.00846491102129221,
+              0.029629871249198914
+            ],
+            [
+              -0.0013482876121997834,
+              0.015675471723079683,
+              0.03575760573148727
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 17.077837498438768,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9436737493704164,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 3.699981665233109,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 21.00523701110688,
+          "initial_retraction_mm": 12.809566005324934,
+          "local_clock_lag": 0.007405456436832485,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        }
+      ],
+      "original_petal_keys_max_displacement_on_existing_pedicel_m": {
+        "Basis": 0.0,
+        "Basal opening • folded to cupped": 0.0,
+        "Reflex | petals before fall": 0.0,
+        "Basal opening • folded to cupped / 02": 0.0,
+        "Reflex | petals before fall / 02": 0.0
+      }
+    },
+    {
+      "exact_previous_template_id": "Cluster 18 | 2 flowers",
+      "florets": [
+        {
+          "original_floret_storage_id": 1,
+          "actual_native_anatomical_tag_base": 100,
+          "visibly_anchored_proximal_ring": [
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "actual_middle_ring": [
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "distal_ring_joins_same_cup": [
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              -5.859888333361596e-05,
+              1.4087196905165911e-05,
+              0.01566482614725828
+            ],
+            [
+              0.0011489427648484706,
+              -0.0002762538380920887,
+              0.0236049585044384
+            ],
+            [
+              0.002127642650157213,
+              -0.0005114941857755184,
+              0.03004039078950882
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 10.624813239095843,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.943677641584738,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 2.586761974455704,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 14.550352113131307,
+          "initial_retraction_mm": 8.772002794216094,
+          "local_clock_lag": -0.005727023713474278,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 2,
+          "actual_native_anatomical_tag_base": 200,
+          "visibly_anchored_proximal_ring": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "actual_middle_ring": [
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "distal_ring_joins_same_cup": [
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              0.00017417125636711716,
+              -0.0002452155255014077,
+              0.01580187976360321
+            ],
+            [
+              -0.005027660820633173,
+              0.007078418601304292,
+              0.02321641258895397
+            ],
+            [
+              -0.009310477413237095,
+              0.013108249567449094,
+              0.029321153461933137
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 17.31030171529637,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.943744131700952,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 3.7417798366745245,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 21.237804776031535,
+          "initial_retraction_mm": 12.951392166769246,
+          "local_clock_lag": -0.001905601715213332,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        }
+      ],
+      "original_petal_keys_max_displacement_on_existing_pedicel_m": {
+        "Basis": 0.0,
+        "Basal opening • folded to cupped": 0.0,
+        "Reflex | petals before fall": 0.0,
+        "Basal opening • folded to cupped / 02": 0.0,
+        "Reflex | petals before fall / 02": 0.0
+      }
+    },
+    {
+      "exact_previous_template_id": "Cluster 19 | 2 flowers",
+      "florets": [
+        {
+          "original_floret_storage_id": 1,
+          "actual_native_anatomical_tag_base": 100,
+          "visibly_anchored_proximal_ring": [
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "actual_middle_ring": [
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "distal_ring_joins_same_cup": [
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              8.522701391484588e-05,
+              -0.00028432533636078003,
+              0.01793496496975422
+            ],
+            [
+              -0.001719861477613449,
+              0.005737753119319677,
+              0.0232929315418005
+            ],
+            [
+              -0.0031848320737481116,
+              0.010625329054892062,
+              0.027641677483916282
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 11.0386807590674,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.943702186933209,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 2.6624191888552624,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 14.964428261914316,
+          "initial_retraction_mm": 9.021637793142666,
+          "local_clock_lag": -0.0007834123865426384,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 2,
+          "actual_native_anatomical_tag_base": 200,
+          "visibly_anchored_proximal_ring": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "actual_middle_ring": [
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "distal_ring_joins_same_cup": [
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              8.076335943769663e-05,
+              0.00023370883573079482,
+              0.01788634732365608
+            ],
+            [
+              -0.0016604638658463955,
+              -0.00480532580986619,
+              0.024388793110847472
+            ],
+            [
+              -0.003074936289340258,
+              -0.008898483775556087,
+              0.029671074450016023
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 11.313452996387339,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.94366184102766,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 2.6651160762846127,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 15.239264273766757,
+          "initial_retraction_mm": 9.29331868448738,
+          "local_clock_lag": -0.004837850074577235,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        }
+      ],
+      "original_petal_keys_max_displacement_on_existing_pedicel_m": {
+        "Basis": 0.0,
+        "Basal opening • folded to cupped": 0.0,
+        "Reflex | petals before fall": 0.0,
+        "Basal opening • folded to cupped / 02": 0.0,
+        "Reflex | petals before fall / 02": 0.0
+      }
+    },
+    {
+      "exact_previous_template_id": "Cluster 20 | 2 flowers",
+      "florets": [
+        {
+          "original_floret_storage_id": 1,
+          "actual_native_anatomical_tag_base": 100,
+          "visibly_anchored_proximal_ring": [
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "actual_middle_ring": [
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "distal_ring_joins_same_cup": [
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              5.814679898321629e-05,
+              1.577912116772495e-05,
+              0.016363468766212464
+            ],
+            [
+              -0.0014473070856183766,
+              -0.00039275363087654114,
+              0.02633932903409004
+            ],
+            [
+              -0.002680207137018442,
+              -0.0007272684946656227,
+              0.034509047865867615
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 14.439205917833974,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9437076772927084,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 3.283847074371622,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 18.36607587101973,
+          "initial_retraction_mm": 11.072396572037238,
+          "local_clock_lag": 0.006782592992142363,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "original_floret_storage_id": 2,
+          "actual_native_anatomical_tag_base": 200,
+          "visibly_anchored_proximal_ring": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "actual_middle_ring": [
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "distal_ring_joins_same_cup": [
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "original_base_mid_tip_local_m": [
+            [
+              -0.00014708638191223143,
+              0.0002771448518615216,
+              0.016517145931720732
+            ],
+            [
+              0.004159214347600937,
+              -0.007837213203310966,
+              0.023299088701605797
+            ],
+            [
+              0.007702261302620172,
+              -0.014512978494167328,
+              0.028878894448280335
+            ]
+          ],
+          "native_topological_loop_path_verified": true,
+          "original_cup_distance_to_actual_proximal_loop_mm": 16.88542088788945,
+          "original_cup_distance_to_actual_distal_loop_mm": 3.9436965289485575,
+          "tightest_longitudinal_ring_gap_at_maximum_retraction_mm": 3.6654077942098455,
+          "same_petal_head_vertex_count": 2831,
+          "original_pedicel_length_mm": 20.812804569545293,
+          "initial_retraction_mm": 12.69221545791404,
+          "local_clock_lag": 0.008424117379820953,
+          "unchanged_common_stalk_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        }
+      ],
+      "original_petal_keys_max_displacement_on_existing_pedicel_m": {
+        "Basis": 0.0,
+        "Basal opening • folded to cupped": 0.0,
+        "Reflex | petals before fall": 0.0,
+        "Basal opening • folded to cupped / 02": 0.0,
+        "Reflex | petals before fall / 02": 0.0
+      }
+    }
+  ],
+  "scope": "Visible pre-opening native pedicel elongation on the same individual Yoshino and existing petals, not a weather-duration calibration or duplicate petal opening.",
+  "master": "Yoshino-Before-the-Cups-Open-Studio.blend",
+  "bytes": 79995432,
+  "sha256": "7172f134654e46f3db170e9930c5ac2d30077ab7d7a8422f3820e0f4723e4caa"
+}

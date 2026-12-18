@@ -1,0 +1,354 @@
+{
+  "is_unsaved_trial": false,
+  "exact_body_sha256": "7172f134654e46f3db170e9930c5ac2d30077ab7d7a8422f3820e0f4723e4caa",
+  "exact_previous_sha256": "99896830b3a27dbf3573dcea3a11c15a0dc370dbe195d64f41c3b7226f036e25",
+  "only_new_native_template_names": [
+    "Cluster 00 | 4 flowers",
+    "Cluster 01 | 4 flowers",
+    "Cluster 02 | 3 flowers",
+    "Cluster 03 | 4 flowers",
+    "Cluster 04 | 4 flowers",
+    "Cluster 05 | 3 flowers",
+    "Cluster 06 | 4 flowers",
+    "Cluster 07 | 3 flowers",
+    "Cluster 08 | 2 flowers",
+    "Cluster 09 | 4 flowers",
+    "Cluster 10 | 4 flowers",
+    "Cluster 11 | 3 flowers",
+    "Cluster 12 | 2 flowers",
+    "Cluster 13 | 3 flowers",
+    "Cluster 14 | 2 flowers",
+    "Cluster 15 | 3 flowers",
+    "Cluster 16 | 2 flowers",
+    "Cluster 17 | 2 flowers",
+    "Cluster 18 | 2 flowers",
+    "Cluster 19 | 2 flowers",
+    "Cluster 20 | 2 flowers"
+  ],
+  "original_studio_or_profile_framing_and_organ_motion_identical": {
+    "original_physical_sources": "b6bf168fae23b16e4abec6b02dde266a8909db33861056ffd7e9ede8d19aba8a",
+    "camera_lenses_and_marker_binding": "a4973d230680df204166874c409193b9538bf80297c90ef882d8d8c6bfbbeb4e",
+    "original_shape_and_node_animation": "76a5ea3f9b7185f4d83163425d499729e4e013ae194879b5c73f0b1fbc47c5f8",
+    "original_material_graphs_and_animation": "9bff094292ecd9599a9cc33af9d0c167d97ddba75d364536b122f4a90fa67224"
+  },
+  "exact_native_pose_readback": [
+    {
+      "frame": 1,
+      "phase": "first wood",
+      "exact_original_visible_instances": "cfd0c576d73f5519456e10f55d23d33c2ba680ad28f619b76e0279a0a6995c17",
+      "by_original_bank": {
+        "06 • Whip and scaffold foliage": 9,
+        "07 • Copper terminal flush": 5,
+        "Nurse wood | alternating serrate blades": 4,
+        "Spring extensions | leader and eight scaffolds": 7
+      }
+    },
+    {
+      "frame": 40,
+      "phase": "first graft",
+      "exact_original_visible_instances": "c9d60277cc1beb2944e85693b58c60c2088fbaf1f5e0536a3aa1a1c02a772600",
+      "by_original_bank": {
+        "06 • Whip and scaffold foliage": 22,
+        "07 • Copper terminal flush": 5,
+        "Nurse wood | alternating serrate blades": 41,
+        "Spring extensions | leader and eight scaffolds": 27
+      }
+    },
+    {
+      "frame": 611,
+      "phase": "young first flowers",
+      "exact_original_visible_instances": "7560e60df94756fe24a6a18625b2671231ac4c7d95e43f8871cf15efa4b46069",
+      "by_original_bank": {
+        "Nurse wood | first axillary flowers": 49,
+        "Original young autumn leaves | Under the Young Wood": 342,
+        "Short shoots | axillary flowers": 11
+      }
+    },
+    {
+      "frame": 616,
+      "phase": "young cups",
+      "exact_original_visible_instances": "f100477b34e365a561b0eedda1aea0a91c543da193395755941aeb2d94437877",
+      "by_original_bank": {
+        "Nurse wood | first axillary flowers": 49,
+        "Original young autumn leaves | Under the Young Wood": 342,
+        "Short shoots | axillary flowers": 11
+      }
+    },
+    {
+      "frame": 627,
+      "phase": "young full bloom",
+      "exact_original_visible_instances": "45c9fa04d63d2711ac75944fcd170e4598675d2953139be3ae13d06bd8faf874",
+      "by_original_bank": {
+        "06 • Whip and scaffold foliage": 132,
+        "Nurse wood | alternating serrate blades": 325,
+        "Nurse wood | first axillary flowers": 29,
+        "Nurse wood | first drifting petals": 27,
+        "Original young autumn leaves | Under the Young Wood": 342,
+        "Short shoots | alternate foliage": 243,
+        "Short shoots | axillary flowers": 8,
+        "Short shoots | scatter": 7,
+        "Spring extensions | leader and eight scaffolds": 909
+      }
+    },
+    {
+      "frame": 660,
+      "phase": "young late summer",
+      "exact_original_visible_instances": "b3350fd964da70854ccd2374e1a3da7852ef5a32a93fef8b666f5c4f0773216b",
+      "by_original_bank": {
+        "01 • Flowering spurs": 23,
+        "04 • Leaf fans": 64,
+        "06 • Whip and scaffold foliage": 384,
+        "Nurse wood | alternating serrate blades": 424,
+        "Short shoots | alternate foliage": 347,
+        "Spring extensions | leader and eight scaffolds": 1086
+      }
+    },
+    {
+      "frame": 691,
+      "phase": "young winter",
+      "exact_original_visible_instances": "a18d10fb968e8989715ac461c16139238e9aabbe605b21a9d6b116d4faff4c4d",
+      "by_original_bank": {
+        "01 • Flowering spurs": 23,
+        "02 • Imbricate buds": 35,
+        "04 • Leaf fans": 21,
+        "06 • Whip and scaffold foliage": 121,
+        "Nurse wood | alternating serrate blades": 101,
+        "Nurse wood | first buds": 49,
+        "Original young autumn leaves | Under the Young Wood": 475,
+        "Short shoots | alternate foliage": 92,
+        "Short shoots | winter tips": 11,
+        "Spring extensions | leader and eight scaffolds": 297
+      }
+    },
+    {
+      "frame": 889,
+      "phase": "juvenile autumn",
+      "exact_original_visible_instances": "de8d3a3d54da28f8908ccf23d88a1a6fab3ef23be0d3c2253944755d59e1813e",
+      "by_original_bank": {
+        "01 • Flowering spurs": 561,
+        "04 • Leaf fans": 5365,
+        "06 • Whip and scaffold foliage": 7,
+        "Nurse wood | alternating serrate blades": 456,
+        "Pioneer | Fan 01 | B03": 18,
+        "Pioneer | Fan 03 | B05": 13,
+        "Pioneer | Fan 06 | B04": 18,
+        "Pioneer | Fan 07 | B02": 32,
+        "Short shoots | alternate foliage": 489,
+        "Spring extensions | leader and eight scaffolds": 1044
+      }
+    },
+    {
+      "frame": 906,
+      "phase": "juvenile bare",
+      "exact_original_visible_instances": "e7cfb2146e00b165dfa75fee32d56fc095abda0d0f7231e0bf3a0221110b56fd",
+      "by_original_bank": {
+        "01 • Flowering spurs": 561,
+        "02 • Imbricate buds": 3000,
+        "Nurse wood | first buds": 38,
+        "Original young autumn leaves | Under the Young Wood": 475,
+        "Short shoots | winter tips": 3
+      }
+    },
+    {
+      "frame": 907,
+      "phase": "next juvenile rest",
+      "exact_original_visible_instances": "504b04474694e9b757aa96cfd913f151a720af0b756cf7e1e4f695c8455136be",
+      "by_original_bank": {
+        "01 • Flowering spurs": 561,
+        "02 • Imbricate buds": 3000,
+        "Nurse wood | first buds": 38,
+        "Original young autumn leaves | Under the Young Wood": 475,
+        "Short shoots | winter tips": 3
+      }
+    },
+    {
+      "frame": 928,
+      "phase": "juvenile spring",
+      "exact_original_visible_instances": "1e36e22e1432fa0ab3a9fd50a4526e785827a1f2f9634798ff68c0d3b6eef805",
+      "by_original_bank": {
+        "01 • Flowering spurs": 561,
+        "02 • Imbricate buds": 17,
+        "03 • Axillary clusters": 3000,
+        "Original young autumn leaves | Under the Young Wood": 475
+      }
+    }
+  ],
+  "native_pedicel_readback": [
+    {
+      "frame": 603,
+      "calendar_phase": 0.10576923191547394,
+      "examined_identical_original_florets": 62,
+      "moved_original_template_vertices": 176142,
+      "stalk_retraction_mm_quantiles": [
+        7.723050548039311,
+        12.156340411805884,
+        13.405978349679144,
+        14.306846637222524,
+        14.381733711042086
+      ],
+      "proximal_tip_shift_error_m": 0.0,
+      "max_attached_head_to_distal_ring_delta_m": 1.8662795822463695e-09,
+      "max_measured_vs_native_field_m": 3.2917417353109178e-09
+    },
+    {
+      "frame": 607,
+      "calendar_phase": 0.14423076808452606,
+      "examined_identical_original_florets": 62,
+      "moved_original_template_vertices": 176142,
+      "stalk_retraction_mm_quantiles": [
+        1.2381111076526994,
+        1.568019789523997,
+        3.473022618729468,
+        5.518284411064067,
+        5.8782931047422045
+      ],
+      "proximal_tip_shift_error_m": 0.0,
+      "max_attached_head_to_distal_ring_delta_m": 2.675020437006852e-09,
+      "max_measured_vs_native_field_m": 6.1007799121750966e-09
+    },
+    {
+      "frame": 611,
+      "calendar_phase": 0.18269230425357819,
+      "examined_identical_original_florets": 62,
+      "moved_original_template_vertices": 0,
+      "stalk_retraction_mm_quantiles": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "proximal_tip_shift_error_m": 0.0,
+      "max_attached_head_to_distal_ring_delta_m": 0.0,
+      "max_measured_vs_native_field_m": 0.0
+    },
+    {
+      "frame": 613,
+      "calendar_phase": 0.20192307233810425,
+      "examined_identical_original_florets": 62,
+      "moved_original_template_vertices": 0,
+      "stalk_retraction_mm_quantiles": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "proximal_tip_shift_error_m": 0.0,
+      "max_attached_head_to_distal_ring_delta_m": 0.0,
+      "max_measured_vs_native_field_m": 0.0
+    },
+    {
+      "frame": 616,
+      "calendar_phase": 0.23076923191547394,
+      "examined_identical_original_florets": 62,
+      "moved_original_template_vertices": 0,
+      "stalk_retraction_mm_quantiles": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "proximal_tip_shift_error_m": 0.0,
+      "max_attached_head_to_distal_ring_delta_m": 0.0,
+      "max_measured_vs_native_field_m": 0.0
+    },
+    {
+      "frame": 627,
+      "calendar_phase": 0.3365384638309479,
+      "examined_identical_original_florets": 62,
+      "moved_original_template_vertices": 0,
+      "stalk_retraction_mm_quantiles": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "proximal_tip_shift_error_m": 0.0,
+      "max_attached_head_to_distal_ring_delta_m": 0.0,
+      "max_measured_vs_native_field_m": 0.0
+    },
+    {
+      "frame": 918,
+      "calendar_phase": 0.10576923191547394,
+      "examined_identical_original_florets": 62,
+      "moved_original_template_vertices": 176142,
+      "stalk_retraction_mm_quantiles": [
+        7.723050548039311,
+        12.156340411805884,
+        13.405978349679144,
+        14.306846637222524,
+        14.381733711042086
+      ],
+      "proximal_tip_shift_error_m": 0.0,
+      "max_attached_head_to_distal_ring_delta_m": 1.8662795822463695e-09,
+      "max_measured_vs_native_field_m": 3.2917417353109178e-09
+    },
+    {
+      "frame": 923,
+      "calendar_phase": 0.1538461595773697,
+      "examined_identical_original_florets": 62,
+      "moved_original_template_vertices": 176142,
+      "stalk_retraction_mm_quantiles": [
+        0.30135433645528054,
+        0.3380857536081944,
+        1.3475010374864593,
+        2.867173388041853,
+        3.102356250138282
+      ],
+      "proximal_tip_shift_error_m": 0.0,
+      "max_attached_head_to_distal_ring_delta_m": 2.085751954835015e-09,
+      "max_measured_vs_native_field_m": 5.282406001381875e-09
+    },
+    {
+      "frame": 928,
+      "calendar_phase": 0.20192307233810425,
+      "examined_identical_original_florets": 62,
+      "moved_original_template_vertices": 0,
+      "stalk_retraction_mm_quantiles": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "proximal_tip_shift_error_m": 0.0,
+      "max_attached_head_to_distal_ring_delta_m": 0.0,
+      "max_measured_vs_native_field_m": 0.0
+    },
+    {
+      "frame": 930,
+      "calendar_phase": 0.2211538404226303,
+      "examined_identical_original_florets": 62,
+      "moved_original_template_vertices": 0,
+      "stalk_retraction_mm_quantiles": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "proximal_tip_shift_error_m": 0.0,
+      "max_attached_head_to_distal_ring_delta_m": 0.0,
+      "max_measured_vs_native_field_m": 0.0
+    },
+    {
+      "frame": 942,
+      "calendar_phase": 0.3365384638309479,
+      "examined_identical_original_florets": 62,
+      "moved_original_template_vertices": 0,
+      "stalk_retraction_mm_quantiles": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "proximal_tip_shift_error_m": 0.0,
+      "max_attached_head_to_distal_ring_delta_m": 0.0,
+      "max_measured_vs_native_field_m": 0.0
+    }
+  ]
+}

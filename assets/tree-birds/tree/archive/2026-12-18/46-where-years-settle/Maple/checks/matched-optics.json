@@ -1,0 +1,581 @@
+{
+  "role": "after",
+  "matched_views": {
+    "winter-orchard": {
+      "before": {
+        "role": "before",
+        "master_sha256": "d206151efa2dda24c0ddd7b582854d541d3d1a5ede8923d30545058c9d2fb77f",
+        "png_sha256": "ee0b505e3f9b08ae782746b80103a32ae416f6f72ed8fb82d6cf9a78ff0d910a",
+        "settings": {
+          "pose": "winter-orchard",
+          "frame": 3004,
+          "view": "Maple portrait · first fork to crown",
+          "scene": "Maple | Between the Lobes",
+          "camera": "F · From the first fork",
+          "size": [
+            492,
+            370
+          ],
+          "samples": 6,
+          "lens": 86.0,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "matrix": [
+            [
+              0.9783263206481934,
+              -0.040427304804325104,
+              0.2030842900276184,
+              3.762381076812744
+            ],
+            [
+              0.2070690542459488,
+              0.19100421667099,
+              -0.9594997763633728,
+              -17.959402084350586
+            ],
+            [
+              3.450899654922068e-08,
+              0.9807563424110413,
+              0.1952356994152069,
+              5.833348274230957
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "focus": 19.135000228881836,
+          "depth_of_field": true,
+          "exposure": -0.18000000715255737
+        }
+      },
+      "after": {
+        "role": "after",
+        "master_sha256": "864fbca97fff8195c9feb0525d9ecb1609c163a883996b75b4ff254d051f7fdb",
+        "png_sha256": "f307ef172725778a08d7667171350587a483057ff0ffcbf8fb5eab3cc47ceb66",
+        "settings": {
+          "pose": "winter-orchard",
+          "frame": 3004,
+          "view": "Maple portrait · first fork to crown",
+          "scene": "Maple | Between the Lobes",
+          "camera": "F · From the first fork",
+          "size": [
+            492,
+            370
+          ],
+          "samples": 6,
+          "lens": 86.0,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "matrix": [
+            [
+              0.9783263206481934,
+              -0.040427304804325104,
+              0.2030842900276184,
+              3.762381076812744
+            ],
+            [
+              0.2070690542459488,
+              0.19100421667099,
+              -0.9594997763633728,
+              -17.959402084350586
+            ],
+            [
+              3.450899654922068e-08,
+              0.9807563424110413,
+              0.1952356994152069,
+              5.833348274230957
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "focus": 19.135000228881836,
+          "depth_of_field": true,
+          "exposure": -0.18000000715255737
+        }
+      },
+      "changed_rgb_over_4": 3303,
+      "exact_pixels": false,
+      "ground_mask_row_fraction": 0.7,
+      "changed_in_ground": 3303,
+      "largest_rgb_change": 91,
+      "changed_bounds": [
+        48,
+        270,
+        483,
+        369
+      ],
+      "prior_orange_pixels_becoming_turf_or_neutral_in_proxy_region": 263
+    },
+    "winter-detail": {
+      "before": {
+        "role": "before",
+        "master_sha256": "d206151efa2dda24c0ddd7b582854d541d3d1a5ede8923d30545058c9d2fb77f",
+        "png_sha256": "8b39bbdd941459a3db8cb4b7801104442fd58f513d632e26c9a2586f82ebf8ff",
+        "settings": {
+          "pose": "winter-detail",
+          "frame": 3004,
+          "view": "Maple portrait · first fork to crown",
+          "scene": "Maple | Between the Lobes",
+          "camera": "Review only · near the original winter floor",
+          "size": [
+            555,
+            414
+          ],
+          "samples": 7,
+          "lens": 70.0,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "matrix": [
+            [
+              0.9526591897010803,
+              -0.08024626970291138,
+              0.29325923323631287,
+              0.8799737095832825
+            ],
+            [
+              0.30404019355773926,
+              0.2514384686946869,
+              -0.9188787937164307,
+              -2.4119174480438232
+            ],
+            [
+              -4.974463863050005e-08,
+              0.964540958404541,
+              0.2639332413673401,
+              0.805976390838623
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "focus": 2.3527777194976807,
+          "depth_of_field": false,
+          "exposure": -0.18000000715255737
+        }
+      },
+      "after": {
+        "role": "after",
+        "master_sha256": "864fbca97fff8195c9feb0525d9ecb1609c163a883996b75b4ff254d051f7fdb",
+        "png_sha256": "8ce4786afb1e70efccf342da7106e7b5b41ce70ede57d6a39a3494da567e6837",
+        "settings": {
+          "pose": "winter-detail",
+          "frame": 3004,
+          "view": "Maple portrait · first fork to crown",
+          "scene": "Maple | Between the Lobes",
+          "camera": "Review only · near the original winter floor",
+          "size": [
+            555,
+            414
+          ],
+          "samples": 7,
+          "lens": 70.0,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "matrix": [
+            [
+              0.9526591897010803,
+              -0.08024626970291138,
+              0.29325923323631287,
+              0.8799737095832825
+            ],
+            [
+              0.30404019355773926,
+              0.2514384686946869,
+              -0.9188787937164307,
+              -2.4119174480438232
+            ],
+            [
+              -4.974463863050005e-08,
+              0.964540958404541,
+              0.2639332413673401,
+              0.805976390838623
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "focus": 2.3527777194976807,
+          "depth_of_field": false,
+          "exposure": -0.18000000715255737
+        }
+      },
+      "changed_rgb_over_4": 16829,
+      "exact_pixels": false,
+      "ground_mask_row_fraction": 0.08,
+      "changed_in_ground": 16829,
+      "largest_rgb_change": 124,
+      "changed_bounds": [
+        0,
+        41,
+        554,
+        413
+      ],
+      "prior_orange_pixels_becoming_turf_or_neutral_in_proxy_region": 1221
+    },
+    "winter-phone": {
+      "before": {
+        "role": "before",
+        "master_sha256": "d206151efa2dda24c0ddd7b582854d541d3d1a5ede8923d30545058c9d2fb77f",
+        "png_sha256": "e9a75f9dd08ba888689c38bad0c025cc2ed710340812afc0d0063247d7fba565",
+        "settings": {
+          "pose": "winter-phone",
+          "frame": 3004,
+          "view": "Maple portrait · first fork to crown",
+          "scene": "Maple | Between the Lobes",
+          "camera": "Maple | In the Same Clearing · MC · the same growing crown ·",
+          "size": [
+            320,
+            690
+          ],
+          "samples": 6,
+          "lens": 62.0,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "matrix": [
+            [
+              0.9986295104026794,
+              -0.010702499188482761,
+              0.05122995749115944,
+              2.480809211730957
+            ],
+            [
+              0.0523359514772892,
+              0.2042158544063568,
+              -0.9775258898735046,
+              -46.7552490234375
+            ],
+            [
+              2.7319413398174675e-10,
+              0.9788673520088196,
+              0.2044961154460907,
+              13.060033798217773
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "focus": 10.0,
+          "depth_of_field": false,
+          "exposure": -0.18000000715255737
+        }
+      },
+      "after": {
+        "role": "after",
+        "master_sha256": "864fbca97fff8195c9feb0525d9ecb1609c163a883996b75b4ff254d051f7fdb",
+        "png_sha256": "d18ed6bfa9614c7e5abe9ff70c7b37ffc6eaf8052e40dc90c339d8ffca564d49",
+        "settings": {
+          "pose": "winter-phone",
+          "frame": 3004,
+          "view": "Maple portrait · first fork to crown",
+          "scene": "Maple | Between the Lobes",
+          "camera": "Maple | In the Same Clearing · MC · the same growing crown ·",
+          "size": [
+            320,
+            690
+          ],
+          "samples": 6,
+          "lens": 62.0,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "matrix": [
+            [
+              0.9986295104026794,
+              -0.010702499188482761,
+              0.05122995749115944,
+              2.480809211730957
+            ],
+            [
+              0.0523359514772892,
+              0.2042158544063568,
+              -0.9775258898735046,
+              -46.7552490234375
+            ],
+            [
+              2.7319413398174675e-10,
+              0.9788673520088196,
+              0.2044961154460907,
+              13.060033798217773
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "focus": 10.0,
+          "depth_of_field": false,
+          "exposure": -0.18000000715255737
+        }
+      },
+      "changed_rgb_over_4": 1081,
+      "exact_pixels": false,
+      "ground_mask_row_fraction": 0.57,
+      "changed_in_ground": 1081,
+      "largest_rgb_change": 57,
+      "changed_bounds": [
+        7,
+        457,
+        319,
+        513
+      ],
+      "prior_orange_pixels_becoming_turf_or_neutral_in_proxy_region": 109
+    },
+    "young-winter": {
+      "before": {
+        "role": "before",
+        "master_sha256": "d206151efa2dda24c0ddd7b582854d541d3d1a5ede8923d30545058c9d2fb77f",
+        "png_sha256": "9fd853b96af9ef31e74198ffe98ed6bfb649073f74f457170e0604725f11a866",
+        "settings": {
+          "pose": "young-winter",
+          "frame": 844,
+          "view": "Maple portrait · first fork to crown",
+          "scene": "Maple | Between the Lobes",
+          "camera": "F · From the first fork",
+          "size": [
+            492,
+            370
+          ],
+          "samples": 6,
+          "lens": 86.0,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "matrix": [
+            [
+              0.9783263206481934,
+              -0.031528521329164505,
+              0.2046547383069992,
+              2.1464343070983887
+            ],
+            [
+              0.20706909894943237,
+              0.14896070957183838,
+              -0.966919481754303,
+              -9.700676918029785
+            ],
+            [
+              1.1872433702819762e-08,
+              0.988340437412262,
+              0.15226076543331146,
+              2.7124173641204834
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "focus": 10.232280731201172,
+          "depth_of_field": true,
+          "exposure": -0.18000000715255737
+        }
+      },
+      "after": {
+        "role": "after",
+        "master_sha256": "864fbca97fff8195c9feb0525d9ecb1609c163a883996b75b4ff254d051f7fdb",
+        "png_sha256": "a724179f756d4f594161551ef41d602fac52b64e371841a4b630d4b936c30b3e",
+        "settings": {
+          "pose": "young-winter",
+          "frame": 844,
+          "view": "Maple portrait · first fork to crown",
+          "scene": "Maple | Between the Lobes",
+          "camera": "F · From the first fork",
+          "size": [
+            492,
+            370
+          ],
+          "samples": 6,
+          "lens": 86.0,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "matrix": [
+            [
+              0.9783263206481934,
+              -0.031528521329164505,
+              0.2046547383069992,
+              2.1464343070983887
+            ],
+            [
+              0.20706909894943237,
+              0.14896070957183838,
+              -0.966919481754303,
+              -9.700676918029785
+            ],
+            [
+              1.1872433702819762e-08,
+              0.988340437412262,
+              0.15226076543331146,
+              2.7124173641204834
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "focus": 10.232280731201172,
+          "depth_of_field": true,
+          "exposure": -0.18000000715255737
+        }
+      },
+      "changed_rgb_over_4": 1348,
+      "exact_pixels": false,
+      "ground_mask_row_fraction": 0.52,
+      "changed_in_ground": 1348,
+      "largest_rgb_change": 108,
+      "changed_bounds": [
+        115,
+        289,
+        389,
+        363
+      ],
+      "prior_orange_pixels_becoming_turf_or_neutral_in_proxy_region": 154
+    },
+    "summer-control": {
+      "before": {
+        "role": "before",
+        "master_sha256": "d206151efa2dda24c0ddd7b582854d541d3d1a5ede8923d30545058c9d2fb77f",
+        "png_sha256": "82aef92634e7d0c4a33524b66dc796706bf70028cd8f30e0d47de4be7b8fac09",
+        "settings": {
+          "pose": "summer-control",
+          "frame": 2897,
+          "view": "Maple portrait · first fork to crown",
+          "scene": "Maple | Between the Lobes",
+          "camera": "F · From the first fork",
+          "size": [
+            492,
+            370
+          ],
+          "samples": 6,
+          "lens": 86.0,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "matrix": [
+            [
+              0.9783263206481934,
+              -0.040427304804325104,
+              0.2030842900276184,
+              3.762381076812744
+            ],
+            [
+              0.2070690542459488,
+              0.19100421667099,
+              -0.9594997763633728,
+              -17.959402084350586
+            ],
+            [
+              3.450899654922068e-08,
+              0.9807563424110413,
+              0.1952356994152069,
+              5.833348274230957
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "focus": 19.135000228881836,
+          "depth_of_field": true,
+          "exposure": -0.18000000715255737
+        }
+      },
+      "after": {
+        "role": "after",
+        "master_sha256": "864fbca97fff8195c9feb0525d9ecb1609c163a883996b75b4ff254d051f7fdb",
+        "png_sha256": "502f375e3815698df79e574dffbb6024b3da0f199360d26bf76620b228ba7692",
+        "settings": {
+          "pose": "summer-control",
+          "frame": 2897,
+          "view": "Maple portrait · first fork to crown",
+          "scene": "Maple | Between the Lobes",
+          "camera": "F · From the first fork",
+          "size": [
+            492,
+            370
+          ],
+          "samples": 6,
+          "lens": 86.0,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "matrix": [
+            [
+              0.9783263206481934,
+              -0.040427304804325104,
+              0.2030842900276184,
+              3.762381076812744
+            ],
+            [
+              0.2070690542459488,
+              0.19100421667099,
+              -0.9594997763633728,
+              -17.959402084350586
+            ],
+            [
+              3.450899654922068e-08,
+              0.9807563424110413,
+              0.1952356994152069,
+              5.833348274230957
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "focus": 19.135000228881836,
+          "depth_of_field": true,
+          "exposure": -0.18000000715255737
+        }
+      },
+      "changed_rgb_over_4": 0,
+      "exact_pixels": true,
+      "ground_mask_row_fraction": null,
+      "changed_in_ground": 0,
+      "largest_rgb_change": 0,
+      "changed_bounds": null,
+      "prior_orange_pixels_becoming_turf_or_neutral_in_proxy_region": 0
+    }
+  },
+  "scope": "Native fixed views. Ground and hue masks are optical proxies, not a count of leaves or decomposition measurements."
+}

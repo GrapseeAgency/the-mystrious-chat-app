@@ -1,0 +1,199 @@
+{
+  "exact_matched_native_optics": true,
+  "render_note": "Transient comparison settings and an optional isolated registered donor camera are not saved into either editable.",
+  "pixel_threshold": "Max absolute difference of the original R, G and B channels at least 16/255; pink predicate is a rough photo diagnostic, not biological proof.",
+  "poses": [
+    {
+      "stage": "diagnostic same corymb",
+      "frame": 1351.0,
+      "file_name": "corymb-1351.00.png",
+      "pixel_canvas": [
+        412,
+        365
+      ],
+      "strong_RGB_delta_ge_16": 1406,
+      "mean_absolute_RGB_channel_delta": 0.6624440306778384,
+      "unchanged_pixels": 137872,
+      "strong_delta_in_bottom_9pct": 0,
+      "old_pink_sample_pixels": 323,
+      "new_pink_sample_pixels": 304,
+      "deterministic_exact_image_pair": false,
+      "old_native_file_sha256": "ffd40b9704a0e28bc8ac4ab726707e7ac99dc76ccadf265e17574e601a8c3969",
+      "new_native_file_sha256": "e2e7fa59f49ad920c957b4d4c65cbd6622212113ce22c7f969aa3ad21e6d5db1",
+      "same_native_camera": {
+        "camera": [
+          [
+            0.7888002395629883,
+            0.15249264240264893,
+            -0.5954327583312988,
+            -1.3328428268432617
+          ],
+          [
+            -0.6146495938301086,
+            0.19569885730743408,
+            -0.7641385793685913,
+            -1.5501683950424194
+          ],
+          [
+            -2.3672157567489194e-08,
+            0.9687352180480957,
+            0.24809685349464417,
+            4.975876808166504
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "native_donor": 11798
+      },
+      "same_registered_native_corymb": 11798
+    },
+    {
+      "stage": "diagnostic same corymb",
+      "frame": 1356.0,
+      "file_name": "corymb-1356.00.png",
+      "pixel_canvas": [
+        412,
+        365
+      ],
+      "strong_RGB_delta_ge_16": 5641,
+      "mean_absolute_RGB_channel_delta": 2.6298909429445403,
+      "unchanged_pixels": 121598,
+      "strong_delta_in_bottom_9pct": 0,
+      "old_pink_sample_pixels": 1080,
+      "new_pink_sample_pixels": 1025,
+      "deterministic_exact_image_pair": false,
+      "old_native_file_sha256": "97501098f7cc92658a88220bf35c34eb226b13006694b6ac87bc9f6d879d25ee",
+      "new_native_file_sha256": "d79ae04497f5f8f9060ce59b7189f39baab2f5c7d538a7e7b4cca6c152bb7b1e",
+      "same_native_camera": {
+        "camera": [
+          [
+            0.7888002395629883,
+            0.15249264240264893,
+            -0.5954327583312988,
+            -1.351213812828064
+          ],
+          [
+            -0.6146495938301086,
+            0.19569885730743408,
+            -0.7641385793685913,
+            -1.5549465417861938
+          ],
+          [
+            -2.3672157567489194e-08,
+            0.9687352180480957,
+            0.24809685349464417,
+            4.977989196777344
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "native_donor": 11798
+      },
+      "same_registered_native_corymb": 11798
+    },
+    {
+      "stage": "diagnostic same corymb",
+      "frame": 1364.0,
+      "file_name": "corymb-1364.00.png",
+      "pixel_canvas": [
+        412,
+        365
+      ],
+      "strong_RGB_delta_ge_16": 8203,
+      "mean_absolute_RGB_channel_delta": 3.1410914571973225,
+      "unchanged_pixels": 108519,
+      "strong_delta_in_bottom_9pct": 336,
+      "old_pink_sample_pixels": 814,
+      "new_pink_sample_pixels": 896,
+      "deterministic_exact_image_pair": false,
+      "old_native_file_sha256": "0fc0d396f4f75722a4ff072e31faa1e55c32eb5e58edc00011ed80f651d80488",
+      "new_native_file_sha256": "1a37438b9177d312eca067a7da4d4aff7e50e1a1f0c77ec0e2acbe5c42f6fdf1",
+      "same_native_camera": {
+        "camera": [
+          [
+            0.7888002395629883,
+            0.15249264240264893,
+            -0.5954327583312988,
+            -1.3588144779205322
+          ],
+          [
+            -0.6146495938301086,
+            0.19569885730743408,
+            -0.7641385793685913,
+            -1.5546412467956543
+          ],
+          [
+            -2.3672157567489194e-08,
+            0.9687352180480957,
+            0.24809685349464417,
+            4.9804182052612305
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "native_donor": 11798
+      },
+      "same_registered_native_corymb": 11798
+    },
+    {
+      "stage": "diagnostic same corymb",
+      "frame": 1374.0,
+      "file_name": "corymb-1374.00.png",
+      "pixel_canvas": [
+        412,
+        365
+      ],
+      "strong_RGB_delta_ge_16": 0,
+      "mean_absolute_RGB_channel_delta": 0.0,
+      "unchanged_pixels": 150380,
+      "strong_delta_in_bottom_9pct": 0,
+      "old_pink_sample_pixels": 86,
+      "new_pink_sample_pixels": 86,
+      "deterministic_exact_image_pair": true,
+      "old_native_file_sha256": "9e1906ab301732e30066bfa2a0351315e3199803eb9b628b78d2bea0c0bc25a2",
+      "new_native_file_sha256": "de8a5b5d481f3ee368a0b642fff16cdcc44679ce24c246d1a53f19a7f1288c6f",
+      "same_native_camera": {
+        "camera": [
+          [
+            0.7888002395629883,
+            0.15249264240264893,
+            -0.5954327583312988,
+            -1.3634175062179565
+          ],
+          [
+            -0.6146495938301086,
+            0.19569885730743408,
+            -0.7641385793685913,
+            -1.5486230850219727
+          ],
+          [
+            -2.3672157567489194e-08,
+            0.9687352180480957,
+            0.24809685349464417,
+            4.985854148864746
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "native_donor": 11798
+      },
+      "same_registered_native_corymb": 11798
+    }
+  ]
+}

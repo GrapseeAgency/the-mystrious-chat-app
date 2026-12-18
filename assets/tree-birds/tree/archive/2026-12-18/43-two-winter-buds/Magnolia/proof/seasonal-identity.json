@@ -1,0 +1,599 @@
+{
+  "01:early": [
+    {
+      "frame": 483,
+      "total": 2629,
+      "vegetative": 0,
+      "old_casings": 2629,
+      "distinct_leaf_buds_by_emitter": {},
+      "unchanged_cameras": "46c0a486d3d3acac6568a033fb3867e453ec44939fa869417cb9efc6c1d5a22b",
+      "unchanged_wood_roots_and_ground": "d703bc1961bb3038ff055bb66adc62bdc34bbd49c14244d16393555af283d753",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "c3071c559adfffef9a669096cc270cf33a75746e5c13ac2553d27cc654e14ae6",
+      "unchanged_other_organs": "3f8fe50a1b42006fd6b4e6f27ea278d943bae7011d9770ba539114c1a06a6823"
+    },
+    {
+      "frame": 962,
+      "total": 0,
+      "vegetative": 0,
+      "old_casings": 0,
+      "distinct_leaf_buds_by_emitter": {},
+      "unchanged_cameras": "aee894505d2adc734c60a6ba008c4faca72469c04e7737cad3ad28b4cb2f8de8",
+      "unchanged_wood_roots_and_ground": "c3a2fde6c0393f4e3b8bee639a694af1ee4f18fb52e6c6cd1e870825fc385c37",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged_other_organs": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "frame": 1058,
+      "total": 0,
+      "vegetative": 0,
+      "old_casings": 0,
+      "distinct_leaf_buds_by_emitter": {},
+      "unchanged_cameras": "9e73936231a6b8fb1a557c7088a6962928a9d3b426e7198997003171ed1b4309",
+      "unchanged_wood_roots_and_ground": "08b32f8ea22c7427ca4c311a377b8d6e1851b80a37f0472cc131379ed0736c0a",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged_other_organs": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "frame": 1144,
+      "total": 0,
+      "vegetative": 0,
+      "old_casings": 0,
+      "distinct_leaf_buds_by_emitter": {},
+      "unchanged_cameras": "6fbe0466388812614d21bd6f4652bea1f7d11173cf2c801adee7bccee9383760",
+      "unchanged_wood_roots_and_ground": "e5812b00e01e6c9e193b5a7e9a217fdf0891e11b1a13b1ff8f44443802f19945",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged_other_organs": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "frame": 1222,
+      "total": 2,
+      "vegetative": 2,
+      "old_casings": 0,
+      "distinct_leaf_buds_by_emitter": {
+        "Field / Young tips": 2
+      },
+      "unchanged_cameras": "aa2450cf0d6069662be8dbadcd710376695f5b33487beb79dfef2c3d9c9c02f9",
+      "unchanged_wood_roots_and_ground": "bdeac0e5f26f670c6379845e68f65fbc7936f9366a2c8508daf7c6851ee6537d",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "bea1d9457313122f005ad312171d73cd817994d9a9515ffa0553d289f2de6a1c",
+      "unchanged_other_organs": "3d713b2a68c9cc45ffe046235a9e5baf8807e9217642936add28d950580a9f56"
+    },
+    {
+      "frame": 1326,
+      "total": 3,
+      "vegetative": 3,
+      "old_casings": 0,
+      "distinct_leaf_buds_by_emitter": {
+        "Field / Young tips": 3
+      },
+      "unchanged_cameras": "215500417053d28d797ccff06bed8a30d6d234098a0a32a2084f7305f357263f",
+      "unchanged_wood_roots_and_ground": "e0f0cd148f180fe295cbfc5065cec9edd45b140f2685120e1581e9929383e81a",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "a2fbb35345e6d0f5f30a3a05d13b7ec9775799a044b5b8ef4a990238e8c457da",
+      "unchanged_other_organs": "bad4de9726a54e187b7528c4101550467e11f312f62cbd2be001f2986b8983c3"
+    },
+    {
+      "frame": 2222,
+      "total": 12,
+      "vegetative": 12,
+      "old_casings": 0,
+      "distinct_leaf_buds_by_emitter": {
+        "Field / Young tips": 12
+      },
+      "unchanged_cameras": "f9d76d98310b99508b7f6a425b54d42d55c06c26ffb4a4eefb1f0709d58c0160",
+      "unchanged_wood_roots_and_ground": "6601c3da89775b12a368f18e8d8405743eca6aadee2e0ef4fe8956c3e922dd4c",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "5fd69af753509b26b7307f19dc4ff45cc136ed4b2cc0dfe0256f3e8252e271de",
+      "unchanged_other_organs": "43834e840d2be33feb0746ba419dff0164123034aeaa92277e67083d2dbd2f4e"
+    },
+    {
+      "frame": 2604,
+      "total": 22,
+      "vegetative": 3,
+      "old_casings": 19,
+      "distinct_leaf_buds_by_emitter": {
+        "Field / Young tips": 3
+      },
+      "unchanged_cameras": "5bfe24f19f2a4aff42cf55a239e3f532f1fa99b0bd81427967c79f40016d2784",
+      "unchanged_wood_roots_and_ground": "aa3ee5b06b9510901c081ddb0da69024003c703dbd8732ebef15d8c60b22c7e0",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "564d4eb8b5c8ae4e326e1250ba5b0f13211107ad646a9b082da743066dadf14c",
+      "unchanged_other_organs": "5b3c5a36fc68fd188676a8326b4c7fd8a986f37ab8b6689371e6eb07be85e1c7"
+    },
+    {
+      "frame": 3770,
+      "total": 49,
+      "vegetative": 31,
+      "old_casings": 18,
+      "distinct_leaf_buds_by_emitter": {
+        "Field / Young tips": 31
+      },
+      "unchanged_cameras": "40c5b4fc44ad40011ca631505682bfbb796c4972863dff6c79986509667626c2",
+      "unchanged_wood_roots_and_ground": "ce5c7ee898a7a077610028bff2eb4da02018ec2560e2c548728c9fbc1f5cb72f",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "6b9ee23996ef7889acdeb4e6f8ae8b43ff9b0a2b2e1c5724d0bef36aada07566",
+      "unchanged_other_organs": "27211fc1555dffce1cafd1c4c030966f5cddda8140f46e123cb85af93e77b2c4"
+    },
+    {
+      "frame": 3790,
+      "total": 35,
+      "vegetative": 31,
+      "old_casings": 4,
+      "distinct_leaf_buds_by_emitter": {
+        "Field / Young tips": 31
+      },
+      "unchanged_cameras": "193e61628397b5d5dc62f9c9722e109337002de579d72c3cc6f06a2bc897e51a",
+      "unchanged_wood_roots_and_ground": "82efba35733f77bfc27580b636f65f22dbd1def3ea2a127d2f1c450e324cdae3",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "268204b70b9bb372a2b34d730367763d0d5d68841db02318bba0637310c7fc04",
+      "unchanged_other_organs": "8fa7559abac1572c6492e0fcc66df4171956f066e8bfbde9d33b1dc98f9c3b28"
+    },
+    {
+      "frame": 7094,
+      "total": 160,
+      "vegetative": 153,
+      "old_casings": 7,
+      "distinct_leaf_buds_by_emitter": {
+        "Field / Young tips": 153
+      },
+      "unchanged_cameras": "6cd5e419924f45d38b2d7e8d1a5a95fd55a67c6f88fff003adacdca59edc8d25",
+      "unchanged_wood_roots_and_ground": "1fa93e1bb8ee74a48b0e082ca1c9bf93a881f50d533e7a39f7f6a383f17fd1db",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "3168f3da457a0e1e5ab8483e09a91695bada71d025739f8d1f35542f4be9bd2c",
+      "unchanged_other_organs": "80a99b77df0ef9e2a38fd3216b7075ede49cdc19b31cbc03bd414c1fc49ce06e"
+    }
+  ],
+  "01:late": [
+    {
+      "frame": 9539,
+      "total": 6523,
+      "vegetative": 79,
+      "old_casings": 6444,
+      "distinct_leaf_buds_by_emitter": {
+        "Bud • winter casing": 45,
+        "Field / Spur casings": 34
+      },
+      "unchanged_cameras": "881f824f199fad26ce2cde9f88343260d3b0d864026f2bf91f3144d2e3e2c616",
+      "unchanged_wood_roots_and_ground": "202f1d6b69fc8eb85666d4189f4597c80364c415839cdb0e3e0f696b8fef86c2",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "4157d3dc24cbfc094b78fdaa7816972c2e381bc79ee0620132f476d7a9e3dcd2",
+      "unchanged_other_organs": "d4ac934fba35519f9ffc71f4f008ecb5837c5adcf6a14222eb29a25e2b93314e"
+    },
+    {
+      "frame": 9564,
+      "total": 6523,
+      "vegetative": 79,
+      "old_casings": 6444,
+      "distinct_leaf_buds_by_emitter": {
+        "Bud • winter casing": 45,
+        "Field / Spur casings": 34
+      },
+      "unchanged_cameras": "881f824f199fad26ce2cde9f88343260d3b0d864026f2bf91f3144d2e3e2c616",
+      "unchanged_wood_roots_and_ground": "7f06af53f06199498af5e0de28ab3ec21e44bf3e1fe36044ccf9ccd5c8fa540c",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "4445b8624f7977a15cd66ee4c280598843c6e1f2248282a4abea76d3ab727242",
+      "unchanged_other_organs": "d4ac934fba35519f9ffc71f4f008ecb5837c5adcf6a14222eb29a25e2b93314e"
+    },
+    {
+      "frame": 9595,
+      "total": 6048,
+      "vegetative": 79,
+      "old_casings": 5969,
+      "distinct_leaf_buds_by_emitter": {
+        "Bud • winter casing": 45,
+        "Field / Spur casings": 34
+      },
+      "unchanged_cameras": "881f824f199fad26ce2cde9f88343260d3b0d864026f2bf91f3144d2e3e2c616",
+      "unchanged_wood_roots_and_ground": "e28fede9dd0e59483d62c0da56122addeb3a116dd4827cfadc883c153055efd0",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "74e80da35f1413f6018db31827b39d3b5869f60b5184443f65b96a0f27a48c61",
+      "unchanged_other_organs": "226ed38ac9c4eeab096c2847c80e79dc75d0316972d855c173b58562fe763ec2"
+    },
+    {
+      "frame": 9614,
+      "total": 741,
+      "vegetative": 79,
+      "old_casings": 662,
+      "distinct_leaf_buds_by_emitter": {
+        "Bud • winter casing": 45,
+        "Field / Spur casings": 34
+      },
+      "unchanged_cameras": "bb40e701b8bac7bbee7ebbed52bd165803e79b4a0a658d1f963303517020dfe8",
+      "unchanged_wood_roots_and_ground": "af0a0f51775a27b887b18ef39a9ed13566299b5e2430ea91eb8f00036b800512",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "99494b6576ff7934425a383e8af88849f18673ef5aeb95dacfc975b331d4957d",
+      "unchanged_other_organs": "c80a0e4b5a0698f75e78ef1d6461a00a8737b0d0aee0fcceffefec072b07c0db"
+    },
+    {
+      "frame": 9627,
+      "total": 79,
+      "vegetative": 79,
+      "old_casings": 0,
+      "distinct_leaf_buds_by_emitter": {
+        "Bud • winter casing": 45,
+        "Field / Spur casings": 34
+      },
+      "unchanged_cameras": "34cbe26019e7485857ec82492734caea7de38a19bbaff37bb42a12eda73d5fee",
+      "unchanged_wood_roots_and_ground": "6a8b158040fde3cf519ba54ddb4539bbbf542648f8c9227c6546bd67c0c250e5",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "471b42c7a1b3991edf16e59ae7a2108a833e5cc8bdbabfb110b2894557517988",
+      "unchanged_other_organs": "10451ec03643486d86ad48ddce511139010435cee301280b5a8654c8fd76ef3f"
+    },
+    {
+      "frame": 9640,
+      "total": 79,
+      "vegetative": 79,
+      "old_casings": 0,
+      "distinct_leaf_buds_by_emitter": {
+        "Bud • winter casing": 45,
+        "Field / Spur casings": 34
+      },
+      "unchanged_cameras": "1f890bc17e579d5a6fde20aaaa3b33fb4486eab7120a8059198aadf221d64b48",
+      "unchanged_wood_roots_and_ground": "49eb024d3c013801ed8e95e238e49b84425c886d56af7cfae56849d192e3a7a7",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "a5f7a15a2bcccd7c74ce0082a719ccde767dd5f56d7353d463ef473d8e2184ff",
+      "unchanged_other_organs": "293b09cedae73bffef7ad6bb49b4c3d6441e81f7f7de17662288a6543b00c291"
+    },
+    {
+      "frame": 9648,
+      "total": 0,
+      "vegetative": 0,
+      "old_casings": 0,
+      "distinct_leaf_buds_by_emitter": {},
+      "unchanged_cameras": "ba667587421d5dd8adf174e026593d9140ce2d446d07473955c426edae378656",
+      "unchanged_wood_roots_and_ground": "41877a74b94890cebaf56c9a606cebb6e384808217fd58c2b34fcd4ea8cab677",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged_other_organs": "3793c4c72bce6c7fa72b8970d192bf7d510fe3f926bb8133e13df561ded95b87"
+    },
+    {
+      "frame": 9674,
+      "total": 7313,
+      "vegetative": 79,
+      "old_casings": 7234,
+      "distinct_leaf_buds_by_emitter": {
+        "Bud • winter casing": 45,
+        "Field / Spur casings": 34
+      },
+      "unchanged_cameras": "1fd28653b3fbe03bc61f0b4cc8c35ac410856b3daeb82e2812c2b76d50e76d5a",
+      "unchanged_wood_roots_and_ground": "df53c60029f5c662fe28c185afa99a999eef8d2c06eeb549489eca0c7d79d9df",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "936201988d58e4dc4c87e4fe22a5eee5b0017acc6f6ccc68eaf0388076b17657",
+      "unchanged_other_organs": "51aa34d2ba064c1be6d03e094c0bcfec134af7ec86a82c69ff6ca77fb2fd6ff4"
+    },
+    {
+      "frame": 9721,
+      "total": 7313,
+      "vegetative": 79,
+      "old_casings": 7234,
+      "distinct_leaf_buds_by_emitter": {
+        "Bud • winter casing": 45,
+        "Field / Spur casings": 34
+      },
+      "unchanged_cameras": "eacdd0d15b2a9e7d3513c5c65a26325e76ebe12be7e0fa528ea42972ed9c560a",
+      "unchanged_wood_roots_and_ground": "24d9cea3f620532bc4c2b593abf893467e543208c0592d99f048287b9c196001",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "1efaf820113f15ee9019123ee7415c800de7550cc9dd938d8ce8d1760f39d75c",
+      "unchanged_other_organs": "402604c6fc89354aacdf2b35fcc43b406e5d072281b46c6e62fe10461e28ad39"
+    },
+    {
+      "frame": 9826,
+      "total": 7313,
+      "vegetative": 79,
+      "old_casings": 7234,
+      "distinct_leaf_buds_by_emitter": {
+        "Bud • winter casing": 45,
+        "Field / Spur casings": 34
+      },
+      "unchanged_cameras": "eacdd0d15b2a9e7d3513c5c65a26325e76ebe12be7e0fa528ea42972ed9c560a",
+      "unchanged_wood_roots_and_ground": "77acf9ea577c9ee52b460f51ace118b2e165ddb9e6c5abb870452ce377fa3822",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "b5e82e9e8957b33835aa7bbf2273805e008b4def980b463e5d90c55b8121b6ea",
+      "unchanged_other_organs": "d0c2c9ba219007524e661eddd223fd1f68facae5d5ddd24d165995ced61fcae6"
+    },
+    {
+      "frame": 9904,
+      "total": 7313,
+      "vegetative": 79,
+      "old_casings": 7234,
+      "distinct_leaf_buds_by_emitter": {
+        "Bud • winter casing": 45,
+        "Field / Spur casings": 34
+      },
+      "unchanged_cameras": "eacdd0d15b2a9e7d3513c5c65a26325e76ebe12be7e0fa528ea42972ed9c560a",
+      "unchanged_wood_roots_and_ground": "10fb0f9f18b684dc48ce4edf16921112db41b2e6d656f92f85495e58f9a91bf8",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "31be1f11741d9dc731c7b748624bfcf07b0e6452aeb84e532d3572d8a4db0e3e",
+      "unchanged_other_organs": "0b02b423225ce470da69b98098de2b529a168b097fcb28fd7d7165c8cd5007a3"
+    },
+    {
+      "frame": 9933,
+      "total": 7313,
+      "vegetative": 79,
+      "old_casings": 7234,
+      "distinct_leaf_buds_by_emitter": {
+        "Bud • winter casing": 45,
+        "Field / Spur casings": 34
+      },
+      "unchanged_cameras": "eacdd0d15b2a9e7d3513c5c65a26325e76ebe12be7e0fa528ea42972ed9c560a",
+      "unchanged_wood_roots_and_ground": "f4e5b3ceec7dfa6a85363727c8538917fb1aa91a234b377374483546aea31e47",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "86fc263e197e1eb3ddc43a304f6f475503fa60773a7c6912740c6f4c94fd221a",
+      "unchanged_other_organs": "0b02b423225ce470da69b98098de2b529a168b097fcb28fd7d7165c8cd5007a3"
+    }
+  ],
+  "04:early": [
+    {
+      "frame": 483,
+      "total": 1309,
+      "vegetative": 0,
+      "old_casings": 1309,
+      "distinct_leaf_buds_by_emitter": {},
+      "unchanged_cameras": "74e742113d332ea1fb145356acdb61d6e57d64b072f51adc597e65d14490c788",
+      "unchanged_wood_roots_and_ground": "7c8054357342c519114dfb06ba06a126e1c28738e7443407ef77adc240966304",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "728e8c8ab66e04039dd5917f9d33600e56dc52cbb13d14df4d44fb6645c0b319",
+      "unchanged_other_organs": "ca45c4a15997408f6cd921d1f559021aa1dce1a8e7f8ed95a0804370ab77c251"
+    },
+    {
+      "frame": 962,
+      "total": 0,
+      "vegetative": 0,
+      "old_casings": 0,
+      "distinct_leaf_buds_by_emitter": {},
+      "unchanged_cameras": "74e742113d332ea1fb145356acdb61d6e57d64b072f51adc597e65d14490c788",
+      "unchanged_wood_roots_and_ground": "175f8067d01c552d73dfcfbf5007ecc1b5598c076b7f2748cffa3de98fc4dc19",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged_other_organs": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "frame": 1058,
+      "total": 0,
+      "vegetative": 0,
+      "old_casings": 0,
+      "distinct_leaf_buds_by_emitter": {},
+      "unchanged_cameras": "495a47c7768ce955c5bb4a0473eba80fd46684af3a366d377b3a314c6140b553",
+      "unchanged_wood_roots_and_ground": "9f6c8327685993a3f264f754f2059ef8d4a4d9f87df7b7303dec710fe93d1c42",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged_other_organs": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "frame": 1144,
+      "total": 0,
+      "vegetative": 0,
+      "old_casings": 0,
+      "distinct_leaf_buds_by_emitter": {},
+      "unchanged_cameras": "8cae2fb921ab3191a02dcd095ffc361fbe0c4da9ec7db4b7156a60c31b5c3a23",
+      "unchanged_wood_roots_and_ground": "0f032cfd80d9203857052d9e81db206a46ea506a609dee4767cda8126700403f",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged_other_organs": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "frame": 1222,
+      "total": 2,
+      "vegetative": 2,
+      "old_casings": 0,
+      "distinct_leaf_buds_by_emitter": {
+        "Profile / Young tips": 2
+      },
+      "unchanged_cameras": "b4eab8d4c4d1fe36293283c27d2c5267a815f33c0d3307563c0525711486d395",
+      "unchanged_wood_roots_and_ground": "90164b8fb4b765917e812c9688c99f6bd76efbd501478b2cf20dbc0228eb7551",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "92c2842184313b14e0a7f67ecbfd22073f8dc79fb7b1f78246144db393e42229",
+      "unchanged_other_organs": "dd24841d9b0b6dc08809ecc5d3948eec8cd019115d51646590970383297ceea8"
+    },
+    {
+      "frame": 1326,
+      "total": 3,
+      "vegetative": 3,
+      "old_casings": 0,
+      "distinct_leaf_buds_by_emitter": {
+        "Profile / Young tips": 3
+      },
+      "unchanged_cameras": "a0d5e2983c48597daebbdf8b091ad7b3cf2184ae7990c02f98bb6aeb82b0b4c7",
+      "unchanged_wood_roots_and_ground": "0c1aa97baf8211ca9061eadcce2947af6b7af402148e644534055c18582fdc05",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "53d447866aa21369c66a69edcaa5b6bc554ce2a5f1be5d93c23048c343cbddb7",
+      "unchanged_other_organs": "f946e21060ce58e18aff33ed343ae75bc3d50b754b970824f250aa2eb0ce0c84"
+    },
+    {
+      "frame": 2222,
+      "total": 12,
+      "vegetative": 12,
+      "old_casings": 0,
+      "distinct_leaf_buds_by_emitter": {
+        "Profile / Young tips": 12
+      },
+      "unchanged_cameras": "5f49fbbb0cf37077ef0e699da5319a6408675da703a07f60dcb6d2af815f1a33",
+      "unchanged_wood_roots_and_ground": "5962891925a2e88d43f945aea13bab9994c98c627db27a5b81f5346b80472583",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "5f860355afe933782702e50eec63388c0bf96167481a8d0d736b6fe63c42f254",
+      "unchanged_other_organs": "2f1441eb0b14403be7c928efa7f5ffc0e7c1ca52394b25ab7f75d9373d2a1ca3"
+    },
+    {
+      "frame": 2604,
+      "total": 25,
+      "vegetative": 7,
+      "old_casings": 18,
+      "distinct_leaf_buds_by_emitter": {
+        "Profile / Young tips": 7
+      },
+      "unchanged_cameras": "02f8bff4ff3f8b9fa924a9a22b07c15f70e90a7c7fb88f3770dfa15873947c51",
+      "unchanged_wood_roots_and_ground": "3a3000ad324a12a46173912f57428a83afd5f1f7731095e30cfb3fac8bf6f75d",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "e433b9810b702bd73332fd3ab93231875ea71e2f94ec61bd84bb23c05dc25108",
+      "unchanged_other_organs": "e8d3b98de7b20f2ae8c82b242de05eee2f44cacaa11381b79482eebb8449354f"
+    },
+    {
+      "frame": 3770,
+      "total": 66,
+      "vegetative": 34,
+      "old_casings": 32,
+      "distinct_leaf_buds_by_emitter": {
+        "Profile / Young tips": 34
+      },
+      "unchanged_cameras": "f302d747c42830653e604eca2345277c9b11a93b95454fa93c20b7b05104f837",
+      "unchanged_wood_roots_and_ground": "08f3d39649359bd7c0fc8710d2601ed5d1c7e284a938268ebeffa81c9242efeb",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "ac2bc68657ad07370c876a882f842f84c03e2e7eb45cd72dbd0dfb5acdf52916",
+      "unchanged_other_organs": "e4a6386ee9d587c079540be0ab2ea54c871a1be5b12f71bd070ed0c98ee94bb7"
+    },
+    {
+      "frame": 3790,
+      "total": 40,
+      "vegetative": 34,
+      "old_casings": 6,
+      "distinct_leaf_buds_by_emitter": {
+        "Profile / Young tips": 34
+      },
+      "unchanged_cameras": "c6119316598c6458e3a9222e4bfd75b39b30f4fca33e3bb620a11543fb659375",
+      "unchanged_wood_roots_and_ground": "284e9614187a89ba4c45e015296282d9b52db990c04721c371053d00215bd2aa",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "68c34fc505736fdde1689210949e4cadec03cc32969ec2bed62218d45f578532",
+      "unchanged_other_organs": "30ae72e69a412edbd57a5e5bb2aa19847bf3d7cd5f49de56688b096b73bf0940"
+    },
+    {
+      "frame": 7094,
+      "total": 100,
+      "vegetative": 94,
+      "old_casings": 6,
+      "distinct_leaf_buds_by_emitter": {
+        "Profile / Young tips": 94
+      },
+      "unchanged_cameras": "576f8e47837021f1f226b08bd299615c8203a351dbe758c8edc26fa831859fd7",
+      "unchanged_wood_roots_and_ground": "58134b1328de383ef2951662a1488d9a099a1d330df507e2532e5f9b7475c3b0",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "9be9ab0859c1c38d19bbfb07fcaf8f1b4123cf3ba26bafc91d057cd65c783d3b",
+      "unchanged_other_organs": "c5239ddb5222f3f1ace0123a76057a4c0b22f2951d593dc93df59987a6e90023"
+    }
+  ],
+  "04:late": [
+    {
+      "frame": 9539,
+      "total": 3299,
+      "vegetative": 6,
+      "old_casings": 3293,
+      "distinct_leaf_buds_by_emitter": {
+        "P / Bud • winter casing": 6
+      },
+      "unchanged_cameras": "2a5a5654d2278a16ed19bcc580db58bd691c6202c0eb88ece67ed80c31f76937",
+      "unchanged_wood_roots_and_ground": "ba3be7a0e58d23db8e56c162e7d11cc80577809ab720b3c8ad7249aa074629f6",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "22089e14e22ee13864b32726d29c9e932cf5238b43b6d7b925bf53c36db257b9",
+      "unchanged_other_organs": "96287d4ccb5dc5cc31c6bf9143ba20b3beed94426c6344806cbb636fae270b9e"
+    },
+    {
+      "frame": 9564,
+      "total": 3299,
+      "vegetative": 6,
+      "old_casings": 3293,
+      "distinct_leaf_buds_by_emitter": {
+        "P / Bud • winter casing": 6
+      },
+      "unchanged_cameras": "9e775144ff7c2022b13ee1821cc8b294e503e3544f825297794d1125e4c56f8b",
+      "unchanged_wood_roots_and_ground": "4b3c9a8e22369f7c9d375753f8a83f7fdd4fd0b3a9f5b5c0971f1b55c7278802",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "3653990cd0d88bcfb724d52e78854502fdbe716f8dc5b8f3cf0e1211084d9dfe",
+      "unchanged_other_organs": "96287d4ccb5dc5cc31c6bf9143ba20b3beed94426c6344806cbb636fae270b9e"
+    },
+    {
+      "frame": 9595,
+      "total": 3102,
+      "vegetative": 6,
+      "old_casings": 3096,
+      "distinct_leaf_buds_by_emitter": {
+        "P / Bud • winter casing": 6
+      },
+      "unchanged_cameras": "b1e2e862936dbbb669f3801baa02f282931ce3644ff05a54e6171fecc2833c6e",
+      "unchanged_wood_roots_and_ground": "831c12cb2dc1aa590782f587b42f7fb6028105471418e51c6736c66caad80c43",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "5bbec6774c3e0ef8eab39838d63c39ed421e6a063b291f287266caa54b3de02c",
+      "unchanged_other_organs": "9b3f85d342b7772832418b5c9bc3b5a8f230cdc3c2b955315448b3b7249af28e"
+    },
+    {
+      "frame": 9614,
+      "total": 409,
+      "vegetative": 6,
+      "old_casings": 403,
+      "distinct_leaf_buds_by_emitter": {
+        "P / Bud • winter casing": 6
+      },
+      "unchanged_cameras": "2eca0b8d41577e9ed4cf66a95026cc830d6a7461368cd173928ec52062102191",
+      "unchanged_wood_roots_and_ground": "6c31dc245548e56aa0c9f15854056c566fa81ca1504c6f0f626de9da182b5d1b",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "2207bc2df75b0dcca0f7de2d23f789bd03946c6c58256c55c93c6461df9b5efa",
+      "unchanged_other_organs": "dbfa7e8e3e5b158ce27a1c31cca2b37ed6d29728bc777394ef4e6ab26ed2f294"
+    },
+    {
+      "frame": 9627,
+      "total": 6,
+      "vegetative": 6,
+      "old_casings": 0,
+      "distinct_leaf_buds_by_emitter": {
+        "P / Bud • winter casing": 6
+      },
+      "unchanged_cameras": "cac0370b657da2222b956bff035c968bdaf271b61c23c6ee3870e773820ee066",
+      "unchanged_wood_roots_and_ground": "122054aed9c653e55c739f93d105c6f90b621184323378920e8af31867b0ff1c",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "fa01e845d97d132c50dfaba357e9d0e5e569fd548417c5c61d74aba21977732b",
+      "unchanged_other_organs": "ac2ba3699339e563657ca736c36e98e23281b5f390c19b32da9a2a5e568732fa"
+    },
+    {
+      "frame": 9640,
+      "total": 6,
+      "vegetative": 6,
+      "old_casings": 0,
+      "distinct_leaf_buds_by_emitter": {
+        "P / Bud • winter casing": 6
+      },
+      "unchanged_cameras": "cac0370b657da2222b956bff035c968bdaf271b61c23c6ee3870e773820ee066",
+      "unchanged_wood_roots_and_ground": "81d9d486e43b220b5a165d15090df4f322bd963c63d621db63444d28c99e081c",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "a64288bf41b53c12fa8347b407fc3029efa456802c2e74aef1b8a544574c946a",
+      "unchanged_other_organs": "e0f63c97b71e76c6b2c66e5c887979fd0b93663c04c7e6f20273f29bd946e261"
+    },
+    {
+      "frame": 9648,
+      "total": 0,
+      "vegetative": 0,
+      "old_casings": 0,
+      "distinct_leaf_buds_by_emitter": {},
+      "unchanged_cameras": "cac0370b657da2222b956bff035c968bdaf271b61c23c6ee3870e773820ee066",
+      "unchanged_wood_roots_and_ground": "f994ffdc60e43aeb4b434b7efb43132e41e3a91fda5e2fa38a6f3c66a12a4f65",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged_other_organs": "434e431f870139cfb0cf2acc59fa66f7412a11bcd92eac3132ad095012d82031"
+    },
+    {
+      "frame": 9674,
+      "total": 3425,
+      "vegetative": 6,
+      "old_casings": 3419,
+      "distinct_leaf_buds_by_emitter": {
+        "P / Bud • winter casing": 6
+      },
+      "unchanged_cameras": "cac0370b657da2222b956bff035c968bdaf271b61c23c6ee3870e773820ee066",
+      "unchanged_wood_roots_and_ground": "46c3192777b22cd485cef0512b98142021f38a7a80fae5ce365ed1ee8e01eb55",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "55eae97333e211627ae0f695d368011640a1a1388e9fc47f3d40a6f15fe47134",
+      "unchanged_other_organs": "a1d5666700fe928d7330ff6e01f2e960b7dc203082088cf364c4c25f72bd2a89"
+    },
+    {
+      "frame": 9721,
+      "total": 3425,
+      "vegetative": 6,
+      "old_casings": 3419,
+      "distinct_leaf_buds_by_emitter": {
+        "P / Bud • winter casing": 6
+      },
+      "unchanged_cameras": "cac0370b657da2222b956bff035c968bdaf271b61c23c6ee3870e773820ee066",
+      "unchanged_wood_roots_and_ground": "4002d1be68d8ecf25dfa8111f443dfef8b8dbd366385103e948b862acbd10667",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "85d3d64ff9b5ba7a535523b9e2d6be19a23a99f9b67294a8448cd36f8592e56d",
+      "unchanged_other_organs": "d9396685204f34df879b971d1683da9daa2e7b37768191726811790321fc8ade"
+    },
+    {
+      "frame": 9826,
+      "total": 3425,
+      "vegetative": 6,
+      "old_casings": 3419,
+      "distinct_leaf_buds_by_emitter": {
+        "P / Bud • winter casing": 6
+      },
+      "unchanged_cameras": "cac0370b657da2222b956bff035c968bdaf271b61c23c6ee3870e773820ee066",
+      "unchanged_wood_roots_and_ground": "f4eddfd7c24f4d130361292947eca0cd3a038f266725a21ee1dc15723ff3f596",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "9df3ea39981e88d68504d5a8e6155e35d30254c74414fb826e3139f63671672d",
+      "unchanged_other_organs": "5af93fb807ea79cdbf460e056a809f190a5490b8f252d5da77edd6b38ea54b23"
+    },
+    {
+      "frame": 9904,
+      "total": 3425,
+      "vegetative": 6,
+      "old_casings": 3419,
+      "distinct_leaf_buds_by_emitter": {
+        "P / Bud • winter casing": 6
+      },
+      "unchanged_cameras": "cac0370b657da2222b956bff035c968bdaf271b61c23c6ee3870e773820ee066",
+      "unchanged_wood_roots_and_ground": "36695b20a269249d643dda43d900b669798c9018177e471855fa00a663639af9",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "d6598042fcee0798adaeb47b6b1f089e6d014ec4e0186bf60655fad553dec369",
+      "unchanged_other_organs": "1e1ce8e2c09e20a9a0239328b1b847df6ee23e314c8dffa98ad8e1e9afb27fe5"
+    },
+    {
+      "frame": 9933,
+      "total": 3425,
+      "vegetative": 6,
+      "old_casings": 3419,
+      "distinct_leaf_buds_by_emitter": {
+        "P / Bud • winter casing": 6
+      },
+      "unchanged_cameras": "cac0370b657da2222b956bff035c968bdaf271b61c23c6ee3870e773820ee066",
+      "unchanged_wood_roots_and_ground": "a5638454c81551ed6d88a9a681956c0e52ba36d832e5ea83acca8d10ae53546a",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "3f0103e48d98658a7a6a89938690e4cb55b373d65b20658877707e3e9b97ba42",
+      "unchanged_other_organs": "1e1ce8e2c09e20a9a0239328b1b847df6ee23e314c8dffa98ad8e1e9afb27fe5"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "1222": {
+    "old": "431ed0c7a1094e2d6ff9442e0f43ef27e1b3d240106aed6f57073fb77d82da97",
+    "comparison": "8f250ad4a0daff661794c15a71fe2808dc1496eedc053339100a0722d14aa60e",
+    "same_original_station": true,
+    "pixels_gt_7": 1349,
+    "max_RGB": 124,
+    "exact_reproduces_approved_pilot": false
+  },
+  "9564": {
+    "old": "5187a92b760e479d925edf6c81e5bab36e7db579f2f83ef0acdd838d8a566dbb",
+    "comparison": "3ef1d20c5f4a6278c09621f120dd8910d54343ed4f9ef80a2bdd38b982605b78",
+    "same_original_station": true,
+    "pixels_gt_7": 1541,
+    "max_RGB": 87,
+    "exact_reproduces_approved_pilot": false
+  }
+}

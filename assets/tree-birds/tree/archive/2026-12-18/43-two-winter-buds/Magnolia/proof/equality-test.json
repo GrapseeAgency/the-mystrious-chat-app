@@ -1,0 +1,31 @@
+{
+  "01:test": [
+    {
+      "frame": 1222,
+      "total": 2,
+      "vegetative": 2,
+      "old_casings": 0,
+      "distinct_leaf_buds_by_emitter": {
+        "Field / Young tips": 2
+      },
+      "unchanged_cameras": "aa2450cf0d6069662be8dbadcd710376695f5b33487beb79dfef2c3d9c9c02f9",
+      "unchanged_wood_roots_and_ground": "7804f007ba71e6007abd809a7ae05118af49c13efdfa9a2a82298eabe3064c0f",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "bea1d9457313122f005ad312171d73cd817994d9a9515ffa0553d289f2de6a1c",
+      "unchanged_other_organs": "3d713b2a68c9cc45ffe046235a9e5baf8807e9217642936add28d950580a9f56"
+    },
+    {
+      "frame": 9564,
+      "total": 6523,
+      "vegetative": 79,
+      "old_casings": 6444,
+      "distinct_leaf_buds_by_emitter": {
+        "Bud • winter casing": 45,
+        "Field / Spur casings": 34
+      },
+      "unchanged_cameras": "881f824f199fad26ce2cde9f88343260d3b0d864026f2bf91f3144d2e3e2c616",
+      "unchanged_wood_roots_and_ground": "9e35a062789cb2314e5af0bde41c70488fa4bf25a9058160ed904544f81fa0d7",
+      "unchanged_motion_seats_scale_and_native_shape_variant": "4445b8624f7977a15cd66ee4c280598843c6e1f2248282a4abea76d3ab727242",
+      "unchanged_other_organs": "d4ac934fba35519f9ffc71f4f008ecb5837c5adcf6a14222eb29a25e2b93314e"
+    }
+  ]
+}

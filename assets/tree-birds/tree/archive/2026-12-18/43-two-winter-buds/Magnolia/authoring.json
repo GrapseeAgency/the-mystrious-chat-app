@@ -1,0 +1,14 @@
+{
+  "master": "30e577980d7adc9670cb64ebdc695dcc5ff7a06b50cdcbcc1c9757ba450b1936",
+  "master_sha256": "30e577980d7adc9670cb64ebdc695dcc5ff7a06b50cdcbcc1c9757ba450b1936",
+  "master_bytes": 104484561,
+  "parent": "650f209fdd3ebd73130647545c008f5fb8559c7f6b7895856ce880e32d6cee3f",
+  "parent_Git": "f2f81faea8b959cba54d63a1c2e81107a5a75a88",
+  "parent_tag": "tree-magnolia-42-when-the-cup-leaves-the-tree",
+  "author_script_sha256": "ea66f156d1f3d3208e7f40e2dbd06caf59764a249689241c6c644de423c43ea6",
+  "geometry_receipt": "41b140f167a591ae39ac983f38877545e0b08a13fa805f91f5a7c9670377aa06",
+  "visual_approval_sha256": "01e01d5fbe32144454f0b36532a830ff4b31a3279ca7776ccfcfcab16a407bbe",
+  "pilot_identity_sha256": "4d47436a77f6eb51bb4b1a23e1a484ac76aa00468b16139cd78f2f2e9a0b2ade",
+  "native_build": "32f5fdce0a0a",
+  "native_version": "4.3.2"
+}

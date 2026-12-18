@@ -1,0 +1,62 @@
+{
+  "parent_commit": "f2f81faea8b959cba54d63a1c2e81107a5a75a88",
+  "parent_sha256": "d206151efa2dda24c0ddd7b582854d541d3d1a5ede8923d30545058c9d2fb77f",
+  "parent_git_blob": "18914ea390547a47f5ae7d3aac9d245eca25bcee",
+  "current_live_material_unchanged": "Maple | At the Leaf Seat · Lamina at the vascular fan",
+  "current_dry_stalk_unchanged": "Windrows | faded petiole",
+  "active_material": "Windrows | a winter on the lawn",
+  "old_surface_reconnected_for_audit": [
+    "Mix Shader",
+    "Shader",
+    "Material Output",
+    "Surface"
+  ],
+  "previous_shader_sha256": "81a246370225d08b05d6544d2a111c499f1b3b2a052f458b7f42d0becda57358",
+  "new_nodes": [
+    "Maple | Where Years Settle · Newly fallen paper is exact",
+    "Maple | Where Years Settle · Continue the inherited exposure c",
+    "Maple | Where Years Settle · Aged after its own landing",
+    "Maple | Where Years Settle · Only under the original dormant d",
+    "Maple | Where Years Settle · Keep old remnants exact in summer",
+    "Maple | Where Years Settle · Ragged margins before the interio",
+    "Maple | Where Years Settle · Only the actual lamina",
+    "Maple | Where Years Settle · Preserve the major rib and sinus",
+    "Maple | Where Years Settle · Even the secondary ribs remain le",
+    "Maple | Where Years Settle · Thin margin on the real blade",
+    "Maple | Where Years Settle · Paper still follows its vein",
+    "Maple | Where Years Settle · Keep the original leaf structure",
+    "Maple | Where Years Settle · Stable fray in the old leaf coord",
+    "Maple | Where Years Settle · Different leaves do not fray in s",
+    "Maple | Where Years Settle · A few stable irregular openings",
+    "Maple | Where Years Settle · Weathering reaches some margins f",
+    "Maple | Where Years Settle · Only small porous areas",
+    "Maple | Where Years Settle · Only after the inherited drying s",
+    "Maple | Where Years Settle · Do not remove any whole leaf",
+    "Maple | Where Years Settle · Moss visible through the weathere",
+    "Maple | Where Years Settle · Existing blade or a small opening"
+  ],
+  "registered_old_litter_group": "Maple | Staying with the Moss · Same autumn, weathered in plac",
+  "original_ground_selection": "Resting on the leaves",
+  "original_windrow_clock": "windrow_days",
+  "preserved_transforms": "original exact landing, post-release maps, worn footprint and branch geometry",
+  "local_edge_weight": {
+    "landed_age_transition": [
+      8.8,
+      24.0
+    ],
+    "existing_moisture_clock": [
+      11.5,
+      32.0
+    ],
+    "rim_coordinate": [
+      0.55,
+      0.94
+    ],
+    "inherited_dry_clock_range": [
+      0.45,
+      0.9
+    ],
+    "maximum_opacity_loss": 0.97
+  },
+  "scope": "Render-only patchy late margin breakdown on the previously animated, already-fallen leaves. The original dormant drying clock also bypasses residual litter outside its winter phase. This preserves the original physical meshes and uses an artistic porosity mask, not a modeled decay rate or applied ecological prediction."
+}

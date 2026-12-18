@@ -1,0 +1,178 @@
+{
+  "editable_sha256": "864fbca97fff8195c9feb0525d9ecb1609c163a883996b75b4ff254d051f7fdb",
+  "parent_sha256": "d206151efa2dda24c0ddd7b582854d541d3d1a5ede8923d30545058c9d2fb77f",
+  "physical_litter_group_preserved": true,
+  "old_litter_routing_exact_except_single_surface_insert": true,
+  "untreated_living_lamina_and_old_petioles": true,
+  "retained_actors": 12,
+  "unchanged_dormant_prototypes": 19,
+  "point_time_observations": 744495,
+  "native_ages": {
+    "812": {
+      "source_frame": 812,
+      "original_dormant_drying_weight": 0.0,
+      "stations": 49633,
+      "landed": 116,
+      "still_covered_by_original_young_gate": 116,
+      "eligible_weathered": 0,
+      "original_age_max": 5.6767578125,
+      "maximum_shade_envelope": 0.0,
+      "source_winter_median_eligible_age": null
+    },
+    "832": {
+      "source_frame": 832,
+      "original_dormant_drying_weight": 1.0,
+      "stations": 49633,
+      "landed": 518,
+      "still_covered_by_original_young_gate": 197,
+      "eligible_weathered": 297,
+      "original_age_max": 25.6767578125,
+      "maximum_shade_envelope": 0.9700000286102295,
+      "source_winter_median_eligible_age": 16.4283447265625
+    },
+    "844": {
+      "source_frame": 844,
+      "original_dormant_drying_weight": 1.0,
+      "stations": 49633,
+      "landed": 346,
+      "still_covered_by_original_young_gate": 0,
+      "eligible_weathered": 346,
+      "original_age_max": 37.6767578125,
+      "maximum_shade_envelope": 0.9700000286102295,
+      "source_winter_median_eligible_age": 20.67889404296875
+    },
+    "1240": {
+      "source_frame": 1240,
+      "original_dormant_drying_weight": 0.0,
+      "stations": 49633,
+      "landed": 505,
+      "still_covered_by_original_young_gate": 505,
+      "eligible_weathered": 0,
+      "original_age_max": 76.3115234375,
+      "maximum_shade_envelope": 0.0,
+      "source_winter_median_eligible_age": null
+    },
+    "2720": {
+      "source_frame": 2720,
+      "original_dormant_drying_weight": 0.0,
+      "stations": 49633,
+      "landed": 1599,
+      "still_covered_by_original_young_gate": 1599,
+      "eligible_weathered": 0,
+      "original_age_max": 116.44586181640625,
+      "maximum_shade_envelope": 0.0,
+      "source_winter_median_eligible_age": null
+    },
+    "2826": {
+      "source_frame": 2826,
+      "original_dormant_drying_weight": 1.0,
+      "stations": 49633,
+      "landed": 14573,
+      "still_covered_by_original_young_gate": 132,
+      "eligible_weathered": 14135,
+      "original_age_max": 43.36370849609375,
+      "maximum_shade_envelope": 0.9700006246566772,
+      "source_winter_median_eligible_age": 18.811767578125
+    },
+    "2846": {
+      "source_frame": 2846,
+      "original_dormant_drying_weight": 0.0,
+      "stations": 49633,
+      "landed": 4640,
+      "still_covered_by_original_young_gate": 4640,
+      "eligible_weathered": 0,
+      "original_age_max": 63.36370849609375,
+      "maximum_shade_envelope": 0.0,
+      "source_winter_median_eligible_age": null
+    },
+    "2897": {
+      "source_frame": 2897,
+      "original_dormant_drying_weight": 0.0,
+      "stations": 49633,
+      "landed": 1796,
+      "still_covered_by_original_young_gate": 1796,
+      "eligible_weathered": 0,
+      "original_age_max": 113.44586181640625,
+      "maximum_shade_envelope": 0.0,
+      "source_winter_median_eligible_age": null
+    },
+    "2972": {
+      "source_frame": 2972,
+      "original_dormant_drying_weight": 0.0,
+      "stations": 49633,
+      "landed": 1486,
+      "still_covered_by_original_young_gate": 1486,
+      "eligible_weathered": 0,
+      "original_age_max": 7.2506103515625,
+      "maximum_shade_envelope": 0.0,
+      "source_winter_median_eligible_age": null
+    },
+    "2984": {
+      "source_frame": 2984,
+      "original_dormant_drying_weight": 0.44996800322036634,
+      "stations": 49633,
+      "landed": 14225,
+      "still_covered_by_original_young_gate": 12143,
+      "eligible_weathered": 1457,
+      "original_age_max": 19.2506103515625,
+      "maximum_shade_envelope": 0.2790384292602539,
+      "source_winter_median_eligible_age": 13.4971923828125
+    },
+    "2994": {
+      "source_frame": 2994,
+      "original_dormant_drying_weight": 1.0,
+      "stations": 49633,
+      "landed": 24497,
+      "still_covered_by_original_young_gate": 13095,
+      "eligible_weathered": 9621,
+      "original_age_max": 29.104736328125,
+      "maximum_shade_envelope": 0.970000147819519,
+      "source_winter_median_eligible_age": 13.833984375
+    },
+    "3004": {
+      "source_frame": 3004,
+      "original_dormant_drying_weight": 1.0,
+      "stations": 49633,
+      "landed": 16017,
+      "still_covered_by_original_young_gate": 925,
+      "eligible_weathered": 14233,
+      "original_age_max": 39.104736328125,
+      "maximum_shade_envelope": 0.9700005054473877,
+      "source_winter_median_eligible_age": 17.306640625
+    },
+    "3009": {
+      "source_frame": 3009,
+      "original_dormant_drying_weight": 0.0,
+      "stations": 49633,
+      "landed": 11035,
+      "still_covered_by_original_young_gate": 11035,
+      "eligible_weathered": 0,
+      "original_age_max": 44.104736328125,
+      "maximum_shade_envelope": 0.0,
+      "source_winter_median_eligible_age": null
+    },
+    "3017": {
+      "source_frame": 3017,
+      "original_dormant_drying_weight": 0.0,
+      "stations": 49633,
+      "landed": 6049,
+      "still_covered_by_original_young_gate": 6049,
+      "eligible_weathered": 0,
+      "original_age_max": 52.104736328125,
+      "maximum_shade_envelope": 0.0,
+      "source_winter_median_eligible_age": null
+    },
+    "3026": {
+      "source_frame": 3026,
+      "original_dormant_drying_weight": 0.0,
+      "stations": 49633,
+      "landed": 3856,
+      "still_covered_by_original_young_gate": 3856,
+      "eligible_weathered": 0,
+      "original_age_max": 61.104736328125,
+      "maximum_shade_envelope": 0.0,
+      "source_winter_median_eligible_age": null
+    }
+  },
+  "scope": "The original Geometry Nodes group provides per-leaf days and real landed selection. Eligibility is the continuous age-and-weather envelope; rim/rib protection and local pores remain lighter within that envelope. These are native authored units, not physical days of decomposition."
+}

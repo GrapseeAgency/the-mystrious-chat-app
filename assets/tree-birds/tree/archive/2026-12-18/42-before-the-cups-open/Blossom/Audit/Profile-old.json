@@ -1,0 +1,252 @@
+{
+  "is_unsaved_trial": false,
+  "exact_body_sha256": "8000f72f6627ddf253b03376b30702d7beb096e53732581e3b581f999149a6d6",
+  "exact_previous_sha256": "6f4b3ddd6121633fef5d9db3ffc3b0dd6e4da05b34224c7d545b2b989ec385f1",
+  "only_new_native_template_names": [
+    "Cluster 00 | 4 flowers",
+    "Cluster 01 | 4 flowers",
+    "Cluster 02 | 3 flowers",
+    "Cluster 03 | 4 flowers",
+    "Cluster 04 | 4 flowers",
+    "Cluster 05 | 3 flowers",
+    "Cluster 06 | 4 flowers",
+    "Cluster 07 | 3 flowers",
+    "Cluster 08 | 2 flowers",
+    "Cluster 09 | 4 flowers",
+    "Cluster 10 | 4 flowers",
+    "Cluster 11 | 3 flowers",
+    "Cluster 12 | 2 flowers",
+    "Cluster 13 | 3 flowers",
+    "Cluster 14 | 2 flowers",
+    "Cluster 15 | 3 flowers",
+    "Cluster 16 | 2 flowers",
+    "Cluster 17 | 2 flowers",
+    "Cluster 18 | 2 flowers",
+    "Cluster 19 | 2 flowers",
+    "Cluster 20 | 2 flowers"
+  ],
+  "original_studio_or_profile_framing_and_organ_motion_identical": {
+    "original_physical_sources": "2ad0cc65a23bb98f8f64a37a1351747c1e73bc465e22c1ba54d4bc1524153fcb",
+    "camera_lenses_and_marker_binding": "6dcd7675c026cc208fa4cd18fd99ae5ee9320ae30ee228cc2698c0617fde2b9b",
+    "original_shape_and_node_animation": "a8652ca707d00fbccb9782ea67561fc2e808856ad6a6591081d332ff2d6eb758",
+    "original_material_graphs_and_animation": "eedc1ee0928b4b36fbb18cfa6ee06ad48446c899eb62989a41ee8ba03f679c98"
+  },
+  "exact_native_pose_readback": [
+    {
+      "frame": 1371,
+      "phase": "mature open cups",
+      "exact_original_visible_instances": "0ce96f27336f4b07d26b97743ea2598c531c107241e832d2b467ec45ccb1d9d5",
+      "by_original_bank": {
+        "01 • Flowering spurs": 4471,
+        "02 • Imbricate buds": 1230,
+        "03 • Axillary clusters": 19824,
+        "Fan | clustered flowers": 4486,
+        "Fan | dormant buds": 141,
+        "Renewal | resting tips 1": 282
+      }
+    },
+    {
+      "frame": 1430,
+      "phase": "mature summer",
+      "exact_original_visible_instances": "6f8925a2c03f0a1dd7c95927f243044508c5bb7049a0270023469b013638ff5c",
+      "by_original_bank": {
+        "01 • Flowering spurs": 4471,
+        "03 • Axillary clusters": 1367,
+        "04 • Leaf fans": 35521,
+        "05 • Scattered petals": 11316,
+        "Fan | alternate blades": 8972,
+        "Fan | clustered flowers": 272,
+        "Fan | falling petals": 2541,
+        "Renewal | petioles and blades": 1815,
+        "Renewal | wood retained over winter": 282
+      }
+    },
+    {
+      "frame": 1525,
+      "phase": "mature autumn",
+      "exact_original_visible_instances": "52c43e89950d12d0b858d7ac2f3aacab1f820d789c037c984d07354c384668c7",
+      "by_original_bank": {
+        "01 • Flowering spurs": 4471,
+        "04 • Leaf fans": 34906,
+        "Fan | alternate blades": 8740,
+        "Renewal | petioles and blades": 1931,
+        "Renewal | resting tips 2": 754
+      }
+    },
+    {
+      "frame": 1567,
+      "phase": "mature winter",
+      "exact_original_visible_instances": "00bae7fd90d6fbc8560e7c0927c2acfb95367133edb358a0fca27d3bb3bfe7c9",
+      "by_original_bank": {
+        "01 • Flowering spurs": 4471,
+        "02 • Imbricate buds": 19824,
+        "Fan | dormant buds": 4486,
+        "Original autumn leaves | What Winter Keeps": 5850,
+        "Renewal | basal flower buds": 187,
+        "Renewal | resting tips 2": 754
+      }
+    }
+  ],
+  "native_pedicel_readback": [
+    {
+      "frame": 1350,
+      "calendar_phase": 0.09583333134651184,
+      "examined_identical_original_florets": 62,
+      "moved_original_template_vertices": 176142,
+      "stalk_retraction_mm_quantiles": [
+        8.547991168444641,
+        12.811756041088486,
+        14.306712009274191,
+        14.499999802102346,
+        14.50000091158445
+      ],
+      "proximal_tip_shift_error_m": 0.0,
+      "max_attached_head_to_distal_ring_delta_m": 2.0954757928848267e-09,
+      "max_measured_vs_native_field_m": 2.9330737032110908e-09
+    },
+    {
+      "frame": 1351,
+      "calendar_phase": 0.10000000149011612,
+      "examined_identical_original_florets": 62,
+      "moved_original_template_vertices": 176142,
+      "stalk_retraction_mm_quantiles": [
+        8.285302828792009,
+        12.700005077490179,
+        14.040909109526208,
+        14.484096979281123,
+        14.496093449106175
+      ],
+      "proximal_tip_shift_error_m": 0.0,
+      "max_attached_head_to_distal_ring_delta_m": 2.08250058582033e-09,
+      "max_measured_vs_native_field_m": 2.7978700319977565e-09
+    },
+    {
+      "frame": 1354,
+      "calendar_phase": 0.11249999701976776,
+      "examined_identical_original_florets": 62,
+      "moved_original_template_vertices": 176142,
+      "stalk_retraction_mm_quantiles": [
+        6.792208942262097,
+        10.483181131092163,
+        12.163674216078167,
+        13.702572198434297,
+        13.889688341182993
+      ],
+      "proximal_tip_shift_error_m": 0.0,
+      "max_attached_head_to_distal_ring_delta_m": 2.08250058582033e-09,
+      "max_measured_vs_native_field_m": 2.9498257047565563e-09
+    },
+    {
+      "frame": 1356,
+      "calendar_phase": 0.12083332985639572,
+      "examined_identical_original_florets": 62,
+      "moved_original_template_vertices": 176142,
+      "stalk_retraction_mm_quantiles": [
+        5.333248998717353,
+        7.988389221442207,
+        10.310731147363347,
+        12.245843366145891,
+        12.5822189625463
+      ],
+      "proximal_tip_shift_error_m": 0.0,
+      "max_attached_head_to_distal_ring_delta_m": 2.634178031930877e-09,
+      "max_measured_vs_native_field_m": 3.277405744596817e-09
+    },
+    {
+      "frame": 1361,
+      "calendar_phase": 0.14166666567325592,
+      "examined_identical_original_florets": 62,
+      "moved_original_template_vertices": 176142,
+      "stalk_retraction_mm_quantiles": [
+        1.5852782854678429,
+        2.0736678566527424,
+        4.18217757900864,
+        6.299090782917005,
+        6.689589805154561
+      ],
+      "proximal_tip_shift_error_m": 0.0,
+      "max_attached_head_to_distal_ring_delta_m": 3.725290298461914e-09,
+      "max_measured_vs_native_field_m": 5.822094194634655e-09
+    },
+    {
+      "frame": 1364,
+      "calendar_phase": 0.15416666865348816,
+      "examined_identical_original_florets": 62,
+      "moved_original_template_vertices": 176142,
+      "stalk_retraction_mm_quantiles": [
+        0.2789184045575016,
+        0.3139967001291967,
+        1.293623621081456,
+        2.7902010863925732,
+        3.0211493955082935
+      ],
+      "proximal_tip_shift_error_m": 0.0,
+      "max_attached_head_to_distal_ring_delta_m": 2.08250058582033e-09,
+      "max_measured_vs_native_field_m": 6.498445408122104e-09
+    },
+    {
+      "frame": 1374,
+      "calendar_phase": 0.19583334028720856,
+      "examined_identical_original_florets": 62,
+      "moved_original_template_vertices": 0,
+      "stalk_retraction_mm_quantiles": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "proximal_tip_shift_error_m": 0.0,
+      "max_attached_head_to_distal_ring_delta_m": 0.0,
+      "max_measured_vs_native_field_m": 0.0
+    },
+    {
+      "frame": 1430,
+      "calendar_phase": 0.42916667461395264,
+      "examined_identical_original_florets": 62,
+      "moved_original_template_vertices": 0,
+      "stalk_retraction_mm_quantiles": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "proximal_tip_shift_error_m": 0.0,
+      "max_attached_head_to_distal_ring_delta_m": 0.0,
+      "max_measured_vs_native_field_m": 0.0
+    },
+    {
+      "frame": 1525,
+      "calendar_phase": 0.824999988079071,
+      "examined_identical_original_florets": 62,
+      "moved_original_template_vertices": 0,
+      "stalk_retraction_mm_quantiles": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "proximal_tip_shift_error_m": 0.0,
+      "max_attached_head_to_distal_ring_delta_m": 0.0,
+      "max_measured_vs_native_field_m": 0.0
+    },
+    {
+      "frame": 1567,
+      "calendar_phase": 1.0,
+      "examined_identical_original_florets": 62,
+      "moved_original_template_vertices": 0,
+      "stalk_retraction_mm_quantiles": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "proximal_tip_shift_error_m": 0.0,
+      "max_attached_head_to_distal_ring_delta_m": 0.0,
+      "max_measured_vs_native_field_m": 0.0
+    }
+  ]
+}

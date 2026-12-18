@@ -1,0 +1,266 @@
+{
+  "Bud 00 • casing and spur": {
+    "Closed perule": {
+      "heeling_tissue_vertices_exact": 18,
+      "native_hairs_measured": 981,
+      "new_over_old_3d_lengths_mm_ratio_p01_p50_p99": [
+        0.23515267384397515,
+        0.3169827382427387,
+        0.40851132015986946
+      ],
+      "original_root_to_casing_mm_p01_p50_p99": [
+        0.010387820839241613,
+        0.07868462125770748,
+        0.09717947978060693
+      ],
+      "new_root_to_casing_mm_p01_p50_p99": [
+        0.005657779820467113,
+        0.07294891838682815,
+        0.1286295242607594
+      ],
+      "added_root_offset_mm_p99": 0.061394278600346325,
+      "max_added_root_offset_mm": 0.0790277111946125
+    },
+    "Perule parting": {
+      "heeling_tissue_vertices_exact": 18,
+      "native_hairs_measured": 981,
+      "new_over_old_3d_lengths_mm_ratio_p01_p50_p99": [
+        0.19545309914510087,
+        0.2868869161023656,
+        0.4072328050119304
+      ],
+      "original_root_to_casing_mm_p01_p50_p99": [
+        0.008136417636706028,
+        0.13968929124530405,
+        0.26428493438288575
+      ],
+      "new_root_to_casing_mm_p01_p50_p99": [
+        0.010950950672850016,
+        0.09876829426502809,
+        0.23314079153351508
+      ],
+      "added_root_offset_mm_p99": 0.053824439964955735,
+      "max_added_root_offset_mm": 0.06834407213318627
+    }
+  },
+  "Bud 01 • casing and spur": {
+    "Closed perule": {
+      "heeling_tissue_vertices_exact": 18,
+      "native_hairs_measured": 981,
+      "new_over_old_3d_lengths_mm_ratio_p01_p50_p99": [
+        0.23479386211218467,
+        0.31697217435075775,
+        0.4113936793771849
+      ],
+      "original_root_to_casing_mm_p01_p50_p99": [
+        0.06342044653138146,
+        0.09284637053497136,
+        0.1433566038031131
+      ],
+      "new_root_to_casing_mm_p01_p50_p99": [
+        0.044489815627457574,
+        0.08877507934812456,
+        0.15763415140099823
+      ],
+      "added_root_offset_mm_p99": 0.04414354043547068,
+      "max_added_root_offset_mm": 0.05402054375736043
+    },
+    "Perule parting": {
+      "heeling_tissue_vertices_exact": 18,
+      "native_hairs_measured": 981,
+      "new_over_old_3d_lengths_mm_ratio_p01_p50_p99": [
+        0.19300440493676269,
+        0.282226875112657,
+        0.410442051378555
+      ],
+      "original_root_to_casing_mm_p01_p50_p99": [
+        0.05741143322666176,
+        0.14433165779337287,
+        0.2444373385515064
+      ],
+      "new_root_to_casing_mm_p01_p50_p99": [
+        0.058051997621078044,
+        0.11848181020468473,
+        0.224944538786076
+      ],
+      "added_root_offset_mm_p99": 0.0475218752399087,
+      "max_added_root_offset_mm": 0.05421714740805328
+    }
+  },
+  "Bud 02 • casing and spur": {
+    "Closed perule": {
+      "heeling_tissue_vertices_exact": 18,
+      "native_hairs_measured": 981,
+      "new_over_old_3d_lengths_mm_ratio_p01_p50_p99": [
+        0.23016451390155626,
+        0.3166578751258622,
+        0.41168804439471984
+      ],
+      "original_root_to_casing_mm_p01_p50_p99": [
+        0.037552204594248906,
+        0.08747511310502887,
+        0.14612411905545744
+      ],
+      "new_root_to_casing_mm_p01_p50_p99": [
+        0.012013217201456428,
+        0.08406573033425957,
+        0.16286887112073611
+      ],
+      "added_root_offset_mm_p99": 0.06187831459101291,
+      "max_added_root_offset_mm": 0.06610688069486059
+    },
+    "Perule parting": {
+      "heeling_tissue_vertices_exact": 18,
+      "native_hairs_measured": 981,
+      "new_over_old_3d_lengths_mm_ratio_p01_p50_p99": [
+        0.194619191762796,
+        0.2850103592297966,
+        0.4106235794390086
+      ],
+      "original_root_to_casing_mm_p01_p50_p99": [
+        0.04135411363677122,
+        0.14749361434951425,
+        0.2541237743571401
+      ],
+      "new_root_to_casing_mm_p01_p50_p99": [
+        0.04294693790143356,
+        0.11906473810086027,
+        0.22400037269107997
+      ],
+      "added_root_offset_mm_p99": 0.03267029824201022,
+      "max_added_root_offset_mm": 0.04412734415382147
+    }
+  },
+  "Bud 03 • casing and spur": {
+    "Closed perule": {
+      "heeling_tissue_vertices_exact": 18,
+      "native_hairs_measured": 981,
+      "new_over_old_3d_lengths_mm_ratio_p01_p50_p99": [
+        0.23087212286084102,
+        0.3167603839467052,
+        0.4096591486880446
+      ],
+      "original_root_to_casing_mm_p01_p50_p99": [
+        0.005655341374222189,
+        0.07776239363010973,
+        0.09472171659581363
+      ],
+      "new_root_to_casing_mm_p01_p50_p99": [
+        0.006980200032558059,
+        0.07226401794468984,
+        0.12697589409071958
+      ],
+      "added_root_offset_mm_p99": 0.05945104239799551,
+      "max_added_root_offset_mm": 0.06780027069908101
+    },
+    "Perule parting": {
+      "heeling_tissue_vertices_exact": 18,
+      "native_hairs_measured": 981,
+      "new_over_old_3d_lengths_mm_ratio_p01_p50_p99": [
+        0.19633256854064002,
+        0.2842537759508652,
+        0.4087972277243783
+      ],
+      "original_root_to_casing_mm_p01_p50_p99": [
+        0.012070079901604917,
+        0.12211718421895057,
+        0.2421948011033238
+      ],
+      "new_root_to_casing_mm_p01_p50_p99": [
+        0.028959470000700094,
+        0.09655720350565389,
+        0.21818929235450923
+      ],
+      "added_root_offset_mm_p99": 0.04892350261798132,
+      "max_added_root_offset_mm": 0.06992410817474592
+    }
+  },
+  "Bud 04 • casing and spur": {
+    "Closed perule": {
+      "heeling_tissue_vertices_exact": 18,
+      "native_hairs_measured": 981,
+      "new_over_old_3d_lengths_mm_ratio_p01_p50_p99": [
+        0.2307644152322735,
+        0.3167910645922013,
+        0.40909697447147064
+      ],
+      "original_root_to_casing_mm_p01_p50_p99": [
+        0.052744561253348365,
+        0.09062742901733145,
+        0.1348204619716853
+      ],
+      "new_root_to_casing_mm_p01_p50_p99": [
+        0.015250335491145961,
+        0.08538247493561357,
+        0.15063997998368003
+      ],
+      "added_root_offset_mm_p99": 0.05492041091201827,
+      "max_added_root_offset_mm": 0.06628867777180858
+    },
+    "Perule parting": {
+      "heeling_tissue_vertices_exact": 18,
+      "native_hairs_measured": 981,
+      "new_over_old_3d_lengths_mm_ratio_p01_p50_p99": [
+        0.19789238373240411,
+        0.2887129498849084,
+        0.4072441864119
+      ],
+      "original_root_to_casing_mm_p01_p50_p99": [
+        0.05768725895904936,
+        0.13769851648248732,
+        0.2464790421072395
+      ],
+      "new_root_to_casing_mm_p01_p50_p99": [
+        0.06339386745821685,
+        0.10945735994027928,
+        0.22667846351396298
+      ],
+      "added_root_offset_mm_p99": 0.03220019862055779,
+      "max_added_root_offset_mm": 0.03907960490323603
+    }
+  },
+  "Bud 05 • casing and spur": {
+    "Closed perule": {
+      "heeling_tissue_vertices_exact": 18,
+      "native_hairs_measured": 981,
+      "new_over_old_3d_lengths_mm_ratio_p01_p50_p99": [
+        0.23276035130123027,
+        0.3169493631499119,
+        0.4102368748303873
+      ],
+      "original_root_to_casing_mm_p01_p50_p99": [
+        0.051836152852047235,
+        0.09029454668052495,
+        0.1557294046506286
+      ],
+      "new_root_to_casing_mm_p01_p50_p99": [
+        0.024578000375186093,
+        0.08413114119321108,
+        0.16231128247454765
+      ],
+      "added_root_offset_mm_p99": 0.04964709514752031,
+      "max_added_root_offset_mm": 0.052160045015625656
+    },
+    "Perule parting": {
+      "heeling_tissue_vertices_exact": 18,
+      "native_hairs_measured": 981,
+      "new_over_old_3d_lengths_mm_ratio_p01_p50_p99": [
+        0.19444787282610837,
+        0.2906142148608591,
+        0.4101174765014751
+      ],
+      "original_root_to_casing_mm_p01_p50_p99": [
+        0.05371231454773806,
+        0.13554598262999207,
+        0.2154718851670623
+      ],
+      "new_root_to_casing_mm_p01_p50_p99": [
+        0.05186170092201792,
+        0.10856560402316973,
+        0.19746648031286895
+      ],
+      "added_root_offset_mm_p99": 0.026138407702092088,
+      "max_added_root_offset_mm": 0.03182336513418704
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "accepted": true,
+  "frames": [
+    1222,
+    9564
+  ],
+  "optics_pilot_sha256": "7f3af86e2b8858f568febc72ccd3aea85c7589f77f3993088c7e0d639d62d970",
+  "pilot_photo_hashes": {
+    "Bud-1222-pilot.png": "8f250ad4a0daff661794c15a71fe2808dc1496eedc053339100a0722d14aa60e",
+    "Bud-9564-pilot.png": "3ef1d20c5f4a6278c09621f120dd8910d54343ed4f9ef80a2bdd38b982605b78"
+  },
+  "judgment": "Matched native photos inspected at the same lens: the early forked scales are closer and finer; in the mature woody scene the lower leaf bud narrows and loses its shaggy outer halo, while the adjacent upper flower bud keeps the thick silky coat. Neither scene changed its station or surrounding wood."
+}

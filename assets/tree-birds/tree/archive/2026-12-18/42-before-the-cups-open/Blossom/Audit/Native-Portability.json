@@ -1,0 +1,21 @@
+{
+  "scope": "Streamed decoded Blender contents with overlap for exact pattern scanning. No published byte changed.",
+  "files": [
+    {
+      "filename": "Yoshino-Before-the-Cups-Open-Studio.blend",
+      "bytes": 79995432,
+      "sha256": "7172f134654e46f3db170e9930c5ac2d30077ab7d7a8422f3820e0f4723e4caa",
+      "decoded_bytes": 520730730,
+      "decoded_sha256": "098790c549b8fb5e79773496e101f86ae18da76a53391a123641d1d486aa727b",
+      "host_or_private_patterns_found": []
+    },
+    {
+      "filename": "Yoshino-Before-the-Cups-Open-Profile.blend",
+      "bytes": 91700571,
+      "sha256": "8000f72f6627ddf253b03376b30702d7beb096e53732581e3b581f999149a6d6",
+      "decoded_bytes": 583576718,
+      "decoded_sha256": "a82a2e4931959baefc092898cf0da0d7cd3b8b88facf889bff619f3e9c781206",
+      "host_or_private_patterns_found": []
+    }
+  ]
+}

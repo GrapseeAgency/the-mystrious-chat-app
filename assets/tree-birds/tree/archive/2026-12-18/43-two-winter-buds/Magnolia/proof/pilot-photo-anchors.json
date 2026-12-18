@@ -1,0 +1,252 @@
+{
+ "parent": "650f209fdd3ebd73130647545c008f5fb8559c7f6b7895856ce880e32d6cee3f",
+ "native_sha": "650f209fdd3ebd73130647545c008f5fb8559c7f6b7895856ce880e32d6cee3f",
+ "scene": "01 • Magnolia | Orchard",
+ "observations": [
+  {
+   "frame": 1222,
+   "buds": 2,
+   "transforms_and_common_identity": "bea1d9457313122f005ad312171d73cd817994d9a9515ffa0553d289f2de6a1c",
+   "other_instances": "3d713b2a68c9cc45ffe046235a9e5baf8807e9217642936add28d950580a9f56",
+   "cameras": "aa2450cf0d6069662be8dbadcd710376695f5b33487beb79dfef2c3d9c9c02f9",
+   "direct_wood_litter_and_roots": "7804f007ba71e6007abd809a7ae05118af49c13efdfa9a2a82298eabe3064c0f",
+   "distinct_leaf_buds": {
+    "Field / Young tips": 2
+   },
+   "retained_original_count": 0,
+   "prototype_data": {
+    "Vegetative 01 • close winter hairs": {
+     "seat": "3aa9ea4f4a16aa308f6502cd1d581e9bf2de97640f5484ea6d870e249d73e0bb",
+     "vertices": "97f9fa3b9bee9a51fe0c450e8cd1c9685616a7ac1c1d8a17daf81f09aae24d6d",
+     "counts": [
+      3021,
+      3085,
+      1039
+     ],
+     "raw_identity": "01",
+     "vegetative": true
+    },
+    "Vegetative 03 • close winter hairs": {
+     "seat": "f5c6f01eebf3299cd57a4613a62201b2c639d699bbe0fd5dbe5e89a617dfd58d",
+     "vertices": "77471f4f9babccd5eac582981eea9675dc04c677e18810ef62134c027c7426df",
+     "counts": [
+      3021,
+      3085,
+      1039
+     ],
+     "raw_identity": "03",
+     "vegetative": true
+    }
+   }
+  },
+  {
+   "frame": 9564,
+   "buds": 6523,
+   "transforms_and_common_identity": "4445b8624f7977a15cd66ee4c280598843c6e1f2248282a4abea76d3ab727242",
+   "other_instances": "d4ac934fba35519f9ffc71f4f008ecb5837c5adcf6a14222eb29a25e2b93314e",
+   "cameras": "881f824f199fad26ce2cde9f88343260d3b0d864026f2bf91f3144d2e3e2c616",
+   "direct_wood_litter_and_roots": "9e35a062789cb2314e5af0bde41c70488fa4bf25a9058160ed904544f81fa0d7",
+   "distinct_leaf_buds": {
+    "Bud • winter casing": 45,
+    "Field / Spur casings": 34
+   },
+   "retained_original_count": 6444,
+   "prototype_data": {
+    "Bud 05 • casing and spur": {
+     "seat": "def7fe9bcd8d801929da0d821e759efc565aa450f2d463db55c2e6857fdbff7e",
+     "vertices": "5a02554bde2145214c3d39f1649bd5b49b8dc79656436dd6e50cd38de35b50a2",
+     "counts": [
+      3021,
+      3085,
+      1039
+     ],
+     "raw_identity": "05",
+     "vegetative": false
+    },
+    "Bud 02 • casing and spur": {
+     "seat": "d0552b611e363d375b12ec82ca8decf1cbf0699a27aa5f1cd77d3982e3d84c0e",
+     "vertices": "4f2b06833033db5f4abc310c2e4e237bc7c0cc3d4e2704fe3705802e2858273f",
+     "counts": [
+      3021,
+      3085,
+      1039
+     ],
+     "raw_identity": "02",
+     "vegetative": false
+    },
+    "Bud 01 • casing and spur": {
+     "seat": "3aa9ea4f4a16aa308f6502cd1d581e9bf2de97640f5484ea6d870e249d73e0bb",
+     "vertices": "edd8b4adbca7f8aa0542a1af9be4121a9a1e643b0e88fa771a691713534ac53c",
+     "counts": [
+      3021,
+      3085,
+      1039
+     ],
+     "raw_identity": "01",
+     "vegetative": false
+    },
+    "Bud 04 • casing and spur": {
+     "seat": "5c587fd8daf2e6f3080ccedc2b86a754ecbd4d38862c82976a7f623b14c60ace",
+     "vertices": "8165d496b3aa7118e71da941f52e7e20d224a3cf99c69fb00be69303fea34328",
+     "counts": [
+      3021,
+      3085,
+      1039
+     ],
+     "raw_identity": "04",
+     "vegetative": false
+    },
+    "Bud 00 • casing and spur": {
+     "seat": "6829b2fd8f225565ed3ca92e92f946d7804716f2bc31f312b8ce1ed5a5a438f9",
+     "vertices": "3ade5db5f9934e770c5d342d9eed6963c0b423d041c89ca9a6300c764f264f48",
+     "counts": [
+      3021,
+      3085,
+      1039
+     ],
+     "raw_identity": "00",
+     "vegetative": false
+    },
+    "Bud 03 • casing and spur": {
+     "seat": "f5c6f01eebf3299cd57a4613a62201b2c639d699bbe0fd5dbe5e89a617dfd58d",
+     "vertices": "3d3ec9984e74cf3b155b6a17ba9e257c6c1f8696a83e3d121be278c469edf899",
+     "counts": [
+      3021,
+      3085,
+      1039
+     ],
+     "raw_identity": "03",
+     "vegetative": false
+    },
+    "Vegetative 05 • close winter hairs": {
+     "seat": "def7fe9bcd8d801929da0d821e759efc565aa450f2d463db55c2e6857fdbff7e",
+     "vertices": "430fa62de8c09d1d9bffc1dfbf935a21d2b48dd52ab53474b8d24f38e299e7b6",
+     "counts": [
+      3021,
+      3085,
+      1039
+     ],
+     "raw_identity": "05",
+     "vegetative": true
+    },
+    "Vegetative 03 • close winter hairs": {
+     "seat": "f5c6f01eebf3299cd57a4613a62201b2c639d699bbe0fd5dbe5e89a617dfd58d",
+     "vertices": "6cc6b838690d5ecc10ecf6b0d5131f22297e10dbc0bfce42c5bb1abce67d2323",
+     "counts": [
+      3021,
+      3085,
+      1039
+     ],
+     "raw_identity": "03",
+     "vegetative": true
+    },
+    "Vegetative 02 • close winter hairs": {
+     "seat": "d0552b611e363d375b12ec82ca8decf1cbf0699a27aa5f1cd77d3982e3d84c0e",
+     "vertices": "bfa7c77ef67bad952e54bd53b08d6c02dab06ed63fa5feea6bd6ec05491410a4",
+     "counts": [
+      3021,
+      3085,
+      1039
+     ],
+     "raw_identity": "02",
+     "vegetative": true
+    },
+    "Vegetative 00 • close winter hairs": {
+     "seat": "6829b2fd8f225565ed3ca92e92f946d7804716f2bc31f312b8ce1ed5a5a438f9",
+     "vertices": "a75c85f5da3a189369281511db3bfd82ce63fcbbbb6e81a846a6143b4c581580",
+     "counts": [
+      3021,
+      3085,
+      1039
+     ],
+     "raw_identity": "00",
+     "vegetative": true
+    },
+    "Vegetative 04 • close winter hairs": {
+     "seat": "5c587fd8daf2e6f3080ccedc2b86a754ecbd4d38862c82976a7f623b14c60ace",
+     "vertices": "a3eb5247f6b8b704f24072c76808092a45073ea41f17e14394417ad67c011760",
+     "counts": [
+      3021,
+      3085,
+      1039
+     ],
+     "raw_identity": "04",
+     "vegetative": true
+    },
+    "Vegetative 01 • close winter hairs": {
+     "seat": "3aa9ea4f4a16aa308f6502cd1d581e9bf2de97640f5484ea6d870e249d73e0bb",
+     "vertices": "a938d91c0002a1be25409957c79729107d6593784fbf1cd59f5aabc308007214",
+     "counts": [
+      3021,
+      3085,
+      1039
+     ],
+     "raw_identity": "01",
+     "vegetative": true
+    }
+   }
+  }
+ ],
+ "matched_photo_anchors": {
+  "1222": {
+   "owner": "Field / Young tips",
+   "donor": "01",
+   "matrix": [
+    [
+     -0.13910481333732605,
+     8.702032209839672e-05,
+     -0.02071051299571991,
+     -0.03799673169851303
+    ],
+    [
+     7.974424079293385e-05,
+     -0.15221984684467316,
+     -0.0037172739394009113,
+     -0.03432480990886688
+    ],
+    [
+     -0.01112724281847477,
+     -0.0021787609439343214,
+     0.2588813602924347,
+     0.2652072012424469
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "9564": {
+   "owner": "Bud • winter casing",
+   "donor": "04",
+   "matrix": [
+    [
+     -0.07879011332988739,
+     0.29391738772392273,
+     0.0630825087428093,
+     -0.004116255324333906
+    ],
+    [
+     -0.2354537546634674,
+     -0.040287747979164124,
+     -0.3455696403980255,
+     -1.070465326309204
+    ],
+    [
+     -0.17937074601650238,
+     -0.07622136175632477,
+     0.42590776085853577,
+     2.9894638061523438
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ }
+}

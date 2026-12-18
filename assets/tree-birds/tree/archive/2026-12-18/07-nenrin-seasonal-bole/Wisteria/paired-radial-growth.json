@@ -1,0 +1,3694 @@
+{
+  "parent": "58b615e05782fac2f8d203bd7f8de9fd8afab84ee19897d564a2bdd4f4988566",
+  "portable": "69210b2a3c74d0e99a70acd08aa93acb73aec7de6107cf8e07989000be417684",
+  "actual_native_control_poses": {
+    "1": {
+      "stock_weight": 0.0,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 0,
+      "hidden_cached_position_hash_mismatch_only": [
+        "A · Wisteria | Root collar",
+        "Branch mark • 00",
+        "Branch mark • 01",
+        "Branch mark • 02",
+        "Branch mark • 03",
+        "Callused spur • 00",
+        "Callused spur • 01",
+        "Callused spur • 02",
+        "Callused spur • 03",
+        "Cambium · 00",
+        "Cambium · 01",
+        "Cambium · 02",
+        "Cambium · 03",
+        "Cambium · 04",
+        "Cambium · 05",
+        "Cambium · 06",
+        "Cambium · 07",
+        "Crevice · 0",
+        "Crevice · 1",
+        "Crevice · 2",
+        "Crevice · 3",
+        "Mature twin · 0",
+        "Mature twin · 1",
+        "Mature twin · 2",
+        "Mature twin · 3",
+        "Raised seam · 0",
+        "Raised seam · 1",
+        "Raised seam · 2",
+        "Raised seam · 3",
+        "Twining stem · 00",
+        "Twining stem · 01"
+      ]
+    },
+    "29": {
+      "stock_weight": 0.0,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 0,
+      "hidden_cached_position_hash_mismatch_only": [
+        "A · Wisteria | Root collar",
+        "Branch mark • 00",
+        "Branch mark • 01",
+        "Branch mark • 02",
+        "Branch mark • 03",
+        "Callused spur • 00",
+        "Callused spur • 01",
+        "Callused spur • 02",
+        "Callused spur • 03",
+        "Cambium · 00",
+        "Cambium · 01",
+        "Cambium · 02",
+        "Cambium · 03",
+        "Cambium · 04",
+        "Cambium · 05",
+        "Cambium · 06",
+        "Cambium · 07",
+        "Crevice · 0",
+        "Crevice · 1",
+        "Crevice · 2",
+        "Crevice · 3",
+        "Mature twin · 0",
+        "Mature twin · 1",
+        "Mature twin · 2",
+        "Mature twin · 3",
+        "Raised seam · 0",
+        "Raised seam · 1",
+        "Raised seam · 2",
+        "Raised seam · 3",
+        "Twining stem · 00",
+        "Twining stem · 01"
+      ]
+    },
+    "94": {
+      "stock_weight": 0.0,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 7,
+      "hidden_cached_position_hash_mismatch_only": [
+        "A · Wisteria | Root collar",
+        "Branch mark • 00",
+        "Branch mark • 01",
+        "Branch mark • 02",
+        "Branch mark • 03",
+        "Callused spur • 00",
+        "Callused spur • 01",
+        "Callused spur • 02",
+        "Callused spur • 03",
+        "Cambium · 05",
+        "Crevice · 0",
+        "Crevice · 1",
+        "Crevice · 2",
+        "Crevice · 3",
+        "Mature twin · 0",
+        "Mature twin · 1",
+        "Mature twin · 2",
+        "Mature twin · 3",
+        "Raised seam · 0",
+        "Raised seam · 1",
+        "Raised seam · 2",
+        "Raised seam · 3",
+        "Twining stem · 00",
+        "Twining stem · 01"
+      ]
+    },
+    "178": {
+      "stock_weight": 0.0,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 17,
+      "hidden_cached_position_hash_mismatch_only": [
+        "A · Wisteria | Root collar",
+        "Branch mark • 01",
+        "Branch mark • 02",
+        "Callused spur • 00",
+        "Callused spur • 01",
+        "Callused spur • 02",
+        "Callused spur • 03",
+        "Crevice · 2",
+        "Crevice · 3",
+        "Mature twin · 2",
+        "Mature twin · 3",
+        "Raised seam · 2",
+        "Raised seam · 3",
+        "Twining stem · 01"
+      ]
+    },
+    "217": {
+      "stock_weight": 0.0,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 21,
+      "hidden_cached_position_hash_mismatch_only": [
+        "A · Wisteria | Root collar",
+        "Branch mark • 01",
+        "Branch mark • 02",
+        "Callused spur • 00",
+        "Callused spur • 01",
+        "Callused spur • 02",
+        "Callused spur • 03",
+        "Crevice · 2",
+        "Mature twin · 2",
+        "Raised seam · 2"
+      ]
+    },
+    "320": {
+      "stock_weight": 0.0,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 26,
+      "hidden_cached_position_hash_mismatch_only": [
+        "A · Wisteria | Root collar",
+        "Callused spur • 00",
+        "Callused spur • 01",
+        "Callused spur • 02",
+        "Callused spur • 03"
+      ]
+    },
+    "420": {
+      "stock_weight": 0.0,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 26,
+      "hidden_cached_position_hash_mismatch_only": [
+        "A · Wisteria | Root collar",
+        "Callused spur • 00",
+        "Callused spur • 01",
+        "Callused spur • 02",
+        "Callused spur • 03"
+      ]
+    },
+    "526.9": {
+      "stock_weight": 0.0,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 29,
+      "hidden_cached_position_hash_mismatch_only": [
+        "A · Wisteria | Root collar",
+        "Callused spur • 03"
+      ]
+    },
+    "527": {
+      "stock_weight": 0.0,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 30,
+      "hidden_cached_position_hash_mismatch_only": [
+        "Callused spur • 03"
+      ]
+    },
+    "527.08": {
+      "stock_weight": 0.0,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 30,
+      "hidden_cached_position_hash_mismatch_only": [
+        "Callused spur • 03"
+      ]
+    },
+    "581": {
+      "stock_weight": 0.0,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 31,
+      "hidden_cached_position_hash_mismatch_only": []
+    },
+    "622": {
+      "stock_weight": 0.0,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 31,
+      "hidden_cached_position_hash_mismatch_only": []
+    },
+    "656": {
+      "stock_weight": 0.0,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 31,
+      "hidden_cached_position_hash_mismatch_only": []
+    },
+    "675.9": {
+      "stock_weight": 0.0,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 31,
+      "hidden_cached_position_hash_mismatch_only": []
+    },
+    "676": {
+      "stock_weight": 0.0,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 31,
+      "hidden_cached_position_hash_mismatch_only": []
+    },
+    "676.1": {
+      "stock_weight": 1.1692218878682027e-09,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 0,
+      "hidden_cached_position_hash_mismatch_only": []
+    },
+    "695": {
+      "stock_weight": 0.006864449668289835,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 0,
+      "hidden_cached_position_hash_mismatch_only": []
+    },
+    "726": {
+      "stock_weight": 0.0943677588317896,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 0,
+      "hidden_cached_position_hash_mismatch_only": []
+    },
+    "762": {
+      "stock_weight": 0.32874137371433276,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 0,
+      "hidden_cached_position_hash_mismatch_only": []
+    },
+    "810": {
+      "stock_weight": 0.6704052713227163,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 0,
+      "hidden_cached_position_hash_mismatch_only": []
+    },
+    "846": {
+      "stock_weight": 0.7831355503317099,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 0,
+      "hidden_cached_position_hash_mismatch_only": []
+    },
+    "865": {
+      "stock_weight": 0.79,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 0,
+      "hidden_cached_position_hash_mismatch_only": []
+    },
+    "890": {
+      "stock_weight": 0.79,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 0,
+      "hidden_cached_position_hash_mismatch_only": []
+    },
+    "910": {
+      "stock_weight": 0.79,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 0,
+      "hidden_cached_position_hash_mismatch_only": []
+    },
+    "956": {
+      "stock_weight": 0.79,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 0,
+      "hidden_cached_position_hash_mismatch_only": []
+    },
+    "978": {
+      "stock_weight": 0.79,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 0,
+      "hidden_cached_position_hash_mismatch_only": []
+    },
+    "999": {
+      "stock_weight": 0.79,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 0,
+      "hidden_cached_position_hash_mismatch_only": []
+    },
+    "1016": {
+      "stock_weight": 0.79,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 0,
+      "hidden_cached_position_hash_mismatch_only": []
+    },
+    "1018": {
+      "stock_weight": 0.79,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 0,
+      "hidden_cached_position_hash_mismatch_only": []
+    },
+    "1028": {
+      "stock_weight": 0.7941886310295214,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 0,
+      "hidden_cached_position_hash_mismatch_only": []
+    },
+    "1063": {
+      "stock_weight": 0.936259500305124,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 0,
+      "hidden_cached_position_hash_mismatch_only": []
+    },
+    "1084": {
+      "stock_weight": 0.9977583188683622,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 0,
+      "hidden_cached_position_hash_mismatch_only": []
+    },
+    "1092": {
+      "stock_weight": 1.0,
+      "inherited_camera_count": 6,
+      "native_coupled_surfaces": 31,
+      "visible_pose_exact_before_new_growth": 0,
+      "hidden_cached_position_hash_mismatch_only": []
+    }
+  },
+  "winter_poses_identical": 8,
+  "exact_visible_pre_growth_surface_poses": 341,
+  "hidden_non_rendered_evaluated_cache_only_mismatches": 124,
+  "visibility_note": "Before new growth, all original visible woody positions and original camera matrices match exactly. Reported cache-hash differences occur only in objects natively marked hide_render in both editors, with identical topology, transform, colour and saved mesh, actions and shape-key lineage. They do not create a visible early growth change.",
+  "mature_native_radial_growth": {
+    "676.1": {
+      "radial_peak_mm": 0.0,
+      "active_vertices": 0,
+      "representative_world_bounds_by_height": [
+        {
+          "height_center_m": 0.23,
+          "original_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ],
+          "grown_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ]
+        },
+        {
+          "height_center_m": 0.37,
+          "original_xy_span_mm": [
+            174.46830356493592,
+            138.2875293493271
+          ],
+          "grown_xy_span_mm": [
+            174.46830356493592,
+            138.2875293493271
+          ]
+        },
+        {
+          "height_center_m": 0.53,
+          "original_xy_span_mm": [
+            142.79582351446152,
+            138.5815069079399
+          ],
+          "grown_xy_span_mm": [
+            142.79582351446152,
+            138.5815069079399
+          ]
+        },
+        {
+          "height_center_m": 0.7,
+          "original_xy_span_mm": [
+            123.85118752717972,
+            145.22581920027733
+          ],
+          "grown_xy_span_mm": [
+            123.85118752717972,
+            145.22581920027733
+          ]
+        },
+        {
+          "height_center_m": 0.89,
+          "original_xy_span_mm": [
+            128.8580857217312,
+            129.19945642352104
+          ],
+          "grown_xy_span_mm": [
+            128.8580857217312,
+            129.19945642352104
+          ]
+        },
+        {
+          "height_center_m": 1.08,
+          "original_xy_span_mm": [
+            145.24434600025415,
+            122.68353253602982
+          ],
+          "grown_xy_span_mm": [
+            145.24434600025415,
+            122.68353253602982
+          ]
+        },
+        {
+          "height_center_m": 1.27,
+          "original_xy_span_mm": [
+            142.27605983614922,
+            92.07313507795334
+          ],
+          "grown_xy_span_mm": [
+            142.27605983614922,
+            92.07313507795334
+          ]
+        },
+        {
+          "height_center_m": 1.46,
+          "original_xy_span_mm": [
+            129.52448427677155,
+            118.12029033899307
+          ],
+          "grown_xy_span_mm": [
+            129.52448427677155,
+            118.12029033899307
+          ]
+        },
+        {
+          "height_center_m": 1.65,
+          "original_xy_span_mm": [
+            88.13934773206711,
+            153.7024900317192
+          ],
+          "grown_xy_span_mm": [
+            88.13934773206711,
+            153.7024900317192
+          ]
+        },
+        {
+          "height_center_m": 1.88,
+          "original_xy_span_mm": [
+            128.2260944135487,
+            101.41627234406769
+          ],
+          "grown_xy_span_mm": [
+            128.2260944135487,
+            101.41627234406769
+          ]
+        },
+        {
+          "height_center_m": 2.12,
+          "original_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ],
+          "grown_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ]
+        }
+      ]
+    },
+    "695": {
+      "radial_peak_mm": 0.04629053654519828,
+      "active_vertices": 67,
+      "representative_world_bounds_by_height": [
+        {
+          "height_center_m": 0.23,
+          "original_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ],
+          "grown_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ]
+        },
+        {
+          "height_center_m": 0.37,
+          "original_xy_span_mm": [
+            174.46830356493592,
+            138.2875293493271
+          ],
+          "grown_xy_span_mm": [
+            174.4788340292871,
+            138.2935233414173
+          ]
+        },
+        {
+          "height_center_m": 0.53,
+          "original_xy_span_mm": [
+            142.79582351446152,
+            138.5815069079399
+          ],
+          "grown_xy_span_mm": [
+            142.8297832608223,
+            138.62450048327446
+          ]
+        },
+        {
+          "height_center_m": 0.7,
+          "original_xy_span_mm": [
+            123.85118752717972,
+            145.22581920027733
+          ],
+          "grown_xy_span_mm": [
+            123.89086931943893,
+            145.2539600431919
+          ]
+        },
+        {
+          "height_center_m": 0.89,
+          "original_xy_span_mm": [
+            128.8580857217312,
+            129.19945642352104
+          ],
+          "grown_xy_span_mm": [
+            128.8772188127041,
+            129.22631949186325
+          ]
+        },
+        {
+          "height_center_m": 1.08,
+          "original_xy_span_mm": [
+            145.24434600025415,
+            122.68353253602982
+          ],
+          "grown_xy_span_mm": [
+            145.24434600025415,
+            122.6976290345192
+          ]
+        },
+        {
+          "height_center_m": 1.27,
+          "original_xy_span_mm": [
+            142.27605983614922,
+            92.07313507795334
+          ],
+          "grown_xy_span_mm": [
+            142.27605983614922,
+            92.0843705534935
+          ]
+        },
+        {
+          "height_center_m": 1.46,
+          "original_xy_span_mm": [
+            129.52448427677155,
+            118.12029033899307
+          ],
+          "grown_xy_span_mm": [
+            129.5425444841385,
+            118.13909560441971
+          ]
+        },
+        {
+          "height_center_m": 1.65,
+          "original_xy_span_mm": [
+            88.13934773206711,
+            153.7024900317192
+          ],
+          "grown_xy_span_mm": [
+            88.15517276525497,
+            153.72232347726822
+          ]
+        },
+        {
+          "height_center_m": 1.88,
+          "original_xy_span_mm": [
+            128.2260944135487,
+            101.41627234406769
+          ],
+          "grown_xy_span_mm": [
+            128.22791747748852,
+            101.41738248057663
+          ]
+        },
+        {
+          "height_center_m": 2.12,
+          "original_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ],
+          "grown_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ]
+        }
+      ]
+    },
+    "726": {
+      "radial_peak_mm": 0.6364058967456067,
+      "active_vertices": 449,
+      "representative_world_bounds_by_height": [
+        {
+          "height_center_m": 0.23,
+          "original_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ],
+          "grown_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ]
+        },
+        {
+          "height_center_m": 0.37,
+          "original_xy_span_mm": [
+            174.46830356493592,
+            138.2875293493271
+          ],
+          "grown_xy_span_mm": [
+            174.613066483289,
+            138.36994767189026
+          ]
+        },
+        {
+          "height_center_m": 0.53,
+          "original_xy_span_mm": [
+            142.79582351446152,
+            138.5815069079399
+          ],
+          "grown_xy_span_mm": [
+            143.26267689466476,
+            139.17261734604836
+          ]
+        },
+        {
+          "height_center_m": 0.7,
+          "original_xy_span_mm": [
+            123.85118752717972,
+            145.22581920027733
+          ],
+          "grown_xy_span_mm": [
+            124.39671158790588,
+            145.6126794219017
+          ]
+        },
+        {
+          "height_center_m": 0.89,
+          "original_xy_span_mm": [
+            128.8580857217312,
+            129.19945642352104
+          ],
+          "grown_xy_span_mm": [
+            129.1210912168026,
+            129.5687910169363
+          ]
+        },
+        {
+          "height_center_m": 1.08,
+          "original_xy_span_mm": [
+            145.24434600025415,
+            122.68353253602982
+          ],
+          "grown_xy_span_mm": [
+            145.24434600025415,
+            122.87736684083939
+          ]
+        },
+        {
+          "height_center_m": 1.27,
+          "original_xy_span_mm": [
+            142.27605983614922,
+            92.07313507795334
+          ],
+          "grown_xy_span_mm": [
+            142.27605983614922,
+            92.22768992185593
+          ]
+        },
+        {
+          "height_center_m": 1.46,
+          "original_xy_span_mm": [
+            129.52448427677155,
+            118.12029033899307
+          ],
+          "grown_xy_span_mm": [
+            129.77278232574463,
+            118.37878823280334
+          ]
+        },
+        {
+          "height_center_m": 1.65,
+          "original_xy_span_mm": [
+            88.13934773206711,
+            153.7024900317192
+          ],
+          "grown_xy_span_mm": [
+            88.35694938898087,
+            153.97514402866364
+          ]
+        },
+        {
+          "height_center_m": 1.88,
+          "original_xy_span_mm": [
+            128.2260944135487,
+            101.41627234406769
+          ],
+          "grown_xy_span_mm": [
+            128.25115607120097,
+            101.4315013308078
+          ]
+        },
+        {
+          "height_center_m": 2.12,
+          "original_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ],
+          "grown_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ]
+        }
+      ]
+    },
+    "762": {
+      "radial_peak_mm": 2.2169958611062177,
+      "active_vertices": 529,
+      "representative_world_bounds_by_height": [
+        {
+          "height_center_m": 0.23,
+          "original_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ],
+          "grown_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ]
+        },
+        {
+          "height_center_m": 0.37,
+          "original_xy_span_mm": [
+            174.46830356493592,
+            138.2875293493271
+          ],
+          "grown_xy_span_mm": [
+            174.97260309755802,
+            138.57464864850044
+          ]
+        },
+        {
+          "height_center_m": 0.53,
+          "original_xy_span_mm": [
+            142.79582351446152,
+            138.5815069079399
+          ],
+          "grown_xy_span_mm": [
+            144.42215114831924,
+            140.64069837331772
+          ]
+        },
+        {
+          "height_center_m": 0.7,
+          "original_xy_span_mm": [
+            123.85118752717972,
+            145.22581920027733
+          ],
+          "grown_xy_span_mm": [
+            125.75159221887589,
+            146.57350070774555
+          ]
+        },
+        {
+          "height_center_m": 0.89,
+          "original_xy_span_mm": [
+            128.8580857217312,
+            129.19945642352104
+          ],
+          "grown_xy_span_mm": [
+            129.7742985188961,
+            130.48607856035233
+          ]
+        },
+        {
+          "height_center_m": 1.08,
+          "original_xy_span_mm": [
+            145.24434600025415,
+            122.68353253602982
+          ],
+          "grown_xy_span_mm": [
+            145.24434600025415,
+            123.35876375436783
+          ]
+        },
+        {
+          "height_center_m": 1.27,
+          "original_xy_span_mm": [
+            142.27605983614922,
+            92.07313507795334
+          ],
+          "grown_xy_span_mm": [
+            142.27605983614922,
+            92.61155873537064
+          ]
+        },
+        {
+          "height_center_m": 1.46,
+          "original_xy_span_mm": [
+            129.52448427677155,
+            118.12029033899307
+          ],
+          "grown_xy_span_mm": [
+            130.38945198059082,
+            119.02080476284027
+          ]
+        },
+        {
+          "height_center_m": 1.65,
+          "original_xy_span_mm": [
+            88.13934773206711,
+            153.7024900317192
+          ],
+          "grown_xy_span_mm": [
+            88.89741450548172,
+            154.65231239795685
+          ]
+        },
+        {
+          "height_center_m": 1.88,
+          "original_xy_span_mm": [
+            128.2260944135487,
+            101.41627234406769
+          ],
+          "grown_xy_span_mm": [
+            128.3133993856609,
+            101.46932047791779
+          ]
+        },
+        {
+          "height_center_m": 2.12,
+          "original_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ],
+          "grown_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ]
+        }
+      ]
+    },
+    "810": {
+      "radial_peak_mm": 4.521139778064482,
+      "active_vertices": 581,
+      "representative_world_bounds_by_height": [
+        {
+          "height_center_m": 0.23,
+          "original_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ],
+          "grown_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ]
+        },
+        {
+          "height_center_m": 0.37,
+          "original_xy_span_mm": [
+            174.46830356493592,
+            138.2875293493271
+          ],
+          "grown_xy_span_mm": [
+            175.4967262968421,
+            138.87305557727814
+          ]
+        },
+        {
+          "height_center_m": 0.53,
+          "original_xy_span_mm": [
+            142.79582351446152,
+            138.5815069079399
+          ],
+          "grown_xy_span_mm": [
+            146.34936302900314,
+            142.7808441221714
+          ]
+        },
+        {
+          "height_center_m": 0.7,
+          "original_xy_span_mm": [
+            123.85118752717972,
+            145.22581920027733
+          ],
+          "grown_xy_span_mm": [
+            127.72670388221741,
+            147.9741521179676
+          ]
+        },
+        {
+          "height_center_m": 0.89,
+          "original_xy_span_mm": [
+            128.8580857217312,
+            129.19945642352104
+          ],
+          "grown_xy_span_mm": [
+            130.72652369737625,
+            132.1629285812378
+          ]
+        },
+        {
+          "height_center_m": 1.08,
+          "original_xy_span_mm": [
+            145.24434600025415,
+            122.68353253602982
+          ],
+          "grown_xy_span_mm": [
+            145.24434600025415,
+            124.06053394079208
+          ]
+        },
+        {
+          "height_center_m": 1.27,
+          "original_xy_span_mm": [
+            142.27605983614922,
+            92.07313507795334
+          ],
+          "grown_xy_span_mm": [
+            142.27605983614922,
+            93.1711420416832
+          ]
+        },
+        {
+          "height_center_m": 1.46,
+          "original_xy_span_mm": [
+            129.52448427677155,
+            118.12029033899307
+          ],
+          "grown_xy_span_mm": [
+            131.28897547721863,
+            119.95671689510345
+          ]
+        },
+        {
+          "height_center_m": 1.65,
+          "original_xy_span_mm": [
+            88.13934773206711,
+            153.7024900317192
+          ],
+          "grown_xy_span_mm": [
+            89.68526870012283,
+            155.63947707414627
+          ]
+        },
+        {
+          "height_center_m": 1.88,
+          "original_xy_span_mm": [
+            128.2260944135487,
+            101.41627234406769
+          ],
+          "grown_xy_span_mm": [
+            128.40413628146052,
+            101.52446222491562
+          ]
+        },
+        {
+          "height_center_m": 2.12,
+          "original_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ],
+          "grown_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ]
+        }
+      ]
+    },
+    "846": {
+      "radial_peak_mm": 5.281381339027753,
+      "active_vertices": 591,
+      "representative_world_bounds_by_height": [
+        {
+          "height_center_m": 0.23,
+          "original_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ],
+          "grown_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ]
+        },
+        {
+          "height_center_m": 0.37,
+          "original_xy_span_mm": [
+            174.46830356493592,
+            138.2875293493271
+          ],
+          "grown_xy_span_mm": [
+            175.669657997787,
+            138.9715112745762
+          ]
+        },
+        {
+          "height_center_m": 0.53,
+          "original_xy_span_mm": [
+            142.79582351446152,
+            138.5815069079399
+          ],
+          "grown_xy_span_mm": [
+            147.00835198163986,
+            143.48696917295456
+          ]
+        },
+        {
+          "height_center_m": 0.7,
+          "original_xy_span_mm": [
+            123.85118752717972,
+            145.22581920027733
+          ],
+          "grown_xy_span_mm": [
+            128.37837636470795,
+            148.4362930059433
+          ]
+        },
+        {
+          "height_center_m": 0.89,
+          "original_xy_span_mm": [
+            128.8580857217312,
+            129.19945642352104
+          ],
+          "grown_xy_span_mm": [
+            131.04070723056793,
+            132.82366655766964
+          ]
+        },
+        {
+          "height_center_m": 1.08,
+          "original_xy_span_mm": [
+            145.24434600025415,
+            122.68353253602982
+          ],
+          "grown_xy_span_mm": [
+            145.24434600025415,
+            124.29206818342209
+          ]
+        },
+        {
+          "height_center_m": 1.27,
+          "original_xy_span_mm": [
+            142.27605983614922,
+            92.07313507795334
+          ],
+          "grown_xy_span_mm": [
+            142.27605983614922,
+            93.35576742887497
+          ]
+        },
+        {
+          "height_center_m": 1.46,
+          "original_xy_span_mm": [
+            129.52448427677155,
+            118.12029033899307
+          ],
+          "grown_xy_span_mm": [
+            131.62469863891602,
+            120.26551738381386
+          ]
+        },
+        {
+          "height_center_m": 1.65,
+          "original_xy_span_mm": [
+            88.13934773206711,
+            153.7024900317192
+          ],
+          "grown_xy_span_mm": [
+            89.94521200656891,
+            155.9651866555214
+          ]
+        },
+        {
+          "height_center_m": 1.88,
+          "original_xy_span_mm": [
+            128.2260944135487,
+            101.41627234406769
+          ],
+          "grown_xy_span_mm": [
+            128.43407434411347,
+            101.54264909215271
+          ]
+        },
+        {
+          "height_center_m": 2.12,
+          "original_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ],
+          "grown_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ]
+        }
+      ]
+    },
+    "865": {
+      "radial_peak_mm": 5.32767845192368,
+      "active_vertices": 593,
+      "representative_world_bounds_by_height": [
+        {
+          "height_center_m": 0.23,
+          "original_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ],
+          "grown_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ]
+        },
+        {
+          "height_center_m": 0.37,
+          "original_xy_span_mm": [
+            174.46830356493592,
+            138.2875293493271
+          ],
+          "grown_xy_span_mm": [
+            175.68018846213818,
+            138.9775089919567
+          ]
+        },
+        {
+          "height_center_m": 0.53,
+          "original_xy_span_mm": [
+            142.79582351446152,
+            138.5815069079399
+          ],
+          "grown_xy_span_mm": [
+            147.0484808087349,
+            143.5299701988697
+          ]
+        },
+        {
+          "height_center_m": 0.7,
+          "original_xy_span_mm": [
+            123.85118752717972,
+            145.22581920027733
+          ],
+          "grown_xy_span_mm": [
+            128.41806560754776,
+            148.46443384885788
+          ]
+        },
+        {
+          "height_center_m": 0.89,
+          "original_xy_span_mm": [
+            128.8580857217312,
+            129.19945642352104
+          ],
+          "grown_xy_span_mm": [
+            131.05984032154083,
+            132.86389596760273
+          ]
+        },
+        {
+          "height_center_m": 1.08,
+          "original_xy_span_mm": [
+            145.24434600025415,
+            122.68353253602982
+          ],
+          "grown_xy_span_mm": [
+            145.24434600025415,
+            124.30617958307266
+          ]
+        },
+        {
+          "height_center_m": 1.27,
+          "original_xy_span_mm": [
+            142.27605983614922,
+            92.07313507795334
+          ],
+          "grown_xy_span_mm": [
+            142.27605983614922,
+            93.36701780557632
+          ]
+        },
+        {
+          "height_center_m": 1.46,
+          "original_xy_span_mm": [
+            129.52448427677155,
+            118.12029033899307
+          ],
+          "grown_xy_span_mm": [
+            131.64514303207397,
+            120.2843226492405
+          ]
+        },
+        {
+          "height_center_m": 1.65,
+          "original_xy_span_mm": [
+            88.13934773206711,
+            153.7024900317192
+          ],
+          "grown_xy_span_mm": [
+            89.96105939149857,
+            155.9850201010704
+          ]
+        },
+        {
+          "height_center_m": 1.88,
+          "original_xy_span_mm": [
+            128.2260944135487,
+            101.41627234406769
+          ],
+          "grown_xy_span_mm": [
+            128.43589740805328,
+            101.54375922866166
+          ]
+        },
+        {
+          "height_center_m": 2.12,
+          "original_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ],
+          "grown_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ]
+        }
+      ]
+    },
+    "890": {
+      "radial_peak_mm": 5.32767845192368,
+      "active_vertices": 593,
+      "representative_world_bounds_by_height": [
+        {
+          "height_center_m": 0.23,
+          "original_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ],
+          "grown_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ]
+        },
+        {
+          "height_center_m": 0.37,
+          "original_xy_span_mm": [
+            174.46830356493592,
+            138.2875293493271
+          ],
+          "grown_xy_span_mm": [
+            175.68018846213818,
+            138.9775089919567
+          ]
+        },
+        {
+          "height_center_m": 0.53,
+          "original_xy_span_mm": [
+            142.79582351446152,
+            138.5815069079399
+          ],
+          "grown_xy_span_mm": [
+            147.0484808087349,
+            143.5299701988697
+          ]
+        },
+        {
+          "height_center_m": 0.7,
+          "original_xy_span_mm": [
+            123.85118752717972,
+            145.22581920027733
+          ],
+          "grown_xy_span_mm": [
+            128.41806560754776,
+            148.46443384885788
+          ]
+        },
+        {
+          "height_center_m": 0.89,
+          "original_xy_span_mm": [
+            128.8580857217312,
+            129.19945642352104
+          ],
+          "grown_xy_span_mm": [
+            131.05984032154083,
+            132.86389596760273
+          ]
+        },
+        {
+          "height_center_m": 1.08,
+          "original_xy_span_mm": [
+            145.24434600025415,
+            122.68353253602982
+          ],
+          "grown_xy_span_mm": [
+            145.24434600025415,
+            124.30617958307266
+          ]
+        },
+        {
+          "height_center_m": 1.27,
+          "original_xy_span_mm": [
+            142.27605983614922,
+            92.07313507795334
+          ],
+          "grown_xy_span_mm": [
+            142.27605983614922,
+            93.36701780557632
+          ]
+        },
+        {
+          "height_center_m": 1.46,
+          "original_xy_span_mm": [
+            129.52448427677155,
+            118.12029033899307
+          ],
+          "grown_xy_span_mm": [
+            131.64514303207397,
+            120.2843226492405
+          ]
+        },
+        {
+          "height_center_m": 1.65,
+          "original_xy_span_mm": [
+            88.13934773206711,
+            153.7024900317192
+          ],
+          "grown_xy_span_mm": [
+            89.96105939149857,
+            155.9850201010704
+          ]
+        },
+        {
+          "height_center_m": 1.88,
+          "original_xy_span_mm": [
+            128.2260944135487,
+            101.41627234406769
+          ],
+          "grown_xy_span_mm": [
+            128.43589740805328,
+            101.54375922866166
+          ]
+        },
+        {
+          "height_center_m": 2.12,
+          "original_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ],
+          "grown_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ]
+        }
+      ]
+    },
+    "910": {
+      "radial_peak_mm": 5.32767845192368,
+      "active_vertices": 593,
+      "representative_world_bounds_by_height": [
+        {
+          "height_center_m": 0.23,
+          "original_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ],
+          "grown_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ]
+        },
+        {
+          "height_center_m": 0.37,
+          "original_xy_span_mm": [
+            174.46830356493592,
+            138.2875293493271
+          ],
+          "grown_xy_span_mm": [
+            175.68018846213818,
+            138.9775089919567
+          ]
+        },
+        {
+          "height_center_m": 0.53,
+          "original_xy_span_mm": [
+            142.79582351446152,
+            138.5815069079399
+          ],
+          "grown_xy_span_mm": [
+            147.0484808087349,
+            143.5299701988697
+          ]
+        },
+        {
+          "height_center_m": 0.7,
+          "original_xy_span_mm": [
+            123.85118752717972,
+            145.22581920027733
+          ],
+          "grown_xy_span_mm": [
+            128.41806560754776,
+            148.46443384885788
+          ]
+        },
+        {
+          "height_center_m": 0.89,
+          "original_xy_span_mm": [
+            128.8580857217312,
+            129.19945642352104
+          ],
+          "grown_xy_span_mm": [
+            131.05984032154083,
+            132.86389596760273
+          ]
+        },
+        {
+          "height_center_m": 1.08,
+          "original_xy_span_mm": [
+            145.24434600025415,
+            122.68353253602982
+          ],
+          "grown_xy_span_mm": [
+            145.24434600025415,
+            124.30617958307266
+          ]
+        },
+        {
+          "height_center_m": 1.27,
+          "original_xy_span_mm": [
+            142.27605983614922,
+            92.07313507795334
+          ],
+          "grown_xy_span_mm": [
+            142.27605983614922,
+            93.36701780557632
+          ]
+        },
+        {
+          "height_center_m": 1.46,
+          "original_xy_span_mm": [
+            129.52448427677155,
+            118.12029033899307
+          ],
+          "grown_xy_span_mm": [
+            131.64514303207397,
+            120.2843226492405
+          ]
+        },
+        {
+          "height_center_m": 1.65,
+          "original_xy_span_mm": [
+            88.13934773206711,
+            153.7024900317192
+          ],
+          "grown_xy_span_mm": [
+            89.96105939149857,
+            155.9850201010704
+          ]
+        },
+        {
+          "height_center_m": 1.88,
+          "original_xy_span_mm": [
+            128.2260944135487,
+            101.41627234406769
+          ],
+          "grown_xy_span_mm": [
+            128.43589740805328,
+            101.54375922866166
+          ]
+        },
+        {
+          "height_center_m": 2.12,
+          "original_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ],
+          "grown_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ]
+        }
+      ]
+    },
+    "956": {
+      "radial_peak_mm": 5.32767845192368,
+      "active_vertices": 593,
+      "representative_world_bounds_by_height": [
+        {
+          "height_center_m": 0.23,
+          "original_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ],
+          "grown_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ]
+        },
+        {
+          "height_center_m": 0.37,
+          "original_xy_span_mm": [
+            174.46830356493592,
+            138.2875293493271
+          ],
+          "grown_xy_span_mm": [
+            175.68018846213818,
+            138.9775089919567
+          ]
+        },
+        {
+          "height_center_m": 0.53,
+          "original_xy_span_mm": [
+            142.79582351446152,
+            138.5815069079399
+          ],
+          "grown_xy_span_mm": [
+            147.0484808087349,
+            143.5299701988697
+          ]
+        },
+        {
+          "height_center_m": 0.7,
+          "original_xy_span_mm": [
+            123.85118752717972,
+            145.22581920027733
+          ],
+          "grown_xy_span_mm": [
+            128.41806560754776,
+            148.46443384885788
+          ]
+        },
+        {
+          "height_center_m": 0.89,
+          "original_xy_span_mm": [
+            128.8580857217312,
+            129.19945642352104
+          ],
+          "grown_xy_span_mm": [
+            131.05984032154083,
+            132.86389596760273
+          ]
+        },
+        {
+          "height_center_m": 1.08,
+          "original_xy_span_mm": [
+            145.24434600025415,
+            122.68353253602982
+          ],
+          "grown_xy_span_mm": [
+            145.24434600025415,
+            124.30617958307266
+          ]
+        },
+        {
+          "height_center_m": 1.27,
+          "original_xy_span_mm": [
+            142.27605983614922,
+            92.07313507795334
+          ],
+          "grown_xy_span_mm": [
+            142.27605983614922,
+            93.36701780557632
+          ]
+        },
+        {
+          "height_center_m": 1.46,
+          "original_xy_span_mm": [
+            129.52448427677155,
+            118.12029033899307
+          ],
+          "grown_xy_span_mm": [
+            131.64514303207397,
+            120.2843226492405
+          ]
+        },
+        {
+          "height_center_m": 1.65,
+          "original_xy_span_mm": [
+            88.13934773206711,
+            153.7024900317192
+          ],
+          "grown_xy_span_mm": [
+            89.96105939149857,
+            155.9850201010704
+          ]
+        },
+        {
+          "height_center_m": 1.88,
+          "original_xy_span_mm": [
+            128.2260944135487,
+            101.41627234406769
+          ],
+          "grown_xy_span_mm": [
+            128.43589740805328,
+            101.54375922866166
+          ]
+        },
+        {
+          "height_center_m": 2.12,
+          "original_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ],
+          "grown_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ]
+        }
+      ]
+    },
+    "978": {
+      "radial_peak_mm": 5.32767845192368,
+      "active_vertices": 593,
+      "representative_world_bounds_by_height": [
+        {
+          "height_center_m": 0.23,
+          "original_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ],
+          "grown_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ]
+        },
+        {
+          "height_center_m": 0.37,
+          "original_xy_span_mm": [
+            174.46830356493592,
+            138.2875293493271
+          ],
+          "grown_xy_span_mm": [
+            175.68018846213818,
+            138.9775089919567
+          ]
+        },
+        {
+          "height_center_m": 0.53,
+          "original_xy_span_mm": [
+            142.79582351446152,
+            138.5815069079399
+          ],
+          "grown_xy_span_mm": [
+            147.0484808087349,
+            143.5299701988697
+          ]
+        },
+        {
+          "height_center_m": 0.7,
+          "original_xy_span_mm": [
+            123.85118752717972,
+            145.22581920027733
+          ],
+          "grown_xy_span_mm": [
+            128.41806560754776,
+            148.46443384885788
+          ]
+        },
+        {
+          "height_center_m": 0.89,
+          "original_xy_span_mm": [
+            128.8580857217312,
+            129.19945642352104
+          ],
+          "grown_xy_span_mm": [
+            131.05984032154083,
+            132.86389596760273
+          ]
+        },
+        {
+          "height_center_m": 1.08,
+          "original_xy_span_mm": [
+            145.24434600025415,
+            122.68353253602982
+          ],
+          "grown_xy_span_mm": [
+            145.24434600025415,
+            124.30617958307266
+          ]
+        },
+        {
+          "height_center_m": 1.27,
+          "original_xy_span_mm": [
+            142.27605983614922,
+            92.07313507795334
+          ],
+          "grown_xy_span_mm": [
+            142.27605983614922,
+            93.36701780557632
+          ]
+        },
+        {
+          "height_center_m": 1.46,
+          "original_xy_span_mm": [
+            129.52448427677155,
+            118.12029033899307
+          ],
+          "grown_xy_span_mm": [
+            131.64514303207397,
+            120.2843226492405
+          ]
+        },
+        {
+          "height_center_m": 1.65,
+          "original_xy_span_mm": [
+            88.13934773206711,
+            153.7024900317192
+          ],
+          "grown_xy_span_mm": [
+            89.96105939149857,
+            155.9850201010704
+          ]
+        },
+        {
+          "height_center_m": 1.88,
+          "original_xy_span_mm": [
+            128.2260944135487,
+            101.41627234406769
+          ],
+          "grown_xy_span_mm": [
+            128.43589740805328,
+            101.54375922866166
+          ]
+        },
+        {
+          "height_center_m": 2.12,
+          "original_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ],
+          "grown_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ]
+        }
+      ]
+    },
+    "999": {
+      "radial_peak_mm": 5.32767845192368,
+      "active_vertices": 593,
+      "representative_world_bounds_by_height": [
+        {
+          "height_center_m": 0.23,
+          "original_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ],
+          "grown_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ]
+        },
+        {
+          "height_center_m": 0.37,
+          "original_xy_span_mm": [
+            174.46830356493592,
+            138.2875293493271
+          ],
+          "grown_xy_span_mm": [
+            175.68018846213818,
+            138.9775089919567
+          ]
+        },
+        {
+          "height_center_m": 0.53,
+          "original_xy_span_mm": [
+            142.79582351446152,
+            138.5815069079399
+          ],
+          "grown_xy_span_mm": [
+            147.0484808087349,
+            143.5299701988697
+          ]
+        },
+        {
+          "height_center_m": 0.7,
+          "original_xy_span_mm": [
+            123.85118752717972,
+            145.22581920027733
+          ],
+          "grown_xy_span_mm": [
+            128.41806560754776,
+            148.46443384885788
+          ]
+        },
+        {
+          "height_center_m": 0.89,
+          "original_xy_span_mm": [
+            128.8580857217312,
+            129.19945642352104
+          ],
+          "grown_xy_span_mm": [
+            131.05984032154083,
+            132.86389596760273
+          ]
+        },
+        {
+          "height_center_m": 1.08,
+          "original_xy_span_mm": [
+            145.24434600025415,
+            122.68353253602982
+          ],
+          "grown_xy_span_mm": [
+            145.24434600025415,
+            124.30617958307266
+          ]
+        },
+        {
+          "height_center_m": 1.27,
+          "original_xy_span_mm": [
+            142.27605983614922,
+            92.07313507795334
+          ],
+          "grown_xy_span_mm": [
+            142.27605983614922,
+            93.36701780557632
+          ]
+        },
+        {
+          "height_center_m": 1.46,
+          "original_xy_span_mm": [
+            129.52448427677155,
+            118.12029033899307
+          ],
+          "grown_xy_span_mm": [
+            131.64514303207397,
+            120.2843226492405
+          ]
+        },
+        {
+          "height_center_m": 1.65,
+          "original_xy_span_mm": [
+            88.13934773206711,
+            153.7024900317192
+          ],
+          "grown_xy_span_mm": [
+            89.96105939149857,
+            155.9850201010704
+          ]
+        },
+        {
+          "height_center_m": 1.88,
+          "original_xy_span_mm": [
+            128.2260944135487,
+            101.41627234406769
+          ],
+          "grown_xy_span_mm": [
+            128.43589740805328,
+            101.54375922866166
+          ]
+        },
+        {
+          "height_center_m": 2.12,
+          "original_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ],
+          "grown_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ]
+        }
+      ]
+    },
+    "1016": {
+      "radial_peak_mm": 5.32767845192368,
+      "active_vertices": 593,
+      "representative_world_bounds_by_height": [
+        {
+          "height_center_m": 0.23,
+          "original_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ],
+          "grown_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ]
+        },
+        {
+          "height_center_m": 0.37,
+          "original_xy_span_mm": [
+            174.46830356493592,
+            138.2875293493271
+          ],
+          "grown_xy_span_mm": [
+            175.68018846213818,
+            138.9775089919567
+          ]
+        },
+        {
+          "height_center_m": 0.53,
+          "original_xy_span_mm": [
+            142.79582351446152,
+            138.5815069079399
+          ],
+          "grown_xy_span_mm": [
+            147.0484808087349,
+            143.5299701988697
+          ]
+        },
+        {
+          "height_center_m": 0.7,
+          "original_xy_span_mm": [
+            123.85118752717972,
+            145.22581920027733
+          ],
+          "grown_xy_span_mm": [
+            128.41806560754776,
+            148.46443384885788
+          ]
+        },
+        {
+          "height_center_m": 0.89,
+          "original_xy_span_mm": [
+            128.8580857217312,
+            129.19945642352104
+          ],
+          "grown_xy_span_mm": [
+            131.05984032154083,
+            132.86389596760273
+          ]
+        },
+        {
+          "height_center_m": 1.08,
+          "original_xy_span_mm": [
+            145.24434600025415,
+            122.68353253602982
+          ],
+          "grown_xy_span_mm": [
+            145.24434600025415,
+            124.30617958307266
+          ]
+        },
+        {
+          "height_center_m": 1.27,
+          "original_xy_span_mm": [
+            142.27605983614922,
+            92.07313507795334
+          ],
+          "grown_xy_span_mm": [
+            142.27605983614922,
+            93.36701780557632
+          ]
+        },
+        {
+          "height_center_m": 1.46,
+          "original_xy_span_mm": [
+            129.52448427677155,
+            118.12029033899307
+          ],
+          "grown_xy_span_mm": [
+            131.64514303207397,
+            120.2843226492405
+          ]
+        },
+        {
+          "height_center_m": 1.65,
+          "original_xy_span_mm": [
+            88.13934773206711,
+            153.7024900317192
+          ],
+          "grown_xy_span_mm": [
+            89.96105939149857,
+            155.9850201010704
+          ]
+        },
+        {
+          "height_center_m": 1.88,
+          "original_xy_span_mm": [
+            128.2260944135487,
+            101.41627234406769
+          ],
+          "grown_xy_span_mm": [
+            128.43589740805328,
+            101.54375922866166
+          ]
+        },
+        {
+          "height_center_m": 2.12,
+          "original_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ],
+          "grown_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ]
+        }
+      ]
+    },
+    "1018": {
+      "radial_peak_mm": 5.32767845192368,
+      "active_vertices": 593,
+      "representative_world_bounds_by_height": [
+        {
+          "height_center_m": 0.23,
+          "original_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ],
+          "grown_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ]
+        },
+        {
+          "height_center_m": 0.37,
+          "original_xy_span_mm": [
+            174.46830356493592,
+            138.2875293493271
+          ],
+          "grown_xy_span_mm": [
+            175.68018846213818,
+            138.9775089919567
+          ]
+        },
+        {
+          "height_center_m": 0.53,
+          "original_xy_span_mm": [
+            142.79582351446152,
+            138.5815069079399
+          ],
+          "grown_xy_span_mm": [
+            147.0484808087349,
+            143.5299701988697
+          ]
+        },
+        {
+          "height_center_m": 0.7,
+          "original_xy_span_mm": [
+            123.85118752717972,
+            145.22581920027733
+          ],
+          "grown_xy_span_mm": [
+            128.41806560754776,
+            148.46443384885788
+          ]
+        },
+        {
+          "height_center_m": 0.89,
+          "original_xy_span_mm": [
+            128.8580857217312,
+            129.19945642352104
+          ],
+          "grown_xy_span_mm": [
+            131.05984032154083,
+            132.86389596760273
+          ]
+        },
+        {
+          "height_center_m": 1.08,
+          "original_xy_span_mm": [
+            145.24434600025415,
+            122.68353253602982
+          ],
+          "grown_xy_span_mm": [
+            145.24434600025415,
+            124.30617958307266
+          ]
+        },
+        {
+          "height_center_m": 1.27,
+          "original_xy_span_mm": [
+            142.27605983614922,
+            92.07313507795334
+          ],
+          "grown_xy_span_mm": [
+            142.27605983614922,
+            93.36701780557632
+          ]
+        },
+        {
+          "height_center_m": 1.46,
+          "original_xy_span_mm": [
+            129.52448427677155,
+            118.12029033899307
+          ],
+          "grown_xy_span_mm": [
+            131.64514303207397,
+            120.2843226492405
+          ]
+        },
+        {
+          "height_center_m": 1.65,
+          "original_xy_span_mm": [
+            88.13934773206711,
+            153.7024900317192
+          ],
+          "grown_xy_span_mm": [
+            89.96105939149857,
+            155.9850201010704
+          ]
+        },
+        {
+          "height_center_m": 1.88,
+          "original_xy_span_mm": [
+            128.2260944135487,
+            101.41627234406769
+          ],
+          "grown_xy_span_mm": [
+            128.43589740805328,
+            101.54375922866166
+          ]
+        },
+        {
+          "height_center_m": 2.12,
+          "original_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ],
+          "grown_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ]
+        }
+      ]
+    },
+    "1028": {
+      "radial_peak_mm": 5.3559274478535785,
+      "active_vertices": 593,
+      "representative_world_bounds_by_height": [
+        {
+          "height_center_m": 0.23,
+          "original_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ],
+          "grown_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ]
+        },
+        {
+          "height_center_m": 0.37,
+          "original_xy_span_mm": [
+            174.46830356493592,
+            138.2875293493271
+          ],
+          "grown_xy_span_mm": [
+            175.68661412224174,
+            138.9811672270298
+          ]
+        },
+        {
+          "height_center_m": 0.53,
+          "original_xy_span_mm": [
+            142.79582351446152,
+            138.5815069079399
+          ],
+          "grown_xy_span_mm": [
+            147.07297831773758,
+            143.55620741844177
+          ]
+        },
+        {
+          "height_center_m": 0.7,
+          "original_xy_span_mm": [
+            123.85118752717972,
+            145.22581920027733
+          ],
+          "grown_xy_span_mm": [
+            128.44227999448776,
+            148.48160557448864
+          ]
+        },
+        {
+          "height_center_m": 0.89,
+          "original_xy_span_mm": [
+            128.8580857217312,
+            129.19945642352104
+          ],
+          "grown_xy_span_mm": [
+            131.0715153813362,
+            132.88845494389534
+          ]
+        },
+        {
+          "height_center_m": 1.08,
+          "original_xy_span_mm": [
+            145.24434600025415,
+            122.68353253602982
+          ],
+          "grown_xy_span_mm": [
+            145.24434600025415,
+            124.31477755308151
+          ]
+        },
+        {
+          "height_center_m": 1.27,
+          "original_xy_span_mm": [
+            142.27605983614922,
+            92.07313507795334
+          ],
+          "grown_xy_span_mm": [
+            142.27605983614922,
+            93.3738723397255
+          ]
+        },
+        {
+          "height_center_m": 1.46,
+          "original_xy_span_mm": [
+            129.52448427677155,
+            118.12029033899307
+          ],
+          "grown_xy_span_mm": [
+            131.65761530399323,
+            120.29579654335976
+          ]
+        },
+        {
+          "height_center_m": 1.65,
+          "original_xy_span_mm": [
+            88.13934773206711,
+            153.7024900317192
+          ],
+          "grown_xy_span_mm": [
+            89.97070044279099,
+            155.9971198439598
+          ]
+        },
+        {
+          "height_center_m": 1.88,
+          "original_xy_span_mm": [
+            128.2260944135487,
+            101.41627234406769
+          ],
+          "grown_xy_span_mm": [
+            128.437009640038,
+            101.54443723149598
+          ]
+        },
+        {
+          "height_center_m": 2.12,
+          "original_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ],
+          "grown_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ]
+        }
+      ]
+    },
+    "1063": {
+      "radial_peak_mm": 6.314038444584969,
+      "active_vertices": 602,
+      "representative_world_bounds_by_height": [
+        {
+          "height_center_m": 0.23,
+          "original_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ],
+          "grown_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ]
+        },
+        {
+          "height_center_m": 0.37,
+          "original_xy_span_mm": [
+            174.46830356493592,
+            138.2875293493271
+          ],
+          "grown_xy_span_mm": [
+            175.90455524623394,
+            139.10524919629097
+          ]
+        },
+        {
+          "height_center_m": 0.53,
+          "original_xy_span_mm": [
+            142.79582351446152,
+            138.5815069079399
+          ],
+          "grown_xy_span_mm": [
+            147.90347963571548,
+            144.44612339138985
+          ]
+        },
+        {
+          "height_center_m": 0.7,
+          "original_xy_span_mm": [
+            123.85118752717972,
+            145.22581920027733
+          ],
+          "grown_xy_span_mm": [
+            129.26356494426727,
+            149.06403049826622
+          ]
+        },
+        {
+          "height_center_m": 0.89,
+          "original_xy_span_mm": [
+            128.8580857217312,
+            129.19945642352104
+          ],
+          "grown_xy_span_mm": [
+            131.46746903657913,
+            133.72116535902023
+          ]
+        },
+        {
+          "height_center_m": 1.08,
+          "original_xy_span_mm": [
+            145.24434600025415,
+            122.68353253602982
+          ],
+          "grown_xy_span_mm": [
+            145.24434600025415,
+            124.60658699274063
+          ]
+        },
+        {
+          "height_center_m": 1.27,
+          "original_xy_span_mm": [
+            142.27605983614922,
+            92.07313507795334
+          ],
+          "grown_xy_span_mm": [
+            142.27605983614922,
+            93.60656887292862
+          ]
+        },
+        {
+          "height_center_m": 1.46,
+          "original_xy_span_mm": [
+            129.52448427677155,
+            118.12029033899307
+          ],
+          "grown_xy_span_mm": [
+            132.08071887493134,
+            120.68496644496918
+          ]
+        },
+        {
+          "height_center_m": 1.65,
+          "original_xy_span_mm": [
+            88.13934773206711,
+            153.7024900317192
+          ],
+          "grown_xy_span_mm": [
+            90.29831737279892,
+            156.40760213136673
+          ]
+        },
+        {
+          "height_center_m": 1.88,
+          "original_xy_span_mm": [
+            128.2260944135487,
+            101.41627234406769
+          ],
+          "grown_xy_span_mm": [
+            128.47474007867277,
+            101.56736266799271
+          ]
+        },
+        {
+          "height_center_m": 2.12,
+          "original_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ],
+          "grown_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ]
+        }
+      ]
+    },
+    "1084": {
+      "radial_peak_mm": 6.728776374891038,
+      "active_vertices": 606,
+      "representative_world_bounds_by_height": [
+        {
+          "height_center_m": 0.23,
+          "original_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ],
+          "grown_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ]
+        },
+        {
+          "height_center_m": 0.37,
+          "original_xy_span_mm": [
+            174.46830356493592,
+            138.2875293493271
+          ],
+          "grown_xy_span_mm": [
+            175.9988961275667,
+            139.1589641571045
+          ]
+        },
+        {
+          "height_center_m": 0.53,
+          "original_xy_span_mm": [
+            142.79582351446152,
+            138.5815069079399
+          ],
+          "grown_xy_span_mm": [
+            148.26298132538795,
+            144.8313444852829
+          ]
+        },
+        {
+          "height_center_m": 0.7,
+          "original_xy_span_mm": [
+            123.85118752717972,
+            145.22581920027733
+          ],
+          "grown_xy_span_mm": [
+            129.6190842986107,
+            149.31613951921463
+          ]
+        },
+        {
+          "height_center_m": 0.89,
+          "original_xy_span_mm": [
+            128.8580857217312,
+            129.19945642352104
+          ],
+          "grown_xy_span_mm": [
+            131.63886964321136,
+            134.10835899412632
+          ]
+        },
+        {
+          "height_center_m": 1.08,
+          "original_xy_span_mm": [
+            145.24434600025415,
+            122.68353253602982
+          ],
+          "grown_xy_span_mm": [
+            145.24434600025415,
+            124.73290413618088
+          ]
+        },
+        {
+          "height_center_m": 1.27,
+          "original_xy_span_mm": [
+            142.27605983614922,
+            92.07313507795334
+          ],
+          "grown_xy_span_mm": [
+            142.27605983614922,
+            93.70728582143784
+          ]
+        },
+        {
+          "height_center_m": 1.46,
+          "original_xy_span_mm": [
+            129.52448427677155,
+            118.12029033899307
+          ],
+          "grown_xy_span_mm": [
+            132.26386904716492,
+            120.85343152284622
+          ]
+        },
+        {
+          "height_center_m": 1.65,
+          "original_xy_span_mm": [
+            88.13934773206711,
+            153.7024900317192
+          ],
+          "grown_xy_span_mm": [
+            90.44013917446136,
+            156.58528357744217
+          ]
+        },
+        {
+          "height_center_m": 1.88,
+          "original_xy_span_mm": [
+            128.2260944135487,
+            101.41627234406769
+          ],
+          "grown_xy_span_mm": [
+            128.49107244983315,
+            101.57728684134781
+          ]
+        },
+        {
+          "height_center_m": 2.12,
+          "original_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ],
+          "grown_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ]
+        }
+      ]
+    },
+    "1092": {
+      "radial_peak_mm": 6.743896589559492,
+      "active_vertices": 606,
+      "representative_world_bounds_by_height": [
+        {
+          "height_center_m": 0.23,
+          "original_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ],
+          "grown_xy_span_mm": [
+            183.5620440542698,
+            152.03499048948288
+          ]
+        },
+        {
+          "height_center_m": 0.37,
+          "original_xy_span_mm": [
+            174.46830356493592,
+            138.2875293493271
+          ],
+          "grown_xy_span_mm": [
+            176.00233503617346,
+            139.16091993451118
+          ]
+        },
+        {
+          "height_center_m": 0.53,
+          "original_xy_span_mm": [
+            142.79582351446152,
+            138.5815069079399
+          ],
+          "grown_xy_span_mm": [
+            148.27608317136765,
+            144.8453851044178
+          ]
+        },
+        {
+          "height_center_m": 0.7,
+          "original_xy_span_mm": [
+            123.85118752717972,
+            145.22581920027733
+          ],
+          "grown_xy_span_mm": [
+            129.63204085826874,
+            149.32532981038094
+          ]
+        },
+        {
+          "height_center_m": 0.89,
+          "original_xy_span_mm": [
+            128.8580857217312,
+            129.19945642352104
+          ],
+          "grown_xy_span_mm": [
+            131.64511695504189,
+            134.1225653886795
+          ]
+        },
+        {
+          "height_center_m": 1.08,
+          "original_xy_span_mm": [
+            145.24434600025415,
+            122.68353253602982
+          ],
+          "grown_xy_span_mm": [
+            145.24434600025415,
+            124.73750859498978
+          ]
+        },
+        {
+          "height_center_m": 1.27,
+          "original_xy_span_mm": [
+            142.27605983614922,
+            92.07313507795334
+          ],
+          "grown_xy_span_mm": [
+            142.27605983614922,
+            93.71096640825272
+          ]
+        },
+        {
+          "height_center_m": 1.46,
+          "original_xy_span_mm": [
+            129.52448427677155,
+            118.12029033899307
+          ],
+          "grown_xy_span_mm": [
+            132.27054476737976,
+            120.85957080125809
+          ]
+        },
+        {
+          "height_center_m": 1.65,
+          "original_xy_span_mm": [
+            88.13934773206711,
+            153.7024900317192
+          ],
+          "grown_xy_span_mm": [
+            90.44529497623444,
+            156.5917655825615
+          ]
+        },
+        {
+          "height_center_m": 1.88,
+          "original_xy_span_mm": [
+            128.2260944135487,
+            101.41627234406769
+          ],
+          "grown_xy_span_mm": [
+            128.49166779778898,
+            101.57764446921647
+          ]
+        },
+        {
+          "height_center_m": 2.12,
+          "original_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ],
+          "grown_xy_span_mm": [
+            73.01375921815634,
+            48.38435351848602
+          ]
+        }
+      ]
+    }
+  },
+  "preserved_braid_spacing_and_native_triangles": {
+    "Branch mark • 00": {
+      "visible_test_triangle_count": 439,
+      "minimum_normal_cosine": 0.9988869191821212,
+      "sampled_existing_close_surface_points": 322,
+      "max_near_surface_spacing_change_mm": 0.9974576532840729,
+      "near_surface_spacing_change_p95_mm": 0.5119476933032273,
+      "contacts_under_2mm_count": 192,
+      "contacts_under_2mm_max_clearance_change": 0.28288003522902727,
+      "close_under_10mm_count": 304,
+      "close_under_10mm_max_clearance_change": 0.5161580629646778,
+      "displaced_crossing_over_1mm_count": 0,
+      "most_changed_near": [
+        0.9974576532840729,
+        19.470006227493286,
+        20.46746388077736,
+        -19.470005203773315,
+        -20.467463298906612,
+        [
+          0.039073288440704346,
+          0.006199382245540619,
+          0.3160340487957001
+        ]
+      ],
+      "most_changed_contact": [
+        0.28288003522902727,
+        1.6298688715323806,
+        1.3469888363033533,
+        1.6298688777877934,
+        1.3469888388385476,
+        [
+          0.010067124851047993,
+          0.013537533581256866,
+          0.3169550597667694
+        ]
+      ]
+    },
+    "Branch mark • 01": {
+      "visible_test_triangle_count": 464,
+      "minimum_normal_cosine": 0.9972366480751009,
+      "sampled_existing_close_surface_points": 348,
+      "max_near_surface_spacing_change_mm": 2.480197697877884,
+      "near_surface_spacing_change_p95_mm": 0.8571949787437904,
+      "contacts_under_2mm_count": 204,
+      "contacts_under_2mm_max_clearance_change": 0.20098581444472075,
+      "close_under_10mm_count": 319,
+      "close_under_10mm_max_clearance_change": 0.7934551686048508,
+      "displaced_crossing_over_1mm_count": 0,
+      "most_changed_near": [
+        2.480197697877884,
+        20.482055842876434,
+        22.96225354075432,
+        -20.48205534542158,
+        -22.96225193871121,
+        [
+          0.1538231372833252,
+          0.003118030959740281,
+          0.6553575992584229
+        ]
+      ],
+      "most_changed_contact": [
+        0.20098581444472075,
+        1.9180130911991,
+        2.1189989056438208,
+        1.9180128814015873,
+        2.118998933114846,
+        [
+          0.16823600232601166,
+          -0.015878569334745407,
+          0.6605172157287598
+        ]
+      ]
+    },
+    "Branch mark • 02": {
+      "visible_test_triangle_count": 464,
+      "minimum_normal_cosine": 0.9915589253689593,
+      "sampled_existing_close_surface_points": 348,
+      "max_near_surface_spacing_change_mm": 2.491723746061325,
+      "near_surface_spacing_change_p95_mm": 2.128574112430214,
+      "contacts_under_2mm_count": 221,
+      "contacts_under_2mm_max_clearance_change": 0.43679727241396904,
+      "close_under_10mm_count": 316,
+      "close_under_10mm_max_clearance_change": 1.9635818898677826,
+      "displaced_crossing_over_1mm_count": 0,
+      "most_changed_near": [
+        2.491723746061325,
+        21.63301408290863,
+        24.124737828969955,
+        -21.63301495970993,
+        -24.124737298850228,
+        [
+          0.06847037374973297,
+          0.133159339427948,
+          1.028657078742981
+        ]
+      ],
+      "most_changed_contact": [
+        0.43679727241396904,
+        1.9878605380654335,
+        2.4246578104794025,
+        1.9878607011158955,
+        2.4246575271156257,
+        [
+          0.06028018146753311,
+          0.14919239282608032,
+          1.002955675125122
+        ]
+      ]
+    },
+    "Branch mark • 03": {
+      "visible_test_triangle_count": 463,
+      "minimum_normal_cosine": 0.9936712030628739,
+      "sampled_existing_close_surface_points": 348,
+      "max_near_surface_spacing_change_mm": 1.009603962302208,
+      "near_surface_spacing_change_p95_mm": 0.7387121673673391,
+      "contacts_under_2mm_count": 252,
+      "contacts_under_2mm_max_clearance_change": 0.5562449805438519,
+      "close_under_10mm_count": 323,
+      "close_under_10mm_max_clearance_change": 0.784608069807291,
+      "displaced_crossing_over_1mm_count": 0,
+      "most_changed_near": [
+        1.009603962302208,
+        14.661110937595367,
+        15.670714899897575,
+        -14.512800504268064,
+        -15.670714518928097,
+        [
+          -0.10806009918451309,
+          0.09989359229803085,
+          1.5265575647354126
+        ]
+      ],
+      "most_changed_contact": [
+        0.5562449805438519,
+        1.7444435507059097,
+        2.3006885312497616,
+        1.7444435347808707,
+        2.300688424517805,
+        [
+          -0.08905528485774994,
+          0.0980939045548439,
+          1.5257887840270996
+        ]
+      ]
+    },
+    "Callused spur • 00": {
+      "visible_test_triangle_count": 263,
+      "minimum_normal_cosine": 0.9954309256014197,
+      "sampled_existing_close_surface_points": 22,
+      "max_near_surface_spacing_change_mm": 2.7183108031749725,
+      "near_surface_spacing_change_p95_mm": 2.6555357500910755,
+      "contacts_under_2mm_count": 0,
+      "contacts_under_2mm_max_clearance_change": 0.0,
+      "close_under_10mm_count": 0,
+      "close_under_10mm_max_clearance_change": 0.0,
+      "displaced_crossing_over_1mm_count": 0,
+      "most_changed_near": [
+        2.7183108031749725,
+        43.38453337550163,
+        46.102844178676605,
+        43.3845321584844,
+        46.102849632861634,
+        [
+          0.12953670090064406,
+          -0.0891879703849554,
+          0.27401453629136086
+        ]
+      ],
+      "most_changed_contact": null
+    },
+    "Callused spur • 01": {
+      "visible_test_triangle_count": 259,
+      "minimum_normal_cosine": 0.9990960750930067,
+      "sampled_existing_close_surface_points": 11,
+      "max_near_surface_spacing_change_mm": 3.961026668548584,
+      "near_surface_spacing_change_p95_mm": 3.8205869495868683,
+      "contacts_under_2mm_count": 0,
+      "contacts_under_2mm_max_clearance_change": 0.0,
+      "close_under_10mm_count": 0,
+      "close_under_10mm_max_clearance_change": 0.0,
+      "displaced_crossing_over_1mm_count": 0,
+      "most_changed_near": [
+        3.961026668548584,
+        52.182458341121674,
+        56.14348500967026,
+        52.18245305893695,
+        56.143487415675864,
+        [
+          0.05249707121402025,
+          -0.06737032160162926,
+          0.48818260058760643
+        ]
+      ],
+      "most_changed_contact": null
+    },
+    "Callused spur • 02": {
+      "visible_test_triangle_count": 261,
+      "minimum_normal_cosine": 0.9961595395629689,
+      "sampled_existing_close_surface_points": 134,
+      "max_near_surface_spacing_change_mm": 4.2235031723976135,
+      "near_surface_spacing_change_p95_mm": 2.188132470473646,
+      "contacts_under_2mm_count": 36,
+      "contacts_under_2mm_max_clearance_change": 0.5801827646791935,
+      "close_under_10mm_count": 99,
+      "close_under_10mm_max_clearance_change": 2.341252751648426,
+      "displaced_crossing_over_1mm_count": 0,
+      "most_changed_near": [
+        4.2235031723976135,
+        30.98730370402336,
+        35.210806876420975,
+        30.987304753905708,
+        35.210808397560136,
+        [
+          0.0538758859038353,
+          0.07472772151231766,
+          0.8156173788011074
+        ]
+      ],
+      "most_changed_contact": [
+        0.5801827646791935,
+        1.1054030619561672,
+        1.6855858266353607,
+        1.1054069676992713,
+        1.6855862393014842,
+        [
+          0.1071201910963282,
+          0.0291221896186471,
+          0.8190171318128705
+        ]
+      ]
+    },
+    "Callused spur • 03": {
+      "visible_test_triangle_count": 258,
+      "minimum_normal_cosine": 0.9960146975652188,
+      "sampled_existing_close_surface_points": 0,
+      "max_near_surface_spacing_change_mm": 0.0,
+      "near_surface_spacing_change_p95_mm": 0.0,
+      "contacts_under_2mm_count": 0,
+      "contacts_under_2mm_max_clearance_change": 0.0,
+      "close_under_10mm_count": 0,
+      "close_under_10mm_max_clearance_change": 0.0,
+      "displaced_crossing_over_1mm_count": 0,
+      "most_changed_near": null,
+      "most_changed_contact": null
+    },
+    "Cambium · 00": {
+      "visible_test_triangle_count": 1598,
+      "minimum_normal_cosine": 0.9948289336391442,
+      "sampled_existing_close_surface_points": 756,
+      "max_near_surface_spacing_change_mm": 3.8325954228639603,
+      "near_surface_spacing_change_p95_mm": 2.5697783567011356,
+      "contacts_under_2mm_count": 142,
+      "contacts_under_2mm_max_clearance_change": 0.8334373123943806,
+      "close_under_10mm_count": 545,
+      "close_under_10mm_max_clearance_change": 2.0601944997906685,
+      "displaced_crossing_over_1mm_count": 0,
+      "most_changed_near": [
+        3.8325954228639603,
+        21.222198382019997,
+        25.054793804883957,
+        -21.222197443290014,
+        -25.05479129427801,
+        [
+          0.0940541923046112,
+          0.09826436638832092,
+          0.9074310064315796
+        ]
+      ],
+      "most_changed_contact": [
+        0.8334373123943806,
+        1.2268866412341595,
+        0.3934493288397789,
+        -1.2268866640601228,
+        -0.39344931381485315,
+        [
+          0.03436528518795967,
+          0.13934628665447235,
+          1.0507209300994873
+        ]
+      ]
+    },
+    "Cambium · 01": {
+      "visible_test_triangle_count": 1271,
+      "minimum_normal_cosine": 0.9954075819246304,
+      "sampled_existing_close_surface_points": 572,
+      "max_near_surface_spacing_change_mm": 3.7053395062685013,
+      "near_surface_spacing_change_p95_mm": 2.9512502253055564,
+      "contacts_under_2mm_count": 91,
+      "contacts_under_2mm_max_clearance_change": 1.1158253764733672,
+      "close_under_10mm_count": 317,
+      "close_under_10mm_max_clearance_change": 2.3527201265096664,
+      "displaced_crossing_over_1mm_count": 0,
+      "most_changed_near": [
+        3.7053395062685013,
+        22.981001064181328,
+        26.68634057044983,
+        -22.980998409296795,
+        -26.686337774982306,
+        [
+          0.11084911227226257,
+          0.06554549187421799,
+          0.7762808203697205
+        ]
+      ],
+      "most_changed_contact": [
+        1.1158253764733672,
+        1.896975445561111,
+        3.012800822034478,
+        -1.8969754452213827,
+        -3.0128011885048878,
+        [
+          0.09061122685670853,
+          0.06927906721830368,
+          0.48346376419067383
+        ]
+      ]
+    },
+    "Cambium · 02": {
+      "visible_test_triangle_count": 1341,
+      "minimum_normal_cosine": 0.9958481923943184,
+      "sampled_existing_close_surface_points": 548,
+      "max_near_surface_spacing_change_mm": 3.5668108612298965,
+      "near_surface_spacing_change_p95_mm": 2.760314755141735,
+      "contacts_under_2mm_count": 107,
+      "contacts_under_2mm_max_clearance_change": 0.666058826027438,
+      "close_under_10mm_count": 362,
+      "close_under_10mm_max_clearance_change": 2.2292686626315117,
+      "displaced_crossing_over_1mm_count": 0,
+      "most_changed_near": [
+        3.5668108612298965,
+        17.398161813616753,
+        20.96497267484665,
+        -17.39816364638419,
+        -20.964973051837422,
+        [
+          0.10514799505472183,
+          0.027114877477288246,
+          0.6462370157241821
+        ]
+      ],
+      "most_changed_contact": [
+        0.666058826027438,
+        0.8674400160089135,
+        0.20138118998147547,
+        -0.8674399835042479,
+        -0.20138118785384407,
+        [
+          0.10584709048271179,
+          0.04039505869150162,
+          0.8771752715110779
+        ]
+      ]
+    },
+    "Cambium · 03": {
+      "visible_test_triangle_count": 1201,
+      "minimum_normal_cosine": 0.9962900256723823,
+      "sampled_existing_close_surface_points": 479,
+      "max_near_surface_spacing_change_mm": 3.5645999014377594,
+      "near_surface_spacing_change_p95_mm": 3.105157800018786,
+      "contacts_under_2mm_count": 56,
+      "contacts_under_2mm_max_clearance_change": 0.4047111142426729,
+      "close_under_10mm_count": 306,
+      "close_under_10mm_max_clearance_change": 2.113278955221176,
+      "displaced_crossing_over_1mm_count": 0,
+      "most_changed_near": [
+        3.5645999014377594,
+        21.044742316007614,
+        24.609342217445374,
+        -21.044740958699293,
+        -24.609341778723316,
+        [
+          0.12052878737449646,
+          0.015934746712446213,
+          0.696458637714386
+        ]
+      ],
+      "most_changed_contact": [
+        0.4047111142426729,
+        0.19389070803299546,
+        0.5986018222756684,
+        -0.19389068757336148,
+        0.5986018042045682,
+        [
+          0.10973497480154037,
+          0.039894696325063705,
+          0.8846864104270935
+        ]
+      ]
+    },
+    "Cambium · 04": {
+      "visible_test_triangle_count": 1407,
+      "minimum_normal_cosine": 0.9931713509168512,
+      "sampled_existing_close_surface_points": 549,
+      "max_near_surface_spacing_change_mm": 4.377637058496475,
+      "near_surface_spacing_change_p95_mm": 3.196546062827111,
+      "contacts_under_2mm_count": 83,
+      "contacts_under_2mm_max_clearance_change": 0.5819503276143223,
+      "close_under_10mm_count": 324,
+      "close_under_10mm_max_clearance_change": 1.841711811721325,
+      "displaced_crossing_over_1mm_count": 0,
+      "most_changed_near": [
+        4.377637058496475,
+        24.562524631619453,
+        28.94016169011593,
+        -24.562520202023542,
+        -28.940162391069446,
+        [
+          0.11075780540704727,
+          -0.011252387426793575,
+          0.4892563223838806
+        ]
+      ],
+      "most_changed_contact": [
+        0.5819503276143223,
+        0.3299212839920074,
+        0.9118716116063297,
+        -0.3299212914783245,
+        -0.911871591390015,
+        [
+          0.00550520233809948,
+          0.0027279299683868885,
+          0.24461352825164795
+        ]
+      ]
+    },
+    "Cambium · 05": {
+      "visible_test_triangle_count": 1466,
+      "minimum_normal_cosine": 0.9938370245927574,
+      "sampled_existing_close_surface_points": 586,
+      "max_near_surface_spacing_change_mm": 3.513624891638756,
+      "near_surface_spacing_change_p95_mm": 1.7583700828254223,
+      "contacts_under_2mm_count": 107,
+      "contacts_under_2mm_max_clearance_change": 0.683319172821939,
+      "close_under_10mm_count": 403,
+      "close_under_10mm_max_clearance_change": 1.900174655020237,
+      "displaced_crossing_over_1mm_count": 0,
+      "most_changed_near": [
+        3.513624891638756,
+        23.06448295712471,
+        26.578107848763466,
+        -23.064484384204228,
+        -26.578105679172396,
+        [
+          0.15782514214515686,
+          0.0018880305578932166,
+          0.5088722109794617
+        ]
+      ],
+      "most_changed_contact": [
+        0.683319172821939,
+        1.44946516957134,
+        2.132784342393279,
+        -1.4494652036532996,
+        -2.132784313507441,
+        [
+          0.11289032548666,
+          -0.03894050419330597,
+          0.4062938094139099
+        ]
+      ]
+    },
+    "Cambium · 06": {
+      "visible_test_triangle_count": 1611,
+      "minimum_normal_cosine": 0.9953944091008945,
+      "sampled_existing_close_surface_points": 645,
+      "max_near_surface_spacing_change_mm": 2.6915762573480606,
+      "near_surface_spacing_change_p95_mm": 2.0297195762395823,
+      "contacts_under_2mm_count": 119,
+      "contacts_under_2mm_max_clearance_change": 1.0002548806369305,
+      "close_under_10mm_count": 482,
+      "close_under_10mm_max_clearance_change": 2.284257672727108,
+      "displaced_crossing_over_1mm_count": 0,
+      "most_changed_near": [
+        2.6915762573480606,
+        19.204074516892433,
+        21.895650774240494,
+        -19.20407378303457,
+        -21.89564884582973,
+        [
+          0.0893719345331192,
+          0.14161108434200287,
+          1.0304282903671265
+        ]
+      ],
+      "most_changed_contact": [
+        1.0002548806369305,
+        1.7079066019505262,
+        2.7081614825874567,
+        -1.7079064410974314,
+        -2.708161469098136,
+        [
+          0.18298526108264923,
+          0.04995770752429962,
+          0.55560302734375
+        ]
+      ]
+    },
+    "Cambium · 07": {
+      "visible_test_triangle_count": 1426,
+      "minimum_normal_cosine": 0.9944801079362887,
+      "sampled_existing_close_surface_points": 575,
+      "max_near_surface_spacing_change_mm": 3.325706347823143,
+      "near_surface_spacing_change_p95_mm": 2.171363122761249,
+      "contacts_under_2mm_count": 122,
+      "contacts_under_2mm_max_clearance_change": 1.082199567463249,
+      "close_under_10mm_count": 413,
+      "close_under_10mm_max_clearance_change": 2.0310990512371063,
+      "displaced_crossing_over_1mm_count": 0,
+      "most_changed_near": [
+        3.325706347823143,
+        18.89832690358162,
+        22.224033251404762,
+        -18.898328219083993,
+        -22.224034142618976,
+        [
+          0.09605596214532852,
+          0.12669558823108673,
+          0.9585246443748474
+        ]
+      ],
+      "most_changed_contact": [
+        1.082199567463249,
+        0.5331596476025879,
+        1.615359215065837,
+        -0.5331596406172867,
+        -1.6153593757364249,
+        [
+          0.17005780339241028,
+          0.058220867067575455,
+          0.48483607172966003
+        ]
+      ]
+    },
+    "Crevice · 0": {
+      "visible_test_triangle_count": 1110,
+      "minimum_normal_cosine": 0.9933066841503523,
+      "sampled_existing_close_surface_points": 474,
+      "max_near_surface_spacing_change_mm": 6.57995417714119,
+      "near_surface_spacing_change_p95_mm": 4.8415433615446055,
+      "contacts_under_2mm_count": 20,
+      "contacts_under_2mm_max_clearance_change": 0.870079209562391,
+      "close_under_10mm_count": 61,
+      "close_under_10mm_max_clearance_change": 1.666114665567875,
+      "displaced_crossing_over_1mm_count": 0,
+      "most_changed_near": [
+        6.57995417714119,
+        50.82724988460541,
+        57.4072040617466,
+        50.827251112613546,
+        57.407202331746554,
+        [
+          0.11656077951192856,
+          -0.09602954983711243,
+          0.367081880569458
+        ]
+      ],
+      "most_changed_contact": [
+        0.870079209562391,
+        0.9632431319914758,
+        1.8333223415538669,
+        0.9632431490715354,
+        1.833322302556728,
+        [
+          0.07877250015735626,
+          0.0737149640917778,
+          0.8849992752075195
+        ]
+      ]
+    },
+    "Crevice · 1": {
+      "visible_test_triangle_count": 806,
+      "minimum_normal_cosine": 0.9954764201051662,
+      "sampled_existing_close_surface_points": 242,
+      "max_near_surface_spacing_change_mm": 4.601379856467247,
+      "near_surface_spacing_change_p95_mm": 3.9345194585621357,
+      "contacts_under_2mm_count": 8,
+      "contacts_under_2mm_max_clearance_change": 1.0912149446085095,
+      "close_under_10mm_count": 22,
+      "close_under_10mm_max_clearance_change": 1.2422115541994572,
+      "displaced_crossing_over_1mm_count": 0,
+      "most_changed_near": [
+        4.601379856467247,
+        29.600633308291435,
+        34.20201316475868,
+        29.600634222629374,
+        34.20201147398005,
+        [
+          -0.11508089303970337,
+          0.024785391986370087,
+          1.5666600465774536
+        ]
+      ],
+      "most_changed_contact": [
+        1.0912149446085095,
+        0.32589491456747055,
+        1.41710985917598,
+        -0.32589489018608475,
+        -1.417109921445281,
+        [
+          0.14919714629650116,
+          0.07770845293998718,
+          0.5355207324028015
+        ]
+      ]
+    },
+    "Crevice · 2": {
+      "visible_test_triangle_count": 920,
+      "minimum_normal_cosine": 0.9944153582494871,
+      "sampled_existing_close_surface_points": 298,
+      "max_near_surface_spacing_change_mm": 7.558807730674744,
+      "near_surface_spacing_change_p95_mm": 5.520080588757987,
+      "contacts_under_2mm_count": 0,
+      "contacts_under_2mm_max_clearance_change": 0.0,
+      "close_under_10mm_count": 0,
+      "close_under_10mm_max_clearance_change": 0.0,
+      "displaced_crossing_over_1mm_count": 0,
+      "most_changed_near": [
+        7.558807730674744,
+        54.03713881969452,
+        61.59594655036926,
+        53.985506679253895,
+        46.17403583611057,
+        [
+          -0.186714768409729,
+          0.008027703501284122,
+          1.5563944578170776
+        ]
+      ],
+      "most_changed_contact": null
+    },
+    "Crevice · 3": {
+      "visible_test_triangle_count": 1277,
+      "minimum_normal_cosine": 0.9913102749791795,
+      "sampled_existing_close_surface_points": 475,
+      "max_near_surface_spacing_change_mm": 8.304979652166367,
+      "near_surface_spacing_change_p95_mm": 7.124437019228934,
+      "contacts_under_2mm_count": 2,
+      "contacts_under_2mm_max_clearance_change": 0.3122501075267792,
+      "close_under_10mm_count": 83,
+      "close_under_10mm_max_clearance_change": 2.355673350393772,
+      "displaced_crossing_over_1mm_count": 0,
+      "most_changed_near": [
+        8.304979652166367,
+        43.65335777401924,
+        51.95833742618561,
+        38.67909003685788,
+        45.68032368558014,
+        [
+          0.030068615451455116,
+          0.22964756190776825,
+          1.1690921783447266
+        ]
+      ],
+      "most_changed_contact": [
+        0.3122501075267792,
+        1.9494839943945408,
+        2.26173410192132,
+        1.9494840865470486,
+        2.261734184153097,
+        [
+          0.052004534751176834,
+          0.02272242307662964,
+          0.4566420614719391
+        ]
+      ]
+    },
+    "Mature twin · 0": {
+      "visible_test_triangle_count": 2664,
+      "minimum_normal_cosine": 0.9917015283921349,
+      "sampled_existing_close_surface_points": 1068,
+      "max_near_surface_spacing_change_mm": 6.117656826972961,
+      "near_surface_spacing_change_p95_mm": 4.601074568927287,
+      "contacts_under_2mm_count": 53,
+      "contacts_under_2mm_max_clearance_change": 0.7538510908489116,
+      "close_under_10mm_count": 269,
+      "close_under_10mm_max_clearance_change": 2.0216330885887146,
+      "displaced_crossing_over_1mm_count": 0,
+      "most_changed_near": [
+        6.117656826972961,
+        45.37979140877724,
+        51.4974482357502,
+        42.8462053199778,
+        48.38425047410566,
+        [
+          0.12564964592456818,
+          -0.09072207659482956,
+          0.36724022030830383
+        ]
+      ],
+      "most_changed_contact": [
+        0.7538510908489116,
+        0.10046344686998054,
+        0.8543145377188921,
+        -0.10046344551728481,
+        -0.8543145019854204,
+        [
+          0.006403566338121891,
+          0.12559618055820465,
+          1.104017972946167
+        ]
+      ]
+    },
+    "Mature twin · 1": {
+      "visible_test_triangle_count": 1897,
+      "minimum_normal_cosine": 0.9950640530791469,
+      "sampled_existing_close_surface_points": 534,
+      "max_near_surface_spacing_change_mm": 5.035975947976112,
+      "near_surface_spacing_change_p95_mm": 3.845041897147894,
+      "contacts_under_2mm_count": 18,
+      "contacts_under_2mm_max_clearance_change": 1.086565083824098,
+      "close_under_10mm_count": 125,
+      "close_under_10mm_max_clearance_change": 2.3895613849163055,
+      "displaced_crossing_over_1mm_count": 0,
+      "most_changed_near": [
+        5.035975947976112,
+        28.039319440722466,
+        33.07529538869858,
+        27.899097181151042,
+        33.051551478189836,
+        [
+          -0.1638411432504654,
+          -0.0003779571852646768,
+          1.62611985206604
+        ]
+      ],
+      "most_changed_contact": [
+        1.086565083824098,
+        1.9193425541743636,
+        3.0059076379984617,
+        -1.9193426362265065,
+        -3.0059073902215516,
+        [
+          0.15535962581634521,
+          0.06570356339216232,
+          0.48534253239631653
+        ]
+      ]
+    },
+    "Mature twin · 2": {
+      "visible_test_triangle_count": 2093,
+      "minimum_normal_cosine": 0.9939466642826279,
+      "sampled_existing_close_surface_points": 546,
+      "max_near_surface_spacing_change_mm": 8.96826758980751,
+      "near_surface_spacing_change_p95_mm": 6.393407471477985,
+      "contacts_under_2mm_count": 6,
+      "contacts_under_2mm_max_clearance_change": 0.1800095778889954,
+      "close_under_10mm_count": 31,
+      "close_under_10mm_max_clearance_change": 2.149837091565132,
+      "displaced_crossing_over_1mm_count": 0,
+      "most_changed_near": [
+        8.96826758980751,
+        53.82243171334267,
+        62.79069930315018,
+        53.64672368817036,
+        62.574879783853675,
+        [
+          -0.21759033203125,
+          0.02632218785583973,
+          1.590497612953186
+        ]
+      ],
+      "most_changed_contact": [
+        0.1800095778889954,
+        0.8845581323839724,
+        1.0645677102729678,
+        0.8845581292724614,
+        1.064567924074833,
+        [
+          -0.15418338775634766,
+          0.05821037292480469,
+          1.546037197113037
+        ]
+      ]
+    },
+    "Mature twin · 3": {
+      "visible_test_triangle_count": 3328,
+      "minimum_normal_cosine": 0.991508083758818,
+      "sampled_existing_close_surface_points": 1354,
+      "max_near_surface_spacing_change_mm": 8.623886853456497,
+      "near_surface_spacing_change_p95_mm": 6.7574918270111075,
+      "contacts_under_2mm_count": 58,
+      "contacts_under_2mm_max_clearance_change": 0.9750777389854193,
+      "close_under_10mm_count": 270,
+      "close_under_10mm_max_clearance_change": 2.309447154402733,
+      "displaced_crossing_over_1mm_count": 0,
+      "most_changed_near": [
+        8.623886853456497,
+        43.24770346283913,
+        51.871590316295624,
+        42.04060088270556,
+        50.165904058484315,
+        [
+          0.04851796105504036,
+          0.22524501383304596,
+          1.1233643293380737
+        ]
+      ],
+      "most_changed_contact": [
+        0.9750777389854193,
+        1.9600046798586845,
+        2.935082418844104,
+        -1.9600045818763956,
+        -2.9350826897007742,
+        [
+          0.07006198912858963,
+          0.060957375913858414,
+          0.48432809114456177
+        ]
+      ]
+    },
+    "Raised seam · 0": {
+      "visible_test_triangle_count": 1301,
+      "minimum_normal_cosine": 0.9927032294525223,
+      "sampled_existing_close_surface_points": 547,
+      "max_near_surface_spacing_change_mm": 6.251063197851181,
+      "near_surface_spacing_change_p95_mm": 5.130436271429061,
+      "contacts_under_2mm_count": 10,
+      "contacts_under_2mm_max_clearance_change": 0.6751564797013998,
+      "close_under_10mm_count": 60,
+      "close_under_10mm_max_clearance_change": 2.5861142203211784,
+      "displaced_crossing_over_1mm_count": 0,
+      "most_changed_near": [
+        6.251063197851181,
+        41.06505587697029,
+        47.31611907482147,
+        40.953171659284806,
+        47.20903616880889,
+        [
+          -0.08838051557540894,
+          0.17471803724765778,
+          1.5280553102493286
+        ]
+      ],
+      "most_changed_contact": [
+        0.6751564797013998,
+        0.8950206683948636,
+        1.5701771480962634,
+        0.8950207104305719,
+        1.5701770976410678,
+        [
+          0.07760001718997955,
+          0.106591135263443,
+          0.8732616901397705
+        ]
+      ]
+    },
+    "Raised seam · 1": {
+      "visible_test_triangle_count": 885,
+      "minimum_normal_cosine": 0.9961407693442821,
+      "sampled_existing_close_surface_points": 276,
+      "max_near_surface_spacing_change_mm": 5.096042528748512,
+      "near_surface_spacing_change_p95_mm": 4.017643164843321,
+      "contacts_under_2mm_count": 6,
+      "contacts_under_2mm_max_clearance_change": 1.0820209281519055,
+      "close_under_10mm_count": 23,
+      "close_under_10mm_max_clearance_change": 1.1126697063446045,
+      "displaced_crossing_over_1mm_count": 0,
+      "most_changed_near": [
+        5.096042528748512,
+        28.128651902079582,
+        33.224694430828094,
+        28.12865191182451,
+        33.22469381423671,
+        [
+          -0.16926051676273346,
+          0.0014019324444234371,
+          1.6269810199737549
+        ]
+      ],
+      "most_changed_contact": [
+        1.0820209281519055,
+        0.7729186909273267,
+        1.8549396190792322,
+        -0.7729187274567728,
+        -1.8549397534282086,
+        [
+          0.15118920803070068,
+          0.07004878669977188,
+          0.48672327399253845
+        ]
+      ]
+    },
+    "Raised seam · 2": {
+      "visible_test_triangle_count": 1083,
+      "minimum_normal_cosine": 0.993921590791616,
+      "sampled_existing_close_surface_points": 331,
+      "max_near_surface_spacing_change_mm": 8.283592760562897,
+      "near_surface_spacing_change_p95_mm": 5.559524521231651,
+      "contacts_under_2mm_count": 0,
+      "contacts_under_2mm_max_clearance_change": 0.0,
+      "close_under_10mm_count": 0,
+      "close_under_10mm_max_clearance_change": 0.0,
+      "displaced_crossing_over_1mm_count": 0,
+      "most_changed_near": [
+        8.283592760562897,
+        52.710697054862976,
+        60.99428981542587,
+        51.972802159168,
+        60.047671519161014,
+        [
+          -0.19874998927116394,
+          0.03098585270345211,
+          1.5381134748458862
+        ]
+      ],
+      "most_changed_contact": null
+    },
+    "Raised seam · 3": {
+      "visible_test_triangle_count": 1491,
+      "minimum_normal_cosine": 0.991976718400084,
+      "sampled_existing_close_surface_points": 582,
+      "max_near_surface_spacing_change_mm": 8.844148367643356,
+      "near_surface_spacing_change_p95_mm": 7.7681712806224805,
+      "contacts_under_2mm_count": 2,
+      "contacts_under_2mm_max_clearance_change": 0.5846247659064829,
+      "close_under_10mm_count": 66,
+      "close_under_10mm_max_clearance_change": 2.3041795939207077,
+      "displaced_crossing_over_1mm_count": 0,
+      "most_changed_near": [
+        8.844148367643356,
+        46.41400650143623,
+        55.25815486907959,
+        45.93057847312942,
+        54.45029272470037,
+        [
+          0.053424231708049774,
+          0.22765067219734192,
+          1.1243219375610352
+        ]
+      ],
+      "most_changed_contact": [
+        0.5846247659064829,
+        1.1525569716468453,
+        0.5679322057403624,
+        1.1525569326100438,
+        0.5679322285587762,
+        [
+          0.06244201585650444,
+          0.05128167197108269,
+          0.488109290599823
+        ]
+      ]
+    },
+    "Twining stem · 00": {
+      "visible_test_triangle_count": 2724,
+      "minimum_normal_cosine": 0.9911899206773367,
+      "sampled_existing_close_surface_points": 1243,
+      "max_near_surface_spacing_change_mm": 4.059808328747749,
+      "near_surface_spacing_change_p95_mm": 2.8802158311009403,
+      "contacts_under_2mm_count": 165,
+      "contacts_under_2mm_max_clearance_change": 0.8286187658086419,
+      "close_under_10mm_count": 830,
+      "close_under_10mm_max_clearance_change": 2.710709348320961,
+      "displaced_crossing_over_1mm_count": 0,
+      "most_changed_near": [
+        4.059808328747749,
+        22.764725610613823,
+        26.824533939361572,
+        22.76472374664973,
+        26.82453229842863,
+        [
+          0.053430333733558655,
+          0.13112083077430725,
+          0.9403142333030701
+        ]
+      ],
+      "most_changed_contact": [
+        0.8286187658086419,
+        1.1770963901653886,
+        2.0057151559740305,
+        1.1770964376172088,
+        2.005715065982905,
+        [
+          0.027328599244356155,
+          0.1484619379043579,
+          1.0623464584350586
+        ]
+      ]
+    },
+    "Twining stem · 01": {
+      "visible_test_triangle_count": 1384,
+      "minimum_normal_cosine": 0.9941965551411279,
+      "sampled_existing_close_surface_points": 424,
+      "max_near_surface_spacing_change_mm": 3.0575664713978767,
+      "near_surface_spacing_change_p95_mm": 2.2615670692175627,
+      "contacts_under_2mm_count": 71,
+      "contacts_under_2mm_max_clearance_change": 1.1722079943865538,
+      "close_under_10mm_count": 309,
+      "close_under_10mm_max_clearance_change": 2.715468406677246,
+      "displaced_crossing_over_1mm_count": 0,
+      "most_changed_near": [
+        3.0575664713978767,
+        11.173132807016373,
+        14.23069927841425,
+        10.03985924082329,
+        12.24854379436291,
+        [
+          -0.17775587737560272,
+          0.07224199175834656,
+          1.5373637676239014
+        ]
+      ],
+      "most_changed_contact": [
+        1.1722079943865538,
+        1.246339874342084,
+        2.4185478687286377,
+        -1.246339800314189,
+        -2.4185478117653147,
+        [
+          0.1442737877368927,
+          0.07297613471746445,
+          0.48505672812461853
+        ]
+      ]
+    },
+    "A · Wisteria | Root collar": {
+      "visible_test_triangle_count": 1551,
+      "minimum_normal_cosine": 0.9950654692486112,
+      "sampled_existing_close_surface_points": 0,
+      "max_near_surface_spacing_change_mm": 0.0,
+      "near_surface_spacing_change_p95_mm": 0.0,
+      "contacts_under_2mm_count": 0,
+      "contacts_under_2mm_max_clearance_change": 0.0,
+      "close_under_10mm_count": 0,
+      "close_under_10mm_max_clearance_change": 0.0,
+      "displaced_crossing_over_1mm_count": 0,
+      "most_changed_near": null,
+      "most_changed_contact": null
+    }
+  },
+  "scope": "Exact native viewport shape positions after authored radial field; finite checks of nearby supporting braid registration and triangle normals. No app footage, plant model calibration, or global collision guarantee."
+}

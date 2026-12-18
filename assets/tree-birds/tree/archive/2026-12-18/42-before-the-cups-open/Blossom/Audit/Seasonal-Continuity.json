@@ -1,0 +1,1279 @@
+{
+  "verified_views": {
+    "Studio": {
+      "body_sha256": "7172f134654e46f3db170e9930c5ac2d30077ab7d7a8422f3820e0f4723e4caa",
+      "previous_body_sha256": "99896830b3a27dbf3573dcea3a11c15a0dc370dbe195d64f41c3b7226f036e25",
+      "identical_original_source_signatures": {
+        "original_physical_sources": "b6bf168fae23b16e4abec6b02dde266a8909db33861056ffd7e9ede8d19aba8a",
+        "camera_lenses_and_marker_binding": "a4973d230680df204166874c409193b9538bf80297c90ef882d8d8c6bfbbeb4e",
+        "original_shape_and_node_animation": "76a5ea3f9b7185f4d83163425d499729e4e013ae194879b5c73f0b1fbc47c5f8",
+        "original_material_graphs_and_animation": "9bff094292ecd9599a9cc33af9d0c167d97ddba75d364536b122f4a90fa67224"
+      },
+      "unchanged_graft_to_mature_existing_camera_and_instance_census": [
+        {
+          "frame": 1,
+          "age_phase": "first wood",
+          "same_existing_visible_donor_count": 25,
+          "stem_and_bloom": {}
+        },
+        {
+          "frame": 40,
+          "age_phase": "first graft",
+          "same_existing_visible_donor_count": 95,
+          "stem_and_bloom": {}
+        },
+        {
+          "frame": 611,
+          "age_phase": "young first flowers",
+          "same_existing_visible_donor_count": 402,
+          "stem_and_bloom": {
+            "Nurse wood | first axillary flowers": 49
+          }
+        },
+        {
+          "frame": 616,
+          "age_phase": "young cups",
+          "same_existing_visible_donor_count": 402,
+          "stem_and_bloom": {
+            "Nurse wood | first axillary flowers": 49
+          }
+        },
+        {
+          "frame": 627,
+          "age_phase": "young full bloom",
+          "same_existing_visible_donor_count": 2022,
+          "stem_and_bloom": {
+            "Nurse wood | first axillary flowers": 29
+          }
+        },
+        {
+          "frame": 660,
+          "age_phase": "young late summer",
+          "same_existing_visible_donor_count": 2328,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 23
+          }
+        },
+        {
+          "frame": 691,
+          "age_phase": "young winter",
+          "same_existing_visible_donor_count": 1225,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 23,
+            "02 • Imbricate buds": 35
+          }
+        },
+        {
+          "frame": 889,
+          "age_phase": "juvenile autumn",
+          "same_existing_visible_donor_count": 8003,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 561
+          }
+        },
+        {
+          "frame": 906,
+          "age_phase": "juvenile bare",
+          "same_existing_visible_donor_count": 4077,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 561,
+            "02 • Imbricate buds": 3000
+          }
+        },
+        {
+          "frame": 907,
+          "age_phase": "next juvenile rest",
+          "same_existing_visible_donor_count": 4077,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 561,
+            "02 • Imbricate buds": 3000
+          }
+        },
+        {
+          "frame": 928,
+          "age_phase": "juvenile spring",
+          "same_existing_visible_donor_count": 4053,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 561,
+            "02 • Imbricate buds": 17,
+            "03 • Axillary clusters": 3000
+          }
+        },
+        {
+          "frame": 1371,
+          "age_phase": "mature open cups",
+          "same_existing_visible_donor_count": 30434,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 4471,
+            "02 • Imbricate buds": 1230,
+            "03 • Axillary clusters": 19824,
+            "Fan | clustered flowers": 4486
+          }
+        },
+        {
+          "frame": 1430,
+          "age_phase": "mature summer",
+          "same_existing_visible_donor_count": 66557,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 4471,
+            "03 • Axillary clusters": 1367,
+            "Fan | clustered flowers": 272
+          }
+        },
+        {
+          "frame": 1525,
+          "age_phase": "mature autumn",
+          "same_existing_visible_donor_count": 50802,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 4471
+          }
+        },
+        {
+          "frame": 1567,
+          "age_phase": "mature winter",
+          "same_existing_visible_donor_count": 35572,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 4471,
+            "02 • Imbricate buds": 19824
+          }
+        },
+        {
+          "frame": 1568,
+          "age_phase": "winter carries into return",
+          "same_existing_visible_donor_count": 35572,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 4471,
+            "02 • Imbricate buds": 19824
+          }
+        },
+        {
+          "frame": 1595,
+          "age_phase": "return folded flowers",
+          "same_existing_visible_donor_count": 56139,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 4471,
+            "02 • Imbricate buds": 18092,
+            "03 • Axillary clusters": 18206,
+            "Fan | clustered flowers": 4362,
+            "Renewal | flowers on last year’s wood": 181
+          }
+        },
+        {
+          "frame": 1598,
+          "age_phase": "return extends",
+          "same_existing_visible_donor_count": 54736,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 4471,
+            "02 • Imbricate buds": 15888,
+            "03 • Axillary clusters": 19440,
+            "Fan | clustered flowers": 4472,
+            "Renewal | flowers on last year’s wood": 187
+          }
+        },
+        {
+          "frame": 1625,
+          "age_phase": "return full bloom",
+          "same_existing_visible_donor_count": 38342,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 4471,
+            "03 • Axillary clusters": 19827,
+            "Fan | clustered flowers": 4483,
+            "Renewal | flowers on last year’s wood": 187
+          }
+        },
+        {
+          "frame": 1683,
+          "age_phase": "return summer",
+          "same_existing_visible_donor_count": 70868,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 4471,
+            "03 • Axillary clusters": 1367,
+            "Fan | clustered flowers": 272,
+            "Renewal | flowers on last year’s wood": 12
+          }
+        },
+        {
+          "frame": 1766,
+          "age_phase": "return autumn",
+          "same_existing_visible_donor_count": 52444,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 4471
+          }
+        },
+        {
+          "frame": 1807,
+          "age_phase": "return winter",
+          "same_existing_visible_donor_count": 35691,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 4471,
+            "02 • Imbricate buds": 19824
+          }
+        }
+      ],
+      "actual_native_stalk_local_measurements": [
+        {
+          "frame": 603,
+          "calendar_phase": 0.10576923191547394,
+          "stalk_retraction_mm_quantiles": [
+            7.723050548039311,
+            12.156340411805884,
+            13.405978349679144,
+            14.306846637222524,
+            14.381733711042086
+          ],
+          "moved_original_template_vertices": 176142,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 1.8662795822463695e-09
+        },
+        {
+          "frame": 607,
+          "calendar_phase": 0.14423076808452606,
+          "stalk_retraction_mm_quantiles": [
+            1.2381111076526994,
+            1.568019789523997,
+            3.473022618729468,
+            5.518284411064067,
+            5.8782931047422045
+          ],
+          "moved_original_template_vertices": 176142,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 2.675020437006852e-09
+        },
+        {
+          "frame": 611,
+          "calendar_phase": 0.18269230425357819,
+          "stalk_retraction_mm_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "moved_original_template_vertices": 0,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 0.0
+        },
+        {
+          "frame": 613,
+          "calendar_phase": 0.20192307233810425,
+          "stalk_retraction_mm_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "moved_original_template_vertices": 0,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 0.0
+        },
+        {
+          "frame": 616,
+          "calendar_phase": 0.23076923191547394,
+          "stalk_retraction_mm_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "moved_original_template_vertices": 0,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 0.0
+        },
+        {
+          "frame": 627,
+          "calendar_phase": 0.3365384638309479,
+          "stalk_retraction_mm_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "moved_original_template_vertices": 0,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 0.0
+        },
+        {
+          "frame": 918,
+          "calendar_phase": 0.10576923191547394,
+          "stalk_retraction_mm_quantiles": [
+            7.723050548039311,
+            12.156340411805884,
+            13.405978349679144,
+            14.306846637222524,
+            14.381733711042086
+          ],
+          "moved_original_template_vertices": 176142,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 1.8662795822463695e-09
+        },
+        {
+          "frame": 923,
+          "calendar_phase": 0.1538461595773697,
+          "stalk_retraction_mm_quantiles": [
+            0.30135433645528054,
+            0.3380857536081944,
+            1.3475010374864593,
+            2.867173388041853,
+            3.102356250138282
+          ],
+          "moved_original_template_vertices": 176142,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 2.085751954835015e-09
+        },
+        {
+          "frame": 928,
+          "calendar_phase": 0.20192307233810425,
+          "stalk_retraction_mm_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "moved_original_template_vertices": 0,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 0.0
+        },
+        {
+          "frame": 930,
+          "calendar_phase": 0.2211538404226303,
+          "stalk_retraction_mm_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "moved_original_template_vertices": 0,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 0.0
+        },
+        {
+          "frame": 942,
+          "calendar_phase": 0.3365384638309479,
+          "stalk_retraction_mm_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "moved_original_template_vertices": 0,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 0.0
+        },
+        {
+          "frame": 1350,
+          "calendar_phase": 0.09583333134651184,
+          "stalk_retraction_mm_quantiles": [
+            8.547991168444641,
+            12.811756041088486,
+            14.306712009274191,
+            14.499999802102346,
+            14.50000091158445
+          ],
+          "moved_original_template_vertices": 176142,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 2.0954757928848267e-09
+        },
+        {
+          "frame": 1351,
+          "calendar_phase": 0.10000000149011612,
+          "stalk_retraction_mm_quantiles": [
+            8.285302828792009,
+            12.700005077490179,
+            14.040909109526208,
+            14.484096979281123,
+            14.496093449106175
+          ],
+          "moved_original_template_vertices": 176142,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 2.08250058582033e-09
+        },
+        {
+          "frame": 1354,
+          "calendar_phase": 0.11249999701976776,
+          "stalk_retraction_mm_quantiles": [
+            6.792208942262097,
+            10.483181131092163,
+            12.163674216078167,
+            13.702572198434297,
+            13.889688341182993
+          ],
+          "moved_original_template_vertices": 176142,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 2.08250058582033e-09
+        },
+        {
+          "frame": 1356,
+          "calendar_phase": 0.12083332985639572,
+          "stalk_retraction_mm_quantiles": [
+            5.333248998717353,
+            7.988389221442207,
+            10.310731147363347,
+            12.245843366145891,
+            12.5822189625463
+          ],
+          "moved_original_template_vertices": 176142,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 2.634178031930877e-09
+        },
+        {
+          "frame": 1361,
+          "calendar_phase": 0.14166666567325592,
+          "stalk_retraction_mm_quantiles": [
+            1.5852782854678429,
+            2.0736678566527424,
+            4.18217757900864,
+            6.299090782917005,
+            6.689589805154561
+          ],
+          "moved_original_template_vertices": 176142,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 3.725290298461914e-09
+        },
+        {
+          "frame": 1364,
+          "calendar_phase": 0.15416666865348816,
+          "stalk_retraction_mm_quantiles": [
+            0.2789184045575016,
+            0.3139967001291967,
+            1.293623621081456,
+            2.7902010863925732,
+            3.0211493955082935
+          ],
+          "moved_original_template_vertices": 176142,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 2.08250058582033e-09
+        },
+        {
+          "frame": 1374,
+          "calendar_phase": 0.19583334028720856,
+          "stalk_retraction_mm_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "moved_original_template_vertices": 0,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 0.0
+        },
+        {
+          "frame": 1430,
+          "calendar_phase": 0.42916667461395264,
+          "stalk_retraction_mm_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "moved_original_template_vertices": 0,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 0.0
+        },
+        {
+          "frame": 1525,
+          "calendar_phase": 0.824999988079071,
+          "stalk_retraction_mm_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "moved_original_template_vertices": 0,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 0.0
+        },
+        {
+          "frame": 1567,
+          "calendar_phase": 1.0,
+          "stalk_retraction_mm_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "moved_original_template_vertices": 0,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 0.0
+        },
+        {
+          "frame": 1568,
+          "calendar_phase": 0.0,
+          "stalk_retraction_mm_quantiles": [
+            8.772002365812677,
+            12.82374940788815,
+            14.499999833496364,
+            14.500000469733047,
+            14.500000989051888
+          ],
+          "moved_original_template_vertices": 176142,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 2.1339280972982942e-09
+        },
+        {
+          "frame": 1593,
+          "calendar_phase": 0.1041666641831398,
+          "stalk_retraction_mm_quantiles": [
+            7.9023116797939075,
+            12.491243848166471,
+            13.634414099778706,
+            14.38247345348801,
+            14.435649703437862
+          ],
+          "moved_original_template_vertices": 176142,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 2.0954757928848267e-09
+        },
+        {
+          "frame": 1595,
+          "calendar_phase": 0.11249999701976776,
+          "stalk_retraction_mm_quantiles": [
+            6.792208942262097,
+            10.483181131092163,
+            12.163674216078167,
+            13.702572198434297,
+            13.889688341182993
+          ],
+          "moved_original_template_vertices": 176142,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 2.08250058582033e-09
+        },
+        {
+          "frame": 1598,
+          "calendar_phase": 0.125,
+          "stalk_retraction_mm_quantiles": [
+            4.535538431091391,
+            6.659306617116751,
+            9.138749380742308,
+            11.241876297488188,
+            11.642787105970859
+          ],
+          "moved_original_template_vertices": 176142,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 2.08250058582033e-09
+        },
+        {
+          "frame": 1605,
+          "calendar_phase": 0.15416666865348816,
+          "stalk_retraction_mm_quantiles": [
+            0.2789184045575016,
+            0.3139967001291967,
+            1.293623621081456,
+            2.7902010863925732,
+            3.0211493955082935
+          ],
+          "moved_original_template_vertices": 176142,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 2.08250058582033e-09
+        },
+        {
+          "frame": 1613,
+          "calendar_phase": 0.1875,
+          "stalk_retraction_mm_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "moved_original_template_vertices": 0,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 0.0
+        },
+        {
+          "frame": 1625,
+          "calendar_phase": 0.23749999701976776,
+          "stalk_retraction_mm_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "moved_original_template_vertices": 0,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 0.0
+        },
+        {
+          "frame": 1766,
+          "calendar_phase": 0.824999988079071,
+          "stalk_retraction_mm_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "moved_original_template_vertices": 0,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 0.0
+        },
+        {
+          "frame": 1807,
+          "calendar_phase": 0.9958333373069763,
+          "stalk_retraction_mm_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "moved_original_template_vertices": 0,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 0.0
+        }
+      ],
+      "measured_graft_f1_instances": 25,
+      "measured_mature_return_f1625_instances": 38342
+    },
+    "Profile": {
+      "body_sha256": "8000f72f6627ddf253b03376b30702d7beb096e53732581e3b581f999149a6d6",
+      "previous_body_sha256": "6f4b3ddd6121633fef5d9db3ffc3b0dd6e4da05b34224c7d545b2b989ec385f1",
+      "identical_original_source_signatures": {
+        "original_physical_sources": "2ad0cc65a23bb98f8f64a37a1351747c1e73bc465e22c1ba54d4bc1524153fcb",
+        "camera_lenses_and_marker_binding": "6dcd7675c026cc208fa4cd18fd99ae5ee9320ae30ee228cc2698c0617fde2b9b",
+        "original_shape_and_node_animation": "a8652ca707d00fbccb9782ea67561fc2e808856ad6a6591081d332ff2d6eb758",
+        "original_material_graphs_and_animation": "eedc1ee0928b4b36fbb18cfa6ee06ad48446c899eb62989a41ee8ba03f679c98"
+      },
+      "unchanged_graft_to_mature_existing_camera_and_instance_census": [
+        {
+          "frame": 1,
+          "age_phase": "first wood",
+          "same_existing_visible_donor_count": 25,
+          "stem_and_bloom": {}
+        },
+        {
+          "frame": 40,
+          "age_phase": "first graft",
+          "same_existing_visible_donor_count": 95,
+          "stem_and_bloom": {}
+        },
+        {
+          "frame": 611,
+          "age_phase": "young first flowers",
+          "same_existing_visible_donor_count": 402,
+          "stem_and_bloom": {
+            "Nurse wood | first axillary flowers": 49
+          }
+        },
+        {
+          "frame": 616,
+          "age_phase": "young cups",
+          "same_existing_visible_donor_count": 402,
+          "stem_and_bloom": {
+            "Nurse wood | first axillary flowers": 49
+          }
+        },
+        {
+          "frame": 627,
+          "age_phase": "young full bloom",
+          "same_existing_visible_donor_count": 2022,
+          "stem_and_bloom": {
+            "Nurse wood | first axillary flowers": 29
+          }
+        },
+        {
+          "frame": 660,
+          "age_phase": "young late summer",
+          "same_existing_visible_donor_count": 2328,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 23
+          }
+        },
+        {
+          "frame": 691,
+          "age_phase": "young winter",
+          "same_existing_visible_donor_count": 1225,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 23,
+            "02 • Imbricate buds": 35
+          }
+        },
+        {
+          "frame": 889,
+          "age_phase": "juvenile autumn",
+          "same_existing_visible_donor_count": 8003,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 561
+          }
+        },
+        {
+          "frame": 906,
+          "age_phase": "juvenile bare",
+          "same_existing_visible_donor_count": 4077,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 561,
+            "02 • Imbricate buds": 3000
+          }
+        },
+        {
+          "frame": 907,
+          "age_phase": "next juvenile rest",
+          "same_existing_visible_donor_count": 4077,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 561,
+            "02 • Imbricate buds": 3000
+          }
+        },
+        {
+          "frame": 928,
+          "age_phase": "juvenile spring",
+          "same_existing_visible_donor_count": 4053,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 561,
+            "02 • Imbricate buds": 17,
+            "03 • Axillary clusters": 3000
+          }
+        },
+        {
+          "frame": 1371,
+          "age_phase": "mature open cups",
+          "same_existing_visible_donor_count": 30434,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 4471,
+            "02 • Imbricate buds": 1230,
+            "03 • Axillary clusters": 19824,
+            "Fan | clustered flowers": 4486
+          }
+        },
+        {
+          "frame": 1430,
+          "age_phase": "mature summer",
+          "same_existing_visible_donor_count": 66557,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 4471,
+            "03 • Axillary clusters": 1367,
+            "Fan | clustered flowers": 272
+          }
+        },
+        {
+          "frame": 1525,
+          "age_phase": "mature autumn",
+          "same_existing_visible_donor_count": 50802,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 4471
+          }
+        },
+        {
+          "frame": 1567,
+          "age_phase": "mature winter",
+          "same_existing_visible_donor_count": 35572,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 4471,
+            "02 • Imbricate buds": 19824
+          }
+        },
+        {
+          "frame": 1568,
+          "age_phase": "winter carries into return",
+          "same_existing_visible_donor_count": 35572,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 4471,
+            "02 • Imbricate buds": 19824
+          }
+        },
+        {
+          "frame": 1595,
+          "age_phase": "return folded flowers",
+          "same_existing_visible_donor_count": 56139,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 4471,
+            "02 • Imbricate buds": 18092,
+            "03 • Axillary clusters": 18206,
+            "Fan | clustered flowers": 4362,
+            "Renewal | flowers on last year’s wood": 181
+          }
+        },
+        {
+          "frame": 1598,
+          "age_phase": "return extends",
+          "same_existing_visible_donor_count": 54736,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 4471,
+            "02 • Imbricate buds": 15888,
+            "03 • Axillary clusters": 19440,
+            "Fan | clustered flowers": 4472,
+            "Renewal | flowers on last year’s wood": 187
+          }
+        },
+        {
+          "frame": 1625,
+          "age_phase": "return full bloom",
+          "same_existing_visible_donor_count": 38342,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 4471,
+            "03 • Axillary clusters": 19827,
+            "Fan | clustered flowers": 4483,
+            "Renewal | flowers on last year’s wood": 187
+          }
+        },
+        {
+          "frame": 1683,
+          "age_phase": "return summer",
+          "same_existing_visible_donor_count": 70868,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 4471,
+            "03 • Axillary clusters": 1367,
+            "Fan | clustered flowers": 272,
+            "Renewal | flowers on last year’s wood": 12
+          }
+        },
+        {
+          "frame": 1766,
+          "age_phase": "return autumn",
+          "same_existing_visible_donor_count": 52444,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 4471
+          }
+        },
+        {
+          "frame": 1807,
+          "age_phase": "return winter",
+          "same_existing_visible_donor_count": 35691,
+          "stem_and_bloom": {
+            "01 • Flowering spurs": 4471,
+            "02 • Imbricate buds": 19824
+          }
+        }
+      ],
+      "actual_native_stalk_local_measurements": [
+        {
+          "frame": 603,
+          "calendar_phase": 0.10576923191547394,
+          "stalk_retraction_mm_quantiles": [
+            7.723050548039311,
+            12.156340411805884,
+            13.405978349679144,
+            14.306846637222524,
+            14.381733711042086
+          ],
+          "moved_original_template_vertices": 176142,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 1.8662795822463695e-09
+        },
+        {
+          "frame": 607,
+          "calendar_phase": 0.14423076808452606,
+          "stalk_retraction_mm_quantiles": [
+            1.2381111076526994,
+            1.568019789523997,
+            3.473022618729468,
+            5.518284411064067,
+            5.8782931047422045
+          ],
+          "moved_original_template_vertices": 176142,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 2.675020437006852e-09
+        },
+        {
+          "frame": 611,
+          "calendar_phase": 0.18269230425357819,
+          "stalk_retraction_mm_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "moved_original_template_vertices": 0,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 0.0
+        },
+        {
+          "frame": 613,
+          "calendar_phase": 0.20192307233810425,
+          "stalk_retraction_mm_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "moved_original_template_vertices": 0,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 0.0
+        },
+        {
+          "frame": 616,
+          "calendar_phase": 0.23076923191547394,
+          "stalk_retraction_mm_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "moved_original_template_vertices": 0,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 0.0
+        },
+        {
+          "frame": 627,
+          "calendar_phase": 0.3365384638309479,
+          "stalk_retraction_mm_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "moved_original_template_vertices": 0,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 0.0
+        },
+        {
+          "frame": 918,
+          "calendar_phase": 0.10576923191547394,
+          "stalk_retraction_mm_quantiles": [
+            7.723050548039311,
+            12.156340411805884,
+            13.405978349679144,
+            14.306846637222524,
+            14.381733711042086
+          ],
+          "moved_original_template_vertices": 176142,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 1.8662795822463695e-09
+        },
+        {
+          "frame": 923,
+          "calendar_phase": 0.1538461595773697,
+          "stalk_retraction_mm_quantiles": [
+            0.30135433645528054,
+            0.3380857536081944,
+            1.3475010374864593,
+            2.867173388041853,
+            3.102356250138282
+          ],
+          "moved_original_template_vertices": 176142,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 2.085751954835015e-09
+        },
+        {
+          "frame": 928,
+          "calendar_phase": 0.20192307233810425,
+          "stalk_retraction_mm_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "moved_original_template_vertices": 0,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 0.0
+        },
+        {
+          "frame": 930,
+          "calendar_phase": 0.2211538404226303,
+          "stalk_retraction_mm_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "moved_original_template_vertices": 0,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 0.0
+        },
+        {
+          "frame": 942,
+          "calendar_phase": 0.3365384638309479,
+          "stalk_retraction_mm_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "moved_original_template_vertices": 0,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 0.0
+        },
+        {
+          "frame": 1350,
+          "calendar_phase": 0.09583333134651184,
+          "stalk_retraction_mm_quantiles": [
+            8.547991168444641,
+            12.811756041088486,
+            14.306712009274191,
+            14.499999802102346,
+            14.50000091158445
+          ],
+          "moved_original_template_vertices": 176142,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 2.0954757928848267e-09
+        },
+        {
+          "frame": 1351,
+          "calendar_phase": 0.10000000149011612,
+          "stalk_retraction_mm_quantiles": [
+            8.285302828792009,
+            12.700005077490179,
+            14.040909109526208,
+            14.484096979281123,
+            14.496093449106175
+          ],
+          "moved_original_template_vertices": 176142,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 2.08250058582033e-09
+        },
+        {
+          "frame": 1354,
+          "calendar_phase": 0.11249999701976776,
+          "stalk_retraction_mm_quantiles": [
+            6.792208942262097,
+            10.483181131092163,
+            12.163674216078167,
+            13.702572198434297,
+            13.889688341182993
+          ],
+          "moved_original_template_vertices": 176142,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 2.08250058582033e-09
+        },
+        {
+          "frame": 1356,
+          "calendar_phase": 0.12083332985639572,
+          "stalk_retraction_mm_quantiles": [
+            5.333248998717353,
+            7.988389221442207,
+            10.310731147363347,
+            12.245843366145891,
+            12.5822189625463
+          ],
+          "moved_original_template_vertices": 176142,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 2.634178031930877e-09
+        },
+        {
+          "frame": 1361,
+          "calendar_phase": 0.14166666567325592,
+          "stalk_retraction_mm_quantiles": [
+            1.5852782854678429,
+            2.0736678566527424,
+            4.18217757900864,
+            6.299090782917005,
+            6.689589805154561
+          ],
+          "moved_original_template_vertices": 176142,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 3.725290298461914e-09
+        },
+        {
+          "frame": 1364,
+          "calendar_phase": 0.15416666865348816,
+          "stalk_retraction_mm_quantiles": [
+            0.2789184045575016,
+            0.3139967001291967,
+            1.293623621081456,
+            2.7902010863925732,
+            3.0211493955082935
+          ],
+          "moved_original_template_vertices": 176142,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 2.08250058582033e-09
+        },
+        {
+          "frame": 1374,
+          "calendar_phase": 0.19583334028720856,
+          "stalk_retraction_mm_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "moved_original_template_vertices": 0,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 0.0
+        },
+        {
+          "frame": 1430,
+          "calendar_phase": 0.42916667461395264,
+          "stalk_retraction_mm_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "moved_original_template_vertices": 0,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 0.0
+        },
+        {
+          "frame": 1525,
+          "calendar_phase": 0.824999988079071,
+          "stalk_retraction_mm_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "moved_original_template_vertices": 0,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 0.0
+        },
+        {
+          "frame": 1567,
+          "calendar_phase": 1.0,
+          "stalk_retraction_mm_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "moved_original_template_vertices": 0,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 0.0
+        },
+        {
+          "frame": 1568,
+          "calendar_phase": 0.0,
+          "stalk_retraction_mm_quantiles": [
+            8.772002365812677,
+            12.82374940788815,
+            14.499999833496364,
+            14.500000469733047,
+            14.500000989051888
+          ],
+          "moved_original_template_vertices": 176142,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 2.1339280972982942e-09
+        },
+        {
+          "frame": 1593,
+          "calendar_phase": 0.1041666641831398,
+          "stalk_retraction_mm_quantiles": [
+            7.9023116797939075,
+            12.491243848166471,
+            13.634414099778706,
+            14.38247345348801,
+            14.435649703437862
+          ],
+          "moved_original_template_vertices": 176142,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 2.0954757928848267e-09
+        },
+        {
+          "frame": 1595,
+          "calendar_phase": 0.11249999701976776,
+          "stalk_retraction_mm_quantiles": [
+            6.792208942262097,
+            10.483181131092163,
+            12.163674216078167,
+            13.702572198434297,
+            13.889688341182993
+          ],
+          "moved_original_template_vertices": 176142,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 2.08250058582033e-09
+        },
+        {
+          "frame": 1598,
+          "calendar_phase": 0.125,
+          "stalk_retraction_mm_quantiles": [
+            4.535538431091391,
+            6.659306617116751,
+            9.138749380742308,
+            11.241876297488188,
+            11.642787105970859
+          ],
+          "moved_original_template_vertices": 176142,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 2.08250058582033e-09
+        },
+        {
+          "frame": 1605,
+          "calendar_phase": 0.15416666865348816,
+          "stalk_retraction_mm_quantiles": [
+            0.2789184045575016,
+            0.3139967001291967,
+            1.293623621081456,
+            2.7902010863925732,
+            3.0211493955082935
+          ],
+          "moved_original_template_vertices": 176142,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 2.08250058582033e-09
+        },
+        {
+          "frame": 1613,
+          "calendar_phase": 0.1875,
+          "stalk_retraction_mm_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "moved_original_template_vertices": 0,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 0.0
+        },
+        {
+          "frame": 1625,
+          "calendar_phase": 0.23749999701976776,
+          "stalk_retraction_mm_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "moved_original_template_vertices": 0,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 0.0
+        },
+        {
+          "frame": 1766,
+          "calendar_phase": 0.824999988079071,
+          "stalk_retraction_mm_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "moved_original_template_vertices": 0,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 0.0
+        },
+        {
+          "frame": 1807,
+          "calendar_phase": 0.9958333373069763,
+          "stalk_retraction_mm_quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "moved_original_template_vertices": 0,
+          "proximal_tip_shift_error_m": 0.0,
+          "max_attached_head_to_distal_ring_delta_m": 0.0
+        }
+      ],
+      "measured_graft_f1_instances": 25,
+      "measured_mature_return_f1625_instances": 38342
+    }
+  },
+  "pose_census_total": 44,
+  "native_template_date_checks_total": 60,
+  "changed_anatomy_only": "Same pre-opening corymb stalks lengthen before much fuller pale blossoms. Existing petal fold, pose and focal tracks remain.",
+  "inherited": "Original first graft, juvenile scaffold, mature silhouette, root/ground, donorship, spur and bud timing, petal departure, seasonal leaf yield/color/settling and optics.",
+  "limits": "Sampled native Blender poses and recorded extents, not a continuous field growth simulation, climate calendar fit, universal flower collision solver, or running app on a phone."
+}

@@ -1,0 +1,52 @@
+{
+  "parent_sha256": "d206151efa2dda24c0ddd7b582854d541d3d1a5ede8923d30545058c9d2fb77f",
+  "editable_sha256": "864fbca97fff8195c9feb0525d9ecb1609c163a883996b75b4ff254d051f7fdb",
+  "original_objects_geometry_and_existing_animation_exact": true,
+  "original_object_count": 20909,
+  "original_mesh_data_for_objects": 20619,
+  "original_vertex_observations": 11995152,
+  "original_basis_transforms_mesh_and_shape_key_sha256": "e824e276344a2aeb866816b00868df40ecd9f41cbaa34eef27753036b1834508",
+  "original_animation_fcurves": 72840,
+  "original_animation_keys": 607086,
+  "original_actions_and_keyframes_sha256": "0a3f7b81a7a227ee31612a9303e5d794cff35a35921beac3bd633e7fb2fae4a4",
+  "original_camera_count": 72,
+  "original_geometry_graph_count": 116,
+  "original_normalized_material_graphs_sha256": "102f184e80c54bd7bf932bcb8c04564ba16212193af06a8d9eb25485bdb0f4f2",
+  "original_seasonal_station_attributes_sha256": "3fe8b0ce8f360a257d22b47efc1c656a0a3c7f372e8950e79ce94be0ad938e6a",
+  "original_geometry_graph_topology_sha256": "e9df314a26c335c62421c5b12b70766f68b4d947814cb33b73c9c2cfe08ee64f",
+  "original_camera_timeline_sha256": "a798de4daa79bc79b9c907c87df7d177acb634ba0599e86897a43325ea15ff1b",
+  "scenes": {
+    "Maple | Between the Lobes": [
+      1,
+      3120,
+      []
+    ],
+    "Maple | One continuous life": [
+      1,
+      3287,
+      [
+        [
+          "01 · From the samara to the living tip",
+          "Maple | Where the Wing Fell · origin",
+          "Where the Wing Fell | OA · Lift from the seedbed",
+          1,
+          168,
+          "CAMERA"
+        ],
+        [
+          "02 · Same seedling across the years",
+          "Maple | Between the Lobes",
+          "F · From the first fork",
+          168,
+          3288,
+          "CAMERA"
+        ]
+      ]
+    ],
+    "Maple | Where the Wing Fell · origin": [
+      1,
+      168,
+      []
+    ]
+  }
+}

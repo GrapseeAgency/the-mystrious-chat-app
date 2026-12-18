@@ -1,0 +1,14 @@
+{
+  "initial_native_save": {
+    "bytes": 109576247,
+    "sha256": "96b201b36b0ac764ef2a2ae73cfeca404c037ca4edef105adf28edc91f953233"
+  },
+  "portable": {
+    "bytes": 91700571,
+    "sha256": "8000f72f6627ddf253b03376b30702d7beb096e53732581e3b581f999149a6d6"
+  },
+  "exact_decoded_stream_match": true,
+  "decoded_sha256": "a82a2e4931959baefc092898cf0da0d7cd3b8b88facf889bff619f3e9c781206",
+  "zero_effect_on_native_editability_or_scene_data": true,
+  "encoding": "zstd 1.5.7 -T2 -10 --long=26"
+}

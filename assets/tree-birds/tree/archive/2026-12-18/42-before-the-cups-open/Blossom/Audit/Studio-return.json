@@ -1,0 +1,289 @@
+{
+  "is_unsaved_trial": false,
+  "exact_body_sha256": "7172f134654e46f3db170e9930c5ac2d30077ab7d7a8422f3820e0f4723e4caa",
+  "exact_previous_sha256": "99896830b3a27dbf3573dcea3a11c15a0dc370dbe195d64f41c3b7226f036e25",
+  "only_new_native_template_names": [
+    "Cluster 00 | 4 flowers",
+    "Cluster 01 | 4 flowers",
+    "Cluster 02 | 3 flowers",
+    "Cluster 03 | 4 flowers",
+    "Cluster 04 | 4 flowers",
+    "Cluster 05 | 3 flowers",
+    "Cluster 06 | 4 flowers",
+    "Cluster 07 | 3 flowers",
+    "Cluster 08 | 2 flowers",
+    "Cluster 09 | 4 flowers",
+    "Cluster 10 | 4 flowers",
+    "Cluster 11 | 3 flowers",
+    "Cluster 12 | 2 flowers",
+    "Cluster 13 | 3 flowers",
+    "Cluster 14 | 2 flowers",
+    "Cluster 15 | 3 flowers",
+    "Cluster 16 | 2 flowers",
+    "Cluster 17 | 2 flowers",
+    "Cluster 18 | 2 flowers",
+    "Cluster 19 | 2 flowers",
+    "Cluster 20 | 2 flowers"
+  ],
+  "original_studio_or_profile_framing_and_organ_motion_identical": {
+    "original_physical_sources": "b6bf168fae23b16e4abec6b02dde266a8909db33861056ffd7e9ede8d19aba8a",
+    "camera_lenses_and_marker_binding": "a4973d230680df204166874c409193b9538bf80297c90ef882d8d8c6bfbbeb4e",
+    "original_shape_and_node_animation": "76a5ea3f9b7185f4d83163425d499729e4e013ae194879b5c73f0b1fbc47c5f8",
+    "original_material_graphs_and_animation": "9bff094292ecd9599a9cc33af9d0c167d97ddba75d364536b122f4a90fa67224"
+  },
+  "exact_native_pose_readback": [
+    {
+      "frame": 1568,
+      "phase": "winter carries into return",
+      "exact_original_visible_instances": "e4f5bd38507f9c6968accb696b176ac936c464f787c11ec210a7a63338c8a515",
+      "by_original_bank": {
+        "01 • Flowering spurs": 4471,
+        "02 • Imbricate buds": 19824,
+        "Fan | dormant buds": 4486,
+        "Original autumn leaves | What Winter Keeps": 5850,
+        "Renewal | basal flower buds": 187,
+        "Renewal | resting tips 2": 754
+      }
+    },
+    {
+      "frame": 1595,
+      "phase": "return folded flowers",
+      "exact_original_visible_instances": "3bb91e51afdb2b606a94de83dd0c9c2076a0b4412d661379d6aa6278e002b4b0",
+      "by_original_bank": {
+        "01 • Flowering spurs": 4471,
+        "02 • Imbricate buds": 18092,
+        "03 • Axillary clusters": 18206,
+        "Fan | clustered flowers": 4362,
+        "Fan | dormant buds": 4036,
+        "Original autumn leaves | What Winter Keeps": 5850,
+        "Renewal | basal flower buds": 187,
+        "Renewal | flowers on last year’s wood": 181,
+        "Renewal | resting tips 2": 754
+      }
+    },
+    {
+      "frame": 1598,
+      "phase": "return extends",
+      "exact_original_visible_instances": "396aaffaef18842ec199ac015880af788748c3f46c9f0e2ec0e221ecf75b19ab",
+      "by_original_bank": {
+        "01 • Flowering spurs": 4471,
+        "02 • Imbricate buds": 15888,
+        "03 • Axillary clusters": 19440,
+        "Fan | clustered flowers": 4472,
+        "Fan | dormant buds": 3487,
+        "Original autumn leaves | What Winter Keeps": 5850,
+        "Renewal | basal flower buds": 187,
+        "Renewal | flowers on last year’s wood": 187,
+        "Renewal | resting tips 2": 754
+      }
+    },
+    {
+      "frame": 1625,
+      "phase": "return full bloom",
+      "exact_original_visible_instances": "06dde9ee55f39987c75784673765ef9f88849ce99e17c9b5b91e65d069f495da",
+      "by_original_bank": {
+        "01 • Flowering spurs": 4471,
+        "03 • Axillary clusters": 19827,
+        "04 • Leaf fans": 1098,
+        "05 • Scattered petals": 878,
+        "Fan | alternate blades": 567,
+        "Fan | clustered flowers": 4483,
+        "Fan | falling petals": 212,
+        "Original autumn leaves | What Winter Keeps": 5843,
+        "Renewal | flowers on last year’s wood": 187,
+        "Renewal | resting tips 2": 754,
+        "Renewal | wood retained over winter": 22
+      }
+    },
+    {
+      "frame": 1683,
+      "phase": "return summer",
+      "exact_original_visible_instances": "38b479d2d6f89e7b4f412ffc6169f7466f8483f33f5ca73c9a063758820b49af",
+      "by_original_bank": {
+        "01 • Flowering spurs": 4471,
+        "03 • Axillary clusters": 1367,
+        "04 • Leaf fans": 35521,
+        "05 • Scattered petals": 10852,
+        "Fan | alternate blades": 8972,
+        "Fan | clustered flowers": 272,
+        "Fan | falling petals": 2303,
+        "Original autumn leaves | What Winter Keeps": 2354,
+        "Renewal | flowers on last year’s wood": 12,
+        "Renewal | petioles and blades": 4368,
+        "Renewal | their petal fall": 94,
+        "Renewal | wood retained over winter": 282
+      }
+    },
+    {
+      "frame": 1766,
+      "phase": "return autumn",
+      "exact_original_visible_instances": "1e7d4aee6b5954126271402233031b6138a08552c4f79f0c8383bca9f72ac516",
+      "by_original_bank": {
+        "01 • Flowering spurs": 4471,
+        "04 • Leaf fans": 34906,
+        "Fan | alternate blades": 8740,
+        "Renewal | petioles and blades": 4327
+      }
+    },
+    {
+      "frame": 1807,
+      "phase": "return winter",
+      "exact_original_visible_instances": "fcbb8afa421083a0bad4f22bd44e041cfea96557ca33c71730e5a6f58959bbb9",
+      "by_original_bank": {
+        "01 • Flowering spurs": 4471,
+        "02 • Imbricate buds": 19824,
+        "04 • Leaf fans": 5057,
+        "Fan | alternate blades": 1090,
+        "Fan | dormant buds": 4486,
+        "Renewal | basal flower buds": 187,
+        "Renewal | petioles and blades": 576
+      }
+    }
+  ],
+  "native_pedicel_readback": [
+    {
+      "frame": 1568,
+      "calendar_phase": 0.0,
+      "examined_identical_original_florets": 62,
+      "moved_original_template_vertices": 176142,
+      "stalk_retraction_mm_quantiles": [
+        8.772002365812677,
+        12.82374940788815,
+        14.499999833496364,
+        14.500000469733047,
+        14.500000989051888
+      ],
+      "proximal_tip_shift_error_m": 0.0,
+      "max_attached_head_to_distal_ring_delta_m": 2.1339280972982942e-09,
+      "max_measured_vs_native_field_m": 2.573344648348895e-09
+    },
+    {
+      "frame": 1593,
+      "calendar_phase": 0.1041666641831398,
+      "examined_identical_original_florets": 62,
+      "moved_original_template_vertices": 176142,
+      "stalk_retraction_mm_quantiles": [
+        7.9023116797939075,
+        12.491243848166471,
+        13.634414099778706,
+        14.38247345348801,
+        14.435649703437862
+      ],
+      "proximal_tip_shift_error_m": 0.0,
+      "max_attached_head_to_distal_ring_delta_m": 2.0954757928848267e-09,
+      "max_measured_vs_native_field_m": 2.8161670031092153e-09
+    },
+    {
+      "frame": 1595,
+      "calendar_phase": 0.11249999701976776,
+      "examined_identical_original_florets": 62,
+      "moved_original_template_vertices": 176142,
+      "stalk_retraction_mm_quantiles": [
+        6.792208942262097,
+        10.483181131092163,
+        12.163674216078167,
+        13.702572198434297,
+        13.889688341182993
+      ],
+      "proximal_tip_shift_error_m": 0.0,
+      "max_attached_head_to_distal_ring_delta_m": 2.08250058582033e-09,
+      "max_measured_vs_native_field_m": 2.9498257047565563e-09
+    },
+    {
+      "frame": 1598,
+      "calendar_phase": 0.125,
+      "examined_identical_original_florets": 62,
+      "moved_original_template_vertices": 176142,
+      "stalk_retraction_mm_quantiles": [
+        4.535538431091391,
+        6.659306617116751,
+        9.138749380742308,
+        11.241876297488188,
+        11.642787105970859
+      ],
+      "proximal_tip_shift_error_m": 0.0,
+      "max_attached_head_to_distal_ring_delta_m": 2.08250058582033e-09,
+      "max_measured_vs_native_field_m": 4.6367852991264905e-09
+    },
+    {
+      "frame": 1605,
+      "calendar_phase": 0.15416666865348816,
+      "examined_identical_original_florets": 62,
+      "moved_original_template_vertices": 176142,
+      "stalk_retraction_mm_quantiles": [
+        0.2789184045575016,
+        0.3139967001291967,
+        1.293623621081456,
+        2.7902010863925732,
+        3.0211493955082935
+      ],
+      "proximal_tip_shift_error_m": 0.0,
+      "max_attached_head_to_distal_ring_delta_m": 2.08250058582033e-09,
+      "max_measured_vs_native_field_m": 6.498445408122104e-09
+    },
+    {
+      "frame": 1613,
+      "calendar_phase": 0.1875,
+      "examined_identical_original_florets": 62,
+      "moved_original_template_vertices": 0,
+      "stalk_retraction_mm_quantiles": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "proximal_tip_shift_error_m": 0.0,
+      "max_attached_head_to_distal_ring_delta_m": 0.0,
+      "max_measured_vs_native_field_m": 0.0
+    },
+    {
+      "frame": 1625,
+      "calendar_phase": 0.23749999701976776,
+      "examined_identical_original_florets": 62,
+      "moved_original_template_vertices": 0,
+      "stalk_retraction_mm_quantiles": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "proximal_tip_shift_error_m": 0.0,
+      "max_attached_head_to_distal_ring_delta_m": 0.0,
+      "max_measured_vs_native_field_m": 0.0
+    },
+    {
+      "frame": 1766,
+      "calendar_phase": 0.824999988079071,
+      "examined_identical_original_florets": 62,
+      "moved_original_template_vertices": 0,
+      "stalk_retraction_mm_quantiles": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "proximal_tip_shift_error_m": 0.0,
+      "max_attached_head_to_distal_ring_delta_m": 0.0,
+      "max_measured_vs_native_field_m": 0.0
+    },
+    {
+      "frame": 1807,
+      "calendar_phase": 0.9958333373069763,
+      "examined_identical_original_florets": 62,
+      "moved_original_template_vertices": 0,
+      "stalk_retraction_mm_quantiles": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "proximal_tip_shift_error_m": 0.0,
+      "max_attached_head_to_distal_ring_delta_m": 0.0,
+      "max_measured_vs_native_field_m": 0.0
+    }
+  ]
+}

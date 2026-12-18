@@ -1,0 +1,52 @@
+{
+  "source_frame": 978,
+  "exact_published_parent_sha256": "58b615e05782fac2f8d203bd7f8de9fd8afab84ee19897d564a2bdd4f4988566",
+  "exact_new_native_save_sha256": "72b7dfb15446da5e78a55e3968337e7a7a7a4d45f2821b2949fcf88444b2e5e7",
+  "matched_source_actor_inventory_count": 1486,
+  "old_and_new": [
+    {
+      "name": "close-0978-old.png",
+      "bytes": 619078,
+      "sha256": "c120d8c93e47b4239530ee49938bb2e3b5ebdfb352165c9ffcd32be525f349e1"
+    },
+    {
+      "name": "close-0978-new.png",
+      "bytes": 620786,
+      "sha256": "989c10d294c85e537273c015d3777f87e099e8672550bebe7266979e47abb947"
+    }
+  ],
+  "identical_lens": {
+    "frame": 978,
+    "subject": "A · Wisteria | Root collar",
+    "location": [
+      1.5004093647003174,
+      -2.5421524047851562,
+      1.2945175170898438
+    ],
+    "rotation": [
+      0.7263380885124207,
+      0.6378257274627686,
+      0.16901595890522003,
+      0.19247066974639893
+    ],
+    "scale": 1.5077274692058564
+  },
+  "source_dimensions": [
+    680,
+    780
+  ],
+  "distinct_pixels_gt8": 11174,
+  "max_delta": 172,
+  "delta_bounds": [
+    180,
+    0,
+    416,
+    762
+  ],
+  "temporary_review_comparison": {
+    "name": "Nenrin-Winter-Native-Comparison.jpg",
+    "bytes": 121383,
+    "sha256": "18890216530980b9710c53229b3a1476a78a7d18e614a1f1b1bb08f1a1db8a40"
+  },
+  "scope": "Stock Blender native matched optical render; held winter position after earlier real geometry growth in the edit. Not an app capture, measured specimen, or painted overlay."
+}
