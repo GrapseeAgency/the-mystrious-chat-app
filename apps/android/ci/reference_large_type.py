@@ -10,7 +10,9 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument('--output',type=pathlib.Path,required=True)
     parser.add_argument('--disposable-emulator',action='store_true',help='Confirm the selected emulator is disposable outside Actions')
     parser.add_argument('--fresh-fixture',action='store_true',help='Reset only the disposable offline QA package, sign in normally, and navigate from real Chats')
+    parser.add_argument('--profile-only',action='store_true',help='Separate fresh narrow run: detached Profile directly from Inbox, then Back to Chats; no preceding DM')
     args=parser.parse_args()
+    if args.profile_only and not args.fresh_fixture:parser.error('--profile-only requires --fresh-fixture')
     if os.environ.get('GITHUB_ACTIONS')!='true' and not args.disposable_emulator:
         raise RuntimeError('Outside CI, confirm --disposable-emulator before display changes')
     out=args.output;out.mkdir(parents=True,exist_ok=True)
@@ -27,7 +29,8 @@ def main():
     previous_font=rr.adb('shell','settings','get','system','font_scale').strip()
     dp=dpi/160.0
     report={'intendedWidthDp':340,'fontScale':1.2,'dpi':dpi,'states':{},'status':'failed',
-        'scope':'Actual tab and composer actions at one narrow viewport; not comprehensive accessibility coverage.'}
+        'scope':('Independent 340dp/1.2x direct Inbox→Profile→Inbox, without visiting a room' if args.profile_only
+            else 'Actual tab and composer actions at one narrow viewport; not comprehensive accessibility coverage.')}
     def capture(name,r):
         (out/(name+'.xml')).write_bytes(ET.tostring(r))
         (out/(name+'.png')).write_bytes(rr.adb('exec-out','screencap','-p',binary=True))
@@ -76,7 +79,24 @@ def main():
                 elif rr.find(r,'Back to chats') is not None:rr.tap('Back to chats')
                 else:time.sleep(.6)
         dock=['Instant Chat','Call','Updates','Explore','Profile']
-        r=rr.require('Open group Field Notes Crew',*dock);capture('narrow-home',r)
+        r=rr.require('Open group Field Notes Crew',*dock)
+        if args.profile_only:
+            # Do not issue an unvalidated screenshot on this separate path.
+            # rr.snap writes a PNG only after decoding a nonblank native frame.
+            (out/'profile-entry-home.xml').write_bytes(ET.tostring(r))
+            report['states']['home']=hit_rects(r,dock)
+            rr.tap('Profile');rr.a=args
+            rr.snap('narrow-profile','Anuxeve Demo','Edit profile','Instant Chat')
+            proof=rr.snapshots['narrow-profile']
+            report['states']['profile']={'accountAndEditVerified':True,'captureStatus':proof['captureStatus'],
+                'sha256':proof.get('sha256'),'width':proof.get('width'),'height':proof.get('height')}
+            rr.tap('Instant Chat');returned=rr.require('Chats','Open group Field Notes Crew','Open chat with Mira Sen')
+            (out/'profile-returned-home.xml').write_bytes(ET.tostring(returned))
+            report['states']['returnedToInbox']=True
+            if proof['captureStatus']!='captured':raise RuntimeError('Real Profile opened and returned; native profile capture unavailable')
+            report['status']='passed-direct-profile-only'
+            return
+        capture('narrow-home',r)
         report['states']['home']=hit_rects(r,dock)
         rr.tap('Open chat with Nico Vale')
         actions=['Open message tools','Camera','Record voice message']
@@ -91,7 +111,9 @@ def main():
         report['states']['profile']='opened via detached dock button'
         report['status']='passed'
     except Exception:
-        try:capture('failure',rr.screen())
+        try:
+            if args.profile_only:(out/'profile-failure.xml').write_bytes(ET.tostring(rr.screen(timeout=8)))
+            else:capture('failure',rr.screen())
         except Exception:pass
         raise
     finally:
@@ -99,5 +121,5 @@ def main():
             rr.adb('shell','wm','size',previous_size)
             if previous_font=='null':rr.adb('shell','settings','delete','system','font_scale')
             else:rr.adb('shell','settings','put','system','font_scale',previous_font)
-        finally:(out/'large-type.json').write_text(json.dumps(report,indent=2))
+        finally:(out/('direct-narrow-profile.json' if args.profile_only else 'large-type.json')).write_text(json.dumps(report,indent=2))
 if __name__=='__main__':main()
