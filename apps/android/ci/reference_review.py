@@ -232,7 +232,15 @@ def home_scene():
 
 def album_scene():
     tap('Open group Field Notes Crew')
-    snap('02-album','Field Notes Crew','+2 photos','Album of 3 photos','Shared photo 1 of 3','Open message tools','Camera','Record voice message')
+    snap('02-album','Field Notes Crew','+2 photos','Album of 3 photos','Shared photo 1 of 3','Shared photo 2 of 3','Shared photo 3 of 3','Open message tools','Camera','Record voice message')
+    if a.expect_isolated_room:
+        r=ET.parse(a.output/'02-album.xml').getroot()
+        hidden=[t for t in ('Search chats and messages','Create photo update','Open group Field Notes Crew',
+            'Open chat with Sana Noor','Open chat with Lena Ray','Open chat with Mira Sen','Open chat with Nico Vale') if find(r,t) is not None]
+        if hidden:raise AssertionError('Covered inbox actions exposed through the room: '+str(hidden))
+        if find(r,'Open group information for Field Notes Crew') is None or find(r,'Back to chats') is None:
+            raise AssertionError('The actual room header or Back target was obscured')
+        checks.append('Visible group room owns traversal; covered inbox actions absent and all three decoded photo labels present.')
     if a.expect_tail_avatar:
         root=require('Album of 3 photos','Mira Sen profile photo','We can use my dad’s van.')
         def rect(n):return tuple(map(int,re.findall(r'-?\d+',n.get('bounds',''))))
@@ -313,6 +321,7 @@ def command():
     p.add_argument('--output',type=pathlib.Path,required=True)
     p.add_argument('--disposable-emulator',action='store_true',help='Confirm the selected emulator is disposable outside Actions')
     p.add_argument('--expect-clear-draft',action='store_true',help='Require no saved-choice error in the enrolled local draft fixture')
+    p.add_argument('--expect-isolated-room',action='store_true',help='Require the opaque group room to own accessibility without hidden inbox actions')
     p.add_argument('--expect-isolated-contact',action='store_true',help='Assert no covered room or inbox targets are exposed to contact traversal')
     p.add_argument('--expect-tail-avatar',action='store_true',help='Check exact sender avatar position against an actual same-author album')
     p.add_argument('--expect-sticker-context',action='store_true',help='Reject false history paging; report actual prior photo visibility without fabricating a viewport match')

@@ -46,6 +46,9 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -1261,6 +1264,13 @@ internal fun MirrorRoomInfoPage(
 
     val appearance = app.pulse.ui.LocalPulseUiTheme.current
     val useContactMaterial = !isGroup && referenceMaterialActive()
+    val infoConfig = androidx.compose.ui.platform.LocalConfiguration.current
+    val roomyContact = useContactMaterial && conversation?.kind == Conversation.Kind.DM && themeOverride == null &&
+        (globalWallpaper ?: "none") == "none" && infoConfig.screenWidthDp in 360..600 &&
+        infoConfig.screenHeightDp >= 620 && infoConfig.screenHeightDp > infoConfig.screenWidthDp &&
+        androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.15f
+    val contactBreathing = if (roomyContact)
+        (44.dp - WindowInsets.statusBars.asPaddingValues().calculateTopPadding()).coerceAtLeast(0.dp) else 0.dp
     val detailsGround = if (app.pulse.ui.LocalPulseHighContrast.current) Modifier.background(MirrorArt.Bg)
         else if (useContactMaterial) Modifier.referenceScene(ReferenceScene.Contact)
         else Modifier.background(Brush.verticalGradient(0f to Color(0xFF654E45), .26f to Color(0xFF211917), .48f to MirrorArt.Bg))
@@ -1275,7 +1285,7 @@ internal fun MirrorRoomInfoPage(
             Modifier
                 .fillMaxSize()
                 .then(if (useContactMaterial) detailsGround else botanicalSurface(appearance, detailsGround))
-                .statusBarsPadding()
+                .statusBarsPadding().padding(top = contactBreathing)
                 .navigationBarsPadding(),
         ) {
             // header: back glass pill + title
@@ -1344,7 +1354,8 @@ internal fun MirrorRoomInfoPage(
                     .padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 32.dp),
             ) {
                 Column(
-                    Modifier.fillMaxWidth().padding(horizontal = 12.dp).padding(top = if (isGroup) 8.dp else 14.dp, bottom = 6.dp),
+                    Modifier.fillMaxWidth().padding(horizontal = 12.dp).padding(
+                        top = if (isGroup || roomyContact) 8.dp else 14.dp, bottom = if (roomyContact) 2.dp else 6.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(7.dp),
                 ) {
@@ -1501,7 +1512,7 @@ internal fun MirrorRoomInfoPage(
                     }
                 }
 
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(if (roomyContact) 6.dp else 10.dp))
 
                 // These are counts from locally readable history, not a fetch of the full conversation.
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1516,14 +1527,15 @@ internal fun MirrorRoomInfoPage(
                     }
                 }
                 if (!isGroup) Text("Loaded messages · shared rooms in your chat list",
-                    color=BotanicalChrome.muted, fontSize=10.sp, lineHeight=13.sp, modifier=Modifier.padding(top=3.dp))
+                    color=BotanicalChrome.muted, fontSize=10.sp, lineHeight=13.sp,
+                    modifier=Modifier.padding(top=if (roomyContact) 2.dp else 3.dp))
                 if (pinReadFailed && isGroup) {
                     app.pulse.ui.PulseRecoveryNotice(message = "The pinned count is unavailable.",
                         actionLabel = "Retry pinned count", onAction = { scope.launch { refreshPinned() } }, pinnedDark = true)
                 }
 
-                Spacer(Modifier.height(10.dp))
-                InfoSharedPhotos(sharedHistory?.photos, contact = !isGroup, onOpen = { selectedPhotoId = it.id })
+                Spacer(Modifier.height(if (roomyContact) 5.dp else 10.dp))
+                InfoSharedPhotos(sharedHistory?.photos, contact = !isGroup, roomyContact = roomyContact, onOpen = { selectedPhotoId = it.id })
                 Spacer(Modifier.height(10.dp))
 
                 // Personal quick actions remain available even when the server-only
@@ -2290,19 +2302,23 @@ private fun InfoReferenceAction(icon: String, title: String, subtitle: String, o
 }
 
 @Composable
-private fun InfoSharedPhotos(photos: List<Message>?, contact: Boolean, onOpen: (Message) -> Unit) {
+private fun InfoSharedPhotos(photos: List<Message>?, contact: Boolean, roomyContact: Boolean, onOpen: (Message) -> Unit) {
     var expanded by remember { mutableStateOf(false) }
     val canExpand = (photos?.size ?: 0) > 4
+    // Only compact a static title; an expandable gallery still has a full hit row.
+    val compactTitle = roomyContact && !canExpand
     InfoGlassCard(Modifier.fillMaxWidth(), cornerRadius = 14.dp) {
         Row(
             Modifier.fillMaxWidth().then(
                 if (canExpand) Modifier.clickable(role = Role.Button, onClickLabel = if (expanded) "Collapse photos" else "Show all photos") {
                     expanded = !expanded
                 } else Modifier,
-            ).padding(horizontal = 10.dp, vertical = 8.dp),
+            ).then(if (roomyContact && canExpand) Modifier.heightIn(min = 48.dp) else Modifier)
+                .padding(horizontal = 10.dp, vertical = if (compactTitle) 5.dp else 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(if (contact) "Media and photos" else "Shared photos", color = BotanicalChrome.text, fontSize = 13.sp,
+                lineHeight = if (compactTitle) 18.sp else androidx.compose.ui.unit.TextUnit.Unspecified,
                 fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
             if (canExpand) {
                 MirrorLucideIcon(if (expanded) "LChevronDown" else "LChevronRight",

@@ -847,8 +847,14 @@ internal fun MirrorRoot(
         val displayedRoomInfo = roomInfoFor?.takeUnless { it.id == retiredRoom }
         val contactCoversRoutes = viewingStory == null && comparison == null &&
             displayedRoomInfo?.let { !it.isGroupish && !it.isSelf } == true
+        val roomCoversShell = viewingStory == null && openRoom != null &&
+            openRoom?.id != closingRoomId && openRoom?.id != retiredRoom
         val coveredRouteSemantics = if (contactCoversRoutes) Modifier.clearAndSetSemantics {} else Modifier
-        Box(Modifier.fillMaxSize().then(coveredRouteSemantics)) {
+        // The room is an opaque full-viewport sibling, not an intentional
+        // split pane. Hide only the retained base layer's traversal while it
+        // is underneath; do not hide the room or the independently shown story.
+        Box(Modifier.fillMaxSize().then(if (roomCoversShell || contactCoversRoutes)
+            Modifier.clearAndSetSemantics {} else Modifier)) {
         when {
             viewingStory != null -> {
                 viewingStory?.let { visit ->
@@ -1274,8 +1280,7 @@ internal fun MirrorRoot(
         }
         AnimatedVisibility(
             modifier = coveredRouteSemantics,
-            visible = viewingStory == null && openRoom != null && openRoom?.id != closingRoomId &&
-                openRoom?.id != retiredRoom,
+            visible = roomCoversShell,
             enter = slideInVertically(MirrorMotion.soft()) { it } + fadeIn(tween(90)),
             exit = slideOutVertically(tween(210, easing = FastOutSlowInEasing)) { it } + fadeOut(tween(150)),
         ) {

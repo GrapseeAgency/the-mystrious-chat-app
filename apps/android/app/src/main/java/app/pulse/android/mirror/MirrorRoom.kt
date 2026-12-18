@@ -76,6 +76,9 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -2813,9 +2816,20 @@ internal fun MirrorRoom(
     }
     val appearance = app.pulse.ui.LocalPulseUiTheme.current
     val warmCanvas = referenceMaterialActive()
-    val warmDefaultStamps = warmCanvas && roomWallpaper == "none" && roomTint == null && visualThemePreview == null
+    val plainWarmRoom = warmCanvas && roomWallpaper == "none" && roomTint == null && visualThemePreview == null
+    val roomConfig = LocalConfiguration.current
+    val roomFont = LocalDensity.current.fontScale
+    // On a roomy portrait, a 24dp system bar and a 45dp cutout should
+    // not force the native header to two very different heights. Only
+    // reserve missing breathing space; never paint an imaginary notch.
+    val roomyRoomHeader = plainWarmRoom && roomConfig.screenWidthDp in 360..600 &&
+        roomConfig.screenHeightDp >= 620 && roomConfig.screenHeightDp > roomConfig.screenWidthDp &&
+        roomFont <= 1.15f && roomConfig.screenWidthDp - 12 - 8 - 48 * 4 >= 152 * roomFont.coerceAtLeast(1f)
+    val roomHeaderBreathing = if (roomyRoomHeader)
+        (44.dp - WindowInsets.statusBars.asPaddingValues().calculateTopPadding()).coerceAtLeast(0.dp) else 0.dp
+    val roomHeaderTapDp = if (roomyRoomHeader) 48 else 44
     val baseStampStyle = androidx.compose.material3.LocalTextStyle.current
-    val stampStyle = if (warmDefaultStamps) baseStampStyle.copy(shadow = androidx.compose.ui.graphics.Shadow(
+    val stampStyle = if (plainWarmRoom) baseStampStyle.copy(shadow = androidx.compose.ui.graphics.Shadow(
         color = Color(0xEE281C1A), offset = Offset.Zero,
         blurRadius = with(LocalDensity.current) { 1.35.dp.toPx() })) else baseStampStyle
 
@@ -2836,17 +2850,18 @@ internal fun MirrorRoom(
         ) {
             // Header: min-h-14, bg #0d0906/70, hairline bottom, px-1.5, gap-0.5
             val strongHeader = app.pulse.ui.LocalPulseHighContrast.current
-            Column(Modifier.background(if (strongHeader) BotanicalChrome.panel else if (warmCanvas) Color(0xC63A302C) else BotanicalChrome.roomHeader)) {
+            Column(Modifier.background(if (strongHeader) BotanicalChrome.panel else if (warmCanvas) Color(0xC63A302C) else BotanicalChrome.roomHeader)
+                .padding(top = roomHeaderBreathing)) {
                 MirrorChatHeaderLayout(
                     Modifier
                         .fillMaxWidth()
-                        .heightIn(min = 54.dp)
+                        .heightIn(min = if (roomyRoomHeader) 70.dp else 54.dp)
                         .padding(horizontal = 6.dp),
                 ) {
-                    // Back: size-11 ghost, ChevronLeft size-6, text-soft
+                    // Back stays visually compact while the roomy hit target is 48dp.
                     Box(
                         Modifier
-                            .size(44.dp)
+                            .size(roomHeaderTapDp.dp)
                             .clip(CircleShape)
                             .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onBack),
                         contentAlignment = Alignment.Center,
@@ -2922,10 +2937,10 @@ internal fun MirrorRoom(
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         if (!isNotebook) {
-                            MirrorRoomHeaderIcon("LVideo", "Video call") { onCall(true) }
-                            MirrorRoomHeaderIcon("LPhone", "Voice call") { onCall(false) }
+                            MirrorRoomHeaderIcon("LVideo", "Video call", roomHeaderTapDp) { onCall(true) }
+                            MirrorRoomHeaderIcon("LPhone", "Voice call", roomHeaderTapDp) { onCall(false) }
                         }
-                        MirrorRoomHeaderIcon("LKebab", if (menuOpen) "Close chat options" else "Chat options") {
+                        MirrorRoomHeaderIcon("LKebab", if (menuOpen) "Close chat options" else "Chat options", roomHeaderTapDp) {
                             menuOpen = !menuOpen
                         }
                     }
@@ -3067,7 +3082,7 @@ internal fun MirrorRoom(
                                     contentAlignment = if (entry.mine) Alignment.CenterEnd else Alignment.CenterStart) {
                                     Text(
                                         MirrorRoomTimeLabel(entry.iso),
-                                        color = if (warmDefaultStamps) Color.White else MirrorArt.Faint,
+                                        color = if (plainWarmRoom) Color.White else MirrorArt.Faint,
                                         style = stampStyle, fontSize = 11.sp,
                                         fontWeight = FontWeight.Medium,
                                     )
@@ -5285,10 +5300,10 @@ private fun MirrorRoomPhotoStack(
 }
 
 @Composable
-private fun MirrorRoomHeaderIcon(glyph: String, description: String, onClick: () -> Unit = {}) {
+private fun MirrorRoomHeaderIcon(glyph: String, description: String, targetDp: Int = 44, onClick: () -> Unit = {}) {
     Box(
         Modifier
-            .size(44.dp)
+            .size(targetDp.dp)
             .clip(CircleShape)
             .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
