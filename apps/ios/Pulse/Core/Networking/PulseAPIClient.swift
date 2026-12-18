@@ -8439,10 +8439,10 @@ public struct AnuxeveAutoAcceptRule:Decodable,Sendable {
     var operationVersion:Int?=nil
     var operation:AnuxeveAutoAcceptOperation?=nil
     var isValid:Bool {
-        revision>=0&&["off","spark","flare"].contains(signal)&&(signal=="off"||revision>0)&&
-        (operationVersion==nil||operationVersion==1)&&
-        (operation.map{operationVersion==1&&AnuxeveGlobalSendReceipt.validId($0.operationId)&&
-            $0.reviewedRevision>=0&&$0.revision >= $0.reviewedRevision&&$0.revision-$0.reviewedRevision<=1&&
+        revision>=0&&["off","spark","flare"].contains(signal)&&(signal=="off"||revision>0) &&
+        (operationVersion==nil||operationVersion==1) &&
+        (operation.map{operationVersion==1&&AnuxeveGlobalSendReceipt.validId($0.operationId) &&
+            $0.reviewedRevision>=0&&$0.revision >= $0.reviewedRevision&&$0.revision-$0.reviewedRevision<=1 &&
             $0.revision==revision&&$0.signal==signal} ?? true)
     }
     func confirms(_ id:String,reviewed:Int,desired:String)->Bool {
@@ -8458,7 +8458,7 @@ struct ConnectionRecoveryIntent:Codable,Sendable,Equatable {
     var cancelRequested:Bool?=nil
     var valid:Bool {
         peer.range(of:"^[A-Za-z0-9_-]{1,128}$",options:.regularExpression) != nil &&
-            ["spark","flare","accept","decline","cancel","remove"].contains(action)&&revision>=0&&
+            ["spark","flare","accept","decline","cancel","remove"].contains(action)&&revision>=0 &&
             validConnectionFence(reviewedFence)&&AnuxeveGlobalSendReceipt.validId(operationId)
     }
     func matches(_ state:AnuxevePair)->Bool {
@@ -9033,7 +9033,7 @@ public struct AnuxeveSceneSettings: Decodable, Sendable, Equatable {
  var theme:String,visibility:String
  var atmosphere:String?=nil
  var valid:Bool{
-  ["classic","forest","ocean","city"].contains(theme)&&["private","connections"].contains(visibility)&&
+  ["classic","forest","ocean","city"].contains(theme)&&["private","connections"].contains(visibility) &&
   (atmosphere.map { ["natural","mist","honey","moonlit"].contains($0) } ?? true)
  }
 }
@@ -9389,7 +9389,7 @@ struct AnuxeveSupportOperationReceipt:Decodable,Sendable{
  func confirms(owner:String,_ input:AnuxeveSupportOperation)->Bool{
   guard version==1,ownerId==owner,action==input.action,clientId==input.clientId,requestTicketId==input.ticketId else{return false}
   if state=="notObserved"{return ticketId==nil&&messageId==nil}
-  return state=="accepted"&&AnuxeveSupportOperation.nativeId(ticketId)&&AnuxeveSupportOperation.nativeId(messageId)&&
+  return state=="accepted"&&AnuxeveSupportOperation.nativeId(ticketId)&&AnuxeveSupportOperation.nativeId(messageId) &&
     (action=="create"||ticketId==requestTicketId)
  }
 }
@@ -9519,7 +9519,7 @@ private func validProfileAudioSharing(_ version:Int?,_ asset:String?,_ op:Profil
     if version==nil{return asset==nil&&op==nil}
     guard version==1,(asset != nil)==hasRecording,
           asset.map({$0.range(of:"^[a-f0-9]{32}$",options:.regularExpression) != nil}) ?? true else{return false}
-    return op.map{AnuxeveGlobalSendReceipt.validId($0.operationId)&&$0.assetId==asset&&$0.reviewedRevision>=0&&
+    return op.map{AnuxeveGlobalSendReceipt.validId($0.operationId)&&$0.assetId==asset&&$0.reviewedRevision>=0 &&
         $0.revision >= $0.reviewedRevision&&$0.revision-$0.reviewedRevision<=1&&$0.revision==revision&&$0.visibility==visibility} ?? true
 }
 

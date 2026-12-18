@@ -157,7 +157,7 @@ struct StoryViewerView: View {
               let target=presentationTarget else{return}
         if receiptReview?.target != target { receiptReview=nil }
         func current()->Bool {
-            !Task.isCancelled&&ownsPresentation&&session.isForeground&&scenePhase == .active&&
+            !Task.isCancelled&&ownsPresentation&&session.isForeground&&scenePhase == .active &&
                 crossPresentationAllowed&&presentationTarget==target
         }
         func unavailable() {

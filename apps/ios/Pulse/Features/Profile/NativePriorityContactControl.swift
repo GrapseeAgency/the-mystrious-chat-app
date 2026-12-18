@@ -462,7 +462,7 @@ struct NativePriorityContactsPanel:View{
         let ticket=visibility
         guard let api=pageAPI,let epoch=pageEpoch,!busy,!recoveryPending,normalizedSearch==search,
               current(api,epoch,ticket),let connectionRevision=entry.connectionRevision,
-              let shown=freshPage(),shown.entries.contains(where:{$0.peerId==entry.peerId&&$0.revision==entry.revision&&
+              let shown=freshPage(),shown.entries.contains(where:{$0.peerId==entry.peerId&&$0.revision==entry.revision &&
                   $0.connectionRevision==connectionRevision&&$0.label==entry.label}) else{return}
         pageRequest=UUID();page=nil;pageDeadline=nil;reviewed=nil;error=nil;busy=true
         defer{busy=false;recoveryRevision=UUID()}

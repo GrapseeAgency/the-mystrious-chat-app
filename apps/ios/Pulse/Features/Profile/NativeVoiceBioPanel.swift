@@ -28,7 +28,7 @@ struct PendingProfileAudioSave:Codable,Equatable {
     }
     var valid:Bool {
         path.range(of:"^(/api/uploads/)?[a-f0-9]{32}[.]wav$",options:.regularExpression) != nil &&
-            AnuxeveGlobalSendReceipt.validId(key)&&revision>=0&&revision<Int.max&&["private","connections"].contains(visibility)&&
+            AnuxeveGlobalSendReceipt.validId(key)&&revision>=0&&revision<Int.max&&["private","connections"].contains(visibility) &&
             (digest.map{$0.range(of:"^[a-f0-9]{64}$",options:.regularExpression) != nil} ?? true)
     }
 
@@ -583,7 +583,7 @@ struct NativeVoiceBioPanel: View {
                 if let review = reviewedRemoval, !sameRemovalVisit() || !review.matches(receipt) { return }
                 let next=try await api.saveNativeVoiceBio(path:path,keep:keep,visibility:chosen,revision:expected,
                     asset:keep ? settings.assetId:nil){
-                    owns(epoch,api)&&scenePhase == .active&&actionGeneration==generation&&
+                    owns(epoch,api)&&scenePhase == .active&&actionGeneration==generation &&
                         (reviewedRemoval == nil || sameRemovalVisit())
                 }
                 guard owns(epoch, api), scenePhase == .active, actionGeneration == generation,
@@ -630,7 +630,7 @@ struct NativeVoiceBioPanel: View {
                 let data:Data
                 let access:RenewableProfileAudioAccess?
                 func stillOwns()->Bool {
-                    owns(epoch,api)&&scenePhase == .active&&playbackLease === lease&&lease.active&&
+                    owns(epoch,api)&&scenePhase == .active&&playbackLease === lease&&lease.active &&
                         (clip==nil||receipt?.clip==clip)&&playbackSource != nil
                 }
                 if let local{data=local;access=nil}

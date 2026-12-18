@@ -580,9 +580,9 @@ struct ProfileScenePackPreview: View {
         let api = session.api, id = UUID()
         command = id
         if let request { pending = request }
-        work = Task {
+        work = Task { @MainActor in
             defer { if command == id { command = nil; work = nil } }
-            func valid() -> Bool {
+            @MainActor func valid() -> Bool {
                 !Task.isCancelled && enabled && phase == .active && authority == signed && command == id
             }
             do {

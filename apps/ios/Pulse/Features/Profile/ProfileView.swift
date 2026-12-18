@@ -1366,11 +1366,250 @@ struct AnuxeveProfileScene: View {
         return Color(red: mix(r, 16), green: mix(g, 8), blue: mix(b, 0))
     }
 
-    var body: some View {
+
+    private func sceneTimeline(animated: Bool, visible: Bool, softLight: Bool) -> some View {
         let canPan = panning
         let panoramaOverscan: CGFloat = canPan ? 1.10 : 1
         let settled = pan
         let moving = drag
+        return TimelineView(.animation(minimumInterval: 1.0 / 24, paused: !animated)) { _ in
+            let frameTime = ContinuousClock().now
+            let motionSample = motion.sample(moving: animated, at: frameTime)
+            let carriedPhase = motion.carriedPhase(at: frameTime)
+            let minute = skyClock.minute(running: animated, visible: visible)
+            let palette = skyPalette(minute)
+            let light = skyLight(minute)
+            Canvas { context, size in
+                drawScene(context, size: size, palette: palette, light: light,
+                          motionSample: motionSample, carriedPhase: carriedPhase,
+                          canPan: canPan, panoramaOverscan: panoramaOverscan,
+                          settled: settled, moving: moving, animated: animated, softLight: softLight)
+            }
+        }
+        .scaleEffect(x: panoramaOverscan, y: 1)
+        .clipped()
+    }
+
+    private func drawScene(_ context: GraphicsContext, size: CGSize, palette: [Color], light: SkyLight,
+                           motionSample: (phase: Double, opening: CGFloat), carriedPhase: Double,
+                           canPan: Bool, panoramaOverscan: CGFloat, settled: CGFloat, moving: CGFloat,
+                           animated: Bool, softLight: Bool) {
+        let phase = motionSample.phase
+        let w = size.width, h = size.height
+        guard w > 1, h > 1 else { return }
+        let scale: CGFloat = min(w / 360, h / 132)
+        let fraction: CGFloat = min(0.04, max(-0.04, settled + moving / max(1, w) * 0.22))
+        let travel: CGFloat = canPan ? w * fraction : 0
+        func pt(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x*w, y: y*h) }
+        let frame = Path(CGRect(origin: .zero, size: size))
+        let gradient = Gradient(stops: [
+            .init(color: palette[0], location: 0), .init(color: palette[1], location: 0.49),
+            .init(color: palette[2], location: 0.86), .init(color: palette[2], location: 1),
+        ])
+        context.fill(frame, with: .linearGradient(gradient, startPoint: pt(0, 0), endPoint: pt(0, 1)))
+        if atmosphere != "natural" {
+            let tint: Color = atmosphere == "mist" ? color(0xFFB9D5E3).opacity(0.33)
+                : atmosphere == "honey" ? color(0xFFEFB66B).opacity(0.25)
+                : color(0xFF645A9E).opacity(0.36)
+            context.fill(frame, with: .linearGradient(Gradient(colors: [tint, .clear]),
+                startPoint: pt(0, 0), endPoint: pt(0, 1)))
+        }
+
+        // Fixed optical order: atmosphere/haze, stars and discs, ice cloud,
+        // birds, then the existing landscape and its foreground planes.
+        var sky = context
+        sky.translateBy(x: travel * 0.16, y: 0)
+        var cloud = context
+        cloud.translateBy(x: travel * 0.38, y: 0)
+        var birds = context
+        birds.translateBy(x: travel * 0.48, y: 0)
+        var middle = context
+        middle.translateBy(x: travel * 0.62, y: 0)
+        var foreground = context
+        foreground.translateBy(x: travel, y: 0)
+        let sun = pt(CGFloat(light.sunX), CGFloat(light.sunY))
+        let moon = pt(CGFloat(light.moonX), CGFloat(light.moonY))
+        let moonInk = color(0xE5EDF0)
+        let horizonWarmth = skyCurve(0.39, 0.83, light.sunY)
+        if softLight {
+            skyGlow(sky, center: pt(CGFloat(light.hazeX), 0.68), radius: max(w * 0.57, h * 1.18),
+                    ink: palette[2], gain: light.haze)
+            if light.sun > 0.001 {
+                let scatter = solarGrade(palette[5], toward: 0xF8A16B, fraction: horizonWarmth * 0.52)
+                let radius: CGFloat = CGFloat(49 + 19 * horizonWarmth) * scale
+                let openingScale: CGFloat = 1 - 0.055 * motionSample.opening
+                let gain: Double = light.sun * (0.21 + 0.14 * horizonWarmth)
+                skyGlow(sky, center: sun, radius: radius * openingScale, ink: scatter, gain: gain)
+            }
+            skyGlow(sky, center: moon, radius: 44 * scale, ink: moonInk, gain: light.moon * 0.17)
+        }
+        if light.stars > 0.001 {
+            for (index, star) in Self.skyStars.enumerated() {
+                let i = Double(index)
+                let firstWave: Double = phase * (0.38 + i * 0.031) + i * 2.39996
+                let secondWave: Double = phase * 0.21 + i * 1.08
+                let flicker: Double = animated && softLight ? 0.075 * sin(firstWave) + 0.03 * sin(secondWave) : 0
+                let point = pt(star.0, star.1)
+                let distance = Double(hypot(point.x - moon.x, point.y - moon.y))
+                let clear = 1 - light.moon * (1 - skyCurve(Double(12 * scale), Double(26 * scale), distance))
+                let visible = light.stars * clear * (softLight ? 0.60 + flicker - Double(index % 3) * 0.049 : 0.93)
+                let r = (index % 3 == 0 ? 1.16 : 0.77) * scale
+                if visible > 0.001 {
+                    sky.fill(Path(ellipseIn: CGRect(x: point.x-r, y: point.y-r, width: 2*r, height: 2*r)),
+                             with: .color(moonInk.opacity(visible)))
+                }
+            }
+        }
+        if light.sun > 0.001 {
+            let rx = scale * CGFloat(8 + 1.65 * horizonWarmth)
+            let ry = rx * CGFloat(1 - 0.15 * horizonWarmth)
+            let disc = Path(ellipseIn: CGRect(x: sun.x-rx, y: sun.y-ry, width: 2*rx, height: 2*ry))
+            if softLight {
+                let tint = palette[5]
+                let core = solarGrade(tint, toward: 0xFFF8DB, fraction: 0.29 - 0.15 * horizonWarmth)
+                let rim = solarGrade(tint, toward: 0xF09B64, fraction: 0.20 + 0.27 * horizonWarmth)
+                let rolloff = Gradient(stops: [
+                    .init(color: core, location: 0),
+                    .init(color: tint, location: 0.64),
+                    .init(color: rim, location: 0.87),
+                    .init(color: rim.opacity(0.18), location: 1),
+                ])
+                var solarLayer = sky
+                solarLayer.opacity = light.sun
+                solarLayer.fill(disc, with: .radialGradient(rolloff, center: sun, startRadius: 0, endRadius: rx))
+            } else {
+                sky.fill(disc, with: .color(palette[5].opacity(light.sun)))
+            }
+        }
+        if light.moon > 0.001 {
+            // Same authored NASA LRO / LOLA Blender plate as Android; a fixed artistic phase.
+            // Invert only the panorama's horizontal overscan, keeping the disk's center and arc.
+            let side = max(1, 31 * scale)
+            let width = side / panoramaOverscan
+            var lunarLayer = sky
+            lunarLayer.opacity = light.moon
+            let image = lunarLayer.resolve(Image("ProfileMoonLunar").renderingMode(.original))
+            lunarLayer.draw(image, in: CGRect(x: moon.x-width/2, y: moon.y-side/2, width: width, height: side))
+        }
+        if softLight {
+            let width = max(w * 1.055, h * 2.90), height = width * 0.25
+            // Constant wind time across phases; illumination follows civil time.
+            cloud.opacity = light.cloud * (1 - 0.21 * Double(motionSample.opening))
+            var image = cloud.resolve(Image("ProfileCirrus").renderingMode(.template))
+            image.shading = .color(palette[6])
+            if theme == "classic" {
+                // Opening still eases opacity; position is carried
+                // visible time and a fixed altitude. Side strips tile.
+                let y = h * 0.37 - height * 0.46
+                let fraction = carriedPhase.truncatingRemainder(dividingBy: 420) / 420
+                let origin = (w - width) * 0.5 + width * CGFloat(fraction)
+                func paintCloud(_ destination: GraphicsContext) {
+                    for index in -1...1 {
+                        let x = origin + CGFloat(index) * width
+                        if x < w && x + width > 0 {
+                            destination.draw(image, in: CGRect(x: x, y: y, width: width, height: height))
+                        }
+                    }
+                }
+                let reflection = cirrusLight(light)
+                let top = max(0, y), bottom = min(h, y + height)
+                if bottom <= top || (reflection.warm <= 0.001 && reflection.moon <= 0.001) {
+                    paintCloud(cloud)
+                } else {
+                    let bounds = CGRect(x: 0, y: top, width: w, height: bottom - top)
+                    let opacity = cloud.opacity
+                    var isolated = cloud
+                    isolated.opacity = 1
+                    isolated.clip(to: Path(bounds))
+                    isolated.drawLayer { air in
+                        air.opacity = opacity
+                        paintCloud(air)
+                        air.opacity = 1
+                        air.blendMode = .sourceAtop
+                        let warmth = solarGrade(palette[5], toward: 0xFFAC69, fraction: reflection.ember)
+                        cirrusReflection(air, bounds: bounds, center: w * CGFloat(reflection.warmX),
+                                          span: w * CGFloat(reflection.warmRadius), color: warmth,
+                                          gain: reflection.warm)
+                        cirrusReflection(air, bounds: bounds, center: w * CGFloat(light.moonX),
+                                          span: w * 0.27, color: Color(red: 198.0/255, green: 217.0/255, blue: 242.0/255),
+                                          gain: reflection.moon)
+                    }
+                }
+            } else {
+                let air = animated ? CGFloat(0.012 * sin(phase * 0.054) + 0.004 * sin(phase * 0.104)) : 0
+                let x = (w-width)*0.5 + w * (air - 0.013 * motionSample.opening)
+                let y = h * (0.37 - 0.009 * motionSample.opening) - height * 0.46
+                cloud.draw(image, in: CGRect(x: x, y: y, width: width, height: height))
+            }
+        }
+        skySwallows(birds, size: size, opacity: light.swallows, clock: phase, moving: animated,
+                     scale: scale, ink: palette[4], strong: !softLight)
+        if theme == "classic" && softLight {
+            skyRidge(middle, size: size, mask: "ProfileRidgeFar", exposed: "ProfileRidgeFarLight",
+                     base: palette[3], light: palette[2], lightGain: 0.3132)
+            skyRidge(foreground, size: size, mask: "ProfileRidgeNear", exposed: "ProfileRidgeNearLight",
+                     base: palette[4], light: palette[3], lightGain: 0.416)
+        } else {
+            var hills = Path()
+            hills.move(to:pt(0,0.795)); hills.addQuadCurve(to:pt(0.283,0.697),control:pt(0.13,0.50)); hills.addQuadCurve(to:pt(0.583,0.659),control:pt(0.43,0.88)); hills.addQuadCurve(to:pt(1,0.674),control:pt(0.78,0.49)); hills.addLine(to:pt(1,1)); hills.addLine(to:pt(0,1)); hills.closeSubpath()
+            middle.fill(hills, with:.color(palette[3]))
+            var land = Path()
+            land.move(to:pt(0,0.879)); land.addQuadCurve(to:pt(0.347,0.833),control:pt(0.18,0.67)); land.addQuadCurve(to:pt(0.678,0.795),control:pt(0.51,0.98)); land.addQuadCurve(to:pt(1,0.818),control:pt(0.84,0.65)); land.addLine(to:pt(1,1)); land.addLine(to:pt(0,1)); land.closeSubpath()
+            foreground.fill(land, with:.color(palette[4]))
+        }
+        drawThemeDetails(foreground, size: size, scale: scale, palette: palette)
+    }
+
+    private func drawThemeDetails(_ foreground: GraphicsContext, size: CGSize, scale: CGFloat, palette: [Color]) {
+        let w = size.width, h = size.height
+        switch theme {
+        case "ocean":
+            foreground.fill(Path(CGRect(x: 0, y: h * 0.63, width: w, height: h * 0.37)), with: .color(palette[3]))
+            for i in 0..<5 {
+                let y: CGFloat = h * (0.68 + CGFloat(i) * 0.07)
+                var wave = Path()
+                wave.move(to: CGPoint(x: 0, y: y))
+                for j in 0..<4 {
+                    let endX: CGFloat = w * CGFloat(j + 1) / 4
+                    let controlX: CGFloat = w * (CGFloat(j) + 0.5) / 4
+                    wave.addQuadCurve(to: CGPoint(x: endX, y: y), control: CGPoint(x: controlX, y: y - h * 0.04))
+                }
+                foreground.stroke(wave, with: .color(palette[i % 2 == 0 ? 5 : 4].opacity(0.65)), lineWidth: 2 * scale)
+            }
+        case "city":
+            foreground.fill(Path(CGRect(x: 0, y: h * 0.8, width: w, height: h * 0.2)), with: .color(palette[4]))
+            let heights = [32, 55, 42, 72, 48, 64, 35, 56, 42, 68, 37, 48]
+            for (i, v) in heights.enumerated() {
+                let bh: CGFloat = CGFloat(v) * h / 132
+                let left: CGFloat = w * (CGFloat(i) + 0.08) / 12
+                let top: CGFloat = h * 0.833 - bh
+                let building = CGRect(x: left, y: top, width: w * 0.069, height: bh)
+                foreground.fill(Path(building), with: .color(palette[i % 2 == 0 ? 3 : 4]))
+                for j in 0..<(v / 12) {
+                    let rowOffset: CGFloat = h * (0.045 + CGFloat(j) * 0.09)
+                    let window = CGRect(x: left + w * 0.018, y: top + rowOffset, width: w * 0.008, height: h * 0.038)
+                    foreground.fill(Path(window), with: .color(palette[5].opacity(0.65)))
+                }
+            }
+        case "forest":
+            let columns: [CGFloat] = [0.067, 0.145, 0.258, 0.797, 0.90, 0.97]
+            for (i, x) in columns.enumerated() {
+                let top: CGFloat = 0.51 + CGFloat(i % 3) * 0.07
+                var tree = Path()
+                tree.move(to: CGPoint(x: x * w, y: top * h))
+                let points: [(CGFloat, CGFloat)] = [(x - 0.055, 0.8), (x - 0.023, 0.8), (x - 0.07, 0.96),
+                                                    (x + 0.07, 0.96), (x + 0.023, 0.8), (x + 0.055, 0.8)]
+                for (px, py) in points {
+                    tree.addLine(to: CGPoint(x: px * w, y: py * h))
+                }
+                tree.closeSubpath()
+                foreground.fill(tree, with: .color(palette[4]))
+            }
+        default: break
+        }
+    }
+
+    var body: some View {
         let dayPart = DayPhase.at(skyClock.civil)
         let clockKey = SceneClockKey(active: scenePhase == .active && sceneVisible, revision: clockRevision)
         let animated = allowsMotion && sceneMotion
@@ -1378,190 +1617,7 @@ struct AnuxeveProfileScene: View {
         let playback = MotionKey(active: animated,
                                  skipOpening: !allowsMotion || reduceMotion || PulseMotion.reduceMotion || intensity == .still || !softLight,
                                  gentle: intensity == .gentle)
-        Group {
-            TimelineView(.animation(minimumInterval: 1.0 / 24, paused: !animated)) { _ in
-                let frameTime = ContinuousClock().now
-                let motionSample = motion.sample(moving: animated, at: frameTime)
-                let phase = motionSample.phase
-                let minute = skyClock.minute(running: animated, visible: clockKey.active)
-                let palette = skyPalette(minute)
-                let light = skyLight(minute)
-                Canvas { context, size in
-                    let w = size.width, h = size.height
-                    guard w > 1, h > 1 else { return }
-                    let scale = min(w / 360, h / 132)
-                    let fraction = min(0.04, max(-0.04, settled + moving / max(1, w) * 0.22))
-                    let travel = canPan ? w * fraction : 0
-                    func pt(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x*w, y: y*h) }
-                    let frame = Path(CGRect(origin: .zero, size: size))
-                    let gradient = Gradient(stops: [
-                        .init(color: palette[0], location: 0), .init(color: palette[1], location: 0.49),
-                        .init(color: palette[2], location: 0.86), .init(color: palette[2], location: 1),
-                    ])
-                    context.fill(frame, with: .linearGradient(gradient, startPoint: pt(0, 0), endPoint: pt(0, 1)))
-                    if atmosphere != "natural" {
-                        let tint: Color = atmosphere == "mist" ? color(0xFFB9D5E3).opacity(0.33)
-                            : atmosphere == "honey" ? color(0xFFEFB66B).opacity(0.25)
-                            : color(0xFF645A9E).opacity(0.36)
-                        context.fill(frame, with: .linearGradient(Gradient(colors: [tint, .clear]),
-                            startPoint: pt(0, 0), endPoint: pt(0, 1)))
-                    }
-
-                    // Fixed optical order: atmosphere/haze, stars and discs, ice cloud,
-                    // birds, then the existing landscape and its foreground planes.
-                    var sky = context
-                    sky.translateBy(x: travel * 0.16, y: 0)
-                    var cloud = context
-                    cloud.translateBy(x: travel * 0.38, y: 0)
-                    var birds = context
-                    birds.translateBy(x: travel * 0.48, y: 0)
-                    var middle = context
-                    middle.translateBy(x: travel * 0.62, y: 0)
-                    var foreground = context
-                    foreground.translateBy(x: travel, y: 0)
-                    let sun = pt(CGFloat(light.sunX), CGFloat(light.sunY))
-                    let moon = pt(CGFloat(light.moonX), CGFloat(light.moonY))
-                    let moonInk = color(0xE5EDF0)
-                    let horizonWarmth = skyCurve(0.39, 0.83, light.sunY)
-                    if softLight {
-                        skyGlow(sky, center: pt(CGFloat(light.hazeX), 0.68), radius: max(w * 0.57, h * 1.18),
-                                ink: palette[2], gain: light.haze)
-                        if light.sun > 0.001 {
-                            let scatter = solarGrade(palette[5], toward: 0xF8A16B, fraction: horizonWarmth * 0.52)
-                            skyGlow(sky, center: sun,
-                                    radius: CGFloat(49 + 19 * horizonWarmth) * scale * (1 - 0.055 * motionSample.opening),
-                                    ink: scatter, gain: light.sun * (0.21 + 0.14 * horizonWarmth))
-                        }
-                        skyGlow(sky, center: moon, radius: 44 * scale, ink: moonInk, gain: light.moon * 0.17)
-                    }
-                    if light.stars > 0.001 {
-                        for (index, star) in Self.skyStars.enumerated() {
-                            let i = Double(index)
-                            let flicker = animated && softLight
-                                ? 0.075 * sin(phase * (0.38 + i * 0.031) + i * 2.39996) + 0.03 * sin(phase * 0.21 + i * 1.08) : 0
-                            let point = pt(star.0, star.1)
-                            let distance = Double(hypot(point.x - moon.x, point.y - moon.y))
-                            let clear = 1 - light.moon * (1 - skyCurve(Double(12 * scale), Double(26 * scale), distance))
-                            let visible = light.stars * clear * (softLight ? 0.60 + flicker - Double(index % 3) * 0.049 : 0.93)
-                            let r = (index % 3 == 0 ? 1.16 : 0.77) * scale
-                            if visible > 0.001 {
-                                sky.fill(Path(ellipseIn: CGRect(x: point.x-r, y: point.y-r, width: 2*r, height: 2*r)),
-                                         with: .color(moonInk.opacity(visible)))
-                            }
-                        }
-                    }
-                    if light.sun > 0.001 {
-                        let rx = scale * CGFloat(8 + 1.65 * horizonWarmth)
-                        let ry = rx * CGFloat(1 - 0.15 * horizonWarmth)
-                        let disc = Path(ellipseIn: CGRect(x: sun.x-rx, y: sun.y-ry, width: 2*rx, height: 2*ry))
-                        if softLight {
-                            let tint = palette[5]
-                            let core = solarGrade(tint, toward: 0xFFF8DB, fraction: 0.29 - 0.15 * horizonWarmth)
-                            let rim = solarGrade(tint, toward: 0xF09B64, fraction: 0.20 + 0.27 * horizonWarmth)
-                            let rolloff = Gradient(stops: [
-                                .init(color: core, location: 0),
-                                .init(color: tint, location: 0.64),
-                                .init(color: rim, location: 0.87),
-                                .init(color: rim.opacity(0.18), location: 1),
-                            ])
-                            var solarLayer = sky
-                            solarLayer.opacity = light.sun
-                            solarLayer.fill(disc, with: .radialGradient(rolloff, center: sun, startRadius: 0, endRadius: rx))
-                        } else {
-                            sky.fill(disc, with: .color(palette[5].opacity(light.sun)))
-                        }
-                    }
-                    if light.moon > 0.001 {
-                        // Same authored NASA LRO / LOLA Blender plate as Android; a fixed artistic phase.
-                        // Invert only the panorama's horizontal overscan, keeping the disk's center and arc.
-                        let side = max(1, 31 * scale)
-                        let width = side / panoramaOverscan
-                        var lunarLayer = sky
-                        lunarLayer.opacity = light.moon
-                        let image = lunarLayer.resolve(Image("ProfileMoonLunar").renderingMode(.original))
-                        lunarLayer.draw(image, in: CGRect(x: moon.x-width/2, y: moon.y-side/2, width: width, height: side))
-                    }
-                    if softLight {
-                        let width = max(w * 1.055, h * 2.90), height = width * 0.25
-                        // Constant wind time across phases; illumination follows civil time.
-                        cloud.opacity = light.cloud * (1 - 0.21 * Double(motionSample.opening))
-                        var image = cloud.resolve(Image("ProfileCirrus").renderingMode(.template))
-                        image.shading = .color(palette[6])
-                        if theme == "classic" {
-                            // Opening still eases opacity; position is carried
-                            // visible time and a fixed altitude. Side strips tile.
-                            let y = h * 0.37 - height * 0.46
-                            let phase = motion.carriedPhase(at: frameTime)
-                            let fraction = phase.truncatingRemainder(dividingBy: 420) / 420
-                            let origin = (w - width) * 0.5 + width * CGFloat(fraction)
-                            func paintCloud(_ destination: GraphicsContext) {
-                                for index in -1...1 {
-                                    let x = origin + CGFloat(index) * width
-                                    if x < w && x + width > 0 {
-                                        destination.draw(image, in: CGRect(x: x, y: y, width: width, height: height))
-                                    }
-                                }
-                            }
-                            let reflection = cirrusLight(light)
-                            let top = max(0, y), bottom = min(h, y + height)
-                            if bottom <= top || (reflection.warm <= 0.001 && reflection.moon <= 0.001) {
-                                paintCloud(cloud)
-                            } else {
-                                let bounds = CGRect(x: 0, y: top, width: w, height: bottom - top)
-                                let opacity = cloud.opacity
-                                var isolated = cloud
-                                isolated.opacity = 1
-                                isolated.clip(to: Path(bounds))
-                                isolated.drawLayer { air in
-                                    air.opacity = opacity
-                                    paintCloud(air)
-                                    air.opacity = 1
-                                    air.blendMode = .sourceAtop
-                                    let warmth = solarGrade(palette[5], toward: 0xFFAC69, fraction: reflection.ember)
-                                    cirrusReflection(air, bounds: bounds, center: w * CGFloat(reflection.warmX),
-                                                      span: w * CGFloat(reflection.warmRadius), color: warmth,
-                                                      gain: reflection.warm)
-                                    cirrusReflection(air, bounds: bounds, center: w * CGFloat(light.moonX),
-                                                      span: w * 0.27, color: Color(red: 198.0/255, green: 217.0/255, blue: 242.0/255),
-                                                      gain: reflection.moon)
-                                }
-                            }
-                        } else {
-                            let air = animated ? CGFloat(0.012 * sin(phase * 0.054) + 0.004 * sin(phase * 0.104)) : 0
-                            let x = (w-width)*0.5 + w * (air - 0.013 * motionSample.opening)
-                            let y = h * (0.37 - 0.009 * motionSample.opening) - height * 0.46
-                            cloud.draw(image, in: CGRect(x: x, y: y, width: width, height: height))
-                        }
-                    }
-                    skySwallows(birds, size: size, opacity: light.swallows, clock: phase, moving: animated,
-                                 scale: scale, ink: palette[4], strong: !softLight)
-                    if theme == "classic" && softLight {
-                        skyRidge(middle, size: size, mask: "ProfileRidgeFar", exposed: "ProfileRidgeFarLight",
-                                 base: palette[3], light: palette[2], lightGain: 0.3132)
-                        skyRidge(foreground, size: size, mask: "ProfileRidgeNear", exposed: "ProfileRidgeNearLight",
-                                 base: palette[4], light: palette[3], lightGain: 0.416)
-                    } else {
-                        var hills = Path()
-                        hills.move(to:pt(0,0.795)); hills.addQuadCurve(to:pt(0.283,0.697),control:pt(0.13,0.50)); hills.addQuadCurve(to:pt(0.583,0.659),control:pt(0.43,0.88)); hills.addQuadCurve(to:pt(1,0.674),control:pt(0.78,0.49)); hills.addLine(to:pt(1,1)); hills.addLine(to:pt(0,1)); hills.closeSubpath()
-                        middle.fill(hills, with:.color(palette[3]))
-                        var land = Path()
-                        land.move(to:pt(0,0.879)); land.addQuadCurve(to:pt(0.347,0.833),control:pt(0.18,0.67)); land.addQuadCurve(to:pt(0.678,0.795),control:pt(0.51,0.98)); land.addQuadCurve(to:pt(1,0.818),control:pt(0.84,0.65)); land.addLine(to:pt(1,1)); land.addLine(to:pt(0,1)); land.closeSubpath()
-                        foreground.fill(land, with:.color(palette[4]))
-                    }
-                    if theme=="ocean"{
-                        foreground.fill(Path(CGRect(x:0,y:h*0.63,width:w,height:h*0.37)),with:.color(palette[3]))
-                        for i in 0..<5{let y=h*(0.68+CGFloat(i)*0.07);var wave=Path();wave.move(to:CGPoint(x:0,y:y));for j in 0..<4{wave.addQuadCurve(to:CGPoint(x:w*CGFloat(j+1)/4,y:y),control:CGPoint(x:w*(CGFloat(j)+0.5)/4,y:y-h*0.04))};foreground.stroke(wave,with:.color(palette[i%2==0 ? 5 : 4].opacity(0.65)),lineWidth:2*scale)}
-                    }else if theme=="city"{
-                        foreground.fill(Path(CGRect(x:0,y:h*0.8,width:w,height:h*0.2)),with:.color(palette[4]))
-                        for (i,v) in [32,55,42,72,48,64,35,56,42,68,37,48].enumerated(){let bh=CGFloat(v)*h/132,left=w*(CGFloat(i)+0.08)/12,top=h*0.833-bh;foreground.fill(Path(CGRect(x:left,y:top,width:w*0.069,height:bh)),with:.color(palette[i%2==0 ? 3 : 4]));for j in 0..<(v/12){foreground.fill(Path(CGRect(x:left+w*0.018,y:top+h*(0.045+CGFloat(j)*0.09),width:w*0.008,height:h*0.038)),with:.color(palette[5].opacity(0.65)))}}
-                    }else if theme=="forest"{
-                        for (i,x) in [0.067,0.145,0.258,0.797,0.90,0.97].enumerated(){let x=CGFloat(x),top=0.51+CGFloat(i%3)*0.07;var tree=Path();tree.move(to:pt(x,top));for p in [(x-0.055,0.8),(x-0.023,0.8),(x-0.07,0.96),(x+0.07,0.96),(x+0.023,0.8),(x+0.055,0.8)]{tree.addLine(to:pt(p.0,p.1))};tree.closeSubpath();foreground.fill(tree,with:.color(palette[4]))}
-                    }
-                }
-            }
-            .scaleEffect(x: panoramaOverscan, y: 1)
-            .clipped()
-        }
+        sceneTimeline(animated: animated, visible: clockKey.active, softLight: softLight)
         .onGeometryChange(for: Bool.self) { proxy in
             guard proxy.size.height > 1, proxy.size.width > 1 else { return false }
             guard let viewport = proxy.bounds(of: .scrollView) else { return true }
@@ -3207,8 +3263,8 @@ struct ProfileCoverDepth: ViewModifier {
                 intensity != .still && phase == .active {
                 let depth: CGFloat = intensity == .gentle ? 0.48 : 1
                 content.visualEffect { artwork, proxy in
-                    let shift = min(8, max(0, -proxy.frame(in: .global).minY * 0.14))
-                    artwork.scaleEffect(1 + 0.10 * depth).offset(y: shift * depth)
+                    let shift: CGFloat = min(8, max(0, -proxy.frame(in: .global).minY * 0.14))
+                    return artwork.scaleEffect(1 + 0.10 * depth).offset(y: shift * depth)
                 }
             } else {
                 content
