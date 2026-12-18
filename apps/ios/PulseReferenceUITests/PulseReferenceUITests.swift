@@ -50,10 +50,13 @@ final class PulseReferenceUITests: XCTestCase {
     @MainActor
     private func capture(_ app: XCUIApplication, name: String, ids: [String],
                          readiness: [String: Bool] = [:]) throws {
-        let attachment = XCTAttachment(screenshot: app.screenshot())
-        attachment.name = name
-        attachment.lifetime = .keepAlways
-        add(attachment)
+        // These are ordinary accessibility measurements and the unmodified
+        // XCTest screenshot of the installed app. Record them independently
+        // of xcresult finalization on slow simulators, never via screen scraping.
+        let out = try XCTUnwrap(FileManager.default.urls(for: .documentDirectory,
+                                                          in: .userDomainMask).first)
+            .appendingPathComponent("NativeQA", isDirectory: true)
+        try FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
 
         func rect(_ frame: CGRect) -> [String: CGFloat]? {
             guard !frame.isEmpty, !frame.isInfinite, !frame.isNull,
@@ -80,7 +83,15 @@ final class PulseReferenceUITests: XCTestCase {
         let geometry = XCTAttachment(data: bytes, uniformTypeIdentifier: "public.json")
         geometry.name = name + "-geometry"
         geometry.lifetime = .keepAlways
+        try bytes.write(to: out.appendingPathComponent(name + "-geometry.json"), options: .atomic)
         add(geometry)
+
+        let original = app.screenshot()
+        try original.pngRepresentation.write(to: out.appendingPathComponent(name + ".png"), options: .atomic)
+        let attachment = XCTAttachment(screenshot: original)
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
     }
 
     @MainActor
