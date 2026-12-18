@@ -67,15 +67,8 @@ class SecureSessionStore @Inject constructor(
 
     /** Initializes an unclaimed encrypted vault without reading, replacing, or
      * migrating any existing account. Used only by the opt-in offline review. */
-    suspend fun saveIfUnclaimed(json: String): Boolean {
-        var saved = false
-        context.pulsePrefs.edit { prefs ->
-            if (prefs[Keys.VAULT] != null || prefs[Keys.LEGACY_VIEWER_ID] != null) return@edit
-            prefs[Keys.VAULT] = encrypt(json)
-            saved = true
-        }
-        return saved
-    }
+    suspend fun saveIfUnclaimed(json: String): Boolean =
+        claimLocalReviewVault(context.pulsePrefs, Keys.VAULT, Keys.LEGACY_VIEWER_ID) { encrypt(json) }
 
     suspend fun load(): String? {
         val prefs = context.pulsePrefs.data.first()

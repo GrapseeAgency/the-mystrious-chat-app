@@ -1231,8 +1231,13 @@ internal fun MirrorRoomInfoPage(
             repository.attachmentSessionKey() == statsEpoch && profile?.id == peer) contactIdentity = profile
     }
     val peerHandle = contactIdentity?.handle?.trim()?.removePrefix("@")?.takeIf { it.isNotBlank() }
-    val sharedRooms = remember(peerId, conversation, conversations, viewerId, meta?.dmBlocked, statsEpoch) {
-        if (peerId == null || conversation == null || meta?.dmBlocked != false || statsEpoch == null) null else conversations.filter { row ->
+    // An empty loaded projection is 0; an unresolved/blocked/retired account
+    // is unavailable, including the message total. Never imply lifetime counts.
+    val canShowDmStats = peerId != null && peerId != viewerId && conversation?.kind == Conversation.Kind.DM &&
+        meta?.dmBlocked == false && statsEpoch != null && repository.viewerId == viewerId &&
+        repository.attachmentSessionKey() == statsEpoch
+    val sharedRooms = remember(peerId, conversations, canShowDmStats) {
+        if (!canShowDmStats || peerId == null) null else conversations.filter { row ->
             row.memberIds.contains(peerId) || row.members.any { it.id == peerId }
         }
     }
@@ -1505,12 +1510,12 @@ internal fun MirrorRoomInfoPage(
                         InfoStatTile("Loaded links", sharedHistory?.linkedMessages, Modifier.weight(1f))
                         InfoStatTile("Pinned", pinnedCount, Modifier.weight(1f))
                     } else {
-                        InfoStatTile("Messages", sharedHistory?.visibleMessages, Modifier.weight(1f))
+                        InfoStatTile("Messages", sharedHistory?.visibleMessages?.takeIf { canShowDmStats }, Modifier.weight(1f))
                         InfoStatTile("Groups", sharedRooms?.count { it.kind == Conversation.Kind.GROUP && !it.isChannel }, Modifier.weight(1f))
                         InfoStatTile("Spaces", sharedRooms?.count { it.kind == Conversation.Kind.SPACE }, Modifier.weight(1f))
                     }
                 }
-                if (!isGroup) Text("Loaded messages · shared groups and spaces",
+                if (!isGroup) Text("Loaded messages · shared rooms in your chat list",
                     color=BotanicalChrome.muted, fontSize=10.sp, lineHeight=13.sp, modifier=Modifier.padding(top=3.dp))
                 if (pinReadFailed && isGroup) {
                     app.pulse.ui.PulseRecoveryNotice(message = "The pinned count is unavailable.",

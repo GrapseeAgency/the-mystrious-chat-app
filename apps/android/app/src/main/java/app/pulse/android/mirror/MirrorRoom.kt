@@ -2517,13 +2517,23 @@ internal fun MirrorRoom(
     fun ownsMedia(selection: MirrorMediaSelection): Boolean = MirrorMediaSelection.stillOwned(
         selection, mediaSession, roomActionsLive.get(), repository.attachmentSessionKey(),
     ) && selection.originalRepository?.attachmentSessionKey() == selection.sessionKey && selection.draft.conversationId == groupId
-    fun newMediaSelection(kind: String): MirrorMediaSelection? {
+    fun newMediaSelection(kind: String, offlineNotice: String? = null): MirrorMediaSelection? {
         if (uploadingImage || preparingAttachment || pendingPhoto != null || pendingDocument != null || pendingCamera != null || pendingGif != null || pendingAudio != null || captionFor != null) return null
         if (anonNext || maskHoldsComposer() || broadcastLocked || editing != null || recording || voiceBusy) {
             sendError = "Finish the current action before adding an attachment."
             return null
         }
-        val original = repository.boundRoomAttachments(groupId) ?: return null
+        val original = repository.boundRoomAttachments(groupId)
+        if (original == null) {
+            // Only the explicitly enrolled, INTERNET-less preview can identify
+            // why this session lacks the signed attachment service. Never invent
+            // authority, ask for hardware permission, or disclose a production
+            // block/account state merely because an attachment scope is absent.
+            if (offlineNotice != null && app.pulse.android.BuildConfig.PULSE_REFERENCE_QA &&
+                app.pulse.android.OfflineDemoMode.enabled && repository.viewerId == viewerId &&
+                mediaSession != null && repository.attachmentSessionKey() == mediaSession) sendError = offlineNotice
+            return null
+        }
         val epoch = original.attachmentSessionKey() ?: return null
         if (mediaSession != epoch || repository.attachmentSessionKey() != epoch) return null
         val pickedReply = replySelection
@@ -2539,7 +2549,7 @@ internal fun MirrorRoom(
     }
     fun requestVoiceNote() {
         if (permissionReview != null || sending || voiceBusy || maskHoldsComposer()) return
-        val review = newMediaSelection("audio") ?: return
+        val review = newMediaSelection("audio", "Voice notes aren’t available in this offline preview.") ?: return
         trayOpen = false
         permissionReview = review
         try { micPermission.launch(android.Manifest.permission.RECORD_AUDIO) }
@@ -2699,7 +2709,7 @@ internal fun MirrorRoom(
         }
     }
     fun startCamera() {
-        val selection = newMediaSelection("image") ?: return
+        val selection = newMediaSelection("image", "Camera isn’t available in this offline preview.") ?: return
         pendingCamera = selection
         if (androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.CAMERA) ==
             android.content.pm.PackageManager.PERMISSION_GRANTED) launchCamera(selection)
@@ -2803,6 +2813,12 @@ internal fun MirrorRoom(
     }
     val appearance = app.pulse.ui.LocalPulseUiTheme.current
     val warmCanvas = referenceMaterialActive()
+    val warmDefaultStamps = warmCanvas && roomWallpaper == "none" && roomTint == null && visualThemePreview == null
+    val baseStampStyle = androidx.compose.material3.LocalTextStyle.current
+    val stampStyle = if (warmDefaultStamps) baseStampStyle.copy(shadow = androidx.compose.ui.graphics.Shadow(
+        color = Color(0xEE281C1A), offset = Offset.Zero,
+        blurRadius = with(LocalDensity.current) { 1.35.dp.toPx() })) else baseStampStyle
+
     val backdrop = if (warmCanvas) Modifier.referenceScene(ReferenceScene.Room) else Modifier.background(MirrorArt.Bg)
 
     MirrorRoomContentBoundary {
@@ -3051,8 +3067,8 @@ internal fun MirrorRoom(
                                     contentAlignment = if (entry.mine) Alignment.CenterEnd else Alignment.CenterStart) {
                                     Text(
                                         MirrorRoomTimeLabel(entry.iso),
-                                        color = MirrorArt.Faint,
-                                        fontSize = 11.sp,
+                                        color = if (warmDefaultStamps) Color.White else MirrorArt.Faint,
+                                        style = stampStyle, fontSize = 11.sp,
                                         fontWeight = FontWeight.Medium,
                                     )
                                 }
