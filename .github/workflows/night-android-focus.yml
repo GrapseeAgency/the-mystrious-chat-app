@@ -1,0 +1,108 @@
+name: Android native per-screen evidence
+on:
+  push:
+    branches: ['qa/native-reference-night-20261219']
+    paths: ['qa/android-focus.json']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      cases: ${{ steps.manifest.outputs.cases }}
+      run: ${{ steps.manifest.outputs.run }}
+      sha: ${{ steps.manifest.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa
+          persist-credentials: false
+      - id: manifest
+        run: |
+          python3 - <<'PY'
+          import json,re,os
+          s=json.load(open("qa/android-focus.json")); cases=s["scenes"]
+          assert isinstance(cases,list) and 1<=len(cases)<=5 and len(set(cases))==len(cases)
+          assert all(c in ("home","album","contact","sticker","narrow") for c in cases)
+          assert isinstance(s["build_run"],int) and s["build_run"]>0 and re.fullmatch("[0-9a-f]{40}",s["source"])
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              print("cases="+json.dumps(cases,separators=(",",":")),file=f)
+              print("run="+str(s["build_run"]),file=f)
+              print("sha="+s["source"],file=f)
+          PY
+  capture:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        scene: ${{ fromJson(needs.plan.outputs.cases) }}
+    env:
+      NATIVE_SCENE: ${{ matrix.scene }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            apps/android/ci
+            qa
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: native-android-reference-debug
+          run-id: ${{ needs.plan.outputs.run }}
+          github-token: ${{ github.token }}
+          path: signed
+      - name: Verify original APK and set up a single independent case
+        run: |
+          set -euo pipefail
+          cd signed; sha256sum -c SHA256SUMS
+          grep -Fx 'commit=${{ needs.plan.outputs.sha }}' BUILD.txt
+          grep -Fx 'run=${{ needs.plan.outputs.run }}' BUILD.txt
+          cd ..; mkdir -p proof
+          cp signed/{BUILD.txt,SHA256SUMS} proof/
+          printf 'driver=%s\ncase=%s\n' "$GITHUB_SHA" "$NATIVE_SCENE" >> proof/BUILD.txt
+          sudo chmod 666 /dev/kvm
+          df -h .; free -h
+          cat > "$RUNNER_TEMP/capture-native-case.sh" <<'SH'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          adb shell wm size 780x1690
+          adb shell wm density 320
+          adb install -r signed/app-debug.apk
+          if [[ "$NATIVE_SCENE" == narrow ]]; then
+            python3 apps/android/ci/reference_review.py --only-scene home --output proof/setup-home
+            python3 apps/android/ci/reference_large_type.py --output proof/narrow
+          else
+            flags=()
+            if python3 -c 'import json,sys;sys.exit(0 if json.load(open("qa/android-focus.json")).get("expectClearDraft") is True else 1)'; then flags+=(--expect-clear-draft); fi
+            if [[ "$NATIVE_SCENE" == album ]] && python3 -c 'import json,sys;sys.exit(0 if json.load(open("qa/android-focus.json")).get("expectTailAvatar") is True else 1)'; then flags+=(--expect-tail-avatar); fi
+            if [[ "$NATIVE_SCENE" == contact ]] && python3 -c 'import json,sys;sys.exit(0 if json.load(open("qa/android-focus.json")).get("expectIsolatedContact") is True else 1)'; then flags+=(--expect-isolated-contact); fi
+            python3 apps/android/ci/reference_review.py --only-scene "$NATIVE_SCENE" "${flags[@]}" --output "proof/$NATIVE_SCENE"
+          fi
+          SH
+      - name: Capture only the named native scene on AOSP
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: default
+          arch: x86_64
+          profile: pixel_2
+          cores: 2
+          ram-size: 2048M
+          heap-size: 256M
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash "$RUNNER_TEMP/capture-native-case.sh"
+      - if: always()
+        name: Record runner resources
+        run: |
+          { df -h .; free -h; } > proof/runner-resources.txt
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: focus-${{ matrix.scene }}-${{ github.run_id }}
+          path: proof/
+          retention-days: 5
