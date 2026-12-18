@@ -801,7 +801,9 @@ internal fun MirrorRoomInfoPage(
         refreshMeta()
         refreshPinned()
         refreshAutomations()
-        refreshUsers()
+        // The people directory backs group member pickers, not DM identity.
+        // Don't enumerate unrelated people just to display a contact handle.
+        if (meta?.isGroup == true || conversations.any { it.id == conversationId && it.kind != Conversation.Kind.DM }) refreshUsers()
     }
 
     suspend fun refreshSafetyRow(peer: String) {
@@ -1214,7 +1216,21 @@ internal fun MirrorRoomInfoPage(
         text
     }
     val directoryById = remember(directory) { directory.associateBy { it.id } }
-    val peerHandle = peerId?.let { directoryById[it]?.handle?.trim()?.removePrefix("@") }?.takeIf { it.isNotBlank() }
+    var contactIdentity by remember(repository, conversationId, viewerId, statsEpoch, peerId) {
+        mutableStateOf<app.pulse.domain.model.UserProfile?>(null)
+    }
+    LaunchedEffect(repository, conversationId, viewerId, statsEpoch, peerId, meta?.dmBlocked) {
+        contactIdentity = null
+        val peer = peerId ?: return@LaunchedEffect
+        if (peer == viewerId || statsEpoch == null || meta?.dmBlocked != false) return@LaunchedEffect
+        val target = repository.boundToCurrentAccount()
+        if (target.viewerId != viewerId || target.attachmentSessionKey() != statsEpoch) return@LaunchedEffect
+        val profile = repositoryResult { target.userProfile(peer) }.getOrNull()
+        currentCoroutineContext().ensureActive()
+        if (target.viewerId == viewerId && target.attachmentSessionKey() == statsEpoch &&
+            repository.attachmentSessionKey() == statsEpoch && profile?.id == peer) contactIdentity = profile
+    }
+    val peerHandle = contactIdentity?.handle?.trim()?.removePrefix("@")?.takeIf { it.isNotBlank() }
     val sharedRooms = remember(peerId, conversation, conversations, viewerId, meta?.dmBlocked, statsEpoch) {
         if (peerId == null || conversation == null || meta?.dmBlocked != false || statsEpoch == null) null else conversations.filter { row ->
             row.memberIds.contains(peerId) || row.members.any { it.id == peerId }
@@ -1377,14 +1393,14 @@ internal fun MirrorRoomInfoPage(
                     } else {
                         MirrorAvatar(
                             name = other?.name ?: title,
-                            color = other?.color,
+                            color = contactIdentity?.color ?: other?.color,
                             isGroup = false,
                             groupId = "",
                             online = other != null && presence.contains(other.id),
                             showPresence = other != null && presence.contains(other.id),
                             sizeDp = 86,
                             cornerDp = 43,
-                            photo = other?.avatar ?: conversation?.avatar,
+                            photo = if (contactIdentity != null) contactIdentity?.avatar else other?.avatar ?: conversation?.avatar,
                             avatarSubject = peerId,
                         )
                     }
