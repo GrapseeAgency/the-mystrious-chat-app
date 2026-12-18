@@ -517,7 +517,7 @@ public final class VoiceRoomSessionModel: ObservableObject {
         let epoch = session.sessionGeneration, api = session.api
         let run = UUID()
         captionRun = run
-        captionTask = Task { [weak self, weak store] in
+        captionTask = Task { @MainActor [weak self, weak store] in
             guard let self else { return }
             defer {
                 if self.captionRun == run {
@@ -526,7 +526,7 @@ public final class VoiceRoomSessionModel: ObservableObject {
                 }
             }
             guard let store else { return }
-            func current() -> Bool {
+            @MainActor func current() -> Bool {
                 !Task.isCancelled && self.audioGeneration == ticket && self.captionGeneration == captionTicket &&
                     self.voice.conversationId == conversationId && self.voice.connected && self.captionsEnabled &&
                     self.session.ownsSignedRoomRead(api, generation: epoch, store: store) &&

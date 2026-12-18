@@ -115,6 +115,8 @@ enum PulseReferenceFixture {
             ]
         case stickers:
             return [
+                // An earlier received photo follows the same signed media path as the group album.
+                message(room, 0, 2, "", minute: 0, kind: "image", photo: 2),
                 message(room, 1, 2, "Are we still on for later?", minute: 1),
                 message(room, 2, 0, "Yes! Same place as last time?", minute: 2),
                 message(room, 3, 2, "By the window. I saved you a seat.", minute: 3),
