@@ -1,0 +1,5 @@
+{
+  "reason": "Standard arm64 runner could not be acquired after 15 minutes; run the complete app and five independent XCTest cases on the supported standard Intel macOS 15 host.",
+  "expected_ios_tree": "1c481071c815be35d474c85ab16f69b8ec09ac6e",
+  "attempt": 1
+}
