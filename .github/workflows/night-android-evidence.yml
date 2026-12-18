@@ -2,12 +2,12 @@ name: Native Android reference acceptance
 on:
   push:
     branches: ['qa/native-reference-night-20261219']
-    paths: ['apps/android/**']
+    paths: ['apps/android/**', '!apps/android/ci/**']
 permissions:
   contents: read
 concurrency:
   group: native-android-reference-evidence-final
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   native-review:
     runs-on: ubuntu-latest
