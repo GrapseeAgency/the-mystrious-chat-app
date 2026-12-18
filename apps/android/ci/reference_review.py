@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 """Walk the actual native Android app using a disposable offline QA install (no server)."""
 import argparse, hashlib, json, pathlib, re, subprocess, time, xml.etree.ElementTree as ET
-p=argparse.ArgumentParser()
-p.add_argument('--output',type=pathlib.Path,required=True)
-a=p.parse_args(); a.output.mkdir(parents=True,exist_ok=True)
+a=None
 PKG='app.pulse.chat.demo.debug'
 checks=[]; snapshots={}
 def adb(*args,binary=False):
@@ -14,7 +12,9 @@ def screen():
     adb('shell','uiautomator','dump',target)
     return ET.fromstring(adb('exec-out','cat',target))
 def labels(n):
-    return [v.strip() for key in ('text','content-desc') for v in n.attrib.get(key,'').split('\n') if v.strip()]
+    # Android's accessibility bridge joins descendant descriptions with commas.
+    whole=[v.strip() for key in ('text','content-desc') for v in n.attrib.get(key,'').split('\n') if v.strip()]
+    return whole+[v.strip() for row in whole for v in row.split(', ') if v.strip() not in whole]
 def find(root,label):
     hits=[n for n in root.iter('node') if label in labels(n)]
     # Prefer an independently exposed target before a merged container.
@@ -33,6 +33,27 @@ def tap(s):
     x,y,xx,yy=map(int,re.findall(r'-?\d+',n.get('bounds','')))
     if xx<=x or yy<=y:raise AssertionError('Offscreen '+s)
     adb('shell','input','tap',str((xx+x)//2),str((yy+y)//2));time.sleep(.6)
+def expose_scroll_target(label, guard):
+    """Scroll only the currently visible attachment tray's accessibility bounds."""
+    require(guard)
+    for _ in range(7):
+        r=screen()
+        if find(r,label) is not None: return
+        root=next((n for n in r.iter('node') if n.get('scrollable')=='true' and
+            any(guard in labels(child) for child in n.iter('node'))),None)
+        if root is None:
+            # Some native accessibility bridges expose a sticky heading as a
+            # sibling of the scrolling tray. Only pick a lower app scroll pane.
+            h=max(int(re.findall(r'-?\d+',n.get('bounds','[0,0][0,0]'))[-1]) for n in r.iter('node'))
+            panes=[n for n in r.iter('node') if n.get('scrollable')=='true' and n.get('package')==PKG]
+            panes=[n for n in panes if int(re.findall(r'-?\d+',n.get('bounds'))[1])>h*.35]
+            root=panes[-1] if panes else None
+        if root is None:break
+        x,y,xx,yy=map(int,re.findall(r'-?\d+',root.get('bounds')))
+        mid=str((x+xx)//2);delta=yy-y
+        adb('shell','input','swipe',mid,str(round(y+.84*delta)),mid,str(round(y+.23*delta)),'380')
+        time.sleep(.35)
+    require(label,timeout=6)
 def snap(name, *assertions):
     r=require(*assertions)
     time.sleep(.7)
@@ -49,6 +70,25 @@ def snap(name, *assertions):
     (a.output/(name+'.png')).write_bytes(data)
     (a.output/(name+'.xml')).write_bytes(ET.tostring(r))
     snapshots[name]={'sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data)}
+    # Normalized glass-width geometry is distinct from measured Android dp.
+    device_w=int.from_bytes(data[16:20],'big');device_h=int.from_bytes(data[20:24],'big')
+    if device_w<240 or device_h<=device_w:raise AssertionError('Expected portrait phone screenshot')
+    density_info=adb('shell','wm','density').strip()
+    unit=float(re.findall(r'\d+(?:\.\d+)?',density_info)[-1])/160
+    anchors={}
+    possible=['Chats','Field Notes Crew','Mira Sen','Nico Vale','Instant Chat','Profile','Album of 3 photos',
+        '@mira.sen','Messages: 9','Groups: 1','Spaces: 1','Media and photos','Open shared photo',
+        'Sticker: paw','Open message tools','Record voice message','Camera']
+    for label in possible:
+        hits=[n for n in r.iter('node') if label in labels(n) and n.get('bounds')]
+        if not hits:continue
+        def box(n):return list(map(int,re.findall(r'-?\d+',n.get('bounds'))))
+        def area(n):
+            x,y,x2,y2=box(n);return (x2-x)*(y2-y)
+        x,y,x2,y2=box(min(hits,key=area))
+        anchors[label]={'px':[x,y,x2,y2], 'sizeDp':[round((x2-x)/unit,1),round((y2-y)/unit,1)],
+                        'glass390':[round(v*390/device_w,1) for v in [x,y,x2,y2]]}
+    snapshots[name].update(width=device_w,height=device_h,density=density_info,anchors=anchors)
 def back():
     adb('shell','input','keyevent','4');time.sleep(.6)
 def main():
@@ -71,33 +111,45 @@ def main():
             if find(r,permission) is not None: tap(permission);break
         time.sleep(.5)
     # Runtime notification permission may be presented before or after entry.
-    home=('Chats','Instant Chat','Call','Updates','Explore','Profile','Mira Sen','Nico Vale')
+    home=('Chats','Instant Chat','Call','Updates','Explore','Profile','Open group Field Notes Crew','Open chat with Mira Sen','Open chat with Nico Vale','View stories by Mira Sen','View stories by Nico Vale')
     snap('01-home',*home)
     tap('Call'); require('Calls')
     tap('Updates'); require('Updates needs a signed-in connection.')
     tap('Explore'); require('Find by name or @username')
     tap('Profile'); require('Anuxeve Demo','Edit profile')
     tap('Instant Chat'); require('Chats','Mira Sen')
-    tap('Mira Sen')
-    snap('02-album','Mira Sen','+2 photos','Shared photo','Open message tools','Camera','Record voice message')
-    tap('Mira Sen')
+    tap('Open group Field Notes Crew')
+    snap('02-album','Field Notes Crew','+2 photos','Album of 3 photos','Shared photo 1 of 3','Open message tools','Camera','Record voice message')
+    tap('+2 photos')
+    r=require('Shared photo')
+    if find(r,'+2 photos') is not None:raise AssertionError('Group album did not expand')
+    tap('Back to chats');tap('Open chat with Mira Sen');require('Open message tools');tap('Open contact profile for Mira Sen')
     snap('03-contact','Mira Sen','@mira.sen','Messages: 9','Groups: 1','Spaces: 1','Media and photos','Open shared photo','Media visibility','Bookmarked')
     tap('Media visibility');require('Any network','Unmetered','Manual')
     tap('Media visibility')
-    tap('Back to conversation');tap('+2 photos')
-    r=require('Shared photo')
-    if find(r,'+2 photos') is not None:raise AssertionError('Album did not expand')
-    tap('Back to chats');tap('Nico Vale')
+    tap('Back to conversation');tap('Back to chats');tap('Open chat with Nico Vale')
     snap('04-sticker','Nico Vale','Sticker: paw','Only if you pick the place.','Perfect, let\'s risk it.','Open message tools','Camera','Record voice message')
-    tap('Open message tools');require('Sticker');tap('Sticker');require('Stamps','Nature')
+    # Exercise both actual composer modes; don't send, record or take a photo.
+    tap('Message');adb('shell','input','text','draft');require('Send message')
+    for _ in range(5): adb('shell','input','keyevent','KEYCODE_DEL')
+    require('Record voice message')
+    if 'mInputShown=true' in adb('shell','dumpsys','input_method'): back()
+    tap('Open message tools');expose_scroll_target('Sticker','Close attachments');tap('Sticker');require('Stamps','Nature')
     tap('Nature');require('Send paw stamp from Nature')
-try:
-    main();status='passed'
-except Exception:
+def command():
+    global a
+    p=argparse.ArgumentParser()
+    p.add_argument('--output',type=pathlib.Path,required=True)
+    a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
     try:
-        (a.output/'failure.xml').write_bytes(ET.tostring(screen()))
-        (a.output/'failure.png').write_bytes(adb('exec-out','screencap','-p',binary=True))
-    except Exception:pass
-    status='failed';raise
-finally:
-    (a.output/'review.json').write_text(json.dumps({'status':locals().get('status','failed'),'snapshots':snapshots,'assertions':checks},indent=2))
+        main();status='passed'
+    except Exception:
+        try:
+            (a.output/'failure.xml').write_bytes(ET.tostring(screen()))
+            (a.output/'failure.png').write_bytes(adb('exec-out','screencap','-p',binary=True))
+        except Exception:pass
+        status='failed';raise
+    finally:
+        (a.output/'review.json').write_text(json.dumps({'status':locals().get('status','failed'),'snapshots':snapshots,'assertions':checks},indent=2))
+
+if __name__=="__main__": command()

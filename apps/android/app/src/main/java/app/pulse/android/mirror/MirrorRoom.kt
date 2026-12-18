@@ -2816,6 +2816,7 @@ internal fun MirrorRoom(
                             .clip(RoundedCornerShape(14.dp))
                             .clickable(role = androidx.compose.ui.semantics.Role.Button,
                                 onClickLabel = "Open chat info", onClick = onRoomInfo)
+                            .semantics { contentDescription = if (isGroup) "Open group information for $title" else "Open contact profile for $title" }
                             .padding(vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(7.dp),
@@ -2867,7 +2868,7 @@ internal fun MirrorRoom(
                             val typing=typerLabel.isNotEmpty()&&readConnected&&foreground.isAtLeast(Lifecycle.State.RESUMED)
                             Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(5.dp)){
                                 if(typing)app.pulse.ui.RoomTypingBeats(BotanicalChrome.accent)
-                                Text(if(typing)typerLabel else subtitle,
+                                if (typing || subtitle.isNotBlank()) Text(if(typing)typerLabel else subtitle,
                                     color=if(typing && !strongHeader)BotanicalChrome.accent else BotanicalChrome.muted,
                                     fontSize=11.sp,lineHeight=14.sp,maxLines=2,overflow=TextOverflow.Ellipsis,
                                     fontStyle=if(typing)FontStyle.Italic else FontStyle.Normal)
@@ -5157,7 +5158,8 @@ private fun MirrorRoomPhotoStack(
         }
         BoxWithConstraints(
             Modifier.widthIn(max = ReferenceMeasure.albumWidth).fillMaxWidth().height(ReferenceMeasure.albumHeight)
-                .clickable(role = Role.Button, onClickLabel = "Expand ${photos.size} photos", onClick = onExpand),
+                .clickable(role = Role.Button, onClickLabel = "Expand ${photos.size} photos", onClick = onExpand)
+                .semantics { contentDescription = "Album of ${photos.size} photos" },
         ) {
             val photoWidth = maxWidth * .445f
             val corner = RoundedCornerShape(9.dp)
@@ -5178,7 +5180,7 @@ private fun MirrorRoomPhotoStack(
                     if (policy == "any" || (policy == "unmetered" && network.eligible)) {
                         key(message.id, network.revision.takeIf { policy == "unmetered" }) {
                             app.pulse.feature.chat.ReviewedChatPhoto(
-                                message, policy == "unmetered", {}, "Shared photo",
+                                message, policy == "unmetered", {}, "Shared photo ${index + 1} of ${photos.size}",
                                 ContentScale.Crop, Modifier.fillMaxSize(),
                             )
                         }

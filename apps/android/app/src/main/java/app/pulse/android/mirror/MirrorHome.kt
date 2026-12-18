@@ -694,7 +694,8 @@ internal fun MirrorStoryCardCell(story: MirrorStoryCard, repository: PulseReposi
     }
     Column(
         Modifier.width(ReferenceMeasure.storyWidth).clip(RoundedCornerShape(12.dp))
-            .clickable(onClickLabel = actionLabel, role = androidx.compose.ui.semantics.Role.Button, onClick = onClick),
+            .clickable(onClickLabel = actionLabel, role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
+            .semantics { contentDescription = actionLabel },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(
@@ -1069,6 +1070,7 @@ private fun MirrorConversationRow(
                     },
                     onLongClick = onOptions,
                 )
+                .semantics { contentDescription = if (row.isGroup) "Open group ${row.title}" else "Open chat with ${row.title}" }
                 .padding(horizontal = 2.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),

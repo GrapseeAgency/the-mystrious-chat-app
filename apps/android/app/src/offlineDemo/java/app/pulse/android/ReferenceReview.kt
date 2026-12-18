@@ -7,7 +7,8 @@ import app.pulse.data.local.PulseDatabase
 import app.pulse.domain.model.*
 import app.pulse.domain.repository.PulseRepository
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.builtins.ListSerializer
@@ -28,7 +29,8 @@ internal object ReferenceReview {
     private fun room(i: Int) = "c_reference_qa_$i"
     private fun peer(i: Int) = "qa_contact_$i"
     private fun member(i: Int) = User(peer(i), names[i], names[i].lowercase().replace(" ","."), color = inks[i])
-    private val media = (0..3).associate { "qa_photo_$it" to art[it] }
+    private const val CREW="g_reference_qa_crew"
+    private val media = (0..3).associate { "qa_photo_$it" to art[it] } + (0..2).associate { "qa_group_photo_$it" to art[it] }
     private val storyIds = (0..3).associate { "qa_story_$it" to art[it] }
     private val avatars = mapOf(peer(0) to "portrait", peer(1) to "street")
     // Normal avatar rendering accepts only content-address-shaped upload filenames.
@@ -41,6 +43,7 @@ internal object ReferenceReview {
         require(owner.id == OWNER)
         if (db.conversationDao().byId(room(0)) != null) return
         val now = Instant.now().minusSeconds(20*60)
+        var basis:MessageEntity?=null
         val folder = "qa_photo_"
         names.indices.forEach { i ->
             val mine = owner.id
@@ -77,6 +80,7 @@ internal object ReferenceReview {
                 5 -> msg("The evening edit is up.")
                 else -> msg("Saved you a seat.")
             }
+            if (i==0) basis=records.first()
             val last=records.last()
             val members = listOf(ConversationMember(mine,owner.name,owner.color),ConversationMember(author,names[i],inks[i],avatar=avatars[author]?.let(::leaf)))
             db.conversationDao().upsertAll(listOf(ConversationEntity(id=room(i),kind="DM",title=names[i],lastMessagePreview=last.body,
@@ -89,14 +93,36 @@ internal object ReferenceReview {
                 membersJson=app.pulse.protocol.PulseJson.encodeToString(ListSerializer(ConversationMember.serializer()),members))))
             db.messageDao().upsertAll(records)
         }
-        // Real membership rows for the mutual stats; never invent a count in the UI.
+        // The album reference is a group, while the no-cover contact reference is
+        // a different, direct room. Reuse the real conversation/member/message types.
         val shared=requireNotNull(db.conversationDao().byId(room(0)))
+        val base=requireNotNull(basis)
+        val members=listOf(ConversationMember(owner.id,owner.name,color=owner.color))+
+            (0..2).map { i -> ConversationMember(peer(i),names[i],inks[i],avatar=avatars[peer(i)]?.let(::leaf)) }
+        val groupFeed=mutableListOf<MessageEntity>()
+        fun groupLine(person:Int, body:String="", photo:Int?=null){
+            val name=if(person<0)owner.name else names[person]
+            groupFeed.add(base.copy(id=if(photo!=null)"qa_group_photo_$photo" else "qa_group_line_${groupFeed.size}",
+                conversationId=CREW,authorId=if(person<0)owner.id else peer(person),authorName=name,
+                kind=if(photo!=null)"IMAGE" else "TEXT",body=body,createdAt=now.plusSeconds(300L+groupFeed.size*17L).toString(),
+                senderColor=if(person<0)owner.color else inks[person],imagePath=photo?.let { leaf(art[it]) },
+                reactionsJson=if(photo==0) """[{"emoji":"heart","userId":"${peer(1)}"},{"emoji":"heart","userId":"${peer(2)}"}]""" else null))
+        }
+        groupLine(-1,"Do we need to prepare a van?")
+        groupLine(1,"Okay, I like this plan.");groupLine(2,"We can use my dad’s van.")
+        repeat(3) { groupLine(0, photo=it) }
+        groupLine(2,"That first view is the one.");groupLine(-1,"Meet at the studio?")
+        val last=groupFeed.last()
         db.conversationDao().upsertAll(listOf(
-            shared.copy(id="g_reference_qa_crew",kind="GROUP",title="Field Notes Crew",otherUserId=null,
-                lastMessagePreview=null,lastMessageAuthorName=null,lastMessageKind=null,lastActivityAt=now.minusSeconds(36000).toString()),
+            shared.copy(id=CREW,kind="GROUP",title="Field Notes Crew",otherUserId=null,
+                memberIdsCsv=members.joinToString(","){it.id},memberNamesCsv=members.joinToString(","){it.name},
+                membersJson=app.pulse.protocol.PulseJson.encodeToString(ListSerializer(ConversationMember.serializer()),members),
+                lastMessagePreview=last.body,lastMessageAuthorName=owner.name,lastMessageKind=last.kind,lastMessageMine=true,
+                lastActivityAt=last.createdAt),
             shared.copy(id="s_reference_qa_studio",kind="SPACE",title="Evening Studio",otherUserId=null,
                 lastMessagePreview=null,lastMessageAuthorName=null,lastMessageKind=null,lastActivityAt=now.minusSeconds(42000).toString()),
         ))
+        db.messageDao().upsertAll(groupFeed)
     }
 
     fun repository(ctx: Context, base: PulseRepository): PulseRepository {
@@ -105,9 +131,16 @@ internal object ReferenceReview {
         return ReviewRepo(ctx,base)
     }
 
+    private val localPrivacy = mutableMapOf<String, MutableStateFlow<PersonalScreenPrivacy>>()
+    @Synchronized private fun privacy(context:Context,room:String):MutableStateFlow<PersonalScreenPrivacy> =
+        localPrivacy.getOrPut(room) {
+            val on=context.getSharedPreferences("reference-qa-room-privacy",Context.MODE_PRIVATE).getBoolean(room,false)
+            MutableStateFlow(PersonalScreenPrivacy(on=on,origin="offline-fixture"))
+        }
+
     private class ReviewRepo(private val ctx:Context, private val real:PulseRepository):PulseRepository by real {
         private fun owned()= viewerId==OWNER && real.attachmentSessionKey()!=null
-        private fun roomOwned(id:String)=owned() && names.indices.any { room(it)==id }
+        private fun roomOwned(id:String)=owned() && (id==CREW || names.indices.any { room(it)==id })
         override fun observeAccountRepository() = real.observeAccountRepository().map { ReviewRepo(ctx,it) as PulseRepository }
         override fun boundToCurrentAccount():PulseRepository=ReviewRepo(ctx,real.boundToCurrentAccount())
         override fun boundChatPhoto():PulseRepository?=takeIf { owned() }
@@ -116,7 +149,8 @@ internal object ReferenceReview {
         private suspend fun bytes(key:String)=withContext(Dispatchers.IO) { check(owned() && key in art);ReviewPhotoStudio.photo(key) }
         private fun allowed(m:Message):String {
             val k=media.getValue(m.id)
-            check(roomOwned(m.conversationId) && m.conversationId==room(0) && m.imagePath==leaf(k) && !m.isDeleted && !m.viewOnce &&
+            val expected=if(m.id.startsWith("qa_group_photo_")) CREW else room(0)
+            check(roomOwned(m.conversationId) && m.conversationId==expected && m.imagePath==leaf(k) && !m.isDeleted && !m.viewOnce &&
                 !m.hasUnrevealedMask && m.threadRootId==null && m.expiresAtEpochMs==null && m.kind==Message.Kind.IMAGE)
             return k
         }
@@ -146,8 +180,20 @@ internal object ReferenceReview {
             }
         }
         override suspend fun groupMeta(conversationId:String):Result<GroupMeta> = if (roomOwned(conversationId))
-            Result.success(GroupMeta(null,false,0,false,0,false,myScreenPrivacy=false,inviteCode=null)) else real.groupMeta(conversationId)
-        override fun observePersonalScreenPrivacy(conversationId:String) = if(roomOwned(conversationId)) flowOf(PersonalScreenPrivacy(on=false,origin="offline-fixture"))
-            else real.observePersonalScreenPrivacy(conversationId)
+            Result.success(GroupMeta(if(conversationId==CREW)"member" else null,conversationId==CREW,0,false,0,false,
+                myScreenPrivacy=privacy(ctx,conversationId).value.on==true,inviteCode=null)) else real.groupMeta(conversationId)
+        override fun observePersonalScreenPrivacy(conversationId:String) = if(roomOwned(conversationId))
+            privacy(ctx,conversationId).asStateFlow() else real.observePersonalScreenPrivacy(conversationId)
+        // The review starts without protection only for the owner's synthetic rooms.
+        // If someone enables it, route changes and process restarts must keep the real
+        // window protection on. Never override privacy flags in a connected package.
+        override suspend fun setMyScreenPrivacy(conversationId:String,on:Boolean):Result<Unit> {
+            if(!roomOwned(conversationId)) return real.setMyScreenPrivacy(conversationId,on)
+            return withContext(Dispatchers.IO) { runCatching {
+                check(roomOwned(conversationId))
+                check(ctx.getSharedPreferences("reference-qa-room-privacy",Context.MODE_PRIVATE).edit().putBoolean(conversationId,on).commit())
+                privacy(ctx,conversationId).value=PersonalScreenPrivacy(on=on,origin="offline-fixture")
+            } }
+        }
     }
 }

@@ -1791,7 +1791,7 @@ private fun MirrorRoomScaffold(
                 visualThemePreview = visualThemePreview,
                 screenPrivacyOn = roomPrivacyOn,
                 title = convo.title,
-                headerName = other?.name?.trim()?.takeWhile{!it.isWhitespace()}
+                headerName = other?.name?.trim()
                     ?.takeIf{it.isNotBlank()&&!convo.isGroupish&&!convo.isSelf} ?: convo.title,
                 color = convo.accentColor ?: other?.color,
                 isGroup = convo.isGroupish,

@@ -66,11 +66,11 @@ internal fun MirrorDock(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             MirrorDockItem(MirrorTab.Chats, "Instant Chat", inCapsule && activeTab == MirrorTab.Chats, unread,
-                onTab, Modifier.weight(1f), DockIconStyle.CLASSIC)
+                onTab, Modifier.weight(1f), DockIconStyle.CLASSIC, glyph = "LInstantChat")
             MirrorDockItem(MirrorTab.Chats, "Call", callsSelected, 0, { onCalls() },
-                Modifier.weight(1f), DockIconStyle.CLASSIC, glyph = "PPhone")
+                Modifier.weight(1f), DockIconStyle.CLASSIC, glyph = "LPhone")
             MirrorDockItem(MirrorTab.Chats, "Updates", updatesSelected, 0, { onUpdates() },
-                Modifier.weight(1f), DockIconStyle.CLASSIC, glyph = "LOrbit")
+                Modifier.weight(1f), DockIconStyle.CLASSIC, glyph = "LUpdateHalo")
             MirrorDockItem(MirrorTab.Contacts, "Explore", inCapsule && activeTab == MirrorTab.Contacts, 0,
                 onTab, Modifier.weight(1f), DockIconStyle.CLASSIC, glyph = "LCompass")
         }
@@ -119,7 +119,7 @@ private fun MirrorDockItem(
         // NOT pure white and NOT the orange accent), inactive = var(--art-dim)
         // #9b8c7b. R88's accent reading misquoted the web; this is the
         // byte-matched value.
-        targetValue = if (active) BotanicalChrome.text else BotanicalChrome.muted,
+        targetValue = if (active) BotanicalChrome.text else if (referenceMaterialActive()) Color(0xFFC5BFBA) else BotanicalChrome.muted,
         animationSpec = spring(
             dampingRatio = androidx.compose.animation.core.Spring.DampingRatioNoBouncy,
             stiffness = androidx.compose.animation.core.Spring.StiffnessMedium,
@@ -155,8 +155,8 @@ private fun MirrorDockItem(
                 val art = Modifier.offset(y = iconLift).size(20.dp)
                     .graphicsLayer { scaleX = iconScale; scaleY = iconScale }
                 when (glyph) {
-                    "PPhone" -> MirrorPhosphorIcon(glyph, tint = tint, modifier = art)
-                    "LOrbit", "LCompass" -> MirrorLucideIcon(glyph, tint = tint, modifier = art)
+                    "LInstantChat" -> MirrorLucideIcon(glyph, tint=tint, modifier=art, strokeWidth=1.6f, filled=active)
+                    "LPhone", "LUpdateHalo", "LCompass" -> MirrorLucideIcon(glyph, tint=tint, modifier=art, strokeWidth=1.6f)
                     else -> MirrorCapsuleNavigationGlyph(tab, iconStyle, tint, art)
                 }
                 // web badge pop: scale 0.4 -> 1 (bouncy) on appear, swap on change
@@ -169,26 +169,9 @@ private fun MirrorDockItem(
                     exit = androidx.compose.animation.scaleOut(targetScale = 0.4f),
                     modifier = Modifier.align(Alignment.TopEnd),
                 ) {
-                    Box(
-                        Modifier
-                            .offset(x = 8.dp, y = (-4).dp)
-                            .heightIn(min = 16.dp)
-                            .widthIn(min = 16.dp)
-                            .clip(CircleShape)
-                            .background(MirrorArt.BadgeGradient)
-                            // web UnreadBadge carries ring-2 ring-zinc-900 in dark
-                            .border(2.dp, MirrorArt.PresenceRing, CircleShape)
-                            .padding(horizontal = 4.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(
-                            if (badge > 99) "99+" else badge.toString(),
-                            color = Color.White,
-                            fontSize = 9.sp,
-                            fontWeight = FontWeight.Bold,
-                            lineHeight = 16.sp,
-                        )
-                    }
+                    // Quiet visible signal; TalkBack announces the exact unread count above.
+                    Box(Modifier.offset(x=2.dp, y=(-1).dp).size(8.dp).clip(CircleShape)
+                        .background(Color(0xFFE94E52)).border(1.dp, BotanicalChrome.panel, CircleShape))
                 }
             }
             Spacer(Modifier.height(2.dp))

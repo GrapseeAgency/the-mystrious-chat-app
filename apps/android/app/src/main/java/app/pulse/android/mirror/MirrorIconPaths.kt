@@ -446,6 +446,11 @@ internal object MirrorIconPaths {
             "M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7",
             "M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5",
         ),
+        // Native dock family: a single conversation, handset, broken update halo,
+        // and compass. All share a 24-unit viewBox and soft caps.
+        "LInstantChat" to listOf("M21.2 11.6A9.1 9.1 0 0 1 8.4 20L3.1 21l1.1-4.9A9.1 9.1 0 1 1 21.2 11.6Z"),
+        "LUpdateHalo" to listOf("M10 9a3.8 3.8 0 1 1-1.7 3.2A3.8 3.8 0 0 1 10 9Z",
+            "M3 11.5A9.3 9.3 0 0 1 8.5 3.6","M15.5 3.6A9.3 9.3 0 0 1 21 11.5","M16.6 19.8a9.4 9.4 0 0 1-9.2 0"),
         // Folded, rounded transfer label: distinct from the sticker pack itself.
         "LMessageTools" to listOf("M8 3h8a5 5 0 0 1 5 5v5c0 1.4-.6 2.7-1.6 3.7l-3 3A4.6 4.6 0 0 1 13 21H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5Z",
             "M20.5 14H17a3 3 0 0 0-3 3v3.5"),
