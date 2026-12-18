@@ -1530,8 +1530,9 @@ struct MirrorAvatarTile: View {
                     .frame(width: size, height: size)
                     .clipShape(RoundedRectangle(cornerRadius: corner, style: .continuous))
                     .accessibilityHidden(true)
-            } else if !isGroup, let avatarPath, let avatarSession {
-                SignedProfileAvatar(session: avatarSession, subject: avatarSubject, asset: avatarPath)
+            } else if !isGroup, let avatarSession,
+                      let file = SignedProfileAvatar.managedFile(avatarPath, for: avatarSession.api.baseURL) {
+                SignedProfileAvatar(session: avatarSession, subject: avatarSubject, asset: file)
                     .frame(width: size, height: size)
                     .clipShape(RoundedRectangle(cornerRadius: corner, style: .continuous))
                     .accessibilityHidden(true)
@@ -1864,7 +1865,7 @@ private struct MirrorProfileAvatar: View {
                 .overlay {
                     PulseAvatar(name: model.profile?.name ?? session.viewer?.name ?? "You",
                         color: PulseTheme.color(named: model.profile?.color ?? session.viewer?.color),
-                        photoURL: PulseTheme.photoURL(model.profile?.avatar ?? session.viewer?.avatar),
+                        photoPath: model.profile?.avatar ?? session.viewer?.avatar,
                         online: false, size: 85, subject: model.profile?.id ?? session.viewer?.id)
                 }
                 .overlay { ProfileAvatarAura(style: style) }

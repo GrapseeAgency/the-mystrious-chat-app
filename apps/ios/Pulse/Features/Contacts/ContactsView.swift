@@ -420,9 +420,9 @@ private struct ContactRow: View {
             PulseAvatar(
                 name: user.name,
                 color: PulseTheme.color(named: user.color),
-                photoURL: PulseTheme.photoURL(user.avatar),
+                photoPath: user.avatar,
                 online: online,
-                size: 44,
+                size: 44, subject: user.id,
             )
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 4) {
@@ -916,7 +916,8 @@ struct AnuxeveExplorePanel: View {
                                         if let request { reviewProfile(p.id, in: request, spotlight: false) }
                                     }label:{
                                         HStack{
-                                            PulseAvatar(name:p.name,color:PulseTheme.color(named:p.color),photoURL:PulseTheme.photoURL(p.avatar),size:36)
+                                            PulseAvatar(name: p.name, color: PulseTheme.color(named: p.color), photoPath: p.avatar,
+                                                size: 36, subject: p.id)
                                             VStack(alignment:.leading){Text(p.name);if let username=p.username{Text("@"+username).font(.caption).foregroundStyle(.secondary)}}
                                             Spacer()
                                             ExploreProfileIndexMark(checking: profileTap.map {

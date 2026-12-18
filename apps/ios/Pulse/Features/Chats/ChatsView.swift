@@ -1448,6 +1448,22 @@ private struct EntryPill: View {
 // Conversation row (spec §7.4)
 // ─────────────────────────────────────────────────────────────
 
+#if DEBUG && targetEnvironment(simulator)
+private struct ReferenceInboxAvatarEvidence: ViewModifier {
+    let isDirect: Bool
+    @State private var decoded = false
+
+    func body(content: Content) -> some View {
+        if PulseReferenceFixture.enabled && isDirect {
+            content.onPreferenceChange(ReferenceAvatarDecodedKey.self) { decoded = $0 }
+                .accessibilityValue(decoded ? "Signed avatar loaded" : "Initials")
+        } else {
+            content
+        }
+    }
+}
+#endif
+
 private struct ConversationRow: View {
     let row: ChatRowModel
     let viewerId: String
@@ -1589,6 +1605,9 @@ private struct ConversationRow: View {
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(row.name), \(row.time), \(row.previewText)")
         .accessibilityIdentifier("native-chat-row-" + row.id)
+        #if DEBUG && targetEnvironment(simulator)
+        .modifier(ReferenceInboxAvatarEvidence(isDirect: !row.isGroup))
+        #endif
     }
 
     // avatar 56pt circle - ember presence dot / heat ring (EMB-I)
@@ -3023,7 +3042,7 @@ final class ChatsViewModel: ObservableObject {
             streakCount: conv.myStreak?.count ?? 0,
             streakAtRisk: conv.deadStreak,
             streakLost: conv.lostStreak,
-            photo: conv.photo ?? (conv.id.hasPrefix("g_") ? nil : other?.avatar),
+            photo: conv.isGroup ? conv.photo : (other?.avatar ?? conv.photo),
             memberCount: conv.members.count,
             isSelf: conv.isSelf == true,
         )

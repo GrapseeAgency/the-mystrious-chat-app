@@ -80,6 +80,11 @@ enum PulseReferenceFixture {
             "kind": kind, "createdAt": at(minute, seconds: seconds)
         ]
         if let photo { row["imagePath"] = "/api/uploads/" + asset(photo) }
+        // The native fan renders a reaction only when its underlying messages
+        // contain a real grouped wire reaction. No decorative badge or layout stub.
+        if room == album && index == 5 {
+            row["reactions"] = [["emoji": "heart", "userIds": [people[0].id, people[3].id], "count": 2]]
+        }
         if kind == "sticker" { row["payload"] = #"{"emoji":"paw","pack":"expressions"}"# }
         if sender == 0 { row["readByMembershipIds"] = [people[1].id + "-member"] }
         return row
@@ -119,8 +124,11 @@ enum PulseReferenceFixture {
                 message(room, 1, 2, "Are we still on for later?", minute: 1),
                 message(room, 2, 0, "Yes! Same place as last time?", minute: 2),
                 message(room, 3, 2, "By the window. I saved you a seat.", minute: 3),
+                message(room, 7, 2, "Should I order for us?", minute: 3, seconds: 18),
                 message(room, 4, 0, "paw", minute: 4, kind: "sticker"),
+                message(room, 8, 0, "Only if I get the last dumpling.", minute: 4, seconds: 12),
                 message(room, 5, 2, "See you there!", minute: 5),
+                message(room, 9, 2, "I'll save you one.", minute: 5, seconds: 19),
                 message(room, 6, 0, "On my way now", minute: 6)
             ]
         default:

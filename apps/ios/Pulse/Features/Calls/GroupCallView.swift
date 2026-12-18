@@ -197,9 +197,9 @@ struct GroupCallView: View {
                     PulseAvatar(
                         name: viewer?.name ?? "You",
                         color: PulseTheme.color(named: viewer?.color),
-                        photoURL: PulseTheme.photoURL(viewer?.avatar),
+                        photoPath: viewer?.avatar,
                         online: true,
-                        size: 56,
+                        size: 56, subject: viewer?.id,
                     )
                 }
                 tileCaption(isMuted: !engine.micEnabled) {
@@ -222,9 +222,9 @@ struct GroupCallView: View {
                     PulseAvatar(
                         name: member.name,
                         color: PulseTheme.color(named: member.color),
-                        photoURL: PulseTheme.photoURL(member.avatar),
+                        photoPath: member.avatar,
                         online: false,
-                        size: 56,
+                        size: 56, subject: member.id,
                     )
                 }
                 tileCaption(isMuted: nil) {

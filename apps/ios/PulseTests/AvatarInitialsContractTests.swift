@@ -3,6 +3,26 @@ import XCTest
 
 @MainActor
 final class AvatarInitialsContractTests: XCTestCase {
+    func testManagedAvatarUsesOnlyTheCurrentSignedGateway() throws {
+        let file = String(repeating: "a", count: 32) + ".jpg"
+        let origin = try XCTUnwrap(URL(string: "https://active.example:8443/"))
+        let allowed = [file, "/api/uploads/" + file, "https://active.example:8443/api/uploads/" + file]
+        for path in allowed {
+            XCTAssertEqual(SignedProfileAvatar.managedFile(path, for: origin), file, path)
+        }
+        let rejected: [String?] = [nil, "", "//active.example:8443/api/uploads/" + file,
+            "https://old.example:8443/api/uploads/" + file, "https://active.example/api/uploads/" + file,
+            "http://active.example:8443/api/uploads/" + file, "https://user@active.example:8443/api/uploads/" + file,
+            "/api/uploads/" + file + "?raw=1", "/api/uploads/" + file + "#raw", "/api/uploads/invalid.jpg",
+            "/api/uploads/" + file + "%0A",
+            "/api/v2/rooms/g_room/attachments/" + file]
+        for path in rejected {
+            XCTAssertNil(SignedProfileAvatar.managedFile(path, for: origin), String(describing: path))
+        }
+        let unsignedOrigin = try XCTUnwrap(URL(string: "http://active.example:8443/"))
+        XCTAssertNil(SignedProfileAvatar.managedFile("/api/uploads/" + file, for: unsignedOrigin))
+    }
+
     func testSharedAndMirrorDisplayTheSameWholeInitials() {
         let cases:[(String,String)] = [
             ("","?"),

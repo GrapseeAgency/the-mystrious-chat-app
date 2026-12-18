@@ -169,13 +169,10 @@ struct NewChatSheet: View {
             }
         } label: {
             HStack(spacing: 12) {
-                // Wave 0 fix - resolve through PulseTheme.photoURL like every
-                // other surface (relative /uploads paths hang off the gateway;
-                // the raw URL(string:) bypass broke those avatars).
                 PulseAvatar(
                     name: user.name,
                     color: PulseTheme.color(named: user.color),
-                    photoURL: PulseTheme.photoURL(user.avatar),
+                    photoPath: user.avatar,
                     online: online,
                     size: 46, subject: user.id,
                 )

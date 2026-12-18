@@ -281,7 +281,7 @@ struct SettingsView: View {
                 PulseAvatar(
                     name: prefs.viewer?.name ?? "You",
                     color: PulseTheme.color(named: prefs.viewer?.color),
-                    photoURL: PulseTheme.photoURL(prefs.viewer?.avatar),
+                    photoPath: prefs.viewer?.avatar,
                     size: 52, subject: prefs.viewer?.id,
                 )
                 VStack(alignment: .leading, spacing: 2) {

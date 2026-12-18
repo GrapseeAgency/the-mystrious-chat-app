@@ -336,8 +336,9 @@ struct TopicBar: View {
     let onCreate: (String, String) -> Void
     let onRetire: (WireTopic) -> Void
     var onReviewedCreate: ((String, String) async -> Bool)? = nil
+    var firstTopicForm: Binding<Bool>? = nil
 
-    @State private var creating = false
+    @State private var inlineCreating = false
     @State private var createPending = false
     @State private var topicToRetire: WireTopic?
     @State private var draftName = ""
@@ -348,59 +349,17 @@ struct TopicBar: View {
     static let iconChoices = PulseTopicIconId.allCases.map(\.rawValue)
     static let nameLimit = 32
 
+    private var creating: Bool {
+        get { firstTopicForm?.wrappedValue ?? inlineCreating }
+        nonmutating set {
+            if let firstTopicForm { firstTopicForm.wrappedValue = newValue }
+            else { inlineCreating = newValue }
+        }
+    }
+
     var body: some View {
         VStack(spacing: 0) {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    chip(active: activeTopicId == nil) {
-                        HStack(spacing: 5) {
-                            Image(systemName: PulseTopicIconId.chat.symbolName)
-                                .font(.caption.weight(.semibold))
-                            Text("General").font(.caption.weight(.semibold))
-                        }
-                    } action: {
-                        onSelect(nil)
-                    }
-                    ForEach(topics) { topic in
-                        chip(active: activeTopicId == topic.id) {
-                            HStack(spacing: 5) {
-                                Image(systemName: PulseTopicIconId.normalize(topic.emoji).symbolName)
-                                    .font(.caption.weight(.semibold))
-                                Text(topic.unreadCount.map { $0 > 0 ? "\(topic.name) · \($0) unread" : topic.name } ?? topic.name)
-                                    .font(.caption.weight(.semibold))
-                                    .lineLimit(1)
-                                if let count = topic.messageCount, count > 0 {
-                                    Text(count > 99 ? "99+" : "\(count)")
-                                        .font(.system(size: 9, weight: .bold))
-                                        .foregroundStyle(activeTopicId == topic.id ? Color.white.opacity(0.9) : PulseTheme.textTertiary)
-                                }
-                            }
-                        } action: {
-                            onSelect(topic.id)
-                        }
-                        .contextMenu {
-                            if topic.canRetire == true {
-                                Button("Remove topic", role: .destructive) { topicToRetire = topic }
-                            }
-                        }
-                    }
-                    Button {
-                        withAnimation(.pulse(.pulseSnappy, reduceMotion: PulseMotion.reduceMotion)) { creating.toggle() }
-                    } label: {
-                        Image(systemName: "plus")
-                            .font(.caption.weight(.bold))
-                            .foregroundStyle(PulseTheme.emerald)
-                            .padding(6)
-                            .background(
-                                Capsule().strokeBorder(PulseTheme.emerald.opacity(0.7), style: StrokeStyle(lineWidth: 1.2, dash: [3, 2]))
-                            )
-                    }
-                    .buttonStyle(PulseButtonStyle())
-                    .accessibilityLabel("New topic")
-                }
-                .padding(.horizontal, 12)
-                .padding(.vertical, 7)
-            }
+            if firstTopicForm == nil { topicRail }
             if creating {
                 createPanel
             }
@@ -413,6 +372,60 @@ struct TopicBar: View {
             Button("Remove topic", role: .destructive) { onRetire(topic) }
         } message: { topic in
             Text("Messages in \(topic.name) will stay in General.")
+        }
+    }
+
+    private var topicRail: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                chip(active: activeTopicId == nil) {
+                    HStack(spacing: 5) {
+                        Image(systemName: PulseTopicIconId.chat.symbolName)
+                            .font(.caption.weight(.semibold))
+                        Text("General").font(.caption.weight(.semibold))
+                    }
+                } action: {
+                    onSelect(nil)
+                }
+                ForEach(topics) { topic in
+                    chip(active: activeTopicId == topic.id) {
+                        HStack(spacing: 5) {
+                            Image(systemName: PulseTopicIconId.normalize(topic.emoji).symbolName)
+                                .font(.caption.weight(.semibold))
+                            Text(topic.unreadCount.map { $0 > 0 ? "\(topic.name) · \($0) unread" : topic.name } ?? topic.name)
+                                .font(.caption.weight(.semibold))
+                                .lineLimit(1)
+                            if let count = topic.messageCount, count > 0 {
+                                Text(count > 99 ? "99+" : "\(count)")
+                                    .font(.system(size: 9, weight: .bold))
+                                    .foregroundStyle(activeTopicId == topic.id ? Color.white.opacity(0.9) : PulseTheme.textTertiary)
+                            }
+                        }
+                    } action: {
+                        onSelect(topic.id)
+                    }
+                    .contextMenu {
+                        if topic.canRetire == true {
+                            Button("Remove topic", role: .destructive) { topicToRetire = topic }
+                        }
+                    }
+                }
+                Button {
+                    withAnimation(.pulse(.pulseSnappy, reduceMotion: PulseMotion.reduceMotion)) { creating.toggle() }
+                } label: {
+                    Image(systemName: "plus")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(PulseTheme.emerald)
+                        .padding(6)
+                        .background(
+                            Capsule().strokeBorder(PulseTheme.emerald.opacity(0.7), style: StrokeStyle(lineWidth: 1.2, dash: [3, 2]))
+                        )
+                }
+                .buttonStyle(PulseButtonStyle())
+                .accessibilityLabel("New topic")
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 7)
         }
     }
 

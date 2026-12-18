@@ -1181,7 +1181,7 @@ struct PulseChatCanvas: View {
                        startPoint: .top, endPoint: .bottom)
     }
     var body: some View {
-        if theme.seasonalAppearance != nil || raised || contrast == .increased {
+        if theme.usesSeasonalChatChrome || (theme != .glass && (raised || contrast == .increased)) {
             PulseSeasonalBackdrop()
         } else {
             ZStack {
@@ -1199,6 +1199,8 @@ struct PulseChatCanvas: View {
                     wash([("#7F5F59",0),("#604B48",0.14),("#45342F",0.25),("#1F1816",0.37),
                           ("#050303",0.49),("#000000",0.59)])
                 }
+                // Keep the warm canvas and quiet it for increased contrast.
+                if raised || contrast == .increased { Color.black.opacity(0.30) }
             }
             .accessibilityHidden(true)
             .allowsHitTesting(false)

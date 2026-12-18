@@ -722,6 +722,8 @@ struct RoomSharedPhotoSection: View {
                 let photos = messages.reversed().filter {
                     $0.kind == "image" && $0.imagePath != nil && AnuxeveGIF.uploadPath($0.imagePath) == nil
                 }
+                let presentedPhotos = photosExpanded ? photos : Array(photos.prefix(4))
+                let drawnCount = presentedPhotos.lazy.filter { drawnPhotoIDs.contains($0.id) }.count
                 VStack(alignment: .leading, spacing: 12) {
                     if visible {
                         HStack(spacing: 5) {
@@ -787,6 +789,7 @@ struct RoomSharedPhotoSection: View {
                     .background(Color.white.opacity(referenceLayout ? 0.083 : 0.055),
                                 in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                     .accessibilityElement(children: .contain)
+                    .accessibilityValue("\(drawnCount) of \(presentedPhotos.count) shared photos loaded")
                     .accessibilityIdentifier("native-chat-contact-media")
                 }
             }
@@ -840,7 +843,8 @@ struct RoomSharedPhotoSection: View {
     }
 
     private func thumbnail(_ photo: WireChatMessage, width: CGFloat, remaining: Int = 0) -> some View {
-        Button {
+        let height: CGFloat = referenceLayout ? 106 : 80
+        return Button {
             if remaining > 0 { photosExpanded = true }
             else { selected = photo }
         } label: {
@@ -852,6 +856,9 @@ struct RoomSharedPhotoSection: View {
                     ReviewedChatPhoto(session: session, message: photo,
                         load: ChatPhotoLoad(requireUnmetered: restricted, onFailure: {})) { image in
                         Image(uiImage: image).resizable().scaledToFill()
+                            .frame(width: width, height: height)
+                            .clipped()
+                            .accessibilityHidden(true)
                             .onAppear { drawnPhotoIDs.insert(photo.id) }
                             .onDisappear { drawnPhotoIDs.remove(photo.id) }
                     } placeholder: {
@@ -860,7 +867,7 @@ struct RoomSharedPhotoSection: View {
                     .id(restricted ? photoSettings.path.revision : nil)
                 }
             }
-            .frame(width: width, height: referenceLayout ? 106 : 80)
+            .frame(width: width, height: height)
             .overlay {
                 if remaining > 0 {
                     Rectangle().fill(.black.opacity(0.62))
@@ -869,6 +876,7 @@ struct RoomSharedPhotoSection: View {
             }
             .background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
             .clipShape(RoundedRectangle(cornerRadius: 8))
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(remaining > 0 ? "Show \(remaining) more photos" : "Open shared photo")

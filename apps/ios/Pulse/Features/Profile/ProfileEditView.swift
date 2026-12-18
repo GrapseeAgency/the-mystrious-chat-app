@@ -227,7 +227,7 @@ struct ProfileEditView: View {
                     PulseAvatar(
                         name: viewer?.name ?? "You",
                         color: PulseTheme.color(named: color),
-                        photoURL: PulseTheme.photoURL(viewer?.avatar),
+                        photoPath: viewer?.avatar,
                         size: 64, subject: viewer?.id,
                     )
                 }

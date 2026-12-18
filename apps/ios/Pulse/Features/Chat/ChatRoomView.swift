@@ -575,6 +575,12 @@ private struct RoomContent: View {
     @Environment(\.dismiss) private var dismissRoom
     @State private var composerFocused = false
     @State private var removeEffectReview: ArmedInteraction?
+    @State private var firstTopicVisit: FirstTopicVisit?
+    private struct FirstTopicVisit: Equatable {
+        let room: String
+        let entry: UUID
+        let epoch: UUID
+    }
     @State private var checkTreatmentOnReturn = false
     @State private var maskConsent: MaskConsentReview?
     private struct MaskConsentReview: Identifiable {
@@ -860,7 +866,7 @@ private struct RoomContent: View {
         // independent wallpaper and tint remain in the backdrop layer.
         .environment(\.colorScheme, .dark)
         .fontDesign(.default)
-        .tint(botanicalTheme.seasonalAppearance == nil ? .white : PulseTheme.emberGlowTop)
+        .tint(botanicalTheme.usesSeasonalChatChrome ? PulseTheme.emberGlowTop : .white)
     }
 
     @ViewBuilder
@@ -868,19 +874,50 @@ private struct RoomContent: View {
             // Wave 2 topics - group rooms only (General = whole room, spec §1 row 9).
     }
 
+    private var hasTopicNavigation: Bool {
+        !viewModel.topics.isEmpty || viewModel.activeTopicId != nil
+    }
+
+    private var eligibleFirstTopicVisit: FirstTopicVisit? {
+        guard conversation.isGroup, scenePhase == .active, session.isForeground,
+              session.ownsRoomReadVisit(conversationId: conversation.id, entryID: readVisitID) else { return nil }
+        return FirstTopicVisit(room: conversation.id, entry: readVisitID, epoch: session.sessionGeneration)
+    }
+
+    private var firstTopicForm: Binding<Bool> {
+        Binding(
+            get: {
+                guard let visit = firstTopicVisit else { return false }
+                return visit == eligibleFirstTopicVisit
+            },
+            set: { visible in firstTopicVisit = visible ? eligibleFirstTopicVisit : nil }
+        )
+    }
+
     @ViewBuilder
     private var chatBodyPart1: some View {
-            if conversation.isGroup {
-                TopicBar(
-                    topics: viewModel.topics,
-                    activeTopicId: viewModel.activeTopicId,
-                    onSelect: { viewModel.setActiveTopic($0, session: session) },
-                    onCreate: { name, emoji in
-                        viewModel.createTopic(name: name, emoji: emoji, session: session)
-                    },
-                    onRetire: { viewModel.retireTopic($0, session: session) },
-                )
+        if conversation.isGroup {
+            if firstTopicForm.wrappedValue {
+                roomTopicBar(firstTopicForm: firstTopicForm)
+                    .onDisappear { firstTopicVisit = nil }
+            } else if hasTopicNavigation {
+                roomTopicBar()
             }
+        }
+    }
+
+    private func roomTopicBar(firstTopicForm: Binding<Bool>? = nil) -> TopicBar {
+        TopicBar(
+            topics: viewModel.topics,
+            activeTopicId: viewModel.activeTopicId,
+            onSelect: { viewModel.setActiveTopic($0, session: session) },
+            onCreate: { name, emoji in
+                if let firstTopicForm, !firstTopicForm.wrappedValue { return }
+                viewModel.createTopic(name: name, emoji: emoji, session: session)
+            },
+            onRetire: { viewModel.retireTopic($0, session: session) },
+            firstTopicForm: firstTopicForm
+        )
     }
 
     @ViewBuilder
@@ -1059,9 +1096,9 @@ private struct RoomContent: View {
         .padding(.trailing, 2)
         .frame(minHeight: 52)
         .background {
-            (botanicalTheme.seasonalAppearance == nil
-                ? Color(red: 0.22, green: 0.18, blue: 0.17).opacity(0.80)
-                : PulseTheme.emberChrome.opacity(0.92))
+            (botanicalTheme.usesSeasonalChatChrome
+                ? PulseTheme.emberChrome.opacity(0.92)
+                : Color(red: 0.22, green: 0.18, blue: 0.17).opacity(0.80))
                 .ignoresSafeArea(edges: .top)
         }
         .overlay(alignment: .bottom) {
@@ -1163,6 +1200,12 @@ private struct RoomContent: View {
                 else { session.pip.open(conversation.id) }
             }
             if conversation.isGroup {
+                if !hasTopicNavigation {
+                    Button("Create topic", systemImage: "plus.bubble") {
+                        firstTopicVisit = eligibleFirstTopicVisit
+                    }
+                    .disabled(eligibleFirstTopicVisit == nil)
+                }
                 Button("Leaderboard", systemImage: "trophy") { leaderboardOpen = true }
             }
             if let partner = dmPartner {
@@ -1180,6 +1223,7 @@ private struct RoomContent: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Chat options")
+        .accessibilityIdentifier("native-chat-room-options")
     }
 
     private var chatBodyStyled1: some View {
@@ -3064,8 +3108,8 @@ private struct RoomContent: View {
                 focused: Binding(get: { composerFocused }, set: { composerFocused = $0 }),
                 placeholder: viewModel.editingTarget != nil ? "Edit message" : "Type here", session: session,
                 textColor: UIColor(PulseTheme.emberText), placeholderColor: UIColor(PulseTheme.emberDim),
-                darkSurface: true, caret: composerCaret)
-            .padding(.vertical, 9)
+                darkSurface: true, caret: composerCaret,
+                accessibilityID: "native-chat-composer-editor", minimumTouchHeight: ChatMeasure.action)
             .onChange(of: viewModel.draft) { _, _ in viewModel.draftChanged(session: session) }
             .disabled(viewModel.staged != nil)
             // R2-D - the composer is VISIBLY locked while the
@@ -3096,8 +3140,10 @@ private struct RoomContent: View {
         }
         .padding(.horizontal, 1)
         .frame(minHeight: 44)
-        .background(shape.fill(botanicalTheme.seasonalAppearance == nil ? Color.white.opacity(0.115) : PulseTheme.emberChrome.opacity(0.92)))
-        .overlay(shape.strokeBorder(PulseTheme.emberQuietRim(fallback: Color.white.opacity(0.08)), lineWidth: 1)
+        .background(shape.fill(botanicalTheme.usesSeasonalChatChrome
+            ? PulseTheme.emberChrome.opacity(0.92) : Color.white.opacity(0.115)))
+        .overlay(shape.strokeBorder(botanicalTheme.usesSeasonalChatChrome
+            ? PulseTheme.emberQuietRim(fallback: Color.white.opacity(0.08)) : Color.white.opacity(0.08), lineWidth: 1)
             .allowsHitTesting(false))
     }
 
@@ -3107,7 +3153,7 @@ private struct RoomContent: View {
     /// with a white mic. State machine + gesture are untouched.
     private var voiceSendSlot: some View {
         let idleMic = viewModel.canStartVoiceRecording && !viewModel.isRecording
-        let seasonal = PulseTheme.activeUiTheme.seasonalAppearance != nil
+        let seasonal = botanicalTheme.usesSeasonalChatChrome
         let ink: Color = seasonal ? (idleMic ? PulseTheme.emberGlowTop : PulseTheme.emberChrome) : .white
         return ZStack {
             (viewModel.isRecording || !viewModel.canStartVoiceRecording ? ChatInk.send : ChatInk.voice).glyph(20)
@@ -3115,9 +3161,8 @@ private struct RoomContent: View {
                 .frame(width: 44, height: 44)
                 .background {
                     Circle().fill(idleMic
-                        ? AnyShapeStyle(PulseTheme.emberQuietFill(fallback: Color.white.opacity(0.13)))
-                        : AnyShapeStyle(botanicalTheme.seasonalAppearance == nil
-                            ? Color(red: 0.31, green: 0.23, blue: 0.20) : PulseTheme.emberGlowBottom))
+                        ? AnyShapeStyle(seasonal ? PulseTheme.emberQuietFill(fallback: Color.white.opacity(0.13)) : Color.white.opacity(0.13))
+                        : AnyShapeStyle(seasonal ? PulseTheme.emberGlowBottom : Color(red: 0.31, green: 0.23, blue: 0.20)))
                 }
                 .overlay(Circle().strokeBorder(Color.white.opacity(0.10), lineWidth: 1))
                 .gesture(holdGesture)
@@ -4016,8 +4061,8 @@ private struct MessageInfoSheet: View {
             PulseAvatar(
                 name: summary?.name ?? "Member",
                 color: PulseTheme.color(named: summary?.color),
-                photoURL: PulseTheme.photoURL(summary?.avatar),
-                size: 30,
+                photoPath: summary?.avatar,
+                size: 30, subject: summary?.id,
             )
             VStack(alignment: .leading, spacing: 1) {
                 Text(summary?.name ?? "Member")
@@ -4837,7 +4882,7 @@ struct BubbleView: View {
 
     private var bubbleFill: some ShapeStyle {
         if let look = outgoingLook { return AnyShapeStyle(look.gradient) }
-        if warmRoomChrome && botanicalTheme.seasonalAppearance == nil && !raisedContrast {
+        if warmRoomChrome && !botanicalTheme.usesSeasonalChatChrome && !raisedContrast {
             return AnyShapeStyle(mine ? Color(red: 0.025, green: 0.019, blue: 0.017)
                 : Color(red: 0.10, green: 0.049, blue: 0.046).opacity(0.77))
         }

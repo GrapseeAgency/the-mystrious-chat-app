@@ -43,6 +43,9 @@ struct SignedProfileAvatar: View {
         Group {
             if owned.foreground, owned.scope != nil, let rendered, rendered.key == owned {
                 Image(uiImage: rendered.image).resizable().scaledToFill()
+                #if DEBUG && targetEnvironment(simulator)
+                    .preference(key: ReferenceAvatarDecodedKey.self, value: PulseReferenceFixture.enabled)
+                #endif
             }
         }
         .task(id: owned) {
@@ -61,13 +64,30 @@ struct SignedProfileAvatar: View {
         .onDisappear { rendered = nil }
     }
 
-    static func managedFile(_ url: URL, for origin: URL) -> String? {
-        guard url.scheme?.lowercased() == "https", url.host?.lowercased() == origin.host?.lowercased(),
+    private nonisolated static func isManagedFile(_ file: String) -> Bool {
+        file.range(of: #"^[a-f0-9]{32}[.](jpg|png|webp)$"#, options: .regularExpression) == file.startIndex..<file.endIndex
+    }
+
+    // Keep the original wire value until the signed client supplies the
+    // gateway. An absolute URL is compared as supplied, never rebased.
+    nonisolated static func managedFile(_ path: String?, for origin: URL) -> String? {
+        guard let path, !path.isEmpty else { return nil }
+        let prefix = "/api/uploads/"
+        let resolved: URL?
+        if path.hasPrefix(prefix), isManagedFile(String(path.dropFirst(prefix.count))) {
+            resolved = URL(string: path, relativeTo: origin)?.absoluteURL
+        } else if isManagedFile(path) {
+            resolved = URL(string: prefix + path, relativeTo: origin)?.absoluteURL
+        } else {
+            resolved = URL(string: path)
+        }
+        guard let url = resolved, let host = origin.host?.lowercased(),
+              url.scheme?.lowercased() == "https", url.host?.lowercased() == host,
               url.scheme?.lowercased() == origin.scheme?.lowercased(), (url.port ?? 443) == (origin.port ?? 443),
-              url.query == nil, url.fragment == nil,
-              Array(url.pathComponents.dropLast().suffix(2)) == ["api", "uploads"] else { return nil }
-        return url.lastPathComponent.range(of: #"^[a-f0-9]{32}[.](jpg|png|webp)$"#, options: .regularExpression) == nil
-            ? nil : url.lastPathComponent
+              url.user == nil, url.password == nil, url.query == nil, url.fragment == nil,
+              Array(url.pathComponents.dropLast().suffix(2)) == ["api", "uploads"],
+              isManagedFile(url.lastPathComponent) else { return nil }
+        return url.lastPathComponent
     }
 
     private nonisolated static func decode(_ data: Data) -> CGImage? {
@@ -85,12 +105,21 @@ struct SignedProfileAvatar: View {
     }
 }
 
+#if DEBUG && targetEnvironment(simulator)
+/// Evidence propagates only from the currently owned decoded image branch.
+struct ReferenceAvatarDecodedKey: PreferenceKey {
+    static let defaultValue = false
+    static func reduce(value: inout Bool, nextValue: () -> Bool) { value = value || nextValue() }
+}
+#endif
+
 /// Palette avatar - photo when present, else initials over a member-color
 /// gradient, with an emerald presence ring. Web outcome, SwiftUI implementation.
 public struct PulseAvatar: View {
     public let name: String
     public var color: Color
     public var photoURL: URL?
+    private var photoPath: String?
     public var online: Bool
     public var size: CGFloat
     public var subject: String?
@@ -106,11 +135,17 @@ public struct PulseAvatar: View {
         self.subject = subject
     }
 
+    init(name: String, color: Color, photoPath: String?, online: Bool = false, size: CGFloat = 52,
+         subject: String? = nil) {
+        self.init(name: name, color: color, online: online, size: size, subject: subject)
+        self.photoPath = photoPath
+    }
+
     public var body: some View {
         ZStack {
             initialsLayer
-            if let photoURL, let avatarSession,
-               let file = SignedProfileAvatar.managedFile(photoURL, for: avatarSession.api.baseURL) {
+            if let avatarSession,
+               let file = SignedProfileAvatar.managedFile(photoPath ?? photoURL?.absoluteString, for: avatarSession.api.baseURL) {
                 SignedProfileAvatar(session: avatarSession, subject: subject, asset: file)
             }
         }
@@ -503,8 +538,9 @@ struct RowAvatar: View {
         return PulseTheme.gradient(named: colorName)
     }
 
-    private var photo: URL? {
-        PulseTheme.photoURL(photoPath)
+    private var signedProfileFile: String? {
+        guard groupID == nil, let avatarSession else { return nil }
+        return SignedProfileAvatar.managedFile(photoPath, for: avatarSession.api.baseURL)
     }
 
     private var initialsFont: CGFloat {
@@ -513,24 +549,12 @@ struct RowAvatar: View {
 
     var body: some View {
         ZStack {
-            if let groupID, groupID.hasPrefix("g_") {
-                initialsLayer
-                if let photoPath, let groupPhotoSession {
-                    ProtectedProfileCover(session: groupPhotoSession, subject: groupID, path: photoPath,
-                        group: true, transparentPlaceholder: true)
-                }
-            } else if groupID == nil {
-                initialsLayer
-                if let photo, let avatarSession,
-                   let file = SignedProfileAvatar.managedFile(photo, for: avatarSession.api.baseURL) {
-                    SignedProfileAvatar(session: avatarSession, subject: personID, asset: file)
-                }
-            } else if let photo {
-                PulseMediaImage(url: photo) { image in
-                    Image(uiImage: image).resizable().scaledToFill()
-                } placeholder: { initialsLayer }
-            } else {
-                initialsLayer
+            initialsLayer
+            if let groupID, groupID.hasPrefix("g_"), let photoPath, let groupPhotoSession {
+                ProtectedProfileCover(session: groupPhotoSession, subject: groupID, path: photoPath,
+                    group: true, transparentPlaceholder: true)
+            } else if let file = signedProfileFile, let avatarSession {
+                SignedProfileAvatar(session: avatarSession, subject: personID, asset: file)
             }
         }
         .frame(width: size, height: size)
@@ -555,7 +579,9 @@ struct RowAvatar: View {
         case .circle: return AnyShape(Circle())
         case .squircle:
             // Circular photo overrides the palette tile silhouette (web parity).
-            return AnyShape(photo != nil ? AnyShape(Circle()) : AnyShape(SuperellipseShape()))
+            let hasManagedPhoto = signedProfileFile != nil ||
+                (groupID?.hasPrefix("g_") == true && groupPhotoSession != nil && photoPath != nil)
+            return AnyShape(hasManagedPhoto ? AnyShape(Circle()) : AnyShape(SuperellipseShape()))
         }
     }
 

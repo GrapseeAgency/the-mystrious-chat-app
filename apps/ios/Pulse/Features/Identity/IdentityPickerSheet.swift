@@ -194,8 +194,8 @@ private struct IdentityRow: View {
             PulseAvatar(
                 name: user.name,
                 color: PulseTheme.color(named: user.color),
-                photoURL: PulseTheme.photoURL(user.avatar),
-                size: 44,
+                photoPath: user.avatar,
+                size: 44, subject: user.id,
             )
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 4) {

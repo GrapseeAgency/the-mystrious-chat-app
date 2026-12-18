@@ -49,6 +49,7 @@ struct PulseAttentionMenu: UIViewRepresentable {
             button.layer.borderColor = (dark ? UIColor.white : .black).withAlphaComponent(strong ? 0.8 : 0.18).cgColor
         }
         if integrated {
+            if theme == .glass { button.tintColor = UIColor.white.withAlphaComponent(strong ? 1 : 0.78) }
             button.backgroundColor = .clear
             button.layer.borderWidth = 0
         } else {

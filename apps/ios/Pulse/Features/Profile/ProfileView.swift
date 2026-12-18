@@ -468,7 +468,7 @@ struct ProfileView: View {
             PulseAvatar(
                 name: prefs.viewer?.name ?? "You",
                 color: PulseTheme.color(named: prefs.viewer?.color),
-                photoURL: PulseTheme.photoURL(prefs.viewer?.avatar),
+                photoPath: prefs.viewer?.avatar,
                 online: presence.online,
                 size: 96, subject: prefs.viewer?.id,
             )

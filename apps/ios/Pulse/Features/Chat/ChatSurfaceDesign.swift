@@ -13,6 +13,13 @@ enum ChatMeasure {
     static let portrait: CGFloat = 84
 }
 
+extension PulseUiThemeId {
+    /// Glass remains a warm neutral chat canvas even though other app
+    /// surfaces render its Autumn illustration. Explicit seasonal choices
+    /// still keep their artwork and treatment in chat.
+    var usesSeasonalChatChrome: Bool { self != .glass && seasonalAppearance != nil }
+}
+
 /// One family of thin, rounded, optically centred native vectors. Backgrounds and hit
 /// rectangles belong to the control (never to its glyph). Also used by the UIKit menu.
 enum ChatInk: String {

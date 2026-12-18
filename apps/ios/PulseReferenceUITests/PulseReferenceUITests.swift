@@ -100,13 +100,16 @@ final class PulseReferenceUITests: XCTestCase {
         require(control(app, "native-chat-row-reference-album"), "The seeded group must be in the real inbox.")
         let stories = app.buttons.matching(NSPredicate(format: "label == %@", "Maya Chen - new status")).firstMatch
         let storyReady = stories.waitForExistence(timeout: 10)
+        let maya = control(app, "native-chat-row-reference-maya-room")
+        require(maya)
+        let signedAvatarReady = waitForValue("Signed avatar loaded", on: maya)
         try capture(app, name: "reference-01-home", ids: [
             "native-chat-dock-message", "native-chat-dock-call", "native-chat-dock-updates",
             "native-chat-dock-explore", "native-chat-dock-profile",
             "native-chat-row-reference-album", "native-chat-row-reference-maya-room", "native-chat-row-reference-sticker"
-        ], readiness: ["signedStoryRail": storyReady])
+        ], readiness: ["signedStoryRail": storyReady, "signedDMAvatarDecoded": signedAvatarReady])
         XCTAssertTrue(storyReady, "Story rail must be backed by the normal signed feed.")
-        require(control(app, "native-chat-row-reference-maya-room"))
+        XCTAssertTrue(signedAvatarReady, "Maya's portrait must be signed for the current account and decoded; saw \(String(describing: maya.value)).")
         require(control(app, "native-chat-row-reference-sticker"))
         for (mark, label) in [("message", "Instant Chat"), ("call", "Call"), ("updates", "Updates"),
                               ("explore", "Explore"), ("profile", "Profile")] {
@@ -154,6 +157,22 @@ final class PulseReferenceUITests: XCTestCase {
         require(control(app, "native-chat-photo-reference-album-message-7"),
                 "Expanding reveals a decoded individual photo message.")
         XCTAssertFalse(stack.exists, "The fan should give way to the regular photo timeline.")
+
+        let addOnRail = app.buttons["New topic"].firstMatch
+        XCTAssertFalse(addOnRail.exists, "An empty group must not reserve a General-only topic strip.")
+        let options = control(app, "native-chat-room-options")
+        require(options)
+        options.tap()
+        let createTopic = app.buttons["Create topic"].firstMatch
+        require(createTopic, "A group without topics still has a genuine first-topic action.")
+        createTopic.tap()
+        let topicName = app.textFields["Topic name"].firstMatch
+        require(topicName, "The overflow action must open the actual topic form.")
+        XCTAssertFalse(addOnRail.exists, "The first-topic form must not introduce an empty navigation strip.")
+        let cancelTopic = app.buttons["Cancel topic creation"].firstMatch
+        require(cancelTopic)
+        cancelTopic.tap()
+        XCTAssertFalse(topicName.exists, "Cancel closes the first-topic form without requesting a mutation.")
     }
 
     @MainActor
@@ -171,14 +190,15 @@ final class PulseReferenceUITests: XCTestCase {
         require(profileIdentity)
         let hasHandle = profileIdentity.label.contains("@maya")
         let thumbnailIDs = (5...8).map { "native-chat-preview-reference-maya-room-message-\($0)" }
-        let thumbnails = thumbnailIDs.map { control(app, $0) }
-        let decodedGallery = thumbnails.map {
-            XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == YES AND value == %@", "Photo loaded"),
-                                      object: $0)
-        }
-        let galleryReady = XCTWaiter.wait(for: decodedGallery, timeout: 12) == .completed
+        let gallery = control(app, "native-chat-contact-media")
+        // One accessibility snapshot per poll. Four concurrent XCUI
+        // predicates reentered the same slow Intel runner AX query and
+        // timed out even when the four decoded tiles were already drawn.
+        let decodedGallery = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value == %@", "4 of 4 shared photos loaded"), object: gallery)
+        let galleryReady = XCTWaiter.wait(for: [decodedGallery], timeout: 28) == .completed
         try capture(app, name: "reference-03-contact", ids: [
-            "native-chat-contact-info", "native-chat-contact-identity"
+            "native-chat-contact-info", "native-chat-contact-identity", "native-chat-contact-media"
         ] + thumbnailIDs, readiness: ["decodedContactGallery": galleryReady, "contactHandle": hasHandle])
 
         XCTAssertTrue(hasHandle, profileIdentity.label)
@@ -186,7 +206,7 @@ final class PulseReferenceUITests: XCTestCase {
         XCTAssertTrue(ownPhotos, "Maya’s direct thread has its own separate four-photo group.")
         require(app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH[c] %@", "Media and photos")).firstMatch)
         require(app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH[c] %@", "Notifications")).firstMatch)
-        XCTAssertTrue(galleryReady, "The DM gallery must show four decoded signed photos.")
+        XCTAssertTrue(galleryReady, "The DM gallery must show four decoded signed photos. Saw: \(String(describing: gallery.value)).")
         XCTAssertEqual(profileIdentity.frame.midX, app.frame.midX, accuracy: 8, "DM identity should be centered.")
         XCTAssertFalse(control(app, "native-chat-back").isHittable, "The underlying chat is not interactive.")
         XCTAssertFalse(control(app, "native-chat-composer-features").isHittable, "The underlying composer is not interactive.")
@@ -203,7 +223,7 @@ final class PulseReferenceUITests: XCTestCase {
         let hasText = app.staticTexts["See you there!"].waitForExistence(timeout: 6)
         try capture(app, name: "reference-04-sticker", ids: [
             "native-chat-room-header", "native-chat-sticker", "native-chat-composer-features",
-            "native-chat-photo-reference-sticker-message-0", "native-chat-composer-camera",
+            "native-chat-photo-reference-sticker-message-0", "native-chat-composer-camera", "native-chat-composer-editor",
             "native-chat-composer-voice-send"
         ], readiness: ["stickerPresent": hasSticker, "adjacentTextPresent": hasText])
         XCTAssertTrue(hasSticker, "The seeded stamp must use the real native sticker renderer.")
@@ -212,15 +232,22 @@ final class PulseReferenceUITests: XCTestCase {
 
         let voiceSend = control(app, "native-chat-composer-voice-send")
         require(voiceSend)
-        let editor = app.textViews.matching(NSPredicate(format: "label == %@", "Message")).firstMatch
-        require(editor)
+        let editor = app.textViews["native-chat-composer-editor"]
+        require(editor, "The editable Message area is an actual UIKit text view.")
+        XCTAssertEqual(editor.label, "Message")
+        XCTAssertTrue(editor.isHittable, "The Message field must be directly tappable, not a screenshot or proxy.")
+        XCTAssertGreaterThanOrEqual(editor.frame.height, 43.5, "The whole editor has a 44pt native hit area.")
+        let camera = control(app, "native-chat-composer-camera")
+        XCTAssertFalse(editor.frame.intersects(camera.frame), "Camera and text input have separate hit areas.")
         expectLabel("Record voice note", on: voiceSend)
         editor.tap()
         let draft = "QA draft"
         editor.typeText(draft)
+        XCTAssertEqual(editor.value as? String, draft)
         expectLabel("Send message", on: voiceSend)
         editor.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: draft.count))
         expectLabel("Record voice note", on: voiceSend)
+        XCTAssertFalse((editor.value as? String)?.contains(draft) ?? false, "The draft was cleared through the same editor.")
 
         let composerOptions = control(app, "native-chat-composer-features")
         require(composerOptions)

@@ -17,6 +17,8 @@ struct PulseComposerInput: UIViewRepresentable {
     @Binding var focused: Bool
     let placeholder: String
     let accessibilityInputName: String
+    let accessibilityID: String?
+    let minimumTouchHeight: CGFloat
     let session: PulseSession
     var textColor: UIColor = .label
     var placeholderColor: UIColor = .placeholderText
@@ -32,7 +34,10 @@ struct PulseComposerInput: UIViewRepresentable {
     init(text: Binding<String>, focused: Binding<Bool>, placeholder: String, session: PulseSession,
          textColor: UIColor = .label, placeholderColor: UIColor = .placeholderText,
          font: UIFont? = nil,
-         accessibilityInputName: String = "Message", darkSurface: Bool = false, caret: PulseComposerCaret? = nil) {
+         accessibilityInputName: String = "Message", darkSurface: Bool = false, caret: PulseComposerCaret? = nil,
+         accessibilityID: String? = nil, minimumTouchHeight: CGFloat = 0) {
+        self.accessibilityID = accessibilityID
+        self.minimumTouchHeight = minimumTouchHeight
         self.darkSurface = darkSurface
         self.caret = caret
         self._text = text; self._focused = focused
@@ -55,6 +60,7 @@ struct PulseComposerInput: UIViewRepresentable {
         view.backgroundColor = .clear
         view.textContainerInset = .zero
         view.textContainer.lineFragmentPadding = 0
+        view.isAccessibilityElement = true
         view.isScrollEnabled = false
         // Resolve once from the effective SwiftUI environment, which already
         // includes the app floor and any larger size selected in iOS.
@@ -77,6 +83,14 @@ struct PulseComposerInput: UIViewRepresentable {
             view.font = font
             view.invalidateIntrinsicContentSize()
         }
+        // The visible composer pill gives its text editor a real UIKit hit area.
+        // Padding on the SwiftUI wrapper alone leaves a 22pt AX TextView.
+        let inset = Self.verticalInset(line: font.lineHeight, minimum: minimumTouchHeight)
+        let editorInsets = UIEdgeInsets(top: inset, left: 0, bottom: inset, right: 0)
+        if view.textContainerInset != editorInsets {
+            view.textContainerInset = editorInsets
+            view.invalidateIntrinsicContentSize()
+        }
         // Keep a live draft, marked text and selection intact as the appearance changes.
         let insertionInk = PulseSeasonControl.nativeInk(.action, for: theme, dark: darkSurface || scheme == .dark,
                                                         raised: raised || systemContrast == .increased)
@@ -88,6 +102,7 @@ struct PulseComposerInput: UIViewRepresentable {
         view.placeholder.textColor = placeholderColor
         view.placeholder.isHidden = !text.isEmpty
         view.accessibilityLabel = accessibilityInputName
+        view.accessibilityIdentifier = accessibilityID
         view.accessibilityUserInputLabels = [accessibilityInputName, "\(accessibilityInputName) field"]
         view.isEditable = enabled
         view.isSelectable = enabled
@@ -102,12 +117,19 @@ struct PulseComposerInput: UIViewRepresentable {
         guard let width = proposal.width, width.isFinite, width > 0 else { return nil }
         let full = uiView.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude))
         let line = (uiView.font ?? resolvedFont).lineHeight
-        let height = Self.height(content: full.height, line: line)
+        let inset = Self.verticalInset(line: line, minimum: minimumTouchHeight)
+        let measuredInsets = uiView.textContainerInset.top + uiView.textContainerInset.bottom
+        let inside = Self.height(content: full.height - measuredInsets, line: line)
+        let height = max(minimumTouchHeight, inside + 2 * inset)
         uiView.isScrollEnabled = full.height > height + 1
         return CGSize(width: width, height: height)
     }
 
     static func height(content: CGFloat, line: CGFloat) -> CGFloat { min(max(line, content), line * 5) }
+
+    private static func verticalInset(line: CGFloat, minimum: CGFloat) -> CGFloat {
+        max(0, (minimum - line) / 2)
+    }
 
     static func dismantleUIView(_ view: PulseComposerTextView, coordinator: Coordinator) {
         coordinator.finishMenu(coordinator.menu.ticket)
@@ -200,11 +222,18 @@ final class PulseComposerTextView: UITextView {
     required init?(coder: NSCoder) { fatalError("Use init(frame:textContainer:)") }
     override func layoutSubviews() {
         super.layoutSubviews()
-        placeholder.frame = CGRect(x: 0, y: 0, width: bounds.width, height: (font ?? .preferredFont(forTextStyle: .body)).lineHeight)
+        let lineHeight = (font ?? .preferredFont(forTextStyle: .body)).lineHeight
+        placeholder.frame = CGRect(x: textContainerInset.left, y: textContainerInset.top,
+                                   width: bounds.width - textContainerInset.left - textContainerInset.right,
+                                   height: lineHeight)
     }
     override func didMoveToWindow() {
         super.didMoveToWindow()
         if window != nil && desiredFocus && !isFirstResponder { becomeFirstResponder() }
+    }
+    override func accessibilityActivate() -> Bool {
+        guard isEditable, isUserInteractionEnabled, window != nil else { return false }
+        return isFirstResponder || becomeFirstResponder()
     }
     // Keep the plain-text behavior of the original TextField. Rich clipboard
     // attributes must not replace the autumn composer font/colors.

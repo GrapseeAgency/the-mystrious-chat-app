@@ -120,9 +120,9 @@ struct CallView: View {
                 PulseAvatar(
                     name: peer.name,
                     color: PulseTheme.color(named: peer.color),
-                    photoURL: PulseTheme.photoURL(peer.avatar),
+                    photoPath: peer.avatar,
                     online: false,
-                    size: 112,
+                    size: 112, subject: peer.id,
                 )
             }
             Text(peer.name)

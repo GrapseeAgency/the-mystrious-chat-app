@@ -238,7 +238,7 @@ struct UserPageView: View {
             PulseAvatar(
                 name: user.name,
                 color: PulseTheme.color(named: user.color),
-                photoURL: PulseTheme.photoURL(user.avatar),
+                photoPath: user.avatar,
                 online: online,
                 size: 96, subject: user.id,
             )
