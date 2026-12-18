@@ -72,6 +72,23 @@ jobs:
           adb shell wm size 780x1690
           adb shell wm density 320
           adb install -r signed/app-debug.apk
+          # Bounded, credential-free runtime evidence from this disposable synthetic session.
+          # Capture guest/host process continuity separately from app navigation assertions.
+          (
+            for _sample in $(seq 1 72); do
+              printf '\n--- %s ---\n' "$(date -u +%FT%TZ)"
+              grep -E '^(MemAvailable|SwapFree):' /proc/meminfo || true
+              if [[ -r /sys/fs/cgroup/memory.events ]]; then cat /sys/fs/cgroup/memory.events; fi
+              if [[ -r /sys/fs/cgroup/memory.current ]]; then cat /sys/fs/cgroup/memory.current; fi
+              ps -eo pid,comm,rss | awk '/qemu-system|emulator|adb/ {print $1, $2, $3}' || true
+              timeout 3s adb get-state || true
+              timeout 3s adb shell pidof app.pulse.chat.demo.debug || true
+              timeout 3s adb shell cat /proc/meminfo | grep -E '^(MemAvailable|SwapFree):' || true
+              sleep 4
+            done
+          ) > "proof/process-and-memory-$NATIVE_SCENE.txt" 2>&1 &
+          sampler_pid=$!
+          trap 'kill "$sampler_pid" 2>/dev/null || true; timeout 5s adb logcat -b crash -d -t 160 > "proof/last-guest-crash-$NATIVE_SCENE.txt" 2>/dev/null || true' EXIT
           if [[ "$NATIVE_SCENE" == narrow ]]; then
             python3 apps/android/ci/reference_large_type.py --fresh-fixture --output proof/narrow
           else
