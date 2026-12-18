@@ -28,6 +28,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 internal object OfflineDemoMode {
+    fun reviewRepository(context: Context, base: app.pulse.domain.repository.PulseRepository): app.pulse.domain.repository.PulseRepository = if (BuildConfig.PULSE_REFERENCE_QA) ReferenceReview.repository(context, base) else base
     const val enabled = true
     private val account = DemoIdentity("local_anuxeve_demo", "Anuxeve Demo", "emerald")
     private const val ROOM = "c_offline_demo_sample"
@@ -42,7 +43,8 @@ internal object OfflineDemoMode {
         val db = Room.databaseBuilder(context, PulseDatabase::class.java, AccountStorageKey.databaseName("", account.id)).build()
         try {
             db.withTransaction {
-                if (db.conversationDao().byId(ROOM) == null) {
+                if (BuildConfig.PULSE_REFERENCE_QA) ReferenceReview.seed(db, account)
+                else if (db.conversationDao().byId(ROOM) == null) {
                     val samples = listOf(
                         sample("offline_demo_sample_1", "This is a local sample conversation. No messages go to a server.", CREATED),
                         sample("offline_demo_sample_2", "Explore the chat layout, then try Appearance in Settings.", "2026-01-01T12:01:00Z"),

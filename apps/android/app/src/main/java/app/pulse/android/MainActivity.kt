@@ -428,7 +428,7 @@ class MainActivity : FragmentActivity() {
             PulseRoot(
                 deepLink = deepLinks.collectAsStateWithLifecycle().value,
                 onConsumeDeepLink = { deepLinks.value = null },
-                repository = repository,
+                repository = remember(repository) { OfflineDemoMode.reviewRepository(applicationContext, repository) },
                 // R10-a - lock gate + share-in + shortcut requests.
                 appLock = appLock,
                 onRequestUnlock = { appLock.presentPrompt(this) },

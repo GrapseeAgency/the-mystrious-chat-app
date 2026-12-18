@@ -13,6 +13,8 @@ plugins {
 val pulseVersionCode = (project.findProperty("pulseVersionCode") as String?)?.toInt() ?: 56
 val pulseVersionName = (project.findProperty("pulseVersionName") as String?) ?: "0.25.0.0.7"
 val offlineDemo = providers.gradleProperty("pulseOfflineDemo").orNull == "true"
+val referenceQA = providers.gradleProperty("pulseReferenceQA").orNull == "true"
+require(!referenceQA || offlineDemo) { "Reference fixtures require the network-disabled offline demo." }
 val resolvedAppId = if (offlineDemo) "app.pulse.chat.demo"
     else (project.findProperty("pulseAppId") as String?) ?: "app.pulse.chat"
 if (offlineDemo) {
@@ -60,6 +62,7 @@ android {
         buildConfigField("String", "PULSE_GATEWAY", "\"${project.findProperty("pulseGateway") ?: ""}\"")
         // R59 native-audit discriminator - ".native" suffix flips the shell to
         // MirrorRoot (the natively drawn artboard) instead of the WebView.
+        buildConfigField("Boolean", "PULSE_REFERENCE_QA", "false")
         buildConfigField("String", "PULSE_APP_ID", "\"$resolvedAppId\"")
         // Blank socket base = realtime relay disabled (no public relay yet) -
         // the client then stays offline-first instead of reconnect-spamming a
@@ -114,7 +117,10 @@ android {
     }
 
     buildTypes {
-        debug { applicationIdSuffix = ".debug" }
+        debug {
+            applicationIdSuffix = ".debug"
+            buildConfigField("Boolean", "PULSE_REFERENCE_QA", referenceQA.toString())
+        }
         release {
             // Minify stays OFF for the shipped release: the 3–4GB sandbox cannot
             // survive R8, and CI runners are reserved for verify/build parity.
