@@ -47,16 +47,20 @@ jobs:
       - name: Choose regular iPhone nearest reference point-width
         id: sim
         run: |
-          xcrun simctl list devices available -j > "$RUNNER_TEMP/devices.json"
+          # Choose a real 393pt regular iPhone on the newest installed runtime,
+          # like the independently validated compact replay; never use a fake device frame.
+          xcrun simctl list -j > "$RUNNER_TEMP/devices.json"
           python3 - "$RUNNER_TEMP/devices.json" <<'PY'
-          import json,os,sys
-          devs=[d for ds in json.load(open(sys.argv[1]))["devices"].values() for d in ds if d.get("isAvailable",True) and d["name"].startswith("iPhone")]
-          prefs=["iPhone 15","iPhone 16","iPhone 17","iPhone 14","iPhone 13","iPhone 16e","iPhone 16 Pro","iPhone 17 Pro"]
-          devs.sort(key=lambda d:prefs.index(d["name"]) if d["name"] in prefs else 200+20*("Max" in d["name"] or "Plus" in d["name"]))
-          d=devs[0]
-          with open(os.environ["GITHUB_OUTPUT"],"a") as f: print("udid="+d["udid"],file=f)
-          print("Chosen simulator:",d["name"],d["udid"])
-          with open("iphone-evidence/device.json","w") as f: json.dump({"name":d["name"],"id":d["udid"],"commit":os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"]},f)
+          import json,os,subprocess,sys
+          q=json.load(open(sys.argv[1]));types={d["name"]:d["identifier"] for d in q["devicetypes"]}
+          valid=[d for d in q["runtimes"] if d.get("isAvailable") and "iOS" in d["identifier"]]
+          selected=max(valid,key=lambda v:tuple(int(c) for c in v["version"].split(".")))
+          name="iPhone 16";assert name in types
+          dev=next((v for v in q["devices"].get(selected["identifier"],[]) if v.get("isAvailable") and v["name"]==name),None)
+          udid=dev["udid"] if dev else subprocess.check_output(["xcrun","simctl","create","Native regular QA",types[name],selected["identifier"]],text=True).strip()
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:print("udid="+udid,file=f)
+          print("Chosen regular iPhone on installed runtime:",name,selected["version"])
+          with open("iphone-evidence/device.json","w") as f:json.dump({"name":name,"id":udid,"runtime":selected["version"],"commit":os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"]},f)
           PY
       - name: Compile application and UI test bundle before booting iPhone
         working-directory: apps/ios
