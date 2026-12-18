@@ -5,6 +5,7 @@ import Combine
 /// explicit removal. Partial responses do not replace the whole local library.
 struct SavedLibraryView: View {
     @ObservedObject var session: PulseSession
+    var conversationId: String? = nil
     /// (conversation, messageId) - RootView dismisses + switches to Chats +
     /// requestOpenRoom(jumpMessageId:).
     var onOpenOriginal: (WireConversationSummary, String) -> Void
@@ -56,7 +57,7 @@ struct SavedLibraryView: View {
             )
             .environment(\.colorScheme, .dark)
             .tint(libraryAccent)
-            .navigationTitle("Saved")
+            .navigationTitle(conversationId == nil ? "Saved" : "Bookmarked in this chat")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -102,7 +103,8 @@ struct SavedLibraryView: View {
 
     private func visibleItems(_ rows: [WireSavedItem], now: Date = Date()) -> [WireSavedItem] {
         rows.filter { item in
-            item.message.canUseSavedLibrary &&
+            (conversationId == nil || item.message.conversationId == conversationId) &&
+                item.message.canUseSavedLibrary &&
                 PulseRemediationLogic.isAlive(item.message.expiresAt, now: now) &&
                 !(item.message.parentId.map(session.deniedThreadRoots.contains) ?? false)
         }

@@ -598,9 +598,9 @@ struct StoryRingCell: View {
     enum Ring { case unseen, seen, none }
 
     private var cardSize: CGSize {
-        compact ? CGSize(width: 45, height: 58) : CGSize(width: 64, height: 88)
+        compact ? CGSize(width: 51, height: 64) : CGSize(width: 64, height: 88)
     }
-    private var corner: CGFloat { compact ? 9 : 14 }
+    private var corner: CGFloat { compact ? 8 : 14 }
 
     var body: some View {
         Button(action: onPress) {
@@ -614,7 +614,7 @@ struct StoryRingCell: View {
                     .font(.system(size: 11, weight: .medium))
                     .foregroundStyle(Color.white.opacity(0.90))
                     .lineLimit(1)
-                    .frame(width: compact ? 47 : 68)
+                    .frame(width: compact ? 51 : 68)
             }
         }
         .buttonStyle(PulseButtonStyle())
@@ -629,8 +629,10 @@ struct StoryRingCell: View {
             RoundedRectangle(cornerRadius: compact ? corner : 28)
                 .strokeBorder(PulseTheme.emberQuietRim(fallback: Color.white.opacity(0.12)), lineWidth: 1)
             Image(systemName: "plus")
-                .font(.system(size: 20, weight: .medium))
+                .font(.system(size: compact ? 11 : 20, weight: .medium))
                 .foregroundStyle(PulseTheme.emberGlassIcon)
+                .padding(compact ? 6 : 0)
+                .background(compact ? Color.white.opacity(0.12) : .clear, in: Circle())
         }
         .frame(width: compact ? cardSize.width : 56, height: compact ? cardSize.height : 56)
     }

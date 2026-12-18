@@ -289,12 +289,14 @@ internal fun MirrorRoot(
             stories.none { it.user?.id == author && it.stories.isNotEmpty() }) return
         viewingStory = visit
     }
-    fun openStoryComposer() {
+    var startPhotoStory by remember(viewerId, storyComposeEpoch) { mutableStateOf(false) }
+    fun openStoryComposer(photo: Boolean = false) {
         if (composerOpen || viewingStory != null || !readingEnabled || viewerId.isNullOrBlank() ||
             lifecycleOwner.lifecycle.currentState != Lifecycle.State.RESUMED) return
         if (!app.pulse.android.OfflineDemoMode.enabled &&
             (storyComposeEpoch == null || repository.attachmentSessionKey() != storyComposeEpoch ||
                 repository.boundStoryComposer()?.attachmentSessionKey() != storyComposeEpoch)) return
+        startPhotoStory = photo
         composerOpen = true
     }
 
@@ -353,7 +355,8 @@ internal fun MirrorRoot(
     var profileEditOpen by remember { mutableStateOf(false) }
     var offlineProfileEditRequested by remember { mutableStateOf(false) }
     var profileRefresh by remember { mutableStateOf(0) }
-    var profileSavedOpen by remember { mutableStateOf(false) }
+    var profileSavedOpen by remember(viewerId, sparkEpoch) { mutableStateOf(false) }
+    var savedRoomFilter by remember(viewerId, sparkEpoch) { mutableStateOf<String?>(null) }
 
     // R89 - the system back contract. The phone back button must listen like
     // WhatsApp: every surface closes back to where it came from, topmost
@@ -369,7 +372,7 @@ internal fun MirrorRoot(
             roomOpenRequest != null -> roomOpenRequest = null
             viewingStory != null -> viewingStory = null
             spotlightOpen -> spotlightOpen = false
-            profileSavedOpen -> profileSavedOpen = false
+            profileSavedOpen -> { profileSavedOpen = false; savedRoomFilter = null }
             profileEditOpen -> { profileRefresh++; profileEditOpen = false }
             settingsOpen -> settingsOpen = false
             userPageFor != null -> userPageFor = null
@@ -952,7 +955,7 @@ internal fun MirrorRoot(
                                 searchQuery = ""
                             },
                             onOpenSearch = { searching = true },
-                            onNotifications = { callsOpen = false; updatesOpen = false; tab = MirrorTab.Hub },
+                            onPhotoStory = { openStoryComposer(photo = true) },
                             pendingRequests = incomingSparks,
                             onKebab = { kebabOpen = true },
                             // R72 - server message search rides the same repository
@@ -976,7 +979,7 @@ internal fun MirrorRoot(
                             activeFolderId = activeFolderId,
                             onFolder = { activeFolderId = it },
                             onStory = ::openStoryCard,
-                            onAddStory = if (storyComposeEpoch != null && readingEnabled) ::openStoryComposer else null,
+                            onAddStory = if (storyComposeEpoch != null && readingEnabled) { { openStoryComposer() } } else null,
                             onOpenConversation = { row -> openById(row.id) },
                             onRowOptions = { row -> conversations.firstOrNull { it.id == row.id }?.let { rowOptions = it } },
                             typingIds = typers.map { it.conversationId }.toSet(),
@@ -1099,6 +1102,8 @@ internal fun MirrorRoot(
                         mentionCount = mentionCount,
                         channelCount = activeConversations.count { it.isChannel },
                         archivedUnread = archivedConversations.sumOf { it.badgeUnreadCount },
+                        onNotifications = { callsOpen = false; updatesOpen = false; tab = MirrorTab.Hub },
+                        pendingRequests = incomingSparks,
                         onSearch = {
                             // R75 - kebab Search opens the SPOTLIGHT palette (the web
                             // shell overflow "Search" action opens Spotlight too); the
@@ -1145,6 +1150,7 @@ internal fun MirrorRoot(
                 } else if (composerOpen) {
                     MirrorStoryComposer(
                         repository = repository,
+                        photoFirst = startPhotoStory,
                         onDismiss = { composerOpen = false },
                         onPosted = {
                             composerOpen = false
@@ -1339,6 +1345,12 @@ internal fun MirrorRoot(
                             },
                             onDismiss = { roomInfoFor = null },
                             onLeft = { closeDepartedRoom(convo.id, announceRetirement = !convo.isGroupish && !convo.isSelf) },
+                            onOpenBookmarks = {
+                                savedRoomFilter = convo.id
+                                profileSavedOpen = true
+                            },
+                            onPhotoPolicy = session::setChatPhotoDownload,
+                            photoPolicyFailed = session.photoDownloadSaveFailed.collectAsStateWithLifecycle().value,
                             onOpenManager = { managerFor = roomInfoFor; roomInfoFor = null },
                             onOpenUser = { roomInfoFor = null; userPageFor = it },
                             onCompareTheme = if (compareOwner != null && compareEpoch != null &&
@@ -1446,11 +1458,14 @@ internal fun MirrorRoot(
             MirrorSavedSheet(
                 repository = repository,
                 viewerId = viewerId.orEmpty(),
-                onOpenConversation = { conversationId, _ ->
+                conversationFilter = savedRoomFilter,
+                onOpenConversation = { conversationId, messageId ->
                     profileSavedOpen = false
-                    openById(conversationId)
+                    savedRoomFilter = null
+                    roomInfoFor = null
+                    openById(conversationId, messageId)
                 },
-                onDismiss = { profileSavedOpen = false },
+                onDismiss = { profileSavedOpen = false; savedRoomFilter = null },
             )
         }
 

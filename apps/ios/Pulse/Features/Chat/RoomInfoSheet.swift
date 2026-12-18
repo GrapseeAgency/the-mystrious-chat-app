@@ -1,6 +1,18 @@
 import SwiftUI
 import UIKit
 
+/// These are scoped memberships in the viewer's actual inbox, not the
+/// contact's global activity. iOS's incoming summaries do not distinguish
+/// Spaces, so the contact card does not count a broadcast channel as one.
+func roomInfoSharedGroupCount(inbox: [WireConversationSummary], viewer: String, partner: String) -> Int? {
+    guard !viewer.isEmpty, !partner.isEmpty, viewer != partner else { return nil }
+    let eligible = inbox.filter { room in
+        room.isGroup && room.broadcastMode != true && room.isSelf != true &&
+            room.members.contains { $0.id == viewer } && room.members.contains { $0.id == partner }
+    }
+    return Set(eligible.map(\.id)).count
+}
+
 // R2-D ITEM 1 - the DM info surface (web header-menu parity,
 // chat-room.tsx:4108-4287: "Manage chat" covers DMs with the SAME privacy
 // entries groups get). Compact sheet presented from the dmPartner toolbar
@@ -22,15 +34,23 @@ struct RoomInfoSheet: View {
     var roomModel: RoomViewModel? = nil
     var onDetailUpdated: ((WireConversationSummary) -> Void)? = nil
     var onOpenRoomTheme: (() -> Void)? = nil
+    var onOpenBookmark: ((String) -> Void)? = nil
 
     @Environment(\.pulseBotanicalTheme) private var season
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
 
     enum Phase: Equatable { case loading, loaded, failed(String) }
     @State private var phase: Phase = .loading
     @State private var detail: WireConversationSummary?
     @State private var themeOpen = false
     @State private var safetyOpen = false
+    @State private var bookmarkOpen = false
+    @State private var pendingBookmark: String?
+    @State private var contactSafetyOpen = false
+    @State private var targetRoomFromContact: WireConversationSummary?
+    @State private var sharedGroups: Int?
+    @State private var sharedGroupLease: ContinuousClock.Instant?
     @State private var surfaceEpoch: UUID?
     @State private var loadTicket = UUID()
     @State private var loadTask: Task<Void, Never>?
@@ -47,50 +67,157 @@ struct RoomInfoSheet: View {
         return partner.name
     }
 
+    private struct GroupCountScope: Hashable {
+        let account: UUID
+        let viewer: String
+        let peer: String
+        let gateway: URL
+    }
+
+    private var countScope: GroupCountScope? {
+        guard scenePhase == .active, session.isForeground, !contactSafetyOpen, detail?.dmBlocked == false,
+              detail?.isSelf != true, !partner.id.isEmpty, !viewerId.isEmpty, viewerId != partner.id else { return nil }
+        return GroupCountScope(account: session.sessionGeneration, viewer: viewerId,
+            peer: partner.id, gateway: session.api.baseURL)
+    }
+
+    private var verifiedGroupCount: Int? {
+        guard countScope != nil, let sharedGroupLease, sharedGroupLease > ContinuousClock().now else { return nil }
+        return sharedGroups
+    }
+
     var body: some View {
         NavigationStack {
-            Group {
-                switch phase {
-                case .loading:
-                    HStack(spacing: 9) {
-                        if season.seasonalAppearance != nil {
-                            PulseSeasonImprint(theme: season, dark: true).frame(width: 24, height: 24)
-                        } else {
-                            Image(systemName: "clock").accessibilityHidden(true)
+            VStack(spacing: 0) {
+                profileTopBar
+                Group {
+                    switch phase {
+                    case .loading:
+                        HStack(spacing: 9) {
+                            if season.seasonalAppearance != nil {
+                                PulseSeasonImprint(theme: season, dark: true).frame(width: 24, height: 24)
+                            } else {
+                                Image(systemName: "clock").accessibilityHidden(true)
+                            }
+                            Text("Loading chat info…").font(.body)
                         }
-                        Text("Loading chat info…").font(.body)
-                    }
-                    .accessibilityElement(children: .combine)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                case .failed(let message):
-                    PulseRecoveryNotice(message: message, actionLabel: "Retry chat info", onAction: reloadDetail)
-                        .padding().frame(maxWidth: .infinity, maxHeight: .infinity)
-                case .loaded:
-                    if let detail {
-                        content(detail)
+                        .accessibilityElement(children: .combine)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    case .failed(let message):
+                        PulseRecoveryNotice(message: message, actionLabel: "Retry chat info", onAction: reloadDetail)
+                            .padding().frame(maxWidth: .infinity, maxHeight: .infinity)
+                    case .loaded:
+                        if let detail {
+                            content(detail)
+                        }
                     }
                 }
             }
             .background { PulseChatCanvas(room: false).ignoresSafeArea() }
+            .foregroundStyle(.white)
+            .tint(.white)
             .environment(\.colorScheme, .dark)
-            .toolbarBackground(PulseTheme.emberChrome.opacity(0.84), for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
-            .toolbarColorScheme(.dark, for: .navigationBar)
-            .navigationTitle("Chat info")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Back", systemImage: "chevron.left") { dismiss() }
-                        .labelStyle(.iconOnly)
+            .toolbar(.hidden, for: .navigationBar)
+            .sheet(isPresented: $bookmarkOpen, onDismiss: {
+                let target = pendingBookmark
+                pendingBookmark = nil
+                if let target, owns(session.sessionGeneration) { onOpenBookmark?(target) }
+            }) {
+                SavedLibraryView(session: session, conversationId: conversation.id) { room, message in
+                    guard room.id == conversation.id, owns(session.sessionGeneration) else { return }
+                    pendingBookmark = message
+                    bookmarkOpen = false
+                }
+            }
+            .sheet(isPresented: $contactSafetyOpen, onDismiss: {
+                let target = targetRoomFromContact
+                targetRoomFromContact = nil
+                detail = nil
+                reloadDetail()
+                if let target, owns(session.sessionGeneration) {
+                    dismiss()
+                    session.requestOpenRoom(target)
+                }
+            }) {
+                NavigationStack {
+                    UserPageView(initial: nil, userId: partner.id, session: session) { room in
+                        targetRoomFromContact = room
+                        contactSafetyOpen = false
+                    }
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("Close") { contactSafetyOpen = false }
+                        }
+                    }
                 }
             }
         }
         .onAppear { surfaceEpoch = session.sessionGeneration; reloadDetail() }
+        .task(id: countScope) {
+            sharedGroups = nil
+            sharedGroupLease = nil
+            guard let scope = countScope else { return }
+            await refreshSharedGroups(scope)
+        }
         .onDisappear { retireSurfaceWork() }
         .onChange(of: session.sessionGeneration) { _, _ in retireSurfaceWork(); dismiss() }
     }
 
+    private var profileTopBar: some View {
+        HStack {
+            EmberGlassCircleButton(systemImage: "chevron.left", size: 44, iconSize: 15) { dismiss() }
+                .accessibilityLabel("Back to chat")
+            Spacer()
+            if case .loaded = phase {
+                Menu {
+                    if onOpenBookmark != nil {
+                        Button("Bookmarked messages", systemImage: "bookmark") { bookmarkOpen = true }
+                    }
+                    Button("Chat theme", systemImage: "paintpalette") {
+                        if let onOpenRoomTheme { onOpenRoomTheme() } else { themeOpen = true }
+                    }
+                    Button("Safety number", systemImage: "shield.lefthalf.filled") { safetyOpen = true }
+                    if partner.id != viewerId && detail?.isSelf != true {
+                        Button("Block or report contact", systemImage: "hand.raised") {
+                            contactSafetyOpen = true
+                        }
+                    }
+                } label: {
+                    EmberGlassCircleIcon(systemImage: "ellipsis", size: 44, iconSize: 15)
+                        .rotationEffect(.degrees(90))
+                }
+                .accessibilityLabel("Chat info options")
+            }
+        }
+        .padding(.horizontal, 14)
+        .padding(.top, 2)
+        .accessibilityIdentifier("native-chat-contact-info")
+    }
+
     // data
+
+    private func refreshSharedGroups(_ scope: GroupCountScope) async {
+        guard let store = session.store else { return }
+        let api = session.api
+        func current() -> Bool {
+            owns(scope.account) && countScope == scope &&
+                session.ownsSignedRoomRead(api, generation: scope.account, store: store)
+        }
+        while current() {
+            let lease = ContinuousClock().now.advanced(by: .seconds(25))
+            do {
+                let rows = try await session.refreshCanonicalInbox(client: api, epoch: scope.account, store: store)
+                guard current() else { return }
+                sharedGroups = rows.flatMap { roomInfoSharedGroupCount(inbox: $0, viewer: scope.viewer, partner: scope.peer) }
+                sharedGroupLease = sharedGroups != nil ? lease : nil
+            } catch {
+                guard current() else { return }
+                sharedGroups = nil
+                sharedGroupLease = nil
+            }
+            do { try await Task.sleep(for: .seconds(20)) } catch { return }
+        }
+    }
 
     /// One quiet detail GET (GroupInfoView pattern): TTL, mute state and the
     /// room-wide veil flag all read from the fresh server truth.
@@ -138,6 +265,7 @@ struct RoomInfoSheet: View {
     }
     private func retireSurfaceWork() {
         surfaceEpoch = nil; loadTicket = UUID()
+        sharedGroups = nil; sharedGroupLease = nil
         loadTask?.cancel(); loadTask = nil
         mutationGate.cancel(); mutationTask?.cancel(); mutationTask = nil
     }
@@ -148,59 +276,62 @@ struct RoomInfoSheet: View {
         List {
             Section {
                 VStack(spacing: 5) {
-                    RowAvatar(name: displayName, colorName: partner.color, photoPath: partner.avatar ?? detail.photo,
-                        size: 64, personID: partner.id)
-                    Text(displayName).font(.headline).lineLimit(2).multilineTextAlignment(.center)
+                    let currentMember = detail.members.first(where: { $0.id == partner.id }) ?? partner
+                    RowAvatar(name: displayName, colorName: currentMember.color,
+                        photoPath: currentMember.avatar ?? detail.photo, size: 84,
+                        avatarShape: .circle, personID: currentMember.id)
+                        .accessibilityHidden(true)
+                    Text(detail.isSelf == true ? displayName : currentMember.name)
+                        .font(.title3.weight(.semibold)).lineLimit(2).multilineTextAlignment(.center)
                     if partner.id == viewerId {
-                        Text("You").font(.caption).foregroundStyle(.secondary)
-                    } else if let handle = partner.username {
-                        Text("@\(handle)").font(.caption).foregroundStyle(.secondary)
+                        Text("You").font(.subheadline).foregroundStyle(.secondary)
+                    } else if let handle = currentMember.username, !handle.isEmpty {
+                        Text("@\(handle)").font(.subheadline).foregroundStyle(.secondary)
                     }
                 }
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 7)
+                .padding(.vertical, 4)
                 .listRowBackground(Color.clear)
+                .listRowSeparator(.hidden)
+                .accessibilityElement(children: .combine)
             }
             if let roomModel {
-                RoomSharedPhotoSection(model: roomModel, session: session, prefs: prefs, conversationId: conversation.id)
+                RoomSharedPhotoSection(model: roomModel, session: session, prefs: prefs,
+                    conversationId: conversation.id, referenceLayout: true,
+                    sharedGroups: { verifiedGroupCount })
             }
 
-            if conversation.isSelf != true {
-                Section {
-                    NativeDisappearingTimer(room: conversation.id, session: session, showsTitle: false) {
-                        reloadDetail()
-                    }
-                } header: {
-                    Text("Disappearing messages")
-                }
-            }
-
-            // R2-D - notification mute presets (web :2419-2455 parity:
-            // 8h · 1w · always, unmute while active). The optimistic summary
-            // helper rides the SAME setMuted route as the chats-list sheet.
             Section {
-                if detail.isMutedNow {
-                    Button {
-                        setMuted(nil)
-                    } label: {
-                        Label("Unmute notifications", systemImage: "bell")
+                Menu {
+                    if detail.isMutedNow {
+                        Button("Unmute notifications", systemImage: "bell") { setMuted(nil) }
+                    } else {
+                        mutePresetRow("Mute for 8 hours", preset: "8h")
+                        mutePresetRow("Mute for 1 week", preset: "1w")
+                        mutePresetRow("Mute always", preset: "always")
                     }
-                    Text("Muted until \(PulseFormat.listStamp(detail.mutedUntil)).")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                } else {
-                    mutePresetRow("Mute for 8 hours", preset: "8h")
-                    mutePresetRow("Mute for 1 week", preset: "1w")
-                    mutePresetRow("Mute always", preset: "always")
+                } label: {
+                    profileRow("Notifications", icon: detail.isMutedNow ? "bell.slash" : "bell",
+                        value: detail.isMutedNow ? "Muted" : nil)
                 }
-            } header: {
-                Text("Notifications")
-            }
-
-            // R2-D - screen security (the R2-B veil paths, reused verbatim
-            // for DMs): the personal veil frosts MY view; the room-wide
-            // switch frosts every member's view. Both OR inside the room.
-            Section {
+                Menu {
+                    Picker("Auto-load photos on this device", selection: Binding(
+                        get: { prefs.chatPhotoPolicy },
+                        set: { if owns(session.sessionGeneration) { prefs.setChatPhotoPolicy($0) } }
+                    )) {
+                        Text("Any network").tag(ChatPhotoPolicy.any)
+                        Text("Unmetered").tag(ChatPhotoPolicy.unmetered)
+                        Text("Manually").tag(ChatPhotoPolicy.manual)
+                    }
+                } label: {
+                    profileRow("Media visibility", icon: "photo.on.rectangle", value: "This device")
+                }
+                if onOpenBookmark != nil {
+                    Button { bookmarkOpen = true } label: {
+                        profileRow("Bookmarked messages", icon: "bookmark")
+                    }
+                    .buttonStyle(.plain)
+                }
                 Toggle(isOn: Binding(
                     get: { prefs.screenPrivacy[conversation.id] ?? true },
                     set: { setMyScreenPrivacy($0) },
@@ -232,6 +363,15 @@ struct RoomInfoSheet: View {
                     }
                     .disabled(detail.screenPrivacy == nil || mutationGate.isBusy)
                     .accessibilityLabel("Screen security for everyone")
+                }
+            }
+            .listRowBackground(Color(red: 0.075, green: 0.071, blue: 0.069))
+
+            if detail.isSelf != true {
+                Section {
+                    NativeDisappearingTimer(room: conversation.id, session: session, showsTitle: false) { reloadDetail() }
+                } header: {
+                    Text("Disappearing messages")
                 }
             }
 
@@ -270,6 +410,24 @@ struct RoomInfoSheet: View {
         .sheet(isPresented: $safetyOpen) {
             SafetySheetView(session: session, peer: partner)
         }
+    }
+
+    private func profileRow(_ title: String, icon: String, value: String? = nil) -> some View {
+        HStack(spacing: 10) {
+            Image(systemName: icon).font(.system(size: 15, weight: .medium)).frame(width: 22)
+                .accessibilityHidden(true)
+            Text(title).font(.subheadline.weight(.medium))
+            Spacer(minLength: 4)
+            if let value {
+                Text(value).font(.caption).foregroundStyle(.secondary)
+            }
+            Image(systemName: "chevron.right").font(.caption2.weight(.semibold))
+                .foregroundStyle(.secondary).accessibilityHidden(true)
+        }
+        .foregroundStyle(.white)
+        .frame(minHeight: 32)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
     }
 
     private func mutePresetRow(_ label: String, preset: String) -> some View {
@@ -522,6 +680,8 @@ struct RoomSharedPhotoSection: View {
     @ObservedObject var session: PulseSession
     @ObservedObject var prefs: PulsePrefs
     let conversationId: String
+    var referenceLayout = false
+    var sharedGroups: (() -> Int?)? = nil
 
     @Environment(\.scenePhase) private var phase
     @Environment(\.chatPhotoEnvironment) private var photoSettings
@@ -557,18 +717,28 @@ struct RoomSharedPhotoSection: View {
                 VStack(alignment: .leading, spacing: 12) {
                     if visible {
                         HStack(spacing: 5) {
-                            stat("Loaded photos", value: photos.count)
-                            stat("Loaded links", value: messages.filter { $0.linkUrl != nil || $0.linkPreview != nil }.count)
-                            stat("Loaded pins", value: messages.filter { $0.pinnedAt != nil }.count)
+                            if referenceLayout {
+                                stat("Messages", value: messages.filter { $0.kind != "system" }.count)
+                                stat("Shared groups", value: sharedGroups?(), unavailable: "Shared groups unavailable")
+                                stat("Shared spaces", value: nil, unavailable: "Shared spaces unavailable")
+                            } else {
+                                stat("Loaded photos", value: photos.count)
+                                stat("Loaded links", value: messages.filter { $0.linkUrl != nil || $0.linkPreview != nil }.count)
+                                stat("Loaded pins", value: messages.filter { $0.pinnedAt != nil }.count)
+                            }
+                        }
+                        if referenceLayout {
+                            Text("Messages in loaded history · Groups in your inbox")
+                                .font(.caption2).foregroundStyle(.secondary)
                         }
                     }
-                    VStack(alignment: .leading, spacing: 3) {
+                    VStack(alignment: .leading, spacing: 5) {
                         if photos.count > 4 {
                             Button {
                                 photosExpanded.toggle()
                             } label: {
                                 HStack {
-                                    Text("Shared photos")
+                                    Text(referenceLayout ? "Media and photos" : "Shared photos")
                                     Spacer()
                                     Image(systemName: photosExpanded ? "chevron.down" : "chevron.right")
                                         .font(.caption.weight(.medium)).foregroundStyle(.secondary)
@@ -578,7 +748,7 @@ struct RoomSharedPhotoSection: View {
                             .buttonStyle(.plain)
                             .accessibilityHint(photosExpanded ? "Collapses the gallery" : "Shows all photos")
                         } else {
-                            Text("Shared photos")
+                            Text(referenceLayout ? "Media and photos" : "Shared photos")
                         }
                         if !visible {
                             Text("Photos are hidden while this screen is captured or inactive.")
@@ -598,7 +768,7 @@ struct RoomSharedPhotoSection: View {
                                 HStack(spacing: 3) {
                                     ForEach(Array(photos.prefix(4).enumerated()), id: \.element.id) { index, photo in
                                         thumbnail(photo, width: width,
-                                            remaining: index == 3 && photos.count > 4 ? photos.count - index : 0)
+                                            remaining: index == 3 && photos.count > 4 ? photos.count - 4 : 0)
                                     }
                                 }
                             }
@@ -640,10 +810,15 @@ struct RoomSharedPhotoSection: View {
         }
     }
 
-    private func stat(_ title: String, value: Int) -> some View {
+    private func stat(_ title: String, value: Int?, unavailable: String? = nil) -> some View {
         VStack(alignment: .leading, spacing: 3) {
             Text(title).font(.caption2).foregroundStyle(.secondary)
-            Text(value.formatted()).font(.subheadline.weight(.semibold)).monospacedDigit()
+            if let value {
+                Text(value.formatted()).font(.subheadline.weight(.semibold)).monospacedDigit()
+            } else {
+                Text("Unavailable").font(.caption2.weight(.medium))
+                    .foregroundStyle(.secondary).accessibilityLabel(Text(unavailable ?? "Unavailable"))
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 8)

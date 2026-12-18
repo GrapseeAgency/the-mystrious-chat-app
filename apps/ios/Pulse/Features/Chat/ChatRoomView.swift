@@ -107,8 +107,7 @@ struct ChatRoomView: View {
         .background(PulseReadPresentationAnchor(session: session, owner: readVisitID))
         .navigationTitle(roomTitle)
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(PulseTheme.emberChrome.opacity(0.86), for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .toolbar(.hidden, for: .navigationBar)
         .onAppear {
             session.showRoomReadVisit(conversationId: conversation.id, entryID: readVisitID)
             if viewModel == nil {
@@ -169,7 +168,7 @@ struct UnreadDividerRow: View {
 }
 
 /// A presentation-only stack for consecutive ordinary photos from one sender.
-private func roomPhotoStacks(
+func roomPhotoStacks(
     _ messages: [WireChatMessage], excluded: Set<String>, unreadRow: Int?,
     replyCount: (WireChatMessage) -> Int
 ) -> [String: [WireChatMessage]] {
@@ -195,9 +194,10 @@ private func roomPhotoStacks(
             continue
         }
         if let previous = run.last, let previousDate = PulseFormat.date(previous.createdAt),
-           previous.senderId != message.senderId || previous.topicId != message.topicId ||
+           previous.conversationId != message.conversationId || previous.senderId != message.senderId ||
+           previous.topicId != message.topicId ||
            !Calendar.current.isDate(previousDate, inSameDayAs: date) ||
-           !(0.0...90.0).contains(date.timeIntervalSince(previousDate)) || run.count == 3 {
+           !(0.0...90.0).contains(date.timeIntervalSince(previousDate)) || run.count == 12 {
             flush()
         }
         run.append(message)
@@ -218,12 +218,12 @@ private struct RoomPhotoStack: View {
         Button(action: onExpand) {
             VStack(alignment: .trailing, spacing: 2) {
                 ZStack {
-                    ForEach(Array(photos.enumerated().reversed()), id: \.element.id) { index, photo in
+                    ForEach(Array(photos.prefix(3).enumerated().reversed()), id: \.element.id) { index, photo in
                         card(photo, index: index)
                             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: alignment(index))
                     }
                 }
-                .frame(width: 216, height: 146)
+                .frame(width: 218, height: 147)
                 if !reactions.isEmpty {
                     HStack(spacing: 3) {
                         ForEach(Array(reactions.prefix(3)), id: \.reaction) { item in
@@ -245,7 +245,7 @@ private struct RoomPhotoStack: View {
             : "\(photos.count) shared photos, \(reactions.reduce(0) { $0 + $1.count }) reactions")
         .accessibilityHint("Expands the photos in the conversation")
         .frame(maxWidth: .infinity, alignment: mine ? .trailing : .leading)
-        .padding(.leading, mine ? 0 : 24)
+        .padding(.leading, mine ? 0 : 20)
     }
 
     private struct ReactionCount {
@@ -275,8 +275,8 @@ private struct RoomPhotoStack: View {
 
     private func card(_ photo: WireChatMessage, index: Int) -> some View {
         let restricted = settings.policy == .unmetered
-        let height: CGFloat = index == 0 ? 132 : 112
-        let shape = RoundedRectangle(cornerRadius: 9)
+        let height: CGFloat = index == 0 ? 136 : 115
+        let shape = RoundedRectangle(cornerRadius: 8)
         return ZStack(alignment: .bottom) {
             shape.fill(PulseTheme.emberChrome)
                 .overlay { Image(systemName: "photo").foregroundStyle(.secondary) }
@@ -301,7 +301,8 @@ private struct RoomPhotoStack: View {
         .frame(width: 114, height: height)
         .clipShape(shape)
         .overlay { shape.strokeBorder(.white.opacity(0.16), lineWidth: 1) }
-        .rotationEffect(.degrees(index == 1 ? -8 : index == 2 ? 9 : 0))
+        .rotationEffect(.degrees(index == 1 ? -8 : index == 2 ? 8 : 0))
+        .offset(y: index == 0 ? 0 : 7)
         .accessibilityHidden(true)
     }
 }
@@ -569,6 +570,7 @@ private struct RoomContent: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+    @Environment(\.dismiss) private var dismissRoom
     @State private var composerFocused = false
     @State private var removeEffectReview: ArmedInteraction?
     @State private var checkTreatmentOnReturn = false
@@ -610,12 +612,13 @@ private struct RoomContent: View {
     @State private var forwardSource: WireChatMessage?
     @State private var infoTarget: WireChatMessage?
     @State private var pinsOpen = false
+    @State private var dmBookmarkJump: String?
     @State private var lightbox: MediaLightboxTarget?
     @State private var lightboxMessageId: String?
     @State private var viewOnceTask: Task<Void, Never>?
     @State private var searchOpen = false
     @State private var searchQuery = ""
-    @State private var photoItem: PhotosPickerItem?
+    @State private var photoItems: [PhotosPickerItem] = []
     @State private var photoPickerReview: ReviewedRoomMediaScope?
     @State private var filePickerReview: (kind: ReviewedRoomMediaKind, scope: ReviewedRoomMediaScope)?
     @State private var cameraPickerReview: ReviewedRoomMediaScope?
@@ -718,7 +721,8 @@ private struct RoomContent: View {
             lightbox != nil || reactionTarget != nil || whoReactedOpen
         let roomSurface = pinsOpen || searchOpen || showFileImporter || showPhotoPicker || showCamera || pollBuilderOpen ||
             safetyOpen || dmInfoOpen || groupInfoOpen || departureEpoch != nil || scheduleOpen || scheduledManagerOpen ||
-            stickerOpen || emojiPickerOpen || emojiTryout != nil || locationOpen || phrasesOpen || leaderboardOpen
+            stickerOpen || emojiPickerOpen || emojiTryout != nil || locationOpen || phrasesOpen || leaderboardOpen ||
+            viewModel.roomPhotoBatchProgress != nil || viewModel.roomPhotoBatch != nil
         let collaboration = wave7.redPacketCreateOpen || wave7.redPacketDetailId != nil || wave7.gameCreateOpen || wave7.tournamentCreateOpen ||
             wave7.kanbanOpen || wave7.whiteboardOpen || wave7.eventsOpen || wave7.remindersOpen
         return messageSurface || roomSurface || collaboration || viewModel.staged != nil ||
@@ -826,6 +830,7 @@ private struct RoomContent: View {
     // expression exceeded Swift’s type-check budget; VERBATIM tree, split only.
     private var chatBodyStyled_view: some View {
         VStack(spacing: 0) {
+            referenceRoomHeader
             chatBodyPart0
             chatBodyPart1
             chatBodyPart2
@@ -1025,17 +1030,49 @@ private struct RoomContent: View {
                 }
                 .ignoresSafeArea()
             }
-            .toolbar {
-                ToolbarItem(placement: .principal) { roomIdentity }
-                ToolbarItemGroup(placement: .topBarTrailing) {
-                    if roomThemeReview == nil {
-                        roomCallButtons
-                        roomOptions
-                    }
-                }
-            }
             .modifier(RoomThemeLookHost(review: $roomThemeReview, session: session, room: conversation.id,
                 visit: readVisitID, dark: colorScheme == .dark, underChatChrome: false, visible: roomThemeVisible))
+    }
+
+    private var referenceRoomHeader: some View {
+        HStack(spacing: 0) {
+            Button {
+                PulseHaptics.tap()
+                dismissRoom()
+            } label: {
+                Image(systemName: "chevron.left").font(.system(size: 15, weight: .semibold))
+                    .frame(width: 44, height: 44).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Back to chats")
+            roomIdentity
+            if roomThemeReview == nil {
+                roomCallButtons
+                roomOptions
+            }
+        }
+        .foregroundStyle(PulseTheme.emberText)
+        .padding(.trailing, 2)
+        .frame(minHeight: 54)
+        .background {
+            (botanicalTheme.seasonalAppearance == nil
+                ? Color(red: 0.22, green: 0.18, blue: 0.17).opacity(0.89)
+                : PulseTheme.emberChrome.opacity(0.92))
+                .ignoresSafeArea(edges: .top)
+        }
+        .overlay(alignment: .bottom) {
+            Rectangle().fill(.white.opacity(0.07)).frame(height: 1).allowsHitTesting(false)
+        }
+        .accessibilityIdentifier("native-chat-room-header")
+    }
+
+    private func headerAction(_ title: String, symbol: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: symbol).font(.system(size: 16, weight: .medium))
+                .frame(width: 44, height: 44).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(title))
     }
 
     private var roomIdentity: some View {
@@ -1049,12 +1086,13 @@ private struct RoomContent: View {
         } label: {
             HStack(spacing: 7) {
                 RowAvatar(name: title, colorName: peer?.color, photoPath: peer?.avatar ?? conversation.photo,
-                    size: 30, groupID: conversation.isGroup ? conversation.id : nil, personID: peer?.id)
+                    size: 34, groupID: conversation.isGroup ? conversation.id : nil, personID: peer?.id)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 1) {
                     Text(title).font(.subheadline.weight(.semibold)).lineLimit(1)
                     if conversation.isGroup {
-                        Text("\(conversation.members.count) members").font(.caption2)
+                        let names = conversation.members.map(\.name).joined(separator: ", ")
+                        Text(names.isEmpty ? "\(conversation.members.count) members" : names).font(.caption2)
                             .foregroundStyle(.secondary).lineLimit(1)
                     } else if let peer, peer.id != session.viewer?.id {
                         RoomPeerPresenceLabel(session: session, room: conversation.id, peer: peer.id)
@@ -1062,11 +1100,12 @@ private struct RoomContent: View {
                 }
             }
             .foregroundStyle(PulseTheme.emberText)
-            .frame(minHeight: 44)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .disabled(roomThemeReview != nil || (!conversation.isGroup && peer == nil))
+        .accessibilityIdentifier("native-chat-room-identity")
         .accessibilityElement(children: .combine)
         .accessibilityHint(conversation.isGroup ? "Opens group info" : "Opens chat info")
     }
@@ -1074,21 +1113,21 @@ private struct RoomContent: View {
     @ViewBuilder
     private var roomCallButtons: some View {
         if conversation.isGroup, let engine = session.groupCallEngine {
-            Button("Start group video call", systemImage: "video") {
+            headerAction("Start group video call", symbol: "video") {
                 PulseHaptics.tap()
                 engine.startCall(kind: .video, conversationId: conversation.id, title: groupCallTitle)
             }
-            Button("Start group voice call", systemImage: "phone") {
+            headerAction("Start group voice call", symbol: "phone") {
                 PulseHaptics.tap()
                 engine.startCall(kind: .voice, conversationId: conversation.id, title: groupCallTitle)
             }
         } else if !conversation.isGroup, let engine = session.callEngine, let partner = dmPartner {
             let peer = CallPeer(id: partner.id, name: partner.name, color: partner.color, avatar: partner.avatar)
-            Button("Start video call", systemImage: "video") {
+            headerAction("Start video call", symbol: "video") {
                 PulseHaptics.tap()
                 engine.startOutgoing(to: peer, conversationId: conversation.id, kind: .video)
             }
-            Button("Start voice call", systemImage: "phone") {
+            headerAction("Start voice call", symbol: "phone") {
                 PulseHaptics.tap()
                 engine.startOutgoing(to: peer, conversationId: conversation.id)
             }
@@ -1133,7 +1172,10 @@ private struct RoomContent: View {
         } label: {
             Image(systemName: "ellipsis")
                 .font(.system(size: 16, weight: .medium))
+                .rotationEffect(.degrees(90))
+                .frame(width: 44, height: 44).contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
         .accessibilityLabel("Chat options")
     }
 
@@ -1157,8 +1199,11 @@ private struct RoomContent: View {
         .fullScreenCover(isPresented: $dmInfoOpen, onDismiss: {
             let pending = pendingRoomTheme
             pendingRoomTheme = nil
+            let bookmarked = dmBookmarkJump
+            dmBookmarkJump = nil
             if departureEpoch == session.sessionGeneration { onLeft(); return }
             if let pending { beginRoomTheme(pending) }
+            else if let bookmarked { viewModel.jumpTo(bookmarked) }
         }) {
             if let partner = dmPartner {
                 RoomInfoSheet(
@@ -1172,7 +1217,11 @@ private struct RoomContent: View {
                         // sheet's fresh detail (dmBlocked is private(set)).
                         viewModel.applyFreshDetail(detail)
                     },
-                    onOpenRoomTheme: queueRoomThemeFromInfo
+                    onOpenRoomTheme: queueRoomThemeFromInfo,
+                    onOpenBookmark: { messageID in
+                        dmBookmarkJump = messageID
+                        dmInfoOpen = false
+                    }
                 )
             }
         }
@@ -1784,7 +1833,8 @@ private struct RoomContent: View {
 
     private var chatBodyStyled13: some View {
         chatBodyStyled12
-        .photosPicker(isPresented: $showPhotoPicker, selection: $photoItem, matching: .images)
+        .photosPicker(isPresented: $showPhotoPicker, selection: $photoItems,
+            maxSelectionCount: PulseAttachmentDelivery.maximumPhotoBatchCount, selectionBehavior: .ordered, matching: .images)
         .fullScreenCover(isPresented: $showCamera, onDismiss: finishRoomCamera) {
             CameraPicker(onCapture: { image in
                 guard let scope = cameraPickerReview, scope.currentStore(session) != nil else { return }
@@ -1815,15 +1865,26 @@ private struct RoomContent: View {
 
     private var chatBodyStyled14: some View {
         chatBodyStyled13
-        .onChange(of: photoItem) { _, item in
-            guard let item else { return }
+        .onChange(of: photoItems) { _, selection in
+            guard !selection.isEmpty else { return }
             let scope = photoPickerReview
-            photoPickerReview = nil; photoItem = nil
+            photoPickerReview = nil
+            photoItems = []
             guard let scope else { return }
-            viewModel.prepareRoomAttachment(scope, session: session) {
-                let jpeg = try await PulsePickedChatPhoto.load(item, quality: scope.quality)
-                return PreparedRoomMedia.photo(jpeg)
+            if selection.count == 1, let item = selection.first {
+                viewModel.prepareRoomAttachment(scope, session: session) {
+                    let jpeg = try await PulsePickedChatPhoto.load(item, quality: scope.quality)
+                    return PreparedRoomMedia.photo(jpeg)
+                }
+            } else {
+                composerFocused = false
+                viewModel.prepareRoomPhotoBatch(selection, scope: scope, session: session)
             }
+        }
+        .onChange(of: viewModel.activeTopicId) { _, _ in viewModel.cancelRoomPhotoBatch() }
+        .onChange(of: session.sessionGeneration) { _, _ in viewModel.cancelRoomPhotoBatch() }
+        .onChange(of: session.isForeground) { _, foreground in
+            if !foreground { viewModel.cancelRoomPhotoBatch() }
         }
         .onChange(of: session.recordingRecoveryRevision) { _, _ in
             viewModel.rehydrateStagedAttachment(session: session)
@@ -2094,13 +2155,8 @@ private struct RoomContent: View {
         )
         let unreadRow = unreadDividerIndex
         let excluded = expandedPhotoIds.union([viewModel.jumpTargetId, viewModel.flashMessageId].compactMap { $0 })
-        let photoStacks: [String: [WireChatMessage]]
-        if conversation.isGroup {
-            photoStacks = roomPhotoStacks(viewModel.messages, excluded: excluded, unreadRow: unreadRow) {
-                viewModel.signedReplyCounts[$0.id] ?? viewModel.replyCount(for: $0)
-            }
-        } else {
-            photoStacks = [:]
+        let photoStacks = roomPhotoStacks(viewModel.messages, excluded: excluded, unreadRow: unreadRow) {
+            viewModel.signedReplyCounts[$0.id] ?? viewModel.replyCount(for: $0)
         }
         return ScrollViewReader { proxy in
             GeometryReader { viewport in
@@ -2296,7 +2352,7 @@ private struct RoomContent: View {
                 Text(PulseFormat.clockTime(first.createdAt))
                     .font(.caption2).foregroundStyle(.secondary)
             }
-            if !mine, let sender = first.sender {
+            if conversation.isGroup, !mine, let sender = first.sender {
                 HStack(spacing: 5) {
                     RowAvatar(name: sender.name, colorName: sender.color, photoPath: sender.avatar, size: 20, personID: sender.id)
                         .accessibilityHidden(true)
@@ -2596,10 +2652,61 @@ private struct RoomContent: View {
                 .accessibilityElement(children: .combine)
             } else if viewModel.dmBlocked {
                 dmBlockedNotice
+            } else if !veilEngaged && (viewModel.roomPhotoBatchProgress != nil || viewModel.roomPhotoBatch != nil) {
+                roomPhotoBatchReview
             } else {
                 composerRows
             }
         }
+    }
+
+    private var roomPhotoBatchReview: some View {
+        VStack(alignment: .leading, spacing: 9) {
+            if let progress = viewModel.roomPhotoBatchProgress {
+                ProgressView(value: Double(progress.ready), total: Double(progress.total)) {
+                    Text("Preparing photos (\(progress.ready) of \(progress.total))").font(.subheadline)
+                }.tint(PulseTheme.emberGlowTop)
+            }
+            if let batch = viewModel.roomPhotoBatch {
+                let topic = viewModel.topics.first { $0.id == batch.topicId }?.name
+                Text(topic.map { "Send to \($0)" } ?? "Review photos for this chat")
+                    .font(.subheadline.weight(.semibold))
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 6) {
+                        ForEach(Array(batch.photos.enumerated()), id: \.offset) { index, bytes in
+                            if let image = UIImage(data: bytes) {
+                                Image(uiImage: image).resizable().scaledToFill()
+                                    .frame(width: 54, height: 62).clipShape(RoundedRectangle(cornerRadius: 7))
+                                    .accessibilityLabel("Photo \(index + 1)")
+                            }
+                        }
+                    }
+                }
+                Text("This sends regular photos. Pick one photo to add a caption or send it view-once.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            HStack(spacing: 10) {
+                Button("Cancel") { viewModel.cancelRoomPhotoBatch() }
+                    .frame(minHeight: 44)
+                Spacer()
+                if let batch = viewModel.roomPhotoBatch {
+                    Button("Send \(batch.photos.count) photos") {
+                        guard !broadcastLocked, !veilEngaged else { return }
+                        viewModel.sendRoomPhotoBatch(batch.id, session: session)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(PulseTheme.emberGlowTop)
+                    .foregroundStyle(Color.black)
+                    .frame(minHeight: 44)
+                    .disabled(viewModel.isSlowModeLocked)
+                    .accessibilityIdentifier("native-chat-send-photo-batch")
+                }
+            }
+        }
+        .padding(.horizontal, 13)
+        .padding(.vertical, 8)
+        .background(PulseTheme.emberChrome)
+        .accessibilityIdentifier("native-chat-photo-batch-review")
     }
 
     /// R47 - blocked-pair DM dead-end notice (web chat-room.tsx:5035-5044
@@ -2925,24 +3032,21 @@ private struct RoomContent: View {
                     .opacity(viewModel.isSlowModeLocked ? 0.45 : 1)
                     .allowsHitTesting(!viewModel.isSlowModeLocked)
             }
-            .padding(.horizontal, 10)
-            .padding(.vertical, 6)
-            .background(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial))
+            .padding(.horizontal, 12)
+            .padding(.vertical, 5)
+            .background(alignment: .bottom) {
+                LinearGradient(colors: [.clear, PulseTheme.emberChrome.opacity(0.85)],
+                    startPoint: .top, endPoint: .bottom)
+                    .ignoresSafeArea(edges: .bottom)
+            }
     }
 
-    /// Type-check relief: the 52pt ember input capsule split out of the
-    /// composer builder (smile opens the stamp picker, text field, camera).
+    /// The sticker-shaped glyph opens the existing feature menu;
+    /// Camera and the recorder retain their independent actions.
     private var emberComposerCapsule: some View {
         let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
         return PulseAdaptiveComposerRow {
-            HStack(spacing: 0) {
-                attachMenu
-                PulseAttentionMenu(symbol: "face.smiling", title: "Message expressions",
-                    enabled: viewModel.editingTarget == nil && viewModel.staged == nil && !viewModel.maskTransmissionHeld,
-                    makeMenu: { expressionActions },
-                    visibilityChanged: { session.setTransientReadObscured(expressionMenuReadID, $0) })
-                    .frame(width: 44, height: 44)
-            }
+            attachMenu
         } editor: {
             PulseComposerInput(text: $viewModel.draft,
                 caret: composerCaret,
@@ -3001,13 +3105,12 @@ private struct RoomContent: View {
                 .font(.system(size: 17, weight: .semibold))
                 .foregroundStyle(ink)
                 .frame(width: 44, height: 44)
-                .background(
-                    Circle().fill(
-                        idleMic
-                            ? AnyShapeStyle(PulseTheme.emberQuietFill(fallback: Color.white.opacity(0.08)))
-                            : AnyShapeStyle(PulseTheme.emberSignalGradient),
-                    ),
-                )
+                .background {
+                    Circle().fill(idleMic
+                        ? AnyShapeStyle(PulseTheme.emberQuietFill(fallback: Color.white.opacity(0.13)))
+                        : AnyShapeStyle(botanicalTheme.seasonalAppearance == nil
+                            ? Color(red: 0.31, green: 0.23, blue: 0.20) : PulseTheme.emberGlowBottom))
+                }
                 .overlay(Circle().strokeBorder(Color.white.opacity(0.10), lineWidth: 1))
                 .gesture(holdGesture)
             if viewModel.sendingVoice && !viewModel.isRecording {
@@ -3166,34 +3269,13 @@ private struct RoomContent: View {
     }
 
     @State private var attachmentMenuReadID = UUID()
-    @State private var expressionMenuReadID = UUID()
-
-    private var expressionActions: UIMenu {
-        let epoch = session.sessionGeneration
-        func item(_ title: String, _ image: String, _ action: @escaping () -> Void) -> UIAction {
-            UIAction(title: title, image: UIImage(systemName: image)) { _ in
-                guard session.sessionGeneration == epoch, session.activeRoomId == conversation.id,
-                      viewModel.acceptsAttachmentSession(session, conversationId: conversation.id),
-                      !viewModel.maskTransmissionHeld, viewModel.editingTarget == nil, viewModel.staged == nil else { return }
-                action()
-            }
-        }
-        return UIMenu(title: "", children: [
-            item("GIF from device", "photo.on.rectangle") {
-                openRoomFile(.gif)
-            },
-            item("Magic Gesture", "wand.and.stars") { viewModel.armInteraction(.magic) },
-            item("SoundWord", "waveform") { viewModel.armInteraction(.soundword) },
-            item("Emoji", "smiley") { emojiPickerOpen = true },
-            item("Stickers", "face.smiling") { stickerOpen = true },
-        ])
-    }
-
     private var attachMenu: some View {
-        PulseAttentionMenu(symbol: viewModel.staged == nil ? "paperclip" : "minus", title: "Attachment actions",
+        PulseAttentionMenu(symbol: "face.smiling", title: "Chat features",
             enabled: viewModel.editingTarget == nil, makeMenu: { attachmentActions },
-            visibilityChanged: { session.setTransientReadObscured(attachmentMenuReadID, $0) })
+            visibilityChanged: { session.setTransientReadObscured(attachmentMenuReadID, $0) },
+            integrated: true)
             .frame(width: 44, height: 44)
+            .accessibilityIdentifier("native-chat-composer-features")
     }
 
     private struct MaskChoice: Identifiable {
@@ -3488,6 +3570,7 @@ private struct RoomContent: View {
                 else { wave7.toast("Tournaments are for groups only", isError: true) }
             },
             item("Kanban", "square.stack.3d.up.fill") { wave7.kanbanOpen = true },
+            item("GIF from device", "photo.on.rectangle") { openRoomFile(.gif) },
             UIMenu(title: "Express", options: .displayInline, children: express),
         ])
     }
@@ -4116,6 +4199,12 @@ struct BubbleView: View {
     /// leading, outgoing = top trailing); non-head rows stay fully rounded.
     private var bubbleShape: UnevenRoundedRectangle {
         let r = bubbleRadius.cornerRadius
+        if warmRoomChrome, message.kind == "text", !isDeleted, message.replyTo == nil,
+           message.linkPreview == nil, message.poll == nil, message.translations?.isEmpty != false,
+           WireChatMessage.receiptBoundEffect(message.payload) == nil {
+            return UnevenRoundedRectangle(topLeadingRadius: max(16, r), bottomLeadingRadius: max(16, r),
+                bottomTrailingRadius: max(16, r), topTrailingRadius: max(16, r))
+        }
         let head = isClusterHead
         return mine
             ? UnevenRoundedRectangle(topLeadingRadius: r, bottomLeadingRadius: r, bottomTrailingRadius: r, topTrailingRadius: head ? 6 : r)
@@ -4228,8 +4317,12 @@ struct BubbleView: View {
         }
     }
 
+    private var standaloneSticker: Bool {
+        message.kind == "sticker" && !isDeleted && !isPending && message.replyTo == nil
+    }
+
     private var bubble: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: 4) {
             if !isDeleted, let reply = message.replyTo {
                 replyQuote(reply)
             }
@@ -4279,9 +4372,11 @@ struct BubbleView: View {
                 }
             }
         }
-        .padding(.horizontal, 13)
-        .padding(.vertical, 9)
-        .background(bubbleShape.fill(bubbleFill))
+        .padding(.horizontal, standaloneSticker ? 1 : 13)
+        .padding(.vertical, standaloneSticker ? 1 : 8)
+        .background {
+            if !standaloneSticker { bubbleShape.fill(bubbleFill) }
+        }
         .overlay(reactionChips, alignment: .bottom)
         .padding(.bottom, reactionChipsHeight())
         .overlay(
@@ -4309,6 +4404,14 @@ struct BubbleView: View {
             switch message.kind {
             case "image":
                 imageContent
+            case "sticker":
+                let stamp = PulseStampId.normalize(message.content)
+                Image(systemName: stamp.symbolName)
+                    .font(.system(size: 56, weight: .semibold))
+                    .foregroundStyle(PulseTheme.emberText, PulseTheme.emberGlowTop)
+                    .frame(minWidth: 68, minHeight: 72)
+                    .shadow(color: .black.opacity(0.38), radius: 3, y: 2)
+                    .accessibilityLabel("\(stamp.label) sticker")
             case "audio", "voice":
                 voiceContent
             case "file":
@@ -4696,8 +4799,8 @@ struct BubbleView: View {
     private var bubbleFill: some ShapeStyle {
         if let look = outgoingLook { return AnyShapeStyle(look.gradient) }
         if warmRoomChrome && botanicalTheme.seasonalAppearance == nil && !raisedContrast {
-            return AnyShapeStyle(mine ? Color(red: 0.075, green: 0.06, blue: 0.055)
-                : Color(red: 0.21, green: 0.155, blue: 0.14))
+            return AnyShapeStyle(mine ? Color(red: 0.025, green: 0.019, blue: 0.017)
+                : Color(red: 0.20, green: 0.125, blue: 0.105).opacity(0.91))
         }
         if mine {
             return AnyShapeStyle(PulseTheme.emberBubbleOutgoing)
@@ -5365,6 +5468,19 @@ final class RoomViewModel: ObservableObject {
         }
     }
     @Published private(set) var uploading = false
+    struct RoomPhotoBatchProgress {
+        let ready: Int
+        let total: Int
+    }
+    struct RoomPhotoBatchReview {
+        let id: UUID
+        let topicId: String?
+        let photos: [Data]
+    }
+    @Published private(set) var roomPhotoBatchProgress: RoomPhotoBatchProgress?
+    @Published private(set) var roomPhotoBatch: RoomPhotoBatchReview?
+    private var roomPhotoBatchScope: ReviewedRoomMediaScope?
+    private var roomPhotoBatchTask: Task<Void, Never>?
 
     // ── REM-B - scheduled / slow-mode / incognito / slash ──
     /// F-MS-18 - the viewer's pending scheduled rows for THIS room (the list
@@ -5709,6 +5825,7 @@ final class RoomViewModel: ObservableObject {
         privacyReads.stop()
         receiptMembersRefresh.cancel()
         cancelPhotoImport()
+        cancelRoomPhotoBatch()
         journalDraft(draftBeforeEdit ?? draft)
         draftSaveTask?.cancel()
         typingStopTask?.cancel()
@@ -7754,6 +7871,7 @@ final class RoomViewModel: ObservableObject {
     func captureRoomAttachment(_ candidate: PulseSession) -> ReviewedRoomMediaScope? {
         rehydrateStagedAttachment(session: candidate)
         guard acceptsAttachmentSession(candidate, conversationId: conversationId), staged == nil, !uploading,
+              roomPhotoBatchScope == nil,
               !isRecording, !maskTransmissionHeld, !dmBlocked, editingTarget == nil else {
             errorText = "Finish the current action before choosing an attachment."
             return nil
@@ -7788,6 +7906,76 @@ final class RoomViewModel: ObservableObject {
                     errorText = (error as? PulseAPIClient.Failure)?.message ?? "The attachment couldn’t be prepared. Nothing was sent."
                 }
             }
+        }
+    }
+
+    private func validPhotoBatch(_ scope: ReviewedRoomMediaScope, session: PulseSession) -> Bool {
+        scope.room == conversationId && session.isForeground && scope.currentStore(session) != nil &&
+            staged == nil && !uploading && !isRecording && !anonOn && !maskTransmissionHeld && !dmBlocked &&
+            editingTarget == nil && scope.topic == activeTopicId && scope.reply == nil && replyTarget == nil
+    }
+
+    func prepareRoomPhotoBatch(_ items: [PhotosPickerItem], scope: ReviewedRoomMediaScope, session: PulseSession) {
+        guard (2...PulseAttachmentDelivery.maximumPhotoBatchCount).contains(items.count),
+              roomPhotoBatchScope == nil, validPhotoBatch(scope, session: session) else {
+            errorText = scope.reply != nil
+                ? "Choose one photo for a reply, or close the reply before choosing several."
+                : "The original chat isn't ready for these photos. Nothing was sent."
+            return
+        }
+        roomPhotoBatchScope = scope
+        roomPhotoBatchProgress = RoomPhotoBatchProgress(ready: 0, total: items.count)
+        roomPhotoBatchTask = Task { [weak self] in
+            guard let self else { return }
+            defer {
+                if roomPhotoBatchScope?.id == scope.id {
+                    roomPhotoBatchTask = nil
+                    roomPhotoBatchProgress = nil
+                    if roomPhotoBatch == nil { roomPhotoBatchScope = nil }
+                }
+            }
+            var photos: [Data] = []
+            do {
+                for item in items {
+                    let jpeg = try await PulsePickedChatPhoto.load(item, quality: scope.quality)
+                    try Task.checkCancellation()
+                    guard roomPhotoBatchScope?.id == scope.id, validPhotoBatch(scope, session: session) else { return }
+                    photos.append(jpeg)
+                    roomPhotoBatchProgress = RoomPhotoBatchProgress(ready: photos.count, total: items.count)
+                }
+                roomPhotoBatch = RoomPhotoBatchReview(id: scope.id, topicId: scope.topic, photos: photos)
+            } catch {
+                guard !Task.isCancelled, roomPhotoBatchScope?.id == scope.id,
+                      validPhotoBatch(scope, session: session) else { return }
+                errorText = "One of the selected photos couldn't be prepared. Nothing was sent."
+            }
+        }
+    }
+
+    func cancelRoomPhotoBatch() {
+        roomPhotoBatchTask?.cancel()
+        roomPhotoBatchTask = nil
+        roomPhotoBatchProgress = nil
+        roomPhotoBatch = nil
+        roomPhotoBatchScope = nil
+    }
+
+    func sendRoomPhotoBatch(_ reviewed: UUID, session: PulseSession) {
+        guard let batch = roomPhotoBatch, batch.id == reviewed, let scope = roomPhotoBatchScope,
+              scope.id == reviewed, validPhotoBatch(scope, session: session), !isSlowModeLocked,
+              let store = scope.currentStore(session, requireVisible: true), let viewer = session.viewer else {
+            errorText = "Return to the original chat to confirm these photos. Nothing was queued."
+            return
+        }
+        do {
+            let messages = try PulseAttachmentDelivery.enqueueReviewedPhotos(store: store, viewer: viewer,
+                conversationId: scope.room, topicId: scope.topic, jpegPhotos: batch.photos)
+            cancelRoomPhotoBatch()
+            for message in messages { upsert(message) }
+            session.outbox?.reloadPending()
+            session.flushOutbox()
+        } catch {
+            errorText = Self.describe(error)
         }
     }
 

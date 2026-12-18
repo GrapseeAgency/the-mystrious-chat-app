@@ -390,8 +390,16 @@ struct ChatsView: View {
                         PulseHaptics.tap()
                         callsOpen = true
                     },
-                    // R25 reference header - the camera glass button opens
-                    // the story composer; new chat lives on the dock FAB.
+                    // The camera opens the actual story composer; New chat and
+                    // the full story reader remain in the overflow.
+                    onCamera: {
+                        PulseHaptics.tap()
+                        guard session.stories != nil else {
+                            session.toasts.show("Pick who you are on this device first.")
+                            return
+                        }
+                        composerPresent = true
+                    },
                     onStories: {
                         PulseHaptics.tap()
                         onGoStories()
@@ -932,6 +940,7 @@ private struct ChatsHeaderBar: View {
     let onGoContacts: () -> Void
     let onNewChat: () -> Void
     let onPhone: () -> Void
+    let onCamera: () -> Void
     let onStories: () -> Void
     let onNotifications: () -> Void
     let onSaved: () -> Void
@@ -946,27 +955,18 @@ private struct ChatsHeaderBar: View {
             // Circle cluster right: search, notifications and more actions.
             HStack(spacing: 4) {
                 Text("Chats")
-                    .font(.system(size: 24, weight: .semibold))
-                    .tracking(-0.6)
+                    .font(.title2.weight(.semibold))
+                    .tracking(-0.55)
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity, alignment: .leading)
 
-                EmberGlassCircleButton(systemImage: "magnifyingglass", iconSize: 15) {
+                EmberGlassCircleButton(systemImage: "magnifyingglass", size: 44, iconSize: 15) {
                     onStartSearch()
                 }
                 .accessibilityLabel("Start searching")
 
-                EmberGlassCircleButton(systemImage: "bell", iconSize: 15) {
-                    PulseHaptics.tap()
-                    onNotifications()
-                }
-                .overlay(alignment: .topTrailing) {
-                    if session.incomingSparkCount > 0 {
-                        Circle().fill(.red).frame(width: 7, height: 7).padding(6).allowsHitTesting(false)
-                    }
-                }
-                .accessibilityLabel("Notifications")
-                .accessibilityValue(session.incomingSparkCount > 0 ? "\(session.incomingSparkCount) pending requests" : "")
+                EmberGlassCircleButton(systemImage: "camera", size: 44, iconSize: 15, action: onCamera)
+                    .accessibilityLabel("Create a story")
 
                 Menu {
                     Button {
@@ -974,6 +974,13 @@ private struct ChatsHeaderBar: View {
                         onNewChat()
                     } label: {
                         Label("New chat", systemImage: "square.and.pencil")
+                    }
+                    Button {
+                        PulseHaptics.tap()
+                        onNotifications()
+                    } label: {
+                        let count = session.incomingSparkCount
+                        Label(count == 0 ? "Notifications" : "Notifications (\(count))", systemImage: "bell")
                     }
                     Button {
                         PulseHaptics.tap()
@@ -1024,7 +1031,13 @@ private struct ChatsHeaderBar: View {
                         Label("Appearance: \(appearanceName)", systemImage: appearanceIcon)
                     }
                 } label: {
-                    EmberGlassCircleIcon(systemImage: "ellipsis", iconSize: 15)
+                    EmberGlassCircleIcon(systemImage: "ellipsis", size: 44, iconSize: 15)
+                        .rotationEffect(.degrees(90))
+                        .overlay(alignment: .topTrailing) {
+                            if session.incomingSparkCount > 0 {
+                                Circle().fill(PulseTheme.emberRed).frame(width: 7, height: 7).padding(5)
+                            }
+                        }
                 }
                 .accessibilityLabel("More options")
             }
@@ -1504,9 +1517,9 @@ private struct ConversationRow: View {
                     .offset(x: swipeOffset)
             }
             Rectangle()
-                .fill(Color.white.opacity(0.08))
+                .fill(Color.white.opacity(0.045))
                 .frame(height: 1)
-                .padding(.leading, 76)
+                .padding(.leading, 62)
         }
         .padding(.horizontal, 8)
         .opacity(entered ? 1 : 0)
@@ -1594,7 +1607,7 @@ private struct ConversationRow: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             .padding(.horizontal, 3)
-            .padding(.vertical, 7)
+            .padding(.vertical, 8)
             // EMB-I - rows sit straight on the ember ground: no card fill,
             // no rim. The press overlay stays for tactile feedback.
             .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
@@ -1629,7 +1642,7 @@ private struct ConversationRow: View {
                 name: row.isGroup ? row.groupTitle : (row.dmName ?? row.name),
                 colorName: row.isGroup ? nil : (row.dmColor ?? "emerald"),
                 photoPath: row.photo,
-                size: 44,
+                size: 46,
                 groupID: row.isGroup ? row.id : nil,
                 avatarShape: .circle,
                 showPresence: !row.isGroup,
@@ -1641,7 +1654,7 @@ private struct ConversationRow: View {
                     .transition(.scale(scale: 0.4).combined(with: .opacity))
             }
         }
-        .frame(width: 44, height: 44)
+        .frame(width: 46, height: 46)
         .animation(.pulse(.pulseBouncy, reduceMotion: reduceMotion), value: selectMode)
     }
 

@@ -4,6 +4,28 @@ import Foundation
 /// temporary recorder/picker URL. No network call precedes this transaction.
 @MainActor
 enum PulseAttachmentDelivery {
+    static let maximumPhotoBatchCount = 6
+
+    static func enqueueReviewedPhotos(store: PulseStore, viewer: PulseViewer, conversationId: String,
+                                      topicId: String?, jpegPhotos: [Data]) throws -> [WireChatMessage] {
+        guard (2...maximumPhotoBatchCount).contains(jpegPhotos.count),
+              jpegPhotos.allSatisfy({ data in
+                  data.count > 3 && data.count <= 3_374_970 && data.starts(with: [UInt8(0xFF), 0xD8, 0xFF])
+              }) else {
+            throw PulseAPIClient.Failure(kind: .validation, message: "Choose two to six supported photos. Nothing was queued.")
+        }
+        let rows = jpegPhotos.map { jpeg -> (message: WireChatMessage, clientId: String, envelope: PulseOutboxForward) in
+            let id = UUID().uuidString
+            let envelope = PulseOutboxForward(kind: "image", topicId: topicId,
+                uploadDataUrl: "data:image/jpeg;base64," + jpeg.base64EncodedString())
+            let message = TempMessages.make(conversationId: conversationId, viewer: viewer,
+                clientId: id, content: "", parentId: nil, topicId: topicId, attachment: envelope)
+            return (message, id, envelope)
+        }
+        try store.enqueueReviewedRoomPhotos(rows, owner: viewer.id, room: conversationId, topic: topicId)
+        return rows.map(\.message)
+    }
+
     static func enqueue(store: PulseStore, viewer: PulseViewer, conversationId: String,
                         content: String, dataUrl: String, envelope: PulseOutboxForward,
                         stagedSelectionId: String? = nil,

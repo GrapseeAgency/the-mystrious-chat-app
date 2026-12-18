@@ -372,6 +372,8 @@ internal fun MirrorKebabMenu(
     mentionCount: Int,
     channelCount: Int,
     archivedUnread: Int = 0,
+    onNotifications: () -> Unit,
+    pendingRequests: Int,
     onSearch: () -> Unit,
     onNewChat: () -> Unit,
     onNewGroup: () -> Unit,
@@ -420,6 +422,8 @@ internal fun MirrorKebabMenu(
             MirrorKebabItem("LTicket", "Join with code", onClick = { onDismiss(); onJoinCode() })
             Spacer(Modifier.height(1.dp).fillMaxWidth().background(BotanicalChrome.border))
             MirrorKebabLabel("Browse")
+            MirrorKebabItem("LBell", "Notifications", trailing = pendingRequests.takeIf { it > 0 }?.toString().orEmpty(),
+                onClick = { onDismiss(); onNotifications() })
             MirrorKebabItem("LBookUser", "Contacts", onClick = { onDismiss(); onContacts() })
             MirrorKebabItem("LPhone", "Calls", onClick = { onDismiss(); onCalls() })
             // web: Archived trailing shows the unread sum when one exists
@@ -1136,6 +1140,7 @@ private fun MirrorStoryViewersSheet(storyId: String, account: PulseRepository, r
 @Composable
 internal fun MirrorStoryComposer(
     repository: PulseRepository,
+    photoFirst: Boolean = false,
     onDismiss: () -> Unit,
     onPosted: () -> Unit,
 ) {
@@ -1143,7 +1148,7 @@ internal fun MirrorStoryComposer(
     androidx.compose.runtime.key(owner) {
         val account = remember(repository) { repository.boundStoryComposer() }
         if (account != null) {
-            MirrorOwnedStoryComposer(repository, account, onDismiss, onPosted)
+            MirrorOwnedStoryComposer(repository, account, photoFirst, onDismiss, onPosted)
         } else {
             MirrorSheet(title = "New status", onDismiss = onDismiss) {
                 Text("Open the composer from your signed-in story account.", color = MirrorArt.Text,
@@ -1159,13 +1164,13 @@ private class MirrorDraftRemoval(
 )
 
 @Composable
-private fun MirrorOwnedStoryComposer(repository: PulseRepository, account: PulseRepository, onDismiss: () -> Unit, onPosted: () -> Unit) {
+private fun MirrorOwnedStoryComposer(repository: PulseRepository, account: PulseRepository, photoFirst: Boolean, onDismiss: () -> Unit, onPosted: () -> Unit) {
     val actionScope = androidx.compose.runtime.rememberCoroutineScope()
     val owner = remember { repository.attachmentSessionKey() }
     val context = androidx.compose.ui.platform.LocalContext.current
     val previewAudio = app.pulse.feature.stories.rememberStoryAudioPrivacy()
     var clipSoundOpen by remember(owner) { mutableStateOf(false) }
-    var cs by remember { mutableStateOf(ComposerState()) }
+    var cs by remember { mutableStateOf(ComposerState(mode = if (photoFirst) ComposerState.Mode.PHOTO else ComposerState.Mode.TEXT)) }
     var storyMusic by remember { mutableStateOf("none") }
     var videoSticker by remember { mutableStateOf("none") }
     var videoFilter by remember { mutableStateOf("original") }

@@ -1368,6 +1368,47 @@ public final class PulseStore: Sendable {
         return false
     }
 
+    /// Queue an explicitly reviewed set of ordinary photos all-or-none.
+    /// Single attachments (including view-once and captions) keep their
+    /// separate staged-selection receipt contract.
+    func enqueueReviewedRoomPhotos(
+        _ rows: [(message: WireChatMessage, clientId: String, envelope: PulseOutboxForward)],
+        owner: String, room: String, topic: String?
+    ) throws {
+        guard !owner.isEmpty, !room.isEmpty, composerOwner == nil || composerOwner == owner,
+              (2...6).contains(rows.count), Set(rows.map(\.clientId)).count == rows.count else {
+            throw CocoaError(.coderInvalidValue)
+        }
+        let encoded = try rows.map { row -> (WireChatMessage, String, String) in
+            guard row.message.id == "local_" + row.clientId, row.message.senderId == owner,
+                  row.message.conversationId == room, row.message.kind == "image", row.message.content.isEmpty,
+                  row.message.parentId == nil, row.message.replyTo == nil, row.message.topicId == topic,
+                  row.message.viewOnce != true, row.message.anon != true,
+                  row.envelope.kind == "image", row.envelope.parentId == nil, row.envelope.replyToId == nil,
+                  row.envelope.anon != true, row.envelope.viewOnce != true, row.envelope.topicId == topic,
+                  let bytes = row.envelope.uploadDataUrl, bytes.hasPrefix("data:image/jpeg;base64,"),
+                  bytes.utf8.count <= 4_500_000, let payload = PulseOutboxForward.encode(row.envelope) else {
+                throw CocoaError(.coderInvalidValue)
+            }
+            return (row.message, row.clientId, payload)
+        }
+        try dbQueue.write { db in
+            try Self.requireResolvedMaskStart(db, owner: owner, room: room)
+            try Self.requireKnownOwnMaskResolvedForNamedSend(db, owner: owner, room: room)
+            guard try !Self.dmRetired(db, room),
+                  try Int.fetchOne(db, sql: "SELECT COUNT(*) FROM stagedAttachment WHERE conversationId = ?",
+                    arguments: [room]) == 0 else {
+                throw PulseAPIClient.Failure(kind: .validation,
+                    message: "The chat changed or a single attachment is already staged. No photos were queued.")
+            }
+            for (message, clientId, payload) in encoded {
+                try Self.writeMessage(message, db: db)
+                try OutboxRow(id: nil, conversationId: room, clientId: clientId, content: "",
+                    kind: "image", createdAt: PulseOutboxClock.now(), attempts: 0, payloadJson: payload).insert(db)
+            }
+        }
+    }
+
     private static func writeAcknowledgedMessage(_ message: WireChatMessage, db: Database) throws -> WireChatMessage {
         let current = try Row.fetchOne(db, sql: "SELECT * FROM message WHERE id = ?", arguments: [message.id]).flatMap(Self.messageRow(from:))
         return try Self.writeMessage(PulseMessageMerge.retainAcknowledgedReadState(current, incoming: message), db: db)

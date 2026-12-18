@@ -13,8 +13,8 @@ enum PulseTheme {
 
 /// Dock tab set - index order drives the direction-aware slide (web §1).
 enum PulseTab: Int, CaseIterable {
-    // Reference dock order: Chats / Call / Updates / Profile. Contacts stays
-    // a reachable case (chats header menu) but holds no dock slot.
+    // The native dock shows Instant Chat / Call / Updates / Explore / Profile.
+    // The Updates reader and the older Hub inbox are separate destinations.
     case chats, calls, hub, contacts, profile
 }
 
@@ -563,8 +563,8 @@ struct RootView: View {
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if !session.roomVisible {
-                    MirrorDock(active: updatesOpen ? nil : tab, unread: session.dockUnreadCount,
-                               onTab: switchTab, onUpdates: {
+                    PulseNativeChatDock(tab: tab, updatesOpen: updatesOpen, unread: session.dockUnreadCount,
+                                        onTab: switchTab, onUpdates: {
                         session.noteRoomNavigationIntent()
                         cancelLinkedRoom()
                         updatesOpen = true
@@ -992,6 +992,104 @@ struct RootView: View {
 // under the icon; inactive = the ember dim (web --art-dim).
 // Routing, badges, the More menu, haptics and the wobble are unchanged.
 // ─────────────────────────────────────────────────────────────
+private struct PulseNativeChatDock: View {
+    let tab: PulseTab
+    let updatesOpen: Bool
+    let unread: Int
+    let onTab: (PulseTab) -> Void
+    let onUpdates: () -> Void
+    @Environment(\.pulseBotanicalTheme) private var theme
+    @Environment(\.pulseRaisedContrast) private var raised
+    @Environment(\.colorSchemeContrast) private var contrast
+
+    private var panel: Color {
+        if theme.seasonalAppearance != nil { return PulseTheme.emberChrome }
+        return Color(red: 0.16, green: 0.15, blue: 0.145)
+    }
+
+    var body: some View {
+        HStack(spacing: 7) {
+            HStack(spacing: 0) {
+                destination("Instant Chat", symbol: "bubble.left.fill", selected: !updatesOpen && tab == .chats, badge: unread) { onTab(.chats) }
+                destination("Call", symbol: "phone", selected: !updatesOpen && tab == .calls) { onTab(.calls) }
+                destination("Updates", symbol: "circle", selected: updatesOpen, orbit: true, action: onUpdates)
+                destination("Explore", symbol: "safari", selected: !updatesOpen && tab == .contacts) { onTab(.contacts) }
+            }
+            .padding(.horizontal, 4)
+            .padding(.vertical, 3)
+            .background(panel, in: Capsule())
+            .overlay { Capsule().strokeBorder(.white.opacity(raised || contrast == .increased ? 0.40 : 0.10)) }
+            Button {
+                PulseHaptics.tap()
+                onTab(.profile)
+            } label: {
+                Image(systemName: "plus")
+                    .font(.system(size: 20, weight: .medium))
+                    .foregroundStyle(.white)
+                    .frame(width: 54, height: 54)
+                    .background(panel, in: Circle())
+                    .overlay {
+                        Circle().strokeBorder(.white.opacity(!updatesOpen && tab == .profile ? 0.58 : 0.13))
+                    }
+                    .contentShape(Circle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Profile")
+            .accessibilityIdentifier("native-chat-dock-profile")
+            .accessibilityAddTraits(!updatesOpen && tab == .profile ? .isSelected : [])
+        }
+        .frame(maxWidth: 350)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 6)
+        .shadow(color: .black.opacity(0.30), radius: 12, y: 4)
+    }
+
+    private func destination(
+        _ title: String, symbol: String, selected: Bool, badge: Int = 0, orbit: Bool = false,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button {
+            PulseHaptics.tap()
+            action()
+        } label: {
+            VStack(spacing: 3) {
+                ZStack(alignment: .topTrailing) {
+                    let ink = Color.white.opacity(selected || raised || contrast == .increased ? 1 : 0.73)
+                    if orbit {
+                        ZStack {
+                            Circle().strokeBorder(ink, lineWidth: 1.3).frame(width: 15, height: 15)
+                            Ellipse().strokeBorder(ink, lineWidth: 1.25).frame(width: 22, height: 8)
+                                .rotationEffect(.degrees(-35))
+                        }
+                        .frame(width: 24, height: 20)
+                    } else {
+                        Image(systemName: symbol)
+                            .font(.system(size: 18, weight: .medium))
+                            .foregroundStyle(ink)
+                            .frame(width: 24, height: 20)
+                    }
+                    if badge > 0 {
+                        Text(badge > 99 ? "99+" : "\(badge)")
+                            .font(.system(size: 8, weight: .bold)).foregroundStyle(.white)
+                            .padding(.horizontal, 3).frame(minWidth: 12, minHeight: 12)
+                            .background(PulseTheme.emberRed, in: Capsule()).offset(x: 6, y: -3)
+                    }
+                }
+                Text(title).font(.caption2.weight(selected ? .semibold : .medium))
+                    .foregroundStyle(.white.opacity(selected || raised || contrast == .increased ? 1 : 0.74))
+                    .lineLimit(1).minimumScaleFactor(0.68)
+            }
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .background(selected ? Color.white.opacity(0.075) : .clear, in: Capsule())
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(title))
+        .accessibilityValue(badge > 0 ? "\(badge) unread chats" : "")
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+}
+
 private struct CapsuleDock: View {
     @ObservedObject var session: PulseSession
     let dark: Bool

@@ -23,6 +23,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -147,6 +148,7 @@ private object InfoInk {
 private data class InfoSharedHistory(
     val photos: List<Message>,
     val linkedMessages: Int,
+    val visibleMessages: Int,
 )
 
 private val INFO_LINK_REGEX = Regex("https?://", RegexOption.IGNORE_CASE)
@@ -567,6 +569,9 @@ internal fun MirrorRoomInfoPage(
     onDismiss: () -> Unit,
     onLeft: () -> Unit,
     onOpenManager: () -> Unit,
+    onOpenBookmarks: () -> Unit,
+    onPhotoPolicy: (String) -> Unit,
+    photoPolicyFailed: Boolean,
     // R72 - the web #/user/:id page (member row tap = openProfileForUser)
     onOpenUser: (String) -> Unit = {},
     onCompareTheme: ((MirrorThemeComparisonDraft) -> Unit)? = null,
@@ -612,6 +617,7 @@ internal fun MirrorRoomInfoPage(
                         message.kind == Message.Kind.IMAGE && !message.imagePath.isNullOrBlank() &&
                             app.pulse.core.media.AnuxeveGif.remotePath(message.imagePath) == null
                     }.sortedByDescending { it.createdAt },
+                    visibleMessages = readable.size,
                     linkedMessages = readable.count { INFO_LINK_REGEX.containsMatchIn(it.body) },
                 )
             }.catch { error -> if (error is CancellationException) throw error else emit(null) }
@@ -632,6 +638,9 @@ internal fun MirrorRoomInfoPage(
             initialValue = app.pulse.domain.model.PersonalScreenPrivacy())
     }
 
+    var moreContact by remember(repository, conversationId, statsEpoch) { mutableStateOf(false) }
+    var showPhotoPolicy by remember(repository, conversationId, statsEpoch) { mutableStateOf(false) }
+    val photoPolicy = app.pulse.ui.media.LocalChatPhotoDownload.current
     // row/UI state
     var ttlOpen by remember { mutableStateOf(false) }
     var slowOpen by remember { mutableStateOf(false) }
@@ -1188,7 +1197,7 @@ internal fun MirrorRoomInfoPage(
     val title = if (isGroup) {
         conversation?.title?.takeIf { it.isNotBlank() } ?: "Group"
     } else {
-        other?.name ?: "Chat"
+        other?.name?.takeIf { it.isNotBlank() } ?: conversation?.title?.takeIf { it.isNotBlank() } ?: "Chat"
     }
     val mutedUntilIso = meta?.myMutedUntilIso
     val isMuted = mutedUntilIso != null && (MirrorRoomInstant(mutedUntilIso)?.isAfter(Instant.now()) == true)
@@ -1203,6 +1212,12 @@ internal fun MirrorRoomInfoPage(
         text
     }
     val directoryById = remember(directory) { directory.associateBy { it.id } }
+    val peerHandle = peerId?.let { directoryById[it]?.handle?.trim()?.removePrefix("@") }?.takeIf { it.isNotBlank() }
+    val sharedRooms = remember(peerId, conversation, conversations, viewerId, meta?.dmBlocked, statsEpoch) {
+        if (peerId == null || conversation == null || meta?.dmBlocked != false || statsEpoch == null) null else conversations.filter { row ->
+            row.memberIds.contains(peerId) || row.members.any { it.id == peerId }
+        }
+    }
     val memberQuery = memberFilter.trim().lowercase(Locale.getDefault())
     val visibleMembers = if (members.size <= 8 || memberQuery.isEmpty()) {
         members
@@ -1223,6 +1238,8 @@ internal fun MirrorRoomInfoPage(
 
     val appearance = app.pulse.ui.LocalPulseUiTheme.current
     val detailsGround = if (app.pulse.ui.LocalPulseHighContrast.current) Modifier.background(MirrorArt.Bg)
+        else if (!isGroup) Modifier.background(Brush.verticalGradient(0f to Color(0xFF8C6B60), .18f to Color(0xFF594342),
+            .39f to Color(0xFF251B1A), .60f to Color.Black))
         else Modifier.background(Brush.verticalGradient(0f to Color(0xFF654E45), .26f to Color(0xFF211917), .48f to MirrorArt.Bg))
     val galleryProtected = (everyonePrivacyLocal ?: meta?.screenPrivacy) != false ||
         (myPrivacyLocal ?: personalPrivacy.on ?: meta?.myScreenPrivacy) != false
@@ -1260,12 +1277,26 @@ internal fun MirrorRoomInfoPage(
                 ) {
                     MirrorLucideIcon("LChevronLeft", tint = MirrorArt.TextSoft, modifier = Modifier.size(19.dp), description = "Back to conversation")
                 }
-                Text(
-                    if (isGroup) "Group info" else "Chat info",
-                    color = MirrorArt.Text,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Bold,
-                )
+                if (isGroup) {
+                    Text("Group info", color = MirrorArt.Text, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                } else if (peerId != null && peerId != viewerId) {
+                    Spacer(Modifier.weight(1f))
+                    Box {
+                        Box(Modifier.size(44.dp).clip(CircleShape).background(MirrorArt.White10)
+                            .clickable(role = Role.Button, onClickLabel = "Contact options") { moreContact = true },
+                            contentAlignment = Alignment.Center) {
+                            MirrorLucideIcon("LKebab", tint = BotanicalChrome.text, modifier = Modifier.size(18.dp), description = "Contact options")
+                        }
+                        androidx.compose.material3.DropdownMenu(expanded = moreContact, onDismissRequest = { moreContact = false }) {
+                            androidx.compose.material3.DropdownMenuItem(text = { Text("Contact profile & safety") }, onClick = {
+                                moreContact = false; onOpenUser(peerId)
+                            })
+                            androidx.compose.material3.DropdownMenuItem(text = { Text("Bookmarked messages") }, onClick = {
+                                moreContact = false; onOpenBookmarks()
+                            })
+                        }
+                    }
+                }
             }
 
             // inline note rail (web toast parity)
@@ -1349,8 +1380,8 @@ internal fun MirrorRoomInfoPage(
                             groupId = "",
                             online = other != null && presence.contains(other.id),
                             showPresence = true,
-                            sizeDp = 64,
-                            cornerDp = 32,
+                            sizeDp = 80,
+                            cornerDp = 40,
                             photo = other?.avatar ?: conversation?.avatar,
                             avatarSubject = peerId,
                         )
@@ -1382,11 +1413,7 @@ internal fun MirrorRoomInfoPage(
                                 )
                             } else {
                                 Text(
-                                    when {
-                                        other == null -> "Direct chat"
-                                        presence.contains(other.id) -> "Online now"
-                                        else -> "Offline"
-                                    },
+                                    peerHandle?.let { "@$it" } ?: "Direct chat",
                                     color = MirrorArt.Faint,
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.Medium,
@@ -1455,17 +1482,25 @@ internal fun MirrorRoomInfoPage(
 
                 // These are counts from locally readable history, not a fetch of the full conversation.
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    InfoStatTile("Loaded photos", sharedHistory?.photos?.size, Modifier.weight(1f))
-                    InfoStatTile("Loaded links", sharedHistory?.linkedMessages, Modifier.weight(1f))
-                    InfoStatTile("Pinned", pinnedCount, Modifier.weight(1f))
+                    if (isGroup) {
+                        InfoStatTile("Loaded photos", sharedHistory?.photos?.size, Modifier.weight(1f))
+                        InfoStatTile("Loaded links", sharedHistory?.linkedMessages, Modifier.weight(1f))
+                        InfoStatTile("Pinned", pinnedCount, Modifier.weight(1f))
+                    } else {
+                        InfoStatTile("Messages", sharedHistory?.visibleMessages, Modifier.weight(1f))
+                        InfoStatTile("Groups", sharedRooms?.count { it.kind == Conversation.Kind.GROUP && !it.isChannel }, Modifier.weight(1f))
+                        InfoStatTile("Spaces", sharedRooms?.count { it.kind == Conversation.Kind.SPACE }, Modifier.weight(1f))
+                    }
                 }
-                if (pinReadFailed) {
+                if (!isGroup) Text("Loaded messages · groups and spaces in common in your inbox",
+                    color = BotanicalChrome.muted, fontSize = 11.sp, lineHeight = 14.sp, modifier = Modifier.padding(top = 4.dp))
+                if (pinReadFailed && isGroup) {
                     app.pulse.ui.PulseRecoveryNotice(message = "The pinned count is unavailable.",
                         actionLabel = "Retry pinned count", onAction = { scope.launch { refreshPinned() } }, pinnedDark = true)
                 }
 
                 Spacer(Modifier.height(10.dp))
-                InfoSharedPhotos(sharedHistory?.photos, onOpen = { selectedPhotoId = it.id })
+                InfoSharedPhotos(sharedHistory?.photos, contact = !isGroup, onOpen = { selectedPhotoId = it.id })
                 Spacer(Modifier.height(10.dp))
 
                 // actions card
@@ -1495,13 +1530,13 @@ internal fun MirrorRoomInfoPage(
                         }
                     }
                     else -> meta?.let { m ->
-                        InfoGlassCard(Modifier.fillMaxWidth().padding(6.dp)) {
+                        InfoGlassCard(Modifier.fillMaxWidth().padding(6.dp), cornerRadius = if (isGroup) 24.dp else 14.dp) {
                             // a. MUTE - real per-user watermark presets
                             InfoPressableRow {
                                 if (isMuted) {
                                     MirrorLucideIcon("LVolumeX", tint = MirrorArt.Accent2, modifier = Modifier.size(16.dp))
                                 } else {
-                                    MirrorLucideIcon("LBellOff", tint = MirrorArt.Faint, modifier = Modifier.size(16.dp))
+                                    MirrorLucideIcon("LBell", tint = MirrorArt.Faint, modifier = Modifier.size(16.dp))
                                 }
                                 Spacer(Modifier.width(12.dp))
                                 Column(Modifier.weight(1f)) {
@@ -1535,6 +1570,21 @@ internal fun MirrorRoomInfoPage(
                                 }
                             }
 
+                            if (!isGroup) {
+                                InfoReferenceAction("LImage", "Media visibility", "Photo previews · all chats on this device") {
+                                    showPhotoPolicy = !showPhotoPolicy
+                                }
+                                if (showPhotoPolicy) {
+                                    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp),
+                                        horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                                        listOf("any" to "Any network", "unmetered" to "Unmetered", "manual" to "Manual").forEach { (value, label) ->
+                                            InfoGlassChip(label, amber = photoPolicy == value) { onPhotoPolicy(value) }
+                                        }
+                                    }
+                                    if (photoPolicyFailed) Text("Couldn’t save the photo setting.", color = InfoInk.Rose, fontSize = 12.sp)
+                                }
+                                InfoReferenceAction("LBookmark", "Bookmarked", "Saved messages from this chat", onOpenBookmarks)
+                            }
                             // b. DISAPPEARING - tap-to-commit TTL stops
                             InfoPressableRow {
                                 Row(Modifier.fillMaxWidth()) {
@@ -2171,7 +2221,20 @@ internal fun MirrorRoomInfoPage(
 }
 
 @Composable
-private fun InfoSharedPhotos(photos: List<Message>?, onOpen: (Message) -> Unit) {
+private fun InfoReferenceAction(icon: String, title: String, subtitle: String, onClick: () -> Unit) {
+    InfoPressableRow(onClick = onClick) {
+        MirrorLucideIcon(icon, tint = BotanicalChrome.text, modifier = Modifier.size(17.dp))
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text(title, color = BotanicalChrome.text, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+            Text(subtitle, color = BotanicalChrome.muted, fontSize = 11.sp, lineHeight = 14.sp)
+        }
+        MirrorLucideIcon("LChevronRight", tint = BotanicalChrome.muted, modifier = Modifier.size(15.dp))
+    }
+}
+
+@Composable
+private fun InfoSharedPhotos(photos: List<Message>?, contact: Boolean, onOpen: (Message) -> Unit) {
     var expanded by remember { mutableStateOf(false) }
     val canExpand = (photos?.size ?: 0) > 4
     InfoGlassCard(Modifier.fillMaxWidth(), cornerRadius = 14.dp) {
@@ -2183,7 +2246,7 @@ private fun InfoSharedPhotos(photos: List<Message>?, onOpen: (Message) -> Unit) 
             ).padding(horizontal = 10.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("Shared photos", color = BotanicalChrome.text, fontSize = 13.sp,
+            Text(if (contact) "Media and photos" else "Shared photos", color = BotanicalChrome.text, fontSize = 13.sp,
                 fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
             if (canExpand) {
                 MirrorLucideIcon(if (expanded) "LChevronDown" else "LChevronRight",
@@ -2199,7 +2262,7 @@ private fun InfoSharedPhotos(photos: List<Message>?, onOpen: (Message) -> Unit) 
                 horizontalArrangement = Arrangement.spacedBy(3.dp)) {
                 photos.take(4).forEachIndexed { index, photo ->
                     val remaining = if (index == 3 && canExpand) photos.size - index else 0
-                    InfoPhotoTile(photo, Modifier.weight(1f).height(80.dp), remaining) {
+                    InfoPhotoTile(photo, Modifier.weight(1f).height(if (contact) 102.dp else 80.dp), remaining) {
                         if (remaining > 0) expanded = true else onOpen(photo)
                     }
                 }

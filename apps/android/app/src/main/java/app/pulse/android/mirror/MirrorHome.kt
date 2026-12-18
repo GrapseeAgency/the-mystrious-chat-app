@@ -249,7 +249,7 @@ internal fun MirrorHome(
     onSearchQuery: (String) -> Unit,
     onCloseSearch: () -> Unit,
     onOpenSearch: () -> Unit,
-    onNotifications: () -> Unit,
+    onPhotoStory: () -> Unit,
     pendingRequests: Int,
     onKebab: () -> Unit,
     filter: MirrorFilter,
@@ -304,7 +304,8 @@ internal fun MirrorHome(
     // The final row clears the floating dock and the system navigation inset.
     val homeSurface = if (botanicalAppearance(app.pulse.ui.LocalPulseUiTheme.current) == null &&
         !app.pulse.ui.LocalPulseHighContrast.current) {
-        Modifier.background(Brush.verticalGradient(0f to Color(0xFF6C5044), .33f to Color(0xFF261A16), .68f to MirrorArt.Bg))
+        Modifier.background(Brush.verticalGradient(0f to Color(0xFF8B675D), .24f to Color(0xFF4A3735),
+            .46f to Color(0xFF231916), .75f to Color(0xFF110D0C), 1f to Color.Black))
     } else Modifier
     LazyColumn(
         state = rememberLazyListState(),
@@ -313,7 +314,7 @@ internal fun MirrorHome(
             .then(homeSurface)
             .statusBarsPadding(),
         contentPadding = PaddingValues(
-            bottom = 76.dp +
+            bottom = 84.dp +
                 WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding(),
         ),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -384,27 +385,27 @@ internal fun MirrorHome(
                             .fillMaxWidth()
                             .padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(2.dp),
+                        horizontalArrangement = Arrangement.spacedBy(5.dp),
                     ) {
                         Text(
                             "Chats",
                             color = MirrorArt.Text,
-                            fontSize = 24.sp,
-                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 26.sp,
+                            fontWeight = FontWeight.Medium,
                             modifier = Modifier
                                 .weight(1f)
                                 .padding(start = 4.dp),
                         )
                         MirrorHeaderIconButton("LSearch", "Search chats and messages", onOpenSearch)
+                        MirrorHeaderIconButton("LCamera", "Create photo update", onPhotoStory)
                         Box {
-                            val label = if (pendingRequests > 0) "Notifications, $pendingRequests pending requests" else "Notifications"
-                            MirrorHeaderIconButton("LBell", label, onNotifications)
+                            val label = if (pendingRequests > 0) "More options, $pendingRequests pending requests" else "More options"
+                            MirrorHeaderIconButton("LKebab", label, onKebab)
                             if (pendingRequests > 0) Box(
                                 Modifier.align(Alignment.TopEnd).padding(5.dp).size(7.dp)
                                     .clip(CircleShape).background(Color(0xFFEF575B)),
                             )
                         }
-                        MirrorHeaderIconButton("LKebab", "More options", onKebab)
                     }
 
                     val ownStory = stories.firstOrNull { it.isYou }
@@ -694,13 +695,13 @@ internal fun MirrorStoryCardCell(story: MirrorStoryCard, repository: PulseReposi
         else -> "View stories by " + story.label
     }
     Column(
-        Modifier.width(47.dp).clip(RoundedCornerShape(16.dp))
+        Modifier.width(57.dp).clip(RoundedCornerShape(16.dp))
             .clickable(onClickLabel = actionLabel, role = androidx.compose.ui.semantics.Role.Button, onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(
             Modifier
-                .size(width = 44.dp, height = 57.dp)
+                .size(width = 53.dp, height = 67.dp)
                 .clip(RoundedCornerShape(9.dp))
                 .border(
                     width = if (creationOnly) 0.dp else if (story.unseen) 2.dp else 1.dp,
@@ -801,12 +802,12 @@ internal fun MirrorStoryCardCell(story: MirrorStoryCard, repository: PulseReposi
 @Composable
 private fun MirrorAddStoryCell(onAdd: () -> Unit) {
     Column(
-        Modifier.width(50.dp).clip(RoundedCornerShape(16.dp))
+        Modifier.width(57.dp).clip(RoundedCornerShape(16.dp))
             .clickable(onClickLabel = "Add story", role = androidx.compose.ui.semantics.Role.Button, onClick = onAdd),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(
-            Modifier.size(width = 44.dp, height = 57.dp).clip(RoundedCornerShape(9.dp)).background(MirrorArt.Chip),
+            Modifier.size(width = 53.dp, height = 67.dp).clip(RoundedCornerShape(9.dp)).background(MirrorArt.Chip),
             contentAlignment = Alignment.Center,
         ) {
             MirrorLucideIcon("LPlus", tint = MirrorArt.Text, modifier = Modifier.size(20.dp), strokeWidth = 2.2f)
@@ -1070,9 +1071,9 @@ private fun MirrorConversationRow(
                     },
                     onLongClick = onOptions,
                 )
-                .padding(horizontal = 2.dp, vertical = 7.dp),
+                .padding(horizontal = 2.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(9.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             MirrorAvatar(
                 name = row.title,
@@ -1081,9 +1082,8 @@ private fun MirrorConversationRow(
                 groupId = row.id,
                 online = row.online,
                 showPresence = !row.isGroup,
-                sizeDp = 44,
-                // web: DMs are full circles, groups corner = max(10, size*0.28) = 14
-                cornerDp = 22,
+                sizeDp = 48,
+                cornerDp = 24,
                 photo = if (row.isGroup) row.groupPhoto else row.avatarPath,
                 avatarSubject = row.avatarSubject,
             )

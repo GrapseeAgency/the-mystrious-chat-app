@@ -26,7 +26,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.semantics
@@ -52,34 +51,39 @@ internal fun MirrorDock(
     modifier: Modifier = Modifier,
 ) {
     val inCapsule = !callsSelected && !updatesSelected
+    val onProfile = inCapsule && activeTab == MirrorTab.Profile
+    val reference = botanicalAppearance(app.pulse.ui.LocalPulseUiTheme.current) == null &&
+        !app.pulse.ui.LocalPulseHighContrast.current
+    val surface = if (reference) Color(0xF0262322) else BotanicalChrome.panel
     Row(
         modifier.navigationBarsPadding().padding(horizontal = 12.dp, vertical = 6.dp)
-            .widthIn(max = 272.dp).fillMaxWidth(),
+            .widthIn(max = 342.dp).fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Row(
-            Modifier.weight(1f).clip(CircleShape).background(BotanicalChrome.panel)
+            Modifier.weight(1f).clip(CircleShape).background(surface)
                 .border(1.dp, BotanicalChrome.border, CircleShape).padding(horizontal = 3.dp, vertical = 2.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            MirrorDockItem(MirrorTab.Chats, "Chats", inCapsule && activeTab == MirrorTab.Chats, unread,
+            MirrorDockItem(MirrorTab.Chats, "Instant Chat", inCapsule && activeTab == MirrorTab.Chats, unread,
                 onTab, Modifier.weight(1f), DockIconStyle.CLASSIC)
-            MirrorDockItem(MirrorTab.Chats, "Calls", callsSelected, 0, { onCalls() },
+            MirrorDockItem(MirrorTab.Chats, "Call", callsSelected, 0, { onCalls() },
                 Modifier.weight(1f), DockIconStyle.CLASSIC, glyph = "PPhone")
             MirrorDockItem(MirrorTab.Chats, "Updates", updatesSelected, 0, { onUpdates() },
                 Modifier.weight(1f), DockIconStyle.CLASSIC, glyph = "LOrbit")
             MirrorDockItem(MirrorTab.Contacts, "Explore", inCapsule && activeTab == MirrorTab.Contacts, 0,
-                onTab, Modifier.weight(1f), DockIconStyle.CLASSIC)
+                onTab, Modifier.weight(1f), DockIconStyle.CLASSIC, glyph = "LCompass")
         }
         Box(
-            Modifier.size(46.dp).clip(CircleShape)
-                .background(Brush.linearGradient(listOf(Color(0xFFFA9D5A), Color(0xFFF36429))))
-                .semantics { role = Role.Tab; contentDescription = "Profile"; selected = inCapsule && activeTab == MirrorTab.Profile }
+            Modifier.size(54.dp).clip(CircleShape)
+                .background(if (onProfile) BotanicalChrome.selectionLow else surface)
+                .border(1.dp, if (onProfile) BotanicalChrome.text else BotanicalChrome.border, CircleShape)
+                .semantics { role = Role.Tab; contentDescription = "Profile"; selected = onProfile }
                 .mirrorPressClick(onClick = { onTab(MirrorTab.Profile) }),
             contentAlignment = Alignment.Center,
         ) {
-            MirrorPhosphorIcon("PProfile", tint = Color.White, modifier = Modifier.size(21.dp))
+            MirrorLucideIcon("LPlus", tint = BotanicalChrome.text, modifier = Modifier.size(21.dp), strokeWidth = 1.7f)
         }
     }
 }
@@ -136,7 +140,7 @@ private fun MirrorDockItem(
     )
     Box(
         modifier
-            .heightIn(min = 46.dp)
+            .heightIn(min = 50.dp)
             .clip(CircleShape)
             .background(if (active) BotanicalChrome.selectionLow else Color.Transparent)
             .semantics {
@@ -153,7 +157,7 @@ private fun MirrorDockItem(
                     .graphicsLayer { scaleX = iconScale; scaleY = iconScale }
                 when (glyph) {
                     "PPhone" -> MirrorPhosphorIcon(glyph, tint = tint, modifier = art)
-                    "LOrbit" -> MirrorLucideIcon(glyph, tint = tint, modifier = art)
+                    "LOrbit", "LCompass" -> MirrorLucideIcon(glyph, tint = tint, modifier = art)
                     else -> MirrorCapsuleNavigationGlyph(tab, iconStyle, tint, art)
                 }
                 // web badge pop: scale 0.4 -> 1 (bouncy) on appear, swap on change
@@ -189,7 +193,8 @@ private fun MirrorDockItem(
                 }
             }
             Spacer(Modifier.height(2.dp))
-            Text(label, color = tint, fontSize = 9.sp, fontWeight = FontWeight.Medium,maxLines=1)
+            Text(label, color = tint, fontSize = 10.sp, lineHeight = 11.sp, fontWeight = FontWeight.Medium,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 2)
         }
     }
 }

@@ -9,6 +9,7 @@ struct PulseAttentionMenu: UIViewRepresentable {
     let enabled: Bool
     let makeMenu: () -> UIMenu
     let visibilityChanged: (Bool) -> Void
+    let integrated: Bool
 
     @Environment(\.pulseBotanicalTheme) private var theme
     @Environment(\.colorScheme) private var scheme
@@ -16,12 +17,13 @@ struct PulseAttentionMenu: UIViewRepresentable {
     @Environment(\.pulseRaisedContrast) private var raised
 
     init(symbol: String, title: String, enabled: Bool, makeMenu: @escaping () -> UIMenu,
-         visibilityChanged: @escaping (Bool) -> Void) {
+         visibilityChanged: @escaping (Bool) -> Void, integrated: Bool = false) {
         self.symbol = symbol
         self.title = title
         self.enabled = enabled
         self.makeMenu = makeMenu
         self.visibilityChanged = visibilityChanged
+        self.integrated = integrated
     }
 
     func makeUIView(context: Context) -> PulseAttentionMenuButton {
@@ -44,11 +46,16 @@ struct PulseAttentionMenu: UIViewRepresentable {
             button.backgroundColor = dark ? UIColor.white.withAlphaComponent(0.08) : .secondarySystemBackground
             button.layer.borderColor = (dark ? UIColor.white : .black).withAlphaComponent(strong ? 0.8 : 0.18).cgColor
         }
-        button.layer.borderWidth = strong ? 2 : 1
+        if integrated {
+            button.backgroundColor = .clear
+            button.layer.borderWidth = 0
+        } else {
+            button.layer.borderWidth = strong ? 2 : 1
+        }
         button.accessibilityLabel = title
         button.visibilityChanged = visibilityChanged
         button.setImage(UIImage(systemName: symbol,
-            withConfiguration: UIImage.SymbolConfiguration(pointSize: 22, weight: .medium)), for: .normal)
+            withConfiguration: UIImage.SymbolConfiguration(pointSize: integrated ? 17 : 22, weight: .medium)), for: .normal)
         button.menu = makeMenu()
         button.isEnabled = enabled
         if !enabled { button.contextMenuInteraction?.dismissMenu() }

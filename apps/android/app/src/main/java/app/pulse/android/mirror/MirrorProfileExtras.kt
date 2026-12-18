@@ -160,6 +160,7 @@ internal fun MirrorSavedSheet(
     viewerId: String,
     onOpenConversation: (String, String) -> Unit,
     onDismiss: () -> Unit,
+    conversationFilter: String? = null,
 ) {
     val epoch = repository.attachmentSessionKey()
     val account = remember(repository, epoch) { repository.boundToCurrentAccount() }
@@ -171,7 +172,8 @@ internal fun MirrorSavedSheet(
     var previous by remember(epoch) { mutableStateOf(emptyList<String?>()) }
     var selected by remember(epoch) { mutableStateOf<List<String>?>(null) }
     val libraryFlow = remember(account, selected) { account.observeSavedPage(selected) }
-    val list by libraryFlow.collectAsStateWithLifecycle(initialValue = emptyList())
+    val pageItems by libraryFlow.collectAsStateWithLifecycle(initialValue = emptyList())
+    val list = if (conversationFilter == null) pageItems else pageItems.filter { it.conversationId == conversationFilter }
     var loading by remember(epoch) { mutableStateOf(true) }
     var error by remember(epoch) { mutableStateOf<String?>(null) }
     var retry by remember(epoch) { mutableStateOf(0) }
@@ -304,6 +306,7 @@ internal fun MirrorSavedSheet(
                         error ?: when {
                             next != null || previous.isNotEmpty() -> "No saved messages on this page. Browse another page."
                             cachedPage -> "No cached saved messages. Connect to refresh your library."
+                            conversationFilter != null -> "No bookmarked messages in this chat on this page."
                             else -> "Long-press a message in any chat and choose Save message."
                         },
                         color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7),
