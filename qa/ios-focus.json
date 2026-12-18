@@ -1,8 +1,8 @@
 {
   "nativeSource": "1293b46aea786e01265d5c8b2b1a7c395a719909",
   "scenes": [
-    "contact"
+    "sticker"
   ],
   "runtime": "closest-installed-to-simulator-sdk",
-  "reason": "Verify the centered direct-contact identity and decoded gallery; store normal XCTest evidence before finalization."
+  "reason": "Verify initial tail positioning and genuine input/voice controls; preserve readiness separately from the normal screenshot."
 }
