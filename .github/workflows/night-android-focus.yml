@@ -88,7 +88,13 @@ jobs:
             done
           ) > "proof/process-and-memory-$NATIVE_SCENE.txt" 2>&1 &
           sampler_pid=$!
-          trap 'kill "$sampler_pid" 2>/dev/null || true; timeout 5s adb logcat -b crash -d -t 160 > "proof/last-guest-crash-$NATIVE_SCENE.txt" 2>/dev/null || true' EXIT
+          guest_pid=""
+          if [[ "$NATIVE_SCENE" == narrow ]]; then
+            # Emulator only. Capture bounded lifecycle/crash events live, not personal messages or complete logcat.
+            (timeout 280s adb logcat -v threadtime -b crash -b events -b system AndroidRuntime:E ActivityManager:I ActivityTaskManager:I lmkd:I lowmemorykiller:I am_crash:I am_proc_died:I am_kill:I am_low_memory:I "*:S" | head -c 196608) > proof/narrow-guest-lifecycle.txt 2>/dev/null &
+            guest_pid=$!
+          fi
+          trap 'kill "$sampler_pid" 2>/dev/null || true; if [[ -n "$guest_pid" ]]; then kill "$guest_pid" 2>/dev/null || true; fi; timeout 5s adb logcat -b crash -d -t 160 > "proof/last-guest-crash-$NATIVE_SCENE.txt" 2>/dev/null || true' EXIT
           if [[ "$NATIVE_SCENE" == offline-media ]]; then
             python3 apps/android/ci/reference_offline_media.py --output proof/offline-media
           elif [[ "$NATIVE_SCENE" == narrow ]]; then
