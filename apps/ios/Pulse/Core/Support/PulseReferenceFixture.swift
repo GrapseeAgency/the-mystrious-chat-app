@@ -153,13 +153,28 @@ enum PulseReferenceFixture {
 
     private static func stories() -> [[String: Any]] {
         let now = Date()
-        return (1...5).map { i in
-            ["user": people[i].wire, "mine": false, "allSeen": i % 3 == 0, "stories": [[
-                "id": "reference-story-\(i)", "kind": "image", "imagePath": "/api/uploads/" + asset(5 + i),
-                "createdAt": stamp(now.addingTimeInterval(-Double(i) * 60)),
-                "expiresAt": stamp(now.addingTimeInterval(12 * 3600)), "viewedByMe": i % 3 == 0
-            ]]]
+        let expiresAt = stamp(now.addingTimeInterval(12 * 3600))
+        var groups: [[String: Any]] = []
+        for index in 1...5 {
+            let seen = index % 3 == 0
+            let createdAt = stamp(now.addingTimeInterval(-Double(index) * 60))
+            let story: [String: Any] = [
+                "id": "reference-story-\(index)",
+                "kind": "image",
+                "imagePath": "/api/uploads/" + asset(5 + index),
+                "createdAt": createdAt,
+                "expiresAt": expiresAt,
+                "viewedByMe": seen
+            ]
+            let group: [String: Any] = [
+                "user": people[index].wire,
+                "mine": false,
+                "allSeen": seen,
+                "stories": [story]
+            ]
+            groups.append(group)
         }
+        return groups
     }
 
     struct Response {
@@ -199,9 +214,14 @@ enum PulseReferenceFixture {
                 return json(["inboxVersion": 1, "ownerId": owner, "complete": true,
                     "conversations": roomIDs.compactMap(room)])
             case "/api/stories":
-                return json(["hasMore": false, "groups": stories(),
-                    "scope": ["version": 1, "ownerId": owner, "requestCursor": query["cursor"] ?? "",
-                              "limit": Int(query["limit"] ?? "") ?? 60, "includeVideo": true]])
+                let scope: [String: Any] = [
+                    "version": 1,
+                    "ownerId": owner,
+                    "requestCursor": query["cursor"] ?? "",
+                    "limit": Int(query["limit"] ?? "") ?? 60,
+                    "includeVideo": true
+                ]
+                return json(["hasMore": false, "groups": stories(), "scope": scope])
             case "/api/folders":
                 return json(["folderVersion": 1, "userId": owner, "folders": []])
             case "/api/calls":
