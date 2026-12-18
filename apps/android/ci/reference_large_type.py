@@ -69,14 +69,12 @@ def main():
             rr.adb('shell','am','start','-n',rr.PKG+'/app.pulse.android.MainActivity')
             for _ in range(10):
                 r=rr.screen()
+                if rr.deny_startup_permission(r):continue
                 if rr.find(r,'Open group Field Notes Crew') is not None:break
-                for permission in ('Don’t allow',"Don't allow",'Deny'):
-                    if rr.find(r,permission) is not None:rr.tap(permission);break
-                else:
-                    if rr.find(r,'Enter demo as Anuxeve Demo') is not None:rr.tap('Enter demo as Anuxeve Demo')
-                    elif rr.find(r,'Instant Chat') is not None:rr.tap('Instant Chat')
-                    elif rr.find(r,'Back to chats') is not None:rr.tap('Back to chats')
-                    else:time.sleep(.6)
+                if rr.find(r,'Enter demo as Anuxeve Demo') is not None:rr.tap('Enter demo as Anuxeve Demo')
+                elif rr.find(r,'Instant Chat') is not None:rr.tap('Instant Chat')
+                elif rr.find(r,'Back to chats') is not None:rr.tap('Back to chats')
+                else:time.sleep(.6)
         dock=['Instant Chat','Call','Updates','Explore','Profile']
         r=rr.require('Open group Field Notes Crew',*dock);capture('narrow-home',r)
         report['states']['home']=hit_rects(r,dock)

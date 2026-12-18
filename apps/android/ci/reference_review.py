@@ -150,13 +150,29 @@ def launch_native():
     result=adb('shell','am','start','-W','-n',PKG+'/app.pulse.android.MainActivity')
     if 'Error' in result or 'Exception' in result: raise RuntimeError('Native activity launch failed: '+result[:700])
 
+def deny_startup_permission(root):
+    """AOSP and Google permission controllers localize/capitalize button text.
+    At enrollment this is the optional notification prompt. Never press Allow
+    and never treat a similarly worded app view as an OS permission surface."""
+    controllers={'com.android.permissioncontroller','com.google.android.permissioncontroller'}
+    for n in root.iter('node'):
+        owner=n.get('package','')
+        if owner not in controllers:continue
+        rid=n.get('resource-id','')
+        denied=rid in {pkg+':id/permission_deny_button' for pkg in controllers}
+        fallback=any(t.casefold().replace('’',"'") in ("don't allow",'deny') for t in labels(n))
+        if not (denied or fallback):continue
+        x,y,xx,yy=map(int,re.findall(r'-?\d+',n.get('bounds','')))
+        if xx<=x or yy<=y:continue
+        adb('shell','input','tap',str((x+xx)//2),str((y+yy)//2));time.sleep(.65);return True
+    return False
+
 def startup(preferred,timeout=105):
     """Only recover from the identified OS launcher ANR, never an app ANR."""
     end=time.monotonic()+timeout;dismissals=0;relaunches=0;r=ET.Element('hierarchy')
     while time.monotonic()<end:
         try:r=screen(timeout=min(12,max(1,end-time.monotonic())))
         except RuntimeError:continue
-        if find(r,preferred) is not None:return
         rows=[(n,txt) for n in r.iter('node') for txt in labels(n)]
         crash=[txt for _,txt in rows if "isn't responding" in txt.lower() or "isn’t responding" in txt.lower() or 'keeps stopping' in txt.lower()]
         if crash:
@@ -167,11 +183,8 @@ def startup(preferred,timeout=105):
             x,y,xx,yy=map(int,re.findall(r'-?\d+',button.get('bounds')))
             adb('shell','input','tap',str((x+xx)//2),str((y+yy)//2));dismissals+=1
             time.sleep(1.5);launch_native();continue
-        perm=next((n for n,t in rows if t in ("Don’t allow","Don't allow","Deny") and
-            'permissioncontroller' in n.get('package','')),None)
-        if perm is not None:
-            x,y,xx,yy=map(int,re.findall(r'-?\d+',perm.get('bounds')))
-            adb('shell','input','tap',str((x+xx)//2),str((y+yy)//2));time.sleep(.65);continue
+        if deny_startup_permission(r):continue
+        if find(r,preferred) is not None:return
         if rows and all(n.get('package','') in ('com.google.android.apps.nexuslauncher','com.android.launcher3','com.android.systemui') for n,_ in rows):
             crashes=adb('logcat','-b','crash','-d','-t','50')
             if 'Process: '+PKG in crashes:raise RuntimeError('The review app crashed: '+crashes[-2400:])
