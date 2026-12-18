@@ -1,0 +1,5 @@
+{
+  "build_run": 50364105888,
+  "source": "ba8471517e29bd0c8ba6695e1bacc92fd53a9825",
+  "reason": "Retry same checksummed native APK with verified launch readiness; do not treat system launcher errors as application assertions."
+}
