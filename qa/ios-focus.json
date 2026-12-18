@@ -1,7 +1,8 @@
 {
   "nativeSource": "d057449eae56336bbf1b1422184f1b20dbc6b544",
   "scenes": [
-    "sticker"
+    "contact"
   ],
-  "reason": "Verify real first-open tail or unread anchor after signed hydration, older photo clipping, and true UIKit composing, independently at regular width."
+  "runtime": "current-installed",
+  "reason": "Independently preserve full contact native behavior and optical proof on regular iPhone after real initial-scroll correction."
 }
