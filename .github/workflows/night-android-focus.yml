@@ -14,10 +14,22 @@ jobs:
       run: ${{ steps.manifest.outputs.run }}
       sha: ${{ steps.manifest.outputs.sha }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Read only required QA files at this exact workflow commit
+        uses: actions/github-script@v7
         with:
-          sparse-checkout: qa
-          persist-credentials: false
+          retries: 2
+          script: |
+            const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
+            const files = ["qa/android-focus.json"];
+            for (const filename of files) {
+              const {data} = await github.rest.repos.getContent({...context.repo, path: filename, ref: context.sha});
+              if (data.type !== 'file' || data.encoding !== 'base64' || data.size > 256000) throw Error('Unexpected QA source: ' + filename);
+              const body = Buffer.from(data.content, 'base64');
+              const computed = crypto.createHash('sha1').update('blob ' + body.length + '\u0000').update(body).digest('hex');
+              if (body.length !== data.size || computed !== data.sha) throw Error('Bad QA blob: ' + filename);
+              fs.mkdirSync(path.dirname(filename), {recursive:true});
+              fs.writeFileSync(filename, body);
+            }
       - id: manifest
         run: |
           python3 - <<'PY'
@@ -43,12 +55,22 @@ jobs:
     env:
       NATIVE_SCENE: ${{ matrix.scene }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Read only required QA files at this exact workflow commit
+        uses: actions/github-script@v7
         with:
-          sparse-checkout: |
-            apps/android/ci
-            qa
-          persist-credentials: false
+          retries: 2
+          script: |
+            const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
+            const files = ["qa/android-focus.json","apps/android/ci/reference_review.py","apps/android/ci/reference_large_type.py","apps/android/ci/reference_offline_media.py"];
+            for (const filename of files) {
+              const {data} = await github.rest.repos.getContent({...context.repo, path: filename, ref: context.sha});
+              if (data.type !== 'file' || data.encoding !== 'base64' || data.size > 256000) throw Error('Unexpected QA source: ' + filename);
+              const body = Buffer.from(data.content, 'base64');
+              const computed = crypto.createHash('sha1').update('blob ' + body.length + '\u0000').update(body).digest('hex');
+              if (body.length !== data.size || computed !== data.sha) throw Error('Bad QA blob: ' + filename);
+              fs.mkdirSync(path.dirname(filename), {recursive:true});
+              fs.writeFileSync(filename, body);
+            }
       - uses: actions/download-artifact@v4
         with:
           name: native-android-reference-debug
