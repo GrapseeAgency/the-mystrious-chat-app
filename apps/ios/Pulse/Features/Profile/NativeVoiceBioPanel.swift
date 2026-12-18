@@ -321,7 +321,7 @@ struct NativeVoiceBioPanel: View {
                             AdaptiveProfileAudioActions {
                                 Button(visibility=="connections" ? "Publish to connections":"Save private intro") { save(settings, remove: false, keep: false) }
                                     .buttonStyle(.borderedProminent).disabled(stale)
-                                Button("Discard", role: .destructive) { candidate = nil; uploadKey = nil; candidateRevision = nil; pendingSave = nil }
+                                Button("Discard", role: .destructive) { self.candidate = nil; uploadKey = nil; candidateRevision = nil; pendingSave = nil }
                             }
                             .disabled(action != nil)
                         } else if recorder == nil && candidate == nil && settings.hasRecording && settings.visibility != visibility {
@@ -418,10 +418,10 @@ struct NativeVoiceBioPanel: View {
             receipt = nil; reviewedScope = nil
             if removalReview != nil {
                 removalReview = nil
-                error = Self.removalChanged(false)
+                self.error = Self.removalChanged(false)
             }
             if playbackSource == .intro{cancelAction();stopPlayback()}
-            if recorder != nil { error = "Couldn’t verify recording access. The new take was not kept." }
+            if recorder != nil { self.error = "Couldn’t verify recording access. The new take was not kept." }
             stopCapture(discard:false)
         }
     }
@@ -434,9 +434,9 @@ struct NativeVoiceBioPanel: View {
         let generation = UUID()
         actionGeneration = generation
         checkingCapture = true
-        action = Task {
+        action = Task { @MainActor in
             defer { if actionGeneration == generation { action = nil; checkingCapture = false } }
-            func stillHere() -> Bool {
+            @MainActor func stillHere() -> Bool {
                 owns(epoch, api) && scenePhase == .active && session.isForeground && actionGeneration == generation
             }
             let fresh: NativeVoiceBioReceipt?
@@ -630,7 +630,7 @@ struct NativeVoiceBioPanel: View {
         error=nil;playbackSource=local==nil ? .intro:.draft;playing=false;position=nil
         let generation = UUID()
         actionGeneration = generation
-        action = Task {
+        action = Task { @MainActor in
             defer {
                 if actionGeneration==generation,playbackLease === lease{stopPlayback();action=nil}
                 else{lease.finish()}
@@ -638,7 +638,7 @@ struct NativeVoiceBioPanel: View {
             do {
                 let data:Data
                 let access:RenewableProfileAudioAccess?
-                func stillOwns()->Bool {
+                @MainActor func stillOwns() -> Bool {
                     owns(epoch,api)&&scenePhase == .active&&playbackLease === lease&&lease.active &&
                         (clip==nil||receipt?.clip==clip)&&playbackSource != nil
                 }

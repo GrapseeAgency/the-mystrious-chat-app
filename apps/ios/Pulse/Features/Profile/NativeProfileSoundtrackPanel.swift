@@ -592,7 +592,7 @@ struct NativeProfileSoundtrackPanel: View {
                 draftEditLocked = false
                 draftReview = DraftReview(revision: settings.revision, visit: visit)
             } catch {
-                if here() { error = "Couldn’t prepare a new save. Your draft is unchanged." }
+                if here() { self.error = "Couldn’t prepare a new save. Your draft is unchanged." }
             }
         }
     }
@@ -728,7 +728,7 @@ struct NativeProfileSoundtrackPanel: View {
                 }
             } catch {
                 if reviewedRemoval != nil {
-                    if ownsSave() { error = removalSent ? "Removal wasn’t confirmed. Check the saved audio before trying again."
+                    if ownsSave() { self.error = removalSent ? "Removal wasn’t confirmed. Check the saved audio before trying again."
                         : "Couldn’t confirm the saved audio. No removal was sent." }
                     return
                 }
@@ -805,7 +805,7 @@ struct NativeProfileSoundtrackPanel: View {
                     try await Task.sleep(for: .milliseconds(90))
                 }
             } catch is CancellationError {} catch {
-                if current(epoch, api) { error = "The local preview couldn’t play." }
+                if current(epoch, api) { self.error = "The local preview couldn’t play." }
             }
         }
     }
@@ -826,7 +826,7 @@ struct NativeProfileSoundtrackPanel: View {
             }
             do {
                 let downloaded=try await api.profileSoundtrackBytes(subject:subject,clip:clip)
-                func stillOwns()->Bool {
+                @MainActor func stillOwns()->Bool {
                     current(epoch,api)&&scenePhase == .active&&playbackLease === lease&&lease.active&&receipt?.clip==clip
                 }
                 guard stillOwns() else{return}
@@ -1094,7 +1094,7 @@ private struct NativeProfileTrackPanel: View {
             } catch {
                 guard active(scope), fence == operation else { return }
                 adopt(nil, scope: scope, began: began)
-                error = Self.verificationFailed
+                self.error = Self.verificationFailed
                 return
             }
             guard active(scope), fence == operation else { return }

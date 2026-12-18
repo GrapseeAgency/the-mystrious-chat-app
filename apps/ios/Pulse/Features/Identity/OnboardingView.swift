@@ -1403,7 +1403,7 @@ struct AnuxeveProtectedOnboarding: View {
             avatarDraft=photo.jpeg
         }catch{
             if !Task.isCancelled,avatarPicker==item,step == .profile,
-               session.sessionGeneration==epoch,session.api.baseURL==base{error="Couldn't prepare the selected photo."}
+               session.sessionGeneration==epoch,session.api.baseURL==base{self.error="Couldn't prepare the selected photo."}
         }
     }
 
