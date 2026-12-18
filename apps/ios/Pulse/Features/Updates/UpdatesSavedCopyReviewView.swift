@@ -1,7 +1,8 @@
 import SwiftUI
 
-struct UpdateSavedCopyVisit:Identifiable {
-    let id=UUID(),epoch:UUID
+struct UpdateSavedCopyVisit: Identifiable {
+    let id = UUID()
+    let epoch: UUID
 }
 
 struct UpdatesSavedCopyReviewView:View {

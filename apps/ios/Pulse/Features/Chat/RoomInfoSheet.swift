@@ -338,6 +338,14 @@ struct RoomInfoSheet: View {
             .background(Color(white: 0.064), in: RoundedRectangle(cornerRadius: 15, style: .continuous))
     }
 
+    private var photoDownloadValue: String {
+        switch prefs.chatPhotoPolicy {
+        case .any: return "Automatic"
+        case .unmetered: return "Unmetered"
+        case .manual: return "Manual"
+        }
+    }
+
     private func primarySettings(_ detail: WireConversationSummary) -> some View {
         contactPanel {
             Menu {
@@ -353,7 +361,7 @@ struct RoomInfoSheet: View {
                     value: detail.isMutedNow ? "Muted" : nil)
             }
             Menu {
-                Picker("Auto-load photos on this device", selection: Binding(
+                Picker("Auto-load photos for all chats on this device", selection: Binding(
                     get: { prefs.chatPhotoPolicy },
                     set: { if owns(session.sessionGeneration) { prefs.setChatPhotoPolicy($0) } }
                 )) {
@@ -362,9 +370,9 @@ struct RoomInfoSheet: View {
                     Text("Manually").tag(ChatPhotoPolicy.manual)
                 }
             } label: {
-                profileRow("Media visibility", icon: "photo", value: prefs.chatPhotoPolicy == .manual ? "Manual" : "Auto-load")
+                profileRow("Photo downloads", icon: "photo", value: photoDownloadValue)
             }
-            .accessibilityHint("Changes automatic photo loading on this device")
+            .accessibilityHint("Changes automatic photo downloads for all chats on this device")
             if onOpenBookmark != nil {
                 Button { bookmarkOpen = true } label: { profileRow("Bookmarks", icon: "bookmark") }
                     .accessibilityLabel("Bookmarked messages")
@@ -694,8 +702,12 @@ struct RoomSharedPhotoSection: View {
         phase == .active && session.isForeground && (!guarded || !captureActive)
     }
 
+    private var hasMediaVisit: Bool {
+        session.recognizesRoomMediaVisit(conversationId: conversationId, entryID: model.mediaVisitID)
+    }
+
     private var readable: [WireChatMessage] {
-        guard visible, session.recognizesRoomMediaVisit(conversationId: conversationId, entryID: model.mediaVisitID) else { return [] }
+        guard visible, hasMediaVisit else { return [] }
         return model.messages.filter {
             $0.conversationId == conversationId && $0.deletedAt == nil && $0.viewOnce != true &&
             !$0.hasUnrevealedMask && $0.allowsDetachedInteractionBody && !$0.id.hasPrefix("local_") &&
@@ -714,7 +726,7 @@ struct RoomSharedPhotoSection: View {
                     if visible {
                         HStack(spacing: 5) {
                             if referenceLayout {
-                                stat("Loaded messages", value: messages.filter { $0.kind != "system" }.count,
+                                stat("Loaded messages", value: hasMediaVisit ? messages.filter { $0.kind != "system" }.count : nil,
                                     context: "in loaded history")
                                 stat("Mutual groups", value: sharedGroups?(), context: "in common in your inbox")
                                 stat("Spaces", value: nil, context: "Shared space membership is not available")
@@ -739,13 +751,15 @@ struct RoomSharedPhotoSection: View {
                                 .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
-                            .accessibilityHint(photosExpanded ? "Collapses the gallery" : "Shows all photos")
+                            .accessibilityHint(photosExpanded ? "Collapses the gallery" : "Shows all loaded photos")
                         } else {
                             Text(referenceLayout ? "Media and photos" : "Shared photos")
                         }
                         if !visible {
                             Text("Photos are hidden while this screen is captured or inactive.")
                                 .font(.caption).foregroundStyle(.secondary)
+                        } else if !hasMediaVisit {
+                            Text("Shared photos aren’t available in this view.").font(.caption).foregroundStyle(.secondary)
                         } else if photos.isEmpty {
                             Text("No photos in loaded history").font(.caption).foregroundStyle(.secondary)
                         } else if photosExpanded && photos.count > 4 {
