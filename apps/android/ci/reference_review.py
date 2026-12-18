@@ -85,20 +85,40 @@ def expose_scroll_target(label, guard):
     require(label,timeout=6)
 def snap(name, *assertions):
     r=require(*assertions)
-    time.sleep(.7)
-    data=adb('exec-out','screencap','-p',binary=True)
-    assert data[:8]==b'\x89PNG\r\n\x1a\n'
-    import struct,zlib
-    pos=8; blobs=[]
-    while pos<len(data):
-        size=struct.unpack('>I',data[pos:pos+4])[0];typ=data[pos+4:pos+8]
-        if typ==b'IDAT': blobs.append(data[pos+8:pos+8+size])
-        pos+=size+12
-    # Explicitly reject SECURE/black or otherwise blank/unrendered captures.
-    if len(set(zlib.decompress(b''.join(blobs))))<48 or len(data)<18000:raise AssertionError('Blank evidence '+name)
-    (a.output/(name+'.png')).write_bytes(data)
     (a.output/(name+'.xml')).write_bytes(ET.tostring(r))
-    snapshots[name]={'sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data)}
+    time.sleep(.7)
+    import struct,zlib
+    deadline=time.monotonic()+13;data=b'';reason='screenshot unavailable'
+    while time.monotonic()<deadline:
+        try:
+            candidate=adb('exec-out','screencap','-p',binary=True)
+            if candidate[:8]!=b'\x89PNG\r\n\x1a\n':raise ValueError('OS returned no valid PNG ('+str(len(candidate))+' bytes)')
+            pos=8;blobs=[]
+            while pos<len(candidate):
+                size=struct.unpack('>I',candidate[pos:pos+4])[0];typ=candidate[pos+4:pos+8]
+                if typ==b'IDAT':blobs.append(candidate[pos+8:pos+8+size])
+                pos+=size+12
+            if len(set(zlib.decompress(b''.join(blobs))))<48 or len(candidate)<18000:raise ValueError('blank or unrendered frame')
+            data=candidate;break
+        except (ValueError,zlib.error,struct.error,subprocess.SubprocessError) as ex:
+            reason=str(ex);time.sleep(.7)
+    if not data:
+        # Record the missing visual as a gap, not as success. Never bypass secure
+        # windows. Other independent routes and interactions still deserve testing.
+        snapshots[name]={'captureStatus':'unavailable','reason':reason,'hierarchyVerified':True,
+                         'verifiedLabels':list(assertions)}
+        try:
+            lines=adb('shell','dumpsys','window','windows').splitlines()
+            selected=[]
+            for ix,line in enumerate(lines):
+                if 'Window #' in line and PKG in line:
+                    selected.extend(lines[ix:ix+20])
+            (a.output/(name+'-window.txt')).write_text('\n'.join(selected))
+        except Exception:pass
+        return False
+    (a.output/(name+'.png')).write_bytes(data)
+    snapshots[name]={'captureStatus':'captured','hierarchyVerified':True,'verifiedLabels':list(assertions),
+                     'sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data)}
     # Normalized glass-width geometry is distinct from measured Android dp.
     device_w=int.from_bytes(data[16:20],'big');device_h=int.from_bytes(data[20:24],'big')
     if device_w<240 or device_h<=device_w:raise AssertionError('Expected portrait phone screenshot')
@@ -199,7 +219,12 @@ def command():
     p.add_argument('--disposable-emulator',action='store_true',help='Confirm the selected emulator is disposable outside Actions')
     a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
     try:
-        main();status='passed'
+        main()
+        missing=[k for k,v in snapshots.items() if v.get('captureStatus')!='captured']
+        if missing:
+            status='interactions-passed-incomplete-captures'
+            raise RuntimeError('Completed interactions. Missing genuine device captures: '+str(missing))
+        status='passed'
     except Exception:
         # Capture each diagnostic independently. A broken accessibility service or
         # secure screenshot must not erase the other evidence.
@@ -209,7 +234,8 @@ def command():
                               ('failure-crash-log.txt',lambda:adb('logcat','-b','crash','-d','-t','200').encode())]:
             try: (a.output/filename).write_bytes(read())
             except Exception:pass
-        status='failed';raise
+        if locals().get('status')!='interactions-passed-incomplete-captures':status='failed'
+        raise
     finally:
         (a.output/'review.json').write_text(json.dumps({'status':locals().get('status','failed'),'snapshots':snapshots,'assertions':checks},indent=2))
 
