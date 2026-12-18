@@ -2,12 +2,6 @@
   "build_run": 50378490934,
   "source": "94059841a399c5c4521ad166d110962db04dbff0",
   "scenes": [
-    "sticker",
-    "home",
-    "album",
-    "contact",
-    "narrow",
-    "offline-media",
     "narrow-profile"
   ],
   "expectClearDraft": true,
