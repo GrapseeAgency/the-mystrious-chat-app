@@ -251,6 +251,31 @@ internal sealed interface RoomEntry {
     data class UnreadDivider(val key: String) : RoomEntry
 }
 
+/** Only ordinary, fully attributable incoming content can share a sender rail.
+ * The displayed timeline is authoritative: stamps, unread/day separators and
+ * private or special rows always break the rail. Message ids remain unchanged. */
+internal data class ReferenceAuthorEdge(val first: Boolean, val last: Boolean)
+
+internal fun referenceAuthorEdges(entries: List<RoomEntry>): Map<String, ReferenceAuthorEdge> {
+    val rows = entries.map { (it as? RoomEntry.Msg)?.takeIf { row ->
+        val m = row.message
+        (m.kind == Message.Kind.TEXT || m.kind == Message.Kind.IMAGE) &&
+            m.authorId.isNotBlank() && !m.isDeleted && !m.anon && !m.hasUnrevealedMask &&
+            !m.viewOnce && m.expiresAtEpochMs == null && m.expiresAtRaw == null && m.payload == null &&
+            !m.viaAutomation && m.replyToId == null && m.threadRootId == null &&
+            !m.id.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX) && m.allowsDetachedInteractionBody
+    } }
+    fun joins(left: RoomEntry.Msg?, right: RoomEntry.Msg?) = left != null && right != null && !right.head &&
+        left.message.conversationId == right.message.conversationId &&
+        left.message.authorId == right.message.authorId && left.message.topicId == right.message.topicId
+    return buildMap {
+        rows.forEachIndexed { index, row ->
+            if (row != null) put(row.message.id, ReferenceAuthorEdge(
+                !joins(rows.getOrNull(index - 1), row), !joins(row, rows.getOrNull(index + 1))))
+        }
+    }
+}
+
 /** Stack only neighboring ordinary photos. Keep the original entries as
  * jump targets, and reveal the underlying rows when the stack is opened. */
 internal fun roomPhotoStacks(
@@ -816,6 +841,8 @@ internal fun MirrorRoom(
     // R77 - the frozen pre-open unread anchor flows in from the scaffold; the
     // divider stays put for the whole visit (web unreadAnchorMs freeze).
     val entries = remember(visibleMessages, unreadAnchorId, viewerId) { buildRoomEntries(visibleMessages, unreadAnchorId, viewerId) }
+    val referenceGroup = isGroup && referenceMaterialActive()
+    val authorEdges = remember(referenceGroup, entries) { if (referenceGroup) referenceAuthorEdges(entries) else emptyMap() }
     val latestEntries = androidx.compose.runtime.rememberUpdatedState(entries)
     var expandedPhotoIds by remember(groupId, viewerId, mediaSession, activeTopicId) { mutableStateOf(emptySet<String>()) }
     val splitPhotoIds = remember(expandedPhotoIds, jumpMessageId, quoteFlashId) {
@@ -3036,7 +3063,10 @@ internal fun MirrorRoom(
                                             photos = stack,
                                             mine = entry.message.authorId == viewerId,
                                             senderAvatar = members.firstOrNull { it.id == entry.message.authorId }?.avatar,
-                                            showSender = isGroup && entry.head,
+                                            showSender = isGroup && (authorEdges[entry.message.id]?.first ?: entry.head),
+                                            referenceRail = referenceGroup && !entry.message.isOutgoingFor(viewerId) &&
+                                                stack.all { authorEdges.containsKey(it.id) },
+                                            atClusterTail = authorEdges[stack.last().id]?.last == true,
                                         ) {
                                             expandedPhotoIds = expandedPhotoIds + stack.map { it.id }
                                         }
@@ -3070,7 +3100,8 @@ internal fun MirrorRoom(
                                     message = entry.message,
                                     mine = mine,
                                     paidLook = paidLook,
-                                    head = entry.head,
+                                    head = if (!mine) authorEdges[entry.message.id]?.first ?: entry.head else entry.head,
+                                    referenceTail = if (!mine) authorEdges[entry.message.id]?.last else null,
                                     isGroup = isGroup,
                                     privateConversationId = groupId.takeUnless { isGroup || isNotebook },
                                     viewerId = viewerId,
@@ -5137,7 +5168,8 @@ private fun MirrorChatHeaderLayout(modifier: Modifier, content: @Composable () -
 
 @Composable
 private fun MirrorRoomPhotoStack(
-    photos: List<Message>, mine: Boolean, senderAvatar: String?, showSender: Boolean, onExpand: () -> Unit,
+    photos: List<Message>, mine: Boolean, senderAvatar: String?, showSender: Boolean,
+    referenceRail: Boolean, atClusterTail: Boolean, onExpand: () -> Unit,
 ) {
     val first = photos.first()
     val reactions = photos.flatMap { photo -> groupReactions(photo, "") }
@@ -5149,77 +5181,88 @@ private fun MirrorRoomPhotoStack(
         horizontalAlignment = if (mine) Alignment.End else Alignment.Start,
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        if (!mine && showSender) {
+        if (referenceRail && showSender) {
+            Text(first.displayAuthorName, modifier = Modifier.padding(start = 30.dp), color = BotanicalChrome.text,
+                fontSize = 11.sp, fontWeight = FontWeight.Medium)
+        } else if (!mine && showSender) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 MirrorAvatar(first.authorName, first.senderColor, false, "", false, false, 20, 10,
                     photo = senderAvatar, avatarSubject = first.authorId)
                 Text(first.authorName, color = BotanicalChrome.accent, fontSize = 11.sp, fontWeight = FontWeight.Medium)
             }
         }
-        BoxWithConstraints(
-            Modifier.padding(start = if (!mine && showSender) 30.dp else 0.dp)
-                .widthIn(max = ReferenceMeasure.albumWidth).fillMaxWidth().height(ReferenceMeasure.albumHeight)
-                .clickable(role = Role.Button, onClickLabel = "Expand ${photos.size} photos", onClick = onExpand)
-                .semantics { contentDescription = "Album of ${photos.size} photos" },
-        ) {
-            val photoWidth = maxWidth * .445f
-            val corner = RoundedCornerShape(9.dp)
-            for (index in (0 until minOf(3, photos.size)).reversed()) {
-                val message = photos[index]
-                val alignment = when (index) {
-                    0 -> Alignment.TopCenter
-                    1 -> Alignment.CenterStart
-                    else -> Alignment.CenterEnd
+        Row(verticalAlignment = Alignment.Bottom) {
+            if (referenceRail) {
+                Box(Modifier.width(30.dp).padding(bottom = 4.dp)) {
+                    if (atClusterTail) MirrorAvatar(first.displayAuthorName, first.senderColor, false, "", false, false, 24, 12,
+                        photo = senderAvatar, avatarSubject = first.authorId)
                 }
-                Box(
-                    Modifier.align(alignment).width(photoWidth).height(if (index == 0) 151.dp else 129.dp)
-                        .graphicsLayer { rotationZ = if (index == 1) -7f else if (index == 2) 8f else 0f }
-                        .clip(corner).background(BotanicalChrome.panel).border(1.dp, BotanicalChrome.border, corner),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    MirrorLucideIcon("LImage", tint = BotanicalChrome.muted, modifier = Modifier.size(17.dp))
-                    if (policy == "any" || (policy == "unmetered" && network.eligible)) {
-                        key(message.id, network.revision.takeIf { policy == "unmetered" }) {
-                            app.pulse.feature.chat.ReviewedChatPhoto(
-                                message, policy == "unmetered", {}, "Shared photo ${index + 1} of ${photos.size}",
-                                ContentScale.Crop, Modifier.fillMaxSize(),
-                            )
+            }
+            BoxWithConstraints(
+                Modifier.padding(start = if (!referenceRail && !mine && showSender) 30.dp else 0.dp)
+                    .widthIn(max = ReferenceMeasure.albumWidth).fillMaxWidth().height(ReferenceMeasure.albumHeight)
+                    .clickable(role = Role.Button, onClickLabel = "Expand ${photos.size} photos", onClick = onExpand)
+                    .semantics { contentDescription = "Album of ${photos.size} photos" },
+            ) {
+                val photoWidth = maxWidth * .445f
+                val corner = RoundedCornerShape(9.dp)
+                for (index in (0 until minOf(3, photos.size)).reversed()) {
+                    val message = photos[index]
+                    val alignment = when (index) {
+                        0 -> Alignment.TopCenter
+                        1 -> Alignment.CenterStart
+                        else -> Alignment.CenterEnd
+                    }
+                    Box(
+                        Modifier.align(alignment).width(photoWidth).height(if (index == 0) 151.dp else 129.dp)
+                            .graphicsLayer { rotationZ = if (index == 1) -7f else if (index == 2) 8f else 0f }
+                            .clip(corner).background(BotanicalChrome.panel).border(1.dp, BotanicalChrome.border, corner),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        MirrorLucideIcon("LImage", tint = BotanicalChrome.muted, modifier = Modifier.size(17.dp))
+                        if (policy == "any" || (policy == "unmetered" && network.eligible)) {
+                            key(message.id, network.revision.takeIf { policy == "unmetered" }) {
+                                app.pulse.feature.chat.ReviewedChatPhoto(
+                                    message, policy == "unmetered", {}, "Shared photo ${index + 1} of ${photos.size}",
+                                    ContentScale.Crop, Modifier.fillMaxSize(),
+                                )
+                            }
+                        }
+                        if (index == 0) {
+                            Text("+${photos.size - 1} photos", color = Color.White, fontSize = 11.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 6.dp)
+                                    .background(Color(0xB0191513), CircleShape).padding(horizontal = 7.dp, vertical = 4.dp))
                         }
                     }
-                    if (index == 0) {
-                        Text("+${photos.size - 1} photos", color = Color.White, fontSize = 11.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 6.dp)
-                                .background(Color(0xB0191513), CircleShape).padding(horizontal = 7.dp, vertical = 4.dp))
+                }
+                if (reactions.isNotEmpty()) {
+                    Row(
+                        Modifier.align(Alignment.BottomEnd).padding(end=4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(3.dp, Alignment.End),
+                    ) {
+                        reactions.entries.take(3).forEach { (reaction, count) ->
+                            Row(
+                                Modifier.background(BotanicalChrome.panel, CircleShape).padding(horizontal = 6.dp, vertical = 3.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(3.dp),
+                            ) {
+                                val glyph = MirrorReactions.glyphOf(reaction)
+                                val ink = if (reaction=="heart") Color(0xFFF27679) else BotanicalChrome.accent
+                                if (glyph.startsWith("P")) MirrorPhosphorIcon(glyph, ink, Modifier.size(12.dp))
+                                else MirrorLucideIcon(glyph, ink, Modifier.size(12.dp))
+                                Text(count.toString(), color = BotanicalChrome.text, fontSize = 10.sp)
+                            }
+                        }
+                        val remaining = reactions.entries.drop(3).sumOf { it.value }
+                        if (remaining > 0) {
+                            Text("+$remaining", color = BotanicalChrome.text, fontSize = 10.sp,
+                                modifier = Modifier.background(BotanicalChrome.panel, CircleShape).padding(horizontal = 6.dp, vertical = 3.dp))
+                        }
                     }
                 }
             }
-            if (reactions.isNotEmpty()) {
-                Row(
-                    Modifier.align(Alignment.BottomEnd).padding(end=4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(3.dp, Alignment.End),
-                ) {
-                    reactions.entries.take(3).forEach { (reaction, count) ->
-                        Row(
-                            Modifier.background(BotanicalChrome.panel, CircleShape).padding(horizontal = 6.dp, vertical = 3.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(3.dp),
-                        ) {
-                            val glyph = MirrorReactions.glyphOf(reaction)
-                            val ink = if (reaction=="heart") Color(0xFFF27679) else BotanicalChrome.accent
-                            if (glyph.startsWith("P")) MirrorPhosphorIcon(glyph, ink, Modifier.size(12.dp))
-                            else MirrorLucideIcon(glyph, ink, Modifier.size(12.dp))
-                            Text(count.toString(), color = BotanicalChrome.text, fontSize = 10.sp)
-                        }
-                    }
-                    val remaining = reactions.entries.drop(3).sumOf { it.value }
-                    if (remaining > 0) {
-                        Text("+$remaining", color = BotanicalChrome.text, fontSize = 10.sp,
-                            modifier = Modifier.background(BotanicalChrome.panel, CircleShape).padding(horizontal = 6.dp, vertical = 3.dp))
-                    }
-                }
-            }
-        }
+        } // Incoming author rail and fan
     }
 }
 
@@ -5397,6 +5440,7 @@ private fun MirrorBubbleRow(
     message: Message,
     mine: Boolean,
     head: Boolean,
+    referenceTail: Boolean?,
     isGroup: Boolean,
     viewerId: String,
     viewerName: String,
@@ -5483,11 +5527,12 @@ private fun MirrorBubbleRow(
             .padding(top = if (head) 10.dp else 2.dp),
         verticalAlignment = Alignment.Bottom,
     ) {
-        // incoming group rows: 24dp avatar on the head (bottom-aligned with
-        // pb-5), a 24dp+6dp spacer on continuation rows (web parity)
+        // Keep one 30dp author rail. Ordinary groups identify the first bubble
+        // by name and the final bubble by avatar; private variants retain their
+        // own guarded head presentation without bridging identity boundaries.
         if (!mine && isGroup && !roomStage) {
-            if (head) {
-                Box(Modifier.padding(start = 0.dp, end = 6.dp, bottom = 20.dp)) {
+            if (referenceTail ?: head) {
+                Box(Modifier.padding(end = 6.dp, bottom = if (referenceTail != null) 2.dp else 20.dp)) {
                     val mask = message.mask?.takeIf { it.isValid() }
                     if (mask != null) MirrorMaskGlyph(mask.avatar) else MirrorAvatar(
                         name = message.displayAuthorName,

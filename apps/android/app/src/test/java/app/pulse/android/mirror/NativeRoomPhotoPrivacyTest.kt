@@ -22,4 +22,22 @@ class NativeRoomPhotoPrivacyTest {
         assertTrue(roomPhotoStacks(ordinary, emptySet(), mapOf("b" to 2)).isEmpty())
         assertEquals(3, roomPhotoStacks(ordinary, emptySet(), emptyMap())["a"]?.size)
     }
+
+    @Test fun ordinaryGroupTextAndPhotosShareOneTailButSeparatorsBreakIdentity() {
+        val text = photo("speech").copy(kind = Message.Kind.TEXT, imagePath = null, body = "A view")
+        val pictures = listOf(photo("one"), photo("two"), photo("three"))
+        fun r(m: Message, first: Boolean = false) = RoomEntry.Msg(m, first)
+        val edges = referenceAuthorEdges(listOf(r(text, true)) + pictures.map { r(it) })
+        assertEquals(ReferenceAuthorEdge(true, false), edges["speech"])
+        assertEquals(ReferenceAuthorEdge(false, false), edges["one"])
+        assertEquals(ReferenceAuthorEdge(false, true), edges["three"])
+        for (separator in listOf<RoomEntry>(RoomEntry.UnreadDivider("read"), RoomEntry.DayLabel("Today", "day"),
+                r(photo("protected").copy(viewOnce=true)), r(photo("mask").copy(authorId="mask_private")),
+                r(photo("private").copy(expiresAtRaw="unknown")), r(photo("anonymous").copy(anon=true)))) {
+            val bounded = referenceAuthorEdges(listOf(r(text, true), separator, r(pictures.first())))
+            assertEquals(ReferenceAuthorEdge(true, true), bounded["speech"])
+            assertEquals(ReferenceAuthorEdge(true, true), bounded["one"])
+            assertEquals(2, bounded.size)
+        }
+    }
 }

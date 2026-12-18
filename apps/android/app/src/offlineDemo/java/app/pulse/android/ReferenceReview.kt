@@ -109,7 +109,7 @@ internal object ReferenceReview {
                 reactionsJson=if(photo==0) """[{"emoji":"heart","userId":"${peer(1)}"},{"emoji":"heart","userId":"${peer(2)}"}]""" else null))
         }
         groupLine(-1,"Do we need to prepare a van?")
-        groupLine(1,"Okay, I like this plan.");groupLine(2,"We can use my dad’s van.")
+        groupLine(1,"Okay, I like this plan.");groupLine(0,"We can use my dad’s van.")
         repeat(3) { groupLine(0, photo=it) }
         groupLine(2,"That first view is the one.");groupLine(-1,"Meet at the studio?")
         val last=groupFeed.last()

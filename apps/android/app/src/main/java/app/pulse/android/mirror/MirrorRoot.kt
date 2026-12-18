@@ -50,6 +50,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -841,6 +842,13 @@ internal fun MirrorRoot(
                 Modifier.background(MirrorArt.Bg).drawBehind { MirrorScene(this, breatheAlpha) },
             )),
     ) {
+        // A room and its base tab stay composed for Back, privacy ownership, and
+        // scroll restoration. Only the visible contact route belongs in TalkBack.
+        val displayedRoomInfo = roomInfoFor?.takeUnless { it.id == retiredRoom }
+        val contactCoversRoutes = viewingStory == null && comparison == null &&
+            displayedRoomInfo?.let { !it.isGroupish && !it.isSelf } == true
+        val coveredRouteSemantics = if (contactCoversRoutes) Modifier.clearAndSetSemantics {} else Modifier
+        Box(Modifier.fillMaxSize().then(coveredRouteSemantics)) {
         when {
             viewingStory != null -> {
                 viewingStory?.let { visit ->
@@ -1255,6 +1263,8 @@ internal fun MirrorRoot(
             }
         }
 
+        } // Base tab / story shell, still composed under the room.
+
         // R73 - the room slides over the shell with the web's signature
         // full-screen entrance (chat-room.tsx:3895 slide-up spring 320/34,
         // exit slides back down). roomShown keeps the convo composed through
@@ -1263,6 +1273,7 @@ internal fun MirrorRoot(
             openRoom?.takeUnless { it.id == retiredRoom }?.let { roomShown = it }
         }
         AnimatedVisibility(
+            modifier = coveredRouteSemantics,
             visible = viewingStory == null && openRoom != null && openRoom?.id != closingRoomId &&
                 openRoom?.id != retiredRoom,
             enter = slideInVertically(MirrorMotion.soft()) { it } + fadeIn(tween(90)),
@@ -1313,7 +1324,6 @@ internal fun MirrorRoot(
             }
         }
 
-        val displayedRoomInfo = roomInfoFor?.takeUnless { it.id == retiredRoom }
         if (displayedRoomInfo != null) {
             val convo = displayedRoomInfo
             androidx.compose.runtime.key(viewerId, convo.id, repository.attachmentSessionKey()) {
