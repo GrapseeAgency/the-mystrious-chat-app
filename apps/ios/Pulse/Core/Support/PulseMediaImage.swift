@@ -40,27 +40,57 @@ public struct PulseMediaImage<Placeholder: View, Content: View>: View {
         self.placeholder = placeholder
     }
 
+    private struct LoadID: Equatable {
+        let urlString: String
+        let requireUnmetered: Bool
+        let requireFreshAuthorization: Bool
+    }
+
+    private var loadID: LoadID {
+        LoadID(
+            urlString: url?.absoluteString ?? "",
+            requireUnmetered: requireUnmetered,
+            requireFreshAuthorization: requireFreshAuthorization
+        )
+    }
+
     public var body: some View {
-        Group {
-            if let image,loadedURL==url {
-                content(image)
-            } else {
-                placeholder()
-            }
+        imageContent.task(id: loadID) {
+            await loadImage()
         }
-        .task(id:(url?.absoluteString ?? "")+"|"+String(requireUnmetered)+"|"+String(requireFreshAuthorization)) {
-            guard let url else { image=nil;onFailure?();return }
-            image=nil
-            let fetched: UIImage?
-            if let loadAuthorized {
-                fetched = await loadAuthorized(url)
-            } else {
-                fetched = await PulseMediaFetch.fetch(url, requireUnmetered: requireUnmetered, requireFreshAuthorization: requireFreshAuthorization)
-            }
-            if !Task.isCancelled {
-                loadedURL=url;image=fetched
-                if fetched == nil { onFailure?() }
-            }
+    }
+
+    @ViewBuilder
+    private var imageContent: some View {
+        if let image, loadedURL == url {
+            content(image)
+        } else {
+            placeholder()
+        }
+    }
+
+    @MainActor
+    private func loadImage() async {
+        guard let url else {
+            image = nil
+            onFailure?()
+            return
+        }
+        image = nil
+        let fetched: UIImage?
+        if let loadAuthorized {
+            fetched = await loadAuthorized(url)
+        } else {
+            fetched = await PulseMediaFetch.fetch(
+                url,
+                requireUnmetered: requireUnmetered,
+                requireFreshAuthorization: requireFreshAuthorization
+            )
+        }
+        if !Task.isCancelled {
+            loadedURL = url
+            image = fetched
+            if fetched == nil { onFailure?() }
         }
     }
 }
@@ -72,6 +102,9 @@ public enum PulseMediaFetch {
     // A shared transport for protected chat and story photos, but never a shared URL
     // cache. Each presentation must reach the server's current access check.
     private static let freshPhotoSession: URLSession = {
+        #if DEBUG && targetEnvironment(simulator)
+        if PulseReferenceFixture.enabled { return PulseReferenceFixture.session }
+        #endif
         let configuration = URLSessionConfiguration.ephemeral
         configuration.urlCache = nil
         configuration.requestCachePolicy = .reloadIgnoringLocalCacheData

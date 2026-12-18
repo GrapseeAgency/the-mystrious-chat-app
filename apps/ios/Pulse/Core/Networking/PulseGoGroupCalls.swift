@@ -57,7 +57,7 @@ struct GoGroupPeerSignal: Decodable {
         result["sdp"] = sdp
         result["candidate"] = candidate
         result["sdpMid"] = sdpMid
-        result["sdpMLineIndex"] = sdpMLineIndex.map(Int.init)
+        result["sdpMLineIndex"] = sdpMLineIndex.map { Int($0) }
         return result
     }
 }

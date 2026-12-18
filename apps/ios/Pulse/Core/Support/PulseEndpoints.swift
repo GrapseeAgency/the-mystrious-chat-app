@@ -96,6 +96,9 @@ public enum PulseEndpoints {
 
     /// Effective REST base: user field > manifest override > nil (offline).
     static var gatewayBase: String? {
+        #if DEBUG && targetEnvironment(simulator)
+        if PulseReferenceFixture.enabled { return PulseReferenceFixture.origin.absoluteString }
+        #endif
         if let configuredBase { return configuredBase }
         return manifestGateway
     }

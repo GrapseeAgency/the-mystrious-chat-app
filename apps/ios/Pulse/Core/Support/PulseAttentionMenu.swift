@@ -10,6 +10,7 @@ struct PulseAttentionMenu: UIViewRepresentable {
     let makeMenu: () -> UIMenu
     let visibilityChanged: (Bool) -> Void
     let integrated: Bool
+    let templateAsset: String?
 
     @Environment(\.pulseBotanicalTheme) private var theme
     @Environment(\.colorScheme) private var scheme
@@ -17,13 +18,14 @@ struct PulseAttentionMenu: UIViewRepresentable {
     @Environment(\.pulseRaisedContrast) private var raised
 
     init(symbol: String, title: String, enabled: Bool, makeMenu: @escaping () -> UIMenu,
-         visibilityChanged: @escaping (Bool) -> Void, integrated: Bool = false) {
+         visibilityChanged: @escaping (Bool) -> Void, integrated: Bool = false, templateAsset: String? = nil) {
         self.symbol = symbol
         self.title = title
         self.enabled = enabled
         self.makeMenu = makeMenu
         self.visibilityChanged = visibilityChanged
         self.integrated = integrated
+        self.templateAsset = templateAsset
     }
 
     func makeUIView(context: Context) -> PulseAttentionMenuButton {
@@ -54,8 +56,9 @@ struct PulseAttentionMenu: UIViewRepresentable {
         }
         button.accessibilityLabel = title
         button.visibilityChanged = visibilityChanged
-        button.setImage(UIImage(systemName: symbol,
-            withConfiguration: UIImage.SymbolConfiguration(pointSize: integrated ? 17 : 22, weight: .medium)), for: .normal)
+        let icon = templateAsset.flatMap { UIImage(named: $0)?.withRenderingMode(.alwaysTemplate) }
+            ?? UIImage(systemName: symbol, withConfiguration: UIImage.SymbolConfiguration(pointSize: integrated ? 17 : 22, weight: .medium))
+        button.setImage(icon, for: .normal)
         button.menu = makeMenu()
         button.isEnabled = enabled
         if !enabled { button.contextMenuInteraction?.dismissMenu() }

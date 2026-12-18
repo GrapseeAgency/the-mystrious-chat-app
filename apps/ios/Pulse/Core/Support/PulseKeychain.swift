@@ -31,16 +31,25 @@ public final class PulseKeychain: @unchecked Sendable {
     /// whether that is fatal (tests skip) or best-effort (app paths).
     @discardableResult
     public func save(_ data: Data, account: String) -> Bool {
-        queue.sync { Self.saveItem(data, account: account) }
+        #if DEBUG && targetEnvironment(simulator)
+        if PulseReferenceFixture.enabled { return false }
+        #endif
+        return queue.sync { Self.saveItem(data, account: account) }
     }
 
     /// Loads an item; nil when absent or unreadable.
     public func load(account: String) -> Data? {
-        queue.sync { Self.loadItem(account: account) }
+        #if DEBUG && targetEnvironment(simulator)
+        if PulseReferenceFixture.enabled { return nil }
+        #endif
+        return queue.sync { Self.loadItem(account: account) }
     }
 
     /// Deletes an item; missing items are already "deleted".
     public func delete(account: String) {
+        #if DEBUG && targetEnvironment(simulator)
+        if PulseReferenceFixture.enabled { return }
+        #endif
         queue.sync { Self.deleteItem(account: account) }
     }
 
@@ -84,7 +93,10 @@ public final class PulseKeychain: @unchecked Sendable {
     }
 
     public func loadRaw(account: String) -> RawRead {
-        queue.sync {
+        #if DEBUG && targetEnvironment(simulator)
+        if PulseReferenceFixture.enabled { return .absent }
+        #endif
+        return queue.sync {
             guard let data = Self.loadItem(account: account) else { return .absent }
             return .present(data)
         }

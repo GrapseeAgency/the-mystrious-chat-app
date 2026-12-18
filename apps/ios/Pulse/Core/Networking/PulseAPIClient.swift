@@ -4746,6 +4746,9 @@ public struct PulseAPIClient: Sendable {
     }
 
     private static let protectedStoryMediaSession: URLSession = {
+        #if DEBUG && targetEnvironment(simulator)
+        if PulseReferenceFixture.enabled { return PulseReferenceFixture.session }
+        #endif
         let configuration = URLSessionConfiguration.ephemeral
         configuration.urlCache = nil
         configuration.httpCookieStorage = nil

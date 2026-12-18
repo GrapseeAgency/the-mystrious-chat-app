@@ -377,8 +377,16 @@ public final class PulsePrefs: ObservableObject {
     @Published public private(set) var screenPrivacyOrigins: [String: String] = [:]
 
     public init(defaults: UserDefaults = .standard) {
+        #if DEBUG && targetEnvironment(simulator)
+        // The evidence launch never reads or replaces a real viewer or settings domain.
+        let defaults = PulseReferenceFixture.enabled ? PulseReferenceFixture.defaults : defaults
+        #endif
         self.defaults = defaults
+        #if DEBUG && targetEnvironment(simulator)
+        viewer = PulseReferenceFixture.enabled ? PulseReferenceFixture.viewer : Self.readViewer(defaults)
+        #else
         viewer = Self.readViewer(defaults)
+        #endif
         ambientMode = AmbientMode.parse(defaults.string(forKey: Self.ambientModeKey) ?? "aurora")
         appearance = defaults.string(forKey: Self.appearanceKey) ?? "system"
         chatsFilter = ChatsFilter(rawValue: defaults.string(forKey: Self.chatsFilterKey) ?? "") ?? .all

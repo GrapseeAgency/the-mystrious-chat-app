@@ -1163,34 +1163,41 @@ struct PulseSeasonalBackdrop: View {
 }
 
 
-/// The warm chat surfaces share the same neutral falloff. The conversation
-/// canvas holds its midtone longer so the two bubble fills stay distinct.
+/// Low-frequency, two-axis sunset light: ink near the bottom of the inbox; the
+/// contact card drops to black much earlier; conversation holds a copper horizon.
+/// No bitmap wallpaper or mockup pixels. Private per-room wallpaper still layers on top.
 struct PulseChatCanvas: View {
-    let room: Bool
+    enum Surface { case inbox, room, contact }
+    let surface: Surface
     @Environment(\.pulseBotanicalTheme) private var theme
     @Environment(\.pulseRaisedContrast) private var raised
     @Environment(\.colorSchemeContrast) private var contrast
+    init(room: Bool) { surface = room ? .room : .inbox }
+    init(_ surface: Surface) { self.surface = surface }
 
+    private func ink(_ hex: String) -> Color { PulseUiThemeColor(hex: hex).color }
+    private func wash(_ keys: [(String, CGFloat)]) -> LinearGradient {
+        LinearGradient(stops: keys.map { .init(color: ink($0.0), location: $0.1) },
+                       startPoint: .top, endPoint: .bottom)
+    }
     var body: some View {
         if theme.seasonalAppearance != nil || raised || contrast == .increased {
             PulseSeasonalBackdrop()
         } else {
             ZStack {
-                LinearGradient(stops: room ? [
-                    .init(color: Color(red: 0.27, green: 0.21, blue: 0.20), location: 0),
-                    .init(color: Color(red: 0.38, green: 0.31, blue: 0.29), location: 0.33),
-                    .init(color: Color(red: 0.29, green: 0.20, blue: 0.20), location: 0.63),
-                    .init(color: Color(red: 0.05, green: 0.035, blue: 0.03), location: 1),
-                ] : [
-                    .init(color: Color(red: 0.42, green: 0.31, blue: 0.27), location: 0),
-                    .init(color: Color(red: 0.15, green: 0.10, blue: 0.085), location: 0.34),
-                    .init(color: Color(red: 0.05, green: 0.035, blue: 0.03), location: 0.70),
-                ], startPoint: .top, endPoint: .bottom)
-                if room {
-                    EllipticalGradient(colors: [Color(red: 0.51, green: 0.35, blue: 0.24).opacity(0.48), .clear],
-                        center: UnitPoint(x: 0.77, y: 0.37), endRadiusFraction: 0.65)
-                    EllipticalGradient(colors: [Color(red: 0.74, green: 0.46, blue: 0.30).opacity(0.62), .clear],
-                        center: UnitPoint(x: 0.30, y: 0.57), endRadiusFraction: 0.62)
+                switch surface {
+                case .room:
+                    wash([("#423936",0),("#5C4E4B",0.13),("#8B7673",0.20),("#624D43",0.35),
+                          ("#7C5340",0.44),("#583428",0.55),("#28191D",0.65),("#3A292A",0.80),("#251B1B",1)])
+                    wash([("#393132",0),("#675754",0.16),("#8D7874",0.22),("#88756D",0.35),
+                          ("#986E5A",0.45),("#84543F",0.55),("#493029",0.65),("#38292B",0.80),("#211B1D",1)])
+                        .mask(LinearGradient(colors: [.clear,.white], startPoint: .leading, endPoint: .trailing))
+                case .inbox:
+                    wash([("#806360",0),("#705854",0.13),("#48352F",0.28),("#291A15",0.42),
+                          ("#100A07",0.59),("#100908",0.87),("#030202",1)])
+                case .contact:
+                    wash([("#7F5F59",0),("#604B48",0.14),("#45342F",0.25),("#1F1816",0.37),
+                          ("#050303",0.49),("#000000",0.59)])
                 }
             }
             .accessibilityHidden(true)

@@ -551,18 +551,10 @@ struct StickerPickerSheet: View {
             remember(stamp, pack: pack.name)
             onPick(stamp.rawValue, pack.name)
         } label: {
-            Image(systemName: stamp.symbolName)
-                .font(.system(size: size * 0.42, weight: .medium))
-                .foregroundStyle(.white)
+            ChatStampArtwork(stamp: stamp, size: size * 0.86)
                 .frame(width: size, height: size)
-                .background(
-                    RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
-                        .fill(LinearGradient(
-                            colors: [Color(hex: pack.gradientFrom), Color(hex: pack.gradientTo)],
-                            startPoint: .topLeading, endPoint: .bottomTrailing,
-                        )),
-                )
-                .shadow(color: Color(hex: pack.gradientTo).opacity(0.30), radius: 5, y: 2)
+                .contentShape(RoundedRectangle(cornerRadius: 10))
+
         }
         .buttonStyle(PulseButtonStyle())
         .accessibilityLabel("Send the \(stamp.label) stamp from \(pack.name)")

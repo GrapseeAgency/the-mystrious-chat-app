@@ -166,7 +166,26 @@ targets:
     dependencies:
       - target: Pulse
       - package: GRDB
+  PulseReferenceUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: PulseReferenceUITests
+        excludes: [README.md]
+    dependencies:
+      - target: Pulse
+    settings:
+      base:
+        TEST_TARGET_NAME: Pulse
 schemes:
+  PulseReferenceEvidence:
+    build:
+      targets:
+        Pulse: all
+        PulseReferenceUITests: [test]
+    test:
+      config: Debug
+      targets: [PulseReferenceUITests]
   Pulse:
     build:
       targets:

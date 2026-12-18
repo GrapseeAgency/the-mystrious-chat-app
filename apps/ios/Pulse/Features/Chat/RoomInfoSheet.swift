@@ -46,6 +46,7 @@ struct RoomInfoSheet: View {
     @State private var themeOpen = false
     @State private var safetyOpen = false
     @State private var bookmarkOpen = false
+    @State private var privacySettingsOpen = false
     @State private var pendingBookmark: String?
     @State private var contactSafetyOpen = false
     @State private var targetRoomFromContact: WireConversationSummary?
@@ -113,7 +114,8 @@ struct RoomInfoSheet: View {
                     }
                 }
             }
-            .background { PulseChatCanvas(room: false).ignoresSafeArea() }
+            .background { PulseChatCanvas(.contact).ignoresSafeArea() }
+            .fontDesign(.default)
             .foregroundStyle(.white)
             .tint(.white)
             .environment(\.colorScheme, .dark)
@@ -165,8 +167,10 @@ struct RoomInfoSheet: View {
 
     private var profileTopBar: some View {
         HStack {
-            EmberGlassCircleButton(systemImage: "chevron.left", size: 44, iconSize: 15) { dismiss() }
+            Button { dismiss() } label: { ChatInk.back.medallion(ink: 17) }
+                .buttonStyle(.plain)
                 .accessibilityLabel("Back to chat")
+                .accessibilityIdentifier("native-chat-contact-back")
             Spacer()
             if case .loaded = phase {
                 Menu {
@@ -183,14 +187,14 @@ struct RoomInfoSheet: View {
                         }
                     }
                 } label: {
-                    EmberGlassCircleIcon(systemImage: "ellipsis", size: 44, iconSize: 15)
-                        .rotationEffect(.degrees(90))
+                    ChatInk.more.medallion()
                 }
                 .accessibilityLabel("Chat info options")
             }
         }
         .padding(.horizontal, 14)
         .padding(.top, 2)
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("native-chat-contact-info")
     }
 
@@ -273,137 +277,32 @@ struct RoomInfoSheet: View {
     // content
 
     private func content(_ detail: WireConversationSummary) -> some View {
-        List {
-            Section {
-                VStack(spacing: 5) {
-                    let currentMember = detail.members.first(where: { $0.id == partner.id }) ?? partner
-                    RowAvatar(name: displayName, colorName: currentMember.color,
-                        photoPath: currentMember.avatar ?? detail.photo, size: 84,
-                        avatarShape: .circle, personID: currentMember.id)
-                        .accessibilityHidden(true)
-                    Text(detail.isSelf == true ? displayName : currentMember.name)
-                        .font(.title3.weight(.semibold)).lineLimit(2).multilineTextAlignment(.center)
-                    if partner.id == viewerId {
-                        Text("You").font(.subheadline).foregroundStyle(.secondary)
-                    } else if let handle = currentMember.username, !handle.isEmpty {
-                        Text("@\(handle)").font(.subheadline).foregroundStyle(.secondary)
-                    }
+        ScrollView {
+            VStack(spacing: 12) {
+                identityCard(detail)
+                    .padding(.bottom, 6)
+                if let roomModel {
+                    RoomSharedPhotoSection(model: roomModel, session: session, prefs: prefs,
+                        conversationId: conversation.id, referenceLayout: true, sharedGroups: { verifiedGroupCount })
                 }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 4)
-                .listRowBackground(Color.clear)
-                .listRowSeparator(.hidden)
-                .accessibilityElement(children: .combine)
-            }
-            if let roomModel {
-                RoomSharedPhotoSection(model: roomModel, session: session, prefs: prefs,
-                    conversationId: conversation.id, referenceLayout: true,
-                    sharedGroups: { verifiedGroupCount })
-            }
-
-            Section {
-                Menu {
-                    if detail.isMutedNow {
-                        Button("Unmute notifications", systemImage: "bell") { setMuted(nil) }
-                    } else {
-                        mutePresetRow("Mute for 8 hours", preset: "8h")
-                        mutePresetRow("Mute for 1 week", preset: "1w")
-                        mutePresetRow("Mute always", preset: "always")
+                primarySettings(detail)
+                contactPanel {
+                    Button { privacySettingsOpen = true } label: {
+                        profileRow("Privacy and chat settings", icon: "shield.lefthalf.filled")
                     }
-                } label: {
-                    profileRow("Notifications", icon: detail.isMutedNow ? "bell.slash" : "bell",
-                        value: detail.isMutedNow ? "Muted" : nil)
-                }
-                Menu {
-                    Picker("Auto-load photos on this device", selection: Binding(
-                        get: { prefs.chatPhotoPolicy },
-                        set: { if owns(session.sessionGeneration) { prefs.setChatPhotoPolicy($0) } }
-                    )) {
-                        Text("Any network").tag(ChatPhotoPolicy.any)
-                        Text("Unmetered").tag(ChatPhotoPolicy.unmetered)
-                        Text("Manually").tag(ChatPhotoPolicy.manual)
-                    }
-                } label: {
-                    profileRow("Media visibility", icon: "photo.on.rectangle", value: "This device")
-                }
-                if onOpenBookmark != nil {
-                    Button { bookmarkOpen = true } label: {
-                        profileRow("Bookmarked messages", icon: "bookmark")
-                    }
-                    .buttonStyle(.plain)
-                }
-                Toggle(isOn: Binding(
-                    get: { prefs.screenPrivacy[conversation.id] ?? true },
-                    set: { setMyScreenPrivacy($0) },
-                )) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Label("Screen security", systemImage: "eye.slash")
-                            .font(.subheadline.weight(.medium))
-                        Text("Hide this chat when the app is inactive or detects recording or mirroring")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                }
-                .accessibilityLabel("Screen security for you")
-                ScreenPrivacySyncNotice(prefs: prefs, room: conversation.id)
-                if detail.isSelf != true {
-                    Toggle(isOn: Binding(
-                        get: { detail.screenPrivacy ?? false },
-                        set: { next in
-                            if let reviewed = detail.screenPrivacy { setRoomScreenPrivacy(next, reviewed: reviewed) }
-                        },
-                    )) {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Label("Screen security for everyone", systemImage: "shield.lefthalf.filled")
-                                .font(.subheadline.weight(.medium))
-                            Text("Applies to every member of this chat")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-                    }
-                    .disabled(detail.screenPrivacy == nil || mutationGate.isBusy)
-                    .accessibilityLabel("Screen security for everyone")
+                    Button {
+                        PulseHaptics.tap()
+                        if let onOpenRoomTheme { onOpenRoomTheme() } else { themeOpen = true }
+                    } label: { profileRow("Chat theme", icon: "paintpalette") }
+                    Button { safetyOpen = true } label: { profileRow("Safety number", icon: "key") }
                 }
             }
-            .listRowBackground(Color(red: 0.075, green: 0.071, blue: 0.069))
-
-            if detail.isSelf != true {
-                Section {
-                    NativeDisappearingTimer(room: conversation.id, session: session, showsTitle: false) { reloadDetail() }
-                } header: {
-                    Text("Disappearing messages")
-                }
-            }
-
-            // R2-D - theme + safety-number entries (web "Manage chat"
-            // parity: the DM header menu reaches both).
-            Section {
-                Button {
-                    PulseHaptics.tap()
-                    if let onOpenRoomTheme { onOpenRoomTheme() } else { themeOpen = true }
-                } label: {
-                    Label("Chat theme", systemImage: "paintpalette")
-                }
-                Button {
-                    PulseHaptics.tap()
-                    safetyOpen = true
-                } label: {
-                    HStack {
-                        Label("Safety number", systemImage: "shield.lefthalf.filled")
-                        Spacer()
-                        Image(systemName: "chevron.right")
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(PulseTheme.textTertiary)
-                    }
-                }
-            }
-            if partner.id != viewerId && detail.isSelf != true {
-                AnuxeveDmDeletionSection(session: session, room: conversation.id)
-            }
+            .padding(.horizontal, ChatMeasure.gutter)
+            .padding(.bottom, 24)
         }
-        .listStyle(.insetGrouped)
-        .scrollContentBackground(.hidden)
+        .scrollIndicators(.hidden)
         .disabled(busy)
+        .sheet(isPresented: $privacySettingsOpen) { privacySettings(detail) }
         .sheet(isPresented: $themeOpen) {
             ConvThemeSheet(conversationId: conversation.id, session: session, prefs: prefs)
         }
@@ -412,20 +311,116 @@ struct RoomInfoSheet: View {
         }
     }
 
-    private func profileRow(_ title: String, icon: String, value: String? = nil) -> some View {
-        HStack(spacing: 10) {
-            Image(systemName: icon).font(.system(size: 15, weight: .medium)).frame(width: 22)
+    private func identityCard(_ detail: WireConversationSummary) -> some View {
+        let person = detail.members.first(where: { $0.id == partner.id }) ?? partner
+        return VStack(spacing: 4) {
+            RowAvatar(name: person.name, colorName: person.color, photoPath: person.avatar ?? detail.photo,
+                size: ChatMeasure.portrait, avatarShape: .circle, personID: person.id)
                 .accessibilityHidden(true)
-            Text(title).font(.subheadline.weight(.medium))
-            Spacer(minLength: 4)
-            if let value {
-                Text(value).font(.caption).foregroundStyle(.secondary)
+                .padding(.bottom, 4)
+            Text(detail.isSelf == true ? displayName : person.name)
+                .font(.headline.weight(.semibold)).multilineTextAlignment(.center)
+            if partner.id == viewerId { Text("You").font(.subheadline).foregroundStyle(.secondary) }
+            else if let handle = person.username, !handle.isEmpty {
+                Text("@\(handle)").font(.subheadline).foregroundStyle(.white.opacity(0.71))
             }
-            Image(systemName: "chevron.right").font(.caption2.weight(.semibold))
-                .foregroundStyle(.secondary).accessibilityHidden(true)
+        }
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("native-chat-contact-identity")
+    }
+
+    private func contactPanel<Content: View>(@ViewBuilder content: () -> Content) -> some View {
+        VStack(spacing: 0, content: content)
+            .buttonStyle(.plain)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 2)
+            .background(Color(white: 0.064), in: RoundedRectangle(cornerRadius: 15, style: .continuous))
+    }
+
+    private func primarySettings(_ detail: WireConversationSummary) -> some View {
+        contactPanel {
+            Menu {
+                if detail.isMutedNow {
+                    Button("Unmute notifications", systemImage: "bell") { setMuted(nil) }
+                } else {
+                    mutePresetRow("Mute for 8 hours", preset: "8h")
+                    mutePresetRow("Mute for 1 week", preset: "1w")
+                    mutePresetRow("Mute always", preset: "always")
+                }
+            } label: {
+                profileRow("Notifications", icon: detail.isMutedNow ? "bell.slash" : "bell",
+                    value: detail.isMutedNow ? "Muted" : nil)
+            }
+            Menu {
+                Picker("Auto-load photos on this device", selection: Binding(
+                    get: { prefs.chatPhotoPolicy },
+                    set: { if owns(session.sessionGeneration) { prefs.setChatPhotoPolicy($0) } }
+                )) {
+                    Text("Any network").tag(ChatPhotoPolicy.any)
+                    Text("Unmetered").tag(ChatPhotoPolicy.unmetered)
+                    Text("Manually").tag(ChatPhotoPolicy.manual)
+                }
+            } label: {
+                profileRow("Media visibility", icon: "photo", value: prefs.chatPhotoPolicy == .manual ? "Manual" : "Auto-load")
+            }
+            .accessibilityHint("Changes automatic photo loading on this device")
+            if onOpenBookmark != nil {
+                Button { bookmarkOpen = true } label: { profileRow("Bookmarks", icon: "bookmark") }
+                    .accessibilityLabel("Bookmarked messages")
+            }
+            Toggle(isOn: Binding(get: { prefs.screenPrivacy[conversation.id] ?? true }, set: { setMyScreenPrivacy($0) })) {
+                profileRow("Screen privacy", icon: "lock", chevron: false)
+            }
+            .tint(PulseTheme.emberGlowBottom)
+            .accessibilityLabel("Screen security for you")
+            .accessibilityHint("Hides chat content when inactive, recording or mirroring. This is not a biometric chat lock.")
+        }
+    }
+
+    private func privacySettings(_ detail: WireConversationSummary) -> some View {
+        NavigationStack {
+            List {
+                Section("Screen privacy") {
+                    ScreenPrivacySyncNotice(prefs: prefs, room: conversation.id)
+                    if detail.isSelf != true {
+                        Toggle(isOn: Binding(get: { detail.screenPrivacy ?? false }, set: { next in
+                            if let reviewed = detail.screenPrivacy { setRoomScreenPrivacy(next, reviewed: reviewed) }
+                        })) {
+                            Label("Screen security for everyone", systemImage: "shield.lefthalf.filled")
+                        }
+                        .disabled(detail.screenPrivacy == nil || mutationGate.isBusy)
+                    }
+                }
+                if detail.isSelf != true {
+                    Section("Disappearing messages") {
+                        NativeDisappearingTimer(room: conversation.id, session: session, showsTitle: false) { reloadDetail() }
+                    }
+                }
+                if partner.id != viewerId && detail.isSelf != true {
+                    AnuxeveDmDeletionSection(session: session, room: conversation.id)
+                }
+            }
+            .navigationTitle("Chat privacy")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Done") { privacySettingsOpen = false } } }
+        }
+    }
+
+    private func profileRow(_ title: String, icon: String, value: String? = nil, chevron: Bool = true) -> some View {
+        HStack(spacing: 10) {
+            Image(systemName: icon).font(.system(size: 16, weight: .regular)).frame(width: 21)
+                .accessibilityHidden(true)
+            Text(title).font(.subheadline)
+            Spacer(minLength: 4)
+            if let value { Text(value).font(.caption).foregroundStyle(.secondary) }
+            if chevron {
+                Image(systemName: "chevron.right").font(.caption2.weight(.medium))
+                    .foregroundStyle(.white.opacity(0.45)).accessibilityHidden(true)
+            }
         }
         .foregroundStyle(.white)
-        .frame(minHeight: 32)
+        .frame(minHeight: 53)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
     }
@@ -688,6 +683,7 @@ struct RoomSharedPhotoSection: View {
     @State private var captureActive = UIScreen.main.isCaptured
     @State private var selected: WireChatMessage?
     @State private var photosExpanded = false
+    @State private var drawnPhotoIDs: Set<String> = []
 
     private var guarded: Bool {
         PulseScreenSecurityPolicy.requiresProtection(room: model.freshRoomScreenPrivacy,
@@ -708,7 +704,7 @@ struct RoomSharedPhotoSection: View {
     }
 
     var body: some View {
-        Section {
+        Group {
             TimelineView(.periodic(from: .now, by: 1)) { _ in
                 let messages = readable
                 let photos = messages.reversed().filter {
@@ -718,18 +714,15 @@ struct RoomSharedPhotoSection: View {
                     if visible {
                         HStack(spacing: 5) {
                             if referenceLayout {
-                                stat("Messages", value: messages.filter { $0.kind != "system" }.count)
-                                stat("Shared groups", value: sharedGroups?(), unavailable: "Shared groups unavailable")
-                                stat("Shared spaces", value: nil, unavailable: "Shared spaces unavailable")
+                                stat("Loaded messages", value: messages.filter { $0.kind != "system" }.count,
+                                    context: "in loaded history")
+                                stat("Mutual groups", value: sharedGroups?(), context: "in common in your inbox")
+                                stat("Spaces", value: nil, context: "Shared space membership is not available")
                             } else {
                                 stat("Loaded photos", value: photos.count)
                                 stat("Loaded links", value: messages.filter { $0.linkUrl != nil || $0.linkPreview != nil }.count)
                                 stat("Loaded pins", value: messages.filter { $0.pinnedAt != nil }.count)
                             }
-                        }
-                        if referenceLayout {
-                            Text("Messages in loaded history · Groups in your inbox")
-                                .font(.caption2).foregroundStyle(.secondary)
                         }
                     }
                     VStack(alignment: .leading, spacing: 5) {
@@ -761,7 +754,7 @@ struct RoomSharedPhotoSection: View {
                                     ForEach(photos) { photo in thumbnail(photo, width: 80) }
                                 }
                             }
-                            .frame(height: 80)
+                            .frame(height: referenceLayout ? 106 : 80)
                         } else {
                             GeometryReader { proxy in
                                 let width = max(1, (proxy.size.width - 9) / 4)
@@ -772,12 +765,15 @@ struct RoomSharedPhotoSection: View {
                                     }
                                 }
                             }
-                            .frame(height: 80)
+                            .frame(height: referenceLayout ? 106 : 80)
                         }
                     }
                     .font(.subheadline.weight(.semibold))
-                    .padding(7)
-                    .background(Color.white.opacity(0.055), in: RoundedRectangle(cornerRadius: 13))
+                    .padding(referenceLayout ? 8 : 7)
+                    .background(Color.white.opacity(referenceLayout ? 0.083 : 0.055),
+                                in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .accessibilityElement(children: .contain)
+                    .accessibilityIdentifier("native-chat-contact-media")
                 }
             }
             .padding(.vertical, 2)
@@ -810,21 +806,23 @@ struct RoomSharedPhotoSection: View {
         }
     }
 
-    private func stat(_ title: String, value: Int?, unavailable: String? = nil) -> some View {
+    private func stat(_ title: String, value: Int?, context: String? = nil) -> some View {
         VStack(alignment: .leading, spacing: 3) {
             Text(title).font(.caption2).foregroundStyle(.secondary)
             if let value {
                 Text(value.formatted()).font(.subheadline.weight(.semibold)).monospacedDigit()
             } else {
-                Text("Unavailable").font(.caption2.weight(.medium))
-                    .foregroundStyle(.secondary).accessibilityLabel(Text(unavailable ?? "Unavailable"))
+                Text("Not available").font(.caption2)
+                    .foregroundStyle(.secondary)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 8)
         .padding(.vertical, 7)
+        .frame(minHeight: referenceLayout ? 56 : nil, alignment: .leading)
         .background(Color.white.opacity(0.09), in: RoundedRectangle(cornerRadius: 10))
         .accessibilityElement(children: .combine)
+        .accessibilityHint(Text(context ?? ""))
     }
 
     private func thumbnail(_ photo: WireChatMessage, width: CGFloat, remaining: Int = 0) -> some View {
@@ -840,13 +838,15 @@ struct RoomSharedPhotoSection: View {
                     ReviewedChatPhoto(session: session, message: photo,
                         load: ChatPhotoLoad(requireUnmetered: restricted, onFailure: {})) { image in
                         Image(uiImage: image).resizable().scaledToFill()
+                            .onAppear { drawnPhotoIDs.insert(photo.id) }
+                            .onDisappear { drawnPhotoIDs.remove(photo.id) }
                     } placeholder: {
                         Color.clear
                     }
                     .id(restricted ? photoSettings.path.revision : nil)
                 }
             }
-            .frame(width: width, height: 80)
+            .frame(width: width, height: referenceLayout ? 106 : 80)
             .overlay {
                 if remaining > 0 {
                     Rectangle().fill(.black.opacity(0.62))
@@ -858,5 +858,7 @@ struct RoomSharedPhotoSection: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(remaining > 0 ? "Show \(remaining) more photos" : "Open shared photo")
+        .accessibilityValue(drawnPhotoIDs.contains(photo.id) ? "Photo loaded" : "Photo not loaded")
+        .accessibilityIdentifier("native-chat-preview-" + photo.id)
     }
 }

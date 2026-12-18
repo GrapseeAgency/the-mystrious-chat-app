@@ -533,6 +533,12 @@ public final class PulseSession: ObservableObject {
               !client.userId.isEmpty, viewer?.id == client.userId, api.userId == client.userId,
               api.baseURL == client.baseURL, let token = client.authToken, !token.isEmpty,
               api.authToken == token else { return false }
+        #if DEBUG && targetEnvironment(simulator)
+        if PulseReferenceFixture.enabled {
+            return client.userId == PulseReferenceFixture.viewer.id &&
+                client.baseURL == PulseReferenceFixture.origin && token == PulseReferenceFixture.token
+        }
+        #endif
         return PulseKeychain.shared.loadViewer()?.id == client.userId &&
             PulseKeychain.shared.loadSessionToken() == token
     }
@@ -2168,6 +2174,27 @@ public final class PulseSession: ObservableObject {
     }
 
     private func startRealtime(as viewer: PulseViewer, epoch: UUID) async {
+        #if DEBUG && targetEnvironment(simulator)
+        if PulseReferenceFixture.enabled {
+            guard viewer.id == PulseReferenceFixture.viewer.id, generation == epoch else { return }
+            do {
+                // Preserve the real reconciliation/store paths without writing a real database.
+                store = try PulseStore(owner: viewer.id)
+            } catch {
+                startupError = "Could not initialize the simulator evidence store."
+                return
+            }
+            api = PulseAPIClient(baseURL: PulseReferenceFixture.origin, userId: viewer.id,
+                authToken: PulseReferenceFixture.token, session: PulseReferenceFixture.session)
+            startCalls(viewer: viewer)
+            startStories(viewer: viewer)
+            // The in-process gateway is available. Don't start the real
+            // live transport or outbox here (the latter mirrors to Keychain).
+            connected = true
+            ready = true
+            return
+        }
+        #endif
         // 1. Manifest-driven endpoint override (cached in the Keychain from a
         //    previous launch is applied first, then a fresh fetch may refine;
         //    the probe targets the distribution CDN - the manifest lives there

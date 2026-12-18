@@ -211,19 +211,25 @@ private struct RoomPhotoStack: View {
     let mine: Bool
     @ObservedObject var session: PulseSession
     let onExpand: () -> Void
+    @State private var drawn: Set<String> = []
     @Environment(\.chatPhotoEnvironment) private var settings
 
     var body: some View {
         let reactions = reactionCounts
         Button(action: onExpand) {
             VStack(alignment: .trailing, spacing: 2) {
-                ZStack {
-                    ForEach(Array(photos.prefix(3).enumerated().reversed()), id: \.element.id) { index, photo in
-                        card(photo, index: index)
-                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: alignment(index))
+                GeometryReader { geometry in
+                    let w = geometry.size.width
+                    ZStack {
+                        ForEach(Array(photos.prefix(3).enumerated().reversed()), id: \.element.id) { index, photo in
+                            card(photo, index: index, width: w * 0.45)
+                                .position(x: w * (index == 0 ? 0.50 : index == 1 ? 0.25 : 0.75),
+                                          y: geometry.size.height * (index == 0 ? 0.44 : 0.57))
+                        }
                     }
                 }
-                .frame(width: 218, height: 147)
+                .aspectRatio(ChatMeasure.album.width / ChatMeasure.album.height, contentMode: .fit)
+                .frame(maxWidth: photos.count == 2 ? 212 : ChatMeasure.album.width)
                 if !reactions.isEmpty {
                     HStack(spacing: 3) {
                         ForEach(Array(reactions.prefix(3)), id: \.reaction) { item in
@@ -243,9 +249,10 @@ private struct RoomPhotoStack: View {
         .buttonStyle(.plain)
         .accessibilityLabel(reactions.isEmpty ? "\(photos.count) shared photos"
             : "\(photos.count) shared photos, \(reactions.reduce(0) { $0 + $1.count }) reactions")
+        .accessibilityValue("\(drawn.count) thumbnails loaded")
         .accessibilityHint("Expands the photos in the conversation")
+        .accessibilityIdentifier("native-chat-album")
         .frame(maxWidth: .infinity, alignment: mine ? .trailing : .leading)
-        .padding(.leading, mine ? 0 : 20)
     }
 
     private struct ReactionCount {
@@ -265,17 +272,9 @@ private struct RoomPhotoStack: View {
         }
     }
 
-    private func alignment(_ index: Int) -> Alignment {
-        switch index {
-        case 0: .top
-        case 1: .leading
-        default: .trailing
-        }
-    }
-
-    private func card(_ photo: WireChatMessage, index: Int) -> some View {
+    private func card(_ photo: WireChatMessage, index: Int, width: CGFloat) -> some View {
         let restricted = settings.policy == .unmetered
-        let height: CGFloat = index == 0 ? 136 : 115
+        let height: CGFloat = width * (index == 0 ? 1.36 : 1.26)
         let shape = RoundedRectangle(cornerRadius: 8)
         return ZStack(alignment: .bottom) {
             shape.fill(PulseTheme.emberChrome)
@@ -284,25 +283,27 @@ private struct RoomPhotoStack: View {
                 ReviewedChatPhoto(session: session, message: photo,
                     load: ChatPhotoLoad(requireUnmetered: restricted, onFailure: {})) { image in
                     Image(uiImage: image).resizable().scaledToFill()
-                        .frame(width: 114, height: height).clipped()
+                        .frame(width: width, height: height).clipped()
+                        .onAppear { drawn.insert(photo.id) }
+                        .onDisappear { drawn.remove(photo.id) }
                 } placeholder: {
                     Color.clear
                 }
                 .id(restricted ? settings.path.revision : nil)
             }
             if index == 0 {
-                Text("+\(photos.count - 1) photos")
+                Text(photos.count == 2 ? "+1 photo" : "+\(photos.count - 1) photos")
                     .font(.caption2.weight(.semibold)).foregroundStyle(.white)
                     .padding(.horizontal, 7).padding(.vertical, 4)
                     .background(.black.opacity(0.62), in: Capsule())
                     .padding(.bottom, 6)
             }
         }
-        .frame(width: 114, height: height)
+        .frame(width: width, height: height)
         .clipShape(shape)
         .overlay { shape.strokeBorder(.white.opacity(0.16), lineWidth: 1) }
         .rotationEffect(.degrees(index == 1 ? -8 : index == 2 ? 8 : 0))
-        .offset(y: index == 0 ? 0 : 7)
+        .shadow(color: .black.opacity(0.23), radius: index == 0 ? 3 : 1, y: 2)
         .accessibilityHidden(true)
     }
 }
@@ -434,6 +435,7 @@ private struct RoomMessageRow: View {
             viewModel.react(message, emoji: PulseReactionId.heart.rawValue, session: session)
         },
         isClusterHead: cluster.head,
+        isClusterTail: cluster.tail,
         maskAuthorName: viewModel.ephemeralMaskAuthor(for: message, session: session),
         maskQuoteAuthorName: viewModel.ephemeralMaskQuoteAuthor(in: message, session: session),
         onSwipeReply: {
@@ -857,6 +859,7 @@ private struct RoomContent: View {
         // The dark room chrome carries app controls; the conversation's
         // independent wallpaper and tint remain in the backdrop layer.
         .environment(\.colorScheme, .dark)
+        .fontDesign(.default)
         .tint(botanicalTheme.seasonalAppearance == nil ? .white : PulseTheme.emberGlowTop)
     }
 
@@ -1040,11 +1043,12 @@ private struct RoomContent: View {
                 PulseHaptics.tap()
                 dismissRoom()
             } label: {
-                Image(systemName: "chevron.left").font(.system(size: 15, weight: .semibold))
+                ChatInk.back.glyph(18)
                     .frame(width: 44, height: 44).contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Back to chats")
+            .accessibilityIdentifier("native-chat-back")
             roomIdentity
             if roomThemeReview == nil {
                 roomCallButtons
@@ -1053,22 +1057,23 @@ private struct RoomContent: View {
         }
         .foregroundStyle(PulseTheme.emberText)
         .padding(.trailing, 2)
-        .frame(minHeight: 54)
+        .frame(minHeight: 52)
         .background {
             (botanicalTheme.seasonalAppearance == nil
-                ? Color(red: 0.22, green: 0.18, blue: 0.17).opacity(0.89)
+                ? Color(red: 0.22, green: 0.18, blue: 0.17).opacity(0.80)
                 : PulseTheme.emberChrome.opacity(0.92))
                 .ignoresSafeArea(edges: .top)
         }
         .overlay(alignment: .bottom) {
             Rectangle().fill(.white.opacity(0.07)).frame(height: 1).allowsHitTesting(false)
         }
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("native-chat-room-header")
     }
 
-    private func headerAction(_ title: String, symbol: String, action: @escaping () -> Void) -> some View {
+    private func headerAction(_ title: String, symbol: ChatInk, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Image(systemName: symbol).font(.system(size: 16, weight: .medium))
+            symbol.glyph(19)
                 .frame(width: 44, height: 44).contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -1113,21 +1118,21 @@ private struct RoomContent: View {
     @ViewBuilder
     private var roomCallButtons: some View {
         if conversation.isGroup, let engine = session.groupCallEngine {
-            headerAction("Start group video call", symbol: "video") {
+            headerAction("Start group video call", symbol: .video) {
                 PulseHaptics.tap()
                 engine.startCall(kind: .video, conversationId: conversation.id, title: groupCallTitle)
             }
-            headerAction("Start group voice call", symbol: "phone") {
+            headerAction("Start group voice call", symbol: .call) {
                 PulseHaptics.tap()
                 engine.startCall(kind: .voice, conversationId: conversation.id, title: groupCallTitle)
             }
         } else if !conversation.isGroup, let engine = session.callEngine, let partner = dmPartner {
             let peer = CallPeer(id: partner.id, name: partner.name, color: partner.color, avatar: partner.avatar)
-            headerAction("Start video call", symbol: "video") {
+            headerAction("Start video call", symbol: .video) {
                 PulseHaptics.tap()
                 engine.startOutgoing(to: peer, conversationId: conversation.id, kind: .video)
             }
-            headerAction("Start voice call", symbol: "phone") {
+            headerAction("Start voice call", symbol: .call) {
                 PulseHaptics.tap()
                 engine.startOutgoing(to: peer, conversationId: conversation.id)
             }
@@ -1170,9 +1175,7 @@ private struct RoomContent: View {
                 VoiceRoomChatEntry(model: rooms, conversationId: conversation.id, optionsOnly: true)
             }
         } label: {
-            Image(systemName: "ellipsis")
-                .font(.system(size: 16, weight: .medium))
-                .rotationEffect(.degrees(90))
+            ChatInk.more.glyph(18)
                 .frame(width: 44, height: 44).contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -2352,15 +2355,21 @@ private struct RoomContent: View {
                 Text(PulseFormat.clockTime(first.createdAt))
                     .font(.caption2).foregroundStyle(.secondary)
             }
-            if conversation.isGroup, !mine, let sender = first.sender {
-                HStack(spacing: 5) {
-                    RowAvatar(name: sender.name, colorName: sender.color, photoPath: sender.avatar, size: 20, personID: sender.id)
+            HStack(alignment: .bottom, spacing: 6) {
+                if conversation.isGroup, !mine, let sender = first.sender {
+                    // Only ordinary, visible, non-anonymous photos are admitted to this stack.
+                    RowAvatar(name: sender.name, colorName: sender.color, photoPath: sender.avatar,
+                        size: 28, avatarShape: .circle, personID: sender.id)
                         .accessibilityHidden(true)
-                    Text(sender.name).font(.caption.weight(.medium)).foregroundStyle(PulseTheme.emberGlowTop)
                 }
-            }
-            RoomPhotoStack(photos: photos, mine: mine, session: session) {
-                expandedPhotoIds.formUnion(photos.map(\.id))
+                VStack(alignment: mine ? .trailing : .leading, spacing: 3) {
+                    if conversation.isGroup, !mine, clusterHead, let sender = first.sender {
+                        Text(sender.name).font(.caption.weight(.medium)).foregroundStyle(.white.opacity(0.80))
+                    }
+                    RoomPhotoStack(photos: photos, mine: mine, session: session) {
+                        expandedPhotoIds.formUnion(photos.map(\.id))
+                    }
+                }
             }
             .background(GeometryReader { geometry in
                 let frame = geometry.frame(in: .named("room-viewport"))
@@ -3035,7 +3044,7 @@ private struct RoomContent: View {
             .padding(.horizontal, 12)
             .padding(.vertical, 5)
             .background(alignment: .bottom) {
-                LinearGradient(colors: [.clear, PulseTheme.emberChrome.opacity(0.85)],
+                LinearGradient(colors: [.clear, .black.opacity(0.28)],
                     startPoint: .top, endPoint: .bottom)
                     .ignoresSafeArea(edges: .bottom)
             }
@@ -3049,11 +3058,10 @@ private struct RoomContent: View {
             attachMenu
         } editor: {
             PulseComposerInput(text: $viewModel.draft,
-                caret: composerCaret,
                 focused: Binding(get: { composerFocused }, set: { composerFocused = $0 }),
                 placeholder: viewModel.editingTarget != nil ? "Edit message" : "Type here", session: session,
-                textColor: UIColor(PulseTheme.emberText),
-                placeholderColor: UIColor(PulseTheme.emberDim))
+                textColor: UIColor(PulseTheme.emberText), placeholderColor: UIColor(PulseTheme.emberDim),
+                darkSurface: true, caret: composerCaret)
             .padding(.vertical, 9)
             .onChange(of: viewModel.draft) { _, _ in viewModel.draftChanged(session: session) }
             .disabled(viewModel.staged != nil)
@@ -3074,18 +3082,18 @@ private struct RoomContent: View {
             Button {
                 requestCamera()
             } label: {
-                Image(systemName: "camera")
-                    .font(.system(size: 17, weight: .medium))
+                ChatInk.camera.glyph(20)
                     .foregroundStyle(Color.white.opacity(0.80))
                     .frame(width: 44, height: 44)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Camera")
+            .accessibilityIdentifier("native-chat-composer-camera")
         }
-        .padding(.horizontal, 3)
+        .padding(.horizontal, 1)
         .frame(minHeight: 44)
-        .background(shape.fill(botanicalTheme.seasonalAppearance == nil ? Color(red: 0.28, green: 0.23, blue: 0.21).opacity(0.86) : PulseTheme.emberChrome.opacity(0.92)))
+        .background(shape.fill(botanicalTheme.seasonalAppearance == nil ? Color.white.opacity(0.115) : PulseTheme.emberChrome.opacity(0.92)))
         .overlay(shape.strokeBorder(PulseTheme.emberQuietRim(fallback: Color.white.opacity(0.08)), lineWidth: 1)
             .allowsHitTesting(false))
     }
@@ -3099,10 +3107,7 @@ private struct RoomContent: View {
         let seasonal = PulseTheme.activeUiTheme.seasonalAppearance != nil
         let ink: Color = seasonal ? (idleMic ? PulseTheme.emberGlowTop : PulseTheme.emberChrome) : .white
         return ZStack {
-            Image(systemName: viewModel.isRecording
-                ? "arrow.up"
-                : (viewModel.canStartVoiceRecording ? "mic.fill" : "paperplane.fill"))
-                .font(.system(size: 17, weight: .semibold))
+            (viewModel.isRecording || !viewModel.canStartVoiceRecording ? ChatInk.send : ChatInk.voice).glyph(20)
                 .foregroundStyle(ink)
                 .frame(width: 44, height: 44)
                 .background {
@@ -3123,6 +3128,7 @@ private struct RoomContent: View {
                 : (viewModel.canStartVoiceRecording ? "Record voice note" : viewModel.armedInteraction.map { "Send as \($0.title)" } ?? "Send message"),
         )
         .accessibilityAddTraits(.isButton)
+        .accessibilityIdentifier("native-chat-composer-voice-send")
         .accessibilityAction {
             guard !holdStarted, session.isForeground else { return }
             if viewModel.canStartVoiceRecording && !viewModel.isRecording {
@@ -3273,7 +3279,7 @@ private struct RoomContent: View {
         PulseAttentionMenu(symbol: "face.smiling", title: "Chat features",
             enabled: viewModel.editingTarget == nil, makeMenu: { attachmentActions },
             visibilityChanged: { session.setTransientReadObscured(attachmentMenuReadID, $0) },
-            integrated: true)
+            integrated: true, templateAsset: ChatInk.features.asset)
             .frame(width: 44, height: 44)
             .accessibilityIdentifier("native-chat-composer-features")
     }
@@ -4115,6 +4121,7 @@ struct BubbleView: View {
     // only (chat-room.tsx:7289 `!mine && isGroup && head` parity). Default
     // true keeps thread/decorative uses rendering exactly as before.
     var isClusterHead: Bool = true
+    var isClusterTail: Bool = true
     var maskAuthorName: String? = nil
     var maskQuoteAuthorName: String? = nil
     // R7 - swipe-bubble-to-reply (web chat-room.tsx:7248-7263): horizontal
@@ -4211,6 +4218,15 @@ struct BubbleView: View {
             : UnevenRoundedRectangle(topLeadingRadius: head ? 6 : r, bottomLeadingRadius: r, bottomTrailingRadius: r, topTrailingRadius: r)
     }
 
+    // Masked, anonymous or deleted rows keep their dedicated avatar/alias logic.
+    // For an ordinary group cluster, the name belongs inside its first bubble and the
+    // real participant portrait sits at the baseline of its final bubble (never on every row).
+    private var ordinaryGroupRow: Bool {
+        warmRoomChrome && groupChat && !mine && message.kind == "text" && !isDeleted &&
+            message.integrationLabel == nil && message.anon != true && message.mask == nil &&
+            !message.hasUnrevealedMask && message.sender != nil && !roomLetterStage
+    }
+
     var body: some View {
         VStack(alignment: mine ? .trailing : .leading, spacing: 2) {
             // Block contradictory protected rows before system content, queued media, polls,
@@ -4235,7 +4251,7 @@ struct BubbleView: View {
                 // messages only (web chat-room.tsx:7289 head gate; the little
                 // color dot is the row's avatar stand-in - gated with it).
                 // EMB-I - sender name 12pt ember glow (#FFB86B).
-                if message.integrationLabel == nil && groupChat && !mine, isClusterHead, let sender = message.sender {
+                if !ordinaryGroupRow && message.integrationLabel == nil && groupChat && !mine, isClusterHead, let sender = message.sender {
                     HStack(spacing: 5) {
                         if let mask = message.mask, !isDeleted {
                             MirrorMaskGlyph(avatar: mask.avatar, size: 22).accessibilityHidden(true)
@@ -4262,6 +4278,13 @@ struct BubbleView: View {
 
                 HStack(alignment: .bottom, spacing: 4) {
                     if mine && !roomLetterStage { Spacer(minLength: 44) }
+                    if ordinaryGroupRow, let sender = message.sender {
+                        if isClusterTail {
+                            RowAvatar(name: sender.name, colorName: sender.color, photoPath: sender.avatar,
+                                size: 28, avatarShape: .circle, personID: sender.id)
+                                .accessibilityHidden(true)
+                        } else { Color.clear.frame(width: 28, height: 1).accessibilityHidden(true) }
+                    }
                     bubble
                         .onPreferenceChange(ExplosiveStageWidthKey.self) { on in stagedLetterKey = on ? letterKey : nil }
                         .onChange(of: themeReviewPausesActions) { _, paused in if paused { stagedLetterKey = nil } }
@@ -4322,7 +4345,13 @@ struct BubbleView: View {
     }
 
     private var bubble: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: 3) {
+            if ordinaryGroupRow && isClusterHead, let sender = message.sender {
+                HStack(spacing: 3) {
+                    Text(sender.name).font(.caption.weight(.medium)).foregroundStyle(.white.opacity(0.82))
+                    PulseVerifiedMark(badge: sender.verificationBadge)
+                }
+            }
             if !isDeleted, let reply = message.replyTo {
                 replyQuote(reply)
             }
@@ -4352,7 +4381,8 @@ struct BubbleView: View {
                 }
             }
 
-            HStack(spacing: 5) {
+            if !warmRoomChrome || isPending || message.pinnedAt != nil {
+                HStack(spacing: 5) {
                 if !warmRoomChrome {
                     Text(PulseFormat.clockTime(message.createdAt))
                         .font(.system(size: 10))
@@ -4369,6 +4399,7 @@ struct BubbleView: View {
                     Image(systemName: "pin.fill")
                         .font(.system(size: 10))
                         .foregroundStyle(bubbleSecondaryInk(0.45))
+                }
                 }
             }
         }
@@ -4406,12 +4437,11 @@ struct BubbleView: View {
                 imageContent
             case "sticker":
                 let stamp = PulseStampId.normalize(message.content)
-                Image(systemName: stamp.symbolName)
-                    .font(.system(size: 56, weight: .semibold))
-                    .foregroundStyle(PulseTheme.emberText, PulseTheme.emberGlowTop)
-                    .frame(minWidth: 68, minHeight: 72)
-                    .shadow(color: .black.opacity(0.38), radius: 3, y: 2)
+                ChatStampArtwork(stamp: stamp, size: 96)
+                    .shadow(color: .black.opacity(0.22), radius: 2, y: 1)
+                    .accessibilityElement(children: .ignore)
                     .accessibilityLabel("\(stamp.label) sticker")
+                    .accessibilityIdentifier("native-chat-sticker")
             case "audio", "voice":
                 voiceContent
             case "file":
@@ -4460,6 +4490,7 @@ struct BubbleView: View {
                         memberNames: memberNames,
                         mine: mine,
                     )
+                    .font(warmRoomChrome ? .subheadline : .body)
                     if let look = outgoingLook {
                         formatted.foregroundStyle(look.ink)
                     } else {
@@ -4595,6 +4626,11 @@ struct BubbleView: View {
                         Image(uiImage: image).resizable().scaledToFill()
                             .frame(width: 200, height: 140)
                             .clipShape(RoundedRectangle(cornerRadius: 11))
+                            .accessibilityElement(children: .ignore)
+                            .accessibilityLabel("Open photo")
+                            .accessibilityIdentifier("native-chat-photo-" + message.id)
+                            .accessibilityAddTraits(.isButton)
+                            .accessibilityAction { onOpenImage?(message) }
                     } else {
                         Image(uiImage: image).resizable().scaledToFill()
                     }
@@ -4800,7 +4836,7 @@ struct BubbleView: View {
         if let look = outgoingLook { return AnyShapeStyle(look.gradient) }
         if warmRoomChrome && botanicalTheme.seasonalAppearance == nil && !raisedContrast {
             return AnyShapeStyle(mine ? Color(red: 0.025, green: 0.019, blue: 0.017)
-                : Color(red: 0.20, green: 0.125, blue: 0.105).opacity(0.91))
+                : Color(red: 0.10, green: 0.049, blue: 0.046).opacity(0.77))
         }
         if mine {
             return AnyShapeStyle(PulseTheme.emberBubbleOutgoing)

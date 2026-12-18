@@ -428,6 +428,9 @@ public final class PulseAppDelegate: NSObject, UIApplicationDelegate {
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
+        #if DEBUG && targetEnvironment(simulator)
+        if PulseReferenceFixture.enabled { return true }
+        #endif
         // 3-d - arm the PushKit VoIP registry at launch. Arming needs NO
         // credentials; DELIVERY needs the voips entitlement + a server VoIP
         // transport that does not exist yet (the alert-push path is the live

@@ -594,11 +594,12 @@ struct StoryRingCell: View {
     var thumbnailPath: String? = nil
 
     var compact = false
+    var storyCount = 0
 
     enum Ring { case unseen, seen, none }
 
     private var cardSize: CGSize {
-        compact ? CGSize(width: 51, height: 64) : CGSize(width: 64, height: 88)
+        compact ? ChatMeasure.story : CGSize(width: 64, height: 88)
     }
     private var corner: CGFloat { compact ? 8 : 14 }
 
@@ -614,7 +615,7 @@ struct StoryRingCell: View {
                     .font(.system(size: 11, weight: .medium))
                     .foregroundStyle(Color.white.opacity(0.90))
                     .lineLimit(1)
-                    .frame(width: compact ? 51 : 68)
+                    .frame(width: compact ? ChatMeasure.story.width : 68)
             }
         }
         .buttonStyle(PulseButtonStyle())
@@ -625,9 +626,9 @@ struct StoryRingCell: View {
     private var youTile: some View {
         ZStack {
             RoundedRectangle(cornerRadius: compact ? corner : 28)
-                .fill(PulseTheme.emberQuietFill(fallback: Color.white.opacity(0.08)))
+                .fill(PulseTheme.emberQuietFill(fallback: Color.white.opacity(compact ? 0.025 : 0.08)))
             RoundedRectangle(cornerRadius: compact ? corner : 28)
-                .strokeBorder(PulseTheme.emberQuietRim(fallback: Color.white.opacity(0.12)), lineWidth: 1)
+                .strokeBorder(PulseTheme.emberQuietRim(fallback: Color.white.opacity(compact ? 0.045 : 0.12)), lineWidth: 1)
             Image(systemName: "plus")
                 .font(.system(size: compact ? 11 : 20, weight: .medium))
                 .foregroundStyle(PulseTheme.emberGlassIcon)
@@ -644,8 +645,17 @@ struct StoryRingCell: View {
             .clipShape(RoundedRectangle(cornerRadius: corner, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: corner, style: .continuous)
-                    .strokeBorder(ring == .unseen ? AnyShapeStyle(PulseTheme.emberSignalGradient) : AnyShapeStyle(Color.white.opacity(0.22)), lineWidth: 2),
+                    .strokeBorder(compact ? AnyShapeStyle(Color.white.opacity(ring == .unseen ? 0.64 : 0.25)) :
+                        (ring == .unseen ? AnyShapeStyle(PulseTheme.emberSignalGradient) : AnyShapeStyle(Color.white.opacity(0.22))), lineWidth: compact ? 1 : 2),
             )
+            .overlay(alignment: .topTrailing) {
+                if compact && storyCount > 1 {
+                    Text(storyCount > 99 ? "99+" : "\(storyCount)").font(.system(size: 9, weight: .bold))
+                        .foregroundStyle(.black).padding(.horizontal, 4).frame(minWidth: 14, minHeight: 14)
+                        .background(.white.opacity(0.88), in: Capsule()).padding(3)
+                        .accessibilityHidden(true)
+                }
+            }
             .overlay(alignment: .bottomTrailing) {
                 if plus {
                     Image(systemName: "plus")

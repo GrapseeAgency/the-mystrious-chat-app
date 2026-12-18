@@ -138,6 +138,7 @@ struct ChatsView: View {
                     .environment(\.colorScheme, .dark)
             }
             .safeAreaInset(edge: .top, spacing: 0) { topChrome }
+            .fontDesign(.default)
             .navigationBarHidden(true)
             .navigationDestination(for: RoomRoute.self) { route in
                 ChatRoomView(conversation: route.conversation, session: session, prefs: prefs,
@@ -383,6 +384,10 @@ struct ChatsView: View {
                     prefs: prefs,
                     onGoProfile: onGoProfile,
                     onGoContacts: onGoContacts,
+                    onMentions: { viewModel.mentionsOpen = true },
+                    onChannels: { viewModel.channelsOpen = true },
+                    onArchived: { viewModel.archivedOpen = true },
+                    onOwnNotes: { viewModel.pressSelf(session: session) { openRoom($0) } },
                     onNewChat: { newChatOpen = true },
                     // R3-A item 9 - the phone menu item opens the real
                     // call-history page (Call is a dock tab now too).
@@ -421,57 +426,55 @@ struct ChatsView: View {
                 .transition(.move(edge: .top).combined(with: .opacity))
             }
 
-            if !viewModel.searching {
-                StoriesRowView(
-                    viewer: session.viewer,
-                    groups: viewModel.storyGroups,
-                    // Wave 4: ring = viewer (seeded at the tapped author),
-                    // "+"/empty own cell = composer (web-defect D1 fixed).
-                    onPress: { startUserId in
-                        PulseHaptics.tap()
-                        guard session.stories != nil else {
-                            session.toasts.show("Pick who you are on this device first.")
-                            return
-                        }
-                        if let startUserId {
-                            storiesViewerStart = startUserId
-                            storiesViewerPresent = true
-                        } else {
-                            composerPresent = true
-                        }
-                    },
-                )
-                InboxFilterRail(
-                    filter: prefs.chatsFilter,
-                    unreadTotal: viewModel.unreadTotal,
-                    folders: viewModel.folders,
-                    activeFolderId: viewModel.activeFolderId,
-                    counts: viewModel.folderCounts,
-                    onSelect: { filter in
-                        PulseHaptics.tap()
-                        prefs.setChatsFilter(filter)
-                        if filter == .all { viewModel.selectFolder(nil) }
-                    },
-                    onSelectFolder: { id in
-                        PulseHaptics.tap()
-                        viewModel.selectFolder(id)
-                    },
-                    onManage: {
-                        PulseHaptics.tap()
-                        viewModel.foldersManageOpen = true
-                    },
-                )
-            }
+            // With actual conversations the rails travel with the river. The
+            // same affordances remain available in the loading/error/empty states.
+            if !viewModel.searching && viewModel.rows.isEmpty { discoveryRails }
         }
-        .background(
-            // Ember header scrim - the chrome melts into the backdrop
-            // instead of a material slab (EMB-I).
-            LinearGradient(
-                colors: [PulseTheme.emberChrome.opacity(0.60), PulseTheme.emberChrome.opacity(0.0)],
-                startPoint: .top, endPoint: .bottom,
+
+    }
+
+    private var discoveryRails: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            StoriesRowView(
+                viewer: session.viewer,
+                groups: viewModel.storyGroups,
+                // Wave 4: ring = viewer (seeded at the tapped author),
+                // "+"/empty own cell = composer (web-defect D1 fixed).
+                onPress: { startUserId in
+                    PulseHaptics.tap()
+                    guard session.stories != nil else {
+                        session.toasts.show("Pick who you are on this device first.")
+                        return
+                    }
+                    if let startUserId {
+                        storiesViewerStart = startUserId
+                        storiesViewerPresent = true
+                    } else {
+                        composerPresent = true
+                    }
+                },
             )
-            .ignoresSafeArea()
-        )
+            InboxFilterRail(
+                filter: prefs.chatsFilter,
+                unreadTotal: viewModel.unreadTotal,
+                folders: viewModel.folders,
+                activeFolderId: viewModel.activeFolderId,
+                counts: viewModel.folderCounts,
+                onSelect: { filter in
+                    PulseHaptics.tap()
+                    prefs.setChatsFilter(filter)
+                    if filter == .all { viewModel.selectFolder(nil) }
+                },
+                onSelectFolder: { id in
+                    PulseHaptics.tap()
+                    viewModel.selectFolder(id)
+                },
+                onManage: {
+                    PulseHaptics.tap()
+                    viewModel.foldersManageOpen = true
+                },
+            )
+        }
     }
 
     // ── scroll area states (priority order per spec §7) ──────
@@ -521,50 +524,9 @@ struct ChatsView: View {
     private var mainList: some View {
         ScrollView {
             LazyVStack(spacing: 0) {
+                discoveryRails
                 rowsBlock
                     .id(viewModel.entranceGeneration)
-
-                NoteToSelfCard(
-                    exists: viewModel.selfConv != nil,
-                    creating: viewModel.selfCreating,
-                    onPress: {
-                        viewModel.pressSelf(session: session) { openRoom($0) }
-                    },
-                )
-
-                EntryPill(
-                    icon: "at",
-                    title: "Mentions",
-                    trailing: viewModel.mentionCount.map { $0 >= 100 ? "99+ mentions" : $0 == 1 ? "1 mention" : "\($0) mentions" } ?? "Checking mentions…",
-                    badgeCount: viewModel.mentionCount ?? 0,
-                    onPress: {
-                        PulseHaptics.tap()
-                        // Wave 6 - the REAL mentions feed (no clear-on-open:
-                        // the pill count is feed length, web parity).
-                        viewModel.mentionsOpen = true
-                    },
-                )
-                EntryPill(
-                    icon: "dot.radiowaves.left.and.right",
-                    title: "Channels",
-                    trailing: viewModel.subscribedChannelCount == 1 ? "1 channel" : "\(viewModel.subscribedChannelCount) channels",
-                    badgeCount: 0,
-                    onPress: {
-                        PulseHaptics.tap()
-                        // Wave 6 - the broadcast directory (F-CH-01…03).
-                        viewModel.channelsOpen = true
-                    },
-                )
-                EntryPill(
-                    icon: "archivebox",
-                    title: "Archived",
-                    trailing: viewModel.archivedRows.count == 1 ? "1 chat" : "\(viewModel.archivedRows.count) chats",
-                    badgeCount: viewModel.archivedUnread,
-                    onPress: {
-                        PulseHaptics.tap()
-                        viewModel.archivedOpen = true
-                    },
-                )
 
                 if viewModel.visibleRows.isEmpty && !viewModel.activeRows.isEmpty {
                     inboxEmptyNotice(filterEmptyCopy)
@@ -573,7 +535,8 @@ struct ChatsView: View {
                     inboxEmptyNotice("Every chat is archived.\nNew messages bring chats back here.")
                 }
 
-                Color.clear.frame(height: 24)
+                // Last conversation must clear the floating dock when scrolled to the end.
+                Color.clear.frame(height: ChatMeasure.dock + 18).accessibilityHidden(true)
             }
         }
         .scrollDismissesKeyboard(.immediately)
@@ -582,21 +545,11 @@ struct ChatsView: View {
 
     @ViewBuilder
     private var rowsBlock: some View {
-        let pinned = viewModel.visibleRows.filter { $0.isPinned }
-        let unpinned = viewModel.visibleRows.filter { !$0.isPinned }
-        Group {
-            if !pinned.isEmpty {
-                SectionHeader(label: "PINNED", count: pinned.count)
-            }
-            ForEach(Array(pinned.enumerated()), id: \.element.id) { index, row in
-                rowView(row, entranceIndex: viewModel.entranceOn ? index : nil)
-            }
-            if !pinned.isEmpty && !unpinned.isEmpty {
-                SectionHeader(label: "ALL CHATS", count: unpinned.count)
-            }
-            ForEach(Array(unpinned.enumerated()), id: \.element.id) { index, row in
-                rowView(row, entranceIndex: viewModel.entranceOn ? pinned.count + index : nil)
-            }
+        // Pin ordering remains functional, but a second pair of section labels no longer
+        // consumes two conversation rows on a small phone. Each pinned row has its own mark.
+        let ordered = viewModel.visibleRows.filter { $0.isPinned } + viewModel.visibleRows.filter { !$0.isPinned }
+        ForEach(Array(ordered.enumerated()), id: \.element.id) { index, row in
+            rowView(row, entranceIndex: viewModel.entranceOn ? index : nil)
         }
         .transition(reduceMotion ? .opacity : AnyTransition.folderReplay)
     }
@@ -938,6 +891,10 @@ private struct ChatsHeaderBar: View {
     @ObservedObject var prefs: PulsePrefs
     let onGoProfile: () -> Void
     let onGoContacts: () -> Void
+    let onMentions: () -> Void
+    let onChannels: () -> Void
+    let onArchived: () -> Void
+    let onOwnNotes: () -> Void
     let onNewChat: () -> Void
     let onPhone: () -> Void
     let onCamera: () -> Void
@@ -949,26 +906,31 @@ private struct ChatsHeaderBar: View {
     /// R77 - opens the manual join-with-code entry sheet.
     var onJoinWithCode: () -> Void = {}
 
+    @ScaledMetric(relativeTo: .title2) private var titleSize: CGFloat = 27
     var body: some View {
         VStack(spacing: 0) {
             // PULSE EMBER header (EMB-I): large white title left, glass
             // Circle cluster right: search, notifications and more actions.
             HStack(spacing: 4) {
                 Text("Chats")
-                    .font(.title2.weight(.semibold))
+                    .accessibilityAddTraits(.isHeader)
+                    .font(.system(size: titleSize, weight: .medium))
                     .tracking(-0.55)
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity, alignment: .leading)
 
-                EmberGlassCircleButton(systemImage: "magnifyingglass", size: 44, iconSize: 15) {
-                    onStartSearch()
-                }
-                .accessibilityLabel("Start searching")
-
-                EmberGlassCircleButton(systemImage: "camera", size: 44, iconSize: 15, action: onCamera)
-                    .accessibilityLabel("Create a story")
+                Button(action: onStartSearch) { ChatInk.search.medallion() }
+                    .buttonStyle(.plain).accessibilityLabel("Start searching")
+                Button(action: onCamera) { ChatInk.camera.medallion() }
+                    .buttonStyle(.plain).accessibilityLabel("Create a story")
 
                 Menu {
+                    Section("Inbox") {
+                        Button("Note to self", systemImage: "note.text", action: onOwnNotes)
+                        Button("Mentions", systemImage: "at", action: onMentions)
+                        Button("Channels", systemImage: "dot.radiowaves.left.and.right", action: onChannels)
+                        Button("Archived", systemImage: "archivebox", action: onArchived)
+                    }
                     Button {
                         PulseHaptics.tap()
                         onNewChat()
@@ -1031,8 +993,7 @@ private struct ChatsHeaderBar: View {
                         Label("Appearance: \(appearanceName)", systemImage: appearanceIcon)
                     }
                 } label: {
-                    EmberGlassCircleIcon(systemImage: "ellipsis", size: 44, iconSize: 15)
-                        .rotationEffect(.degrees(90))
+                    ChatInk.more.medallion()
                         .overlay(alignment: .topTrailing) {
                             if session.incomingSparkCount > 0 {
                                 Circle().fill(PulseTheme.emberRed).frame(width: 7, height: 7).padding(5)
@@ -1041,9 +1002,9 @@ private struct ChatsHeaderBar: View {
                 }
                 .accessibilityLabel("More options")
             }
-            .padding(.horizontal, 14)
-            .padding(.top, 10)
-            .padding(.bottom, 4)
+            .padding(.horizontal, ChatMeasure.gutter)
+            .padding(.top, 12)
+            .padding(.bottom, 5)
 
         }
     }
@@ -1165,7 +1126,7 @@ private enum ChatRailInk {
     static var selectedInk: Color { seasonal ? PulseTheme.emberChrome : .white }
     static var selectionFill: Color { seasonal ? PulseTheme.emberGlowTop : Color.white.opacity(0.23) }
     static var quietInk: Color { seasonal ? PulseTheme.emberText.opacity(0.82) : Color.white.opacity(0.65) }
-    static var quietFill: Color { PulseTheme.emberQuietFill(fallback: Color.white.opacity(0.08)) }
+    static var quietFill: Color { PulseTheme.emberQuietFill(fallback: Color.white.opacity(0.045)) }
 }
 
 private struct InboxFilterRail: View {
@@ -1199,11 +1160,12 @@ private struct InboxFilterRail: View {
                         .frame(width: 36, height: 36)
                         .background(Circle().fill(Color.white.opacity(0.08)))
                         .overlay(Circle().strokeBorder(Color.white.opacity(0.12), lineWidth: 1))
+                        .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
                 }
                 .buttonStyle(PulseButtonStyle())
                 .accessibilityLabel("Manage chat folders")
             }
-            .padding(.horizontal, 12)
+            .padding(.horizontal, ChatMeasure.gutter)
             .padding(.vertical, 6)
         }
     }
@@ -1227,9 +1189,9 @@ private struct InboxFilterRail: View {
             }
             .font(.footnote.weight(.semibold))
             .foregroundStyle(active ? ChatRailInk.selectedInk : ChatRailInk.quietInk)
-            .padding(.horizontal, 12)
+            .padding(.horizontal, ChatMeasure.gutter)
             .padding(.vertical, 5)
-            .frame(minHeight: 34)
+            .frame(minHeight: 31)
             .contentShape(Capsule())
             .background(
                 Capsule().fill(active ? ChatRailInk.selectionFill : ChatRailInk.quietFill),
@@ -1237,6 +1199,7 @@ private struct InboxFilterRail: View {
             .overlay(
                 Capsule().strokeBorder(active ? Color.clear : PulseTheme.emberQuietRim(fallback: Color.white.opacity(0.10)), lineWidth: 1),
             )
+            .frame(minHeight: 44).contentShape(Rectangle())
         }
         .buttonStyle(PulseButtonStyle())
         .accessibilityLabel("\(label) filter")
@@ -1271,11 +1234,12 @@ private struct InboxFilterRail: View {
             .font(.system(size: 13, weight: .semibold))
             .foregroundStyle(active ? ChatRailInk.selectedInk : ChatRailInk.quietInk)
             .padding(.horizontal, 11)
-            .frame(minHeight: 34)
+            .frame(minHeight: 31)
             .background(
                 Capsule().fill(active ? ChatRailInk.selectionFill : ChatRailInk.quietFill),
             )
             .overlay(Capsule().strokeBorder(active ? Color.clear : PulseTheme.emberQuietRim(fallback: Color.white.opacity(0.10)), lineWidth: 1))
+            .frame(minHeight: 44).contentShape(Rectangle())
         }
         .buttonStyle(PulseButtonStyle())
         .accessibilityLabel("Folder \(label)")
@@ -1292,7 +1256,7 @@ private struct StoriesRowView: View {
     var body: some View {
         VStack(spacing: 0) {
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
+                HStack(spacing: 9) {
                     StoryRingCell(
                         name: viewer?.name ?? "You",
                         color: viewer?.color,
@@ -1318,12 +1282,13 @@ private struct StoriesRowView: View {
                                 photoPath: user.avatar,
                                 thumbnailPath: latestImageStory(group),
                                 compact: true,
+                                storyCount: group.stories?.filter { PulseRemediationLogic.isAlive($0.expiresAt) }.count ?? 0,
                             )
                         }
                     }
                 }
-                .padding(.horizontal, 12)
-                .padding(.top, 6)
+                .padding(.horizontal, ChatMeasure.gutter)
+                .padding(.top, 9)
                 .padding(.bottom, 5)
             }
         }
@@ -1516,12 +1481,8 @@ private struct ConversationRow: View {
                 rowBody
                     .offset(x: swipeOffset)
             }
-            Rectangle()
-                .fill(Color.white.opacity(0.045))
-                .frame(height: 1)
-                .padding(.leading, 62)
         }
-        .padding(.horizontal, 8)
+        .padding(.horizontal, ChatMeasure.gutter)
         .opacity(entered ? 1 : 0)
         .offset(y: entered ? 0 : 14)
         .onAppear { playEntrance() }
@@ -1598,16 +1559,16 @@ private struct ConversationRow: View {
 
     private var rowBody: some View {
         Button(action: onPress) {
-            HStack(alignment: .center, spacing: 9) {
+            HStack(alignment: .center, spacing: 12) {
                 avatarBlock
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: 4) {
                     titleLine
                     previewLine
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .padding(.horizontal, 3)
-            .padding(.vertical, 8)
+            .padding(.vertical, 6)
+            .frame(minHeight: ChatMeasure.rowPitch)
             // EMB-I - rows sit straight on the ember ground: no card fill,
             // no rim. The press overlay stays for tactile feedback.
             .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
@@ -1627,14 +1588,12 @@ private struct ConversationRow: View {
         .simultaneousGesture(swipeGesture)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(row.name), \(row.time), \(row.previewText)")
+        .accessibilityIdentifier("native-chat-row-" + row.id)
     }
 
     // avatar 56pt circle - ember presence dot / heat ring (EMB-I)
     private var avatarBlock: some View {
         ZStack {
-            if !row.isGroup && row.online {
-                PresenceHalo().scaleEffect(0.79)
-            }
             if let level = heatLevel {
                 StreakHeatRing(level: level).scaleEffect(0.79)
             }
@@ -1642,10 +1601,10 @@ private struct ConversationRow: View {
                 name: row.isGroup ? row.groupTitle : (row.dmName ?? row.name),
                 colorName: row.isGroup ? nil : (row.dmColor ?? "emerald"),
                 photoPath: row.photo,
-                size: 46,
+                size: ChatMeasure.avatar,
                 groupID: row.isGroup ? row.id : nil,
                 avatarShape: .circle,
-                showPresence: !row.isGroup,
+                showPresence: !row.isGroup && row.online,
                 online: row.online,
                 personID: row.isGroup ? nil : row.conv.members.first(where: { $0.id != viewerId })?.id,
             )
@@ -1654,28 +1613,23 @@ private struct ConversationRow: View {
                     .transition(.scale(scale: 0.4).combined(with: .opacity))
             }
         }
-        .frame(width: 46, height: 46)
+        .frame(width: ChatMeasure.avatar, height: ChatMeasure.avatar)
         .animation(.pulse(.pulseBouncy, reduceMotion: reduceMotion), value: selectMode)
     }
 
     private var titleLine: some View {
         HStack(alignment: .firstTextBaseline, spacing: 4) {
-            if row.isPinned {
-                Image(systemName: "pin.fill")
-                    .font(.system(size: 11))
-                    .foregroundStyle(Color.white.opacity(0.35))
-            }
             Text(row.name)
-                .font(.system(size: 16, weight: row.hasUnread ? .semibold : .medium))
+                .font(.subheadline.weight(row.hasUnread ? .semibold : .medium))
                 .tracking(-0.2)
                 .foregroundStyle(.white)
                 .lineLimit(1)
             Spacer(minLength: 8)
             streakChip
             Text(row.time)
-                .font(.system(size: 12, weight: row.hasUnread ? .semibold : .regular))
+                .font(.caption.weight(row.hasUnread ? .semibold : .regular))
                 .monospacedDigit()
-                .foregroundStyle(row.hasUnread ? PulseTheme.emberGlowTop : Color.white.opacity(0.45))
+                .foregroundStyle(Color.white.opacity(row.hasUnread ? 0.87 : 0.58))
         }
     }
 
@@ -1696,6 +1650,11 @@ private struct ConversationRow: View {
         HStack(spacing: 6) {
             previewContent
             Spacer(minLength: 8)
+            if row.isPinned {
+                Image(systemName: "pin.fill")
+                    .font(.system(size: 11))
+                    .foregroundStyle(Color.white.opacity(0.35))
+            }
             trailingStatus
         }
     }
@@ -1726,7 +1685,7 @@ private struct ConversationRow: View {
         } else {
             (Text(row.previewPrefix).foregroundColor(Color.white.opacity(0.45))
                 + Text(row.previewText).foregroundColor(Color.white.opacity(0.55)).italic(row.previewDeleted))
-                .font(.system(size: 14, weight: row.hasUnread ? .medium : .regular))
+                .font(.footnote.weight(row.hasUnread ? .medium : .regular))
                 .lineLimit(1)
         }
     }

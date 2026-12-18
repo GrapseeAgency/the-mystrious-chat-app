@@ -86,6 +86,15 @@ struct RootView: View {
 
     private var quietDecorations:Bool{reduceMotion || prefs.reducedMotion || prefs.animationIntensity != .standard}
 
+    private var chatDock: some View {
+        PulseNativeChatDock(tab: tab, updatesOpen: updatesOpen, unread: session.dockUnreadCount,
+            onTab: switchTab, onUpdates: {
+                session.noteRoomNavigationIntent()
+                cancelLinkedRoom()
+                updatesOpen = true
+            })
+    }
+
     private var shellObscuresReading: Bool {
         newChatOpen || settingsOpen || storiesOpen || callsOpen || savedLibraryOpen || pendingInvite != nil ||
             shareInEntry != nil || appLock.needsLock
@@ -561,15 +570,13 @@ struct RootView: View {
                     // previous account's StateObjects, sheets and cache bindings.
                     .id(session.sessionGeneration)
             }
+            // The inbox scrolls under its floating controls, as a real inbox does. Other
+            // tabs still reserve bottom space for their own controls. No dock in a room.
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                if !session.roomVisible {
-                    PulseNativeChatDock(tab: tab, updatesOpen: updatesOpen, unread: session.dockUnreadCount,
-                                        onTab: switchTab, onUpdates: {
-                        session.noteRoomNavigationIntent()
-                        cancelLinkedRoom()
-                        updatesOpen = true
-                    })
-                }
+                if !session.roomVisible && (tab != .chats || updatesOpen) { chatDock }
+            }
+            .overlay(alignment: .bottom) {
+                if !session.roomVisible && tab == .chats && !updatesOpen { chatDock }
             }
             .overlay {
                 ToastHostView(center: session.toasts)
@@ -1007,30 +1014,29 @@ private struct PulseNativeChatDock: View {
         return Color(red: 0.16, green: 0.15, blue: 0.145)
     }
 
+    private var stronger: Bool { raised || contrast == .increased }
+
     var body: some View {
-        HStack(spacing: 7) {
+        HStack(spacing: 8) {
             HStack(spacing: 0) {
-                destination("Instant Chat", symbol: "bubble.left.fill", selected: !updatesOpen && tab == .chats, badge: unread) { onTab(.chats) }
-                destination("Call", symbol: "phone", selected: !updatesOpen && tab == .calls) { onTab(.calls) }
-                destination("Updates", symbol: "circle", selected: updatesOpen, orbit: true, action: onUpdates)
-                destination("Explore", symbol: "safari", selected: !updatesOpen && tab == .contacts) { onTab(.contacts) }
+                destination("Instant Chat", .message, selected: !updatesOpen && tab == .chats, badge: unread) { onTab(.chats) }
+                destination("Call", .call, selected: !updatesOpen && tab == .calls) { onTab(.calls) }
+                destination("Updates", .updates, selected: updatesOpen, action: onUpdates)
+                destination("Explore", .explore, selected: !updatesOpen && tab == .contacts) { onTab(.contacts) }
             }
             .padding(.horizontal, 4)
-            .padding(.vertical, 3)
+            .frame(minHeight: ChatMeasure.dock)
             .background(panel, in: Capsule())
-            .overlay { Capsule().strokeBorder(.white.opacity(raised || contrast == .increased ? 0.40 : 0.10)) }
+            .overlay { Capsule().strokeBorder(.white.opacity(stronger ? 0.40 : 0.08), lineWidth: 0.75) }
+
             Button {
                 PulseHaptics.tap()
                 onTab(.profile)
             } label: {
-                Image(systemName: "plus")
-                    .font(.system(size: 20, weight: .medium))
-                    .foregroundStyle(.white)
-                    .frame(width: 54, height: 54)
+                ChatInk.plus.glyph(22).foregroundStyle(.white)
+                    .frame(width: ChatMeasure.dock, height: ChatMeasure.dock)
                     .background(panel, in: Circle())
-                    .overlay {
-                        Circle().strokeBorder(.white.opacity(!updatesOpen && tab == .profile ? 0.58 : 0.13))
-                    }
+                    .overlay { Circle().strokeBorder(.white.opacity(!updatesOpen && tab == .profile ? 0.65 : 0.08), lineWidth: 1) }
                     .contentShape(Circle())
             }
             .buttonStyle(.plain)
@@ -1038,53 +1044,37 @@ private struct PulseNativeChatDock: View {
             .accessibilityIdentifier("native-chat-dock-profile")
             .accessibilityAddTraits(!updatesOpen && tab == .profile ? .isSelected : [])
         }
-        .frame(maxWidth: 350)
-        .padding(.horizontal, 14)
-        .padding(.vertical, 6)
-        .shadow(color: .black.opacity(0.30), radius: 12, y: 4)
+        .fontDesign(.default)
+        .frame(maxWidth: 342)
+        .padding(.horizontal, ChatMeasure.gutter)
+        .padding(.bottom, 4)
+        .shadow(color: .black.opacity(0.36), radius: 8, y: 3)
     }
 
-    private func destination(
-        _ title: String, symbol: String, selected: Bool, badge: Int = 0, orbit: Bool = false,
-        action: @escaping () -> Void
-    ) -> some View {
+    private func destination(_ title: String, _ mark: ChatInk, selected: Bool, badge: Int = 0,
+                             action: @escaping () -> Void) -> some View {
         Button {
             PulseHaptics.tap()
             action()
         } label: {
-            VStack(spacing: 3) {
+            VStack(spacing: 4) {
                 ZStack(alignment: .topTrailing) {
-                    let ink = Color.white.opacity(selected || raised || contrast == .increased ? 1 : 0.73)
-                    if orbit {
-                        ZStack {
-                            Circle().strokeBorder(ink, lineWidth: 1.3).frame(width: 15, height: 15)
-                            Ellipse().strokeBorder(ink, lineWidth: 1.25).frame(width: 22, height: 8)
-                                .rotationEffect(.degrees(-35))
-                        }
-                        .frame(width: 24, height: 20)
-                    } else {
-                        Image(systemName: symbol)
-                            .font(.system(size: 18, weight: .medium))
-                            .foregroundStyle(ink)
-                            .frame(width: 24, height: 20)
-                    }
+                    (mark == .message && selected ? ChatInk.selectedMessage : mark).glyph(21)
                     if badge > 0 {
-                        Text(badge > 99 ? "99+" : "\(badge)")
-                            .font(.system(size: 8, weight: .bold)).foregroundStyle(.white)
-                            .padding(.horizontal, 3).frame(minWidth: 12, minHeight: 12)
-                            .background(PulseTheme.emberRed, in: Capsule()).offset(x: 6, y: -3)
+                        // Unreads are counted on each row; this pin is the quiet dock signal.
+                        Circle().fill(PulseTheme.emberRed).frame(width: 7, height: 7).offset(x: 1, y: 0)
                     }
                 }
-                Text(title).font(.caption2.weight(selected ? .semibold : .medium))
-                    .foregroundStyle(.white.opacity(selected || raised || contrast == .increased ? 1 : 0.74))
-                    .lineLimit(1).minimumScaleFactor(0.68)
+                Text(title).font(.caption2.weight(selected ? .semibold : .regular))
+                    .lineLimit(1).minimumScaleFactor(0.75)
             }
-            .frame(maxWidth: .infinity, minHeight: 44)
-            .background(selected ? Color.white.opacity(0.075) : .clear, in: Capsule())
+            .foregroundStyle(.white.opacity(selected || stronger ? 1 : 0.70))
+            .frame(maxWidth: .infinity, minHeight: 48)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text(title))
+        .accessibilityIdentifier("native-chat-dock-" + mark.rawValue.lowercased())
         .accessibilityValue(badge > 0 ? "\(badge) unread chats" : "")
         .accessibilityAddTraits(selected ? .isSelected : [])
     }

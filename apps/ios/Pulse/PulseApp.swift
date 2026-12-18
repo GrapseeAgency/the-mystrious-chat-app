@@ -36,6 +36,14 @@ struct PulseApp: App {
     }
 
     init() {
+        #if DEBUG && targetEnvironment(simulator)
+        if PulseReferenceFixture.enabled {
+            // Exact reserved .invalid origin; no external listener or production credential.
+            URLProtocol.registerClass(PulseReferenceProtocol.self)
+            AppCaretHeight.install()
+            return
+        }
+        #endif
         AppCaretHeight.install()
         // Clear only previous-process downloaded Story playback copies before
         // creating any scenes or downloads. Local draft imports live elsewhere.
