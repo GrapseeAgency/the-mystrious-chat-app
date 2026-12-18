@@ -1,0 +1,13 @@
+{
+  "build_run": 50367831629,
+  "source": "110d2b26caeddd3ce2d195a46590515c23c25b4f",
+  "scenes": [
+    "sticker",
+    "narrow",
+    "home",
+    "album"
+  ],
+  "expectClearDraft": true,
+  "expectTailAvatar": false,
+  "expectIsolatedContact": false
+}
