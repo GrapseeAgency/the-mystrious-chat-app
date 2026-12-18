@@ -96,8 +96,13 @@ struct CinderFilm: View {
 
 struct CinderReflection: View {
     let amount: Double
-    var turn = 0.0
+    var turn: Double
     private var gate = CinderMotionGate()
+
+    init(amount: Double, turn: Double = 0) {
+        self.amount = amount
+        self.turn = turn
+    }
 
     private static let poster: UIImage? = {
         guard let url = Bundle.main.url(forResource: "cinder-poster", withExtension: "png") else { return nil }

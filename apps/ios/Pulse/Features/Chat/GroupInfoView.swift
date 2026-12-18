@@ -1408,7 +1408,7 @@ struct MirrorNativeGroupPhotoEditor: View {
         let ticket = UUID(), client = session.api
         request = ticket
         task = Task { @MainActor in
-            func owns() -> Bool {
+            @MainActor func owns() -> Bool {
                 !Task.isCancelled && request == ticket && canEdit && scope == reviewed.scope && phase != .background
             }
             defer {
@@ -1656,7 +1656,7 @@ struct MirrorNativeMemberActions: View {
         ticket = original
         task = Task { @MainActor in
             defer { if ticket == original { task = nil; ticket = nil } }
-            func owns() -> Bool {
+            @MainActor func owns() -> Bool {
                 !Task.isCancelled && ticket == original && scope == reviewed.scope &&
                     reviewed.memberId == member.id && phase != .background
             }

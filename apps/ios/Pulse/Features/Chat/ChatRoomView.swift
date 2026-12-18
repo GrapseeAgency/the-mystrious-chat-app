@@ -1446,7 +1446,10 @@ private struct RoomContent: View {
                 let end = viewModel.draft.utf16.count
                 var utf16 = end
                 if composerCaret.offset != NSNotFound { utf16 = min(max(composerCaret.offset, 0), end) }
-                if let at = viewModel.draft.utf16.index(viewModel.draft.utf16.startIndex, offsetBy: utf16) {
+                let draft = viewModel.draft
+                let units = draft.utf16
+                if let position = units.index(units.startIndex, offsetBy: utf16, limitedBy: units.endIndex),
+                   let at = String.Index(position, within: draft) {
                     viewModel.draft.insert(contentsOf: char, at: at)
                     composerCaret.offset = utf16 + char.utf16.count
                 } else {
@@ -7105,7 +7108,7 @@ final class RoomViewModel: ObservableObject {
         session.emitTyping(conversationId: conversationId, recipients: [], isTyping: false)
         Task { [weak self, weak session] in
             guard let self, let session else { return }
-            func ownsReview() -> Bool {
+            @MainActor func ownsReview() -> Bool {
                 !Task.isCancelled && session.isForeground && self.maskForegroundEpoch == foregroundEpoch &&
                     session.ownsSignedRoomRead(api, generation: epoch, store: store) &&
                     self.maskContextCurrent(session, owner: owner)
@@ -8149,8 +8152,8 @@ final class RoomViewModel: ObservableObject {
                     let journalId = file.deletingPathExtension().lastPathComponent
                     try store.recordingJournalStart(id: journalId, conversationId: roomScope.room, filePath: file.path,
                         reviewedGateway: roomScope.signed.gateway, topicId: roomScope.topic, replyToId: roomScope.reply)
-                    voiceJournalId = journalId
-                    voiceJournalStore = store
+                    self.voiceJournalId = journalId
+                    self.voiceJournalStore = store
                 }
             } catch {
                 retireVoiceJournal(discard: true)
@@ -9126,7 +9129,7 @@ struct ConvThemeSheet: View {
         if case .read = operation { reviewed = nil; reviewedScope = nil }
         busy = true; issue = nil
         job = Task { @MainActor in
-            func owns() -> Bool {
+            @MainActor func owns() -> Bool {
                 !Task.isCancelled && requestId == ticket && themePhase == .active && session.isForeground &&
                 presentationCurrent() && session.ownsSignedRoomRead(api, generation: epoch, store: store)
             }
@@ -9575,58 +9578,31 @@ struct AnuxeveInteractiveMessage: View {
 
     var body: some View {
         if magic {
-            VStack(alignment: .leading, spacing: 8) {
-                if !inTime {
-                    Text("Magic message expired").font(.footnote)
-                } else if threadReader != nil && !readerCurrent {
-                    // Unmount the armed child controls on a lost exact lease even if the local room
-                    // is still marked shown. Their existing onDisappear cancels motion/microphone input.
-                    Text("Magic message covered").font(.footnote)
-                } else if !revealed || revealSource != content || revealReader != threadReader?.identity || !readerCurrent {
-                    Button {
-                        if !threadDragHeld, swipeTravel == 0, ProcessInfo.processInfo.systemUptime >= ignoreTapUntil { reveal() }
-                    } label: {
-                        VStack(alignment: .leading, spacing: 5) {
-                            Text("Magic Gesture").font(.subheadline.weight(.semibold))
-                            Text(coverHint).font(.caption)
-                        }
-                        .frame(maxWidth: .infinity, minHeight: 40, alignment: .leading)
-                        .padding(.horizontal, 14).padding(.vertical, 12)
-                        .background {
-                            MagicVellum(contact: touch, remainder: touchOpacity, aperture: shownAperture)
-                                .allowsHitTesting(false).accessibilityHidden(true)
-                        }
-                        .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(.primary.opacity(0.28)).allowsHitTesting(false))
-                        .contentShape(Rectangle())
-                    }.buttonStyle(.plain)
-                    .accessibilityLabel("Reveal Magic message")
-                    .accessibilityValue(opening ? "Opening" : swipeTravel >= 1 ? "Release to reveal" : "Covered")
-                    .accessibilityHint("Tap to read the message.")
-                    .magicRevealSwipe(enabled: showSwipe && readerShown && !opening, sensitivity: sensitivity,
-                                     progress: trackSwipe, contact: trackContact,
-                                     threadDrag: preciseThread ? trackThreadDrag : nil, reveal: reveal)
-                    .disabled(!readerShown || opening)
-                    if !opening && !touchOnly {
-                        Group {
-                            if showShake {
-                                AnuxeveShakeReveal(sensitivity: sensitivity, reveal: reveal, reportProgress: { reportInput($0, isBlow: false) },
-                                                  readerAllowsInput: mayUseThreadInput)
-                            }
-                            if showBlow {
-                                AnuxeveBlowReveal(reveal: reveal, reportProgress: { reportInput($0, isBlow: true) },
-                                                 readerAllowsInput: mayUseThreadInput)
-                            }
-                        }
-                        .id(content)
-                        .id(threadReader?.identity)
-                    }
-                } else {
-                    Text(content).textSelection(.enabled)
-                    Button(action: resetReveal) {
-                        Text("Cover again").font(.caption).frame(minHeight: 44).contentShape(Rectangle())
-                    }.buttonStyle(.plain)
-                }
+            protectedMagicContent
+        } else {
+            AnuxeveExplosiveReveal(content: content, mine: mine, expiresAt: expiresAt,
+                                   requiresLiveRoomReader: !mine, roomReaderSession: explosiveRoomReaderSession)
+                .id(content) // An edit replaces the previous letter order and gesture state.
+        }
+    }
+
+    private var protectedMagicContent: some View {
+        timedMagicContent
+            .onChange(of: reduced) { _, value in
+                if value { clearContact() }
+                if value, opening, revealSource == content, revealReader == threadReader?.identity,
+                   readerCurrent, inTime { revealed = true; openingRequest = nil }
             }
+            .onChange(of: readerShown) { _, active in if !active { resetReveal() } }
+            .onChange(of: readerCurrent) { _, active in if !active { resetReveal() } }
+            .onChange(of: threadReader?.identity) { _, _ in resetReveal() }
+            .onChange(of: revealPhase) { _, phase in if phase != .active { resetReveal() } }
+            .onChange(of: content) { _, _ in resetReveal() }
+            .onDisappear { resetReveal() }
+    }
+
+    private var timedMagicContent: some View {
+        magicContent
             .task(id: contactReturn) {
                 guard let request = contactReturn, !reduced else { return }
                 let duration = intensity == .gentle ? 0.14 : 0.265
@@ -9653,22 +9629,72 @@ struct AnuxeveInteractiveMessage: View {
                     do { try await Task.sleep(for: .seconds(min(60, left))) } catch { return }
                 }
             }
-            .onChange(of: reduced) { _, value in
-                if value { clearContact() }
-                if value, opening, revealSource == content, revealReader == threadReader?.identity,
-                   readerCurrent, inTime { revealed = true; openingRequest = nil }
+    }
+
+    private var magicContent: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if !inTime {
+                Text("Magic message expired").font(.footnote)
+            } else if threadReader != nil && !readerCurrent {
+                // Unmount the armed child controls on a lost exact lease even if the local room
+                // is still marked shown. Their existing onDisappear cancels motion/microphone input.
+                Text("Magic message covered").font(.footnote)
+            } else if !revealed || revealSource != content || revealReader != threadReader?.identity || !readerCurrent {
+                magicCoverButton
+                if !opening && !touchOnly { magicSensorControls }
+            } else {
+                Text(content).textSelection(.enabled)
+                Button(action: resetReveal) {
+                    Text("Cover again").font(.caption).frame(minHeight: 44).contentShape(Rectangle())
+                }.buttonStyle(.plain)
             }
-            .onChange(of: readerShown) { _, active in if !active { resetReveal() } }
-            .onChange(of: readerCurrent) { _, active in if !active { resetReveal() } }
-            .onChange(of: threadReader?.identity) { _, _ in resetReveal() }
-            .onChange(of: revealPhase) { _, phase in if phase != .active { resetReveal() } }
-            .onChange(of: content) { _, _ in resetReveal() }
-            .onDisappear { resetReveal() }
-        } else {
-            AnuxeveExplosiveReveal(content: content, mine: mine, expiresAt: expiresAt,
-                                   requiresLiveRoomReader: !mine, roomReaderSession: explosiveRoomReaderSession)
-                .id(content) // An edit replaces the previous letter order and gesture state.
         }
+    }
+
+    private var threadDragAction: ((Bool) -> Void)? {
+        guard preciseThread else { return nil }
+        return { trackThreadDrag($0) }
+    }
+
+    private var magicCoverButton: some View {
+        Button {
+            if !threadDragHeld, swipeTravel == 0, ProcessInfo.processInfo.systemUptime >= ignoreTapUntil { reveal() }
+        } label: {
+            VStack(alignment: .leading, spacing: 5) {
+                Text("Magic Gesture").font(.subheadline.weight(.semibold))
+                Text(coverHint).font(.caption)
+            }
+            .frame(maxWidth: .infinity, minHeight: 40, alignment: .leading)
+            .padding(.horizontal, 14).padding(.vertical, 12)
+            .background {
+                MagicVellum(contact: touch, remainder: touchOpacity, aperture: shownAperture)
+                    .allowsHitTesting(false).accessibilityHidden(true)
+            }
+            .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(.primary.opacity(0.28)).allowsHitTesting(false))
+            .contentShape(Rectangle())
+        }.buttonStyle(.plain)
+        .accessibilityLabel("Reveal Magic message")
+        .accessibilityValue(opening ? "Opening" : swipeTravel >= 1 ? "Release to reveal" : "Covered")
+        .accessibilityHint("Tap to read the message.")
+        .magicRevealSwipe(enabled: showSwipe && readerShown && !opening, sensitivity: sensitivity,
+                         progress: trackSwipe, contact: trackContact,
+                         threadDrag: threadDragAction, reveal: reveal)
+        .disabled(!readerShown || opening)
+    }
+
+    private var magicSensorControls: some View {
+        Group {
+            if showShake {
+                AnuxeveShakeReveal(sensitivity: sensitivity, reveal: reveal, reportProgress: { reportInput($0, isBlow: false) },
+                                  readerAllowsInput: mayUseThreadInput)
+            }
+            if showBlow {
+                AnuxeveBlowReveal(reveal: reveal, reportProgress: { reportInput($0, isBlow: true) },
+                                 readerAllowsInput: mayUseThreadInput)
+            }
+        }
+        .id(content)
+        .id(threadReader?.identity)
     }
 }
 
@@ -9687,46 +9713,72 @@ private struct MagicVellum: View, Animatable {
 
     var body: some View {
         Canvas { context, size in
-            guard size.width > 0, size.height > 0 else { return }
-            let stronger = raised || systemContrast == .increased
-            let depth = min(1, max(0, aperture))
-            let level = contact == nil ? depth : max(remainder * 0.76, depth)
-            let normalized = contact?.position ?? CGPoint(x: 0.71,y:0.51)
-            let focal = CGPoint(x: size.width * normalized.x, y: size.height * normalized.y)
-            let radius = size.height * (0.23 + 0.34 * CGFloat(depth) + 0.14 * (contact?.pace ?? 0)) + 1
-            context.fill(Path(roundedRect: CGRect(origin: .zero, size: size), cornerRadius: 12),
-                         with: .color(.primary.opacity(0.045)))
-            if !stronger {
-                for i in 0..<30 {
-                    let p = CGPoint(x: size.width * (0.035 + Double((i * 23 + 17) % 91) / 100),
-                                    y: size.height * (0.095 + Double((i * 37 + 9) % 79) / 100))
-                    let distance = hypot(p.x - focal.x, p.y - focal.y)
-                    let pressure = min(1, max(0, 1 - distance / (radius * 1.6))) * CGFloat(level)
-                    let bend = size.height * (p.y < focal.y ? -0.11 : 0.11) * pressure
-                    let reach = size.width * (0.045 + 0.055 * Double((i * 3) % 7) / 7)
-                    let end = CGPoint(x: min(size.width * 0.96,p.x + reach),y:p.y + bend * 0.58)
-                    guard end.x > p.x else { continue }
-                    var fiber = Path()
-                    fiber.move(to:p); fiber.addQuadCurve(to:end,control:CGPoint(x:p.x + reach * 0.51,y:p.y+bend))
-                    context.stroke(fiber,with:.color(.primary.opacity(0.047 + 0.081 * Double(pressure))),lineWidth:0.66)
-                }
-            }
-            guard level > 0.008 else { return }
-            let edge = min(size.width * 0.5,radius * 0.30)
-            let center = CGPoint(x:min(size.width-edge,max(edge,focal.x)),y:focal.y)
-            let paper: Color = stronger ? .primary : Color(red:0.718,green:0.478,blue:0.373)
-            let well = Path(ellipseIn:CGRect(x:center.x-radius,y:center.y-radius,width:radius*2,height:radius*2))
-            context.fill(well,with:.radialGradient(Gradient(colors:[paper.opacity((stronger ? 0.21 : 0.43) * level * 0.46),.clear]),
-                                                         center:center,startRadius:0,endRadius:radius))
-            let direction = contact?.direction ?? 1
-            var ridge = Path()
-            ridge.move(to:CGPoint(x:min(size.width,max(0,center.x-radius*0.72*direction)),y:center.y))
-            ridge.addCurve(to:CGPoint(x:min(size.width,max(0,center.x+radius*0.63*direction)),y:center.y-radius*0.10),
-                control1:CGPoint(x:center.x-direction,y:center.y-radius*0.46),
-                control2:CGPoint(x:center.x+radius*0.28*direction,y:center.y+radius*0.33))
-            context.stroke(ridge, with:.color(paper.opacity(level * (stronger ? 0.87 : 0.53))),
-                           style:StrokeStyle(lineWidth:stronger ? 1.5 : 0.85,lineCap:.round))
+            Self.draw(context, size: size, stronger: raised || systemContrast == .increased,
+                      contact: contact, remainder: remainder, aperture: aperture)
         }.clipShape(RoundedRectangle(cornerRadius: 12))
+    }
+
+    nonisolated private static func draw(_ context: GraphicsContext, size: CGSize, stronger: Bool,
+                                        contact: MagicVeilContact?, remainder: Double, aperture: Double) {
+        guard size.width > 0, size.height > 0 else { return }
+        let depth: Double = min(1, max(0, aperture))
+        let level: Double = contact == nil ? depth : max(remainder * 0.76, depth)
+        let normalized = contact?.position ?? CGPoint(x: 0.71, y: 0.51)
+        let focal = CGPoint(x: size.width * normalized.x, y: size.height * normalized.y)
+        let pace: CGFloat = contact?.pace ?? 0
+        let spread: CGFloat = 0.23 + 0.34 * CGFloat(depth) + 0.14 * pace
+        let radius: CGFloat = size.height * spread + 1
+        let paper = Path(roundedRect: CGRect(origin: .zero, size: size), cornerRadius: 12)
+        context.fill(paper, with: .color(Color.primary.opacity(0.045)))
+        if !stronger { drawFibers(context, size: size, focal: focal, radius: radius, level: CGFloat(level)) }
+        guard level > 0.008 else { return }
+        drawContact(context, size: size, stronger: stronger, focal: focal, radius: radius,
+                    direction: contact?.direction ?? 1, level: level)
+    }
+
+    nonisolated private static func drawFibers(_ context: GraphicsContext, size: CGSize, focal: CGPoint,
+                                               radius: CGFloat, level: CGFloat) {
+        for i in 0..<30 {
+            let xFraction: CGFloat = 0.035 + CGFloat((i * 23 + 17) % 91) / 100
+            let yFraction: CGFloat = 0.095 + CGFloat((i * 37 + 9) % 79) / 100
+            let point = CGPoint(x: size.width * xFraction, y: size.height * yFraction)
+            let distance = hypot(point.x - focal.x, point.y - focal.y)
+            let pressure: CGFloat = min(1, max(0, 1 - distance / (radius * 1.6))) * level
+            let bendDirection: CGFloat = point.y < focal.y ? -0.11 : 0.11
+            let bend = size.height * bendDirection * pressure
+            let reach = size.width * (0.045 + 0.055 * CGFloat((i * 3) % 7) / 7)
+            let end = CGPoint(x: min(size.width * 0.96, point.x + reach), y: point.y + bend * 0.58)
+            guard end.x > point.x else { continue }
+            var fiber = Path()
+            fiber.move(to: point)
+            fiber.addQuadCurve(to: end, control: CGPoint(x: point.x + reach * 0.51, y: point.y + bend))
+            let ink = Color.primary.opacity(0.047 + 0.081 * Double(pressure))
+            context.stroke(fiber, with: .color(ink), lineWidth: 0.66)
+        }
+    }
+
+    nonisolated private static func drawContact(_ context: GraphicsContext, size: CGSize, stronger: Bool,
+                                                focal: CGPoint, radius: CGFloat, direction: CGFloat, level: Double) {
+        let edge: CGFloat = min(size.width * 0.5, radius * 0.30)
+        let center = CGPoint(x: min(size.width - edge, max(edge, focal.x)), y: focal.y)
+        let ink: Color = stronger ? .primary : Color(red: 0.718, green: 0.478, blue: 0.373)
+        let well = Path(ellipseIn: CGRect(x: center.x - radius, y: center.y - radius,
+                                         width: radius * 2, height: radius * 2))
+        let glowStrength: Double = stronger ? 0.21 : 0.43
+        let glow = Gradient(colors: [ink.opacity(glowStrength * level * 0.46), .clear])
+        context.fill(well, with: .radialGradient(glow, center: center, startRadius: 0, endRadius: radius))
+
+        let startX = min(size.width, max(0, center.x - radius * 0.72 * direction))
+        let endX = min(size.width, max(0, center.x + radius * 0.63 * direction))
+        let end = CGPoint(x: endX, y: center.y - radius * 0.10)
+        let control1 = CGPoint(x: center.x - direction, y: center.y - radius * 0.46)
+        let control2 = CGPoint(x: center.x + radius * 0.28 * direction, y: center.y + radius * 0.33)
+        var ridge = Path()
+        ridge.move(to: CGPoint(x: startX, y: center.y))
+        ridge.addCurve(to: end, control1: control1, control2: control2)
+        let ridgeInk = ink.opacity(level * (stronger ? 0.87 : 0.53))
+        let ridgeStyle = StrokeStyle(lineWidth: stronger ? 1.5 : 0.85, lineCap: .round)
+        context.stroke(ridge, with: .color(ridgeInk), style: ridgeStyle)
     }
 }
 

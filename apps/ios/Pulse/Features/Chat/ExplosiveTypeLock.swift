@@ -34,10 +34,15 @@ struct ExplosiveTypeLock: View {
             let fixed = Plates(base:base,rest:rest,stroke:[])
             still = fixed
             guard motion, let atlas = image("stroke", width:864, height:240) else { return fixed }
-            let frames = (0..<12).compactMap { i in
-                atlas.cropping(to:CGRect(x:CGFloat(i%6*144),y:CGFloat(i/6*120),width:144,height:120))
+            var frames: [CGImage] = []
+            frames.reserveCapacity(12)
+            for index in 0..<12 {
+                let x = CGFloat((index % 6) * 144)
+                let y = CGFloat((index / 6) * 120)
+                let bounds = CGRect(x: x, y: y, width: 144, height: 120)
+                guard let frame = atlas.cropping(to: bounds) else { return fixed }
+                frames.append(frame)
             }
-            guard frames.count == 12 else { return fixed }
             let complete = Plates(base:base,rest:rest,stroke:frames)
             moving = complete; return complete
         }

@@ -186,7 +186,7 @@ struct CrossAuthorStarlinkPanel:View {
         let token = UUID(), operation = UUID(), stamp = visit
         review = nil; actionID = token
         actionTask = Task { @MainActor in
-            func owns()->Bool { current && visit == stamp && actionID == token }
+            @MainActor func owns() -> Bool { current && visit == stamp && actionID == token }
             defer { if owns() { actionID = nil; actionTask = nil; reload = UUID() } }
             guard owns(),isReviewed(checked.peer,action:checked.action) else { return }
             do {
@@ -209,7 +209,7 @@ struct CrossAuthorStarlinkPanel:View {
         let binding = CrossStarlinkPair(source:source,target:row.ref,revision:row.revision)
         actionID = token; note = nil
         actionTask = Task { @MainActor in
-            func owns()->Bool { current && visit == stamp && actionID == token }
+            @MainActor func owns() -> Bool { current && visit == stamp && actionID == token }
             defer { if owns() { actionID = nil; actionTask = nil } }
             let started = ContinuousClock().now
             do {
