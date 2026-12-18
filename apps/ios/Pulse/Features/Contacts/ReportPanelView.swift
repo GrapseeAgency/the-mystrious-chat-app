@@ -256,11 +256,11 @@ struct ReportPanelView: View {
         pending = true; actionTicket = ticket; readTicket = UUID(); historyTask?.cancel()
         submitTask = Task { @MainActor in
             defer { if owns(epoch, target), actionTicket == ticket { pending = false; submitTask = nil } }
-            func eligible() -> Bool {
+            @MainActor func eligible() -> Bool {
                 owns(epoch, target) && actionTicket == ticket &&
                     session.ownsSignedRoomRead(api, generation: epoch, store: accountStore)
             }
-            func finish(updated: Bool) {
+            @MainActor func finish(updated: Bool) {
                 journal.confirm(owner: api.userId, clientId: intent.clientId)
                 PulseHaptics.success()
                 session.toasts.show(updated ? "Report updated." : "Report submitted privately.")

@@ -1617,6 +1617,7 @@ public final class PulseStore: Sendable {
             for row in oldPins {
                 guard var message = Self.messageRow(from: row), !present.contains(message.id), accepts(message.id) else { continue }
                 message.pinnedAt = nil
+                message.pinnedBy = nil
                 touched.append(try Self.writeMessage(message, db: db))
             }
             for message in messages where message.conversationId == conversationId && accepts(message.id) {

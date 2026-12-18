@@ -347,6 +347,8 @@ public struct WireChatMessage: Codable, Hashable, Sendable, Identifiable {
     public let fileName: String?
     public let fileSize: Int?
     public var pinnedAt: String?
+    /// Optional relay provenance; absent for masked messages and older relays.
+    public var pinnedBy: String? = nil
     public var viewOnce: Bool?
     public internal(set) var anon: Bool?
     public internal(set) var anonAlias: String?

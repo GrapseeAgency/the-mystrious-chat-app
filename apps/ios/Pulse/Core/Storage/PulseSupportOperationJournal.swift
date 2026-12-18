@@ -301,7 +301,7 @@ struct PulseConnectionRecoveryJournal {
     func remove(_ intent: ConnectionRecoveryIntent) throws {
         guard let existing = try pending(peer:intent.peer) else { return }
         guard existing == intent else { return }
-        try FileManager.default.removeItem(at: location().1)
+        try FileManager.default.removeItem(at: location(intent.peer).1)
     }
 }
 

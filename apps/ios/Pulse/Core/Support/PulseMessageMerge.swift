@@ -67,6 +67,9 @@ enum PulseMessageMerge {
             result.anonAlias = alias
             result.readByMembershipIds = []
         }
+        // The native relay redacts the pin actor on masked messages. Never
+        // preserve one from our cache there or on an unpinned row.
+        if result.hasUnrevealedMask || (result.pinnedAt ?? "").isEmpty { result.pinnedBy = nil }
         if prior?.viewOnce == true { result.viewOnce = true }
         // Section-5 "Old Android expiry loss" parity: an unparseable incoming
         // deadline is unavailable, not an unlimited lease. When the prior parses,
