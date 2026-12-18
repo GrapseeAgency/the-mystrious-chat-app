@@ -61,8 +61,7 @@ jobs:
             adb shell wm size 1080x2340
             adb shell wm density 440
             adb install -r previous-build/app-debug.apk
-            python3 apps/android/ci/reference_review.py --output verification/standard
-            python3 apps/android/ci/reference_large_type.py --output verification/narrow
+            bash -c 'python3 apps/android/ci/reference_review.py --output verification/standard; standard=$?; python3 apps/android/ci/reference_large_type.py --output verification/narrow; narrow=$?; printf "%s\\n" "standard=$standard" "narrow=$narrow" > verification/outcomes.txt; test "$standard" -eq 0 && test "$narrow" -eq 0'
       - if: always()
         uses: actions/upload-artifact@v4
         with:
