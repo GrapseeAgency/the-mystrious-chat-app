@@ -73,8 +73,7 @@ jobs:
           adb shell wm density 320
           adb install -r signed/app-debug.apk
           if [[ "$NATIVE_SCENE" == narrow ]]; then
-            python3 apps/android/ci/reference_review.py --only-scene home --output proof/setup-home
-            python3 apps/android/ci/reference_large_type.py --output proof/narrow
+            python3 apps/android/ci/reference_large_type.py --fresh-fixture --output proof/narrow
           else
             flags=()
             if python3 -c 'import json,sys;sys.exit(0 if json.load(open("qa/android-focus.json")).get("expectClearDraft") is True else 1)'; then flags+=(--expect-clear-draft); fi
