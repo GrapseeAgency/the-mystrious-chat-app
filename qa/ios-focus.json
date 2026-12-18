@@ -1,8 +1,8 @@
 {
-  "nativeSource": "d057449eae56336bbf1b1422184f1b20dbc6b544",
+  "nativeSource": "1293b46aea786e01265d5c8b2b1a7c395a719909",
   "scenes": [
-    "album"
+    "contact"
   ],
-  "runtime": "current-installed",
-  "reason": "Independently preserve full album native behavior and optical proof on regular iPhone after real initial-scroll correction."
+  "runtime": "closest-installed-to-simulator-sdk",
+  "reason": "Verify the centered direct-contact identity and decoded gallery; store normal XCTest evidence before finalization."
 }
