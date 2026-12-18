@@ -144,7 +144,7 @@ jobs:
           ram-size: 2048M
           heap-size: 256M
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          emulator-options: -no-window -gpu ${{ matrix.scene == 'narrow-profile' && 'lavapipe' || 'swiftshader_indirect' }} -noaudio -no-boot-anim -no-snapshot
           script: bash "$RUNNER_TEMP/capture-native-case.sh"
       - if: always()
         name: Record runner resources
