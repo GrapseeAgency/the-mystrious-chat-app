@@ -8,6 +8,7 @@ import hashlib
 import json
 import math
 import os
+from runpy import run_path
 from pathlib import Path
 
 import bpy
@@ -331,6 +332,13 @@ def make():
                    near+Vector((0,.015,-.011)),edge+Vector((0,.029,-.009)),edge+Vector((0,-.027,0))],fiber,.004)
         during(knot,YOUNG_START,ARBOR_START-1)
 
+    # Arbor-only mode is diagnostic. It cannot save a whole master without the bird.
+    arbor_only=os.environ.get("FUJIDANA_ARBOR_ONLY_AUDIT")=="1"
+    if arbor_only:
+        assert not os.environ.get("FUJIDANA_SAVE")
+        bird=None
+    else:
+        bird=run_path(str(Path(__file__).with_name("native-mejiro.py")))["build"](c)
     camera(d,c,PREFIX+"matched front",(-.25,-10.5,3.12),(-.79,.11,2.43),6.52)
     camera(d,c,PREFIX+"matched opposing",(-7.45,6.20,3.21),(-.79,.11,2.43),6.52)
     camera(d,c,PREFIX+"first cutting detail",(.79,-1.33,.57),(.05,0,.22),.68)
@@ -345,7 +353,8 @@ def make():
              "support_objects_added":len(c.objects),"survey_frames":FRAMES,
              "train_stake_frames":[YOUNG_START,ARBOR_START-1],"arbor_start":ARBOR_START,
              "mature_support_seats":anchors,
-             "first_preview_scale_is_distinct":True,"original_r9":False}
+             "first_preview_scale_is_distinct":True,"original_r9":False,"bird_visit":bird}
+    c["Fujidana measured native support receipt"]=json.dumps(receipt,sort_keys=True)
     print("FUJIDANA_AUTHOR_CANDIDATE "+json.dumps(receipt,sort_keys=True),flush=True)
     output=os.environ.get("FUJIDANA_SAVE")
     if output:
