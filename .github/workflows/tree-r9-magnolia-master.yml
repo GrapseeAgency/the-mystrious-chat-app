@@ -1,0 +1,192 @@
+name: Publish and reopen the rebuilt Magnolia R9 master
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tree-r9-magnolia-master.yml']
+permissions: {}
+concurrency:
+  group: tree-r9-actual-main-publication
+  cancel-in-progress: false
+jobs:
+  magnolia:
+    if: github.repository == 'GrapseeAgency/the-mystrious-chat-app' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 34
+    permissions:
+      contents: write
+    env:
+      MASTER_REPO_PATH: assets/tree-birds/tree/reconstruction/r9/magnolia/Master/Magnolia-R9-Open-Dome-Rebuilt.blend
+      RECEIPT_REPO_PATH: assets/tree-birds/tree/reconstruction/r9/magnolia/Master/Magnolia-R9-Open-Dome-Rebuilt.receipt.json
+    steps:
+      - name: Checkout the exact approved source checkpoint
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: '1f7dd33fc78b8e0fb0e5dd56422f3641580b46bf'
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /assets/tree-birds/tree/reconstruction/r9/magnolia/crown_field.py
+            /assets/tree-birds/tree/reconstruction/r9/magnolia/open_dome.py
+            /assets/tree-birds/tree/reconstruction/r9/magnolia/perch_fit.py
+            /assets/tree-birds/tree/reconstruction/r9/magnolia/perch_motion.py
+            /assets/tree-birds/tree/reconstruction/r9/magnolia/verify_perched_master.py
+            /assets/tree-birds/tree/reconstruction/r8/magnolia/Master/Magnolia-R8-Twig-Taper-Rebuilt.blend
+            /assets/tree-birds/avifauna/art/ordinary/canopy.glb
+            /assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/archive_wide.py
+            /assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/validate_portable.py
+            /assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile
+      - name: Verify exact inputs and create the pinned signed Blender runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/magnolia-r9-native"
+          mkdir -p "$base/input" "$base/out" "$base/docker"
+          test "$(git rev-parse HEAD)" = '1f7dd33fc78b8e0fb0e5dd56422f3641580b46bf'
+          pin() {
+            test "$(git hash-object "$2")" = "$1"
+            printf '%s\t%s\n' "$1" "$2" >>"$base/pins"
+          }
+          pin 11bae36ac21b0b6a9a81cc740f9ebc3ff3a81f3b 'assets/tree-birds/tree/reconstruction/r9/magnolia/crown_field.py'
+          pin a2a62ac705e1218ed05c1560c252945bc2300e6d 'assets/tree-birds/tree/reconstruction/r9/magnolia/open_dome.py'
+          pin e54fd50bd24e931d869269e355a98347c0f6cf6f 'assets/tree-birds/tree/reconstruction/r9/magnolia/perch_fit.py'
+          pin ccc6b0eda6f718f1866d07c8d5ea134a94023ac3 'assets/tree-birds/tree/reconstruction/r9/magnolia/perch_motion.py'
+          pin 8ecc9619721143d7a9899f111acc7baeebcfb0c9 'assets/tree-birds/tree/reconstruction/r9/magnolia/verify_perched_master.py'
+          pin 7aaeb78dfc4f869cc898810a8dd41d85f52e864a 'assets/tree-birds/tree/reconstruction/r8/magnolia/Master/Magnolia-R8-Twig-Taper-Rebuilt.blend'
+          pin 3058e0f06ee04394c108af1554ae8d2aebc6b552 'assets/tree-birds/avifauna/art/ordinary/canopy.glb'
+          pin bfbbe7112dce66cc88cd17d49e7014fdc4c028ae 'assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/archive_wide.py'
+          pin 87e064c42d4aaac72ea1999bc412949a013d32c6 'assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/validate_portable.py'
+          pin 0a8099dcdebbd979d68df66c19e1918063b63dbf 'assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile'
+          {
+            printf '%s  %s\n' '1c4ca946f932984fe4e20cd65811831641d342ccf759ccd3c99b7858c38d88ed' 'assets/tree-birds/tree/reconstruction/r8/magnolia/Master/Magnolia-R8-Twig-Taper-Rebuilt.blend'
+            printf '%s  %s\n' '4fa568674d48026db591533bd174a4aedf2792d30285f54015fe82fe54059f08' 'assets/tree-birds/avifauna/art/ordinary/canopy.glb'
+          } | sha256sum --check --strict
+          cp 'assets/tree-birds/tree/reconstruction/r8/magnolia/Master/Magnolia-R8-Twig-Taper-Rebuilt.blend' "$base/input/base.blend"
+          cp 'assets/tree-birds/tree/reconstruction/r9/magnolia/crown_field.py' 'assets/tree-birds/tree/reconstruction/r9/magnolia/open_dome.py' 'assets/tree-birds/tree/reconstruction/r9/magnolia/perch_fit.py' 'assets/tree-birds/tree/reconstruction/r9/magnolia/perch_motion.py' 'assets/tree-birds/tree/reconstruction/r9/magnolia/verify_perched_master.py' 'assets/tree-birds/avifauna/art/ordinary/canopy.glb' 'assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/archive_wide.py' 'assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/validate_portable.py' "$base/input/"
+          cp 'assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile' "$base/docker/Dockerfile"
+          docker build --tag magnolia-r9-verified:trixie "$base/docker"
+      - name: Author the combined native master and validate lossless packing and every required native sample
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/magnolia-r9-native"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt=no-new-privileges \
+            --user "$(id -u):$(id -g)" --env HOME=/tmp --tmpfs /tmp:rw,size=512m \
+            --mount "type=bind,src=$base/input,dst=/input,readonly" \
+            --mount "type=bind,src=$base/out,dst=/out" magnolia-r9-verified:trixie bash -euo pipefail -c '
+              b=(blender --background --factory-startup --disable-autoexec -t 1 /input/base.blend --python-exit-code 7)
+              "${b[@]}" --python /input/perch_motion.py -- --bank /input/canopy.glb --output /out/author.blend | tee /out/author.log
+              test -s /out/author.blend
+              python3 /input/archive_wide.py /out/author.blend /out/master.blend /out/codec.json 17 40
+              printf "Magnolia R9 packed bytes: %s; ordinary Git validation cap: strictly below 104857600\n" "$(stat -c %s /out/master.blend)"
+              test "$(stat -c %s /out/master.blend)" -lt 104857600
+              python3 /input/validate_portable.py /out/master.blend /out/codec.json
+              zstd --long=27 --quiet --decompress --stdout -- /out/author.blend >/out/author.native
+              zstd --long=27 --quiet --decompress --stdout -- /out/master.blend >/out/packed.native
+              cmp /out/author.native /out/packed.native
+              "${b[@]}" --python /input/verify_perched_master.py -- /out/master.blend /input/canopy.glb | tee /out/reopened.log
+            '
+          sed -n 's/^MAGNOLIA R9 BIRD AUTHOR //p' "$base/out/author.log" >"$base/out/author.json"
+          sed -n 's/^MAGNOLIA OPEN DOME //p' "$base/out/author.log" >"$base/out/crown.json"
+          sed -n 's/^MAGNOLIA POSE //p' "$base/out/author.log" >"$base/out/crown-poses.jsonl"
+          sed -n 's/^MAGNOLIA R9 FRESH COMBINED //p' "$base/out/reopened.log" >"$base/out/reopened.json"
+          test "$(wc -l <"$base/out/author.json")" -eq 1
+          test "$(wc -l <"$base/out/crown.json")" -eq 1
+          test "$(wc -l <"$base/out/crown-poses.jsonl")" -eq 16
+          test "$(wc -l <"$base/out/reopened.json")" -eq 1
+          bytes="$(stat -c %s "$base/out/master.blend")"
+          digest="$(sha256sum "$base/out/master.blend" | cut -d" " -f1)"
+          decoded="$(sha256sum "$base/out/packed.native" | cut -d" " -f1)"
+          native_size="$(stat -c %s "$base/out/packed.native")"
+          test "$digest" = "$(jq -r '.archive_sha256' "$base/out/codec.json")"
+          test "$decoded" = "$(jq -r '.native_uncompressed_sha256' "$base/out/codec.json")"
+          jq -e --arg d "$digest" --arg s '1c4ca946f932984fe4e20cd65811831641d342ccf759ccd3c99b7858c38d88ed' --argjson b "$bytes" \
+            '.output_sha256 == $d and .parent_sha256 == $s and .output_bytes == $b and .original_r9_recovered == false and
+              .placed_birds == 2 and (.forms | keys) == ["orchard","profile"] and
+              all(.forms[]; .native_tree_pose_count == 8 and .original_joint_clones == 10 and .bird.placed == 1 and
+                 (.bird.shown_at_fitted_samples | length) == 8 and .bird.authored_idle_evaluates == true)' \
+            "$base/out/reopened.json" >/dev/null
+          jq -n --arg run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --arg sources '1f7dd33fc78b8e0fb0e5dd56422f3641580b46bf' --arg workflow "$GITHUB_SHA" --arg bank '4fa568674d48026db591533bd174a4aedf2792d30285f54015fe82fe54059f08' --arg digest "$digest" --argjson bytes "$bytes" --argjson size "$native_size" \
+            --slurpfile source "$base/out/author.json" --slurpfile tree "$base/out/crown.json" --slurpfile poses "$base/out/crown-poses.jsonl" \
+            --slurpfile reopened "$base/out/reopened.json" --slurpfile codec "$base/out/codec.json" \
+            '{source_checkpoint:$sources, workflow_commit:$workflow, run:$run, original_r9:false, master_sha256:$digest, master_bytes:$bytes,
+              authored_bank_sha256:$bank, native_seekable_zstd:($codec[0]+{decoded_byte_equality:true,native_uncompressed_bytes:$size}),
+              crown_author:$tree[0], author_tree_pose_count:($poses|length), bird_author:$source[0], native_reopen:$reopened[0],
+              scope:"Rebuilt editable Magnolia with two original forms and one native branch-mounted rig per form; not original R9 bytes, a flight-completeness claim, photorealism or app integration."}' >"$base/out/receipt.json"
+      - name: Guard and publish only Magnolia R9 native master and receipt
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_TERMINAL_PROMPT: '0'
+          GIT_LFS_SKIP_SMUDGE: '1'
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/magnolia-r9-native"
+          git init -q "$base/publish"
+          cd "$base/publish"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git sparse-checkout init --no-cone
+          git sparse-checkout set --no-cone "/$MASTER_REPO_PATH" "/$RECEIPT_REPO_PATH" '/.gitattributes' '/assets/**/.gitattributes'
+          git -c protocol.version=2 fetch --no-tags --depth=24 --filter=blob:none origin refs/heads/main
+          git switch -q --detach FETCH_HEAD
+          git merge-base --is-ancestor "$GITHUB_SHA" HEAD
+          workflow='.github/workflows/tree-r9-magnolia-master.yml'
+          test "$(git rev-parse "HEAD:$workflow")" = "$(git rev-parse "$GITHUB_SHA:$workflow")"
+          while IFS="$(printf '\t')" read -r oid path; do
+            test "$(git rev-parse "HEAD:$path")" = "$oid"
+          done <"$base/pins"
+          test -z "$(git ls-tree --name-only HEAD "$MASTER_REPO_PATH" "$RECEIPT_REPO_PATH")"
+          test ! -e "$MASTER_REPO_PATH"
+          test ! -e "$RECEIPT_REPO_PATH"
+          mkdir -p "$(dirname "$MASTER_REPO_PATH")"
+          cp "$base/out/master.blend" "$MASTER_REPO_PATH"
+          cp "$base/out/receipt.json" "$RECEIPT_REPO_PATH"
+          git add --sparse -- "$MASTER_REPO_PATH" "$RECEIPT_REPO_PATH"
+          expected="$(printf '%s\n' "$MASTER_REPO_PATH" "$RECEIPT_REPO_PATH" | LC_ALL=C sort)"
+          test "$(git diff --cached --name-only | LC_ALL=C sort)" = "$expected"
+          test "$(git cat-file -s ":$MASTER_REPO_PATH")" = "$(stat -c %s "$MASTER_REPO_PATH")"
+          test "$(git rev-parse ":$MASTER_REPO_PATH")" = "$(git hash-object --no-filters "$MASTER_REPO_PATH")"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Preserve the rebuilt Magnolia R9 editable master and native proof'
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main
+          git rev-parse HEAD >"$base/published"
+          printf 'PUBLISHED MAGNOLIA R9 %s\n' "$(cat "$base/published")"
+      - name: Fetch actual GitHub bytes independently and repeat all native semantic gates
+        shell: bash
+        env:
+          GIT_TERMINAL_PROMPT: '0'
+          GIT_LFS_SKIP_SMUDGE: '1'
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/magnolia-r9-native"
+          commit="$(cat "$base/published")"
+          git init -q "$base/remote"
+          cd "$base/remote"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git -c protocol.version=2 fetch --no-tags --depth=24 --filter=blob:none origin refs/heads/main
+          git merge-base --is-ancestor "$commit" FETCH_HEAD
+          test "$(git rev-parse "$commit:$MASTER_REPO_PATH")" = "$(git rev-parse "FETCH_HEAD:$MASTER_REPO_PATH")"
+          test "$(git rev-parse "$commit:$RECEIPT_REPO_PATH")" = "$(git rev-parse "FETCH_HEAD:$RECEIPT_REPO_PATH")"
+          mkdir "$base/fresh"
+          git cat-file blob "$commit:$MASTER_REPO_PATH" >"$base/fresh/master.blend"
+          git cat-file blob "$commit:$RECEIPT_REPO_PATH" >"$base/fresh/receipt.json"
+          cmp "$base/out/master.blend" "$base/fresh/master.blend"
+          cmp "$base/out/receipt.json" "$base/fresh/receipt.json"
+          jq '.native_seekable_zstd' "$base/fresh/receipt.json" >"$base/fresh/codec.json"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt=no-new-privileges \
+            --user "$(id -u):$(id -g)" --env HOME=/tmp --tmpfs /tmp:rw,size=512m \
+            --mount "type=bind,src=$base/input,dst=/input,readonly" \
+            --mount "type=bind,src=$base/fresh,dst=/fresh,readonly" magnolia-r9-verified:trixie bash -euo pipefail -c '
+              python3 /input/validate_portable.py /fresh/master.blend /fresh/codec.json
+              blender --background --factory-startup --disable-autoexec /input/base.blend -t 1 --python-exit-code 17 \
+                --python /input/verify_perched_master.py -- /fresh/master.blend /input/canopy.glb
+            ' | tee "$base/fresh/reopened.log"
+          sed -n 's/^MAGNOLIA R9 FRESH COMBINED //p' "$base/fresh/reopened.log" >"$base/fresh/reopened.json"
+          cmp "$base/out/reopened.json" "$base/fresh/reopened.json"
+          printf 'VERIFIED MAGNOLIA R9 %s %s bytes ' "$commit" "$(stat -c %s "$base/fresh/master.blend")"
+          sha256sum "$base/fresh/master.blend"
