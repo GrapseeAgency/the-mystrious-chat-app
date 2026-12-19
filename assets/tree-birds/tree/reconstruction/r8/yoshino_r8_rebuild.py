@@ -61,6 +61,8 @@ def build_group(kls, extension):
                     fade(k, p, .30, .395, 1., 0., 'Quiet after existing bloom stage', -1160, -230),
                     'Only native flower season; exact rest otherwise', -920, 0)
     t = k.add('GeometryNodeInputSceneTime', 'Continuous original scene time', -1400, -490).outputs['Frame']
+    first_flower = fade(k, t, 590., 602., 0., 1., 'No response before first recorded flowering', -1150, 280)
+    enable = k.math('MULTIPLY', enable, first_flower, 'Preserve first wood and original juvenile onset', -750, 75)
     lag = k.attr(PREFIX+'lag', 'Different floret response', -1400, -730)
     def wave(frequency, local_scale, shift, y):
         q = k.math('MULTIPLY', t, frequency, 'Low-frequency gust', -1160, y)
