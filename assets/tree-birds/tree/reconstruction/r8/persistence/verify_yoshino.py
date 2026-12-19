@@ -7,7 +7,8 @@ import sys
 import bpy
 import numpy as np
 
-r7, rebuilt, author_log, result = map(Path, sys.argv[sys.argv.index("--") + 1:])
+r7 = Path(bpy.data.filepath).resolve(strict=True)
+rebuilt, author_log, result = map(Path, sys.argv[sys.argv.index("--") + 1:])
 sys.path.insert(0, "/input")
 sys.path.insert(0, "/input/Source")
 from yoshino_r8_rebuild import NAME, PIN, PREFIX, BASE, MAX, digest, read_pose
