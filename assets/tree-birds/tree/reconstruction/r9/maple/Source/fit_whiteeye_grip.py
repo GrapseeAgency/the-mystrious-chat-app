@@ -19,9 +19,10 @@ from mathutils.bvhtree import BVHTree
 
 BASE = "858adeffb63c18721584be1f9569d7d6adbe0cea0ec96d7b89852c14d6d71406"
 SCENE = "Maple | Between the Lobes"
+BIRD_COLLECTION = "Maple R9 | Warbling White-eye"
 SITES = (
-    ("Summer, olive in the light", "Wood art9b-015233958e506790e2cb", 9, (130, 162, 158), 2874, 2922),
-    ("Autumn, the copper bough", "Wood art9b-4b1b4b3089e0e819418f", 4, (60, 92, 72), 2950, 2997),
+    ("Summer, olive in the light", "Wood art9b-015233958e506790e2cb", 9, (130, 162, 158), .006868075222419136, 2874, 2922),
+    ("Autumn, the copper bough", "Wood art9b-4b1b4b3089e0e819418f", 4, (60, 92, 72), .006786052927994821, 2950, 2997),
 )
 RADIAL = 10
 
@@ -42,8 +43,8 @@ class Bark:
 
     @classmethod
     def live(cls, seat, wood, ring, dg):
-        require(not wood.hide_render and not wood.hide_viewport, "supporting wood is hidden")
         ev = wood.evaluated_get(dg)
+        require(not ev.hide_render and not ev.hide_viewport, "supporting wood is hidden")
         transform = seat.evaluated_get(dg).matrix_world.inverted() @ ev.matrix_world
         mesh = ev.to_mesh()
         try:
@@ -126,6 +127,62 @@ def signed_gap(bark, p):
     return -d if (p-v).dot(n)<0. else d
 
 
+def resolve_study(scene, woodname, vertex_ids):
+    # Published objects are namespace-prefixed, and Blender truncates long
+    # labels. Use the exact archival branch and vertex-parent identity instead.
+    wood = scene.objects.get(woodname)
+    require(wood is not None and wood.type == "MESH", ("original wood vanished",woodname))
+    c = bpy.data.collections.get(BIRD_COLLECTION)
+    require(c is not None, "original published bird collection vanished")
+    seats = [o for o in c.objects if o.type=="EMPTY" and o.name in scene.objects
+             and o.parent==wood and o.parent_type=="VERTEX_3"
+             and tuple(o.parent_vertices)==vertex_ids]
+    require(len(seats)==1,(woodname, vertex_ids,"ambiguous or missing published native seat"))
+    return seats[0],wood
+
+
+def legacy_axis(radius, sign, digit, claw):
+    """Immutable source tube centers from the archived R9 authored anatomy."""
+    x=sign*.0112
+    opp=-1. if digit==3 else 1.
+    dx=(digit-1)*.002 if digit<3 else -.001
+    base=[(x,0,.0011),(x+.55*dx,opp*radius*.63,-radius*.10),
+          (x+dx,opp*radius*.96,-radius*.48),(x+1.25*dx,opp*radius*.92,-radius*1.06)]
+    if claw:
+        base=[base[-1],(x+1.32*dx,opp*radius*.84,-radius*1.25),
+              (x+1.35*dx,opp*radius*.72,-radius*1.28)]
+    return tuple(Vector(q) for q in base)
+
+
+def resolve_digits(seat, radius):
+    # Only the original direct child tubes are eligible. All eight poses and
+    # their matching claws must individually resolve by every stored ring center;
+    # collection order, Blender suffixes and material display names are irrelevant.
+    old={}
+    for o in seat.children:
+        if o.type!="MESH" or len(o.data.vertices) not in (24,32):
+            continue
+        if len(o.data.polygons) != len(o.data.vertices)-6:
+            continue
+        coords=[v.co for v in o.data.vertices]
+        old[o]=tuple(sum(coords[i:i+8],Vector())/8 for i in range(0,len(coords),8))
+    result={}
+    for s in (-1,1):
+        for d in range(4):
+            for claw in (False,True):
+                expected=legacy_axis(radius,s,d,claw)
+                matches=[o for o,axis in old.items() if len(expected)==len(axis)
+                         and max((q-p).length for q,p in zip(expected,axis))<.000002]
+                require(len(matches)==1,(seat.name,s,d,claw,"missing or ambiguous original digit axis"))
+                o=matches[0]
+                require(o not in result and o.animation_data and o.animation_data.action
+                        and max(abs(o.matrix_basis[i][j]-(i==j)) for i in range(4) for j in range(4))<1e-6,
+                        (seat.name,s,d,claw,"non-native object pose or repeated original digit"))
+                result[o]=(s,d,claw,[])
+    require(len(result)==16,"existing two feet must contribute exactly sixteen native digit/claw meshes")
+    return result
+
+
 def animate_existing(obj, seq):
     old = obj.data
     require(old.users == 1 and not old.shape_keys and len(old.materials)==1, "unexpected source foot data")
@@ -189,20 +246,9 @@ def run(input_path, result_path, receipt_path):
     bpy.context.window.scene=scene
     original=(scene.frame_current,scene.frame_subframe)
     reports=[]
-    for site,woodname,ring,vertex_ids,start,stop in SITES:
-        seat,wood=bpy.data.objects[site],bpy.data.objects[woodname]
-        require(seat.parent==wood and seat.parent_type=="VERTEX_3" and tuple(seat.parent_vertices)==vertex_ids,
-                "real R9 twig attachment drifted")
-        # Source map is explicit. Keep the R9 object's original hide tracks,
-        # lineage, parent, and material. Only the digit mesh changes in this copy.
-        tracks = {}
-        for s in (-1,1):
-            for d in range(4):
-                for claw,label in ((False,"flex toe"),(True,"claw")):
-                    obj=bpy.data.objects[f"{site} {label} {s:+d}/{d}"]
-                    require(obj.parent==seat and obj.animation_data and obj.animation_data.action,
-                            "wrong original R9 foot path")
-                    tracks[obj]=(s,d,claw,[])
+    for site,woodname,ring,vertex_ids,radius,start,stop in SITES:
+        seat,wood=resolve_study(scene,woodname,vertex_ids)
+        tracks=resolve_digits(seat,radius)
         for f in range(start,stop+1):
             scene.frame_set(f)
             bark=Bark.live(seat,wood,ring,bpy.context.evaluated_depsgraph_get())
