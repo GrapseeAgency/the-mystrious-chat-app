@@ -1,5 +1,6 @@
 package app.pulse.data.remote
 
+import app.pulse.protocol.checkedAsDetail
 import app.pulse.protocol.validateSavedState
 
 import app.pulse.protocol.objectPayloadText
@@ -582,6 +583,10 @@ class PulseApi(
     }
     suspend fun setSavedDiscussionReply(owner:String,t:app.pulse.protocol.UpdateSavedReplyTarget,enabled:Boolean)=put(t.path(),buildJsonObject{put("enabled",enabled)}){raw->
         PulseJson.decodeFromString(app.pulse.protocol.UpdateReplySaveReceipt.serializer(),raw).check(owner,t,enabled)
+    }
+    suspend fun readDiscussionPost(root:String):PulseResult<app.pulse.protocol.UpdateNote> {
+        require(root.matches(Regex("[A-Za-z0-9_-]{1,128}")))
+        return get("/api/v2/updates/posts/"+root,fresh=true){raw->PulseJson.decodeFromString(app.pulse.protocol.UpdateNote.serializer(),raw).checkedAsDetail(root)}
     }
     suspend fun readUpdateThread(owner:String,request:app.pulse.protocol.UpdateThreadWindow)=get(request.path(),fresh=true){raw->
         PulseJson.decodeFromString(app.pulse.protocol.UpdateThreadPage.serializer(),raw).checked(owner,request)

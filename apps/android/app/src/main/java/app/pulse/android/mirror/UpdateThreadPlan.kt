@@ -1,0 +1,26 @@
+package app.pulse.android.mirror
+
+import java.util.UUID
+
+/** Each part is sent separately against a real receipt-bound root, never a
+ * guessed id or the receipt key. Draft text is memory-only and account scoped. */
+internal data class UpdateThreadPlan(
+    val root:String?=null, val sent:Int=0, val waiting:List<Part> = emptyList(),
+) {
+    data class Part(val id:String=UUID.randomUUID().toString(),val text:String="")
+    sealed class Step {
+        data class Next(val plan:UpdateThreadPlan,val body:String):Step()
+        data class Finished(val root:String?):Step()
+        object NeedsRoot:Step()
+    }
+    val active get()=root!=null || waiting.isNotEmpty()
+    val current get()=sent+1
+    val total get()=current+waiting.size
+    val valid get()=waiting.all{it.text.isNotBlank() && '\u0000' !in it.text && it.text.codePointCount(0,it.text.length)<=5000}
+    fun add()=if(total<8)copy(waiting=waiting+Part()) else this
+    fun confirmed(publishedId:String?):Step {
+        if(waiting.isEmpty())return Step.Finished(root)
+        val authorizedParent=root ?: publishedId?.takeIf{it.isNotEmpty()} ?: return Step.NeedsRoot
+        return Step.Next(copy(root=authorizedParent,sent=sent+1,waiting=waiting.drop(1)),waiting.first().text)
+    }
+}

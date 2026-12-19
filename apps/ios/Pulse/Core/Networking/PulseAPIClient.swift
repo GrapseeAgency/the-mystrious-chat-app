@@ -273,6 +273,14 @@ public struct PulseAPIClient: Sendable {
     func setSavedDiscussionReply(_ t:UpdateSavedReplyTarget,enabled:Bool)async throws{
         let data=try await updatesPut(try t.path(),["enabled":enabled]);try decoder.decode(UpdateReplySaveReceipt.self,from:data).check(userId,t,enabled)
     }
+    /// Raw post detail is never presented by itself: the caller still requires
+    /// the subsequent verified discussion projection to agree with this identity.
+    func readDiscussionPost(_ root:String)async throws->UpdateNote {
+        guard Self.validUpdateId(root) else{throw Failure(kind:.validation,message:"Invalid post.")}
+        let note:UpdateNote=try await signedFreshRead("/api/v2/updates/posts/"+root)
+        guard note.id==root,["post","quote"].contains(note.kind),note.allowedProjection,note.body.unicodeScalars.count<=5000
+        else{throw Failure(kind:.validation,message:"Post detail could not be confirmed.")};return note
+    }
     func readUpdateThread(_ input:UpdateThreadWindow)async throws->UpdateThreadPage{
         let page:UpdateThreadPage=try await signedFreshRead(try input.path())
         return try page.checked(userId,input)

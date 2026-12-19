@@ -907,7 +907,16 @@ internal fun MirrorRoot(
                 // R73 - web tab slide (main-shell.tsx:425-488): direction-aware
                 // ±24px slide + fade, 0.22s swift-out, AnimatePresence custom=dir.
                 if (updatesOpen) androidx.compose.runtime.key(viewerId, repository.attachmentSessionKey()) {
-                    UpdatesReader(repository, viewerId.orEmpty())
+                    UpdatesReader(repository, viewerId.orEmpty(), readStories = {
+                        val bound = repository.boundToCurrentAccount()
+                        val ticket = storyReads.beginRead()
+                        val result = bound.liveUpdatesStories()
+                        currentCoroutineContext().ensureActive()
+                        if (ticket != null && storyReads.isCurrent(ticket) && storyReading) {
+                            result.onSuccess { stories = it }
+                            result
+                        } else Result.failure(IllegalStateException("Stories changed; refresh."))
+                    }, openStory = ::openStoryGroup, addStory = { openStoryComposer() })
                 } else AnimatedContent(
                     targetState = tab,
                     transitionSpec = {

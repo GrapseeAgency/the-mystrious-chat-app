@@ -8283,7 +8283,9 @@ class PulseRepositoryImpl constructor(
         return "stories:v2:$digest"
     }
 
-    override suspend fun stories(): Result<List<StoryGroup>> {
+    override suspend fun stories(): Result<List<StoryGroup>> = readStoriesPage(allowRetainedRail=true)
+    override suspend fun liveUpdatesStories(): Result<List<StoryGroup>> = readStoriesPage(allowRetainedRail=false)
+    private suspend fun readStoriesPage(allowRetainedRail:Boolean): Result<List<StoryGroup>> {
         val binding = captureSignedGateway() ?: return storyScopeUnavailable()
         val owner = binding.account.owner
         val ticket = storySnapshots.begin(storySnapshotKey(owner, binding.account.gateway))
@@ -8339,7 +8341,7 @@ class PulseRepositoryImpl constructor(
                 else -> {
                     // A retained rail can help while offline, but an incomplete
                     // walk is not a fresh snapshot and must not overwrite it.
-                    storySnapshots.cached(ticket)
+                    if(allowRetainedRail) storySnapshots.cached(ticket) else null
                 }
             }
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
@@ -11923,6 +11925,7 @@ class PulseRepositoryImpl constructor(
             override suspend fun readFollowedReplyContext(target:app.pulse.protocol.UpdateFollowedReplyTarget)=use{it.readFollowedReplyContext(owner,target)}
             override suspend fun readSavedReplyContext(target:app.pulse.protocol.UpdateSavedReplyTarget)=use{it.readSavedReplyContext(owner,target)}
             override suspend fun setSavedDiscussionReply(target:app.pulse.protocol.UpdateSavedReplyTarget,enabled:Boolean)=use{it.setSavedDiscussionReply(owner,target,enabled)}
+            override suspend fun readDiscussionPost(root:String)=use{it.readDiscussionPost(root)}
             override suspend fun readUpdateThread(request:app.pulse.protocol.UpdateThreadWindow)=use{it.readUpdateThread(owner,request)}
             override suspend fun updateDiscussion(root:String,before:String?) = use { it.updateDiscussion(owner,root,before) }
             override suspend fun readUpdateReportHistory(request:app.pulse.protocol.UpdateReportReviewPage)=use{it.readUpdateReportHistory(owner,request)}

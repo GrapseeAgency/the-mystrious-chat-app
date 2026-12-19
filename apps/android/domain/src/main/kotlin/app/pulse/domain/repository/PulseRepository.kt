@@ -386,6 +386,7 @@ interface PulseRepository {
     suspend fun readFollowedReplyContext(target:app.pulse.protocol.UpdateFollowedReplyTarget):Result<app.pulse.protocol.UpdateFollowedReplyRead> = Result.failure(IllegalStateException("Followed reply unavailable."))
     suspend fun readSavedReplyContext(target:app.pulse.protocol.UpdateSavedReplyTarget):Result<app.pulse.protocol.UpdateSavedReplyContext> = Result.failure(IllegalStateException("Saved discussion unavailable."))
     suspend fun setSavedDiscussionReply(target:app.pulse.protocol.UpdateSavedReplyTarget,enabled:Boolean):Result<Unit> = Result.failure(IllegalStateException("Reply save unavailable."))
+    suspend fun readDiscussionPost(root:String):Result<app.pulse.protocol.UpdateNote> = Result.failure(IllegalStateException("Post detail unavailable."))
     suspend fun readUpdateThread(request:app.pulse.protocol.UpdateThreadWindow):Result<app.pulse.protocol.UpdateThreadPage> = Result.failure(IllegalStateException("Updates discussion unavailable."))
     suspend fun updateDiscussion(root:String,before:String?):Result<app.pulse.protocol.UpdateDiscussion> =
         Result.failure(IllegalStateException("Replies unavailable."))
@@ -673,6 +674,8 @@ interface PulseRepository {
     suspend fun createSelfChat(): Result<Conversation>
 
     /** GET /api/stories?requesterId= - full story groups (D2 expiry-filtered client-side; v8 cache offline). */
+    /** Updates explicitly requests a live feed; an offline rail snapshot is not a successful refresh. */
+    suspend fun liveUpdatesStories(): Result<List<StoryGroup>> = Result.failure(IllegalStateException("Live stories unavailable."))
     suspend fun stories(): Result<List<StoryGroup>>
 
     /** POST /api/stories {requesterId, caption?, background?, imagePath?} → 201 fresh story (viewCount 0). */

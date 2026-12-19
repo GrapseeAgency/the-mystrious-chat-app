@@ -269,6 +269,12 @@ extension UpdateThreadHeader{
     func matchesRoot(_ root:String)->Bool{id==root && ["post","quote"].contains(kind) && ["public","connections"].contains(audience) && author.id.updateIdentifier &&
         body.unicodeScalars.count<=360 && (!hasMore || body.unicodeScalars.count==360)}
 }
+extension UpdateThreadHeader {
+    func confirms(_ full:UpdateNote)->Bool {
+        matchesRoot(full.id) && full.kind==kind && full.audience==audience && full.author.id==author.id &&
+        (hasMore ? (full.body.unicodeScalars.count>360 && full.body.unicodeScalars.starts(with:body.unicodeScalars)) : full.body==body)
+    }
+}
 struct UpdateThreadPage:Decodable{
     let viewerId,rootId,order,requestedCursor:String;let parent:UpdateThreadHeader,items:[UpdateNote],next:String?
     func checked(_ owner:String,_ r:UpdateThreadWindow)throws->Self{

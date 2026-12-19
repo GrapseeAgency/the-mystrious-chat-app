@@ -31,7 +31,12 @@ struct UpdatesReaderView: View {
                     })
                     .id(lane)
             } else {
-                Text("Updates needs a signed-in connection.").foregroundStyle(.secondary)
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("Updates").font(.largeTitle.weight(.semibold)).accessibilityAddTraits(.isHeader)
+                    Text("Updates needs a signed-in connection.").font(.subheadline).foregroundStyle(.secondary)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                .padding(20)
             }
         }.sheet(item:$sheet,onDismiss:{
             if let p=followedReplyReturn{followedReplyReturn=nil
@@ -52,6 +57,7 @@ struct UpdatesReaderView: View {
             case .savedReply(let target,let epoch):UpdatesFocusedReplyView(session:session,target:target,epoch:epoch,close:{sheet=nil},all:{sheet = .discussion(target.root)})
                 .id(target.root+":"+target.reply+":"+epoch.uuidString).onAppear{if session.ownsForegroundSignIn(session.api,epoch:epoch){savedReplyReturn=(target,epoch)}}
             case .quote(let target,let epoch):UpdatesQuotedOriginalView(session:session,target:target,entryEpoch:epoch).id(target.quote+":"+target.original+":"+target.surface+":"+epoch.uuidString).onAppear{if session.ownsForegroundSignIn(session.api,epoch:epoch){quoteReturn=(target,epoch)}}
+            case .stories: StoriesView(session:session)
             case .search: UpdatesPublicSearchView(session:session,onClose:{sheet=nil})
             case .managed: UpdatesManagedView(session:session,onClose:finishGraph)
             case .follow(let target): UpdatesFollowView(session:session,target:target,onClose:finishGraph)
@@ -62,8 +68,8 @@ struct UpdatesReaderView: View {
             case .interests: UpdateInterestsSheet(session:session,openSearch:{preferenceOrigin=nil;sheet = .search},openRelationships:{preferenceOrigin=nil;sheet = .managed},openActivity:{preferenceOrigin=nil;sheet = .activity},openCases:{preferenceOrigin=nil;sheet = .cases(session.sessionGeneration)},openReports:{preferenceOrigin=nil;sheet = .reportHistory(session.sessionGeneration)},openControls:{preferenceOrigin=nil;sheet = .controls},onSaved:{sheet=nil;preferenceOrigin=nil;places[.forYou]=nil;returns[.forYou]=nil;change=UpdateReaderChange(kind:"interests")},openSaved:{
                 savedReturn=preferenceOrigin ?? UpdateWindow(lane:lane);preferenceOrigin=nil;restoring=nil;sheet=nil;lane = .saved
             })
-            case .compose(let target): UpdateTextComposer(target:target,session:session,onPosted:{
-                if target.kind == .reply,let root=target.post {sheet = .discussion(root)}else{sheet=nil;change=UpdateReaderChange(kind:"published")}
+            case .compose(let target): UpdateTextComposer(target:target,session:session,onPosted:{ completedRoot in
+                if let completedRoot {sheet = .discussion(completedRoot)} else if target.kind == .reply,let root=target.post {sheet = .discussion(root)}else{sheet=nil;change=UpdateReaderChange(kind:"published")}
             })
             case .discussion(let root): UpdateDiscussionSheet(session:session,root:root,onEdited:{
                 places[lane]=nil;returns[lane]=nil;change=UpdateReaderChange(kind:"owner")
@@ -99,14 +105,20 @@ private struct UpdateOwnerTarget {
 private enum UpdateSheet: Identifiable {
     case followedReply(UpdateFollowedReplyTarget,UUID)
     case savedReply(UpdateSavedReplyTarget,UUID)
-    case interests, controls, activity, cases(UUID), reportHistory(UUID), search, managed, follow(UpdateFollowTarget), compose(UpdateTarget), quote(UpdateQuoteTarget,UUID), discussion(String), report(String,UUID), owner(UpdateOwnerTarget)
-    var id:String {switch self {case .followedReply(let t,let e):return "followed-reply:"+t.carrier+":"+t.reply+":"+e.uuidString;case .savedReply(let t,let epoch):return "saved-reply:"+t.root+":"+t.reply+":"+epoch.uuidString;case .quote(let target,let epoch):return "quote:"+target.quote+":"+target.original+":"+target.surface+":"+epoch.uuidString;case .search:return "search";case .managed:return "managed";case .follow(let target):return "follow:"+target.postId+":"+target.authorId+":"+target.role;case .activity:return "activity";case .reportHistory(let epoch):return "report-history:"+epoch.uuidString;case .cases(let epoch):return "cases:"+epoch.uuidString;case .controls:return "controls";case .interests:return "interests";case .compose(let t):return "compose:"+t.id;case .discussion(let p):return "discussion:"+p;case .report(let p,let epoch):return "report:"+p+":"+epoch.uuidString;case .owner(let target):return "owner:"+target.id}}
+    case stories, interests, controls, activity, cases(UUID), reportHistory(UUID), search, managed, follow(UpdateFollowTarget), compose(UpdateTarget), quote(UpdateQuoteTarget,UUID), discussion(String), report(String,UUID), owner(UpdateOwnerTarget)
+    var id:String {switch self {case .stories:return "stories";case .followedReply(let t,let e):return "followed-reply:"+t.carrier+":"+t.reply+":"+e.uuidString;case .savedReply(let t,let epoch):return "saved-reply:"+t.root+":"+t.reply+":"+epoch.uuidString;case .quote(let target,let epoch):return "quote:"+target.quote+":"+target.original+":"+target.surface+":"+epoch.uuidString;case .search:return "search";case .managed:return "managed";case .follow(let target):return "follow:"+target.postId+":"+target.authorId+":"+target.role;case .activity:return "activity";case .reportHistory(let epoch):return "report-history:"+epoch.uuidString;case .cases(let epoch):return "cases:"+epoch.uuidString;case .controls:return "controls";case .interests:return "interests";case .compose(let t):return "compose:"+t.id;case .discussion(let p):return "discussion:"+p;case .report(let p,let epoch):return "report:"+p+":"+epoch.uuidString;case .owner(let target):return "owner:"+target.id}}
 }
 
 private struct UpdatesLaneView: View {
     @ObservedObject var session: PulseSession
     let lane: UpdateLane
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.pulseBotanicalTheme) private var theme
+    @Environment(\.pulseRaisedContrast) private var stronger
+    private var soft: Bool { theme == .glass }
+    private var ink: Color { soft ? PulseSoftSurface.ink : .primary }
+    private var quiet: Color { soft ? PulseSoftSurface.quiet : .secondary }
+    private var accent: Color { soft ? PulseSoftSurface.accent : PostmarkInk.copper(scheme) }
     let select: (UpdateLane) -> Void
     let place: UpdateWindow?
     let setPlace: (UpdateWindow?) -> Void
@@ -151,67 +163,159 @@ private struct UpdatesLaneView: View {
 
     private func laneContent(textInset: CGFloat, mediaInset: CGFloat) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            laneLogo(mediaInset: mediaInset)
+            laneHeader(inset: textInset)
             laneTabs(textInset: textInset)
+            Divider().overlay(soft ? PulseSoftSurface.stroke : .clear)
+                .padding(.horizontal, textInset)
             laneStatus
             laneScroll(textInset: textInset, mediaInset: mediaInset)
-        }.background(scheme == .dark ? Color(red:0.086,green:0.082,blue:0.09) : Color(uiColor:.systemBackground))
+        }
+        .foregroundStyle(ink)
+        .tint(accent)
+        .background(soft ? PulseSoftSurface.floor : Color(uiColor: .systemBackground))
     }
 
-    private func laneLogo(mediaInset: CGFloat) -> some View {
-        ZStack(alignment:.trailing){
-            HStack(alignment:.top,spacing:0){Text("A").font(.system(size:27,weight:.regular,design:.serif))
-                Image(systemName:"sparkle").font(.system(size:6)).padding(.top,5)}
-                .frame(maxWidth:.infinity).accessibilityElement(children:.ignore).accessibilityLabel("Anuxeve Updates")
-            if lane != .saved{Button {
-                let shown=rows.contains{$0.id==topVisible}
-                openPreferences(shown && (lane != .forYou || snapshot != nil) ? UpdateWindow(lane:lane,snapshot:snapshot,anchor:topVisible) : UpdateWindow(lane:lane))
-            } label:{Image(systemName:"slider.horizontal.3").font(.callout).frame(width:44,height:44)}
-                .accessibilityLabel("Feed preferences")}
-        }.buttonStyle(.plain).padding(.horizontal,mediaInset)
+    private func laneHeader(inset: CGFloat) -> some View {
+        HStack(spacing: 10) {
+            Text(lane == .saved ? "Saved updates" : "Updates")
+                .font(.largeTitle.weight(.semibold))
+                .accessibilityAddTraits(.isHeader)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            if lane != .saved {
+                Button { sheet = .stories } label: {
+                    ChatInk.updates.glyph(20).frame(width:44,height:44)
+                        .foregroundStyle(accent).background(soft ? PulseSoftSurface.control : Color(uiColor:.secondarySystemBackground),in:Circle())
+                }.accessibilityLabel("Stories").accessibilityHint("View or share a 24-hour story.")
+                Button {
+                    let shown = rows.contains { $0.id == topVisible }
+                    openPreferences(shown && (lane != .forYou || snapshot != nil)
+                                    ? UpdateWindow(lane: lane, snapshot: snapshot, anchor: topVisible)
+                                    : UpdateWindow(lane: lane))
+                } label: {
+                    laneControl("slider.horizontal.3")
+                }
+                .accessibilityLabel("Feed preferences")
+            }
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, inset)
+        .padding(.top, 12)
+        .padding(.bottom, 6)
     }
 
     private func laneTabs(textInset: CGFloat) -> some View {
-        HStack(spacing:18) {
-            if lane == .saved{Button("Back to feed",action:leaveSaved);Text("Saved updates").font(.subheadline)}
-            else{ForEach([UpdateLane.forYou,.following]) { l in
-                Button {if lane != l {select(l)}} label:{
-                    VStack(spacing:3){Text(l.label).font(.subheadline);Circle().fill(l==lane ? PostmarkInk.copper(scheme) : Color.clear).frame(width:3,height:3)}
-                }.foregroundStyle(l == lane ? Color.primary : Color.secondary)
-                    .frame(minHeight:44).accessibilityAddTraits(l == lane ? [.isSelected] : [])
+        HStack(alignment: .top, spacing: 6) {
+            if lane == .saved {
+                Button("Back to feed", action: leaveSaved).frame(minHeight: 44)
+            } else {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 12) { laneChoices }
+                        .fixedSize(horizontal: true, vertical: false)
+                    VStack(alignment: .leading, spacing: 4) { laneChoices }
+                }
             }
+            Spacer(minLength: 0)
+            Button {
+                load(UpdateWindow(lane: lane), append: false)
+            } label: {
+                laneControl("arrow.clockwise")
             }
-            Spacer()
-            Button("Refresh",systemImage:"arrow.clockwise"){load(UpdateWindow(lane:lane),append:false)}.labelStyle(.iconOnly)
-        }.buttonStyle(.plain).padding(.horizontal,textInset).frame(minHeight:44)
+            .accessibilityLabel("Refresh")
+            .disabled(busy || acting)
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, textInset)
+        .padding(.bottom, 6)
+    }
+
+    @ViewBuilder private var laneChoices: some View {
+        ForEach([UpdateLane.forYou, .following]) { option in
+            Button {
+                if lane != option { select(option) }
+            } label: {
+                VStack(alignment: .leading, spacing: 5) {
+                    Text(option.label).font(.subheadline.weight(lane == option ? .semibold : .regular))
+                        .fixedSize(horizontal: false, vertical: true)
+                    Capsule()
+                        .fill(lane == option ? accent : .clear)
+                        .frame(width: 18, height: 2)
+                        .accessibilityHidden(true)
+                }
+                .padding(.horizontal, 8)
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+                .foregroundStyle(lane == option ? ink : quiet)
+            }
+            .accessibilityAddTraits(lane == option ? [.isSelected] : [])
+        }
+    }
+
+    private func laneControl(_ icon: String) -> some View {
+        Image(systemName: icon)
+            .font(.callout.weight(.medium))
+            .foregroundStyle(accent)
+            .frame(width: 44, height: 44)
+            .background(soft ? PulseSoftSurface.control : Color(uiColor: .secondarySystemBackground), in: Circle())
+            .overlay {
+                if soft && stronger { Circle().strokeBorder(PulseSoftSurface.strongStroke).allowsHitTesting(false) }
+            }
+            .contentShape(Circle())
     }
 
     @ViewBuilder
     private var laneStatus: some View {
-        if let waiting,waiting.count>0 {
-            Button(waiting.hasMore ? "99+ new posts" : waiting.count==1 ? "1 new post" : "\(waiting.count) new posts"){
-                load(UpdateWindow(lane:lane),append:false)
-            }.font(.subheadline).disabled(busy || acting).frame(maxWidth:.infinity,minHeight:44)
+        if let waiting, waiting.count > 0 {
+            Button(waiting.hasMore ? "99+ new posts" : waiting.count == 1 ? "1 new post" : "\(waiting.count) new posts") {
+                load(UpdateWindow(lane: lane), append: false)
+            }
+            .font(.subheadline.weight(.semibold))
+            .disabled(busy || acting)
+            .frame(maxWidth: .infinity, minHeight: 44)
         }
         if let place {
-            HStack { Button("Return to my place") { load(place,append:false) }; Spacer(); Button("Clear"){setPlace(nil)} }
-                .font(.subheadline).padding(.horizontal,22)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 14) { placeActions(place) }.fixedSize(horizontal: true, vertical: false)
+                VStack(alignment: .leading) { placeActions(place) }
+            }
+            .font(.subheadline).padding(.horizontal, 20)
         }
         if let error {
-            HStack { Text(error);Spacer();if let undo {Button("Undo"){undoFeedback(undo)}.disabled(busy || acting)};if let failed {Button("Retry"){load(failed,append: !rows.isEmpty && failed == next)}} }
-                .font(.footnote).padding(.horizontal,22)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(error).font(.footnote).foregroundStyle(quiet)
+                if let undo { Button("Undo") { undoFeedback(undo) }.disabled(busy || acting).frame(minHeight: 44) }
+                if let failed { Button("Retry") { load(failed, append: !rows.isEmpty && failed == next) }.frame(minHeight: 44) }
+            }.padding(.horizontal, 20).padding(.vertical, 10)
         }
-        if busy && rows.isEmpty { ProgressView().frame(maxWidth:.infinity) }
+        if busy && rows.isEmpty {
+            ProgressView("Loading updates…").frame(maxWidth: .infinity, alignment: .leading)
+                .padding(20)
+        }
         if loaded && rows.isEmpty && error == nil {
             Text(lane == .saved ? "No saved updates you can read yet." : lane == .following ? "No posts from people you follow yet." : "No eligible updates yet.")
-                .foregroundStyle(.secondary).padding(.horizontal,22).padding(.vertical,18)
+                .font(.subheadline).foregroundStyle(quiet).padding(20)
         }
+    }
+
+    @ViewBuilder private func placeActions(_ place: UpdateWindow) -> some View {
+        Button("Return to my place") { load(place, append: false) }.frame(minHeight: 44)
+        Button("Clear") { setPlace(nil) }.frame(minHeight: 44)
     }
 
     private func laneScroll(textInset: CGFloat, mediaInset: CGFloat) -> some View {
         ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(spacing:0) {
+                    if lane != .saved {
+                        Button { sheet = .compose(UpdateTarget(kind:.post)) } label: {
+                            HStack(spacing:12) {
+                                ChatInk.edit.glyph(19).foregroundStyle(accent)
+                                    .frame(width:38,height:38).background(soft ? PulseSoftSurface.control : Color(uiColor:.secondarySystemBackground),in:Circle())
+                                Text("What’s happening?").font(.body).foregroundStyle(quiet)
+                                Spacer(minLength:6)
+                                ChatInk.photo.glyph(18).foregroundStyle(quiet)
+                            }.padding(.horizontal,textInset).padding(.vertical,12).contentShape(Rectangle())
+                        }.buttonStyle(.plain).accessibilityLabel("Write an update").accessibilityHint("Opens the editor for text, photos, or video.")
+                    }
                     ForEach(rows) { note in
                         laneArticle(note, textInset: textInset, mediaInset: mediaInset)
                     }
@@ -230,8 +334,19 @@ private struct UpdatesLaneView: View {
 
     @ViewBuilder
     private var composeOverlay: some View {
-        if lane != .saved{Button { sheet = .compose(UpdateTarget(kind:.post)) } label:{Image(systemName:"pencil").font(.title3).frame(width:48,height:48).background(.regularMaterial,in:Circle())}
-            .accessibilityLabel("Write an update").padding(.trailing,16).padding(.bottom,8)}
+        if lane != .saved {
+            Button { sheet = .compose(UpdateTarget(kind: .post)) } label: {
+                ChatInk.edit.glyph(22)
+                    .foregroundStyle(soft ? PulseSoftSurface.onAction : Color.primary)
+                    .frame(width: 52, height: 52)
+                    .background(soft ? PulseSoftSurface.accent : Color(uiColor: .secondarySystemBackground),
+                                in: RoundedRectangle(cornerRadius: 18))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Write an update")
+            .padding(.trailing, 20)
+            .padding(.bottom, 8)
+        }
     }
 
     private func applyReaderChange(_ fresh: UpdateReaderChange?) {
@@ -440,18 +555,6 @@ private func updatesDate(_ value:String) -> Date? {
 private enum PostmarkInk {
     static func copper(_ scheme:ColorScheme)->Color {scheme == .dark ? Color(red:0.85,green:0.63,blue:0.49) : Color(red:0.55,green:0.28,blue:0.16)}
 }
-private struct UpdateFold:View {
-    let active:Bool
-    @Environment(\.colorScheme) private var scheme
-    var body:some View{
-        Canvas{ctx,size in let s=size.width; let c=active ? PostmarkInk.copper(scheme) : Color.secondary.opacity(0.48)
-            var p=Path();p.move(to:.zero);p.addLine(to:CGPoint(x:s*0.22,y:0));p.addLine(to:CGPoint(x:s,y:s*0.79));p.addLine(to:CGPoint(x:s,y:s))
-            p.addLine(to:CGPoint(x:s*0.9,y:s*0.79));p.addLine(to:CGPoint(x:s*0.52,y:s*0.79))
-            p.addQuadCurve(to:CGPoint(x:s*0.22,y:s*0.52),control:CGPoint(x:s*0.22,y:s*0.79));p.addLine(to:CGPoint(x:s*0.22,y:0))
-            if active{ctx.fill(p,with:.color(c.opacity(0.32)))};ctx.stroke(p,with:.color(c),lineWidth:0.8)
-        }.frame(width:15,height:15).accessibilityHidden(true)
-    }
-}
 private struct UpdateArticle: View {
     let note: UpdateNote
     @ObservedObject var session: PulseSession
@@ -465,19 +568,24 @@ private struct UpdateArticle: View {
     let onAuthor:(UpdateAuthorAction)->Void
     @State private var expanded = false
     var body: some View {
-        VStack(alignment:.leading,spacing:5){
+        VStack(alignment:.leading,spacing:10){
+            Divider().opacity(0.65).padding(.horizontal,textInset)
             VStack(alignment:.leading,spacing:4){
-            Divider()
             if kept {Text("Saved reading position").font(.caption).foregroundStyle(.secondary)}
             if note.kind == "repost" {Text("\(note.author.name) reposted").font(.caption).foregroundStyle(.secondary)}
-            HStack {
+            HStack(spacing:10) {
                 let author=(note.kind=="repost" ? note.original?.author:nil) ?? note.author
-                UpdateAvatar(session:session,author:author);Text(author.name).fontWeight(.bold)
-                Spacer()
+                UpdateAvatar(session:session,author:author)
                 let authorDate=note.kind == "repost" ? note.original?.createdAt : note.createdAt
                 let audience=note.kind == "repost" ? note.original?.audience : note.audience
-                if let authorDate,let date=updatesDate(authorDate){Text(date,style:.relative).font(.caption).foregroundStyle(.secondary)}
-                if let audience{Text(audience=="public" ? "Public" : "Connections").font(.caption).foregroundStyle(.secondary)}
+                VStack(alignment:.leading,spacing:3) {
+                    Text(author.name).font(.headline)
+                    ViewThatFits(in:.horizontal) {
+                        HStack(spacing:5) { postMetadata(authorDate,audience) }.fixedSize(horizontal:true,vertical:false)
+                        VStack(alignment:.leading,spacing:2) { postMetadata(authorDate,audience) }
+                    }.font(.caption).foregroundStyle(.secondary)
+                }
+                Spacer(minLength:2)
                 Menu {
                     Button("Keep my place",systemImage:"bookmark"){keep()}
                     Button(note.saved ? "Unsave" : "Save privately"){act(.save,!note.saved)}
@@ -495,19 +603,18 @@ private struct UpdateArticle: View {
                     }}
                     if note.author.id != session.api.userId {Button("Report update"){open(.report(note.id,session.sessionGeneration))}}
                     if !library{Button("Not interested"){act(.notInterested,true)}}
-                } label:{Image(systemName:"ellipsis").font(.footnote).frame(minWidth:44,minHeight:44)}.disabled(!enabled).accessibilityLabel("More update actions")
-                UpdateFold(active:note.nodded)
+                } label:{ChatInk.more.glyph(20).frame(minWidth:44,minHeight:44)}.disabled(!enabled).accessibilityLabel("More update actions")
             }
             }.padding(.horizontal,textInset)
             let media = note.kind=="repost" ? note.original?.media ?? [] : note.media
-            if !media.isEmpty {UpdateImages(session:session,items:media).padding(.horizontal,mediaInset)}
-            VStack(alignment:.leading,spacing:4) {
+            VStack(alignment:.leading,spacing:8) {
             let bodyText = note.kind == "repost" ? note.original?.body ?? "" : note.body
             if !bodyText.isEmpty {
                 if !expanded && bodyText.count>220 {
                     Text(String(bodyText.prefix(220))+"…");Button("Read more"){expanded=true}.font(.footnote)
                 } else {Text(bodyText);if expanded{Button("Show less"){expanded=false}.font(.footnote)}}
             }
+            if !media.isEmpty { UpdateImages(session:session,items:media).padding(.horizontal,mediaInset-textInset) }
             if note.kind=="quote" {
                 if let o=note.original {VStack(alignment:.leading,spacing:3){
                     Text(o.author.name).fontWeight(.bold)
@@ -516,28 +623,10 @@ private struct UpdateArticle: View {
                 }.padding(.leading,10)}
                 else {Text("Original unavailable").foregroundStyle(.secondary)}
             }
-            HStack(spacing:18) {
-                let root=note.kind=="repost" ? note.original?.id : note.id
-                if library,note.saved,note.kind=="reply",let parent=note.parentId{
-                    let target=UpdateSavedReplyTarget(root:parent,reply:note.id)
-                    if target.valid{Button("View conversation"){open(.savedReply(target,session.sessionGeneration))}.disabled(!enabled)}
-                }
-                if let root,note.kind != "reply" {
-                    Button{open(.discussion(root))}label:{Label("Replies",systemImage:"text.bubble").frame(minHeight:44)}.disabled(!enabled)
-                    if note.kind != "quote" {Menu{
-                        Button("Repost"){open(.compose(UpdateTarget(kind:.repost,post:root)))}
-                        Button("Quote"){open(.compose(UpdateTarget(kind:.quote,post:root)))}
-                    }label:{Label("Repost",systemImage:"arrowshape.turn.up.right").frame(minHeight:44)}.disabled(!enabled)}
-                }
-                Button {act(.nod,!note.nodded)} label:{
-                    HStack(spacing:5){Text(note.nodded ? "Nodded" : "Nod")
-                        Canvas{ctx,size in let s=size.width;var p=Path();p.move(to:CGPoint(x:s*0.09,y:s*0.46))
-                            p.addQuadCurve(to:CGPoint(x:s*0.47,y:s*0.66),control:CGPoint(x:s*0.34,y:s*0.44))
-                            p.addLine(to:CGPoint(x:s*0.91,y:s*0.16));p.move(to:CGPoint(x:s*0.22,y:s*0.82));p.addLine(to:CGPoint(x:s*0.6,y:s*0.82))
-                            ctx.stroke(p,with:.foreground,lineWidth:1.2)}.frame(width:14,height:14)
-                    }.foregroundStyle(note.nodded ? PostmarkInk.copper(scheme) : Color.secondary).frame(minHeight:44)
-                }.disabled(!enabled).accessibilityValue(note.nodded ? "Privately nodded" : "Not nodded")
-            }.buttonStyle(.plain).font(.footnote).foregroundStyle(.secondary)
+            ViewThatFits(in:.horizontal) {
+                HStack(spacing:8){ socialLeading; Spacer(minLength:4); privateLike }.frame(maxWidth:.infinity)
+                VStack(alignment:.leading,spacing:0){socialLeading;privateLike}
+            }.buttonStyle(.plain).font(.subheadline).foregroundStyle(.secondary)
             if let target=note.followedTarget(lane:lane,snapshot:snapshot),let reply=note.followedReply {
                 Button{open(.followedReply(target,session.sessionGeneration))}label:{HStack(alignment:.top,spacing:6){Image(systemName:"arrow.turn.down.right").foregroundStyle(.secondary).accessibilityHidden(true)
                     VStack(alignment:.leading,spacing:3){HStack(spacing:4){Text(reply.name).fontWeight(.bold);Text("replied").foregroundStyle(.secondary)}
@@ -546,7 +635,38 @@ private struct UpdateArticle: View {
                 .buttonStyle(.plain).disabled(!enabled).accessibilityHint("Opens this reply from someone you follow.")
             }
             }.padding(.horizontal,textInset)
-        }.padding(.vertical,5).frame(maxWidth:.infinity,alignment:.leading)
+        }.padding(.bottom,8).frame(maxWidth:.infinity,alignment:.leading)
+    }
+    @ViewBuilder private func postMetadata(_ published:String?,_ audience:String?) -> some View {
+        if let published,let date=updatesDate(published) { Text(date,style:.relative) }
+        if let audience { Text(audience=="public" ? "Public" : "Connections") }
+    }
+    @ViewBuilder private var socialLeading: some View {
+                let root=note.kind=="repost" ? note.original?.id : note.id
+                if library,note.saved,note.kind=="reply",let parent=note.parentId{
+                    let target=UpdateSavedReplyTarget(root:parent,reply:note.id)
+                    if target.valid{Button("View conversation"){open(.savedReply(target,session.sessionGeneration))}.disabled(!enabled)}
+                }
+                if let root,note.kind != "reply" {
+                    Button{open(.discussion(root))}label:{
+                        HStack(spacing:5){ChatInk.message.glyph(18);Text("Reply")}.fixedSize(horizontal:true,vertical:false).padding(.horizontal,4).frame(minHeight:44)
+                    }.disabled(!enabled).accessibilityLabel("Open post and replies")
+                    if note.kind != "quote" {Menu{
+                        Button("Repost"){open(.compose(UpdateTarget(kind:.repost,post:root)))}
+                        Button("Quote"){open(.compose(UpdateTarget(kind:.quote,post:root)))}
+                    }label:{HStack(spacing:5){Image(systemName:"arrow.2.squarepath").accessibilityHidden(true);Text("Repost")}.fixedSize(horizontal:true,vertical:false)
+                        .padding(.horizontal,4).frame(minHeight:44)}.disabled(!enabled)}
+                }
+    }
+    private var privateLike: some View {
+                Button {act(.nod,!note.nodded)} label:{
+                    HStack(spacing:5){ChatInk.heart.glyph(17);Text(note.nodded ? "Liked" : "Like")}.fixedSize(horizontal:true,vertical:false)
+                        .font(.subheadline.weight(.semibold)).padding(.horizontal,13).padding(.vertical,7)
+                        .foregroundStyle(note.nodded ? PulseSoftSurface.onAction : PulseSoftSurface.accent)
+                        .background(note.nodded ? PulseSoftSurface.accent : PulseSoftSurface.selected,in:Capsule())
+                        .frame(minHeight:44)
+                }.disabled(!enabled).accessibilityLabel(note.nodded ? "Remove private like" : "Like privately")
+                .accessibilityValue(note.nodded ? "Liked privately" : "Not liked")
     }
 }
 struct UpdateImages: View {
@@ -565,7 +685,7 @@ struct UpdateImages: View {
         VStack(alignment:.leading,spacing:4){
             if imageID==session.sessionGeneration.uuidString+":"+m.id, let image{
                 Image(uiImage:image).resizable().scaledToFit()
-                    .frame(maxWidth:.infinity).clipShape(RoundedRectangle(cornerRadius:8)).accessibilityLabel(m.description.isEmpty ? "Update media" : m.description)
+                    .frame(maxWidth:.infinity).clipShape(RoundedRectangle(cornerRadius:16,style:.continuous)).accessibilityLabel(m.description.isEmpty ? "Update media" : m.description)
             }
             else if failed {Button("Picture unavailable · Retry"){retry+=1}}
             else{ProgressView().accessibilityLabel("Loading picture")}
@@ -648,9 +768,24 @@ private func readUpdateSelection(_ file:URL)throws->(Data,String) {
 private struct UpdateTextComposer: View {
     let target:UpdateTarget
     @ObservedObject var session:PulseSession
-    let onPosted:()->Void
+    let onPosted:(String?)->Void
     @Environment(\.dismiss) var dismiss
     @State private var bodyText=""
+    @State private var plan=UpdateThreadPlan()
+    @State private var showDrafts=false
+    private var actualTarget:UpdateTarget {plan.root.map{UpdateTarget(kind:.reply,post:$0)} ?? target}
+    private var canSend:Bool {
+        !busy && journalReady && (receiptKey==nil || (receiptKey==key && receiptState != .committed && receiptState != .cancelled))
+        && queue.isEmpty && !attachments.contains(where:{missing.contains($0.id)})
+        && (target.kind == .repost || !attachments.isEmpty || !bodyText.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty)
+        && !bodyText.utf8.contains(0) && bodyText.unicodeScalars.count<=5000 && plan.valid
+    }
+    private var canRecoverRoot:Bool {receiptKey==key && receiptState == .committed && frozen && plan.root==nil && !plan.waiting.isEmpty}
+    private var postLabel:String {
+        if frozen {return "Retry"}
+        if plan.active {return "Post part "+String(plan.current)}
+        switch target.kind {case .repost:return "Repost";case .reply:return "Reply";default:return "Post"}
+    }
     @State private var audience="connections"
     @State private var key=UUID().uuidString
     @State private var frozen=false
@@ -669,7 +804,7 @@ private struct UpdateTextComposer: View {
     @State private var savedCopyVisit:UpdateSavedCopyVisit?
     @State private var savedEditor:UpdateDraftData?
     private var editor:UpdateDraftData{UpdateDraftData(body:bodyText,audience:audience,language:draftLanguage,media:attachments,topics:draftTopics)}
-    private var dirty:Bool{!queue.isEmpty || editor != (savedEditor ?? UpdateDraftData(body:"",audience:"connections",media:[],topics:[]))}
+    private var dirty:Bool{plan.active || !queue.isEmpty || editor != (savedEditor ?? UpdateDraftData(body:"",audience:"connections",media:[],topics:[]))}
     @State private var receiptKey:String?
     @State private var receiptState:UpdateSendState?
     @State private var receiptNote:String?
@@ -681,22 +816,24 @@ private struct UpdateTextComposer: View {
     @State private var stageFailed=false
     @State private var retry=UUID()
     var body:some View{
-        NavigationStack {Form{
+        NavigationStack {ScrollView{VStack(alignment:.leading,spacing:16){
             if let receiptNote{Section("Publication receipt"){
                 Text(receiptNote);Button("Check send status"){probe=UUID()}
-                if receiptKey != nil,receiptState == .committed || receiptState == .cancelled {Button("Acknowledge receipt"){resolveReceipt()}}
+                if canRecoverRoot {Button("Recover thread link"){submit(recoverRoot:true)}} else if receiptKey != nil,receiptState == .committed || receiptState == .cancelled {Button("Acknowledge receipt"){resolveReceipt()}}
                 if receiptKey != nil,receiptState == .notObserved {Button("Cancel pending send",role:.destructive){confirmCancelSend=true}}
             }}
-            if target.kind != .repost {TextField("What would you like to share?",text:$bodyText,axis:.vertical).lineLimit(3...10).disabled(frozen)}
-            if target.kind == .post {
-                Button("Load saved draft"){if dirty{confirmRestore=true}else{readDraft()}}
-                    .disabled(frozen || busy || !queue.isEmpty)
-                Button("Save draft",action:saveDraft).disabled(frozen || busy || !queue.isEmpty || attachments.contains(where:{missing.contains($0.id)}))
-                Button("Manage saved copy"){savedCopyVisit=UpdateSavedCopyVisit(epoch:session.sessionGeneration)}
-                    .disabled(frozen || busy || !queue.isEmpty || !journalReady || receiptKey != nil)
+            socialEditor
+            if target.kind == .post && !plan.active {
+                DisclosureGroup("Saved draft",isExpanded:$showDrafts){
+                    VStack(alignment:.leading,spacing:12){
+                        Button("Load saved draft"){if dirty{confirmRestore=true}else{readDraft()}}
+                        Button("Save draft",action:saveDraft).disabled(attachments.contains(where:{missing.contains($0.id)}))
+                        Button("Manage saved copy"){savedCopyVisit=UpdateSavedCopyVisit(epoch:session.sessionGeneration)}
+                            .disabled(!journalReady || receiptKey != nil)
+                    }.frame(maxWidth:.infinity,alignment:.leading).padding(.vertical,8)
+                }.disabled(frozen || busy || !queue.isEmpty)
             }
             if target.kind != .repost{
-                Button("Add photos or video",systemImage:"photo.on.rectangle"){selecting=true}.disabled(frozen || attachments.count>=8 || !queue.isEmpty)
                 ForEach(attachments){item in
                     VStack(alignment:.leading){
                         let index=attachments.firstIndex(where:{$0.id==item.id}) ?? 0
@@ -711,16 +848,20 @@ private struct UpdateTextComposer: View {
                     if stageFailed{Button("Retry attachment"){stageFailed=false;retry=UUID()}
                         Button("Remove attachment"){queue.removeFirst();stageFailed=false;retry=UUID();problem=nil}}}
             }
-            if target.kind != .repost{
-                Button(draftLanguage==nil && draftTopics.isEmpty ? "Add language or topics" :
-                        "Post labels · "+(draftLanguage ?? "No language")+" · "+String(draftTopics.count)+" topics"){editingLabels=true}
-                    .disabled(frozen || busy || !queue.isEmpty)
+            if draftLanguage != nil || !draftTopics.isEmpty {
+                Text("Labels: "+([draftLanguage].compactMap{$0}+draftTopics).joined(separator:", ")).font(.footnote)
             }
-            Picker("Audience",selection:$audience){Text("Connections").tag("connections");Text("Public").tag("public")}.disabled(frozen)
-            if let problem{Text(problem)}
-        }.navigationTitle(target.title).toolbar{
+            Picker("Audience",selection:$audience){Text("Connections").tag("connections");Text("Public").tag("public")}
+                .pickerStyle(.menu).disabled(frozen || plan.root != nil)
+            if let problem{Text(problem).font(.subheadline)}
+        }.padding(20)}.background(PulseSoftSurface.floor).foregroundStyle(PulseSoftSurface.ink).tint(PulseSoftSurface.accent)
+        .navigationTitle(plan.active ? "Write a thread" : target.title).navigationBarTitleDisplayMode(.inline).toolbar{
             ToolbarItem(placement:.cancellationAction){Button("Close"){if dirty{confirmClose=true}else{dismiss()}}.disabled(busy)}
-            ToolbarItem(placement:.confirmationAction){Button(frozen ? "Retry" : (target.kind == .repost ? "Repost" : "Post"),action:submit).disabled(busy || !journalReady || (receiptKey != nil && (receiptKey != key || receiptState == .committed || receiptState == .cancelled)) || !queue.isEmpty || attachments.contains(where:{missing.contains($0.id)}) || (target.kind != .repost && attachments.isEmpty && bodyText.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty) || bodyText.unicodeScalars.count>5000)}
+            ToolbarItem(placement:.confirmationAction){Button{submit()}label:{
+                Text(postLabel).font(.subheadline.weight(.semibold)).padding(.horizontal,14).padding(.vertical,7)
+                    .foregroundStyle(canSend ? PulseSoftSurface.onAction : PulseSoftSurface.quiet)
+                    .background(canSend ? PulseSoftSurface.accent : PulseSoftSurface.control,in:Capsule())
+            }.buttonStyle(.plain).disabled(!canSend)}
         }}.disabled(busy).interactiveDismissDisabled(busy || dirty).privacySensitive()
         .sheet(isPresented:$editingLabels){UpdatesPostLabelsView(session:session,language:draftLanguage,topics:draftTopics){lang,topics in
             draftLanguage=lang;draftTopics=topics
@@ -761,6 +902,57 @@ private struct UpdateTextComposer: View {
                 if !attachments.contains(where:{$0.id==id}){attachments.append(UpdateAttachmentInput(id:id))}
                 queue.removeFirst();problem=nil
             }catch{if !Task.isCancelled{stageFailed=true;problem="Attachment wasn’t confirmed. Retry uses the same upload identity, or remove it."}}
+        }
+    }
+    @ViewBuilder private var socialEditor:some View {
+        if plan.active {Text("Part "+String(plan.current)+" of "+String(plan.total)).font(.caption.weight(.semibold)).foregroundStyle(.secondary)}
+        HStack(alignment:.top,spacing:12) {
+            if let me=session.viewer,me.id==session.api.userId {
+                UpdateAvatar(session:session,author:UpdateAuthor(id:me.id,name:me.name,username:me.username,avatar:me.avatar))
+            } else {ChatInk.account.glyph(22).frame(width:36,height:36)}
+            VStack(alignment:.leading,spacing:8) {
+                Text(session.viewer?.id==session.api.userId ? (session.viewer?.name ?? "You") : "You").font(.headline)
+                if target.kind == .repost {Text("Share the original post with your audience.").foregroundStyle(.secondary)}
+                else {TextField(actualTarget.kind == .reply ? "Write your reply…" : (target.kind == .quote ? "Add your thoughts…" : "What’s happening?"),
+                    text:$bodyText,axis:.vertical).font(.title3).lineLimit(3...10).disabled(frozen)
+                    if bodyText.unicodeScalars.count>=4500 {Text(String(bodyText.unicodeScalars.count)+" / 5000").font(.caption).monospacedDigit()}
+                }
+            }.frame(maxWidth:.infinity,alignment:.leading)
+        }
+        if target.kind != .repost {
+            Divider()
+            ViewThatFits(in:.horizontal){HStack(spacing:10){composerTools}.fixedSize(horizontal:true,vertical:false);VStack(alignment:.leading){composerTools}}
+        }
+        if target.kind == .post && plan.active {
+            Text("Each part is a separate reply to the first post. Review and send one at a time.").font(.footnote).foregroundStyle(.secondary)
+            ForEach($plan.waiting) { $part in
+                VStack(alignment:.leading,spacing:6){
+                    let number=(plan.waiting.firstIndex(where:{$0.id==part.id}) ?? 0)+plan.current+1
+                    HStack {Text("Part "+String(number)).font(.headline);Spacer();Button("Remove"){plan.waiting.removeAll{$0.id==part.id}}.disabled(frozen)}
+                    TextField("Continue the thought…",text:$part.text,axis:.vertical).lineLimit(2...8).disabled(frozen)
+                        .accessibilityLabel("Thread part "+String(number))
+                }.padding(14).background(PulseSoftSurface.control,in:RoundedRectangle(cornerRadius:16))
+            }
+        }
+    }
+    @ViewBuilder private var composerTools:some View {
+        Button{selecting=true}label:{ChatInk.photo.glyph(21).frame(width:44,height:44)}.disabled(frozen || attachments.count>=8 || !queue.isEmpty)
+            .accessibilityLabel("Add photos or video")
+        Button{editingLabels=true}label:{ChatInk.features.glyph(21).frame(width:44,height:44)}.disabled(frozen || !queue.isEmpty)
+            .accessibilityLabel("Add language or topics")
+        if target.kind == .post && plan.canAppend {
+            Button{plan.add()}label:{HStack(spacing:5){ChatInk.plus.glyph(17);Text("Add part")}.frame(minHeight:44)}
+                .disabled(frozen || !queue.isEmpty).accessibilityLabel("Add another thread part")
+        }
+    }
+    private func acceptConfirmed(_ publishedID:String?) {
+        switch plan.confirmed(publishedID) {
+        case .finished(let root):onPosted(root)
+        case .needsRoot:problem="Your first part was published. Recover its link before sending another part."
+        case .next(let next):
+            bodyText=next;attachments=[];missing=[];draftRevision=nil;draftLanguage=nil;draftTopics=[];savedEditor=nil
+            key=UUID().uuidString;frozen=false;receiptKey=nil;receiptState=nil;receiptNote=nil;journalReady=false
+            problem="Part "+String(plan.sent)+" is published. Review and send the next part.";probe=UUID()
         }
     }
     private func readDraft(){
@@ -842,25 +1034,25 @@ private struct UpdateTextComposer: View {
                 try await UpdatePublicationJournal.shared.clear(owner:c.userId,gateway:c.baseURL,key:prior)
                 guard !Task.isCancelled,session.ownsForegroundSignIn(c,epoch:e) else{return}
                 receiptKey=nil;receiptState=nil;receiptNote=nil;journalReady=true
-                if state == .committed,prior==key{onPosted()}else{
+                if state == .committed,prior==key{acceptConfirmed(nil)}else{
                     if prior==key{key=UUID().uuidString;frozen=false}
                     problem=state == .committed ? "Earlier publication confirmed. This editor hasn’t posted anything." : "The server confirmed cancellation. Nothing new was posted."
                 }
             }catch{if !Task.isCancelled,session.ownsForegroundSignIn(c,epoch:e){receiptNote="The receipt could not be resolved. Nothing new was sent."}}
         }
     }
-    private func submit(){
-        let client=session.api,epoch=session.sessionGeneration
-        guard !busy,journalReady,(receiptKey==nil || (receiptKey==key && receiptState != .committed && receiptState != .cancelled)),session.ownsForegroundSignIn(client,epoch:epoch) else{return}
+    private func submit(recoverRoot:Bool=false){
+        let client=session.api,epoch=session.sessionGeneration,sendTarget=actualTarget
+        guard (recoverRoot ? (canRecoverRoot && !busy && journalReady) : canSend),session.ownsForegroundSignIn(client,epoch:epoch) else{return}
         frozen=true;busy=true
         submission=Task{@MainActor in defer{busy=false}
-            do{_ = try await client.publishTextUpdate(clientId:key,body:bodyText,audience:audience,target:target,media:attachments,draft:UpdateDraftSettings(revision:draftRevision,language:draftLanguage,topics:draftTopics),stillAuthorized:{session.ownsForegroundSignIn(client,epoch:epoch)})
-                guard !Task.isCancelled,session.ownsForegroundSignIn(client,epoch:epoch) else{return};onPosted()
+            do{let postID = try await client.publishTextUpdate(clientId:key,body:bodyText,audience:audience,target:sendTarget,media:attachments,draft:UpdateDraftSettings(revision:draftRevision,language:draftLanguage,topics:draftTopics),stillAuthorized:{session.ownsForegroundSignIn(client,epoch:epoch)})
+                guard !Task.isCancelled,session.ownsForegroundSignIn(client,epoch:epoch) else{return};acceptConfirmed(postID)
             }catch{if !Task.isCancelled {
                 let f=error as? PulseAPIClient.Failure
                 if f?.status == 409,f?.message?.contains("Draft changed")==true{problem="Draft changed on another device. Cancel the unconfirmed send before revising it; your edits are intact."}
                 else if f?.status==400,f?.message?.contains("available interest categories")==true{problem="A post topic is no longer available. Cancel the unconfirmed send, then remove or replace it in Post labels."}
-                else if target.kind == .reply,f?.status==404{problem="This discussion is unavailable. Check your send receipt before trying again."}
+                else if sendTarget.kind == .reply,f?.status==404{problem="This discussion is unavailable. Check your send receipt before trying again."}
                 else{problem="Publication wasn’t confirmed. Retry sends the same update."};probe=UUID()
             }}
         }
@@ -877,8 +1069,8 @@ private struct UpdateAvatar: View {
         ZStack {
             Circle().fill(.secondary.opacity(0.18))
             if let photo,photoKey==mediaKey { Image(uiImage:photo).resizable().scaledToFill() }
-            else { Text(String(author.name.prefix(1)).uppercased()).font(.system(size:9)) }
-        }.frame(width:18,height:18).clipShape(Circle()).accessibilityHidden(true)
+            else { Text(String(author.name.prefix(1)).uppercased()).font(.subheadline.weight(.semibold)) }
+        }.frame(width:36,height:36).clipShape(Circle()).accessibilityHidden(true)
         .task(id:mediaKey){
             photo=nil;photoKey=nil
             let client=session.api,epoch=session.sessionGeneration
@@ -909,6 +1101,7 @@ private struct UpdateDiscussionSheet:View{
     @State private var history:[String]=[]
     @State private var refresh=UUID()
     @State private var result:UpdateThreadPage?
+    @State private var fullPost:UpdateNote?
     @State private var message:String?
     @State private var busy=true
     private var cursor:String{history.last ?? ""}
@@ -919,7 +1112,7 @@ private struct UpdateDiscussionSheet:View{
               session.ownsForegroundSignIn(session.api,epoch:session.sessionGeneration) else{return nil}
         return p
     }
-    private func clear(){result=nil;message=nil;busy=true}
+    private func clear(){fullPost=nil;result=nil;message=nil;busy=true}
     private func first(afterSend:Bool=false){clear();clipped=false;headAfterSend=afterSend;reportReceived=false;history=[];refresh=UUID()}
     private func open(_ child:UpdateReplyTool){guard verifiedPage != nil else{return};clear();reportReceived=false;tool=child}
     var body:some View{NavigationStack{List{
@@ -933,19 +1126,30 @@ private struct UpdateDiscussionSheet:View{
         if busy{ProgressView().accessibilityLabel("Loading replies")}
         if let message{Text(message);Button("Open first page"){first()}}
         if let page=verifiedPage {
-            Section{Text("In reply to "+page.parent.author.name).fontWeight(.semibold)
-                if !page.parent.body.isEmpty{Text(page.parent.body+(page.parent.hasMore ? "…" : "")).font(.subheadline)}
-            }
+            Section {
+                HStack(spacing:10){UpdateAvatar(session:session,author:page.parent.author);Text(page.parent.author.name).font(.headline)}
+                if let full=fullPost,page.parent.confirms(full) {
+                    if !full.body.isEmpty {Text(full.body).font(.body)}
+                    if !full.media.isEmpty {UpdateImages(session:session,items:full.media)}
+                    if full.kind=="quote" {Text(full.original.map{$0.author.name+": "+$0.body+($0.truncated==true ? "…" : "")} ?? "Original unavailable").font(.subheadline).foregroundStyle(.secondary)}
+                } else {
+                    if !page.parent.body.isEmpty{Text(page.parent.body+(page.parent.hasMore ? "…" : "")).font(.body)}
+                    Text("Full post unavailable. Showing the verified preview.").font(.caption).foregroundStyle(.secondary)
+                }
+            } header:{Text("Post")}
+            Text("Replies").font(.headline).accessibilityAddTraits(.isHeader)
             if page.items.isEmpty{Text("No replies you can see on this page.")}
             ForEach(page.items){note in VStack(alignment:.leading){
                 HStack{UpdateAvatar(session:session,author:note.author);Text(note.author.name).fontWeight(.bold)}
                 if !note.body.isEmpty{Text(note.body)}
                 if !note.media.isEmpty{UpdateImages(session:session,items:note.media)}
+                DisclosureGroup("Reply actions") {VStack(alignment:.leading,spacing:6){
                 ReplyLibraryControl(session:session,target:UpdateSavedReplyTarget(root:root,reply:note.id),epoch:session.sessionGeneration,saved:note.saved){status in
                     saveNotice=status;clear();refresh=UUID()
                 }
                 if note.author.id==session.api.userId{Button("Manage your reply"){open(.manage(UpdateOwnerTarget(id:note.id,kind:note.kind,isPublic:note.audience=="public")))}}
                 else{Button("Report reply"){open(.report(note.id,session.sessionGeneration))}}
+                }.frame(maxWidth:.infinity,alignment:.leading)}
             }}
         }
         HStack{
@@ -955,13 +1159,14 @@ private struct UpdateDiscussionSheet:View{
             if let next=verifiedPage?.next{Button("Next"){clear();headAfterSend=false;reportReceived=false;history.append(next)
                 if history.count>32{history.removeFirst();clipped=true}}.buttonStyle(.borderless)}
         }.disabled(busy)
-    }.navigationTitle("Replies").toolbar{
+    }.listStyle(.plain).scrollContentBackground(.hidden).background(PulseSoftSurface.floor).tint(PulseSoftSurface.accent)
+    .navigationTitle("Post").navigationBarTitleDisplayMode(.inline).toolbar{
         ToolbarItem(placement:.cancellationAction){Button("Close"){dismiss()}}
         ToolbarItem(placement:.confirmationAction){Button("Reply"){open(.write)}.disabled(verifiedPage==nil)}
     }}.privacySensitive().opacity(phase == .active && session.isForeground ? 1 : 0)
     .sheet(item:$tool){child in
         switch child {
-        case .write:UpdateTextComposer(target:UpdateTarget(kind:.reply,post:root),session:session,onPosted:{
+        case .write:UpdateTextComposer(target:UpdateTarget(kind:.reply,post:root),session:session,onPosted:{ _ in
             first(afterSend:true);tool=nil
         })
         case .report(let id,let epoch):UpdateReportSheet(session:session,post:id,epoch:epoch,replyRoot:root,onSent:{reportReceived=true;tool=nil})
@@ -975,12 +1180,14 @@ private struct UpdateDiscussionSheet:View{
         let client=session.api,epoch=session.sessionGeneration,expected=key
         clear()
         guard readable else{return}
-        do{let page=try await client.readUpdateThread(UpdateThreadWindow(root:root,order:order,cursor:cursor))
+        do{let detail=try? await client.readDiscussionPost(root)
+            try Task.checkCancellation();guard key==expected,session.ownsForegroundSignIn(client,epoch:epoch) else{return}
+            let page=try await client.readUpdateThread(UpdateThreadWindow(root:root,order:order,cursor:cursor))
             guard !Task.isCancelled,key==expected,session.ownsForegroundSignIn(client,epoch:epoch) else{return}
-            result=page;busy=false
+            fullPost=detail.flatMap{page.parent.confirms($0) ? $0 : nil};result=page;busy=false
             try await Task.sleep(nanoseconds:60_000_000_000)
             guard !Task.isCancelled,key==expected,session.ownsForegroundSignIn(client,epoch:epoch) else{return}
-            result=nil;message="This discussion view expired. Refresh to recheck access."
+            fullPost=nil;result=nil;message="This discussion view expired. Refresh to recheck access."
         }catch{
             guard !Task.isCancelled,key==expected,session.ownsForegroundSignIn(client,epoch:epoch) else{return}
             result=nil;busy=false

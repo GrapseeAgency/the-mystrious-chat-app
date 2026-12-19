@@ -12,7 +12,8 @@ struct StoriesView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
 
-    private var accent: Color { botanicalTheme.seasonalAppearance == nil ? PulseTheme.emeraldDeep : PulseTheme.emberGlowTop }
+    private var accent: Color { botanicalTheme == .glass ? PulseSoftSurface.accent : (botanicalTheme.seasonalAppearance == nil ? PulseTheme.emeraldDeep : PulseTheme.emberGlowTop) }
+    private var ink:Color {botanicalTheme == .glass ? PulseSoftSurface.ink : PulseTheme.titleOnWash}
 
     private enum Phase: Equatable {
         case loading
@@ -41,6 +42,7 @@ struct StoriesView: View {
                 switch phase {
                 case .loading:
                     VStack(spacing: 14) {
+                        Text("Loading live stories").font(.subheadline).foregroundStyle(.secondary)
                         ForEach(0..<3, id: \.self) { _ in
                             skeletonRow
                         }
@@ -64,6 +66,8 @@ struct StoriesView: View {
                     ScrollView {
                         LazyVStack(spacing: 0) {
                             addStatusRow
+                            HStack{Text("Live now").font(.headline).accessibilityAddTraits(.isHeader);Spacer()}
+                                .padding(.horizontal,20).padding(.top,16).padding(.bottom,6)
                             if (model?.groups ?? []).isEmpty {
                                 ContentUnavailableCompat(
                                     title: "No stories yet",
@@ -78,7 +82,7 @@ struct StoriesView: View {
                             }
                         }
                         .padding(.vertical, 8)
-                    }
+                    }.refreshable{await load()}
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -94,7 +98,7 @@ struct StoriesView: View {
                 }
             }
         }
-        .presentationDetents([.medium, .large])
+        .presentationDetents([.large])
         .presentationDragIndicator(.visible)
         .task {
             if model?.flags.loadedOnce != true { phase = .loading }
@@ -130,16 +134,15 @@ struct StoriesView: View {
                     Circle()
                         .fill(accent.opacity(0.14))
                         .frame(width: 56, height: 56)
-                    Image(systemName: "plus")
-                        .font(.system(size: 18, weight: .bold))
+                    ChatInk.plus.glyph(20)
                         .foregroundStyle(accent)
                 }
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("Add status")
-                        .font(.system(size: 15.5, weight: .semibold))
-                        .foregroundStyle(PulseTheme.titleOnWash)
+                    Text("Add a story")
+                        .font(.headline)
+                        .foregroundStyle(ink)
                     Text("Text, photo, or video · visible for 24 hours")
-                        .font(.system(size: 12.5, weight: .medium))
+                        .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
                 Spacer()
@@ -149,7 +152,7 @@ struct StoriesView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Add status")
+        .accessibilityLabel("Add a story")
     }
 
     // rows
@@ -181,12 +184,12 @@ struct StoriesView: View {
                 .allowsHitTesting(false)
 
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(isMine ? "My status" : name)
-                        .font(.system(size: 15.5, weight: .semibold))
-                        .foregroundStyle(PulseTheme.titleOnWash)
-                        .lineLimit(1)
+                    Text(isMine ? "Your story" : name)
+                        .font(.headline)
+                        .foregroundStyle(ink)
+                        .fixedSize(horizontal:false,vertical:true)
                     Text(count == 1 ? "1 story" : "\(count) stories")
-                        .font(.system(size: 12.5, weight: .medium))
+                        .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
                 Spacer()
@@ -195,8 +198,7 @@ struct StoriesView: View {
                 } else if group.allSeen == true {
                     chip("Seen", icon: "checkmark")
                 }
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 13, weight: .semibold))
+                ChatInk.chevronRight.glyph(15)
                     .foregroundStyle(.tertiary)
             }
             .padding(.horizontal, 16)
@@ -209,7 +211,7 @@ struct StoriesView: View {
 
     private func chip(_ text: String, icon: String) -> some View {
         Label(text, systemImage: icon)
-            .font(.system(size: 11, weight: .bold))
+            .font(.caption.weight(.semibold))
             .foregroundStyle(accent)
             .padding(.horizontal, 9)
             .padding(.vertical, 4)
@@ -247,21 +249,15 @@ struct StoriesView: View {
             phase = .failed("Pick who you are on this device first.")
             return
         }
-        await model.refresh(quiet: false)
-        await model.loadIfIdle()
-        if model.flags.lastError != nil && model.groups.isEmpty {
+        let api=session.api,epoch=session.sessionGeneration
+        await model.refresh(quiet:false)
+        guard !Task.isCancelled,session.ownsForegroundSignIn(api,epoch:epoch),session.stories===model else{
+            phase = .failed("Reopen Stories with your signed-in account.");return
+        }
+        if model.flags.lastError != nil || model.flags.loading || !model.flags.loadedOnce {
             phase = .failed(model.flags.lastError ?? "Can't reach the gateway")
         } else {
             phase = .loaded
         }
-    }
-}
-
-extension StoriesSessionModel {
-    /// One extra fetch when the model has never been refreshed this session
-    /// (the cold-start cache rehydrate marks loadedOnce, so the dock sheet
-    /// always gets at least one live pull on open).
-    func loadIfIdle() async {
-        if !flags.loading { await refresh(quiet: true) }
     }
 }
