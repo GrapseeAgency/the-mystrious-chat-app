@@ -1,0 +1,93 @@
+{
+  "yoshino_crown_source_sha256": "e812eea6be39f95966aa816657cd7338c1ce2012ffdab44314086a10fa13e5e5",
+  "original_wood_host": "B04.4",
+  "native_ring_indices": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "native_ring_outward_vertex": 8,
+  "native_neighbour_rings": [
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ]
+  ],
+  "new_woody_mesh": "Yoshino R9 | Living outer lateral",
+  "root_and_growth": [
+    {
+      "frame": 1,
+      "visible": false
+    },
+    {
+      "frame": 928,
+      "visible": false
+    },
+    {
+      "frame": 1050,
+      "visible": true,
+      "distance_to_native_calculated_root_m": 2.0234949289791762e-07,
+      "measured_inset_below_parent_bark_m": 0.004114311840063271,
+      "grown_twig_span_m": 0.0036160386448333744
+    },
+    {
+      "frame": 1180,
+      "visible": true,
+      "distance_to_native_calculated_root_m": 5.315225107292794e-08,
+      "measured_inset_below_parent_bark_m": 0.005964451555778245,
+      "grown_twig_span_m": 0.16505920544094557
+    },
+    {
+      "frame": 1374,
+      "visible": true,
+      "distance_to_native_calculated_root_m": 6.21275196214108e-08,
+      "measured_inset_below_parent_bark_m": 0.007195059025644939,
+      "grown_twig_span_m": 0.2863122399409665
+    },
+    {
+      "frame": 1397,
+      "visible": true,
+      "distance_to_native_calculated_root_m": 1.6882975624132456e-07,
+      "measured_inset_below_parent_bark_m": 0.0072306939910747,
+      "grown_twig_span_m": 0.28631223014823565
+    },
+    {
+      "frame": 1430,
+      "visible": true,
+      "distance_to_native_calculated_root_m": 7.50970014648979e-08,
+      "measured_inset_below_parent_bark_m": 0.0071115977556864395,
+      "grown_twig_span_m": 0.286312229281408
+    },
+    {
+      "frame": 1567,
+      "visible": true,
+      "distance_to_native_calculated_root_m": 7.418049915730899e-08,
+      "measured_inset_below_parent_bark_m": 0.007107186764046543,
+      "grown_twig_span_m": 0.28631221292062925
+    },
+    {
+      "frame": 1625,
+      "visible": true,
+      "distance_to_native_calculated_root_m": 2.6163957321944696e-07,
+      "measured_inset_below_parent_bark_m": 0.007160657341174015,
+      "grown_twig_span_m": 0.28631227820536675
+    }
+  ],
+  "live_native_audit": true,
+  "scope": "One genuinely developed and bark-rooted late shoot; no perch or load claim before separate actual foot tests."
+}
