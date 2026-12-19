@@ -16,6 +16,7 @@ struct StoryViewerView: View {
     /// Shared, activity-scoped owner of the feed (publish/delete/seen land everywhere at once).
     @ObservedObject var stories: StoriesSessionModel
     let startUserId: String?
+    private let historyTarget:StoryHistoryTarget?
     let onClose: () -> Void
 
     @StateObject private var machine: StoryViewerMachine
@@ -92,14 +93,21 @@ struct StoryViewerView: View {
         current.story.kind != "video" && (current.isImage || current.story.kind=="image" || current.story.kind=="photo")
     }
 
-    init(session: PulseSession, stories: StoriesSessionModel, startUserId: String?, onClose: @escaping () -> Void) {
+    init(session: PulseSession, stories: StoriesSessionModel, startUserId: String?, historyTarget:StoryHistoryTarget?=nil, onClose: @escaping () -> Void) {
         self.session = session
         self.stories = stories
         self.startUserId = startUserId
+        self.historyTarget=historyTarget
         self.onClose = onClose
         _machine = StateObject(wrappedValue: StoryViewerMachine(startUserId: startUserId))
         _ownerEpoch = State(initialValue: session.sessionGeneration)
         _ownerAPI = State(initialValue: session.api)
+    }
+
+    private func reconcileFeed(_ groups:[WireStoryGroup]) {
+        let now=Date()
+        let scoped=historyTarget.map{$0.reviewed(groups,currentViewer:session.api.userId,now:now)} ?? groups
+        machine.groupsUpdated(scoped,nowMs:Int64(now.timeIntervalSince1970*1000))
     }
 
     private var ownsPresentation: Bool {
@@ -548,7 +556,7 @@ struct StoryViewerView: View {
             guard scenePhase == .active else { return }
             while !Task.isCancelled && session.sessionGeneration == ownerEpoch {
                 if stories.flags.loadedOnce || !stories.groups.isEmpty {
-                    machine.groupsUpdated(stories.groups, nowMs: Int64(Date().timeIntervalSince1970 * 1000))
+                    reconcileFeed(stories.groups)
                 }
                 do { try await Task.sleep(nanoseconds: 1_000_000_000) } catch { break }
             }
@@ -628,14 +636,14 @@ struct StoryViewerView: View {
             if dismissed { closeStoryReader() }
         }
         .onChange(of: stories.groups) { _, groups in
-            machine.groupsUpdated(groups, nowMs: Int64(Date().timeIntervalSince1970 * 1000))
+            reconcileFeed(groups)
         }
         .task {
             // First feed lands through the same door as refreshes.
             guard !Task.isCancelled, session.sessionGeneration == ownerEpoch else { return }
             if stories.groups.isEmpty { await stories.refresh(quiet: false) }
             guard !Task.isCancelled, session.sessionGeneration == ownerEpoch else { return }
-            machine.groupsUpdated(stories.groups, nowMs: Int64(Date().timeIntervalSince1970 * 1000))
+            reconcileFeed(stories.groups)
             stories.startPolling()
         }
         .onAppear { deleteFocus = UUID() }

@@ -4587,17 +4587,17 @@ public struct PulseAPIClient: Sendable {
     }
 
     /// Return a complete signed feed or a failure, never a partial prefix.
-    public func storySnapshot(isCurrent: () -> Bool = { true }) async throws -> WireStoriesPage {
+    public func storySnapshot(isCurrent: @MainActor () -> Bool = { true }) async throws -> WireStoriesPage {
         var collected: [WireStoryGroup] = []
         var cursor: String?
         var visitedCursors = Set<String>()
         var visitedStories = Set<String>()
         for _ in 0..<12 {
             try Task.checkCancellation()
-            guard isCurrent() else { throw CancellationError() }
+            guard await isCurrent() else { throw CancellationError() }
             let page = try await storiesPage(limit: 60, cursor: cursor)
             try Task.checkCancellation()
-            guard isCurrent() else { throw CancellationError() }
+            guard await isCurrent() else { throw CancellationError() }
             let groups = page.groups ?? []
             for story in groups.flatMap({ $0.stories ?? [] }) {
                 guard let id = story.id, visitedStories.insert(id).inserted else {

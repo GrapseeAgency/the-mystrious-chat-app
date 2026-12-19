@@ -181,7 +181,17 @@ enum PulseReferenceFixture {
                 "allSeen": seen,
                 "stories": [story]
             ]
-            groups.append(group)
+            var scoped=group
+            if PulseUpdatesFixture.enabled, index==3 {
+                scoped["stories"]=[story,["id":"reference-story-3-second","kind":"text","caption":"Elias after the rain.",
+                    "createdAt":stamp(now.addingTimeInterval(-30)),"expiresAt":expiresAt,"viewedByMe":true]]
+            }
+            groups.append(scoped)
+        }
+        if PulseUpdatesFixture.enabled, ProcessInfo.processInfo.environment["PULSE_HISTORY_OWN"]=="1" {
+            groups.insert(["user":people[0].wire,"mine":true,"allSeen":false,"stories":[[
+                "id":"reference-story-owned","kind":"text","caption":"My live update.","createdAt":stamp(now.addingTimeInterval(-60)),
+                "expiresAt":expiresAt,"viewedByMe":false]]],at:0)
         }
         return groups
     }
@@ -219,6 +229,19 @@ enum PulseReferenceFixture {
         }
         if PulseUpdatesFixture.enabled,segments.starts(with:["api","v2","updates"]),
            let updates=PulseUpdatesFixture.response(request,segments,query:query,owner:owner,image:media[asset(1)]){return updates}
+        if PulseUpdatesFixture.enabled,request.httpMethod=="GET",segments.count==5,
+           segments.prefix(3).elementsEqual(["api","v2","stories"]),segments[4]=="presentation",
+           query["requesterId"]==owner,let author=query["authorId"] {
+            let exists=stories().contains{group in
+                (group["user"] as? [String:Any])?["id"] as? String == author &&
+                (group["stories"] as? [[String:Any]])?.contains(where:{$0["id"] as? String==segments[3]}) == true
+            }
+            guard exists else{return absent}
+            // Only the synthetic current owner/story/author tuple gets a read
+            // lease. Deliberately omit receiptPolicy: this is not a shared view.
+            return json(["presentationVersion":1,"viewerId":owner,"storyId":segments[3],"authorId":author,
+                         "allowed":true,"validForMs":7000])
+        }
         if request.httpMethod == "GET" {
             switch path {
             case "/api/conversations":

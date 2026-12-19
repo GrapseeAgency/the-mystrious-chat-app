@@ -90,7 +90,7 @@ internal enum class MirrorTab { Chats, Hub, Contacts, Profile }
 private data class MirrorTyper(val conversationId: String, val userId: String, val userName: String, val expiresAt: Long)
 
 /** A reader can survive a feed withdrawal, but the visit never retains story data. */
-private class MirrorStoryVisit(val author: String, val viewer: String, val epoch: String)
+private class MirrorStoryVisit(val author: String, val viewer: String, val epoch: String, val history:StoryHistoryTarget?=null)
 
 private class MirrorThemeComparison(val room: String, val owner: String, val epoch: String, val draft: MirrorThemeComparisonDraft) {
     var saving by mutableStateOf(false)
@@ -271,9 +271,22 @@ internal fun MirrorRoot(
     fun ownsStoryAccount(visit: MirrorStoryVisit): Boolean =
         viewerId == visit.viewer && repository.viewerId == visit.viewer && repository.attachmentSessionKey() == visit.epoch
     fun ownsStoryVisit(visit: MirrorStoryVisit): Boolean = viewingStory === visit && ownsStoryAccount(visit)
-    fun storyGroupFor(visit: MirrorStoryVisit): StoryGroup? =
-        stories.firstOrNull { it.user?.id == visit.author && it.stories.isNotEmpty() }
-            .takeIf { ownsStoryVisit(visit) }
+    var historyReturn by remember(repository,viewerId,storyFeedEpoch){mutableStateOf<StoryHistoryLane?>(null)}
+    fun storyGroupFor(visit: MirrorStoryVisit): StoryGroup? {
+        if(!ownsStoryVisit(visit))return null
+        // A vanished historical target must never become the author's next story.
+        val exact=visit.history
+        if(exact!=null)return exact.reviewed(stories,visit.viewer,System.currentTimeMillis())
+        return stories.firstOrNull { it.user?.id == visit.author && it.stories.isNotEmpty() }
+    }
+    fun openHistoryStory(target:StoryHistoryTarget):Boolean {
+        val owner=viewerId ?: return false
+        val epoch=storyFeedEpoch ?: return false
+        val visit=MirrorStoryVisit(target.author,owner,epoch,target)
+        if(!storyReading || viewingStory!=null || !ownsStoryAccount(visit) || lifecycleOwner.lifecycle.currentState!=Lifecycle.State.RESUMED ||
+            target.reviewed(stories,owner,System.currentTimeMillis())==null)return false
+        historyReturn=target.lane;viewingStory=visit;return true
+    }
     fun openStoryGroup(group: StoryGroup) {
         val author = group.user?.id?.takeIf { it.isNotBlank() } ?: return
         val owner = viewerId ?: return
@@ -916,7 +929,8 @@ internal fun MirrorRoot(
                             result.onSuccess { stories = it }
                             result
                         } else Result.failure(IllegalStateException("Stories changed; refresh."))
-                    }, openStory = ::openStoryGroup, addStory = { openStoryComposer() })
+                    }, openStory = ::openStoryGroup, addStory = { openStoryComposer() },
+                        openHistoryStory=::openHistoryStory,returningHistory=historyReturn,consumeHistoryReturn={historyReturn=null})
                 } else AnimatedContent(
                     targetState = tab,
                     transitionSpec = {

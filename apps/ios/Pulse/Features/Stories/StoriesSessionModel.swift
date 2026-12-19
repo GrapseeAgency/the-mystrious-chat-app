@@ -380,13 +380,17 @@ public final class StoriesSessionModel: ObservableObject {
     }
 
     /// Pull the feed. quiet=false flips the loading flag (first load).
-    public func refresh(quiet: Bool = false) async {
-        guard !Task.isCancelled, ownsSession, let store = session.store else { return }
+    public func refresh(quiet: Bool = false) async { _ = await refreshConfirmed(quiet:quiet) }
+
+    /// A history replay requires a new complete response, never a previously
+    /// retained feed or a refresh superseded by a different in-flight read.
+    func refreshConfirmed(quiet:Bool=false) async -> Bool {
+        guard !Task.isCancelled, ownsSession, let store = session.store else { return false }
         groups = Self.liveGroups(groups, nowMs: nowMs())
         let ticket = UUID()
         refreshGeneration = ticket
         let api = session.api
-        func current() -> Bool {
+        @MainActor func current() -> Bool {
             !Task.isCancelled && ownsSession && refreshGeneration == ticket &&
                 session.store === store && api.authToken?.isEmpty == false &&
                 session.api.authToken == api.authToken
@@ -395,18 +399,20 @@ public final class StoriesSessionModel: ObservableObject {
         defer { if ownsSession && refreshGeneration == ticket { flags.loading = false } }
         do {
             let page = try await api.storySnapshot(isCurrent: current)
-            guard current() else { return }
+            guard current() else { return false }
             groups = Self.liveGroups(page.groups ?? [], nowMs: nowMs())
             flags.loadedOnce = true; flags.lastError = nil
             _ = persistCache(WireStoriesPage(groups: groups))
+            return true
         } catch {
-            guard current() else { return }
+            guard current() else { return false }
             if Self.discardsViewers(after: error) {
                 groups = []; resetViewers()
                 persistCache(WireStoriesPage(groups: []))
             }
             flags.loadedOnce = true
             flags.lastError = ChatsViewModel.describe(error)
+            return false
         }
     }
 

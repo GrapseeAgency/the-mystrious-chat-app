@@ -27,4 +27,22 @@ final class LiveStoryHistoryTests: XCTestCase {
         let feed=try [group("alice",false,[item("z",true,30),item("c",true,35)]),group("bruno",false,[item("b",true,35)])]
         XCTAssertEqual(StoryHistoryEntry.project(feed,viewer:"me",lane:.viewed,now:now).map(\.id),["b","c","z"])
     }
+    func testExactReplayNeverSubstitutesTheFirstAuthorStory()throws{
+        let selected=StoryHistoryTarget(viewer:"me",author:"alice",story:"second",lane:.viewed)
+        let valid=try group("alice",false,[item("first",true),item("second",true)])
+        XCTAssertEqual(selected.reviewed([valid],currentViewer:"me",now:now).first?.stories?.compactMap(\.id),["second"])
+        let rejected=try [group("alice",false,[item("first",true)]),group("alice",false,[item("second",false)]),
+                        group("alice",false,[item("second",true),item("second",true)]),group("bob",false,[item("second",true)])]
+        for bad in rejected {
+            XCTAssertTrue(selected.reviewed([bad],currentViewer:"me",now:now).isEmpty)
+        }
+        XCTAssertTrue(selected.reviewed([valid],currentViewer:"not-me",now:now).isEmpty)
+        XCTAssertTrue(selected.reviewed([valid],currentViewer:"me",now:Date(timeIntervalSince1970:120)).isEmpty)
+    }
+    func testMyOwnUnseenLiveStoryIsReplayableOnlyAsOwner()throws {
+        let target=StoryHistoryTarget(viewer:"me",author:"me",story:"own",lane:.yours)
+        let group=try group("me",true,[item("own",false)])
+        XCTAssertEqual(target.reviewed([group],currentViewer:"me",now:now).first?.stories?.first?.id,"own")
+        XCTAssertTrue(target.reviewed([group],currentViewer:"other",now:now).isEmpty)
+    }
 }

@@ -5,10 +5,11 @@ import XCTest
 /// Simulator-only synthetic HTTP responses exercise production SwiftUI views;
 /// screenshots from this suite do not claim production service integration.
 final class UpdatesSocialReferenceUITests:XCTestCase {
-    @MainActor private func openFeed()throws->XCUIApplication {
+    @MainActor private func openFeed(ownStory:Bool=false)throws->XCUIApplication {
         continueAfterFailure=false
         let app=XCUIApplication();app.launchArguments += ["--pulse-reference-evidence","-AppleLanguages","(en)","-AppleLocale","en_US"]
         app.launchEnvironment["PULSE_REFERENCE_EVIDENCE"]="1";app.launchEnvironment["PULSE_UPDATES_QA"]="1"
+        if ownStory {app.launchEnvironment["PULSE_HISTORY_OWN"]="1"}
         for i in [1,5,6] {app.launchEnvironment["PULSE_REFERENCE_IMAGE_"+String(i)]=try XCTUnwrap(ReferenceSamplePhotos.jpeg(i)).base64EncodedString()}
         XCUIDevice.shared.orientation = .portrait;app.launch()
         let tab=app.descendants(matching:.any)["native-chat-dock-updates"]
@@ -74,8 +75,8 @@ final class UpdatesSocialReferenceUITests:XCTestCase {
         XCTAssertTrue(history.waitForExistence(timeout:12));history.tap()
         XCTAssertTrue(app.staticTexts["No live stories of your own."].waitForExistence(timeout:12))
         app.segmentedControls.buttons["Viewed"].tap()
-        XCTAssertTrue(app.staticTexts["Elias King · Photo"].waitForExistence(timeout:12))
-        XCTAssertFalse(app.staticTexts["Maya Chen · Photo"].exists, "An unviewed story must not enter history.")
+        XCTAssertTrue(app.buttons["history-story-reference-story-3"].waitForExistence(timeout:12))
+        XCTAssertFalse(app.buttons["history-story-reference-story-1"].exists, "An unviewed story must not enter history.")
         capture(app,"updates-native-stories-viewed")
         app.navigationBars["Story history"].buttons.element(boundBy:0).tap()
         let maya=app.buttons["Story from Maya Chen, 1 story"]
@@ -86,6 +87,24 @@ final class UpdatesSocialReferenceUITests:XCTestCase {
         capture(app,"updates-native-open-story")
         close.tap()
         XCTAssertTrue(app.buttons["Add a story"].waitForExistence(timeout:10))
+    }
+    @MainActor func testHistoryReplaysExactSecondStoryAndOwnStory()throws {
+        let app=try openFeed(ownStory:true)
+        app.buttons["updates-live-stories"].tap()
+        let history=app.buttons["stories-history"];XCTAssertTrue(history.waitForExistence(timeout:10));history.tap()
+        let own=app.buttons["history-story-reference-story-owned"]
+        XCTAssertTrue(own.waitForExistence(timeout:12));own.tap()
+        let close=app.buttons["Close stories"]
+        XCTAssertTrue(close.waitForExistence(timeout:10))
+        XCTAssertTrue(app.staticTexts["My live update."].exists);close.tap()
+        let viewed=app.segmentedControls.buttons["Viewed"]
+        XCTAssertTrue(viewed.waitForExistence(timeout:10));viewed.tap()
+        let second=app.buttons["history-story-reference-story-3-second"]
+        XCTAssertTrue(second.waitForExistence(timeout:10));second.tap()
+        XCTAssertTrue(close.waitForExistence(timeout:10))
+        XCTAssertTrue(app.staticTexts["Elias after the rain."].exists)
+        capture(app,"updates-native-exact-history-replay")
+        close.tap();XCTAssertTrue(second.waitForExistence(timeout:10))
     }
     @MainActor func testNativeEmojiPickerAppendsOnlyToChosenPart()throws {
         let app=try openFeed();app.buttons["updates-feed-write"].tap()

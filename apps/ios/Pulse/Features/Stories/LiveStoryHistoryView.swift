@@ -6,7 +6,7 @@ enum StoryHistoryLane: String, CaseIterable, Identifiable {
 }
 
 struct StoryHistoryEntry: Identifiable, Equatable {
-    let id, byline, kind, caption: String
+    let id, author, byline, kind, caption: String
     let posted, expires: Date
 
     /// Deliberately does not produce a media URL, a persistent copy, a public view
@@ -22,12 +22,30 @@ struct StoryHistoryEntry: Identifiable, Equatable {
                       let posted=PulseFormat.date(story.createdAt), expires > now, posted < expires,
                       mine || story.viewedByMe == true else { continue }
                 let byline = mine ? "You" : (user.name.isEmpty ? "Story author" : user.name)
-                result.append(Self(id:id, byline:byline,
+                result.append(Self(id:id, author:user.id, byline:byline,
                     kind:story.videoPath != nil ? "Video" : (story.imagePath != nil ? "Photo" : "Text"),
                     caption:(story.caption ?? "").trimmingCharacters(in:.whitespacesAndNewlines), posted:posted, expires:expires))
             }
         }
         return result.sorted { $0.posted == $1.posted ? $0.id < $1.id : $0.posted > $1.posted }
+    }
+}
+
+/// Never convert a missing story into "the first one from that author".
+struct StoryHistoryTarget: Identifiable, Equatable {
+    let viewer, author, story: String
+    let lane: StoryHistoryLane
+    var id:String{story}
+
+    func reviewed(_ groups:[WireStoryGroup],currentViewer:String,now:Date)->[WireStoryGroup] {
+        guard !viewer.isEmpty,currentViewer==viewer,!author.isEmpty,!story.isEmpty else{return []}
+        let matches=groups.filter{$0.user?.id==author}
+        guard matches.count==1,let group=matches.first,let mine=group.mine,
+              mine==(author==viewer),mine==(lane == .yours) else{return []}
+        let selected=(group.stories ?? []).filter{$0.id==story}
+        guard selected.count==1,let item=selected.first,let end=PulseFormat.date(item.expiresAt),
+              let start=PulseFormat.date(item.createdAt),start<end,end>now,mine || item.viewedByMe==true else{return []}
+        return [WireStoryGroup(user:group.user,mine:mine,allSeen:item.viewedByMe==true,stories:[item])]
     }
 }
 
@@ -39,6 +57,10 @@ struct LiveStoryHistoryView: View {
     @State private var verified: Request?
     @State private var entries: [StoryHistoryEntry] = []
     @State private var failed = false
+    @State private var opening:Task<Void,Never>?
+    @State private var pending:UUID?
+    @State private var replay:StoryHistoryTarget?
+    @State private var replayNotice:String?
 
     private struct Request: Equatable {
         let lane: StoryHistoryLane
@@ -59,6 +81,7 @@ struct LiveStoryHistoryView: View {
                 "Stories you viewed that are still live, sorted by when they were posted.")
                 .font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
             if request.active {
+                if let replayNotice {Text(replayNotice).font(.footnote).foregroundStyle(.secondary)}
                 if verified != request { ProgressView("Checking live history") }
                 else if failed {
                     Text("History couldn’t refresh.")
@@ -69,12 +92,15 @@ struct LiveStoryHistoryView: View {
                     ScrollView {
                         LazyVStack(alignment:.leading,spacing:0) {
                             ForEach(entries) { entry in
-                                VStack(alignment:.leading,spacing:5) {
+                                Button{open(entry)} label:{VStack(alignment:.leading,spacing:5) {
                                     Text(entry.byline+" · "+entry.kind).font(.headline)
                                     if !entry.caption.isEmpty { Text(entry.caption).font(.body).lineLimit(3) }
                                     Text("Posted \(entry.posted.formatted(date:.abbreviated,time:.shortened))")
                                         .font(.caption).foregroundStyle(.secondary)
-                                }.frame(maxWidth:.infinity,alignment:.leading).padding(.vertical,12)
+                                }.frame(maxWidth:.infinity,alignment:.leading).padding(.vertical,12).contentShape(Rectangle())}
+                                .buttonStyle(.plain).disabled(pending != nil)
+                                .accessibilityIdentifier("history-story-"+entry.id)
+                                .accessibilityHint("Opens this exact story if it is still available.")
                                 Divider()
                             }
                         }
@@ -89,13 +115,40 @@ struct LiveStoryHistoryView: View {
             Button {revision=UUID()} label:{Image(systemName:"arrow.clockwise")}.accessibilityLabel("Refresh history")
         } }
         .task(id:request) { await load(request) }
-        .onDisappear { verified=nil; entries=[] }
+        .onDisappear { opening?.cancel();pending=nil;verified=nil;entries=[] }
+        .onChange(of:request){_,_ in opening?.cancel();pending=nil;replayNotice=nil}
+        .fullScreenCover(item:$replay,onDismiss:{revision=UUID()}) { target in
+            if let model=session.stories {
+                StoryViewerView(session:session,stories:model,startUserId:target.author,historyTarget:target){replay=nil}
+            }
+        }
+    }
+
+    @MainActor private func open(_ entry:StoryHistoryEntry) {
+        let key=request,api=session.api
+        guard key.active,verified==key,pending==nil,entries.contains(entry),entry.expires>Date(),
+              let model=session.stories else{return}
+        let target=StoryHistoryTarget(viewer:api.userId,author:entry.author,story:entry.id,lane:key.lane)
+        let local=UUID();pending=local;replayNotice=nil
+        opening=Task{@MainActor in
+            let confirmed=await model.refreshConfirmed()
+            guard !Task.isCancelled,pending==local,request==key,session.stories===model,
+                  session.ownsForegroundSignIn(api,epoch:key.epoch) else{return}
+            pending=nil
+            guard confirmed else{entries=[];failed=true;return}
+            let now=Date()
+            entries=StoryHistoryEntry.project(model.groups,viewer:api.userId,lane:key.lane,now:now)
+            guard !target.reviewed(model.groups,currentViewer:api.userId,now:now).isEmpty else{
+                replayNotice="This story can’t be opened now.";return
+            }
+            replay=target
+        }
     }
 
     @MainActor private func load(_ key:Request) async {
         verified=nil;entries=[];failed=false
         let api=session.api
-        func current() -> Bool {
+        @MainActor func current() -> Bool {
             !Task.isCancelled && key.active && request == key && session.ownsForegroundSignIn(api,epoch:key.epoch)
         }
         guard current() else { return }

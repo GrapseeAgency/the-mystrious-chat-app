@@ -28,4 +28,22 @@ class LiveStoryHistoryTest {
         val groups=listOf(group("a",false,item("z",true,30),item("c",true,35)),group("b",false,item("b",true,35)))
         assertEquals(listOf("b","c","z"),liveStoryHistory(groups,"me",StoryHistoryLane.Viewed,45).map{it.id})
     }
+    @Test fun replayIsExactlyTheChosenItemNotTheFirstOfTheAuthor() {
+        val target=StoryHistoryTarget("me","alice","second",StoryHistoryLane.Viewed)
+        val group=group("alice",false,item("first",true),item("second",true))
+        assertEquals(listOf("second"),target.reviewed(listOf(group),"me",45)?.stories?.map{it.id})
+        assertNull(target.reviewed(listOf(group.copy(stories=group.stories.take(1))),"me",45))
+        assertNull(target.reviewed(listOf(group.copy(stories=group.stories+group.stories.last())),"me",45))
+    }
+    @Test fun replayCannotSubstituteAnotherAccountOwnerOrExpiredReceipt() {
+        val target=StoryHistoryTarget("me","alice","same",StoryHistoryLane.Viewed)
+        val seen=group("alice",false,item("same",true))
+        assertNull(target.reviewed(listOf(seen),"elsewhere",45))
+        assertNull(target.reviewed(listOf(group("bob",false,item("same",true))),"me",45))
+        assertNull(target.reviewed(listOf(group("alice",false,item("same",false))),"me",45))
+        assertNull(target.reviewed(listOf(seen),"me",100))
+        assertNull(target.reviewed(listOf(seen.copy(mine=true)),"me",45))
+        assertEquals("own",StoryHistoryTarget("me","me","own",StoryHistoryLane.Yours)
+            .reviewed(listOf(group("me",true,item("own"))),"me",45)?.stories?.single()?.id)
+    }
 }

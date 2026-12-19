@@ -59,6 +59,8 @@ import java.util.UUID
 internal fun UpdatesReader(repository: PulseRepository, viewer: String,
     readStories: suspend () -> Result<List<StoryGroup>>,
     openStory: (StoryGroup) -> Unit, addStory: () -> Unit,
+    openHistoryStory: ((StoryHistoryTarget) -> Boolean)? = null,
+    returningHistory:StoryHistoryLane? = null, consumeHistoryReturn:()->Unit = {},
 ) {
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
     val foreground = lifecycle.isAtLeast(Lifecycle.State.RESUMED)
@@ -85,7 +87,9 @@ internal fun UpdatesReader(repository: PulseRepository, viewer: String,
         })}
     }
     if(!foreground)return
-    var storiesOpen by remember(viewer,repository.attachmentSessionKey()) { mutableStateOf(false) }
+    var initialHistory by remember(viewer,repository.attachmentSessionKey()){mutableStateOf(returningHistory)}
+    var storiesOpen by remember(viewer,repository.attachmentSessionKey()) { mutableStateOf(initialHistory!=null) }
+    LaunchedEffect(Unit){if(initialHistory!=null)consumeHistoryReturn()}
     if (reader == null || reader.attachmentSessionKey() == null) {
         Column(
             Modifier.fillMaxSize().background(readerFloor()).statusBarsPadding().padding(20.dp),
@@ -100,8 +104,8 @@ internal fun UpdatesReader(repository: PulseRepository, viewer: String,
         return
     }
     if (storiesOpen) {
-        UpdatesStories(reader, viewer, readStories, close = { storiesOpen=false }, view = { group -> storiesOpen=false; openStory(group) },
-            add = { storiesOpen=false; addStory() })
+        UpdatesStories(reader, viewer, readStories, openHistoryStory, initialHistory, close = { initialHistory=null;storiesOpen=false }, view = { group -> initialHistory=null;storiesOpen=false; openStory(group) },
+            add = { initialHistory=null;storiesOpen=false; addStory() })
         return
     }
     val displayedLane=lane;val displayedKey=reader.attachmentSessionKey()
@@ -121,11 +125,11 @@ internal fun UpdatesReader(repository: PulseRepository, viewer: String,
 }
 
 @Composable
-private fun UpdatesStories(reader:PulseRepository, viewer:String, read:suspend ()->Result<List<StoryGroup>>, close:()->Unit,
-    view:(StoryGroup)->Unit, add:()->Unit) {
-    var history by remember(reader,viewer) { mutableStateOf(false) }
-    if(history) {
-        UpdatesStoryHistory(reader,viewer,read) { history=false }
+private fun UpdatesStories(reader:PulseRepository, viewer:String, read:suspend ()->Result<List<StoryGroup>>,
+    replay:((StoryHistoryTarget)->Boolean)?, initial:StoryHistoryLane?, close:()->Unit,view:(StoryGroup)->Unit, add:()->Unit) {
+    var history by remember(reader,viewer) { mutableStateOf(initial) }
+    if(history!=null) {
+        UpdatesStoryHistory(reader,viewer,read,history!!,replay) { history=null }
         return
     }
     var refresh by remember(reader){mutableIntStateOf(0)}
@@ -144,7 +148,7 @@ private fun UpdatesStories(reader:PulseRepository, viewer:String, read:suspend (
         Row(Modifier.fillMaxWidth().padding(horizontal=14.dp,vertical=8.dp),verticalAlignment=Alignment.CenterVertically){
             ReaderControl("Back to Updates",true,close){MirrorLucideIcon("LArrowLeft",readerAccent(),Modifier.size(20.dp))}
             Text("Stories",Modifier.weight(1f).padding(horizontal=10.dp).semantics{heading()},style=MaterialTheme.typography.headlineMedium)
-            TextButton(onClick={history=true}) { Text("History") }
+            TextButton(onClick={history=StoryHistoryLane.Yours}) { Text("History") }
             ReaderControl("Refresh stories",true,{refresh++}){MirrorLucideIcon("LRefreshCw",readerAccent(),Modifier.size(19.dp))}
         }
         LazyColumn(contentPadding=PaddingValues(horizontal=20.dp,vertical=4.dp)) {
@@ -174,12 +178,28 @@ private fun UpdatesStories(reader:PulseRepository, viewer:String, read:suspend (
 
 /** Read-only. Merely opening History must never mark a story viewed or fetch its media. */
 @Composable
-private fun UpdatesStoryHistory(reader:PulseRepository,viewer:String,read:suspend ()->Result<List<StoryGroup>>,close:()->Unit) {
-    var lane by remember(reader,viewer){mutableStateOf(StoryHistoryLane.Yours)}
+private fun UpdatesStoryHistory(reader:PulseRepository,viewer:String,read:suspend ()->Result<List<StoryGroup>>,initial:StoryHistoryLane,
+    replay:((StoryHistoryTarget)->Boolean)?,close:()->Unit) {
+    var lane by remember(reader,viewer){mutableStateOf(initial)}
     var refresh by remember(reader,viewer){mutableIntStateOf(0)}
     var rows by remember(reader,viewer,lane,refresh){mutableStateOf<List<StoryHistoryEntry>?>(null)}
     var failed by remember(reader,viewer,lane,refresh){mutableStateOf(false)}
+    var chosen by remember(reader,viewer,lane,refresh){mutableStateOf<StoryHistoryTarget?>(null)}
+    var replayNotice by remember(reader,viewer,lane,refresh){mutableStateOf<String?>(null)}
     val load by rememberUpdatedState(read)
+    LaunchedEffect(reader,viewer,lane,refresh,chosen) {
+        val target=chosen ?: return@LaunchedEffect
+        val epoch=reader.attachmentSessionKey() ?: return@LaunchedEffect
+        val result=load()
+        if(reader.attachmentSessionKey()!=epoch || chosen!=target)return@LaunchedEffect
+        val fresh=result.getOrNull()
+        if(fresh==null){rows=null;failed=true;chosen=null;return@LaunchedEffect}
+        val now=System.currentTimeMillis()
+        rows=liveStoryHistory(fresh,viewer,lane,now)
+        if(target.reviewed(fresh,viewer,now)==null || replay?.invoke(target)!=true)
+            replayNotice="This story can’t be opened now."
+        chosen=null
+    }
     LaunchedEffect(reader,viewer,lane,refresh) {
         val key = reader.attachmentSessionKey() ?: return@LaunchedEffect
         val result = load()
@@ -215,9 +235,13 @@ private fun UpdatesStoryHistory(reader:PulseRepository,viewer:String,read:suspen
                 rows==null -> item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
                 rows?.isEmpty()==true -> item { Text(if(lane==StoryHistoryLane.Yours) "No live stories of your own." else "No viewed stories are still live.") }
             }
+            if(replayNotice!=null)item{Text(replayNotice!!,style=MaterialTheme.typography.bodySmall)}
             items(rows.orEmpty(), key={it.id}) { story ->
                 val at=java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT,java.text.DateFormat.SHORT).format(java.util.Date(story.posted))
-                Column(Modifier.fillMaxWidth().padding(vertical=12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)) {
+                val select=if(replay==null)Modifier else Modifier.clickable(enabled=chosen==null,role=Role.Button,onClickLabel="Open this story"){
+                    replayNotice=null;chosen=StoryHistoryTarget(viewer,story.author,story.id,lane)
+                }
+                Column(Modifier.fillMaxWidth().then(select).padding(vertical=12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)) {
                     Text(story.byline+" · "+story.kind,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold)
                     if(story.caption.isNotEmpty()) Text(story.caption,style=MaterialTheme.typography.bodyMedium,maxLines=3,overflow=TextOverflow.Ellipsis)
                     Text("Posted "+at,style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
