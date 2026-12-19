@@ -1,0 +1,55 @@
+name: Diagnose one native Maple R9 field witness
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tree-r9-maple-field-diagnostic.yml']
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    if: github.repository == 'GrapseeAgency/the-mystrious-chat-app' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Checkout the reviewed diagnostic and exact R8 input
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: '51e45863da846d2f4518d1bfb0f9f000e8aceb70'
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /assets/tree-birds/tree/reconstruction/r9/maple/Source/diagnose_field.py
+            /assets/tree-birds/tree/reconstruction/r9/maple/Source/air_between_the_boughs.py
+            /assets/tree-birds/tree/reconstruction/r8/maple/Master/Maple-Five-and-Seven-R8-Rebuilt.blend
+            /assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile
+      - name: Verify exact inputs and build the signed pinned runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '51e45863da846d2f4518d1bfb0f9f000e8aceb70'
+          pin() { test "$(git hash-object "$2")" = "$1"; }
+          pin 336ff3e1f71dfa9e04b03a1b612f76e549c6e534 'assets/tree-birds/tree/reconstruction/r9/maple/Source/diagnose_field.py'
+          pin 5eadd39fbd3ec7c3734faf7a2b93910cf81cc303 'assets/tree-birds/tree/reconstruction/r9/maple/Source/air_between_the_boughs.py'
+          pin 37eec16500d7cf54df477ac352ab6fb9a2fc2dc1 'assets/tree-birds/tree/reconstruction/r8/maple/Master/Maple-Five-and-Seven-R8-Rebuilt.blend'
+          pin 0a8099dcdebbd979d68df66c19e1918063b63dbf 'assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile'
+          printf '%s  %s\n' '8390cacdf609c9b590521bf9754dda123ef452071ff66724d57c5cd96b8d9a8d' 'assets/tree-birds/tree/reconstruction/r8/maple/Master/Maple-Five-and-Seven-R8-Rebuilt.blend' | sha256sum --check --strict
+          base="$RUNNER_TEMP/maple-r9-field-diagnostic"
+          mkdir -p "$base/input/source" "$base/out" "$base/docker"
+          cp 'assets/tree-birds/tree/reconstruction/r9/maple/Source/diagnose_field.py' 'assets/tree-birds/tree/reconstruction/r9/maple/Source/air_between_the_boughs.py' "$base/input/source/"
+          cp 'assets/tree-birds/tree/reconstruction/r8/maple/Master/Maple-Five-and-Seven-R8-Rebuilt.blend' "$base/input/r8.blend"
+          cp 'assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile' "$base/docker/Dockerfile"
+          docker build --pull --tag maple-r9-field-diagnostic "$base/docker"
+      - name: Run only the unsaved Blender field diagnostic
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/maple-r9-field-diagnostic"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt=no-new-privileges \
+            --user "$(id -u):$(id -g)" --env HOME=/tmp --tmpfs /tmp:rw,size=512m \
+            --mount "type=bind,src=$base/input,dst=/input,readonly" \
+            --mount "type=bind,src=$base/out,dst=/out" maple-r9-field-diagnostic \
+            blender --background --factory-startup --disable-autoexec -t 2 /input/r8.blend \
+            --python-exit-code 17 --python /input/source/diagnose_field.py -- /out/field-diagnostic.json
+          test -f "$base/out/field-diagnostic.json"
+          test "$(find "$base/out" -mindepth 1 -type f | wc -l)" -eq 1
