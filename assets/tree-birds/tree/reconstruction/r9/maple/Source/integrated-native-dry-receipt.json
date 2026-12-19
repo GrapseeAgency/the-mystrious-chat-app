@@ -1,0 +1,110 @@
+{
+  "input_commit": "e296f72819ddd423cef80e3402069a67ca5f6fdc",
+  "input_sha256": "8390cacdf609c9b590521bf9754dda123ef452071ff66724d57c5cd96b8d9a8d",
+  "root_id": "1c73bbb2b483902c68e1709e",
+  "original_leaf_bank_count": 12,
+  "analytic_field": {
+    "field_envelope_m": [
+      [
+        -0.24200000000000002,
+        -0.280625,
+        -0.156935819268434
+      ],
+      [
+        0.24200000000000002,
+        0.280625,
+        0.39
+      ]
+    ],
+    "sample_count": 56628,
+    "min_det": 0.715044670918554,
+    "max_det": 2.1256151151062577,
+    "guard_m": 1.62
+  },
+  "edited_object_classes": {
+    "source_wood": 2889,
+    "original_leaf_banks": 12,
+    "bloom_and_seed": 298
+  },
+  "scope": "Fresh reconstruction of air between the original Maple boughs; not byte recovery of R9.",
+  "perch_studies": {
+    "species": "Zosterops japonicus",
+    "visual_reference": "https://www.mlit.go.jp/tagengo-db/common/001654323.pdf#page=1",
+    "fixed_original_timeline": true,
+    "scope": "Two brief study intervals on older Maple with actual native branch seats and authored subtle stationary head/body/tail motion; no approach or flight simulation.",
+    "authorship": "Native meshes, closed wing and tail vanes, orbital feathers, shaped beak and toe/grasp columns, bespoke color and surface materials; no external textures.",
+    "subjects": [
+      {
+        "subject": "Summer, olive in the light",
+        "wood": "Wood art9b-015233958e506790e2cb",
+        "original_seed_and_leaf_source_untouched": true,
+        "native_ring": 9,
+        "vertex_parent": [
+          130,
+          162,
+          158
+        ],
+        "radius_mm": 6.868075222419136,
+        "animated_seat_local_error_mm": 0.00036863436927953307,
+        "live_anchor_observations": [
+          [
+            2875,
+            0.003560791333925593
+          ],
+          [
+            2897,
+            0.00036863436927953307
+          ],
+          [
+            2921,
+            0.0016496838383073488
+          ]
+        ],
+        "source_frame_interval": [
+          2874,
+          2922
+        ],
+        "renderable_parts": 90
+      },
+      {
+        "subject": "Autumn, the copper bough",
+        "wood": "Wood art9b-4b1b4b3089e0e819418f",
+        "original_seed_and_leaf_source_untouched": true,
+        "native_ring": 4,
+        "vertex_parent": [
+          60,
+          92,
+          72
+        ],
+        "radius_mm": 6.786052927994821,
+        "animated_seat_local_error_mm": 0.0002388837865275353,
+        "live_anchor_observations": [
+          [
+            2951,
+            0.06011580734248852
+          ],
+          [
+            2972,
+            0.0002388837865275353
+          ],
+          [
+            2996,
+            0.07308856217193525
+          ]
+        ],
+        "source_frame_interval": [
+          2950,
+          2997
+        ],
+        "renderable_parts": 90
+      }
+    ]
+  },
+  "integrated_target_count": 19896,
+  "target_name_manifest_sha256": "200d9a8a3769992022f9aa93b301d596a21ddcd53a51bb22301ff8c42c070577",
+  "full_local_receipt_bytes": 834826,
+  "full_local_receipt_sha256": "ae218c07be4438ab66eb29773e0638d071af8c70cc18a5e5d0960cc0897ff21f",
+  "native_version": "4.3.2",
+  "rendered": false,
+  "binary_output_generated": false
+}
