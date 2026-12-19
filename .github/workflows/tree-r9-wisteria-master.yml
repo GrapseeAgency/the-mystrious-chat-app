@@ -1,0 +1,176 @@
+name: Publish and reopen the rebuilt Wisteria R9 master
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tree-r9-wisteria-master.yml']
+permissions: {}
+concurrency:
+  group: tree-r9-actual-main-publication
+  cancel-in-progress: false
+jobs:
+  wisteria:
+    if: github.repository == 'GrapseeAgency/the-mystrious-chat-app' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 34
+    permissions:
+      contents: write
+    env:
+      MASTER_REPO_PATH: assets/tree-birds/tree/reconstruction/r9/wisteria/Master/Wisteria-R9-Fujidana-Rebuilt.blend
+      RECEIPT_REPO_PATH: assets/tree-birds/tree/reconstruction/r9/wisteria/Master/Wisteria-R9-Fujidana-Rebuilt.receipt.json
+    steps:
+      - name: Checkout the exact approved source checkpoint
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: '5c3ce8c57e2715c3835ac352950f6b3c8430653b'
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /assets/tree-birds/tree/reconstruction/r9/wisteria/author-fujidana.py
+            /assets/tree-birds/tree/reconstruction/r9/wisteria/native-mejiro.py
+            /assets/tree-birds/tree/reconstruction/r9/wisteria/verify-fujidana.py
+            /assets/tree-birds/tree/reconstruction/r8/wisteria/Master/Wisteria-R8-Yasumi-Rebuilt.blend
+            /assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile
+            /assets/tree-birds/tree/reconstruction/r8/persistence/pack_wisteria.py
+            /assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/validate_portable.py
+      - name: Verify exact inputs and create the pinned signed Blender runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/wisteria-r9-native"
+          mkdir -p "$base/input" "$base/out" "$base/docker"
+          test "$(git rev-parse HEAD)" = '5c3ce8c57e2715c3835ac352950f6b3c8430653b'
+          pin() {
+            test "$(git hash-object "$2")" = "$1"
+            printf '%s\t%s\n' "$1" "$2" >>"$base/pins"
+          }
+          pin fa61e3f3f28e4fd987896bd7d81c5b2d66d5089f 'assets/tree-birds/tree/reconstruction/r9/wisteria/author-fujidana.py'
+          pin 66b11a58ed78c237f111e1400fde7f38981216e0 'assets/tree-birds/tree/reconstruction/r9/wisteria/native-mejiro.py'
+          pin 3da478b148e5d62ebb28965b45031621cd3841c5 'assets/tree-birds/tree/reconstruction/r9/wisteria/verify-fujidana.py'
+          pin 47e77d8f421896a20cb4dcb91c8dc4686d2a75ac 'assets/tree-birds/tree/reconstruction/r8/wisteria/Master/Wisteria-R8-Yasumi-Rebuilt.blend'
+          pin 0a8099dcdebbd979d68df66c19e1918063b63dbf 'assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile'
+          pin 1f477feabfa0f72c8cc25fcca60612a7e0e9b3b8 'assets/tree-birds/tree/reconstruction/r8/persistence/pack_wisteria.py'
+          pin 87e064c42d4aaac72ea1999bc412949a013d32c6 'assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/validate_portable.py'
+          printf '%s  %s\n' 'c8d0c69a80b5bd3d94cf721d0a25a82ddcd3d4b5d38ed09ac2417d9f7b8aee06' 'assets/tree-birds/tree/reconstruction/r8/wisteria/Master/Wisteria-R8-Yasumi-Rebuilt.blend' | sha256sum --check --strict
+          cp 'assets/tree-birds/tree/reconstruction/r8/wisteria/Master/Wisteria-R8-Yasumi-Rebuilt.blend' "$base/input/base.blend"
+          cp 'assets/tree-birds/tree/reconstruction/r9/wisteria/author-fujidana.py' 'assets/tree-birds/tree/reconstruction/r9/wisteria/native-mejiro.py' 'assets/tree-birds/tree/reconstruction/r9/wisteria/verify-fujidana.py' 'assets/tree-birds/tree/reconstruction/r8/persistence/pack_wisteria.py' 'assets/tree-birds/tree/archive/2026-12-18/46-where-years-settle/Maple/Source/validate_portable.py' "$base/input/"
+          cp 'assets/tree-birds/tree/reconstruction/r8/persistence/Dockerfile' "$base/docker/Dockerfile"
+          docker build --tag wisteria-r9-verified:trixie "$base/docker"
+      - name: Author the full native master, pack losslessly, and reopen all 31 dates
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/wisteria-r9-native"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt=no-new-privileges \
+            --user "$(id -u):$(id -g)" --env HOME=/tmp --env FUJIDANA_SAVE=/out/author.blend --tmpfs /tmp:rw,size=512m \
+            --mount "type=bind,src=$base/input,dst=/input,readonly" \
+            --mount "type=bind,src=$base/out,dst=/out" wisteria-r9-verified:trixie bash -euo pipefail -c '
+              b=(blender --background --factory-startup --disable-autoexec /input/base.blend -t 1 --python-exit-code 17)
+              env -u FUJIDANA_ARBOR_ONLY_AUDIT "${b[@]}" --python /input/author-fujidana.py | tee /out/author.log
+              test -s /out/author.blend
+              zstd --long=27 --quiet --decompress --stdout -- /out/author.blend >/out/author.native
+              python3 /input/pack_wisteria.py /out/author.blend /out/author.native /out/master.blend /out/codec.json
+              printf "Wisteria R9 packed bytes: %s; ordinary Git validation cap: strictly below 104857600\n" "$(stat -c %s /out/master.blend)"
+              test "$(stat -c %s /out/master.blend)" -lt 104857600
+              python3 /input/validate_portable.py /out/master.blend /out/codec.json
+              zstd --long=27 --quiet --decompress --stdout -- /out/master.blend >/out/packed.native
+              cmp /out/author.native /out/packed.native
+              env -u FUJIDANA_SAVE "${b[@]}" --python /input/verify-fujidana.py -- /out/master.blend | tee /out/reopened.log
+            '
+          sed -n 's/^FUJIDANA_AUTHOR_CANDIDATE //p' "$base/out/author.log" >"$base/out/author.json"
+          sed -n 's/^WISTERIA R9 FULL NATIVE //p' "$base/out/reopened.log" >"$base/out/reopened.json"
+          test "$(wc -l <"$base/out/author.json")" -eq 1
+          test "$(wc -l <"$base/out/reopened.json")" -eq 1
+          bytes="$(stat -c %s "$base/out/master.blend")"
+          digest="$(sha256sum "$base/out/master.blend" | cut -d" " -f1)"
+          decoded="$(sha256sum "$base/out/packed.native" | cut -d" " -f1)"
+          native_size="$(stat -c %s "$base/out/packed.native")"
+          test "$digest" = "$(jq -r '.archive_sha256' "$base/out/codec.json")"
+          test "$decoded" = "$(jq -r '.native_uncompressed_sha256' "$base/out/codec.json")"
+          jq -e --arg d "$digest" --arg s 'c8d0c69a80b5bd3d94cf721d0a25a82ddcd3d4b5d38ed09ac2417d9f7b8aee06' --argjson b "$bytes" \
+            '.master_sha256 == $d and .parent_sha256 == $s and .master_bytes == $b and
+              (.native_dates | length) == 31 and .native_support_seats >= 2 and (.native_bird_twig | type) == "string" and .original_r9 == false' \
+            "$base/out/reopened.json" >/dev/null
+          jq -n --arg run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --arg sources '5c3ce8c57e2715c3835ac352950f6b3c8430653b' --arg workflow "$GITHUB_SHA" --arg digest "$digest" --argjson bytes "$bytes" --argjson size "$native_size" \
+            --slurpfile source "$base/out/author.json" --slurpfile reopened "$base/out/reopened.json" --slurpfile codec "$base/out/codec.json" \
+            '{source_checkpoint:$sources, workflow_commit:$workflow, run:$run, original_r9:false, master_sha256:$digest, master_bytes:$bytes,
+              native_seekable_zstd:($codec[0]+{decoded_byte_equality:true,native_uncompressed_bytes:$size}),
+              author_audit:$source[0], native_reopen:$reopened[0],
+              scope:"Rebuilt editable Wisteria; measured support and one branch-mounted animated bird; not the original R9, a photorealistic art claim, or app integration."}' >"$base/out/receipt.json"
+      - name: Guard and publish only Wisteria R9 native master and receipt
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_TERMINAL_PROMPT: '0'
+          GIT_LFS_SKIP_SMUDGE: '1'
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/wisteria-r9-native"
+          git init -q "$base/publish"
+          cd "$base/publish"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git sparse-checkout init --no-cone
+          git sparse-checkout set --no-cone "/$MASTER_REPO_PATH" "/$RECEIPT_REPO_PATH" '/.gitattributes' '/assets/**/.gitattributes'
+          git -c protocol.version=2 fetch --no-tags --depth=24 --filter=blob:none origin refs/heads/main
+          git switch -q --detach FETCH_HEAD
+          git merge-base --is-ancestor "$GITHUB_SHA" HEAD
+          workflow='.github/workflows/tree-r9-wisteria-master.yml'
+          test "$(git rev-parse "HEAD:$workflow")" = "$(git rev-parse "$GITHUB_SHA:$workflow")"
+          while IFS="$(printf '\t')" read -r oid path; do
+            test "$(git rev-parse "HEAD:$path")" = "$oid"
+          done <"$base/pins"
+          test -z "$(git ls-tree --name-only HEAD "$MASTER_REPO_PATH" "$RECEIPT_REPO_PATH")"
+          test ! -e "$MASTER_REPO_PATH"
+          test ! -e "$RECEIPT_REPO_PATH"
+          mkdir -p "$(dirname "$MASTER_REPO_PATH")"
+          cp "$base/out/master.blend" "$MASTER_REPO_PATH"
+          cp "$base/out/receipt.json" "$RECEIPT_REPO_PATH"
+          git add --sparse -- "$MASTER_REPO_PATH" "$RECEIPT_REPO_PATH"
+          expected="$(printf '%s\n' "$MASTER_REPO_PATH" "$RECEIPT_REPO_PATH" | LC_ALL=C sort)"
+          test "$(git diff --cached --name-only | LC_ALL=C sort)" = "$expected"
+          test "$(git cat-file -s ":$MASTER_REPO_PATH")" = "$(stat -c %s "$MASTER_REPO_PATH")"
+          test "$(git rev-parse ":$MASTER_REPO_PATH")" = "$(git hash-object --no-filters "$MASTER_REPO_PATH")"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Preserve the rebuilt Wisteria R9 editable master and native proof'
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main
+          git rev-parse HEAD >"$base/published"
+          printf 'PUBLISHED WISTERIA R9 %s\n' "$(cat "$base/published")"
+      - name: Fetch actual GitHub bytes independently and repeat all native semantic gates
+        shell: bash
+        env:
+          GIT_TERMINAL_PROMPT: '0'
+          GIT_LFS_SKIP_SMUDGE: '1'
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/wisteria-r9-native"
+          commit="$(cat "$base/published")"
+          git init -q "$base/remote"
+          cd "$base/remote"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git -c protocol.version=2 fetch --no-tags --depth=24 --filter=blob:none origin refs/heads/main
+          git merge-base --is-ancestor "$commit" FETCH_HEAD
+          test "$(git rev-parse "$commit:$MASTER_REPO_PATH")" = "$(git rev-parse "FETCH_HEAD:$MASTER_REPO_PATH")"
+          test "$(git rev-parse "$commit:$RECEIPT_REPO_PATH")" = "$(git rev-parse "FETCH_HEAD:$RECEIPT_REPO_PATH")"
+          mkdir "$base/fresh"
+          git cat-file blob "$commit:$MASTER_REPO_PATH" >"$base/fresh/master.blend"
+          git cat-file blob "$commit:$RECEIPT_REPO_PATH" >"$base/fresh/receipt.json"
+          cmp "$base/out/master.blend" "$base/fresh/master.blend"
+          cmp "$base/out/receipt.json" "$base/fresh/receipt.json"
+          jq '.native_seekable_zstd' "$base/fresh/receipt.json" >"$base/fresh/codec.json"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt=no-new-privileges \
+            --user "$(id -u):$(id -g)" --env HOME=/tmp --tmpfs /tmp:rw,size=512m \
+            --mount "type=bind,src=$base/input,dst=/input,readonly" \
+            --mount "type=bind,src=$base/fresh,dst=/fresh,readonly" wisteria-r9-verified:trixie bash -euo pipefail -c '
+              python3 /input/validate_portable.py /fresh/master.blend /fresh/codec.json
+              blender --background --factory-startup --disable-autoexec /input/base.blend -t 1 --python-exit-code 17 \
+                --python /input/verify-fujidana.py -- /fresh/master.blend
+            ' | tee "$base/fresh/reopened.log"
+          sed -n 's/^WISTERIA R9 FULL NATIVE //p' "$base/fresh/reopened.log" >"$base/fresh/reopened.json"
+          cmp "$base/out/reopened.json" "$base/fresh/reopened.json"
+          printf 'VERIFIED WISTERIA R9 %s %s bytes ' "$commit" "$(stat -c %s "$base/fresh/master.blend")"
+          sha256sum "$base/fresh/master.blend"
