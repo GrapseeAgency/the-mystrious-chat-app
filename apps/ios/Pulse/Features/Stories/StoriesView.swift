@@ -90,6 +90,10 @@ struct StoriesView: View {
             .tint(accent)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    NavigationLink { LiveStoryHistoryView(session: session) } label: { Text("History") }
+                        .accessibilityIdentifier("stories-history")
+                }
                 ToolbarItem(placement: .principal) {
                     Text("Stories").font(.headline)
                 }
@@ -206,7 +210,7 @@ struct StoriesView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Story from \(isMine ? "you" : name), \(count) stories")
+        .accessibilityLabel("Story from \(isMine ? "you" : name), \(count == 1 ? "1 story" : "\(count) stories")")
     }
 
     private func chip(_ text: String, icon: String) -> some View {

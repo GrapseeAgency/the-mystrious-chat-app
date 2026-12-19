@@ -49,6 +49,26 @@ final class UpdatesSocialReferenceUITests:XCTestCase {
         let stories=app.buttons["updates-live-stories"];XCTAssertTrue(stories.waitForExistence(timeout:8));stories.tap()
         XCTAssertTrue(app.buttons["Add a story"].waitForExistence(timeout:12));capture(app,"updates-native-live-stories")
     }
+    @MainActor func testSignedHistoryAndStoryViewerFromUpdates()throws {
+        let app=try openFeed()
+        app.buttons["updates-live-stories"].tap()
+        let history=app.buttons["stories-history"]
+        XCTAssertTrue(history.waitForExistence(timeout:12));history.tap()
+        XCTAssertTrue(app.staticTexts["No live stories of your own."].waitForExistence(timeout:12))
+        app.segmentedControls.buttons["Viewed"].tap()
+        XCTAssertTrue(app.staticTexts["Elias King · Photo"].waitForExistence(timeout:12))
+        XCTAssertFalse(app.staticTexts["Maya Chen · Photo"].exists, "An unviewed story must not enter history.")
+        capture(app,"updates-native-stories-viewed")
+        app.navigationBars["Story history"].buttons.element(boundBy:0).tap()
+        let maya=app.buttons["Story from Maya Chen, 1 story"]
+        XCTAssertTrue(maya.waitForExistence(timeout:12));maya.tap()
+        let close=app.buttons["Close stories"]
+        XCTAssertTrue(close.waitForExistence(timeout:8))
+        XCTAssertTrue(app.staticTexts["Maya Chen"].waitForExistence(timeout:6))
+        capture(app,"updates-native-open-story")
+        close.tap()
+        XCTAssertTrue(app.buttons["Add a story"].waitForExistence(timeout:10))
+    }
     @MainActor func testExplicitTwoPartPublication()throws{
         let app=try openFeed();app.buttons["updates-feed-write"].tap()
         let body=app.descendants(matching:.any)["updates-draft-body"]

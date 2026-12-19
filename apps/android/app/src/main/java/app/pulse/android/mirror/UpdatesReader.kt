@@ -100,7 +100,7 @@ internal fun UpdatesReader(repository: PulseRepository, viewer: String,
         return
     }
     if (storiesOpen) {
-        UpdatesStories(reader, readStories, close = { storiesOpen=false }, view = { group -> storiesOpen=false; openStory(group) },
+        UpdatesStories(reader, viewer, readStories, close = { storiesOpen=false }, view = { group -> storiesOpen=false; openStory(group) },
             add = { storiesOpen=false; addStory() })
         return
     }
@@ -121,8 +121,13 @@ internal fun UpdatesReader(repository: PulseRepository, viewer: String,
 }
 
 @Composable
-private fun UpdatesStories(reader:PulseRepository, read:suspend ()->Result<List<StoryGroup>>, close:()->Unit,
+private fun UpdatesStories(reader:PulseRepository, viewer:String, read:suspend ()->Result<List<StoryGroup>>, close:()->Unit,
     view:(StoryGroup)->Unit, add:()->Unit) {
+    var history by remember(reader,viewer) { mutableStateOf(false) }
+    if(history) {
+        UpdatesStoryHistory(reader,viewer,read) { history=false }
+        return
+    }
     var refresh by remember(reader){mutableIntStateOf(0)}
     var groups by remember(reader,refresh){mutableStateOf<List<StoryGroup>?>(null)}
     var failed by remember(reader,refresh){mutableStateOf(false)}
@@ -139,6 +144,7 @@ private fun UpdatesStories(reader:PulseRepository, read:suspend ()->Result<List<
         Row(Modifier.fillMaxWidth().padding(horizontal=14.dp,vertical=8.dp),verticalAlignment=Alignment.CenterVertically){
             ReaderControl("Back to Updates",true,close){MirrorLucideIcon("LArrowLeft",readerAccent(),Modifier.size(20.dp))}
             Text("Stories",Modifier.weight(1f).padding(horizontal=10.dp).semantics{heading()},style=MaterialTheme.typography.headlineMedium)
+            TextButton(onClick={history=true}) { Text("History") }
             ReaderControl("Refresh stories",true,{refresh++}){MirrorLucideIcon("LRefreshCw",readerAccent(),Modifier.size(19.dp))}
         }
         LazyColumn(contentPadding=PaddingValues(horizontal=20.dp,vertical=4.dp)) {
@@ -161,6 +167,62 @@ private fun UpdatesStories(reader:PulseRepository, read:suspend ()->Result<List<
                         Text(name.take(1),style=MaterialTheme.typography.titleMedium)
                     }},colors=ListItemDefaults.colors(containerColor=Color.Transparent),
                     modifier=Modifier.clip(RoundedCornerShape(16.dp)).clickable(role=Role.Button,onClick={view(group)}))
+            }
+        }
+    }
+}
+
+/** Read-only. Merely opening History must never mark a story viewed or fetch its media. */
+@Composable
+private fun UpdatesStoryHistory(reader:PulseRepository,viewer:String,read:suspend ()->Result<List<StoryGroup>>,close:()->Unit) {
+    var lane by remember(reader,viewer){mutableStateOf(StoryHistoryLane.Yours)}
+    var refresh by remember(reader,viewer){mutableIntStateOf(0)}
+    var rows by remember(reader,viewer,lane,refresh){mutableStateOf<List<StoryHistoryEntry>?>(null)}
+    var failed by remember(reader,viewer,lane,refresh){mutableStateOf(false)}
+    val load by rememberUpdatedState(read)
+    LaunchedEffect(reader,viewer,lane,refresh) {
+        val key = reader.attachmentSessionKey() ?: return@LaunchedEffect
+        val result = load()
+        if(reader.attachmentSessionKey()!=key)return@LaunchedEffect
+        val groups = result.getOrNull()
+        if(groups==null){failed=true;return@LaunchedEffect}
+        rows=liveStoryHistory(groups,viewer,lane,System.currentTimeMillis())
+    }
+    // Expire at the nearest deadline without waiting for a manual reload.
+    LaunchedEffect(reader,lane,refresh,rows) {
+        val live=rows ?: return@LaunchedEffect
+        val expiry=live.minOfOrNull { it.expires } ?: return@LaunchedEffect
+        delay((expiry-System.currentTimeMillis()).coerceAtLeast(1L))
+        rows=live.filter { it.expires>System.currentTimeMillis() }
+    }
+    LaunchedEffect(reader,viewer,lane,refresh) { delay(60_000);refresh++ }
+    androidx.activity.compose.BackHandler(onBack=close)
+    Column(Modifier.fillMaxSize().background(readerFloor()).statusBarsPadding().padding(bottom=84.dp)) {
+        Row(Modifier.fillMaxWidth().padding(horizontal=14.dp,vertical=8.dp),verticalAlignment=Alignment.CenterVertically) {
+            ReaderControl("Back to Stories",true,close){MirrorLucideIcon("LArrowLeft",readerAccent(),Modifier.size(20.dp))}
+            Text("Story history",Modifier.weight(1f).padding(horizontal=10.dp).semantics{heading()},style=MaterialTheme.typography.headlineMedium)
+            ReaderControl("Refresh history",true,{refresh++}){MirrorLucideIcon("LRefreshCw",readerAccent(),Modifier.size(19.dp))}
+        }
+        Row(Modifier.fillMaxWidth().padding(horizontal=20.dp),horizontalArrangement=Arrangement.spacedBy(10.dp)) {
+            StoryHistoryLane.entries.forEach { target -> FilterChip(selected=lane==target,onClick={lane=target},label={Text(target.title)}) }
+        }
+        LazyColumn(contentPadding=PaddingValues(horizontal=20.dp,vertical=12.dp)) {
+            item {Text(if(lane==StoryHistoryLane.Yours) "Your live stories, newest posts first. Expired stories aren’t archived."
+                else "Stories you viewed that are still live, sorted by when they were posted.",style=MaterialTheme.typography.bodyMedium,
+                color=MaterialTheme.colorScheme.onSurfaceVariant,modifier=Modifier.padding(bottom=12.dp))}
+            when {
+                failed -> item { Text("History couldn’t refresh."); TextButton(onClick={refresh++}){Text("Try again")} }
+                rows==null -> item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
+                rows?.isEmpty()==true -> item { Text(if(lane==StoryHistoryLane.Yours) "No live stories of your own." else "No viewed stories are still live.") }
+            }
+            items(rows.orEmpty(), key={it.id}) { story ->
+                val at=java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT,java.text.DateFormat.SHORT).format(java.util.Date(story.posted))
+                Column(Modifier.fillMaxWidth().padding(vertical=12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)) {
+                    Text(story.byline+" · "+story.kind,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold)
+                    if(story.caption.isNotEmpty()) Text(story.caption,style=MaterialTheme.typography.bodyMedium,maxLines=3,overflow=TextOverflow.Ellipsis)
+                    Text("Posted "+at,style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                HorizontalDivider()
             }
         }
     }
