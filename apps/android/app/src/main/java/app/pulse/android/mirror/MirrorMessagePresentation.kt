@@ -62,3 +62,8 @@ internal fun mirrorLogicalDrag(physicalPx: Float, rtl: Boolean): Float = if (rtl
 /** The packed-emoji overlay must never hide the live scrolling text field. */
 internal fun mirrorDraftArtFits(measuredHeightPx: Int, maxLinesHeightPx: Int, availableHeightPx: Int?): Boolean =
     measuredHeightPx <= maxLinesHeightPx && (availableHeightPx == null || measuredHeightPx <= availableHeightPx)
+
+/** Packed artwork is a read-only decoration. Active keyboards must draw their
+ * own text, including marked text, selection and directional cursor feedback. */
+internal fun mirrorCanPreviewIdleDraft(focused: Boolean, composing: Boolean, collapsed: Boolean, nonempty: Boolean): Boolean =
+    nonempty && !focused && !composing && collapsed
