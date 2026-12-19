@@ -29,7 +29,7 @@ SHARED = ("Spur wood", "Side flowers", "Spur casings", "Soft terminal leaves", "
           "Nursery flush", "Young tips", "Early cups", "First fallen tepals", "Fruit set",
           "Circlet • stipule rings and leaf scars", "Healing • early wood")
 SCOPES = (("01", "", "Field / ", "orchard"), ("04", "P / ", "Profile / ", "profile"))
-FRAMES = (1222, 3770, 5200, 9564, 9614, 9772, 9893)
+FRAMES = (1222, 1258, 3770, 5200, 9564, 9614, 9772, 9893)
 CONTACT_ROLE = "R9 Magnolia | inherited pre-overlay contact"
 MATURE = 9564
 
@@ -137,8 +137,22 @@ def snapshot(scene, targets, f):
                             a.type, a.lens, a.ortho_scale, a.shift_x, a.shift_y)
         elif any(x in o.name for x in ("Root flare", "First Wood", "Afterlight", "floor", "Hummocks")):
             e = o.evaluated_get(deps)
-            held[o.name] = (np.asarray(e.matrix_world, "<f4").tobytes(),
-                            xyz(e.data.vertices).tobytes() if e.type == "MESH" else b"")
+            visibility = (bool(e.hide_render), bool(e.hide_viewport))
+            # The original Afterlight author keyed these separate first-year
+            # settled objects off entirely after retirement. Blender can return
+            # their stale final visible eval data if they were previously seen
+            # in the same edit session. Prove the exact off flags, and audit
+            # their live geometry at its original active f1258 instead.
+            if (" · Afterlight / settled blade " in o.name and o.get("Afterlight source object") and
+                visibility == (True, True) and not o.visible_get(view_layer=bpy.context.view_layer)):
+                held[o.name] = ("retired-original-Afterlight", visibility,
+                                str(o["Afterlight source object"]))
+            else:
+                # Layer membership can lag when an excluded object becomes
+                # enabled on the first sampled frame. The evaluated mesh,
+                # transform and both actual animated flags are still checked.
+                held[o.name] = (visibility, np.asarray(e.matrix_world, "<f4").tobytes(),
+                                xyz(e.data.vertices).tobytes() if e.type == "MESH" else b"")
     for it in deps.object_instances:
         if not it.is_instance:
             continue
@@ -244,7 +258,7 @@ def main():
             targets = enroll(scene, lead, field_prefix)
             base = native_source_signature(scene)
             parameters = field.PROFILES[form]
-            original = snapshot(scene, targets, MATURE) if args.audit else None
+            original = {f: snapshot(scene, targets, f) for f in (1258, MATURE)} if args.audit else {}
             joints = isolate_inherited_contacts(scene, targets)
             group = field.build(form, parameters)
             for o in targets:
@@ -252,7 +266,7 @@ def main():
             poses = []
             if args.audit:
                 for f in FRAMES:
-                    row = compare(scene, targets, parameters, f, original if f == MATURE else None)
+                    row = compare(scene, targets, parameters, f, original.get(f))
                     poses.append(row)
                     print("MAGNOLIA POSE " + json.dumps({"form": form, **row}, sort_keys=True), flush=True)
             if base != native_source_signature(scene):
