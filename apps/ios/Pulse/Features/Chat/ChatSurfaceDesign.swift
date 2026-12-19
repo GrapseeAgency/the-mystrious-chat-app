@@ -27,6 +27,13 @@ enum ChatInk: String {
     case explore = "Explore", more = "More", search = "Search", camera = "Camera", video = "Video"
     case voice = "Voice", send = "Send", features = "Features", back = "Back", plus = "Plus"
 
+    case account = "Account", group = "Group", photo = "Photo", bell = "Bell"
+    case bellOff = "BellOff", bookmark = "Bookmark", lock = "Lock", shield = "Shield"
+    case settings = "Settings", chevronRight = "ChevronRight", close = "Close", retry = "Retry"
+    case sent = "Sent", read = "Read", pending = "Pending", failed = "Failed"
+    case file = "File", location = "Location", link = "Link", edit = "Edit"
+    case heart = "Heart", visibility = "Visibility", attachment = "Attachment", space = "Space"
+
     var asset: String { "ChatInk" + rawValue }
 
     func glyph(_ side: CGFloat) -> some View {

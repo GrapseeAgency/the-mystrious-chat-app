@@ -14,18 +14,25 @@ import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.unit.dp
 
-/**
- * R59 - renders the EXACT icon geometry the web renders. Phosphor parts are
- * fill-based on a 256 viewport (duotone = 0.2 alpha underlay + solid outline),
- * Lucide parts are stroke-based on a 24 viewport (width 2, round caps/joins).
- * Path data is extracted verbatim from the same npm packages the web imports,
- * so a glyph here is pixel-identical to its browser twin at equal size.
- * Callers size the glyph with Modifier.size(...) exactly like the web's
- * size-4 / size-5 / size-[22px] classes.
- */
+/** Shared original 24-unit ink for everyday actions. Specialist marks not in the
+ * semantic set retain their established geometry rather than becoming a generic icon. */
 internal object MirrorIcons {
+    private fun nativeVector(name: String, tint: Color, selected: Boolean = false): ImageVector? {
+        val mark = PulseInkPaths.find(name, selected) ?: return null
+        return ImageVector.Builder("Pulse.Ink.$name", 24.dp, 24.dp, 24f, 24f)
+            .addPath(
+                pathData = addPathNodes(mark.d),
+                stroke = SolidColor(tint),
+                strokeLineWidth = mark.width,
+                strokeLineCap = StrokeCap.Round,
+                strokeLineJoin = StrokeJoin.Round,
+                fill = if (mark.filled || (selected && name != "LInstantChat")) SolidColor(tint) else null,
+            )
+            .build()
+    }
 
     internal fun phosphorVector(name: String, tint: Color): ImageVector {
+        nativeVector(name, tint)?.let { return it }
         val parts = MirrorIconPaths.phosphor[name] ?: return placeholder(tint)
         val builder = ImageVector.Builder(
             name = "Mirror.Phosphor.$name",
@@ -46,6 +53,7 @@ internal object MirrorIcons {
     }
 
     internal fun lucideVector(name: String, tint: Color, strokeWidth: Float = 2f, filled: Boolean = false): ImageVector {
+        nativeVector(name, tint, selected = filled)?.let { return it }
         val parts = MirrorIconPaths.lucide[name] ?: return placeholder(tint)
         val builder = ImageVector.Builder(
             name = "Mirror.Lucide.$name",
