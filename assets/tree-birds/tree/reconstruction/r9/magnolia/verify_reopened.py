@@ -17,7 +17,7 @@ spec = importlib.util.spec_from_file_location("magnolia_open_dome_author", scrip
 author = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = author
 spec.loader.exec_module(author)
-SAMPLED = (1222, 1258, 3770, 9564, 9614, 9772, 9893)
+SAMPLED = (1222, 1258, 3770, 5200, 9564, 9614, 9772, 9893)
 
 
 def digest(path):
