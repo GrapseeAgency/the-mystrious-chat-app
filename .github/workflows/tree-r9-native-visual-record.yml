@@ -178,8 +178,8 @@ jobs:
               r.image_settings.file_format="PNG";r.image_settings.color_mode="RGBA";r.image_settings.color_depth="8"
               r.filepath="/out/"+name+".png"
               assert not Path(r.filepath).exists()
-              c=scene.cycles;c.device="CPU";c.samples=8;c.seed=29;c.use_animated_seed=False
-              c.use_denoising=True;c.max_bounces=4
+              c=scene.cycles;c.device="CPU";c.samples=24;c.seed=29;c.use_animated_seed=False
+              c.use_denoising=False;c.max_bounces=4
               assert bpy.ops.render.render(write_still=True,layer=layer.name)=={"FINISHED"}
               assert Path(r.filepath).is_file()
               print("R9 NATIVE STILL",name,Path(r.filepath).stat().st_size,flush=True)
@@ -233,7 +233,7 @@ jobs:
           receipt={"input_commit":"9d850395d209222565a50f28d8a59d6e0c8d6e0d","sheet_sha256":sha(dest),"sheet_bytes":dest.stat().st_size,
               "sheet_dimensions":list(board.size),"original_r9_recovered":False,
               "scope":"Four selected native stills from verified R9 Blender masters, not gameplay, motion coverage, or a photorealism claim. Yoshino shown is Studio, Magnolia Orchard; camera optics and native art unaltered. Neutral background/padding only; no synthetic overlays, no camera or native master saves. Original render pixels verified, low-resolution CPU Cycles samples.",
-              "render":{"engine":"CYCLES","device":"CPU","samples":8,"max_bounces":4},"stills":images}
+              "render":{"engine":"CYCLES","device":"CPU","samples":24,"denoised":False,"max_bounces":4},"stills":images}
           manifest=out/"R9-Native-Contact-Sheet.json"
           with manifest.open("x",encoding="utf-8") as f:
               json.dump(receipt,f,ensure_ascii=False,sort_keys=True,indent=2);f.write("\n")
