@@ -1,0 +1,54 @@
+{
+  "schema": "maple-r9-grip-bounded-autumn-native-receipt-v1",
+  "scope": "One bounded no-save native Autumn audit; exact current master unchanged. This adds three actual samples, not full-season verification or saved new binary.",
+  "master_commit": "85df5b96c36e0072167e2ac1609f196f45cdef91",
+  "master_archive_sha256": "858adeffb63c18721584be1f9569d7d6adbe0cea0ec96d7b89852c14d6d71406",
+  "master_bytes": 102746883,
+  "refinement_source_commit": "9fba465b6d8e267e04595a1768ffabfaa06f926d",
+  "refinement_source_blob": "4fe8b82a1d05a73c005fd5a5c6dc105a0c36a816",
+  "runtime": {
+    "application": "Blender 4.3.2",
+    "threads": 1,
+    "process_exit": 0,
+    "hard_cap_seconds": 360,
+    "no_save": true
+  },
+  "actual": {
+    "subject": "Autumn, the copper bough",
+    "original_wood": "Wood art9b-4b1b4b3089e0e819418f",
+    "original_vertex_parent": [
+      60,
+      92,
+      72
+    ],
+    "structurally_resolved_original_digit_and_claw_meshes": 16,
+    "whole_and_half_frames": [
+      2972,
+      2972.5,
+      2973
+    ],
+    "frame_contacts": [
+      80,
+      80,
+      80
+    ],
+    "total_contacts": 240,
+    "measured_signed_contact_mm": [
+      -0.05697592860087752,
+      0.09492598474025726
+    ],
+    "measured_maximum_checked_cross_section_compression_mm": 0.05801614315714687,
+    "measured_maximum_barycentric_triangle_location_residual_mm": 0.000009463355612429592,
+    "original_seat_wood_and_articulated_pose_evaluation_and_raw_lineage_unchanged": true,
+    "original_toe_hide_actions_and_materials_unchanged": true
+  },
+  "previous_summer_receipt_commit": "65fa1190df2d5957a41cd800a5a233b0c0f07b79",
+  "combined_tested_existing_live_contacts": 480,
+  "combined_tested_dates": 6,
+  "not_proven": [
+    "Entire active seasonal spans",
+    "New save or reload of the optional refinement",
+    "New art/animation preview",
+    "Takeoff, approach or flight"
+  ]
+}
