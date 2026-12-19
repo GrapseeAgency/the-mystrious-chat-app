@@ -1,0 +1,63 @@
+{
+  "blender_distribution": "Debian trixie 4.3.2+dfsg-2",
+  "native_seekable_zstd": {
+    "archive_sha256": "1c4ca946f932984fe4e20cd65811831641d342ccf759ccd3c99b7858c38d88ed",
+    "bytes": 90851521,
+    "chunk_target_mib": 40,
+    "compression_level": 17,
+    "decoded_byte_equality": true,
+    "frames": 10,
+    "input_sha256": "a0ac892a0d444b3e51ac845f01538a304310ef38b0aca66baaae30bdced0ca05",
+    "native_uncompressed_bytes": 408022294,
+    "native_uncompressed_sha256": "d137113f9ad7101d6034fbad9d6ab4127ba8c0756241a9c1804c77a56cb846eb"
+  },
+  "original_r8_recovered": false,
+  "r7_master_sha256": "30e577980d7adc9670cb64ebdc695dcc5ff7a06b50cdcbcc1c9757ba450b1936",
+  "reconstructed_asset": "magnolia",
+  "run": "https://github.com/GrapseeAgency/the-mystrious-chat-app/actions/runs/50450540393",
+  "saved_bytes": 90851521,
+  "saved_sha256": "1c4ca946f932984fe4e20cd65811831641d342ccf759ccd3c99b7858c38d88ed",
+  "scope": "Native reconstructed source and sampled structural behavior; not a synchronized render, app test, or restored historical binary.",
+  "semantic_reopen": {
+    "original_r8_recovery": false,
+    "output_bytes": 90851521,
+    "output_sha256": "1c4ca946f932984fe4e20cd65811831641d342ccf759ccd3c99b7858c38d88ed",
+    "parent_sha256": "30e577980d7adc9670cb64ebdc695dcc5ff7a06b50cdcbcc1c9757ba450b1936",
+    "scenes": {
+      "01": {
+        "checked_native_frames": [
+          1222,
+          3770,
+          9564,
+          9933
+        ],
+        "checked_v67_axes": 1016,
+        "evaluated_wood_changed_frames": [
+          9564,
+          9933
+        ],
+        "expected_changed_twigs": 140,
+        "protected_cameras": 79,
+        "protected_mesh_objects": 60
+      },
+      "04": {
+        "checked_native_frames": [
+          1222,
+          3770,
+          9564,
+          9933
+        ],
+        "checked_v67_axes": 1016,
+        "evaluated_wood_changed_frames": [
+          9564,
+          9933
+        ],
+        "expected_changed_twigs": 258,
+        "protected_cameras": 4,
+        "protected_mesh_objects": 57
+      }
+    },
+    "verification": "magnolia-r8-v2-reopened"
+  },
+  "source_checkout": "64040db536181acdaeba7220c51e0cb491f0124e"
+}
