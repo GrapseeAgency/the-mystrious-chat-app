@@ -25,7 +25,7 @@ def xyz(data):
     return a.reshape(-1, 3)
 
 
-def tapered(points, sides):
+def tapered(points, sides, keep_through):
     if len(points) % sides or len(points) < 4 * sides or not np.isfinite(points).all():
         raise ValueError("not a finite V67 ring cage")
     p = points.reshape(-1, sides, 3).astype(np.float64)
@@ -44,7 +44,7 @@ def tapered(points, sides):
     strength = .24 + .10 * np.clip(length / .42, 0., 1.)
     factor = 1. - strength * u**2 * (3. - 2. * u)
     # Never pinch out the native bark or enlarge an already smaller taper.
-    active = (u > 0.) & (rad > .0015)
+    active = (u > 0.) & (rad > .0015) & (np.arange(len(p)) > keep_through)
     factor[active] = np.maximum(factor[active], .0015 / rad[active])
     if not active.any():
         return edited, 0, 0.
@@ -66,20 +66,75 @@ def select(scene, prefix):
     spurs = json.loads(bpy.data.texts[prefix + "Spur index"].as_string())
     if len(axes) != 1016 or not spurs or any(len(r) != 6 for r in spurs):
         raise ValueError(f"unexpected R7 source schema in {scene.name}")
-    woody_supports = {o["support"] for o in axes} | {r[1] for r in spurs}
-    candidates = [o for o in axes if o["branch order"] in (3, 4) and o["V67 ID"] not in woody_supports]
+    supported = {}
+    def reserve(owner, knot):
+        if owner in by_id:
+            if not np.isfinite(float(knot)) or float(knot) < 0.:
+                raise ValueError(f"invalid insertion knot: {owner!r} {knot!r}")
+            # Preserve the complete seat strip and one adjacent ring beyond that strip.
+            protected = int(np.ceil(float(knot))) + 1
+            supported[owner] = max(supported.get(owner, 0), protected)
+    for o in axes:
+        if o.get("support") in by_id:
+            reserve(o["support"], o["Parent knot"])
+    for r in spurs:
+        reserve(r[1], r[2])
+    candidates = [o for o in axes if o["branch order"] in (3, 4)]
     for o in candidates:
         if o.type != "MESH" or o.data.users != 1 or o.data.shape_keys is None or o.data.shape_keys.use_relative:
             raise ValueError(f"unexpected V67 woody owner: {o.name}")
-    return sorted(candidates, key=lambda o: o["V67 ID"]), len(axes), len(spurs)
+    return sorted(candidates, key=lambda o: o["V67 ID"]), supported, len(axes), len(spurs)
+
+
+def photograph(scene, targets):
+    prior = bpy.context.window.scene
+    old_frame = scene.frame_current
+    old_subframe = scene.frame_subframe
+    bpy.context.window.scene = scene
+    names = {o.name for o in targets}
+    held_objects = [o for o in scene.objects if o.name not in names and
+        (o.get("V67 ID") or o.type == "CAMERA" or "First Wood" in o.name or "Root flare" in o.name or
+         "Afterlight / settled" in o.name)]
+    out = {}
+    try:
+        for f in (1222, 3770, 9564, 9933):
+            scene.frame_set(f)
+            bpy.context.view_layer.update()
+            dg = bpy.context.evaluated_depsgraph_get()
+            held = hashlib.sha256()
+            wood = hashlib.sha256()
+            target_matrices = hashlib.sha256()
+            for it in dg.object_instances:
+                if it.is_instance:
+                    # Snapshot existing instance transforms and donor identity before/after.
+                    held.update(str((it.parent.name, it.object.name, it.persistent_id)).encode())
+                    held.update(np.asarray(it.matrix_world, "<f4").tobytes())
+            for o in held_objects:
+                e = o.evaluated_get(dg)
+                held.update(o.name.encode() + np.asarray(e.matrix_world, "<f4").tobytes())
+                if e.type == "MESH" and not e.hide_render:
+                    held.update(xyz(e.data.vertices).tobytes())
+                elif e.type == "CAMERA":
+                    held.update(np.asarray((e.data.lens, e.data.ortho_scale, e.data.shift_x,
+                                            e.data.shift_y), "<f4").tobytes())
+            for o in targets:
+                e = o.evaluated_get(dg)
+                target_matrices.update(o.name.encode() + np.asarray(e.matrix_world, "<f4").tobytes())
+                if not e.hide_render:
+                    wood.update(xyz(e.data.vertices).tobytes())
+            out[f] = (held.hexdigest(), target_matrices.hexdigest(), wood.hexdigest())
+    finally:
+        scene.frame_set(old_frame, subframe=old_subframe)
+        bpy.context.window.scene = prior
+    return out
 
 
 def run():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, help="new .blend; omit for read-only audit")
-    parser.add_argument("--input", type=Path, help="seekable input path for streaming readers")
+    parser.add_argument("--check-native", action="store_true", help="validate frames before and after in memory")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-    original = args.input or Path(bpy.data.filepath)
+    original = Path(bpy.data.filepath)
     with original.open("rb") as f:
         if hashlib.file_digest(f, "sha256").hexdigest() != PARENT_SHA:
             raise ValueError("wrong R7 source fingerprint")
@@ -90,29 +145,47 @@ def run():
     report = {"parent_sha256": PARENT_SHA, "original_r8_recovery": False, "scenes": {}}
     for key, prefix in SCOPES:
         scene, = [s for s in bpy.data.scenes if s.name.startswith(key + " ")]
-        objects, axis_count, spur_count = select(scene, prefix)
+        objects, support, axis_count, spur_count = select(scene, prefix)
+        baseline = None
+        if args.check_native:
+            baseline = photograph(scene, objects)
         counts = Counter()
         drift = 0.
         for o in objects:
+            seat = support.get(o["V67 ID"], 0)
             sides = SECTIONS[o["branch order"]]
             changed = 0
             native_mesh = o.data
             for data in [native_mesh.vertices, *(k.data for k in native_mesh.shape_keys.key_blocks)]:
                 before = xyz(data)
-                after, n, d = tapered(before, sides)
+                after, n, d = tapered(before, sides, seat)
                 drift = max(drift, d)
                 changed += n
-                if n and args.output is not None:
+                if n and (args.output is not None or args.check_native):
                     data.foreach_set("co", np.ascontiguousarray(after.ravel()))
             if changed:
                 counts["edited_terminal_twigs"] += 1
                 counts["edited_ring_poses"] += changed
-                if args.output is not None:
+                if seat:
+                    counts["tapered_beyond_protected_insertions"] += 1
+                if args.output is not None or args.check_native:
                     native_mesh.update()
         if not counts["edited_terminal_twigs"]:
             raise ValueError(f"empty taper in {scene.name}")
         report["scenes"][key] = dict(scene=scene.name, axes=axis_count, spurs=spur_count,
-                                    terminal_candidates=len(objects), max_axis_drift_m=drift, **counts)
+                                    woody_candidates=len(objects), max_axis_drift_m=drift, **counts)
+        if baseline is not None:
+            after = photograph(scene, objects)
+            values = []
+            for frame, (held, axial, wood) in baseline.items():
+                held2, axial2, wood2 = after[frame]
+                if held != held2 or axial != axial2:
+                    raise ValueError(f"scene identity changed at {scene.name} f{frame}")
+                values.append({"frame": frame, "evaluated_wood_changed": wood != wood2,
+                               "organ_instances_roots_cameras_and_unselected_wood_exact": True})
+            if not any(row["evaluated_wood_changed"] for row in values):
+                raise ValueError(f"no evaluated wood change in {scene.name}")
+            report["scenes"][key]["native_sample"] = values
     print(json.dumps(report, sort_keys=True), flush=True)
     if args.output is not None:
         bpy.context.preferences.filepaths.save_version = 0
