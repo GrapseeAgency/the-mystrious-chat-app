@@ -1,0 +1,100 @@
+{
+  "glb_sha256": "4fa568674d48026db591533bd174a4aedf2792d30285f54015fe82fe54059f08",
+  "visible_frames": [
+    1374,
+    1397
+  ],
+  "source_seconds": [
+    1.03,
+    1.9
+  ],
+  "tested_fps": 24.0,
+  "rate_relative_to_authored": 0.9078260869565216,
+  "head_old_final_deg": 9.128786893191432,
+  "head_new_final_deg": 0.06545185291625426,
+  "head_new_max_deg": 15.354550363262687,
+  "old_blink_peaks": [
+    0.0,
+    0.0
+  ],
+  "new_blink_peaks": [
+    0.9290294631741304,
+    0.9529569122837952
+  ],
+  "editorial_witness_frames": [
+    1374,
+    1389
+  ],
+  "source_has_no_foot_bone_tracks_and_zero_toe_wing_call_weights": true,
+  "r9_input_sha256": "b8ee1d0b313a1464782108d3d0900dc16a09b67219842f8ba9ce43c6b0b6e25f",
+  "exact_existing_isolated_bird_pose_frames": [
+    1374,
+    1375,
+    1376,
+    1377,
+    1378,
+    1379,
+    1380,
+    1381,
+    1382,
+    1383,
+    1384,
+    1385,
+    1386,
+    1387,
+    1388,
+    1389,
+    1390,
+    1391,
+    1392,
+    1393,
+    1394,
+    1395,
+    1396,
+    1397,
+    1,
+    928,
+    1373,
+    1398,
+    1567,
+    1625
+  ],
+  "maximum_isolated_actual_foot_drift_m": 0.0,
+  "full_r9_scene_visibility_frames": [
+    928,
+    1374,
+    1389,
+    1397,
+    1398
+  ],
+  "full_r9_scene_true_contact_and_inherited_root_witness": [
+    {
+      "frame": 1374,
+      "both_measured_native_foot_to_twig_m": [
+        0.00013825847706350333,
+        5.623085462977296e-05
+      ]
+    },
+    {
+      "frame": 1389,
+      "both_measured_native_foot_to_twig_m": [
+        0.00013825870832886257,
+        5.622822219691054e-05
+      ]
+    },
+    {
+      "frame": 1397,
+      "both_measured_native_foot_to_twig_m": [
+        0.00013825909216426472,
+        5.623376938833522e-05
+      ]
+    }
+  ],
+  "final_native_head_from_rest_deg": 0.06545262683579357,
+  "actual_blink_peaks": [
+    0.9290295243263245,
+    0.9529568552970886
+  ],
+  "proven_native_blender": true,
+  "master_saved": false
+}
