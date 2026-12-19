@@ -1,8 +1,8 @@
 {
   "nativeSource": "1293b46aea786e01265d5c8b2b1a7c395a719909",
   "scenes": [
-    "album"
+    "home"
   ],
   "runtime": "closest-installed-to-simulator-sdk",
-  "reason": "Verify a decoded native group fan and the real expansion and topic path, retaining the image if later XCTest cleanup stalls."
+  "reason": "Complete a same-candidate 4-scene regular iPhone set; verify all five destinations and real signed media in the initial native Home."
 }
