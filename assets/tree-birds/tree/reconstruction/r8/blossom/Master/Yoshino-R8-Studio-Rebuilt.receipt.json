@@ -1,0 +1,51 @@
+{
+  "blender_distribution": "Debian trixie 4.3.2+dfsg-2",
+  "native_seekable_zstd": {
+    "archive_sha256": "e812eea6be39f95966aa816657cd7338c1ce2012ffdab44314086a10fa13e5e5",
+    "bytes": 65397841,
+    "chunk_target_mib": 40,
+    "compression_level": 17,
+    "decoded_byte_equality": true,
+    "frames": 13,
+    "input_sha256": "a774432598c70053883f5d1b353041579ae7d7ef01f4cc7675934f0ba9404a20",
+    "native_uncompressed_bytes": 525805433,
+    "native_uncompressed_sha256": "f3aebb8feb52390aa4bc6779164972b2b67ad8d72b9beab63a184603cef5d9ac"
+  },
+  "original_r8_recovered": false,
+  "r7_master_sha256": "7172f134654e46f3db170e9930c5ac2d30077ab7d7a8422f3820e0f4723e4caa",
+  "reconstructed_asset": "yoshino-studio",
+  "run": "https://github.com/GrapseeAgency/the-mystrious-chat-app/actions/runs/50451446944",
+  "saved_bytes": 65397841,
+  "saved_sha256": "e812eea6be39f95966aa816657cd7338c1ce2012ffdab44314086a10fa13e5e5",
+  "scope": "Native reconstructed source and sampled structural behavior; not a synchronized render, app test, or restored historical binary.",
+  "semantic_reopen": {
+    "fixed_bases_and_cup_attachment_verified": true,
+    "native_peak_shift_m": {
+      "1": 0.0,
+      "1356": 0.0001355098148541225,
+      "1374": 0.0004856428617790979,
+      "1375": 0.0004898217774691433,
+      "1378": 0.0004842348180031723,
+      "1383": 0.00048812977405222305,
+      "1430": 0.0,
+      "1525": 0.0,
+      "1567": 0.0,
+      "1625": 0.000488815969918537,
+      "1683": 0.0,
+      "1807": 0.0,
+      "603": 3.5609434645648666e-05,
+      "616": 0.0004873433244600554,
+      "624": 0.0004874672651642743,
+      "627": 0.0003462339176184633,
+      "660": 0.0,
+      "691": 0.0,
+      "928": 0.0004893333840571665
+    },
+    "native_sample_frames": 19,
+    "original_r8_recovery": false,
+    "rebuilt_stalks": 62,
+    "reopened": true,
+    "templates": 21
+  },
+  "source_checkout": "b044ec5b0231e6f5052dfda770c3fe847a60294d"
+}
