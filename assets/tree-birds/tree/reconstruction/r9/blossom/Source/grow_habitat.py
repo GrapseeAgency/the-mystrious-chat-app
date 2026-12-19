@@ -170,6 +170,14 @@ def generate(scene,parent,radius):
             if i:
                 a0=(i-1)*NR+j; b0=(i-1)*NR+(j+1)%NR
                 faces.append((a0,b0,b0+NR,a0+NR))
+        # A slight first harmonic adds real bark asymmetry, but must not move
+        # the anatomical ring center when the shoot first emerges.
+        start=i*NR
+        dy=sum(v[1]-y for v in verts[start:start+NR])/NR
+        dz=sum(v[2]-z for v in verts[start:start+NR])/NR
+        for j in range(start,start+NR):
+            vx,vy,vz=verts[j]
+            verts[j]=(vx,vy-dy,vz-dz)
     faces.append(tuple(reversed(range(NR))))
     faces.append(tuple(range((NS-1)*NR,NS*NR)))
     m=bpy.data.meshes.new(NAME); m.from_pydata(verts,[],faces);m.update()
