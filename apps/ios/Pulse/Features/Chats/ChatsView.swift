@@ -898,7 +898,7 @@ struct ChatsView: View {
         openingSearchMessage = (hit.id, ticket)
         Task { @MainActor in
             defer { if openingSearchMessage?.ticket == ticket { openingSearchMessage = nil } }
-            func isCurrent() -> Bool {
+            @MainActor func isCurrent() -> Bool {
                 !Task.isCancelled && openingSearchMessage?.ticket == ticket && viewModel.searching &&
                     session.ownsSignedRoomRead(api, generation: epoch, store: store) &&
                     session.roomNavigationGeneration == navigation && spotlightTerm == term &&
